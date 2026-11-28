@@ -1218,7 +1218,8 @@ await page.click("#gallery-tab");
 await page.waitForTimeout(800);
 await page.locator("#subtabs button", { hasText: "Scripts" }).click();
 await page.waitForTimeout(1000);
-await page.click("#text .item span");
+// The first item, by the item itself: an item with a picture has no text span.
+await page.locator("#text .item").first().click();
 await page.waitForTimeout(2500);
 page.off("request", onRequest);
 if (!jsRequests.some(u => u.endsWith(".js"))) problems.push("[gallery script path] no .js request seen: " + JSON.stringify(jsRequests));
@@ -1708,14 +1709,15 @@ await page.locator("#subtabs button", { hasText: "Categories" }).first().click()
 await page.waitForTimeout(700);
 ti = await catInfo();
 if (ti.pictures < 3 || ti.firstWidth !== "60px") problems.push("[thumbnails] Patterns list at size 60: " + JSON.stringify(ti));
-// Gallery Scripts: pictures since 5 November 2026; the few scripts that cannot have one
-// (animated ones, voronoi) fall back to their name.
+// Gallery Scripts: pictures since 5 November 2026. Since 14 November every script has
+// one (the animated ones and voronoi included), so no name labels are required; an item
+// whose picture is missing still falls back to its name.
 await page.click("#gallery-tab");
 await page.waitForTimeout(900);
 await page.locator("#subtabs button", { hasText: "Scripts" }).first().click();
 await page.waitForTimeout(1200);
 ti = await catInfo();
-if (ti.labels < 1 || ti.pictures < 50) problems.push("[thumbnails] pictures, and names where a picture is missing: " + JSON.stringify(ti));
+if (ti.pictures < 50) problems.push("[thumbnails] Gallery Scripts list with pictures: " + JSON.stringify(ti));
 await page.evaluate(async () => { const m = await import("/ui/thumbnailSettings.js"); m.setThumbnailSize(50); });
 
 /* ---- Regenerate thumbnails and Check Missing Images (service stubbed; nothing is written) ---- */
