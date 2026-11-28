@@ -52,6 +52,13 @@ export function reflectionFileName(title) {
 } // end reflectionFileName
 
 
+/* topicNode: one page in the tree. The tree is narrow, so long titles are
+   cut off; the full title is the tooltip (a_attr sets the link's title). */
+function topicNode(t) {
+  return { id: t.path, text: t.title, icon: "jstree-file", a_attr: { title: t.title } };
+} // end topicNode
+
+
 /* topicsOf: the topics of one help folder, A to Z by title. */
 async function topicsOf(folder) {
   try {
@@ -74,10 +81,10 @@ function treeData(lists) {
       const groups = [...new Set(topics.map((t) => t.group))].sort();
       children = groups.map((name) => ({
         text: name || "(top)", state: { opened: false },
-        children: topics.filter((t) => t.group === name).map((t) => ({ id: t.path, text: t.title, icon: "jstree-file" }))
+        children: topics.filter((t) => t.group === name).map(topicNode)
       }));
     } else {
-      children = topics.map((t) => ({ id: t.path, text: t.title, icon: "jstree-file" }));
+      children = topics.map(topicNode);
     }
     return { id: "group-" + g.id, text: g.label + " (" + topics.length + ")", state: { opened: g.id !== "design" }, children };
   });
