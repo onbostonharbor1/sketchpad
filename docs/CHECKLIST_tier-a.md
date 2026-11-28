@@ -24,8 +24,8 @@ with a checkbox. Tick it: it goes. Tick **Show all**: it's back, greyed and tick
 even with Show all. `utilities/logfiles/errors_<today>.txt` still has every line, plus "Acknowledged:" and "Purged:"
 lines. Failure: an error that reappears after a tick without happening again.
 
-**T4. Home > Notes** (19e56b3). Shows `home/notes.md`. **Open in VS Code** opens it. Edit and save, then **Reload**:
-the new text shows.
+**T4. Home > Notes** (19e56b3; help editor 2026-11-28). Shows `help/Notes/notes.html`, formatted. **Edit** opens it in
+the help editor (TinyMCE); Save, then close the window: the new text shows. **Open in VS Code** opens the HTML file.
 
 **T5. Home > Checklist.** This list. Tick an item: it goes. **Show all**: ticked items show greyed; untick one and it's
 back. Type in the box and **Add item** (or press Enter): it's added at the end. **Purge ticked**, then OK: ticked lines

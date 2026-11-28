@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-788 functions in ui, draw, classes, drawRegistry, node; 1 without a comment above them.
+790 functions in ui, draw, classes, drawRegistry, node; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -511,6 +511,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `readJsonFileSync` | node/serviceFileHelpers.mjs:23 | Reads and parses a JSON file. |
 | `readJsonQuietly` | node/libraryIndex.mjs:64 | a JSON file's contents, or the fallback if it is missing or unreadable (a broken notes file must not break a list). |
 | `readLogFile` | node/logAndEditorRequests.mjs:101 | TASK: readLogFile DESCRIPTION Reads one logfile from ./utilities/logfiles and returns text. |
+| `readNotesBody` | ui/home/homeNotes.js:30 | the inner HTML of the notes page's body, or null if the file cannot be read. |
 | `readOpenErrors` | ui/errorChecklist.js:120 | the errors not yet ticked (for Home's alert). |
 | `readQuietly` | ui/homeAlert.js:162 | A log's text, or "" if it cannot be read. |
 | `readScriptHistoryVersion` | node/scriptHistoryRequests.mjs:119 | TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text } |
@@ -541,10 +542,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderHomeCategoriesIfReady` | ui/home/homeNav.js:210 | shows the Home categories if the list has been read, otherwise says it is loading. |
 | `renderHomeChecklist` | ui/home/homeChecklist.js:88 | read the file, show the list, and wire the changes. |
 | `renderHomeErrors` | ui/home/homeErrors.js:24 | read the logs, then show the list. |
-| `renderHomeHelp` | ui/home/homeHelp.js:101 | the buttons, the tree and the page pane, side by side. |
+| `renderHomeHelp` | ui/home/homeHelp.js:108 | the buttons, the tree and the page pane, side by side. |
 | `renderHomeImageEntryToText` | ui/home/homeResults.js:118 | shows a picture item in #text. |
 | `renderHomeJsEntryToCanvas` | ui/home/homeResults.js:91 | runs a script item on the canvas. |
-| `renderHomeNotes` | ui/home/homeNotes.js:21 | the two buttons and the file's text as it stands. |
+| `renderHomeNotes` | ui/home/homeNotes.js:39 | the three buttons and the notes as they stand. |
 | `renderHomeResults` | ui/home/homeResults.js:39 | shows the item chosen on Home: a script runs on the canvas, a picture is shown. |
 | `renderLayerPanel` | ui/figures/figureLayerPanel.js:44 | Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through. |
 | `renderParameterControls` | ui/controls/rendering/renderer.js:23 | builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls). |
@@ -695,7 +696,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showNextGalleryItem` | ui/gallery/galleryResults.js:187 | shows the item after the current one (the last wraps to the first). |
 | `showNotesOverlay` | ui/overlay.js:225 | Shows a file's header notes in the same "help" overlay layer and with the same toolbar and body classes as showHelpOverlay. |
 | `showOffcanvas` | ui/offcanvas.js:23 | Unified offcanvas display function. |
-| `showPage` | ui/home/homeHelp.js:88 | load one help page into the right pane (its <body> only). |
+| `showPage` | ui/home/homeHelp.js:95 | load one help page into the right pane (its <body> only). |
 | `showPanel` | ui/offcanvas.js:60 | Show #offcanvasPanel as it stands (a caller that filled it in itself uses this). |
 | `showPatternsCategories` | ui/gallery/galleryNav.js:235 | the gallery Patterns view: a frame per category of pictures. |
 | `showPatternScript` | ui/patterns/patternsMenuCmds.js:196 | shows the pattern script's source text. |
@@ -747,13 +748,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `toggleWeldAt` | ui/figures/figureWelds.js:135 | The right-click action. |
 | `toHexColor` | ui/controls/widgets/colorWidget.js:51 | Any CSS color text as "#rrggbb". |
 | `toObject` | ui/interactor.js:162 | canvas coordinates as the armed object's own coordinates (back through its layer transform). |
-| `topicsOf` | ui/home/homeHelp.js:56 | the topics of one help folder, A to Z by title. |
+| `topicNode` | ui/home/homeHelp.js:57 | one page in the tree. |
+| `topicsOf` | ui/home/homeHelp.js:63 | the topics of one help folder, A to Z by title. |
 | `toSafeName` | node/createFigureService.mjs:250 | Helpers |
 | `toUnits` | ui/figures/figurePrint.js:248 | A length in mm, shown in the print units: 3 decimals for inches, 1 for mm. |
 | `translated` | draw/shapers.js:112 | every point moved by dx, dy. |
 | `translateTransform` | draw/drawTransform.js:121 | The same transform, moved (dx, dy) canvas pixels. |
 | `translateWholeLayer` | ui/figures/figureWeldMove.js:131 | The fallback for a node with no real handle of its own. |
-| `treeData` | ui/home/homeHelp.js:69 | the jsTree nodes. |
+| `treeData` | ui/home/homeHelp.js:76 | the jsTree nodes. |
 | `trimmedRange` | draw/drawRegular.js:421 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
 | `unitName` | ui/figures/figurePrint.js:243 | "inches" or "millimetres", for questions. |
 | `updateDrawCaption` | ui/draw/drawMenuCmds.js:61 | Builds the full caption bar for a draw object tab. |

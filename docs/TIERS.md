@@ -105,7 +105,7 @@ records every line while `drawState.step` is set, draws the first k and marks li
 Figures and scripts: not yet (the same drawLine hook serves them; their controls come later).
 Step 3 built (3 Nov 2026): errors as a checklist (`ui/errorChecklist.js`): Tick and Tick all in the error bar write
 "Acknowledged: ..." to the error log; Home > Errors lists every error not yet ticked, from all error logs, across
-restarts; Home's alert counts unticked errors. Home > Notes shows `home/notes.md`, opened in VS Code from there.
+restarts; Home's alert counts unticked errors. Home > Notes shows `help/Notes/notes.html`, edited in the help editor (since 2026-11-28; it was `home/notes.md`, edited in VS Code).
 
 Each step is a phase on its own branch, reviewed and merged by Barry, in this order:
 
