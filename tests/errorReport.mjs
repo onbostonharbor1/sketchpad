@@ -15,7 +15,7 @@
      7. Check Figure Files runs, and checkFigureFormat names a figure's
         broken references (a layer not in the registry, a bad drawOrder).
      8. The error checklist: Tick in the bar, Home > Errors (tick, Show all, Purge), Home > Notes.
-     9. Home > Checklist: headings, tick, Add item (into Added by Barry), Show all, Purge ticked (home/checklist.md is restored).
+     9. Home > Checklist: headings, tick, Add item (into Added Items), Show all, Purge ticked (home/checklist.md is restored).
     10. Home > Help: the three groups, a build document shown formatted, New reflection (removed after).
     11. The time limit stops a runaway drawing, through drawLine or the canvas directly.
    The error log written here is removed at the end if this test created it.
@@ -193,7 +193,7 @@ try {
     await page.locator("#text .tick-add-text").fill("gamma check");
     await page.locator("#text .tick-add").click();
     await page.waitForTimeout(1000);
-    check(fs.readFileSync(checklistFile, "utf8").endsWith("\n\n## Added by Barry\n- [ ] gamma check\n"), "Add item starts an Added by Barry section at the end of home/checklist.md");
+    check(fs.readFileSync(checklistFile, "utf8").endsWith("\n\n## Added Items\n- [ ] gamma check\n"), "Add item starts an Added Items section at the end of home/checklist.md");
     fs.writeFileSync(checklistFile, fs.readFileSync(checklistFile, "utf8") + "## 3. Later\n- [ ] epsilon check\n");
     await page.locator("#subtabs button", { hasText: "Notes" }).click();
     await page.waitForTimeout(500);
@@ -202,7 +202,7 @@ try {
     await page.locator("#text .tick-add-text").fill("zeta check");
     await page.locator("#text .tick-add").click();
     await page.waitForTimeout(1000);
-    check(fs.readFileSync(checklistFile, "utf8").includes("## Added by Barry\n- [ ] gamma check\n- [ ] zeta check\n## 3. Later"), "a second added item goes into the existing Added by Barry section");
+    check(fs.readFileSync(checklistFile, "utf8").includes("## Added Items\n- [ ] gamma check\n- [ ] zeta check\n## 3. Later"), "a second added item goes into the existing Added Items section");
     await page.locator("#homeChecklistList li", { hasText: "alpha check" }).locator("input").check();
     await page.waitForTimeout(1000);
     check(fs.readFileSync(checklistFile, "utf8").includes("- [x] alpha check") && !(await listText()).includes("alpha check"), "ticking writes [x] and hides it");
@@ -215,7 +215,7 @@ try {
     await page.locator("#text .tick-purge").click();
     await page.waitForTimeout(1000);
     const left = fs.readFileSync(checklistFile, "utf8");
-    check(left === "# Test\n## 1. First\n## 2. Done\n\n## Added by Barry\n- [ ] gamma check\n- [ ] zeta check\n## 3. Later\n- [ ] epsilon check\n",
+    check(left === "# Test\n## 1. First\n## 2. Done\n\n## Added Items\n- [ ] gamma check\n- [ ] zeta check\n## 3. Later\n- [ ] epsilon check\n",
       "Purge ticked removes the ticked lines and keeps the headings and the rest (" + JSON.stringify(left) + ")");
   } finally {
     fs.writeFileSync(checklistFile, checklistBefore);

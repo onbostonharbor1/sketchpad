@@ -18,17 +18,17 @@
      ticked lines; headings stay) and Add item each
      rewrite the file through the Node service (writeChecklist,
      node/homeListRequests.mjs). Show all shows the ticked items too.
-     Add item puts the new line at the end of the "## Added by Barry"
-     section, starting that section at the end of the file if there is
-     none yet, so his own items are never filed under someone else's
-     heading.
-     Details of each check are in the docs/CHECKLIST_*.md file named at
-     the end of its line.
+     Add item puts the new line at the end of the "## Added Items"
+     section (Barry's own heading), starting that section at the end of
+     the file if there is none yet, so his own items are never filed
+     under someone else's heading.
+     Longer steps for each check are in the Checking guide
+     (docs/CHECKING_GUIDE.md), under the same id.
 
    Exports:
      parseChecklist(text)    pure: the file's text in, { lines, items } out
      addChecklistLine(lines, text)  pure: lines with a new item in the
-                             "Added by Barry" section
+                             "Added Items" section
      renderHomeChecklist()   fills #text with the list
    ============================================================ */
 
@@ -39,7 +39,7 @@ import { renderTickList } from "/ui/home/homeTickList.js";
 const FILE = "/home/checklist.md";
 const ITEM = /^- \[( |x|X)\] (.*)$/;
 const HEADING = /^## (.*)$/;
-const ADDED_HEADING = "## Added by Barry";
+const ADDED_HEADING = "## Added Items";
 
 
 /* parseChecklist: the file split into lines, and the items found among
@@ -60,7 +60,7 @@ export function parseChecklist(text) {
 
 
 /* addChecklistLine: a copy of lines with "- [ ] text" added as the last
-   item of the "Added by Barry" section. If there is no such section, it
+   item of the "Added Items" section. If there is no such section, it
    is started at the end of the file, after a blank line. */
 export function addChecklistLine(lines, text) {
   const newLine = "- [ ] " + text.replace(/[\r\n]+/g, " ");
@@ -109,7 +109,7 @@ export async function renderHomeChecklist() {
 
   const left = items.filter((i) => !i.done).length;
   renderTickList(div, {
-    intro: left + " of " + items.length + " checks left. The details of each are in the docs/CHECKLIST file named at its end.",
+    intro: left + " of " + items.length + " checks left. Longer steps for each id are in the Checking guide (Home > Help > Build Documents).",
     items,
     showAll: uiState.home.showAllChecks,
     canUntick: true,
