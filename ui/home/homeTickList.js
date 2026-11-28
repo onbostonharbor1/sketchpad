@@ -55,9 +55,9 @@ export function renderTickList(container, spec) {
   purge.textContent = "Purge ticked";
   const ticked = spec.items.filter((i) => i.done).length;
   purge.disabled = ticked === 0;
-  purge.title = "Remove the " + ticked + " ticked item(s) for good";
+  purge.title = "Delete the " + ticked + " ticked item(s)";
   purge.onclick = () => {
-    if (window.confirm("Remove the " + ticked + " ticked item(s) for good?")) spec.onPurge();
+    if (window.confirm("Delete the " + ticked + " ticked item(s)?")) spec.onPurge();
   };
   container.append(showLabel, " ", purge);
 
