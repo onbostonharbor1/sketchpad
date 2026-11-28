@@ -15,7 +15,7 @@
      7. Check Figure Files runs, and checkFigureFormat names a figure's
         broken references (a layer not in the registry, a bad drawOrder).
      8. The error checklist: Tick in the bar, Home > Errors (tick, Show all, Purge), Home > Notes.
-     9. Home > Checklist: tick, Add item, Show all, Purge ticked (home/checklist.md is restored).
+     9. Home > Checklist: headings, tick, Add item (into Added by Barry), Show all, Purge ticked (home/checklist.md is restored).
     10. Home > Help: the three groups, a build document shown formatted, New reflection (removed after).
     11. The time limit stops a runaway drawing, through drawLine or the canvas directly.
    The error log written here is removed at the end if this test created it.
@@ -182,16 +182,27 @@ try {
   const checklistFile = path.join(ROOT, "home", "checklist.md");
   const checklistBefore = fs.readFileSync(checklistFile, "utf8");
   try {
-    fs.writeFileSync(checklistFile, "# Test\n- [ ] alpha check\n- [x] beta check\n");
+    fs.writeFileSync(checklistFile, "# Test\n## 1. First\n- [ ] alpha check\n- [x] beta check\n## 2. Done\n- [x] delta check\n");
     await page.locator("#subtabs button", { hasText: "Checklist" }).click();
     await page.waitForTimeout(1000);
     const listText = () => page.evaluate(() => document.getElementById("text").textContent);
     let t = await listText();
     check(t.includes("alpha check") && !t.includes("beta check"), "lists unticked items only");
+    const headings = () => page.evaluate(() => [...document.querySelectorAll("#homeChecklistList .tick-heading")].map((h) => h.textContent));
+    check(JSON.stringify(await headings()) === JSON.stringify(["1. First"]), "shows a heading above its items, and none for an all-ticked section (" + JSON.stringify(await headings()) + ")");
     await page.locator("#text .tick-add-text").fill("gamma check");
     await page.locator("#text .tick-add").click();
     await page.waitForTimeout(1000);
-    check(fs.readFileSync(checklistFile, "utf8").includes("- [ ] gamma check"), "Add item writes a new line to home/checklist.md");
+    check(fs.readFileSync(checklistFile, "utf8").endsWith("\n\n## Added by Barry\n- [ ] gamma check\n"), "Add item starts an Added by Barry section at the end of home/checklist.md");
+    fs.writeFileSync(checklistFile, fs.readFileSync(checklistFile, "utf8") + "## 3. Later\n- [ ] epsilon check\n");
+    await page.locator("#subtabs button", { hasText: "Notes" }).click();
+    await page.waitForTimeout(500);
+    await page.locator("#subtabs button", { hasText: "Checklist" }).click();
+    await page.waitForTimeout(1000);
+    await page.locator("#text .tick-add-text").fill("zeta check");
+    await page.locator("#text .tick-add").click();
+    await page.waitForTimeout(1000);
+    check(fs.readFileSync(checklistFile, "utf8").includes("## Added by Barry\n- [ ] gamma check\n- [ ] zeta check\n## 3. Later"), "a second added item goes into the existing Added by Barry section");
     await page.locator("#homeChecklistList li", { hasText: "alpha check" }).locator("input").check();
     await page.waitForTimeout(1000);
     check(fs.readFileSync(checklistFile, "utf8").includes("- [x] alpha check") && !(await listText()).includes("alpha check"), "ticking writes [x] and hides it");
@@ -199,11 +210,13 @@ try {
     await page.waitForTimeout(1000);
     t = await listText();
     check(t.includes("alpha check") && t.includes("beta check"), "Show all shows ticked items");
+    check((await headings()).includes("2. Done"), "Show all shows the all-ticked section's heading too");
     page.once("dialog", (d) => d.accept());
     await page.locator("#text .tick-purge").click();
     await page.waitForTimeout(1000);
     const left = fs.readFileSync(checklistFile, "utf8");
-    check(left === "# Test\n- [ ] gamma check\n", "Purge ticked removes the ticked lines and keeps the rest (" + JSON.stringify(left) + ")");
+    check(left === "# Test\n## 1. First\n## 2. Done\n\n## Added by Barry\n- [ ] gamma check\n- [ ] zeta check\n## 3. Later\n- [ ] epsilon check\n",
+      "Purge ticked removes the ticked lines and keeps the headings and the rest (" + JSON.stringify(left) + ")");
   } finally {
     fs.writeFileSync(checklistFile, checklistBefore);
   }

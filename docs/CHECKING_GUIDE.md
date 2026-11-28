@@ -90,6 +90,12 @@ back, greyed. Untick it: it is an ordinary item again.
 **T5c.** Open home/checklist.md in VS Code. *See:* plain lines starting "- [ ]" (or "- [x]" when ticked). Change one
 line, save, click another Home subtab and back to Checklist: your change shows.
 
+**T5d.** Look at Home > Checklist. *See:* bold headings ("0. Setting up", "1. Every tab still works" ...) above their items,
+the same section numbers as this guide. Tick the last unticked item of a section: its heading goes too (Show all brings
+it back). Type "test heading item" and press **Add item**. *See:* it appears at the bottom under **Added by Barry**; in
+VS Code, home/checklist.md now ends with a "## Added by Barry" section holding that line. A second added item joins it.
+Tick and Purge the test item when done; the heading stays.
+
 ---
 
 ## 3. Home > Help
