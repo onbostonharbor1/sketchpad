@@ -223,7 +223,28 @@ try {
   await page.locator("#subtabs button", { hasText: "Notes" }).click();
   await page.waitForTimeout(800);
   const notes = await page.evaluate(() => document.getElementById("homeNotesText")?.textContent || "");
-  check(notes.includes("Notes and to-do"), "Home > Notes shows home/notes.md");
+  check(notes.includes("Notes and to-do"), "Home > Notes shows help/Notes/notes.html");
+  check(await page.evaluate(() => !!document.querySelector("#homeNotesText h2")), "the notes are shown formatted (a real heading)");
+  {
+    // Edit opens the help editor with the notes; Save writes the file; closing
+    // the overlay shows the saved text on the tab. The file is put back after.
+    const notesFile = path.join(ROOT, "help", "Notes", "notes.html");
+    const original = fs.readFileSync(notesFile, "utf8");
+    try {
+      await page.locator("#text button", { hasText: "Edit" }).click();
+      await page.waitForFunction(() => window.tinymce && window.tinymce.activeEditor && window.tinymce.activeEditor.initialized, null, { timeout: 30000 });
+      check(await page.evaluate(() => window.tinymce.activeEditor.getContent().includes("To do")), "Edit opens the help editor with the notes in it");
+      await page.evaluate(() => window.tinymce.activeEditor.setContent("<h1>Notes and to-do</h1><p>omega note</p>"));
+      await page.click("#helpSaveButton");
+      await page.waitForTimeout(1500);
+      check(fs.readFileSync(notesFile, "utf8").includes("omega note"), "Save writes help/Notes/notes.html");
+      await page.click("#overlayClose");
+      await page.waitForTimeout(1000);
+      check((await page.evaluate(() => document.getElementById("homeNotesText")?.textContent || "")).includes("omega note"), "closing the overlay shows the saved notes on the tab");
+    } finally {
+      fs.writeFileSync(notesFile, original);
+    }
+  }
 
   console.log("10. Home > Help");
   const reflectionFile = path.join(ROOT, "help", "Reflections", "Probe_reflection_from_the_test.html");
