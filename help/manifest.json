@@ -28,13 +28,40 @@
     "linkedCircles",
     "parabola"
   ],
+  "figures": [],
   "gallery": {
+    "Ideabook": {
+      "3D": [],
+      "generative": [],
+      "ideas": [],
+      "ok": [],
+      "possible": [],
+      "Pursuit": [],
+      "scans": [],
+      "To Build": [],
+      "working": []
+    },
+    "Patterns": {
+      "PursuitPatterns": [],
+      "ScanPatterns": []
+    },
     "Scripts": {
+      "Curve Stitch": [],
       "Elliptical": [
         "ellipseDemo.js"
-      ]
+      ],
+      "Experimental": [],
+      "General parametric": [],
+      "Generative": [],
+      "Multiple": [],
+      "Named parametric": [],
+      "Pursuit": [],
+      "Rose": [],
+      "Spiral": [],
+      "Unicorns": []
     }
   },
+  "home": [],
   "Overview": {
     "Design Notes": [
       "coding_simplicity",
@@ -88,7 +115,18 @@
   "patterns": {
     "builds": [
       "firstBuild"
-    ]
+    ],
+    "circles": [],
+    "curve_stitch": [],
+    "figures": [],
+    "fundamental": [],
+    "imported": [],
+    "parametric": [],
+    "polar": [],
+    "pursuit": [],
+    "spirals": [],
+    "stuff": [],
+    "unicorn": []
   },
   "Reflections": [
     "About_Reflections"
@@ -116,5 +154,15 @@
     "20_End_to_end_traces",
     "21_Testing",
     "22_Working_practices"
-  ]
+  ],
+  "utilities": {
+    "Lab": {
+      "Backgrounds": [],
+      "Color": []
+    },
+    "Tools": {
+      "Backgrounds": [],
+      "Stuff": []
+    }
+  }
 }
