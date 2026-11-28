@@ -377,7 +377,13 @@ export async function executeScriptToText(mod, title, options = {}) {
       text.innerHTML = out;
       return out;
     }
-    text.innerHTML = "<p>(Script executed — no HTML returned)</p>";
+    // A script that returns nothing may have written into the region
+    // itself (Regenerate thumbnails, Thumbnail size, Backgrounds, Color
+    // ramp). Leave that text alone; say "no HTML" only if the region is
+    // still empty.
+    if (text.innerHTML.trim() === "") {
+      text.innerHTML = "<p>(Script executed — no HTML returned)</p>";
+    }
     return out;
   }
 
