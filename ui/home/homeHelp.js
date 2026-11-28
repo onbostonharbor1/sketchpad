@@ -21,9 +21,11 @@
      "New reflection..." asks for a title, creates help/Reflections/
      <name>.html, and opens it in the help editor (TinyMCE, the same
      editor the Help browser uses: ui/helpEditor.js). "Edit" edits the
-     chosen reflection. Design and Build Documents are read here, not
-     edited (Design is edited from the Help browser; Build Documents
-     are remade from docs/).
+     chosen page: a Design page, a reflection or a tutorial. Closing the
+     editor's window shows the page as saved. Build Documents cannot be
+     edited here: each is a copy of a docs/ Markdown file, remade (and
+     overwritten) by npm run help:builddocs, so Edit stays greyed and its
+     tooltip names the file to edit instead.
 
      The lists come from the Node service (listHelpTopics,
      node/homeListRequests.mjs), so a new topic shows at once.
@@ -50,6 +52,19 @@ export function reflectionFileName(title) {
   const base = String(title).trim().replace(/[^A-Za-z0-9 ]+/g, "").replace(/\s+/g, "_").slice(0, 60);
   return (base || "Reflection") + ".html";
 } // end reflectionFileName
+
+
+/* setEditButton: Edit is open for every page but a Build Document. A
+   Build Document (help/BuildDocs/NAME.html) is a copy of docs/NAME.md that
+   npm run help:builddocs overwrites, so an edit here would be lost; the
+   greyed button's tooltip says which file to edit instead. */
+function setEditButton(editBtn, helpPath) {
+  const buildDoc = /^\/help\/BuildDocs\/(.+)\.html$/.exec(helpPath);
+  editBtn.disabled = !!buildDoc;
+  editBtn.title = buildDoc
+    ? "Made from docs/" + buildDoc[1] + ".md: edit that file in VS Code, then run npm run help:builddocs"
+    : "Edit this page";
+} // end setEditButton
 
 
 /* topicNode: one page in the tree. The tree is narrow, so long titles are
@@ -122,7 +137,7 @@ export async function renderHomeHelp() {
   editBtn.id = "homeHelpEdit";
   editBtn.textContent = "Edit";
   editBtn.disabled = true;
-  editBtn.title = "Edit the chosen reflection";
+  editBtn.title = "Choose a page to edit";
 
   const row = document.createElement("div");
   row.style.cssText = "display:flex; gap:12px; align-items:flex-start; margin-top:8px;";
@@ -151,7 +166,7 @@ export async function renderHomeHelp() {
     const id = data.node.id;
     if (!id.startsWith("/help/")) return;      // a group or a subfolder
     chosen = { path: id, title: data.node.text };
-    editBtn.disabled = !id.startsWith("/help/Reflections/");
+    setEditButton(editBtn, id);
     showPage(pane, id);
   });
 
@@ -183,6 +198,13 @@ export async function renderHomeHelp() {
     const resp = await fetch(chosen.path + "?t=" + Date.now());
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
     openHelpEditorTinyMCE(chosen.path, chosen.title, { initialBodyHtml: doc.body ? doc.body.innerHTML : "" });
+    // When the editor's window is closed, show the page as saved -- if this
+    // Help subtab is still the one on screen.
+    const edited = chosen.path;
+    const closeButton = document.getElementById("overlayClose");
+    if (closeButton) closeButton.addEventListener("click", () => {
+      if (document.getElementById("homeHelpTree") && chosen && chosen.path === edited) showPage(pane, edited);
+    }, { once: true });
   };
 } // end renderHomeHelp
 

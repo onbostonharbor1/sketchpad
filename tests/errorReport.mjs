@@ -261,6 +261,25 @@ try {
     await page.waitForTimeout(800);
     const shown = await page.evaluate(() => document.getElementById("homeHelpPane").innerHTML);
     check(shown.includes("<table>") && shown.includes("Tier A"), "a build document (TIERS.md) shows formatted, with its tables");
+    const editState = () => page.evaluate(() => { const b = document.getElementById("homeHelpEdit"); return { disabled: b.disabled, title: b.title }; });
+    let es = await editState();
+    check(es.disabled && es.title.includes("docs/TIERS.md") && es.title.includes("help:builddocs"),
+      "Edit is greyed for a build document, and its tooltip names docs/TIERS.md (" + JSON.stringify(es) + ")");
+    await page.locator("#homeHelpTree a", { hasText: "About Reflections" }).first().click();
+    await page.waitForTimeout(500);
+    check(!(await editState()).disabled, "Edit is open for a reflection");
+    await page.locator("#homeHelpTree a", { hasText: "Design" }).first().click();     // open the Design group
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { const t = window.$("#homeHelpTree").jstree(true); t.open_all(); });
+    await page.waitForTimeout(500);
+    const designPage = await page.evaluate(() => {
+      const t = window.$("#homeHelpTree").jstree(true);
+      const leaf = Object.values(t._model.data).find((n) => n.id && n.id.startsWith("/help/Overview/"));
+      if (leaf) { t.deselect_all(); t.select_node(leaf.id); }
+      return leaf ? leaf.id : null;
+    });
+    await page.waitForTimeout(500);
+    check(designPage && !(await editState()).disabled, "Edit is open for a Design page (" + designPage + ")");
     page.once("dialog", (d) => d.accept("Probe reflection from the test"));
     await page.click("#homeHelpNew");
     await page.waitForTimeout(2000);
