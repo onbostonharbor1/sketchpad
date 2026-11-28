@@ -8,8 +8,9 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Barry, 5 November 2026. This is the long form of Home &gt; Checklist. Each section below matches a section of the checklist, and each check has the same id (S1, HM2, P12 ...). For each: exactly what to click, and exactly what you should see. Pictures show what a correct result looks like. Open this page in Home &gt; Help &gt; Build Documents ("Checking guide") beside the checklist, or in VS Code (docs/CHECKING_GUIDE.md).</p>
+<p>Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a. This is the long form of Home &gt; Checklist. Each section below matches a section of the checklist, and each check has the same id (S1, HM2, P12 ...). For each: exactly what to click, and exactly what you should see. Pictures show what a correct result looks like. Open this page in Home &gt; Help &gt; Build Documents ("Checking guide") beside the checklist, or in VS Code (docs/CHECKING_GUIDE.md).</p>
 <p>Words used: the <strong>left column</strong> is the narrow coloured panel on the left; the <strong>subtabs</strong> are the second row of tabs (Categories, Errors ...); the <strong>caption</strong> is the bar under the subtabs with the item's name and a <strong>v</strong> button at its right, which opens the <strong>caption menu</strong>; the <strong>Commands</strong> button is at the top of the left column.</p>
+<p>"(auto: test:x)" on a checklist line means an automated test already checks it; check it by hand only if you want to see it yourself.</p>
 <p>If something does not match: on Home &gt; Checklist type what you saw in the box and press Add item, and tell me.</p>
 <hr>
 <h2>0. Setting up</h2>
@@ -40,7 +41,10 @@
 <p><strong>T5a.</strong> Type "test item" in the box and press <strong>Add item</strong>. <em>See:</em> "test item" appears at the end of the list.</p>
 <p><strong>T5b.</strong> Tick "test item", press <strong>Purge ticked</strong>, then OK. <em>See:</em> "test item" is gone for good; headings stay.</p>
 <p><strong>T5c.</strong> Open home/checklist.md in VS Code. <em>See:</em> plain lines starting "- [ ]" (or "- [x]" when ticked). Change one line, save, click another Home subtab and back to Checklist: your change shows.</p>
-<p><strong>T5d.</strong> Look at Home &gt; Checklist. <em>See:</em> bold headings ("0. Setting up", "1. Every tab still works" ...) above their items, the same section numbers as this guide. Tick the last unticked item of a section: its heading goes too (Show all brings it back). Type "test heading item" and press <strong>Add item</strong>. <em>See:</em> it appears at the bottom under <strong>Added by Barry</strong>; in VS Code, home/checklist.md now ends with a "## Added by Barry" section holding that line. A second added item joins it. Tick and Purge the test item when done; the heading stays.</p>
+<p><strong>T5d.</strong> Look at Home &gt; Checklist. <em>See:</em> bold headings ("2. Home", "3. Home &gt; Help" ...) above their items, the same section numbers as this guide. Tick the last unticked item of a section: its heading goes too (Show all brings it back).</p>
+<p><strong>T5e.</strong> Type "test heading item" and press <strong>Add item</strong>. <em>See:</em> it appears at the bottom under the bold heading <strong>Added Items</strong> (your own section). In VS Code, home/checklist.md has it as the last line of the "## Added Items" section, even if more sections come after that section in the file. Tick and Purge it when done; the heading stays.</p>
+<p><strong>T5f.</strong> Tick an item and press <strong>Purge ticked</strong>. <em>See:</em> the question "Delete the 1 ticked item(s)?" (Cancel keeps it). There is a clear gap after "Show all (ticked too)", between that row and the New item box, and between the box and the list.</p>
+<p><strong>T4a.</strong> On Home &gt; Notes, click another subtab and come back. <em>See:</em> the notes again. There is only the <strong>Edit</strong> button: no Open in VS Code, no Reload (closing the editor already shows what you saved).</p>
 <hr>
 <h2>3. Home &gt; Help</h2>
 <p><img src="/docs/images/check/05-home-help.png" alt="Home, Help subtab, a build document" style="max-width:100%;border:1px solid #999"></p>
@@ -53,33 +57,41 @@
 <p><strong>H7.</strong> Press <strong>New reflection...</strong>, type "My first reflection", OK. <em>See:</em> the help editor opens on a page headed "My first reflection".</p>
 <p><strong>H8.</strong> Type a sentence in the editor, press <strong>Save</strong>, then close the overlay (its X). <em>See:</em> under Reflections, "My first reflection" is listed; click it: your sentence shows.</p>
 <p><strong>H9.</strong> With it chosen, press <strong>Edit</strong>. <em>See:</em> the editor with your sentence; change it, Save: the change shows.</p>
-<p><strong>H10.</strong> Click a Design page. <em>See:</em> <strong>Edit</strong> is greyed. Same for a Build Documents page.</p>
-<p><strong>H11.</strong> Press <strong>New reflection...</strong> and type "My first reflection" again. <em>See:</em> a message that the file is already used; nothing is overwritten.</p>
+<p><strong>H2a.</strong> <em>See:</em> four groups: <strong>Design (42)</strong>, <strong>Reflections (n)</strong>, <strong>Build Documents (18)</strong> and <strong>Tutorials (22)</strong>. Build Documents are listed by their titles, not their file names: TIERS is "What comes next in Sketchpad (Tier A)", FUNCTIONS is "Function dictionary", registryNames is "Registry names".</p>
+<p><strong>H10.</strong> Click a Design page (Design &gt; Tabs &gt; Home Tab — How It Works), press <strong>Edit</strong>, add a word, <strong>Save</strong>, close the window (X). <em>See:</em> the page on the right now has your word. Do the same with a Tutorial. (Remove the word afterwards.)</p>
+<p><strong>H10a.</strong> Click a Build Documents page. <em>See:</em> <strong>Edit</strong> is greyed. Rest the mouse on it: "Made from docs/NAME.md: edit that file in VS Code, then run npm run help:builddocs". A Build Document is a copy that the next help:builddocs overwrites, so editing it here would be lost.</p>
+<p><strong>H10b.</strong> Rest the mouse on one of the four "Checklist: what to check by hand on ..." entries. <em>See:</em> the full title, which tells them apart.</p>
+<p><strong>H10c.</strong> Click "What comes next in Sketchpad (Tier A)" (the last Build Document). <em>See:</em> the tree keeps its arrows and folder icons; it does not slide sideways. Long titles are cut off at the tree's edge instead (the tooltip has them).</p>
+<p><strong>H11.</strong> Press <strong>New reflection...</strong> and type "My first reflection" again. <em>See:</em> "A reflection already uses the file My_first_reflection.html. Choose another title."; nothing is overwritten.</p>
 <p><strong>H12.</strong> Edit any docs/*.md file (add a word), save, then in a terminal run <code>npm run help:builddocs</code>. Back in Help, click that document. <em>See:</em> your word.</p>
 <p><strong>H13.</strong> Build Documents &gt; <strong>Registry names</strong>. <em>See:</em> a table of the twelve new objects; polygon, ellipse and archimedeanSpiral are marked ambiguous, each with the reason.</p>
 <hr>
 <h2>4. Errors</h2>
 <p><img src="/docs/images/check/02-error-bar-tick.png" alt="The red error bar with Tick" style="max-width:100%;border:1px solid #999"></p>
-<p><strong>E1 to E6.</strong> As in docs/CHECKLIST_v1-errors.md (E5 now also lists the twelve new objects as OK).</p>
-<p><strong>T3.</strong> Press F12 to open the browser console, type <code>setTimeout(() =&gt; { throw new Error("probe") }, 0)</code> and press Enter. <em>See:</em> the red bar, as in the picture: "Uncaught error: probe" with a <strong>Tick</strong> button, and <strong>Tick all</strong> at the right.</p>
+<p><strong>T3.</strong> Press F12 to open the browser console, type <code>setTimeout(() =&gt; { throw new Error("probe") }, 0)</code> and press Enter. <em>See:</em> the red bar on every tab, as in the picture: "An error: Uncaught error: probe" with a <strong>Tick</strong> button, <strong>Tick all</strong> at the right, and "Written to the error log (Utilities &gt; Show Logs)". There is no Dismiss: an error goes when it is ticked.</p>
+<p><strong>T3e.</strong> Make the error again before ticking. <em>See:</em> the same line now ends "[2 times]". The log (E2) has one line for each time, not two.</p>
 <p><strong>T3a.</strong> Press <strong>Tick</strong>. <em>See:</em> the red bar goes. Open utilities/logfiles/errors_&lt;today&gt;.txt in VS Code: a line "Acknowledged: Uncaught error: probe".</p>
-<p><strong>T3b.</strong> Make the same error again (repeat T3), then reload the page (F5). <em>See:</em> Home's yellow bar says "1 error is not yet ticked".</p>
+<p><strong>T3b.</strong> Make the same error again (repeat T3), then reload the page (F5). <em>See:</em> Home's yellow bar says "1 error is not yet ticked (Home &gt; Errors; latest last):", then the error with its time, the log's name, and <strong>Dismiss</strong>.</p>
 <p><img src="/docs/images/check/03-home-errors.png" alt="Home, Errors subtab" style="max-width:100%;border:1px solid #999"></p>
 <p><strong>T3c.</strong> Home &gt; <strong>Errors</strong>. <em>See:</em> the error with a checkbox (as in the picture). Tick it: it disappears.</p>
 <p><strong>T3d.</strong> Tick <strong>Show all</strong>: it is back, greyed and ticked. Press <strong>Purge ticked</strong>, OK. <em>See:</em> it is gone even with Show all. The log file still has every line, plus "Purged: Uncaught error: probe".</p>
+<p><strong>E2.</strong> Utilities &gt; Tools &gt; frame <strong>Stuff</strong> &gt; <strong>Show Logs</strong>. <em>See:</em> in the left column "Error logs (newest first)" with dates; click today's: a heading and one line per error, each with its time.</p>
+<p><strong>E4.</strong> A figure layer that fails is too hard to cause by hand; <code>npm run test:errors</code> breaks one on purpose and checks that the red bar names the figure and layer ("Figure ..., layer 1 (drawLine): ...") and that the other layers still draw.</p>
+<p><strong>E5.</strong> Utilities &gt; Tools &gt; frame <strong>Registry</strong> &gt; <strong>Validate Draw Registry</strong>. <em>See:</em> a line per object, OK or its problem, ending "26 objects, 1 with problems." The one is linkedCircles ("draws outside drawLine: drawOneCircle (stroke)"), known and left for you to decide. parametrics says "drawing not checked here" (it needs the Draw tab's canvas).</p>
+<p><strong>E6.</strong> Utilities &gt; Tools &gt; Registry &gt; <strong>Check Figure Files</strong>. <em>See:</em> "Figure file check", one line per saved figure (OK or its problems), then "N figure file(s) in M categories".</p>
 <hr>
 <h2>5. Lists from the folders</h2>
 <p>Since 4 November every list is worked out from the files in the folders. manifest.json files only add titles, statuses and order.</p>
 <p><strong>L1.</strong> Look through Patterns, Gallery (Ideabook, Patterns, Scripts), Utilities (Tools, Lab) and Figures. <em>See:</em> the same categories and items as before.</p>
-<p><strong>L1a.</strong> Draw &gt; Categories. <em>See:</em> two new frames, <strong>curves</strong> (9 items) and <strong>shapes</strong> (3), beside the old ones; objects that have saved settings are marked as before, and no others.</p>
+<p><strong>L1a.</strong> Draw &gt; Categories. <em>See:</em> 8 frames, including <strong>curves</strong> (9 items) and <strong>shapes</strong> (3). Chords in Ellipse, Circular Parabola and Parametrics have a small <strong>&gt;</strong> button on the right of their item (it opens their saved settings); no other item has one.</p>
 <p><strong>L2.</strong> Home &gt; Categories. <em>See:</em> the same items as before, apart from Ideabook pictures.</p>
-<p><strong>L3.</strong> In VS Code copy patterns/circles/circle.js to patterns/circles/circleCopy.js (do not touch manifest.json). Reload the page, Patterns &gt; circles. <em>See:</em> "circleCopy.js" in the list.</p>
-<p><strong>L4.</strong> Delete circleCopy.js and reload. <em>See:</em> it is gone; the rest of circles is fine; no red bar.</p>
+<p><strong>L3.</strong> In VS Code copy patterns/circles/armsInCircles.js to patterns/circles/test.js (do not touch manifest.json). Reload the page, Patterns &gt; circles. <em>See:</em> "test.js" in the list.</p>
+<p><strong>L4.</strong> Delete test.js and reload. <em>See:</em> it is gone; the rest of circles is fine; no red bar.</p>
 <p><strong>L4a.</strong> Copy any picture into gallery/Ideabook/ok (manifest untouched); reload; Gallery &gt; Ideabook &gt; ok. <em>See:</em> the picture is in the list. Delete it afterwards.</p>
 <p><strong>L5.</strong> Patterns, open a pattern, caption menu &gt; <strong>Edit Manifest</strong>: change its title; Save. <em>See:</em> the new title in the list. Set a status (for example Queue): Home &gt; Categories shows it under Queue.</p>
 <p><strong>L6.</strong> Figures: make a figure and <strong>Save As</strong> into a new category. <em>See:</em> Figures &gt; Categories lists it.</p>
 <p><strong>L7.</strong> Archive a test item (caption menu &gt; Archive). <em>See:</em> it leaves its list; its file is in the archive folder.</p>
-<p><strong>L8.</strong> Home &gt; Commands &gt; <strong>Rebuild &amp; Validate</strong>. <em>See:</em> a report, as before.</p>
+<p><strong>L8.</strong> Home &gt; <strong>Home Commands</strong> &gt; <strong>Rebuild &amp; Validate</strong> (Patterns Commands has the same button). <em>See:</em> a report under the button.</p>
 <p><strong>L9.</strong> Gallery &gt; Ideabook &gt; a category: step with Next. <em>See:</em> the same order as before.</p>
 <hr>
 <h2>6. Draw</h2>
@@ -87,14 +99,14 @@
 <p><strong>D1.</strong> Draw &gt; Categories: open each object in turn. <em>See:</em> each draws something.</p>
 <p><strong>D2.</strong> Drag a red handle. <em>See:</em> the drawing follows. Click a handle and press the arrow keys: it moves 1 pixel each press, 10 with Shift held.</p>
 <p><strong>D3.</strong> Move a slider, pick a colour, change a list (such as Stitch on a curve). <em>See:</em> the drawing changes at once.</p>
-<p><strong>D4.</strong> Caption menu: <strong>Save as PNG</strong>, <strong>Save as Pattern</strong>, <strong>Copy Object</strong>, <strong>Reset Parameters</strong>. <em>See:</em> each works as before.</p>
-<p><strong>D5.</strong> An object marked as having saved settings: open them from its frame; change one; save. <em>See:</em> as before.</p>
+<p><strong>D4.</strong> Caption menu v: <strong>Save as PNG</strong> (a .png downloads), <strong>Save as Pattern</strong> (it then runs in Patterns), <strong>Copy Object</strong>, <strong>Reset Parameters</strong> (the sliders go back to their defaults). The menu also has Help (greyed), Notes, Sweep a setting..., Step through the drawing and Save as Secondary.</p>
+<p><strong>D5.</strong> Caption menu v &gt; <strong>Save as Secondary</strong> saves the current settings under a name. <em>See:</em> the object's item in Draw &gt; Categories gets a <strong>&gt;</strong> button; press it: the saved settings open.</p>
 <p><img src="/docs/images/check/08-draw-stepping.png" alt="Stepping through a drawing" style="max-width:100%;border:1px solid #999"></p>
 <p><strong>T2.</strong> Draw &gt; Cycloid &gt; caption menu <strong>v</strong> &gt; <strong>Step through the drawing</strong>. <em>See:</em> in the left column (as in the picture) the title "Step through the drawing", buttons <code>|&lt;  &lt;  &gt;  &gt;|</code>, a slider, the line "Line N of N: (x, y) to (x, y), blue", and <strong>Done stepping</strong>.</p>
 <p><strong>T2a.</strong> Press <code>|&lt;</code>. <em>See:</em> one short line only, drawn thick and red, with a red dot at its start; "Line 1 of ...". Press <code>&gt;</code>: line 2 is added. Drag the slider: the drawing grows or shrinks; the readout always describes the red line.</p>
 <p><strong>T2b.</strong> While stepping, move the Radius slider. <em>See:</em> the drawing changes size and stepping carries on.</p>
 <p><strong>T2c.</strong> Press <strong>Done stepping</strong>. <em>See:</em> the whole drawing again and the stepping controls gone. Start stepping again, click another tab and come back: stepping has ended.</p>
-<p><strong>F9.</strong> Sweep a setting: as in docs/CHECKLIST_v1-finish.md.</p>
+<p><strong>F9.</strong> Draw &gt; any object &gt; caption menu v &gt; <strong>Sweep a setting...</strong>. <em>See:</em> a side panel "Sweep a setting" with Setting, From, To, Pictures, "or list", and the same for a Second setting. Choose a setting and press <strong>Sweep</strong>: one picture per value. Click a picture: the object takes that value and the slider follows.</p>
 <p><img src="/docs/images/check/09-draw-sweep-two-settings.png" alt="Sweep over two settings" style="max-width:100%;border:1px solid #999"></p>
 <p><strong>T7.</strong> Draw &gt; Cycloid &gt; caption menu &gt; <strong>Sweep a setting...</strong>. Choose a <strong>Second setting</strong>, set its Pictures to 2, press <strong>Sweep</strong>. <em>See:</em> a grid (as in the picture): the first setting changes across, the second down; each picture is labelled with both values. Click one: both sliders take its values.</p>
 <p><strong>T7a.</strong> Type <code>3, 5, 8</code> in the first <strong>or list</strong> box and Sweep. <em>See:</em> exactly three columns, for 3, 5 and 8.</p>
@@ -132,7 +144,10 @@
 <p><strong>P26.</strong> Read draw/curves.js, draw/ringObject.js and drawRegistry/rose.js. Can you follow them? Note anything unclear.</p>
 <hr>
 <h2>8. Figures</h2>
-<p><strong>F1, F2, F4, F5, F6, F7, F8, F10, F11.</strong> As in docs/CHECKLIST_v1-finish.md.</p>
+<p><strong>F1.</strong> Make a figure with two objects and a weld; <strong>Save As...</strong>. Open the saved .json in VS Code. <em>See:</em> <code>format: 1</code>, <code>createdBy</code>, <code>units</code>, <code>scale</code>, <code>nail</code>, and on each layer <code>lid</code> ("L1", "L2"), <code>objectVersion</code>, <code>role</code> and <code>includeInOutput</code> (docs/FIGURE_FORMAT_V1.md explains each). Close and reopen the figure: everything as left.</p>
+<p><strong>F2.</strong> Draw &gt; Cycloid: change Radius and Color. Figures: insert a Cycloid. <em>See:</em> it starts with the defaults, not your Draw values. Back in Draw: your values are still there.</p>
+<p><strong>F4.</strong> New figure, press <strong>Line</strong> twice, drag one so they cross, tick <strong>Points Mode</strong>. <em>See:</em> small black open diamonds at the middle of each line. Click one: a disc lands exactly there.</p>
+<p><strong>F4a.</strong> Insert <strong>Parametrics</strong>, tick Points Mode. <em>See:</em> diamonds at its lobe tips (and at cusps on some settings).</p>
 <p><img src="/docs/images/check/14-figures-intersection-mark.png" alt="An intersection mark" style="max-width:100%;border:1px solid #999"></p>
 <p><strong>T11.</strong> New figure; press Line twice; drag the second line so it crosses the first; tick Points Mode. <em>See:</em> where they cross, a <strong>purple ring with a cross</strong> (as in the picture); the middles of lines are black open diamonds. Click the purple mark: a disc lands exactly there.</p>
 <p><strong>T6.</strong> Figure with discs, caption menu &gt; <strong>Print size...</strong>. <em>See:</em> the question asks in <strong>inches</strong>. Type 8. <em>See:</em> the menu now shows the scale in inches per 100 px.</p>
@@ -142,18 +157,45 @@
 <p><strong>T6c.</strong> Caption menu &gt; <strong>Save template as one SVG...</strong>, answer <strong>OK</strong> to colours. Open the downloaded file in a browser. <em>See:</em> (as in the picture) the name and a line at the top, then the nails, coloured red, green, orange, blue, yellow in turn. Save again answering <strong>Cancel</strong>: black nails.</p>
 <p><strong>T6d.</strong> Print the SVG from the browser at <strong>Actual size</strong> (100%). Measure the line at the top. <em>See:</em> exactly 100 mm.</p>
 <p><strong>T6e.</strong> <strong>Print template...</strong>. <em>See:</em> the cover sheet now gives nail sizes in mm and inches; the sheets as before.</p>
-<p><strong>T6f.</strong> Caption menu &gt; <strong>Show nail spacing problems</strong> on a figure with close nails. <em>See:</em> red rings; then Print template still works.</p>
+<p><strong>T6f.</strong> Caption menu &gt; <strong>Show nail spacing problems</strong> on a figure with close nails. <em>See:</em> red rings and a message counting them; then Print template still works.</p>
+<p><strong>T6g.</strong> Choose a layer, caption menu &gt; <strong>Leave layer out of print</strong>. <em>See:</em> its number in the strip gets a dashed box; its discs are left out of Print template.</p>
+<p>Print template... and Save template as one SVG... are greyed until Print size is set and the figure has discs.</p>
+<p><strong>F6.</strong> Caption <strong>Template...</strong> &gt; Rectangle, Circle, Ruler, Bounding box. <em>See:</em> each adds a grey guide with handles to drag; the ruler shows its length beside its number (in inches once Print size is set). Show All and Final leave guides out; they never print. The X beside a guide's number hides it.</p>
+<p><strong>F6a.</strong> On an ordinary layer, caption menu &gt; <strong>Use layer as scaffold</strong>. <em>See:</em> its number goes italic; it shows with Show All but not in Final or the print.</p>
+<p><strong>F7.</strong> Insert <strong>Inverse Star</strong> (Insert Object list), caption menu &gt; <strong>Break apart</strong>. <em>See:</em> it becomes Parabolas and the picture does not change.</p>
+<p><strong>F8.</strong> Draw &gt; <strong>Parametrics</strong>: two red handles; drag the centre one: the curve moves; drag the other: it grows or shrinks. In Figures the centre handle moves the layer.</p>
+<p><strong>F10.</strong> Figures left column &gt; <strong>Insert...</strong>. <em>See:</em> a side panel "Insert an object" with a picture of every object (26); rest the mouse on one to see it large; click to insert it.</p>
+<p><strong>F11.</strong> Insert <strong>Pursuit (temp)</strong>. <em>See:</em> one red centre handle to drag, and no text box among its controls (the old point picker was removed on 14 November).</p>
 <p><strong>T12.</strong> Figure with three layers. Click layer 1 in the number strip. <em>See:</em> layer 1 is drawn over the others. Click layer 2: layer 2 is now on top and layer 1 goes back under.</p>
 <p><strong>T12a.</strong> Click layer 1, caption menu &gt; <strong>Keep this layer on top</strong>, then click layer 2. <em>See:</em> layer 2 on top while chosen, and layer 1 above layer 3.</p>
 <p><strong>T12b.</strong> Save As, close, reopen. <em>See:</em> the kept order; clicks alone did not change the saved file.</p>
-<p><strong>FG1.</strong> Drag a handle onto another layer's handle. <em>See:</em> they snap and weld; moving one moves the other. Move one so the welded discs no longer meet: the weld mark turns red.</p>
-<p><strong>FG2.</strong> Caption menu: <strong>Delete layer</strong>, <strong>Copy</strong>, <strong>Reset</strong>, <strong>Archive</strong> still work as before.</p>
-<p><strong>FG3.</strong> Drag a layer's centroid: it moves; select the centroid and drag the bounding box handle: it rotates.</p>
+<p><strong>FG1.</strong> Drag a handle and let go within 10 px of another layer's handle. <em>See:</em> it snaps exactly onto it and they weld ("Welded." in the caption); moving one moves the other.</p>
+<p><strong>FG1a.</strong> Drag a handle across another handle on the way somewhere else. <em>See:</em> no weld (welds happen only on release). A wrong weld is undone with a right-click on it in Points Mode.</p>
+<p><strong>FG1b.</strong> Caption menu &gt; <strong>Weld snap radius (10 px)...</strong>: type 3. Drop a handle about 6 px from another: no weld. Set it back to 10.</p>
+<p><strong>FG1c.</strong> Insert a Parabola; drag one of its corner handles onto its other corner handle. <em>See:</em> the corner is tied, as a right-click on the corner does.</p>
+<p><strong>FG1d.</strong> <em>See:</em> the weld mark on a handle is a + larger than the handle's red dot, not a white ring.</p>
+<p><strong>FG1e.</strong> Move one welded member so the welded discs no longer meet. <em>See:</em> the weld mark turns red.</p>
+<p><strong>FG2.</strong> Caption menu: <strong>Delete layer</strong> and <strong>Copy</strong> work on any figure. <strong>Archive</strong> and <strong>Reset</strong> are greyed until the figure has been saved; then Reset goes back to the saved figure and Archive moves it to the archive.</p>
+<p><strong>FG3.</strong> Drag a layer's centroid (the diamond): it moves; drag the bounding box's handle: it rotates. A right-press on the diamond does nothing.</p>
+<p><strong>FG4.</strong> Caption menu &gt; <strong>Hit radius (5 px)...</strong>: change it. <em>See:</em> in Points Mode, clicks pick a point from that distance.</p>
 <hr>
 <h2>9. Patterns, Gallery and Utilities</h2>
-<p><strong>F3, E7, I1 to I4, F12.</strong> As in docs/CHECKLIST_v1-finish.md, docs/CHECKLIST_v1-errors.md and docs/CHECKLIST_ideabook-scripts.md.</p>
+<p><strong>F3.</strong> Run many patterns and gallery scripts, then Patterns &gt; curve_stitch &gt; <strong>curvedArcsInnerStar.js</strong>, Patterns &gt; figures &gt; <strong>Complicated Parabolas</strong> and Gallery &gt; Scripts &gt; Curve Stitch &gt; <strong>Arcs and Inner</strong>. <em>See:</em> each draws; circled numbers start from 1 each time.</p>
+<p><strong>E7.</strong> Edit a pattern in VS Code, save, change it, save again. In Sketchpad open it, caption menu &gt; <strong>Script history...</strong>. <em>See:</em> a side panel listing both saves, newest first. <strong>Run</strong> draws that version (the file is not touched); <strong>Diff</strong> shows what that save changed (red "-", green "+"); <strong>against now</strong> compares with the file now; <strong>Run the file as it is now</strong> goes back. If it says there are no saved versions for a script you saved, tell me.</p>
+<p><strong>I1.</strong> Gallery &gt; Ideabook &gt; <strong>pursuit</strong>, open a picture. <em>See:</em> <strong>Run script</strong> beside Prev and Next. Press it: the hint is drawn with its sliders on the left and the button reads <strong>Show image</strong>. Next goes back to pictures.</p>
+<p><strong>I1a.</strong> In 3D, scans, ideas or generative (no hint scripts): the Run script button is greyed.</p>
+<p><strong>I2.</strong> Spot-check a few hints in each Ideabook folder. Caption menu &gt; <strong>Notes</strong> shows what each hint guessed. Each folder's scripts/_notDone.txt lists what has no script and why.</p>
+<p><strong>I3.</strong> Read gallery/Ideabook/scripts/ideabookRoutines.js: its header lists every routine; all draw through drawLine.</p>
+<p><strong>I4.</strong> Read gallery/Ideabook/scripts/pursuitEngine.js: its header maps each script in Gallery &gt; Scripts &gt; Pursuit to the setting that covers it.</p>
+<p><strong>F12.</strong> Skim docs/V2_LEGACY_SURVEY.md (what the scripts rely on) for anything you know is wrong.</p>
 <p><strong>G1.</strong> <em>See:</em> pictures in the category frames of Patterns, Gallery, Draw and Figures. Utilities &gt; Tools &gt; Thumbnails: untick <strong>Thumbnails on</strong>: names instead of pictures; tick it again. Move <strong>Thumbnail size</strong>: the pictures resize.</p>
-<p><strong>G2.</strong> Utilities &gt; Tools &gt; Thumbnails &gt; <strong>Check Missing Images</strong>. <em>See:</em> only the scripts that cannot have a picture (the animated ones and voronoi).</p>
+<p><strong>G1a.</strong> Utilities &gt; Tools &gt; Thumbnails &gt; <strong>Thumbnail size</strong>. <em>See:</em> on the right "Pictures are drawn N by N pixels", on the left the slider "Picture size (pixels)". Change it and open a list: the pictures resize.</p>
+<p><strong>G1b.</strong> Open <strong>Regenerate thumbnails</strong>, <strong>Thumbnail size</strong> and <strong>Thumbnails on or off</strong> in turn. <em>See:</em> each shows its own instructions on the right ("Choose which pictures, then press Regenerate...", "Pictures are drawn ...", "Pictures in category lists are on..."), never "(Script executed — no HTML returned)".</p>
+<p><strong>G1c.</strong> <strong>Regenerate thumbnails</strong>, Which pictures: <strong>All</strong>, <strong>Regenerate</strong>, OK. <em>See:</em> "Making pictures: n of m" while it works (gallery pictures take about 90 seconds), then "Made N pictures...".</p>
+<p><strong>G2.</strong> Utilities &gt; Tools &gt; frame <strong>ManifestFiles</strong> &gt; <strong>Check Missing Images</strong>. <em>See:</em> "Checking pictures: n of m", then the items with no picture (since 14 November, few or none).</p>
+<p><strong>G3.</strong> <em>See:</em> pictures for Alternating Shapes, the two Joined Parabolas bands, the Combinations, voronoi and the animated scripts (made on 14 November), and for names with &amp; or , such as Patterns &gt; curve_stitch &gt; Circular Parabola &amp; Inner Star.</p>
+<p><strong>GS1.</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; <strong>Alternating Shapes</strong>, then <strong>Alternating Shapes, each defined</strong>. <em>See:</em> each draws; its sliders change it.</p>
+<p><strong>GS2.</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; <strong>Joined Parabolas with a band</strong>, then <strong>Joined Parabolas with a linked band</strong>. <em>See:</em> each draws; its sliders change it.</p>
 <hr>
 <h2>10. Codespace (the iPad)</h2>
 <p><strong>C1.</strong> On the iPad, in Safari: github.com &gt; onbostonharbor1/sketchpad &gt; branch <strong>claude/tier-a</strong> &gt; green <strong>Code</strong> button &gt; <strong>Codespaces</strong> &gt; <strong>Create codespace on claude/tier-a</strong>. <em>See:</em> a browser VS Code; a terminal runs npm install, then npm run dev:all.</p>
@@ -165,16 +207,18 @@
 <hr>
 <h2>11. Tests to run on the PC</h2>
 <p>In a VS Code terminal, with sketchpad.bat running. Each should end with PASS, or "0 failed", or "tests passed".</p>
-<p><strong>R1</strong> <code>npm run test:tabs</code> (about 8 minutes). <strong>R2</strong> <code>npm run test:regression</code>. <strong>R3</strong> <code>npm run test:errors</code>. <strong>R4</strong> <code>npm run test:node</code>. <strong>R5</strong> <code>npm run test:history</code>. <strong>R6</strong> <code>npm run test:ideabook</code>. <strong>R7</strong> <code>npm run test:shapers</code> (27 tests) and <code>npm run test:controls</code> (6 tests). <strong>R8</strong> <code>npm run lint:globals</code>: "0 errors".</p>
+<p><strong>R1</strong> <code>npm run test:tabs</code> (about 8 minutes). <strong>R2</strong> <code>npm run test:regression</code>. <strong>R3</strong> <code>npm run test:errors</code>. <strong>R4</strong> <code>npm run test:node</code>. <strong>R5</strong> <code>npm run test:history</code>. <strong>R6</strong> <code>npm run test:ideabook</code>. <strong>R7</strong> <code>npm run test:shapers</code> (27 tests), <code>npm run test:controls</code> (6 tests) and <code>npm run test:intersections</code> (11 tests). <strong>R7a</strong> <code>npm run test:scripts</code> and <code>npm run test:combinable</code> (the second rewrites combinable.md with today's date: put it back with <code>git checkout</code>). <strong>R8</strong> <code>npm run lint:globals</code>: "0 errors" (7 known warnings); <code>npm run check:imports</code> and <code>npm run check:ids</code>: no problems.</p>
 <p>If a browser test fails oddly after you edited code, close and restart Vite first (see Help &gt; Design &gt; Subsystems &gt; Tests and checks).</p>
 <p><strong>T8.</strong> After a deliberate drawing change, run R2 and open http://localhost:5173/tests/regression/report.html. <em>See:</em> for each change: approved, now, an overlay (blue old, red new, black where both), a flicker picture (click to start and stop) and a difference picture (changed pixels in red).</p>
+<p><strong>F13.</strong> <code>npm run test:regression</code> draws every Draw object at its defaults and every script, twice each, and compares them with the approved copies in tests/regression/. Expect PASS. If many scripts report only "pixels differ" on Windows, run <code>npm run test:regression -- accept</code> once and commit tests/regression/, so the approved copies are your PC's.</p>
 <hr>
 <h2>12. Reading</h2>
 <p><strong>O1.</strong> Help &gt; Design &gt; Tabs (Home, Draw, Figures) and Subsystems (The Manifest System, nodeLayer, Parameter Controls): the section "Changes, 3 to 5 November 2026" at the top of each.</p>
 <p><strong>O2.</strong> Help &gt; Design &gt; Subsystems: the eight new pages: Lists from the folders, Errors and checklists, Stepping through a drawing, Shapers and connectors, Home Help, Running in a Codespace, Tests and checks, Curve library and shape palette.</p>
-<p><strong>T1, T10, K1, K2, K3, T9.</strong> Read the files named on the checklist line; note anything unclear with Add item.</p>
+<p><strong>O3.</strong> Help &gt; Design &gt; Subsystems: the pages added on 14 and 16 November, <strong>Other Source Files — A Short Guide</strong> and <strong>The Node Service — What node/ Does</strong>.</p>
+<p><strong>T1, T10, K1, K2, K3, T9.</strong> Read the files named on the checklist line; note anything unclear with Add item. (K2: 791 functions, 1 without a comment.)</p>
 <h2>13. Decisions still yours</h2>
-<p><strong>Q1 to Q6.</strong> Not checks: answer them when you are ready (tell me in chat).</p>
+<p><strong>Q1 to Q5.</strong> Not checks: answer them when you are ready (tell me in chat). (Q6, deleting the leftover branches, is done: GitHub has only main, claude1 and claude/tier-a.)</p>
 <hr>
 <h2>14. Added 6 November: stepping in Figures, intersections, time limit</h2>
 <p><img src="/docs/images/check/16-figures-stepping.png" alt="Stepping in Figures" style="max-width:100%;border:1px solid #999"></p>
@@ -201,5 +245,15 @@
 <p><strong>U4.</strong> With sketchpad.bat running, in a terminal: <code>npm run help:pdf -- C:\Users\barry\Desktop\Sketchpad-Help.pdf</code>. <em>See:</em> "Wrote ... (61 pages of help in 4 parts)". The PDF has a cover, a contents list with links, and four parts: Design: Tabs, Design: Subsystems, Design: Design Notes, Tutorials; about 180 printed pages with page numbers.</p>
 <h2>16. Added 6 November: combinations</h2>
 <p>CB1 to CB4. A combination (gallery/Scripts/Combinations/) draws two existing gallery scripts as one drawing, with one set of controls showing at a time (Controls for) and the first script's handles. The scripts are imported unchanged. The analyzer (checkCombinable in combine.js) is run by npm run test:combinable, which writes combinable.md. Help: Overview &gt; Subsystems &gt; Combinations.</p>
+<hr>
+<h2>17. Start-up port check (16 November)</h2>
+<p><strong>SP1.</strong> Start with sketchpad.bat as usual. <em>See:</em> it opens and works.</p>
+<p><strong>SP2.</strong> With it running, double-click sketchpad.bat again. <em>See:</em> the second window says a port is in use (5173 and 5174) and stops; the first Sketchpad is unaffected.</p>
+<p><strong>SP3.</strong> Close only the Vite window, leaving the Node service running, then run sketchpad.bat. <em>See:</em> the check names port 5174 and stops.</p>
+<p><strong>SP4.</strong> Close Sketchpad's windows the way you normally do, then start again. <em>See:</em> it starts. If it says a port is busy, find the stray node in Task Manager and note how you closed the windows (Add item).</p>
+<hr>
+<h2>18. Changed 27 and 28 November</h2>
+<p><strong>Z1.</strong> A script that writes its own text and returns nothing keeps that text (see G1b). A script that writes nothing at all still shows "(Script executed — no HTML returned)".</p>
+<p><strong>Z2.</strong> Read Help &gt; Design &gt; Subsystems &gt; <strong>Home Help</strong> and Help &gt; Design &gt; Tabs &gt; <strong>Home Tab — How It Works</strong>. <em>See:</em> Notes described as edited in the help editor, and Edit open for Design and Tutorial pages.</p>
 </body>
 </html>

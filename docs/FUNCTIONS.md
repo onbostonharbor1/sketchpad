@@ -20,7 +20,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `addAnchoredPoint` | ui/figures/figurePoints.js:250 | Allocate the next number and add the point. |
 | `addCaptionTools` | ui/figures/figuresNav.js:184 | Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button). |
 | `addCategory` | node/figureFiles.mjs:111 | The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it. |
-| `addChecklistLine` | ui/home/homeChecklist.js:65 | a copy of lines with "- [ ] text" added as the last item of the "Added by Barry" section. |
+| `addChecklistLine` | ui/home/homeChecklist.js:65 | a copy of lines with "- [ ] text" added as the last item of the "Added Items" section. |
 | `addDrawSubtab` | ui/draw/drawNav.js:98 | opens an object in its own subtab (or switches to it if already open) and draws it. |
 | `addFreePoint` | ui/figures/figurePoints.js:267 | transform: the active layer's transform, so the free disc's position can be stored in that layer's object space (ox, oy) and travel with the layer from then on. |
 | `addHandlePoint` | ui/figures/figurePoints.js:287 | A disc that rides on handle number h of the layer's object (see "h" in the header). |

@@ -18,17 +18,25 @@
 
 <table>
 <tr><th>Group</th><th>Folder</th><th>Listed</th><th>Changed by</th></tr>
-<tr><td>Design</td><td><code>help/Overview</code></td><td>by subfolder</td><td>the Help browser's editor</td></tr>
+<tr><td>Design</td><td><code>help/Overview</code></td><td>by subfolder</td><td>Edit, here or in the Help browser</td></tr>
 <tr><td>Reflections</td><td><code>help/Reflections</code></td><td>by title, A to Z</td><td>New reflection and Edit, here</td></tr>
 <tr><td>Build Documents</td><td><code>help/BuildDocs</code></td><td>A to Z</td><td><code>npm run help:builddocs</code> (never by hand)</td></tr>
-<tr><td>Tutorials</td><td><code>help/Tutorials</code></td><td>in order (titles start with the tutorial number)</td><td>the Help browser's editor</td></tr>
+<tr><td>Tutorials</td><td><code>help/Tutorials</code></td><td>in order (titles start with the tutorial number)</td><td>Edit, here or in the Help browser</td></tr>
 </table>
 
 <h2>Reflections</h2>
 <p><b>New reflection...</b> asks for a title, makes a file name from it (letters, digits and spaces kept, spaces as
 underscores), writes <code>help/Reflections/&lt;name&gt;.html</code> with the title as its <code>&lt;title&gt;</code>
 through <code>writeHelpFile</code>, and opens the help editor (TinyMCE, <code>ui/helpEditor.js</code>, loaded only then).
-The title is what the tree shows. <b>Edit</b> opens a chosen reflection in the same editor.</p>
+The title is what the tree shows. <b>Edit</b> opens the chosen page in the same editor: a reflection, a Design page or a
+tutorial (since 28 November 2026). Closing the editor's window shows the page as saved. For a Build Document Edit is
+greyed: it is a copy that <code>npm run help:builddocs</code> overwrites, and the greyed button's tooltip names the
+docs/ file to edit instead (<code>setEditButton</code>).</p>
+<p>Each page's full title is its tooltip (<code>topicNode</code>), since the tree is narrow and long titles are cut off.
+The tree never scrolls sideways: choosing a long title used to slide it left, hiding the arrows and folder icons.</p>
+<p>Notes (Home &gt; Notes, <code>ui/home/homeNotes.js</code>) uses the same editor: the notes are
+<code>help/Notes/notes.html</code>, shown formatted, with one button, Edit. They live under help/ because
+<code>writeHelpFile</code> writes only there.</p>
 
 <h2>Build Documents</h2>
 <p><code>node/copyBuildDocs.mjs</code> empties <code>help/BuildDocs</code> and fills it from <code>docs/</code>: each
