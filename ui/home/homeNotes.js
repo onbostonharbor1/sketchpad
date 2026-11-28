@@ -10,7 +10,6 @@
      under help/. After Save or Cancel the editor shows the page in the
      Help overlay; closing the overlay redraws this tab with the saved
      notes (Reload does the same).
-     "Open in VS Code" opens the HTML file there (openInEditor).
 
      Until 2026-11-28 the notes were a Markdown file, home/notes.md,
      edited only in VS Code (Barry chose the help editor instead).
@@ -18,8 +17,6 @@
    Exports:
      renderHomeNotes()   fills #text with the notes
    ============================================================ */
-
-import { nodeDispatch } from "/ui/nodeLayer.js";
 
 const NOTES_FILE  = "/help/Notes/notes.html";
 const NOTES_TITLE = "Notes and to-do";
@@ -35,7 +32,7 @@ async function readNotesBody() {
 } // end readNotesBody
 
 
-/* renderHomeNotes: the three buttons and the notes as they stand. */
+/* renderHomeNotes: the two buttons and the notes as they stand. */
 export async function renderHomeNotes() {
   const text = document.getElementById("text");
   if (!text) throw new Error("renderHomeNotes: #text not found");
@@ -50,9 +47,7 @@ export async function renderHomeNotes() {
     return button;
   };
   const edit   = makeButton("Edit");
-  const open   = makeButton("Open in VS Code");
   const reload = makeButton("Reload");
-  const status = document.createElement("span");
   const body = document.createElement("div");
   body.id = "homeNotesText";
   body.style.marginTop = "10px";
@@ -68,17 +63,9 @@ export async function renderHomeNotes() {
       if (document.getElementById("homeNotesText")) renderHomeNotes();
     }, { once: true });
   };
-  open.onclick = async () => {
-    try {
-      const r = await nodeDispatch("openInEditor", { editor: "vscode", file: NOTES_FILE });
-      status.textContent = r && r.status === "ok" ? "" : " Could not open the editor.";
-    } catch (err) {
-      status.textContent = " Could not open the editor (is the Node service running?).";
-    }
-  };
   reload.onclick = renderHomeNotes;
 
-  text.append(edit, " ", open, " ", reload, status, body);
+  text.append(edit, " ", reload, body);
 
   try {
     const bodyHtml = await readNotesBody();

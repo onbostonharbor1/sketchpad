@@ -75,9 +75,8 @@ last manifest check found problems. Its **Dismiss** hides it.
 
 ![Home, Notes subtab](/docs/images/check/06-home-notes.png)
 
-**T4.** Home > **Notes**. *See:* your notes (help/Notes/notes.html), formatted, under **Edit**, **Open in VS Code** and
-**Reload**. Press **Edit**: the help editor opens with the notes. Add a line and press **Save**, then close the window:
-your line shows on the tab. **Open in VS Code** opens the HTML file there.
+**T4.** Home > **Notes**. *See:* your notes (help/Notes/notes.html), formatted, under **Edit** and **Reload**. Press **Edit**: the help editor opens with the notes. Add a line and press **Save**, then close the window:
+your line shows on the tab.
 
 ![Home, Checklist subtab](/docs/images/check/04-home-checklist.png)
 
