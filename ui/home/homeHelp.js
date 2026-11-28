@@ -128,7 +128,12 @@ export async function renderHomeHelp() {
   row.style.cssText = "display:flex; gap:12px; align-items:flex-start; margin-top:8px;";
   const tree = document.createElement("div");
   tree.id = "homeHelpTree";
-  tree.style.cssText = "flex:0 0 300px; max-height:80vh; overflow:auto; border-right:1px solid #ccc;";
+  tree.style.cssText = "flex:0 0 300px; max-height:80vh; overflow-y:auto; overflow-x:hidden; border-right:1px solid #ccc;";
+  // Never scrolled sideways. Choosing a page with a long title made the
+  // browser scroll the tree left to show the whole title, pushing the
+  // arrows and folder icons out of sight. Long titles are cut off at the
+  // edge instead; the full title is the tooltip (topicNode).
+  tree.addEventListener("scroll", () => { if (tree.scrollLeft !== 0) tree.scrollLeft = 0; });
   const pane = document.createElement("div");
   pane.id = "homeHelpPane";
   pane.style.cssText = "flex:1 1 auto; max-height:80vh; overflow:auto;";
