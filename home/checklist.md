@@ -6,41 +6,24 @@ under the same section number. Open the guide beside this list. If something doe
 you saw, and tell me.
 
 ## 0. Setting up
-- [ ] S1 git fetch, git checkout claude/tier-a, git pull; npm install
-- [ ] S2 Stop any running Vite; start with sketchpad.bat. No "Starting Sketchpad Maintenance" step (the manifest rebuild no longer runs at start-up)
-- [ ] S3 The app opens on Home with no red error bar
-- [ ] S4 Utilities > Tools > Thumbnails > Regenerate thumbnails, Draw: the new curve and shape objects get pictures (26 Draw pictures in all)
 
 ## 1. Every tab still works
-- [ ] A1 Click each main tab twice in turn (Home, Draw, Patterns, Figures, Gallery, Utilities): each shows what it showed before
-- [ ] A2 Open an object in Draw, switch to another tab and back: the same object and settings are showing
-- [ ] A3 Open a pattern in Patterns, switch away and back: the same pattern is showing
-- [ ] A4 The Commands button on each tab opens that tab's Maintenance panel; the X closes it
-- [ ] A5 The ? (Help) on a tab opens the Help browser; its tree now also has BuildDocs and Reflections
 
 ## 2. Home
-- [ ] HM1 Home subtabs read: Categories, Errors, Checklist, Help, Notes (Results appears when an item is open)
-- [ ] HM2 Categories: one frame per status (Queue, fix, Examine, favorite, new ...), the same items as before
-- [ ] HM3 Click a script item in Categories: it runs in Results; Prev and Next step through its status group
-- [ ] HM4 Click a picture item: it shows in Results
-- [ ] HM5 Click a Draw object item (if any have a status): the Draw tab opens on it
-- [ ] HM6 The yellow alert bar appears only when there are unticked errors or a manifest check found problems; Dismiss hides it
-- [ ] T4 Notes: shows home/notes.md; Open in VS Code opens it; edit, save, Reload shows the change (guide)
-- [ ] T5 Checklist: this list. Tick an item: it goes. Show all: ticked items greyed; untick one: it comes back (guide)
-- [ ] T5a Checklist: type in the box and press Add item (or Enter): the new line appears at the end of home/checklist.md
-- [ ] T5b Checklist: Purge ticked asks first, then removes only the ticked lines; headings stay
-- [ ] T5c Open home/checklist.md in VS Code: plain "- [ ]" lines; an edit there shows after switching subtabs
+- [x] HM6 The yellow alert bar appears only when there are unticked errors or a manifest check found problems; Dismiss hides it
+- [x] T5b Checklist: Purge ticked asks first, then removes only the ticked lines; headings stay
+- [x] T5c Open home/checklist.md in VS Code: plain "- [ ]" lines; an edit there shows after switching subtabs
 
 ## 3. Home > Help
-- [ ] H1 Help shows a contents tree on the left and a page on the right (guide)
-- [ ] H2 Three groups with counts: Design, Reflections, Build Documents
-- [ ] H3 Design holds the Overview pages by subfolder (Design Notes, Subsystems, Tabs); open one: it shows on the right
-- [ ] H4 Build Documents lists the docs/ documents A to Z (27, including registryNames)
-- [ ] H5 Open TIERS under Build Documents: headings, tables and lists are formatted, not raw Markdown
-- [ ] H6 Open a specification PDF under Build Documents: the PDF shows in the page; Open the PDF on its own opens it in a browser tab
-- [ ] H7 New reflection: asks for a title, then opens the help editor on the new page
-- [ ] H8 Type in the editor and Save: the text is kept; close the overlay; the reflection is listed by its title under Reflections
-- [ ] H9 Choose a reflection and press Edit: the editor opens with its text; Save keeps the change
+- [x] H1 Help shows a contents tree on the left andas well as a page on the right (guide)
+- [x] H2 Three groups with counts: Design, Reflections, Build Documents
+- [x] H3 Design holds the Overview pages by subfolder (Design Notes, Subsystems, Tabs); open one: it shows on the right
+- [x] H4 Build Documents lists the docs/ documents A to Z (27, including registryNames)
+- [x] H5 Open TIERS under Build Documents: headings, tables and lists are formatted, not raw Markdown
+- [x] H6 Open a specification PDF under Build Documents: the PDF shows in the page; Open the PDF on its own opens it in a browser tab
+- [x] H7 New reflection: asks for a title, then opens the help editor on the new page
+- [x] H8 Type in the editor and Save: the text is kept; close the overlay; the reflection is listed by its title under Reflections
+- [x] H9 Choose a reflection and press Edit: the editor opens with its text; Save keeps the change
 - [ ] H10 Edit is greyed for Design and Build Documents pages
 - [ ] H11 New reflection with the title of an existing one: refused with a message
 - [ ] H12 Change a docs/ file, run npm run help:builddocs, open it again: Build Documents shows the change
@@ -219,3 +202,18 @@ you saw, and tell me.
 - [ ] SP2 With it running, double-click sketchpad.bat again: the second window says a port is in use (5173 and 5174) and stops; the first Sketchpad is unaffected
 - [ ] SP3 With only the Node service left running (close the Vite window), run sketchpad.bat: the check names port 5174 and stops
 - [ ] SP4 Close the first Sketchpad's window the way you normally do, then start again: it starts; if it says a port is busy, find the stray node in Task Manager and note how you closed the window (Add item)
+
+## Added Items
+- [ ] Finish phase activities
+- [ ] I set up a system whereby a parameter type is really a control; e.g.;
+      declaring line width expands. In the old days, this would have been an CPP expansion
+- [ ] In ellipse reshaping of points, must need to compact as a place so curve is smoother. Perhaps better if built into circular algorithm and controlled by a slider. Note this means points get nearer until center of circle than expand back.
+- [ ] Develop joined shapes algorithms
+- [ ] Go over frames around figures
+- [ ] understand joined shapes algorithm
+- [ ] Thoroughly go over startup
+- [ ] Play with figure 83
+- [ ] Striningify Parametrics
+
+## Added by Barry
+- [x] add item
