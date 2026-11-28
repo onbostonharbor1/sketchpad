@@ -17,7 +17,10 @@
      renderTickList(container, spec)
        spec: {
          intro:     a sentence above the list
-         items:     [{ text, done }]
+         items:     [{ text, done, heading }]   heading is optional: when
+                    it changes from one shown item to the next, it is
+                    shown in bold above the item. Items with no heading
+                    (Errors) show none.
          showAll:   boolean
          onShowAll(showAll)       the Show all box changed
          onTick(item, done)       a checkbox changed
@@ -82,7 +85,21 @@ export function renderTickList(container, spec) {
   ul.style.listStyle = "none";
   ul.style.paddingLeft = "0";
   ul.style.marginTop = "12px";            // a gap below the controls
+  let lastHeading = "";
   for (const item of shown) {
+    // A heading above the first shown item of its section. A section whose
+    // items are all ticked (and hidden) loses its heading too.
+    if (item.heading && item.heading !== lastHeading) {
+      const headingItem = document.createElement("li");
+      headingItem.className = "tick-heading";
+      headingItem.textContent = item.heading;
+      headingItem.style.fontWeight = "bold";
+      headingItem.style.marginTop = (ul.children.length ? "12px" : "0");
+      headingItem.style.marginBottom = "4px";
+      ul.appendChild(headingItem);
+    }
+    lastHeading = item.heading || "";
+
     const li = document.createElement("li");
     const label = document.createElement("label");
     const box = document.createElement("input");

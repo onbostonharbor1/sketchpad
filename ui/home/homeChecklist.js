@@ -10,16 +10,25 @@
          - [ ] T2 Step through the drawing: Draw > Cycloid > ...
          - [x] F1 Figure files: ...
 
-     Any other line (headings, notes) is kept as it is and not shown as
-     an item. Ticking or unticking an item, Purge ticked (removes the
-     ticked lines) and Add item (a new unticked line at the end) each
+     A "## " line is a heading: its section number matches the Checking
+     guide's (docs/CHECKING_GUIDE.md). Each heading is shown in bold above
+     its items, and disappears once all of them are ticked (unless Show
+     all). Any other line (the intro, notes) is kept as it is and not
+     shown. Ticking or unticking an item, Purge ticked (removes the
+     ticked lines; headings stay) and Add item each
      rewrite the file through the Node service (writeChecklist,
      node/homeListRequests.mjs). Show all shows the ticked items too.
+     Add item puts the new line at the end of the "## Added by Barry"
+     section, starting that section at the end of the file if there is
+     none yet, so his own items are never filed under someone else's
+     heading.
      Details of each check are in the docs/CHECKLIST_*.md file named at
      the end of its line.
 
    Exports:
      parseChecklist(text)    pure: the file's text in, { lines, items } out
+     addChecklistLine(lines, text)  pure: lines with a new item in the
+                             "Added by Barry" section
      renderHomeChecklist()   fills #text with the list
    ============================================================ */
 
@@ -29,19 +38,50 @@ import { renderTickList } from "/ui/home/homeTickList.js";
 
 const FILE = "/home/checklist.md";
 const ITEM = /^- \[( |x|X)\] (.*)$/;
+const HEADING = /^## (.*)$/;
+const ADDED_HEADING = "## Added by Barry";
 
 
 /* parseChecklist: the file split into lines, and the items found among
-   them, each { text, done, at } where at is its line number. */
+   them, each { text, done, at, heading } where at is its line number and
+   heading is the "## " heading above it ("" before the first). */
 export function parseChecklist(text) {
   const lines = String(text).replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
   const items = [];
+  let heading = "";
   lines.forEach((line, at) => {
+    const h = HEADING.exec(line);
+    if (h) { heading = h[1].trim(); return; }
     const m = ITEM.exec(line);
-    if (m) items.push({ text: m[2], done: m[1] !== " ", at });
+    if (m) items.push({ text: m[2], done: m[1] !== " ", at, heading });
   });
   return { lines, items };
 } // end parseChecklist
+
+
+/* addChecklistLine: a copy of lines with "- [ ] text" added as the last
+   item of the "Added by Barry" section. If there is no such section, it
+   is started at the end of the file, after a blank line. */
+export function addChecklistLine(lines, text) {
+  const newLine = "- [ ] " + text.replace(/[\r\n]+/g, " ");
+  const copy = [...lines];
+  const start = copy.indexOf(ADDED_HEADING);
+  if (start < 0) {
+    while (copy.length && copy[copy.length - 1].trim() === "") copy.pop();
+    copy.push("", ADDED_HEADING, newLine);
+    return copy;
+  }
+  // The section runs to the next heading or the end of the file; the new
+  // line goes after its last non-blank line.
+  let end = copy.length;
+  for (let i = start + 1; i < copy.length; i++) {
+    if (copy[i].startsWith("#")) { end = i; break; }
+  }
+  let at = end;
+  while (at > start + 1 && copy[at - 1].trim() === "") at--;
+  copy.splice(at, 0, newLine);
+  return copy;
+} // end addChecklistLine
 
 
 /* renderHomeChecklist: read the file, show the list, and wire the changes. */
@@ -80,7 +120,7 @@ export async function renderHomeChecklist() {
       save(copy);
     },
     onPurge: () => save(lines.filter((line, at) => !items.some((i) => i.at === at && i.done))),
-    onAdd: (newText) => save([...lines, "- [ ] " + newText.replace(/[\r\n]+/g, " ")])
+    onAdd: (newText) => save(addChecklistLine(lines, newText))
   });
   div.querySelector(".tick-list").id = "homeChecklistList";
 } // end renderHomeChecklist

@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-787 functions in ui, draw, classes, drawRegistry, node; 1 without a comment above them.
+788 functions in ui, draw, classes, drawRegistry, node; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -20,6 +20,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `addAnchoredPoint` | ui/figures/figurePoints.js:250 | Allocate the next number and add the point. |
 | `addCaptionTools` | ui/figures/figuresNav.js:184 | Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button). |
 | `addCategory` | node/figureFiles.mjs:111 | The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it. |
+| `addChecklistLine` | ui/home/homeChecklist.js:65 | a copy of lines with "- [ ] text" added as the last item of the "Added by Barry" section. |
 | `addDrawSubtab` | ui/draw/drawNav.js:98 | opens an object in its own subtab (or switches to it if already open) and draws it. |
 | `addFreePoint` | ui/figures/figurePoints.js:267 | transform: the active layer's transform, so the free disc's position can be stored in that layer's object space (ox, oy) and travel with the layer from then on. |
 | `addHandlePoint` | ui/figures/figurePoints.js:287 | A disc that rides on handle number h of the layer's object (see "h" in the header). |
@@ -473,7 +474,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `pairsFor` | draw/ringObject.js:50 | the lines for a list of points, by the stitch setting. |
 | `pairwise` | draw/connectors.js:49 | point i of A joined to point i+offset of B. |
 | `para` | ui/scriptHistory.js:215 | a paragraph holding text. |
-| `parseChecklist` | ui/home/homeChecklist.js:36 | the file split into lines, and the items found among them, each { text, done, at } where at is its line number. |
+| `parseChecklist` | ui/home/homeChecklist.js:48 | the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov... |
 | `parseErrorLog` | ui/homeAlert.js:59 | The error log (errors_<date>.txt, written by appendErrorLog in node/logAndEditorRequests.mjs): every line that starts with a date is one error. |
 | `parseMaintenanceSummary` | ui/homeAlert.js:39 | the problems listed at the top of a manifest check log. |
 | `parseValueList` | ui/draw/drawSweep.js:83 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
@@ -538,7 +539,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderDrawCategories` | ui/draw/drawCategories.js:86 | the Draw categories view: a frame per category with each object's picture or name. |
 | `renderHomeCategories` | ui/home/homeNav.js:230 | the Home categories view: a frame per status. |
 | `renderHomeCategoriesIfReady` | ui/home/homeNav.js:210 | shows the Home categories if the list has been read, otherwise says it is loading. |
-| `renderHomeChecklist` | ui/home/homeChecklist.js:48 | read the file, show the list, and wire the changes. |
+| `renderHomeChecklist` | ui/home/homeChecklist.js:88 | read the file, show the list, and wire the changes. |
 | `renderHomeErrors` | ui/home/homeErrors.js:24 | read the logs, then show the list. |
 | `renderHomeHelp` | ui/home/homeHelp.js:101 | the buttons, the tree and the page pane, side by side. |
 | `renderHomeImageEntryToText` | ui/home/homeResults.js:118 | shows a picture item in #text. |
@@ -553,7 +554,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderSubtabs` | ui/figures/figuresNav.js:105 | Rebuilds the whole bar from uiState.figures.tabs. |
 | `renderTarget` | ui/thumbnailMaker.js:203 | Draws the target on the shared canvas and returns the canvas, or null when the target is skipped. |
 | `renderThumbnailGrid` | ui/thumbnails.js:22 | a grid of pictures in a region, each running onClick when clicked. |
-| `renderTickList` | ui/home/homeTickList.js:32 | fill container with the controls and the list. |
+| `renderTickList` | ui/home/homeTickList.js:35 | fill container with the controls and the list. |
 | `reportError` | ui/errorReport.js:56 | where: a few words naming what was running ("Figure layer 3 (parabola)"). |
 | `reportProblems` | ui/errorReport.js:90 | For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error. |
 | `reportServerError` | node/sketchpadServer.mjs:104 | says in plain words that the service cannot start because the port is taken (a second Sketchpad is probably running), then exits so the launcher stops too in... |
@@ -586,7 +587,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `run` | ui/scriptHistory.js:160 | Runs the script at scriptPath, or text in its place; true if it ran. |
 | `runManifestMaintenance` | node/maintain_manifests.mjs:28 | Main entry point for the maintenance script. |
 | `runPattern` | ui/draw/drawExport.js:194 | (no comment) |
-| `runScriptByPath` | ui/scriptRunner.js:396 | 1. |
+| `runScriptByPath` | ui/scriptRunner.js:402 | 1. |
 | `runSetUI` | ui/setUI.js:183 | the work of one tab switch, noting each stage so a failure can say where it stopped. |
 | `runUtilityEntry` | ui/utilities/utilitiesDisplay.js:116 | loads and runs one utility script, with its caption and controls. |
 | `runUtilityItem` | ui/utilities/utilities.js:361 | not used: utilities run through onUtilityItemClick (throws if called). |
