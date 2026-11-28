@@ -9,7 +9,7 @@
      through the Node service's writeHelpFile, which is why the page lives
      under help/. After Save or Cancel the editor shows the page in the
      Help overlay; closing the overlay redraws this tab with the saved
-     notes (Reload does the same).
+     notes.
 
      Until 2026-11-28 the notes were a Markdown file, home/notes.md,
      edited only in VS Code (Barry chose the help editor instead).
@@ -32,22 +32,17 @@ async function readNotesBody() {
 } // end readNotesBody
 
 
-/* renderHomeNotes: the two buttons and the notes as they stand. */
+/* renderHomeNotes: the Edit button and the notes as they stand. */
 export async function renderHomeNotes() {
   const text = document.getElementById("text");
   if (!text) throw new Error("renderHomeNotes: #text not found");
   text.style.display = "block";
   text.innerHTML = "";
 
-  const makeButton = (label) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "cmdButton";
-    button.textContent = label;
-    return button;
-  };
-  const edit   = makeButton("Edit");
-  const reload = makeButton("Reload");
+  const edit = document.createElement("button");
+  edit.type = "button";
+  edit.className = "cmdButton";
+  edit.textContent = "Edit";
   const body = document.createElement("div");
   body.id = "homeNotesText";
   body.style.marginTop = "10px";
@@ -63,9 +58,8 @@ export async function renderHomeNotes() {
       if (document.getElementById("homeNotesText")) renderHomeNotes();
     }, { once: true });
   };
-  reload.onclick = renderHomeNotes;
 
-  text.append(edit, " ", reload, body);
+  text.append(edit, body);
 
   try {
     const bodyHtml = await readNotesBody();
