@@ -44,6 +44,7 @@ export function renderTickList(container, spec) {
   showBox.checked = !!spec.showAll;
   showBox.onchange = () => spec.onShowAll(showBox.checked);
   showLabel.append(showBox, " Show all (ticked too)");
+  showLabel.style.marginRight = "12px";   // a gap before Purge ticked
 
   const purge = document.createElement("button");
   purge.type = "button";
@@ -63,6 +64,7 @@ export function renderTickList(container, spec) {
     addBox.className = "tick-add-text";
     addBox.size = 50;
     addBox.placeholder = "New item";
+    addBox.style.marginTop = "10px";      // a gap below the Show all row
     const add = document.createElement("button");
     add.type = "button";
     add.className = "cmdButton tick-add";
@@ -79,6 +81,7 @@ export function renderTickList(container, spec) {
   ul.className = "tick-list";
   ul.style.listStyle = "none";
   ul.style.paddingLeft = "0";
+  ul.style.marginTop = "12px";            // a gap below the controls
   for (const item of shown) {
     const li = document.createElement("li");
     const label = document.createElement("label");
