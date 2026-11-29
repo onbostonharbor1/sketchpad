@@ -68,6 +68,9 @@ export const uiState = {
     // Home > Errors and Home > Checklist: also show the items already ticked.
     showAllErrors: false,
     showAllChecks: false,
+    // Home > Help: the page last chosen (its /help/... path), shown again
+    // when Help is opened, so leaving the subtab does not lose the place.
+    helpPage: null,
     saved: {
       view: "categories",     // "categories" | "results" | "errors" | "checklist" | "notes"
       activeStatus: null,     // status string (or null)

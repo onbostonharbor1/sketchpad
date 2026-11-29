@@ -37,6 +37,7 @@
 
 import "/ui/helpTree.js";                        // loads jQuery and jsTree (window.$)
 import { nodeDispatch }                          from "/ui/nodeLayer.js";
+import { uiState }                               from "/ui/uiState.js";
 
 const GROUPS = [
   { id: "design",      label: "Design",          folder: "Overview" },
@@ -161,14 +162,27 @@ export async function renderHomeHelp() {
 
   let chosen = null;                             // { path, title } of the page shown
   const $tree = window.$(tree);
-  $tree.jstree({ core: { data: treeData(lists), themes: { dots: false } } });
   $tree.on("select_node.jstree", (evt, data) => {
     const id = data.node.id;
     if (!id.startsWith("/help/")) return;      // a group or a subfolder
     chosen = { path: id, title: data.node.text };
+    uiState.home.helpPage = id;                // remembered for the next visit
     setEditButton(editBtn, id);
     showPage(pane, id);
   });
+  // Coming back to Help: choose the page that was open before (its folder
+  // is opened and the page shown), if it still exists.
+  $tree.on("ready.jstree", () => {
+    const remembered = uiState.home.helpPage;
+    const jstree = $tree.jstree(true);
+    if (remembered && jstree.get_node(remembered)) {
+      jstree._open_to(remembered);
+      jstree.select_node(remembered);
+      const anchor = document.getElementById(remembered + "_anchor");
+      if (anchor) anchor.scrollIntoView({ block: "nearest" });
+    }
+  });
+  $tree.jstree({ core: { data: treeData(lists), themes: { dots: false } } });
 
   newBtn.onclick = async () => {
     const title = (window.prompt("Title of the new reflection:") || "").trim();
