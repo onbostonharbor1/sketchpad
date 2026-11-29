@@ -280,6 +280,13 @@ try {
     });
     await page.waitForTimeout(500);
     check(designPage && !(await editState()).disabled, "Edit is open for a Design page (" + designPage + ")");
+    // Leaving Help and coming back shows the page that was open.
+    await page.locator("#subtabs button", { hasText: "Checklist" }).click();
+    await page.waitForTimeout(800);
+    await page.locator("#subtabs button", { hasText: "Help" }).click();
+    await page.waitForTimeout(1500);
+    const back = await page.evaluate(() => document.querySelector("#homeHelpTree .jstree-clicked")?.id || "");
+    check(designPage && back.startsWith(designPage), "coming back to Help shows the page chosen before (" + back + ")");
     page.once("dialog", (d) => d.accept("Probe reflection from the test"));
     await page.click("#homeHelpNew");
     await page.waitForTimeout(2000);
