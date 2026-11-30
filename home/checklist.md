@@ -15,11 +15,11 @@ Revised 28 November 2026: every line checked against the app on claude/tier-a.
 - [x] HM6 The yellow alert bar appears only when there are unticked errors or a manifest check found problems; Dismiss hides it
 - [x] T5b Checklist: Purge ticked asks first, then removes only the ticked lines; headings stay
 - [x] T5c Open home/checklist.md in VS Code: plain "- [ ]" lines; an edit there shows after switching subtabs
-- [ ] T5d Home > Checklist: each section's heading shows in bold above its items; tick the last item of a section and its heading goes (Show all brings it back) (auto: test:errors)
-- [ ] T5e Home > Checklist: Add item puts the new line at the end, under the bold heading Added Items, even when sections come after it in the file (auto: test:errors)
-- [ ] T5f Home > Checklist: Purge ticked asks "Delete the N ticked item(s)?"; there is space after "Show all (ticked too)", above the New item box and above the list
-- [ ] T4 Home > Notes: your notes, formatted, under one button, Edit; Edit opens the help editor with them; type a line, Save, close the window (X): the line shows on the tab (auto: test:errors)
-- [ ] T4a Home > Notes: switch to another subtab and back: the notes are still there; there is no Open in VS Code and no Reload button
+- [x] T5d Home > Checklist: each section's heading shows in bold above its items; tick the last item of a section and its heading goes (Show all brings it back) (auto: test:errors)
+- [x] T5e Home > Checklist: Add item puts the new line at the end, under the bold heading Added Items, even when sections come after it in the file (auto: test:errors)
+- [x] T5f Home > Checklist: Purge ticked asks "Delete the N ticked item(s)?"; there is space after "Show all (ticked too)", above the New item box and above the list
+- [x] T4 Home > Notes: your notes, formatted, under one button, Edit; Edit opens the help editor with them; type a line, Save, close the window (X): the line shows on the tab (auto: test:errors)
+- [x] T4a Home > Notes: switch to another subtab and back: the notes are still there; there is no Open in VS Code and no Reload button
 
 ## 3. Home > Help
 - [x] H1 Help shows a contents tree on the left andas well as a page on the right (guide)
@@ -31,32 +31,32 @@ Revised 28 November 2026: every line checked against the app on claude/tier-a.
 - [x] H7 New reflection: asks for a title, then opens the help editor on the new page
 - [x] H8 Type in the editor and Save: the text is kept; close the overlay; the reflection is listed by its title under Reflections
 - [x] H9 Choose a reflection and press Edit: the editor opens with its text; Save keeps the change
-- [ ] H2a Home > Help now shows four groups: Design (42), Reflections, Build Documents (18) and Tutorials (22); documents are listed by their titles, not file names (TIERS is "What comes next in Sketchpad (Tier A)") (auto: test:errors)
-- [ ] H10 Edit is open for a Design page and a Tutorial; Edit one, Save, close the window: the page shows your change
-- [ ] H10a Choose a Build Documents page: Edit is greyed; rest the mouse on it: "Made from docs/NAME.md: edit that file in VS Code, then run npm run help:builddocs" (auto: test:errors)
-- [ ] H10b Rest the mouse on a long title in the tree (the four "Checklist: what to check by hand on ..."): the full title appears (auto: test:errors)
-- [ ] H10c Click the long-titled "What comes next in Sketchpad (Tier A)": the tree keeps its arrows and folder icons and does not shift sideways
-- [ ] H11 New reflection... with the title of an existing one (About Reflections): "A reflection already uses the file About_Reflections.html. Choose another title."; nothing overwritten (auto: test:errors)
-- [ ] H12 Add a word to any docs/*.md file in VS Code, save, run npm run help:builddocs in a terminal, click that document in Build Documents: your word shows
-- [ ] H13 Build Documents > Registry names: the twelve curve and shape names; archimedeanSpiral, polygon and ellipse are marked Ambiguous, each with its reason
+- [x] H2a Home > Help now shows four groups: Design (42), Reflections, Build Documents (18) and Tutorials (22); documents are listed by their titles, not file names (TIERS is "What comes next in Sketchpad (Tier A)") (auto: test:errors)
+- [x] H10 Edit is open for a Design page and a Tutorial; Edit one, Save, close the window: the page shows your change
+- [x] H10a Choose a Build Documents page: Edit is greyed; rest the mouse on it: "Made from docs/NAME.md: edit that file in VS Code, then run npm run help:builddocs" (auto: test:errors)
+- [x] H10b Rest the mouse on a long title in the tree (the four "Checklist: what to check by hand on ..."): the full title appears (auto: test:errors)
+- [x] H10c Click the long-titled "What comes next in Sketchpad (Tier A)": the tree keeps its arrows and folder icons and does not shift sideways
+- [x] H11 New reflection... with the title of an existing one (About Reflections): "A reflection already uses the file About_Reflections.html. Choose another title."; nothing overwritten (auto: test:errors)
+- [x] H12 Add a word to any docs/*.md file in VS Code, save, run npm run help:builddocs in a terminal, click that document in Build Documents: your word shows
+- [x] H13 Build Documents > Registry names: the twelve curve and shape names; archimedeanSpiral, polygon and ellipse are marked Ambiguous, each with its reason
 
 ## 4. Errors
-- [ ] T3 F12, Console, type setTimeout(() => { throw new Error("probe") }, 0) and Enter: a red bar "An error: Uncaught error: probe" with Tick, Tick all at the right, and "Written to the error log (Utilities > Show Logs)" (auto: test:errors)
-- [ ] T3e Do the same again before ticking: the same line now ends "[2 times]"; it is written to the log once each time, not twice (auto: test:errors)
-- [ ] T3a Press Tick: the red bar goes; utilities/logfiles/errors_<today>.txt has a line "Acknowledged: Uncaught error: probe" (auto: test:errors)
-- [ ] T3b Make the error again and reload (F5): Home's yellow bar says "1 error is not yet ticked (Home > Errors; latest last):", the error with its time, and Dismiss (auto: test:errors)
-- [ ] T3c Home > Errors: "1 open error, oldest first", the error with a checkbox; tick it: it goes (auto: test:errors)
-- [ ] T3d Show all (ticked too): it is back, greyed and ticked; Purge ticked, OK: gone even with Show all; the log keeps every line plus "Purged: ..." (auto: test:errors)
-- [ ] E2 Utilities > Tools > Stuff > Show Logs: the left column says "Error logs (newest first)" with dates; click today's: one line per error, each with its time (auto: test:errors)
+- [x] T3 F12, Console, type setTimeout(() => { throw new Error("probe") }, 0) and Enter: a red bar "An error: Uncaught error: probe" with Tick, Tick all at the right, and "Written to the error log (Utilities > Show Logs)" (auto: test:errors)
+- [x] T3e Do the same again before ticking: the same line now ends "[2 times]"; it is written to the log once each time, not twice (auto: test:errors)
+- [x] T3a Press Tick: the red bar goes; utilities/logfiles/errors_<today>.txt has a line "Acknowledged: Uncaught error: probe" (auto: test:errors)
+- [x] T3b Make the error again and reload (F5): Home's yellow bar says "1 error is not yet ticked (Home > Errors; latest last):", the error with its time, and Dismiss (auto: test:errors)
+- [x] T3c Home > Errors: "1 open error, oldest first", the error with a checkbox; tick it: it goes (auto: test:errors)
+- [x] T3d Show all (ticked too): it is back, greyed and ticked; Purge ticked, OK: gone even with Show all; the log keeps every line plus "Purged: ..." (auto: test:errors)
+- [x] E2 Utilities > Tools > Stuff > Show Logs: the left column says "Error logs (newest first)" with dates; click today's: one line per error, each with its time (auto: test:errors)
 - [ ] E4 A figure layer that fails: test:errors breaks one on purpose; the red bar names the figure and layer and the other layers still draw (too hard to cause by hand) (auto: test:errors)
-- [ ] E5 Utilities > Tools > Registry > Validate Draw Registry: "26 objects, 1 with problems"; only linkedCircles has one ("draws outside drawLine: drawOneCircle"); parametrics says "drawing not checked here" (auto: test:errors)
+- [x] E5 Utilities > Tools > Registry > Validate Draw Registry: "26 objects, 1 with problems"; only linkedCircles has one ("draws outside drawLine: drawOneCircle"); parametrics says "drawing not checked here" (auto: test:errors)
 - [ ] E6 Utilities > Tools > Registry > Check Figure Files: "Figure file check", one line per saved figure, OK or its problems, then "N figure file(s) in M categories" (auto: test:errors)
 
 ## 5. Lists from the folders (manifests are only notes now)
-- [ ] L1 Patterns > Categories (11 frames), Gallery > Ideabook (9), Patterns (3), Scripts (14), Utilities > Tools (4), Lab (2): the categories and items you expect; nothing missing
-- [ ] L1a Draw > Categories: 8 frames, including curves (9) and shapes (3); Chords in Ellipse, Circular Parabola and Parametrics have a ">" button (their saved settings), and no others
-- [ ] L2 Home > Categories: frames Examine, favorite, fix, many, new, Queue, working, with the items you gave those statuses
-- [ ] L3 In VS Code copy patterns/circles/armsInCircles.js to patterns/circles/test.js (no manifest edit); reload: Patterns > circles lists "test.js"
+- [x] L1 Patterns > Categories (11 frames), Gallery > Ideabook (9), Patterns (3), Scripts (14), Utilities > Tools (4), Lab (2): the categories and items you expect; nothing missing
+- [x] L1a Draw > Categories: 8 frames, including curves (9) and shapes (3); Chords in Ellipse, Circular Parabola and Parametrics have a ">" button (their saved settings), and no others
+- [x] L2 Home > Categories: frames Examine, favorite, fix, many, new, Queue, working, with the items you gave those statuses
+- [x] L3 In VS Code copy patterns/circles/armsInCircles.js to patterns/circles/test.js (no manifest edit); reload: Patterns > circles lists "test.js"
 - [ ] L4 Delete test.js and reload: it is gone; the rest of circles is fine; no red bar
 - [ ] L4a Copy a picture into gallery/Ideabook/ok (manifest untouched); reload: Gallery > Ideabook > ok lists it; delete it afterwards
 - [ ] L5 Patterns: open a pattern, caption menu v > Edit Manifest: change its title, Save: the list shows the new title; set a status (Queue): Home > Categories shows it under Queue

@@ -1,6 +1,8 @@
 # Registry names
 
-Registry names are permanent: saved figures refer to them. The rule (Barry, 4 November 2026): derive a new name from the
+Registry names are permanent: saved figures refer to them.
+
+The rule (Barry, 4 November 2026): derive a new name from the
 shape it draws, descriptively. Where a name could be confused with another, it is recorded here. This file appears in
 Home > Help > Build Documents.
 

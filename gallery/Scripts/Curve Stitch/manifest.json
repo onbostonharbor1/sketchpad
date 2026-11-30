@@ -1,5 +1,15 @@
 [
   {
+    "filename": "alternatingShapes",
+    "path": "alternatingShapes.js",
+    "title": "Alternating Shapes"
+  },
+  {
+    "filename": "alternatingShapesDefined",
+    "path": "alternatingShapesDefined.js",
+    "title": "Alternating Shapes, each defined"
+  },
+  {
     "filename": "arcsAndInner",
     "path": "arcsAndInner.js",
     "title": "Arcs and Inner",
@@ -9,6 +19,16 @@
     "filename": "curveStitch",
     "path": "curveStitch.js",
     "title": "curveStitch.js"
+  },
+  {
+    "filename": "joinedParabsBand",
+    "path": "joinedParabsBand.js",
+    "title": "Joined Parabolas with a band"
+  },
+  {
+    "filename": "joinedParabsBandLinked",
+    "path": "joinedParabsBandLinked.js",
+    "title": "Joined Parabolas with a linked band"
   },
   {
     "filename": "joinedParabs",
@@ -54,25 +74,5 @@
     "path": "weaving.js",
     "title": "weaving.js",
     "status": "favorite"
-  },
-  {
-    "filename": "joinedParabsBand",
-    "path": "joinedParabsBand.js",
-    "title": "Joined Parabolas with a band"
-  },
-  {
-    "filename": "joinedParabsBandLinked",
-    "path": "joinedParabsBandLinked.js",
-    "title": "Joined Parabolas with a linked band"
-  },
-  {
-    "filename": "alternatingShapes",
-    "path": "alternatingShapes.js",
-    "title": "Alternating Shapes"
-  },
-  {
-    "filename": "alternatingShapesDefined",
-    "path": "alternatingShapesDefined.js",
-    "title": "Alternating Shapes, each defined"
   }
 ]

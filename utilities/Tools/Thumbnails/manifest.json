@@ -1,8 +1,8 @@
 [
   {
-    "filename": "thumbnailsOnOff",
-    "path": "thumbnailsOnOff.js",
-    "title": "Thumbnails on or off"
+    "filename": "regenerateThumbnails",
+    "path": "regenerateThumbnails.js",
+    "title": "Regenerate thumbnails"
   },
   {
     "filename": "thumbnailSize",
@@ -10,8 +10,8 @@
     "title": "Thumbnail size"
   },
   {
-    "filename": "regenerateThumbnails",
-    "path": "regenerateThumbnails.js",
-    "title": "Regenerate thumbnails"
+    "filename": "thumbnailsOnOff",
+    "path": "thumbnailsOnOff.js",
+    "title": "Thumbnails on or off"
   }
 ]

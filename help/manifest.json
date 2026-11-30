@@ -62,6 +62,9 @@
     }
   },
   "home": [],
+  "Notes": [
+    "notes"
+  ],
   "Overview": {
     "Design Notes": [
       "coding_simplicity",
@@ -91,6 +94,7 @@
       "nodeService",
       "otherFiles",
       "overlay",
+      "parabola_analysis",
       "parameterControls",
       "parameterControls2",
       "pointDragging",
@@ -129,7 +133,8 @@
     "unicorn": []
   },
   "Reflections": [
-    "About_Reflections"
+    "About_Reflections",
+    "Many_joined_shapes"
   ],
   "Tutorials": [
     "01_The_big_picture",
