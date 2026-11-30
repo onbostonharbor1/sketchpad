@@ -292,8 +292,14 @@ export function copyActiveDrawObject() {
     ? `${baseName} (Copy)`
     : `${baseName} (Copy ${nextNumber})`;
 
+  // A new private copy of the same registry object, with the current
+  // settings. (Spreading the tab's object, { ...entry }, lost its functions:
+  // they live on the shared registry object it was made from.)
+  const registryEntry = window.drawRegistry[registryKeyOf(entry)];
+  const copy = makeDrawInstance(registryEntry, newParams);
+  copy.name = newName;
   import("/ui/draw/drawNav.js").then((m) => {
-    m.addDrawSubtab({ name: newName, entry: { ...entry, name: newName, params: newParams } });
+    m.addDrawSubtab({ name: newName, entry: copy });
   });
 
 } // end copyActiveDrawObject
