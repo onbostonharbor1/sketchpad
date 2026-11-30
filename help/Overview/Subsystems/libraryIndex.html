@@ -45,6 +45,15 @@ in its cache exactly as it used to keep manifest data, so no tab changed. Home's
 <code>loadHomeManifest_async()</code> asks for <code>listHomeItems</code>. Either falls back to reading the files only when
 there is no service (a read-only copy).</p>
 
+<h2>Files changed while Sketchpad is open (30 November 2026)</h2>
+<p>Each category list reads its folder again every time it is shown (<code>manifest.reread(key)</code> in
+<code>ui/manifest.js</code>, called by Patterns, Gallery, Utilities and Home > Categories). So a file added or deleted in
+VS Code appears or goes the next time you click the Categories subtab, without reloading the page.</p>
+<p>Vite is told not to reload the page when a file in patterns/, gallery/, utilities/, help/, home/ or figures/ changes
+(the plugin in <code>vite.config.js</code>). Before, editing a script that had been run made Vite reload everything, and
+Sketchpad started again on Home. Nothing is lost by skipping the reload: the script runner fetches a fresh copy each
+time it runs a script. A change to Sketchpad's own code (ui/, draw/, drawRegistry/) still reloads the page.</p>
+
 <h2>What still writes manifests</h2>
 <p>Edit Manifest (title, status), Archive, Save figure, Create Pattern and the thumbnail tools still write
 <code>manifest.json</code>, now as notes. <code>sketchpad.bat</code> no longer runs the manifest maintenance at start-up;

@@ -220,13 +220,17 @@ no other item has one.
 
 **L2.** Home > Categories. *See:* the same items as before, apart from Ideabook pictures.
 
-**L3.** In VS Code copy patterns/circles/armsInCircles.js to patterns/circles/test.js (do not touch manifest.json).
-Reload the page, Patterns > circles. *See:* "test.js" in the list.
+**L3.** With Sketchpad on Patterns, in VS Code copy patterns/circles/armsInCircles.js to patterns/circles/copyTest.js
+(do not touch manifest.json). Click the **Categories** subtab. *See:* "copyTest.js" in circles, and the page did not
+reload (you are still on Patterns).
 
-**L4.** Delete test.js and reload. *See:* it is gone; the rest of circles is fine; no red bar.
+**L4.** Delete copyTest.js and click **Categories** again. *See:* it is gone; the rest of circles is fine; no red bar.
 
-**L4a.** Copy any picture into gallery/Ideabook/ok (manifest untouched); reload; Gallery > Ideabook > ok. *See:* the
-picture is in the list. Delete it afterwards.
+**L4a.** Copy any picture into gallery/Ideabook/ok (manifest untouched); Gallery > click **Ideabook**. *See:* the picture
+is in the list, without a reload. Delete it afterwards.
+
+**L4b.** Run a pattern, then edit its file in VS Code and save. *See:* Sketchpad stays where it is (no reload, no jump to
+Home). Open the pattern again: it runs your edited version.
 
 **L5.** Patterns, open a pattern, caption menu > **Edit Manifest**: change its title; Save. *See:* the new title in the
 list. Set a status (for example Queue): Home > Categories shows it under Queue.
