@@ -1,7 +1,8 @@
 /* vite.config.js
    ============================================================
-   Vite settings for Sketchpad: one thing only, passing the page's
-   requests for the Node service through Vite.
+   Vite settings for Sketchpad: passing the page's requests for the
+   Node service through Vite, and not reloading the page when a script
+   or content file changes.
    ============================================================
    The page sends every Node service request to "/dispatch" on its own
    server (ui/nodeLayer.js). Vite passes it on to the Node service on
@@ -19,9 +20,31 @@
    address (https://<name>-5173.app.github.dev).
    ============================================================ */
 
+import path from "node:path";
+
 const SERVICE = "http://127.0.0.1:" + (process.env.SKETCHPAD_PORT || 5174);
 
+/* Content folders: scripts, pictures, help pages, figures and notes that
+   Barry edits in VS Code while Sketchpad is open. When a file here changes,
+   Vite would reload the whole page (it does so for any file the page has
+   already loaded), and a reload starts Sketchpad again on Home. So a change
+   here is left alone: Sketchpad fetches a fresh copy of a script each time
+   it runs one (ui/scriptRunner.js), and a category list re-reads its
+   folder each time it is shown. A change to Sketchpad's own code (ui/,
+   draw/, drawRegistry/ ...) still reloads the page. (30 November 2026.) */
+const CONTENT_FOLDERS = ["patterns/", "gallery/", "utilities/", "help/", "home/", "figures/"];
+
+const keepPageOnContentChange = {
+  name: "sketchpad-keep-page-on-content-change",
+  hotUpdate({ file }) {
+    // The changed file's path inside the project, with / even on Windows.
+    const relative = path.relative(this.environment.config.root, file).replace(/\\/g, "/");
+    if (CONTENT_FOLDERS.some((folder) => relative.startsWith(folder))) return [];   // handled: no reload
+  }
+};
+
 export default {
+  plugins: [keepPageOnContentChange],
   server: {
     allowedHosts: [".app.github.dev"],
     proxy: {
