@@ -47,6 +47,23 @@ export async function archiveSecondary(primaryId, filename) {
 }
 
 /* ------------------------------------------------------------
+   deleteSecondary(primaryId, filename)
+   ------------------------------------------------------------
+   Deletes a secondary object for good: its file, its picture and
+   its manifest entry (no archive copy).
+------------------------------------------------------------ */
+export async function deleteSecondary(primaryId, filename) {
+  if (!primaryId || !filename) {
+    throw new Error("deleteSecondary: missing arguments");
+  }
+
+  return await nodeDispatch("deleteSecondaryObject", {
+    primaryId,
+    filename
+  });
+}
+
+/* ------------------------------------------------------------
    listSecondaries(primaryId)
    ------------------------------------------------------------
    Returns the manifest array for a given primary ID.

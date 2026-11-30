@@ -40,7 +40,7 @@ import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { setCaptionBar }              from "/ui/caption.js";
 import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
 import { createGalleryPatternPng, createPatternScript } from "/ui/draw/drawExport.js";
-import { saveSecondary, archiveSecondary } from "/ui/draw/secondaryObjects.js";
+import { saveSecondary, archiveSecondary, deleteSecondary } from "/ui/draw/secondaryObjects.js";
 import { uiState }                    from "/ui/uiState.js";
 import { openHelpHomeOverlay }        from "/ui/help.js";
 import { nodeRebuildAndValidateManifests } from "/ui/nodeLayer.js";
@@ -95,6 +95,9 @@ export function updateDrawCaption(entry) {
 
    Secondary object only (info.secondary present):
      Save Secondary, Archive Secondary
+
+   Always listed, greyed on a primary object:
+     Delete Secondary
    ============================================================ */
 export async function getDrawCaptionMenuItems(entry) {
 
@@ -165,6 +168,15 @@ export async function getDrawCaptionMenuItems(entry) {
       onClick:  () => saveActiveDrawObjectAsSecondary(menuContext)
     });
   }
+
+  items.push({
+    label:    "Delete Secondary",
+    disabled: !info?.secondary,
+    tooltip:  info?.secondary
+      ? "Delete these saved settings for good (file, picture and list entry)"
+      : "Open a saved setting (the > beside an object's picture) to delete it",
+    onClick:  () => deleteActiveSecondaryObject()
+  });
 
   return items;
 
@@ -488,6 +500,29 @@ export async function archiveActiveSecondaryObject(menuContext) {
   alert("Archived.");
 
 } // end archiveActiveSecondaryObject
+
+
+/* deleteActiveSecondaryObject: deletes the open saved-settings object for
+   good, after asking: its file, picture and list entry. The tab goes back to
+   the object's defaults, as after Archive Secondary; when it was the last
+   saved setting, the ">" button beside the object's picture goes. */
+export async function deleteActiveSecondaryObject() {
+
+  const tabId = uiState.draw.activeSubtab;
+  const info  = uiState.draw.tabs[tabId];
+  if (!info || !info.secondary) return;
+
+  const { primaryId, filename, name } = info.secondary;
+  if (!confirm("Delete the saved settings \"" + (name || filename) + "\" for good? This cannot be undone.")) return;
+
+  await deleteSecondary(primaryId, filename);
+  delete info.secondary;
+  const { updateSecondariesDiscovery } = await import("/ui/draw/drawNav.js");
+  await updateSecondariesDiscovery();
+  await resetActiveDrawObject();
+  alert("Deleted.");
+
+} // end deleteActiveSecondaryObject
 
 
 /* ============================================================

@@ -8,7 +8,7 @@
 
 import fs from "fs";
 import path from "path";
-import { assertSimpleName } from "./safePaths.mjs";
+import { assertSimpleName, RequestError } from "./safePaths.mjs";
 import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, freeFileName } from "./serviceFileHelpers.mjs";
 
 
@@ -156,6 +156,49 @@ export async function archiveSecondaryObject(payload = {}) {
   }
 
   return { request: "archiveSecondaryObject", status: "ok", archivedAs };
+}
+
+
+/* ===========================================================
+   TASK: deleteSecondaryObject  (30 November 2026)
+
+   Deletes one saved setting for good: its JSON file, its thumbnail
+   (images/thumb_<name>.png) and its manifest entry. Nothing goes to the
+   archive (archiveSecondaryObject does that). When the last one goes, the
+   manifest is an empty list, so getPrimaryObjectsWithSecondaries no longer
+   names the object and its ">" button goes.
+
+   Payload: { primaryId, filename }   filename is the JSON file, "name.json"
+=========================================================== */
+export async function deleteSecondaryObject(payload = {}) {
+  const primaryId = payload.primaryId;
+  const filename  = payload.filename;
+
+  assertSimpleName(primaryId, "deleteSecondaryObject: primaryId");
+  assertSimpleName(filename, "deleteSecondaryObject: filename");
+
+  const primaryDir = path.join(path.resolve("./drawRegistry"), primaryId);
+  const jsonPath   = path.join(primaryDir, filename);
+  if (!fs.existsSync(jsonPath)) throw new RequestError("deleteSecondaryObject: file not found: " + primaryId + "/" + filename);
+
+  const baseName  = filename.replace(/\.json$/i, "");
+  const thumbPath = path.join(primaryDir, "images", "thumb_" + baseName + ".png");
+
+  fs.unlinkSync(jsonPath);
+  if (fs.existsSync(thumbPath)) fs.unlinkSync(thumbPath);
+
+  let remaining = 0;
+  const manifestPath = path.join(primaryDir, "manifest.json");
+  if (fs.existsSync(manifestPath)) {
+    let manifest = readJsonFileSync(manifestPath);
+    if (Array.isArray(manifest)) {
+      manifest = manifest.filter((e) => e.path !== filename && e.filename !== baseName);
+      writeJsonFileSync(manifestPath, manifest);
+      remaining = manifest.length;
+    }
+  }
+
+  return { request: "deleteSecondaryObject", status: "ok", remaining };
 }
 
 

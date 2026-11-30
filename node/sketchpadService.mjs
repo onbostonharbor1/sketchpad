@@ -34,7 +34,7 @@
 
    Secondary objects (saved Draw settings)
      • saveSecondaryObject, readSecondaryObject, archiveSecondaryObject,
-       getSecondaryManifest, getPrimaryObjectsWithSecondaries
+       deleteSecondaryObject, getSecondaryManifest, getPrimaryObjectsWithSecondaries
 
    Logs and editor
      • listLogFiles, readLogFile      the files in ./utilities/logfiles
@@ -79,7 +79,7 @@ import { writeThumbnail }         from "./thumbnailRequests.mjs";
 import { editManifestEntry, archiveItem }                     from "./manifestRequests.mjs";
 import { writePatternThumbnail, writePatternFromDrawRegistry,
          writeGalleryPatternPng, writeHelpFile }                  from "./writerRequests.mjs";
-import { saveSecondaryObject, readSecondaryObject, archiveSecondaryObject,
+import { saveSecondaryObject, readSecondaryObject, archiveSecondaryObject, deleteSecondaryObject,
          getSecondaryManifest, getPrimaryObjectsWithSecondaries } from "./secondaryRequests.mjs";
 import { listLogFiles, readLogFile, appendErrorLog, openInEditor } from "./logAndEditorRequests.mjs";
 import { listScriptHistory, readScriptHistoryVersion, listIdeabookScripts } from "./scriptHistoryRequests.mjs";
@@ -128,6 +128,7 @@ const HANDLERS = {
   saveSecondaryObject:              saveSecondaryObject,
   readSecondaryObject:              readSecondaryObject,
   archiveSecondaryObject:           archiveSecondaryObject,
+  deleteSecondaryObject:            deleteSecondaryObject,
   getSecondaryManifest:             getSecondaryManifest,
   getPrimaryObjectsWithSecondaries: getPrimaryObjectsWithSecondaries,
 
