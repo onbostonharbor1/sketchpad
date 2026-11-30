@@ -2585,6 +2585,43 @@ stage = "stepping view";
   if (gone.step !== null || gone.box) problems.push("[stepping after tab switch] " + JSON.stringify(gone));
 }
 
+/* Automatic thumbnails (30 November 2026): a Gallery picture with no thumbnail gets one
+   when its list is shown; a pattern with no thumbnail gets one the first time it is run.
+   Scratch files, removed afterwards. */
+stage = "automatic thumbnails";
+{
+  const pic = "gallery/Ideabook/ok/zzAutoThumb.jpg", picThumb = "gallery/Ideabook/ok/images/thumb_zzAutoThumb.png";
+  const pat = "patterns/circles/zzAutoThumb.js",     patThumb = "patterns/circles/images/thumb_zzAutoThumb.png";
+  const made = [pic, picThumb, pat, patThumb];
+  try {
+    fs.copyFileSync("gallery/Ideabook/ok/001.jpg", pic);
+    fs.copyFileSync("patterns/circles/armsInCircles.js", pat);
+    await page.click("#gallery-tab");
+    await page.waitForTimeout(800);
+    await page.locator("#subtabs button", { hasText: "Ideabook" }).first().click();
+    let shown = false;
+    for (let i = 0; i < 40 && !shown; i++) {
+      await page.waitForTimeout(500);
+      // A loaded picture (the item starts with an img that then fails, so only a loaded one counts).
+      shown = fs.existsSync(picThumb) && await page.evaluate(() => {
+        const img = document.querySelector('#text .item[data-key="zzAutoThumb.jpg"] img.cat-thumb');
+        return !!(img && img.complete && img.naturalWidth > 0);
+      });
+    }
+    if (!fs.existsSync(picThumb) || !shown) problems.push("[auto thumbnails] the new Ideabook picture got no thumbnail: file " + fs.existsSync(picThumb) + ", shown " + shown);
+    await page.click("#patterns-tab");
+    await page.waitForTimeout(800);
+    await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+    await page.waitForTimeout(1000);
+    if (fs.existsSync(patThumb)) problems.push("[auto thumbnails] a pattern's thumbnail was made before it was run");
+    await page.click('#text .item[data-key="zzAutoThumb.js"]');
+    for (let i = 0; i < 20 && !fs.existsSync(patThumb); i++) await page.waitForTimeout(500);
+    if (!fs.existsSync(patThumb)) problems.push("[auto thumbnails] the new pattern got no thumbnail when it was run");
+  } finally {
+    for (const f of made) { try { fs.unlinkSync(f); } catch (err) { /* already gone */ } }
+  }
+}
+
 await browser.close();
 
 for (const n of notes.slice(0, 5)) console.log("note:", n);
@@ -2595,4 +2632,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, automatic thumbnails, no errors");
