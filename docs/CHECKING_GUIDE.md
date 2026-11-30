@@ -512,6 +512,11 @@ items with no picture (since 14 November, few or none).
 **G3.** *See:* pictures for Alternating Shapes, the two Joined Parabolas bands, the Combinations, voronoi and the animated
 scripts (made on 14 November), and for names with & or , such as Patterns > curve_stitch > Circular Parabola & Inner Star.
 
+**G4.** Copy a picture into gallery/Ideabook/ok and click Gallery > **Ideabook**. *See:* its name first, then within a
+few seconds its picture; gallery/Ideabook/ok/images has a new thumb_ file. Copy a pattern in VS Code, open it in
+Patterns > Categories (its name shows), run it, then click **Categories**: it now has a picture made from that drawing.
+Delete both files afterwards.
+
 **GS1.** Gallery > Scripts > Curve Stitch > **Alternating Shapes**, then **Alternating Shapes, each defined**. *See:* each
 draws; its sliders change it.
 

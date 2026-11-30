@@ -216,6 +216,18 @@ and as hover text, and the name comes back if the picture file is missing. Tabs 
 (for example <code>patternsThumb</code> in <code>ui/thumbnailSettings.js</code>); the pictures are made by the Utilities &gt;
 Tools &gt; Thumbnails tools, Regenerate thumbnails and Check Missing Images (<code>ui/thumbnailMaker.js</code>).</p>
 
+<h2>Missing pictures made automatically (30 November 2026)</h2>
+<p>A file copied in with VS Code has no thumbnail. <code>ui/thumbnailAuto.js</code> makes it without being asked:</p>
+<ul>
+<li><b>Gallery pictures</b> (Ideabook, Gallery Patterns): when a list shows the name because the thumbnail is missing,
+the picture is shrunk off the page and written; every list item on screen waiting for it then shows it.</li>
+<li><b>Scripts</b> (Patterns, Gallery Scripts): the first time a script is run and drawn, if it has no thumbnail, that
+drawing is saved as one (<code>saveThumbnailAfterRun</code>, called from <code>runScriptByPath</code>). Scripts are not run
+in the background, because they draw on the shared canvas the page is using. Animated scripts are left out.</li>
+</ul>
+<p>Each is tried once per page load. Draw objects and figures keep their own routes (Regenerate thumbnails; a figure's
+picture is made when it is saved).</p>
+
 <h2>Added 27 October 2026</h2>
 <p class="note">Checked against the current code. Everything above still holds; these are the additions.</p>
 <p><strong>buildCategoryDescriptor(groups, itemLabelFn, onClickFn)</strong> builds the descriptor for the
