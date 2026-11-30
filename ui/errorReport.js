@@ -152,13 +152,18 @@ function showBar() {
   }
   bar.appendChild(ul);
 
-  const foot = document.createElement("div");
-  foot.className = "alert-foot";
+  // A line under the errors only when there is something to say: more errors
+  // than are shown, or errors that could not be logged. (Logging that worked
+  // is not mentioned: Barry, 30 November 2026.)
   const notLogged = seen.some((e) => e.logged === false);
-  foot.textContent = (seen.length > SHOWN ? "...and " + (seen.length - SHOWN) + " earlier. " : "") +
-    (notLogged ? "Not written to the error log: the Node service is not running."
-               : "Written to the error log (Utilities > Show Logs).");
-  bar.appendChild(foot);
+  const footText = (seen.length > SHOWN ? "...and " + (seen.length - SHOWN) + " earlier. " : "") +
+    (notLogged ? "Not written to the error log: the Node service is not running." : "");
+  if (footText) {
+    const foot = document.createElement("div");
+    foot.className = "alert-foot";
+    foot.textContent = footText;
+    bar.appendChild(foot);
+  }
   bar.style.display = "block";
 } // end showBar
 
