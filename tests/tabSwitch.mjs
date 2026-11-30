@@ -2585,6 +2585,42 @@ stage = "stepping view";
   if (gone.step !== null || gone.box) problems.push("[stepping after tab switch] " + JSON.stringify(gone));
 }
 
+/* Draw > Reset Parameters: the handles go back with the object and still work (30 November
+   2026: they stayed where they had been dragged and no longer moved anything; Line's reset
+   failed outright). */
+stage = "draw reset parameters";
+for (const key of ["Linked Circles", "Line"]) {
+  await page.click("#draw-tab");
+  await page.waitForTimeout(600);
+  await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+  await page.waitForTimeout(600);
+  await page.click(`#text .item[data-key="${key}"]`);
+  await page.waitForTimeout(1000);
+  const points = () => page.evaluate(async () => {
+    const { uiState } = await import("/ui/uiState.js");
+    return structuredClone(uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.points);
+  });
+  const dragFrom = async (p, dx, dy) => {
+    const g = await page.evaluate(() => { const c = window.drawCanvas, r = c.getBoundingClientRect(); return { sx: r.width / c.width, sy: r.height / c.height, left: r.left, top: r.top }; });
+    const x = g.left + p.x * g.sx, y = g.top + p.y * g.sy;
+    await page.mouse.move(x, y); await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 6 }); await page.mouse.up();
+    await page.waitForTimeout(300);
+  };
+  const defaults = await points();
+  const last = defaults[defaults.length - 1];
+  await dragFrom(last, 120, 40);
+  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+  await page.waitForTimeout(400);
+  await page.locator(".caption-menu-item", { hasText: "Reset Parameters" }).first().click();
+  await page.waitForTimeout(1200);
+  const afterReset = await points();
+  await dragFrom(last, 30, 20);                       // the handle must be live at its default place
+  const afterDrag = await points();
+  if (JSON.stringify(afterReset) !== JSON.stringify(defaults) || JSON.stringify(afterDrag) === JSON.stringify(afterReset))
+    problems.push("[draw reset parameters] " + key + ": " + JSON.stringify({ backToDefaults: JSON.stringify(afterReset) === JSON.stringify(defaults), handleMovesAfterReset: JSON.stringify(afterDrag) !== JSON.stringify(afterReset) }));
+}
+
 /* Draw > Copy Object: the copy is a working object with the current settings (30 November
    2026: it lost its functions and failed with "entry.init is not a function"). */
 stage = "draw copy object";
@@ -2691,4 +2727,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
