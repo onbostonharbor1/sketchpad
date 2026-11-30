@@ -423,7 +423,13 @@ export async function runScriptByPath(path, mode, options = {}) {
   activeModule = mod;
 
   if (mode === "canvas") {
-    return await executeScriptToCanvas(mod, path, options);
+    const result = await executeScriptToCanvas(mod, path, options);
+    // A script with no thumbnail yet gets one from this drawing
+    // (ui/thumbnailAuto.js). Not for an old saved version (Script history).
+    if (typeof options.sourceText !== "string") {
+      import("/ui/thumbnailAuto.js").then((m) => m.saveThumbnailAfterRun(path));
+    }
+    return result;
   }
 
   if (mode === "text") {

@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-793 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
+799 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -66,10 +66,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `breakApartLayer` | ui/figures/figureBreakApart.js:44 | Replaces the active layer's object with its pieces (Phase 7c). |
 | `buildAllToAllPairs` | draw/drawLinkedCircles.js:46 | every pair of circle numbers once, for the all-to-all link style. |
 | `buildCanvasThumbnailBase64` | ui/thumbnails.js:67 | Crops excess whitespace and scales the result to fit within w x h while MAINTAINING ASPECT RATIO. |
-| `buildCategoryDescriptor` | ui/categories.js:224 | Helper function to build a category descriptor array from a grouped data structure. |
-| `buildCategoryFrame` | ui/categories.js:394 | Utility: create outer #categories wrapper manually. |
-| `buildCategoryFrameElement` | ui/categories.js:282 | <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div> |
-| `buildCategoryItemElement` | ui/categories.js:314 | <div class="item">   <span>name</span>   [chevron icon if hasSubitems] |
+| `buildCategoryDescriptor` | ui/categories.js:225 | Helper function to build a category descriptor array from a grouped data structure. |
+| `buildCategoryFrame` | ui/categories.js:398 | Utility: create outer #categories wrapper manually. |
+| `buildCategoryFrameElement` | ui/categories.js:283 | <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div> |
+| `buildCategoryItemElement` | ui/categories.js:315 | <div class="item">   <span>name</span>   [chevron icon if hasSubitems] |
 | `buildCirclePairs` | draw/drawLinkedCircles.js:60 | which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all. |
 | `buildControls` | ui/draw/drawStep.js:128 | the stepping controls, appended to #button. |
 | `buildControlsIfPresent` | ui/scriptRunner.js:241 | Builds parameter controls ONLY if scriptInfo exists AND caller requests controls. |
@@ -118,7 +118,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `clear` | ui/menuManager.js:152 | closes any open menu. |
 | `clearCanvas` | ui/draw/drawRunner.js:138 | wipes the shared canvas. |
 | `clearCanvasBackground` | ui/scriptRunner.js:214 | fills the canvas with one colour (white unless given). |
-| `clearCategoryFrame` | ui/categories.js:379 | Utility: clear a category region entirely. |
+| `clearCategoryFrame` | ui/categories.js:383 | Utility: clear a category region entirely. |
 | `clearDivs` | ui/uiUtilities.js:21 | Empties the core divs shared by all tabs. |
 | `clearDrawCaption` | ui/draw/drawMenuCmds.js:177 | empties the caption bar. |
 | `clearGalleryCaption` | ui/gallery/galleryNav.js:191 | empties the caption bar. |
@@ -268,7 +268,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `extendWithArms` | draw/drawEllipse.js:90 | Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat |
 | `extractBodyInnerHtml` | ui/helpTree.js:25 | Returns the HTML found BETWEEN <body> ... |
 | `extractHeaderNotes` | ui/notes.js:20 | the header comment at the top of a file's text, for the Notes popup. |
-| `fetchJson` | ui/thumbnailMaker.js:123 | a JSON file's contents, or null if it cannot be read. |
+| `fetchJson` | ui/thumbnailMaker.js:141 | a JSON file's contents, or null if it cannot be read. |
 | `figureThumb` | ui/thumbnailSettings.js:120 | where a figure's thumbnail picture is. |
 | `fillPanel` | ui/scriptHistory.js:81 | reads the script's saved versions from VS Code's history and lists them, each with Run and Compare. |
 | `filterControlsByActiveGroups` | ui/controls/builders/groupFilter.js:38 | Get the schema (controls definitions) |
@@ -277,7 +277,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `findHandleIndex` | ui/figures/figureWeldMove.js:100 | Matching by position (to a millionth of a pixel) rather than by name works for every object without a table of field names: an arm's a and b are the object's... |
 | `findHistory` | node/scriptHistoryRequests.mjs:71 | The history folder and entries for one file, or null when VS Code has none. |
 | `findIntersections` | draw/intersections.js:70 | see the header. |
-| `findMissingThumbnails` | ui/thumbnailMaker.js:176 | Asks for each picture file. |
+| `findMissingThumbnails` | ui/thumbnailMaker.js:188 | Asks for each picture file. |
 | `findOriginalManifestEntryByRootedPath` | node/manifestRequests.mjs:274 | Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same |
 | `findPoint` | ui/figures/figurePoints.js:220 | The numbered point of the active layer nearest to (x, y) within radius, or null. |
 | `formatRebuildReportShared` | ui/rebuildSync.js:59 | a rebuild's report as text for the panel: problems first, then what was added. |
@@ -355,6 +355,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `inside` | draw/shapers.js:230 | only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame). |
 | `inverseStarParabolas` | draw/drawRegular.js:317 | The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas(). |
 | `inverseTransform` | draw/drawTransform.js:100 | The object point that the transform sends to canvas point (x, y). |
+| `isAnimatedSource` | ui/thumbnailMaker.js:49 | whether a script's text uses a timer to animate. |
 | `isHtmlFile` | node/generateHelpManifest.mjs:52 | true for a .html file name. |
 | `isImagePath` | ui/home/homeResults.js:180 | true for a picture file (png, jpg, jpeg, webp, gif). |
 | `isInside` | draw/shapers.js:216 | is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i... |
@@ -385,14 +386,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `listLogFiles` | node/logAndEditorRequests.mjs:36 | TASK: listLogFiles DESCRIPTION Returns newest N log files from ./utilities/logfiles. |
 | `listScriptHistory` | node/scriptHistoryRequests.mjs:100 | TASK: listScriptHistory Payload:  { path: "/patterns/circles/circle.js" } Returns:  { request, status: "ok", root, found, versions: [ { id, timestamp, iso, s... |
 | `listSecondaries` | ui/draw/secondaryObjects.js:54 | Returns the manifest array for a given primary ID. |
-| `listThumbnailTargets` | ui/thumbnailMaker.js:52 | every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures). |
+| `listThumbnailTargets` | ui/thumbnailMaker.js:70 | every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures). |
 | `loadCategory` | ui/utilities/utilities.js:351 | Legacy Exports (Compatibility) |
 | `loadFiguresCategories` | ui/figures/figuresDisplay.js:51 | Reads the category list, then each category's manifest, and hands the result to the shared renderCategories() (ui/categories.js), which draws the same accord... |
 | `loadHelpHtmlIntoPane` | ui/helpTree.js:349 | Loads an HTML file and injects the <body> inner HTML into the viewer pane. |
 | `loadHelpManifest` | ui/help.js:19 | the help tree (help/manifest.json), read once and kept. |
 | `loadHomeManifest` | ui/home/homeManifest.js:44 | loadHomeManifest_async without waiting for it; a failure is reported. |
 | `loadHomeManifest_async` | ui/home/homeManifest.js:60 | Home's manifest is a flat array at /home/manifest.json with no directoryRegistry.json. |
-| `loadImage` | ui/thumbnailMaker.js:275 | a picture loaded into an Image, when it has loaded. |
+| `loadImage` | ui/thumbnailMaker.js:287 | a picture loaded into an Image, when it has loaded. |
 | `loadScriptModule` | ui/scriptRunner.js:77 | imports a script file as a module, fresh each time, so it runs as saved. |
 | `loadScriptModuleFromText` | ui/scriptRunner.js:143 | Loads script text as a module, as if it were the file at path. |
 | `loadSecondary` | ui/draw/secondaryObjects.js:79 | Fetches the JSON content of a secondary object. |
@@ -404,12 +405,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `makeDrawInstance` | ui/draw/drawInstance.js:32 | a private copy of a registry object with its own params (see the header). |
 | `makeEditManifestItem` | ui/menuCmds.js:135 | Returns an Edit Manifest menu item. |
 | `makeHelpItem` | ui/menuCmds.js:53 | Returns a Help menu item. |
+| `makeMissingPicture` | ui/thumbnailAuto.js:46 | thumbSrc  the thumbnail path the list asked for and did not find label     the item's name, shown in place of the missing picture If thumbSrc belongs to a Ga... |
 | `makeNotesItem` | ui/menuCmds.js:178 | Returns a Notes menu item for a source file. |
 | `makeRingObject` | draw/ringObject.js:59 | a complete registry object from a spec (see the header). |
 | `makeRootedPath` | node/manifestRequests.mjs:413 | an entry's file as a path from the project root ("/patterns/circles/circle.js"). |
 | `makeRootedPathFromManifest` | node/maintain_manifests.mjs:341 | Converts a filesystem path from a manifest entry into a browser-rooted web path. |
 | `makeScriptHistoryItem` | ui/menuCmds.js:94 | Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js). |
 | `makeShowScriptItem` | ui/menuCmds.js:73 | Returns a Show Script menu item. |
+| `makeThumbnail` | ui/thumbnailMaker.js:56 | draws one target and writes its picture. |
 | `makeThumbnailItem` | ui/menuCmds.js:116 | Returns a Create Thumbnail menu item. |
 | `makeTimestampForFilename` | node/serviceFileHelpers.mjs:113 | (no comment) |
 | `manifestNodeToJsTreeNode` | ui/helpTree.js:121 | Recursive converter from manifest subtree to a jsTree node. |
@@ -481,6 +484,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `parseValueList` | ui/draw/drawSweep.js:83 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
 | `part` | draw/shapers.js:87 | the points from index `from` up to, but not including, index `to`. |
 | `patternsThumb` | ui/thumbnailSettings.js:110 | where a pattern's thumbnail picture is. |
+| `pictureExists` | ui/thumbnailAuto.js:115 | whether a picture file is there. |
 | `pictureOf` | ui/draw/drawSweep.js:90 | One picture of the open object with some settings changed (overrides is { key: value, ... |
 | `placeOf` | ui/errorReport.js:97 | The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104"). |
 | `pointAtArcLength` | draw/drawEllipse.js:198 | Given cumulative arc-lengths (S) and corresponding points (X), returns the interpolated point at the specified arc length. |
@@ -491,7 +495,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `polyline` | ui/figures/figureMagic.js:60 | The arm as a list of canvas points, each with its t along the arm. |
 | `positionMenu` | ui/menuManager.js:66 | places the menu just below the button that opened it. |
 | `prepareCategoryFolder` | node/writerRequests.mjs:22 | Finds <rootDir>/<category>, makes its images/ folder if it is missing, and checks its manifest.json exists. |
-| `prepareSharedCanvas` | ui/thumbnailMaker.js:260 | Puts the shared canvas in #sketchpad on a white page, as running a script does. |
+| `prepareSharedCanvas` | ui/thumbnailMaker.js:272 | Puts the shared canvas in #sketchpad on a white page, as running a script does. |
 | `printCircNum` | draw/drawUtilities.js:504 | a number in a small circle at pt (in Final mode it only counts, drawState.ctr). |
 | `printTemplate` | ui/figures/figurePrint.js:396 | Opens the template in its own window, one sheet per page, ready to print. |
 | `printText` | draw/drawUtilities.js:523 | text drawn at pt. |
@@ -529,7 +533,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `refreshInteractor` | ui/interactor.js:92 | Redraws the handles of the armed object. |
 | `refreshPoints` | ui/figures/figurePoints.js:370 | Recomputes where each anchored point is from its layer's current geometry, keeping its fraction t. |
 | `refreshUtilitiesFromManifestEdit` | ui/utilities/utilities.js:217 | reads the Utilities and Home lists again after an edit. |
-| `regenerateThumbnails` | ui/thumbnailMaker.js:140 | Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones"). |
+| `regenerateThumbnails` | ui/thumbnailMaker.js:158 | Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones"). |
 | `registerTemplates` | ui/figures/figureTemplates.js:153 | adds the template objects to the draw registry (for Figures only). |
 | `registryKeyOf` | ui/draw/drawInstance.js:43 | Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key. |
 | `regularPolygonParabolas` | draw/drawRegular.js:288 | The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart). |
@@ -537,7 +541,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `removeFromWeld` | ui/figures/figureWeldModel.js:96 | Drops point n out of its weld group, dissolving the group if that leaves fewer than two members. |
 | `removePointPickerDots` | ui/controls/shared/helpers.js:16 | Remove all point picker dots from a container |
 | `render` | ui/interactor.js:180 | CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted. |
-| `renderCategories` | ui/categories.js:55 | Render an array of category frames into the specified target container. |
+| `renderCategories` | ui/categories.js:56 | Render an array of category frames into the specified target container. |
 | `renderDrawCategories` | ui/draw/drawCategories.js:86 | the Draw categories view: a frame per category with each object's picture or name. |
 | `renderHomeCategories` | ui/home/homeNav.js:234 | the Home categories view: a frame per status. |
 | `renderHomeCategoriesIfReady` | ui/home/homeNav.js:214 | shows the Home categories if the list has been read, otherwise says it is loading. |
@@ -554,7 +558,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderPatternThumbGrid` | ui/patterns/patternsDisplay.js:36 | the pictures of one Patterns category. |
 | `renderScaffoldGuides` | ui/draw/drawRunner.js:92 | Renders the dashed scaffolding for the active drawing's primary arm. |
 | `renderSubtabs` | ui/figures/figuresNav.js:105 | Rebuilds the whole bar from uiState.figures.tabs. |
-| `renderTarget` | ui/thumbnailMaker.js:203 | Draws the target on the shared canvas and returns the canvas, or null when the target is skipped. |
+| `renderTarget` | ui/thumbnailMaker.js:215 | Draws the target on the shared canvas and returns the canvas, or null when the target is skipped. |
 | `renderThumbnailGrid` | ui/thumbnails.js:22 | a grid of pictures in a region, each running onClick when clicked. |
 | `renderTickList` | ui/home/homeTickList.js:35 | fill container with the controls and the list. |
 | `reportError` | ui/errorReport.js:56 | where: a few words naming what was running ("Figure layer 3 (parabola)"). |
@@ -608,6 +612,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `savePatternsState` | ui/patterns/patterns.js:179 | the Patterns tab's remembered state (view, category, item). |
 | `saveSecondary` | ui/draw/secondaryObjects.js:20 | Persists a secondary object configuration + thumbnail. |
 | `saveSecondaryObject` | node/secondaryRequests.mjs:24 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<primaryId>/, and adds it to that |
+| `saveThumbnailAfterRun` | ui/thumbnailAuto.js:94 | Called just after a script was run and drawn for viewing. |
 | `saveThumbnailSettings` | ui/thumbnailSettings.js:60 | keeps the thumbnail settings in the browser (on or off, size). |
 | `saveUtilityState` | ui/utilities/utilities.js:196 | the Utilities tab's remembered state (subtab, category, item). |
 | `saysNothing` | ui/controls/builders/conventions.js:53 | true when a control gives no widget of its own, so the table may fill it. |
@@ -619,7 +624,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `sendJson` | node/sketchpadServer.mjs:300 | DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access. |
 | `sendSave` | ui/figures/figuresSave.js:101 | One round trip. |
 | `setAccordionControl` | ui/controls/widgets/accordionWidget.js:10 | an accordion (sections that open and close) holding buttons or items, for one control. |
-| `setActiveItem` | ui/categories.js:250 | Marks the clicked item as active within the rendered frame. |
+| `setActiveItem` | ui/categories.js:251 | Marks the clicked item as active within the rendered frame. |
 | `setActiveTab` | ui/setUI.js:40 | Helpers |
 | `setButtonControl` | ui/controls/widgets/buttonWidget.js:8 | Resolve the action function (fail-fast) |
 | `setCaptionBar` | ui/caption.js:54 | Builds the caption bar. |
@@ -703,6 +708,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showPanel` | ui/offcanvas.js:60 | Show #offcanvasPanel as it stands (a caller that filled it in itself uses this). |
 | `showPatternsCategories` | ui/gallery/galleryNav.js:239 | the gallery Patterns view: a frame per category of pictures. |
 | `showPatternScript` | ui/patterns/patternsMenuCmds.js:196 | shows the pattern script's source text. |
+| `showPicture` | ui/thumbnailAuto.js:71 | in every list item on screen that is showing its name while waiting for thumbSrc, put the picture in place of the name. |
 | `showPrevGalleryItem` | ui/gallery/galleryResults.js:150 | shows the item before the current one (the first wraps to the last). |
 | `showScriptOffcanvas` | ui/scriptView.js:16 | the side panel showing a script's source text. |
 | `showScriptsCategories` | ui/gallery/galleryNav.js:277 | the gallery Scripts view: a frame per category of scripts. |

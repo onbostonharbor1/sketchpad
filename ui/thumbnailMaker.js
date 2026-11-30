@@ -27,6 +27,8 @@
      THUMB_SETS                  the set names, in the order the tools list them
      listThumbnailTargets(sets)  the targets for the chosen sets
      regenerateThumbnails(sets, onProgress, onlyTargets)   make and write them all (or only the targets given)
+     makeThumbnail(target)       make and write one (ui/thumbnailAuto.js)
+     isAnimatedSource(source)    whether a script's text animates (such scripts get no picture)
      findMissingThumbnails(sets, onProgress)  which picture files do not exist
    ------------------------------------------------------------ */
 
@@ -42,6 +44,22 @@ import { THUMB_FILE_SIZE, patternsThumb, galleryThumb, figureThumb, drawThumb } 
 export const THUMB_SETS = ["Patterns", "Gallery scripts", "Gallery images", "Draw", "Figures"];
 
 const ANIMATED = /requestAnimationFrame|setInterval/;
+
+/* isAnimatedSource: whether a script's text uses a timer to animate. */
+export function isAnimatedSource(source) {
+  return ANIMATED.test(source);
+} // end isAnimatedSource
+
+
+/* makeThumbnail: draws one target and writes its picture. Returns false
+   when the target is skipped (an animated script), true when written. */
+export async function makeThumbnail(target) {
+  const canvas = await renderTarget(target);
+  if (canvas === null) return false;
+  const pngBase64 = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
+  await nodeDispatch("writeThumbnail", { kind: target.kind, domain: target.domain, category: target.category, name: target.name, pngBase64 });
+  return true;
+} // end makeThumbnail
 
 
 /* ------------------------------------------------------------
@@ -146,14 +164,8 @@ export async function regenerateThumbnails(sets, onProgress, onlyTargets = null)
   for (let i = 0; i < targets.length; i++) {
     const t = targets[i];
     try {
-      const canvas = await renderTarget(t);
-      if (canvas === null) {
-        result.skipped.push({ target: t, why: "animated" });
-      } else {
-        const pngBase64 = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
-        await nodeDispatch("writeThumbnail", { kind: t.kind, domain: t.domain, category: t.category, name: t.name, pngBase64 });
-        result.made++;
-      }
+      if (await makeThumbnail(t)) result.made++;
+      else result.skipped.push({ target: t, why: "animated" });
     } catch (err) {
       result.failed.push({ target: t, message: String(err && err.message || err) });
     }

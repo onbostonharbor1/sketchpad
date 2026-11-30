@@ -34,7 +34,8 @@
    true, the picture is shown in place of the name, at
    uiState.thumbnails.size pixels (the Thumbnails utilities set both).
    The name is still the item's key and its hover text, and it is shown
-   instead if the picture file is missing. Utilities lists give no thumb,
+   instead if the picture file is missing, and ui/thumbnailAuto.js is
+   asked to make it (Gallery pictures only; it then replaces the name). Utilities lists give no thumb,
    so they always show names.
 ------------------------------------------------------------ */
 
@@ -336,6 +337,9 @@ function buildCategoryItemElement(name, hasSubitems, secondaryAction, thumbSrc) 
     img.addEventListener("error", () => {
       img.replaceWith(label);
       itemEl.classList.remove("has-thumb");
+      // Make the missing picture if it can be made off the page.
+      label.dataset.thumbSize = String(size);
+      import("/ui/thumbnailAuto.js").then((m) => m.makeMissingPicture(thumbSrc, label));
     }, { once: true });
     itemEl.appendChild(img);
   } else {
