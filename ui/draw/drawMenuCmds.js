@@ -36,6 +36,7 @@ import { menuManager }                from "/ui/menuManager.js";
 import { openSweepPanel } from "/ui/draw/drawSweep.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { makeDrawInstance, registryKeyOf } from "/ui/draw/drawInstance.js";
+import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { setCaptionBar }              from "/ui/caption.js";
 import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
 import { createGalleryPatternPng, createPatternScript } from "/ui/draw/drawExport.js";
@@ -319,25 +320,36 @@ export async function resetActiveDrawObject() {
   const key = registryKeyOf(oldEntry);
   if (!key) throw new Error("Reset: registry key not found");
 
-  const modulePath = `/drawRegistry/${key}.js`;
-  delete window.drawRegistry[key];
+  // Fresh defaults: load the object's file again and take its params. The
+  // shared registry object itself is kept (every open copy of it, here and
+  // in Figures, is made from it), so only the defaults are borrowed and the
+  // globals the reload overwrote are put back.
+  const original   = window.drawRegistry[key];
+  // The file sets a global, drawRegistry_<name>; the name is not always the
+  // key (drawLine's file sets drawRegistry_line), so it is found by value.
+  const globalName = Object.keys(window).find((name) => name.startsWith("drawRegistry_") && window[name] === original);
+  if (!globalName) throw new Error("Reset: no drawRegistry_ global for " + key);
+  const oldGlobal  = window[globalName];
+  await import(/* @vite-ignore */`/drawRegistry/${key}.js?t=${Date.now()}`);
+  const reloaded = window[globalName];
+  window[globalName]       = oldGlobal;
+  window.drawRegistry[key] = original;
+  if (!reloaded || !reloaded.params) throw new Error("Reset: reloading /drawRegistry/" + key + ".js gave no params");
 
-  await import(/* @vite-ignore */`${modulePath}?t=${Date.now()}`);
-
-  const newEntry =
-    window.drawRegistry[key] ||
-    window[`drawRegistry_${key}`] ||
-    window[`drawRegistry_${key.replace(/^drawRegistry_/, "")}`];
-
-  if (!newEntry) throw new Error("Reset: module reimport did not recreate entry");
-
-  window.drawRegistry[key] = newEntry;
-  const fresh = makeDrawInstance(newEntry);   // a private copy of the fresh defaults
+  const fresh = makeDrawInstance(original, reloaded.params);   // a private copy with the defaults
   info.drawRegistry  = fresh;
   info.parameters    = fresh.params;
 
   fresh.init();
   info.dirty = false;
+
+  // The handles belong to the new copy: arm them, or they stay where the old
+  // copy's handles were dragged to.
+  if (fresh.interactive && fresh.params.points) {
+    armInteractor(fresh);
+  } else {
+    disarmInteractor();
+  }
 
   const { markTabClean } = await import("/ui/draw/drawNav.js");
   markTabClean(tabId);
