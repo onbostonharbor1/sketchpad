@@ -2585,6 +2585,36 @@ stage = "stepping view";
   if (gone.step !== null || gone.box) problems.push("[stepping after tab switch] " + JSON.stringify(gone));
 }
 
+/* Edit Manifest: a new title that moves the item in the sorted list keeps that item shown
+   (30 November 2026). Scratch category, removed afterwards. */
+stage = "edit manifest keeps the item";
+{
+  const dir = "patterns/zzEditKeep";
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    for (const n of ["a", "b", "c"]) fs.copyFileSync("patterns/circles/armsInCircles.js", dir + "/" + n + ".js");
+    fs.writeFileSync(dir + "/manifest.json", JSON.stringify([
+      { filename: "a", path: "a.js", title: "Bravo" }, { filename: "b", path: "b.js", title: "Charlie" }, { filename: "c", path: "c.js", title: "Delta" }]) + "\n");
+    await page.click("#patterns-tab");
+    await page.waitForTimeout(800);
+    await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+    await page.waitForTimeout(1000);
+    await page.click('#text .item[data-key="Charlie"]');
+    await page.waitForTimeout(1500);
+    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+    await page.waitForTimeout(400);
+    await page.locator(".caption-menu-item", { hasText: "Edit Manifest" }).first().click();
+    await page.waitForTimeout(800);
+    await page.locator("#overlayContainer input[type=text]").first().fill("Alpha");
+    await page.click("#editManifestOk");
+    await page.waitForTimeout(3500);
+    const caption = await page.evaluate(() => document.getElementById("caption").innerText.split("\n")[0]);
+    if (caption !== "zzEditKeep: Alpha") problems.push("[edit manifest keeps the item] after renaming Charlie to Alpha the caption reads: " + caption);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 /* Automatic thumbnails (30 November 2026): a Gallery picture with no thumbnail gets one
    when its list is shown; a pattern with no thumbnail gets one the first time it is run.
    Scratch files, removed afterwards. */
@@ -2632,4 +2662,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, edit manifest keeps the item, automatic thumbnails, no errors");
