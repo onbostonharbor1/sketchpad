@@ -27,6 +27,7 @@
    ============================================================ */
 
 import { renderCategories }        from "/ui/categories.js";
+import { manifest }                from "/ui/manifest.js";
 import { galleryThumb } from "/ui/thumbnailSettings.js";
 import { clearDivs } from "/ui/uiUtilities.js";
 import {
@@ -201,6 +202,9 @@ export async function showIdeabookCategories() {
 
   clearDivs();
 
+  // Read the folders again, so a file added or deleted outside Sketchpad
+  // shows without reloading the page.
+  await manifest.reread("gallery/" + DOMAIN_IDEABOOK);
   const cache = getGalleryCache();
   if (!cache) throw new Error("showIdeabookCategories: gallery cache not loaded");
 
@@ -236,6 +240,9 @@ export async function showPatternsCategories() {
 
   clearDivs();
 
+  // Read the folders again, so a file added or deleted outside Sketchpad
+  // shows without reloading the page.
+  await manifest.reread("gallery/" + DOMAIN_PATTERNS);
   const cache = getGalleryCache();
   if (!cache) throw new Error("showPatternsCategories: gallery cache not loaded");
 
@@ -271,6 +278,9 @@ export async function showScriptsCategories() {
 
   clearDivs();
 
+  // Read the folders again, so a file added or deleted outside Sketchpad
+  // shows without reloading the page.
+  await manifest.reread("gallery/" + DOMAIN_SCRIPTS);
   const cache = getGalleryCache();
   if (!cache) throw new Error("showScriptsCategories: gallery cache not loaded");
 

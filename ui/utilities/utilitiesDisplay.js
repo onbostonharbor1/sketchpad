@@ -43,6 +43,10 @@ export async function setUtilityCategories(which) {
 
   textDiv.innerHTML = `<p>Loading ${which}...</p>`;
 
+  // Read the folders again, so a file added or deleted outside Sketchpad
+  // shows without reloading the page.
+  await manifest.reread("utilities/" + which);
+
   const cache = {
     Tools: manifest.getCategoryMap("utilities/Tools"),
     Lab:   manifest.getCategoryMap("utilities/Lab")

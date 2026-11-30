@@ -280,6 +280,23 @@ export class ManifestManager {
 
 
   /* ============================================================
+      reread(key)
+      ------------------------------------------------------------
+      Forget the cached list for key and read it again from the
+      folders, without calling the registered refresh callbacks (the
+      caller is about to draw the list itself). Called when a category
+      list is shown, so a file added or deleted in VS Code appears
+      without reloading the page.
+   ============================================================ */
+  async reread(key) {
+    delete this.cache[key];
+    delete this.registryCache[key];
+    delete this.shapedCache[key];
+    return this.get(key);
+  } // end reread
+
+
+  /* ============================================================
       clearCache()
       ------------------------------------------------------------
       Utility: clear all cached manifest data and directory

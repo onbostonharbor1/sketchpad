@@ -163,6 +163,9 @@ export async function showCategoryList() {
   actionDiv.innerHTML = "";
   padDiv.innerHTML    = "";
 
+  // Read the folders again, so a file added or deleted outside Sketchpad
+  // shows without reloading the page.
+  await manifest.reread("patterns");
   const groups = manifest.getCategoryMap("patterns");
   if (!groups) throw new Error("showCategoryList: patterns manifest not loaded");
 

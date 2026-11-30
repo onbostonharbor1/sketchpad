@@ -92,6 +92,19 @@ export async function loadHomeManifest_async() {
 
 
 /* ============================================================
+   rereadHomeList()
+   ============================================================
+   Forget the cached Home list and read it again; loadHomeManifest_async
+   redraws Home > Categories if that is the view on screen. Called each
+   time Home > Categories is shown.
+   ============================================================ */
+export async function rereadHomeList() {
+  delete manifest.cache["home"];
+  await loadHomeManifest_async();
+} // end rereadHomeList
+
+
+/* ============================================================
    groupHomeEntriesByStatus(list)
    ============================================================ */
 /* groupHomeEntriesByStatus: the Home list grouped by status ({ Queue: [...], fix: [...] }). */

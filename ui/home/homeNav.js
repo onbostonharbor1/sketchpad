@@ -166,7 +166,11 @@ export async function switchHomeView(viewKey) {
     if (!actionDiv) throw new Error("switchHomeView: #action not found");
     actionDiv.innerHTML = "";
 
+    // Read the Home list again (from the folders), so a status set or a
+    // file added outside this tab shows without reloading the page.
     renderHomeCategoriesIfReady();
+    const { rereadHomeList } = await import("/ui/home/homeManifest.js");
+    await rereadHomeList();
     return;
   }
 
