@@ -165,9 +165,6 @@ check("archiveItem sibling folder patterns-evil: refused and file stays", refuse
 fs.writeFileSync(path.join(scratch, "patterns", "victim.txt"), "x");
 r = await call("archiveItem", { manifestPath: "patterns/" + cat + "/manifest.json", filename: "../victim.txt" });
 check("archiveItem filename ..: refused and file stays", refused(r) && exists("patterns", "victim.txt"), "status " + r.status);
-fs.writeFileSync(path.join(scratch, "patterns", cat, "stray.js"), "// not in the manifest\n");
-r = await call("archiveItem", { manifestPath: "patterns/" + cat + "/manifest.json", filename: "stray.js" });
-check("archiveItem file not in manifest: refused and file NOT moved", refused(r) && exists("patterns", cat, "stray.js") && !exists("patterns", cat, "archive", "stray.js"), "status " + r.status);
 r = await call("openInEditor", { editor: "vscode", file: "../package.json" });
 check("openInEditor ..: refused", refused(r), "status " + r.status);
 
@@ -194,6 +191,29 @@ if (entry) {
     "status " + r.status + " " + (r.json && r.json.error));
 }
 
+// A file with no manifest entry (lists come from the folders since 4 November 2026)
+// is archived all the same, and the manifest is left as it was.
+const manifestBefore = fs.readFileSync(manifestPath, "utf8");
+fs.writeFileSync(path.join(scratch, "patterns", cat, "stray.js"), "// not in the manifest, first\n");
+r = await call("archiveItem", { manifestPath: "patterns/" + cat + "/manifest.json", filename: "stray.js" });
+check("archiveItem file not in manifest: archived, manifest unchanged",
+  r.status === 200 && r.json.archivedAs === "stray.js" && exists("patterns", cat, "archive", "stray.js") && !exists("patterns", cat, "stray.js")
+  && fs.readFileSync(manifestPath, "utf8") === manifestBefore, "status " + r.status + " " + (r.json && r.json.error));
+// The same name again: the earlier archived file is kept; the new one gets _v2, then _v3.
+fs.writeFileSync(path.join(scratch, "patterns", cat, "stray.js"), "// second\n");
+r = await call("archiveItem", { manifestPath: "patterns/" + cat + "/manifest.json", filename: "stray.js" });
+check("archiveItem same name again: archived as stray_v2.js, the first kept",
+  r.status === 200 && r.json.archivedAs === "stray_v2.js"
+  && fs.readFileSync(path.join(scratch, "patterns", cat, "archive", "stray.js"), "utf8").includes("first")
+  && fs.readFileSync(path.join(scratch, "patterns", cat, "archive", "stray_v2.js"), "utf8").includes("second"),
+  "status " + r.status + " " + JSON.stringify(r.json));
+fs.writeFileSync(path.join(scratch, "patterns", cat, "stray.js"), "// third\n");
+r = await call("archiveItem", { manifestPath: "patterns/" + cat + "/manifest.json", filename: "stray.js" });
+check("archiveItem a third time: stray_v3.js", r.status === 200 && r.json.archivedAs === "stray_v3.js", "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("saveSecondaryObject", { primaryId: "parabola", name: "smoke1", payload: { a: 2 }, thumbBase64: "AAAA" });
+r = await call("archiveSecondaryObject", { primaryId: "parabola", filename: "smoke1.json" });
+check("archiveSecondaryObject same name again: smoke1_v2.json, the first kept",
+  r.status === 200 && r.json.archivedAs === "smoke1_v2.json" && exists("drawRegistry", "parabola", "archive", "smoke1.json"), "status " + r.status + " " + JSON.stringify(r.json));
 
 /* ---- 5b. more happy paths: the other writers, manifest edit, logs, and the dispatcher table ---- */
 r = await call("writePatternFromDrawRegistry", { category: cat, idName: "zzscript", scriptText: "// smoke\n", thumbBase64: "AAAA" });
