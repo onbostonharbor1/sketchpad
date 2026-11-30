@@ -121,7 +121,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 /* ---- 3. every request name, empty payload: never a 500 ---- */
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
   "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "archiveItem", "writePatternFromDrawRegistry",
-  "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "getSecondaryManifest",
+  "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
   "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance"];
 for (const n of NAMES) {
   const r = await call(n, {});
@@ -136,6 +136,8 @@ check("read ..: refused", refused(r) && !(r.json && r.json.content), "status " +
 r = await call("archiveSecondaryObject", { primaryId: "..", filename: "package.json" });
 check("archiveSecondaryObject ..: refused", refused(r), "status " + r.status);
 check("archiveSecondaryObject ..: package.json still in place", exists("package.json") && !exists("archive"));
+r = await call("deleteSecondaryObject", { primaryId: "..", filename: "package.json" });
+check("deleteSecondaryObject ..: refused and package.json still in place", refused(r) && exists("package.json"), "status " + r.status);
 r = await call("saveSecondaryObject", { primaryId: "../../outside", name: "a", payload: { a: 1 }, thumbBase64: "AAAA" });
 check("saveSecondaryObject outside repo: refused", refused(r), "status " + r.status);
 r = await call("saveSecondaryObject", { primaryId: "parabola", name: "../../evil", payload: { a: 1 }, thumbBase64: "AAAA" });
@@ -179,6 +181,16 @@ check("saveSecondaryObject valid", r.status === 200 && exists("drawRegistry", "p
 r = await call("saveSecondaryObject", { primaryId: "cycloid", name: "smokeC", payload: { a: 1 }, thumbBase64: "AAAA" });
 r = await call("getPrimaryObjectsWithSecondaries", {});
 check("getPrimaryObjectsWithSecondaries finds an object whose folder already existed", r.status === 200 && r.json.ids.includes("cycloid") && r.json.ids.includes("parabola"), JSON.stringify(r.json));
+// Delete Secondary: file, picture and entry go; the last one takes the ">" with it.
+r = await call("deleteSecondaryObject", { primaryId: "cycloid", filename: "smokeC.json" });
+const cycManifest = JSON.parse(fs.readFileSync(path.join(scratch, "drawRegistry", "cycloid", "manifest.json"), "utf8"));
+check("deleteSecondaryObject: file, picture and entry gone, nothing archived",
+  r.status === 200 && r.json.remaining === 0 && !exists("drawRegistry", "cycloid", "smokeC.json") && !exists("drawRegistry", "cycloid", "images", "thumb_smokeC.png")
+  && !exists("drawRegistry", "cycloid", "archive", "smokeC.json") && !cycManifest.some((e) => e.filename === "smokeC"), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("getPrimaryObjectsWithSecondaries", {});
+check("after deleting the last one, the object has no saved settings", r.status === 200 && !r.json.ids.includes("cycloid"), JSON.stringify(r.json));
+r = await call("deleteSecondaryObject", { primaryId: "cycloid", filename: "smokeC.json" });
+check("deleteSecondaryObject of a missing file: refused", r.status === 400, "status " + r.status);
 r = await call("readSecondaryObject", { primaryId: "parabola", filename: "smoke1.json" });
 check("readSecondaryObject valid", r.status === 200 && r.json.content && r.json.content.a === 1, "status " + r.status);
 r = await call("getSecondaryManifest", { primaryId: "parabola" });

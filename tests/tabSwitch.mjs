@@ -2585,6 +2585,61 @@ stage = "stepping view";
   if (gone.step !== null || gone.box) problems.push("[stepping after tab switch] " + JSON.stringify(gone));
 }
 
+/* Draw > Delete Secondary (30 November 2026): greyed on a primary object; on a saved setting
+   it deletes the file and picture, and the ">" goes with the last one. Scratch setting on
+   Linked Circles. */
+stage = "draw delete secondary";
+{
+  const dir = "drawRegistry/linkedCircles/";
+  const hadManifest = fs.existsSync(dir + "manifest.json");
+  const manifestBefore = hadManifest ? fs.readFileSync(dir + "manifest.json", "utf8") : null;
+  const answers = ["zzDeleteMe", true, true];
+  const onDialog = async (d) => { const a = answers.shift(); if (a === true) await d.accept(); else if (a) await d.accept(a); else await d.dismiss(); };
+  page.on("dialog", onDialog);
+  const menuLabels = async () => {
+    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+    await page.waitForTimeout(400);
+    const labels = await page.evaluate(() => [...document.querySelectorAll(".caption-menu-item")].map((e) => (e.classList.contains("disabled") ? "(grey) " : "") + e.innerText.trim()));
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(200);
+    return labels;
+  };
+  const clickMenu = async (text) => {
+    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+    await page.waitForTimeout(400);
+    await page.locator(".caption-menu-item", { hasText: text }).first().click();
+    await page.waitForTimeout(1500);
+  };
+  try {
+    await page.click("#draw-tab");
+    await page.waitForTimeout(600);
+    await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+    await page.waitForTimeout(600);
+    await page.click('#text .item[data-key="Linked Circles"]');
+    await page.waitForTimeout(1000);
+    if (!(await menuLabels()).includes("(grey) Delete Secondary")) problems.push("[draw delete secondary] not greyed on the primary object");
+    await clickMenu("Save as Secondary");
+    await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+    await page.waitForTimeout(800);
+    await page.locator('#text .item[data-key="Linked Circles"] .secondary-action-btn').click();
+    await page.waitForTimeout(1200);
+    await page.locator('#secondaryThumbGrid img[alt="zzDeleteMe"]').click();
+    await page.waitForTimeout(1500);
+    await clickMenu("Delete Secondary");
+    if (fs.existsSync(dir + "zzDeleteMe.json") || fs.existsSync(dir + "images/thumb_zzDeleteMe.png"))
+      problems.push("[draw delete secondary] the file or its picture is still there");
+    await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+    await page.waitForTimeout(800);
+    const arrow = await page.locator('#text .item[data-key="Linked Circles"] .secondary-action-btn').count();
+    if (!hadManifest && arrow) problems.push("[draw delete secondary] the > stayed after deleting the only saved setting");
+  } finally {
+    page.off("dialog", onDialog);
+    for (const f of [dir + "zzDeleteMe.json", dir + "images/thumb_zzDeleteMe.png"]) { try { fs.unlinkSync(f); } catch (err) { /* gone */ } }
+    if (hadManifest) fs.writeFileSync(dir + "manifest.json", manifestBefore);
+    else { try { fs.unlinkSync(dir + "manifest.json"); } catch (err) { /* gone */ } }
+  }
+}
+
 /* Draw > Reset Parameters: the handles go back with the object and still work (30 November
    2026: they stayed where they had been dragged and no longer moved anything; Line's reset
    failed outright). */
@@ -2727,4 +2782,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
