@@ -22,7 +22,8 @@ import { rebuildAllManifests } from "./rebuildSync.js";
       await archiveItem({ manifestPath, filename });
 
     Default behavior:
-      - after successful archive, show alert "Archived: <filename>"
+      - after successful archive, show alert "Archived: <filename>", with
+        the versioned name when the archive already had that name
       - caller may suppress via showAlert: false
 =========================================================== */
 export async function archiveItem(specOrPayload) {
@@ -60,7 +61,12 @@ export async function archiveItem(specOrPayload) {
   // Default success alert (restores yesterday's behavior)
   const showAlert = (spec.showAlert !== false);
   if (showAlert) {
-    alert("Archived: " + filename);
+    // The archive may already have had a file of that name: then the Node
+    // service gave this one a version number (name_v2.js, ...).
+    const archivedAs = result && result.archivedAs;
+    alert(archivedAs && archivedAs !== filename
+      ? "Archived: " + filename + " (as " + archivedAs + ": the archive already had a file of that name)"
+      : "Archived: " + filename);
   }
 
   if (spec.onSuccess) {

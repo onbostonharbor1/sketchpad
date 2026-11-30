@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-791 functions in ui, draw, classes, drawRegistry, node; 1 without a comment above them.
+792 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -40,8 +40,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `archiveActiveSecondaryObject` | ui/draw/drawMenuCmds.js:452 | moves the open saved-settings object to its archive folder, after asking. |
 | `archiveFigureTab` | ui/figures/figuresSave.js:342 | Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use). |
 | `archiveGalleryItem` | ui/gallery/galleryMenuCmds.js:218 | moves the item shown to its archive folder, after asking. |
-| `archiveItem` | node/manifestRequests.mjs:452 | TASK: archiveItem  (GENERIC) Payload: { |
-| `archiveItem` | ui/archiveItem.js:28 | Canonical call: await archiveItem({ payload: { manifestPath, filename }, |
+| `archiveItem` | node/manifestRequests.mjs:457 | TASK: archiveItem  (GENERIC) Payload: { |
+| `archiveItem` | ui/archiveItem.js:29 | Canonical call: await archiveItem({ payload: { manifestPath, filename }, |
 | `archivePatternsItem` | ui/patterns/patternsMenuCmds.js:135 | moves the pattern shown to its archive folder, after asking, and shows the next one. |
 | `archiveSecondary` | ui/draw/secondaryObjects.js:38 | Moves a secondary object to the archive folder. |
 | `archiveSecondaryObject` | node/secondaryRequests.mjs:128 | TASK: archiveSecondaryObject |
@@ -282,6 +282,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `findPoint` | ui/figures/figurePoints.js:220 | The numbered point of the active layer nearest to (x, y) within radius, or null. |
 | `formatRebuildReportShared` | ui/rebuildSync.js:59 | a rebuild's report as text for the panel: problems first, then what was added. |
 | `formatTimings` | ui/instrument.js:82 | The slowest entries first, then every entry in the order it started. |
+| `freeFileName` | node/serviceFileHelpers.mjs:100 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
 | `fromUnits` | ui/figures/figurePrint.js:253 | A length typed in the print units, as mm. |
 | `galleryThumb` | ui/thumbnailSettings.js:115 | where a gallery item's thumbnail picture is. |
 | `geometry` | ui/figures/figureCentroid.js:100 | Where everything is, in canvas pixels, or null when the active layer has no centroid right now (none, hidden, nothing drawn, Show All). |
@@ -314,8 +315,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getMidpointSet` | classes/overlayClass.js:127 | Returns the predefined midpoint array for a given circle count. |
 | `getPatternsCaptionMenuItems` | ui/patterns/patternsMenuCmds.js:243 | the caption menu for a pattern (Help, Show Script, Script history, Edit Manifest, Archive ...). |
 | `getPreviousIndex` | draw/drawUtilities.js:647 | the index before i in a ring of length items (0 wraps to the last). |
-| `getPrimaryObjectsWithSecondaries` | node/secondaryRequests.mjs:190 | TASK: getPrimaryObjectsWithSecondaries |
-| `getSecondaryManifest` | node/secondaryRequests.mjs:163 | TASK: getSecondaryManifest |
+| `getPrimaryObjectsWithSecondaries` | node/secondaryRequests.mjs:192 | TASK: getPrimaryObjectsWithSecondaries |
+| `getSecondaryManifest` | node/secondaryRequests.mjs:165 | TASK: getSecondaryManifest |
 | `getTinyMceConfig` | ui/helpEditor.js:62 | Returns a TinyMCE init config object. |
 | `getUtilitiesCache` | ui/utilities/utilities.js:77 | the Tools and Lab lists, each as { category: [entries] }. |
 | `getUtilitiesCaptionMenuItems` | ui/utilities/utilitiesMenuCmds.js:83 | the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...). |
@@ -410,7 +411,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `makeScriptHistoryItem` | ui/menuCmds.js:94 | Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js). |
 | `makeShowScriptItem` | ui/menuCmds.js:73 | Returns a Show Script menu item. |
 | `makeThumbnailItem` | ui/menuCmds.js:116 | Returns a Create Thumbnail menu item. |
-| `makeTimestampForFilename` | node/serviceFileHelpers.mjs:93 | Returns: YYYYMMDD_HHMMSS |
+| `makeTimestampForFilename` | node/serviceFileHelpers.mjs:113 | (no comment) |
 | `manifestNodeToJsTreeNode` | ui/helpTree.js:121 | Recursive converter from manifest subtree to a jsTree node. |
 | `manifestRoots` | node/safePaths.mjs:33 | the absolute paths of the folders that may hold manifests. |
 | `mapPoint` | draw/drawTransform.js:162 | being drawn (drawState.transform). |
@@ -515,13 +516,13 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `readOpenErrors` | ui/errorChecklist.js:120 | the errors not yet ticked (for Home's alert). |
 | `readQuietly` | ui/homeAlert.js:162 | A log's text, or "" if it cannot be read. |
 | `readScriptHistoryVersion` | node/scriptHistoryRequests.mjs:119 | TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text } |
-| `readSecondaryObject` | node/secondaryRequests.mjs:225 | TASK: readSecondaryObject |
+| `readSecondaryObject` | node/secondaryRequests.mjs:227 | TASK: readSecondaryObject |
 | `rebuildAllManifests` | ui/rebuildSync.js:44 | The complete rebuild (Barry's rule): after anything changes a manifest -- Edit Manifest, Archive, saving a figure, Create Pattern, Create Gallery PNG -- the ... |
 | `rebuildControls` | ui/controls/rendering/rebuild.js:33 | CONTROL PANEL REBUILD TRIGGER PURPOSE: Provides a self-contained rebuild mechanism for dynamic |
 | `rebuildInstances` | ui/figures/figureLayers.js:245 | For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one. |
 | `rectanglePoints` | draw/curves.js:159 | a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner. |
 | `redrawFigure` | ui/figures/figureDraw.js:65 | Clears the canvas and draws every visible layer, bottom to top. |
-| `reflectionFileName` | ui/home/homeHelp.js:51 | a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores. |
+| `reflectionFileName` | ui/home/homeHelp.js:52 | a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores. |
 | `reflowNotes` | ui/notes.js:73 | Header notes are hard-wrapped for the editor. |
 | `refreshGalleryFromManifestEdit` | ui/gallery/galleryMenuCmds.js:260 | forgets the Gallery and Home lists and reads them again, after an edit. |
 | `refreshHomeCategoriesFromManifestEdit` | ui/home/homeManifest.js:124 | reads the Home list again after an edit and shows it. |
@@ -542,7 +543,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderHomeCategoriesIfReady` | ui/home/homeNav.js:210 | shows the Home categories if the list has been read, otherwise says it is loading. |
 | `renderHomeChecklist` | ui/home/homeChecklist.js:88 | read the file, show the list, and wire the changes. |
 | `renderHomeErrors` | ui/home/homeErrors.js:24 | read the logs, then show the list. |
-| `renderHomeHelp` | ui/home/homeHelp.js:123 | the buttons, the tree and the page pane, side by side. |
+| `renderHomeHelp` | ui/home/homeHelp.js:124 | the buttons, the tree and the page pane, side by side. |
 | `renderHomeImageEntryToText` | ui/home/homeResults.js:118 | shows a picture item in #text. |
 | `renderHomeJsEntryToCanvas` | ui/home/homeResults.js:91 | runs a script item on the canvas. |
 | `renderHomeNotes` | ui/home/homeNotes.js:36 | the Edit button and the notes as they stand. |
@@ -641,7 +642,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setDrawSketchpad` | ui/draw/drawRunner.js:128 | makes the item's subtab active and draws it. |
 | `setDrawSubtabs` | ui/draw/drawNav.js:65 | builds the Draw subtab bar: Categories, then a subtab for each open object. |
 | `setDrawText` | ui/draw/drawCategories.js:39 | shows the Draw categories in #text. |
-| `setEditButton` | ui/home/homeHelp.js:61 | Edit is open for every page but a Build Document. |
+| `setEditButton` | ui/home/homeHelp.js:62 | Edit is open for every page but a Build Document. |
 | `setFiguresAction` | ui/figures/figures.js:232 | Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only) |
 | `setFiguresCaption` | ui/figures/figuresCommands.js:133 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed |
 | `setFiguresRegistry` | ui/figures/figuresState.js:66 | Setters |
@@ -697,7 +698,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showNextGalleryItem` | ui/gallery/galleryResults.js:187 | shows the item after the current one (the last wraps to the first). |
 | `showNotesOverlay` | ui/overlay.js:225 | Shows a file's header notes in the same "help" overlay layer and with the same toolbar and body classes as showHelpOverlay. |
 | `showOffcanvas` | ui/offcanvas.js:23 | Unified offcanvas display function. |
-| `showPage` | ui/home/homeHelp.js:110 | load one help page into the right pane (its <body> only). |
+| `showPage` | ui/home/homeHelp.js:111 | load one help page into the right pane (its <body> only). |
 | `showPanel` | ui/offcanvas.js:60 | Show #offcanvasPanel as it stands (a caller that filled it in itself uses this). |
 | `showPatternsCategories` | ui/gallery/galleryNav.js:235 | the gallery Patterns view: a frame per category of pictures. |
 | `showPatternScript` | ui/patterns/patternsMenuCmds.js:196 | shows the pattern script's source text. |
@@ -749,14 +750,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `toggleWeldAt` | ui/figures/figureWelds.js:135 | The right-click action. |
 | `toHexColor` | ui/controls/widgets/colorWidget.js:51 | Any CSS color text as "#rrggbb". |
 | `toObject` | ui/interactor.js:162 | canvas coordinates as the armed object's own coordinates (back through its layer transform). |
-| `topicNode` | ui/home/homeHelp.js:72 | one page in the tree. |
-| `topicsOf` | ui/home/homeHelp.js:78 | the topics of one help folder, A to Z by title. |
+| `topicNode` | ui/home/homeHelp.js:73 | one page in the tree. |
+| `topicsOf` | ui/home/homeHelp.js:79 | the topics of one help folder, A to Z by title. |
 | `toSafeName` | node/createFigureService.mjs:250 | Helpers |
 | `toUnits` | ui/figures/figurePrint.js:248 | A length in mm, shown in the print units: 3 decimals for inches, 1 for mm. |
 | `translated` | draw/shapers.js:112 | every point moved by dx, dy. |
 | `translateTransform` | draw/drawTransform.js:121 | The same transform, moved (dx, dy) canvas pixels. |
 | `translateWholeLayer` | ui/figures/figureWeldMove.js:131 | The fallback for a node with no real handle of its own. |
-| `treeData` | ui/home/homeHelp.js:91 | the jsTree nodes. |
+| `treeData` | ui/home/homeHelp.js:92 | the jsTree nodes. |
 | `trimmedRange` | draw/drawRegular.js:421 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
 | `unitName` | ui/figures/figurePrint.js:243 | "inches" or "millimetres", for questions. |
 | `updateDrawCaption` | ui/draw/drawMenuCmds.js:61 | Builds the full caption bar for a draw object tab. |

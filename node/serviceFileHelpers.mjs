@@ -2,7 +2,7 @@
    serviceFileHelpers.mjs  (Node.js)
    -----------------------------------------------------------
    Small file helpers shared by the request files: read and write JSON, check that a
-   directory or file exists, make a timestamp for a file name.
+   directory or file exists, make a timestamp for a file name, find a free file name.
    Called by the dispatcher in sketchpadService.mjs.
    =========================================================== */
 
@@ -89,6 +89,26 @@ export function assertFileExists(file, message) {
    makeTimestampForFilename()
 
    Returns: YYYYMMDD_HHMMSS
+----------------------------------------------------------- */
+/* -----------------------------------------------------------
+   freeFileName(dir, filename)
+
+   filename if dir has no file of that name; otherwise the first free one
+   of name_v2.ext, name_v3.ext, ... Used when archiving, so a file never
+   replaces an earlier archived file of the same name.
+----------------------------------------------------------- */
+export function freeFileName(dir, filename) {
+  if (!fs.existsSync(path.join(dir, filename))) return filename;
+  const { name, ext } = path.parse(filename);
+  for (let version = 2; ; version++) {
+    const candidate = name + "_v" + version + ext;
+    if (!fs.existsSync(path.join(dir, candidate))) return candidate;
+  }
+} // end freeFileName
+
+
+/* -----------------------------------------------------------
+   makeTimestampForFilename()
 ----------------------------------------------------------- */
 export function makeTimestampForFilename() {
 

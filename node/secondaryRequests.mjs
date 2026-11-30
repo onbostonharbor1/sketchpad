@@ -9,7 +9,7 @@
 import fs from "fs";
 import path from "path";
 import { assertSimpleName } from "./safePaths.mjs";
-import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync } from "./serviceFileHelpers.mjs";
+import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, freeFileName } from "./serviceFileHelpers.mjs";
 
 
 /* ===========================================================
@@ -141,8 +141,10 @@ export async function archiveSecondaryObject(payload = {}) {
   const archiveDir = path.join(primaryDir, "archive");
   if (!fs.existsSync(archiveDir)) fs.mkdirSync(archiveDir, { recursive: true });
 
-  const destPath = path.join(archiveDir, filename);
-  fs.renameSync(srcPath, destPath);
+  // An earlier archived file of the same name is kept: the new one becomes
+  // <name>_v2.<ext> (then _v3, ...).
+  const archivedAs = freeFileName(archiveDir, filename);
+  fs.renameSync(srcPath, path.join(archiveDir, archivedAs));
 
   const manifestPath = path.join(primaryDir, "manifest.json");
   if (fs.existsSync(manifestPath)) {
@@ -153,7 +155,7 @@ export async function archiveSecondaryObject(payload = {}) {
     }
   }
 
-  return { request: "archiveSecondaryObject", status: "ok" };
+  return { request: "archiveSecondaryObject", status: "ok", archivedAs };
 }
 
 

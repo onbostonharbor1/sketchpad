@@ -9,7 +9,7 @@
 import fs from "fs";
 import path from "path";
 import { RequestError, assertSimpleName, isInside, manifestRoots, MANIFEST_FOLDERS_ORIGINALS } from "./safePaths.mjs";
-import { readJsonFileSync, writeJsonFileSync, assertFileExists } from "./serviceFileHelpers.mjs";
+import { readJsonFileSync, writeJsonFileSync, assertFileExists, freeFileName } from "./serviceFileHelpers.mjs";
 
 
 /* ============================================================
@@ -444,10 +444,15 @@ function makeRootedPath(manifestDirAbs, entry) {
    Behavior:
      - resolve manifestPath safely inside allowed roots
      - baseDir = directory containing manifest.json
-     - move baseDir/<filename>  ->  baseDir/archive/<filename>
-     - remove manifest entry matching either:
+     - move baseDir/<filename>  ->  baseDir/archive/<filename>; if the
+       archive already has a file of that name, the new one is renamed
+       <name>_v2.<ext> (then _v3, ...), so nothing archived is replaced
+     - remove the manifest entry matching either:
          entry.path basename === filename
          OR entry.filename      === baseName(filename)
+       A file with no entry is archived all the same: since 4 November
+       2026 the lists come from the folders and manifests are only notes.
+     - returns archivedAs, the name it has in archive/
 =========================================================== */
 export async function archiveItem(payload) {
 
@@ -507,9 +512,7 @@ export async function archiveItem(payload) {
     return true;
   });
 
-  if (afterList.length === before) {
-    throw new RequestError("archiveItem: no manifest entry matched filename: " + filename);
-  }
+  const entryRemoved = afterList.length !== before;
 
   // Now move the file, then write the manifest. If the manifest cannot be
   // written, put the file back.
@@ -518,15 +521,18 @@ export async function archiveItem(payload) {
     fs.mkdirSync(archiveDirAbs, { recursive: true });
   }
 
-  const destAbs = path.join(archiveDirAbs, filename);
+  const archivedAs = freeFileName(archiveDirAbs, filename);
+  const destAbs = path.join(archiveDirAbs, archivedAs);
 
   fs.renameSync(srcAbs, destAbs);
 
-  try {
-    writeJsonFileSync(manifestAbs, afterList);
-  } catch (writeErr) {
-    fs.renameSync(destAbs, srcAbs);
-    throw writeErr;
+  if (entryRemoved) {
+    try {
+      writeJsonFileSync(manifestAbs, afterList);
+    } catch (writeErr) {
+      fs.renameSync(destAbs, srcAbs);
+      throw writeErr;
+    }
   }
 
   // Mirror the removal into ./home/manifest.json so the Home tab
@@ -555,7 +561,8 @@ export async function archiveItem(payload) {
     request: "archiveItem",
     status: "ok",
     manifestPath: manifestPathInput,
-    filename
+    filename,
+    archivedAs
   };
 
 } // end archiveItem

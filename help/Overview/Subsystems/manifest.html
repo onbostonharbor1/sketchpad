@@ -447,6 +447,17 @@ if (Object.prototype.hasOwnProperty.call(manifest.cache, "home")) {
     finds correct data on disk.
   </p>
 
+  <p>
+    The file moves to the folder's <span class="mono">archive/</span>. If the archive already
+    has a file of that name, the new one is renamed with a version number,
+    <span class="mono">name_v2.js</span>, then <span class="mono">_v3</span> and so on
+    (<span class="mono">freeFileName</span> in <span class="mono">node/serviceFileHelpers.mjs</span>),
+    so an earlier archived file is never replaced. A file with no manifest entry is archived
+    all the same (since 4 November 2026 the lists come from the folders); its manifest is then
+    left as it was. Saved Draw settings (<span class="mono">archiveSecondaryObject</span>) follow
+    the same naming rule. (30 November 2026.)
+  </p>
+
 
   <h2>6. Global reset operation</h2>
 
