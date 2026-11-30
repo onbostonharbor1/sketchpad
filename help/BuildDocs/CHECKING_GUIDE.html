@@ -68,7 +68,7 @@
 <hr>
 <h2>4. Errors</h2>
 <p><img src="/docs/images/check/02-error-bar-tick.png" alt="The red error bar with Tick" style="max-width:100%;border:1px solid #999"></p>
-<p><strong>T3.</strong> Press F12 to open the browser console, type <code>setTimeout(() =&gt; { throw new Error("probe") }, 0)</code> and press Enter. <em>See:</em> the red bar on every tab, as in the picture: "An error: Uncaught error: probe" with a <strong>Tick</strong> button, <strong>Tick all</strong> at the right, and "Written to the error log (Utilities &gt; Show Logs)". There is no Dismiss: an error goes when it is ticked.</p>
+<p><strong>T3.</strong> Press F12 to open the browser console, type <code>setTimeout(() =&gt; { throw new Error("probe") }, 0)</code> and press Enter. <em>See:</em> the red bar on every tab, as in the picture: "An error: Uncaught error: probe" with a <strong>Tick</strong> button and <strong>Tick all</strong> at the right. There is no Dismiss: an error goes when it is ticked. (A line under it appears only if the error could not be written to the log, or there are more errors than the bar shows.)</p>
 <p><strong>T3e.</strong> Make the error again before ticking. <em>See:</em> the same line now ends "[2 times]". The log (E2) has one line for each time, not two.</p>
 <p><strong>T3a.</strong> Press <strong>Tick</strong>. <em>See:</em> the red bar goes. Open utilities/logfiles/errors_&lt;today&gt;.txt in VS Code: a line "Acknowledged: Uncaught error: probe".</p>
 <p><strong>T3b.</strong> Make the same error again (repeat T3), then reload the page (F5). <em>See:</em> Home's yellow bar says "1 error is not yet ticked (Home &gt; Errors; latest last):", then the error with its time, the log's name, and <strong>Dismiss</strong>.</p>

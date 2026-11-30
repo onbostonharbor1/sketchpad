@@ -172,8 +172,9 @@ archimedeanSpiral are marked ambiguous, each with the reason.
 
 **T3.** Press F12 to open the browser console, type
 `setTimeout(() => { throw new Error("probe") }, 0)` and press Enter.
-*See:* the red bar on every tab, as in the picture: "An error: Uncaught error: probe" with a **Tick** button, **Tick all**
-at the right, and "Written to the error log (Utilities > Show Logs)". There is no Dismiss: an error goes when it is ticked.
+*See:* the red bar on every tab, as in the picture: "An error: Uncaught error: probe" with a **Tick** button and **Tick all**
+at the right. There is no Dismiss: an error goes when it is ticked. (A line under it appears only if the error could
+not be written to the log, or there are more errors than the bar shows.)
 
 **T3e.** Make the error again before ticking. *See:* the same line now ends "[2 times]". The log (E2) has one line for
 each time, not two.
