@@ -420,6 +420,10 @@ export async function saveActiveDrawObjectAsSecondary(menuContext) {
 
   const thumbBase64 = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
   await saveSecondary(primaryId, name, payload, thumbBase64);
+  // The object now has saved settings: its item in Draw > Categories gets
+  // the ">" button the next time the list is shown.
+  const { updateSecondariesDiscovery } = await import("/ui/draw/drawNav.js");
+  await updateSecondariesDiscovery();
   alert("Secondary object created.");
 
 } // end saveActiveDrawObjectAsSecondary
@@ -477,6 +481,9 @@ export async function archiveActiveSecondaryObject(menuContext) {
 
   await archiveSecondary(info.secondary.primaryId, info.secondary.filename);
   delete info.secondary;
+  // The last saved setting may have gone: the ">" button follows.
+  const { updateSecondariesDiscovery } = await import("/ui/draw/drawNav.js");
+  await updateSecondariesDiscovery();
   await resetActiveDrawObject();
   alert("Archived.");
 

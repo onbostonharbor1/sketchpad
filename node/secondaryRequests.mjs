@@ -190,28 +190,23 @@ export async function getSecondaryManifest(payload = {}) {
    TASK: getPrimaryObjectsWithSecondaries
 =========================================================== */
 export async function getPrimaryObjectsWithSecondaries() {
+  // Every folder under drawRegistry/ whose manifest.json lists at least one
+  // saved setting. The folders themselves are read, not directoryRegistry.json:
+  // that list gained a name only when Save created the folder, so an object
+  // whose folder already existed (for its picture, images/) never got its
+  // ">" button (30 November 2026).
   const registryRoot = path.resolve("./drawRegistry");
-  const registryFile = path.join(registryRoot, "directoryRegistry.json");
-
-  let ids = [];
-  if (fs.existsSync(registryFile)) {
+  const withSecondaries = [];
+  for (const dirent of fs.readdirSync(registryRoot, { withFileTypes: true })) {
+    if (!dirent.isDirectory()) continue;
+    const manifestPath = path.join(registryRoot, dirent.name, "manifest.json");
+    if (!fs.existsSync(manifestPath)) continue;
     try {
-      ids = readJsonFileSync(registryFile);
+      const m = readJsonFileSync(manifestPath);
+      if (Array.isArray(m) && m.length > 0) withSecondaries.push(dirent.name);
     } catch {}
   }
-
-  if (!Array.isArray(ids)) ids = [];
-
-  const withSecondaries = [];
-  for (const id of ids) {
-    const manifestPath = path.join(registryRoot, id, "manifest.json");
-    if (fs.existsSync(manifestPath)) {
-       try {
-         const m = readJsonFileSync(manifestPath);
-         if (Array.isArray(m) && m.length > 0) withSecondaries.push(id);
-       } catch {}
-    }
-  }
+  withSecondaries.sort();
 
   return {
     request: "getPrimaryObjectsWithSecondaries",
