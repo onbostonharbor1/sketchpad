@@ -175,6 +175,10 @@ r = await call("writePatternThumbnail", { category: cat, filename: "zzthumb", pn
 check("writePatternThumbnail valid", r.status === 200 && exists("patterns", cat, "images", "thumb_zzthumb.png"), "status " + r.status + " " + (r.json && r.json.error));
 r = await call("saveSecondaryObject", { primaryId: "parabola", name: "smoke1", payload: { a: 1 }, thumbBase64: "AAAA" });
 check("saveSecondaryObject valid", r.status === 200 && exists("drawRegistry", "parabola", "smoke1.json"), "status " + r.status + " " + (r.json && r.json.error));
+// An object whose folder already exists (cycloid has images/) gets its ">" button too.
+r = await call("saveSecondaryObject", { primaryId: "cycloid", name: "smokeC", payload: { a: 1 }, thumbBase64: "AAAA" });
+r = await call("getPrimaryObjectsWithSecondaries", {});
+check("getPrimaryObjectsWithSecondaries finds an object whose folder already existed", r.status === 200 && r.json.ids.includes("cycloid") && r.json.ids.includes("parabola"), JSON.stringify(r.json));
 r = await call("readSecondaryObject", { primaryId: "parabola", filename: "smoke1.json" });
 check("readSecondaryObject valid", r.status === 200 && r.json.content && r.json.content.a === 1, "status " + r.status);
 r = await call("getSecondaryManifest", { primaryId: "parabola" });
