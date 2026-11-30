@@ -221,12 +221,22 @@ export async function editPatternsManifestItem(info) {
 
   if (!ok) return;
 
-  manifest.invalidate("patterns");
+  // Read the list again without its refresh callback, which would redraw at
+  // the old position first.
+  await manifest.reread("patterns");
   manifest.invalidate("home");
 
   const { initPatternsTab, restorePatternsTab } = await import("/ui/patterns/patterns.js");
 
   if (uiState.patterns?.saved?.view === "pattern") {
+    // A new title can move the item in the sorted list: stay on the same
+    // file, at its new place, not on whatever now has its old place.
+    const list = manifest.getCategoryMap("patterns")?.[uiState.patterns.saved.activeCategory] || [];
+    const newIndex = list.findIndex((entry) => entry && entry[info.matchField] === info.matchValue);
+    if (newIndex >= 0) {
+      uiState.patterns.saved.activeItem = newIndex;
+      uiState.patterns.activeItem       = newIndex;
+    }
     await restorePatternsTab();
   } else {
     await initPatternsTab(true);

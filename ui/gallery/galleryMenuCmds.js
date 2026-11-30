@@ -297,6 +297,12 @@ export async function refreshGalleryFromManifestEdit() {
       }
     } else {
       uiState.gallery.activeItem = found;
+      // A new title can move the item in the sorted list: show it at its
+      // new place, not whatever now has its old place.
+      if (uiState.gallery.saved?.view === "results") {
+        uiState.gallery.saved.index = list.indexOf(found);
+        sessionStorage.setItem("sketchpad.gallery.saved", JSON.stringify(uiState.gallery.saved));
+      }
     }
   }
 
