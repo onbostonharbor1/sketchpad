@@ -2502,8 +2502,72 @@ const roseDraw = await page.evaluate(() => {
   let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
   return { ink: n, sliders: [...document.querySelectorAll("#action input[type=range]")].length, stitch: !!document.querySelector("#action select") };
 });
-if (roseDraw.ink < 500 || roseDraw.sliders < 6 || !roseDraw.stitch) problems.push("[draw rose] " + JSON.stringify(roseDraw));
+if (roseDraw.ink < 500 || roseDraw.sliders < 4 || !roseDraw.stitch) problems.push("[draw rose] " + JSON.stringify(roseDraw));
+
+/* Outline tick box and the stitch groups (2026-12-02): Skip shows only for
+   Chords and Factor only for Times table; a hidden value is kept; Sweep
+   offers only the sliders on screen; Outline draws the shape under the
+   stitch lines; an old object with stitch "outline" reads as None plus
+   Outline. The same in a Figures layer panel. */
+stage = "outline and stitch groups";
+{
+  const shownKeys = () => page.evaluate(() => [...document.querySelectorAll("#action [id^='tab-draw-']")].map((e) => e.id.replace("tab-draw-", "")));
+  const ink = () => page.evaluate(() => {
+    const c = window.drawCanvas, d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n;
+  });
+  const sweepKeys = () => page.evaluate(async () => {
+    const { sweepableSettings } = await import("/ui/draw/drawSweep.js");
+    return sweepableSettings(uiState.draw.tabs[uiState.draw.activeSubtab]).map((s) => s.key);
+  });
+  const atNone = { keys: await shownKeys(), sweep: await sweepKeys(), outline: await page.isChecked("#tab-draw-outline"), ink: await ink() };
+  await page.selectOption("#tab-draw-stitch", "chords"); await page.waitForTimeout(500);
+  const atChords = { keys: await shownKeys(), sweep: await sweepKeys() };
+  await page.evaluate(() => { const r = document.getElementById("tab-draw-skip"); r.value = 7; r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); });
+  await page.waitForTimeout(300);
+  const chordsInk = await ink();
+  await page.uncheck("#tab-draw-outline"); await page.waitForTimeout(400);
+  const chordsNoOutline = await ink();
+  await page.selectOption("#tab-draw-stitch", "timesTable"); await page.waitForTimeout(500);
+  const atTimes = { keys: await shownKeys(), sweep: await sweepKeys() };
+  await page.selectOption("#tab-draw-stitch", "chords"); await page.waitForTimeout(500);
+  const skipKept = await page.inputValue("#tab-draw-skip");
+  await page.selectOption("#tab-draw-stitch", "none"); await page.waitForTimeout(500);
+  const neither = await ink();
+  const upgraded = await page.evaluate(async () => {
+    const { makeDrawInstance } = await import("/ui/draw/drawInstance.js");
+    const old = makeDrawInstance(window.drawRegistry.rose, { ...structuredClone(window.drawRegistry.rose.params), stitch: "outline", outline: undefined });
+    old.init();
+    return { stitch: old.params.stitch, outline: old.params.outline };
+  });
+  await page.check("#tab-draw-outline"); await page.waitForTimeout(300);   // leave Rose as it opens
+  const has = (list, k) => list.includes(k);
+  if (has(atNone.keys, "skip") || has(atNone.keys, "factor") || !has(atNone.keys, "outline") || has(atNone.sweep, "skip") || !atNone.outline || atNone.ink < 300
+      || !has(atChords.keys, "skip") || has(atChords.keys, "factor") || !has(atChords.sweep, "skip")
+      || has(atTimes.keys, "skip") || !has(atTimes.keys, "factor") || !has(atTimes.sweep, "factor") || has(atTimes.sweep, "skip")
+      || skipKept !== "7" || !(chordsNoOutline < chordsInk) || neither !== 0
+      || upgraded.stitch !== "none" || upgraded.outline !== true) {
+    problems.push("[outline and stitch groups] " + JSON.stringify({ atNone, atChords, atTimes, skipKept, chordsInk, chordsNoOutline, neither, upgraded }));
+  }
+}
 await page.click("#figures-tab"); await page.waitForTimeout(800);       // the next stage starts on Figures
+
+stage = "stitch groups in a figure layer";
+{
+  await newFigure();
+  await page.click("#figureInsert_polygon"); await page.waitForTimeout(400);
+  const keys = () => page.evaluate(() => [...document.querySelectorAll("#action [id^='tab-draw-']")].map((e) => e.id.replace("tab-draw-", "")));
+  const before = await keys();
+  await page.selectOption("#tab-draw-stitch", "chords"); await page.waitForTimeout(500);
+  const after = await keys();
+  const stitch = await page.evaluate(() => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    return t.instances[0].params.stitch;
+  });
+  if (before.includes("skip") || !before.includes("outline") || !after.includes("skip") || after.includes("factor") || stitch !== "chords") {
+    problems.push("[stitch groups in a figure layer] " + JSON.stringify({ before, after, stitch }));
+  }
+}
 
 /* Stepping in Figures: the whole figure in drawing order, then the active layer only. */
 stage = "stepping in figures";
@@ -2782,4 +2846,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, stepping in figures, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), stepping in figures, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

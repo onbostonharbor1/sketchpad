@@ -12,7 +12,7 @@
 <p class="note">Written 5 November 2026. Code: <code>draw/curves.js</code> (the points), <code>draw/ringObject.js</code>
 (the maker), one small file per object in <code>drawRegistry/</code>. Names: <code>docs/registryNames.md</code>.</p>
 
-<p>Twelve Draw objects, each a curve or shape whose points are stitched one of four ways. In Draw they are in the
+<p>Twelve Draw objects, each a curve or shape: its outline, stitched one of three ways, or both. In Draw they are in the
 categories <b>curves</b> and <b>shapes</b>. In Figures, the caption has <b>Rectangle</b>, <b>Polygon</b> and <b>Ellipse</b>
 buttons beside Line and Parabola, and a <b>Curve...</b> list.</p>
 
@@ -37,8 +37,13 @@ buttons beside Line and Parabola, and a <b>Curve...</b> list.</p>
 <li><b>Two handles.</b> The centre moves the whole object. The size handle (starting to the right) resizes it: its distance
 from the centre is the size. Moving the Size slider moves the size handle.</li>
 <li><b>Points:</b> how many points on the curve (3 to 400). These are where nails and discs go.</li>
-<li><b>Stitch:</b> Outline (each point to the next), Chords (each point to the one Skip further on), Times table (point i
-to point i &times; Factor, round the loop) or All pairs. These are the connectors of <code>draw/connectors.js</code>.</li>
+<li><b>Outline:</b> a tick box. The shape itself, each point joined to the next: the infrastructure line. It can be on
+with any stitch, or alone.</li>
+<li><b>Stitch:</b> None, Chords (each point to the one Skip further on), Times table (point i to point i &times; Factor,
+round the loop) or All pairs. These are the connectors of <code>draw/connectors.js</code>. Skip is shown only for Chords
+and Factor only for Times table (the control groups, <code>showsGroup</code> and <code>belongsToGroup</code>); a hidden
+value is kept. Sweep offers only the sliders on screen. Objects saved before 2026-12-02 with Stitch Outline open as
+Outline ticked, Stitch None.</li>
 <li>Colour and line width. Every line goes through <code>drawLine</code>, so Final mode, figure transforms, print aids and
 stepping all work.</li>
 <li><b>In Figures,</b> the curve's points are one arm: in points mode a disc can be put on any of them, and welded.</li>

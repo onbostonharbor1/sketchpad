@@ -4,7 +4,7 @@
    ============================================================
    A Lissajous figure: x = sin(a t + phase), y = sin(b t).
    The points come from lissajousPoints() in draw/curves.js; everything else (the
-   centre and size handles, steps, the stitch choice, colour, line width,
+   centre and size handles, steps, the outline tick box, the stitch choice, colour, line width,
    Figures discs) is made by makeRingObject() in draw/ringObject.js.
    Extra settings: a: 3, b: 2, phase: 90.
    ============================================================ */

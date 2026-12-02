@@ -111,7 +111,7 @@ T, H, L, K, O, C) are kept where the check is the same, so the details here and 
 **P. Curve library and shape palette** (76f3986). Twelve new Draw objects in two new categories: curves (Rose, Lissajous,
 Epicycloid, Hypocycloid, Astroid, Cardioid, Limacon, Superellipse, Archimedean Spiral) and shapes (Rectangle, Polygon,
 Ellipse). Each has a centre handle (moves it) and a size handle (resizes it; the Size slider follows, and moving the
-slider moves the handle), Points, Stitch (Outline, Chords with Skip, Times table with Factor, All pairs), colour and line
+slider moves the handle), Points, Outline (tick box), Stitch (None, Chords with Skip, Times table with Factor, All pairs; Skip and Factor shown only for their stitch), colour and line
 width, and its own setting. In Figures: Rectangle, Polygon and Ellipse buttons in the caption beside Line and Parabola,
 and a Curve... list; discs sit on any of a curve's points, and weld like any other disc. Names, including the three
 ambiguous ones (polygon, ellipse, archimedeanSpiral), are in `docs/registryNames.md`. Run Regenerate thumbnails for Draw

@@ -4,7 +4,7 @@
    ============================================================
    A rose curve: k petals for odd k, 2k for even k.
    The points come from rosePoints() in draw/curves.js; everything else (the
-   centre and size handles, steps, the stitch choice, colour, line width,
+   centre and size handles, steps, the outline tick box, the stitch choice, colour, line width,
    Figures discs) is made by makeRingObject() in draw/ringObject.js.
    Extra settings: k: 5.
    ============================================================ */

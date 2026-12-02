@@ -4,7 +4,7 @@
    ============================================================
    An ellipse outline, its points evenly spaced in angle.
    The points come from ellipsePoints() in draw/curves.js; everything else (the
-   centre and size handles, steps, the stitch choice, colour, line width,
+   centre and size handles, steps, the outline tick box, the stitch choice, colour, line width,
    Figures discs) is made by makeRingObject() in draw/ringObject.js.
    Extra settings: ratio: 0.6.
    ============================================================ */

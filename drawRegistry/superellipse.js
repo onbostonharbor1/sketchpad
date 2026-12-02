@@ -4,7 +4,7 @@
    ============================================================
    |x|^p + |y|^p = 1: a circle at 2, a squircle at 4, a star below 1.
    The points come from superellipsePoints() in draw/curves.js; everything else (the
-   centre and size handles, steps, the stitch choice, colour, line width,
+   centre and size handles, steps, the outline tick box, the stitch choice, colour, line width,
    Figures discs) is made by makeRingObject() in draw/ringObject.js.
    Extra settings: power: 4.
    ============================================================ */

@@ -15,12 +15,19 @@
        object; [1] the size handle, whose distance from the centre is the
        size. Dragging the size handle resizes; moving the size slider
        moves the size handle.
-     Settings: steps (how many points on the curve), stitch (outline,
-       chords, times table or all pairs), skip (for chords), factor (for
-       the times table), colour and line width, plus the object's own.
-     Drawing: the points from spec.points(centre, size, steps, params),
-       joined by the connector the stitch setting names
-       (draw/connectors.js), every line through drawLine (drawPairs).
+     Settings: steps (how many points on the curve), outline (a tick
+       box), stitch (none, chords, times table or all pairs), skip (shown
+       only for chords), factor (shown only for the times table), colour
+       and line width, plus the object's own. Skip and factor are hidden
+       by the control groups (showsGroup on stitch, belongsToGroup on
+       each; ui/controls/builders/groupFilter.js).
+     Drawing: the outline is the shape itself, the infrastructure line;
+       the stitch lines are drawn over it by the connector the stitch
+       setting names (draw/connectors.js). Either, both or neither can
+       be on. Every line goes through drawLine (drawPairs).
+     Old files: before 2026-12-02 Outline was one of the stitch choices.
+       A saved object with stitch "outline" is read as stitch "none"
+       with the outline ticked (upgradeOldStitch), so it draws as it did.
      Infrastructure (Figures points mode): the curve's points are one arm,
        so a disc can sit on any of them.
 
@@ -39,20 +46,31 @@ import { polyline, chords, timesTable, allPairs } from "./connectors.js";
 import { drawPairs } from "./drawUtilities.js";
 
 const STITCHES = [
-  { value: "outline",    label: "Outline" },
-  { value: "chords",     label: "Chords (skip)" },
-  { value: "timesTable", label: "Times table (factor)" },
+  { value: "none",       label: "None" },
+  { value: "chords",     label: "Chords" },
+  { value: "timesTable", label: "Times table" },
   { value: "allPairs",   label: "All pairs" }
 ];
 
 
-/* pairsFor: the lines for a list of points, by the stitch setting. */
-function pairsFor(pts, p, closed) {
+/* upgradeOldStitch: an object saved when Outline was a stitch choice
+   (stitch "outline") becomes stitch "none" with the outline ticked. */
+function upgradeOldStitch(p) {
+  if (p.stitch === "outline") {
+    p.stitch  = "none";
+    p.outline = true;
+  }
+} // end upgradeOldStitch
+
+
+/* stitchPairs: the stitch lines for a list of points, by the stitch
+   setting; none for "none". */
+function stitchPairs(pts, p, closed) {
   if (p.stitch === "chords")     return chords(pts, { skip: p.skip, wrap: closed });
   if (p.stitch === "timesTable") return timesTable(pts, { factor: p.factor });
   if (p.stitch === "allPairs")   return allPairs(pts);
-  return polyline(pts, { close: closed });
-} // end pairsFor
+  return [];
+} // end stitchPairs
 
 
 /* makeRingObject: a complete registry object from a spec (see the header). */
@@ -80,7 +98,8 @@ export function makeRingObject(spec) {
       midpoint:  { x: 300, y: 300 },
       size,
       steps:     spec.steps ?? 120,
-      stitch:    "outline",
+      outline:   true,
+      stitch:    "none",
       skip:      10,
       factor:    2,
       color:     "#0044cc",
@@ -92,9 +111,10 @@ export function makeRingObject(spec) {
     controls: {
       size:      { widget: "range", min: 20, max: 400, step: 5, label: "Size:" },
       steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Points:" },
-      stitch:    { widget: "select", options: STITCHES, label: "Stitch:" },
-      skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip:" },
-      factor:    { widget: "range", min: -10, max: 10, step: 0.1, label: "Factor:" },
+      outline:   { widget: "checkbox", label: "Outline" },
+      stitch:    { widget: "select", options: STITCHES, label: "Stitch:", showsGroup: true },
+      skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip:", belongsToGroup: "chords" },
+      factor:    { widget: "range", min: -10, max: 10, step: 0.1, label: "Factor:", belongsToGroup: "timesTable" },
       ...(spec.controls || {}),
       color:     { widget: "colorPicker", label: "Color:" },
       lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line wid.:" }
@@ -103,6 +123,7 @@ export function makeRingObject(spec) {
     /* init: the two handles, from the midpoint and the size, if not set yet. */
     init() {
       const p = this.params;
+      upgradeOldStitch(p);
       if (p.points.length === 0) {
         p.points.push({ x: p.midpoint.x, y: p.midpoint.y });
         p.points.push({ x: p.midpoint.x + p.size, y: p.midpoint.y });
@@ -136,10 +157,15 @@ export function makeRingObject(spec) {
       return spec.points(p.points[0], p.size, p.steps, p);
     },
 
-    /* draw: the points, stitched by the stitch setting. */
+    /* draw: the outline if ticked, then the stitch lines. An old file is
+       upgraded here too, in case it is drawn before init runs. */
     draw() {
       const p = this.params;
-      drawPairs(pairsFor(this.curvePoints(), p, spec.closed !== false), p.color, p.lineWidth);
+      upgradeOldStitch(p);
+      const pts    = this.curvePoints();
+      const closed = spec.closed !== false;
+      if (p.outline) drawPairs(polyline(pts, { close: closed }), p.color, p.lineWidth);
+      drawPairs(stitchPairs(pts, p, closed), p.color, p.lineWidth);
     },
 
     /* infrastructure: the curve's points as one arm, for discs in Figures. */

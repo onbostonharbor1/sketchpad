@@ -28,16 +28,22 @@ import { resetCanvas }            from "/draw/drawState.js";
 import { makeDrawInstance }       from "/ui/draw/drawInstance.js";
 import { drawActiveTab }          from "/ui/draw/drawRunner.js";
 import { showOffcanvas }          from "/ui/offcanvas.js";
+import { filterControlsByActiveGroups } from "/ui/controls/builders/groupFilter.js";
 
 const PICTURE = 140;   // pixels across each picture in the panel
 
 
-// The settings a sweep can run over: every slider (range control), as
-// { key, label, min, max, step }.
+// The settings a sweep can run over: every slider (range control) that is
+// on screen now, as { key, label, min, max, step }. A slider hidden by its
+// group (belongsToGroup, e.g. Skip when Stitch is not Chords) is left out;
+// the same filter the controls use decides (groupFilter.js).
 export function sweepableSettings(info) {
   const controls = info?.drawRegistry?.controls || {};
+  const shown    = new Set(filterControlsByActiveGroups(
+    Object.keys(controls).map((key) => ({ key })), info).map((item) => item.key));
   return Object.entries(controls)
     .filter(([key, def]) => def && def.widget === "range" && typeof info.parameters?.[key] === "number")
+    .filter(([key]) => shown.has(key))
     .map(([key, def]) => ({ key, label: String(def.label || key).replace(/:\s*$/, ""),
                             min: Number(def.min), max: Number(def.max), step: Number(def.step) || 1 }));
 } // end sweepableSettings

@@ -4,7 +4,7 @@
    ============================================================
    A circle rolling round the outside of a circle: lobes cusps.
    The points come from epicycloidPoints() in draw/curves.js; everything else (the
-   centre and size handles, steps, the stitch choice, colour, line width,
+   centre and size handles, steps, the outline tick box, the stitch choice, colour, line width,
    Figures discs) is made by makeRingObject() in draw/ringObject.js.
    Extra settings: lobes: 3.
    ============================================================ */

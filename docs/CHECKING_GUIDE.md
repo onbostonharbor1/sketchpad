@@ -330,9 +330,14 @@ moves to match.
 
 ![Rose stitched as a times table](/docs/images/check/11-draw-rose-times-table.png)
 
-**P15.** Change **Stitch**: Outline joins each point to the next; Chords joins each to the point Skip further on (move
+**P15.** Change **Stitch**: None draws no stitch lines; Chords joins each point to the point Skip further on (move
 Skip); Times table joins point i to point i x Factor (as in the picture; try negative and fractional Factors); All
-pairs joins every pair (slow above about 150 points).
+pairs joins every pair (slow above about 150 points). *See:* Skip is shown only for Chords and Factor only for Times
+table; the other values keep their settings while hidden (set Skip 7, switch to Times table and back: still 7).
+
+**P15a.** Untick and tick **Outline** with each stitch. *See:* the shape itself comes and goes under the stitch lines;
+Outline with Stitch None is the plain shape, as a new curve opens; neither leaves only the handles. Open **Sweep**
+with Stitch at None: Skip and Factor are not offered; set Chords and Skip is.
 
 **P16.** Try odd settings: Rose Petals 0, Superellipse Power 0.2, Polygon with Points 3. *See:* something odd is drawn,
 not nothing, and no red bar.
