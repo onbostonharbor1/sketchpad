@@ -52,7 +52,7 @@ path), say so and let him decide.
 - Reuse before inventing: understand the existing data flow, then reuse it or build something similar.
 - UI owns the definition; Draw owns the implementation. Controls live on the UI side and act by redefining
   the definition.
-- Draw registry objects reach the canvas only through `drawLine` (`draw/drawUtilities.js`). `drawState.final` is
+- Draw registry objects reach the canvas only through `drawLine` and, for circles, `drawCircle` (`draw/drawUtilities.js`). `drawState.final` is
   the only render-mode flag: when true, `drawLine` draws just the points.
 - Gallery scripts are an experimental playpen and are never promoted as-is. Promotion means pulling reusable
   code into draw files, then he minimizes it, then it becomes a registry file.

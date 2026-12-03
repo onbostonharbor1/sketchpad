@@ -979,6 +979,23 @@ if (arms[0].points.length !== 80 || arms[1].points.length !== 80) problems.push(
 node0 = arms[0].points[0];
 if (!near(node0.x, centers[0].x) || !near(node0.y, centers[0].y - 100)) problems.push("[7d linked circles] circle0 node 0: " + JSON.stringify(node0));
 
+// Linked Circles' circles go through drawCircle: each is one step of the stepping view.
+const circleStep = await page.evaluate(async () => {
+  const { startStepping, stopStepping } = await import("/ui/draw/drawStep.js");
+  const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+  const { drawState } = await import("/draw/drawState.js");
+  const id = uiState.figures.activeSubtab;
+  startStepping({ redraw: () => redrawFigure(id), activeLayer: () => 0 });
+  const circles = drawState.step.lines.filter((l) => l.radius !== undefined).length;
+  const slider = document.getElementById("drawStepSlider");
+  slider.value = "1";
+  slider.dispatchEvent(new Event("input"));
+  const text = document.getElementById("drawStepText").textContent;
+  stopStepping();
+  return { circles, text };
+});
+if (circleStep.circles !== 2 || !/circle at .*radius 100/.test(circleStep.text)) problems.push("[linked circles stepping] " + JSON.stringify(circleStep));
+
 // ---------------------------------------------------------------------------
 // Phase 8: welds
 // ---------------------------------------------------------------------------

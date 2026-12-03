@@ -116,10 +116,14 @@ function updateReadout() {
   slider.value = String(k);
   const line = step.lines[k - 1];
   const where = (p) => "(" + Math.round(p.x) + ", " + Math.round(p.y) + ")";
+  // A circle (drawCircle) has a center and a radius; a line has two ends.
+  const shape = !line ? "" : line.radius !== undefined
+    ? "circle at " + where(line.a) + ", radius " + Math.round(line.radius)
+    : where(line.a) + " to " + where(line.b);
   box.querySelector("#drawStepText").textContent = total === 0
     ? "This object drew no lines."
     : "Line " + k + " of " + total + (line.layer !== undefined ? " (layer " + (line.layer + 1) + ")" : "") + ": " +
-      where(line.a) + " to " + where(line.b) + ", " + line.color;
+      shape + ", " + line.color;
 } // end updateReadout
 
 

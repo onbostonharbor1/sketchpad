@@ -119,11 +119,8 @@ try {
   });
   const keys = await page.evaluate(() => Object.keys(window.drawRegistry));
   check(keys.every((k) => reg.includes(k + ": ")), "every registry object is listed");
-  // Known, reported to Barry 2 Nov 2026: Linked Circles strokes its circles
-  // itself (drawOneCircle), not through drawLine. Anything else is new.
   const flagged = keys.filter((k) => reg.split("\n").some((l) => l.startsWith(k + ": ") && !l.startsWith(k + ": OK")));
-  check(flagged.every((k) => k === "linkedCircles"), "no registry problems except the known Linked Circles one" +
-        (flagged.length ? " (flagged: " + flagged.join(", ") + ")" : ""));
+  check(flagged.length === 0, "no registry problems" + (flagged.length ? " (flagged: " + flagged.join(", ") + ")" : ""));
 
   console.log("7. Figure files");
   const fig = await page.evaluate(async () => {
@@ -142,6 +139,35 @@ try {
   check(fig.sound.length === 0, "a new empty figure passes the check");
   check(fig.broken.some((p) => p.includes("not in the draw registry")), "a layer not in the registry is named");
   check(fig.broken.some((p) => p.includes("twice")) && fig.broken.some((p) => p.includes("does not exist")), "a bad drawOrder is named");
+
+  console.log("7b. Damaged figure files are refused, with a message");
+  // Served from the test, so nothing is written under figures/.
+  const damaged = {
+    "cut short":          '{"layers": [',
+    "empty":              "",
+    "not a figure":       '{"a": 1}',
+    "a null layer":       '{"layers": [null], "points": [], "drawOrder": []}',
+    "a null point":       '{"layers": [], "points": [null], "drawOrder": []}',
+    "welds not a list":   '{"layers": [], "points": [], "drawOrder": [], "welds": 5}',
+    "an unknown object":  '{"layers": [{"id": "noSuchObject", "params": {}}], "points": [], "drawOrder": [0]}'
+  };
+  const alerts = [];
+  const readAlert = (d) => { alerts.push(d.message()); d.dismiss(); };
+  page.on("dialog", readAlert);
+  let fileNumber = 0;
+  for (const [what, body] of Object.entries(damaged)) {
+    const file = "damagedProbe" + (fileNumber++) + ".json";
+    await page.route("**/figures/Boxes/" + file, (r) => r.fulfill({ body, contentType: "application/json" }));
+    alerts.length = 0;
+    const opened = await page.evaluate(async (file) => {
+      const m = await import("/ui/figures/figuresSave.js");
+      try { return await m.openSavedFigure("Boxes", file); } catch (err) { return "threw: " + err.message; }
+    }, file);
+    await page.waitForTimeout(200);
+    check(opened === null && alerts.some((a) => a.includes(file)) && (await barText()).includes(file),
+          "damaged file (" + what + ") is refused, named in a message and on the error bar");
+  }
+  page.off("dialog", readAlert);
 
   console.log("8. The error checklist (Tier A step 3)");
   const pure = await page.evaluate(async () => {

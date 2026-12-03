@@ -26,7 +26,7 @@
    Exports:
      checkRegistryEntry(key, entry)       pure: a list of problem texts ([] when sound)
      checkDrawRegistry(registry)          the same for every object, each text prefixed with its key
-     checkDrawsThroughDrawLine(entry)     draws once; the canvas calls made outside drawLine
+     checkDrawsThroughDrawLine(entry)     draws once; the canvas calls made outside drawLine and drawCircle
    ------------------------------------------------------------ */
 
 import { makeDrawInstance } from "/ui/draw/drawInstance.js";
@@ -109,9 +109,9 @@ export function checkDrawRegistry(registry) {
    checkDrawsThroughDrawLine(entry)
    ------------------------------------------------------------
    The rule: registry objects reach the canvas only through drawLine
-   (draw/drawUtilities.js). This draws a private copy of the object once,
+   and drawCircle (draw/drawUtilities.js). This draws a private copy of the object once,
    at its default settings, and watches the canvas's stroke and fill. Each
-   call is looked up on the call stack: if drawLine is not on it, the call
+   call is looked up on the call stack: if neither is on it, the call
    was made some other way, and the function that made it is noted.
    Returns { calls, outside: [ "<function> x <count>" ] }.
    The canvas is cleared afterwards; the caller redraws what it needs.
@@ -125,7 +125,7 @@ export function checkDrawsThroughDrawLine(entry) {
   const watch = (name) => function (...args) {
     calls++;
     const stack = String(new Error().stack).split("\n").slice(2);   // drop "Error" and this function
-    if (!stack.some((l) => /\bdrawLine\b/.test(l))) {
+    if (!stack.some((l) => /\b(drawLine|drawCircle)\b/.test(l))) {
       const m = (stack[0] || "").match(/at (?:Object\.)?([\w$.]+)/);
       const who = (m ? m[1] : "(unknown)") + " (" + name + ")";
       outside.set(who, (outside.get(who) || 0) + 1);

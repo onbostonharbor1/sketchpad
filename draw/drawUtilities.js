@@ -6,8 +6,9 @@ displayPoint(pt, color)
   for highlighting vertices or interactive handles.
 
 drawCircle(midpoint, radius, color, width)
-- Renders a standard stroked circle based on a center Point and
-  radius. Respects current stroke styling.
+- A stroked circle. The one way besides drawLine that registry objects
+  reach the canvas: it follows the layer transform, bounds, time limit
+  and stepping view. It is drawn in "final" mode too, and gives no nails.
 
 drawLines(thing, lines, close)
 - Iterates through an array of Line objects and renders each one.
@@ -141,13 +142,32 @@ function displayPoint(pt, color = "red") {
   ctx.fill();
 }
 
-/* drawCircle: a stroked circle (not filled), mapped through the layer transform in Figures. */
+/* drawCircle: a stroked circle (not filled). For registry objects it is drawLine's partner: it notes the
+   circle's extent for the layer's bounds, maps the center through the layer transform (the radius is
+   unchanged), keeps the time limit and counts as one step in the stepping view. Final mode does not hide it. */
 function drawCircle(midpoint, radius, color = "black", width = 1) {
+  checkClock();
+  noteBounds({ x: midpoint.x - radius, y: midpoint.y - radius });
+  noteBounds({ x: midpoint.x + radius, y: midpoint.y + radius });
+  const c = mapPoint(midpoint);     // layer transform (Figures); identity elsewhere
+
+  // Stepping view: as for a line. The red mark is a wider red circle.
+  if (drawState.step && !drawState.step.box.isConnected) drawState.step = null;
+  if (drawState.step && drawState.step.counting !== false) {
+    const step = drawState.step;
+    step.count++;
+    step.lines.push({ a: { x: c.x, y: c.y }, radius, color, layer: step.layer });
+    if (step.count > step.limit) return;
+    if (step.count === step.limit) {
+      color = "#ff0000";
+      width = Math.max(3, width + 2);
+    }
+  }
+
   ctx.save();
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
   ctx.beginPath();
-  const c = mapPoint(midpoint);     // layer transform (Figures); identity elsewhere
   ctx.arc(c.x, c.y, radius, 0, (Math.PI / 180) * 360);
   ctx.stroke();
   ctx.restore();

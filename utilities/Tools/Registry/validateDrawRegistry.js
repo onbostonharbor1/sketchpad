@@ -131,8 +131,8 @@ function validate(key, textDiv) {
   const requiredFound   = problems.length ? [] : ["every required field, in the expected form"];
   const requiredMissing = problems.slice();
   if (drawing.error) requiredFound.push("drawing not checked here (it could not draw on this tab: " + drawing.error + ")");
-  else if (drawing.outside.length) requiredMissing.push("draws outside drawLine: " + drawing.outside.join(", "));
-  else requiredFound.push("draws only through drawLine (" + drawing.calls + " canvas calls)");
+  else if (drawing.outside.length) requiredMissing.push("draws outside drawLine and drawCircle: " + drawing.outside.join(", "));
+  else requiredFound.push("draws only through drawLine and drawCircle (" + drawing.calls + " canvas calls)");
   const optionalFound   = Object.keys(reg);
   const optionalMissing = [];
   // ---------------------------------------------------------
@@ -208,7 +208,7 @@ function showSummary(keys, textDiv) {
     const reg = window.drawRegistry[k];
     const problems = checkRegistryEntry(k, reg);
     const drawing  = drawingResult(reg);
-    if (!drawing.error && drawing.outside.length) problems.push("draws outside drawLine: " + drawing.outside.join(", "));
+    if (!drawing.error && drawing.outside.length) problems.push("draws outside drawLine and drawCircle: " + drawing.outside.join(", "));
     const note = drawing.error ? " (drawing not checked here: " + drawing.error + ")" : "";
     const line = document.createElement("div");
     line.textContent = k + ": " + (problems.length ? problems.join("; ") : "OK") + note;

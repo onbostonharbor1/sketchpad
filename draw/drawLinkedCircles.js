@@ -6,25 +6,12 @@
        * "pairwise"  (0->1, 1->2, …)
        * "ring"      (pairwise plus last->first)
        * "allToAll"  (every circle links to every other circle)
-   - Uses ctx directly (fail-fast)
+   - Circles go through drawCircle (they show in final mode too),
+     stitches through drawLine
    ------------------------------------------------------------ */
 
-import { drawLine } from "./drawUtilities.js";
+import { drawLine, drawCircle } from "./drawUtilities.js";
 import { Point }    from "/classes/classes.js";
-import { mapPoint, noteBounds } from "./drawTransform.js";
-
-// Circles use ctx.arc, so they have no endpoints. They are still drawn
-// in final mode; the stitches below follow drawState.final through drawLine.
-// A figure layer's transform (Phase 7b) moves and turns the circle's center;
-// the radius is unchanged. The circle's extent goes into the layer's bounds.
-function drawOneCircle(ctx, center, radius) {
-  noteBounds({ x: center.x - radius, y: center.y - radius });
-  noteBounds({ x: center.x + radius, y: center.y + radius });
-  const c = mapPoint(center);
-  ctx.beginPath();
-  ctx.arc(c.x, c.y, radius, 0, 2 * Math.PI);
-  ctx.stroke();
-} // end drawOneCircle
 
 /* circlePoints(center, radius, numPoints)
    ------------------------------------------------------------
@@ -88,9 +75,6 @@ export function drawLinkedCircles(thing) {
 
   if (!thing) throw new Error("drawLinkedCircles: thing is required");
 
-  const ctx = window.ctx;
-  if (!ctx) throw new Error("drawLinkedCircles: window.ctx is null");
-
   if (!thing.midpoints) {
     throw new Error("drawLinkedCircles: thing.midpoints is required");
   }
@@ -114,24 +98,14 @@ export function drawLinkedCircles(thing) {
   }
 
   // ------------------------------------------------------------
-  // Drawing style
-  // ------------------------------------------------------------
-  // These are applied once and remain in effect for everything
-  // drawn by this function (circles and linking stitches).
-  // ------------------------------------------------------------
-
-  ctx.strokeStyle = thing.color;
-  ctx.lineWidth   = thing.lineWidth;
-
-  // ------------------------------------------------------------
   // 1) Draw the base circles
   // ------------------------------------------------------------
-  // Each circle is drawn independently using drawOneCircle().
+  // Each circle is drawn independently with drawCircle().
   // This is purely visual structure; no linking occurs here.
   // ------------------------------------------------------------
 
   for (let k = 0; k < thing.midpoints.length; k++) {
-    drawOneCircle(ctx, thing.midpoints[k], thing.radius);
+    drawCircle(thing.midpoints[k], thing.radius, thing.color, thing.lineWidth);
   }
 
   // ------------------------------------------------------------
