@@ -1,0 +1,39 @@
+{
+  "name": "fooobar",
+  "id": "epicycloid",
+  "version": 1,
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "category": "curves",
+  "firstOrder": false,
+  "source": "secondary",
+  "tags": [
+    "roulette",
+    "spirograph"
+  ],
+  "description": "A circle rolling round the outside of a circle: lobes cusps.",
+  "params": {
+    "midpoint": {
+      "x": 297,
+      "y": 248.64999389648438
+    },
+    "size": 234,
+    "steps": 266,
+    "stitch": "timesTable",
+    "skip": 52,
+    "factor": -1.4,
+    "color": "#0044cc",
+    "lineWidth": 1,
+    "lobes": 3,
+    "points": [
+      {
+        "x": 297,
+        "y": 248.64999389648438
+      },
+      {
+        "x": 522,
+        "y": 314.6499938964844
+      }
+    ]
+  }
+}

@@ -12,103 +12,23 @@ Revised 28 November 2026: every line checked against the app on claude/tier-a.
 ## 1. Every tab still works
 
 ## 2. Home
-- [x] HM6 The yellow alert bar appears only when there are unticked errors or a manifest check found problems; Dismiss hides it
-- [x] T5b Checklist: Purge ticked asks first, then removes only the ticked lines; headings stay
-- [x] T5c Open home/checklist.md in VS Code: plain "- [ ]" lines; an edit there shows after switching subtabs
-- [x] T5d Home > Checklist: each section's heading shows in bold above its items; tick the last item of a section and its heading goes (Show all brings it back) (auto: test:errors)
-- [x] T5e Home > Checklist: Add item puts the new line at the end, under the bold heading Added Items, even when sections come after it in the file (auto: test:errors)
-- [x] T5f Home > Checklist: Purge ticked asks "Delete the N ticked item(s)?"; there is space after "Show all (ticked too)", above the New item box and above the list
-- [x] T4 Home > Notes: your notes, formatted, under one button, Edit; Edit opens the help editor with them; type a line, Save, close the window (X): the line shows on the tab (auto: test:errors)
-- [x] T4a Home > Notes: switch to another subtab and back: the notes are still there; there is no Open in VS Code and no Reload button
 
 ## 3. Home > Help
-- [x] H1 Help shows a contents tree on the left andas well as a page on the right (guide)
-- [x] H2 Three groups with counts: Design, Reflections, Build Documents
-- [x] H3 Design holds the Overview pages by subfolder (Design Notes, Subsystems, Tabs); open one: it shows on the right
-- [x] H4 Build Documents lists the docs/ documents A to Z (27, including registryNames)
-- [x] H5 Open TIERS under Build Documents: headings, tables and lists are formatted, not raw Markdown
-- [x] H6 Open a specification PDF under Build Documents: the PDF shows in the page; Open the PDF on its own opens it in a browser tab
-- [x] H7 New reflection: asks for a title, then opens the help editor on the new page
-- [x] H8 Type in the editor and Save: the text is kept; close the overlay; the reflection is listed by its title under Reflections
-- [x] H9 Choose a reflection and press Edit: the editor opens with its text; Save keeps the change
-- [x] H2a Home > Help now shows four groups: Design (42), Reflections, Build Documents (18) and Tutorials (22); documents are listed by their titles, not file names (TIERS is "What comes next in Sketchpad (Tier A)") (auto: test:errors)
-- [x] H10 Edit is open for a Design page and a Tutorial; Edit one, Save, close the window: the page shows your change
-- [x] H10a Choose a Build Documents page: Edit is greyed; rest the mouse on it: "Made from docs/NAME.md: edit that file in VS Code, then run npm run help:builddocs" (auto: test:errors)
-- [x] H10b Rest the mouse on a long title in the tree (the four "Checklist: what to check by hand on ..."): the full title appears (auto: test:errors)
-- [x] H10c Click the long-titled "What comes next in Sketchpad (Tier A)": the tree keeps its arrows and folder icons and does not shift sideways
-- [x] H11 New reflection... with the title of an existing one (About Reflections): "A reflection already uses the file About_Reflections.html. Choose another title."; nothing overwritten (auto: test:errors)
-- [x] H12 Add a word to any docs/*.md file in VS Code, save, run npm run help:builddocs in a terminal, click that document in Build Documents: your word shows
-- [x] H13 Build Documents > Registry names: the twelve curve and shape names; archimedeanSpiral, polygon and ellipse are marked Ambiguous, each with its reason
 
 ## 4. Errors
-- [x] T3 F12, Console, type setTimeout(() => { throw new Error("probe") }, 0) and Enter: a red bar "An error: Uncaught error: probe" with Tick, Tick all at the right, and "Written to the error log (Utilities > Show Logs)" (auto: test:errors)
-- [x] T3e Do the same again before ticking: the same line now ends "[2 times]"; it is written to the log once each time, not twice (auto: test:errors)
-- [x] T3a Press Tick: the red bar goes; utilities/logfiles/errors_<today>.txt has a line "Acknowledged: Uncaught error: probe" (auto: test:errors)
-- [x] T3b Make the error again and reload (F5): Home's yellow bar says "1 error is not yet ticked (Home > Errors; latest last):", the error with its time, and Dismiss (auto: test:errors)
-- [x] T3c Home > Errors: "1 open error, oldest first", the error with a checkbox; tick it: it goes (auto: test:errors)
-- [x] T3d Show all (ticked too): it is back, greyed and ticked; Purge ticked, OK: gone even with Show all; the log keeps every line plus "Purged: ..." (auto: test:errors)
-- [x] E2 Utilities > Tools > Stuff > Show Logs: the left column says "Error logs (newest first)" with dates; click today's: one line per error, each with its time (auto: test:errors)
 - [ ] E4 A figure layer that fails: test:errors breaks one on purpose; the red bar names the figure and layer and the other layers still draw (too hard to cause by hand) (auto: test:errors)
-- [x] E5 Utilities > Tools > Registry > Validate Draw Registry: "26 objects, 1 with problems"; only linkedCircles has one ("draws outside drawLine: drawOneCircle"); parametrics says "drawing not checked here" (auto: test:errors)
 - [ ] E6 Utilities > Tools > Registry > Check Figure Files: "Figure file check", one line per saved figure, OK or its problems, then "N figure file(s) in M categories" (auto: test:errors)
 
 ## 5. Lists from the folders (manifests are only notes now)
-- [x] L1 Patterns > Categories (11 frames), Gallery > Ideabook (9), Patterns (3), Scripts (14), Utilities > Tools (4), Lab (2): the categories and items you expect; nothing missing
-- [x] L1a Draw > Categories: 8 frames, including curves (9) and shapes (3); Chords in Ellipse, Circular Parabola and Parametrics have a ">" button (their saved settings), and no others
-- [x] L2 Home > Categories: frames Examine, favorite, fix, many, new, Queue, working, with the items you gave those statuses
-- [x] L3 In VS Code copy patterns/circles/armsInCircles.js to patterns/circles/test.js (no manifest edit); reload: Patterns > circles lists "test.js"
-- [ ] L4 Delete test.js and reload: it is gone; the rest of circles is fine; no red bar
-- [ ] L4a Copy a picture into gallery/Ideabook/ok (manifest untouched); reload: Gallery > Ideabook > ok lists it; delete it afterwards
-- [ ] L5 Patterns: open a pattern, caption menu v > Edit Manifest: change its title, Save: the list shows the new title; set a status (Queue): Home > Categories shows it under Queue
-- [ ] L6 Figures: make a figure, caption menu v > Save As... into a new category: Figures > Categories shows that category with the figure
-- [ ] L7 Open a test item, caption menu v > Archive: it leaves its list; its file is in the archive folder
-- [ ] L8 Home > Home Commands > Rebuild & Validate (also on Patterns Commands): a report appears under the button (auto: test:tabs)
-- [ ] L9 Gallery > Ideabook > a category: Next and Prev step through the pictures in the list's order
 
 ## 6. Draw
-- [ ] D1 Draw > Categories: open each of the 26 objects in turn: each draws; no red bar (auto: test:regression)
-- [ ] D2 Drag a red handle: the drawing follows; click a handle and press the arrow keys: 1 pixel a press, 10 with Shift (auto: test:tabs)
-- [ ] D3 Move a slider, pick a colour, change Stitch on a curve: the drawing changes at once
-- [ ] D4 Caption menu v: Save as PNG (a file downloads), Save as Pattern (it runs in Patterns), Copy Object, Reset Parameters (sliders back to their defaults)
-- [ ] D5 Caption menu v > Save as Secondary saves the current settings; the object then has a ">" button in its frame, which opens them
-- [ ] T2 Draw > Cycloid > caption menu v > Step through the drawing: the left column, under Draw Commands, shows "Step through the drawing", |< < > >|, a slider, "Line N of N: (x, y) to (x, y), blue" and Done stepping (auto: test:tabs)
-- [ ] T2a Press |<: one short line only, thick and red with a red dot at its start, "Line 1 of ..."; > adds the next; the slider grows and shrinks it; the readout matches the red line
-- [ ] T2b While stepping, move Radius: the drawing changes size and stepping carries on
-- [ ] T2c Done stepping: the whole drawing and the controls go; start again, click another tab and back: stepping has ended
-- [ ] F9 Caption menu v > Sweep a setting...: a side panel "Sweep a setting"; choose Setting, From, To, Pictures, press Sweep: one picture per value; click one: the object takes that value and the slider follows (auto: test:tabs)
-- [ ] T7 Sweep with a Second setting (Pictures 2): a grid, first setting across, second down, each picture labelled with both values; click one: both sliders take its values (auto: test:tabs)
-- [ ] T7a Sweep: type 3, 5, 8 in the first "or list" box: exactly three pictures, for 3, 5 and 8
 
 ## 7. Curve library and shape palette
-- [ ] P1 Draw > Categories: frame curves (Archimedean Spiral, Astroid, Cardioid, Epicycloid, Hypocycloid, Limacon, Lissajous, Rose, Superellipse) and frame shapes (Ellipse, Polygon, Rectangle)
-- [ ] P2 Rose: controls Size, Points, Stitch, Skip, Factor, Petals (k), Color, Line wid.; Petals 5 gives five petals, 4 gives eight
-- [ ] P3 Lissajous: a, b and Phase change the figure; a 3, b 2 is a pretzel
-- [ ] P4 Epicycloid: Lobes 3 gives three bumps outward; more lobes, more bumps
-- [ ] P5 Hypocycloid: Cusps 3 a curved triangle, 4 a four-pointed star, more a star with more points
-- [ ] P6 Astroid (a four-pointed star) and Cardioid (a heart) draw; they have no setting of their own
-- [ ] P7 Limacon: Loop 0.5 an oval, 1 a heart, 2 a loop inside a loop
-- [ ] P8 Superellipse: Power 2 a circle, 4 a rounded square, 1 a diamond, 0.5 a star with curved sides
-- [ ] P9 Archimedean Spiral: Turns changes the turns; the end is not joined back to the start
-- [ ] P10 Rectangle and Ellipse: Height / width changes the shape; Polygon: Sides (3 to 24)
-- [ ] P11 Any of them: drag the centre handle: the whole object moves
-- [ ] P12 Drag the size handle (the one to the right): the object resizes and the Size slider follows
-- [ ] P13 Move the Size slider: the size handle moves with it
-- [ ] P14 Points from 3 to 400: a coarse outline to a smooth one
-- [ ] P15 Stitch: Outline joins each point to the next; Chords (skip) to the point Skip further on; Times table (factor) point i to i x Factor (try negative and fractional); All pairs joins every pair
-- [ ] P16 Odd settings draw something odd, not nothing, and no red bar: Rose Petals 0, Superellipse Power 0.2, Polygon with Points 3
-- [ ] P17 Final mode shows only the points of a curve
-- [ ] P18 Figures > Categories > Create Figure: caption buttons Line, Parabola, Rectangle, Polygon, Ellipse, a Curve... list (9 curves), a Template... list, and v (auto: test:tabs)
-- [ ] P19 Press Rectangle, Polygon, Ellipse, then choose Rose in Curve...: four layers in the number strip, each drawn (auto: test:tabs)
-- [ ] P20 Tick Points Mode (left column): click on one of the active curve's points: a disc appears; untick, drag the curve's centre or size handle: the disc moves with it
-- [ ] P21 Put a disc on the rose and one on the polygon, weld them (right-click in Points Mode, or drop a handle on a handle): the weld mark (+) shows
-- [ ] P22 With Points Mode ticked: Line, Parabola, Rectangle, Polygon, Ellipse and Curve... are greyed; Template... is not (auto: test:tabs)
-- [ ] P23 Caption menu v > Print size... (8 inches), then Print template...: nails at the curve points on the sheets
-- [ ] P24 Save As..., close the figure's subtab, open it again from Figures > Categories: the same curves with the same settings
 - [ ] P25 Draw > Rose > caption menu v > Save as Pattern: the new pattern runs in Patterns
 - [ ] P26 Read draw/curves.js, draw/ringObject.js and drawRegistry/rose.js: plain enough to follow? Note anything unclear (Add item)
 
 ## 8. Figures
-- [ ] F1 Make a figure with two objects and a weld, Save As...; open the saved .json in VS Code: format 1, createdBy, units, scale, nail, and each layer has lid ("L1"...), objectVersion, role and includeInOutput; reopen it: everything as left
+- [x] F1 Make a figure with two objects and a weld, Save As...; open the saved .json in VS Code: format 1, createdBy, units, scale, nail, and each layer has lid ("L1"...), objectVersion, role and includeInOutput; reopen it: everything as left
 - [ ] F2 Draw > Cycloid: change Radius and Color; Figures: insert a Cycloid: it starts with the defaults, not your Draw values (auto: test:tabs)
 - [ ] F4 Two crossing lines, tick Points Mode: black open diamonds at each line's middle; click one: a disc lands exactly there (auto: test:tabs)
 - [ ] T11 Same figure: where the lines cross, a purple ring with a cross; click it: a disc lands exactly on the crossing; move a line: the disc stays on the crossing (auto: test:tabs)
@@ -224,7 +144,6 @@ Revised 28 November 2026: every line checked against the app on claude/tier-a.
 - [ ] CB4 Help > Design > Subsystems > Combinations reads clearly; gallery/Scripts/Combinations/combinable.md says 6 of 86 scripts can be combined (auto: test:combinable)
 
 ## 17. Start-up port check (16 November)
-- [ ] SP1 Start Sketchpad with sketchpad.bat as usual: it opens and works
 - [ ] SP2 With it running, double-click sketchpad.bat again: the second window says a port is in use (5173 and 5174) and stops; the first Sketchpad is unaffected
 - [ ] SP3 With only the Node service left running (close the Vite window), run sketchpad.bat: the check names port 5174 and stops
 - [ ] SP4 Close Sketchpad's windows the way you normally do, then start again: it starts; if it says a port is busy, find the stray node in Task Manager and note how you closed the window (Add item)
@@ -244,4 +163,4 @@ Revised 28 November 2026: every line checked against the app on claude/tier-a.
 - [ ] Thoroughly go over startup
 - [ ] Play with figure 83
 - [ ] Striningify Parametrics
-- [x] add item
+- [ ] Add animation similar to sweep

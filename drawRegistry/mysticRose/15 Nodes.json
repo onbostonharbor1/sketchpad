@@ -1,0 +1,32 @@
+{
+  "name": "15 Nodes",
+  "id": "mysticRose",
+  "version": 1,
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "category": "unicorns",
+  "firstOrder": false,
+  "source": "secondary",
+  "tags": [
+    "circular"
+  ],
+  "description": "Lines drawn to all nodes from each node in an ellipse",
+  "params": {
+    "midpoint": {
+      "x": 300,
+      "y": 300
+    },
+    "radius": 230,
+    "numNodes": 15,
+    "xScale": 1,
+    "yScale": 1,
+    "color": "#008080",
+    "lineWidth": 1,
+    "points": [
+      {
+        "x": 300,
+        "y": 300
+      }
+    ]
+  }
+}
