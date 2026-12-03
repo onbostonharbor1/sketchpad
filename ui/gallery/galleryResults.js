@@ -8,7 +8,7 @@
 
    Architectural rules:
      * Does NOT build or activate subtabs. That is galleryNav.js.
-     * Does NOT build the caption bar. That is galleryMenuCmds.js.
+     * Does NOT build the caption bar. That is galleryCommands.js.
      * Reads and writes galleryState.js via getters and setters.
      * All uiState writes go through this file for result-related
        state (activeDomain, activeCategory, activeItem, saved).
@@ -38,7 +38,7 @@ import {
   setCurrentIndex
 }                                 from "./galleryState.js";
 import { getGalleryCache }        from "/ui/gallery/gallery.js";
-import { updateGalleryCaption }   from "./galleryMenuCmds.js";
+import { setGalleryCaption }   from "./galleryCommands.js";
 import { nodeListIdeabookScripts } from "/ui/nodeLayer.js";
 
 
@@ -94,14 +94,14 @@ export async function showGalleryResultsImages(domain, category, startIndex) {
       sessionStorage.setItem("sketchpad.gallery.saved", JSON.stringify(uiState.gallery.saved));
 
       showGalleryImage(domain, category, list[i]);
-      updateGalleryCaption(domain, category);
+      setGalleryCaption(domain, category);
       markSelectedThumbnail("action", i);
     }
   );
 
   markSelectedThumbnail("action", idx);
   showGalleryImage(domain, category, list[idx]);
-  updateGalleryCaption(domain, category);
+  setGalleryCaption(domain, category);
 
 } // end showGalleryResultsImages
 
@@ -138,7 +138,7 @@ export async function showGalleryResultsScripts(category, index) {
   sessionStorage.setItem("sketchpad.gallery.saved", JSON.stringify(saved));
 
   await showGalleryScript(category, list[idx]);
-  updateGalleryCaption(DOMAIN_SCRIPTS, category);
+  setGalleryCaption(DOMAIN_SCRIPTS, category);
 
 } // end showGalleryResultsScripts
 
@@ -164,7 +164,7 @@ export async function showPrevGalleryItem(domain) {
 
   if (domain === DOMAIN_SCRIPTS) {
     await showGalleryResultsScripts(category, newIndex);
-    updateGalleryCaption(domain, category);
+    setGalleryCaption(domain, category);
     return;
   }
   // An Ideabook hint script is showing: go back to images, at the new one.
@@ -174,7 +174,7 @@ export async function showPrevGalleryItem(domain) {
   }
 
   showGalleryImage(domain, category, list[newIndex]);
-  updateGalleryCaption(domain, category);
+  setGalleryCaption(domain, category);
   markSelectedThumbnail("action", newIndex);
 
 } // end showPrevGalleryItem
@@ -209,7 +209,7 @@ export async function showNextGalleryItem(domain) {
     showGalleryImage(domain, category, list[newIndex]);
     markSelectedThumbnail("action", newIndex);
   }
-  updateGalleryCaption(domain, category);
+  setGalleryCaption(domain, category);
 
 } // end showNextGalleryItem
 
@@ -292,7 +292,7 @@ async function showGalleryScript(category, entry) {
        gallery/Ideabook/Pursuit/IMG_8500.JPG
        gallery/Ideabook/Pursuit/scripts/IMG_8500.js
    (with & , # ? % + ; in the image's name written as _: ideabookScriptName).
-   The caption's Run script button (galleryMenuCmds.js) is greyed when
+   The caption's Run script button (galleryCommands.js) is greyed when
    the image has none. Pressed, it draws the script on the canvas in place
    of the image and becomes "Show image". Prev and Next go back to images.
    ============================================================ */
@@ -341,7 +341,7 @@ export async function toggleIdeabookScript(category) {
       enableControls: true
     });
   } finally {
-    updateGalleryCaption(domain, category);
+    setGalleryCaption(domain, category);
   }
 } // end toggleIdeabookScript
 

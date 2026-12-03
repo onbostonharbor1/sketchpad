@@ -10,7 +10,7 @@
      * Does NOT own the TabSpec, init(), or restore(). home.js.
      * Does NOT load or parse the manifest. homeManifest.js.
      * Does NOT render results. homeResults.js.
-     * Does NOT build caption bars or commands panels. homeMenuCmds.js.
+     * Does NOT build caption bars or commands panels. homeCommands.js.
      * Reads homeManifestGrouped from homeState.js via getter.
 
    Exports:
@@ -309,7 +309,7 @@ function buildHomeCategoryDescriptor(grouped) {
 
             switchHomeView(HOME_VIEW_RESULTS);
 
-            import("/ui/home/homeMenuCmds.js").then((m) => {
+            import("/ui/home/homeCommands.js").then((m) => {
               m.setHomeCaptionForResult(entry);
             });
           }

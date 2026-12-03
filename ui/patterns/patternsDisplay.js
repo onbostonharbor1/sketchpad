@@ -8,7 +8,7 @@
 
    Architectural rules:
      * Does NOT build or activate subtabs. That is patternsNav.js.
-     * Does NOT build the caption bar. That is patternsMenuCmds.js.
+     * Does NOT build the caption bar. That is patternsCommands.js.
      * Reads and writes patternsState.js via getters and setters.
      * All uiState writes go through this file for pattern-related
        state (activeCategory, activeItem, saved).
@@ -25,7 +25,7 @@ import { manifest }                             from "/ui/manifest.js";
 import { renderThumbnailGrid, markSelectedThumbnail } from "/ui/thumbnails.js";
 import { getCurrentCategory, getCurrentIndex,
          setCurrentCategory, setCurrentIndex }  from "./patternsState.js";
-import { updatePatternsCaption }                from "./patternsMenuCmds.js";
+import { setPatternsCaption }                from "./patternsCommands.js";
 import { addPatternSubtab }                     from "./patternsNav.js";
 
 
@@ -124,7 +124,7 @@ export async function showSelectedPattern(category, index) {
   }
 
   renderPatternThumbGrid(category);
-  updatePatternsCaption(category, item, helpKey);
+  setPatternsCaption(category, item, helpKey);
   addPatternSubtab(category);
 
 } // end showSelectedPattern

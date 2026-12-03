@@ -28,7 +28,7 @@ Figures that are about the tab rather than the drawing.</p>
 </ul>
 
 <h2>14.1 Home: state, Categories, Results</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/home/home.js (HomeTabSpec, <code>initHomeTab</code>, <code>restoreHomeTab</code>, <code>ensureHomeSavedState</code>), homeState.js (<code>incrementHomeResultsRenderToken</code>), homeNav.js, homeResults.js (<code>renderHomeResults</code>, <code>isImagePath</code>, <code>deriveHomeOriginFromPath</code>), homeMenuCmds.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/home/home.js (HomeTabSpec, <code>initHomeTab</code>, <code>restoreHomeTab</code>, <code>ensureHomeSavedState</code>), homeState.js (<code>incrementHomeResultsRenderToken</code>), homeNav.js, homeResults.js (<code>renderHomeResults</code>, <code>isImagePath</code>, <code>deriveHomeOriginFromPath</code>), homeCommands.js, homeActions.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Home remembers its view and the item open in <code>uiState.home.saved</code>. Categories shows one frame per status. Clicking an
 item either shows it in Results (a script runs on the canvas, a picture shows in #text) or launches another tab (a Draw object,
 a figure). Results uses a render token: each render takes a number, and a slow earlier render that finishes late sees its number
@@ -53,14 +53,14 @@ has its own Dismiss, remembered for the present count or log.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where a dismissed part is remembered.</p></div>
 
 <h2>14.4 Draw as a tab</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/draw/draw.js, drawNav.js, drawMenuCmds.js (<code>wireDrawCommandsButton</code>), drawCategories.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/draw/draw.js, drawNav.js, drawCommands.js (<code>wireDrawCommandsButton</code>), drawActions.js, drawCategories.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Draw keeps a subtab per open object, marks changed ones, validates saved-settings subtabs whose files have gone, and has
 a Maintenance panel. Its restore path rebuilds the subtab bar and shows the active object as left.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open three objects, switch tabs, come back.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read <code>validateOpenSecondaryTabs</code> and say when it closes a subtab.</p></div>
 
 <h2>14.5 Patterns</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/patterns/patterns.js (PatternsTabSpec, <code>initPatternsTab</code>, <code>restorePatternsTab</code>, <code>rehydratePatternsState</code>), patternsNav.js, patternsDisplay.js (<code>renderPatternThumbGrid</code>, <code>showSelectedPattern</code>, <code>onPrev</code>, <code>onNext</code>), patternsMenuCmds.js, patternsState.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/patterns/patterns.js (PatternsTabSpec, <code>initPatternsTab</code>, <code>restorePatternsTab</code>, <code>rehydratePatternsState</code>), patternsNav.js, patternsDisplay.js (<code>renderPatternThumbGrid</code>, <code>showSelectedPattern</code>, <code>onPrev</code>, <code>onNext</code>), patternsCommands.js, patternsActions.js, patternsState.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Patterns lists categories, shows a picture grid for a category, runs a pattern on the canvas with its caption and
 controls, and steps with Prev and Next (wrapping round). The caption menu has Help, Show Script, Script history, Edit Manifest,
 thumbnail and Archive.</p></div>
@@ -68,7 +68,7 @@ thumbnail and Archive.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where Prev wraps from the first to the last.</p></div>
 
 <h2>14.6 Gallery</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/gallery/gallery.js (<code>ensureGalleryCacheLoaded</code>, <code>getGalleryCache</code>), galleryNav.js, galleryResults.js (<code>showGalleryResultsImages</code>, <code>showGalleryResultsScripts</code>, <code>showGalleryImage</code>, <code>showGalleryScript</code>, <code>normalizeGalleryEntryPath</code>), galleryMenuCmds.js, galleryState.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/gallery/gallery.js (<code>ensureGalleryCacheLoaded</code>, <code>getGalleryCache</code>), galleryNav.js, galleryResults.js (<code>showGalleryResultsImages</code>, <code>showGalleryResultsScripts</code>, <code>showGalleryImage</code>, <code>showGalleryScript</code>, <code>normalizeGalleryEntryPath</code>), galleryCommands.js, galleryActions.js, galleryState.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Three areas share one cache: Ideabook and Patterns are pictures, Scripts are scripts. Results shows a picture in #text or
 runs a script on the canvas, with Prev and Next through the category; Ideabook images get the Run script button when a hint
 exists.</p></div>
@@ -76,7 +76,7 @@ exists.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find how an entry's path is turned into a URL.</p></div>
 
 <h2>14.7 Utilities</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/utilities/utilities.js (UtilityTabSpec, <code>initUtilityTab</code>, <code>restoreUtilityTab</code>), utilitiesNav.js, utilitiesDisplay.js, utilitiesMenuCmds.js, utilitiesState.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/utilities/utilities.js (UtilityTabSpec, <code>initUtilityTab</code>, <code>restoreUtilityTab</code>), utilitiesNav.js, utilitiesDisplay.js, utilitiesCommands.js, utilitiesActions.js, utilitiesState.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Tools and Lab are categories of scripts; running one shows its drawing or its HTML result, the latter in the Result
 subtab. The Utilities Commands panel holds the timing tools.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Run Show Logs, then Validate Draw Registry.</p></div>

@@ -14,7 +14,7 @@
 
    Architectural rules:
      * Does NOT manage subtabs or tab switching. drawNav.js.
-     * Does NOT build caption bars or commands panels. drawMenuCmds.js.
+     * Does NOT build caption bars or commands panels. drawCommands.js.
      * Does NOT own TabSpec, init(), or restore(). draw.js.
      * Reads idsWithSecondaries via getter from drawTabState.js.
      * The secondaryAction callback delegates to showSecondaryOffcanvas()

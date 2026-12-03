@@ -8,7 +8,7 @@
 
    Architectural rules:
      * Does NOT build or activate subtabs. That is utilitiesNav.js.
-     * Does NOT build the caption bar. That is utilitiesMenuCmds.js.
+     * Does NOT build the caption bar. That is utilitiesCommands.js.
      * Reads and writes utilitiesState.js via getters and setters.
 
    Exports:
@@ -25,7 +25,7 @@ import {
   setHasRunUtility,
   getHasRunUtility
 }                               from "./utilitiesState.js";
-import { updateUtilitiesCaption } from "./utilitiesMenuCmds.js";
+import { setUtilitiesCaption } from "./utilitiesCommands.js";
 import {
   setUtilitySubtabs,
   activateUtilitySubtab
@@ -161,7 +161,7 @@ export async function runUtilityEntry(subtab, category, entry) {
       throw new Error("runUtilityEntry: invalid subtab '" + String(subtab) + "'");
     }
 
-    updateUtilitiesCaption({
+    setUtilitiesCaption({
       title:        entry.title || entry.filename || "(untitled)",
       path:         category + "/" + entry.path,
       subtab,

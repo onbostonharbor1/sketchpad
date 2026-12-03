@@ -17,7 +17,7 @@
    What does NOT live here:
      * Subtab construction and category rendering -> gallery/galleryNav.js
      * Results display and prev/next navigation  -> gallery/galleryResults.js
-     * Caption bar, menu items, commands panel   -> gallery/galleryMenuCmds.js
+     * Caption bar, menu items, commands panel   -> gallery/galleryCommands.js
      * Shared module-level state variables       -> gallery/galleryState.js
    ============================================================ */
 
@@ -43,7 +43,7 @@ import {
   showGalleryResultsImages,
   showGalleryResultsScripts
 }                                from "/ui/gallery/galleryResults.js";
-import { wireGalleryCommandsButton } from "/ui/gallery/galleryMenuCmds.js";
+import { wireGalleryCommandsButton } from "/ui/gallery/galleryCommands.js";
 
 
 /* ============================================================

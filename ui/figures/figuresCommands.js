@@ -45,11 +45,7 @@ import { saveNailImage }          from "./figureImage.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { menuManager }              from "/ui/menuManager.js";
 import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
-import { setCommandsButtonLabel, setCommandsButtonHandler } from "/ui/commandsButton.js";
-import { showOffcanvas } from "/ui/offcanvas.js";
-import { formatRebuildReportShared } from "/ui/rebuildSync.js";
-import { nodeRebuildAndValidateManifests } from "/ui/nodeLayer.js";
-import { openHelpHomeOverlay }      from "/ui/help.js";
+import { setCommandsButtonLabel, setCommandsPanel } from "/ui/commandsButton.js";
 import { uiState }                  from "/ui/uiState.js";
 import { redrawFigure }                    from "./figureDraw.js";
 import { saveFigureTab, saveFigureAs, isSavedFigure, copyFigureTab, resetFigureTab, archiveFigureTab } from "./figuresSave.js";
@@ -59,12 +55,8 @@ import { hasUnsavedChanges }       from "./figureModel.js";
 /* ============================================================
    wireFiguresCommandsButton()
    ------------------------------------------------------------
-   The Commands button at the top left opens a slide-in panel
-   ("offcanvas", a Bootstrap term) for things that belong to the
-   Figures tab as a whole, not to one figure:
-     Rebuild & Validate  asks the Node service to rebuild every
-                         manifest, then reloads this tab
-     Help                closes the panel and opens the help overlay
+   The Commands panel (setCommandsPanel in commandsButton.js:
+   Rebuild & Validate, Help) with a section of its own:
      Editing, for every figure (2026-12-02; before, caption menu items):
        Hit radius        how close a points-mode click must be (px)
        Weld snap radius  how close a dropped handle must land to weld (px)
@@ -73,58 +65,16 @@ import { hasUnsavedChanges }       from "./figureModel.js";
    ============================================================ */
 export function wireFiguresCommandsButton() {
 
-  setCommandsButtonHandler(() => {
-    showOffcanvas({
-      title: "Figures Commands",
-      // buildBody is called with the panel's body element once the
-      // panel exists; it fills the body and wires the buttons.
-      buildBody(offcanvasBodyEl) {
-
-        offcanvasBodyEl.innerHTML = `
-          <div class="cmdButtonRow">
-            <button id="figuresRebuildValidateButton" class="cmdButton" type="button">
-              Rebuild &amp; Validate
-            </button>
-          </div>
-          <div class="cmdButtonRow">
-            <button id="figuresHelpButton" class="cmdButton" type="button">
-              Help
-            </button>
-          </div>
-          <div class="buttonSeparator"></div>
-          ${editingSettingsHtml()}
-          <div class="buttonSeparator"></div>
-          <div id="figuresRebuildReport"></div>
-        `;
-        wireEditingSettings();
-
-        document.getElementById("figuresRebuildValidateButton")
-          .addEventListener("click", async () => {
-            const out = document.getElementById("figuresRebuildReport");
-            out.textContent = "Running Global Rebuild...";
-
-            const report = await nodeRebuildAndValidateManifests();
-
-            // import() inside a function loads the module only when it is
-            // needed, here only after a rebuild. It also avoids an import
-            // loop at load time (figures.js imports this file).
-            const { syncSystemStateAfterRebuild } = await import("/ui/rebuildSync.js");
-            await syncSystemStateAfterRebuild();
-
-            const { initFiguresTab } = await import("./figures.js");
-            await initFiguresTab(false);
-
-            out.textContent = formatRebuildReportShared(report);
-          });
-
-        document.getElementById("figuresHelpButton")
-          .addEventListener("click", () => {
-            const closeBtn = document.querySelector('[data-bs-dismiss="offcanvas"]');
-            if (closeBtn) closeBtn.click();
-            openHelpHomeOverlay();
-          });
-      }
-    });
+  setCommandsPanel({
+    title:    "Figures Commands",
+    idPrefix: "figures",
+    refreshTab: async () => {
+      // Imported here: figures.js imports this file.
+      const { initFiguresTab } = await import("./figures.js");
+      await initFiguresTab(false);
+    },
+    settingsHtml: editingSettingsHtml,
+    wireExtra:    wireEditingSettings
   });
 
 } // end wireFiguresCommandsButton

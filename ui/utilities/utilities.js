@@ -18,18 +18,13 @@
    What does NOT live here:
      * Subtab construction and navigation     -> utilities/utilitiesNav.js
      * Category display and utility execution -> utilities/utilitiesDisplay.js
-     * Caption bar and menu items             -> utilities/utilitiesMenuCmds.js
+     * Caption bar and menu items             -> utilities/utilitiesCommands.js
      * Shared module-level state variables    -> utilities/utilitiesState.js
    ============================================================ */
 
 import { manifest }                          from "/ui/manifest.js";
-import { setCommandsButtonLabel, setCommandsButtonHandler } from "/ui/commandsButton.js";
-import { showOffcanvas } from "/ui/offcanvas.js";
+import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { clearDivs } from "/ui/uiUtilities.js";
-import { setInstrumenting, clearTimings, formatTimings } from "/ui/instrument.js";
-import { formatRebuildReportShared } from "/ui/rebuildSync.js";
-import { nodeRebuildAndValidateManifests }   from "/ui/nodeLayer.js";
-import { openHelpHomeOverlay }               from "/ui/help.js";
 import {
   resetUtilitiesState,
   setHasRunUtility,
@@ -39,8 +34,8 @@ import {
   setUtilitySubtabs,
   switchUtilityTab
 }                                            from "/ui/utilities/utilitiesNav.js";
+import { wireUtilitiesCommandsButton }       from "/ui/utilities/utilitiesCommands.js";
 import { displayUtilityResult }              from "/ui/utilities/utilitiesDisplay.js";
-import { hideOffcanvas } from "/ui/offcanvas.js";
 
 
 /* ============================================================
@@ -252,97 +247,6 @@ export async function refreshUtilitiesFromManifestEdit() {
   await restoreUtilityTab();
 
 } // end refreshUtilitiesFromManifestEdit
-
-
-/* ============================================================
-   buildUtilitiesOffcanvasHtml()
-   ============================================================ */
-/* buildUtilitiesOffcanvasHtml: the buttons of the Utilities Maintenance panel. */
-function buildUtilitiesOffcanvasHtml() {
-  return `
-    <div class="cmdButtonRow">
-      <button id="utilitiesRebuildValidateButton" class="cmdButton" type="button">
-        Rebuild &amp; Validate
-      </button>
-    </div>
-    <div class="cmdButtonRow">
-      <button id="utilitiesHelpButton" class="cmdButton" type="button">
-        Help
-      </button>
-    </div>
-    <div class="buttonSeparator"></div>
-    <div id="utilitiesRebuildReport" class="utilitiesRebuildReport"></div>
-    <div class="buttonSeparator"></div>
-    <label><input type="checkbox" id="utilitiesTimingsOn"> Record timings</label>
-    <div class="cmdButtonRow">
-      <button id="utilitiesTimingsShow" class="cmdButton" type="button">Show timings</button>
-      <button id="utilitiesTimingsClear" class="cmdButton" type="button">Clear timings</button>
-    </div>
-    <pre id="utilitiesTimingsReport" class="utilitiesRebuildReport"></pre>
-  `;
-} // end buildUtilitiesOffcanvasHtml
-
-
-/* ============================================================
-   wireUtilitiesCommandsButton()
-   ============================================================ */
-/* wireUtilitiesCommandsButton: the Commands button opens the Utilities Maintenance panel. */
-export function wireUtilitiesCommandsButton() {
-
-  setCommandsButtonHandler(() => {
-    showOffcanvas({
-      title: "Utilities Maintenance",
-      buildBody(offcanvasBodyEl) {
-
-        if (!offcanvasBodyEl)
-          throw new Error("Utilities Commands: offcanvasBodyEl missing");
-
-        offcanvasBodyEl.innerHTML = buildUtilitiesOffcanvasHtml();
-
-        const btn = document.getElementById("utilitiesRebuildValidateButton");
-        if (!btn) throw new Error("wireUtilitiesCommandsButton: button missing");
-
-        btn.addEventListener("click", async () => {
-          const out = document.getElementById("utilitiesRebuildReport");
-          if (!out) throw new Error("wireUtilitiesCommandsButton: report div missing");
-
-          out.textContent = "Running Global Rebuild...";
-
-          const report = await nodeRebuildAndValidateManifests();
-
-          const { syncSystemStateAfterRebuild } = await import("/ui/rebuildSync.js");
-          await syncSystemStateAfterRebuild();
-
-          await initUtilityTab(false);
-
-          out.textContent = formatRebuildReportShared(report);
-        });
-
-        // Timings (ui/instrument.js)
-        const timingsOn     = document.getElementById("utilitiesTimingsOn");
-        const timingsShow   = document.getElementById("utilitiesTimingsShow");
-        const timingsClear  = document.getElementById("utilitiesTimingsClear");
-        const timingsReport = document.getElementById("utilitiesTimingsReport");
-        if (!timingsOn || !timingsShow || !timingsClear || !timingsReport)
-          throw new Error("wireUtilitiesCommandsButton: timings controls missing");
-
-        timingsOn.checked = uiState.instrument.on;
-        timingsOn.addEventListener("change", () => setInstrumenting(timingsOn.checked));
-        timingsShow.addEventListener("click", () => { timingsReport.textContent = formatTimings(); });
-        timingsClear.addEventListener("click", () => { clearTimings(); timingsReport.textContent = ""; });
-
-        const helpBtn = document.getElementById("utilitiesHelpButton");
-        if (!helpBtn) throw new Error("wireUtilitiesCommandsButton: utilitiesHelpButton missing");
-
-        helpBtn.addEventListener("click", () => {
-          hideOffcanvas();
-          openHelpHomeOverlay();
-        });
-      }
-    });
-  });
-
-} // end wireUtilitiesCommandsButton
 
 
 /* ============================================================

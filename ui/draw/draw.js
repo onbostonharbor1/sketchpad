@@ -20,7 +20,7 @@
      * Subtab construction, switching, secondaries  -> draw/drawNav.js
      * Category rendering                           -> draw/drawCategories.js
      * Shared module state (idsWithSecondaries)     -> draw/drawTabState.js
-     * Caption, action, menu commands, maintenance  -> draw/drawMenuCmds.js
+     * Caption, action, menu commands, maintenance  -> draw/drawCommands.js
    ============================================================ */
 
 import { uiState }                    from "/ui/uiState.js";
@@ -48,12 +48,11 @@ import {
 }                                           from "/ui/draw/drawCategories.js";
 import {
   clearDrawCaption,
-  updateDrawCaption,
+  setDrawCaption,
   setDrawAction,
-  buildDrawMenuItems,
-  copyActiveDrawObject,
   wireDrawCommandsButton
-}                                           from "/ui/draw/drawMenuCmds.js";
+}                                           from "/ui/draw/drawCommands.js";
+import { copyActiveDrawObject }             from "/ui/draw/drawActions.js";
 import { disarmInteractor } from "/ui/interactor.js";
 
 
@@ -77,7 +76,7 @@ export const DrawTabSpec = {
 
   buildSubtabs:          setDrawSubtabs,
   clearCaption:          clearDrawCaption,
-  buildCaptionForObject: updateDrawCaption,
+  buildCaptionForObject: setDrawCaption,
   buildText:             setDrawText,
   buildAction:           setDrawAction,
   buildSketchpad:        setDrawSketchpad
@@ -100,11 +99,10 @@ export const DrawController = {
   clearCanvas:          null, /* set by drawRunner at startup */
   setDrawAction,
   clearDrawCaption,
-  updateDrawCaption,
+  setDrawCaption,
   setDrawSketchpad,
   setDrawText,
   copyActiveDrawObject,
-  buildDrawMenuItems,
   collectRegistryEntries,
   groupEntriesByCategory,
   renderDrawCategories

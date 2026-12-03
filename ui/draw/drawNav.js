@@ -16,11 +16,11 @@
      * Does NOT own the TabSpec, init(), or restore(). draw.js.
      * Does NOT render category frames. drawCategories.js.
      * Does NOT build caption bars, menu items, or commands.
-       drawMenuCmds.js.
+       drawCommands.js.
      * Reads and writes idsWithSecondaries via drawTabState.js.
-     * updateDrawCaption(), setDrawAction(), and clearDrawCaption()
-       are called here but live in drawMenuCmds.js -- imported
-       statically since drawMenuCmds.js does NOT import drawNav.js
+     * setDrawCaption(), setDrawAction(), and clearDrawCaption()
+       are called here but live in drawCommands.js -- imported
+       statically since drawCommands.js does NOT import drawNav.js
        (no cycle).
 
    Exports:
@@ -45,10 +45,10 @@ import { drawActiveTab }                                        from "/ui/draw/d
 import { getIdsWithSecondaries, setIdsWithSecondaries }        from "./drawTabState.js";
 import { renderDrawCategories }                                from "./drawCategories.js";
 import {
-  updateDrawCaption,
+  setDrawCaption,
   clearDrawCaption,
   setDrawAction
-}                                                              from "./drawMenuCmds.js";
+}                                                              from "./drawCommands.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 
 
@@ -163,7 +163,7 @@ export function addDrawSubtab(item) {
     uiState.draw.activeSubtab = tabId;
     setDrawAction();
     drawActiveTab();
-    updateDrawCaption(entry);
+    setDrawCaption(entry);
   }
 
 } // end addDrawSubtab
@@ -222,7 +222,7 @@ export function switchTab(tabId) {
     setDrawAction();
     drawActiveTab();
     const entry = info.drawRegistry;
-    updateDrawCaption(entry);
+    setDrawCaption(entry);
     if (entry?.interactive && entry.params?.points) {
       armInteractor(entry);
       if (window.interactor?.draw) window.interactor.draw();
@@ -406,6 +406,6 @@ export async function loadSecondaryObjectInTab(primaryId, item, list, index) {
   };
 
   setDrawAction();
-  updateDrawCaption(mergedEntry);
+  setDrawCaption(mergedEntry);
 
 } // end loadSecondaryObjectInTab

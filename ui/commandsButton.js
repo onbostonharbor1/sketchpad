@@ -1,8 +1,19 @@
 /* ===========================================================
    commandsButton.js
    -----------------------------------------------------------
-   The Commands button: set its label and its click handler for the active tab.
+   The Commands button at the top left, for every tab:
+     setCommandsButtonLabel(label)    its words
+     setCommandsButtonHandler(fn)     what a click does
+     setCommandsPanel(options)        a click slides in the tab's panel:
+                                      Rebuild & Validate, Help, and any
+                                      parts of the tab's own
    =========================================================== */
+
+import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
+import { openHelpHomeOverlay }             from "/ui/help.js";
+import { nodeRebuildAndValidateManifests } from "/ui/nodeLayer.js";
+import { formatRebuildReportShared }       from "/ui/rebuildSync.js";
+
 
 /**
  * Set the Commands button label for the active top-level tab.
@@ -44,3 +55,78 @@ export function setCommandsButtonHandler(onClick) {
   btn.onclick = onClick;
 
 } // end setCommandsButtonHandler
+
+
+/* ============================================================
+   setCommandsPanel(options)
+   ------------------------------------------------------------
+   The Commands button opens a slide-in panel ("offcanvas", a
+   Bootstrap term) for things that belong to the tab as a whole:
+     Rebuild & Validate  asks the Node service to rebuild every
+                         manifest, reloads the tab, shows the report
+     Help                closes the panel and opens the help overlay
+
+   Options:
+     title         heading of the panel
+     idPrefix      "draw", "home" ...: starts the ids of the parts
+     refreshTab    reloads the tab after a rebuild (may be async)
+     settingsHtml  optional function giving HTML, shown above the
+                   report; called each time the panel opens
+     extraHtml     optional: shown below the report
+     wireExtra     optional: wires whatever those two added
+   ============================================================ */
+export function setCommandsPanel({ title, idPrefix, refreshTab, settingsHtml = null, extraHtml = "", wireExtra }) {
+
+  setCommandsButtonHandler(() => {
+    showOffcanvas({
+      title,
+      // buildBody is called with the panel's body element once the
+      // panel exists; it fills the body and wires the buttons.
+      buildBody(offcanvasBodyEl) {
+
+        offcanvasBodyEl.innerHTML = `
+          <div class="cmdButtonRow">
+            <button id="${idPrefix}RebuildValidateButton" class="cmdButton" type="button">
+              Rebuild &amp; Validate
+            </button>
+          </div>
+          <div class="cmdButtonRow">
+            <button id="${idPrefix}HelpButton" class="cmdButton" type="button">
+              Help
+            </button>
+          </div>
+          <div class="buttonSeparator"></div>
+          ${settingsHtml ? settingsHtml() + '<div class="buttonSeparator"></div>' : ""}
+          <div id="${idPrefix}RebuildReport" class="${idPrefix}RebuildReport"></div>
+          ${extraHtml ? '<div class="buttonSeparator"></div>' + extraHtml : ""}
+        `;
+
+        const report = document.getElementById(idPrefix + "RebuildReport");
+
+        document.getElementById(idPrefix + "RebuildValidateButton")
+          .addEventListener("click", async () => {
+            report.textContent = "Running Global Rebuild...";
+
+            const result = await nodeRebuildAndValidateManifests();
+
+            // import() inside a function loads the module only when it is
+            // needed, here only after a rebuild.
+            const { syncSystemStateAfterRebuild } = await import("/ui/rebuildSync.js");
+            await syncSystemStateAfterRebuild();
+            await refreshTab();
+
+            report.textContent = formatRebuildReportShared(result);
+          });
+
+        document.getElementById(idPrefix + "HelpButton")
+          .addEventListener("click", () => {
+            hideOffcanvas();
+            openHelpHomeOverlay();
+          });
+
+        if (wireExtra) wireExtra();
+      }
+    });
+  });
+
+} // end setCommandsPanel

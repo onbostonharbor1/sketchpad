@@ -1,239 +1,54 @@
-/* drawMenuCmds.js
+/* drawActions.js
    ============================================================
-   Draw Tab -- Caption Bar, Menu Items, and Command Implementations
+   Draw Tab -- What the Menu Items Do
    ============================================================
    Role:
-     Owns everything related to building the caption bar,
-     constructing caption menu items, and implementing the
-     draw command actions (save, copy, reset, secondary objects,
-     maintenance offcanvas).
-
-   Architectural rules:
-     * Does NOT own lifecycle (init/restore/save). Those live
-       in draw.js.
-     * Does NOT render draw objects or navigate. Those live in
-       draw/drawNav.js and drawRunner.js.
-     * Uses dynamic imports where needed to avoid circular
-       dependencies.
+     The Draw caption menu's commands: PNG and pattern, copy, reset,
+     and saved settings (secondaries).
 
    Exports:
-     updateDrawCaption(entry)
-     getDrawCaptionMenuItems(entry)
-     clearDrawCaption()
-     setDrawAction()
-     buildDrawMenuItems(menuContext)
-     createPngFromActiveDrawObject(menuContext)
-     createPatternFromActiveDrawObject(menuContext)
+     createPngFromActiveDrawObject()
+     createPatternFromActiveDrawObject()
      copyActiveDrawObject()
      resetActiveDrawObject()
-     saveActiveDrawObjectAsSecondary(menuContext)
-     saveActiveSecondaryObject(menuContext)
-     archiveActiveSecondaryObject(menuContext)
-     wireDrawCommandsButton()
+     saveActiveDrawObjectAsSecondary()
+     saveActiveSecondaryObject()
+     archiveActiveSecondaryObject()
+     deleteActiveSecondaryObject()
    ============================================================ */
 
-import { menuManager }                from "/ui/menuManager.js";
-import { openSweepPanel } from "/ui/draw/drawSweep.js";
-import { startStepping } from "/ui/draw/drawStep.js";
 import { makeDrawInstance, registryKeyOf } from "/ui/draw/drawInstance.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
-import { setCaptionBar }              from "/ui/caption.js";
-import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
 import { createGalleryPatternPng, createPatternScript } from "/ui/draw/drawExport.js";
 import { saveSecondary, archiveSecondary, deleteSecondary } from "/ui/draw/secondaryObjects.js";
-import { uiState }                    from "/ui/uiState.js";
-import { openHelpHomeOverlay }        from "/ui/help.js";
-import { nodeRebuildAndValidateManifests } from "/ui/nodeLayer.js";
+import { uiState } from "/ui/uiState.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
-import { setCommandsButtonHandler } from "/ui/commandsButton.js";
-import { showOffcanvas } from "/ui/offcanvas.js";
-import { formatRebuildReportShared } from "/ui/rebuildSync.js";
-import { hideOffcanvas } from "/ui/offcanvas.js";
 
 
 /* ============================================================
-   updateDrawCaption(entry)
-   ------------------------------------------------------------
-   Builds the full caption bar for a draw object tab.
-   Title rule: entry.name
-   No prev/next -- Draw uses subtabs, not a linear list.
+   createPngFromActiveDrawObject(menuContext)
    ============================================================ */
-export function updateDrawCaption(entry) {
+/* createPngFromActiveDrawObject: saves the canvas as a PNG in the Gallery (Save as PNG). */
+export async function createPngFromActiveDrawObject(menuContext) {
 
-  if (!entry) {
-    clearDrawCaption();
-    return;
-  }
+  if (!menuContext) throw new Error("createPngFromActiveDrawObject: menuContext missing");
 
-  const title = entry.name || "(untitled)";
+  const category = menuContext.category;
+  const idName   = menuContext.id;
 
-  setCaptionBar({
-    targetId: "caption",
-    title,
+  if (typeof category !== "string" || category.trim() === "")
+    throw new Error("createPngFromActiveDrawObject: menuContext.category missing/invalid");
 
-    // No onPrev / onNext -- Draw tab navigation is via subtabs.
+  if (typeof idName !== "string" || idName.trim() === "")
+    throw new Error("createPngFromActiveDrawObject: menuContext.id missing/invalid");
 
-    onMenu: async (anchor) => {
-      const menuItems = await getDrawCaptionMenuItems(entry);
-      menuManager.open(menuItems, anchor);
-    }
-  });
+  const canvas = window.drawCanvas;
+  if (!canvas) throw new Error("createPngFromActiveDrawObject: window.drawCanvas missing");
 
-} // end updateDrawCaption
+  await createGalleryPatternPng({ category, idName, canvas });
 
-
-/* ============================================================
-   getDrawCaptionMenuItems(entry)
-   ------------------------------------------------------------
-   Always present:
-     Help, Save as PNG, Save as Pattern, Copy Object,
-     Reset Parameters
-
-   Primary object only (no info.secondary):
-     Save as Secondary
-
-   Secondary object only (info.secondary present):
-     Save Secondary, Archive Secondary
-
-   Always listed, greyed on a primary object:
-     Delete Secondary
-   ============================================================ */
-export async function getDrawCaptionMenuItems(entry) {
-
-  const tabId = uiState.draw.activeSubtab;
-  const info  = uiState.draw.tabs?.[tabId];
-
-  const menuContext = {
-    id:       entry.id       || entry.name,
-    category: entry.category || "uncategorized"
-  };
-
-  const registryKey = registryKeyOf(entry);
-
-  const items = [
-    await makeHelpItem("draw", null),
-    await makeNotesItem(registryKey ? `/drawRegistry/${registryKey}.js` : null, entry.name),
-    {
-      label:    "Save as PNG",
-      disabled: false,
-      onClick:  () => createPngFromActiveDrawObject(menuContext)
-    },
-    {
-      label:    "Save as Pattern",
-      disabled: false,
-      onClick:  () => createPatternFromActiveDrawObject(menuContext)
-    },
-    {
-      label:    "Copy Object",
-      disabled: false,
-      onClick:  () => copyActiveDrawObject()
-    },
-    {
-      label:    "Reset Parameters",
-      disabled: false,
-      onClick:  () => resetActiveDrawObject()
-    },
-    {
-      label:    "Sweep a setting...",
-      disabled: false,
-      tooltip:  "Pictures of the object across a range of one setting; click one to use it.",
-      onClick:  () => openSweepPanel()
-    },
-    {
-      label:    "Step through the drawing",
-      disabled: false,
-      tooltip:  "Draw the object one line at a time; the current line is marked in red.",
-      onClick:  () => startStepping()
-    }
-  ];
-
-  if (info?.secondary) {
-    items.push(
-      {
-        label:    "Save Secondary",
-        disabled: false,
-        onClick:  () => saveActiveSecondaryObject(menuContext)
-      },
-      {
-        label:    "Archive Secondary",
-        disabled: false,
-        onClick:  () => archiveActiveSecondaryObject(menuContext)
-      }
-    );
-  } else {
-    items.push({
-      label:    "Save as Secondary",
-      disabled: false,
-      onClick:  () => saveActiveDrawObjectAsSecondary(menuContext)
-    });
-  }
-
-  items.push({
-    label:    "Delete Secondary",
-    disabled: !info?.secondary,
-    tooltip:  info?.secondary
-      ? "Delete these saved settings for good (file, picture and list entry)"
-      : "Open a saved setting (the > beside an object's picture) to delete it",
-    onClick:  () => deleteActiveSecondaryObject()
-  });
-
-  return items;
-
-} // end getDrawCaptionMenuItems
-
-
-/* ============================================================
-   clearDrawCaption()
-   ============================================================ */
-/* clearDrawCaption: empties the caption bar. */
-export function clearDrawCaption() {
-  const el = document.getElementById("caption");
-  if (el) el.innerHTML = "";
-} // end clearDrawCaption
-
-
-/* ============================================================
-   setDrawAction()
-   ------------------------------------------------------------
-   No-op placeholder -- parameter controls are injected directly
-   by the draw object's own init()/render().
-   ============================================================ */
-export function setDrawAction() {
-  // Parameter controls are wired by drawRunner / parameterControls.
-  // This function exists as the hook consumed by DrawTabSpec and
-  // drawNav.switchTab(); it intentionally does nothing here.
-} // end setDrawAction
-
-
-/* ============================================================
-   buildDrawMenuItems(menuContext)
-   ------------------------------------------------------------
-   Legacy descriptor format used by older callers.
-   New code should use getDrawCaptionMenuItems() instead.
-   ============================================================ */
-export function buildDrawMenuItems(menuContext) {
-  if (!menuContext) return [];
-
-  return [
-    {
-      label:  "Save as PNG",
-      action: () => createPngFromActiveDrawObject(menuContext)
-    },
-    {
-      label:  "Save as Pattern",
-      action: () => createPatternFromActiveDrawObject(menuContext)
-    },
-    {
-      label:  "Copy Object",
-      action: () => copyActiveDrawObject()
-    },
-    {
-      label:  "Reset Parameters",
-      action: () => resetActiveDrawObject()
-    }
-  ];
-} // end buildDrawMenuItems
+} // end createPngFromActiveDrawObject
 
 
 /* ============================================================
@@ -373,31 +188,6 @@ export async function resetActiveDrawObject() {
 
 
 /* ============================================================
-   createPngFromActiveDrawObject(menuContext)
-   ============================================================ */
-/* createPngFromActiveDrawObject: saves the canvas as a PNG in the Gallery (Save as PNG). */
-export async function createPngFromActiveDrawObject(menuContext) {
-
-  if (!menuContext) throw new Error("createPngFromActiveDrawObject: menuContext missing");
-
-  const category = menuContext.category;
-  const idName   = menuContext.id;
-
-  if (typeof category !== "string" || category.trim() === "")
-    throw new Error("createPngFromActiveDrawObject: menuContext.category missing/invalid");
-
-  if (typeof idName !== "string" || idName.trim() === "")
-    throw new Error("createPngFromActiveDrawObject: menuContext.id missing/invalid");
-
-  const canvas = window.drawCanvas;
-  if (!canvas) throw new Error("createPngFromActiveDrawObject: window.drawCanvas missing");
-
-  await createGalleryPatternPng({ category, idName, canvas });
-
-} // end createPngFromActiveDrawObject
-
-
-/* ============================================================
    Secondary Object Commands
    ============================================================ */
 
@@ -524,66 +314,4 @@ export async function deleteActiveSecondaryObject() {
 
 } // end deleteActiveSecondaryObject
 
-
-/* ============================================================
-   wireDrawCommandsButton()
-   ============================================================ */
-/* wireDrawCommandsButton: the Commands button opens the Draw Maintenance panel. */
-export function wireDrawCommandsButton() {
-
-  setCommandsButtonHandler(() => {
-    showOffcanvas({
-      title: "Draw Maintenance",
-      buildBody(container) {
-        if (!container) return;
-
-        container.innerHTML = `
-          <div class="cmdButtonRow">
-            <button id="drawRebuildValidateButton" class="cmdButton" type="button">
-              Rebuild &amp; Validate
-            </button>
-          </div>
-
-          <div class="cmdButtonRow">
-            <button id="drawHelpButton" class="cmdButton" type="button">
-              Help
-            </button>
-          </div>
-
-          <div class="buttonSeparator"></div>
-
-          <div id="drawRebuildReport" class="drawRebuildReport"></div>
-        `;
-
-        const rebuildBtn = document.getElementById("drawRebuildValidateButton");
-        const helpBtn    = document.getElementById("drawHelpButton");
-        const reportDiv  = document.getElementById("drawRebuildReport");
-
-        if (rebuildBtn) {
-          rebuildBtn.addEventListener("click", async () => {
-            if (!reportDiv) return;
-            reportDiv.textContent = "Running Global Rebuild...";
-
-            const report = await nodeRebuildAndValidateManifests();
-
-            const { syncSystemStateAfterRebuild } = await import("/ui/rebuildSync.js");
-            await syncSystemStateAfterRebuild();
-
-            const { initDrawTab } = await import("/ui/draw/draw.js");
-            await initDrawTab(true);
-
-            reportDiv.textContent = formatRebuildReportShared(report);
-          });
-        }
-
-        if (helpBtn) {
-          helpBtn.addEventListener("click", () => {
-            hideOffcanvas();
-            openHelpHomeOverlay();
-          });
-        }
-      }
-    });
-  });
-
-} // end wireDrawCommandsButton
+// end drawActions.js

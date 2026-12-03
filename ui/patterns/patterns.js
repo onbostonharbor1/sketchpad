@@ -17,7 +17,7 @@
    What does NOT live here:
      * Subtab construction and category rendering -- patterns/patternsNav.js
      * Pattern display and prev/next navigation   -- patterns/patternsDisplay.js
-     * Caption bar, menu items, commands panel    -- patterns/patternsMenuCmds.js
+     * Caption bar, menu items, commands panel    -- patterns/patternsCommands.js
      * Shared module-level state variables        -- patterns/patternsState.js
    ============================================================ */
 
@@ -35,7 +35,7 @@ import {
   clearPatternsCaption
 }                                  from "/ui/patterns/patternsNav.js";
 import { showSelectedPattern }     from "/ui/patterns/patternsDisplay.js";
-import { wirePatternsCommandsButton } from "/ui/patterns/patternsMenuCmds.js";
+import { wirePatternsCommandsButton } from "/ui/patterns/patternsCommands.js";
 
 
 /* ============================================================

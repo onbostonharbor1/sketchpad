@@ -21,7 +21,7 @@
      * Subtabs and category view           -> home/homeNav.js
      * Manifest loading and grouping       -> home/homeManifest.js
      * Results display and rendering       -> home/homeResults.js
-     * Caption bar and commands offcanvas  -> home/homeMenuCmds.js
+     * Caption bar and commands offcanvas  -> home/homeCommands.js
      * Shared module-level state variables -> home/homeState.js
    ============================================================ */
 
@@ -41,7 +41,7 @@ import {
   clearHomeCaption,
   setHomeCaption,
   wireHomeCommandsButton
-}                                            from "/ui/home/homeMenuCmds.js";
+}                                            from "/ui/home/homeCommands.js";
 
 
 /* ============================================================

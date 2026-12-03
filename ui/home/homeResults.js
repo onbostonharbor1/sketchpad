@@ -14,7 +14,7 @@
 
    Architectural rules:
      * Does NOT build subtabs or category frames. homeNav.js.
-     * Does NOT build the caption bar. homeMenuCmds.js.
+     * Does NOT build the caption bar. homeCommands.js.
      * Does NOT load the manifest. homeManifest.js.
      * Reads/writes the render token via homeState.js.
 
@@ -61,7 +61,7 @@ export async function renderHomeResults() {
   if (!actionDiv) throw new Error("renderHomeResults: #action missing");
   actionDiv.innerHTML = "";
 
-  const { setHomeCaptionForResult } = await import("/ui/home/homeMenuCmds.js");
+  const { setHomeCaptionForResult } = await import("/ui/home/homeCommands.js");
   setHomeCaptionForResult(entry);
 
   if (isJsPath(entry.path)) {

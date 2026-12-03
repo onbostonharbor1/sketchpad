@@ -76,20 +76,25 @@ import "/ui/draw/secondaryObjects.js";
 
 import "/ui/draw/draw.js";
 import "/ui/draw/drawCategories.js";
-import "/ui/draw/drawMenuCmds.js";
+import "/ui/draw/drawCommands.js";
+import "/ui/draw/drawActions.js";
 import "/ui/draw/drawNav.js";
 import "/ui/draw/drawRunner.js";
 import "/ui/draw/drawTabState.js";
 import "/ui/figures/figures.js";
 import "/ui/figures/figuresCommands.js";
 import "/ui/gallery/gallery.js";
-import "/ui/gallery/galleryMenuCmds.js";
+import "/ui/gallery/galleryCommands.js";
+import "/ui/gallery/galleryActions.js";
 import "/ui/home/home.js";
-import "/ui/home/homeMenuCmds.js";
+import "/ui/home/homeCommands.js";
+import "/ui/home/homeActions.js";
 import "/ui/patterns/patterns.js";
-import "/ui/patterns/patternsMenuCmds.js";
+import "/ui/patterns/patternsCommands.js";
+import "/ui/patterns/patternsActions.js";
 import "/ui/utilities/utilities.js";
-import "/ui/utilities/utilitiesMenuCmds.js";
+import "/ui/utilities/utilitiesCommands.js";
+import "/ui/utilities/utilitiesActions.js";
 
 // UI infrastructure
 import "/ui/uiUtilities.js";

@@ -12,7 +12,7 @@
      * Does NOT render pattern content (canvas execution).
        That lives in patternsDisplay.js.
      * Does NOT build caption bars or command offcanvas panels.
-       Those live in patternsMenuCmds.js.
+       Those live in patternsCommands.js.
      * Reads patternsState via getters from patternsState.js.
        Never imports the raw variable directly.
 

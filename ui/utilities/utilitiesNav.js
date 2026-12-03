@@ -12,7 +12,7 @@
      * Does NOT render utility content or execute scripts.
        That lives in utilitiesDisplay.js.
      * Does NOT build caption bars or menu items.
-       Those live in utilitiesMenuCmds.js.
+       Those live in utilitiesCommands.js.
      * Reads state via getters from utilitiesState.js.
 
    Exports:

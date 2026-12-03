@@ -13,7 +13,7 @@
      * Does NOT render result content (images or scripts).
        That lives in galleryResults.js.
      * Does NOT build caption bars or command offcanvas panels.
-       Those live in galleryMenuCmds.js.
+       Those live in galleryCommands.js.
      * Reads galleryCache via getters from galleryState.js.
 
    Exports:
