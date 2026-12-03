@@ -23,22 +23,8 @@ checks are gathered in section 20 (spot-check only); section 19 is new.
 ## 6. Draw
 
 ## 7. Curve library and shape palette
-- [x] P25 Draw > Rose > caption menu v > Save as Pattern: the new pattern runs in Patterns
-- [x] P26 Read draw/curves.js, draw/ringObject.js and drawRegistry/rose.js: plain enough to follow? Note anything unclear (Add item)
 
 ## 8. Figures
-- [x] F1 Make a figure with two objects and a weld, Save As...; open the saved .json in VS Code: format 1, createdBy, units, scale, nail, and each layer has lid ("L1"...), objectVersion, role and includeInOutput; reopen it: everything as left
-- [x] F2 Draw > Cycloid: change Radius and Color; Figures: insert a Cycloid: it starts with the defaults, not your Draw values (auto: test:tabs)
-- [x] F4 Two crossing lines, tick Points Mode: black open diamonds at each line's middle; click one: a disc lands exactly there (auto: test:tabs)
-- [x] T11 Same figure: where the lines cross, a purple ring with a cross; click it: a disc lands exactly on the crossing; move a line: the disc stays on the crossing (auto: test:tabs)
-- [x] F4a Insert Parametrics, tick Points Mode: its lobe tips (and cusps on some settings) have diamonds
-- [x] T6 Figure with discs, caption menu v > Print size... (not set): it asks in inches; type 8: the menu item now shows the scale (auto: test:tabs)
-- [x] T6a Nail size... reads "(0.079, 0.187 apart, inches)" on a new figure: 2 mm nails, 3/16 inch clearance
-- [x] T6b Print units: inches (switch): Nail size... and Print size... now ask in millimetres; switch back
-- [x] T6c Save template as one SVG..., OK to colours: open the file in a browser: name and a line at the top, nails red, green, orange, blue, yellow in turn; again with Cancel: black nails
-- [x] T6d Print that SVG from the browser at Actual size (100%): the line at the top measures exactly 100 mm
-- [x] T6e Print template...: a new window; cover page with the 100 mm line, scale bar and nail sizes in mm and inches; a large figure spans several sheets with + marks in the overlap
-- [x] T6f Show nail spacing problems on a figure with close nails: red rings, and a message counting them; Print template... still works
 - [ ] T6g Right-click a layer's number > Leave layer out of image: its number gets a dashed box; its nails are left out of Save image for Snagit
 - [ ] F6a Right-click an ordinary layer's number > Use layer as scaffold: its number goes italic; it shows with Show All but not in Final or the image
 - [ ] T12a Right-click layer 1's number > Keep this layer on top, then click layer 2: layer 2 on top while chosen, layer 1 above layer 3
@@ -56,41 +42,15 @@ checks are gathered in section 20 (spot-check only); section 19 is new.
 - [ ] G1b Regenerate thumbnails, Thumbnail size and Thumbnails on or off each show their own instructions on the right, not "(Script executed — no HTML returned)"
 - [ ] G2 Utilities > Tools > ManifestFiles > Check Missing Images: lists only the items that cannot have a picture
 - [ ] G3 Pictures now show for Alternating Shapes, Joined Parabolas bands, the Combinations, voronoi and the animated scripts, and for names with & or , (such as Circular Parabola & Inner Star)
-- [ ] F12 Skim docs/V2_LEGACY_SURVEY.md (what the scripts rely on) for anything you know is wrong
 - [ ] GS1 Gallery > Scripts > Curve Stitch > Alternating Shapes, and Alternating Shapes, each defined: each draws; its sliders change it
 - [ ] GS2 Gallery > Scripts > Curve Stitch > Joined Parabolas with a band, and Joined Parabolas with a linked band: each draws; its sliders change it
 
 ## 10. Codespace (the iPad)
-- [ ] C1 On github.com: the repository, branch claude/tier-a, Code > Codespaces > Create codespace on claude/tier-a: it installs and starts by itself
-- [ ] C1a Open port 5173 (Ports panel or the pop-up): Sketchpad opens (an address ending in -5173.app.github.dev)
-- [ ] C1b In the Codespace: Draw works, and Figures > Save As... works (it needs the Node service)
-- [ ] C1c In the Codespace: the lists are the same as on the PC, and Home > Help opens
-- [ ] C1d Commit and push anything made in the Codespace; stop the Codespace when done (github.com/codespaces)
-- [ ] C2 Back on the PC: Save a figure, Show Logs, Regenerate thumbnails for Draw: all work, with no "did not answer" while the Node service runs
 
 ## 11. Tests to run on the PC (each should end in PASS, "0 failed" or "tests passed")
-- [ ] R1 npm run test:tabs (about 8 minutes)
-- [ ] R2 npm run test:regression; if anything changed, open http://localhost:5173/tests/regression/report.html
-- [ ] R3 npm run test:errors
-- [ ] R4 npm run test:node (138 passed)
-- [ ] R5 npm run test:history
-- [ ] R6 npm run test:ideabook
-- [ ] R7 npm run test:shapers (27 tests), npm run test:controls (6 tests), npm run test:intersections (11 tests)
-- [ ] R7a npm run test:scripts and npm run test:combinable
-- [ ] R8 npm run lint:globals: 0 errors (7 known warnings), npm run check:imports and npm run check:ids: 0 problems
 - [ ] T8 After an intended drawing change, the regression report shows approved, now, overlay, flicker and difference
-- [ ] F13 npm run test:regression draws every Draw object and script twice and compares with tests/regression/; if many differ only by pixels on Windows, run npm run test:regression -- accept once and commit tests/regression/
 
 ## 12. Reading
-- [ ] O1 Help > Design > Tabs (Home, Draw, Figures) and Subsystems (The Manifest System, nodeLayer, Parameter Controls): the section "Changes, 3 to 5 November 2026" at the top of each
-- [ ] O2 Help > Design > Subsystems: Lists from the folders, Errors and checklists, Stepping through a drawing, Shapers and connectors, Home Help, Running in a Codespace, Tests and checks, Curve library and shape palette
-- [ ] O3 Help > Design > Subsystems: the newer pages Other Source Files — A Short Guide and The Node Service — What node/ Does
-- [ ] T1 draw/shapers.js and draw/connectors.js: each function clear on its own
-- [ ] T10 ui/controls/builders/conventions.js: controls by name alone and groups
-- [ ] K1 Open draw/drawRegular.js, ui/setUI.js and ui/home/home.js: each function has a comment saying what it does
-- [ ] K2 npm run dictionary; docs/FUNCTIONS.md lists every function A to Z (791, 1 without a comment)
-- [ ] K3 Note any comment that is wrong or unclear (Add item), and I will fix it
-- [ ] T9 docs/TIERS.md sections 5 to 8: what was built, what is deferred and why
 
 ## 13. Decisions still yours
 - [ ] Q1 Undo, crash recovery and stepping in Figures are next, before the next tier: say go when ready
@@ -108,13 +68,8 @@ checks are gathered in section 20 (spot-check only); section 19 is new.
 - [ ] N8 npm run test:intersections: 11 tests passed, including "20,000 points: ... crossings in ... ms" (tens of ms)
 - [ ] N9 Draw > Rose, Points 400, Stitch All pairs: a dense drawing well under 2 seconds; no red bar
 - [ ] N11 Patterns and gallery scripts you know, including slow ones, run as before; none says "Drawing stopped"
-- [ ] N12 Read Help > Design > Subsystems: Intersections: a fast, tunable search; The time limit on drawings; and the "In Figures" part of Stepping through a drawing
 
 ## 15. Added 6 November: tutorials and the help PDF
-- [ ] U1 Home > Help: the fourth group Tutorials (22), in order from 01 The big picture to 22 Working practices
-- [ ] U2 Open a tutorial: an introduction and a list of sections; each section has Read, What happens, Watch it and Try
-- [ ] U3 Do one tutorial's Watch it and Try steps for real; note anything that does not match the code (Add item, with the section)
-- [ ] U4 With sketchpad.bat running: npm run help:pdf -- C:\Users\barry\Desktop\Sketchpad-Help.pdf: "Wrote ..."; the PDF has a cover, a contents list with links, four parts and page numbers
 
 ## 16. Combinations (6 November)
 - [ ] CB1 Gallery > Scripts > Combinations > Framed Alternating Shapes: the shapes inside a slant frame
@@ -128,18 +83,10 @@ checks are gathered in section 20 (spot-check only); section 19 is new.
 
 ## 18. Changed 27 and 28 November
 - [ ] Z1 Any script that writes its own text and returns nothing (Regenerate thumbnails, Thumbnail size, Thumbnails on or off) keeps that text; one that writes nothing still shows "(Script executed — no HTML returned)"
-- [ ] Z2 Read Help > Design > Subsystems > Home Help and Help > Design > Tabs > Home Tab: they describe Notes in the help editor and Edit for Design and Tutorial pages
 
 ## 19. Changed 2 December
-- [ ] P15 Draw > Rose: Stitch offers None, Chords, Times table, All pairs; Skip shows only for Chords, Factor only for Times table; set Skip 7, switch to Times table and back: still 7
-- [ ] P15a Outline is its own tick box: on with each stitch, the shape shows under the stitch lines; Outline with None is the plain shape; Sweep a setting with Stitch None offers no Skip or Factor
-- [ ] P15b The same on a curve or shape inserted in Figures (its controls in the left column)
-- [ ] FG5 Figures caption menu v: grey headings Figure, Layer, View, Image; no Hit radius, Print size, Print template, SVG, nail spacing, Break apart or Delete layer
 - [ ] FG5a With layer 2 chosen, right-click layer 1's number: layer 1 is chosen and a menu opens beside it (Colour..., Keep this layer on top, Use layer as scaffold, Leave layer out of image, Break apart, Delete layer); Colour... opens the colour chooser; caption menu v > Layer... opens the same menu
 - [ ] FG6 Figures Commands (top left): an Editing section with Hit radius and Weld snap radius only; type 150 and press Tab: a red line names it and the box goes back
-- [ ] P18 Figures caption: only Line, Parabola and Template... beside the title (Rectangle, Polygon, Ellipse and Curve... moved to the top of Insert...)
-- [ ] P25a Patterns > Categories: one category for each Draw category, same names: curves, shapes, unicorns, parametrics; no unicorn, parametric or Parametrics
-- [ ] T6h Caption menu v > Save image for Snagit...: no question; a PNG named after the figure in Downloads; white, about 4000 pixels across, a thin coloured crosshair per nail (red, green, orange, blue, yellow in turn)
 - [ ] T6i Open that PNG in Snagit, resize and tile it as you normally do: the crosshair centres stay sharp
 - [ ] W1 Known bug, not fixed yet: tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: it splits again (Welding walk-through, Walk-through 3)
 
