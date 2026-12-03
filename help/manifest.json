@@ -28,7 +28,9 @@
     "linkedCircles",
     "parabola"
   ],
-  "figures": [],
+  "figures": {
+    "test": []
+  },
   "gallery": {
     "Ideabook": {
       "3D": [],

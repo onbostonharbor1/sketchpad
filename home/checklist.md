@@ -24,22 +24,22 @@ Revised 28 November 2026: every line checked against the app on claude/tier-a.
 ## 6. Draw
 
 ## 7. Curve library and shape palette
-- [ ] P25 Draw > Rose > caption menu v > Save as Pattern: the new pattern runs in Patterns
-- [ ] P26 Read draw/curves.js, draw/ringObject.js and drawRegistry/rose.js: plain enough to follow? Note anything unclear (Add item)
+- [x] P25 Draw > Rose > caption menu v > Save as Pattern: the new pattern runs in Patterns
+- [x] P26 Read draw/curves.js, draw/ringObject.js and drawRegistry/rose.js: plain enough to follow? Note anything unclear (Add item)
 
 ## 8. Figures
 - [x] F1 Make a figure with two objects and a weld, Save As...; open the saved .json in VS Code: format 1, createdBy, units, scale, nail, and each layer has lid ("L1"...), objectVersion, role and includeInOutput; reopen it: everything as left
-- [ ] F2 Draw > Cycloid: change Radius and Color; Figures: insert a Cycloid: it starts with the defaults, not your Draw values (auto: test:tabs)
-- [ ] F4 Two crossing lines, tick Points Mode: black open diamonds at each line's middle; click one: a disc lands exactly there (auto: test:tabs)
-- [ ] T11 Same figure: where the lines cross, a purple ring with a cross; click it: a disc lands exactly on the crossing; move a line: the disc stays on the crossing (auto: test:tabs)
-- [ ] F4a Insert Parametrics, tick Points Mode: its lobe tips (and cusps on some settings) have diamonds
-- [ ] T6 Figure with discs, caption menu v > Print size... (not set): it asks in inches; type 8: the menu item now shows the scale (auto: test:tabs)
-- [ ] T6a Nail size... reads "(0.079, 0.187 apart, inches)" on a new figure: 2 mm nails, 3/16 inch clearance
-- [ ] T6b Print units: inches (switch): Nail size... and Print size... now ask in millimetres; switch back
-- [ ] T6c Save template as one SVG..., OK to colours: open the file in a browser: name and a line at the top, nails red, green, orange, blue, yellow in turn; again with Cancel: black nails
-- [ ] T6d Print that SVG from the browser at Actual size (100%): the line at the top measures exactly 100 mm
-- [ ] T6e Print template...: a new window; cover page with the 100 mm line, scale bar and nail sizes in mm and inches; a large figure spans several sheets with + marks in the overlap
-- [ ] T6f Show nail spacing problems on a figure with close nails: red rings, and a message counting them; Print template... still works
+- [x] F2 Draw > Cycloid: change Radius and Color; Figures: insert a Cycloid: it starts with the defaults, not your Draw values (auto: test:tabs)
+- [x] F4 Two crossing lines, tick Points Mode: black open diamonds at each line's middle; click one: a disc lands exactly there (auto: test:tabs)
+- [x] T11 Same figure: where the lines cross, a purple ring with a cross; click it: a disc lands exactly on the crossing; move a line: the disc stays on the crossing (auto: test:tabs)
+- [x] F4a Insert Parametrics, tick Points Mode: its lobe tips (and cusps on some settings) have diamonds
+- [x] T6 Figure with discs, caption menu v > Print size... (not set): it asks in inches; type 8: the menu item now shows the scale (auto: test:tabs)
+- [x] T6a Nail size... reads "(0.079, 0.187 apart, inches)" on a new figure: 2 mm nails, 3/16 inch clearance
+- [x] T6b Print units: inches (switch): Nail size... and Print size... now ask in millimetres; switch back
+- [x] T6c Save template as one SVG..., OK to colours: open the file in a browser: name and a line at the top, nails red, green, orange, blue, yellow in turn; again with Cancel: black nails
+- [x] T6d Print that SVG from the browser at Actual size (100%): the line at the top measures exactly 100 mm
+- [x] T6e Print template...: a new window; cover page with the 100 mm line, scale bar and nail sizes in mm and inches; a large figure spans several sheets with + marks in the overlap
+- [x] T6f Show nail spacing problems on a figure with close nails: red rings, and a message counting them; Print template... still works
 - [ ] T6g Leave layer out of print on a layer: its number gets a dashed box; its discs are not printed
 - [ ] F6 Template...: Rectangle, Circle, Ruler, Bounding box each add a grey guide with handles; the ruler shows its length beside its number (in inches once Print size is set); guides never print (auto: test:tabs)
 - [ ] F6a Use layer as scaffold on an ordinary layer: its number goes italic; it shows with Show All but not in Final or the print
