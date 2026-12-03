@@ -12,8 +12,11 @@
    ------------------------------------------------------------ */
 import { readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-export const ROOT = new globalThis.URL("..", import.meta.url).pathname;
+// fileURLToPath, not .pathname: on Windows .pathname is "/C:/Users/...",
+// which doubles the drive letter when joined.
+export const ROOT = fileURLToPath(new globalThis.URL("..", import.meta.url));
 
 function listScripts(dir) {
   const out = [];

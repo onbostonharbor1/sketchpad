@@ -6,9 +6,10 @@
    ============================================================ */
 import assert from "node:assert/strict";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import(pathToFileURL(path.join(root, "ui/controls/builders/conventions.js")).href);
 const D = await import(pathToFileURL(path.join(root, "ui/controls/builders/dataBuilder.js")).href);
 

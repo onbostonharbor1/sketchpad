@@ -10,8 +10,9 @@
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const S = await import(pathToFileURL(path.join(root, "draw/shapers.js")).href);
 const C = await import(pathToFileURL(path.join(root, "draw/connectors.js")).href);
 const K = await import(pathToFileURL(path.join(root, "draw/curves.js")).href);

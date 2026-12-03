@@ -10,9 +10,10 @@
    ============================================================ */
 import assert from "node:assert/strict";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const X = await import(pathToFileURL(path.join(root, "draw/intersections.js")).href);
 
 let passed = 0;
