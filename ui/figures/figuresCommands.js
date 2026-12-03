@@ -18,13 +18,14 @@
               (Archive and Reset need a saved figure); Show Script
               (grayed: not built yet)
      LAYER    Layer...  opens the layer menu for the active layer
-              (figureLayerMenu.js: Colour, Keep on top, scaffold, print,
+              (figureLayerMenu.js: Colour, Keep on top, scaffold, image,
               Break apart, Delete layer). Right-clicking a layer number
               opens the same menu.
-     VIEW     Step through the drawing; Show nail spacing problems
-     PRINT    Print size...  print width, nail diameter, clearance: the
-              values saved with the figure (figurePrintSizeDialog.js);
-              Print template...; Save template as one SVG...
+     VIEW     Step through the drawing
+     IMAGE    Save image for Snagit...  the nails as a large PNG
+              (figureImage.js). Replaced Print size, Print template,
+              Save template as one SVG and the nail spacing check on
+              2026-12-02: Barry sizes and tiles the picture in Snagit.
    Delete selected point left the menu: the Delete key does it.
 
    The caption bar itself also carries the Line and Parabola buttons
@@ -40,9 +41,8 @@
 
 import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
-import { spacingProblems, printTemplate, saveOneSheetSVG, toInches } from "./figurePrint.js";
+import { saveNailImage }          from "./figureImage.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
-import { openPrintSizeDialog }    from "./figurePrintSizeDialog.js";
 import { menuManager }              from "/ui/menuManager.js";
 import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
 import { setCommandsButtonLabel, setCommandsButtonHandler } from "/ui/commandsButton.js";
@@ -238,7 +238,7 @@ export async function getFiguresCaptionMenuItems(title) {
   const layerItem = {
     label:    "Layer...",
     disabled: !(ts0 && ts0.figure && ts0.figure.activeLayer >= 0),
-    tooltip:  "Colour, keep on top, scaffold, print, break apart, delete. Right-clicking a layer number opens the same menu.",
+    tooltip:  "Colour, keep on top, scaffold, image, break apart, delete. Right-clicking a layer number opens the same menu.",
     onClick:  () => {
       // The caption's "v" button, so the layer menu opens where this one was.
       const anchor = [...document.querySelectorAll("#caption .caption-buttons button")]
@@ -278,44 +278,13 @@ export async function getFiguresCaptionMenuItems(title) {
     onClick:  () => resetFigureTab(uiState.figures.activeSubtab)
   };
 
-  // Print aids (Phase 9, figurePrint.js).
+  // The nail image for Snagit (figureImage.js).
   const fig0 = ts0 && ts0.figure;
-  const spacingItem = {
-    label:    (ts0 && ts0.showSpacing ? "Hide" : "Show") + " nail spacing problems",
+  const imageItem = {
+    label:    "Save image for Snagit...",
     disabled: !fig0,
-    tooltip:  "Rings in red every pair of nails closer than the nail diameter plus clearance.",
-    onClick:  () => {
-      const id = uiState.figures.activeSubtab;
-      const ts = activeTab();
-      if (!ts) return;
-      ts.showSpacing = !ts.showSpacing;
-      if (ts.showSpacing) {
-        const r = spacingProblems(ts);
-        window.alert(r.message);
-        if (!r.ok) ts.showSpacing = false;
-      }
-      redrawFigure(id);
-    }
-  };
-  const printItem = {
-    label:    "Print template...",
-    disabled: !(fig0 && fig0.scale),
-    tooltip:  "Opens the template at true size, one sheet per page, with a calibration line. Needs the print width set (Print size...).",
-    onClick:  () => printTemplate(uiState.figures.activeSubtab)
-  };
-  const svgItem = {
-    label:    "Save template as one SVG...",
-    disabled: !(fig0 && fig0.scale),
-    tooltip:  "The whole template at true size in one SVG file, to tile by hand. Nails can be coloured in turn.",
-    onClick:  () => saveOneSheetSVG(uiState.figures.activeSubtab)
-  };
-  // Print width, nail diameter and clearance: the values saved with the figure.
-  const scaleText = fig0 && fig0.scale ? toInches(fig0.scale * 100) + " in per 100 px" : "not set";
-  const printSizeItem = {
-    label:    "Print size...",
-    disabled: !fig0,
-    tooltip:  "Print width, nail diameter and clearance, in inches. Scale now: " + scaleText + ".",
-    onClick:  () => openPrintSizeDialog(uiState.figures.activeSubtab)
+    tooltip:  "Saves the nails as a large PNG (about 4000 pixels across, thin crosshairs) to Downloads, to size and tile in Snagit. Asks black or coloured.",
+    onClick:  () => saveNailImage(uiState.figures.activeSubtab)
   };
 
   return [
@@ -332,11 +301,8 @@ export async function getFiguresCaptionMenuItems(title) {
     layerItem,
     { heading: "View" },
     stepItem,
-    spacingItem,
-    { heading: "Print" },
-    printSizeItem,
-    printItem,
-    svgItem
+    { heading: "Image" },
+    imageItem
   ];
 
 } // end getFiguresCaptionMenuItems

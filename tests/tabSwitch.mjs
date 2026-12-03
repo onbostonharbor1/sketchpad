@@ -2185,90 +2185,53 @@ await page.evaluate(() => {
   f.welds = [{ members: [{ layer: 0, n: 2 }, { layer: 1, n: 3 }] }];
 });
 const nailInfo = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePrint.js");
+  const m = await import("/ui/figures/figureImage.js");
   const r = m.nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]);
   return { source: r.source, labels: r.nails.map((n) => n.label).sort(), coincident: r.coincident };
 });
 if (nailInfo.source !== "discs" || JSON.stringify(nailInfo.labels) !== JSON.stringify(["1+4", "2+3"]) || nailInfo.coincident !== 1) {
-  problems.push("[9 print] nails: " + JSON.stringify(nailInfo));
-}
-printAnswers = ["4"];                                       // the nails span 200 px: 4 inches makes 0.508 mm per px
-const sized = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePrint.js");
-  const id = uiState.figures.activeSubtab;
-  const changed = m.setPrintSize(id), scale = uiState.figures.tabs[id].figure.scale;
-  uiState.figures.tabs[id].figure.scale = 0.5;                // round numbers for the checks below
-  return { changed, scale };
-});
-if (!sized.changed || Math.abs(sized.scale - 0.508) > 1e-9) problems.push("[9 print] print size: " + JSON.stringify(sized) + " dialogs: " + printDialogs.join(" | "));
-const spacing = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePrint.js");
-  const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  const before = m.spacingProblems(t).pairs.length;
-  t.figure.points.push({ n: 5, kind: "free", layer: 0, x: 104, y: 100, dx: 0, dy: 0, ox: 104, oy: 100 });   // 2 mm from nail 1+4
-  t.figure.nextPoint = 6;
-  const after = m.spacingProblems(t);
-  return { before, after: after.pairs.length, mm: after.pairs[0] && Math.round(after.pairs[0][2] * 10) / 10 };
-});
-if (spacing.before !== 0 || spacing.after !== 1 || spacing.mm !== 2) problems.push("[9 print] spacing: " + JSON.stringify(spacing));
-const pagesInfo = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePrint.js");
-  const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  const small = m.templatePages(t);
-  const calib = /class="calibration" x1="0" y1="50" x2="101.6"/.test(small.pages[0]) && /4 inches/.test(small.pages[0])
-    && !/\d mm/.test(small.pages[0]);                          // inches only on the sheet (2026-12-02)
-  const circles = small.pages.slice(1).join("").split('class="nail"').length - 1;
-  t.figure.scale = 2;                                          // 200 px wide at 2 mm per px: about 410 mm, 3 sheets across
-  const big = m.templatePages(t);
-  t.figure.scale = 0.5;
-  return { pages: small.pages.length, calib, circles, nails: small.nails, bigCols: big.sheets.cols, bigPages: big.pages.length,
-           bigRows: big.sheets.rows, mmWide: /width="195.9mm"/.test(small.pages[1]) };
-});
-if (pagesInfo.pages !== 2 || !pagesInfo.calib || pagesInfo.circles !== pagesInfo.nails || pagesInfo.nails !== 3 || !pagesInfo.mmWide
-    || pagesInfo.bigCols !== 3 || pagesInfo.bigRows !== 2 || pagesInfo.bigPages !== 7) {
-  problems.push("[9 print] pages: " + JSON.stringify(pagesInfo));
+  problems.push("[9 nails] nails: " + JSON.stringify(nailInfo));
 }
 const leftOut = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePrint.js");
+  const m = await import("/ui/figures/figureImage.js");
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   t.figure.layers[1].includeInOutput = false;
   const labels = m.nailsOf(t).nails.map((n) => n.label).sort();
   t.figure.layers[1].includeInOutput = true;
   return labels;
 });
-if (JSON.stringify(leftOut) !== JSON.stringify(["1", "2", "5"])) problems.push("[9 print] layer left out: " + JSON.stringify(leftOut));
-// Tier A output: inches, and the whole template as one true-size SVG with the nail colour cycle.
-printAnswers = ["4"];                                       // 4 inches across 200 px: 0.508 mm per px
-const oneSheet = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePrint.js");
-  const id = uiState.figures.activeSubtab, t = uiState.figures.tabs[id];
-  m.setPrintSize(id);
-  const inchScale = t.figure.scale;
-  t.figure.scale = 0.5;
-  const plain = m.oneSheetSVG(t, false), coloured = m.oneSheetSVG(t, true);
-  return { inchScale: Math.round(inchScale * 1000) / 1000, toIn: m.toInches(25.4), fromIn: m.fromInches(0.1875),
-           circles: plain.svg.split('class="nail"').length - 1, nails: plain.nails,
-           calib: /class="calibration"[^>]*x2="\d+(\.\d+)?"/.test(plain.svg), mmUnits: /width="[\d.]+mm"/.test(plain.svg),
-           black: !plain.svg.includes("#d00000"), cycle: ["#d00000", "#008000", "#ff8c00"].every((c) => coloured.svg.includes(c)) };
+if (JSON.stringify(leftOut) !== JSON.stringify(["1", "2"])) problems.push("[9 nails] layer left out: " + JSON.stringify(leftOut));
+// The nail image for Snagit (2026-12-02; replaced true-size printing): a large
+// white PNG, longer side 4000 px, a crosshair per nail, black or coloured in
+// turn; the caption menu item downloads it as <figure name>.png.
+const imageInfo = await page.evaluate(async () => {
+  const m = await import("/ui/figures/figureImage.js");
+  const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+  const plain = m.nailImage(t, false), coloured = m.nailImage(t, true);
+  const colourAt = (img, x, y) => Array.from(img.canvas.getContext("2d").getImageData(x, y, 1, 1).data.slice(0, 3));
+  // Nail order puts the nail at (100,100) first: picture (120,120) is its centre.
+  return { w: plain.canvas.width, h: plain.canvas.height, nails: plain.nails,
+           corner: colourAt(plain, 2, 2), blackCentre: colourAt(plain, 120, 120), redCentre: colourAt(coloured, 120, 120) };
 });
-if (oneSheet.inchScale !== 0.508 || oneSheet.toIn !== 1 || Math.abs(oneSheet.fromIn - 4.7625) > 1e-9 || oneSheet.circles !== oneSheet.nails
-    || !oneSheet.calib || !oneSheet.mmUnits || !oneSheet.black || !oneSheet.cycle) {
-  problems.push("[tier A one-sheet SVG and inches] " + JSON.stringify(oneSheet));
+printAnswers = [""];                                        // the black-or-coloured question: OK (coloured)
+const downloadPromise = page.waitForEvent("download", { timeout: 5000 }).catch(() => null);
+await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+await page.locator(".caption-menu-item", { hasText: "Save image for Snagit..." }).click();
+const download = await downloadPromise;
+const downloadName = download ? download.suggestedFilename() : null;
+if (Math.max(imageInfo.w, imageInfo.h) !== 4000 || imageInfo.nails !== 2 || imageInfo.corner.join() !== "255,255,255"
+    || imageInfo.blackCentre.join() !== "0,0,0" || imageInfo.redCentre[0] < 150 || imageInfo.redCentre[1] > 60
+    || !/\.png$/.test(downloadName || "")) {
+  problems.push("[snagit image] " + JSON.stringify({ imageInfo, downloadName }));
 }
-const popupPromise = page.waitForEvent("popup", { timeout: 5000 }).catch(() => null);
-await page.evaluate(async () => (await import("/ui/figures/figurePrint.js")).printTemplate(uiState.figures.activeSubtab));
-const popup = await popupPromise;
-const popupSvgs = popup ? await popup.evaluate(() => document.querySelectorAll("svg").length) : 0;
-if (popupSvgs !== 2) problems.push("[9 print] print window sheets: " + popupSvgs);
-if (popup) await popup.close();
 await newFigure();
 await insertExact("parabola", { line1_pt1: { x: 100, y: 100 }, line1_pt2: { x: 100, y: 300 }, line2_pt1: { x: 100, y: 300 }, line2_pt2: { x: 300, y: 300 } });
 const ends = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePrint.js");
+  const m = await import("/ui/figures/figureImage.js");
   const r = m.nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]);
   return { source: r.source, count: r.nails.length };
 });
-if (ends.source !== "stitch ends" || ends.count < 10) problems.push("[9 print] stitch-end nails: " + JSON.stringify(ends));
+if (ends.source !== "stitch ends" || ends.count < 10) problems.push("[9 nails] stitch-end nails: " + JSON.stringify(ends));
 page.off("dialog", onPrintDialog);
 
 /* v1-finish item 6: templates (guide layers). */
@@ -2282,7 +2245,7 @@ const tplInfo = await page.evaluate(async () => {
   const t = uiState.figures.tabs[id];
   const { listInsertableObjects } = await import("/ui/figures/figureLayers.js");
   const { collectRegistryEntries } = await import("/ui/draw/drawCategories.js");
-  const { includedLayers } = await import("/ui/figures/figurePrint.js");
+  const { includedLayers } = await import("/ui/figures/figureImage.js");
   const { redrawFigure } = await import("/ui/figures/figureDraw.js");
   const ink = () => Array.from(window.drawCanvas.getContext("2d").getImageData(450, 200, 1, 1).data).slice(0, 3);
   const normal = ink();
@@ -2327,7 +2290,7 @@ if (JSON.stringify(boxAndRuler.box) !== "[[100,100],[300,300]]" || boxAndRuler.b
 }
 const scaffold = await page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  const { includedLayers } = await import("/ui/figures/figurePrint.js");
+  const { includedLayers } = await import("/ui/figures/figureImage.js");
   const { checkFigureFormat } = await import("/ui/figures/figureModel.js");
   t.figure.layers[0].role = "scaffold";
   const printed = includedLayers(t.figure);
@@ -2654,9 +2617,9 @@ if (!whole || whole.layers.length !== 2 || !(onlyActive.total < whole.total) || 
    (2026-12-02). The caption menu has headings and no layer or settings
    items of its own; right-clicking a layer number chooses that layer and
    opens its menu beside it; caption > Layer... opens the same menu; the
-   Commands panel writes units, hit and snap radius through at once; the
-   Print size dialog checks its three boxes and leaves unchanged values
-   exactly as they were. */
+   Commands panel writes hit and snap radius through at once. Print
+   size, the print items and the spacing check are gone (2026-12-02):
+   the menu's last group is IMAGE, Save image for Snagit... */
 stage = "grouped caption menu";
 {
   await newFigure();
@@ -2668,9 +2631,10 @@ stage = "grouped caption menu";
     items:    [...document.querySelectorAll(".caption-menu-item")].map((e) => e.innerText.trim())
   }));
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
-  const gone = ["Hit radius", "Weld snap", "Nail size", "Print units", "Break apart", "Delete layer", "Keep this layer", "scaffold", "out of print", "Delete selected"];
-  if (JSON.stringify(caption.headings) !== '["FIGURE","LAYER","VIEW","PRINT"]'
-      || !caption.items.includes("Layer...") || !caption.items.includes("Print size...") || caption.items.includes("Settings...")
+  const gone = ["Hit radius", "Weld snap", "Nail size", "Print units", "Print size", "Print template", "SVG", "nail spacing",
+                "Break apart", "Delete layer", "Keep this layer", "scaffold", "out of", "Delete selected"];
+  if (JSON.stringify(caption.headings) !== '["FIGURE","LAYER","VIEW","IMAGE"]'
+      || !caption.items.includes("Layer...") || !caption.items.includes("Save image for Snagit...") || caption.items.includes("Settings...")
       || gone.some((g) => caption.items.some((i) => i.includes(g))) || caption.items.length > 15) {
     problems.push("[grouped caption menu] " + JSON.stringify(caption));
   }
@@ -2688,7 +2652,7 @@ stage = "grouped caption menu";
   await page.locator(".caption-menu-item", { hasText: "Use layer as scaffold" }).click(); await page.waitForTimeout(300);
   const role = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[0].role);
   if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
-      || JSON.stringify(layerMenu.items) !== '["Colour...","Keep this layer on top","Use layer as scaffold","Leave layer out of print","Break apart","Delete layer"]'
+      || JSON.stringify(layerMenu.items) !== '["Colour...","Keep this layer on top","Use layer as scaffold","Leave layer out of image","Break apart","Delete layer"]'
       || role !== "scaffold") {
     problems.push("[layer menu] " + JSON.stringify({ layerMenu, role }));
   }
@@ -2711,41 +2675,9 @@ stage = "grouped caption menu";
   editing.unitsChoice = unitsChoice;
   await page.locator("#offcanvasPanel .btn-close").click(); await page.waitForTimeout(600);
 
-  // Caption > Print size...: the three values saved with the figure, in inches.
-  const openPrintSize = async () => {
-    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
-    await page.locator(".caption-menu-item", { hasText: "Print size..." }).click(); await page.waitForTimeout(400);
-  };
-  await openPrintSize();
-  const dialog = await page.evaluate(() => ({
-    boxes: [...document.querySelectorAll("#figurePrintSizeTable input")].map((e) => e.id),
-    dia: document.getElementById("figSizeNailDia").value }));
-  await page.fill("#figSizeNailDia", "0"); await page.click("#figSizeOk"); await page.waitForTimeout(200);
-  const badMessage = await page.locator("#figSizeMessage").innerText();
-  const stillOpen = await page.locator("#figSizeOk").isVisible();
-  await page.fill("#figSizeWidth", "8");
-  await page.fill("#figSizeNailDia", "0.1");
-  await page.click("#figSizeOk"); await page.waitForTimeout(400);
-  const set = await page.evaluate(async () => {
-    const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
-    const { nailSpan } = await import("/ui/figures/figurePrint.js");
-    return { nail: ts.figure.nail, scale: ts.figure.scale, widthMm: nailSpan(ts).spanPx * ts.figure.scale,
-             open: document.getElementById("overlayContainer").style.display !== "none" };
-  });
-  // OK with nothing typed must not move the stored values.
-  await openPrintSize();
-  await page.click("#figSizeOk"); await page.waitForTimeout(300);
-  const after = await page.evaluate(() => {
-    const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
-    return { nail: ts.figure.nail, scale: ts.figure.scale };
-  });
   if (!/Hit radius/.test(badRadius.message) || badRadius.box !== "5"
-      || editing.units !== undefined || editing.unitsChoice !== 0 || editing.hit !== 7 || editing.snap !== 4
-      || JSON.stringify(dialog.boxes) !== '["figSizeWidth","figSizeNailDia","figSizeNailGap"]' || dialog.dia !== "0.079"
-      || !/Nail diameter/.test(badMessage) || !stillOpen
-      || Math.abs(set.widthMm - 203.2) > 1e-6 || Math.abs(set.nail.diameter - 2.54) > 1e-9 || set.open
-      || after.nail.diameter !== set.nail.diameter || after.nail.clearance !== set.nail.clearance || after.scale !== set.scale) {
-    problems.push("[editing settings and print size] " + JSON.stringify({ badRadius, editing, dialog, badMessage, stillOpen, set, after }));
+      || editing.units !== undefined || editing.unitsChoice !== 0 || editing.hit !== 7 || editing.snap !== 4) {
+    problems.push("[editing settings] " + JSON.stringify({ badRadius, editing }));
   }
   await page.evaluate(() => { uiState.figures.hitRadius = 5; uiState.figures.snapRadius = 10; });
 }
@@ -3002,4 +2934,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, print size dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 nails and the Snagit image, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

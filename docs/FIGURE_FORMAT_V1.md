@@ -18,8 +18,8 @@ Save refuses to write a figure that fails the check, so every file on disk is we
 | `createdBy` | `"sketchpad-v1"` |
 | `name`, `category` | The file's name and folder. The name is the file name without `.json`. |
 | `units` | `"px"`: every coordinate is in canvas pixels. |
-| `scale` | Millimetres per pixel, or `null` until set for printing. |
-| `nail` | `{ diameter, clearance }` in millimetres, for the nail spacing check. Default 2 and 3. |
+| `scale` | Millimetres per pixel, or `null` until set for printing. Unused since 2 December 2026 (true-size printing was replaced by the Snagit image); still written. |
+| `nail` | `{ diameter, clearance }` in millimetres. Default 2 and 3. Unused since 2 December 2026 (the spacing check was removed); still written, because the format only gains fields. |
 | `nextPoint` | The next point number to hand out. Point numbers are never reused. |
 | `points` | Every disc on every layer (below). |
 | `layers` | Every layer, deleted ones included (below). |

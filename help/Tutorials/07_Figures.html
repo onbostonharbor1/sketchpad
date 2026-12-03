@@ -27,7 +27,7 @@ order: each builds on the one before.</p><p>Help &gt; Design &gt; Tabs &gt; Figu
 <li>7.7 Welds</li>
 <li>7.8 Break apart</li>
 <li>7.9 Templates as guide layers</li>
-<li>7.10 Print aids</li>
+<li>7.10 Nails and the image for Snagit</li>
 <li>7.11 Saving and opening</li>
 <li>7.12 Stepping in Figures</li>
 </ul>
@@ -60,7 +60,7 @@ lifted to the top while it is chosen. Each layer gets its transform, bounds and 
 if it is not active, runs update() and draw() inside the time-limit clock and the stepping pass, and is caught on its own if it
 fails, so the other layers still draw. Roles decide what shows: guides (templates) are left out of Show All and Final; scaffold
 is shown while working and in Show All but never in Final or print. After the layers come the discs, the magic-point marks, the
-spacing marks, the weld marks and the centroid.</p></div>
+the weld marks and the centroid.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint at the top of the layer loop; watch <code>drawState.transform</code> change per layer.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make a layer scaffold (right-click its number) and see where it disappears: Final, print, Show All.</p></div>
 
@@ -114,14 +114,14 @@ are registry objects marked as templates, added to the registry only for Figures
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Insert a template and toggle Show All.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find what marks an object as a template and where Draw hides them.</p></div>
 
-<h2>7.10 Print aids</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figurePrint.js (<code>nailsOf</code>, <code>spacingProblems</code>, <code>setPrintSize</code>, <code>setNailSize</code>, <code>templatePages</code>, <code>printTemplate</code>, <code>oneSheetSVG</code>, <code>saveOneSheetSVG</code>, <code>toUnits</code>, <code>fromUnits</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>nailsOf</code> turns the figure into nails: every disc on a layer that prints, a weld group as one nail, unwelded discs on one
-spot as one nail, or the stitch ends if there are no discs. Scale is millimetres per canvas pixel, set by Print size from the
-width you want (asked in inches unless switched). The spacing check rings pairs closer than nail diameter plus clearance; it
-never stops printing. Print template makes sheets of true-size SVG with a cover page, calibration line and alignment marks;
-the one-sheet SVG is the whole template in one file, nails optionally coloured red, green, orange, blue, yellow in turn.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>(await import('/ui/figures/figurePrint.js')).nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]).nails.length</code>.</p></div>
+<h2>7.10 Nails and the image for Snagit</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureImage.js (<code>includedLayers</code>, <code>nailsOf</code>, <code>nailImage</code>, <code>saveNailImage</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>nailsOf</code> turns the figure into nails: every disc on a layer that goes into the image, a weld group as one nail,
+unwelded discs on one spot as one nail, or the stitch ends if there are no discs. <code>nailImage</code> draws them on a new
+canvas about 4000 pixels on its longer side, a thin crosshair each, black or coloured in turn, and <code>saveNailImage</code>
+downloads it as a PNG. Sizing and tiling happen in Snagit, so there is no scale, sheet or spacing check here (they were
+removed on 2 December 2026).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>(await import('/ui/figures/figureImage.js')).nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]).nails.length</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Weld two discs and confirm the nail count drops by one.</p></div>
 
 <h2>7.11 Saving and opening</h2>

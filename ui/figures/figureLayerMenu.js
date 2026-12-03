@@ -8,7 +8,7 @@
        Colour...                        the system colour chooser
        Keep this layer on top           drawOrder, kept in the saved figure
        Use layer as scaffold / for stitching
-       Leave layer out of print / Include layer in print
+       Leave layer out of image / Include layer in image
        Break apart                      Phase 7c
        Delete layer                     asks first; there is no undo
 
@@ -20,7 +20,7 @@
 
    Every item acts on the active layer, read when the item is clicked.
    The menu is rebuilt each time it opens, so the labels (scaffold or
-   stitching, in or out of print) and the greyed items are always fresh.
+   stitching, in or out of the image) and the greyed items are always fresh.
 
    Exports:
      getLayerMenuItems(tabId)
@@ -79,11 +79,11 @@ export function getLayerMenuItems(tabId) {
   };
 
   // A stitch layer can become scaffold: kept for drawing against and for
-  // other layers to attach to, never printed. Guides keep their own role.
+  // other layers to attach to, never in the image. Guides keep their own role.
   const scaffoldItem = {
     label:    layer && layer.role === "scaffold" ? "Use layer for stitching" : "Use layer as scaffold",
     disabled: !layer || layer.role === "guide",
-    tooltip:  "Scaffold is shown while you work and in Show All, but never printed or shown in Final.",
+    tooltip:  "Scaffold is shown while you work and in Show All, but never in the image or in Final.",
     onClick:  () => {
       const l = activeLayer();
       if (!l || l.role === "guide") return;
@@ -93,9 +93,9 @@ export function getLayerMenuItems(tabId) {
   };
 
   const outputItem = {
-    label:    layer && layer.includeInOutput === false ? "Include layer in print" : "Leave layer out of print",
+    label:    layer && layer.includeInOutput === false ? "Include layer in image" : "Leave layer out of image",
     disabled: !layer,
-    tooltip:  "Whether this layer's nails are printed. Hidden layers still print unless left out.",
+    tooltip:  "Whether this layer's nails go into Save image for Snagit. Hidden layers still go in unless left out.",
     onClick:  () => {
       const l = activeLayer();
       if (!l) return;

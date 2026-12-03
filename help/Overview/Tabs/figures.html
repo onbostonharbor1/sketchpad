@@ -21,18 +21,19 @@ laid out, and where the phases stand. The authority for the phases is <code>PHAS
 figure). The layer menu's <b>Keep this layer on top</b> (<code>keepLayerOnTop</code>, <code>figureLayers.js</code>)
 makes it permanent.</li>
 <li><b>Caption menu in groups</b> (2 December): headings Figure, Layer, View and Print
-(<code>{ heading }</code> items in <code>menuManager.js</code>). <b>Layer...</b> opens the layer menu; <b>Print size...</b> opens
-a dialog for the values saved with the figure: Print width, Nail diameter, Clearance (<code>figurePrintSizeDialog.js</code>).
+(<code>{ heading }</code> items in <code>menuManager.js</code>). <b>Layer...</b> opens the layer menu; the last group, Image,
+holds <b>Save image for Snagit...</b>.
 The values for every figure, Hit radius and Weld snap radius, are in the <b>Figures Commands</b> panel and
 are written through as they change. Delete selected point left the menu: the Delete key does it.</li>
 <li><b>Layer menu</b>: right-click a layer's number (that layer is chosen first), or caption menu &gt; Layer...: Colour...,
-Keep this layer on top, Use layer as scaffold, Leave layer out of print, Break apart, Delete layer
+Keep this layer on top, Use layer as scaffold, Leave layer out of image, Break apart, Delete layer
 (<code>figureLayerMenu.js</code>).</li>
-<li><b>Inches only</b> (2 December): everything shown or typed in Figures is in inches, including the printed sheets
-(4 inch calibration line, half-inch scale bar, 3/8 inch overlap). Inside, figures keep millimetres as before, so saved
-figures are unchanged (<code>toInches</code>, <code>fromInches</code>, <code>figurePrint.js</code>). New figures have a clearance of 3/16 inch.</li>
-<li><b>Save template as one SVG:</b> the whole template at true size in one file, for tiling by hand, nails black or
-coloured red, green, orange, blue, yellow in turn (<code>oneSheetSVG</code>, <code>figurePrint.js</code>).</li>
+<li><b>Save image for Snagit...</b> (2 December): the nails as one PNG, about 4000 pixels on its longer side, white, a thin
+crosshair per nail, black or coloured red, green, orange, blue, yellow in turn; it downloads as the figure's name. Barry
+sizes and tiles it in Snagit, so this replaced true-size printing: Print size, Print template (Letter sheets, calibration
+line), Save template as one SVG and the nail spacing check are gone, and the ruler guide shows pixels only
+(<code>nailsOf</code>, <code>nailImage</code>, <code>figureImage.js</code>). Saved figures still carry <code>scale</code> and
+<code>nail</code>, unused, because the file format only gains fields.</li>
 <li><b>Intersections</b> have their own mark in points mode, a purple ring with a cross (<code>figureMagic.js</code>).</li>
 <li>Figures are listed from the folders, like every other list.</li>
 <li><b>Shape palette and curve library:</b> the first two groups of the Insert... panel, Shapes (Rectangle, Polygon, Ellipse) and Curves, above Other objects (<code>insertGroups</code>, <code>figureInsertPanel.js</code>). Until 2 December they were caption buttons and a Curve... list. Discs sit on their points.</li>
@@ -136,7 +137,7 @@ active layer. The next Phase 8 pass is meant to remove it: drop one handle on an
 <tr><td><code>figuresNav.js</code></td><td>subtabs: open, switch, close; wiring the checkboxes and Insert list</td></tr>
 <tr><td><code>figuresCommands.js</code></td><td>Commands panel; the caption menu</td></tr>
 <tr><td><code>figureLayerMenu.js</code></td><td>the layer menu (right-click a layer number, or caption &gt; Layer...)</td></tr>
-<tr><td><code>figurePrintSizeDialog.js</code></td><td>the Print size dialog (print width, nail diameter, clearance)</td></tr>
+<tr><td><code>figureImage.js</code></td><td>the nails, and the image for Snagit</td></tr>
 <tr><td><code>figuresDisplay.js</code></td><td>the saved-figure category list (empty until Phase 10)</td></tr>
 <tr><td><code>figuresState.js</code></td><td>navigation bookkeeping</td></tr>
 <tr><td><code>figureModel.js</code></td><td>the figure as plain data</td></tr>
@@ -177,7 +178,7 @@ transform reaches every object), <code>buildParameterControls()</code>, and each
 <tr><td>8, next pass</td><td>A handle dropped on another handle welds them</td><td>Specified; six questions open in
   <code>PHASES.md</code></td></tr>
 <tr><td>8b</td><td>Magic points: midpoints, tops of loops, cusps as candidates</td><td>Not started</td></tr>
-<tr><td>9</td><td>Print aids: scale bar, minimum nail spacing</td><td>Not started</td></tr>
+<tr><td>9</td><td>Print aids: scale bar, minimum nail spacing</td><td>Done, then replaced by Save image for Snagit (2 December 2026)</td></tr>
 <tr><td>10</td><td>Save and recovery: Save As, categories, reload</td><td>Not started</td></tr>
 <tr><td>11</td><td>Figure follow-ups (deleting layers among them)</td><td>Not started</td></tr>
 <tr><td>12</td><td>Thumbnails in the Insert list</td><td>Not started</td></tr>

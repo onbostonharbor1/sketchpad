@@ -11,7 +11,7 @@
 
    Right-click a layer's number: that layer is chosen and the layer menu
    opens beside it (figureLayerMenu.js: Colour..., Keep on top, scaffold,
-   print, Break apart, Delete layer). Before 2026-12-02 the right-click
+   image, Break apart, Delete layer). Before 2026-12-02 the right-click
    opened only the colour chooser, which is now the menu's first item.
 
    Exports:
@@ -85,7 +85,7 @@ export function renderLayerPanel(tabId) {
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
-      num.title = "Right-click for this layer's menu (colour, on top, scaffold, print, break apart, delete)";
+      num.title = "Right-click for this layer's menu (colour, on top, scaffold, image, break apart, delete)";
 
       // Hidden native color picker, opened by the layer menu's Colour... item.
       const picker = document.createElement("input");
@@ -113,11 +113,11 @@ export function renderLayerPanel(tabId) {
         row.title += " (hidden)";
       }
       if (layer.includeInOutput === false) {
-        num.style.outline = "1px dashed #000";        // a dashed box: not printed
-        row.title += " (not printed)";
+        num.style.outline = "1px dashed #000";        // a dashed box: not in the image
+        row.title += " (not in the image)";
       }
       if (layer.role === "guide" || layer.role === "scaffold") {
-        num.style.fontStyle = "italic";               // italic: never printed
+        num.style.fontStyle = "italic";               // italic: never in the image
         row.title += layer.role === "guide" ? " (guide)" : " (scaffold)";
       }
 
@@ -229,7 +229,7 @@ export function updateLayerInfo(tabId) {
 
   const reg = window.drawRegistry?.[layer.id];
   // · is the middle dot character.
-  const ruler = rulerText(layer, figure.scale);       // a ruler shows its length here
+  const ruler = rulerText(layer);       // a ruler shows its length here
   label.textContent = "Layer " + (figure.activeLayer + 1) + " · " + (reg?.name || layer.id) + (ruler ? " · " + ruler : "");
   box.checked  = layer.visible;
   box.disabled = false;

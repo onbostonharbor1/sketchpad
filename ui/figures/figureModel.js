@@ -24,8 +24,11 @@
      name        -- display name, "Untitled 1" until Save As names it
      category    -- null until Save As picks one
      units       -- "px": coordinates are canvas pixels
-     scale       -- millimetres per pixel, or null until set (print aids)
-     nail        -- { diameter, clearance } in millimetres (print aids)
+     scale       -- millimetres per pixel, or null. Unused since
+                    2026-12-02 (true-size printing was replaced by the
+                    Snagit image); kept because the format only gains fields
+     nail        -- { diameter, clearance } in millimetres. Unused since
+                    2026-12-02, kept for the same reason
      nextPoint   -- the next point number to hand out. Numbers are
                     never reused, even after a point is deleted, so
                     a number names one disc for good (welds refer to
@@ -85,8 +88,8 @@ export function createEmptyFigure(name) {
     name,               // shorthand for  name: name
     category:    null,
     units:       "px",
-    scale:       null,  // millimetres per pixel, once set for printing
-    nail:        { diameter: 2, clearance: 4.76 },  // millimetres, for the spacing check (clearance 3/16 in, Barry O-3)
+    scale:       null,  // unused since 2026-12-02; the format only gains fields (see the header)
+    nail:        { diameter: 2, clearance: 4.76 },  // unused since 2026-12-02, as above
     nextPoint:   1,
     points:      [],
     layers:      [],

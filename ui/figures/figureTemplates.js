@@ -6,7 +6,7 @@
      Ready-made guide shapes to draw against: a rectangle, a circle, a
      ruler, and a rectangle round everything already drawn (bounding
      box). A template is an ordinary layer whose role is "guide": it is
-     drawn in grey, it is never printed (figurePrint.js prints only
+     drawn in grey, it is never in the nail image (figureImage.js takes only
      "stitch" layers), and Show All and Final leave it out
      (figureDraw.js). Its handles drag like any object's, and discs can
      sit on its edges, so a guide can carry the points other layers are
@@ -30,7 +30,7 @@
      registerTemplates()
      isTemplate(entry)
      insertTemplate(tabId, choice)
-     rulerText(layer, scale)
+     rulerText(layer)
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -117,8 +117,7 @@ const guideCircle = {
 };
 
 // A ruler: a line between two handles. Its length is shown in the
-// caption beside the layer's name (rulerText), in pixels and, once the
-// print size is set, in inches.
+// caption beside the layer's name (rulerText), in pixels.
 const guideRuler = {
   name: "Ruler", id: "guideRuler", version: 1, template: true, category: "templates",
   handleNames: ["a", "b"], interactive: true, elements: null,
@@ -220,12 +219,13 @@ export function insertTemplate(tabId, choice) {
 } // end insertTemplate
 
 
-// "Ruler: 300 px (5.906 in)" for a ruler layer, else "". scale is mm per px.
-export function rulerText(layer, scale) {
+// "Ruler: 300 px" for a ruler layer, else "". (Pixels only since
+// 2026-12-02: the real size is set in Snagit, not here.)
+export function rulerText(layer) {
   if (!layer || layer.id !== "guideRuler") return "";
   const { a, b } = layer.params;
   const px = Math.hypot(b.x - a.x, b.y - a.y);
-  return "Ruler: " + Math.round(px) + " px" + (scale ? " (" + (px * scale / 25.4).toFixed(3) + " in)" : "");
+  return "Ruler: " + Math.round(px) + " px";
 } // end rulerText
 
 // end figureTemplates.js
