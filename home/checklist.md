@@ -52,7 +52,7 @@ checks were removed (the test suite covers them); section 19 is new.
 ## 12. Reading
 
 ## 13. Decisions still yours
-- [ ] Q1 Undo / redo is next after these (and the W1 corner bug): say go when ready
+- [ ] Q1 Undo / redo is next (S1): say go when ready
 - [ ] Q4 Templates beyond guide layers, draggable alignment marks, the simplified-curve overlay, the settings page: each needs your spec
 - [ ] Q5 Merge claude/tier-a into claude1 when satisfied (tell me; I fast-forward)
 
@@ -93,18 +93,36 @@ checks were removed (the test suite covers them); section 19 is new.
 - [ ] D3 On each tab, Commands (top left): Rebuild & Validate shows its report, Help closes the panel and opens help. Figures still has its two radius boxes, Utilities its timings
 - [ ] D4 Open the "v" menu on a Draw object, a pattern, a gallery script, a Home item and a utility: each has the items it had before, and Edit Manifest still works
 
+## 21. Open software tasks
+
+Everything still to be coded, in no particular order. Tick a line when it is built.
+
+- [ ] S1 Undo / redo (open: how many steps; Draw tab as well as Figures?)
+- [ ] S2 Parametrics: answer the design questions in Added Items, then build
+- [ ] S3 Templates: alignment grids (you to define), alignment marks, scaffolding with one-way attachment and release; does an object placed on a template follow it when the template moves?
+- [ ] S4 Asset manager (with templates)
+- [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing)
+- [ ] S6 Badges: problem items as a Home category
+- [ ] S7 Incorporate pursuit into draw registry
+- [ ] S8 Delete Pursuit (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
+- [ ] S9 Update tutorials and help (menus changed in Phase 15, Home > To Do, Save image for Snagit replacing Print template)
+- [ ] S10 Restore cleanup (separate from undo)
+- [ ] S11 Settings page, part of Utilities (contents undecided)
+- [ ] S12 Simplified-curve overlay
+- [ ] S13 Show/hide held in state
+- [ ] S14 Fixed containers
+- [ ] S15 Ellipse reshaping of points: compact them so the curve is smoother, perhaps built into the circular algorithm with a slider (points get nearer toward the centre, then expand back)
+- [ ] S16 Develop joined shapes algorithms
+- [ ] S17 Stringify Parametrics
+- [ ] S18 Add animation similar to sweep
+
 ## Added Items
 - [ ] Finish phase activities
 - [ ] I set up a system whereby a parameter type is really a control; e.g.;
       declaring line width expands. In the old days, this would have been an CPP expansion
-- [ ] In ellipse reshaping of points, must need to compact as a place so curve is smoother. Perhaps better if built into circular algorithm and controlled by a slider. Note this means points get nearer until center of circle than expand back.
-- [ ] Develop joined shapes algorithms
 - [ ] Go over frames around figures
 - [ ] understand joined shapes algorithm
 - [ ] Thoroughly go over startup
 - [ ] Play with figure 83
-- [ ] Striningify Parametrics
-- [ ] Add animation similar to sweep
 - [ ] Study parametric behavior
 - [ ] Parametric design: who owns a shared point, do sliders carry welds, what happens when a loop disappears
-- [ ] Incorporate pursuit into draw registry
