@@ -20,15 +20,16 @@ laid out, and where the phases stand. The authority for the phases is <code>PHAS
 <li><b>Choosing a layer</b> draws it on top without changing the saved <code>drawOrder</code> (a click never alters the
 figure). The layer menu's <b>Keep this layer on top</b> (<code>keepLayerOnTop</code>, <code>figureLayers.js</code>)
 makes it permanent.</li>
-<li><b>Caption menu in groups</b> (2 December): headings Figure, Layer, View, Print and Settings
-(<code>{ heading }</code> items in <code>menuManager.js</code>). <b>Layer...</b> opens the layer menu; <b>Settings...</b> opens
-one dialog for Print width, Nail diameter, Clearance (saved with the figure), Print units, Hit radius and Weld snap radius
-(every figure) (<code>figureSettingsDialog.js</code>). Delete selected point left the menu: the Delete key does it.</li>
+<li><b>Caption menu in groups</b> (2 December): headings Figure, Layer, View and Print
+(<code>{ heading }</code> items in <code>menuManager.js</code>). <b>Layer...</b> opens the layer menu; <b>Print size...</b> opens
+a dialog for the values saved with the figure: Print width, Nail diameter, Clearance (<code>figurePrintSizeDialog.js</code>).
+The values for every figure, Print units, Hit radius and Weld snap radius, are in the <b>Figures Commands</b> panel and
+are written through as they change. Delete selected point left the menu: the Delete key does it.</li>
 <li><b>Layer menu</b>: right-click a layer's number (that layer is chosen first), or caption menu &gt; Layer...: Colour...,
 Keep this layer on top, Use layer as scaffold, Leave layer out of print, Break apart, Delete layer
 (<code>figureLayerMenu.js</code>).</li>
-<li><b>Print units:</b> the Settings dialog shows print width and nail size in inches (<code>uiState.figures.printUnits</code>,
-switchable to mm there); figures keep millimetres. New figures have a clearance of 3/16 inch.</li>
+<li><b>Print units:</b> Print size... shows print width and nail size in inches (<code>uiState.figures.printUnits</code>,
+switchable to mm in Figures Commands); figures keep millimetres. New figures have a clearance of 3/16 inch.</li>
 <li><b>Save template as one SVG:</b> the whole template at true size in one file, for tiling by hand, nails black or
 coloured red, green, orange, blue, yellow in turn (<code>oneSheetSVG</code>, <code>figurePrint.js</code>).</li>
 <li><b>Intersections</b> have their own mark in points mode, a purple ring with a cross (<code>figureMagic.js</code>).</li>
@@ -88,7 +89,7 @@ settled quietly.</p>
 
 <h2>The screen</h2>
 <ul>
-<li><strong>Left column</strong>: Commands; Show All (every layer at full strength, hidden ones too); Points
+<li><strong>Left column</strong>: Commands (Rebuild &amp; Validate, Help, and the Editing values: print units, hit radius, weld snap radius); Show All (every layer at full strength, hidden ones too); Points
   Mode; Create Figure (on Categories) or Insert Object (in a figure).</li>
 <li><strong>Caption bar</strong>: the figure's name; Line and Parabola buttons; "Layer N · Name" and its Show
   checkbox; the "v" menu (Help, Notes, then Figure, Layer, View, Print and Settings groups).</li>
@@ -134,7 +135,7 @@ active layer. The next Phase 8 pass is meant to remove it: drop one handle on an
 <tr><td><code>figuresNav.js</code></td><td>subtabs: open, switch, close; wiring the checkboxes and Insert list</td></tr>
 <tr><td><code>figuresCommands.js</code></td><td>Commands panel; the caption menu</td></tr>
 <tr><td><code>figureLayerMenu.js</code></td><td>the layer menu (right-click a layer number, or caption &gt; Layer...)</td></tr>
-<tr><td><code>figureSettingsDialog.js</code></td><td>the Settings dialog (print width, nail size, units, hit and snap radius)</td></tr>
+<tr><td><code>figurePrintSizeDialog.js</code></td><td>the Print size dialog (print width, nail diameter, clearance)</td></tr>
 <tr><td><code>figuresDisplay.js</code></td><td>the saved-figure category list (empty until Phase 10)</td></tr>
 <tr><td><code>figuresState.js</code></td><td>navigation bookkeeping</td></tr>
 <tr><td><code>figureModel.js</code></td><td>the figure as plain data</td></tr>

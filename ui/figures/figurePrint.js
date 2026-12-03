@@ -14,7 +14,7 @@
    is true. Hidden layers still print (hiding is for editing).
 
    Scale. figure.scale is millimetres per canvas pixel. The print width
-   (caption menu > Settings..., figureSettingsDialog.js) sets it from one
+   (caption menu > Print size..., figurePrintSizeDialog.js) sets it from one
    number: how wide the nails should span on paper.
 
    Spacing. Two nails closer, centre to centre, than the nail diameter
@@ -153,7 +153,7 @@ function nailBox(nails) {
 export function spacingProblems(tabState, { fresh = true } = {}) {
   const figure = tabState.figure;
   const { nails } = nailsOf(tabState, { fresh });
-  if (!figure.scale) return { ok: false, message: "Set the print width first (caption menu > Settings...).", pairs: [], nails };
+  if (!figure.scale) return { ok: false, message: "Set the print width first (caption menu > Print size...).", pairs: [], nails };
   if (nails.length > MAX_CHECK) return { ok: false, message: nails.length + " nails: too many to check.", pairs: [], nails };
   const nail = figure.nail || DEFAULT_NAIL;
   const least = nail.diameter + nail.clearance;          // mm, centre to centre
@@ -199,7 +199,7 @@ export function drawSpacingMarks(tabState) {
    ------------------------------------------------------------
    The printed width of the nails (mm) and the nail diameter and
    clearance (mm) are saved with the figure. They are set in the
-   Settings dialog (figureSettingsDialog.js). setPrintSize and
+   Print size dialog (figurePrintSizeDialog.js). setPrintSize and
    setNailSize are the older one-question way, off the menu since
    2026-12-02 and kept for the tests; they return true when something
    changed.
@@ -327,7 +327,7 @@ export function oneSheetSVG(tabState, colourCycle = false) {
 // Downloads oneSheetSVG as <figure name>.svg. Asks whether to colour the nails.
 export function saveOneSheetSVG(tabId) {
   const ts = uiState.figures.tabs[tabId];
-  if (!ts.figure.scale) { window.alert("Set the print width first (caption menu > Settings...)."); return null; }
+  if (!ts.figure.scale) { window.alert("Set the print width first (caption menu > Print size...)."); return null; }
   if (!nailsOf(ts).nails.length) { window.alert("The figure has nothing to print: no discs or stitches on layers that print."); return null; }
   const colour = window.confirm("Colour the nails in turn (red, green, orange, blue, yellow)?\nOK: coloured. Cancel: black.");
   const { svg } = oneSheetSVG(ts, colour);
@@ -418,7 +418,7 @@ export function templatePages(tabState) {
    ============================================================ */
 export function printTemplate(tabId) {
   const ts = uiState.figures.tabs[tabId];
-  if (!ts.figure.scale) { window.alert("Set the print width first (caption menu > Settings...)."); return null; }
+  if (!ts.figure.scale) { window.alert("Set the print width first (caption menu > Print size...)."); return null; }
   const { nails } = nailsOf(ts);
   if (!nails.length) { window.alert("The figure has nothing to print: no discs or stitches on layers that print."); return null; }
   const { pages } = templatePages(ts);

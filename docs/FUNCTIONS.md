@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-812 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
+814 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -89,8 +89,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `buildHomeOffcanvasHtml` | ui/home/homeMenuCmds.js:186 | the buttons of the Home Maintenance panel. |
 | `buildParameterControls` | ui/controls/controlsCore.js:59 | UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the |
 | `buildPatternsOffcanvasHtml` | ui/patterns/patternsMenuCmds.js:272 | the buttons of the Patterns Maintenance panel. |
+| `buildPrintSizeHtml` | ui/figures/figurePrintSizeDialog.js:76 | the dialog's table, filled with the current values. |
 | `buildScriptParameterData` | ui/controls/builders/dataBuilder.js:93 | SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only. |
-| `buildSettingsHtml` | ui/figures/figureSettingsDialog.js:76 | the dialog's table, filled with the current values. |
 | `buildSingleControl` | ui/controls/rendering/renderer.js:162 | - Add a new case: "radio" |
 | `buildSubtabBar` | ui/resultsViewController.js:64 | Builds the subtab bar inside #subtabs from the adapter's tab definitions. |
 | `buildSubtabButton` | ui/gallery/galleryNav.js:108 | one subtab button. |
@@ -245,6 +245,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `edgeWeight` | draw/background.js:118 | Probability and alpha both ramp UP toward edges. |
 | `editGalleryManifestItem` | ui/gallery/galleryMenuCmds.js:187 | opens Edit Manifest for the item shown (title, status). |
 | `editHomeManifestItem` | ui/home/homeMenuCmds.js:156 | opens Edit Manifest for the item shown (title, status). |
+| `editingSettingsHtml` | ui/figures/figuresCommands.js:137 | the Editing section of the Commands panel, filled with the current values. |
 | `editManifestEntry` | node/manifestRequests.mjs:40 | Payload: { manifestPath : "/home/manifest.json" \| "/patterns/.../manifest.json" \| "/gallery/.../manifest.json" \| "/utilities/.../manifest.json", |
 | `editManifestEntryInSingleFile` | node/manifestRequests.mjs:192 | Updates exactly one manifest file in place (array of entries). |
 | `editPatternsManifestItem` | ui/patterns/patternsMenuCmds.js:207 | opens Edit Manifest for the pattern shown (title, status). |
@@ -304,7 +305,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getCurrentList` | ui/utilities/utilitiesState.js:42 | the list being stepped through. |
 | `getCurrentTabId` | ui/figures/figuresState.js:58 | the figure subtab now shown. |
 | `getDrawCaptionMenuItems` | ui/draw/drawMenuCmds.js:102 | Always present: Help, Save as PNG, Save as Pattern, Copy Object, Reset Parameters |
-| `getFiguresCaptionMenuItems` | ui/figures/figuresCommands.js:162 | Returns the menu as an array of items. |
+| `getFiguresCaptionMenuItems` | ui/figures/figuresCommands.js:227 | Returns the menu as an array of items. |
 | `getFiguresRegistry` | ui/figures/figuresState.js:53 | Getters |
 | `getGalleryCache` | ui/gallery/gallery.js:111 | the three Gallery areas' lists, each as { category: [entries] }. |
 | `getGalleryCache` | ui/gallery/galleryState.js:44 | Getters |
@@ -377,7 +378,6 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `launchDetached` | node/logAndEditorRequests.mjs:208 | Starts a command detached from this service. |
 | `launchTabViaSetUI` | ui/home/homeNav.js:328 | switches to another main tab (used to open an item there). |
 | `layerTransform` | ui/figures/figurePoints.js:153 | The transform of layer number i of the figure, or null. |
-| `lengthText` | ui/figures/figureSettingsDialog.js:70 | a length in mm as text in the given units ("in" or "mm"). |
 | `limaconPoints` | draw/curves.js:102 | r = (1 + loop cos t) / (1 + loop). |
 | `lineDiff` | ui/scriptHistory.js:45 | The lines of both texts in order, each marked as kept (" "), removed ("-") or added ("+"). |
 | `linePoints` | draw/shapers.js:54 | steps+1 points evenly spaced from a to b, both ends included. |
@@ -470,7 +470,6 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `open` | ui/menuManager.js:113 | shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes the menu. |
 | `openEditManifestDialog` | ui/editManifestDialog.js:43 | Opens the shared "Edit Manifest" dialog. |
 | `openErrors` | ui/errorChecklist.js:78 | the errors not yet ticked, as { key, line, count }. |
-| `openFigureSettingsDialog` | ui/figures/figureSettingsDialog.js:47 | shows the dialog for a figure tab. |
 | `openHelpEditor` | ui/overlay.js:128 | Open the help editor. |
 | `openHelpEditorTinyMCE` | ui/helpEditor.js:179 | Reuses the SAME help overlay layer. |
 | `openHelpHomeOverlay` | ui/help.js:63 | UPDATED: - This becomes the ONE entry point for opening Help. |
@@ -479,6 +478,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openLayerMenu` | ui/figures/figureLayerMenu.js:143 | opens the layer menu at anchor. |
 | `openNewFigureTab` | ui/figures/figuresNav.js:459 | Creates an empty, unnamed figure in a new subtab and shows it. |
 | `openOverlay` | ui/overlay.js:115 | Panel-style overlay open/close (rarely used) |
+| `openPrintSizeDialog` | ui/figures/figurePrintSizeDialog.js:42 | shows the dialog for a figure tab. |
 | `openSavedFigure` | ui/figures/figuresSave.js:189 | Reads the file, makes a new figure subtab for it and rebuilds the live objects. |
 | `openScriptHistory` | ui/scriptHistory.js:72 | the side panel of a script's saved versions. |
 | `openSweepPanel` | ui/draw/drawSweep.js:122 | The side panel: setting, from, to, how many, Sweep. |
@@ -527,10 +527,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `readLogFile` | node/logAndEditorRequests.mjs:101 | TASK: readLogFile DESCRIPTION Reads one logfile from ./utilities/logfiles and returns text. |
 | `readNotesBody` | ui/home/homeNotes.js:27 | the inner HTML of the notes page's body, or null if the file cannot be read. |
 | `readOpenErrors` | ui/errorChecklist.js:120 | the errors not yet ticked (for Home's alert). |
+| `readPrintSize` | ui/figures/figurePrintSizeDialog.js:163 | the boxes checked and turned into stored values (mm), or { problem } naming the first bad box. |
 | `readQuietly` | ui/homeAlert.js:162 | A log's text, or "" if it cannot be read. |
 | `readScriptHistoryVersion` | node/scriptHistoryRequests.mjs:119 | TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text } |
 | `readSecondaryObject` | node/secondaryRequests.mjs:265 | TASK: readSecondaryObject |
-| `readSettings` | ui/figures/figureSettingsDialog.js:223 | the boxes checked and turned into stored values, or { problem } naming the first bad box. |
 | `rebuildAllManifests` | ui/rebuildSync.js:44 | The complete rebuild (Barry's rule): after anything changes a manifest -- Edit Manifest, Archive, saving a figure, Create Pattern, Create Gallery PNG -- the ... |
 | `rebuildControls` | ui/controls/rendering/rebuild.js:33 | CONTROL PANEL REBUILD TRIGGER PURPOSE: Provides a self-contained rebuild mechanism for dynamic |
 | `rebuildInstances` | ui/figures/figureLayers.js:245 | For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one. |
@@ -660,7 +660,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setDrawText` | ui/draw/drawCategories.js:39 | shows the Draw categories in #text. |
 | `setEditButton` | ui/home/homeHelp.js:62 | Edit is open for every page but a Build Document. |
 | `setFiguresAction` | ui/figures/figures.js:232 | Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only) |
-| `setFiguresCaption` | ui/figures/figuresCommands.js:136 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed |
+| `setFiguresCaption` | ui/figures/figuresCommands.js:201 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed |
 | `setFiguresRegistry` | ui/figures/figuresState.js:66 | Setters |
 | `setFiguresSketchpad` | ui/figures/figures.js:328 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
 | `setFiguresSubtabs` | ui/figures/figuresNav.js:75 | figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file. |
@@ -740,6 +740,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `stitchPairs` | draw/ringObject.js:68 | the stitch lines for a list of points, by the stitch setting; none for "none". |
 | `stopClock` | draw/drawState.js:174 | the drawing has finished; no limit applies until the next start. |
 | `stopStepping` | ui/draw/drawStep.js:62 | remove the controls and draw the whole picture again. |
+| `storedLengths` | ui/figures/figurePrintSizeDialog.js:64 | the stored value behind each box, in mm (null: none yet). |
 | `stripExt` | node/maintain_manifests.mjs:414 | Removes the specified extension from a string. |
 | `summaryLines` | node/maintain_manifests.mjs:266 | The lines that go at the top of the log: the problems, then the files added to manifests. |
 | `superellipsePoints` | draw/curves.js:110 | \|x\|^p + \|y\|^p = 1. |
@@ -799,13 +800,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `weldHandleDrop` | ui/figures/figureWelds.js:249 | Called when a drag of handle h of layer layerIndex ends (see the header). |
 | `weldOf` | ui/figures/figureWeldModel.js:47 | The weld group point n belongs to, or null. |
 | `wireDrawCommandsButton` | ui/draw/drawMenuCmds.js:532 | the Commands button opens the Draw Maintenance panel. |
+| `wireEditingSettings` | ui/figures/figuresCommands.js:157 | writes each Editing value through as it changes. |
 | `wireEditManifestHandlers` | ui/editManifestDialog.js:185 | wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON) |
-| `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:69 | The Commands button at the top left opens a slide-in panel ("offcanvas", a Bootstrap term) with two buttons: Rebuild & Validate  asks the Node service to reb... |
+| `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:76 | The Commands button at the top left opens a slide-in panel ("offcanvas", a Bootstrap term) for things that belong to the Figures tab as a whole, not to one f... |
 | `wireGalleryCommandsButton` | ui/gallery/galleryMenuCmds.js:341 | the Commands button opens the Gallery Maintenance panel. |
 | `wireHomeCommandsButton` | ui/home/homeMenuCmds.js:208 | the Commands button opens the Home Maintenance panel. |
 | `wireInstance` | ui/figures/figureLayers.js:206 | Attaches the callbacks that interactor.js and the weld code use to one layer's live object. |
 | `wirePatternsCommandsButton` | ui/patterns/patternsMenuCmds.js:297 | the Commands button opens the Patterns Maintenance panel. |
-| `wireSettingsHandlers` | ui/figures/figureSettingsDialog.js:139 | units switching, OK, Cancel and Enter. |
+| `wirePrintSizeHandlers` | ui/figures/figurePrintSizeDialog.js:121 | OK, Cancel, Enter and the x. |
 | `wireUtilitiesCommandsButton` | ui/utilities/utilities.js:290 | the Commands button opens the Utilities Maintenance panel. |
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |
 | `writeFigureThumbnail` | ui/figures/figuresSave.js:158 | After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE. |

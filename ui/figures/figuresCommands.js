@@ -22,10 +22,9 @@
               Break apart, Delete layer). Right-clicking a layer number
               opens the same menu.
      VIEW     Step through the drawing; Show nail spacing problems
-     PRINT    Print template...; Save template as one SVG...
-     SETTINGS Settings...  one dialog for print width, nail size, print
-              units, hit radius and weld snap radius
-              (figureSettingsDialog.js)
+     PRINT    Print size...  print width, nail diameter, clearance: the
+              values saved with the figure (figurePrintSizeDialog.js);
+              Print template...; Save template as one SVG...
    Delete selected point left the menu: the Delete key does it.
 
    The caption bar itself also carries the Line and Parabola buttons
@@ -43,7 +42,7 @@ import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
 import { spacingProblems, printTemplate, saveOneSheetSVG, toUnits, unitName } from "./figurePrint.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
-import { openFigureSettingsDialog } from "./figureSettingsDialog.js";
+import { openPrintSizeDialog }    from "./figurePrintSizeDialog.js";
 import { menuManager }              from "/ui/menuManager.js";
 import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
 import { setCommandsButtonLabel, setCommandsButtonHandler } from "/ui/commandsButton.js";
@@ -61,10 +60,18 @@ import { hasUnsavedChanges }       from "./figureModel.js";
    wireFiguresCommandsButton()
    ------------------------------------------------------------
    The Commands button at the top left opens a slide-in panel
-   ("offcanvas", a Bootstrap term) with two buttons:
+   ("offcanvas", a Bootstrap term) for things that belong to the
+   Figures tab as a whole, not to one figure:
      Rebuild & Validate  asks the Node service to rebuild every
                          manifest, then reloads this tab
      Help                closes the panel and opens the help overlay
+     Editing, for every figure (2026-12-02; before, caption menu items):
+       Print units       inches or millimetres, for Print size... and
+                         the printed cover sheet
+       Hit radius        how close a points-mode click must be (px)
+       Weld snap radius  how close a dropped handle must land to weld (px)
+     Each is written to uiState.figures the moment it changes (no OK);
+     a number out of range is named in red and the old value put back.
    ============================================================ */
 export function wireFiguresCommandsButton() {
 
@@ -87,8 +94,11 @@ export function wireFiguresCommandsButton() {
             </button>
           </div>
           <div class="buttonSeparator"></div>
+          ${editingSettingsHtml()}
+          <div class="buttonSeparator"></div>
           <div id="figuresRebuildReport"></div>
         `;
+        wireEditingSettings();
 
         document.getElementById("figuresRebuildValidateButton")
           .addEventListener("click", async () => {
@@ -120,6 +130,61 @@ export function wireFiguresCommandsButton() {
   });
 
 } // end wireFiguresCommandsButton
+
+
+/* editingSettingsHtml: the Editing section of the Commands panel, filled
+   with the current values. */
+function editingSettingsHtml() {
+  const units = uiState.figures.printUnits === "mm" ? "mm" : "in";
+  return `
+    <div id="figuresEditingSettings" style="padding:0 6px">
+      <div><b>Editing</b> <span style="color:#777">(every figure)</span></div>
+      <div style="margin-top:8px">Print units</div>
+      <label><input type="radio" name="figuresPrintUnits" value="in" ${units === "in" ? "checked" : ""} /> inches</label>
+      <label style="margin-left:12px"><input type="radio" name="figuresPrintUnits" value="mm" ${units === "mm" ? "checked" : ""} /> millimetres</label>
+      <div style="margin-top:10px">Hit radius
+        <input id="figuresHitRadius" type="text" value="${uiState.figures.hitRadius}" style="width:4em" /> px</div>
+      <div style="color:#777; font-size:0.9em">how close a points-mode click must be (1 to 50)</div>
+      <div style="margin-top:10px">Weld snap radius
+        <input id="figuresSnapRadius" type="text" value="${uiState.figures.snapRadius}" style="width:4em" /> px</div>
+      <div style="color:#777; font-size:0.9em">how close a dropped handle must land to weld (1 to 50)</div>
+      <div id="figuresEditingMessage" style="color:#b00000; margin-top:6px"></div>
+    </div>`;
+} // end editingSettingsHtml
+
+
+/* wireEditingSettings: writes each Editing value through as it changes. */
+function wireEditingSettings() {
+
+  const message = document.getElementById("figuresEditingMessage");
+
+  // Units change what the ruler guides show, so an open figure is redrawn.
+  document.querySelectorAll("input[name='figuresPrintUnits']").forEach((radio) => {
+    radio.onchange = () => {
+      uiState.figures.printUnits = radio.value;
+      const tabId = uiState.figures.activeSubtab;
+      if (uiState.figures.tabs[tabId]?.figure) redrawFigure(tabId);
+    };
+  });
+
+  // A pixel radius from 1 to 50; anything else is named and put back.
+  const wireRadius = (inputId, key, name) => {
+    const input = document.getElementById(inputId);
+    input.onchange = () => {
+      const n = Number(input.value.trim());
+      if (input.value.trim() !== "" && Number.isFinite(n) && n >= 1 && n <= 50) {
+        uiState.figures[key] = n;
+        message.textContent = "";
+      } else {
+        message.textContent = name + ": a number of pixels from 1 to 50. Kept " + uiState.figures[key] + ".";
+        input.value = String(uiState.figures[key]);
+      }
+    };
+  };
+  wireRadius("figuresHitRadius",  "hitRadius",  "Hit radius");
+  wireRadius("figuresSnapRadius", "snapRadius", "Weld snap radius");
+
+} // end wireEditingSettings
 
 
 /* ============================================================
@@ -250,7 +315,7 @@ export async function getFiguresCaptionMenuItems(title) {
   const printItem = {
     label:    "Print template...",
     disabled: !(fig0 && fig0.scale),
-    tooltip:  "Opens the template at true size, one sheet per page, with a calibration line. Needs the print width set (Settings...).",
+    tooltip:  "Opens the template at true size, one sheet per page, with a calibration line. Needs the print width set (Print size...).",
     onClick:  () => printTemplate(uiState.figures.activeSubtab)
   };
   const svgItem = {
@@ -259,14 +324,13 @@ export async function getFiguresCaptionMenuItems(title) {
     tooltip:  "The whole template at true size in one SVG file, to tile by hand. Nails can be coloured in turn.",
     onClick:  () => saveOneSheetSVG(uiState.figures.activeSubtab)
   };
-  // Print width, nail size, print units, hit radius, weld snap radius.
-  const scaleText = fig0 && fig0.scale ? toUnits(fig0.scale * 100) + " " + (uiState.figures.printUnits === "mm" ? "mm" : "in") + " per 100 px" : "print width not set";
-  const settingsItem = {
-    label:    "Settings...",
+  // Print width, nail diameter and clearance: the values saved with the figure.
+  const scaleText = fig0 && fig0.scale ? toUnits(fig0.scale * 100) + " " + (uiState.figures.printUnits === "mm" ? "mm" : "in") + " per 100 px" : "not set";
+  const printSizeItem = {
+    label:    "Print size...",
     disabled: !fig0,
-    tooltip:  "Print width, nail size, print units (" + unitName() + "), hit radius (" + uiState.figures.hitRadius
-              + " px) and weld snap radius (" + uiState.figures.snapRadius + " px). Now: " + scaleText + ".",
-    onClick:  () => openFigureSettingsDialog(uiState.figures.activeSubtab)
+    tooltip:  "Print width, nail diameter and clearance, in " + unitName() + " (units: Figures Commands). Scale now: " + scaleText + ".",
+    onClick:  () => openPrintSizeDialog(uiState.figures.activeSubtab)
   };
 
   return [
@@ -285,10 +349,9 @@ export async function getFiguresCaptionMenuItems(title) {
     stepItem,
     spacingItem,
     { heading: "Print" },
+    printSizeItem,
     printItem,
-    svgItem,
-    { heading: "Settings" },
-    settingsItem
+    svgItem
   ];
 
 } // end getFiguresCaptionMenuItems

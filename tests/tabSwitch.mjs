@@ -2606,8 +2606,9 @@ if (!whole || whole.layers.length !== 2 || !(onlyActive.total < whole.total) || 
    (2026-12-02). The caption menu has headings and no layer or settings
    items of its own; right-clicking a layer number chooses that layer and
    opens its menu beside it; caption > Layer... opens the same menu; the
-   dialog converts units, checks its boxes, sets the five values, and
-   leaves unchanged values exactly as they were. */
+   Commands panel writes units, hit and snap radius through at once; the
+   Print size dialog checks its three boxes and leaves unchanged values
+   exactly as they were. */
 stage = "grouped caption menu";
 {
   await newFigure();
@@ -2619,9 +2620,9 @@ stage = "grouped caption menu";
     items:    [...document.querySelectorAll(".caption-menu-item")].map((e) => e.innerText.trim())
   }));
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
-  const gone = ["Hit radius", "Weld snap", "Print size", "Nail size", "Print units", "Break apart", "Delete layer", "Keep this layer", "scaffold", "out of print", "Delete selected"];
-  if (JSON.stringify(caption.headings) !== '["FIGURE","LAYER","VIEW","PRINT","SETTINGS"]'
-      || !caption.items.includes("Layer...") || !caption.items.includes("Settings...")
+  const gone = ["Hit radius", "Weld snap", "Nail size", "Print units", "Break apart", "Delete layer", "Keep this layer", "scaffold", "out of print", "Delete selected"];
+  if (JSON.stringify(caption.headings) !== '["FIGURE","LAYER","VIEW","PRINT"]'
+      || !caption.items.includes("Layer...") || !caption.items.includes("Print size...") || caption.items.includes("Settings...")
       || gone.some((g) => caption.items.some((i) => i.includes(g))) || caption.items.length > 15) {
     problems.push("[grouped caption menu] " + JSON.stringify(caption));
   }
@@ -2650,49 +2651,54 @@ stage = "grouped caption menu";
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (!viaCaption.includes("Use layer for stitching") || !viaCaption.includes("Delete layer")) problems.push("[layer menu via caption] " + JSON.stringify(viaCaption));
 
-  // Settings dialog.
-  const openSettings = async () => {
-    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
-    await page.locator(".caption-menu-item", { hasText: "Settings..." }).click(); await page.waitForTimeout(400);
-  };
+  // Commands panel > Editing (every figure): written through at once; a
+  // bad radius is named and put back.
   await page.evaluate(() => { uiState.figures.printUnits = "in"; });
-  await openSettings();
-  const shownIn = await page.inputValue("#figSetNailDia");
-  await page.check("input[name='figSetUnits'][value='mm']"); await page.waitForTimeout(100);
-  const shownMm = await page.inputValue("#figSetNailDia");
-  await page.fill("#figSetHit", "99");
-  await page.click("#figSetOk"); await page.waitForTimeout(200);
-  const badMessage = await page.locator("#figSetMessage").innerText();
-  const stillOpen = await page.locator("#figSetOk").isVisible();
-  await page.fill("#figSetHit", "7");
-  await page.fill("#figSetSnap", "4");
-  await page.fill("#figSetWidth", "200");
-  await page.fill("#figSetNailDia", "2.5");
-  await page.click("#figSetOk"); await page.waitForTimeout(400);
+  await page.click("#commandsButton"); await page.waitForTimeout(600);
+  await page.check("input[name='figuresPrintUnits'][value='mm']"); await page.waitForTimeout(100);
+  await page.fill("#figuresHitRadius", "99"); await page.press("#figuresHitRadius", "Tab"); await page.waitForTimeout(100);
+  const badRadius = { message: await page.locator("#figuresEditingMessage").innerText(), box: await page.inputValue("#figuresHitRadius") };
+  await page.fill("#figuresHitRadius", "7");  await page.press("#figuresHitRadius", "Tab");
+  await page.fill("#figuresSnapRadius", "4"); await page.press("#figuresSnapRadius", "Tab"); await page.waitForTimeout(100);
+  const editing = await page.evaluate(() => ({ units: uiState.figures.printUnits, hit: uiState.figures.hitRadius, snap: uiState.figures.snapRadius }));
+  await page.locator("#offcanvasPanel .btn-close").click(); await page.waitForTimeout(600);
+
+  // Caption > Print size...: the three values saved with the figure, in mm now.
+  const openPrintSize = async () => {
+    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+    await page.locator(".caption-menu-item", { hasText: "Print size..." }).click(); await page.waitForTimeout(400);
+  };
+  await openPrintSize();
+  const dialog = await page.evaluate(() => ({
+    boxes: [...document.querySelectorAll("#figurePrintSizeTable input")].map((e) => e.id),
+    dia: document.getElementById("figSizeNailDia").value }));
+  await page.fill("#figSizeNailDia", "0"); await page.click("#figSizeOk"); await page.waitForTimeout(200);
+  const badMessage = await page.locator("#figSizeMessage").innerText();
+  const stillOpen = await page.locator("#figSizeOk").isVisible();
+  await page.fill("#figSizeWidth", "200");
+  await page.fill("#figSizeNailDia", "2.5");
+  await page.click("#figSizeOk"); await page.waitForTimeout(400);
   const set = await page.evaluate(async () => {
     const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
     const { nailSpan } = await import("/ui/figures/figurePrint.js");
-    return { units: uiState.figures.printUnits, hit: uiState.figures.hitRadius, snap: uiState.figures.snapRadius,
-             nail: ts.figure.nail, widthMm: nailSpan(ts).spanPx * ts.figure.scale,
-             open: document.getElementById("overlayContainer").style.display !== "none",
-             armed: !!document.querySelector("#figure-sidebar .figure-layer-row") };
+    return { nail: ts.figure.nail, scale: ts.figure.scale, widthMm: nailSpan(ts).spanPx * ts.figure.scale,
+             open: document.getElementById("overlayContainer").style.display !== "none" };
   });
-  // Back to inches, OK with nothing typed: the stored values must not move.
-  await openSettings();
-  await page.check("input[name='figSetUnits'][value='in']"); await page.waitForTimeout(100);
-  await page.click("#figSetOk"); await page.waitForTimeout(300);
-  await openSettings();
-  await page.click("#figSetOk"); await page.waitForTimeout(300);
+  // Back to inches; OK with nothing typed must not move the stored values.
+  await page.evaluate(() => { uiState.figures.printUnits = "in"; });
+  await openPrintSize();
+  await page.click("#figSizeOk"); await page.waitForTimeout(300);
   const after = await page.evaluate(() => {
     const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
-    return { nail: ts.figure.nail, scale: ts.figure.scale, units: uiState.figures.printUnits };
+    return { nail: ts.figure.nail, scale: ts.figure.scale };
   });
-  const near = (a, b) => Math.abs(a - b) < 1e-9;
-  if (shownIn !== "0.079" || shownMm !== "2" || !/Hit radius/.test(badMessage) || !stillOpen
-      || set.units !== "mm" || set.hit !== 7 || set.snap !== 4 || Math.abs(set.widthMm - 200) > 1e-6
-      || !near(set.nail.diameter, 2.5) || set.open
-      || after.units !== "in" || after.nail.diameter !== set.nail.diameter || after.nail.clearance !== set.nail.clearance) {
-    problems.push("[settings dialog] " + JSON.stringify({ shownIn, shownMm, badMessage, stillOpen, set, after }));
+  if (!/Hit radius/.test(badRadius.message) || badRadius.box !== "5"
+      || editing.units !== "mm" || editing.hit !== 7 || editing.snap !== 4
+      || JSON.stringify(dialog.boxes) !== '["figSizeWidth","figSizeNailDia","figSizeNailGap"]' || dialog.dia !== "2"
+      || !/Nail diameter/.test(badMessage) || !stillOpen
+      || Math.abs(set.widthMm - 200) > 1e-6 || Math.abs(set.nail.diameter - 2.5) > 1e-9 || set.open
+      || after.nail.diameter !== set.nail.diameter || after.nail.clearance !== set.nail.clearance || after.scale !== set.scale) {
+    problems.push("[editing settings and print size] " + JSON.stringify({ badRadius, editing, dialog, badMessage, stillOpen, set, after }));
   }
   await page.evaluate(() => { uiState.figures.hitRadius = 5; uiState.figures.snapRadius = 10; uiState.figures.printUnits = "in"; });
 }
@@ -2949,4 +2955,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), stepping in figures, grouped caption menu, layer menu, settings dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, print size dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
