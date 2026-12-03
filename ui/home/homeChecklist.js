@@ -1,6 +1,6 @@
 /* homeChecklist.js
    ============================================================
-   Home Tab -- the Checklist subtab: things Barry is to check
+   Home Tab -- the To Do subtab: things Barry is to check or do
    ============================================================
    Role:
      Shows home/checklist.md as a list with checkboxes (homeTickList.js).
@@ -102,7 +102,7 @@ export async function renderHomeChecklist() {
     try {
       await nodeDispatch("writeChecklist", { text: newLines.join("\n") + "\n" });
     } catch (err) {
-      window.alert("The checklist was not saved: " + err.message);
+      window.alert("The To Do list was not saved: " + err.message);
     }
     renderHomeChecklist();
   };

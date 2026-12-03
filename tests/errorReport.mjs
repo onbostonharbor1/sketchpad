@@ -15,7 +15,7 @@
      7. Check Figure Files runs, and checkFigureFormat names a figure's
         broken references (a layer not in the registry, a bad drawOrder).
      8. The error checklist: Tick in the bar, Home > Errors (tick, Show all, Purge), Home > Notes.
-     9. Home > Checklist: headings, tick, Add item (into Added Items), Show all, Purge ticked (home/checklist.md is restored).
+     9. Home > To Do: headings, tick, Add item (into Added Items), Show all, Purge ticked (home/checklist.md is restored).
     10. Home > Help: the three groups, a build document shown formatted, New reflection (removed after).
     11. The time limit stops a runaway drawing, through drawLine or the canvas directly.
    The error log written here is removed at the end if this test created it.
@@ -204,12 +204,12 @@ try {
   check(!(await page.evaluate(() => document.getElementById("text").textContent)).includes("regression probe one"), "Purge ticked removes it even with Show all");
   check(newLogText().includes("Purged: Uncaught error: regression probe one"), "and writes Purged to the log");
 
-  console.log("9. Home > Checklist");
+  console.log("9. Home > To Do");
   const checklistFile = path.join(ROOT, "home", "checklist.md");
   const checklistBefore = fs.readFileSync(checklistFile, "utf8");
   try {
     fs.writeFileSync(checklistFile, "# Test\n## 1. First\n- [ ] alpha check\n- [x] beta check\n## 2. Done\n- [x] delta check\n");
-    await page.locator("#subtabs button", { hasText: "Checklist" }).click();
+    await page.locator("#subtabs button", { hasText: "To Do" }).click();
     await page.waitForTimeout(1000);
     const listText = () => page.evaluate(() => document.getElementById("text").textContent);
     let t = await listText();
@@ -223,7 +223,7 @@ try {
     fs.writeFileSync(checklistFile, fs.readFileSync(checklistFile, "utf8") + "## 3. Later\n- [ ] epsilon check\n");
     await page.locator("#subtabs button", { hasText: "Notes" }).click();
     await page.waitForTimeout(500);
-    await page.locator("#subtabs button", { hasText: "Checklist" }).click();
+    await page.locator("#subtabs button", { hasText: "To Do" }).click();
     await page.waitForTimeout(1000);
     await page.locator("#text .tick-add-text").fill("zeta check");
     await page.locator("#text .tick-add").click();
@@ -307,7 +307,7 @@ try {
     await page.waitForTimeout(500);
     check(designPage && !(await editState()).disabled, "Edit is open for a Design page (" + designPage + ")");
     // Leaving Help and coming back shows the page that was open.
-    await page.locator("#subtabs button", { hasText: "Checklist" }).click();
+    await page.locator("#subtabs button", { hasText: "To Do" }).click();
     await page.waitForTimeout(800);
     await page.locator("#subtabs button", { hasText: "Help" }).click();
     await page.waitForTimeout(1500);

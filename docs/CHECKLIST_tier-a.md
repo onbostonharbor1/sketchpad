@@ -1,6 +1,6 @@
 # Checklist: what to check by hand on `claude/tier-a` (and `claude/codespaces`)
 
-Each item is also a line on Home > Checklist, where you tick it. Each says what to do and what failure looks like.
+Each item is also a line on Home > To Do, where you tick it. Each says what to do and what failure looks like.
 Undo for any item: `git revert` the commit named.
 
 **Setup.** `git fetch`, `git checkout claude/tier-a`, `npm install`, restart Vite and the Node service
@@ -27,7 +27,7 @@ lines. Failure: an error that reappears after a tick without happening again.
 **T4. Home > Notes** (19e56b3; help editor 2026-11-28). Shows `help/Notes/notes.html`, formatted. **Edit** opens it in
 the help editor (TinyMCE); Save, then close the window: the new text shows.
 
-**T5. Home > Checklist.** This list. Tick an item: it goes. **Show all**: ticked items show greyed; untick one and it's
+**T5. Home > To Do.** This list. Tick an item: it goes. **Show all**: ticked items show greyed; untick one and it's
 back. Type in the box and **Add item** (or press Enter): it's added at the end. **Purge ticked**, then OK: ticked lines
 are removed from `home/checklist.md`. Open the file in VS Code: it's a plain Markdown task list, and you can edit it
 there too.

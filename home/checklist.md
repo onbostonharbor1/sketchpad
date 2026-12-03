@@ -1,6 +1,6 @@
-# Things to check
+# To Do
 
-Shown on Home > Checklist, where each line has a checkbox. Every line says where to click and what you should see,
+Shown on Home > To Do, where each line has a checkbox. Every line says where to click and what you should see,
 using the names as they appear on screen. The **Checking guide** (Home > Help > Build Documents > Checking guide) has
 the same ids, with longer steps and pictures where a line is not enough.
 If something does not match, Add item saying what you saw, and tell me.
@@ -85,15 +85,13 @@ checks were removed (the test suite covers them); section 19 is new.
 - [ ] FG5a With layer 2 chosen, right-click layer 1's number: layer 1 is chosen and a menu opens beside it (Colour..., Keep this layer on top, Use layer as scaffold, Leave layer out of image, Break apart, Delete layer); Colour... opens the colour chooser; caption menu v > Layer... opens the same menu
 - [ ] FG6 Figures Commands (top left): an Editing section with Hit radius and Weld snap radius only; type 150 and press Tab: a red line names it and the box goes back
 - [ ] T6i Open that PNG in Snagit, resize and tile it as you normally do: the crosshair centres stay sharp
-- [ ] W1 Known bug, not fixed yet: tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: it splits again (Welding walk-through, Walk-through 3)
+- [ ] W1 Tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: both sides stay joined (Welding walk-through, Walk-through 3)
 
 ## 20. Changed 3 December
 
-- [ ] D1 Figures: Insert Pursuit (temp), right-click its layer number > Break apart: the picture stays the same, and each corner is now a Parabola layer you can move alone
 - [ ] D2 Draw > Linked Circles > v > Step through the drawing, press |<: only the first circle shows, in red, and the words say "circle at ..., radius 100"
 - [ ] D3 On each tab, Commands (top left): Rebuild & Validate shows its report, Help closes the panel and opens help. Figures still has its two radius boxes, Utilities its timings
 - [ ] D4 Open the "v" menu on a Draw object, a pattern, a gallery script, a Home item and a utility: each has the items it had before, and Edit Manifest still works
-- [ ] D5 Pursuit (temp) in Draw: move the Radius slider and see that nothing happens (old fault, found 3 December): say whether to fix it
 
 ## Added Items
 - [ ] Finish phase activities
@@ -109,3 +107,4 @@ checks were removed (the test suite covers them); section 19 is new.
 - [ ] Add animation similar to sweep
 - [ ] Study parametric behavior
 - [ ] Parametric design: who owns a shared point, do sliders carry welds, what happens when a loop disappears
+- [ ] Incorporate pursuit into draw registry

@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-800 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
+801 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -281,6 +281,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `findMissingThumbnails` | ui/thumbnailMaker.js:188 | Asks for each picture file. |
 | `findOriginalManifestEntryByRootedPath` | node/manifestRequests.mjs:274 | Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same |
 | `findPoint` | ui/figures/figurePoints.js:220 | The numbered point of the active layer nearest to (x, y) within radius, or null. |
+| `followTiedHandle` | ui/figures/figureWeldMove.js:233 | The driving layer's own other handle at a tied corner (a Parabola's line1_pt2 and line2_pt1, say): moves just that handle, never the layer, which the user is... |
 | `formatRebuildReportShared` | ui/rebuildSync.js:59 | a rebuild's report as text for the panel: problems first, then what was added. |
 | `formatTimings` | ui/instrument.js:82 | The slowest entries first, then every entry in the order it started. |
 | `freeFileName` | node/serviceFileHelpers.mjs:124 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
@@ -506,7 +507,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `processGalleryScripts` | node/maintain_manifests.mjs:117 | Scans the gallery/Scripts directory and updates local manifests. |
 | `processPatterns` | node/maintain_manifests.mjs:84 | Scans the patterns directory and updates local manifest.json files. |
 | `processUtilities` | node/maintain_manifests.mjs:180 | Scans Utilities/Tools and Utilities/Lab directories for script files. |
-| `propagateAfterChange` | ui/figures/figureWeldMove.js:235 | Compares the welded discs of layerIndex against snapshot (from snapshotWeldMembers, taken before the change) and walks the weld graph outward for every one t... |
+| `propagateAfterChange` | ui/figures/figureWeldMove.js:258 | Compares the welded discs of layerIndex against snapshot (from snapshotWeldMembers, taken before the change) and walks the weld graph outward for every one t... |
 | `ptsOnLine` | draw/drawUtilities.js:600 | PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform. |
 | `ptsOnStraightLine` | draw/drawUtilities.js:609 | --- base helper: straight interpolation --- |
 | `purge` | ui/errorChecklist.js:86 | write "Purged: <key>" for each key, so those errors no longer appear, even with Show all. |

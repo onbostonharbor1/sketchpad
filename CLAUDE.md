@@ -127,7 +127,7 @@ path), say so and let him decide.
 - `npm run test:controls` tests controls declared by name alone (`ui/controls/builders/conventions.js`).
 - `npm run dictionary` writes `docs/FUNCTIONS.md`, the alphabetical function dictionary, from the comments; run it
   after adding or renaming functions.
-- Home > Checklist shows `home/checklist.md` (things for Barry to check). Add a line there for every hand check a phase
+- Home > To Do shows `home/checklist.md` (things for Barry to check). Add a line there for every hand check a phase
   needs, with its details in that phase's `docs/CHECKLIST_*.md`.
 - Home > Help: `help/Reflections` (Barry's topics, made with New reflection), `help/BuildDocs` (made by
   `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (22 tutorials; revise one when the code it

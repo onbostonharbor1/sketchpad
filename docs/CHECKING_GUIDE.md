@@ -1,7 +1,7 @@
 # Checking guide
 
 Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a.
-This is the long form of Home > Checklist. Each section below matches a section of the
+This is the long form of Home > To Do. Each section below matches a section of the
 checklist, and each check has the same id (S1, HM2, P12 ...). For each: exactly what to click, and exactly what you
 should see. Pictures show what a correct result looks like. Open this page in Home > Help > Build Documents
 ("Checking guide") beside the checklist, or in VS Code (docs/CHECKING_GUIDE.md).
@@ -13,7 +13,7 @@ right, which opens the **caption menu**; the **Commands** button is at the top o
 "(auto: test:x)" on a checklist line means an automated test already checks it; check it by hand only if you want to
 see it yourself.
 
-If something does not match: on Home > Checklist type what you saw in the box and press Add item, and tell me.
+If something does not match: on Home > To Do type what you saw in the box and press Add item, and tell me.
 
 ---
 
@@ -82,7 +82,7 @@ last manifest check found problems. Its **Dismiss** hides it.
 **T4.** Home > **Notes**. *See:* your notes (help/Notes/notes.html), formatted, under an **Edit** button. Press **Edit**: the help editor opens with the notes. Add a line and press **Save**, then close the window:
 your line shows on the tab.
 
-![Home, Checklist subtab](/docs/images/check/04-home-checklist.png)
+![Home, To Do subtab](/docs/images/check/04-home-checklist.png)
 
 **T5.** Home > **Checklist** (this list). Tick any item. *See:* it disappears. Tick **Show all (ticked too)**: it is
 back, greyed. Untick it: it is an ordinary item again.
@@ -94,7 +94,7 @@ back, greyed. Untick it: it is an ordinary item again.
 **T5c.** Open home/checklist.md in VS Code. *See:* plain lines starting "- [ ]" (or "- [x]" when ticked). Change one
 line, save, click another Home subtab and back to Checklist: your change shows.
 
-**T5d.** Look at Home > Checklist. *See:* bold headings ("2. Home", "3. Home > Help" ...) above their items, the same
+**T5d.** Look at Home > To Do. *See:* bold headings ("2. Home", "3. Home > Help" ...) above their items, the same
 section numbers as this guide. Tick the last unticked item of a section: its heading goes too (Show all brings it back).
 
 **T5e.** Type "test heading item" and press **Add item**. *See:* it appears at the bottom under the bold heading **Added

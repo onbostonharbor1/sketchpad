@@ -39,12 +39,14 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 
 ## Remaining (decided with Barry, 3 December 2026)
 
-1. The weld corner split (checklist W1).
-2. Undo / redo.
-3. Templates phase: alignment grids (Barry to define), alignment marks, scaffolding with one-way attachment and release,
+1. Undo / redo.
+2. Templates phase: alignment grids (Barry to define), alignment marks, scaffolding with one-way attachment and release,
    asset manager, and whether an object placed on a template follows it when the template moves.
-4. Review of near-neighbour nails before output.
-5. Badges, as a Home category.
+3. Review of near-neighbour nails before output.
+4. Badges, as a Home category.
+5. Incorporate pursuit into the draw registry.
+
+The weld corner split (checklist W1) is fixed on `claude/todo-and-weld`.
 
 Dropped: crash recovery, tags, Ideabook rewiring, magic points near the cursor, restructuring / engine hooks, message
 dispatcher, CSS !important pass, a separate drawing pass, the filesystem boundary refactor.

@@ -21,7 +21,7 @@
      renderHomeCategoriesIfReady()
 
    Subtabs: Categories, Results (when an item is open), Errors
-   (homeErrors.js), Checklist (homeChecklist.js), Help (homeHelp.js) and Notes (homeNotes.js).
+   (homeErrors.js), To Do (homeChecklist.js), Help (homeHelp.js) and Notes (homeNotes.js).
    ============================================================ */
 
 import { renderCategories }              from "/ui/categories.js";
@@ -93,7 +93,7 @@ function buildHomeAdapter() {
       },
       {
         id:    VIEW_IDS.checklist,
-        label: "Checklist",
+        label: "To Do",
         async onClick() {
           await switchHomeView(HOME_VIEW_CHECKLIST);
         }

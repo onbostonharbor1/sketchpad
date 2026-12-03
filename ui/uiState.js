@@ -65,7 +65,7 @@ export const uiState = {
     // Minimal “restore contract” object for Home.
     // null means “cold start”.
     needsUpdate: false,
-    // Home > Errors and Home > Checklist: also show the items already ticked.
+    // Home > Errors and Home > To Do: also show the items already ticked.
     showAllErrors: false,
     showAllChecks: false,
     // Home > Help: the page last chosen (its /help/... path), shown again

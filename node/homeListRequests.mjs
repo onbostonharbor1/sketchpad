@@ -1,13 +1,13 @@
 /* ===========================================================
    homeListRequests.mjs  (Node.js)
    -----------------------------------------------------------
-   Home tab requests: writeChecklist (Home > Checklist) and
+   Home tab requests: writeChecklist (Home > To Do) and
    listHelpTopics (Home > Help).
 
    TASK: writeChecklist
 
    Writes Barry's list of things to check, ./home/checklist.md, shown on
-   Home > Checklist (ui/home/homeChecklist.js). The page sends the whole
+   Home > To Do (ui/home/homeChecklist.js). The page sends the whole
    file's new text: one item per line, "- [ ] text" or "- [x] text", as
    in GitHub's task lists, so the file reads the same in VS Code.
 

@@ -224,6 +224,29 @@ function applyFollowerMove(tabState, point, dx, dy, moved) {
 } // end applyFollowerMove
 
 
+/* ------------------------------------------------------------
+   followTiedHandle(tabState, point, dx, dy)
+   The driving layer's own other handle at a tied corner (a Parabola's
+   line1_pt2 and line2_pt1, say): moves just that handle, never the
+   layer, which the user is already moving. True if a handle moved.
+   ------------------------------------------------------------ */
+function followTiedHandle(tabState, point, dx, dy) {
+  const instance = tabState.instances?.[point.layer];
+  if (!instance) return false;
+
+  let idx = point.kind === "handle" ? point.h : -1;
+  if (point.kind === "anchored") {
+    const arm = instance.infrastructure?.().find((a) => a.id === point.arm);
+    if (!arm || arm.points) return false;
+    if (Math.abs(point.t) < 1e-9)          idx = findHandleIndex(instance, arm.a);
+    else if (Math.abs(point.t - 1) < 1e-9) idx = findHandleIndex(instance, arm.b);
+  }
+  if (!instance.params.points[idx]) return false;
+
+  return moveFollowerHandle(instance, idx, tabState.figure.layers[point.layer].transform || null, dx, dy);
+} // end followTiedHandle
+
+
 /* ============================================================
    propagateAfterChange(tabId, layerIndex, snapshot)
    ------------------------------------------------------------
@@ -243,6 +266,7 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
   // per-layer. The driving layer itself counts as fully spoken for
   // (whole: true blocks it from being touched again by a path that
   // loops back to it), since the user's own drag already moved it.
+  // The one exception is a tied corner (followTiedHandle below).
   // A Map is a lookup table: moved.get(layer) / moved.set(layer, value).
   // queue is the work list of discs whose move still has to be passed
   // on (first in, first out: a breadth-first walk). queued remembers
@@ -256,7 +280,9 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
     const p = pointByN(figure, n);
     if (!p) continue;
     const dx = p.x - before.x, dy = p.y - before.y;
-    if (Math.hypot(dx, dy) > EPS) { queue.push({ n, dx, dy }); queued.add(n); }
+    // Any real movement counts, however small: a slow drag moves less than
+    // half a pixel at a time, and a follower left behind never catches up.
+    if (Math.hypot(dx, dy) > 0.001) { queue.push({ n, dx, dy }); queued.add(n); }
   }
 
   let followed = false;
@@ -271,7 +297,15 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
       const mp = pointByN(figure, m.n);
       if (!mp) continue;
 
-      if (!applyFollowerMove(tabState, mp, dx, dy, moved)) continue;
+      // A disc of the driving layer that was on the same spot as a dragged
+      // one, and stayed behind, is the other handle of a tied corner.
+      const before = snapshot.get(n);
+      const tiedHere = m.layer === layerIndex && before &&
+                       Math.hypot(mp.x - before.x, mp.y - before.y) <= EPS;
+
+      const didMove = tiedHere ? followTiedHandle(tabState, mp, dx, dy)
+                               : applyFollowerMove(tabState, mp, dx, dy, moved);
+      if (!didMove) continue;
 
       queued.add(m.n);
       followed = true;

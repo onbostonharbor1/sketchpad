@@ -2117,6 +2117,32 @@ if (!near(pq.line2_pt1.x, 200) || !near(pq.line2_pt1.y, 200)) problems.push("[8 
 w = await welds();
 if (w.length !== 1 || w[0].members.length !== 2 || w[0].members.some(m => m.layer !== 0)) problems.push("[8 next corner] expected a same-layer weld of two: " + JSON.stringify(w));
 
+// W1: a tied corner stays together when dragged, in one jump and a pixel at a time. (The corner
+// is away from the layer's centroid, which would otherwise take the drag.)
+stage = "W1 tied corner";
+await newFigure();
+await insertExact("parabola", {
+  line1_pt1: { x: 100, y: 400 }, line1_pt2: { x: 100, y: 100 },
+  line2_pt1: { x: 130, y: 130 }, line2_pt2: { x: 400, y: 100 }
+});
+await page.waitForTimeout(300);
+await dragTo(130, 130, 104, 103);                       // tie the corner
+for (const [what, from, to, steps] of [["dragged", [100, 100], [180, 60], 8], ["dragged slowly", [180, 60], [183, 60], 20]]) {
+  const r = await rect();
+  const sx = (x) => r[0] + x * r[2] / 800, sy = (y) => r[1] + y * r[3] / 800;
+  await page.mouse.move(sx(from[0]), sy(from[1]));
+  await page.mouse.down();
+  await page.mouse.move(sx(to[0]), sy(to[1]), { steps });
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  pq = await params(0);
+  const a = pq.line1_pt2, c = pq.line2_pt1;
+  if (Math.hypot(a.x - c.x, a.y - c.y) > 0.5 || Math.hypot(a.x - to[0], a.y - to[1]) > 1.5
+      || !near(pq.line1_pt1.x, 100) || !near(pq.line2_pt2.x, 400)) {
+    problems.push(`[W1 tied corner ${what}] ` + JSON.stringify([pq.line1_pt1, a, c, pq.line2_pt2]));
+  }
+}
+
 stage = "8 next: a right-press on the centroid does not move the layer";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });

@@ -43,7 +43,7 @@
      • listScriptHistory, readScriptHistoryVersion   VS Code's saved versions of a script (read only)
      • listIdeabookScripts            the hint scripts in gallery/Ideabook/<category>/scripts/
      • openInEditor                   open a project file in VS Code
-     • writeChecklist                 Home > Checklist's file, ./home/checklist.md (homeListRequests.mjs)
+     • writeChecklist                 Home > To Do's file, ./home/checklist.md (homeListRequests.mjs)
      • listHomeItems                  the Home list: every item with a status (libraryIndex.mjs)
      • listLibrary                    a library's category lists, from its folders (libraryIndex.mjs)
      • listHelpTopics                 the topics of help/Overview, help/Reflections or help/BuildDocs (Home > Help)
