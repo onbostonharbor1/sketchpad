@@ -51,16 +51,40 @@ export function writeFileAtomicSync(filePath, data, encoding) {
   try {
     fs.writeFileSync(tmp, data, encoding);
     try {
-      fs.renameSync(tmp, filePath);
+      retryWhileBusy(() => fs.renameSync(tmp, filePath));
     } catch {
       fs.copyFileSync(tmp, filePath);
-      fs.unlinkSync(tmp);
+      retryWhileBusy(() => fs.unlinkSync(tmp));
     }
   } catch (err) {
-    try { fs.unlinkSync(tmp); } catch { /* no temp file to remove */ }
+    try { retryWhileBusy(() => fs.unlinkSync(tmp)); } catch { /* no temp file to remove */ }
     throw err;
   }
 } // end writeFileAtomicSync
+
+
+/* -----------------------------------------------------------
+   retryWhileBusy(action)
+
+   On Windows a rename or delete fails for a moment when another program
+   has the file open (VS Code, Windows Defender, the search indexer):
+   EPERM, EBUSY or EACCES. This tries again every 50 ms for up to half a
+   second before giving up, which is what left stray .tmp files beside
+   home/checklist.md (found 3 December 2026). Any other error is thrown
+   at once.
+----------------------------------------------------------- */
+function retryWhileBusy(action) {
+  const pause = new Int32Array(new SharedArrayBuffer(4));
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return action();
+    } catch (err) {
+      const busy = ["EPERM", "EBUSY", "EACCES"].includes(err.code);
+      if (!busy || attempt >= 10) throw err;
+      Atomics.wait(pause, 0, 0, 50);       // a plain 50 ms wait (Node has no sleep for synchronous code)
+    }
+  }
+} // end retryWhileBusy
 
 
 /* -----------------------------------------------------------

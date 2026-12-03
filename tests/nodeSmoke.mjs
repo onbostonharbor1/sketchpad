@@ -45,6 +45,7 @@ for (const dir of COPY) {
     filter: (src) => {
       if (/[\\/]node_modules[\\/]/.test(src)) return false;
       if (/\.(png|jpe?g|gif|webp)$/i.test(src)) return false;
+      if (/\.tmp$/i.test(src)) return false;      // a stray temp file in the real repo is not the writers' doing
       return !(fs.statSync(src).isFile() && fs.statSync(src).size > 200 * 1024);
     }
   });

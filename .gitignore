@@ -37,3 +37,6 @@ __pycache__/
 # Help PDF (npm run help:pdf); not kept in the repository
 Sketchpad-Help.pdf
 help/_pdfSource.html
+
+# Temporary files from atomic writes (a failed rename on Windows can leave one)
+*.tmp
