@@ -101,3 +101,5 @@ checks were removed (the test suite covers them); section 19 is new.
 - [ ] Play with figure 83
 - [ ] Striningify Parametrics
 - [ ] Add animation similar to sweep
+- [ ] Study parametric behavior
+- [ ] Parametric design: who owns a shared point, do sliders carry welds, what happens when a loop disappears
