@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-818 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
+820 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -18,8 +18,9 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `activateUtilitySubtab` | ui/utilities/utilitiesNav.js:95 | marks one Utilities subtab as active. |
 | `activateWithReport` | ui/setUI.js:169 | Stage names the step that was running if something throws, so a failure at startup says where, not just what. |
 | `addAnchoredPoint` | ui/figures/figurePoints.js:250 | Allocate the next number and add the point. |
-| `addCaptionTools` | ui/figures/figuresNav.js:184 | Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button). |
+| `addCaptionTools` | ui/figures/figuresNav.js:187 | Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button). |
 | `addCategory` | node/figureFiles.mjs:111 | The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it. |
+| `addCells` | ui/figures/figureInsertPanel.js:82 | one picture button per object into grid. |
 | `addChecklistLine` | ui/home/homeChecklist.js:65 | a copy of lines with "- [ ] text" added as the last item of the "Added Items" section. |
 | `addDrawSubtab` | ui/draw/drawNav.js:98 | opens an object in its own subtab (or switches to it if already open) and draws it. |
 | `addFreePoint` | ui/figures/figurePoints.js:267 | transform: the active layer's transform, so the free disc's position can be stored in that layer's object space (ox, oy) and travel with the layer from then on. |
@@ -134,7 +135,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `closeFormsOverlay` | ui/editManifestDialog.js:374 | closes the dialog overlay. |
 | `closeNotesOverlay` | ui/overlay.js:266 | Tears the notes popup down exactly as its close (x) button does. |
 | `closeOverlay` | ui/overlay.js:120 | hides the help overlay. |
-| `closeTab` | ui/figures/figuresNav.js:486 | Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab. |
+| `closeTab` | ui/figures/figuresNav.js:469 | Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab. |
 | `collectRegistryEntries` | ui/draw/drawCategories.js:48 | every registry object that is not a template, as { key, name, category, entry }. |
 | `colourNameToHex` | draw/color.js:75 | a CSS colour name ("aliceblue") as its hex code, or false if the name is not known. |
 | `comparePoints` | draw/drawUtilities.js:731 | true when two points are the same to two decimal places. |
@@ -361,6 +362,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `initTab` | ui/setUI.js:100 | clears the page and starts a tab (restored true after a rebuild). |
 | `initUtilityTab` | ui/utilities/utilities.js:89 | starts the Utilities tab: reads the lists and builds the subtabs and the first view. |
 | `inline` | node/copyBuildDocs.mjs:43 | the marks inside one line of text: `code`, **bold**, *italic*, [text](link). |
+| `insertGroups` | ui/figures/figureInsertPanel.js:66 | the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name). |
 | `insertLayer` | ui/figures/figureLayers.js:137 | Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws. |
 | `insertTemplate` | ui/figures/figureTemplates.js:192 | choice is a value from TEMPLATE_CHOICES. |
 | `inside` | draw/shapers.js:230 | only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame). |
@@ -478,9 +480,9 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openHelpEditorTinyMCE` | ui/helpEditor.js:179 | Reuses the SAME help overlay layer. |
 | `openHelpHomeOverlay` | ui/help.js:63 | UPDATED: - This becomes the ONE entry point for opening Help. |
 | `openInEditor` | node/logAndEditorRequests.mjs:158 | the request (see the header above). |
-| `openInsertPanel` | ui/figures/figureInsertPanel.js:30 | the Insert an object side panel: a picture of every object, a larger preview on hover, click to insert. |
+| `openInsertPanel` | ui/figures/figureInsertPanel.js:35 | the Insert an object side panel: a picture of every object, a larger preview on hover, click to insert. |
 | `openLayerMenu` | ui/figures/figureLayerMenu.js:143 | opens the layer menu at anchor. |
-| `openNewFigureTab` | ui/figures/figuresNav.js:459 | Creates an empty, unnamed figure in a new subtab and shows it. |
+| `openNewFigureTab` | ui/figures/figuresNav.js:442 | Creates an empty, unnamed figure in a new subtab and shows it. |
 | `openOverlay` | ui/overlay.js:115 | Panel-style overlay open/close (rarely used) |
 | `openPrintSizeDialog` | ui/figures/figurePrintSizeDialog.js:42 | shows the dialog for a figure tab. |
 | `openSavedFigure` | ui/figures/figuresSave.js:189 | Reads the file, makes a new figure subtab for it and rebuilds the live objects. |
@@ -754,8 +756,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `sweepValues` | ui/draw/drawSweep.js:53 | count values evenly across from..to, each on one of the slider's steps. |
 | `switchHomeView` | ui/home/homeNav.js:146 | shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and remembers it. |
 | `switchTab` | ui/draw/drawNav.js:198 | makes a subtab the active one and draws what it holds. |
-| `switchToCategories` | ui/figures/figuresNav.js:382 | Shows the category list (#text) and hides the drawing area, the layer strip and the controls. |
-| `switchToFigureTab` | ui/figures/figuresNav.js:421 | Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also... |
+| `switchToCategories` | ui/figures/figuresNav.js:365 | Shows the category list (#text) and hides the drawing area, the layer strip and the controls. |
+| `switchToFigureTab` | ui/figures/figuresNav.js:404 | Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also... |
 | `switchUtilityTab` | ui/utilities/utilitiesNav.js:104 | shows one Utilities subtab and remembers it. |
 | `syncLayerToCanvas` | ui/canvasLayerManager.js:152 | Sizes and positions the named canvas layer to exactly match the dimensions of referenceCanvas. |
 | `syncSystemStateAfterRebuild` | ui/rebuildSync.js:16 | Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs. |
@@ -784,7 +786,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `trimmedRange` | draw/drawRegular.js:421 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
 | `unitName` | ui/figures/figurePrint.js:266 | "inches" or "millimetres", for questions. |
 | `updateDrawCaption` | ui/draw/drawMenuCmds.js:62 | Builds the full caption bar for a draw object tab. |
-| `updateFigureButtons` | ui/figures/figuresNav.js:283 | The left command area. |
+| `updateFigureButtons` | ui/figures/figuresNav.js:267 | The left command area. |
 | `updateGalleryCaption` | ui/gallery/galleryMenuCmds.js:61 | the caption for the item shown: its category and title, Prev and Next, and the menu. |
 | `updateLayerInfo` | ui/figures/figureLayerPanel.js:214 | Fills the "Layer N . |
 | `updatePatternsCaption` | ui/patterns/patternsMenuCmds.js:53 | Title rule: "{category}: {title}" |

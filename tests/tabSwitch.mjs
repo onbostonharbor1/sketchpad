@@ -384,6 +384,11 @@ const menuItems = async () => {
   }
   return items;
 };
+// Insert by picture (2026-12-02: shapes and curves left the caption for the panel).
+const insertByPicture = async (key) => {
+  await page.click("#figureInsertPictures"); await page.waitForTimeout(600);
+  await page.locator(`.insert-cell[data-key="${key}"]`).click(); await page.waitForTimeout(600);
+};
 // The layer menu (2026-12-02): right-click the active layer's number.
 const openActiveLayerMenu = async () => {
   const n = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.activeLayer);
@@ -2491,11 +2496,24 @@ if (insertCells.length < 14 || insertCells.some((k) => k.startsWith("guide")) ||
 stage = "curve library and shape palette";
 await page.click("#figures-tab"); await page.waitForTimeout(800);
 await newFigure();
-await page.click("#figureInsert_rectangle"); await page.waitForTimeout(300);
-await page.click("#figureInsert_polygon");   await page.waitForTimeout(300);
-await page.click("#figureInsert_ellipse");   await page.waitForTimeout(300);
-const curveOptions = await page.evaluate(() => [...document.querySelectorAll("#figureCurveSelect option")].map((o) => o.value).filter(Boolean));
-await page.selectOption("#figureCurveSelect", "rose"); await page.waitForTimeout(300);
+// The caption no longer has the shape buttons or the Curve... list; the
+// Insert... panel opens with Shapes, then Curves, then everything else.
+const captionShapes = await page.evaluate(() => ["figureInsert_rectangle", "figureInsert_polygon", "figureInsert_ellipse", "figureCurveSelect"]
+  .filter((id) => document.getElementById(id)));
+await page.click("#figureInsertPictures"); await page.waitForTimeout(600);
+const panelGroups = await page.evaluate(() => [...document.querySelectorAll(".insert-group")].map((grid) => ({
+  title: grid.previousElementSibling?.textContent, keys: [...grid.querySelectorAll(".insert-cell")].map((c) => c.dataset.key) })));
+await page.locator("#offcanvasPanel .btn-close").click(); await page.waitForTimeout(600);
+const curveOptions = panelGroups[1]?.keys || [];
+if (captionShapes.length || panelGroups.map((g) => g.title).join() !== "Shapes,Curves,Other objects"
+    || JSON.stringify(panelGroups[0].keys) !== '["ellipse","polygon","rectangle"]'
+    || panelGroups[2].keys.some((k) => panelGroups[0].keys.includes(k) || curveOptions.includes(k))) {
+  problems.push("[insert panel groups] " + JSON.stringify({ captionShapes, panelGroups }));
+}
+await insertByPicture("rectangle");
+await insertByPicture("polygon");
+await insertByPicture("ellipse");
+await insertByPicture("rose");
 const palette = await page.evaluate(() => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   return { ids: t.figure.layers.map((l) => l.id), lines: t.instances.map((i) => (i.stitchEnds || []).length / 2),
@@ -2592,7 +2610,7 @@ await page.click("#figures-tab"); await page.waitForTimeout(800);       // the n
 stage = "stitch groups in a figure layer";
 {
   await newFigure();
-  await page.click("#figureInsert_polygon"); await page.waitForTimeout(400);
+  await insertByPicture("polygon");
   const keys = () => page.evaluate(() => [...document.querySelectorAll("#action [id^='tab-draw-']")].map((e) => e.id.replace("tab-draw-", "")));
   const before = await keys();
   await page.selectOption("#tab-draw-stitch", "chords"); await page.waitForTimeout(500);
@@ -2641,8 +2659,8 @@ if (!whole || whole.layers.length !== 2 || !(onlyActive.total < whole.total) || 
 stage = "grouped caption menu";
 {
   await newFigure();
-  await page.click("#figureInsert_polygon"); await page.waitForTimeout(300);
-  await page.click("#figureInsert_ellipse"); await page.waitForTimeout(300);
+  await insertByPicture("polygon");
+  await insertByPicture("ellipse");
   await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(400);
   const caption = await page.evaluate(() => ({
     headings: [...document.querySelectorAll(".caption-menu-heading")].map((e) => e.innerText.trim().toUpperCase()),
@@ -2984,4 +3002,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, print size dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, print size dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

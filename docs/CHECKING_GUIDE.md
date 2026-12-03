@@ -346,11 +346,13 @@ not nothing, and no red bar.
 
 ![Figures with the palette](/docs/images/check/12-figures-palette.png)
 
-**P18.** Figures > Categories > **Create Figure**. *See:* in the caption, buttons Line, Parabola, **Rectangle,
-Polygon, Ellipse**, a **Curve...** list and Template... (as in the picture).
+**P18.** Figures > Categories > **Create Figure**. *See:* in the caption, only Line, Parabola and Template... (the
+picture shows the older caption, which also had Rectangle, Polygon, Ellipse and Curve...). Left column > **Insert...**:
+*See:* the panel starts with a **Shapes** group (Ellipse, Polygon, Rectangle), then **Curves** (the nine curves), then
+**Other objects**; no object appears twice.
 
-**P19.** Press Rectangle, Polygon, Ellipse, then choose Rose in Curve.... *See:* four layers in the number strip, each
-drawn.
+**P19.** From the Insert... panel, insert Rectangle, Polygon, Ellipse and Rose, one at a time. *See:* four layers in the
+number strip, each drawn.
 
 ![Points mode on curve layers](/docs/images/check/13-figures-points-mode-curve.png)
 
@@ -360,7 +362,7 @@ the disc moves with the curve.
 
 **P21.** Put a disc on the rose and one on the polygon, then weld them as usual. *See:* the weld mark.
 
-**P22.** With Points Mode ticked, *see:* Line, Parabola, Rectangle, Polygon, Ellipse and Curve... are greyed.
+**P22.** With Points Mode ticked, *see:* Line, Parabola, Insert Object and Insert... are greyed.
 
 **P23.** Caption menu > **Print size...**, Print width 8 (inches), OK; then **Print template...**. *See:* nails at the curve
 points on the sheets.
@@ -624,7 +626,7 @@ GitHub has only main, claude1 and claude/tier-a.)
 
 ![Stepping in Figures](/docs/images/check/16-figures-stepping.png)
 
-**N1.** Figures > Categories > Create Figure. Press **Parabola**, then choose **Rose** in Curve.... Caption menu **v** >
+**N1.** Figures > Categories > Create Figure. Press **Parabola**, then insert **Rose** from Insert... (Curves). Caption menu **v** >
 **Step through the drawing**. *See:* (as in the picture) in the left column: `|<  <  >  >|`, a slider, a checkbox
 **Active layer only**, and the readout "Line N of N (layer 2): ...".
 

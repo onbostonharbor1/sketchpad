@@ -46,8 +46,8 @@ file is opened.</p></div>
 
 <h2>7.2 Inserting layers</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureLayers.js (<code>insertLayer</code>, <code>offsetParams</code>, <code>listInsertableObjects</code>, <code>wireInstance</code>, <code>rebuildInstances</code>); ui/figures/figuresNav.js (<code>addCaptionTools</code>); ui/figures/figureInsertPanel.js (<code>openInsertPanel</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Layers come from the caption buttons (Line, Parabola, Rectangle, Polygon, Ellipse), the Curve list, the Insert Object list
-and the Insert... picture panel. <code>insertLayer(tabId, key)</code> makes a private copy of the registry object, shifts its handles a
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Layers come from the caption buttons (Line, Parabola), the Insert Object list
+and the Insert... picture panel (Shapes and Curves first, then every other object). <code>insertLayer(tabId, key)</code> makes a private copy of the registry object, shifts its handles a
 little so a second copy does not sit exactly on the first (<code>offsetParams</code>), adds the layer data, puts it at the top of
 drawOrder, makes it active and redraws. <code>wireInstance</code> connects the copy's controls and handles to the figure.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>insertLayer</code>; press Rectangle.</p></div>

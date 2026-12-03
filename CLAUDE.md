@@ -95,7 +95,7 @@ path), say so and let him decide.
   (StringThing style: defaults, nothing refused, all through `drawLine`); the pursuit engine is `pursuitEngine.js`
   beside it, to become a draw function. Hints, not copies; the header of each says what was guessed.
 - Curve library and shape palette: points in `draw/curves.js`, objects made by `makeRingObject` (`draw/ringObject.js`),
-  one small file each in `drawRegistry/` (categories curves and shapes); Figures caption has Rectangle, Polygon, Ellipse and Curve...
+  one small file each in `drawRegistry/` (categories curves and shapes); in Figures they head the Insert... panel (Shapes, Curves, then Other objects; `figureInsertPanel.js`)
 - Intersections: `findIntersections` (`draw/intersections.js`), a fast tunable grid search, used by Parametrics and the
   Figures crossing marks. Time limit: `startClock`/`stopClock`/`checkClock` (`draw/drawState.js`); `drawLine` and the
   canvas's lineTo, arc, stroke and fill check it; the Draw redraw, each figure layer and the script runner start it.
