@@ -2192,14 +2192,15 @@ const nailInfo = await page.evaluate(async () => {
 if (nailInfo.source !== "discs" || JSON.stringify(nailInfo.labels) !== JSON.stringify(["1+4", "2+3"]) || nailInfo.coincident !== 1) {
   problems.push("[9 print] nails: " + JSON.stringify(nailInfo));
 }
-printAnswers = ["100"];                                     // the nails span 200 px: 100 mm makes 0.5 mm per px
+printAnswers = ["4"];                                       // the nails span 200 px: 4 inches makes 0.508 mm per px
 const sized = await page.evaluate(async () => {
   const m = await import("/ui/figures/figurePrint.js");
   const id = uiState.figures.activeSubtab;
-  uiState.figures.printUnits = "mm";                          // this answer is in mm; inches are checked below
-  return { changed: m.setPrintSize(id), scale: uiState.figures.tabs[id].figure.scale };
+  const changed = m.setPrintSize(id), scale = uiState.figures.tabs[id].figure.scale;
+  uiState.figures.tabs[id].figure.scale = 0.5;                // round numbers for the checks below
+  return { changed, scale };
 });
-if (!sized.changed || Math.abs(sized.scale - 0.5) > 1e-9) problems.push("[9 print] print size: " + JSON.stringify(sized) + " dialogs: " + printDialogs.join(" | "));
+if (!sized.changed || Math.abs(sized.scale - 0.508) > 1e-9) problems.push("[9 print] print size: " + JSON.stringify(sized) + " dialogs: " + printDialogs.join(" | "));
 const spacing = await page.evaluate(async () => {
   const m = await import("/ui/figures/figurePrint.js");
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -2214,7 +2215,8 @@ const pagesInfo = await page.evaluate(async () => {
   const m = await import("/ui/figures/figurePrint.js");
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   const small = m.templatePages(t);
-  const calib = /class="calibration" x1="0" y1="50" x2="100"/.test(small.pages[0]);
+  const calib = /class="calibration" x1="0" y1="50" x2="101.6"/.test(small.pages[0]) && /4 inches/.test(small.pages[0])
+    && !/\d mm/.test(small.pages[0]);                          // inches only on the sheet (2026-12-02)
   const circles = small.pages.slice(1).join("").split('class="nail"').length - 1;
   t.figure.scale = 2;                                          // 200 px wide at 2 mm per px: about 410 mm, 3 sheets across
   const big = m.templatePages(t);
@@ -2240,12 +2242,11 @@ printAnswers = ["4"];                                       // 4 inches across 2
 const oneSheet = await page.evaluate(async () => {
   const m = await import("/ui/figures/figurePrint.js");
   const id = uiState.figures.activeSubtab, t = uiState.figures.tabs[id];
-  uiState.figures.printUnits = "in";
   m.setPrintSize(id);
   const inchScale = t.figure.scale;
   t.figure.scale = 0.5;
   const plain = m.oneSheetSVG(t, false), coloured = m.oneSheetSVG(t, true);
-  return { inchScale: Math.round(inchScale * 1000) / 1000, toIn: m.toUnits(25.4), fromIn: m.fromUnits(0.1875),
+  return { inchScale: Math.round(inchScale * 1000) / 1000, toIn: m.toInches(25.4), fromIn: m.fromInches(0.1875),
            circles: plain.svg.split('class="nail"').length - 1, nails: plain.nails,
            calib: /class="calibration"[^>]*x2="\d+(\.\d+)?"/.test(plain.svg), mmUnits: /width="[\d.]+mm"/.test(plain.svg),
            black: !plain.svg.includes("#d00000"), cycle: ["#d00000", "#008000", "#ff8c00"].every((c) => coloured.svg.includes(c)) };
@@ -2700,17 +2701,17 @@ stage = "grouped caption menu";
 
   // Commands panel > Editing (every figure): written through at once; a
   // bad radius is named and put back.
-  await page.evaluate(() => { uiState.figures.printUnits = "in"; });
   await page.click("#commandsButton"); await page.waitForTimeout(600);
-  await page.check("input[name='figuresPrintUnits'][value='mm']"); await page.waitForTimeout(100);
+  const unitsChoice = await page.locator("input[name='figuresPrintUnits']").count();   // gone: inches only
   await page.fill("#figuresHitRadius", "99"); await page.press("#figuresHitRadius", "Tab"); await page.waitForTimeout(100);
   const badRadius = { message: await page.locator("#figuresEditingMessage").innerText(), box: await page.inputValue("#figuresHitRadius") };
   await page.fill("#figuresHitRadius", "7");  await page.press("#figuresHitRadius", "Tab");
   await page.fill("#figuresSnapRadius", "4"); await page.press("#figuresSnapRadius", "Tab"); await page.waitForTimeout(100);
   const editing = await page.evaluate(() => ({ units: uiState.figures.printUnits, hit: uiState.figures.hitRadius, snap: uiState.figures.snapRadius }));
+  editing.unitsChoice = unitsChoice;
   await page.locator("#offcanvasPanel .btn-close").click(); await page.waitForTimeout(600);
 
-  // Caption > Print size...: the three values saved with the figure, in mm now.
+  // Caption > Print size...: the three values saved with the figure, in inches.
   const openPrintSize = async () => {
     await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
     await page.locator(".caption-menu-item", { hasText: "Print size..." }).click(); await page.waitForTimeout(400);
@@ -2722,8 +2723,8 @@ stage = "grouped caption menu";
   await page.fill("#figSizeNailDia", "0"); await page.click("#figSizeOk"); await page.waitForTimeout(200);
   const badMessage = await page.locator("#figSizeMessage").innerText();
   const stillOpen = await page.locator("#figSizeOk").isVisible();
-  await page.fill("#figSizeWidth", "200");
-  await page.fill("#figSizeNailDia", "2.5");
+  await page.fill("#figSizeWidth", "8");
+  await page.fill("#figSizeNailDia", "0.1");
   await page.click("#figSizeOk"); await page.waitForTimeout(400);
   const set = await page.evaluate(async () => {
     const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -2731,8 +2732,7 @@ stage = "grouped caption menu";
     return { nail: ts.figure.nail, scale: ts.figure.scale, widthMm: nailSpan(ts).spanPx * ts.figure.scale,
              open: document.getElementById("overlayContainer").style.display !== "none" };
   });
-  // Back to inches; OK with nothing typed must not move the stored values.
-  await page.evaluate(() => { uiState.figures.printUnits = "in"; });
+  // OK with nothing typed must not move the stored values.
   await openPrintSize();
   await page.click("#figSizeOk"); await page.waitForTimeout(300);
   const after = await page.evaluate(() => {
@@ -2740,14 +2740,14 @@ stage = "grouped caption menu";
     return { nail: ts.figure.nail, scale: ts.figure.scale };
   });
   if (!/Hit radius/.test(badRadius.message) || badRadius.box !== "5"
-      || editing.units !== "mm" || editing.hit !== 7 || editing.snap !== 4
-      || JSON.stringify(dialog.boxes) !== '["figSizeWidth","figSizeNailDia","figSizeNailGap"]' || dialog.dia !== "2"
+      || editing.units !== undefined || editing.unitsChoice !== 0 || editing.hit !== 7 || editing.snap !== 4
+      || JSON.stringify(dialog.boxes) !== '["figSizeWidth","figSizeNailDia","figSizeNailGap"]' || dialog.dia !== "0.079"
       || !/Nail diameter/.test(badMessage) || !stillOpen
-      || Math.abs(set.widthMm - 200) > 1e-6 || Math.abs(set.nail.diameter - 2.5) > 1e-9 || set.open
+      || Math.abs(set.widthMm - 203.2) > 1e-6 || Math.abs(set.nail.diameter - 2.54) > 1e-9 || set.open
       || after.nail.diameter !== set.nail.diameter || after.nail.clearance !== set.nail.clearance || after.scale !== set.scale) {
     problems.push("[editing settings and print size] " + JSON.stringify({ badRadius, editing, dialog, badMessage, stillOpen, set, after }));
   }
-  await page.evaluate(() => { uiState.figures.hitRadius = 5; uiState.figures.snapRadius = 10; uiState.figures.printUnits = "in"; });
+  await page.evaluate(() => { uiState.figures.hitRadius = 5; uiState.figures.snapRadius = 10; });
 }
 
 stage = "pursuit handle";

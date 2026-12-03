@@ -401,17 +401,16 @@ they cross, a **purple ring with a cross** (as in the picture); the middles of l
 purple mark: a disc lands exactly there.
 
 **T6.** Figure with discs, caption menu > **Print size...** (under PRINT). *See:* a dialog with Print width, Nail
-diameter and Clearance, in **inches**, and a note that units are changed in Figures Commands. Type 8 in Print width, OK.
+diameter and Clearance, in **inches** (the only unit; millimetres were removed on 2 December). Type 8 in Print width, OK.
 *See:* resting on Print size... shows the scale in inches per 100 px.
 
-**T6a.** Print size... on a new figure. *See:* Nail diameter 0.079 and Clearance 0.187 (2 mm nails, 3/16 inch
+**T6a.** Print size... on a new figure. *See:* Nail diameter 0.079 and Clearance 0.187 (3/16 inch
 clearance). Type 0 in Nail diameter and OK: *See:* a red line names Nail diameter and the dialog stays open; nothing
 changed.
 
 **T6b.** **Figures Commands** (top left). *See:* below Rebuild & Validate and Help, an **Editing (every figure)**
-section: Print units, Hit radius, Weld snap radius. Click **millimetres**, close the panel, open Print size...: *See:*
-2 and 4.8, in mm. Switch back to inches; Print size..., OK without typing, open again: *See:* 0.079 and 0.187 exactly
-(OK never nudges a value). Type 150 in Hit radius and press Tab: *See:* a red line names Hit radius and the box goes back.
+section: Hit radius and Weld snap radius, and no Print units. Close the panel; Print size..., OK without typing, open
+again: *See:* 0.079 and 0.187 exactly (OK never nudges a value). Open the panel again, type 150 in Hit radius and press Tab: *See:* a red line names Hit radius and the box goes back.
 
 ![The one-sheet SVG, nails coloured in turn](/docs/images/check/15-one-sheet-svg.png)
 
@@ -419,9 +418,10 @@ section: Print units, Hit radius, Weld snap radius. Click **millimetres**, close
 *See:* (as in the picture) the name and a line at the top, then the nails, coloured red, green, orange, blue, yellow in
 turn. Save again answering **Cancel**: black nails.
 
-**T6d.** Print the SVG from the browser at **Actual size** (100%). Measure the line at the top. *See:* exactly 100 mm.
+**T6d.** Print the SVG from the browser at **Actual size** (100%). Measure the line at the top. *See:* exactly 4 inches.
 
-**T6e.** **Print template...**. *See:* the cover sheet now gives nail sizes in mm and inches; the sheets as before.
+**T6e.** **Print template...**. *See:* the cover sheet gives every size in inches only: the
+size of the template, a 4 inch calibration line, a scale bar in half inches, the nail sizes, a 3/8 inch overlap.
 
 **T6f.** Caption menu > **Show nail spacing problems** on a figure with close nails. *See:* red rings and a message
 counting them; then Print template still works.

@@ -10,13 +10,13 @@
        Nail diameter   figure.nail.diameter
        Clearance       figure.nail.clearance (wanted between nails)
 
-     The values for every figure (print units, hit radius, weld snap
-     radius) are in the Figures Commands panel (figuresCommands.js),
+     The values for every figure (hit radius, weld snap radius) are in
+     the Figures Commands panel (figuresCommands.js),
      since they belong to the tab, not to one figure. (2026-12-02: one
      Settings dialog held all six for an hour; split by what each acts on.)
 
-   Figures keep millimetres; the boxes show and take the print units
-   (uiState.figures.printUnits). OK checks every box first; a bad value
+   Figures keep millimetres inside; the boxes show and take inches
+   (Barry, 2026-12-02: never mm). OK checks every box first; a bad value
    is named in red and nothing changes. A blank print width leaves the
    scale as it was. A box still showing its first value keeps the stored
    millimetres exactly, so OK never nudges a value by rounding (2 mm
@@ -35,7 +35,7 @@ import { uiState }          from "/ui/uiState.js";
 import { overlayManager }   from "/ui/overlay.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { redrawFigure }     from "./figureDraw.js";
-import { nailSpan, currentNail, toUnits, fromUnits, unitName } from "./figurePrint.js";
+import { nailSpan, currentNail, toInches, fromInches } from "./figurePrint.js";
 
 
 /* openPrintSizeDialog: shows the dialog for a figure tab. */
@@ -75,10 +75,10 @@ function storedLengths(tabState) {
 /* buildPrintSizeHtml: the dialog's table, filled with the current values. */
 function buildPrintSizeHtml(tabState) {
 
-  const units  = uiState.figures.printUnits === "mm" ? "mm" : "in";
+  const units  = "in";
   const span   = nailSpan(tabState);
   const stored = storedLengths(tabState);
-  const shown  = (mm) => mm === null ? "" : String(toUnits(mm));
+  const shown  = (mm) => mm === null ? "" : String(toInches(mm));
 
   const widthCell = span.problem
     ? `<input id="figSizeWidth" type="text" disabled style="width:7em" /> <span style="color:#777">${span.problem}</span>`
@@ -99,10 +99,6 @@ function buildPrintSizeHtml(tabState) {
     <td align="right">Clearance</td>
     <td><input id="figSizeNailGap" type="text" value="${shown(stored.figSizeNailGap)}" style="width:7em" /> ${units}
         <span style="color:#777">wanted between nails</span></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td style="color:#777">In ${unitName()}; change the units in Figures Commands.</td>
   </tr>
   <tr><td></td><td id="figSizeMessage" style="color:#b00000"></td></tr>
   <tr>
@@ -162,11 +158,11 @@ function wirePrintSizeHandlers(tabId, tabState) {
    or { problem } naming the first bad box. */
 function readPrintSize(tabState) {
 
-  const unitWord = unitName();
+  const unitWord = "inches";
   const value    = (id) => document.getElementById(id).value.trim();
   const stored   = storedLengths(tabState);
   // A box whose text is still its stored value: keep the stored mm exactly.
-  const unchanged = (id) => stored[id] !== null && value(id) === String(toUnits(stored[id]));
+  const unchanged = (id) => stored[id] !== null && value(id) === String(toInches(stored[id]));
 
   // Print width: blank (or no nails to measure) leaves the scale alone.
   let scale = null;
@@ -174,7 +170,7 @@ function readPrintSize(tabState) {
   if (value("figSizeWidth") !== "" && !span.problem && !unchanged("figSizeWidth")) {
     const width = Number(value("figSizeWidth"));
     if (!(Number.isFinite(width) && width > 0)) return { problem: "Print width: a number of " + unitWord + " greater than 0, or blank." };
-    scale = fromUnits(width) / span.spanPx;
+    scale = fromInches(width) / span.spanPx;
   }
 
   const diameter = Number(value("figSizeNailDia"));
@@ -187,8 +183,8 @@ function readPrintSize(tabState) {
   }
 
   return { scale,
-           diameterMm:  unchanged("figSizeNailDia") ? stored.figSizeNailDia : fromUnits(diameter),
-           clearanceMm: unchanged("figSizeNailGap") ? stored.figSizeNailGap : fromUnits(clearance) };
+           diameterMm:  unchanged("figSizeNailDia") ? stored.figSizeNailDia : fromInches(diameter),
+           clearanceMm: unchanged("figSizeNailGap") ? stored.figSizeNailGap : fromInches(clearance) };
 
 } // end readPrintSize
 

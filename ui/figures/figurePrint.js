@@ -13,6 +13,11 @@
    when it is not deleted, its role is "stitch", and includeInOutput
    is true. Hidden layers still print (hiding is for editing).
 
+   Units (2026-12-02, Barry: inches only, never mm). Everything shown or
+   typed is in inches. Inside, figures keep millimetres (figure.scale,
+   figure.nail, the SVG's own units), as they always have, so saved
+   figures need no change; toInches and fromInches convert at the edge.
+
    Scale. figure.scale is millimetres per canvas pixel. The print width
    (caption menu > Print size..., figurePrintSizeDialog.js) sets it from one
    number: how wide the nails should span on paper.
@@ -23,10 +28,10 @@
    canvas and joined by a red line.
 
    Printing. printTemplate() opens a window holding the template as
-   pages of true-size SVG (millimetre units): a first sheet with the
-   title, a 100 mm calibration line, a scale bar and instructions,
-   then the nails, split across as many sheets as needed with a 10 mm
-   overlap and alignment marks. Print it from that window at 100%
+   pages of true-size SVG: a first sheet with the title, a 4 inch
+   calibration line, a scale bar and instructions, then the nails, split
+   across as many sheets as needed with a 3/8 inch overlap and
+   alignment marks. Print it from that window at 100%
    (Actual size) and measure the calibration line.
 
    Exports:
@@ -41,12 +46,10 @@
      templatePages(tabState)
      printTemplate(tabId)
      oneSheetSVG(tabState, colourCycle), saveOneSheetSVG(tabId)
-     unitName(), toUnits(mm), fromUnits(v)
+     toInches(mm), fromInches(inches)
 
-   Units (Tier A): the print-size and nail-size questions use
-   uiState.figures.printUnits, inches unless set to "mm"; figures keep
-   millimetres. Spacing problems never stop printing: the check only
-   rings and lists them (your responsibility, Barry).
+   Spacing problems never stop printing: the check only rings and lists
+   them (your responsibility, Barry).
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -55,7 +58,8 @@ import { redrawFigure } from "./figureDraw.js";
 const SAME_SPOT_PX = 0.5;                  // closer than this (canvas px): the same nail
 const PAPER  = { name: "Letter", w: 215.9, h: 279.4 };   // millimetres (decision G-15)
 const MARGIN = 10;                         // mm round each sheet
-const OVERLAP = 10;                        // mm shared by neighbouring sheets
+const OVERLAP = 9.525;                     // mm shared by neighbouring sheets (3/8 inch)
+const CALIBRATION = 101.6;                 // mm: the 4 inch calibration line
 const MAX_CHECK = 3000;                    // more nails than this: the spacing check is skipped
 const DEFAULT_NAIL = { diameter: 2, clearance: 3 };   // mm, for figures saved before nail sizes (new ones: figureModel.js)
 
@@ -166,8 +170,8 @@ export function spacingProblems(tabState, { fresh = true } = {}) {
   }
   pairs.sort((p, q) => p[2] - q[2]);
   const message = pairs.length
-    ? pairs.length + " pair(s) closer than " + bothUnits(least) + " (nail " + bothUnits(nail.diameter) + " + clearance " + bothUnits(nail.clearance) + ")."
-    : "No nails closer than " + bothUnits(least) + ".";
+    ? pairs.length + " pair(s) closer than " + inchText(least) + " (nail " + inchText(nail.diameter) + " + clearance " + inchText(nail.clearance) + ")."
+    : "No nails closer than " + inchText(least) + ".";
   return { ok: true, message, pairs, nails };
 } // end spacingProblems
 
@@ -222,73 +226,65 @@ export function currentNail(figure) {
   return figure.nail || DEFAULT_NAIL;
 } // end currentNail
 
-/* setPrintSize: asks for the printed width, in the print units. */
+/* setPrintSize: asks for the printed width, in inches. */
 export function setPrintSize(tabId) {
   const ts = uiState.figures.tabs[tabId];
   const span = nailSpan(ts);
   if (span.problem) { window.alert(span.problem); return false; }
   const spanPx = span.spanPx;
-  const u = unitName();
-  const now = ts.figure.scale ? toUnits(spanPx * ts.figure.scale) : "";
-  const answer = window.prompt("Printed width of the template, in " + u + ", from the leftmost nail to the rightmost (now "
+  const now = ts.figure.scale ? toInches(spanPx * ts.figure.scale) : "";
+  const answer = window.prompt("Printed width of the template, in inches, from the leftmost nail to the rightmost (now "
                                + Math.round(spanPx) + " pixels on screen):", now);
   if (answer === null) return false;
   const width = Number(answer);
-  if (!(Number.isFinite(width) && width > 0)) { window.alert("Please give a width in " + u + ", greater than 0."); return false; }
-  ts.figure.scale = fromUnits(width) / spanPx;
+  if (!(Number.isFinite(width) && width > 0)) { window.alert("Please give a width in inches, greater than 0."); return false; }
+  ts.figure.scale = fromInches(width) / spanPx;
   redrawFigure(tabId);
   return true;
 } // end setPrintSize
 
-/* setNailSize: asks for the nail diameter and clearance, in the print units, and keeps them in millimetres. */
+/* setNailSize: asks for the nail diameter and clearance in inches, and keeps them in millimetres. */
 export function setNailSize(tabId) {
   const ts = uiState.figures.tabs[tabId];
   const now = currentNail(ts.figure);
-  const u = unitName();
-  const answer = window.prompt("Nail diameter and clearance in " + u + ", separated by a comma:",
-                               toUnits(now.diameter) + ", " + toUnits(now.clearance));
+  const answer = window.prompt("Nail diameter and clearance in inches, separated by a comma:",
+                               toInches(now.diameter) + ", " + toInches(now.clearance));
   if (answer === null) return false;
   const [d, c] = answer.split(",").map((s) => Number(s.trim()));
   if (!(d > 0 && c >= 0)) { window.alert("Please give two numbers: a diameter greater than 0, and a clearance of 0 or more."); return false; }
-  ts.figure.nail = { diameter: fromUnits(d), clearance: fromUnits(c) };
+  ts.figure.nail = { diameter: fromInches(d), clearance: fromInches(c) };
   redrawFigure(tabId);
   return true;
 } // end setNailSize
 
 
 /* ------------------------------------------------------------
-   Units. Figures keep millimetres; the questions and the cover sheet
-   use uiState.figures.printUnits ("in" or "mm").
+   Units. Figures keep millimetres inside; people see and type inches.
    ------------------------------------------------------------ */
 const MM_PER_INCH = 25.4;
 
-// "inches" or "millimetres", for questions.
-export function unitName() {
-  return uiState.figures.printUnits === "mm" ? "millimetres" : "inches";
-} // end unitName
+// A length in mm, as inches to 3 decimals (a number, for boxes and sums).
+export function toInches(mm) {
+  return Number((mm / MM_PER_INCH).toFixed(3));
+} // end toInches
 
-// A length in mm, shown in the print units: 3 decimals for inches, 1 for mm.
-export function toUnits(mm) {
-  return uiState.figures.printUnits === "mm" ? Number(mm.toFixed(1)) : Number((mm / MM_PER_INCH).toFixed(3));
-} // end toUnits
+// A length typed in inches, as mm.
+export function fromInches(inches) {
+  return inches * MM_PER_INCH;
+} // end fromInches
 
-// A length typed in the print units, as mm.
-export function fromUnits(v) {
-  return uiState.figures.printUnits === "mm" ? v : v * MM_PER_INCH;
-} // end fromUnits
-
-// A length in mm as words in both units, for the cover sheet ("4.8 mm (0.188 in)").
-function bothUnits(mm) {
-  return mm.toFixed(1) + " mm (" + (mm / MM_PER_INCH).toFixed(3) + " in)";
-} // end bothUnits
+// A length in mm as words, for messages and the cover sheet ("0.188 in").
+function inchText(mm) {
+  return toInches(mm) + " in";
+} // end inchText
 
 
 /* ============================================================
    oneSheetSVG(tabState, colourCycle) / saveOneSheetSVG(tabId)
    ------------------------------------------------------------
-   The whole template as one true-size SVG (millimetre units), for
-   tiling by hand (Snagit or any other tool) instead of the sheets of
-   printTemplate: every nail, a 100 mm calibration line along the top,
+   The whole template as one true-size SVG, for tiling by hand (Snagit
+   or any other tool) instead of the sheets of printTemplate: every
+   nail, a 4 inch calibration line along the top,
    and the name. With colourCycle, the nails are coloured in turn
    (red, green, orange, blue, yellow, Barry's O-14), in nail order, so
    neighbouring nails are easy to tell apart while hammering.
@@ -304,15 +300,15 @@ export function oneSheetSVG(tabState, colourCycle = false) {
   const box    = nailBox(nails);
   const pad    = Math.max(5, nail.diameter * 2);
   const top    = 20;                                              // mm above the nails: title and calibration line
-  const widthMm  = Math.max(110, (box.maxX - box.minX) * s + 2 * pad);
+  const widthMm  = Math.max(CALIBRATION + 10, (box.maxX - box.minX) * s + 2 * pad);
   const heightMm = (box.maxY - box.minY) * s + 2 * pad + top;
   const name = (figure.name || "Untitled").replace(/[<&>]/g, "");
 
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${widthMm.toFixed(2)}mm" height="${heightMm.toFixed(2)}mm" `
           + `viewBox="0 0 ${widthMm.toFixed(2)} ${heightMm.toFixed(2)}" font-family="Courier New, monospace">`;
   svg += `<text x="${pad}" y="6" font-size="4" font-weight="bold">${name}: ${nails.length} nails, `
-       + `${bothUnits(widthMm)} wide. Print at actual size; the line below is 100 mm.</text>`;
-  svg += `<line class="calibration" x1="${pad}" y1="12" x2="${pad + 100}" y2="12" stroke="#000" stroke-width="0.5"/>`;
+       + `${inchText(widthMm)} wide. Print at actual size; the line below is 4 inches.</text>`;
+  svg += `<line class="calibration" x1="${pad}" y1="12" x2="${pad + CALIBRATION}" y2="12" stroke="#000" stroke-width="0.5"/>`;
   nails.forEach((n, i) => {
     const x = (n.x - box.minX) * s + pad, y = (n.y - box.minY) * s + pad + top;
     const colour = colourCycle ? NAIL_COLOURS[i % NAIL_COLOURS.length] : "#000";
@@ -345,7 +341,8 @@ export function saveOneSheetSVG(tabId) {
    ------------------------------------------------------------
    The template as { pages: [svg text], sheets: { rows, cols },
    widthMm, heightMm, nails }. Page 1 is the cover sheet; the rest
-   hold the nails, row by row. All measurements in the SVG are mm.
+   hold the nails, row by row. The SVG works in mm inside; every number
+   printed on the sheets is in inches.
    ============================================================ */
 export function templatePages(tabState) {
   const figure = tabState.figure;
@@ -366,19 +363,20 @@ export function templatePages(tabState) {
 
   const pages = [];
   const name = (figure.name || "Untitled").replace(/[<&>]/g, "");
-  const bar = widthMm >= 100 ? 100 : 50;
+  const barInches = widthMm >= CALIBRATION ? 4 : 2;          // scale bar, in half inches
   let cover = svgOpen(areaW.toFixed(1), areaH.toFixed(1), `0 0 ${areaW.toFixed(1)} ${areaH.toFixed(1)}`);
   cover += `<text x="0" y="12" font-size="7" font-weight="bold">${name}</text>`;
-  cover += `<text x="0" y="22" font-size="4">${nails.length} nails (${source}), ${widthMm.toFixed(0)} x ${heightMm.toFixed(0)} mm, `
+  cover += `<text x="0" y="22" font-size="4">${nails.length} nails (${source}), ${toInches(widthMm).toFixed(1)} x ${toInches(heightMm).toFixed(1)} in, `
          + `${rows * cols} sheet(s) of ${PAPER.name}${coincident ? ", " + coincident + " disc(s) shared a spot" : ""}</text>`;
   cover += `<text x="0" y="40" font-size="4.5" font-weight="bold">Print at 100% (Actual size). Then measure this line:</text>`;
-  cover += `<line class="calibration" x1="0" y1="50" x2="100" y2="50" stroke="#000" stroke-width="0.5"/>`;
-  cover += `<line x1="0" y1="46" x2="0" y2="54" stroke="#000" stroke-width="0.5"/><line x1="100" y1="46" x2="100" y2="54" stroke="#000" stroke-width="0.5"/>`;
-  cover += `<text x="0" y="62" font-size="4">It must measure exactly 100 mm. If it does not, the printer scaled the page.</text>`;
-  cover += `<text x="0" y="80" font-size="4" font-weight="bold">Scale bar, ${bar} mm in 10 mm steps</text>`;
-  for (let k = 0; k < bar / 10; k++) cover += `<rect x="${k * 10}" y="84" width="10" height="4" fill="${k % 2 ? "#fff" : "#000"}" stroke="#000" stroke-width="0.3"/>`;
-  cover += `<text x="0" y="104" font-size="4">Nails: ${bothUnits(nail.diameter)} across, at least ${bothUnits(nail.clearance)} apart.</text>`;
-  cover += `<text x="0" y="111" font-size="4">Sheets overlap by ${OVERLAP} mm; line up the + marks.</text>`;
+  cover += `<line class="calibration" x1="0" y1="50" x2="${CALIBRATION}" y2="50" stroke="#000" stroke-width="0.5"/>`;
+  cover += `<line x1="0" y1="46" x2="0" y2="54" stroke="#000" stroke-width="0.5"/><line x1="${CALIBRATION}" y1="46" x2="${CALIBRATION}" y2="54" stroke="#000" stroke-width="0.5"/>`;
+  cover += `<text x="0" y="62" font-size="4">It must measure exactly 4 inches. If it does not, the printer scaled the page.</text>`;
+  cover += `<text x="0" y="80" font-size="4" font-weight="bold">Scale bar, ${barInches} inches in 1/2 inch steps</text>`;
+  const half = MM_PER_INCH / 2;
+  for (let k = 0; k < barInches * 2; k++) cover += `<rect x="${(k * half).toFixed(2)}" y="84" width="${half}" height="4" fill="${k % 2 ? "#fff" : "#000"}" stroke="#000" stroke-width="0.3"/>`;
+  cover += `<text x="0" y="104" font-size="4">Nails: ${inchText(nail.diameter)} across, at least ${inchText(nail.clearance)} apart.</text>`;
+  cover += `<text x="0" y="111" font-size="4">Sheets overlap by 3/8 inch; line up the + marks.</text>`;
   cover += `</svg>`;
   pages.push(cover);
 

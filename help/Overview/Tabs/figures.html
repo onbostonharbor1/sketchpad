@@ -23,13 +23,14 @@ makes it permanent.</li>
 <li><b>Caption menu in groups</b> (2 December): headings Figure, Layer, View and Print
 (<code>{ heading }</code> items in <code>menuManager.js</code>). <b>Layer...</b> opens the layer menu; <b>Print size...</b> opens
 a dialog for the values saved with the figure: Print width, Nail diameter, Clearance (<code>figurePrintSizeDialog.js</code>).
-The values for every figure, Print units, Hit radius and Weld snap radius, are in the <b>Figures Commands</b> panel and
+The values for every figure, Hit radius and Weld snap radius, are in the <b>Figures Commands</b> panel and
 are written through as they change. Delete selected point left the menu: the Delete key does it.</li>
 <li><b>Layer menu</b>: right-click a layer's number (that layer is chosen first), or caption menu &gt; Layer...: Colour...,
 Keep this layer on top, Use layer as scaffold, Leave layer out of print, Break apart, Delete layer
 (<code>figureLayerMenu.js</code>).</li>
-<li><b>Print units:</b> Print size... shows print width and nail size in inches (<code>uiState.figures.printUnits</code>,
-switchable to mm in Figures Commands); figures keep millimetres. New figures have a clearance of 3/16 inch.</li>
+<li><b>Inches only</b> (2 December): everything shown or typed in Figures is in inches, including the printed sheets
+(4 inch calibration line, half-inch scale bar, 3/8 inch overlap). Inside, figures keep millimetres as before, so saved
+figures are unchanged (<code>toInches</code>, <code>fromInches</code>, <code>figurePrint.js</code>). New figures have a clearance of 3/16 inch.</li>
 <li><b>Save template as one SVG:</b> the whole template at true size in one file, for tiling by hand, nails black or
 coloured red, green, orange, blue, yellow in turn (<code>oneSheetSVG</code>, <code>figurePrint.js</code>).</li>
 <li><b>Intersections</b> have their own mark in points mode, a purple ring with a cross (<code>figureMagic.js</code>).</li>

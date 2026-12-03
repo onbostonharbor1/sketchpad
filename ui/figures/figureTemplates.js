@@ -118,7 +118,7 @@ const guideCircle = {
 
 // A ruler: a line between two handles. Its length is shown in the
 // caption beside the layer's name (rulerText), in pixels and, once the
-// print size is set, in millimetres.
+// print size is set, in inches.
 const guideRuler = {
   name: "Ruler", id: "guideRuler", version: 1, template: true, category: "templates",
   handleNames: ["a", "b"], interactive: true, elements: null,
@@ -220,12 +220,12 @@ export function insertTemplate(tabId, choice) {
 } // end insertTemplate
 
 
-// "Ruler: 300 px (150.0 mm)" for a ruler layer, else "".
+// "Ruler: 300 px (5.906 in)" for a ruler layer, else "". scale is mm per px.
 export function rulerText(layer, scale) {
   if (!layer || layer.id !== "guideRuler") return "";
   const { a, b } = layer.params;
   const px = Math.hypot(b.x - a.x, b.y - a.y);
-  return "Ruler: " + Math.round(px) + " px" + (scale ? " (" + (px * scale).toFixed(1) + " mm)" : "");
+  return "Ruler: " + Math.round(px) + " px" + (scale ? " (" + (px * scale / 25.4).toFixed(3) + " in)" : "");
 } // end rulerText
 
 // end figureTemplates.js

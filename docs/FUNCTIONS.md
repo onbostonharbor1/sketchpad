@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-820 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
+819 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -62,7 +62,6 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `background` | draw/background.js:5 | fills the shared canvas with a colour and, if grid is true, draws a light grid over it. |
 | `beginStepPass` | ui/draw/drawStep.js:83 | a redraw is starting; count from zero again. |
 | `bodyOf` | node/makeHelpPdf.mjs:41 | the inside of a page's body element. |
-| `bothUnits` | ui/figures/figurePrint.js:281 | A length in mm as words in both units, for the cover sheet ("4.8 mm (0.188 in)"). |
 | `boxOfFigure` | ui/figures/figureTemplates.js:169 | The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet. |
 | `breakApartLayer` | ui/figures/figureBreakApart.js:44 | Replaces the active layer's object with its pieces (Phase 7c). |
 | `buildAllToAllPairs` | draw/drawLinkedCircles.js:46 | every pair of circle numbers once, for the all-to-all link style. |
@@ -170,7 +169,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `crossHair` | draw/drawUnicorns.js:9 | a grey cross 40 pixels wide over each point, to mark it. |
 | `crossingOf` | draw/intersections.js:55 | where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null. |
 | `crossings` | ui/figures/figureMagic.js:107 | Every crossing of one arm of the layer with the arms of every visible layer, named by the other arm and counted along this arm. |
-| `currentNail` | ui/figures/figurePrint.js:221 | the figure's nail diameter and clearance in mm (the defaults for a figure saved before nail sizes). |
+| `currentNail` | ui/figures/figurePrint.js:225 | the figure's nail diameter and clearance in mm (the defaults for a figure saved before nail sizes). |
 | `curveFeatures` | ui/figures/figureMagic.js:71 | Tips and cusps of one list arm, in order along it. |
 | `deactivateCentroid` | ui/figures/figureCentroid.js:365 | Removes all four listeners with one abort. |
 | `deactivatePointsInput` | ui/figures/figurePointer.js:340 | Removes every points-mode listener (one abort) and hides the interaction layer. |
@@ -235,7 +234,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawRegularPolygon` | draw/drawRegular.js:340 | a regular polygon with a stitched corner between each pair of neighbouring sides. |
 | `drawRegularPolygonCorner` | draw/drawRegular.js:358 | From each node, draw a curve-stitch parabola. |
 | `drawRegularPolygonTouch` | draw/drawRegular.js:382 | a regular polygon whose stitched curves touch across the middle (an even number of sides is used). |
-| `drawSpacingMarks` | ui/figures/figurePrint.js:182 | With tabState.showSpacing on: a red ring round both nails of each pair that is too close, joined by a red line. |
+| `drawSpacingMarks` | ui/figures/figurePrint.js:186 | With tabState.showSpacing on: a red ring round both nails of each pair that is too close, joined by a red line. |
 | `drawSpeckledRadialGradient` | draw/background.js:70 | PURPOSE Draw a “speckle field” whose density is LOW near the center and HIGH near the edges. |
 | `drawSpiral` | draw/drawSpirals.js:217 | lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts. |
 | `drawStart` | draw/drawEllipse.js:32 | Internal Pattern Helpers (Original Logic & Comments) |
@@ -247,7 +246,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `edgeWeight` | draw/background.js:118 | Probability and alpha both ramp UP toward edges. |
 | `editGalleryManifestItem` | ui/gallery/galleryMenuCmds.js:187 | opens Edit Manifest for the item shown (title, status). |
 | `editHomeManifestItem` | ui/home/homeMenuCmds.js:156 | opens Edit Manifest for the item shown (title, status). |
-| `editingSettingsHtml` | ui/figures/figuresCommands.js:137 | the Editing section of the Commands panel, filled with the current values. |
+| `editingSettingsHtml` | ui/figures/figuresCommands.js:135 | the Editing section of the Commands panel, filled with the current values. |
 | `editManifestEntry` | node/manifestRequests.mjs:40 | Payload: { manifestPath : "/home/manifest.json" \| "/patterns/.../manifest.json" \| "/gallery/.../manifest.json" \| "/utilities/.../manifest.json", |
 | `editManifestEntryInSingleFile` | node/manifestRequests.mjs:192 | Updates exactly one manifest file in place (array of entries). |
 | `editPatternsManifestItem` | ui/patterns/patternsMenuCmds.js:207 | opens Edit Manifest for the pattern shown (title, status). |
@@ -294,7 +293,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `formatRebuildReportShared` | ui/rebuildSync.js:59 | a rebuild's report as text for the panel: problems first, then what was added. |
 | `formatTimings` | ui/instrument.js:82 | The slowest entries first, then every entry in the order it started. |
 | `freeFileName` | node/serviceFileHelpers.mjs:100 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
-| `fromUnits` | ui/figures/figurePrint.js:276 | A length typed in the print units, as mm. |
+| `fromInches` | ui/figures/figurePrint.js:272 | A length typed in inches, as mm. |
 | `galleryThumb` | ui/thumbnailSettings.js:115 | where a gallery item's thumbnail picture is. |
 | `geometry` | ui/figures/figureCentroid.js:100 | Where everything is, in canvas pixels, or null when the active layer has no centroid right now (none, hidden, nothing drawn, Show All). |
 | `getCanvasCoords` | ui/interactor.js:144 | where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller). |
@@ -310,7 +309,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getCurrentList` | ui/utilities/utilitiesState.js:42 | the list being stepped through. |
 | `getCurrentTabId` | ui/figures/figuresState.js:58 | the figure subtab now shown. |
 | `getDrawCaptionMenuItems` | ui/draw/drawMenuCmds.js:102 | Always present: Help, Save as PNG, Save as Pattern, Copy Object, Reset Parameters |
-| `getFiguresCaptionMenuItems` | ui/figures/figuresCommands.js:227 | Returns the menu as an array of items. |
+| `getFiguresCaptionMenuItems` | ui/figures/figuresCommands.js:212 | Returns the menu as an array of items. |
 | `getFiguresRegistry` | ui/figures/figuresState.js:53 | Getters |
 | `getGalleryCache` | ui/gallery/gallery.js:111 | the three Gallery areas' lists, each as { category: [entries] }. |
 | `getGalleryCache` | ui/gallery/galleryState.js:44 | Getters |
@@ -332,7 +331,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getTinyMceConfig` | ui/helpEditor.js:62 | Returns a TinyMCE init config object. |
 | `getUtilitiesCache` | ui/utilities/utilities.js:77 | the Tools and Lab lists, each as { category: [entries] }. |
 | `getUtilitiesCaptionMenuItems` | ui/utilities/utilitiesMenuCmds.js:83 | the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...). |
-| `groupBySpot` | ui/figures/figurePrint.js:75 | Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group. |
+| `groupBySpot` | ui/figures/figurePrint.js:79 | Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group. |
 | `groupEntriesByCategory` | ui/draw/drawCategories.js:64 | the entries grouped by category, categories and entries in alphabetical order. |
 | `groupHomeEntriesByStatus` | ui/home/homeManifest.js:111 | the Home list grouped by status ({ Queue: [...], fix: [...] }). |
 | `growingChords` | draw/connectors.js:103 | round a loop, point i joined to point i + skip0 + i*grow. |
@@ -348,7 +347,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `ideabookHasScript` | ui/gallery/galleryResults.js:316 | True if the image has a hint script. |
 | `ideabookScriptName` | ui/gallery/galleryResults.js:303 | The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (& , # ? % + ;) replaced by "_". |
 | `ideabookScriptPath` | ui/gallery/galleryResults.js:308 | The app path of an image's hint script (it may not exist). |
-| `includedLayers` | ui/figures/figurePrint.js:64 | The layers that print, by index. |
+| `inchText` | ui/figures/figurePrint.js:277 | A length in mm as words, for messages and the cover sheet ("0.188 in"). |
+| `includedLayers` | ui/figures/figurePrint.js:68 | The layers that print, by index. |
 | `incrementHomeResultsRenderToken` | ui/home/homeState.js:40 | counts one more render, so a slow earlier one can tell it is out of date. |
 | `initCanvasLayers` | ui/canvasLayerManager.js:117 | Registers the four canvas overlay layers from the DOM. |
 | `initDrawTab` | ui/draw/draw.js:119 | starts the Draw tab (fresh, or restored after a rebuild): finds saved settings, builds the subtabs and shows the categories or the open object. |
@@ -446,9 +446,9 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `moveFollowerHandle` | ui/figures/figureWeldMove.js:117 | The delta is in canvas pixels but handles are stored in object space, so: handle to canvas, add the delta, back to object space. |
 | `moveFreePoint` | ui/figures/figurePoints.js:321 | Drags a free point to (x, y). |
 | `moveHandle` | ui/interactor.js:171 | The one place a handle is moved, by drag or by arrow key. |
-| `nailBox` | ui/figures/figurePrint.js:141 | Smallest box round the nails, in canvas pixels. |
-| `nailsOf` | ui/figures/figurePrint.js:94 | { source: "discs" \| "stitch ends", nails: [{ x, y, label }], coincident: <how many unwelded discs shared a spot> }. |
-| `nailSpan` | ui/figures/figurePrint.js:210 | how wide the figure's nails spread on screen, as { spanPx } or, when a print width cannot be set, { problem: "..." }. |
+| `nailBox` | ui/figures/figurePrint.js:145 | Smallest box round the nails, in canvas pixels. |
+| `nailsOf` | ui/figures/figurePrint.js:98 | { source: "discs" \| "stitch ends", nails: [{ x, y, label }], coincident: <how many unwelded discs shared a spot> }. |
+| `nailSpan` | ui/figures/figurePrint.js:214 | how wide the figure's nails spread on screen, as { spanPx } or, when a print width cannot be set, { problem: "..." }. |
 | `newBounds` | draw/drawTransform.js:170 | An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four. |
 | `newLayerFields` | ui/figures/figureModel.js:149 | The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer). |
 | `newTransform` | draw/drawTransform.js:63 | A fresh identity transform: no turn, no shift. |
@@ -468,7 +468,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `offsetParams` | ui/figures/figureLayers.js:280 | Shifts whatever positions a registry object keeps: its points, midpoint, center or start. |
 | `onDomContentLoaded` | ui/setUI.js:236 | start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab. |
 | `onEscape` | ui/offcanvas.js:88 | Escape closes the side panel. |
-| `oneSheetSVG` | ui/figures/figurePrint.js:299 | see the comment block above. |
+| `oneSheetSVG` | ui/figures/figurePrint.js:295 | see the comment block above. |
 | `onHelpTreeNodeSelected` | ui/helpTree.js:302 | jsTree selection handler. |
 | `onNext` | ui/patterns/patternsDisplay.js:165 | shows the pattern after the current one (the last wraps to the first). |
 | `onPrev` | ui/patterns/patternsDisplay.js:137 | shows the pattern before the current one (the first wraps to the last). |
@@ -512,7 +512,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `prepareCategoryFolder` | node/writerRequests.mjs:31 | Finds <rootDir>/<category>, makes its images/ folder if it is missing, and checks its manifest.json exists. |
 | `prepareSharedCanvas` | ui/thumbnailMaker.js:272 | Puts the shared canvas in #sketchpad on a white page, as running a script does. |
 | `printCircNum` | draw/drawUtilities.js:504 | a number in a small circle at pt (in Final mode it only counts, drawState.ctr). |
-| `printTemplate` | ui/figures/figurePrint.js:419 | Opens the template in its own window, one sheet per page, ready to print. |
+| `printTemplate` | ui/figures/figurePrint.js:417 | Opens the template in its own window, one sheet per page, ready to print. |
 | `printText` | draw/drawUtilities.js:523 | text drawn at pt. |
 | `printTitle` | draw/drawUtilities.js:545 | sets the drawing's title (drawState.title). |
 | `probe` | node/check_ports.mjs:4 | tries to open a server on port; answers whether the port is free. |
@@ -533,7 +533,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `readLogFile` | node/logAndEditorRequests.mjs:101 | TASK: readLogFile DESCRIPTION Reads one logfile from ./utilities/logfiles and returns text. |
 | `readNotesBody` | ui/home/homeNotes.js:27 | the inner HTML of the notes page's body, or null if the file cannot be read. |
 | `readOpenErrors` | ui/errorChecklist.js:120 | the errors not yet ticked (for Home's alert). |
-| `readPrintSize` | ui/figures/figurePrintSizeDialog.js:163 | the boxes checked and turned into stored values (mm), or { problem } naming the first bad box. |
+| `readPrintSize` | ui/figures/figurePrintSizeDialog.js:159 | the boxes checked and turned into stored values (mm), or { problem } naming the first bad box. |
 | `readQuietly` | ui/homeAlert.js:162 | A log's text, or "" if it cannot be read. |
 | `readScriptHistoryVersion` | node/scriptHistoryRequests.mjs:119 | TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text } |
 | `readSecondaryObject` | node/secondaryRequests.mjs:265 | TASK: readSecondaryObject |
@@ -606,7 +606,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `rotated` | draw/shapers.js:118 | every point turned about centre c by deg degrees. |
 | `rotateStart` | draw/shapers.js:103 | treat the points as a closed loop and start it at index k. |
 | `rotateTransformAbout` | draw/drawTransform.js:140 | Turns the whole picture by d radians about the canvas point (cx, cy). |
-| `rulerText` | ui/figures/figureTemplates.js:224 | "Ruler: 300 px (150.0 mm)" for a ruler layer, else "". |
+| `rulerText` | ui/figures/figureTemplates.js:224 | "Ruler: 300 px (5.906 in)" for a ruler layer, else "". |
 | `run` | ui/scriptHistory.js:160 | Runs the script at scriptPath, or text in its place; true if it ran. |
 | `runManifestMaintenance` | node/maintain_manifests.mjs:28 | Main entry point for the maintenance script. |
 | `runPattern` | ui/draw/drawExport.js:194 | (no comment) |
@@ -624,7 +624,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `saveGalleryState` | ui/gallery/gallery.js:228 | The gallery writes uiState.gallery.saved itself as it navigates. |
 | `saveHelpFile` | ui/helpEditor.js:263 | Writes Help HTML via Node dispatch: request: "writeHelpFile" payload: { helpPath, html } |
 | `saveHomeState` | ui/home/home.js:155 | Home's remembered state (the view and the item open). |
-| `saveOneSheetSVG` | ui/figures/figurePrint.js:328 | Downloads oneSheetSVG as <figure name>.svg. |
+| `saveOneSheetSVG` | ui/figures/figurePrint.js:324 | Downloads oneSheetSVG as <figure name>.svg. |
 | `savePatternsState` | ui/patterns/patterns.js:179 | the Patterns tab's remembered state (view, category, item). |
 | `saveSecondary` | ui/draw/secondaryObjects.js:20 | Persists a secondary object configuration + thumbnail. |
 | `saveSecondaryObject` | node/secondaryRequests.mjs:24 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<primaryId>/, and adds it to that |
@@ -666,7 +666,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setDrawText` | ui/draw/drawCategories.js:39 | shows the Draw categories in #text. |
 | `setEditButton` | ui/home/homeHelp.js:62 | Edit is open for every page but a Build Document. |
 | `setFiguresAction` | ui/figures/figures.js:232 | Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only) |
-| `setFiguresCaption` | ui/figures/figuresCommands.js:201 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed |
+| `setFiguresCaption` | ui/figures/figuresCommands.js:186 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed |
 | `setFiguresRegistry` | ui/figures/figuresState.js:66 | Setters |
 | `setFiguresSketchpad` | ui/figures/figures.js:328 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
 | `setFiguresSubtabs` | ui/figures/figuresNav.js:75 | figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file. |
@@ -685,10 +685,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setIdsWithSecondaries` | ui/draw/drawTabState.js:43 | Setter |
 | `setInstrumenting` | ui/instrument.js:64 | turns timing on or off. |
 | `setLayerVisible` | ui/figures/figureLayers.js:392 | The Show checkbox in the caption bar. |
-| `setNailSize` | ui/figures/figurePrint.js:244 | asks for the nail diameter and clearance, in the print units, and keeps them in millimetres. |
+| `setNailSize` | ui/figures/figurePrint.js:247 | asks for the nail diameter and clearance in inches, and keeps them in millimetres. |
 | `setNumberControl` | ui/controls/widgets/numberWidget.js:22 | -- Build the input ---------------------------------------- |
 | `setPatternsSubtabs` | ui/patterns/patternsNav.js:44 | the Patterns subtab bar: Categories, and the Pattern subtab when one is open. |
-| `setPrintSize` | ui/figures/figurePrint.js:226 | asks for the printed width, in the print units. |
+| `setPrintSize` | ui/figures/figurePrint.js:230 | asks for the printed width, in inches. |
 | `setPt` | draw/drawUtilities.js:756 | adds a point to drawState.pts, draws its number unless draw is false, and returns its index. |
 | `setRadioControl` | ui/controls/widgets/radioWidget.js:10 | a group of radio buttons, one per option; choosing one sets the parameter and redraws. |
 | `setRangeControl` | ui/controls/widgets/rangeWidget.js:198 | a slider with its minimum, maximum and current value shown. |
@@ -735,7 +735,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `snapshotOfFigure` | ui/figures/figureModel.js:102 | The figure as text, for telling whether it changed since it was last saved or opened. |
 | `snapshotWeldMembers` | ui/figures/figureWeldMove.js:75 | The current canvas position of every welded disc on one layer, taken just before that layer is about to change. |
 | `sortCaseInsensitive` | node/generateHelpManifest.mjs:62 | compares two names ignoring upper and lower case, for sorting. |
-| `spacingProblems` | ui/figures/figurePrint.js:153 | { ok, message, pairs: [[nailA, nailB, mm]], nails }. |
+| `spacingProblems` | ui/figures/figurePrint.js:157 | { ok, message, pairs: [[nailA, nailB, mm]], nails }. |
 | `spiralPoints` | draw/curves.js:119 | an Archimedean spiral from the centre out to r, turns turns. |
 | `startClock` | draw/drawState.js:167 | the drawing named by what may run for drawState.timeLimit milliseconds from now. |
 | `startServer` | node/sketchpadServer.mjs:126 | DESCRIPTION Creates and starts the HTTP server. |
@@ -762,7 +762,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `syncLayerToCanvas` | ui/canvasLayerManager.js:152 | Sizes and positions the named canvas layer to exactly match the dimensions of referenceCanvas. |
 | `syncSystemStateAfterRebuild` | ui/rebuildSync.js:16 | Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs. |
 | `tableRow` | node/copyBuildDocs.mjs:57 | the cells of one Markdown table line ("\| a \| b \|"). |
-| `templatePages` | ui/figures/figurePrint.js:350 | The template as { pages: [svg text], sheets: { rows, cols }, widthMm, heightMm, nails }. |
+| `templatePages` | ui/figures/figurePrint.js:347 | The template as { pages: [svg text], sheets: { rows, cols }, widthMm, heightMm, nails }. |
 | `textColorOn` | ui/figures/figureLayerPanel.js:197 | Black or white, whichever reads better on the given background. |
 | `thumbFromEntryPath` | ui/thumbnailSettings.js:139 | Home lists entries from every tab, each with the path of its file: /patterns/<category>/<name>.js /gallery/<domain>/<category>/<name>.js (or an image) |
 | `tick` | ui/errorReport.js:173 | Acknowledges one error in the log. |
@@ -774,17 +774,16 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `toggleIdeabookScript` | ui/gallery/galleryResults.js:328 | Run script / Show image. |
 | `toggleWeldAt` | ui/figures/figureWelds.js:135 | The right-click action. |
 | `toHexColor` | ui/controls/widgets/colorWidget.js:51 | Any CSS color text as "#rrggbb". |
+| `toInches` | ui/figures/figurePrint.js:267 | A length in mm, as inches to 3 decimals (a number, for boxes and sums). |
 | `toObject` | ui/interactor.js:162 | canvas coordinates as the armed object's own coordinates (back through its layer transform). |
 | `topicNode` | ui/home/homeHelp.js:73 | one page in the tree. |
 | `topicsOf` | ui/home/homeHelp.js:79 | the topics of one help folder, A to Z by title. |
 | `toSafeName` | node/createFigureService.mjs:250 | Helpers |
-| `toUnits` | ui/figures/figurePrint.js:271 | A length in mm, shown in the print units: 3 decimals for inches, 1 for mm. |
 | `translated` | draw/shapers.js:112 | every point moved by dx, dy. |
 | `translateTransform` | draw/drawTransform.js:121 | The same transform, moved (dx, dy) canvas pixels. |
 | `translateWholeLayer` | ui/figures/figureWeldMove.js:131 | The fallback for a node with no real handle of its own. |
 | `treeData` | ui/home/homeHelp.js:92 | the jsTree nodes. |
 | `trimmedRange` | draw/drawRegular.js:421 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
-| `unitName` | ui/figures/figurePrint.js:266 | "inches" or "millimetres", for questions. |
 | `updateDrawCaption` | ui/draw/drawMenuCmds.js:62 | Builds the full caption bar for a draw object tab. |
 | `updateFigureButtons` | ui/figures/figuresNav.js:267 | The left command area. |
 | `updateGalleryCaption` | ui/gallery/galleryMenuCmds.js:61 | the caption for the item shown: its category and title, Prev and Next, and the menu. |
@@ -806,14 +805,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `weldHandleDrop` | ui/figures/figureWelds.js:249 | Called when a drag of handle h of layer layerIndex ends (see the header). |
 | `weldOf` | ui/figures/figureWeldModel.js:47 | The weld group point n belongs to, or null. |
 | `wireDrawCommandsButton` | ui/draw/drawMenuCmds.js:532 | the Commands button opens the Draw Maintenance panel. |
-| `wireEditingSettings` | ui/figures/figuresCommands.js:157 | writes each Editing value through as it changes. |
+| `wireEditingSettings` | ui/figures/figuresCommands.js:151 | writes each Editing value through as it changes. |
 | `wireEditManifestHandlers` | ui/editManifestDialog.js:185 | wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON) |
-| `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:76 | The Commands button at the top left opens a slide-in panel ("offcanvas", a Bootstrap term) for things that belong to the Figures tab as a whole, not to one f... |
+| `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:74 | The Commands button at the top left opens a slide-in panel ("offcanvas", a Bootstrap term) for things that belong to the Figures tab as a whole, not to one f... |
 | `wireGalleryCommandsButton` | ui/gallery/galleryMenuCmds.js:341 | the Commands button opens the Gallery Maintenance panel. |
 | `wireHomeCommandsButton` | ui/home/homeMenuCmds.js:208 | the Commands button opens the Home Maintenance panel. |
 | `wireInstance` | ui/figures/figureLayers.js:206 | Attaches the callbacks that interactor.js and the weld code use to one layer's live object. |
 | `wirePatternsCommandsButton` | ui/patterns/patternsMenuCmds.js:297 | the Commands button opens the Patterns Maintenance panel. |
-| `wirePrintSizeHandlers` | ui/figures/figurePrintSizeDialog.js:121 | OK, Cancel, Enter and the x. |
+| `wirePrintSizeHandlers` | ui/figures/figurePrintSizeDialog.js:117 | OK, Cancel, Enter and the x. |
 | `wireUtilitiesCommandsButton` | ui/utilities/utilities.js:290 | the Commands button opens the Utilities Maintenance panel. |
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |
 | `writeFigureThumbnail` | ui/figures/figuresSave.js:158 | After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE. |
