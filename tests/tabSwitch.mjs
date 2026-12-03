@@ -2326,6 +2326,32 @@ for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shorten
   if (d > 0) problems.push(`[break apart inverse star ${setup.name}] the picture changed: ${d} channel values differ`);
 }
 
+/* Break apart for Pursuit (temp), picture unchanged: as inserted, and with the centre moved. */
+for (const setup of [{ name: "default", nodes: 5, move: null }, { name: "moved, 7 nodes", nodes: 7, move: { x: 340, y: 270 } }]) {
+  stage = "break apart pursuit " + setup.name;
+  await newFigure();
+  await page.selectOption("#figureInsertSelect", "regularPursuit");
+  await page.waitForTimeout(300);
+  await page.evaluate(([nodes, move]) => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    const p = t.instances[0].params;
+    p.numNodes = nodes;
+    if (move) p.points[0] = move;
+    t.instances[0].update(p);
+  }, [setup.nodes, setup.move]);
+  const before = await canvasShot();
+  await openActiveLayerMenu();
+  await page.locator(".caption-menu-item", { hasText: "Break apart" }).click();
+  await page.waitForTimeout(600);
+  const ls = await layerSummary();
+  const want = "regularPursuit," + Array(setup.nodes).fill("parabola").join();
+  if (ls.ids !== want) problems.push(`[break apart pursuit ${setup.name}] layers: ${ls.ids}`);
+  const after = await canvasShot();
+  if (!before.some((v) => v !== 0)) problems.push(`[break apart pursuit ${setup.name}] drew nothing`);
+  const d = diffCount(before, after);
+  if (d > 0) problems.push(`[break apart pursuit ${setup.name}] the picture changed: ${d} channel values differ`);
+}
+
 /* v1-finish item 8: Parametrics has a centre handle and a size handle. */
 stage = "parametric handles";
 await newFigure();
@@ -2935,4 +2961,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 nails and the Snagit image, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

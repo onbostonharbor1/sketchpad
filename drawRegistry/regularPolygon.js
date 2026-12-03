@@ -11,7 +11,7 @@
 import { Point }                from "../classes/classes.js";
 import { CurveStitch }           from "../classes/curveStitchClass.js";
 import { createNodes }          from "../draw/createNodes.js";
-import { drawRegularPolygon, regularPolygonParabolas,
+import { drawRegularPolygon, regularPolygonPieces,
          createLinesFromNodesOuter, trimmedRange } from "../draw/drawRegular.js";
 
 window.drawRegistry_regularPolygon = {
@@ -113,28 +113,11 @@ window.drawRegistry_regularPolygon = {
   /* ==========================================================
      decompose()  (Figures, Break apart)
      ----------------------------------------------------------
-     The polygon as separate registry objects: one Parabola for each
-     pair of neighboring sides, with the same stitches, color and line
-     width. Returns [{ key, params }], key being the registry key.
-     Shorten and Trim are already built into the points and the step
-     count, so the pieces start with none.
+     One Parabola for each pair of neighboring sides
+     (regularPolygonPieces in draw/drawRegular.js).
      ========================================================== */
   decompose() {
-    const e = this.elements.element;
-    return regularPolygonParabolas(e).map((part) => ({
-      key: "parabola",
-      params: {
-        line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
-        line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
-        line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
-        line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
-        numSteps:  part.numSteps,
-        truncate:  0,
-        shorten:   0,
-        color:     e.color,
-        lineWidth: e.lineWidth
-      }
-    }));
+    return regularPolygonPieces(this.elements.element);
   },
 
   /* ==========================================================

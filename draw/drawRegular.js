@@ -336,6 +336,27 @@ function inverseStarParabolas(thing) {
 } // end inverseStarParabolas
 
 
+/* regularPolygonPieces: what Break apart returns for a drawRegularPolygon object (Regular Polygon and
+   Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, params }], key being the registry
+   key. Shorten and Trim are already built into the points and the step count, so the pieces start with none. */
+function regularPolygonPieces(thing) {
+  return regularPolygonParabolas(thing).map((part) => ({
+    key: "parabola",
+    params: {
+      line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
+      line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
+      line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
+      line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
+      numSteps:  part.numSteps,
+      truncate:  0,
+      shorten:   0,
+      color:     thing.color,
+      lineWidth: thing.lineWidth
+    }
+  }));
+} // end regularPolygonPieces
+
+
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
 function drawRegularPolygon(thing) {
   const nodes = createNodes(thing);
@@ -400,7 +421,7 @@ export {
     drawManyParabs,
     drawParab,
     drawRegularPolygon,
-    regularPolygonParabolas,
+    regularPolygonParabolas, regularPolygonPieces,
   inverseStarParabolas,
     drawRegularPolygonCorner,
     drawRegularPolygonTouch,

@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-802 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
+804 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -52,8 +52,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `armInteractor` | ui/interactor.js:22 | DRAW SIDE: Coordination Logic |
 | `armPoint` | ui/figures/figurePoints.js:134 | The point at fraction t along an arm, in canvas space. |
 | `armsOf` | ui/figures/figurePoints.js:117 | Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two corner handles, say -- when a weld is made at ... |
-| `assertDirectoryExists` | node/serviceFileHelpers.mjs:71 | Fail-fast directory existence check. |
-| `assertFileExists` | node/serviceFileHelpers.mjs:82 | Fail-fast file existence check. |
+| `assertDirectoryExists` | node/serviceFileHelpers.mjs:95 | Fail-fast directory existence check. |
+| `assertFileExists` | node/serviceFileHelpers.mjs:106 | Fail-fast file existence check. |
 | `assertFileName` | node/figureFiles.mjs:36 | refuses a name that cannot be a file name on Windows (< > : " \| ? *, or a leading or trailing dot or space). |
 | `assertSimpleName` | node/safePaths.mjs:53 | The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..". |
 | `astroidPoints` | draw/curves.js:88 | the four-cusped hypocycloid, x = cos^3 t, y = sin^3 t. |
@@ -229,9 +229,9 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawPureSpiralB` | draw/drawSpirals.js:193 | points along a spiral, 10 degrees apart, drawn as dots (ptsToDraw of them). |
 | `drawRabbitPursuitCurve` | draw/drawPursuit.js:9 | the fox-and-rabbit pursuit curve: the fox always runs towards where the rabbit is now, and its path is drawn step by step. |
 | `drawRadiate` | draw/drawUnicorns.js:65 | Radiate: lines from one point (radialPt) to evenly spaced points along a line. |
-| `drawRegularPolygon` | draw/drawRegular.js:340 | a regular polygon with a stitched corner between each pair of neighbouring sides. |
-| `drawRegularPolygonCorner` | draw/drawRegular.js:358 | From each node, draw a curve-stitch parabola. |
-| `drawRegularPolygonTouch` | draw/drawRegular.js:382 | a regular polygon whose stitched curves touch across the middle (an even number of sides is used). |
+| `drawRegularPolygon` | draw/drawRegular.js:361 | a regular polygon with a stitched corner between each pair of neighbouring sides. |
+| `drawRegularPolygonCorner` | draw/drawRegular.js:379 | From each node, draw a curve-stitch parabola. |
+| `drawRegularPolygonTouch` | draw/drawRegular.js:403 | a regular polygon whose stitched curves touch across the middle (an even number of sides is used). |
 | `drawSpeckledRadialGradient` | draw/background.js:70 | PURPOSE Draw a “speckle field” whose density is LOW near the center and HIGH near the edges. |
 | `drawSpiral` | draw/drawSpirals.js:217 | lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts. |
 | `drawStart` | draw/drawEllipse.js:32 | Internal Pattern Helpers (Original Logic & Comments) |
@@ -289,7 +289,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `findPoint` | ui/figures/figurePoints.js:220 | The numbered point of the active layer nearest to (x, y) within radius, or null. |
 | `formatRebuildReportShared` | ui/rebuildSync.js:59 | a rebuild's report as text for the panel: problems first, then what was added. |
 | `formatTimings` | ui/instrument.js:82 | The slowest entries first, then every entry in the order it started. |
-| `freeFileName` | node/serviceFileHelpers.mjs:100 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
+| `freeFileName` | node/serviceFileHelpers.mjs:124 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
 | `galleryThumb` | ui/thumbnailSettings.js:115 | where a gallery item's thumbnail picture is. |
 | `geometry` | ui/figures/figureCentroid.js:100 | Where everything is, in canvas pixels, or null when the active layer has no centroid right now (none, hidden, nothing drawn, Show All). |
 | `getCanvasCoords` | ui/interactor.js:144 | where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller). |
@@ -422,7 +422,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `makeShowScriptItem` | ui/menuCmds.js:73 | Returns a Show Script menu item. |
 | `makeThumbnail` | ui/thumbnailMaker.js:56 | draws one target and writes its picture. |
 | `makeThumbnailItem` | ui/menuCmds.js:116 | Returns a Create Thumbnail menu item. |
-| `makeTimestampForFilename` | node/serviceFileHelpers.mjs:113 | (no comment) |
+| `makeTimestampForFilename` | node/serviceFileHelpers.mjs:137 | (no comment) |
 | `manifestNodeToJsTreeNode` | ui/helpTree.js:121 | Recursive converter from manifest subtree to a jsTree node. |
 | `manifestRoots` | node/safePaths.mjs:33 | the absolute paths of the folders that may hold manifests. |
 | `mapPoint` | draw/drawTransform.js:162 | being drawn (drawState.transform). |
@@ -543,6 +543,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `registerTemplates` | ui/figures/figureTemplates.js:152 | adds the template objects to the draw registry (for Figures only). |
 | `registryKeyOf` | ui/draw/drawInstance.js:43 | Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key. |
 | `regularPolygonParabolas` | draw/drawRegular.js:288 | The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart). |
+| `regularPolygonPieces` | draw/drawRegular.js:342 | what Break apart returns for a drawRegularPolygon object (Regular Polygon and Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, param... |
 | `rehydratePatternsState` | ui/patterns/patterns.js:202 | brings back the Patterns state kept in the browser session, if any. |
 | `removeFromWeld` | ui/figures/figureWeldModel.js:96 | Drops point n out of its weld group, dissolving the group if that leaves fewer than two members. |
 | `removePointPickerDots` | ui/controls/shared/helpers.js:16 | Remove all point picker dots from a container |
@@ -589,6 +590,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `restorePatternsTab` | ui/patterns/patterns.js:136 | shows the Patterns tab again as it was left. |
 | `restoreTab` | ui/setUI.js:90 | Lifecycle: Restore & Init |
 | `restoreUtilityTab` | ui/utilities/utilities.js:164 | shows the Utilities tab again as it was left. |
+| `retryWhileBusy` | node/serviceFileHelpers.mjs:76 | On Windows a rename or delete fails for a moment when another program has the file open (VS Code, Windows Defender, the search indexer): EPERM, EBUSY or EACCES. |
 | `reversed` | draw/shapers.js:79 | the same points in the opposite order. |
 | `rgbToHex` | draw/color.js:47 | RGB → hex helper |
 | `ring` | draw/curves.js:38 | n points, point i at parameter t = i/n of a full turn, from a function giving the point (as a fraction of r) for an angle t. |
@@ -767,7 +769,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `translateTransform` | draw/drawTransform.js:121 | The same transform, moved (dx, dy) canvas pixels. |
 | `translateWholeLayer` | ui/figures/figureWeldMove.js:131 | The fallback for a node with no real handle of its own. |
 | `treeData` | ui/home/homeHelp.js:92 | the jsTree nodes. |
-| `trimmedRange` | draw/drawRegular.js:421 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
+| `trimmedRange` | draw/drawRegular.js:442 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
 | `updateDrawCaption` | ui/draw/drawMenuCmds.js:62 | Builds the full caption bar for a draw object tab. |
 | `updateFigureButtons` | ui/figures/figuresNav.js:267 | The left command area. |
 | `updateGalleryCaption` | ui/gallery/galleryMenuCmds.js:61 | the caption for the item shown: its category and title, Prev and Next, and the menu. |
