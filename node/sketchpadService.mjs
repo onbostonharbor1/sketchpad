@@ -26,6 +26,7 @@
    Writers (data comes from the browser)
      • writePatternThumbnail          50x50 thumbnail PNG for a pattern
      • writePatternFromDrawRegistry   a Pattern script plus thumbnail
+     • ensurePatternCategories        a Patterns folder for each Draw category
      • writeGalleryPatternPng         a Gallery PNG plus thumbnail
      • writeHelpFile                  one help page under ./help
      • createFigure                   a figure file (createFigureService.mjs)
@@ -77,7 +78,7 @@ import { createFigure }           from "./createFigureService.mjs";
 import { saveFigure }             from "./figureFiles.mjs";
 import { writeThumbnail }         from "./thumbnailRequests.mjs";
 import { editManifestEntry, archiveItem }                     from "./manifestRequests.mjs";
-import { writePatternThumbnail, writePatternFromDrawRegistry,
+import { writePatternThumbnail, writePatternFromDrawRegistry, ensurePatternCategories,
          writeGalleryPatternPng, writeHelpFile }                  from "./writerRequests.mjs";
 import { saveSecondaryObject, readSecondaryObject, archiveSecondaryObject, deleteSecondaryObject,
          getSecondaryManifest, getPrimaryObjectsWithSecondaries } from "./secondaryRequests.mjs";
@@ -122,6 +123,7 @@ const HANDLERS = {
 
   writePatternThumbnail:            writePatternThumbnail,
   writePatternFromDrawRegistry:     writePatternFromDrawRegistry,
+  ensurePatternCategories:          ensurePatternCategories,
   writeGalleryPatternPng:           writeGalleryPatternPng,
   writeHelpFile:                    writeHelpFile,
 

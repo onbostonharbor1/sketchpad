@@ -367,7 +367,12 @@ points on the sheets.
 
 **P24.** **Save As**, close the figure, open it again. *See:* the same curves with the same settings.
 
-**P25.** Draw > Rose > caption menu > **Save as Pattern**. *See:* the new pattern runs in Patterns.
+**P25.** Draw > Rose > caption menu > **Save as Pattern**. *See:* no red bar; Patterns now has a **curves** category
+holding the new pattern (rose plus a date stamp), and it runs.
+
+**P25a.** Patterns > Categories. *See:* a category for every Draw category: curves, shapes, unicorns and Parametrics
+were made at start-up (empty until something is saved there). unicorns and Parametrics sit beside the older unicorn and
+parametric, which were made by hand.
 
 **P26.** Read draw/curves.js, draw/ringObject.js and drawRegistry/rose.js. Can you follow them? Note anything unclear.
 

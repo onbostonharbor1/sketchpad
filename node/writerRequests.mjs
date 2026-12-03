@@ -4,6 +4,15 @@
    Requests that write files from data the browser sends: pattern thumbnails, help pages,
    Gallery PNGs, and Pattern scripts made from the Draw registry.
    Called by the dispatcher in sketchpadService.mjs.
+
+   Patterns categories follow Draw (2026-12-02). Every Draw category has a
+   Patterns folder of the same name, so Save as Pattern always has
+   somewhere to write. ensurePatternCategories makes any that are missing;
+   the page asks for it at start-up with Draw's categories (main.js), and
+   writePatternFromDrawRegistry makes its own folder too if it is missing.
+   A folder made this way gets an images/ folder, an empty manifest.json,
+   and an entry in patterns/directoryRegistry.json, so it shows in the
+   Patterns list even while it is empty.
    =========================================================== */
 
 import fs from "fs";
@@ -36,6 +45,56 @@ function prepareCategoryFolder(rootDir, category, who) {
 
   return { categoryDir, imagesDir, manifestPath };
 } // end prepareCategoryFolder
+
+
+/* -----------------------------------------------------------
+   ensurePatternCategory(name)
+
+   Makes patterns/<name> if it is missing: the folder, its images/
+   folder, an empty manifest.json, and the name in
+   patterns/directoryRegistry.json. Does nothing to a folder that is
+   already there. Returns true when it made the folder.
+----------------------------------------------------------- */
+function ensurePatternCategory(name) {
+  assertSimpleName(name, "ensurePatternCategory: name");
+  const patternsDir = path.resolve("./patterns");
+  assertDirectoryExists(patternsDir, "ensurePatternCategory: patterns folder missing: " + patternsDir);
+
+  const categoryDir = path.join(patternsDir, name);
+  const made = !fs.existsSync(categoryDir);
+  if (made) fs.mkdirSync(path.join(categoryDir, "images"), { recursive: true });
+
+  const manifestPath = path.join(categoryDir, "manifest.json");
+  if (!fs.existsSync(manifestPath)) writeJsonFileSync(manifestPath, []);
+
+  // Listed in the registry, so the Patterns list shows it while it is empty.
+  const registryPath = path.join(patternsDir, "directoryRegistry.json");
+  const registry = fs.existsSync(registryPath) ? readJsonFileSync(registryPath) : [];
+  if (Array.isArray(registry) && !registry.includes(name)) {
+    registry.push(name);
+    writeJsonFileSync(registryPath, registry);
+  }
+  return made;
+} // end ensurePatternCategory
+
+
+/* ===========================================================
+   TASK: ensurePatternCategories
+
+   Payload:  { categories: ["curves", "shapes", ...] }   Draw's categories
+   Returns:  { request, status: "ok", created: [names made now] }
+=========================================================== */
+export async function ensurePatternCategories(payload = {}) {
+  const categories = payload.categories;
+  if (!Array.isArray(categories)) {
+    throw new RequestError("ensurePatternCategories: categories must be an array of names");
+  }
+  const created = [];
+  for (const name of categories) {
+    if (ensurePatternCategory(name)) created.push(name);
+  }
+  return { request: "ensurePatternCategories", status: "ok", created };
+} // end ensurePatternCategories
 
 
 /* -----------------------------------------------------------
@@ -448,6 +507,8 @@ export async function writePatternFromDrawRegistry(payload = {}) {
     throw new Error("writePatternFromDrawRegistry: thumbBase64 missing/invalid");
   }
 
+  // A Draw category always has a Patterns folder of the same name.
+  ensurePatternCategory(category);
   const { categoryDir, imagesDir, manifestPath } = prepareCategoryFolder(
     path.resolve("./patterns"), category, "writePatternFromDrawRegistry");
 

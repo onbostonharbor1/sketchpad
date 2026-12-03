@@ -120,7 +120,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 
 /* ---- 3. every request name, empty payload: never a 500 ---- */
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
-  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "archiveItem", "writePatternFromDrawRegistry",
+  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
   "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance"];
 for (const n of NAMES) {
@@ -237,6 +237,24 @@ const added = r.json && r.json.filenameBase;
 check("writePatternFromDrawRegistry valid: files written, manifest entry added with status new",
   r.status === 200 && added && exists("patterns", cat, added + ".js") && exists("patterns", cat, "images", "thumb_" + added + ".png") &&
   JSON.parse(fs.readFileSync(manifestPath, "utf8")).some(e => e && e.filename === added && e.status === "new" && e.path === added + ".js"),
+  "status " + r.status + " " + (r.json && r.json.error));
+// Patterns categories follow Draw (2026-12-02): a missing one is made,
+// listed in directoryRegistry.json, and Save as Pattern into a category
+// with no folder yet works.
+r = await call("ensurePatternCategories", { categories: [cat, "zzNewCategory"] });
+const patternRegistry = () => JSON.parse(fs.readFileSync(path.join(scratch, "patterns", "directoryRegistry.json"), "utf8"));
+check("ensurePatternCategories: makes only the missing folder, with images, manifest and a registry entry",
+  r.status === 200 && JSON.stringify(r.json.created) === '["zzNewCategory"]' && exists("patterns", "zzNewCategory", "images") &&
+  JSON.parse(fs.readFileSync(path.join(scratch, "patterns", "zzNewCategory", "manifest.json"), "utf8")).length === 0 &&
+  patternRegistry().includes("zzNewCategory"), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("ensurePatternCategories", { categories: ["zzNewCategory"] });
+check("ensurePatternCategories again: nothing made, listed once",
+  r.status === 200 && r.json.created.length === 0 && patternRegistry().filter((n) => n === "zzNewCategory").length === 1, JSON.stringify(r.json));
+r = await call("ensurePatternCategories", { categories: [".."] });
+check("ensurePatternCategories ..: refused", refused(r), "status " + r.status);
+r = await call("writePatternFromDrawRegistry", { category: "zzNoFolderYet", idName: "rose", scriptText: "// smoke\n", thumbBase64: "AAAA" });
+check("writePatternFromDrawRegistry into a category with no folder: folder made, script written",
+  r.status === 200 && exists("patterns", "zzNoFolderYet", r.json.filenameBase + ".js") && patternRegistry().includes("zzNoFolderYet"),
   "status " + r.status + " " + (r.json && r.json.error));
 r = await call("editManifestEntry", { manifestPath: "/patterns/" + cat + "/manifest.json", matchField: "filename", matchValue: added, title: "Smoke title", status: "working" });
 const edited = JSON.parse(fs.readFileSync(manifestPath, "utf8")).find(e => e && e.filename === added);

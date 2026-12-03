@@ -77,7 +77,11 @@ export async function nodeDispatch(requestName, payload = {}) {
         "Node service, so those features are unavailable there."
       );
     }
-    throw new Error(`nodeDispatch: HTTP ${response.status} ${response.statusText}: ${text}`);
+    // The service refused the request and said why in { error }: show
+    // that sentence, on one line, so the error bar names the problem.
+    let reason = text;
+    try { reason = JSON.parse(text).error || text; } catch (err) { /* not JSON: show it as it came */ }
+    throw new Error(`The Node service refused ${requestName} (HTTP ${response.status}): ${String(reason).replace(/\s+/g, " ").trim()}`);
   }
 
   return await response.json();

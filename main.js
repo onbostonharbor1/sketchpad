@@ -102,4 +102,9 @@ import { checkDrawRegistry } from "/ui/registryCheck.js";
 import { reportProblems }    from "/ui/errorReport.js";
 reportProblems("Draw registry check", checkDrawRegistry(window.drawRegistry));
 
+// Every Draw category has a Patterns folder of the same name; make any
+// that are missing (ui/patterns/patternCategories.js).
+import { ensurePatternCategoriesForDraw } from "/ui/patterns/patternCategories.js";
+ensurePatternCategoriesForDraw();
+
 console.log("Sketchpad loaded under Vite.");

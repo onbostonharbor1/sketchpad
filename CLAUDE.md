@@ -103,6 +103,9 @@ path), say so and let him decide.
 - Lists (since 2026-11-04): every category list and the Home list come from the folders (`node/libraryIndex.mjs`,
   requests `listLibrary` and `listHomeItems`, read by `ui/manifest.js` and `ui/home/homeManifest.js`). manifest.json
   files are only notes (titles, statuses, order): a file with no entry still appears; an entry with no file is ignored.
+- Patterns categories follow Draw (since 2026-12-02): every Draw category has a Patterns folder of the same name. Start-up
+  sends Draw's categories to `ensurePatternCategories` (`ui/patterns/patternCategories.js`, `node/writerRequests.mjs`),
+  which makes any that are missing; Save as Pattern writes into the folder named by the object's Draw category.
 - `node/`: the local Node service on port 5174, request shape `{requestName, payload}`. The page posts to `/dispatch`
   on its own server and Vite passes it on (`vite.config.js`), so it also works in a GitHub Codespace
   (`.devcontainer/`), e.g. from the iPad.

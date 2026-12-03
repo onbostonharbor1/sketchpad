@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-814 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
+818 functions in ui, draw, classes, drawRegistry, node; 2 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -29,7 +29,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `allPairs` | draw/connectors.js:129 | every point joined to every other, each pair once. |
 | `alongCorners` | draw/curves.js:141 | n points spread evenly by distance round the closed outline through the corners given, starting at the first corner. |
 | `appendErrorLog` | node/logAndEditorRequests.mjs:247 | TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's |
-| `appendManifestEntry` | node/writerRequests.mjs:47 | Adds one entry to the end of a manifest (a JSON array). |
+| `appendManifestEntry` | node/writerRequests.mjs:106 | Adds one entry to the end of a manifest (a JSON array). |
 | `applyEditManifest` | ui/editManifestDialog.js:290 | sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild. |
 | `applyFollowerMove` | ui/figures/figureWeldMove.js:155 | Moves one follower disc's layer by the canvas delta, choosing handle-move, arm-translate, or whole-layer-translate as described in the header. |
 | `applyTheme` | ui/setUI.js:64 | sets the page's colour theme for the tab. |
@@ -187,13 +187,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `disableNextPrevOverlay` | ui/nextPrevOverlay.js:132 | hides the Prev and Next overlay and forgets its handlers. |
 | `disarmInteractor` | ui/interactor.js:96 | 1. |
 | `discOnHandle` | ui/figures/figureWelds.js:210 | A disc on handle h of the layer, found or made. |
-| `dispatchService` | node/sketchpadService.mjs:149 | runs the request named, with its payload, through the table above. |
+| `dispatchService` | node/sketchpadService.mjs:151 | runs the request named, with its payload, through the table above. |
 | `displayPoint` | draw/drawUtilities.js:128 | Draws a circle on the canvas with a default radius of 2 and a default color of yellow. |
 | `displayUtilityResult` | ui/utilities/utilitiesDisplay.js:193 | shows a utility's result (HTML) in #text. |
 | `distanceToLine` | draw/shapers.js:206 | how far p is from the line through a and b (from a itself if a and b are the same point). |
 | `drawActiveTab` | ui/draw/drawRunner.js:31 | Core execution logic for the active Draw object. |
 | `drawALine` | draw/drawUtilities.js:381 | Defensive check: ensure line has valid structure |
 | `drawAParab` | draw/drawRegular.js:129 | stitches the corner made by two lines (line1 start to end, then line2) and draws it. |
+| `drawCategories` | ui/patterns/patternCategories.js:29 | the distinct, non-empty category names of the draw registry's objects, in the order they first appear. |
 | `drawCentroid` | ui/figures/figureCentroid.js:159 | Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer. |
 | `drawCircle` | draw/drawUtilities.js:145 | a stroked circle (not filled), mapped through the layer transform in Figures. |
 | `drawCircularParabola` | draw/drawRegular.js:185 | Circular Parabola: arms taken round the ring of nodes, each stitched to the next. |
@@ -257,6 +258,9 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `ensureGalleryCacheLoaded` | ui/gallery/gallery.js:97 | reads the lists of the three Gallery areas (Ideabook, Patterns, Scripts). |
 | `ensureHomeSavedState` | ui/home/home.js:79 | makes sure Home's remembered state exists, starting on Categories. |
 | `ensureOverlayElement` | ui/nextPrevOverlay.js:36 | finds the Prev and Next overlay in the page, once. |
+| `ensurePatternCategories` | node/writerRequests.mjs:87 | TASK: ensurePatternCategories Payload:  { categories: ["curves", "shapes", ...] }   Draw's categories Returns:  { request, status: "ok", created: [names made... |
+| `ensurePatternCategoriesForDraw` | ui/patterns/patternCategories.js:41 | asks the Node service to make the Patterns folders Draw's categories need. |
+| `ensurePatternCategory` | node/writerRequests.mjs:58 | Makes patterns/<name> if it is missing: the folder, its images/ folder, an empty manifest.json, and the name in patterns/directoryRegistry.json. |
 | `ensurePatternDummyThumb` | node/maintain_manifests.mjs:384 | Ensures a thumbnail image exists for a pattern by copying a dummy file. |
 | `ensurePatternsManifestLoaded` | ui/patterns/patterns.js:83 | reads the Patterns lists. |
 | `ensureReady` | ui/menuManager.js:34 | throws if the menu manager has not been started. |
@@ -449,12 +453,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `nextFigureTabId` | ui/figures/figureModel.js:136 | Smallest "tab-figure-N" id not used in the tabs object. |
 | `nextUntitledName` | ui/figures/figureModel.js:121 | Smallest "Untitled N" not used by an open figure tab. |
 | `nodeDispatch` | ui/nodeLayer.js:44 | DESCRIPTION Sends a dispatch request to the Node service and returns the JSON response. |
-| `nodeListIdeabookScripts` | ui/nodeLayer.js:107 | The Ideabook hint scripts of one category (names without .js). |
-| `nodeListLogFiles` | ui/nodeLayer.js:89 | the newest files in utilities/logfiles. |
-| `nodeListScriptHistory` | ui/nodeLayer.js:101 | VS Code's saved versions of a script (node/scriptHistoryRequests.mjs). |
-| `nodeReadLogFile` | ui/nodeLayer.js:95 | the text of one log file. |
-| `nodeReadScriptHistoryVersion` | ui/nodeLayer.js:113 | one saved version of a script, from VS Code's history. |
-| `nodeRebuildAndValidateManifests` | ui/nodeLayer.js:119 | asks the service for a complete rebuild of the manifests (Rebuild & Validate). |
+| `nodeListIdeabookScripts` | ui/nodeLayer.js:111 | The Ideabook hint scripts of one category (names without .js). |
+| `nodeListLogFiles` | ui/nodeLayer.js:93 | the newest files in utilities/logfiles. |
+| `nodeListScriptHistory` | ui/nodeLayer.js:105 | VS Code's saved versions of a script (node/scriptHistoryRequests.mjs). |
+| `nodeReadLogFile` | ui/nodeLayer.js:99 | the text of one log file. |
+| `nodeReadScriptHistoryVersion` | ui/nodeLayer.js:117 | one saved version of a script, from VS Code's history. |
+| `nodeRebuildAndValidateManifests` | ui/nodeLayer.js:123 | asks the service for a complete rebuild of the manifests (Rebuild & Validate). |
 | `normalizeGalleryEntryPath` | ui/gallery/galleryResults.js:353 | an entry's file as a path from the project root. |
 | `normalizeScriptInfo` | ui/scriptRunner.js:170 | Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters <-> scriptInfo.params |
 | `noteBounds` | draw/drawTransform.js:182 | caller has asked for bounds by setting drawState.bounds. |
@@ -503,7 +507,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `polyline` | draw/connectors.js:140 | each point joined to the next. |
 | `polyline` | ui/figures/figureMagic.js:60 | The arm as a list of canvas points, each with its t along the arm. |
 | `positionMenu` | ui/menuManager.js:78 | places the menu just below the button that opened it, or to its right when opensRight is set. |
-| `prepareCategoryFolder` | node/writerRequests.mjs:22 | Finds <rootDir>/<category>, makes its images/ folder if it is missing, and checks its manifest.json exists. |
+| `prepareCategoryFolder` | node/writerRequests.mjs:31 | Finds <rootDir>/<category>, makes its images/ folder if it is missing, and checks its manifest.json exists. |
 | `prepareSharedCanvas` | ui/thumbnailMaker.js:272 | Puts the shared canvas in #sketchpad on a white page, as running a script does. |
 | `printCircNum` | draw/drawUtilities.js:504 | a number in a small circle at pt (in Final mode it only counts, drawState.ctr). |
 | `printTemplate` | ui/figures/figurePrint.js:419 | Opens the template in its own window, one sheet per page, ready to print. |
@@ -812,11 +816,11 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |
 | `writeFigureThumbnail` | ui/figures/figuresSave.js:158 | After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE. |
 | `writeFileAtomicSync` | node/serviceFileHelpers.mjs:48 | Writes to a temporary file in the same folder, then renames it over the real file. |
-| `writeGalleryPatternPng` | node/writerRequests.mjs:250 | TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into: |
-| `writeHelpFile` | node/writerRequests.mjs:168 | TASK: writeHelpFile  (CREATE OR OVERWRITE) DESCRIPTION Writes Help HTML back to disk. |
+| `writeGalleryPatternPng` | node/writerRequests.mjs:309 | TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into: |
+| `writeHelpFile` | node/writerRequests.mjs:227 | TASK: writeHelpFile  (CREATE OR OVERWRITE) DESCRIPTION Writes Help HTML back to disk. |
 | `writeJsonFileSync` | node/serviceFileHelpers.mjs:33 | Writes formatted JSON with a trailing newline. |
 | `writeJsonIfChanged` | node/maintain_manifests.mjs:354 | Alphabetizes and stringifies JSON data. |
-| `writePatternFromDrawRegistry` | node/writerRequests.mjs:432 | TASK: writePatternFromDrawRegistry Payload: { |
-| `writePatternThumbnail` | node/writerRequests.mjs:88 | TASK: writePatternThumbnail DESCRIPTION Writes a PNG thumbnail provided by the browser (200x200 since the category lists show pictures; any size is accepted). |
+| `writePatternFromDrawRegistry` | node/writerRequests.mjs:491 | TASK: writePatternFromDrawRegistry Payload: { |
+| `writePatternThumbnail` | node/writerRequests.mjs:147 | TASK: writePatternThumbnail DESCRIPTION Writes a PNG thumbnail provided by the browser (200x200 since the category lists show pictures; any size is accepted). |
 | `writeThumbnail` | node/thumbnailRequests.mjs:34 | the request (see the header above). |
 | `writeToLog` | ui/errorReport.js:105 | Appends one error to today's error log. |

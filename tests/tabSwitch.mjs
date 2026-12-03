@@ -18,6 +18,10 @@
 
 import { createRequire } from "node:module";
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const require   = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -2558,6 +2562,31 @@ stage = "outline and stitch groups";
     problems.push("[outline and stitch groups] " + JSON.stringify({ atNone, atChords, atTimes, skipKept, chordsInk, chordsNoOutline, neither, upgraded }));
   }
 }
+/* P25 (2026-12-02): Save as Pattern from Rose. Its Draw category, curves,
+   had no Patterns folder, so it failed. Start-up now makes a Patterns
+   folder for every Draw category; the new pattern lands in patterns/curves. */
+stage = "save rose as pattern";
+{
+  const curvesDir = path.join(repoRoot, "patterns", "curves");
+  const before = fs.existsSync(curvesDir) ? fs.readdirSync(curvesDir).filter((f) => f.endsWith(".js")) : [];
+  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+  await page.locator(".caption-menu-item", { hasText: "Save as Pattern" }).click(); await page.waitForTimeout(2500);
+  const after = fs.existsSync(curvesDir) ? fs.readdirSync(curvesDir).filter((f) => f.endsWith(".js")) : [];
+  const made = after.filter((f) => !before.includes(f));
+  const bar = await page.evaluate(() => document.getElementById("errorBar").style.display !== "none" ? document.getElementById("errorBar").innerText : "");
+  if (made.length !== 1 || !/^rose/.test(made[0] || "") || /refused|did not answer/.test(bar)) {
+    problems.push("[save rose as pattern] " + JSON.stringify({ made, bar: bar.slice(0, 300) }));
+  }
+  // Leave the repo as it was: the script, its picture and its manifest entry.
+  for (const f of made) {
+    const base = f.replace(/\.js$/, "");
+    fs.rmSync(path.join(curvesDir, f), { force: true });
+    fs.rmSync(path.join(curvesDir, "images", "thumb_" + base + ".png"), { force: true });
+    const manifestFile = path.join(curvesDir, "manifest.json");
+    const notes = JSON.parse(fs.readFileSync(manifestFile, "utf8")).filter((e) => e && e.filename !== base);
+    fs.writeFileSync(manifestFile, JSON.stringify(notes, null, 2));
+  }
+}
 await page.click("#figures-tab"); await page.waitForTimeout(800);       // the next stage starts on Figures
 
 stage = "stitch groups in a figure layer";
@@ -2955,4 +2984,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, print size dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, print size dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

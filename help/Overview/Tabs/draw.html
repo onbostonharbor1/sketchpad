@@ -109,6 +109,12 @@ active subtab, so open objects survive a trip to another tab. <code>restoreDrawT
 PNG, Save as Pattern, Copy Object, Reset Parameters, then either Save as Secondary (for a primary object)
 or Save Secondary and Archive Secondary (for a loaded secondary), and Delete Secondary, greyed unless a saved setting is open; it deletes its file, picture and list entry for good, and the last one takes the ">" beside the object's picture with it (30 November 2026). The Commands button opens a maintenance
 panel (Rebuild &amp; Validate through the Node service).</p>
+<p><b>Patterns categories follow Draw</b> (2 December 2026). Save as Pattern writes into the Patterns category with the
+same name as the object's Draw category. At start-up the page sends Draw's categories to the Node service, which makes any
+Patterns folder that is missing, with an empty manifest and an entry in <code>patterns/directoryRegistry.json</code>
+(<code>ui/patterns/patternCategories.js</code>, request <code>ensurePatternCategories</code> in
+<code>node/writerRequests.mjs</code>). Save as Pattern makes its folder too if it is still missing. A new Draw category
+therefore gets its Patterns category the next time Sketchpad starts.</p>
 
 <h2>Secondary objects</h2>
 <p>A secondary is a saved set of parameter values for one registry object, kept on disk by the Node service
