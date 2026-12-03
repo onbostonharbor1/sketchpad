@@ -23,11 +23,11 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | 8b | Magic points: more candidate kinds (midpoints, tops of loops, cusps), needed as weld targets and for parametric objects | Built on `claude/v1-finish` (middles, crossings, lobe tips, cusps; Parametrics got infrastructure) |
 | 9 | Print aids: scale bar; minimum nail-spacing check (needs nail size and highlight-vs-list answers from Barry) | Built on `claude/v1-finish` with guesses G-1 to G-3, G-13 to G-16: print size, nail size, spacing highlight and count, true-size template with calibration line and tiling |
 | 10 | Save and recovery (Save As, category and manifest creation, reload) | Built on `claude/batch-1` (see "Phase 10 as built") |
-| 11 | Figure follow-ups  | |
+| 11 | Figure follow-ups: now "finish Break apart" | Pursuit (temp) done on `claude/pursuit-breakapart`; Barry 3 Dec: no others needed |
 | 12 | Thumbnails (the Insert list becomes icons with a larger preview on mouseover) | Built on `claude/v1-finish` (Insert... panel; the list stays) |
 | 13 | Sweep tool | Built on `claude/v1-finish` as guessed (G-6): Draw > Sweep a setting, a grid of pictures over one setting |
-| 14 | Filesystem boundary refactor (C3) | Not doing in V1: Version 2 replaces it |
-| 15 | Investigate redoing the older tabs' command and caption code with `ui/figures/figuresCommands.js` as the pattern (Barry, 2026-10-27: it reads cleaner than the others). Investigate and report first; rebuild only after he decides | |
+| 14 | Filesystem boundary refactor (C3) | Eliminated (Barry, 3 Dec) |
+| 15 | Investigate redoing the older tabs' command and caption code with `ui/figures/figuresCommands.js` as the pattern (Barry, 2026-10-27: it reads cleaner than the others). Investigate and report first; rebuild only after he decides | Built on `claude/phase-15-menus` (Barry, 3 Dec: he prefers consistency) |
 
 | T1 | Tier A step 1 (docs/TIERS.md): shapers (point-array operations) and connectors (ways of stitching) as pure functions; `drawPairs`; tests | Built on `claude/tier-a` |
 | T2 | Tier A step 2: stepping view on the Draw tab (Step through the drawing) | Built on `claude/tier-a` |
@@ -36,6 +36,18 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | T7 | Stepping in Figures; fast tunable intersections; time limit on drawings | Built on `claude/tier-a` |
 | T6 | Curve library (9 curves) and shape palette (rectangle, polygon, ellipse) | Built on `claude/tier-a` |
 | T5 | Home > Help (Design, Reflections, Build Documents), lists from the folders (manifests are notes only), comment sweep | Built on `claude/tier-a` |
+
+## Remaining (decided with Barry, 3 December 2026)
+
+1. The weld corner split (checklist W1).
+2. Undo / redo.
+3. Templates phase: alignment grids (Barry to define), alignment marks, scaffolding with one-way attachment and release,
+   asset manager, and whether an object placed on a template follows it when the template moves.
+4. Review of near-neighbour nails before output.
+5. Badges, as a Home category.
+
+Dropped: crash recovery, tags, Ideabook rewiring, magic points near the cursor, restructuring / engine hooks, message
+dispatcher, CSS !important pass, a separate drawing pass, the filesystem boundary refactor.
 
 Barry's "Deferred" and "Dropped" lists belong here too. Paste them in from his original list; they are not
 reproduced above.

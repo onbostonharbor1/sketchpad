@@ -52,9 +52,7 @@ checks were removed (the test suite covers them); section 19 is new.
 ## 12. Reading
 
 ## 13. Decisions still yours
-- [ ] Q1 Undo, crash recovery and stepping in Figures are next, before the next tier: say go when ready
-- [ ] Q2 The Ideabook routines and the old stitcher: move them onto shapers and connectors, or leave them?
-- [ ] Q3 Core / keeper / test tags on Draw objects: want them or drop the idea?
+- [ ] Q1 Undo / redo is next after these (and the W1 corner bug): say go when ready
 - [ ] Q4 Templates beyond guide layers, draggable alignment marks, the simplified-curve overlay, the settings page: each needs your spec
 - [ ] Q5 Merge claude/tier-a into claude1 when satisfied (tell me; I fast-forward)
 
@@ -88,6 +86,14 @@ checks were removed (the test suite covers them); section 19 is new.
 - [ ] FG6 Figures Commands (top left): an Editing section with Hit radius and Weld snap radius only; type 150 and press Tab: a red line names it and the box goes back
 - [ ] T6i Open that PNG in Snagit, resize and tile it as you normally do: the crosshair centres stay sharp
 - [ ] W1 Known bug, not fixed yet: tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: it splits again (Welding walk-through, Walk-through 3)
+
+## 20. Changed 3 December
+
+- [ ] D1 Figures: Insert Pursuit (temp), right-click its layer number > Break apart: the picture stays the same, and each corner is now a Parabola layer you can move alone
+- [ ] D2 Draw > Linked Circles > v > Step through the drawing, press |<: only the first circle shows, in red, and the words say "circle at ..., radius 100"
+- [ ] D3 On each tab, Commands (top left): Rebuild & Validate shows its report, Help closes the panel and opens help. Figures still has its two radius boxes, Utilities its timings
+- [ ] D4 Open the "v" menu on a Draw object, a pattern, a gallery script, a Home item and a utility: each has the items it had before, and Edit Manifest still works
+- [ ] D5 Pursuit (temp) in Draw: move the Radius slider and see that nothing happens (old fault, found 3 December): say whether to fix it
 
 ## Added Items
 - [ ] Finish phase activities
