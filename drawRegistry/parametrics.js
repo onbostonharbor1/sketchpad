@@ -12,7 +12,7 @@ window.drawRegistry_parametrics = {
     version:     1,   // whole numbers; raise when params change meaning (saved figures record it)
     handleNames: ["center", "size"],   // what each params.points entry is, by index (saved with handle discs)
     interactive: true,
-    category:    "Parametrics",
+    category:    "parametrics",
     firstOrder:  true,
     source:      "internal",
     tags:        ["Parametric", "CurveStitch"],

@@ -370,9 +370,9 @@ points on the sheets.
 **P25.** Draw > Rose > caption menu > **Save as Pattern**. *See:* no red bar; Patterns now has a **curves** category
 holding the new pattern (rose plus a date stamp), and it runs.
 
-**P25a.** Patterns > Categories. *See:* a category for every Draw category: curves, shapes, unicorns and Parametrics
-were made at start-up (empty until something is saved there). unicorns and Parametrics sit beside the older unicorn and
-parametric, which were made by hand.
+**P25a.** Patterns > Categories. *See:* a category for every Draw category, with the same name: curves and shapes (made
+at start-up, empty until something is saved there), unicorns and parametrics (the hand-made unicorn and parametric,
+renamed to match Draw on 2 December), and no Parametrics or unicorn.
 
 **P26.** Read draw/curves.js, draw/ringObject.js and drawRegistry/rose.js. Can you follow them? Note anything unclear.
 
