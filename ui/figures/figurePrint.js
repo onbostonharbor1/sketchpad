@@ -13,8 +13,9 @@
    when it is not deleted, its role is "stitch", and includeInOutput
    is true. Hidden layers still print (hiding is for editing).
 
-   Scale. figure.scale is millimetres per canvas pixel. "Print size"
-   sets it from one number: how wide the nails should span on paper.
+   Scale. figure.scale is millimetres per canvas pixel. The print width
+   (caption menu > Settings..., figureSettingsDialog.js) sets it from one
+   number: how wide the nails should span on paper.
 
    Spacing. Two nails closer, centre to centre, than the nail diameter
    plus the clearance (figure.nail, in millimetres) are a problem.
@@ -33,8 +34,10 @@
      nailsOf(tabState)
      spacingProblems(tabState)
      drawSpacingMarks(tabState)
-     setPrintSize(tabId)
-     setNailSize(tabId)
+     nailSpan(tabState)                 the nails' width on screen, or why not
+     currentNail(figure)                diameter and clearance, mm
+     setPrintSize(tabId)                one question (tests; the menu uses the dialog)
+     setNailSize(tabId)                 one question (the menu uses the dialog)
      templatePages(tabState)
      printTemplate(tabId)
      oneSheetSVG(tabState, colourCycle), saveOneSheetSVG(tabId)
@@ -150,7 +153,7 @@ function nailBox(nails) {
 export function spacingProblems(tabState, { fresh = true } = {}) {
   const figure = tabState.figure;
   const { nails } = nailsOf(tabState, { fresh });
-  if (!figure.scale) return { ok: false, message: "Set the print size first (Print size...).", pairs: [], nails };
+  if (!figure.scale) return { ok: false, message: "Set the print width first (caption menu > Settings...).", pairs: [], nails };
   if (nails.length > MAX_CHECK) return { ok: false, message: nails.length + " nails: too many to check.", pairs: [], nails };
   const nail = figure.nail || DEFAULT_NAIL;
   const least = nail.diameter + nail.clearance;          // mm, centre to centre
@@ -192,19 +195,39 @@ export function drawSpacingMarks(tabState) {
 
 
 /* ============================================================
-   setPrintSize(tabId) / setNailSize(tabId)
+   nailSpan, currentNail, setPrintSize, setNailSize
    ------------------------------------------------------------
-   Ask for the printed width of the nails (mm), or the nail diameter
-   and clearance (mm). Both are saved with the figure. Return true when
-   something changed.
+   The printed width of the nails (mm) and the nail diameter and
+   clearance (mm) are saved with the figure. They are set in the
+   Settings dialog (figureSettingsDialog.js). setPrintSize and
+   setNailSize are the older one-question way, off the menu since
+   2026-12-02 and kept for the tests; they return true when something
+   changed.
    ============================================================ */
-export function setPrintSize(tabId) {
-  const ts = uiState.figures.tabs[tabId];
-  const { nails } = nailsOf(ts);
-  if (nails.length < 2) { window.alert("The figure needs at least two nails (discs, or stitch ends) to set its size."); return false; }
+
+/* nailSpan: how wide the figure's nails spread on screen, as
+   { spanPx } or, when a print width cannot be set, { problem: "..." }. */
+export function nailSpan(tabState) {
+  const { nails } = nailsOf(tabState);
+  if (nails.length < 2) return { problem: "The figure needs at least two nails (discs, or stitch ends) to set its size." };
   const box = nailBox(nails);
   const spanPx = box.maxX - box.minX;
-  if (spanPx < 1) { window.alert("The nails do not spread across; set the size from a wider figure."); return false; }
+  if (spanPx < 1) return { problem: "The nails do not spread across; set the size from a wider figure." };
+  return { spanPx };
+} // end nailSpan
+
+/* currentNail: the figure's nail diameter and clearance in mm (the
+   defaults for a figure saved before nail sizes). */
+export function currentNail(figure) {
+  return figure.nail || DEFAULT_NAIL;
+} // end currentNail
+
+/* setPrintSize: asks for the printed width, in the print units. */
+export function setPrintSize(tabId) {
+  const ts = uiState.figures.tabs[tabId];
+  const span = nailSpan(ts);
+  if (span.problem) { window.alert(span.problem); return false; }
+  const spanPx = span.spanPx;
   const u = unitName();
   const now = ts.figure.scale ? toUnits(spanPx * ts.figure.scale) : "";
   const answer = window.prompt("Printed width of the template, in " + u + ", from the leftmost nail to the rightmost (now "
@@ -220,7 +243,7 @@ export function setPrintSize(tabId) {
 /* setNailSize: asks for the nail diameter and clearance, in the print units, and keeps them in millimetres. */
 export function setNailSize(tabId) {
   const ts = uiState.figures.tabs[tabId];
-  const now = ts.figure.nail || DEFAULT_NAIL;
+  const now = currentNail(ts.figure);
   const u = unitName();
   const answer = window.prompt("Nail diameter and clearance in " + u + ", separated by a comma:",
                                toUnits(now.diameter) + ", " + toUnits(now.clearance));
@@ -304,7 +327,7 @@ export function oneSheetSVG(tabState, colourCycle = false) {
 // Downloads oneSheetSVG as <figure name>.svg. Asks whether to colour the nails.
 export function saveOneSheetSVG(tabId) {
   const ts = uiState.figures.tabs[tabId];
-  if (!ts.figure.scale) { window.alert("Set the print size first (Print size...)."); return null; }
+  if (!ts.figure.scale) { window.alert("Set the print width first (caption menu > Settings...)."); return null; }
   if (!nailsOf(ts).nails.length) { window.alert("The figure has nothing to print: no discs or stitches on layers that print."); return null; }
   const colour = window.confirm("Colour the nails in turn (red, green, orange, blue, yellow)?\nOK: coloured. Cancel: black.");
   const { svg } = oneSheetSVG(ts, colour);
@@ -395,7 +418,7 @@ export function templatePages(tabState) {
    ============================================================ */
 export function printTemplate(tabId) {
   const ts = uiState.figures.tabs[tabId];
-  if (!ts.figure.scale) { window.alert("Set the print size first (Print size...)."); return null; }
+  if (!ts.figure.scale) { window.alert("Set the print width first (caption menu > Settings...)."); return null; }
   const { nails } = nailsOf(ts);
   if (!nails.length) { window.alert("The figure has nothing to print: no discs or stitches on layers that print."); return null; }
   const { pages } = templatePages(ts);

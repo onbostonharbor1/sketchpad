@@ -10,17 +10,23 @@
      * Does NOT own lifecycle (init/restore/save). That is figures.js.
      * Does NOT build subtabs or switch them. That is figuresNav.js.
 
-   Caption menu, top to bottom:
+   Caption menu, top to bottom, in groups under headings (2026-12-02;
+   it was one flat list of 23):
      Help, Notes          the shared items every tab has; grayed when
                           there is nothing to show
-     Hit radius (N px)... how close a points-mode click must be
-     Delete selected point   points mode, with a disc selected
-     Break apart          Phase 7c, not in points mode
-     Delete layer         the active layer and its discs; asks first
-     Save, Save As...     Phase 10 (figuresSave.js)
-     Copy, Archive, Reset    work on the saved file or a copy (figuresSave.js);
-                             Archive and Reset need a saved figure
-     Show Script          grayed: not built yet, shown so the menu has its final shape
+     FIGURE   Save, Save As... (figuresSave.js); Copy, Archive, Reset
+              (Archive and Reset need a saved figure); Show Script
+              (grayed: not built yet)
+     LAYER    Layer...  opens the layer menu for the active layer
+              (figureLayerMenu.js: Colour, Keep on top, scaffold, print,
+              Break apart, Delete layer). Right-clicking a layer number
+              opens the same menu.
+     VIEW     Step through the drawing; Show nail spacing problems
+     PRINT    Print template...; Save template as one SVG...
+     SETTINGS Settings...  one dialog for print width, nail size, print
+              units, hit radius and weld snap radius
+              (figureSettingsDialog.js)
+   Delete selected point left the menu: the Delete key does it.
 
    The caption bar itself also carries the Line and Parabola buttons
    and the active layer's name and Show checkbox. Those are added by
@@ -35,9 +41,9 @@
 
 import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
-import { setPrintSize, setNailSize, spacingProblems, printTemplate,
-         saveOneSheetSVG, toUnits, unitName } from "./figurePrint.js";
-import { renderLayerPanel } from "./figureLayerPanel.js";
+import { spacingProblems, printTemplate, saveOneSheetSVG, toUnits, unitName } from "./figurePrint.js";
+import { openLayerMenu }          from "./figureLayerMenu.js";
+import { openFigureSettingsDialog } from "./figureSettingsDialog.js";
 import { menuManager }              from "/ui/menuManager.js";
 import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
 import { setCommandsButtonLabel, setCommandsButtonHandler } from "/ui/commandsButton.js";
@@ -46,10 +52,7 @@ import { formatRebuildReportShared } from "/ui/rebuildSync.js";
 import { nodeRebuildAndValidateManifests } from "/ui/nodeLayer.js";
 import { openHelpHomeOverlay }      from "/ui/help.js";
 import { uiState }                  from "/ui/uiState.js";
-import { deleteLayer, keepLayerOnTop }     from "./figureLayers.js";
 import { redrawFigure }                    from "./figureDraw.js";
-import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
-import { deletePoint }              from "./figurePoints.js";
 import { saveFigureTab, saveFigureAs, isSavedFigure, copyFigureTab, resetFigureTab, archiveFigureTab } from "./figuresSave.js";
 import { hasUnsavedChanges }       from "./figureModel.js";
 
@@ -153,7 +156,8 @@ export function setFiguresCaption(title = "Figures", withMenu = false) {
    ------------------------------------------------------------
    Returns the menu as an array of items. Each item is a plain
    object the shared menuManager understands:
-     { label, onClick, disabled?, tooltip? }
+     { label, onClick, disabled?, tooltip? }, or { heading } for a
+   group title (see the header for the groups).
    ============================================================ */
 export async function getFiguresCaptionMenuItems(title) {
 
@@ -168,63 +172,8 @@ export async function getFiguresCaptionMenuItems(title) {
   // The active figure tab, read when the item is clicked.
   const activeTab = () => uiState.figures.tabs[uiState.figures.activeSubtab];
 
-  // A plain browser prompt box, checked for a sensible number. The
-  // label shows the current value because the menu is rebuilt on
-  // every opening.
-  const hitRadiusItem = {
-    label:   "Hit radius (" + uiState.figures.hitRadius + " px)...",
-    tooltip: "How close a click must be to pick a point in points mode",
-    onClick: () => {
-      const answer = window.prompt(
-        "Hit radius in canvas pixels (1 to 50):", String(uiState.figures.hitRadius));
-      if (answer === null) return;             // Cancel pressed
-      const n = Number(answer);
-      if (Number.isFinite(n) && n >= 1 && n <= 50) uiState.figures.hitRadius = n;
-    }
-  };
-
-  // Phase 8 next pass: how close a dropped handle must land to another
-  // handle to weld. Same shape as the hit radius above.
-  const snapRadiusItem = {
-    label:   "Weld snap radius (" + uiState.figures.snapRadius + " px)...",
-    tooltip: "How close a dropped handle must land to another handle to snap onto it and weld",
-    onClick: () => {
-      const answer = window.prompt(
-        "Weld snap radius in canvas pixels (1 to 50):", String(uiState.figures.snapRadius));
-      if (answer === null) return;
-      const n = Number(answer);
-      if (Number.isFinite(n) && n >= 1 && n <= 50) uiState.figures.snapRadius = n;
-    }
-  };
-
-  // Usable only in points mode with a disc selected (the menu is rebuilt
-  // each time it opens, so this is read fresh).
   const ts0 = activeTab();
-  const deletePointItem = {
-    label:    "Delete selected point",
-    // "!=" (not "!==") on purpose: true for both null and undefined.
-    disabled: !(ts0 && ts0.mode === "points" && ts0.selectedPoint != null),
-    tooltip:  "Removes the selected disc (points mode). Its number is never reused.",
-    onClick: () => {
-      const ts = activeTab();
-      if (!ts || !ts.figure || ts.selectedPoint == null) return;
-      deletePoint(ts.figure, ts.selectedPoint);   // also drops it from any weld
-      ts.selectedPoint = null;
-      redrawFigure(uiState.figures.activeSubtab);
-    }
-  };
 
-  // The active layer's object comes apart into separate layers (Phase 7c).
-  // Like Insert, not offered in points mode.
-  const breakApartItem = {
-    label:    "Break apart",
-    disabled: !(ts0 && ts0.mode !== "points" && canBreakApart(uiState.figures.activeSubtab)),
-    tooltip:  "Replaces the active object with its pieces, each on its own layer. The original is hidden.",
-    onClick: () => breakApartLayer(uiState.figures.activeSubtab)
-  };
-
-  // Deletes the active layer and its discs; welds to other layers keep their
-  // other members. There is no undo yet, so it asks first.
   const stepItem = {
     label:    "Step through the drawing",
     disabled: !(ts0 && ts0.figure),
@@ -235,22 +184,16 @@ export async function getFiguresCaptionMenuItems(title) {
                       activeLayer: () => uiState.figures.tabs[id]?.figure?.activeLayer });
     }
   };
-  const onTopItem = {
-    label:    "Keep this layer on top",
+  // The layer menu for the active layer, opened under the "v" button.
+  const layerItem = {
+    label:    "Layer...",
     disabled: !(ts0 && ts0.figure && ts0.figure.activeLayer >= 0),
-    tooltip:  "The chosen layer is drawn on top only while chosen; this keeps it on top for good (and in the saved figure).",
-    onClick:  () => keepLayerOnTop(uiState.figures.activeSubtab)
-  };
-  const deleteLayerItem = {
-    label:    "Delete layer",
-    disabled: !(ts0 && ts0.figure && ts0.figure.activeLayer >= 0 && ts0.mode !== "points"),
-    tooltip:  "Removes the active layer and its discs. Welds to other layers keep their other members. Cannot be undone.",
-    onClick: () => {
-      const ts = activeTab();
-      if (!ts || !ts.figure || ts.figure.activeLayer < 0) return;
-      const n = ts.figure.activeLayer + 1;
-      if (!window.confirm("Delete layer " + n + " and its points? This cannot be undone.")) return;
-      deleteLayer(uiState.figures.activeSubtab);
+    tooltip:  "Colour, keep on top, scaffold, print, break apart, delete. Right-clicking a layer number opens the same menu.",
+    onClick:  () => {
+      // The caption's "v" button, so the layer menu opens where this one was.
+      const anchor = [...document.querySelectorAll("#caption .caption-buttons button")]
+        .find((button) => button.textContent.trim() === "v");
+      if (anchor) openLayerMenu(uiState.figures.activeSubtab, anchor, false);
     }
   };
 
@@ -287,20 +230,6 @@ export async function getFiguresCaptionMenuItems(title) {
 
   // Print aids (Phase 9, figurePrint.js).
   const fig0 = ts0 && ts0.figure;
-  const act0 = fig0 && fig0.activeLayer >= 0 ? fig0.layers[fig0.activeLayer] : null;
-  const scaleText = fig0 && fig0.scale ? " (" + toUnits(fig0.scale * 100) + " " + (uiState.figures.printUnits === "mm" ? "mm" : "in") + " per 100 px)" : " (not set)";
-  const printSizeItem = {
-    label:    "Print size..." + (fig0 ? scaleText : ""),
-    disabled: !fig0,
-    tooltip:  "How wide the template prints, in " + unitName() + ". Sets the figure's scale.",
-    onClick:  () => setPrintSize(uiState.figures.activeSubtab)
-  };
-  const nailSizeItem = {
-    label:    "Nail size..." + (fig0 && fig0.nail ? " (" + toUnits(fig0.nail.diameter) + ", " + toUnits(fig0.nail.clearance) + " apart, " + unitName() + ")" : ""),
-    disabled: !fig0,
-    tooltip:  "Nail diameter and the clearance wanted between nails, in " + unitName() + ".",
-    onClick:  () => setNailSize(uiState.figures.activeSubtab)
-  };
   const spacingItem = {
     label:    (ts0 && ts0.showSpacing ? "Hide" : "Show") + " nail spacing problems",
     disabled: !fig0,
@@ -318,38 +247,10 @@ export async function getFiguresCaptionMenuItems(title) {
       redrawFigure(id);
     }
   };
-  const outputItem = {
-    label:    act0 && act0.includeInOutput === false ? "Include layer in print" : "Leave layer out of print",
-    disabled: !act0,
-    tooltip:  "Whether the active layer's nails are printed. Hidden layers still print unless left out.",
-    onClick:  () => {
-      const ts = activeTab();
-      const l = ts?.figure?.layers[ts.figure.activeLayer];
-      if (!l) return;
-      l.includeInOutput = l.includeInOutput === false;
-      renderLayerPanel(uiState.figures.activeSubtab);
-      redrawFigure(uiState.figures.activeSubtab);
-    }
-  };
-  // A stitch layer can become scaffold: kept for drawing against and for
-  // other layers to attach to, never printed. Guides keep their own role.
-  const scaffoldItem = {
-    label:    act0 && act0.role === "scaffold" ? "Use layer for stitching" : "Use layer as scaffold",
-    disabled: !act0 || act0.role === "guide",
-    tooltip:  "Scaffold is shown while you work and in Show All, but never printed or shown in Final.",
-    onClick:  () => {
-      const ts = activeTab();
-      const l = ts?.figure?.layers[ts.figure.activeLayer];
-      if (!l || l.role === "guide") return;
-      l.role = l.role === "scaffold" ? "stitch" : "scaffold";
-      renderLayerPanel(uiState.figures.activeSubtab);
-      redrawFigure(uiState.figures.activeSubtab);
-    }
-  };
   const printItem = {
     label:    "Print template...",
     disabled: !(fig0 && fig0.scale),
-    tooltip:  "Opens the template at true size, one sheet per page, with a calibration line. Needs the print size set.",
+    tooltip:  "Opens the template at true size, one sheet per page, with a calibration line. Needs the print width set (Settings...).",
     onClick:  () => printTemplate(uiState.figures.activeSubtab)
   };
   const svgItem = {
@@ -358,37 +259,36 @@ export async function getFiguresCaptionMenuItems(title) {
     tooltip:  "The whole template at true size in one SVG file, to tile by hand. Nails can be coloured in turn.",
     onClick:  () => saveOneSheetSVG(uiState.figures.activeSubtab)
   };
-  const unitsItem = {
-    label:    "Print units: " + unitName() + " (switch)",
-    disabled: false,
-    tooltip:  "Inches or millimetres for the print-size and nail-size questions. Figures keep millimetres.",
-    onClick:  () => { uiState.figures.printUnits = uiState.figures.printUnits === "mm" ? "in" : "mm"; }
+  // Print width, nail size, print units, hit radius, weld snap radius.
+  const scaleText = fig0 && fig0.scale ? toUnits(fig0.scale * 100) + " " + (uiState.figures.printUnits === "mm" ? "mm" : "in") + " per 100 px" : "print width not set";
+  const settingsItem = {
+    label:    "Settings...",
+    disabled: !fig0,
+    tooltip:  "Print width, nail size, print units (" + unitName() + "), hit radius (" + uiState.figures.hitRadius
+              + " px) and weld snap radius (" + uiState.figures.snapRadius + " px). Now: " + scaleText + ".",
+    onClick:  () => openFigureSettingsDialog(uiState.figures.activeSubtab)
   };
 
   return [
     await makeHelpItem("figures", null),
     await makeNotesItem(null, title),
-    hitRadiusItem,
-    snapRadiusItem,
-    deletePointItem,
-    breakApartItem,
-    stepItem,
-    onTopItem,
-    deleteLayerItem,
+    { heading: "Figure" },
     saveItem,
     saveAsItem,
     copyItem,
     archiveItem,
     resetItem,
-    printSizeItem,
-    nailSizeItem,
+    later("Show Script"),
+    { heading: "Layer" },
+    layerItem,
+    { heading: "View" },
+    stepItem,
     spacingItem,
-    outputItem,
-    scaffoldItem,
+    { heading: "Print" },
     printItem,
     svgItem,
-    unitsItem,
-    later("Show Script")
+    { heading: "Settings" },
+    settingsItem
   ];
 
 } // end getFiguresCaptionMenuItems

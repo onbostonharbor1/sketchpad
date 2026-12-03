@@ -380,6 +380,20 @@ const menuItems = async () => {
   }
   return items;
 };
+// The layer menu (2026-12-02): right-click the active layer's number.
+const openActiveLayerMenu = async () => {
+  const n = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.activeLayer);
+  await page.locator(`#figure-sidebar .figure-layer-row[data-layer="${n}"] .figure-layer-number`).click({ button: "right" });
+  await page.waitForTimeout(400);
+};
+const layerMenuItems = async () => {
+  await openActiveLayerMenu();
+  const items = await page.evaluate(() =>
+    [...document.querySelectorAll(".caption-menu-item")].map(e => [e.innerText, e.classList.contains("disabled")]));
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  return items;
+};
 
 stage = "points tools grayed";
 for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertSelect"]) {
@@ -522,16 +536,13 @@ if (last.kind !== "anchored" || last.arm !== "arm2") problems.push("[points hit 
 stage = "points menu";
 await pickLayer(1);
 await clickAt(175, 354);          // a disc of layer 2 is selected
+// Delete selected point left the caption menu (2026-12-02); the Delete key does it.
 let items = await menuItems();
-let del = items.find(m => /Delete selected/.test(m[0]));
-if (!del || del[1]) problems.push("[points menu] Delete selected point should be enabled in points mode with a disc selected: " + JSON.stringify(del));
+if (items.some(m => /Delete selected/.test(m[0]))) problems.push("[points menu] Delete selected point should no longer be in the caption menu");
 
 stage = "points back to lines";
 await page.uncheck("#figureModeCheck");
 await page.waitForTimeout(300);
-items = await menuItems();
-del = items.find(m => /Delete selected/.test(m[0]));
-if (!del || !del[1]) problems.push("[points menu] Delete selected point should be grayed in lines mode: " + JSON.stringify(del));
 for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertSelect"]) {
   if (await page.locator("#" + id).isDisabled()) problems.push(`[points tools] ${id} still disabled in lines mode`);
 }
@@ -798,12 +809,11 @@ for (const setup of [
     t.instances[0].update(p);
   }, [setup.shorten, setup.nodes]);
   const before = await canvasShot();
-  let items = await menuItems();
+  let items = await layerMenuItems();
   const item = items.find(i => /Break apart/.test(i[0]));
   if (!item || item[1]) problems.push("[7c] Break apart should be enabled for a polygon: " + JSON.stringify(item));
 
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
-  await page.waitForTimeout(400);
+  await openActiveLayerMenu();
   await page.locator(".caption-menu-item", { hasText: "Break apart" }).click();
   await page.waitForTimeout(600);
 
@@ -823,7 +833,7 @@ await newFigure();
 await page.click("#figureInsert_drawLine");
 await page.waitForTimeout(300);
 {
-  const item = (await menuItems()).find(i => /Break apart/.test(i[0]));
+  const item = (await layerMenuItems()).find(i => /Break apart/.test(i[0]));
   if (!item || !item[1]) problems.push("[7c] Break apart should be grayed out for a Line: " + JSON.stringify(item));
 }
 
@@ -838,8 +848,7 @@ await page.evaluate(() => {
 });
 {
   const before = await canvasShot();
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
-  await page.waitForTimeout(400);
+  await openActiveLayerMenu();
   await page.locator(".caption-menu-item", { hasText: "Break apart" }).click();
   await page.waitForTimeout(600);
   const d = diffCount(before, await canvasShot());
@@ -2331,8 +2340,7 @@ for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shorten
     t.instances[0].update(p);
   }, [setup.shorten, setup.nodes]);
   const before = await canvasShot();
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
-  await page.waitForTimeout(400);
+  await openActiveLayerMenu();
   await page.locator(".caption-menu-item", { hasText: "Break apart" }).click();
   await page.waitForTimeout(600);
   const ls = await layerSummary();
@@ -2594,6 +2602,101 @@ if (!whole || whole.layers.length !== 2 || !(onlyActive.total < whole.total) || 
   problems.push("[stepping in figures] " + JSON.stringify({ whole, onlyActive, firstLine, done }));
 }
 
+/* Caption menu in groups, the layer menu, and the Settings dialog
+   (2026-12-02). The caption menu has headings and no layer or settings
+   items of its own; right-clicking a layer number chooses that layer and
+   opens its menu beside it; caption > Layer... opens the same menu; the
+   dialog converts units, checks its boxes, sets the five values, and
+   leaves unchanged values exactly as they were. */
+stage = "grouped caption menu";
+{
+  await newFigure();
+  await page.click("#figureInsert_polygon"); await page.waitForTimeout(300);
+  await page.click("#figureInsert_ellipse"); await page.waitForTimeout(300);
+  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(400);
+  const caption = await page.evaluate(() => ({
+    headings: [...document.querySelectorAll(".caption-menu-heading")].map((e) => e.innerText.trim().toUpperCase()),
+    items:    [...document.querySelectorAll(".caption-menu-item")].map((e) => e.innerText.trim())
+  }));
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+  const gone = ["Hit radius", "Weld snap", "Print size", "Nail size", "Print units", "Break apart", "Delete layer", "Keep this layer", "scaffold", "out of print", "Delete selected"];
+  if (JSON.stringify(caption.headings) !== '["FIGURE","LAYER","VIEW","PRINT","SETTINGS"]'
+      || !caption.items.includes("Layer...") || !caption.items.includes("Settings...")
+      || gone.some((g) => caption.items.some((i) => i.includes(g))) || caption.items.length > 15) {
+    problems.push("[grouped caption menu] " + JSON.stringify(caption));
+  }
+
+  // Right-click layer 1 (layer 2 is active): layer 1 is chosen and its menu opens to the right.
+  await page.locator('#figure-sidebar .figure-layer-row[data-layer="0"] .figure-layer-number').click({ button: "right" });
+  await page.waitForTimeout(400);
+  const layerMenu = await page.evaluate(() => {
+    const menu = document.querySelector(".caption-menu");
+    return { active: uiState.figures.tabs[uiState.figures.activeSubtab].figure.activeLayer,
+             heading: menu?.querySelector(".caption-menu-heading")?.innerText,
+             items: [...(menu?.querySelectorAll(".caption-menu-item") || [])].map((e) => e.innerText.trim()),
+             right: menu ? menu.classList.contains("opens-right") && menu.getBoundingClientRect().left > 300 : false };
+  });
+  await page.locator(".caption-menu-item", { hasText: "Use layer as scaffold" }).click(); await page.waitForTimeout(300);
+  const role = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[0].role);
+  if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
+      || JSON.stringify(layerMenu.items) !== '["Colour...","Keep this layer on top","Use layer as scaffold","Leave layer out of print","Break apart","Delete layer"]'
+      || role !== "scaffold") {
+    problems.push("[layer menu] " + JSON.stringify({ layerMenu, role }));
+  }
+  // Caption > Layer... opens the same menu (now saying "for stitching").
+  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+  await page.locator(".caption-menu-item", { hasText: "Layer..." }).click(); await page.waitForTimeout(300);
+  const viaCaption = await page.evaluate(() => [...document.querySelectorAll(".caption-menu-item")].map((e) => e.innerText.trim()));
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+  if (!viaCaption.includes("Use layer for stitching") || !viaCaption.includes("Delete layer")) problems.push("[layer menu via caption] " + JSON.stringify(viaCaption));
+
+  // Settings dialog.
+  const openSettings = async () => {
+    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+    await page.locator(".caption-menu-item", { hasText: "Settings..." }).click(); await page.waitForTimeout(400);
+  };
+  await page.evaluate(() => { uiState.figures.printUnits = "in"; });
+  await openSettings();
+  const shownIn = await page.inputValue("#figSetNailDia");
+  await page.check("input[name='figSetUnits'][value='mm']"); await page.waitForTimeout(100);
+  const shownMm = await page.inputValue("#figSetNailDia");
+  await page.fill("#figSetHit", "99");
+  await page.click("#figSetOk"); await page.waitForTimeout(200);
+  const badMessage = await page.locator("#figSetMessage").innerText();
+  const stillOpen = await page.locator("#figSetOk").isVisible();
+  await page.fill("#figSetHit", "7");
+  await page.fill("#figSetSnap", "4");
+  await page.fill("#figSetWidth", "200");
+  await page.fill("#figSetNailDia", "2.5");
+  await page.click("#figSetOk"); await page.waitForTimeout(400);
+  const set = await page.evaluate(async () => {
+    const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
+    const { nailSpan } = await import("/ui/figures/figurePrint.js");
+    return { units: uiState.figures.printUnits, hit: uiState.figures.hitRadius, snap: uiState.figures.snapRadius,
+             nail: ts.figure.nail, widthMm: nailSpan(ts).spanPx * ts.figure.scale,
+             open: document.getElementById("overlayContainer").style.display !== "none",
+             armed: !!document.querySelector("#figure-sidebar .figure-layer-row") };
+  });
+  // Back to inches, OK with nothing typed: the stored values must not move.
+  await openSettings();
+  await page.check("input[name='figSetUnits'][value='in']"); await page.waitForTimeout(100);
+  await page.click("#figSetOk"); await page.waitForTimeout(300);
+  await openSettings();
+  await page.click("#figSetOk"); await page.waitForTimeout(300);
+  const after = await page.evaluate(() => {
+    const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
+    return { nail: ts.figure.nail, scale: ts.figure.scale, units: uiState.figures.printUnits };
+  });
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  if (shownIn !== "0.079" || shownMm !== "2" || !/Hit radius/.test(badMessage) || !stillOpen
+      || set.units !== "mm" || set.hit !== 7 || set.snap !== 4 || Math.abs(set.widthMm - 200) > 1e-6
+      || !near(set.nail.diameter, 2.5) || set.open
+      || after.units !== "in" || after.nail.diameter !== set.nail.diameter || after.nail.clearance !== set.nail.clearance) {
+    problems.push("[settings dialog] " + JSON.stringify({ shownIn, shownMm, badMessage, stillOpen, set, after }));
+  }
+  await page.evaluate(() => { uiState.figures.hitRadius = 5; uiState.figures.snapRadius = 10; uiState.figures.printUnits = "in"; });
+}
+
 stage = "pursuit handle";
 await newFigure();
 await page.selectOption("#figureInsertSelect", "regularPursuit");
@@ -2846,4 +2949,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), stepping in figures, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 print aids, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, inches and one-sheet SVG, sweep over two settings, curve library and shape palette, outline and stitch groups (Draw and a figure layer), stepping in figures, grouped caption menu, layer menu, settings dialog, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

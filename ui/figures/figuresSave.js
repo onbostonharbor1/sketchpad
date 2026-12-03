@@ -13,8 +13,7 @@
    opened (rebuildInstances in figureLayers.js). View state (mode,
    selection, Show All) is not saved.
 
-   Asking: Save As uses the browser's prompt and confirm boxes, the
-   way the Hit radius item does. A name that is already used in that
+   Asking: Save As uses the browser's prompt and confirm boxes. A name that is already used in that
    category is not replaced until you confirm.
 
    Showing a figure after saving or opening is figuresNav.js's job. This

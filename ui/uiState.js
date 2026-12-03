@@ -156,7 +156,7 @@ export const uiState = {
 
     // How close, in canvas pixels, a dropped handle must land to another
     // handle to snap onto it and weld (Phase 8 next pass). Set from
-    // Figures Commands > "Weld snap radius".
+    // caption menu > Settings... > Weld snap radius.
     snapRadius: 10,
 
     saved: null

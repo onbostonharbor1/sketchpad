@@ -362,7 +362,7 @@ the disc moves with the curve.
 
 **P22.** With Points Mode ticked, *see:* Line, Parabola, Rectangle, Polygon, Ellipse and Curve... are greyed.
 
-**P23.** Caption menu > **Print size...** (inches, P23 uses 8), then **Print template...**. *See:* nails at the curve
+**P23.** Caption menu > **Settings...**, Print width 8 (inches), OK; then **Print template...**. *See:* nails at the curve
 points on the sheets.
 
 **P24.** **Save As**, close the figure, open it again. *See:* the same curves with the same settings.
@@ -393,14 +393,16 @@ the middle of each line. Click one: a disc lands exactly there.
 they cross, a **purple ring with a cross** (as in the picture); the middles of lines are black open diamonds. Click the
 purple mark: a disc lands exactly there.
 
-**T6.** Figure with discs, caption menu > **Print size...**. *See:* the question asks in **inches**. Type 8.
-*See:* the menu now shows the scale in inches per 100 px.
+**T6.** Figure with discs, caption menu > **Settings...**. *See:* one dialog: This figure (Print width, Nail diameter,
+Clearance) and Editing (Print units, Hit radius, Weld snap radius), lengths in **inches**. Type 8 in Print width, OK.
+*See:* resting on Settings... shows the scale in inches per 100 px.
 
-**T6a.** Caption menu > **Nail size...** on a new figure. *See:* it asks in inches and offers "0.079, 0.187" (2 mm
-nails, 3/16 inch clearance).
+**T6a.** Settings... on a new figure. *See:* Nail diameter 0.079 and Clearance 0.187 (2 mm nails, 3/16 inch
+clearance). Type 150 in Hit radius and OK: *See:* a red line names Hit radius and the dialog stays open; nothing changed.
 
-**T6b.** Caption menu > **Print units: inches (switch)**, then Nail size... again. *See:* it now asks in millimetres.
-Switch back.
+**T6b.** In Settings..., click **millimetres**. *See:* the length boxes change at once (0.079 becomes 2) and say mm.
+OK, open again: still millimetres. Switch back to inches and OK; open again: *See:* 0.079 and 0.187 exactly as before
+(switching and OK never nudge a value).
 
 ![The one-sheet SVG, nails coloured in turn](/docs/images/check/15-one-sheet-svg.png)
 
@@ -415,19 +417,20 @@ turn. Save again answering **Cancel**: black nails.
 **T6f.** Caption menu > **Show nail spacing problems** on a figure with close nails. *See:* red rings and a message
 counting them; then Print template still works.
 
-**T6g.** Choose a layer, caption menu > **Leave layer out of print**. *See:* its number in the strip gets a dashed box; its
+**T6g.** Right-click a layer's number > **Leave layer out of print**. *See:* its number in the strip gets a dashed box; its
 discs are left out of Print template.
 
-Print template... and Save template as one SVG... are greyed until Print size is set and the figure has discs.
+Print template... and Save template as one SVG... are greyed until the print width is set (Settings...) and the figure
+has discs.
 
 **F6.** Caption **Template...** > Rectangle, Circle, Ruler, Bounding box. *See:* each adds a grey guide with handles to
-drag; the ruler shows its length beside its number (in inches once Print size is set). Show All and Final leave guides
+drag; the ruler shows its length beside its number (in inches once the print width is set). Show All and Final leave guides
 out; they never print. The X beside a guide's number hides it.
 
-**F6a.** On an ordinary layer, caption menu > **Use layer as scaffold**. *See:* its number goes italic; it shows with Show
+**F6a.** Right-click an ordinary layer's number > **Use layer as scaffold**. *See:* its number goes italic; it shows with Show
 All but not in Final or the print.
 
-**F7.** Insert **Inverse Star** (Insert Object list), caption menu > **Break apart**. *See:* it becomes Parabolas and the
+**F7.** Insert **Inverse Star** (Insert Object list), right-click its layer number > **Break apart**. *See:* it becomes Parabolas and the
 picture does not change.
 
 **F8.** Draw > **Parametrics**: two red handles; drag the centre one: the curve moves; drag the other: it grows or
@@ -442,7 +445,7 @@ picker was removed on 14 November).
 **T12.** Figure with three layers. Click layer 1 in the number strip. *See:* layer 1 is drawn over the others. Click
 layer 2: layer 2 is now on top and layer 1 goes back under.
 
-**T12a.** Click layer 1, caption menu > **Keep this layer on top**, then click layer 2. *See:* layer 2 on top while
+**T12a.** Right-click layer 1's number > **Keep this layer on top**, then click layer 2. *See:* layer 2 on top while
 chosen, and layer 1 above layer 3.
 
 **T12b.** Save As, close, reopen. *See:* the kept order; clicks alone did not change the saved file.
@@ -453,7 +456,7 @@ chosen, and layer 1 above layer 3.
 **FG1a.** Drag a handle across another handle on the way somewhere else. *See:* no weld (welds happen only on release). A
 wrong weld is undone with a right-click on it in Points Mode.
 
-**FG1b.** Caption menu > **Weld snap radius (10 px)...**: type 3. Drop a handle about 6 px from another: no weld. Set it
+**FG1b.** Caption menu > **Settings...**, Weld snap radius 3, OK. Drop a handle about 6 px from another: no weld. Set it
 back to 10.
 
 **FG1c.** Insert a Parabola; drag one of its corner handles onto its other corner handle. *See:* the corner is tied, as a
@@ -463,13 +466,25 @@ right-click on the corner does.
 
 **FG1e.** Move one welded member so the welded discs no longer meet. *See:* the weld mark turns red.
 
-**FG2.** Caption menu: **Delete layer** and **Copy** work on any figure. **Archive** and **Reset** are greyed until the
+**FG2.** Layer menu (right-click a number) > **Delete layer**, and caption menu > **Copy**, work on any figure. **Archive** and **Reset** are greyed until the
 figure has been saved; then Reset goes back to the saved figure and Archive moves it to the archive.
 
 **FG3.** Drag a layer's centroid (the diamond): it moves; drag the bounding box's handle: it rotates. A right-press on the
 diamond does nothing.
 
-**FG4.** Caption menu > **Hit radius (5 px)...**: change it. *See:* in Points Mode, clicks pick a point from that distance.
+**FG4.** Caption menu > **Settings...**, change Hit radius. *See:* in Points Mode, clicks pick a point from that distance.
+
+**FG5.** Open the caption menu on a figure. *See:* grey headings FIGURE, LAYER, VIEW, PRINT, SETTINGS, and no Hit
+radius, Print size, Nail size, Print units, Break apart, Delete layer or Delete selected point (the Delete key deletes a
+selected point).
+
+**FG5a.** With layer 2 chosen, right-click layer 1's number. *See:* layer 1 becomes the chosen layer and a menu opens to
+its right headed "Layer 1 · ..." with Colour..., Keep this layer on top, Use layer as scaffold, Leave layer out of print,
+Break apart, Delete layer. **Colour...** opens the colour chooser (the right-click used to do this directly). Caption menu >
+**Layer...** opens the same menu under the v button.
+
+**FG5b.** In Settings..., Cancel, and also close it with its x. *See:* the drawing and the red handles come back each
+time; drag a handle to be sure.
 
 ---
 

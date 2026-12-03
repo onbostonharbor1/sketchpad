@@ -9,6 +9,11 @@
    Controls: the active layer's controls are built with the same
    buildParameterControls() the Draw tab uses.
 
+   Right-click a layer's number: that layer is chosen and the layer menu
+   opens beside it (figureLayerMenu.js: Colour..., Keep on top, scaffold,
+   print, Break apart, Delete layer). Before 2026-12-02 the right-click
+   opened only the colour chooser, which is now the menu's first item.
+
    Exports:
      renderLayerPanel(tabId)  (layer numbers in the sidebar, heading and
                                controls in the action panel)
@@ -22,6 +27,7 @@ import { activateCentroid }       from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
 import { selectLayer, setLayerVisible, LAYER_COLORS } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
+import { openLayerMenu }          from "./figureLayerMenu.js";
 
 
 /* ============================================================
@@ -63,23 +69,25 @@ export function renderLayerPanel(tabId) {
 
       const row = document.createElement("div");
       row.className = "figure-layer-row";
+      row.dataset.layer = String(i);          // the layer menu finds the row by this
       row.title = reg?.name || layer.id;      // the tooltip names the object
       row.style.cssText =
         "display:flex; align-items:center; justify-content:center; width:100%; padding:1px 4px; cursor:pointer;" +
         (i === figure.activeLayer ? " background:rgba(0,0,0,0.18); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the
-      // layer's discs. Right-click it to choose another color.
+      // layer's discs. Right-click it for the layer menu.
       if (!layer.color) layer.color = LAYER_COLORS[i % LAYER_COLORS.length];
 
       const num = document.createElement("span");
+      num.className = "figure-layer-number";
       num.textContent = String(i + 1);
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
-      num.title = "Right-click to change this layer's color";
+      num.title = "Right-click for this layer's menu (colour, on top, scaffold, print, break apart, delete)";
 
-      // Hidden native color picker, opened by the right-click.
+      // Hidden native color picker, opened by the layer menu's Colour... item.
       const picker = document.createElement("input");
       picker.type  = "color";
       picker.value = layer.color;
@@ -92,7 +100,11 @@ export function renderLayerPanel(tabId) {
       };
       num.oncontextmenu = (e) => {
         e.preventDefault();       // no browser menu
-        picker.click();           // opens the system color chooser
+        // Choosing the layer rebuilds the strip, so the menu is anchored to
+        // the new number chip, found by its row's data-layer.
+        if (figure.activeLayer !== i) selectLayer(tabId, i);
+        const chip = document.querySelector('#figure-sidebar .figure-layer-row[data-layer="' + i + '"] .figure-layer-number');
+        openLayerMenu(tabId, chip || num, true);
       };
 
       if (!layer.visible) {

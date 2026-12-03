@@ -54,11 +54,14 @@ extra buttons (the Ideabook's Run script). Each tab calls <code>setCaptionBar</c
 
 <h2>11.4 The caption menu</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/menuCmds.js (<code>makeHelpItem</code>, <code>makeNotesItem</code>, <code>makeShowScriptItem</code>, <code>makeEditManifestItem</code>, <code>makeArchiveItem</code>, <code>makeScriptHistoryItem</code>, <code>makeThumbnailItem</code>), and each tab's get...CaptionMenuItems.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each tab builds a list of items: label, disabled, tooltip, onClick. Common items come from menuCmds.js so they behave the
-same everywhere (Help, Notes, Show Script, Edit Manifest, Archive, Script history, thumbnail). The Figures menu is the longest
-and is built fresh each time, so items grey out correctly (no figure, points mode, no active layer).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each tab builds a list of items: label, disabled, tooltip, onClick; an item <code>{ heading: "..." }</code> is a grey group
+title that cannot be clicked (menuManager.js). Common items come from menuCmds.js so they behave the
+same everywhere (Help, Notes, Show Script, Edit Manifest, Archive, Script history, thumbnail). The Figures menu is the longest,
+grouped under headings, and is built fresh each time, so items grey out correctly (no figure, no print width). Its layer
+actions are in a second menu, the layer menu (figureLayerMenu.js), opened by right-clicking a layer number; menuManager
+opens it to the right of the number (<code>opensRight</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open the v menu in each tab.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read the Figures menu builder and find the rule that greys Break apart.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read the layer menu builder (getLayerMenuItems) and find the rule that greys Break apart.</p></div>
 
 <h2>11.5 The menu manager</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/menuManager.js (<code>open</code>, <code>positionMenu</code>, <code>close</code>, <code>validateItems</code>).</p></div>

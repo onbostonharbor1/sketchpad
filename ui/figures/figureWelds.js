@@ -39,7 +39,7 @@
    Dropping a handle on a handle (weldHandleDrop(), Phase 8 next pass):
      When a drag of one of the active layer's handles ends (interactor.js
      onRelease) within uiState.figures.snapRadius (10 px; Figures
-     Commands > "Weld snap radius") of another handle -- any handle of
+     caption menu > Settings... > Weld snap radius) of another handle -- any handle of
      any visible layer, the same layer included -- the dropped handle
      snaps exactly onto that one and the two weld. No points mode and no
      discs to place first. A weld is made of discs, so each side gets one

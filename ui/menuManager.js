@@ -2,6 +2,16 @@
    ------------------------------------------------------------
    Caption Menu Manager (non-IIFE, lazy-init capable)
    ------------------------------------------------------------
+   Shows one drop-down menu at a time under the button that opened it.
+
+   An item is { label, onClick, disabled, tooltip }, or a heading:
+   { heading: "Figure" } is a small grey title that groups the items
+   under it and cannot be clicked (since 2026-12-02).
+
+   open(items, anchor) opens leftward under a right-hand button (the
+   caption's "v"). open(items, anchor, { opensRight: true }) opens to the
+   right of the anchor instead, for something at the left of the screen
+   (the Figures layer strip).
 */
 
 // import { showHelpOverlay }  from "./overlay.js";
@@ -41,6 +51,7 @@ function validateItems(items) {
   ensureArray(items, "menuManager: items must be an array");
 
   items.forEach((item, idx) => {
+    if (item && typeof item.heading === "string") return;     // a heading: nothing to click
     if (!item || typeof item.label !== "string") {
       throw new Error(`menuManager: item[${idx}] missing label`);
     }
@@ -62,13 +73,20 @@ function createMenuItem(label, onClick, disabled = false) {
   return { label, onClick, disabled };
 } // end createMenuItem
 
-/* positionMenu: places the menu just below the button that opened it. */
-function positionMenu(anchor, menuEl) {
+/* positionMenu: places the menu just below the button that opened it, or
+   to its right when opensRight is set. */
+function positionMenu(anchor, menuEl, opensRight = false) {
   const rect = anchor.getBoundingClientRect();
   const scrollLeft = window.pageXOffset;
   const scrollTop = window.pageYOffset;
 
   menuEl.style.position = "absolute";
+  if (opensRight) {
+    menuEl.classList.add("opens-right");
+    menuEl.style.left = `${rect.right + scrollLeft + 4}px`;
+    menuEl.style.top  = `${rect.top + scrollTop}px`;
+    return;
+  }
   menuEl.style.left = `${rect.left + scrollLeft}px`;
   menuEl.style.top = `${rect.bottom + scrollTop + 4}px`;
 } // end positionMenu
@@ -92,7 +110,7 @@ function close() {
 
 /* open: shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes
    the menu. */
-function open(items, anchor) {
+function open(items, anchor, options = {}) {
   ensureReady();
 
   if (!Array.isArray(items))
@@ -108,6 +126,14 @@ function open(items, anchor) {
   menuEl.className = "caption-menu";
 
   items.forEach((item) => {
+    if (typeof item.heading === "string") {
+      const headingEl = document.createElement("div");
+      headingEl.className = "caption-menu-heading";
+      headingEl.textContent = item.heading;
+      menuEl.appendChild(headingEl);
+      return;
+    }
+
     const el = document.createElement("div");
     el.className = "caption-menu-item";
     el.textContent = item.label;
@@ -133,7 +159,7 @@ function open(items, anchor) {
   if (!wrapper) throw new Error("menuManager: #wrapper not found");
   wrapper.appendChild(menuEl);
 
-  positionMenu(anchor, menuEl);
+  positionMenu(anchor, menuEl, options.opensRight === true);
 
   outsideHandler = (ev) => {
     if (menuEl && !menuEl.contains(ev.target) && ev.target !== anchor) {
