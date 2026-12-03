@@ -364,7 +364,7 @@ the disc moves with the curve.
 
 **P22.** With Points Mode ticked, *see:* Line, Parabola, Insert Object and Insert... are greyed.
 
-**P23.** Caption menu > **Save image for Snagit...**, Cancel (black). *See:* a PNG of the nails at the curve points in
+**P23.** Caption menu > **Save image for Snagit...**. *See:* a PNG of the nails at the curve points in
 Downloads.
 
 **P24.** **Save As**, close the figure, open it again. *See:* the same curves with the same settings.
@@ -404,11 +404,9 @@ purple mark: a disc lands exactly there.
 no Print size..., Print template..., Save template as one SVG... or Show nail spacing problems (removed 2 December:
 Snagit sizes and tiles the picture).
 
-**T6a.** **Save image for Snagit...**, answer **Cancel** (black). Open the PNG from Downloads (named after the figure).
-*See:* white, about 4000 pixels on its longer side, each nail a thin black crosshair; welded discs and discs on one spot
-are one crosshair.
-
-**T6b.** Again, answering **OK**. *See:* the crosshairs coloured red, green, orange, blue, yellow in turn.
+**T6a.** **Save image for Snagit...**. *See:* no question; a PNG named after the figure lands in Downloads. Open it:
+white, about 4000 pixels on its longer side, each nail a thin crosshair coloured red, green, orange, blue, yellow in
+turn; welded discs and discs on one spot are one crosshair.
 
 **T6c.** Open the PNG in Snagit, resize it to the width you want and tile it. *See:* the crosshair centres stay sharp.
 

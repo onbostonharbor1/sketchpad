@@ -118,7 +118,7 @@ are registry objects marked as templates, added to the registry only for Figures
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureImage.js (<code>includedLayers</code>, <code>nailsOf</code>, <code>nailImage</code>, <code>saveNailImage</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>nailsOf</code> turns the figure into nails: every disc on a layer that goes into the image, a weld group as one nail,
 unwelded discs on one spot as one nail, or the stitch ends if there are no discs. <code>nailImage</code> draws them on a new
-canvas about 4000 pixels on its longer side, a thin crosshair each, black or coloured in turn, and <code>saveNailImage</code>
+canvas about 4000 pixels on its longer side, a thin crosshair each, coloured in turn, and <code>saveNailImage</code>
 downloads it as a PNG. Sizing and tiling happen in Snagit, so there is no scale, sheet or spacing check here (they were
 removed on 2 December 2026).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>(await import('/ui/figures/figureImage.js')).nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]).nails.length</code>.</p></div>

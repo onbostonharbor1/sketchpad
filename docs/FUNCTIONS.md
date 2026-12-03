@@ -327,7 +327,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getTinyMceConfig` | ui/helpEditor.js:62 | Returns a TinyMCE init config object. |
 | `getUtilitiesCache` | ui/utilities/utilities.js:77 | the Tools and Lab lists, each as { category: [entries] }. |
 | `getUtilitiesCaptionMenuItems` | ui/utilities/utilitiesMenuCmds.js:83 | the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...). |
-| `groupBySpot` | ui/figures/figureImage.js:59 | Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group. |
+| `groupBySpot` | ui/figures/figureImage.js:60 | Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group. |
 | `groupEntriesByCategory` | ui/draw/drawCategories.js:64 | the entries grouped by category, categories and entries in alphabetical order. |
 | `groupHomeEntriesByStatus` | ui/home/homeManifest.js:111 | the Home list grouped by status ({ Queue: [...], fix: [...] }). |
 | `growingChords` | draw/connectors.js:103 | round a loop, point i joined to point i + skip0 + i*grow. |
@@ -343,7 +343,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `ideabookHasScript` | ui/gallery/galleryResults.js:316 | True if the image has a hint script. |
 | `ideabookScriptName` | ui/gallery/galleryResults.js:303 | The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (& , # ? % + ;) replaced by "_". |
 | `ideabookScriptPath` | ui/gallery/galleryResults.js:308 | The app path of an image's hint script (it may not exist). |
-| `includedLayers` | ui/figures/figureImage.js:48 | The layers whose nails go into the image, by index. |
+| `includedLayers` | ui/figures/figureImage.js:49 | The layers whose nails go into the image, by index. |
 | `incrementHomeResultsRenderToken` | ui/home/homeState.js:40 | counts one more render, so a slow earlier one can tell it is out of date. |
 | `initCanvasLayers` | ui/canvasLayerManager.js:117 | Registers the four canvas overlay layers from the DOM. |
 | `initDrawTab` | ui/draw/draw.js:119 | starts the Draw tab (fresh, or restored after a rebuild): finds saved settings, builds the subtabs and shows the categories or the open object. |
@@ -441,8 +441,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `moveFollowerHandle` | ui/figures/figureWeldMove.js:117 | The delta is in canvas pixels but handles are stored in object space, so: handle to canvas, add the delta, back to object space. |
 | `moveFreePoint` | ui/figures/figurePoints.js:321 | Drags a free point to (x, y). |
 | `moveHandle` | ui/interactor.js:171 | The one place a handle is moved, by drag or by arrow key. |
-| `nailImage` | ui/figures/figureImage.js:131 | The nails drawn on a new canvas (not the page's), scaled so the longer side of the nails' box fills IMAGE_SIZE less the margins. |
-| `nailsOf` | ui/figures/figureImage.js:78 | { source: "discs" \| "stitch ends", nails: [{ x, y, label }], coincident: <how many unwelded discs shared a spot> }. |
+| `nailImage` | ui/figures/figureImage.js:132 | The nails drawn on a new canvas (not the page's), scaled so the longer side of the nails' box fills IMAGE_SIZE less the margins. |
+| `nailsOf` | ui/figures/figureImage.js:79 | { source: "discs" \| "stitch ends", nails: [{ x, y, label }], coincident: <how many unwelded discs shared a spot> }. |
 | `newBounds` | draw/drawTransform.js:170 | An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four. |
 | `newLayerFields` | ui/figures/figureModel.js:152 | The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer). |
 | `newTransform` | draw/drawTransform.js:63 | A fresh identity transform: no turn, no shift. |
@@ -614,7 +614,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `saveGalleryState` | ui/gallery/gallery.js:228 | The gallery writes uiState.gallery.saved itself as it navigates. |
 | `saveHelpFile` | ui/helpEditor.js:263 | Writes Help HTML via Node dispatch: request: "writeHelpFile" payload: { helpPath, html } |
 | `saveHomeState` | ui/home/home.js:155 | Home's remembered state (the view and the item open). |
-| `saveNailImage` | ui/figures/figureImage.js:164 | asks black or coloured, then downloads the picture as <figure name>.png. |
+| `saveNailImage` | ui/figures/figureImage.js:165 | downloads the picture as <figure name>.png. |
 | `savePatternsState` | ui/patterns/patterns.js:179 | the Patterns tab's remembered state (view, category, item). |
 | `saveSecondary` | ui/draw/secondaryObjects.js:20 | Persists a secondary object configuration + thumbnail. |
 | `saveSecondaryObject` | node/secondaryRequests.mjs:24 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<primaryId>/, and adds it to that |

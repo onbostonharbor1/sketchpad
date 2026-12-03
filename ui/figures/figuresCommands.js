@@ -283,7 +283,7 @@ export async function getFiguresCaptionMenuItems(title) {
   const imageItem = {
     label:    "Save image for Snagit...",
     disabled: !fig0,
-    tooltip:  "Saves the nails as a large PNG (about 4000 pixels across, thin crosshairs) to Downloads, to size and tile in Snagit. Asks black or coloured.",
+    tooltip:  "Saves the nails as a large PNG (about 4000 pixels across, thin crosshairs) to Downloads, to size and tile in Snagit. Nails coloured in turn.",
     onClick:  () => saveNailImage(uiState.figures.activeSubtab)
   };
 

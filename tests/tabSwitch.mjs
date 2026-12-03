@@ -2203,26 +2203,27 @@ const leftOut = await page.evaluate(async () => {
 if (JSON.stringify(leftOut) !== JSON.stringify(["1", "2"])) problems.push("[9 nails] layer left out: " + JSON.stringify(leftOut));
 // The nail image for Snagit (2026-12-02; replaced true-size printing): a large
 // white PNG, longer side 4000 px, a crosshair per nail, black or coloured in
-// turn; the caption menu item downloads it as <figure name>.png.
+// turn (always: no black choice since 2026-12-02); the caption menu item
+// downloads it as <figure name>.png with no question asked.
 const imageInfo = await page.evaluate(async () => {
   const m = await import("/ui/figures/figureImage.js");
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  const plain = m.nailImage(t, false), coloured = m.nailImage(t, true);
+  const image = m.nailImage(t);
   const colourAt = (img, x, y) => Array.from(img.canvas.getContext("2d").getImageData(x, y, 1, 1).data.slice(0, 3));
   // Nail order puts the nail at (100,100) first: picture (120,120) is its centre.
-  return { w: plain.canvas.width, h: plain.canvas.height, nails: plain.nails,
-           corner: colourAt(plain, 2, 2), blackCentre: colourAt(plain, 120, 120), redCentre: colourAt(coloured, 120, 120) };
+  return { w: image.canvas.width, h: image.canvas.height, nails: image.nails,
+           corner: colourAt(image, 2, 2), redCentre: colourAt(image, 120, 120) };
 });
-printAnswers = [""];                                        // the black-or-coloured question: OK (coloured)
+printDialogs.length = 0;                                   // no question is asked any more
 const downloadPromise = page.waitForEvent("download", { timeout: 5000 }).catch(() => null);
 await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
 await page.locator(".caption-menu-item", { hasText: "Save image for Snagit..." }).click();
 const download = await downloadPromise;
 const downloadName = download ? download.suggestedFilename() : null;
 if (Math.max(imageInfo.w, imageInfo.h) !== 4000 || imageInfo.nails !== 2 || imageInfo.corner.join() !== "255,255,255"
-    || imageInfo.blackCentre.join() !== "0,0,0" || imageInfo.redCentre[0] < 150 || imageInfo.redCentre[1] > 60
-    || !/\.png$/.test(downloadName || "")) {
-  problems.push("[snagit image] " + JSON.stringify({ imageInfo, downloadName }));
+    || imageInfo.redCentre[0] < 150 || imageInfo.redCentre[1] > 60
+    || !/\.png$/.test(downloadName || "") || printDialogs.length !== 0) {
+  problems.push("[snagit image] " + JSON.stringify({ imageInfo, downloadName, questions: printDialogs }));
 }
 await newFigure();
 await insertExact("parabola", { line1_pt1: { x: 100, y: 100 }, line1_pt2: { x: 100, y: 300 }, line2_pt1: { x: 100, y: 300 }, line2_pt2: { x: 300, y: 300 } });

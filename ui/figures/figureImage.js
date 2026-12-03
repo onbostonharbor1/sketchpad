@@ -21,16 +21,17 @@
 
    The picture. About IMAGE_SIZE pixels on its longer side, white, each
    nail a thin crosshair: when Snagit enlarges the picture a filled dot
-   turns into a blob, but a crosshair's centre stays exact. Black, or
-   coloured red, green, orange, blue, yellow in turn (Barry's O-14), in
-   nail order, so neighbouring nails are easy to tell apart while
-   hammering. The file downloads as <figure name>.png.
+   turns into a blob, but a crosshair's centre stays exact. Always
+   coloured red, green, orange, blue, yellow in turn (Barry's O-14; the
+   black choice was removed on 2026-12-02), in nail order, so
+   neighbouring nails are easy to tell apart while hammering. The file
+   downloads as <figure name>.png.
 
    Exports:
      includedLayers(figure)
      nailsOf(tabState)
-     nailImage(tabState, colourCycle)   the picture, as a canvas
-     saveNailImage(tabId)               asks black or coloured, downloads it
+     nailImage(tabState)    the picture, as a canvas
+     saveNailImage(tabId)   downloads it
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -122,13 +123,13 @@ export function nailsOf(tabState, { fresh = true } = {}) {
 
 
 /* ============================================================
-   nailImage(tabState, colourCycle)
+   nailImage(tabState)
    ------------------------------------------------------------
    The nails drawn on a new canvas (not the page's), scaled so the
    longer side of the nails' box fills IMAGE_SIZE less the margins.
    Returns { canvas, nails } or null when there are no nails.
    ============================================================ */
-export function nailImage(tabState, colourCycle = false) {
+export function nailImage(tabState) {
   const { nails } = nailsOf(tabState);
   if (!nails.length) return null;
 
@@ -149,7 +150,7 @@ export function nailImage(tabState, colourCycle = false) {
   nails.forEach((nail, i) => {
     const x = (nail.x - minX) * zoom + MARGIN_PX;
     const y = (nail.y - minY) * zoom + MARGIN_PX;
-    ctx.strokeStyle = colourCycle ? NAIL_COLOURS[i % NAIL_COLOURS.length] : "#000000";
+    ctx.strokeStyle = NAIL_COLOURS[i % NAIL_COLOURS.length];
     ctx.beginPath();
     ctx.moveTo(x - ARM_PX, y); ctx.lineTo(x + ARM_PX, y);
     ctx.moveTo(x, y - ARM_PX); ctx.lineTo(x, y + ARM_PX);
@@ -159,13 +160,12 @@ export function nailImage(tabState, colourCycle = false) {
 } // end nailImage
 
 
-/* saveNailImage: asks black or coloured, then downloads the picture as
-   <figure name>.png. Returns the picture's { canvas, nails }, or null. */
+/* saveNailImage: downloads the picture as <figure name>.png. Returns the
+   picture's { canvas, nails }, or null. */
 export function saveNailImage(tabId) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts || !ts.figure) return null;
-  const colour = window.confirm("Colour the nails in turn (red, green, orange, blue, yellow)?\nOK: coloured. Cancel: black.");
-  const image = nailImage(ts, colour);
+  const image = nailImage(ts);
   if (!image) { window.alert("The figure has no nails: no discs or stitches on layers that go into the image."); return null; }
   image.canvas.toBlob((blob) => {
     const link = document.createElement("a");
