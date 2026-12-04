@@ -22,7 +22,8 @@
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
-import { activatePointsInput, deactivatePointsInput } from "./figurePointer.js";
+import { activatePointsInput, deactivatePointsInput, activateLinesInput, deactivateLinesInput, showWeldNotice } from "./figurePointer.js";
+import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { activateCentroid }       from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
 import { selectLayer, setLayerVisible, LAYER_COLORS } from "./figureLayers.js";
@@ -146,10 +147,22 @@ export function renderLayerPanel(tabId) {
   if (!active) {
     action.textContent = "Use Insert Object, Line or Parabola to begin.";
   } else {
+    // A slider or tick box change: the layer's welded discs are noted just
+    // before the redraw moves them, and anything welded to them follows
+    // (Phase A1: resizing a scaffold carries what is attached to it).
+    const activeIndex = figure.activeLayer;
     const info = {
       drawRegistry:  active,           // controls come from the registry entry
       parameters:    active.params,
-      redrawHandler: () => redrawFigure(tabId),
+      redrawHandler: () => {
+        const snapshot = snapshotWeldMembers(figure, activeIndex);
+        redrawFigure(tabId);
+        propagateAfterChange(tabId, activeIndex, snapshot);
+        if (active.justReformed) {     // a scaffold polygon's number of sides changed
+          active.justReformed = false;
+          showWeldNotice("The polygon was re-formed: dragged corners are lost, and welds on corners that are gone were dropped.");
+        }
+      },
       onParamChange: () => {}          // dirty tracking arrives with Save As
     };
     buildParameterControls(info, "tab-draw", true);
@@ -179,7 +192,9 @@ export function renderLayerPanel(tabId) {
   if (active && figure.layers[figure.activeLayer].visible) {
     armInteractor(active);
   }
+  deactivateLinesInput();
   if (pointsMode) activatePointsInput(tabId, () => redrawFigure(tabId));
+  else            activateLinesInput(tabId, () => redrawFigure(tabId));   // right-click a weld mark to remove it
   activateCentroid(tabId, () => redrawFigure(tabId));
 
 } // end renderLayerPanel

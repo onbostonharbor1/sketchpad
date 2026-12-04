@@ -30,6 +30,8 @@
      makeThumbnail(target)       make and write one (ui/thumbnailAuto.js)
      isAnimatedSource(source)    whether a script's text animates (such scripts get no picture)
      findMissingThumbnails(sets, onProgress)  which picture files do not exist
+     pictureOfEntry(entry, size)  a registry object drawn with its defaults, as a
+                                 data URL (no file; Utilities > Artifacts)
    ------------------------------------------------------------ */
 
 import { manifest }              from "/ui/manifest.js";
@@ -113,7 +115,7 @@ export async function listThumbnailTargets(sets = THUMB_SETS) {
 
   if (want("Draw")) {
     for (const key of Object.keys(window.drawRegistry || {})) {
-      if (!window.drawRegistry[key] || window.drawRegistry[key].template) continue;   // Figures guide shapes have no picture
+      if (!window.drawRegistry[key] || window.drawRegistry[key].template || window.drawRegistry[key].artifact) continue;   // guide shapes and artifacts have no picture file
       targets.push({ set: "Draw", kind: "drawRegistry", category: key, name: key, source: "draw", sourcePath: key,
                      thumbUrl: drawThumb(key) });
     }
@@ -281,6 +283,29 @@ function prepareSharedCanvas() {
   c.fillStyle = "#ffffff";
   c.fillRect(0, 0, window.drawCanvas.width, window.drawCanvas.height);
 } // end prepareSharedCanvas
+
+
+/* pictureOfEntry: draws a registry object with its defaults on the shared
+   canvas and returns the picture as a data URL, size pixels square, with no
+   file written (Phase A1: the artifact cards in Utilities > Artifacts). The
+   shared canvas is cleared and put away again afterwards. */
+export function pictureOfEntry(entry, size) {
+  prepareSharedCanvas();
+  const inst = Object.create(entry);
+  inst.params   = structuredClone(entry.params);
+  inst.elements = null;
+  inst.init();
+  inst.update(inst.params);
+  inst.draw();
+  const png = buildCanvasThumbnailBase64(window.drawCanvas, size, size);
+  resetCanvas();
+  window.drawCanvas.getContext("2d").clearRect(0, 0, window.drawCanvas.width, window.drawCanvas.height);
+  const host = document.getElementById("sketchpad");
+  if (host) host.innerHTML = "";
+  const wrapper = document.getElementById("sketchpad-wrapper");
+  if (wrapper) wrapper.style.display = "none";
+  return "data:image/png;base64," + png;
+} // end pictureOfEntry
 
 
 /* loadImage: a picture loaded into an Image, when it has loaded. */

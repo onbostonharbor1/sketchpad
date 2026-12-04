@@ -80,7 +80,7 @@ import {
   moveFreePoint,
   deletePoint
 } from "./figurePoints.js";
-import { toggleWeldAt } from "./figureWelds.js";
+import { toggleWeldAt, removeWeldAtMark } from "./figureWelds.js";
 
 const CLICK_SLOP = 4;    // canvas pixels a press may move and still be a click
 
@@ -351,5 +351,46 @@ export function deactivatePointsInput() {
   }
 
 } // end deactivatePointsInput
+
+/* ============================================================
+   activateLinesInput(tabId, redraw) / deactivateLinesInput()
+   ------------------------------------------------------------
+   Phase A1: in normal (lines) mode, right-clicking a weld mark removes
+   that weld (removeWeldAtMark in figureWelds.js), so an automatic
+   attachment made by mistake is one right-click to undo. The listener
+   is on the window (the drawing canvas does not take mouse events in
+   lines mode) and only acts on a right-click over the drawing canvas
+   while Figures is the active tab and the figure is in lines mode.
+   ============================================================ */
+let linesController = null;
+
+export function activateLinesInput(tabId, redraw) {
+  deactivateLinesInput();
+  linesController = new AbortController();
+  const { signal } = linesController;
+
+  window.addEventListener("contextmenu", (e) => {
+    const canvas = window.drawCanvas;
+    const ts = uiState.figures.tabs[tabId];
+    if (!canvas || !ts || !ts.figure || ts.mode === "points" || uiState.activeTab !== "figures") return;
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
+    const x = (e.clientX - rect.left) * (canvas.width  / rect.width);
+    const y = (e.clientY - rect.top)  * (canvas.height / rect.height);
+    const result = removeWeldAtMark(ts, x, y, Math.max(uiState.figures.hitRadius, 8));
+    if (!result) return;                      // not on a weld mark: leave the browser's menu alone
+    e.preventDefault();
+    showWeldNotice(result.message);
+    redraw();
+  }, { signal });
+} // end activateLinesInput
+
+export function deactivateLinesInput() {
+  if (linesController) {
+    linesController.abort();
+    linesController = null;
+  }
+} // end deactivateLinesInput
+
 
 // end figurePointer.js

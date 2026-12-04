@@ -82,7 +82,7 @@ export function getLayerMenuItems(tabId) {
   // other layers to attach to, never in the image. Guides keep their own role.
   const scaffoldItem = {
     label:    layer && layer.role === "scaffold" ? "Use layer for stitching" : "Use layer as scaffold",
-    disabled: !layer || layer.role === "guide",
+    disabled: !layer || layer.role === "guide" || !!window.drawRegistry?.[layer.id]?.artifact,   // an artifact is always scaffold
     tooltip:  "Scaffold is shown while you work and in Show All, but never in the image or in Final.",
     onClick:  () => {
       const l = activeLayer();

@@ -52,6 +52,17 @@
      the way somewhere else does nothing. A wrong weld is undone the
      usual way, right-click in points mode.
 
+   Scaffold artifacts (Phase A1, 2026-12-03): a handle dropped within
+     snap range of a scaffold (utilities/artifacts/) holds on to it with
+     no right-click needed: on an attach point (a corner, a division
+     point, a grid point) it snaps there; anywhere on an outline it
+     snaps to the nearest spot and is marked to slide along it
+     (figureWeldMove.js). Alt held on release drops without welding;
+     Alt-drag pulls a welded handle loose (detachHandle); right-click a
+     weld mark in normal mode removes the weld (removeWeldAtMark). Discs
+     made by these automatic welds (auto: true) are deleted when their
+     weld goes.
+
    Split (2026-11-01): this file used to hold the weld data, the
    follow-on moves and the marks as well. They moved, unchanged:
      figureWeldModel.js  the weld groups: find, join, remove
@@ -60,12 +71,15 @@
 
    Exports:
      toggleWeldAt(tabState, x, y, radius)
-     weldHandleDrop(tabId, layerIndex, h)
+     weldHandleDrop(tabId, layerIndex, h, { alt })
+     detachHandle(tabId, layerIndex, h)
+     removeWeldAtMark(tabState, x, y, radius)
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
-import { findCandidate, addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint } from "./figurePoints.js";
+import { findCandidate, addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint,
+         nearestOnArm, deletePoint } from "./figurePoints.js";
 import { EPS, weldOf, createOrJoinWeld, removeFromWeld } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 // figureDraw.js imports figureWeldMarks.js, not this file, so this is
@@ -239,15 +253,101 @@ function discOnHandle(tabState, layerIndex, h) {
 } // end discOnHandle
 
 
+/* ------------------------------------------------------------
+   scaffoldTarget(tabState, layerIndex, at)
+   ------------------------------------------------------------
+   Phase A1: where a handle dropped at canvas point "at" would hold on
+   a scaffold artifact (any visible layer but the dropped handle's own
+   whose object is marked scaffold). An attach point within snap range
+   wins (the nearest); failing that, the nearest spot on an outline arm
+   within snap range. Returns { layer, arm, t, x, y, d, slide } (slide
+   true for an outline spot) or null.
+   ------------------------------------------------------------ */
+function scaffoldTarget(tabState, layerIndex, at) {
+
+  const figure    = tabState.figure;
+  const instances = tabState.instances || [];
+  const snap      = uiState.figures.snapRadius;
+  let point = null, outline = null;
+
+  figure.layers.forEach((layer, li) => {
+    const inst = instances[li];
+    if (li === layerIndex || !layer || layer.deleted || !layer.visible || !inst || !inst.scaffold) return;
+    const xform = layer.transform || null;
+    const arms  = armsOf(inst);
+
+    for (const ap of (typeof inst.attachPoints === "function" ? inst.attachPoints() : [])) {
+      const arm = arms.find((x) => x.id === ap.arm);
+      if (!arm) continue;
+      const c = armPoint(arm, ap.t, xform);
+      const d = Math.hypot(c.x - at.x, c.y - at.y);
+      if (d <= snap && (!point || d < point.d)) point = { layer: li, arm: arm.id, t: ap.t, x: c.x, y: c.y, d, slide: false };
+    }
+    for (const arm of arms) {
+      if (!arm.outline) continue;
+      const near = nearestOnArm(arm, at.x, at.y, xform);
+      if (near && near.d <= snap && (!outline || near.d < outline.d)) {
+        outline = { layer: li, arm: arm.id, t: near.t, x: near.x, y: near.y, d: near.d, slide: true };
+      }
+    }
+  });
+
+  return point || outline;
+
+} // end scaffoldTarget
+
+
+/* ------------------------------------------------------------
+   discOnScaffold(tabState, target)
+   ------------------------------------------------------------
+   The scaffold's side of an automatic weld: an anchored disc on the
+   target's arm at its t (an existing one at that spot if there is
+   one), marked slide for an outline spot and auto when made here.
+   ------------------------------------------------------------ */
+function discOnScaffold(tabState, target) {
+  const figure = tabState.figure;
+  const existing = figure.points.find((p) =>
+    p.layer === target.layer && p.kind === "anchored" && Math.hypot(p.x - target.x, p.y - target.y) <= EPS);
+  if (existing) return existing;
+  const disc = addAnchoredPoint(figure, { layer: target.layer, arm: target.arm, t: target.t, x: target.x, y: target.y });
+  disc.auto = true;
+  if (target.slide) disc.slide = true;
+  return disc;
+} // end discOnScaffold
+
+
+/* ------------------------------------------------------------
+   dropUnweldedAutoDiscs(figure)
+   ------------------------------------------------------------
+   Discs an automatic weld made (auto: true) that are no longer in any
+   weld are deleted, so undoing an attachment leaves nothing behind.
+   ------------------------------------------------------------ */
+function dropUnweldedAutoDiscs(figure) {
+  for (const p of [...figure.points]) {
+    if (p.auto && !weldOf(figure, p.n)) deletePoint(figure, p.n);
+  }
+} // end dropUnweldedAutoDiscs
+
+
 /* ============================================================
-   weldHandleDrop(tabId, layerIndex, h)
+   weldHandleDrop(tabId, layerIndex, h, { alt })
    ------------------------------------------------------------
    Called when a drag of handle h of layer layerIndex ends (see the
    header). Returns null for an ordinary drag that ended nowhere near
-   another handle (nothing to say), otherwise { message }.
-   ============================================================ */
-export function weldHandleDrop(tabId, layerIndex, h) {
+   another handle or a scaffold (nothing to say), otherwise { message }.
 
+   Phase A1 (scaffold artifacts): failing a handle within snap range,
+   a scaffold attach point or outline within snap range is the target;
+   the handle snaps there and welds to a disc made on the scaffold
+   (discOnScaffold). Whichever target is nearer wins when both a handle
+   and a scaffold attach point are in range. alt (the Alt key held on
+   release) drops the handle where it is, welding nothing.
+   A handle dropped back next to the partner it is already welded to
+   says nothing (it used to say "Already welded." after every drag).
+   ============================================================ */
+export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
+
+  if (alt) return null;
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
   const figure    = tabState.figure;
@@ -272,32 +372,45 @@ export function weldHandleDrop(tabId, layerIndex, h) {
       if (d <= best) { best = d; target = { layer: li, h: hi, x: c.x, y: c.y }; }
     });
   });
-  if (!target) return null;
 
-  // 2. Snap the dropped handle exactly onto the target. This is a move
+  // 1b. Phase A1: a scaffold attach point or outline, if nearer (or no handle is near).
+  const onScaffold = scaffoldTarget(tabState, layerIndex, dropped);
+  //     A scaffold's own corner handle counts as its attach point, so the
+  //     drop is an attachment (marked auto) rather than a plain handle weld.
+  const targetOnScaffold = target && instances[target.layer]?.scaffold;
+  if (onScaffold && (!target || onScaffold.d < best || (targetOnScaffold && onScaffold.d <= best + EPS))) target = null;
+  if (!target && !onScaffold) return null;
+  const spot = target || onScaffold;
+
+  // 2. Snap the dropped handle exactly onto the spot. This is a move
   //    like any other, so anything already welded to the dropped handle
   //    follows it the last few pixels.
+  const firstNew = figure.nextPoint;
   const snapshot = snapshotWeldMembers(figure, layerIndex);
-  const o = inverseTransform(xform, target.x, target.y);
+  const o = inverseTransform(xform, spot.x, spot.y);
   own.x = o.x;
   own.y = o.y;
   if (typeof instance.update === "function") instance.update(instance.params);
   redrawFigure(tabId);
-  propagateAfterChange(tabId, layerIndex, snapshot);
+  propagateAfterChange(tabId, layerIndex, snapshot, h);
 
-  // 3. A disc on each handle, plus the other corner handle of any corner
-  //    either one sits on, all in one group.
+  // 3. A disc on each side, plus the other corner handle of any corner
+  //    either one sits on (not on a scaffold: its corners are single handles).
   const discs = [];
   const add = (d) => { if (d && !discs.includes(d)) discs.push(d); };
   add(discOnHandle(tabState, layerIndex, h));
-  add(discOnHandle(tabState, target.layer, target.h));
+  if (target) add(discOnHandle(tabState, target.layer, target.h));
+  else        add(discOnScaffold(tabState, onScaffold));
   let corner = false;
   for (const d of [...discs]) {
+    if (instances[d.layer]?.scaffold) continue;
     for (const c of cornerPartners(tabState, d)) {
       if (!discs.includes(c)) corner = true;
       add(c);
     }
   }
+  // A disc made here for an attachment goes again when the attachment is undone.
+  if (onScaffold && !target) for (const d of discs) if (d.n >= firstNew) d.auto = true;
 
   if (discs.length < 2) {
     redrawFigure(tabId);
@@ -307,13 +420,64 @@ export function weldHandleDrop(tabId, layerIndex, h) {
   const group = weldOf(figure, discs[0].n);
   if (group && discs.every((d) => weldOf(figure, d.n) === group)) {
     redrawFigure(tabId);
-    return { message: "Already welded." };
+    return null;                         // already welded: nothing new to say
   }
 
   for (const d of discs.slice(1)) createOrJoinWeld(figure, discs[0].n, d.n);
   redrawFigure(tabId);
+  if (onScaffold && !target) return { message: onScaffold.slide ? "Attached (slides)." : "Attached." };
   return { message: corner ? "Welded (corner tied)." : "Welded." };
 
 } // end weldHandleDrop
+
+
+/* ============================================================
+   detachHandle(tabId, layerIndex, h)
+   ------------------------------------------------------------
+   Phase A1: Alt-drag pulls a handle loose. Every disc of the layer
+   that rides on handle h (a handle disc on it, or an anchored disc at
+   its spot) leaves its weld, and discs an automatic weld made are
+   deleted. Returns true if anything was pulled loose.
+   ============================================================ */
+export function detachHandle(tabId, layerIndex, h) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState?.figure;
+  const hp       = tabState?.instances?.[layerIndex]?.params?.points?.[h];
+  if (!figure || !hp) return false;
+  const at = applyTransform(figure.layers[layerIndex]?.transform || null, hp);
+  let loose = false;
+  for (const p of figure.points) {
+    if (p.layer !== layerIndex || !weldOf(figure, p.n)) continue;
+    const onIt = (p.kind === "handle" && p.h === h) || Math.hypot(p.x - at.x, p.y - at.y) <= EPS;
+    if (onIt) { removeFromWeld(figure, p.n); loose = true; }
+  }
+  if (loose) dropUnweldedAutoDiscs(figure);
+  return loose;
+} // end detachHandle
+
+
+/* ============================================================
+   removeWeldAtMark(tabState, x, y, radius)
+   ------------------------------------------------------------
+   Phase A1: right-clicking a weld mark in normal (lines) mode removes
+   that whole weld, and the discs an automatic weld made for it.
+   Returns { message } or null when no weld mark is within radius.
+   ============================================================ */
+export function removeWeldAtMark(tabState, x, y, radius) {
+  const figure = tabState.figure;
+  let found = null, bestD = radius;
+  for (const weld of figure.welds || []) {
+    for (const m of weld.members) {
+      const p = figure.points.find((q) => q.n === m.n);
+      if (!p) continue;
+      const d = Math.hypot(p.x - x, p.y - y);
+      if (d <= bestD) { bestD = d; found = weld; }
+    }
+  }
+  if (!found) return null;
+  for (const m of [...found.members]) removeFromWeld(figure, m.n);
+  dropUnweldedAutoDiscs(figure);
+  return { message: "Weld removed." };
+} // end removeWeldAtMark
 
 // end figureWelds.js

@@ -44,7 +44,7 @@
    ============================================================ */
 
 import { setCurrentTabId }     from "./figuresState.js";
-import { TEMPLATE_CHOICES, insertTemplate } from "./figureTemplates.js";
+import { TEMPLATE_CHOICES, ARTIFACT_CHOICES, insertTemplate } from "./figureTemplates.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
 import {
   listInsertableObjects,
@@ -214,9 +214,11 @@ function addCaptionTools(tabId) {
   // Templates: guide shapes to draw against (figureTemplates.js).
   const tpl = document.createElement("select");
   tpl.id = "figureTemplateSelect";
-  tpl.title = "Insert a guide: drawn grey, never in the image, left out of Show All";
+  tpl.title = "Insert a guide (lines to draw against) or an artifact (a scaffold other layers attach to by being dropped on it)";
+  const options = (list) => list.map((c) => "<option value='" + c.value + "'>" + c.label + "</option>").join("");
   tpl.innerHTML = "<option value=''>Template...</option>" +
-    TEMPLATE_CHOICES.map((c) => "<option value='" + c.value + "'>" + c.label + "</option>").join("");
+    "<optgroup label='Guides'>" + options(TEMPLATE_CHOICES) + "</optgroup>" +
+    "<optgroup label='Artifacts'>" + options(ARTIFACT_CHOICES) + "</optgroup>";
   tpl.onchange = () => {
     const choice = tpl.value;
     tpl.value = "";

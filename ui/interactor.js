@@ -51,10 +51,14 @@ export function armInteractor(instance) {
         beforeMove: instance.beforeMove,
         afterMove:  instance.afterMove,
         // Figures, Phase 8 next pass: called with the handle's index when a
-        // drag ends (the mouse comes up after the handle actually moved).
-        // A handle dropped on another handle welds there. Undefined (the
-        // Draw tab) means nothing happens on release.
+        // drag ends (the mouse comes up after the handle actually moved),
+        // and { alt } saying whether the Alt key was held (Phase A1: Alt
+        // drops without welding). A handle dropped on another handle welds
+        // there. Undefined (the Draw tab) means nothing happens on release.
         onRelease:  instance.onRelease,
+        // Figures, Phase A1: called with the handle's index and { alt } when
+        // a handle is pressed. Alt-press pulls a welded handle loose.
+        onGrab:     instance.onGrab,
         onUpdate: () => {
             // Safety: Only proceed if this instance is still the active one
             if (!deactivateCurrent) return;
@@ -168,13 +172,14 @@ function activatePointPicker(points, config = {}) {
     // canvas position. Anything that must follow a handle (welds, Phase 8)
     // hooks in here: beforeMove sees the layer's discs before the move,
     // afterMove after onUpdate has synced and redrawn it.
+    // Both hooks are told which handle (i) is moving.
     function moveHandle(i, x, y) {
-        if (settings.beforeMove) settings.beforeMove();
+        if (settings.beforeMove) settings.beforeMove(i);
         const o = toObject(x, y);
         points[i].x = o.x;
         points[i].y = o.y;
         if (settings.onUpdate) settings.onUpdate();
-        if (settings.afterMove) settings.afterMove();
+        if (settings.afterMove) settings.afterMove(i);
     }
 
     function render() {
@@ -235,6 +240,7 @@ function activatePointPicker(points, config = {}) {
                 draggedIndex  = i;
                 selectedIndex = i;
                 dragMoved     = false;
+                if (settings.onGrab) settings.onGrab(i, { alt: e.altKey });
                 render();
                 return;
             }
@@ -271,13 +277,13 @@ function activatePointPicker(points, config = {}) {
 
     // On release only: a press that never moved is a click (select the
     // handle), not a drop, so onRelease is not called for it.
-    const handleMouseUp = () => {
+    const handleMouseUp = (e) => {
         const released = draggedIndex;
         const moved    = dragMoved;
         draggedIndex = null;
         dragMoved    = false;
         if (released !== null && moved && settings.onRelease) {
-            settings.onRelease(released);
+            settings.onRelease(released, { alt: !!(e && e.altKey) });
         }
         render();
     };

@@ -33,12 +33,16 @@ const SERVICE = "http://127.0.0.1:" + (process.env.SKETCHPAD_PORT || 5174);
    folder each time it is shown. A change to Sketchpad's own code (ui/,
    draw/, drawRegistry/ ...) still reloads the page. (30 November 2026.) */
 const CONTENT_FOLDERS = ["patterns/", "gallery/", "utilities/", "help/", "home/", "figures/"];
+// Except: the artifacts are app code (registry objects the page imports), so a
+// change to one reloads the page like any other code change (Phase A1).
+const CODE_INSIDE_CONTENT = ["utilities/artifacts/"];
 
 const keepPageOnContentChange = {
   name: "sketchpad-keep-page-on-content-change",
   hotUpdate({ file }) {
     // The changed file's path inside the project, with / even on Windows.
     const relative = path.relative(this.environment.config.root, file).replace(/\\/g, "/");
+    if (CODE_INSIDE_CONTENT.some((folder) => relative.startsWith(folder))) return;      // code: Vite's usual reload
     if (CONTENT_FOLDERS.some((folder) => relative.startsWith(folder))) return [];   // handled: no reload
   }
 };

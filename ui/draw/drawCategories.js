@@ -44,10 +44,10 @@ export function setDrawText() {
 /* ============================================================
    collectRegistryEntries()
    ============================================================ */
-/* collectRegistryEntries: every registry object that is not a template, as { key, name, category, entry }. */
+/* collectRegistryEntries: every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }. */
 export function collectRegistryEntries() {
 
-  return Object.entries(window.drawRegistry || {}).filter(([, entry]) => !entry.template).map(([key, entry]) => ({
+  return Object.entries(window.drawRegistry || {}).filter(([, entry]) => !entry.template && !entry.artifact).map(([key, entry]) => ({
     key,
     name:     entry.name     || key,
     category: entry.category || "uncategorized",

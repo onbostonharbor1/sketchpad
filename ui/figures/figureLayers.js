@@ -73,12 +73,13 @@ import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
-import { weldHandleDrop }   from "./figureWelds.js";
+import { weldHandleDrop, detachHandle } from "./figureWelds.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform }     from "/draw/drawTransform.js";
 import { newLayerFields }   from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
+import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 
 // Experiment switch: true = the last layer clicked goes on top.
 // Identity colors handed out to layers in turn (dark enough for white text).
@@ -108,7 +109,7 @@ export function listInsertableObjects() {
   const reg = window.drawRegistry || {};
 
   return Object.keys(reg)
-    .filter((key) => reg[key] && !reg[key].template)     // templates have their own pulldown
+    .filter((key) => reg[key] && !reg[key].template && !reg[key].artifact)   // templates and artifacts have their own pulldown
     .map((key) => ({ key, name: reg[key].name || key }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
@@ -137,6 +138,7 @@ export function listInsertableObjects() {
 export function insertLayer(tabId, registryKey, { params = null, transform = null, role = null } = {}) {
 
   registerTemplates();      // guide shapes are registry-shaped objects too (figureTemplates.js)
+  registerArtifacts();      // and so are the scaffold artifacts (utilities/artifacts/artifacts.js)
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) throw new Error("insertLayer: no figure for " + tabId);
@@ -179,6 +181,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
     transform: transform ? { ...transform } : newTransform()   // { ...t } is a shallow copy
   };
   if (role) layer.role = role;           // "guide" for a template (figureTemplates.js)
+  else if (entry.scaffold) layer.role = "scaffold";   // a scaffold artifact is always scaffold (Phase A1)
   figure.layers.push(layer);
   tabState.instances.push(instance);
 
@@ -217,16 +220,23 @@ function wireInstance(tabId, instance, layer, index) {
   // redrawn the layer) compares and walks the weld graph outward.
   // weldSnapshot is a variable private to this one layer's callbacks
   // (a "closure"): each inserted layer has its own.
+  // Both are told which handle h is moving, so a weld can still move this
+  // layer's other handles (a tied corner travels together, Phase A1).
   let weldSnapshot = null;
-  instance.beforeMove = () => {
+  instance.beforeMove = (h) => {
     weldSnapshot = snapshotWeldMembers(figure, index);
   };
-  instance.afterMove = () => {
-    propagateAfterChange(tabId, index, weldSnapshot);
+  instance.afterMove = (h) => {
+    propagateAfterChange(tabId, index, weldSnapshot, Number.isInteger(h) ? h : null);
   };
-  // Phase 8 next pass: a handle dropped on another handle welds there.
-  instance.onRelease = (h) => {
-    const result = weldHandleDrop(tabId, index, h);
+  // Phase A1: pressing a handle with Alt held pulls it loose from its welds.
+  instance.onGrab = (h, { alt } = {}) => {
+    if (alt && detachHandle(tabId, index, h)) { showWeldNotice("Pulled loose."); redrawFigure(tabId); }
+  };
+  // Phase 8 next pass: a handle dropped on another handle welds there;
+  // Phase A1: or on a scaffold, which attaches it. Alt held: no weld.
+  instance.onRelease = (h, { alt } = {}) => {
+    const result = weldHandleDrop(tabId, index, h, { alt });
     if (result) showWeldNotice(result.message);
   };
 
@@ -248,6 +258,7 @@ export function rebuildInstances(tabId) {
   const figure   = tabState.figure;
   tabState.instances = [];
   registerTemplates();      // a saved figure may hold guide layers
+  registerArtifacts();      // or scaffold artifacts
 
   figure.layers.forEach((layer, index) => {
     const entry = window.drawRegistry?.[layer.id];
@@ -287,6 +298,13 @@ function offsetParams(params, d) {
   if (params.midpoint && typeof params.midpoint.x === "number") {
     params.midpoint.x += d;
     params.midpoint.y += d;
+  }
+  // A centre kept beside the handles (the circle guide, the circle /
+  // ellipse artifact) moves with them, or update() would read the shifted
+  // centre handle as a drag and move the other handles a second time.
+  if (params.center && typeof params.center.x === "number") {
+    params.center.x += d;
+    params.center.y += d;
   }
   // "kx in params" asks whether params has a field named kx at all.
   for (const [kx, ky] of [["centerX", "centerY"], ["startX", "startY"]]) {

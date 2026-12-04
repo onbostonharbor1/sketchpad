@@ -99,8 +99,8 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 
 - [ ] S1 Undo / redo (open: how many steps; Draw tab as well as Figures?)
 - [ ] S2 Parametrics: answer the design questions in Added Items, then build
-- [ ] S3 Templates: alignment grids (you to define), alignment marks, scaffolding with one-way attachment and release; does an object placed on a template follow it when the template moves?
-- [ ] S4 Asset manager (with templates)
+- [ ] S3 Templates: alignment grids (you to define), alignment marks, scaffolding with one-way attachment and release; does an object placed on a template follow it when the template moves? (Scaffolds with two-way attachment built in Phase A1, section 22)
+- [ ] S4 Asset manager (with templates; a first Utilities > Artifacts list came with Phase A1)
 - [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing)
 - [ ] S6 Badges: problem items as a Home category
 - [ ] S7 Incorporate pursuit into draw registry
@@ -115,6 +115,20 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] S16 Develop joined shapes algorithms
 - [ ] S17 Stringify Parametrics
 - [ ] S18 Add animation similar to sweep
+
+## 22. Phase A1: scaffold artifacts (3 December)
+
+- [ ] A1a Figures > Template...: two groups, Guides and Artifacts (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Bounding box); an artifact comes in as its own blue layer with italic number, not dimmed when another layer is chosen, and absent from Final and the Snagit image
+- [ ] A1b Rectangle, then a Parabola: drop a Parabola corner on a rectangle corner: "Attached."; drag the rectangle corner: the Parabola follows; move Size %: it still follows
+- [ ] A1c Drop a handle in the middle of a rectangle side: "Attached (slides)."; drag that handle: it slides along the side and round the corner onto the next side
+- [ ] A1d Alt-drag an attached handle: "Pulled loose." and it moves freely; in normal mode right-click a weld mark: "Weld removed."
+- [ ] A1e Circle / Ellipse: drop a handle on the rim, then slide it round; widen the circle: the handle stays on the rim. Try Keep a circle on and off (exploration: does the bead feel right?)
+- [ ] A1f Line: set divisions to 5, drop handles on the markers and between them
+- [ ] A1g Grid: attach a Line's two ends to two grid points; drag one end: the whole grid moves and the other end goes with it; drag a grid corner: the attached points follow
+- [ ] A1h Polygon: change Sides: it re-forms as a regular polygon and the notice warns; anything attached is not re-placed
+- [ ] A1i Bounding box (Artifacts group) on a figure with stitch layers: a scaffold rectangle around them; attach parabolas to its corners and reshape the box
+- [ ] A1j Utilities > Artifacts: one card with five pictures; click one: it shows with its sliders and handles; Back to the artifacts returns
+- [ ] A1k Artifacts do not appear in Draw's categories, the Insert... panel, Insert Object, or Patterns
 
 ## Added Items
 - [ ] Finish phase activities

@@ -4,7 +4,9 @@
    ============================================================
    Role:
      Owns everything related to building the Utilities subtab
-     bar and switching between tabs (Tools / Lab / Result).
+     bar and switching between tabs (Tools / Lab / Artifacts / Result).
+     Artifacts (Phase A1) lists the scaffold artifacts and shows one
+     (utilitiesArtifacts.js).
 
    Architectural rules:
      * Does NOT own the TabSpec, init(), restore(), or save().
@@ -31,14 +33,15 @@ import { getHasRunUtility }               from "./utilitiesState.js";
    ============================================================ */
 const TAB_TOOLS  = "tab-tools";
 const TAB_LAB    = "tab-lab";
-const TAB_RESULT = "tab-result";
+const TAB_RESULT    = "tab-result";
+const TAB_ARTIFACTS = "tab-artifacts";
 const CSS_CLASS  = "utilities-subtabs";
 
 
 /* ============================================================
    buildUtilitiesAdapter()
    ============================================================ */
-/* buildUtilitiesAdapter: the description of the Utilities subtabs (Tools, Lab, Result) for the shared subtab
+/* buildUtilitiesAdapter: the description of the Utilities subtabs (Tools, Lab, Artifacts, Result) for the shared subtab
    builder. */
 function buildUtilitiesAdapter() {
   return {
@@ -63,6 +66,14 @@ function buildUtilitiesAdapter() {
         async onClick() {
           setCommandsButtonLabel("Utilities Commands");
           await switchUtilityTab(TAB_LAB);
+        }
+      },
+      {
+        id:    TAB_ARTIFACTS,
+        label: "Artifacts",
+        async onClick() {
+          setCommandsButtonLabel("Utilities Commands");
+          await switchUtilityTab(TAB_ARTIFACTS);
         }
       },
       {
@@ -108,9 +119,15 @@ export async function switchUtilityTab(tabId) {
   uiState.utilities.activeUtilityTabId = tabId;
 
   const { clearDivs } = await import("/ui/uiUtilities.js");
+  const { disarmInteractor } = await import("/ui/interactor.js");
+  disarmInteractor();                  // an artifact being tried out has live handles
   clearDivs();
 
-  if (tabId === TAB_TOOLS) {
+  if (tabId === TAB_ARTIFACTS) {
+    const { showArtifactList } = await import("/ui/utilities/utilitiesArtifacts.js");
+    showArtifactList();
+
+  } else if (tabId === TAB_TOOLS) {
     const { setUtilityCategories } = await import("/ui/utilities/utilitiesDisplay.js");
     await setUtilityCategories("Tools");
 

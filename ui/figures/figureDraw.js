@@ -103,7 +103,9 @@ export function redrawFigure(tabId, { dim = true } = {}) {
     // save()/restore() bracket each layer so its alpha (dimming) and any
     // style it sets do not leak into the next layer.
     ctx.save();
-    if (dimming && i !== figure.activeLayer) ctx.globalAlpha = DIM_ALPHA;
+    // A scaffold artifact is never dimmed: it is what you attach to while
+    // another layer is active (Phase A1).
+    if (dimming && i !== figure.activeLayer && !inst.scaffold) ctx.globalAlpha = DIM_ALPHA;
     // drawLine maps what the object draws through this layer's transform and
     // notes its extent in drawState.bounds. Both are null again afterwards.
     drawState.transform = figure.layers[i].transform || null;

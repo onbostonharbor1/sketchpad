@@ -29,6 +29,7 @@ import { reportError }  from "/ui/errorReport.js";
 export function drawCategories(registry) {
   const names = [];
   for (const entry of Object.values(registry || {})) {
+    if (entry?.artifact || entry?.template) continue;      // artifacts and templates have no Patterns category
     const name = typeof entry?.category === "string" ? entry.category.trim() : "";
     if (name !== "" && !names.includes(name)) names.push(name);
   }

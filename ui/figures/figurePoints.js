@@ -8,7 +8,7 @@
      figurePointer.js) and no layer drawing (figureDraw.js).
 
    Point record, in figure.points:
-     { n, kind: "anchored", layer, arm, t, x, y, dx, dy, feature? }
+     { n, kind: "anchored", layer, arm, t, x, y, dx, dy, feature?, slide?, auto? }
      { n, kind: "free",     layer,          x, y, dx, dy, ox, oy }
      { n, kind: "handle",   layer, h,       x, y, dx, dy }
 
@@ -23,6 +23,11 @@
               name, such as "mid line" or "cross L2.arm1 #1"
               (figureMagic.js). The point follows the feature, not
               just the fraction t.
+     slide    an anchored point on a scaffold's outline (Phase A1): it
+              holds a welded handle like a bead on a wire, sliding along
+              the outline when that handle is dragged (figureWeldMove.js).
+     auto     made by an automatic weld (a handle dropped on a scaffold,
+              Phase A1), so it goes again when that weld is undone.
      arm, t   an anchored point sits on an infrastructure line of its
               layer (arm id) at fraction t of its length. It always
               keeps exactly that fraction, so it follows its object
@@ -82,6 +87,7 @@
    Exports:
      armsOf(instance)
      armPoint(arm, t, transform)
+     nearestOnArm(arm, x, y, transform)
      findCandidate(tabState, x, y, radius)
      findPoint(figure, x, y, radius)
      addAnchoredPoint(figure, candidate)
@@ -147,6 +153,39 @@ export function armPoint(arm, t, transform) {
   }
   return applyTransform(transform, pt);
 } // end armPoint
+
+
+/* ------------------------------------------------------------
+   nearestOnArm(arm, x, y, transform) -- the point of an arm nearest
+   to (x, y), anywhere along it, not only at its step points. Returns
+   { t, x, y, d } in canvas space (d: distance from (x, y)). Used by
+   Phase A1: a handle dropped on a scaffold's outline holds at the
+   nearest spot, and slides to the nearest spot as it is dragged.
+
+   Each straight piece is checked in turn: the foot of the
+   perpendicular from (x, y), kept within the piece's two ends. An arm
+   of points is a chain of such pieces; t counts whole pieces plus the
+   fraction of the last one, divided by steps, which is the same t
+   armPoint() reads back.
+   ------------------------------------------------------------ */
+export function nearestOnArm(arm, x, y, transform) {
+  const pieces = arm.points
+    ? arm.points.slice(0, -1).map((p, i) => [p, arm.points[i + 1], i])
+    : [[arm.a, arm.b, 0]];
+  const count = arm.points ? arm.steps : 1;
+  let best = null;
+  for (const [p0, p1, i] of pieces) {
+    const a = applyTransform(transform, p0), b = applyTransform(transform, p1);
+    const vx = b.x - a.x, vy = b.y - a.y;
+    const len2 = vx * vx + vy * vy;
+    let f = len2 > 0 ? ((x - a.x) * vx + (y - a.y) * vy) / len2 : 0;
+    f = Math.min(1, Math.max(0, f));
+    const px = a.x + vx * f, py = a.y + vy * f;
+    const d = Math.hypot(px - x, py - y);
+    if (!best || d < best.d) best = { t: (i + f) / count, x: px, y: py, d };
+  }
+  return best;
+} // end nearestOnArm
 
 
 // The transform of layer number i of the figure, or null.

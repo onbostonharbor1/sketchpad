@@ -58,7 +58,7 @@
 
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform } from "/draw/drawTransform.js";
-import { moveFreePoint, refreshPoints } from "./figurePoints.js";
+import { moveFreePoint, refreshPoints, nearestOnArm } from "./figurePoints.js";
 import { EPS, pointByN, weldOf } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
@@ -247,15 +247,83 @@ function followTiedHandle(tabState, point, dx, dy) {
 } // end followTiedHandle
 
 
+/* ------------------------------------------------------------
+   slideBead(tabState, bead, partner)
+   A bead (an anchored disc marked slide, on a scaffold outline) moves
+   to the outline spot nearest to its partner disc, on any outline arm
+   of its scaffold (so it can pass round a corner onto the next side).
+   The partner is then put exactly on that spot: if it rides on a
+   handle (a handle disc, or an anchored disc at an arm end that is a
+   handle), that handle is moved there. True if anything moved.
+   ------------------------------------------------------------ */
+function slideBead(tabState, bead, partner) {
+  if (!partner) return false;
+  const figure   = tabState.figure;
+  const scaffold = tabState.instances?.[bead.layer];
+  if (!scaffold || typeof scaffold.infrastructure !== "function") return false;
+  const sx = figure.layers[bead.layer]?.transform || null;
+
+  let best = null;
+  for (const arm of scaffold.infrastructure()) {
+    if (!arm.outline) continue;
+    const near = nearestOnArm(arm, partner.x, partner.y, sx);
+    if (near && (!best || near.d < best.d)) best = { ...near, arm: arm.id };
+  }
+  if (!best) return false;
+  bead.arm = best.arm; bead.t = best.t; bead.x = best.x; bead.y = best.y;
+
+  // Put the partner's handle on the bead.
+  const cx = best.x - partner.x, cy = best.y - partner.y;
+  if (Math.hypot(cx, cy) <= EPS) return true;
+  const inst  = tabState.instances?.[partner.layer];
+  const px    = figure.layers[partner.layer]?.transform || null;
+  let idx = -1;
+  if (partner.kind === "handle") idx = partner.h;
+  else if (partner.kind === "anchored" && inst && typeof inst.infrastructure === "function") {
+    const arm = inst.infrastructure().find((a) => a.id === partner.arm);
+    if (arm && !arm.points) {
+      if (Math.abs(partner.t) < 1e-9)          idx = findHandleIndex(inst, arm.a);
+      else if (Math.abs(partner.t - 1) < 1e-9) idx = findHandleIndex(inst, arm.b);
+    }
+  }
+  if (idx >= 0 && inst?.params?.points?.[idx]) {
+    moveFollowerHandle(inst, idx, px, cx, cy);
+    partner.x = best.x; partner.y = best.y;
+  }
+  return true;
+} // end slideBead
+
+
 /* ============================================================
-   propagateAfterChange(tabId, layerIndex, snapshot)
+   propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle)
    ------------------------------------------------------------
    Compares the welded discs of layerIndex against snapshot (from
    snapshotWeldMembers, taken before the change) and walks the weld
    graph outward for every one that moved. Redraws once at the end if
    anything followed. A layer moves at most once per call.
+
+   drivenHandle (Phase A1): the index of the handle being dragged, when
+   the change is one handle's move. Only that handle of the driving
+   layer counts as already moved, so a weld can still move the layer's
+   OTHER handles: this is what makes a tied corner (two handles of one
+   layer welded together) travel together, which it did not before
+   (Welding walk-through, Walk-through 3). Without it (a move or turn
+   of the whole layer, a slider) the whole driving layer is spoken for,
+   as before.
+
+   Carried discs (Phase A1): when a follower's layer moves, its other
+   welded discs may move with it (the whole layer slid along, or a
+   scaffold corner moved and took its sides with it). Each of those
+   is passed on too, with its own move, so a chain through a scaffold
+   keeps going.
+
+   Beads (Phase A1): a follower disc marked slide sits on a scaffold's
+   outline. It does not move the scaffold: it slides to the outline
+   spot nearest to where its partner now is, and that partner is put
+   back on the outline there, so a handle attached to an outline runs
+   along it like a bead on a wire.
    ============================================================ */
-export function propagateAfterChange(tabId, layerIndex, snapshot) {
+export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle = null) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !snapshot || !snapshot.size) return;
@@ -272,7 +340,9 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
   // on (first in, first out: a breadth-first walk). queued remembers
   // every disc already reached, so a loop of welds cannot go round
   // forever.
-  const moved = new Map([[layerIndex, { whole: true, handles: new Set() }]]);
+  const moved = new Map([[layerIndex, drivenHandle === null
+    ? { whole: true,  handles: new Set() }
+    : { whole: false, handles: new Set([drivenHandle]) }]]);
   const queue = [];
   const queued = new Set();
 
@@ -297,11 +367,24 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
       const mp = pointByN(figure, m.n);
       if (!mp) continue;
 
+      // A bead on a scaffold outline slides instead of moving its scaffold.
+      if (mp.slide) {
+        if (slideBead(tabState, mp, pointByN(figure, n))) followed = true;
+        queued.add(m.n);
+        continue;
+      }
+
       // A disc of the driving layer that was on the same spot as a dragged
       // one, and stayed behind, is the other handle of a tied corner.
       const before = snapshot.get(n);
       const tiedHere = m.layer === layerIndex && before &&
                        Math.hypot(mp.x - before.x, mp.y - before.y) <= EPS;
+
+      // The follower's layer's welded discs, before it moves: moving it can
+      // carry its OTHER welded discs too (a whole-layer move, or a scaffold
+      // corner that reshapes its sides), and each of those passes its own
+      // move on to its partners (Phase A1).
+      const layerBefore = tiedHere ? null : snapshotWeldMembers(figure, mp.layer);
 
       const didMove = tiedHere ? followTiedHandle(tabState, mp, dx, dy)
                                : applyFollowerMove(tabState, mp, dx, dy, moved);
@@ -310,6 +393,16 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
       queued.add(m.n);
       followed = true;
       queue.push({ n: m.n, dx, dy });   // chain onward, same delta
+
+      if (!layerBefore) continue;
+      refreshPoints(tabState);          // where that layer's discs are now
+      for (const [k, was] of layerBefore) {
+        if (k === m.n || queued.has(k)) continue;
+        const q = pointByN(figure, k);
+        if (!q) continue;
+        const kx = q.x - was.x, ky = q.y - was.y;
+        if (Math.hypot(kx, ky) > EPS) { queued.add(k); queue.push({ n: k, dx: kx, dy: ky }); }
+      }
     }
   }
 
