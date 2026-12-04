@@ -36,6 +36,7 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | T7 | Stepping in Figures; fast tunable intersections; time limit on drawings | Built on `claude/tier-a` |
 | T6 | Curve library (9 curves) and shape palette (rectangle, polygon, ellipse) | Built on `claude/tier-a` |
 | T5 | Home > Help (Design, Reflections, Build Documents), lists from the folders (manifests are notes only), comment sweep | Built on `claude/tier-a` |
+| A1 | Scaffold artifacts: templates that other layers weld to by being dropped on them (see "Phase A1: scaffold artifacts") | Written 2026-12-03; on `claude1`, waiting for go |
 
 ## Remaining (decided with Barry, 3 December 2026)
 
@@ -53,6 +54,81 @@ dispatcher, CSS !important pass, a separate drawing pass, the filesystem boundar
 
 Barry's "Deferred" and "Dropped" lists belong here too. Paste them in from his original list; they are not
 reproduced above.
+
+## Phase A1: scaffold artifacts (Barry, 2026-12-03)
+
+Barry: "this is fundamental." Templates come in two kinds. A **guide** is lines only, to draw against (Template... as
+now). A **scaffold** is a real object that other layers hold on to: drop a handle on it and it welds; move or reshape
+the scaffold and everything attached follows. His example: a bounding box with a parabola welded to each corner;
+dragging the box's corners reshapes all four parabolas. Scaffolds are the first **artifacts**: reusable pieces kept
+and managed apart from the Draw objects. Real artifact management (making, editing, archiving your own) is later;
+this phase is the rudimentary version.
+
+Built on `claude1` directly (Barry, 2026-12-03), with its checklist lines added as it is built.
+
+### Decisions (Barry)
+
+1. Pulls are two-way: dragging an attached handle also moves the scaffold point it holds, which moves everything
+   else attached to that point.
+2. Rectangle and polygon have free corners: every corner is its own handle, so a rectangle can be pulled into any
+   four-sided shape. Their layer controls (size, number of sides) still work.
+3. Circle and ellipse are one artifact for now: with its handles and controls a circle is an ellipse with equal
+   radii. (Barry is ambivalent; rectangle and polygon stay separate because the difference is too fundamental.
+   Either can change later.)
+4. Touching the outline is a weld: a handle dropped on a scaffold's outline (not just its corners) welds there.
+5. Changing a polygon's number of sides re-forms it as a regular polygon. For now only a warning in the caption
+   says so; welds on corners that no longer exist are dropped.
+6. Template... in Figures lists two groups: **Guides** (Rectangle, Circle, Ruler, Bounding box, as now) and
+   **Artifacts**.
+7. Artifacts are built in (registry objects, so saved figures can name them) but stored apart from the Draw
+   objects, in `utilities/artifacts/`. They do not appear in Draw's lists, and do not get a Patterns category.
+8. Utilities gets an **Artifacts** subtab. Its one category card shows a picture of each artifact; clicking one
+   shows it on the canvas with its controls and handles, to try it. Nothing more for now.
+
+### The artifacts (registry names are permanent)
+
+| Registry name | Shown as | Handles | Attach points (drop here: rides that point) | Outline (drop here: rides along it) |
+|---|---|---|---|---|
+| `scaffoldRectangle` | Rectangle | 4 free corners | the corners | the 4 sides |
+| `scaffoldPolygon` | Polygon | every corner, free; centre | the corners | the sides |
+| `scaffoldEllipse` | Circle / Ellipse | centre, a horizontal and a vertical radius handle (starts as a circle) | none | the outline |
+| `scaffoldLine` | Line | the 2 ends; slider: equal divisions | the ends and the division points | the line |
+| `scaffoldGrid` | Grid | 4 free corners; sliders: rows, columns | every grid point | none |
+
+Template... also offers **Bounding box (artifact)**: a `scaffoldRectangle` the size of the chosen layer's box.
+Scaffolds use the existing scaffold role: italic number in the strip, shown while working and in Show All, never
+in Final or the nail image.
+
+### How attaching works
+
+- **Auto-weld on drop.** Drop any layer's handle within the weld snap radius (Figures Commands, 10 px) of a
+  scaffold: on an attach point it snaps there exactly; otherwise on the outline it snaps to the nearest outline
+  point. Either way it welds at once. No Points Mode, no discs to place first. (Under the hood each attachment
+  is a weld between the handle's disc and a disc anchored on the scaffold, made automatically.)
+- **Following.** Dragging a scaffold handle, changing its controls, or moving and turning it (centroid and rotate
+  box) moves every attached handle with its point, as welds already do.
+- **Two-way.** Dragging an attached handle at a corner moves that corner (corners are handles). Dragging one
+  attached to an outline slides it along the outline like a bead on a wire, and the scaffold stays put; to move
+  the scaffold, use its own handles. (The bead is a first try: Barry may want to explore circle behaviour.)
+  Dragging one attached to a grid point that is not a corner moves the whole grid.
+- **Detaching**, since there is no undo: Alt-drag pulls a handle off without welding (and drops onto a scaffold
+  without attaching); right-clicking a weld mark in normal mode removes that weld.
+- **Markers.** A scaffold's attach points show as small hollow squares, so you can see where things will hold
+  before you drop.
+
+### Comes along with it
+
+- The corner-tie bug (Welding walk-through, Walk-through 3): two handles of one layer tied together now travel
+  together. Free-cornered scaffolds need the same rule.
+- Tests (tab tests: insert each artifact, auto-weld on corner and outline, follow, bead slide, Alt-drag, right-click
+  unweld, polygon warning, Utilities > Artifacts list and display, Template... groups, artifacts absent from Draw and
+  Patterns; Node: artifacts folder). Checklist lines in a new section. Docs and help wait, as agreed.
+
+### Open, to explore after it is built
+
+- Circle behaviour when dragging an attached handle (bead, or pull the circle).
+- Whether rectangle and polygon, or circle and ellipse, should become one artifact each.
+- Artifact management proper: making your own (for example from a figure layer), editing, archiving.
 
 ## Phase 6b as built
 
