@@ -1,0 +1,8 @@
+/* tests/stages/stageList.mjs
+   ------------------------------------------------------------
+   The tab-test stages kept in their own files, in the order the full
+   run (tests/tabSwitch.mjs) takes them. Each can also run alone with
+   npm run test:stage -- <part of its file name> (tests/tabStage.mjs).
+   A new phase adds its stage here as a file of its own (2026-12-04).
+   ------------------------------------------------------------ */
+export const STAGE_FILES = ["scaffoldArtifacts.mjs", "templates.mjs"];

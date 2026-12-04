@@ -1,0 +1,145 @@
+/* tests/stages/scaffoldArtifacts.mjs
+   ------------------------------------------------------------
+   One stage of the tab-switch test, kept in its own file so it can
+   run alone (npm run test:stage -- scaffoldArtifacts) as well as within the
+   full run (npm run test:tabs). Self-contained: it starts from a new
+   figure and leaves nothing behind.
+   ------------------------------------------------------------ */
+/* Phase A1 (2026-12-03): scaffold artifacts. Template... has Guides and
+   Artifacts; a handle dropped on a scaffold corner or outline attaches
+   (welds) by itself; moving or resizing the scaffold carries what is
+   attached; an outline attachment slides like a bead; Alt-drag pulls a
+   handle loose; right-clicking a weld mark in normal mode removes it; a
+   tied Parabola corner travels together; a grid carries every attached
+   layer; changing a polygon's sides warns; Utilities > Artifacts lists
+   and shows them; artifacts stay out of Draw, Insert and Patterns. */
+
+export const title = "scaffold artifacts";
+
+/* run: t is { page, problems, newFigure, plainParabola } from the runner. */
+export async function run({ page, problems, newFigure, plainParabola }) {
+  const box = () => page.evaluate(() => { const b = document.getElementById("interaction-layer").getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
+  const at  = async (x, y) => { const r = await box(); return [r[0] + x * r[2] / 800, r[1] + y * r[3] / 800]; };
+  const pull = async (x0, y0, x1, y1, alt = false) => {
+    const a = await at(x0, y0), b = await at(x1, y1);
+    if (alt) await page.keyboard.down("Alt");
+    await page.mouse.move(...a); await page.mouse.down(); await page.mouse.move(...b, { steps: 8 }); await page.mouse.up();
+    if (alt) await page.keyboard.up("Alt");
+    await page.waitForTimeout(250);
+  };
+  const pick = async (i) => { await page.locator(`#figure-sidebar .figure-layer-row[data-layer="${i}"] .figure-layer-number`).click(); await page.waitForTimeout(300); };
+  const state = () => page.evaluate(() => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    return { roles: t.figure.layers.map((l) => l.role),
+             h: t.instances.map((i) => i.params.points.map((p) => ({ x: p.x, y: p.y }))),
+             welds: (t.figure.welds || []).length,
+             points: t.figure.points.map((p) => ({ n: p.n, layer: p.layer, slide: !!p.slide, auto: !!p.auto, x: p.x, y: p.y })),
+             note: document.getElementById("figureWeldNotice")?.textContent || "" };
+  });
+  const slider = (value) => page.evaluate((v) => { const r = document.querySelector("#action input[type=range]");
+    r.value = v; r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); }, value);
+  const near = (a, b, tol = 0.6) => Math.hypot(a.x - b.x, a.y - b.y) <= tol;
+  const issues = [];
+
+  await newFigure();
+  const groups = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect optgroup")].map((g) => g.label + ":" + [...g.children].map((o) => o.value).join(",")));
+  if (groups.length !== 2 || !groups[0].startsWith("Guides:") || !/artifact:scaffoldRectangle.*artifact:scaffoldGrid.*artifact:boundingBox/.test(groups[1])) issues.push("template groups " + JSON.stringify(groups));
+
+  // Rectangle + Parabola: attach at a corner, follow, resize, bead, Alt, right-click.
+  await page.selectOption("#figureTemplateSelect", "artifact:scaffoldRectangle"); await page.waitForTimeout(400);
+  await plainParabola(); await page.waitForTimeout(400);
+  await pull(50, 50, 255, 247);
+  let s1 = await state();
+  if (s1.roles.join() !== "scaffold,stitch" || s1.welds !== 1 || s1.note !== "Attached." || !near(s1.h[1][0], { x: 250, y: 250 }) || !s1.points.every((p) => p.auto)) issues.push("attach corner " + JSON.stringify(s1));
+  await pull(350, 350, 548, 453);
+  await pick(0); await pull(550, 450, 600, 500);
+  let s2 = await state();
+  if (!near(s2.h[1][4], s2.h[0][2])) issues.push("rectangle corner carries the parabola " + JSON.stringify(s2.h));
+  await slider(50); await page.waitForTimeout(400);
+  let s3 = await state();
+  if (!near(s3.h[1][0], s3.h[0][0]) || !near(s3.h[1][4], s3.h[0][2])) issues.push("size slider carries the parabola " + JSON.stringify(s3.h));
+  await pick(1);
+  const left = { x: (s3.h[0][0].x + s3.h[0][3].x) / 2, y: (s3.h[0][0].y + s3.h[0][3].y) / 2 };
+  await pull(s3.h[1][1].x, s3.h[1][1].y, left.x + 6, left.y);
+  let s4 = await state();
+  const bead = s4.points.find((p) => p.slide);
+  if (!bead || s4.note !== "Attached (slides)." || !near(s4.h[1][1], left, 1)) issues.push("attach to a side " + JSON.stringify({ note: s4.note, h: s4.h[1][1], left, bead }));
+  await pull(left.x, left.y, left.x + 30, left.y + 15);
+  let s5 = await state();
+  const b5 = s5.points.find((p) => p.slide);
+  if (!b5 || !near(s5.h[1][1], b5, 0.6) || Math.abs(s5.h[1][1].x - left.x) > 0.6) issues.push("bead slides along the side " + JSON.stringify({ h: s5.h[1][1], bead: b5, left }));
+  await pull(s5.h[1][0].x, s5.h[1][0].y, s5.h[1][0].x - 60, s5.h[1][0].y - 60, true);
+  let s6 = await state();
+  if (s6.welds !== s5.welds - 1 || s6.note !== "Pulled loose." || s6.points.length !== s5.points.length - 2) issues.push("alt pulls loose " + JSON.stringify({ before: s5.welds, after: s6.welds, note: s6.note }));
+  const mark = s6.points.find((p) => p.layer === 0 && !p.slide);
+  const m = await at(mark.x, mark.y); await page.mouse.click(...m, { button: "right" }); await page.waitForTimeout(300);
+  let s7 = await state();
+  if (s7.welds !== s6.welds - 1 || s7.note !== "Weld removed.") issues.push("right-click removes a weld " + JSON.stringify({ before: s6.welds, after: s7.welds, note: s7.note }));
+
+  // Circle / Ellipse: attach to the rim, slide, widen; the handle stays on the rim.
+  await newFigure();
+  await page.selectOption("#figureTemplateSelect", "artifact:scaffoldEllipse"); await page.waitForTimeout(400);
+  await plainParabola(); await page.waitForTimeout(400);
+  await pull(350, 350, 552, 400);
+  await pull(550, 400, 560, 330);
+  await pick(0); await pull(550, 400, 600, 400);
+  const e = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const p = t.instances[0].params; return { c: p.center, rx: p.rx, ry: p.ry, h: t.instances[1].params.points[4] }; });
+  const onRim = Math.abs(((e.h.x - e.c.x) / e.rx) ** 2 + ((e.h.y - e.c.y) / e.ry) ** 2 - 1);
+  if (Math.abs(e.rx - 200) > 0.5 || Math.abs(e.ry - 200) > 0.5 || onRim > 0.02 || e.h.y > 395) issues.push("ellipse rim bead " + JSON.stringify({ e, onRim }));
+
+  // A tied Parabola corner travels together (fixed with this phase).
+  await newFigure();
+  await plainParabola(); await page.waitForTimeout(400);
+  await pull(50, 350, 52, 349);
+  await pull(50, 350, 120, 300);
+  const tie = (await state()).h[0];
+  if (!near(tie[1], tie[3])) issues.push("tied corner splits " + JSON.stringify(tie));
+
+  // Grid: two attachments; dragging one carries the grid and the other.
+  await newFigure();
+  await page.selectOption("#figureTemplateSelect", "artifact:scaffoldGrid"); await page.waitForTimeout(400);
+  await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
+  await pull(200, 200, 352, 348);
+  await pull(400, 400, 451, 452);
+  const g0 = (await state()).h[1];
+  await pull(g0[0].x, g0[0].y, g0[0].x - 50, g0[0].y);
+  const g1 = (await state()).h[1];
+  if (!near(g1[0], { x: 300, y: 350 }, 1) || !near(g1[1], { x: 400, y: 450 }, 1) || !near(g1[2], { x: 350, y: 400 }, 1)) issues.push("grid carries both attachments " + JSON.stringify({ g0, g1 }));
+
+  // Polygon: changing the sides warns. Bounding box (artifact): a scaffold rectangle.
+  await newFigure();
+  await page.selectOption("#figureTemplateSelect", "artifact:scaffoldPolygon"); await page.waitForTimeout(400);
+  await slider(7); await page.waitForTimeout(400);
+  const p7 = await state();
+  if (p7.h[0].length !== 7 || !/re-formed/.test(p7.note)) issues.push("polygon sides warning " + JSON.stringify({ n: p7.h[0].length, note: p7.note }));
+  await plainParabola(); await page.waitForTimeout(300);
+  await page.selectOption("#figureTemplateSelect", "artifact:boundingBox"); await page.waitForTimeout(400);
+  const bb = await state();
+  if (bb.roles[2] !== "scaffold" || bb.h[2].length !== 4 || !near(bb.h[2][0], { x: 50, y: 50 }) || !near(bb.h[2][2], { x: 350, y: 350 })) issues.push("bounding box artifact " + JSON.stringify({ roles: bb.roles, h: bb.h[2] }));
+
+  // Kept out of Draw, Insert and Patterns.
+  const kept = await page.evaluate(async () => {
+    const { listInsertableObjects } = await import("/ui/figures/figureLayers.js");
+    const { drawCategories } = await import("/ui/patterns/patternCategories.js");
+    return { insert: listInsertableObjects().filter((o) => o.key.startsWith("scaffold")).length,
+             categories: drawCategories(window.drawRegistry).includes("artifacts") };
+  });
+  if (kept.insert || kept.categories) issues.push("artifacts leak into lists " + JSON.stringify(kept));
+
+  // Utilities > Artifacts: one card, five pictures; clicking one shows it with its controls.
+  await page.click("#utilities-tab"); await page.waitForTimeout(800);
+  await page.locator("#subtabs button", { hasText: "Artifacts" }).click(); await page.waitForTimeout(1500);
+  const list = await page.evaluate(() => ({ frames: document.querySelectorAll("#text .frame, #text .category-frame").length,
+    items: document.querySelectorAll("#text .item").length, pictures: [...document.querySelectorAll("#text img")].filter((i) => i.src.startsWith("data:image/png")).length }));
+  await page.locator("#text .item").nth(4).click(); await page.waitForTimeout(800);
+  const shown = await page.evaluate(() => ({ text: document.getElementById("text").innerText, sliders: document.querySelectorAll("#action input[type=range]").length,
+    canvasShown: !!document.querySelector("#sketchpad canvas") }));
+  await page.click("#artifactsBack"); await page.waitForTimeout(800);
+  const back = await page.evaluate(() => document.querySelectorAll("#text .item").length);
+  if (list.items !== 5 || list.pictures !== 5 || !/scaffoldRectangle/.test(shown.text) || shown.sliders < 1 || !shown.canvasShown || back !== 5) {
+    issues.push("utilities artifacts " + JSON.stringify({ list, shown: { ...shown, text: shown.text.slice(0, 80) }, back }));
+  }
+  await page.click("#figures-tab"); await page.waitForTimeout(800);
+
+  if (issues.length) problems.push("[scaffold artifacts] " + issues.join(" | "));
+}

@@ -28,6 +28,7 @@
     "test:node": "node tests/nodeSmoke.mjs",
     "test:scripts": "node tests/scriptOrder.mjs",
     "test:regression": "node tests/regression.mjs",
+    "test:stage": "node tests/tabStage.mjs",
     "test:errors": "node tests/errorReport.mjs",
     "test:history": "node tests/scriptHistory.mjs",
     "test:ideabook": "node tests/ideabook.mjs",
