@@ -26,8 +26,6 @@ checks were removed (the test suite covers them); section 19 is new.
 ## 8. Figures
 - [ ] FG7 Right-click a layer's number: the menu has four items, Color..., Keep this layer on top, Break apart, Delete layer (Use layer as scaffold and Leave layer out of image are gone; scaffolds are artifacts now, section 22)
 - [ ] FG8 Color...: pick a color; the number's chip changes as you pick, or at the latest when the chooser closes, without clicking anything else
-- [ ] T12a Right-click layer 1's number > Keep this layer on top, then click layer 2: layer 2 on top while chosen, layer 1 above layer 3
-- [ ] T12b Save As..., close, reopen: the kept order is saved; clicks alone did not change the file
 - [ ] FG1d The weld mark on a handle reads as a + (larger than the handle's dot), not a white ring
 - [ ] FG1e Move one welded member so the discs no longer meet: the weld mark turns red
 - [ ] FG4 Figures Commands (top left) > Hit radius: change it and press Tab; clicks in Points Mode pick from that distance
@@ -116,7 +114,8 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] S17 Stringify Parametrics
 - [ ] S18 Add animation similar to sweep
 - [ ] S19 Side panel bug: where the canvas runs under a side panel (Insert..., Commands), the canvas takes the mouse (its z-index, 2010, is above the panel's); hover and clicks there do nothing and the active layer's handles show through. Fix: lower #interaction-layer's z-index in css/overlay.css to just above its neighbouring canvases
-- [ ] S20 Remove Keep this layer on top from the layer menu (stacking shows only in Show All, Final and the image, and barely matters there); keep drawOrder in the figure data so saved figures draw the same
+- [ ] S20 Remove Keep this layer on top from the layer menu (stacking shows only in Show All, Final and the image, and barely matters there); keep drawOrder in the figure data so saved figures draw the same. When done, FG7 and FG5a list three items (T12a and T12b, its checks, dropped 4 December)
+- [ ] S21 Keep the reading place: one helper, keepScroll(element, key) in ui/uiUtilities.js, writes each long view's scroll position through to a declared uiState.scroll map and restores it when the view is rebuilt. Home > Help keys it by page path (each page keeps its own place); then To Do, Errors, Notes, and the Draw, Patterns and Gallery category lists. For the session only
 
 ## 22. Phase A1: scaffold artifacts (3 December)
 
