@@ -2719,19 +2719,17 @@ stage = "grouped caption menu";
              items: [...(menu?.querySelectorAll(".caption-menu-item") || [])].map((e) => e.innerText.trim()),
              right: menu ? menu.classList.contains("opens-right") && menu.getBoundingClientRect().left > 300 : false };
   });
-  await page.locator(".caption-menu-item", { hasText: "Use layer as scaffold" }).click(); await page.waitForTimeout(300);
-  const role = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[0].role);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
-      || JSON.stringify(layerMenu.items) !== '["Colour...","Keep this layer on top","Use layer as scaffold","Leave layer out of image","Break apart","Delete layer"]'
-      || role !== "scaffold") {
-    problems.push("[layer menu] " + JSON.stringify({ layerMenu, role }));
+      || JSON.stringify(layerMenu.items) !== '["Color...","Keep this layer on top","Break apart","Delete layer"]') {
+    problems.push("[layer menu] " + JSON.stringify({ layerMenu }));
   }
-  // Caption > Layer... opens the same menu (now saying "for stitching").
+  // Caption > Layer... opens the same menu.
   await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
   await page.locator(".caption-menu-item", { hasText: "Layer..." }).click(); await page.waitForTimeout(300);
   const viaCaption = await page.evaluate(() => [...document.querySelectorAll(".caption-menu-item")].map((e) => e.innerText.trim()));
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
-  if (!viaCaption.includes("Use layer for stitching") || !viaCaption.includes("Delete layer")) problems.push("[layer menu via caption] " + JSON.stringify(viaCaption));
+  if (!viaCaption.includes("Color...") || !viaCaption.includes("Delete layer")) problems.push("[layer menu via caption] " + JSON.stringify(viaCaption));
 
   // Commands panel > Editing (every figure): written through at once; a
   // bad radius is named and put back.

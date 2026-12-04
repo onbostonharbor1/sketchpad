@@ -10,9 +10,9 @@
    buildParameterControls() the Draw tab uses.
 
    Right-click a layer's number: that layer is chosen and the layer menu
-   opens beside it (figureLayerMenu.js: Colour..., Keep on top, scaffold,
-   image, Break apart, Delete layer). Before 2026-12-02 the right-click
-   opened only the colour chooser, which is now the menu's first item.
+   opens beside it (figureLayerMenu.js: Color..., Keep on top,
+   Break apart, Delete layer). Before 2026-12-02 the right-click
+   opened only the color chooser, which is now the menu's first item.
 
    Exports:
      renderLayerPanel(tabId)  (layer numbers in the sidebar, heading and
@@ -86,19 +86,25 @@ export function renderLayerPanel(tabId) {
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
-      num.title = "Right-click for this layer's menu (colour, on top, scaffold, image, break apart, delete)";
+      num.title = "Right-click for this layer's menu (color, on top, break apart, delete)";
 
-      // Hidden native color picker, opened by the layer menu's Colour... item.
+      // Hidden native color picker, opened by the layer menu's Color... item.
       const picker = document.createElement("input");
       picker.type  = "color";
       picker.value = layer.color;
       picker.style.cssText = "position:absolute; width:0; height:0; opacity:0; pointer-events:none;";
-      picker.oninput = () => {
+      // The strip can be rebuilt while the chooser is open, so the chip to
+      // repaint is found afresh by its row's data-layer, not held from here.
+      // Both events: some choosers send only change, when they close.
+      const applyColor = () => {
         layer.color = picker.value;
-        num.style.background = layer.color;
-        num.style.color      = textColorOn(layer.color);
+        const chip = document.querySelector('#figure-sidebar .figure-layer-row[data-layer="' + i + '"] .figure-layer-number') || num;
+        chip.style.background = layer.color;
+        chip.style.color      = textColorOn(layer.color);
         redrawFigure(tabId);
       };
+      picker.oninput  = applyColor;
+      picker.onchange = applyColor;
       num.oncontextmenu = (e) => {
         e.preventDefault();       // no browser menu
         // Choosing the layer rebuilds the strip, so the menu is anchored to

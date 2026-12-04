@@ -24,8 +24,8 @@ checks were removed (the test suite covers them); section 19 is new.
 ## 7. Curve library and shape palette
 
 ## 8. Figures
-- [ ] T6g Right-click a layer's number > Leave layer out of image: its number gets a dashed box; its nails are left out of Save image for Snagit
-- [ ] F6a Right-click an ordinary layer's number > Use layer as scaffold: its number goes italic; it shows with Show All but not in Final or the image
+- [ ] FG7 Right-click a layer's number: the menu has four items, Color..., Keep this layer on top, Break apart, Delete layer (Use layer as scaffold and Leave layer out of image are gone; scaffolds are artifacts now, section 22)
+- [ ] FG8 Color...: pick a color; the number's chip changes as you pick, or at the latest when the chooser closes, without clicking anything else
 - [ ] T12a Right-click layer 1's number > Keep this layer on top, then click layer 2: layer 2 on top while chosen, layer 1 above layer 3
 - [ ] T12b Save As..., close, reopen: the kept order is saved; clicks alone did not change the file
 - [ ] FG1d The weld mark on a handle reads as a + (larger than the handle's dot), not a white ring
@@ -82,7 +82,7 @@ checks were removed (the test suite covers them); section 19 is new.
 - [ ] Z1 Any script that writes its own text and returns nothing (Regenerate thumbnails, Thumbnail size, Thumbnails on or off) keeps that text; one that writes nothing still shows "(Script executed — no HTML returned)"
 
 ## 19. Changed 2 December
-- [ ] FG5a With layer 2 chosen, right-click layer 1's number: layer 1 is chosen and a menu opens beside it (Colour..., Keep this layer on top, Use layer as scaffold, Leave layer out of image, Break apart, Delete layer); Colour... opens the colour chooser; caption menu v > Layer... opens the same menu
+- [ ] FG5a With layer 2 chosen, right-click layer 1's number: layer 1 is chosen and a menu opens beside it (Color..., Keep this layer on top, Break apart, Delete layer); Color... opens the color chooser and the number's chip changes color as you pick; caption menu v > Layer... opens the same menu
 - [ ] FG6 Figures Commands (top left): an Editing section with Hit radius and Weld snap radius only; type 150 and press Tab: a red line names it and the box goes back
 - [ ] T6i Open that PNG in Snagit, resize and tile it as you normally do: the crosshair centres stay sharp
 - [ ] W1 Tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: both sides stay joined (Welding walk-through, Walk-through 3)
