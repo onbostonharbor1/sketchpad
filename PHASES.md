@@ -37,11 +37,12 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | T6 | Curve library (9 curves) and shape palette (rectangle, polygon, ellipse) | Built on `claude/tier-a` |
 | T5 | Home > Help (Design, Reflections, Build Documents), lists from the folders (manifests are notes only), comment sweep | Built on `claude/tier-a` |
 | A1 | Scaffold artifacts: templates that other layers weld to by being dropped on them (see "Phase A1: scaffold artifacts") | Built 2026-12-03 on `claude1`; hand checks in Home > To Do section 22; docs and help deferred |
+| A2 | Templates: Parabola button joins its corner; alignment grid guide with snapping (Shift drags freely); Flatten into artifact (one shape from a figure, four corners reshape it; `flatArtifact`, files in `utilities/artifacts/flat/`) | Built 2026-12-04 on `claude1`; hand checks in Home > To Do section 23; docs and help deferred |
 
 ## Remaining (decided with Barry, 3 December 2026)
 
 1. Undo / redo.
-2. Templates phase: alignment grids (Barry to define), alignment marks, scaffolding with one-way attachment and release,
+2. Templates phase: alignment grids (built 2026-12-04, A2), alignment marks, scaffolding with one-way attachment and release,
    asset manager, and whether an object placed on a template follows it when the template moves.
 3. Review of near-neighbour nails before output.
 4. Badges, as a Home category.

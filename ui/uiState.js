@@ -155,6 +155,11 @@ export const uiState = {
     // Figures Commands > Weld snap radius.
     snapRadius: 10,
 
+    // The flattened artifacts (templates made with caption > Flatten into
+    // artifact...), read from utilities/artifacts/flat/: [{ file, data }].
+    // Filled by loadFlatArtifacts() (figures/figureFlatten.js).
+    flatArtifacts: [],
+
     saved: null
   },
 

@@ -4,7 +4,8 @@
    ============================================================
    Role:
      Ready-made guide shapes to draw against: a rectangle, a circle, a
-     ruler, and a rectangle round everything already drawn (bounding
+     ruler, the alignment grid (alignmentGrid.js, which also snaps
+     handles), and a rectangle round everything already drawn (bounding
      box). A template is an ordinary layer whose role is "guide": it is
      drawn in grey, it is never in the nail image (figureImage.js takes only
      "stitch" layers), and Show All and Final leave it out
@@ -39,6 +40,8 @@ import { drawLine } from "/draw/drawUtilities.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { insertLayer, selectLayer, setLayerVisible } from "./figureLayers.js";
 import { ARTIFACTS } from "/utilities/artifacts/artifacts.js";
+import { alignmentGrid } from "./alignmentGrid.js";
+import { flatParams } from "./figureFlatten.js";
 
 const GUIDE_COLOR = "#8a8a8a";
 
@@ -46,6 +49,7 @@ export const TEMPLATE_CHOICES = [
   { value: "guideRectangle", label: "Rectangle" },
   { value: "guideCircle",    label: "Circle" },
   { value: "guideRuler",     label: "Ruler" },
+  { value: "alignmentGrid",  label: "Alignment grid" },
   { value: "boundingBox",    label: "Bounding box" }
 ];
 
@@ -155,7 +159,7 @@ const guideRuler = {
   }
 };
 
-const TEMPLATES = { guideRectangle, guideCircle, guideRuler };
+const TEMPLATES = { guideRectangle, guideCircle, guideRuler, alignmentGrid };
 
 
 /* registerTemplates: adds the template objects to the draw registry (for Figures only). */
@@ -204,6 +208,14 @@ export function insertTemplate(tabId, choice) {
   if (!ts || !ts.figure) return -1;
   const f = ts.figure;
 
+  // A flattened artifact (figureFlatten.js): its shape copied into the layer.
+  if (choice.startsWith("flat:")) {
+    const params = flatParams(choice.slice("flat:".length));
+    if (!params) { window.alert("That flattened artifact is no longer there."); return -1; }
+    insertLayer(tabId, "flatArtifact", { params });
+    return f.layers.length - 1;
+  }
+
   // Phase A1: a scaffold artifact (utilities/artifacts/), always made new.
   if (choice.startsWith("artifact:")) {
     const key = choice.slice("artifact:".length);
@@ -227,6 +239,16 @@ export function insertTemplate(tabId, choice) {
       role: "guide"
     });
     return f.layers.length - 1;
+  }
+
+  // One alignment grid per figure: the one already there is shown and chosen.
+  if (choice === "alignmentGrid") {
+    const there = f.layers.findIndex((l) => l && !l.deleted && l.id === "alignmentGrid");
+    if (there >= 0) {
+      if (!f.layers[there].visible) setLayerVisible(tabId, there, true);
+      selectLayer(tabId, there);
+      return there;
+    }
   }
 
   // A hidden copy of the same template comes back rather than a new one.

@@ -71,7 +71,7 @@ export function renderLayerPanel(tabId) {
       const row = document.createElement("div");
       row.className = "figure-layer-row";
       row.dataset.layer = String(i);          // the layer menu finds the row by this
-      row.title = reg?.name || layer.id;      // the tooltip names the object
+      row.title = layer.params?.title || reg?.name || layer.id;      // the tooltip names the object (a flattened template by its own name)
       row.style.cssText =
         "display:flex; align-items:center; justify-content:center; width:100%; padding:1px 4px; cursor:pointer;" +
         (i === figure.activeLayer ? " background:rgba(0,0,0,0.18); font-weight:bold;" : "");
@@ -251,7 +251,7 @@ export function updateLayerInfo(tabId) {
   const reg = window.drawRegistry?.[layer.id];
   // · is the middle dot character.
   const ruler = rulerText(layer);       // a ruler shows its length here
-  label.textContent = "Layer " + (figure.activeLayer + 1) + " · " + (reg?.name || layer.id) + (ruler ? " · " + ruler : "");
+  label.textContent = "Layer " + (figure.activeLayer + 1) + " · " + (layer.params?.title || reg?.name || layer.id) + (ruler ? " · " + ruler : "");
   box.checked  = layer.visible;
   box.disabled = false;
 

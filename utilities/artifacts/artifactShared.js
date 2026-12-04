@@ -22,6 +22,7 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
+import { drawState } from "/draw/drawState.js";
 
 export const SCAFFOLD_COLOR = "#2f7fb5";   // a quiet blue, so a scaffold reads as "not stitching"
 export const MARKER_HALF    = 4;           // half the side of an attach-point square, in pixels
@@ -29,6 +30,7 @@ export const MARKER_HALF    = 4;           // half the side of an attach-point s
 
 /* drawAttachMarker: a small hollow square centred on pt. */
 export function drawAttachMarker(pt, color) {
+  if (drawState.record) return;         // being flattened: a marker is not part of the shape
   const h = MARKER_HALF;
   const a = { x: pt.x - h, y: pt.y - h }, b = { x: pt.x + h, y: pt.y - h };
   const c = { x: pt.x + h, y: pt.y + h }, d = { x: pt.x - h, y: pt.y + h };

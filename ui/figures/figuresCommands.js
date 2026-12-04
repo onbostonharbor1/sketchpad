@@ -14,7 +14,8 @@
    it was one flat list of 23):
      Help, Notes          the shared items every tab has; grayed when
                           there is nothing to show
-     FIGURE   Save, Save As... (figuresSave.js); Copy, Archive, Reset
+     FIGURE   Save, Save As... (figuresSave.js); Copy; Flatten into
+              artifact... (figureFlatten.js, 2026-12-04); Archive, Reset
               (Archive and Reset need a saved figure); Show Script
               (grayed: not built yet)
      LAYER    Layer...  opens the layer menu for the active layer
@@ -50,6 +51,7 @@ import { uiState }                  from "/ui/uiState.js";
 import { redrawFigure }                    from "./figureDraw.js";
 import { saveFigureTab, saveFigureAs, isSavedFigure, copyFigureTab, resetFigureTab, archiveFigureTab } from "./figuresSave.js";
 import { hasUnsavedChanges }       from "./figureModel.js";
+import { flattenFigure }           from "./figureFlatten.js";
 
 
 /* ============================================================
@@ -215,6 +217,12 @@ export async function getFiguresCaptionMenuItems(title) {
     tooltip:  "Opens a copy of this figure in a new subtab. The copy is unsaved.",
     onClick:  () => copyFigureTab(uiState.figures.activeSubtab)
   };
+  const flattenItem = {
+    label:    "Flatten into artifact...",
+    disabled: !hasFigure,
+    tooltip:  "Makes a template of your own: everything drawn (guides left out) becomes one artifact, offered in Template... > Artifacts. The figure is not changed.",
+    onClick:  () => flattenFigure(uiState.figures.activeSubtab)
+  };
   const archiveItem = {
     label:    "Archive",
     disabled: !isSavedFigure(ts0),
@@ -244,6 +252,7 @@ export async function getFiguresCaptionMenuItems(title) {
     saveItem,
     saveAsItem,
     copyItem,
+    flattenItem,
     archiveItem,
     resetItem,
     later("Show Script"),

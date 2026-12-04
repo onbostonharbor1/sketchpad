@@ -62,6 +62,9 @@ import {
   hasUnsavedChanges
 }                             from "./figureModel.js";
 import { disarmInteractor } from "/ui/interactor.js";
+import { weldHandleDrop }   from "./figureWelds.js";
+import { loadFlatArtifacts, fillFlatOptions } from "./figureFlatten.js";
+import { uiState }          from "/ui/uiState.js";
 
 
 /* ============================================================
@@ -198,7 +201,7 @@ function addCaptionTools(tabId) {
   // [button text, registry key, tooltip]
   const tools = [
     ["Line",      "drawLine",  "Insert a line as a new layer"],
-    ["Parabola",  "parabola",  "Insert a parabola (curve-stitch between two arms) as a new layer"]
+    ["Parabola",  "parabola",  "Insert a parabola (curve-stitch between two arms) as a new layer. Its corner is joined: Alt-drag the corner, or right-click its weld mark, to part the arms"]
   ];
 
   // "const [a, b, c] of list" unpacks each three-element entry into names.
@@ -208,7 +211,17 @@ function addCaptionTools(tabId) {
     b.id = "figureInsert_" + key;     // the tests find the buttons by these ids
     b.textContent = label;
     b.title = tip;
-    b.onclick = () => insertLayer(tabId, key);
+    b.onclick = () => {
+      insertLayer(tabId, key);
+      // The Parabola button's parabola comes with its corner joined (Barry,
+      // 2026-12-04): its two corner handles (1, line1_pt2, and 3, line2_pt1)
+      // are welded, as if the corner had been dropped on itself. The Draw
+      // tab's Parabola and the Insert panel's are not joined.
+      if (key === "parabola") {
+        const figure = uiState.figures.tabs[tabId].figure;
+        weldHandleDrop(tabId, figure.layers.length - 1, 1);
+      }
+    };
     mid.appendChild(b);
   }
   // Templates: guide shapes to draw against (figureTemplates.js).
@@ -219,6 +232,10 @@ function addCaptionTools(tabId) {
   tpl.innerHTML = "<option value=''>Template...</option>" +
     "<optgroup label='Guides'>" + options(TEMPLATE_CHOICES) + "</optgroup>" +
     "<optgroup label='Artifacts'>" + options(ARTIFACT_CHOICES) + "</optgroup>";
+  // The flattened artifacts join the Artifacts group: those known now,
+  // then again once the list has been read afresh (figureFlatten.js).
+  setTimeout(fillFlatOptions, 0);
+  loadFlatArtifacts().then(fillFlatOptions);
   tpl.onchange = () => {
     const choice = tpl.value;
     tpl.value = "";

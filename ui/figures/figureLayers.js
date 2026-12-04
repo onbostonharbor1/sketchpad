@@ -73,7 +73,8 @@ import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
-import { weldHandleDrop, detachHandle } from "./figureWelds.js";
+import { weldHandleDrop, detachHandle, hasWeldTargetNear } from "./figureWelds.js";
+import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform }     from "/draw/drawTransform.js";
@@ -232,6 +233,15 @@ function wireInstance(tabId, instance, layer, index) {
   // Phase A1: pressing a handle with Alt held pulls it loose from its welds.
   instance.onGrab = (h, { alt } = {}) => {
     if (alt && detachHandle(tabId, index, h)) { showWeldNotice("Pulled loose."); redrawFigure(tabId); }
+  };
+  // 2026-12-04: while a handle is dragged, the alignment grid pulls it onto
+  // a line or intersection, unless something it would weld to is nearer
+  // at hand (a scaffold under the grid stays reachable). The grid's own
+  // origin does not snap.
+  instance.snapPoint = (h, at) => {
+    if (instance.alignmentGrid) return at;
+    if (hasWeldTargetNear(tabId, index, h, at)) return at;
+    return snapToAlignmentGrid(uiState.figures.tabs[tabId], at);
   };
   // Phase 8 next pass: a handle dropped on another handle welds there;
   // Phase A1: or on a scaffold, which attaches it. Alt held: no weld.

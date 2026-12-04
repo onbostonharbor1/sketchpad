@@ -30,6 +30,11 @@ export let drawState = {
   // position of every stitch end is pushed here, so a figure without discs
   // can still be printed as nails. Null except while a figure layer draws.
   collect: null,
+  // Flattening (2026-12-04, ui/figures/figureFlatten.js): null, or a list
+  // that drawLine and drawCircle push every line onto, as { a, b } in canvas
+  // space (a circle as 48 short lines). While it is set, attach-point
+  // markers are not drawn, so they do not become part of the shape.
+  record: null,
   // Stepping view (Tier A step 2, ui/draw/drawStep.js): null, or
   // { limit, count, lines, box, redraw, activeLayer, onlyActive, counting,
   // layer }. While set (and counting is not false), drawLine counts every line, draws

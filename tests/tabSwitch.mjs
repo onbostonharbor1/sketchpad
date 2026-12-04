@@ -228,11 +228,18 @@ const blank = await inked();
 await page.click("#figureInsert_drawLine");
 await page.waitForTimeout(400);
 const one = await inked();
-await page.click("#figureInsert_parabola");
+// A Parabola with its corner not joined, as the Insert panel makes it. The
+// Parabola button's parabola has its corner welded (2026-12-04, tested in
+// the templates stage); the older stages count discs and welds from none.
+const plainParabola = () => page.evaluate(async () => {
+  const { insertLayer } = await import("/ui/figures/figureLayers.js");
+  insertLayer(uiState.figures.activeSubtab, "parabola");
+});
+await plainParabola();
 await page.waitForTimeout(400);
 await page.selectOption("#figureInsertSelect", { index: 2 });
 await page.waitForTimeout(400);
-await page.click("#figureInsert_parabola");
+await plainParabola();
 await page.waitForTimeout(400);
 const many = await inked();
 const lay = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.map(l => l.id));
@@ -335,7 +342,7 @@ await page.waitForTimeout(300);
 await page.click("#createFigureButton");
 await page.waitForTimeout(500);
 await page.click("#figureInsert_drawLine");
-await page.click("#figureInsert_parabola");
+await plainParabola();
 await page.waitForTimeout(400);
 if ((await page.locator("#figureNumbersButton").count()) !== 0) problems.push("[points mode] Numbers button still present");
 if ((await page.locator("#figureModeButton").count()) !== 0) problems.push("[points mode] old Points Mode button still present");
@@ -643,7 +650,7 @@ if ((await points()).length !== nDiscs + 1) problems.push("[points slip] a click
 stage = "hide active layer";
 await page.uncheck("#figureModeCheck");
 await page.waitForTimeout(300);
-await page.click("#figureInsert_parabola");
+await plainParabola();
 await page.waitForTimeout(300);
 const layerState = () => page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
@@ -1441,7 +1448,7 @@ const thumbsSent = [];
 await page.route("**/dispatch", async (route) => {
   const sent = JSON.parse(route.request().postData());
   if (sent.requestName === "writeThumbnail") thumbsSent.push(sent);
-  else if (sent.requestName !== "manifestMaintenance") sentSave = sent;      // the rebuild that follows a save is not the save
+  else if (sent.requestName !== "manifestMaintenance" && sent.requestName !== "listFlatArtifacts") sentSave = sent;      // the rebuild that follows a save is not the save, nor the artifact list the caption reads
   if (sent.requestName === "saveFigure") storedFigure = sent.payload.figure;
   await route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" },
                         body: JSON.stringify({ request: "saveFigure", status: "ok" }) });
@@ -2662,7 +2669,7 @@ stage = "stitch groups in a figure layer";
 stage = "stepping in figures";
 await newFigure();
 await page.click("#figureInsert_drawLine"); await page.waitForTimeout(300);
-await page.click("#figureInsert_parabola"); await page.waitForTimeout(300);
+await plainParabola(); await page.waitForTimeout(300);
 await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(400);
 await page.locator(".caption-menu-item", { hasText: "Step through the drawing" }).click(); await page.waitForTimeout(800);
 const stepInfo = () => page.evaluate(async () => {
@@ -2789,7 +2796,7 @@ stage = "scaffold artifacts";
 
   // Rectangle + Parabola: attach at a corner, follow, resize, bead, Alt, right-click.
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldRectangle"); await page.waitForTimeout(400);
-  await page.click("#figureInsert_parabola"); await page.waitForTimeout(400);
+  await plainParabola(); await page.waitForTimeout(400);
   await pull(50, 50, 255, 247);
   let s1 = await state();
   if (s1.roles.join() !== "scaffold,stitch" || s1.welds !== 1 || s1.note !== "Attached." || !near(s1.h[1][0], { x: 250, y: 250 }) || !s1.points.every((p) => p.auto)) issues.push("attach corner " + JSON.stringify(s1));
@@ -2821,7 +2828,7 @@ stage = "scaffold artifacts";
   // Circle / Ellipse: attach to the rim, slide, widen; the handle stays on the rim.
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldEllipse"); await page.waitForTimeout(400);
-  await page.click("#figureInsert_parabola"); await page.waitForTimeout(400);
+  await plainParabola(); await page.waitForTimeout(400);
   await pull(350, 350, 552, 400);
   await pull(550, 400, 560, 330);
   await pick(0); await pull(550, 400, 600, 400);
@@ -2831,7 +2838,7 @@ stage = "scaffold artifacts";
 
   // A tied Parabola corner travels together (fixed with this phase).
   await newFigure();
-  await page.click("#figureInsert_parabola"); await page.waitForTimeout(400);
+  await plainParabola(); await page.waitForTimeout(400);
   await pull(50, 350, 52, 349);
   await pull(50, 350, 120, 300);
   const tie = (await state()).h[0];
@@ -2854,7 +2861,7 @@ stage = "scaffold artifacts";
   await slider(7); await page.waitForTimeout(400);
   const p7 = await state();
   if (p7.h[0].length !== 7 || !/re-formed/.test(p7.note)) issues.push("polygon sides warning " + JSON.stringify({ n: p7.h[0].length, note: p7.note }));
-  await page.click("#figureInsert_parabola"); await page.waitForTimeout(300);
+  await plainParabola(); await page.waitForTimeout(300);
   await page.selectOption("#figureTemplateSelect", "artifact:boundingBox"); await page.waitForTimeout(400);
   const bb = await state();
   if (bb.roles[2] !== "scaffold" || bb.h[2].length !== 4 || !near(bb.h[2][0], { x: 50, y: 50 }) || !near(bb.h[2][2], { x: 350, y: 350 })) issues.push("bounding box artifact " + JSON.stringify({ roles: bb.roles, h: bb.h[2] }));
@@ -2884,6 +2891,95 @@ stage = "scaffold artifacts";
   await page.click("#figures-tab"); await page.waitForTimeout(800);
 
   if (issues.length) problems.push("[scaffold artifacts] " + issues.join(" | "));
+}
+
+/* 2026-12-04: templates. The Figures Parabola button's parabola has its
+   corner joined; the alignment grid snaps a dragged handle to an
+   intersection (or a line), Shift drags freely, a joined corner snaps
+   too, and there is one grid per figure; Flatten into artifact... saves
+   the figure as one artifact, offered in Template... and Utilities >
+   Artifacts, whose corners reshape it with a bisector staying a bisector. */
+stage = "templates: joined parabola, alignment grid, flatten";
+{
+  const box = () => page.evaluate(() => { const b = document.getElementById("interaction-layer").getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
+  const at  = async (x, y) => { const r = await box(); return [r[0] + x * r[2] / 800, r[1] + y * r[3] / 800]; };
+  const pull = async (x0, y0, x1, y1, shift = false) => {
+    const a = await at(x0, y0), b = await at(x1, y1);
+    await page.mouse.move(...a); await page.mouse.down();
+    if (shift) await page.keyboard.down("Shift");
+    await page.mouse.move(...b, { steps: 8 });
+    if (shift) await page.keyboard.up("Shift");
+    await page.mouse.up(); await page.waitForTimeout(250);
+  };
+  const pick = async (i) => { await page.locator(`#figure-sidebar .figure-layer-row[data-layer="${i}"] .figure-layer-number`).click(); await page.waitForTimeout(300); };
+  const handles = (i) => page.evaluate((i) => uiState.figures.tabs[uiState.figures.activeSubtab].instances[i].params.points.map((p) => ({ x: p.x, y: p.y })), i);
+  const near = (a, b, tol = 0.6) => Math.hypot(a.x - b.x, a.y - b.y) <= tol;
+  const issues = [];
+
+  // Joined parabola.
+  await newFigure();
+  await page.click("#figureInsert_parabola"); await page.waitForTimeout(400);
+  const welds0 = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).length);
+  await pull(50, 350, 120, 300);
+  const p1 = await handles(0);
+  if (welds0 !== 1 || !near(p1[1], p1[3]) || near(p1[1], { x: 50, y: 350 })) issues.push("joined parabola " + JSON.stringify({ welds0, p1 }));
+
+  // Alignment grid (50 px, origin 400,400): intersection snap, Shift free, joined corner, one per figure.
+  await page.selectOption("#figureTemplateSelect", "alignmentGrid"); await page.waitForTimeout(400);
+  await pick(0);
+  await pull(350, 350, 247, 204);
+  const g1 = await handles(0);
+  await pull(250, 200, 253, 227, true);
+  const g2 = await handles(0);
+  await pull(120, 300, 104, 246);
+  const g3 = await handles(0);
+  await page.selectOption("#figureTemplateSelect", "alignmentGrid"); await page.waitForTimeout(400);
+  const grids = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.filter((l) => l.id === "alignmentGrid").length);
+  if (!near(g1[4], { x: 250, y: 200 })) issues.push("grid snap " + JSON.stringify(g1[4]));
+  if (near(g2[4], { x: 250, y: 200 }) || near(g2[4], { x: 250, y: 250 })) issues.push("shift drags freely " + JSON.stringify(g2[4]));
+  if (!near(g3[1], { x: 100, y: 250 }) || !near(g3[3], { x: 100, y: 250 })) issues.push("joined corner snaps " + JSON.stringify([g3[1], g3[3]]));
+  if (grids !== 1) issues.push("one grid per figure: " + grids);
+
+  // Flatten: a rectangle with a line across its middle, top to bottom.
+  await newFigure();
+  await page.selectOption("#figureTemplateSelect", "artifact:scaffoldRectangle"); await page.waitForTimeout(400);
+  await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
+  const l0 = await handles(1);
+  await pull(l0[0].x, l0[0].y, 400, 252); await pull(l0[1].x, l0[1].y, 400, 448);
+  const answer = (d) => d.type() === "prompt" ? d.accept("Test flattened box") : d.accept();
+  page.on("dialog", answer);
+  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+  await page.locator(".caption-menu-item", { hasText: "Flatten into artifact..." }).click(); await page.waitForTimeout(1500);
+  page.off("dialog", answer);
+  const option = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect option.flat")].map((o) => o.value).find((v) => v === "flat:Test_flattened_box.json"));
+  if (!option) issues.push("flatten: no Template... entry");
+  else {
+    await newFigure();
+    await page.selectOption("#figureTemplateSelect", option); await page.waitForTimeout(500);
+    const flat = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const i = t.instances.at(-1);
+      return { id: t.figure.layers.at(-1).id, role: t.figure.layers.at(-1).role, segments: i.params.segments.length, attach: i.params.attach.length, c: i.params.points.map((p) => ({ x: p.x, y: p.y })) }; });
+    if (flat.id !== "flatArtifact" || flat.role !== "scaffold" || flat.segments !== 5 || flat.attach < 6) issues.push("flattened layer " + JSON.stringify(flat));
+    await pull(flat.c[2].x, flat.c[2].y, flat.c[2].x + 100, flat.c[2].y + 60);
+    // The middle line still runs from the top edge's midpoint to the bottom edge's.
+    const mid = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const i = t.instances.at(-1);
+      const c = i.params.points;
+      const m = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+      const top = m(c[0], c[1]), bottom = m(c[3], c[2]);
+      const close = (p, q) => Math.hypot(p.x - q.x, p.y - q.y) <= 1.5;
+      return { top, bottom, found: i.placedSegments().some((s) => (close(s.a, top) && close(s.b, bottom)) || (close(s.b, top) && close(s.a, bottom))) }; });
+    if (!mid.found) issues.push("bisector stays a bisector " + JSON.stringify(mid));
+
+    await page.click("#utilities-tab"); await page.waitForTimeout(800);
+    await page.locator("#subtabs button", { hasText: "Artifacts" }).click(); await page.waitForTimeout(2000);
+    const cards = await page.evaluate(() => [...document.querySelectorAll("#text .category-frame, #text .frame")].map((f) => f.innerText.split("\n")[0].trim()));
+    if (!cards.some((c) => /FLATTENED/i.test(c))) issues.push("no Flattened card " + JSON.stringify(cards));
+    await page.click("#figures-tab"); await page.waitForTimeout(800);
+  }
+  // The test's own artifact goes again.
+  fs.rmSync(path.resolve("utilities/artifacts/flat/Test_flattened_box.json"), { force: true });
+  try { fs.rmdirSync(path.resolve("utilities/artifacts/flat")); } catch (e) { /* other artifacts are there */ }
+
+  if (issues.length) problems.push("[templates] " + issues.join(" | "));
 }
 
 stage = "pursuit handle";
@@ -3138,4 +3234,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, scaffold artifacts, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, scaffold artifacts, templates (joined parabola, alignment grid, flatten), draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

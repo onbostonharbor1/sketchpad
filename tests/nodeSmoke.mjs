@@ -123,7 +123,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
   "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
-  "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance"];
+  "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "writeFlatArtifact", "listFlatArtifacts"];
 for (const n of NAMES) {
   const r = await call(n, {});
   check("empty payload: " + n + " is not a 500", r.status !== 500 && r.status !== 0, "status " + r.status + " " + (r.json && r.json.error));
@@ -251,6 +251,8 @@ check("ensurePatternCategories: makes only the missing folder, with images, mani
 r = await call("ensurePatternCategories", { categories: ["zzNewCategory"] });
 check("ensurePatternCategories again: nothing made, listed once",
   r.status === 200 && r.json.created.length === 0 && patternRegistry().filter((n) => n === "zzNewCategory").length === 1, JSON.stringify(r.json));
+r = await call("writeFlatArtifact", { title: "../escape", data: { segments: [[0, 0, 1, 1]] } });
+check("writeFlatArtifact refuses a title with a folder in it", r.status === 400, "status " + r.status);
 r = await call("ensurePatternCategories", { categories: [".."] });
 check("ensurePatternCategories ..: refused", refused(r), "status " + r.status);
 r = await call("writePatternFromDrawRegistry", { category: "zzNoFolderYet", idName: "rose", scriptText: "// smoke\n", thumbBase64: "AAAA" });

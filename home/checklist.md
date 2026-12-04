@@ -99,7 +99,7 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 
 - [ ] S1 Undo / redo (open: how many steps; Draw tab as well as Figures?)
 - [ ] S2 Parametrics: answer the design questions in Added Items, then build
-- [ ] S3 Templates: alignment grids (you to define), alignment marks, scaffolding with one-way attachment and release; does an object placed on a template follow it when the template moves? (Scaffolds with two-way attachment built in Phase A1, section 22)
+- [ ] S3 Templates: alignment grids (built 4 December, section 23), alignment marks, scaffolding with one-way attachment and release; does an object placed on a template follow it when the template moves? (Scaffolds with two-way attachment built in Phase A1, section 22)
 - [ ] S4 Asset manager (with templates; a first Utilities > Artifacts list came with Phase A1)
 - [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing)
 - [ ] S6 Badges: problem items as a Home category
@@ -129,6 +129,19 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] A1i Bounding box (Artifacts group) on a figure with stitch layers: a scaffold rectangle around them; attach parabolas to its corners and reshape the box
 - [ ] A1j Utilities > Artifacts: one card with five pictures; click one: it shows with its sliders and handles; Back to the artifacts returns
 - [ ] A1k Artifacts do not appear in Draw's categories, the Insert... panel, Insert Object, or Patterns
+
+## 23. Templates: joined parabola, alignment grid, flatten (4 December)
+
+- [ ] A2a Parabola button: its corner is joined (a weld mark there); drag the corner: both arms go together. Alt-drag the corner, or right-click its weld mark, to part them; Draw's Parabola and the Insert panel's are not joined
+- [ ] A2b Template... > Guides > Alignment grid: grey lines over the whole canvas; its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it
+- [ ] A2c With the grid showing, drag a handle of another layer near an intersection: it snaps there while you drag; Snap: to lines snaps to the nearer line instead; Snap: off stops snapping
+- [ ] A2d Hold Shift while dragging: the handle moves freely; the arrow keys nudge without snapping
+- [ ] A2e A handle dragged onto a scaffold corner or outline lying under the grid still attaches (the scaffold wins over the grid)
+- [ ] A2f Template... > Alignment grid again: the same grid is chosen, not a second one; the grid is not in Final or the Snagit image
+- [ ] A2g Build a rectangle (Artifacts) with lines across its middle, then caption > Flatten into artifact... and give a name: a message gives the lines and attach points; the figure is unchanged
+- [ ] A2h In another figure, Template... > Artifacts lists it at the end; insert it: one blue layer named by its name; drag a corner: lines that bisected the box still bisect it; Size % works; handles attach to its corners, ends and crossings and slide along its lines
+- [ ] A2i Utilities > Artifacts: a second card, Flattened, with its picture; click it to try it
+- [ ] A2j Flatten again under the same name: it asks before replacing
 
 ## Added Items
 - [ ] Finish phase activities

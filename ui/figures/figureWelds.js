@@ -345,6 +345,76 @@ function dropUnweldedAutoDiscs(figure) {
    A handle dropped back next to the partner it is already welded to
    says nothing (it used to say "Already welded." after every drag).
    ============================================================ */
+/* ------------------------------------------------------------
+   findDropTarget(tabState, layerIndex, h, at)
+   ------------------------------------------------------------
+   What handle h of layer layerIndex would weld to if dropped at `at`
+   (canvas space): { target, onScaffold } with exactly one of them set,
+   or null. target is the nearest other handle on a visible layer within
+   the snap radius; onScaffold a scaffold attach point or outline
+   (scaffoldTarget) when that is nearer, or when the handle target is a
+   scaffold's own corner (a corner counts as its attach point, so the drop
+   is an attachment, marked auto, rather than a plain handle weld). The
+   alignment grid's origin is never a target.
+------------------------------------------------------------ */
+function findDropTarget(tabState, layerIndex, h, at, skip = null) {
+  const figure    = tabState.figure;
+  const instances = tabState.instances || [];
+
+  let target = null;
+  let best   = uiState.figures.snapRadius;
+  figure.layers.forEach((layer, li) => {
+    if (!layer || !layer.visible || instances[li]?.alignmentGrid) return;
+    const pts = instances[li]?.params?.points || [];
+    pts.forEach((pt, hi) => {
+      if (li === layerIndex && hi === h) return;
+      if (skip && skip.has(li + ":" + hi)) return;
+      const c = applyTransform(layer.transform || null, pt);
+      const d = Math.hypot(c.x - at.x, c.y - at.y);
+      if (d <= best) { best = d; target = { layer: li, h: hi, x: c.x, y: c.y }; }
+    });
+  });
+
+  // Phase A1: a scaffold attach point or outline, if nearer (or no handle is near).
+  const onScaffold = scaffoldTarget(tabState, layerIndex, at);
+  const targetOnScaffold = target && instances[target.layer]?.scaffold;
+  if (onScaffold && (!target || onScaffold.d < best || (targetOnScaffold && onScaffold.d <= best + EPS))) target = null;
+  if (!target && !onScaffold) return null;
+  return { target, onScaffold: target ? null : onScaffold };
+} // end findDropTarget
+
+
+/* hasWeldTargetNear: true when handle h of layer layerIndex, dropped at
+   `at` (canvas space), would weld or attach to something. The alignment
+   grid gives way to such a target (alignmentGrid.js). */
+export function hasWeldTargetNear(tabId, layerIndex, h, at) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return false;
+  return !!findDropTarget(tabState, layerIndex, h, at, travellingHandles(tabState, layerIndex, h));
+} // end hasWeldTargetNear
+
+
+/* travellingHandles: the handles sitting on handle h of layer layerIndex
+   right now, as a Set of "layer:handle" strings. Welded handles sit
+   together and travel together (a joined Parabola corner's other handle,
+   for one), so they are not something new to weld to. */
+function travellingHandles(tabState, layerIndex, h) {
+  const out = new Set();
+  const { figure, instances = [] } = tabState;
+  const own = instances[layerIndex]?.params?.points?.[h];
+  if (!own) return out;
+  const here = applyTransform(figure.layers[layerIndex]?.transform || null, own);
+  figure.layers.forEach((layer, li) => {
+    if (!layer || !layer.visible) return;
+    (instances[li]?.params?.points || []).forEach((pt, hi) => {
+      const c = applyTransform(layer.transform || null, pt);
+      if (Math.hypot(c.x - here.x, c.y - here.y) <= EPS) out.add(li + ":" + hi);
+    });
+  });
+  return out;
+} // end travellingHandles
+
+
 export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
   if (alt) return null;
@@ -356,30 +426,14 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
   const own       = instance?.params?.points?.[h];
   if (!own) return null;
 
+  if (instance.alignmentGrid) return null;        // the alignment grid's origin welds to nothing
   const xform   = figure.layers[layerIndex]?.transform || null;
   const dropped = applyTransform(xform, own);
 
-  // 1. The nearest other handle, on any visible layer, within snap range.
-  let target = null;
-  let best   = uiState.figures.snapRadius;
-  figure.layers.forEach((layer, li) => {
-    if (!layer || !layer.visible) return;
-    const pts = instances[li]?.params?.points || [];
-    pts.forEach((pt, hi) => {
-      if (li === layerIndex && hi === h) return;
-      const c = applyTransform(layer.transform || null, pt);
-      const d = Math.hypot(c.x - dropped.x, c.y - dropped.y);
-      if (d <= best) { best = d; target = { layer: li, h: hi, x: c.x, y: c.y }; }
-    });
-  });
-
-  // 1b. Phase A1: a scaffold attach point or outline, if nearer (or no handle is near).
-  const onScaffold = scaffoldTarget(tabState, layerIndex, dropped);
-  //     A scaffold's own corner handle counts as its attach point, so the
-  //     drop is an attachment (marked auto) rather than a plain handle weld.
-  const targetOnScaffold = target && instances[target.layer]?.scaffold;
-  if (onScaffold && (!target || onScaffold.d < best || (targetOnScaffold && onScaffold.d <= best + EPS))) target = null;
-  if (!target && !onScaffold) return null;
+  // 1. What it was dropped on: another handle, or a scaffold.
+  const found = findDropTarget(tabState, layerIndex, h, dropped);
+  if (!found) return null;
+  const { target, onScaffold } = found;
   const spot = target || onScaffold;
 
   // 2. Snap the dropped handle exactly onto the spot. This is a move

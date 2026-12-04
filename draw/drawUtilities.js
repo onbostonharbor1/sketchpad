@@ -151,6 +151,15 @@ function drawCircle(midpoint, radius, color = "black", width = 1) {
   noteBounds({ x: midpoint.x + radius, y: midpoint.y + radius });
   const c = mapPoint(midpoint);     // layer transform (Figures); identity elsewhere
 
+  // Flattening (figureFlatten.js): the circle as 48 short lines, in canvas space.
+  if (drawState.record) {
+    for (let i = 0; i < 48; i++) {
+      const a0 = 2 * Math.PI * i / 48, a1 = 2 * Math.PI * (i + 1) / 48;
+      drawState.record.push({ a: { x: c.x + radius * Math.cos(a0), y: c.y + radius * Math.sin(a0) },
+                              b: { x: c.x + radius * Math.cos(a1), y: c.y + radius * Math.sin(a1) } });
+    }
+  }
+
   // Stepping view: as for a line. The red mark is a wider red circle.
   if (drawState.step && !drawState.step.box.isConnected) drawState.step = null;
   if (drawState.step && drawState.step.counting !== false) {
@@ -452,6 +461,8 @@ function drawLine(arg1, arg2, arg3 = "blue", arg4 = 1) {
 
     // Print aids (Phase 9): a figure layer being drawn notes its stitch ends.
     if (drawState.collect) drawState.collect.push({ x: pt1.x, y: pt1.y }, { x: pt2.x, y: pt2.y });
+    // Flattening (figureFlatten.js): every line, in canvas space.
+    if (drawState.record) drawState.record.push({ a: { x: pt1.x, y: pt1.y }, b: { x: pt2.x, y: pt2.y } });
 
     // ------------------------------------------------------------
     // Stepping view (ui/draw/drawStep.js): count and record every line;

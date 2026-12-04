@@ -125,7 +125,7 @@ export async function switchUtilityTab(tabId) {
 
   if (tabId === TAB_ARTIFACTS) {
     const { showArtifactList } = await import("/ui/utilities/utilitiesArtifacts.js");
-    showArtifactList();
+    await showArtifactList();
 
   } else if (tabId === TAB_TOOLS) {
     const { setUtilityCategories } = await import("/ui/utilities/utilitiesDisplay.js");

@@ -10,7 +10,9 @@
      own) is for later; for now this only lists them and shows one.
 
      The list: one category card, Artifacts, with a picture of each,
-     drawn on the spot from its defaults (no picture files). Clicking
+     drawn on the spot from its defaults (no picture files), and a
+     second, Flattened, of the templates made with Flatten into
+     artifact... in Figures (2026-12-04). Clicking
      one shows it on the canvas with its controls in the left column
      and its handles live, to try it out. It is not saved anywhere; in
      a figure, caption Template... > Artifacts inserts one.
@@ -20,7 +22,9 @@
      showArtifact(key)
    ============================================================ */
 
-import { ARTIFACTS, registerArtifacts } from "/utilities/artifacts/artifacts.js";
+import { ARTIFACTS, flatArtifact, registerArtifacts } from "/utilities/artifacts/artifacts.js";
+import { loadFlatArtifacts, flatParams } from "/ui/figures/figureFlatten.js";
+import { uiState }               from "/ui/uiState.js";
 import { renderCategories }      from "/ui/categories.js";
 import { pictureOfEntry }        from "/ui/thumbnailMaker.js";
 import { THUMB_FILE_SIZE }       from "/ui/thumbnailSettings.js";
@@ -31,28 +35,53 @@ import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager
 import { resetCanvas }           from "/draw/drawState.js";
 
 
-/* showArtifactList: the one category card, a picture per artifact. */
-export function showArtifactList() {
+/* showArtifactList: a card of the built-in artifacts, a picture each, and
+   a second card, Flattened, of the templates flattened from figures
+   (figureFlatten.js), when there are any. */
+export async function showArtifactList() {
   registerArtifacts();
   disarmInteractor();
   const textDiv = document.getElementById("text");
   if (!textDiv) throw new Error("showArtifactList: #text not found");
 
-  const items = Object.entries(ARTIFACTS).map(([key, entry]) => ({
+  await loadFlatArtifacts();
+
+  const builtIn = Object.entries(ARTIFACTS).map(([key, entry]) => ({
     name:    entry.name,
     thumb:   pictureOfEntry(entry, THUMB_FILE_SIZE),
     onClick: () => showArtifact(key)
   }));
+  const flattened = uiState.figures.flatArtifacts.map((x) => {
+    const entry = flatEntry(x.file);
+    return { name: entry.name, thumb: pictureOfEntry(entry, THUMB_FILE_SIZE), onClick: () => showArtifact("flat:" + x.file) };
+  });
 
+  const cards = [{ title: "Artifacts", items: builtIn }];
+  if (flattened.length) cards.push({ title: "Flattened", items: flattened });
   textDiv.innerHTML = "";
   textDiv.style.display = "";
-  renderCategories("text", [{ title: "Artifacts", items }]);
+  renderCategories("text", cards);
 } // end showArtifactList
+
+
+/* flatEntry: a flattened artifact as a registry-shaped entry with its
+   own params, so it is pictured and shown like the built-in ones. */
+function flatEntry(file) {
+  const params = flatParams(file);
+  if (!params) return null;
+  const from  = uiState.figures.flatArtifacts.find((x) => x.file === file)?.data.from;
+  const entry = Object.create(flatArtifact);
+  entry.params      = { ...structuredClone(flatArtifact.params), ...params };
+  entry.name        = params.title;
+  entry.description = "Flattened from " + (from ? "the figure " + from : "a figure") +
+                      ". Four free corners reshape the whole of it.";
+  return entry;
+} // end flatEntry
 
 
 /* showArtifact: one artifact on the canvas, with its controls and handles. */
 export function showArtifact(key) {
-  const entry = ARTIFACTS[key];
+  const entry = key.startsWith("flat:") ? flatEntry(key.slice("flat:".length)) : ARTIFACTS[key];
   if (!entry) throw new Error("showArtifact: no artifact " + key);
 
   const textDiv   = document.getElementById("text");

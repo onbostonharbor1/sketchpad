@@ -29,6 +29,8 @@
      • ensurePatternCategories        a Patterns folder for each Draw category
      • writeGalleryPatternPng         a Gallery PNG plus thumbnail
      • writeHelpFile                  one help page under ./help
+     • writeFlatArtifact              a flattened artifact (artifactRequests.mjs)
+     • listFlatArtifacts              every flattened artifact, read
      • createFigure                   a figure file (createFigureService.mjs)
      • saveFigure                     a figure from the Figures tab, as JSON (figureFiles.mjs)
      • writeThumbnail                 the picture shown for an item in a category list (thumbnailRequests.mjs)
@@ -86,6 +88,7 @@ import { listLogFiles, readLogFile, appendErrorLog, openInEditor } from "./logAn
 import { listScriptHistory, readScriptHistoryVersion, listIdeabookScripts } from "./scriptHistoryRequests.mjs";
 import { writeChecklist, listHelpTopics } from "./homeListRequests.mjs";
 import { listLibrary, listHomeItems } from "./libraryIndex.mjs";
+import { writeFlatArtifact, listFlatArtifacts } from "./artifactRequests.mjs";
 
 
 /* ===========================================================
@@ -126,6 +129,8 @@ const HANDLERS = {
   ensurePatternCategories:          ensurePatternCategories,
   writeGalleryPatternPng:           writeGalleryPatternPng,
   writeHelpFile:                    writeHelpFile,
+  writeFlatArtifact:                writeFlatArtifact,
+  listFlatArtifacts:                listFlatArtifacts,
 
   saveSecondaryObject:              saveSecondaryObject,
   readSecondaryObject:              readSecondaryObject,

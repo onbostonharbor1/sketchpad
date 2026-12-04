@@ -41,7 +41,7 @@ export function getLayerMenuItems(tabId) {
   const layerIndex  = figure ? figure.activeLayer : -1;
   const layer       = figure && layerIndex >= 0 ? figure.layers[layerIndex] : null;
   const inPoints    = tabState && tabState.mode === "points";
-  const layerName   = layer ? (window.drawRegistry?.[layer.id]?.name || layer.id) : "";
+  const layerName   = layer ? (layer.params?.title || window.drawRegistry?.[layer.id]?.name || layer.id) : "";   // a flattened template by its own name
 
   const colorItem = {
     label:    "Color...",
