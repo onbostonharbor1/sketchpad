@@ -115,6 +115,8 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] S16 Develop joined shapes algorithms
 - [ ] S17 Stringify Parametrics
 - [ ] S18 Add animation similar to sweep
+- [ ] S19 Side panel bug: where the canvas runs under a side panel (Insert..., Commands), the canvas takes the mouse (its z-index, 2010, is above the panel's); hover and clicks there do nothing and the active layer's handles show through. Fix: lower #interaction-layer's z-index in css/overlay.css to just above its neighbouring canvases
+- [ ] S20 Remove Keep this layer on top from the layer menu (stacking shows only in Show All, Final and the image, and barely matters there); keep drawOrder in the figure data so saved figures draw the same
 
 ## 22. Phase A1: scaffold artifacts (3 December)
 
