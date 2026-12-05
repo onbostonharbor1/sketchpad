@@ -118,7 +118,7 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] S21 Keep the reading place: one helper, keepScroll(element, key) in ui/uiUtilities.js, writes each long view's scroll position through to a declared uiState.scroll map and restores it when the view is rebuilt. Home > Help keys it by page path (each page keeps its own place); then To Do, Errors, Notes, and the Draw, Patterns and Gallery category lists. For the session only
 - [ ] S22 Points mode: click to place a point; if it is within the hit radius of a point on another visible layer, they are welded and become one point (the active layer's point moves onto the other: its handle if at an arm's end, else the layer shifts). Shift-click places without welding. Right-click a weld mark removes it. (Today a right-click weld leaves the two points apart, so the lines never meet.)
 - [ ] S23 Bug (from I1a): in Gallery > Ideabook categories with no hint scripts (3D, scans, ideas, generative), the Run script button is not greyed, and its mouse-over still responds
-- [ ] S24 Category frames hold about 6 rows of pictures (to be adjusted); more than that and the frame scrolls. The same for the To Do list's sections
+- [ ] S24 Category cards: each card holds about 6 rows of pictures (to be adjusted) and has its own scrolling list when it has more
 
 ## 22. Phase A1: scaffold artifacts (3 December)
 
