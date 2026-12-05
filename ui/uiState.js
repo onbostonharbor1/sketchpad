@@ -132,11 +132,10 @@ export const uiState = {
     },
 
     // Ideabook hint scripts (gallery/Ideabook/<category>/scripts/<image name>.js).
-    // ideabookView: what the Ideabook shows for the open image, "image" or
-    // "script" (its hint script drawn on the canvas; the Run script button).
     // ideabookScripts: per category, the names that have a script, as the
     // Node service listed them; filled the first time a category is shown.
-    ideabookView: "image",
+    // (ideabookView went on 2026-12-04: a hint script now opens in an
+    // overlay, S25, so the page always shows the picture.)
     ideabookScripts: {},
 
     // The actual restore contract used by GalleryTabSpec.restore().

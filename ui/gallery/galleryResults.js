@@ -25,7 +25,9 @@
    ============================================================ */
 
 import { drawState }              from "/draw/drawState.js";
-import { runScriptByPath }        from "/ui/scriptRunner.js";
+import { runScriptByPath, moveCanvasTo } from "/ui/scriptRunner.js";
+import { overlayManager }         from "/ui/overlay.js";
+import { disarmInteractor }       from "/ui/interactor.js";
 import { clearDivs } from "/ui/uiUtilities.js";
 import { renderThumbnailGrid, markSelectedThumbnail } from "/ui/thumbnails.js";
 import {
@@ -77,7 +79,6 @@ export async function showGalleryResultsImages(domain, category, startIndex) {
   uiState.gallery.activeDomain   = domain;
   uiState.gallery.activeCategory = category;
   uiState.gallery.activeItem     = list[idx];
-  uiState.gallery.ideabookView   = "image";
 
   const saved = { view: "results", domain, category, index: idx };
   uiState.gallery.saved = saved;
@@ -167,12 +168,6 @@ export async function showPrevGalleryItem(domain) {
     setGalleryCaption(domain, category);
     return;
   }
-  // An Ideabook hint script is showing: go back to images, at the new one.
-  if (uiState.gallery.ideabookView === "script") {
-    await showGalleryResultsImages(domain, category, newIndex);
-    return;
-  }
-
   showGalleryImage(domain, category, list[newIndex]);
   setGalleryCaption(domain, category);
   markSelectedThumbnail("action", newIndex);
@@ -201,10 +196,6 @@ export async function showNextGalleryItem(domain) {
 
   if (domain === DOMAIN_SCRIPTS) {
     await showGalleryResultsScripts(category, newIndex);
-  } else if (uiState.gallery.ideabookView === "script") {
-    // An Ideabook hint script is showing: go back to images, at the new one.
-    await showGalleryResultsImages(domain, category, newIndex);
-    return;
   } else {
     showGalleryImage(domain, category, list[newIndex]);
     markSelectedThumbnail("action", newIndex);
@@ -293,8 +284,10 @@ async function showGalleryScript(category, entry) {
        gallery/Ideabook/Pursuit/scripts/IMG_8500.js
    (with & , # ? % + ; in the image's name written as _: ideabookScriptName).
    The caption's Run script button (galleryCommands.js) is greyed when
-   the image has none. Pressed, it draws the script on the canvas in place
-   of the image and becomes "Show image". Prev and Next go back to images.
+   the image has none. Pressed, it opens the script in an overlay, the
+   drawing beside its sliders (S25, 2026-12-04); Close returns to the
+   picture. (Until then it drew in place of the picture and became
+   "Show image".)
    ============================================================ */
 
 // The script's file name for an image: the image's name, with the few
@@ -324,24 +317,51 @@ export async function ideabookHasScript(category, entry) {
 } // end ideabookHasScript
 
 
-// Run script / Show image.
+// Run script (S25, 2026-12-04): the hint script in an overlay over the page,
+// its drawing on the left and its sliders in a column on the right. The
+// canvas moves into the overlay while it is open and back when Close (x)
+// is pressed; the picture never left the page, so nothing else changes.
+// No Prev or Next inside: Close returns to the picture.
 export async function toggleIdeabookScript(category) {
-  const domain = "Ideabook";
-  if (uiState.gallery.ideabookView === "script") {
-    await showGalleryResultsImages(domain, category, getCurrentIndex());
-    return;
-  }
   const entry = uiState.gallery.activeItem;
-  const text  = document.getElementById("text");
-  if (text) text.innerHTML = "";
-  uiState.gallery.ideabookView = "script";
+  if (!entry) return;
+
+  overlayManager.show("forms",
+    "<div id='hintScriptView' style='display:flex; gap:12px; align-items:flex-start;'>" +
+      "<div id='hintScriptCanvas' style='flex:1 1 auto; min-width:0; text-align:center;'></div>" +
+      "<div id='hintScriptControls' style='flex:0 0 330px; max-height:76vh; overflow-y:auto;'></div>" +
+    "</div>");
+  const titleEl = document.getElementById("overlayTitle");
+  if (titleEl) titleEl.textContent = "Hint script: " + (entry.filename || "");
+  const panel = document.getElementById("overlayPanel");
+  panel.style.width = "92vw";  panel.style.maxWidth  = "92vw";
+  panel.style.height = "86vh"; panel.style.maxHeight = "86vh";
+  document.getElementById("overlayContainer").style.display = "block";
+
+  // The canvas fits the overlay while it is there (its drawing size is unchanged).
+  const canvas = window.drawCanvas;
+  const keptStyle = canvas ? canvas.getAttribute("style") || "" : "";
+
+  // Close puts the canvas back where the page keeps it. (The overlay's own
+  // Close handler, overlay.js, has already emptied the overlay by then.)
+  const closeButton = document.getElementById("overlayClose");
+  closeButton.addEventListener("click", () => {
+    disarmInteractor();
+    if (canvas) {
+      canvas.setAttribute("style", keptStyle);
+      moveCanvasTo("sketchpad");
+    }
+    setGalleryCaption("Ideabook", category);
+  }, { once: true });
+
   try {
     await runScriptByPath(ideabookScriptPath(category, entry), "canvas", {
-      canvasRegionId: "sketchpad",
-      enableControls: true
+      canvasRegionId:   "hintScriptCanvas",
+      controlsRegionId: "hintScriptControls",
+      enableControls:   true
     });
   } finally {
-    setGalleryCaption(domain, category);
+    if (canvas) { canvas.style.maxWidth = "100%"; canvas.style.height = "74vh"; canvas.style.width = "auto"; }   // as large as the overlay allows
   }
 } // end toggleIdeabookScript
 

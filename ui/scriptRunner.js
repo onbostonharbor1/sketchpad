@@ -206,6 +206,13 @@ function attachCanvasToRegion(regionId) {
 
 } // end attachCanvasToRegion
 
+/* moveCanvasTo: attachCanvasToRegion for other files: puts the shared canvas
+   back in a region (the Gallery's hint-script overlay returns it to
+   #sketchpad when it closes). */
+export function moveCanvasTo(regionId) {
+  return attachCanvasToRegion(regionId);
+} // end moveCanvasTo
+
 
 /* ===========================================================
    clearCanvasBackground(color = "#ffffff")

@@ -3,10 +3,11 @@
    Tests the Ideabook hint scripts and the Run script button, in the
    running app:
      1. On an image with a hint script, Run script is enabled.
-     2. Pressed, the script is drawn on the canvas in place of the image,
-        and the button reads "Show image".
-     3. Next goes back to images, on the next one.
-     4. Show image goes back to the image.
+     2. Pressed, the script opens in an overlay (S25, 2026-12-04): the
+        drawing on the left, its sliders on the right; the picture stays
+        on the page underneath.
+     3. A slider in the overlay redraws without an error.
+     4. Close (x) shuts the overlay and puts the canvas back on the page.
      5. On an image with no hint script, Run script is greyed.
      6. Every hint script in every Ideabook folder runs without an error.
         (Whether a hint looks right is for Barry; this is only "does it run".)
@@ -38,7 +39,9 @@ let withScript = null, without = null;
 for (const cat of categories) {
   const names = scriptsOf(cat);
   manifestOf(cat).forEach((e, i) => {
-    if (!withScript && names.includes(scriptName(e.filename)) && i + 1 < manifestOf(cat).length) withScript = { cat, i };
+    // One with sliders (scriptInfo), so the overlay's controls column is tested too.
+    const hasSliders = () => fs.readFileSync(path.join(IDEABOOK, cat, "scripts", scriptName(e.filename) + ".js"), "utf8").includes("scriptInfo");
+    if (!withScript && names.includes(scriptName(e.filename)) && i + 1 < manifestOf(cat).length && hasSliders()) withScript = { cat, i };
     if (!without && !names.includes(scriptName(e.filename))) without = { cat, i };
   });
 }
@@ -70,39 +73,47 @@ try {
   console.log("1. An image with a hint script (" + withScript.cat + ")");
   await show(withScript.cat, withScript.i);
   await page.waitForTimeout(700);
-  let b = await button();
+  const b = await button();
   check(b && b.label === "Run script" && !b.disabled, "Run script is enabled");
 
   console.log("2. Run script");
   await page.click("#ideabookRunScript");
-  await page.waitForTimeout(700);
-  b = await button();
-  let v = await view();
-  check(b && b.label === "Show image", "the button reads Show image");
-  check(v.canvas && !v.img, "the drawing is shown in place of the image");
+  await page.waitForTimeout(900);
+  let o = await page.evaluate(() => ({
+    open:     document.getElementById("overlayContainer").style.display === "block",
+    canvasIn: !!document.querySelector("#hintScriptCanvas canvas"),
+    sliders:  document.querySelectorAll("#hintScriptControls input[type=range]").length,
+    picture:  !!document.querySelector("#text img"),
+    title:    document.getElementById("overlayTitle").textContent
+  }));
+  check(o.open && o.canvasIn, "the overlay opens with the drawing in it");
+  check(o.sliders > 0, "its sliders are beside it (" + o.sliders + ")");
+  check(o.picture, "the picture stays on the page underneath");
+  check(/^Hint script: /.test(o.title), "the overlay is titled Hint script: ...");
 
-  console.log("3. Next");
-  await page.locator("#caption button", { hasText: "Next" }).click();
-  await page.waitForTimeout(700);
-  b = await button(); v = await view();
-  check(b && b.label === "Run script" && v.img, "back to images, on the next one");
+  console.log("3. A slider");
+  await page.evaluate(() => { const r = document.querySelector("#hintScriptControls input[type=range]");
+    r.value = String(Number(r.min) + (Number(r.max) - Number(r.min)) / 3); r.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.waitForTimeout(400);
+  check(await page.evaluate(() => document.getElementById("errorBar").textContent === ""), "the slider redraws with no error");
 
-  console.log("4. Show image");
-  await show(withScript.cat, withScript.i);
-  await page.waitForTimeout(700);
-  await page.click("#ideabookRunScript");
+  console.log("4. Close");
+  await page.click("#overlayClose");
   await page.waitForTimeout(500);
-  await page.click("#ideabookRunScript");
-  await page.waitForTimeout(500);
-  v = await view();
-  check(v.img, "Show image shows the image again");
+  o = await page.evaluate(() => ({
+    open:   document.getElementById("overlayContainer").style.display === "block",
+    home:   !!document.querySelector("#sketchpad canvas"),
+    button: document.getElementById("ideabookRunScript")?.textContent
+  }));
+  check(!o.open && o.home, "Close shuts it and the canvas is back on the page");
+  check(o.button === "Run script", "the button still reads Run script");
 
   if (without) {
     console.log("5. An image with no hint script (" + without.cat + ")");
     await show(without.cat, without.i);
     await page.waitForTimeout(700);
-    b = await button();
-    check(b && b.disabled, "Run script is greyed");
+    const greyed = await button();
+    check(greyed && greyed.disabled, "Run script is greyed");
   }
 
   console.log("6. Every hint script runs");

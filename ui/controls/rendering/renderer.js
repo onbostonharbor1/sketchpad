@@ -35,26 +35,32 @@ export function renderParameterControls(
   // ENVIRONMENT:
   //   Writes into the active tab's #action area.
   // ---------------------------------------------------------
-  const actionDiv = document.getElementById("action");
-  if (!actionDiv) throw new Error("renderParameterControls: #action not found");
+  // A script run with its own place for controls (sourceInfo.targetId:
+  // the Gallery's hint-script overlay, S25, 2026-12-04) gets them there;
+  // everything else, as always, in #action.
+  const hostId    = (sourceInfo && sourceInfo.targetId) || "action";
+  const actionDiv = document.getElementById(hostId);
+  if (!actionDiv) throw new Error("renderParameterControls: #" + hostId + " not found");
 
   // ---------------------------------------------------------
   // CONTROLS CONTAINER
   //
-  // We locate or create #drawControls within #action.
+  // We locate or create #drawControls within #action (elsewhere, a
+  // container of the same class without the id, which #action's keeps).
   // We clear ONLY this container, preserving other tools (like checkboxes).
   // ---------------------------------------------------------
-  let controlsDiv = document.getElementById("drawControls");
+  let controlsDiv = hostId === "action" ? document.getElementById("drawControls")
+                                        : actionDiv.querySelector(".draw-controls");
   if (!controlsDiv) {
     controlsDiv = document.createElement("div");
-    controlsDiv.id = "drawControls";
+    if (hostId === "action") controlsDiv.id = "drawControls";
     controlsDiv.className = "draw-controls";
     actionDiv.appendChild(controlsDiv);
   }
 
   // Also locate Interface Controls container (added to index.html in layout refactor)
   // If not present, we can't render interface controls (or could create it).
-  const interfaceDiv = document.getElementById("interface-controls");
+  const interfaceDiv = hostId === "action" ? document.getElementById("interface-controls") : null;   // elsewhere they join the rest
 
   controlsDiv.innerHTML = "";
   if (interfaceDiv) interfaceDiv.innerHTML = "";

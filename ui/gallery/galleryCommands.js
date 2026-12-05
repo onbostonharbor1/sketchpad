@@ -102,16 +102,15 @@ export function setGalleryCaption(domain, categoryLabel) {
     menuManager.open(menuItems, anchor);
   };
 
-  // Ideabook: Run script (or Show image when a hint script is showing),
-  // greyed until the image is known to have a hint script.
+  // Ideabook: Run script, greyed until the image is known to have a hint
+  // script. It opens the script in an overlay (S25).
   const extraButtons = [];
   const ideabook = (domain === "Ideabook");
-  const showing  = ideabook && uiState.gallery.ideabookView === "script";
   if (ideabook) {
     extraButtons.push({
       id:       "ideabookRunScript",
-      label:    showing ? "Show image" : "Run script",
-      disabled: !showing,
+      label:    "Run script",
+      disabled: true,
       title:    "This image's hint script, scripts/" + (item.filename || "") + ".js",
       onClick:  () => toggleIdeabookScript(getCurrentCategory())
     });
@@ -123,11 +122,11 @@ export function setGalleryCaption(domain, categoryLabel) {
     onPrev,
     onNext,
     onMenu,
-    overlayTargetId: showing ? "sketchpad-wrapper" : overlayTargetId,
+    overlayTargetId,
     extraButtons
   });
 
-  if (ideabook && !showing) {
+  if (ideabook) {
     ideabookHasScript(getCurrentCategory(), item).then((has) => {
       const b = document.getElementById("ideabookRunScript");
       if (b && uiState.gallery.activeItem === item) b.disabled = !has;
