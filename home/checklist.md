@@ -116,6 +116,8 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] S22 Points mode: click to place a point; if it is within the hit radius of a point on another visible layer, they are welded and become one point (the active layer's point moves onto the other: its handle if at an arm's end, else the layer shifts). Shift-click places without welding. Right-click a weld mark removes it. (Today a right-click weld leaves the two points apart, so the lines never meet.)
 - [ ] S23 Bug (from I1a): in Gallery > Ideabook categories with no hint scripts (3D, scans, ideas, generative), the Run script button is not greyed, and its mouse-over still responds
 - [ ] S24 Category cards: each card holds about 6 rows of pictures (to be adjusted) and has its own scrolling list when it has more
+- [ ] S25 Gallery hint scripts in an overlay: Run script opens #overlayContainer over the image area, the drawing on the left and its sliders in a column on the right, Close at the top (no Prev or Next inside; Close returns to the picture). The canvas moves into the overlay while it is open, as Utilities > Artifacts does
+- [ ] S26 Figures Insert Object as a menu with pull-offs, grouped: Shapes, Curves, then the other objects by their Draw category (a one-object category sits on the top level). The Insert... picture panel uses the same groups, each a card with its own scrolling list (S24). Grouping only; trimming and combining are yours
 
 ## 22. Phase A1: scaffold artifacts (3 December)
 
