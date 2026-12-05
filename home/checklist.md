@@ -136,6 +136,8 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S18 Add animation similar to sweep
 - [ ] S28 Spacing for the curve library and shapes: give makeRingObject the spacing group, so every curve gets Spacing and Closest at (Chords in Ellipse has it now)
 - [ ] S29 Gallery > Scripts: a script with sliders puts them in the left panel with the pictures; consider the same overlay as the Ideabook hint scripts
+- [ ] S30 Timings: time the drawing too (Draw redraw, each figure layer, flattening, thumbnails, a script's run, at the places that start the time-limit clock); test ?instrument at start-up, the slowest-first summary, and that unticking stops recording; a hand check of a real session (cold, warm, and on the iPad). Correct 127.0.0.1 to localhost in ui/instrument.js and anywhere else it is given as the address
+- [ ] S31 Show Script on the caption menu on every tab, Draw included (drawRegistry/<object>.js); the Notes popup keeps only Open in VS Code
 
 ## 12. After release
 - [ ] Test frame capability
