@@ -126,17 +126,17 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   });
   if (kept.insert || kept.categories) issues.push("artifacts leak into lists " + JSON.stringify(kept));
 
-  // Utilities > Artifacts: one card, five pictures; clicking one shows it with its controls.
+  // Utilities > Artifacts: one card, six pictures; clicking one shows it with its controls.
   await page.click("#utilities-tab"); await page.waitForTimeout(800);
   await page.locator("#subtabs button", { hasText: "Artifacts" }).click(); await page.waitForTimeout(1500);
   const list = await page.evaluate(() => ({ frames: document.querySelectorAll("#text .frame, #text .category-frame").length,
     items: document.querySelectorAll("#text .item").length, pictures: [...document.querySelectorAll("#text img")].filter((i) => i.src.startsWith("data:image/png")).length }));
-  await page.locator("#text .item").nth(4).click(); await page.waitForTimeout(800);
+  await page.locator("#text .item").nth(5).click(); await page.waitForTimeout(800);
   const shown = await page.evaluate(() => ({ text: document.getElementById("text").innerText, sliders: document.querySelectorAll("#action input[type=range]").length,
     canvasShown: !!document.querySelector("#sketchpad canvas") }));
   await page.click("#artifactsBack"); await page.waitForTimeout(800);
   const back = await page.evaluate(() => document.querySelectorAll("#text .item").length);
-  if (list.items !== 5 || list.pictures !== 5 || !/scaffoldRectangle/.test(shown.text) || shown.sliders < 1 || !shown.canvasShown || back !== 5) {
+  if (list.items !== 6 || list.pictures !== 6 || !/scaffoldRectangle/.test(shown.text) || shown.sliders < 1 || !shown.canvasShown || back !== 6) {
     issues.push("utilities artifacts " + JSON.stringify({ list, shown: { ...shown, text: shown.text.slice(0, 80) }, back }));
   }
   await page.click("#figures-tab"); await page.waitForTimeout(800);

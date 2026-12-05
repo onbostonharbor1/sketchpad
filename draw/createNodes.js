@@ -5,7 +5,8 @@ createNodes(thing)
 PURPOSE:
 - The universal generator for Ellipse and Circle nodes.
 - Uses arc-length sampling to ensure perfectly even spacing.
-- Optionally applies Spacing Bias (remapping) and Jitter (noise).
+- Optionally applies Spacing Bias (remapping), Spacing (strength and
+  centre, S15) and Jitter (noise).
 - If jitter and bias are 0 (class defaults), output is standard.
 
 PIPELINE:
@@ -17,6 +18,7 @@ PIPELINE:
 */
 import { toRadians } from "/draw/drawUtilities.js";
 import { pointAtArcLength } from "/draw/drawEllipse.js";
+import { spacingFractions } from "/draw/shapers.js";
 
 /* createNodes: the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation,
    x and y scale, spacing bias and jitter. */
@@ -73,9 +75,18 @@ export function createNodes(thing) {
     // --- STEP 2: Distribution & Modification ---
     const remap = (t) => (spacingBias === 0) ? t : Math.pow(t, 1 + 4 * spacingBias);
 
+    // Spacing (S15, 2026-12-04): the nodes closest together at Centre
+    // (degrees round from the start) and growing smoothly to widest
+    // opposite it (spacingFractions, draw/shapers.js). Placed on the
+    // fine arc-length map, so the nodes stay exactly on the ellipse.
+    const strength  = thing.spacingStrength || 0;
+    const fractions = strength > 0
+        ? spacingFractions(numNodes, strength, ((thing.spacingCentre ?? 180) % 360) / 360, true)
+        : null;
+
     for (let i = 0; i < numNodes; i++) {
         // Apply bias to the index 't'
-        const t = remap(i / numNodes);
+        const t = fractions ? fractions[i] : remap(i / numNodes);
         const targetLength = t * totalArcLength;
 
         // Get the "perfect" point from the arc-length map

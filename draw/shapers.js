@@ -31,11 +31,18 @@
      part(pts, from, to)        points from index from up to (not including) to;
                                 negative numbers count from the end
      resampled(pts, n)          n points evenly spaced by distance along the path
+     respaced(pts, strength, centre, closed)
+                                the same number of points, laid along the path
+                                closest together at centre and growing smoothly
+                                to widest opposite it (S15, 2026-12-04)
      reversed(pts)              the same points, last first
      rotated(pts, c, deg)       turned about c by deg degrees
      rotateStart(pts, k)        the same closed loop, starting at index k
      scaled(pts, c, k)          scaled about c by k
      simplified(pts, tol)       points that change nothing (within tol) dropped
+     spacingFractions(n, strength, centre, closed)
+                                where respaced puts its n points, as fractions
+                                of the path's length (createNodes uses these too)
      translated(pts, dx, dy)    moved by dx, dy
    ============================================================ */
 
@@ -170,6 +177,70 @@ export function resampled(pts, n = 10) {
   }
   return out;
 } // end resampled
+
+
+/* spacingFractions: where n points go along a path, as fractions of its
+   length from 0 to 1, when the gap between neighbours grows smoothly from
+   smallest at `centre` (a fraction of the length) to largest opposite it.
+   The gap follows 1 - strength x cos(2 pi (u - centre)): a cosine, so it
+   has no corners of its own and puts no kinks in a stitched envelope.
+   strength 0 is equal spacing; it is kept below 0.95 (the closest gap
+   would otherwise go to nothing). The first point stays at 0; on an open
+   path (closed false) the last stays at 1. */
+export function spacingFractions(n, strength = 0, centre = 0.5, closed = true) {
+  const count = Math.max(1, Math.round(n));
+  const s = Math.max(0, Math.min(0.95, Number(strength) || 0));
+  const slots = closed ? count : Math.max(1, count - 1);
+  if (s === 0) return Array.from({ length: count }, (v, k) => k / slots);
+
+  // How crowded the points are at u (1 / the gap there), added up along
+  // the path on a fine grid; a point goes wherever the running total
+  // passes the next equal share.
+  const GRID = 4096;
+  const crowd = (u) => 1 / (1 - s * Math.cos(2 * Math.PI * (u - centre)));
+  const total = [0];
+  for (let i = 1; i <= GRID; i++) {
+    total.push(total[i - 1] + (crowd((i - 1) / GRID) + crowd(i / GRID)) / 2 / GRID);
+  }
+  const whole = total[GRID];
+  const out = [];
+  let i = 1;
+  for (let k = 0; k < count; k++) {
+    const want = whole * k / slots;
+    while (i < GRID && total[i] < want) i++;
+    const lo = total[i - 1], hi = total[i];
+    const f = hi === lo ? 0 : (want - lo) / (hi - lo);
+    out.push(k === 0 ? 0 : (i - 1 + f) / GRID);
+  }
+  return out;
+} // end spacingFractions
+
+
+/* respaced: the same number of points, laid along the path the points make,
+   closest together at `centre` (a fraction of the way along, 0 to 1) and
+   growing smoothly to widest opposite it (spacingFractions). closed (the
+   default) treats the points as a loop, joining the last to the first.
+   strength 0 lays them evenly by distance. */
+export function respaced(pts, strength = 0, centre = 0.5, closed = true) {
+  if (pts.length < 3) return [...pts];
+  const path = closed ? [...pts, pts[0]] : pts;
+  const at = [0];
+  for (let i = 1; i < path.length; i++) {
+    at.push(at[i - 1] + Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y));
+  }
+  const length = at[at.length - 1];
+  if (length === 0) return [...pts];
+
+  let seg = 1;
+  return spacingFractions(pts.length, strength, centre, closed).map((u, k) => {
+    const want = u * length;
+    while (seg < path.length - 1 && at[seg] < want) seg++;
+    const a = path[seg - 1], b = path[seg];
+    const len = at[seg] - at[seg - 1];
+    const t = len === 0 ? 0 : (want - at[seg - 1]) / len;
+    return moved(pts[k], a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+  });
+} // end respaced
 
 
 /* simplified: drop points that change nothing. A point is dropped when it

@@ -34,7 +34,7 @@ test("linePoints gives steps+1 points, ends included", () => {
 test("every shaper keeps z", () => {
   const A = [P(0, 0, 7), P(10, 0, 7), P(10, 10, 7)];
   const all = [S.translated(A, 1, 1), S.rotated(A, P(0, 0), 30), S.scaled(A, P(0, 0), 2),
-               S.mirrored(A, P(0, 0), P(0, 1)), S.resampled(A, 5), S.simplified(A, 0.1),
+               S.mirrored(A, P(0, 0), P(0, 1)), S.resampled(A, 5), S.simplified(A, 0.1), S.respaced(A, 0.4, 0.5),
                S.linePoints(A[0], A[1], 3), S.arcPoints(P(0, 0, 7), 5, 0, 90, 3)];
   for (const pts of all) for (const p of pts) assert.equal(p.z, 7);
 });
@@ -63,6 +63,35 @@ test("mirrored across the y axis", () => {
   const out = S.mirrored([P(3, 4)], P(0, 0), P(0, 1));
   assert.ok(near(out[0].x, -3) && near(out[0].y, 4));
 });
+// S15 (2026-12-04): respaced and spacingFractions.
+test("spacingFractions at strength 0 is equal spacing, closed and open", () => {
+  assert.deepEqual(S.spacingFractions(4, 0, 0.5, true), [0, 0.25, 0.5, 0.75]);
+  assert.deepEqual(S.spacingFractions(3, 0, 0.5, false), [0, 0.5, 1]);
+});
+test("spacingFractions crowds points at the centre and spreads them opposite", () => {
+  const f = S.spacingFractions(40, 0.6, 0.5, true);
+  assert.equal(f.length, 40);
+  assert.equal(f[0], 0);
+  const gaps = f.map((u, k) => (k + 1 < f.length ? f[k + 1] : 1) - u);
+  const nearCentre = gaps[19], nearStart = gaps[0];
+  assert.ok(nearCentre < nearStart / 2, "closest at the centre: " + nearCentre + " vs " + nearStart);
+  for (let k = 1; k < 20; k++) assert.ok(gaps[k] <= gaps[k - 1] + 1e-9, "gaps shrink smoothly toward the centre");
+});
+test("spacingFractions on an open path keeps both ends", () => {
+  const f = S.spacingFractions(10, 0.5, 0.3, false);
+  assert.equal(f[0], 0);
+  assert.ok(near(f[9], 1));
+});
+test("respaced keeps the count and the points on the path", () => {
+  const square = [P(0, 0), P(10, 0), P(10, 10), P(0, 10)];
+  const ring = S.resampled([...square, P(0, 0)], 41).slice(0, 40);
+  const out = S.respaced(ring, 0.5, 0.5, true);
+  assert.equal(out.length, 40);
+  for (const p of out) assert.ok(near(p.x, 0) || near(p.x, 10) || near(p.y, 0) || near(p.y, 10), "on the square: " + p.x + "," + p.y);
+  const even = S.respaced(ring, 0, 0.5, true);
+  for (let k = 0; k < 40; k++) assert.ok(near(even[k].x, ring[k].x) && near(even[k].y, ring[k].y), "strength 0 changes nothing");
+});
+
 test("resampled spaces points evenly along a bent path", () => {
   const out = S.resampled([P(0, 0), P(10, 0), P(10, 10)], 5);   // length 20, every 5
   assert.deepEqual(out.map((p) => [Math.round(p.x), Math.round(p.y)]), [[0, 0], [5, 0], [10, 0], [10, 5], [10, 10]]);

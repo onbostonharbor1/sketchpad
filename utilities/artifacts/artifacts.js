@@ -26,9 +26,10 @@ import { scaffoldPolygon }   from "./scaffoldPolygon.js";
 import { scaffoldEllipse }   from "./scaffoldEllipse.js";
 import { scaffoldLine }      from "./scaffoldLine.js";
 import { scaffoldGrid }      from "./scaffoldGrid.js";
+import { scaffoldCurve }     from "./scaffoldCurve.js";
 import { flatArtifact }      from "./flatArtifact.js";
 
-export const ARTIFACTS = { scaffoldRectangle, scaffoldPolygon, scaffoldEllipse, scaffoldLine, scaffoldGrid };
+export const ARTIFACTS = { scaffoldRectangle, scaffoldPolygon, scaffoldEllipse, scaffoldLine, scaffoldGrid, scaffoldCurve };
 
 // The one object behind every flattened template (2026-12-04). Not in
 // ARTIFACTS: it is listed by its files (utilities/artifacts/flat/), not by

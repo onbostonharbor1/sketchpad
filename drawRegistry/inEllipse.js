@@ -5,7 +5,10 @@
    Places numNodes points around an ellipse and draws chords between
    them. chordLength, startSkip and endSkip control the chord length and
    the ends that are skipped. Mode chooses how the chords are spread:
-   Start-End, Full, Taper (Both), Start Taper or End Taper.
+   Start-End, Full, Taper (Both), Start Taper or End Taper. Spacing and
+   Closest at (S15, 2026-12-04) crowd the nodes toward one place round
+   the ellipse, growing smoothly apart away from it, which smooths the
+   inner envelope.
    Drawing is done by drawInEllipse() in draw/drawEllipse.js.
 */
 import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }
@@ -43,6 +46,8 @@ window.drawRegistry_inEllipse = {
     endSkip: 0,
     withinCirc: TAPER,
     rotate: 0,
+    spacingStrength: 0,      // S15: 0 lays the nodes evenly
+    spacingCentre: 180,      // degrees round from the start where they are closest
     points: []
   },
 
@@ -65,6 +70,7 @@ window.drawRegistry_inEllipse = {
     rotate: { widget: "range", min: 0, max: 360, step: 5, label: "Rotation:" },
     startSkip: { widget: "range", min: -30, max: 30, step: 1, label: "Start Skip:" },
     endSkip:   { widget: "range", min: -30, max: 30, step: 1, label: "End Skip:" },
+    spacing:   "group",      // Spacing and Closest at, from conventions.js (S15)
     color: { widget: "colorPicker", label: "Color:" },
     lineWidth: { widget: "range", min: 1, max: 5, step: 1, label: "Line wid.:" },
   },
