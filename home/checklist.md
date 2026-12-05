@@ -118,6 +118,7 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] S24 Category cards: each card holds about 6 rows of pictures (to be adjusted) and has its own scrolling list when it has more
 - [ ] S25 Gallery hint scripts in an overlay: Run script opens #overlayContainer over the image area, the drawing on the left and its sliders in a column on the right, Close at the top (no Prev or Next inside; Close returns to the picture). The canvas moves into the overlay while it is open, as Utilities > Artifacts does
 - [ ] S26 Figures Insert Object as a menu with pull-offs, grouped: Shapes, Curves, then the other objects by their Draw category (a one-object category sits on the top level). The Insert... picture panel uses the same groups, each a card with its own scrolling list (S24). Grouping only; trimming and combining are yours
+- [ ] S27 Curve (scaffold artifact): two end handles that attach to a framework; Bulge and Skew sliders shape it (a Bezier whose control points are worked out from the ends); a Points slider sets the nails, spaced evenly along its length; every nail an attach point and the curve an outline. Later, if wanted: a middle handle the curve passes through (curve fitting), free control handles
 
 ## 22. Phase A1: scaffold artifacts (3 December)
 
