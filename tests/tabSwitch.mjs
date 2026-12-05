@@ -364,9 +364,15 @@ const rect = () => page.evaluate(() => {
   const b = document.getElementById("interaction-layer").getBoundingClientRect();
   return [b.left, b.top, b.width, b.height];
 });
+// With Shift held: since 4 December (S22) a plain points-mode click near
+// another layer's disc welds and joins them; these older stages place
+// coincident discs on purpose and weld them by right-click, so they place
+// without that (the batch stage, tests/stages/batchDec4.mjs, tests S22).
 const clickAt = async (x, y) => {
   const r = await rect();
+  await page.keyboard.down("Shift");
   await page.mouse.click(r[0] + x * r[2] / 800, r[1] + y * r[3] / 800);
+  await page.keyboard.up("Shift");
   await page.waitForTimeout(150);
 };
 const dragTo = async (x0, y0, x1, y1) => {
@@ -2549,7 +2555,7 @@ stage = "curve library and shape palette";
 await page.click("#figures-tab"); await page.waitForTimeout(800);
 await newFigure();
 // The caption no longer has the shape buttons or the Curve... list; the
-// Insert... panel opens with Shapes, then Curves, then everything else.
+// Insert... panel opens with Shapes, then Curves, then the rest by Draw category.
 const captionShapes = await page.evaluate(() => ["figureInsert_rectangle", "figureInsert_polygon", "figureInsert_ellipse", "figureCurveSelect"]
   .filter((id) => document.getElementById(id)));
 await page.click("#figureInsertPictures"); await page.waitForTimeout(600);
@@ -2557,9 +2563,12 @@ const panelGroups = await page.evaluate(() => [...document.querySelectorAll(".in
   title: grid.previousElementSibling?.textContent, keys: [...grid.querySelectorAll(".insert-cell")].map((c) => c.dataset.key) })));
 await page.locator("#offcanvasPanel .btn-close").click(); await page.waitForTimeout(600);
 const curveOptions = panelGroups[1]?.keys || [];
-if (captionShapes.length || panelGroups.map((g) => g.title).join() !== "Shapes,Curves,Other objects"
+// Since 4 December (S26) the other objects come in groups by Draw category.
+const titles = panelGroups.map((g) => g.title);
+const later  = panelGroups.slice(2).flatMap((g) => g.keys);
+if (captionShapes.length || titles[0] !== "Shapes" || titles[1] !== "Curves" || titles.includes("Other objects") || titles.length < 4
     || JSON.stringify(panelGroups[0].keys) !== '["ellipse","polygon","rectangle"]'
-    || panelGroups[2].keys.some((k) => panelGroups[0].keys.includes(k) || curveOptions.includes(k))) {
+    || later.some((k) => panelGroups[0].keys.includes(k) || curveOptions.includes(k))) {
   problems.push("[insert panel groups] " + JSON.stringify({ captionShapes, panelGroups }));
 }
 await insertByPicture("rectangle");
