@@ -106,7 +106,7 @@ Everything still to be coded, in no particular order. Tick a line when it is bui
 - [ ] S12 Simplified-curve overlay
 - [ ] S13 Show/hide held in state
 - [ ] S14 Fixed containers
-- [ ] S15 Ellipse reshaping of points: compact them so the curve is smoother, perhaps built into the circular algorithm with a slider (points get nearer toward the centre, then expand back)
+- [ ] S15 Ellipse reshaping of points: compact them so the curve is smoother, perhaps built into the circular algorithm with a slider (points get nearer toward the centre, then expand back) Design (4 December): a pure shaper respace(points, strength, centre) in draw/shapers.js: same number of points laid along the curve by distance, the gap growing smoothly (cosine) from smallest at centre to largest opposite it; strength 0 is equal spacing. Works on any point array (closed or open). Controls by name in conventions.js ("spacing": Strength, Centre), so any ring-based object adds one word. Show or cap by the smallest gap (nails, S5). Later: spacing from the curve's own bend. Tests in test:shapers
 - [ ] S16 Develop joined shapes algorithms
 - [ ] S17 Stringify Parametrics
 - [ ] S18 Add animation similar to sweep
