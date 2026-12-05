@@ -24,13 +24,13 @@ checks were removed (the test suite covers them); section 19 is new.
 ## 7. Curve library and shape palette
 
 ## 8. Figures
-- [ ] FG7 Right-click a layer's number: the menu has four items, Color..., Keep this layer on top, Break apart, Delete layer (Use layer as scaffold and Leave layer out of image are gone; scaffolds are artifacts now, section 22)
-- [ ] FG8 Color...: pick a color; the number's chip changes as you pick, or at the latest when the chooser closes, without clicking anything else
-- [ ] T12a Right-click layer 1's number > Keep this layer on top, then click layer 2: layer 2 on top while chosen, layer 1 above layer 3
-- [ ] T12b Save As..., close, reopen: the kept order is saved; clicks alone did not change the file
+- [x] FG7 Right-click a layer's number: the menu has four items, Color..., Keep this layer on top, Break apart, Delete layer (Use layer as scaffold and Leave layer out of image are gone; scaffolds are artifacts now, section 22)
+- [x] FG8 Color...: pick a color; the number's chip changes as you pick, or at the latest when the chooser closes, without clicking anything else
+- [x] T12a Right-click layer 1's number > Keep this layer on top, then click layer 2: layer 2 on top while chosen, layer 1 above layer 3
+- [x] T12b Save As..., close, reopen: the kept order is saved; clicks alone did not change the file
 - [ ] FG1d The weld mark on a handle reads as a + (larger than the handle's dot), not a white ring
 - [ ] FG1e Move one welded member so the discs no longer meet: the weld mark turns red
-- [ ] FG4 Figures Commands (top left) > Hit radius: change it and press Tab; clicks in Points Mode pick from that distance
+- [x] FG4 Figures Commands (top left) > Hit radius: change it and press Tab; clicks in Points Mode pick from that distance
 
 ## 9. Patterns, Gallery and Utilities
 - [ ] I1a In 3D, scans, ideas or generative (no hint scripts) the Run script button is greyed
