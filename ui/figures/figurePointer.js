@@ -80,7 +80,7 @@ import {
   moveFreePoint,
   deletePoint
 } from "./figurePoints.js";
-import { toggleWeldAt, removeWeldAtMark } from "./figureWelds.js";
+import { toggleWeldAt, removeWeldAtMark, weldByClick } from "./figureWelds.js";
 
 const CLICK_SLOP = 4;    // canvas pixels a press may move and still be a click
 
@@ -255,6 +255,8 @@ export function activatePointsInput(tabId, redraw) {
   //   on a disc of the active layer  -> select it
   //   near a candidate               -> number an anchored disc there
   //   anywhere else                  -> a free disc where the press began
+  // Then, unless Shift is held, the point is welded to (and joined with)
+  // a point on another visible layer within the hit radius (S22).
   // A right press never gets here: mousedown left pressedAt null.
   window.addEventListener("mouseup", (e) => {
     if (!pressedAt) return;
@@ -284,6 +286,16 @@ export function activatePointsInput(tabId, redraw) {
       const c = findCandidate(ts, m.x, m.y, radius);
       point = c ? addAnchoredPoint(figure, c)
                 : addFreePoint(figure, m.x, m.y, layerTransformOf(ts));
+    }
+
+    // S22 (2026-12-04): a point within the hit radius of a point on
+    // another visible layer is welded to it, and joined: the active
+    // layer's point moves onto the other (its handle, its arm, or its
+    // whole layer), so the two become one. Shift-click places without
+    // welding.
+    if (!e.shiftKey) {
+      const message = weldByClick(tabId, point, radius);
+      if (message) showWeldNotice(message);
     }
 
     ts.selectedPoint = point.n;

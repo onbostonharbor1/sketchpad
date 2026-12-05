@@ -81,7 +81,7 @@ import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 import { findCandidate, addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint,
          nearestOnArm, deletePoint } from "./figurePoints.js";
 import { EPS, weldOf, createOrJoinWeld, removeFromWeld } from "./figureWeldModel.js";
-import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
+import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto } from "./figureWeldMove.js";
 // figureDraw.js imports figureWeldMarks.js, not this file, so this is
 // not a circular import.
 import { redrawFigure } from "./figureDraw.js";
@@ -138,6 +138,39 @@ function cornerPartners(tabState, point) {
 
   return found;
 } // end cornerPartners
+
+
+/* ============================================================
+   weldByClick(tabId, point, radius)
+   ------------------------------------------------------------
+   S22 (2026-12-04): the points-mode click rule. If a point on another
+   visible layer is within radius of `point` (on the active layer),
+   the two are welded and joined: `point`'s layer moves so that it
+   lands on the other (moveDiscOnto), then the weld is made. Returns
+   the notice to show, or null when there is nothing to weld or the
+   two are already welded.
+   ============================================================ */
+export function weldByClick(tabId, point, radius) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !point) return null;
+  const figure = tabState.figure;
+
+  let other = null, best = radius;
+  for (const p of figure.points) {
+    if (p.layer === point.layer) continue;
+    const layer = figure.layers[p.layer];
+    if (!layer || !layer.visible || layer.deleted) continue;
+    const d = Math.hypot(p.x - point.x, p.y - point.y);
+    if (d <= best) { best = d; other = p; }
+  }
+  if (!other) return null;
+  const weld = weldOf(figure, point.n);
+  if (weld && weld.members.some((m) => m.n === other.n)) return null;     // already one point
+
+  moveDiscOnto(tabId, point, other.x, other.y);
+  createOrJoinWeld(figure, point.n, other.n);
+  return "Welded.";
+} // end weldByClick
 
 
 /* ============================================================
@@ -201,6 +234,13 @@ export function toggleWeldAt(tabState, x, y, radius) {
     return { kind: "none", point: clicked, message: "Nothing to weld here." };
   }
 
+  // S22: two points on different layers become one: the active layer's
+  // point moves onto the other before they are welded.
+  if (partner && partner.layer !== clicked.layer) {
+    const mover  = clicked.layer === figure.activeLayer ? clicked : (partner.layer === figure.activeLayer ? partner : null);
+    const target = mover === clicked ? partner : clicked;
+    if (mover) moveDiscOnto(uiState.figures.activeSubtab, mover, target.x, target.y);
+  }
   if (partner) createOrJoinWeld(figure, clicked.n, partner.n);
   for (const c of corners) createOrJoinWeld(figure, clicked.n, c.n);
 

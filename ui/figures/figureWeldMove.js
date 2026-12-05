@@ -224,6 +224,30 @@ function applyFollowerMove(tabState, point, dx, dy, moved) {
 } // end applyFollowerMove
 
 
+/* ============================================================
+   moveDiscOnto(tabId, point, x, y)
+   ------------------------------------------------------------
+   Moves a disc's layer so the disc lands on (x, y), canvas space
+   (2026-12-04, S22: a points-mode click welds and joins). It moves
+   the way a weld follower moves (applyFollowerMove): the handle the
+   disc sits on, the arm it sits mid-way along, or the whole layer;
+   a free disc just moves. Anything already welded to that layer
+   follows (propagateAfterChange). True if something moved.
+   ============================================================ */
+export function moveDiscOnto(tabId, point, x, y) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !point) return false;
+  const dx = x - point.x, dy = y - point.y;
+  if (Math.hypot(dx, dy) < 1e-9) return false;
+  const snapshot = snapshotWeldMembers(tabState.figure, point.layer);
+  const didMove  = applyFollowerMove(tabState, point, dx, dy, new Map());
+  if (!didMove) return false;
+  refreshPoints(tabState);
+  propagateAfterChange(tabId, point.layer, snapshot);
+  return true;
+} // end moveDiscOnto
+
+
 /* ------------------------------------------------------------
    followTiedHandle(tabState, point, dx, dy)
    The driving layer's own other handle at a tied corner (a Parabola's
