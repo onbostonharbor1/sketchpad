@@ -138,6 +138,7 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S29 Gallery > Scripts: a script with sliders puts them in the left panel with the pictures; consider the same overlay as the Ideabook hint scripts
 - [ ] S30 Timings: time the drawing too (Draw redraw, each figure layer, flattening, thumbnails, a script's run, at the places that start the time-limit clock); test ?instrument at start-up, the slowest-first summary, and that unticking stops recording; a hand check of a real session (cold, warm, and on the iPad). Correct 127.0.0.1 to localhost in ui/instrument.js and anywhere else it is given as the address
 - [ ] S31 Show Script on the caption menu on every tab, Draw included (drawRegistry/<object>.js); the Notes popup keeps only Open in VS Code
+- [ ] S32 Spacing controls (D5): Closest at's two ends are the same place (0° and 360° are the start), so the slider seemed to do nothing end to end; make it 0 to 355 or label the ends, and grey Closest at while Spacing is 0. To decide: with spacing on, should chord length count distance instead of nodes (crowded nodes make chords short)?
 
 ## 12. After release
 - [ ] Test frame capability
