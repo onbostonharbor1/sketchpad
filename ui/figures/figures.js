@@ -222,7 +222,7 @@ function consumeLaunchIfForFigures() {
      Show All checkbox      (figure subtabs only)
      Points Mode checkbox   (figure subtabs only)
      Create Figure button   (Categories subtab only)
-     Insert Object list     (figure subtabs only)
+     Insert Object menu     (figure subtabs only)
    They are all built here once and shown or hidden per subtab by
    updateFigureButtons() in figuresNav.js, which also wires the two
    checkboxes and fills the list. Every element carries the class
@@ -289,19 +289,23 @@ function setFiguresAction() {
   btn.onclick     = openNewFigureTab;   // the function itself, not a call: run on click
   buttonDiv.appendChild(btn);
 
-  // Insert Object: a list of every registry object. Filled and enabled
-  // by updateFigureButtons() in figuresNav.js. Create Figure shows only
+  // Insert Object: a menu of every insertable object, in groups. Enabled
+  // and wired by updateFigureButtons() in figuresNav.js. Create Figure shows only
   // on the Categories tab; Insert Object only on a figure tab.
   const br2 = document.createElement("br");
   br2.id = "figureBr2";
   br2.className = "tab-extra";
   buttonDiv.appendChild(br2);
 
-  const sel = document.createElement("select");
-  sel.id        = "figureInsertSelect";
-  sel.className = "cmdButton tab-extra";
-  sel.title     = "Insert any registry object as a new layer";
-  buttonDiv.appendChild(sel);
+  // A menu, not a list (S26, 2026-12-04): its groups pull off to the
+  // right (figuresNav.js, openInsertMenu).
+  const insertMenu = document.createElement("button");
+  insertMenu.id          = "figureInsertMenu";
+  insertMenu.className   = "cmdButton tab-extra";
+  insertMenu.type        = "button";
+  insertMenu.textContent = "Insert Object \u25BE";
+  insertMenu.title       = "Insert an object as a new layer: Shapes, Curves, then the others by their Draw category";
+  buttonDiv.appendChild(insertMenu);
 
   // Insert by picture (Phase 12): a panel of every object's thumbnail.
   const pics = document.createElement("button");

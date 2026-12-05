@@ -7,6 +7,9 @@
    An item is { label, onClick, disabled, tooltip }, or a heading:
    { heading: "Figure" } is a small grey title that groups the items
    under it and cannot be clicked (since 2026-12-02).
+   { label, submenu: [items] } is a pull-off: resting the mouse on it
+   opens its items beside it, one level deep (since 2026-12-04, for
+   Figures' Insert Object menu).
 
    open(items, anchor) opens leftward under a right-hand button (the
    caption's "v"). open(items, anchor, { opensRight: true }) opens to the
@@ -52,6 +55,11 @@ function validateItems(items) {
 
   items.forEach((item, idx) => {
     if (item && typeof item.heading === "string") return;     // a heading: nothing to click
+    if (item && Array.isArray(item.submenu)) {                 // a pull-off: its items are checked instead
+      if (typeof item.label !== "string") throw new Error(`menuManager: item[${idx}] missing label`);
+      validateItems(item.submenu);
+      return;
+    }
     if (!item || typeof item.label !== "string") {
       throw new Error(`menuManager: item[${idx}] missing label`);
     }
@@ -124,36 +132,7 @@ function open(items, anchor, options = {}) {
 
   menuEl = document.createElement("div");
   menuEl.className = "caption-menu";
-
-  items.forEach((item) => {
-    if (typeof item.heading === "string") {
-      const headingEl = document.createElement("div");
-      headingEl.className = "caption-menu-heading";
-      headingEl.textContent = item.heading;
-      menuEl.appendChild(headingEl);
-      return;
-    }
-
-    const el = document.createElement("div");
-    el.className = "caption-menu-item";
-    el.textContent = item.label;
-
-    // Add tooltip if provided
-    if (item.tooltip) {
-      el.title = item.tooltip;
-    }
-
-    if (item.disabled) {
-      el.classList.add("disabled");
-    } else {
-      el.addEventListener("click", () => {
-        close();
-        item.onClick();
-      });
-    }
-
-    menuEl.appendChild(el);
-  });
+  fillMenu(menuEl, items);
 
   const wrapper = document.getElementById("wrapper");
   if (!wrapper) throw new Error("menuManager: #wrapper not found");
@@ -173,6 +152,59 @@ function open(items, anchor, options = {}) {
   };
   document.addEventListener("keydown", escHandler);
 } // end open
+
+
+/* fillMenu: the items (headings, items, pull-offs) into a menu element.
+   A pull-off's items are a second menu inside its row, shown beside it
+   while the mouse is on the row; it is inside the menu, so a click on it
+   is not a click outside. */
+function fillMenu(menuBox, items) {
+  items.forEach((item) => {
+    if (typeof item.heading === "string") {
+      const headingEl = document.createElement("div");
+      headingEl.className = "caption-menu-heading";
+      headingEl.textContent = item.heading;
+      menuBox.appendChild(headingEl);
+      return;
+    }
+
+    const el = document.createElement("div");
+    el.className = "caption-menu-item";
+    el.textContent = item.label;
+
+    if (Array.isArray(item.submenu)) {
+      el.classList.add("has-submenu");
+      el.textContent = item.label + "  \u25B8";       // a small right-pointing triangle
+      if (item.tooltip) el.title = item.tooltip;
+      const sub = document.createElement("div");
+      sub.className = "caption-menu caption-submenu";
+      fillMenu(sub, item.submenu);
+      el.appendChild(sub);
+      el.addEventListener("mouseenter", () => { sub.style.display = "block"; });
+      el.addEventListener("mouseleave", () => { sub.style.display = "none"; });
+      menuBox.appendChild(el);
+      return;
+    }
+
+    // Add tooltip if provided
+    if (item.tooltip) {
+      el.title = item.tooltip;
+    }
+    if (item.key) el.dataset.key = item.key;     // what the item stands for (tests find it by this)
+
+    if (item.disabled) {
+      el.classList.add("disabled");
+    } else {
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();          // a pull-off's item is inside its row: run once
+        close();
+        item.onClick();
+      });
+    }
+
+    menuBox.appendChild(el);
+  });
+} // end fillMenu
 
 /* clear: closes any open menu. */
 function clear() {

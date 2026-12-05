@@ -186,12 +186,12 @@ if (!/Untitled 1/.test(before.subtabs)) problems.push(`[figures create] subtabs:
 if (!/^Untitled 1 Line Parabola .*v$/.test(before.caption)) problems.push(`[figures create] caption: ${before.caption}`);
 const vis = (sel) => page.locator(sel).isVisible();
 if (await vis("#createFigureButton"))  problems.push("[figures create] Create Figure still visible on a figure tab");
-if (!(await vis("#figureInsertSelect"))) problems.push("[figures create] Insert Object not visible on a figure tab");
+if (!(await vis("#figureInsertMenu"))) problems.push("[figures create] Insert Object not visible on a figure tab");
 if ((await page.locator("#subtabs #figureInsert_parabola").count()) !== 0) problems.push("[figures create] tools still in the subtab bar");
 await page.locator("#subtabs button", { hasText: "Categories" }).click();
 await page.waitForTimeout(500);
 if (!(await vis("#createFigureButton"))) problems.push("[figures categories] Create Figure not visible on Categories");
-if (await vis("#figureInsertSelect"))    problems.push("[figures categories] Insert Object visible on Categories");
+if (await vis("#figureInsertMenu"))    problems.push("[figures categories] Insert Object visible on Categories");
 await page.locator("#subtabs button", { hasText: "Untitled 1" }).click();
 await page.waitForTimeout(500);
 stage = "figures return";
@@ -230,6 +230,15 @@ const blank = await inked();
 await page.click("#figureInsert_drawLine");
 await page.waitForTimeout(400);
 const one = await inked();
+// Insert an object through the Insert Object menu (S26, 2026-12-04: a menu
+// with pull-offs, not a list). Clicks the menu, then the object's item,
+// which may be inside a pull-off.
+const insertObject = (key) => page.evaluate((key) => {
+  document.getElementById("figureInsertMenu").click();
+  const item = document.querySelector('.caption-menu-item[data-key="' + key + '"]');
+  if (!item) throw new Error("Insert Object menu has no " + key);
+  item.click();
+}, key);
 // A Parabola with its corner not joined, as the Insert panel makes it. The
 // Parabola button's parabola has its corner welded (2026-12-04, tested in
 // the templates stage); the older stages count discs and welds from none.
@@ -239,7 +248,7 @@ const plainParabola = () => page.evaluate(async () => {
 });
 await plainParabola();
 await page.waitForTimeout(400);
-await page.selectOption("#figureInsertSelect", { index: 2 });
+await insertObject(await page.evaluate(async () => (await import("/ui/figures/figureLayers.js")).listInsertableObjects()[1].key));
 await page.waitForTimeout(400);
 await plainParabola();
 await page.waitForTimeout(400);
@@ -414,7 +423,7 @@ const layerMenuItems = async () => {
 };
 
 stage = "points tools grayed";
-for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertSelect"]) {
+for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertMenu"]) {
   if (!(await page.locator("#" + id).isDisabled())) problems.push(`[points tools] ${id} should be disabled in points mode`);
 }
 
@@ -561,7 +570,7 @@ if (items.some(m => /Delete selected/.test(m[0]))) problems.push("[points menu] 
 stage = "points back to lines";
 await page.uncheck("#figureModeCheck");
 await page.waitForTimeout(300);
-for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertSelect"]) {
+for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertMenu"]) {
   if (await page.locator("#" + id).isDisabled()) problems.push(`[points tools] ${id} still disabled in lines mode`);
 }
 const mode = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].mode);
@@ -679,7 +688,7 @@ if (cursor !== "not-allowed") problems.push("[hide active] cursor over a hidden 
 stage = "points on objects without handles";
 for (const key of ["parametrics", "regularPursuit"]) {
   await newFigure();
-  await page.selectOption("#figureInsertSelect", key);
+  await insertObject(key);
   await page.waitForTimeout(300);
   await page.check("#figureModeCheck");
   await page.waitForTimeout(300);
@@ -781,7 +790,7 @@ if ((await layerInfo()).sel) problems.push("[7b deselect] selection survived a l
 stage = "7b every object draws and has a centroid";
 for (const key of await page.evaluate(() => Object.keys(window.drawRegistry).filter((k) => !window.drawRegistry[k].template && !window.drawRegistry[k].artifact))) {
   await newFigure();
-  await page.selectOption("#figureInsertSelect", key);
+  await insertObject(key);
   await page.waitForTimeout(250);
   const info = await page.evaluate(() => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -797,7 +806,7 @@ for (const key of await page.evaluate(() => Object.keys(window.drawRegistry).fil
 // ---------------------------------------------------------------------------
 stage = "7c break apart";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "regularPolygon");
+await insertObject("regularPolygon");
 await page.waitForTimeout(300);
 const canvasShot = () => page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -818,7 +827,7 @@ for (const setup of [
 ]) {
   stage = "7c break apart " + setup.name;
   await newFigure();
-  await page.selectOption("#figureInsertSelect", "regularPolygon");
+  await insertObject("regularPolygon");
   await page.waitForTimeout(300);
   await page.evaluate(([shorten, nodes]) => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -857,7 +866,7 @@ await page.waitForTimeout(300);
 
 stage = "7c transform carried";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "regularPolygon");
+await insertObject("regularPolygon");
 await page.waitForTimeout(300);
 await page.evaluate(() => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -887,7 +896,7 @@ const center = () => page.evaluate(() => {
 });
 
 await newFigure();
-await page.selectOption("#figureInsertSelect", "regularPolygon");
+await insertObject("regularPolygon");
 await page.waitForTimeout(300);
 let arms = await infra();
 if (arms.length !== 5) problems.push("[7d polygon] arm count: " + arms.length);
@@ -919,7 +928,7 @@ if (arms.some(a => a.from !== 4 || a.to !== 20)) problems.push("[7d polygon] sho
 
 stage = "7d inverse star";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "inverseStar");
+await insertObject("inverseStar");
 await page.waitForTimeout(300);
 arms = await infra();
 if (arms.length !== 10) problems.push("[7d inverse star] arm count: " + arms.length);
@@ -930,7 +939,7 @@ if (!near(c.x, mid.x) || !near(c.y, mid.y)) problems.push("[7d inverse star] cen
 
 stage = "7d radiate";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "radiate");
+await insertObject("radiate");
 await page.waitForTimeout(300);
 arms = await infra();
 if (arms.length !== 1 || arms[0].id !== "base") problems.push("[7d radiate] arms: " + JSON.stringify(arms));
@@ -941,7 +950,7 @@ if (arms[0].steps !== 20 || arms[0].from !== 0 || arms[0].to !== 20) problems.pu
 
 stage = "7d mystic rose";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "mysticRose");
+await insertObject("mysticRose");
 await page.waitForTimeout(300);
 arms = await infra();
 mid = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].elements.thing.midpoint);
@@ -962,14 +971,14 @@ await page.uncheck("#figureModeCheck");
 
 stage = "7d mystic rose ellipse";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "mysticRoseEllipse");
+await insertObject("mysticRoseEllipse");
 await page.waitForTimeout(300);
 arms = await infra();
 if (arms.length !== 1 || arms[0].id !== "ring" || arms[0].points.length !== 20) problems.push("[7d mystic rose ellipse] arms: " + JSON.stringify({ len: arms.length, id: arms[0]?.id, n: arms[0]?.points.length }));
 
 stage = "7d cycloid";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "cycloid");
+await insertObject("cycloid");
 await page.waitForTimeout(300);
 arms = await infra();
 mid = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].elements.thing.midpoint);
@@ -979,7 +988,7 @@ if (!near(node0.x, mid.x + 250) || !near(node0.y, mid.y)) problems.push("[7d cyc
 
 stage = "7d linked circles";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "linkedCircles");
+await insertObject("linkedCircles");
 await page.waitForTimeout(300);
 arms = await infra();
 const centers = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].elements.thing.midpoints);
@@ -1081,7 +1090,7 @@ await page.uncheck("#figureModeCheck");
 
 stage = "8 whole-layer fallback (no handle at the arm's end)";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "regularPolygon");   // layer 0: no handle sits at any node
+await insertObject("regularPolygon");   // layer 0: no handle sits at any node
 await page.waitForTimeout(300);
 let polyArms = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].infrastructure());
 const polyNode0 = polyArms[0].a;
@@ -2357,7 +2366,7 @@ if (scaffold.printed.length !== 0 || scaffold.problemsFound.length) problems.pus
 for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shortened, 7 nodes", shorten: 3, nodes: 7 }]) {
   stage = "break apart inverse star " + setup.name;
   await newFigure();
-  await page.selectOption("#figureInsertSelect", "inverseStar");
+  await insertObject("inverseStar");
   await page.waitForTimeout(300);
   await page.evaluate(([shorten, nodes]) => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -2382,7 +2391,7 @@ for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shorten
 for (const setup of [{ name: "default", nodes: 5, move: null }, { name: "moved, 7 nodes", nodes: 7, move: { x: 340, y: 270 } }]) {
   stage = "break apart pursuit " + setup.name;
   await newFigure();
-  await page.selectOption("#figureInsertSelect", "regularPursuit");
+  await insertObject("regularPursuit");
   await page.waitForTimeout(300);
   await page.evaluate(([nodes, move]) => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -2407,7 +2416,7 @@ for (const setup of [{ name: "default", nodes: 5, move: null }, { name: "moved, 
 /* v1-finish item 8: Parametrics has a centre handle and a size handle. */
 stage = "parametric handles";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "parametrics");
+await insertObject("parametrics");
 await page.waitForTimeout(400);
 const paraBox = () => page.evaluate(async () => {
   const id = uiState.figures.activeSubtab;
@@ -2769,7 +2778,7 @@ for (const file of STAGE_FILES) {
 
 stage = "pursuit handle";
 await newFigure();
-await page.selectOption("#figureInsertSelect", "regularPursuit");
+await insertObject("regularPursuit");
 await page.waitForTimeout(400);
 const pursuit = await page.evaluate(() => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];

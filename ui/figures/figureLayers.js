@@ -118,6 +118,30 @@ export function listInsertableObjects() {
 
 
 /* ============================================================
+   insertableGroups()
+   ------------------------------------------------------------
+   The insertable objects in groups, for the Insert Object menu and the
+   Insert... panel (S26, 2026-12-04): Shapes, Curves, then the other
+   objects by their Draw category, A to Z. Each group is
+   { title, objects }; a title is the category with a capital first
+   letter.
+   ============================================================ */
+export function insertableGroups() {
+  const reg = window.drawRegistry || {};
+  const byCategory = new Map();
+  for (const obj of listInsertableObjects()) {
+    const category = reg[obj.key]?.category || "other";
+    if (!byCategory.has(category)) byCategory.set(category, []);
+    byCategory.get(category).push(obj);
+  }
+  const titled = (category) => { const words = category.replace(/_/g, " "); return words.charAt(0).toUpperCase() + words.slice(1); };
+  const first  = ["shapes", "curves"].filter((c) => byCategory.has(c));
+  const rest   = [...byCategory.keys()].filter((c) => !first.includes(c)).sort((a, b) => a.localeCompare(b));
+  return [...first, ...rest].map((c) => ({ title: titled(c), objects: byCategory.get(c) }));
+} // end insertableGroups
+
+
+/* ============================================================
    insertLayer(tabId, registryKey)
    ------------------------------------------------------------
    Appends a new layer at the top of the stack with the object's

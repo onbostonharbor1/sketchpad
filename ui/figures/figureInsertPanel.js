@@ -11,12 +11,13 @@
      object with no picture yet shows its name instead (Utilities >
      Tools > Thumbnails > Regenerate makes the pictures).
 
-   The pictures come in groups, each under a small heading: Shapes
-   (Rectangle, Polygon, Ellipse) and Curves (the curve library) first,
-   then every other object. Shapes and curves were caption buttons and a
-   Curve... list until 2026-12-02; they head the panel now instead.
+   The pictures come in groups, each under a small heading, the same
+   groups as the Insert Object menu (insertableGroups, figureLayers.js):
+   Shapes and Curves first, then the other objects by their Draw
+   category. Each group is a card with its own scrolling list (S26,
+   2026-12-04).
 
-   The Insert Object list stays: it is quicker when you know the name.
+   The Insert Object menu stays: it is quicker when you know the name.
 
    Exports:
      openInsertPanel(tabId)
@@ -24,7 +25,7 @@
 
 import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
 import { drawThumb }                    from "/ui/thumbnailSettings.js";
-import { listInsertableObjects, insertLayer } from "./figureLayers.js";
+import { insertableGroups, insertLayer } from "./figureLayers.js";
 
 const SMALL = 96;    // pixels: each picture in the grid
 const LARGE = 300;   // pixels: the preview at the top
@@ -49,9 +50,12 @@ export function openInsertPanel(tabId) {
         heading.style.cssText = "font-weight:bold; margin:10px 0 4px;";
         body.appendChild(heading);
 
+        // Each group a card with its own scrolling list: about three rows
+        // of pictures show (S24, S26).
         const grid = document.createElement("div");
         grid.className = "insert-group";
-        grid.style.cssText = "display:flex; flex-wrap:wrap; gap:6px;";
+        grid.style.cssText = "display:flex; flex-wrap:wrap; gap:6px; padding:6px; border:1px solid #bbb; border-radius:6px;" +
+                             " overflow-y:auto; max-height:" + (3 * (SMALL + 26) + 2 * 6 + 12) + "px;";
         body.appendChild(grid);
         addCells(grid, group.objects, tabId, preview);
       }
@@ -64,15 +68,7 @@ export function openInsertPanel(tabId) {
    Curves, then the rest, each group A to Z (listInsertableObjects
    already sorts by name). A group with nothing in it is left out. */
 function insertGroups() {
-  const reg = window.drawRegistry || {};
-  const all = listInsertableObjects();
-  const inCategory = (category) => all.filter((obj) => reg[obj.key]?.category === category);
-  const groups = [
-    { title: "Shapes", objects: inCategory("shapes") },
-    { title: "Curves", objects: inCategory("curves") },
-    { title: "Other objects", objects: all.filter((obj) => !["shapes", "curves"].includes(reg[obj.key]?.category)) }
-  ];
-  return groups.filter((group) => group.objects.length > 0);
+  return insertableGroups();         // the same groups as the Insert Object menu (S26)
 } // end insertGroups
 
 

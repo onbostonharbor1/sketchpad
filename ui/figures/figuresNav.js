@@ -47,10 +47,11 @@ import { setCurrentTabId }     from "./figuresState.js";
 import { TEMPLATE_CHOICES, ARTIFACT_CHOICES, insertTemplate } from "./figureTemplates.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
 import {
-  listInsertableObjects,
+  insertableGroups,
   insertLayer,
   setLayerVisible
 }                             from "./figureLayers.js";
+import { menuManager }        from "/ui/menuManager.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
 import { deactivatePointsInput } from "./figurePointer.js";
@@ -298,7 +299,7 @@ export function updateFigureButtons() {
   };
   show("createFigureButton", !live);
   show("figureBr1",          !live);
-  show("figureInsertSelect", live);
+  show("figureInsertMenu",   live);
   show("figureInsertPictures", live);
   show("figureBr2",          live);
   show("figurePreviewLabel",  live);
@@ -342,34 +343,22 @@ export function updateFigureButtons() {
 
   // Points mode places discs on the active layer only, so the tools that
   // add layers are grayed out and inactive until it is turned off.
-  for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertSelect", "figureInsertPictures"]) {
+  for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertMenu", "figureInsertPictures"]) {
     const el = document.getElementById(id);
     if (el) el.disabled = pointsMode;
   }
 
-  const select = document.getElementById("figureInsertSelect");
-  if (!select) return;
-
-  // Refill the list: a title entry, then every registry object by name.
-  select.innerHTML = "";
-  const first = document.createElement("option");
-  first.value = "";
-  first.textContent = "Insert Object";
-  select.appendChild(first);
-
-  for (const obj of listInsertableObjects()) {
-    const opt = document.createElement("option");
-    opt.value = obj.key;
-    opt.textContent = obj.name;
-    select.appendChild(opt);
-  }
-
-  // Choosing an object inserts it and puts the list back on its title
-  // entry, so the same object can be chosen again right away.
-  select.onchange = () => {
-    const key = select.value;
-    select.value = "";
-    if (key && live) insertLayer(tabId, key);
+  // Insert Object: a menu of groups that pull off to the right (S26). A
+  // group of one object is that object, on the top level.
+  const insertMenu = document.getElementById("figureInsertMenu");
+  if (!insertMenu) return;
+  insertMenu.onclick = () => {
+    if (!live) return;
+    const item = (obj) => ({ label: obj.name, key: obj.key, onClick: () => insertLayer(tabId, obj.key) });
+    const items = insertableGroups().map((group) =>
+      group.objects.length === 1 ? item(group.objects[0])
+                                 : { label: group.title, submenu: group.objects.map(item) });
+    menuManager.open(items, insertMenu, { opensRight: true });
   };
 
 } // end updateFigureButtons

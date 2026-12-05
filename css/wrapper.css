@@ -216,6 +216,20 @@ body {
   cursor: default;
 }
 
+/* ---- Pull-off submenus (menuManager.js, 2026-12-04) ---- */
+.caption-menu-item.has-submenu {
+  position: relative;
+}
+.caption-menu.caption-submenu {
+  transform: none;            /* the top menu's leftward shift is not for a pull-off */
+  display: none;              /* shown while the mouse is on its row */
+  position: absolute;
+  left: 100%;
+  top: -4px;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
 /* ---- Caption dropdown menu ---- */
 .caption-menu {
   position: absolute;
