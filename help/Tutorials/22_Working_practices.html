@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 22: Working practices</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Revised 4 December 2026. Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -24,17 +24,21 @@ iPad.</p>
 
 <h2>22.1 Branches, merging and the checklist</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>CLAUDE.md (How to work with Barry); PHASES.md; home/checklist.md; docs/CHECKING_GUIDE.md.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each piece of work is done on a branch, which you review and merge into claude1 (fast-forward, only when you ask). The
-working branch is deleted afterwards, so only main and claude1 remain. Before merging, you go through the checklist with the
-guide beside it.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Since 3 December most work goes straight onto claude1; a larger batch, or one done while you are away, goes on a branch you
+review and fast-forward into claude1 (claude/batch-dec4 was one). A working branch is deleted afterwards, so only main and
+claude1 remain. Before merging, you go through Home &gt; To Do with the Checking guide beside it. Two lessons from 3 December: fetch before
+pushing (another session's branches were missed once and the work forked), and say which branch the work is on.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>git log --oneline claude1..claude/tier-a</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read the commits of one phase and match each to a checklist line.</p></div>
 
 <h2>22.2 How a phase is done</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>PHASES.md, docs/TIERS.md, any phase's commits.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Discussion first; building only after your go. The work is done in small, described commits; tests are extended
-(test:tabs with every phase); the regression test is run before review; docs, help and the checklist are updated in the same
-branch; anything deferred is listed with the reason.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Discussion first; building only after your go. Items can be collected on the To Do list first and built together when you
+say go. The work is done in small, described commits; tests are extended (a stage file in tests/stages/ with each piece of
+work, which runs alone with npm run test:stage). The order since 4 December: build, probe the new thing in the browser, run
+lint, push so you can start checking, then run the full suites (the tab test alone takes over nine minutes) and fix anything
+they find in follow-up commits. Before the first run, the tests are searched for anything the change touches. Docs and help
+wait for your word, then are done together; anything deferred is listed with the reason.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Read docs/TIERS.md sections 5 to 9.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Pick a deferred item and write what it would need.</p></div>
 

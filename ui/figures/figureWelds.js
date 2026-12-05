@@ -369,22 +369,6 @@ function dropUnweldedAutoDiscs(figure) {
 } // end dropUnweldedAutoDiscs
 
 
-/* ============================================================
-   weldHandleDrop(tabId, layerIndex, h, { alt })
-   ------------------------------------------------------------
-   Called when a drag of handle h of layer layerIndex ends (see the
-   header). Returns null for an ordinary drag that ended nowhere near
-   another handle or a scaffold (nothing to say), otherwise { message }.
-
-   Phase A1 (scaffold artifacts): failing a handle within snap range,
-   a scaffold attach point or outline within snap range is the target;
-   the handle snaps there and welds to a disc made on the scaffold
-   (discOnScaffold). Whichever target is nearer wins when both a handle
-   and a scaffold attach point are in range. alt (the Alt key held on
-   release) drops the handle where it is, welding nothing.
-   A handle dropped back next to the partner it is already welded to
-   says nothing (it used to say "Already welded." after every drag).
-   ============================================================ */
 /* ------------------------------------------------------------
    findDropTarget(tabState, layerIndex, h, at)
    ------------------------------------------------------------
@@ -455,6 +439,22 @@ function travellingHandles(tabState, layerIndex, h) {
 } // end travellingHandles
 
 
+/* ============================================================
+   weldHandleDrop(tabId, layerIndex, h, { alt })
+   ------------------------------------------------------------
+   Called when a drag of handle h of layer layerIndex ends (see the
+   header). Returns null for an ordinary drag that ended nowhere near
+   another handle or a scaffold (nothing to say), otherwise { message }.
+
+   Phase A1 (scaffold artifacts): failing a handle within snap range,
+   a scaffold attach point or outline within snap range is the target;
+   the handle snaps there and welds to a disc made on the scaffold
+   (discOnScaffold). Whichever target is nearer wins when both a handle
+   and a scaffold attach point are in range. alt (the Alt key held on
+   release) drops the handle where it is, welding nothing.
+   A handle dropped back next to the partner it is already welded to
+   says nothing (it used to say "Already welded." after every drag).
+   ============================================================ */
 export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
   if (alt) return null;

@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 11: Subtabs, captions and menus</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -48,7 +48,7 @@ close.</p></div>
 <h2>11.3 The caption bar</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/caption.js (<code>setCaptionBar</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The caption shows the item's title, Prev and Next when a list can be stepped, the v button for the caption menu, and any
-extra buttons (the Ideabook's Run script). Each tab calls <code>setCaptionBar</code> with what it wants.</p></div>
+extra buttons (the Ideabook's Run script). Each tab calls <code>setCaptionBar</code> with what it wants. <b>Since 4 December:</b> a greyed caption button looks greyed and does not light up under the mouse (css/wrapper.css, <code>:disabled</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open a gallery image and an Ideabook image: compare the captions.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find how the Run script button is added only on Ideabook images.</p></div>
 
@@ -66,7 +66,7 @@ opens it to the right of the number (<code>opensRight</code>).</p></div>
 <h2>11.5 The menu manager</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/menuManager.js (<code>open</code>, <code>positionMenu</code>, <code>close</code>, <code>validateItems</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Opens a list of items below the button that asked, closes on a click outside it or after an item runs, and checks every
-item has a label and an action.</p></div>
+item has a label and an action. <b>Since 4 December:</b> an item <code>{ label, submenu: [items] }</code> is a pull-off: its items are a second menu inside its row, shown beside it while the mouse is on the row, one level deep (<code>fillMenu</code>). An item may carry a <code>key</code>, kept as <code>data-key</code>. Figures' Insert Object menu uses both.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>open</code>; click v.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find what stops two menus being open at once.</p></div>
 
@@ -88,7 +88,7 @@ click on the backdrop, or Escape. Sweep, Script history, Insert by picture and t
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/overlay.js (<code>overlayManager</code>, <code>initOverlay</code>, <code>showHelpOverlay</code>, <code>showNotesOverlay</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The overlay container holds three panels: help (the Help browser and editor), forms (dialogs such as Edit Manifest) and
 debug. <code>overlayManager</code> shows one, hides one, or clears all; the close button clears all and resets the panel's size.
-Showing an overlay disarms the interactor so a drag cannot happen underneath.</p></div>
+Showing an overlay disarms the interactor so a drag cannot happen underneath. <b>Since 4 December:</b> the Gallery's hint scripts open in the overlay too, with the shared canvas moved into it while it is open.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open Help, then Edit Manifest; close each.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where the interactor is disarmed when an overlay shows.</p></div>
 

@@ -35,12 +35,12 @@ Save refuses to write a figure that fails the check, so every file on disk is we
 | `id` | The draw registry key (`"parabola"`, `"drawLine"` ...). Registry keys are permanent. |
 | `lid` | The layer's permanent name: `"L1"` for the first layer, `"L2"` for the second, and so on. |
 | `objectVersion` | The registry object's `version` when the layer was inserted (a whole number). |
-| `role` | `"stitch"`, `"guide"`, `"scaffold"` or `"image"`. Guides and scaffold never print. |
+| `role` | `"stitch"`, `"guide"`, `"scaffold"` or `"image"`. Guides and scaffold never print. A layer whose object is an artifact (`scaffoldRectangle` ...) is `"scaffold"`; the alignment grid and the guide shapes are `"guide"`. Since 3 and 4 December the layer menu no longer sets the role or `includeInOutput`; saved values are still honoured. |
 | `includeInOutput` | Whether the layer prints. Separate from `visible`. |
 | `visible` | Shown while editing. Hidden layers still appear in Show All. |
 | `deleted` | Optional, `true` for a deleted layer. The entry stays so numbers never change. |
 | `color` | The layer's identity colour (its number chip and discs), not its drawing colour. |
-| `params` | The object's settings, as the registry object keeps them. Includes `points`, the object's own copy of its handle positions, which mirrors named fields such as `pt1`. Readers should prefer the named fields. |
+| `params` | The object's settings, as the registry object keeps them. Includes `points`, the object's own copy of its handle positions, which mirrors named fields such as `pt1`. Readers should prefer the named fields. A `flatArtifact` layer carries its whole shape here (`title`, `segments` as `[u1, v1, u2, v2]` fractions of its box, `attach` as `[segment, t]`, `width`, `height`), so it never depends on the file it came from. |
 | `transform` | `{ angle, tx, ty }`: the layer moved and turned as a whole. |
 
 A layer's index in `layers` is permanent (layers are never removed), so points and welds refer to layers by index.
@@ -55,6 +55,10 @@ A layer's index in `layers` is permanent (layers are never removed), so points a
 | `handle` | `n, layer, h, hname, x, y, dx, dy` | Rides on handle number `h` of the layer's object; `hname` is that handle's name. |
 
 `x, y` is where the disc was drawn on the canvas when saved; `dx, dy` is a label offset. Both are recomputed on open.
+
+Two optional flags on an anchored disc (Phase A1, 3 December 2026): `auto: true`, made by an automatic attachment to a
+scaffold (it goes when its weld is removed), and `slide: true`, a bead on a scaffold's outline (it slides along the
+outline instead of moving the scaffold).
 
 ## Handle names
 

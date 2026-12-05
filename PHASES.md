@@ -38,6 +38,7 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | T5 | Home > Help (Design, Reflections, Build Documents), lists from the folders (manifests are notes only), comment sweep | Built on `claude/tier-a` |
 | A1 | Scaffold artifacts: templates that other layers weld to by being dropped on them (see "Phase A1: scaffold artifacts") | Built 2026-12-03 on `claude1`; hand checks in Home > To Do section 22; docs and help deferred |
 | A2 | Templates: Parabola button joins its corner; alignment grid guide with snapping (Shift drags freely); Flatten into artifact (one shape from a figure, four corners reshape it; `flatArtifact`, files in `utilities/artifacts/flat/`) | Built 2026-12-04 on `claude1`; hand checks in Home > To Do section 23; docs and help deferred |
+| A3 | 4 December batch: S15 node spacing (Spacing, Closest at), S19 side panels above the canvas, S20 Keep this layer on top removed, S21 reading places (keepScroll), S22 points-mode click welds and joins, S23 greyed caption buttons look greyed, S24 picture cards scroll after about six rows, S25 hint scripts in an overlay, S26 grouped Insert Object menu, S27 Curve artifact; To Do regrouped; docs, tutorials (23 new) and CLAUDE.md revised | Built 2026-12-04 on `claude/batch-dec4`, waiting for review and fast-forward into `claude1` |
 
 ## Remaining (decided with Barry, 3 December 2026)
 

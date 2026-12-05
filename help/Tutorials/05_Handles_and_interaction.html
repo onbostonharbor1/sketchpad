@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 5: Handles and interaction</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -30,7 +30,7 @@ transform, and how objects react.</p>
 function. A mouse press is turned into canvas coordinates (<code>getCanvasCoords</code>, allowing for the canvas being shown larger or
 smaller than its pixels); if it falls within the hit radius of a handle, that handle is pressed and selected. Moving the mouse
 calls <code>moveHandle(i, x, y)</code>, the single place every handle move goes through, which writes the point and asks the object to
-update and redraw. <code>render</code> draws the handles on the interaction layer.</p></div>
+update and redraw. <code>render</code> draws the handles on the interaction layer. <b>Since 4 December:</b> while a handle is dragged the interactor asks the armed object's <code>snapPoint(i, place)</code> hook, if it has one, where to put it, unless Shift is held. Figures layers use it for the alignment grid (Tutorial 23). The hook's canvas, the handle layer, now sits just above its neighbouring canvases (z-index 5), so side panels and popups are above it.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint in <code>moveHandle</code>; drag a handle on Draw &gt; Parabola.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find what disarms the interactor when a tab changes or an overlay opens.</p></div>
 

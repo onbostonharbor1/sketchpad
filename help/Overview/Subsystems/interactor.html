@@ -89,5 +89,8 @@ hooks in one place.</p>
 <li>Showing any panel overlay (help, forms) disarms the interactor (<code>overlayManager.show</code>).</li>
 </ul>
 
+
+<h2>Since 4 December 2026</h2>
+<p>While a handle is dragged the interactor asks the armed object's <code>snapPoint(i, place)</code> hook where to put it, unless Shift is held (Figures: the alignment grid). Its canvas, the handle layer, sits just above its neighbouring canvases (z-index 5), so side panels and popups are above it; at 2010 it used to take the mouse wherever the canvas ran under a panel.</p>
 </body>
 </html>

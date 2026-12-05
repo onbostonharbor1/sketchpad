@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 16: The Node service</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -60,7 +60,7 @@ part way never leaves half a file.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>node/figureFiles.mjs, thumbnailRequests.mjs, writerRequests.mjs (<code>writeHelpFile</code>, pattern and gallery writers), secondaryRequests.mjs, manifestRequests.mjs, logAndEditorRequests.mjs (<code>appendErrorLog</code>, <code>listLogFiles</code>, <code>readLogFile</code>, <code>openInEditor</code>), scriptHistoryRequests.mjs, homeListRequests.mjs (<code>writeChecklist</code>, <code>listHelpTopics</code>), libraryIndex.mjs.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Figures (save), thumbnails, writers (help pages, patterns, gallery PNGs), saved Draw settings, manifest edits and archive,
 logs and open-in-editor, VS Code script history, Home's checklist and help lists, and the library index. Each file's header
-describes its requests.</p></div>
+describes its requests. <b>Since 4 December:</b> <code>writeFlatArtifact</code> and <code>listFlatArtifacts</code> (node/artifactRequests.mjs) write and read the flattened artifacts in utilities/artifacts/flat/.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Read two headers.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Trace <code>openInEditor</code>: how does it refuse an editor not on its list?</p></div>
 
@@ -75,7 +75,7 @@ answers for a missing service, it throws a plain message: "The Node service did 
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>vite.config.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Vite serves the page and passes /dispatch to the service. It marks a request from Sketchpad's own page, whatever address
 the page was reached at, as coming from localhost:5173, so the service accepts it; a request from another site keeps its own
-origin and is refused. <code>allowedHosts</code> lets the page be reached at a Codespace's address.</p></div>
+origin and is refused. <code>allowedHosts</code> lets the page be reached at a Codespace's address. <b>Since 4 December:</b> only a change to a .js file under utilities/artifacts/ reloads the page; a flattened artifact (.json) written there while figures are open does not.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Read vite.config.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Explain why the page no longer needs to know the service's port.</p></div>
 

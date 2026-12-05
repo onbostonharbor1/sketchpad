@@ -39,5 +39,8 @@ details in the phase's <code>docs/CHECKLIST_*.md</code>.</p>
 (Vite starts serving the file under a new address). The symptom looks like a real bug. Restart Vite before running the
 tests after editing code.</p>
 
+
+<h2>Since 4 December 2026</h2>
+<p>The newer tab-test stages live in their own files in tests/stages/, listed in stageList.mjs. The full <code>npm run test:tabs</code> takes them in order; <code>npm run test:stage -- &lt;name&gt;</code> runs one alone in under a minute and with no name lists them. The full run takes over nine minutes, so the order is: build, probe, lint, push, then the full suites, with fixes in follow-up commits. Do not edit watched files (help/ and the like) while a browser test runs: Vite reloads the page and the test fails for no real reason.</p>
 </body>
 </html>

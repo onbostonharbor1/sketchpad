@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 21: Testing</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -37,7 +37,7 @@ breaks it fails a test, even if nobody reads the code.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>tests/tabSwitch.mjs.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A Playwright script drives the real app in a browser: it clicks tabs, opens items, drags handles, inserts layers, welds,
 prints, sweeps, steps and much more, collecting problems and failing on any page error or console error. It runs in stages
-named by <code>stage = "..."</code>, so a failure says where.</p></div>
+named by <code>stage = "..."</code>, so a failure says where. <b>Since 4 December:</b> the newer stages live in their own files in tests/stages/ (listed in stageList.mjs). The full run takes them in order; <code>npm run test:stage -- &lt;name&gt;</code> runs one alone in under a minute, and with no name lists them. The full run now takes over nine minutes, so it runs after work is pushed, not before.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run test:tabs</code> (about eight minutes).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read one stage and change an expected value to see a failure message.</p></div>
 

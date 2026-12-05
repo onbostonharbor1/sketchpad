@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 2: Drawing: the core</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -53,7 +53,7 @@ print-aid collector: while a figure layer draws, each end is pushed to <code>dra
 discs can still be printed. Then stepping (tutorial 6): count, record, draw only the first k, mark line k. Then Final mode:
 if <code>drawState.final</code> is true, only the two end points are drawn as dots. Otherwise the line is stroked with its colour and
 width, inside ctx.save() and ctx.restore() so nothing leaks.</p><p>The rule that every registry object draws only through drawLine is what makes all of these features work everywhere at
-once.</p></div>
+once. <b>Since 4 December:</b> <code>drawState.record</code>, when it is a list, gets every line <code>drawLine</code> draws, in canvas space, and <code>drawCircle</code> adds a circle as 48 short lines. Only Flatten into artifact sets it (Tutorial 23).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint on the first line of <code>drawLine</code>; open Draw &gt; Line; step through one call (F10) and watch pt1 and pt2 change at the transform.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Predict what happens to a figure's printed nails if an object drew one of its lines with ctx.lineTo instead of drawLine. Then check <code>drawState.collect</code> in the code to confirm.</p></div>
 
@@ -71,7 +71,7 @@ build one in <code>init()</code> from their params and pass it to the drawing fu
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Most curve-stitch objects start from a ring of points round an ellipse. <code>createNodes(thing)</code> makes them from the
 thing's settings: how many nodes, the ellipse's half-widths times the x and y scales, a rotation, a spacing bias (bunching the
 nodes towards some angles) and jitter (moving them a little at random, by a chosen mode). The nodes are plain Points; what is
-done with them (spokes, sides, chords) is up to the object.</p></div>
+done with them (spokes, sides, chords) is up to the object. <b>Since 4 December:</b> <code>createNodes</code> can space the nodes unevenly: <code>spacingStrength</code> and <code>spacingCentre</code> crowd them toward one place round the ellipse, growing smoothly apart away from it. The places come from <code>spacingFractions</code> (draw/shapers.js) and are laid on the fine arc-length map, so the nodes stay exactly on the ellipse. Chords in Ellipse has the sliders (Spacing, Closest at).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console, on Draw &gt; Mystic Rose: <code>createNodes</code> is imported by its registry file; set a breakpoint in it and move the Nodes slider.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Change Mystic Rose's X Scale and predict the nodes before looking.</p></div>
 
@@ -91,7 +91,7 @@ connectors are the clean replacement for new work.</p></div>
 and <code>arcPoints</code> make points; <code>reversed</code>, <code>part</code>, <code>everyNth</code> and <code>rotateStart</code> rearrange them; <code>translated</code>, <code>rotated</code>,
 <code>scaled</code> and <code>mirrored</code> move them; <code>resampled</code> spaces them evenly along the path; <code>simplified</code> drops points that change
 nothing; <code>inside</code>, <code>outside</code> and <code>isInside</code> clip to a shape. Every moved point is made by <code>moved(p, x, y)</code>, a copy of the old
-point with only x and y changed, so a Point stays a Point and a z value rides along for later depth work.</p></div>
+point with only x and y changed, so a Point stays a Point and a z value rides along for later depth work. <b>Since 4 December:</b> <code>spacingFractions(n, strength, centre, closed)</code> says where n points go along a path, as fractions of its length, when the gap grows smoothly (a cosine) from smallest at the centre to largest opposite; <code>respaced(pts, strength, centre, closed)</code> lays an array's points that way. Strength 0 is equal spacing.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run test:shapers</code> and read the test names; each is a small worked example.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>In the console, import shapers.js and connectors.js and draw <code>pairwise(part(A, 0, 10), reversed(B))</code> with <code>drawPairs</code> for two lines of your choosing.</p></div>
 

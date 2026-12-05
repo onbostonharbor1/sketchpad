@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 19: State, in full</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -29,7 +29,7 @@ goes through them field by field.</p>
 figurePath). <code>homeAlert</code>: what the alert bar has dismissed. Per tab: <code>home</code> (needsUpdate, showAllErrors, showAllChecks, saved
 view and item), <code>draw</code> (needsUpdate, activeSubtab, tabs), <code>patterns</code>, <code>gallery</code>, <code>utilities</code>, and <code>figures</code> (activeSubtab, tabs
 each holding a figure and its instances, hitRadius, snap radius, printUnits). <code>thumbnails</code> (on, size). <code>instrument</code> (on,
-entries).</p></div>
+entries). <b>Since 4 December:</b> <code>uiState.scroll</code> holds each long view's reading place by key (<code>keepScroll</code>); <code>uiState.figures.flatArtifacts</code> holds the flattened artifacts as read; <code>uiState.gallery.ideabookView</code> is gone (hint scripts open in an overlay).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>uiState</code> and expand each part.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find each field's readers with a search, and note any field nothing reads.</p></div>
 
@@ -38,7 +38,7 @@ entries).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>title</code>, <code>canvasWidth</code>, <code>canvasHeight</code>, <code>debug</code>; <code>final</code> (Final mode: points only); <code>pts</code> and <code>ctr</code> (old numbered points
 and their counter); <code>transform</code> and <code>bounds</code> (set per figure layer); <code>collect</code> (stitch ends while a figure layer draws); <code>step</code>
 (stepping); <code>timeLimit</code>, <code>deadline</code>, <code>clockWhat</code>, <code>clockCalls</code> (the time limit). <code>resetDrawStateForScript</code> puts it back to its
-start values (keeping the canvas size) before each script.</p></div>
+start values (keeping the canvas size) before each script. <b>Since 4 December:</b> <code>drawState.record</code>: null, or the list that <code>drawLine</code> and <code>drawCircle</code> push lines onto while a figure is flattened.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: the drawState during stepping, and during a figure layer's draw (breakpoint in redrawFigure).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find a field a script might add, and see it removed on the next script.</p></div>
 

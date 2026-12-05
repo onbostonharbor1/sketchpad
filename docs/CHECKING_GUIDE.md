@@ -1,8 +1,9 @@
 # Checking guide
 
-Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a.
-This is the long form of Home > To Do. Each section below matches a section of the
-checklist, and each check has the same id (S1, HM2, P12 ...). For each: exactly what to click, and exactly what you
+Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a;
+added to 4 December 2026. This is the long form of Home > To Do. Each check has the same id as its line on the list
+(SP2, FG10, A3c ...). On 4 December the To Do list was regrouped by topic and its sections renumbered, so the section
+numbers below no longer match the list's; search for the id. Section 19 holds the ids added on 3 and 4 December. For each: exactly what to click, and exactly what you
 should see. Pictures show what a correct result looks like. Open this page in Home > Help > Build Documents
 ("Checking guide") beside the checklist, or in VS Code (docs/CHECKING_GUIDE.md).
 
@@ -700,3 +701,117 @@ all still shows "(Script executed — no HTML returned)".
 
 **Z2.** Read Help > Design > Subsystems > **Home Help** and Help > Design > Tabs > **Home Tab — How It Works**. *See:* Notes
 described as edited in the help editor, and Edit open for Design and Tutorial pages.
+
+## 19. Added 3 and 4 December
+
+### Home, menus and Draw
+
+**T9.** In a terminal in the sketchpad folder (with Sketchpad running): `npm run test:stage`. *See:* the stages that can run
+alone. Then `npm run test:stage -- batch`. *See:* "ran: 4 December batch (about 10 s)" and PASS.
+
+**B1.** Gallery > Ideabook > 3D, open a picture. *See:* Run script in pale grey with a pale border; resting the mouse on it
+does not turn it coloured, and clicking does nothing.
+
+**H1.** Home > To Do; scroll a good way down (wheel or scroll bar). Click Draw, then Home, then To Do. *See:* the list where
+you left it. (A reload of the page starts at the top: the places are kept for the session only.)
+
+**H2.** Home > Help > Tutorials, open a long one (7, Figures) and scroll halfway. Open a reflection, then the tutorial again.
+*See:* halfway down. Click Draw, then Home > Help. *See:* the same tutorial, still halfway.
+
+**H3.** The same with Home > Errors and Home > Notes.
+
+**D5.** Draw > Circles > Chords in Ellipse. *See:* two new sliders, Spacing and Closest at (°), between End Skip and Color.
+Move Spacing to about 0.6. *See:* the nodes crowd on the left side (180° from the start, which is on the right) and spread
+out on the right; the inner curve loses its corners. Move Closest at: the crowded place moves round. Spacing back to 0:
+the drawing is as before.
+
+### Figures
+
+**FG5a.** With two layers, choose layer 2 and right-click layer 1's number. *See:* layer 1 chosen and a menu beside it:
+Color..., Break apart, Delete layer. Caption **v** > Layer... *See:* the same menu.
+
+**FG8.** Right-click a layer's number > Color... and pick a colour. *See:* the number's coloured chip changes as you pick
+(or, with some colour choosers, the moment it closes), without clicking anything else.
+
+**FG9.** Insert a Line and drag its right-hand handle to the far right of the canvas. Open Insert... (left column). *See:* the
+handle does not show through the panel's dark backdrop; resting the mouse on any picture in the panel shows it large at the
+top; clicking one inserts it and the panel closes.
+
+**FG12.** Click Insert Object (left column). *See:* a menu: Shapes ▸, Curves ▸, then groups named by Draw category (Circles,
+Curve stitch, Fundamental, Unicorns ...), and single objects (Parametrics, Pursuit) on their own. Rest the mouse on Curves.
+*See:* the curves beside it. Click Astroid. *See:* an Astroid layer.
+
+**FG13.** Open Insert... *See:* the same groups, each a bordered box; a long group scrolls inside its box.
+
+**FG10.** Insert two Lines that nearly touch at one end (drag one end within 3 or 4 px of the other's end). Tick Points Mode.
+Choose layer 1 and click its end: a disc. Choose layer 2 and click its end, next to that disc. *See:* "Welded." and layer 2's
+end moves onto layer 1's disc, so they are one point. Untick Points Mode and drag layer 1's end: layer 2's end follows.
+
+**FG11.** As FG10, but hold Shift for the second click. *See:* a disc on layer 2, no "Welded.", nothing moves.
+
+### Templates and artifacts
+
+**A1a.** Figures, a new figure, Template... *See:* two groups. Guides: Rectangle, Circle, Ruler, Alignment grid, Bounding box.
+Artifacts: Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve, Bounding box, then any you have flattened. Choose
+Artifacts > Rectangle. *See:* a blue rectangle with square markers at its corners, its layer number in italics. Insert a
+Parabola and choose it: the rectangle stays full strength (not dimmed). Caption **v** > Final and Save image for Snagit:
+no rectangle in either.
+
+**A1b–A1k.** As written on the To Do list; each says where to click and what to see. For A1e, report how the bead feels.
+
+**A2a–A2j.** As written on the To Do list. For A2c, the snap happens while you drag, within the Weld snap radius of a line
+or intersection (Figures Commands); further away the handle moves freely.
+
+**A3a.** Template... > Artifacts > Curve. *See:* a blue curve bowing up between two red end handles, with square markers along
+it. Move Bulge to −60: it bows down. Skew to 30: the bow leans toward the right end. Points to 20: twenty markers, evenly
+spaced along the curve (not bunched at the ends).
+
+**A3b.** Insert a Rectangle artifact and a Curve. Drag each of the Curve's end handles onto a rectangle corner. *See:*
+"Attached." each time. Drag a rectangle corner: the curve's end goes with it and the curve keeps its bow.
+
+**A3c.** Insert a Parabola; drag one of its arm ends onto a Curve marker. *See:* "Attached." Drag another between two markers:
+"Attached (slides).", and dragging that end slides it along the curve.
+
+**A3d.** In a figure with a Rectangle artifact and a Curve, caption **v** > Flatten into artifact..., name it. *See:* the
+message's attach-point count is the rectangle's four corners plus the Curve's markers (and any crossings), not hundreds.
+
+**A3e.** Insert the flattened artifact and the alignment grid. Drag the artifact's corner near a grid intersection. *See:* it
+snaps there. Hold Shift: it moves freely.
+
+**A3f.** Choose the flattened artifact's layer, tick Points Mode, click on one of its lines. *See:* a disc on the line.
+
+### Making categories outside Figures
+
+**C1.** Tell me which object should go in a new Draw category (or change a registry file's `category:` yourself). Restart
+Sketchpad. *See:* Draw > Categories has a card for it, and the folder patterns/<category> now exists (made at start-up).
+
+**C2.** In File Explorer make gallery/Ideabook/zzTest and copy one picture into it. In Gallery > Ideabook, *see:* a ZZTEST card
+with that picture, though no manifest mentions it. Delete the folder afterwards.
+
+**C3.** Make an empty folder gallery/Ideabook/zzEmpty. *See:* no card for it, and no red error bar. Delete it.
+
+**C4.** Draw > Circles > Chords in Ellipse > **v** > Save as Pattern. *See:* the new pattern in Patterns > Circles.
+
+**C5.** Figures, a figure > **v** > Save As..., type a new category name. *See:* in Figures > Categories, a card with that name.
+
+### Patterns, Gallery and Utilities
+
+**I1a.** Gallery > Ideabook > 3D (or scans, ideas, generative): open a picture. *See:* Run script greyed (pale), and nothing
+happens under the mouse.
+
+**I5.** Gallery > Ideabook > Pursuit, open a picture, Run script. *See:* an overlay over the page titled "Hint script:" and the
+picture's name: the drawing large on the left, its sliders in a column on the right. Move a slider: the drawing changes.
+
+**I6.** Close the overlay (× at its top right). *See:* the picture as before, Run script still there; pressing it again opens
+the overlay again.
+
+**G4.** Gallery > Ideabook. *See:* each card shows about six rows of pictures; a longer card scrolls inside itself. Scroll one
+card part way and scroll the page down; go to Draw and back. *See:* both where you left them.
+
+### Help
+
+**HT1.** Home > Help > Tutorials. The revised ones say "revised 4 December 2026" under the title: 2, 4, 5, 7, 8, 11, 12, 16,
+19, 21 and 22, with 14 and 18 corrected; 23 (Templates, scaffolds and flattening) is new. Read 23 and 7.
+
+**HT2.** Home > Help > Build Documents. *See:* the documents rebuilt on 4 December (this guide among them).
+

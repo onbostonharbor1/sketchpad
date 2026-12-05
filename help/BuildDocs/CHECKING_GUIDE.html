@@ -8,10 +8,10 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a. This is the long form of Home &gt; Checklist. Each section below matches a section of the checklist, and each check has the same id (S1, HM2, P12 ...). For each: exactly what to click, and exactly what you should see. Pictures show what a correct result looks like. Open this page in Home &gt; Help &gt; Build Documents ("Checking guide") beside the checklist, or in VS Code (docs/CHECKING_GUIDE.md).</p>
+<p>Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a; added to 4 December 2026. This is the long form of Home &gt; To Do. Each check has the same id as its line on the list (SP2, FG10, A3c ...). On 4 December the To Do list was regrouped by topic and its sections renumbered, so the section numbers below no longer match the list's; search for the id. Section 19 holds the ids added on 3 and 4 December. For each: exactly what to click, and exactly what you should see. Pictures show what a correct result looks like. Open this page in Home &gt; Help &gt; Build Documents ("Checking guide") beside the checklist, or in VS Code (docs/CHECKING_GUIDE.md).</p>
 <p>Words used: the <strong>left column</strong> is the narrow coloured panel on the left; the <strong>subtabs</strong> are the second row of tabs (Categories, Errors ...); the <strong>caption</strong> is the bar under the subtabs with the item's name and a <strong>v</strong> button at its right, which opens the <strong>caption menu</strong>; the <strong>Commands</strong> button is at the top of the left column.</p>
 <p>"(auto: test:x)" on a checklist line means an automated test already checks it; check it by hand only if you want to see it yourself.</p>
-<p>If something does not match: on Home &gt; Checklist type what you saw in the box and press Add item, and tell me.</p>
+<p>If something does not match: on Home &gt; To Do type what you saw in the box and press Add item, and tell me.</p>
 <hr>
 <h2>0. Setting up</h2>
 <p><strong>S1.</strong> In a VS Code terminal in C:\Users\barry\Desktop\sketchpad type, one at a time: <code>git fetch</code>, <code>git checkout claude/tier-a</code>, <code>git pull</code>, <code>npm install</code>. <em>See:</em> <code>git checkout</code> says "Switched to branch 'claude/tier-a'" (or "Already on"); <code>npm install</code> ends without "ERR!".</p>
@@ -36,12 +36,12 @@
 <p><strong>HM6.</strong> <em>See:</em> the yellow alert bar at the top of Home appears only when an error has not been ticked, or when the last manifest check found problems. Its <strong>Dismiss</strong> hides it.</p>
 <p><img src="/docs/images/check/06-home-notes.png" alt="Home, Notes subtab" style="max-width:100%;border:1px solid #999"></p>
 <p><strong>T4.</strong> Home &gt; <strong>Notes</strong>. <em>See:</em> your notes (help/Notes/notes.html), formatted, under an <strong>Edit</strong> button. Press <strong>Edit</strong>: the help editor opens with the notes. Add a line and press <strong>Save</strong>, then close the window: your line shows on the tab.</p>
-<p><img src="/docs/images/check/04-home-checklist.png" alt="Home, Checklist subtab" style="max-width:100%;border:1px solid #999"></p>
+<p><img src="/docs/images/check/04-home-checklist.png" alt="Home, To Do subtab" style="max-width:100%;border:1px solid #999"></p>
 <p><strong>T5.</strong> Home &gt; <strong>Checklist</strong> (this list). Tick any item. <em>See:</em> it disappears. Tick <strong>Show all (ticked too)</strong>: it is back, greyed. Untick it: it is an ordinary item again.</p>
 <p><strong>T5a.</strong> Type "test item" in the box and press <strong>Add item</strong>. <em>See:</em> "test item" appears at the end of the list.</p>
 <p><strong>T5b.</strong> Tick "test item", press <strong>Purge ticked</strong>, then OK. <em>See:</em> "test item" is gone for good; headings stay.</p>
 <p><strong>T5c.</strong> Open home/checklist.md in VS Code. <em>See:</em> plain lines starting "- [ ]" (or "- [x]" when ticked). Change one line, save, click another Home subtab and back to Checklist: your change shows.</p>
-<p><strong>T5d.</strong> Look at Home &gt; Checklist. <em>See:</em> bold headings ("2. Home", "3. Home &gt; Help" ...) above their items, the same section numbers as this guide. Tick the last unticked item of a section: its heading goes too (Show all brings it back).</p>
+<p><strong>T5d.</strong> Look at Home &gt; To Do. <em>See:</em> bold headings ("2. Home", "3. Home &gt; Help" ...) above their items, the same section numbers as this guide. Tick the last unticked item of a section: its heading goes too (Show all brings it back).</p>
 <p><strong>T5e.</strong> Type "test heading item" and press <strong>Add item</strong>. <em>See:</em> it appears at the bottom under the bold heading <strong>Added Items</strong> (your own section). In VS Code, home/checklist.md has it as the last line of the "## Added Items" section, even if more sections come after that section in the file. Tick and Purge it when done; the heading stays.</p>
 <p><strong>T5f.</strong> Tick an item and press <strong>Purge ticked</strong>. <em>See:</em> the question "Delete the 1 ticked item(s)?" (Cancel keeps it). There is a clear gap after "Show all (ticked too)", between that row and the New item box, and between the box and the list.</p>
 <p><strong>T4a.</strong> On Home &gt; Notes, click another subtab and come back. <em>See:</em> the notes again. There is only the <strong>Edit</strong> button: no Open in VS Code, no Reload (closing the editor already shows what you saved).</p>
@@ -257,5 +257,45 @@
 <h2>18. Changed 27 and 28 November</h2>
 <p><strong>Z1.</strong> A script that writes its own text and returns nothing keeps that text (see G1b). A script that writes nothing at all still shows "(Script executed — no HTML returned)".</p>
 <p><strong>Z2.</strong> Read Help &gt; Design &gt; Subsystems &gt; <strong>Home Help</strong> and Help &gt; Design &gt; Tabs &gt; <strong>Home Tab — How It Works</strong>. <em>See:</em> Notes described as edited in the help editor, and Edit open for Design and Tutorial pages.</p>
+<h2>19. Added 3 and 4 December</h2>
+<h3>Home, menus and Draw</h3>
+<p><strong>T9.</strong> In a terminal in the sketchpad folder (with Sketchpad running): <code>npm run test:stage</code>. <em>See:</em> the stages that can run alone. Then <code>npm run test:stage -- batch</code>. <em>See:</em> "ran: 4 December batch (about 10 s)" and PASS.</p>
+<p><strong>B1.</strong> Gallery &gt; Ideabook &gt; 3D, open a picture. <em>See:</em> Run script in pale grey with a pale border; resting the mouse on it does not turn it coloured, and clicking does nothing.</p>
+<p><strong>H1.</strong> Home &gt; To Do; scroll a good way down (wheel or scroll bar). Click Draw, then Home, then To Do. <em>See:</em> the list where you left it. (A reload of the page starts at the top: the places are kept for the session only.)</p>
+<p><strong>H2.</strong> Home &gt; Help &gt; Tutorials, open a long one (7, Figures) and scroll halfway. Open a reflection, then the tutorial again. <em>See:</em> halfway down. Click Draw, then Home &gt; Help. <em>See:</em> the same tutorial, still halfway.</p>
+<p><strong>H3.</strong> The same with Home &gt; Errors and Home &gt; Notes.</p>
+<p><strong>D5.</strong> Draw &gt; Circles &gt; Chords in Ellipse. <em>See:</em> two new sliders, Spacing and Closest at (°), between End Skip and Color. Move Spacing to about 0.6. <em>See:</em> the nodes crowd on the left side (180° from the start, which is on the right) and spread out on the right; the inner curve loses its corners. Move Closest at: the crowded place moves round. Spacing back to 0: the drawing is as before.</p>
+<h3>Figures</h3>
+<p><strong>FG5a.</strong> With two layers, choose layer 2 and right-click layer 1's number. <em>See:</em> layer 1 chosen and a menu beside it: Color..., Break apart, Delete layer. Caption <strong>v</strong> &gt; Layer... <em>See:</em> the same menu.</p>
+<p><strong>FG8.</strong> Right-click a layer's number &gt; Color... and pick a colour. <em>See:</em> the number's coloured chip changes as you pick (or, with some colour choosers, the moment it closes), without clicking anything else.</p>
+<p><strong>FG9.</strong> Insert a Line and drag its right-hand handle to the far right of the canvas. Open Insert... (left column). <em>See:</em> the handle does not show through the panel's dark backdrop; resting the mouse on any picture in the panel shows it large at the top; clicking one inserts it and the panel closes.</p>
+<p><strong>FG12.</strong> Click Insert Object (left column). <em>See:</em> a menu: Shapes ▸, Curves ▸, then groups named by Draw category (Circles, Curve stitch, Fundamental, Unicorns ...), and single objects (Parametrics, Pursuit) on their own. Rest the mouse on Curves. <em>See:</em> the curves beside it. Click Astroid. <em>See:</em> an Astroid layer.</p>
+<p><strong>FG13.</strong> Open Insert... <em>See:</em> the same groups, each a bordered box; a long group scrolls inside its box.</p>
+<p><strong>FG10.</strong> Insert two Lines that nearly touch at one end (drag one end within 3 or 4 px of the other's end). Tick Points Mode. Choose layer 1 and click its end: a disc. Choose layer 2 and click its end, next to that disc. <em>See:</em> "Welded." and layer 2's end moves onto layer 1's disc, so they are one point. Untick Points Mode and drag layer 1's end: layer 2's end follows.</p>
+<p><strong>FG11.</strong> As FG10, but hold Shift for the second click. <em>See:</em> a disc on layer 2, no "Welded.", nothing moves.</p>
+<h3>Templates and artifacts</h3>
+<p><strong>A1a.</strong> Figures, a new figure, Template... <em>See:</em> two groups. Guides: Rectangle, Circle, Ruler, Alignment grid, Bounding box. Artifacts: Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve, Bounding box, then any you have flattened. Choose Artifacts &gt; Rectangle. <em>See:</em> a blue rectangle with square markers at its corners, its layer number in italics. Insert a Parabola and choose it: the rectangle stays full strength (not dimmed). Caption <strong>v</strong> &gt; Final and Save image for Snagit: no rectangle in either.</p>
+<p><strong>A1b–A1k.</strong> As written on the To Do list; each says where to click and what to see. For A1e, report how the bead feels.</p>
+<p><strong>A2a–A2j.</strong> As written on the To Do list. For A2c, the snap happens while you drag, within the Weld snap radius of a line or intersection (Figures Commands); further away the handle moves freely.</p>
+<p><strong>A3a.</strong> Template... &gt; Artifacts &gt; Curve. <em>See:</em> a blue curve bowing up between two red end handles, with square markers along it. Move Bulge to −60: it bows down. Skew to 30: the bow leans toward the right end. Points to 20: twenty markers, evenly spaced along the curve (not bunched at the ends).</p>
+<p><strong>A3b.</strong> Insert a Rectangle artifact and a Curve. Drag each of the Curve's end handles onto a rectangle corner. <em>See:</em> "Attached." each time. Drag a rectangle corner: the curve's end goes with it and the curve keeps its bow.</p>
+<p><strong>A3c.</strong> Insert a Parabola; drag one of its arm ends onto a Curve marker. <em>See:</em> "Attached." Drag another between two markers: "Attached (slides).", and dragging that end slides it along the curve.</p>
+<p><strong>A3d.</strong> In a figure with a Rectangle artifact and a Curve, caption <strong>v</strong> &gt; Flatten into artifact..., name it. <em>See:</em> the message's attach-point count is the rectangle's four corners plus the Curve's markers (and any crossings), not hundreds.</p>
+<p><strong>A3e.</strong> Insert the flattened artifact and the alignment grid. Drag the artifact's corner near a grid intersection. <em>See:</em> it snaps there. Hold Shift: it moves freely.</p>
+<p><strong>A3f.</strong> Choose the flattened artifact's layer, tick Points Mode, click on one of its lines. <em>See:</em> a disc on the line.</p>
+<h3>Making categories outside Figures</h3>
+<p><strong>C1.</strong> Tell me which object should go in a new Draw category (or change a registry file's <code>category:</code> yourself). Restart Sketchpad. <em>See:</em> Draw &gt; Categories has a card for it, and the folder patterns/&lt;category&gt; now exists (made at start-up).</p>
+<p><strong>C2.</strong> In File Explorer make gallery/Ideabook/zzTest and copy one picture into it. In Gallery &gt; Ideabook, <em>see:</em> a ZZTEST card with that picture, though no manifest mentions it. Delete the folder afterwards.</p>
+<p><strong>C3.</strong> Make an empty folder gallery/Ideabook/zzEmpty. <em>See:</em> no card for it, and no red error bar. Delete it.</p>
+<p><strong>C4.</strong> Draw &gt; Circles &gt; Chords in Ellipse &gt; <strong>v</strong> &gt; Save as Pattern. <em>See:</em> the new pattern in Patterns &gt; Circles.</p>
+<p><strong>C5.</strong> Figures, a figure &gt; <strong>v</strong> &gt; Save As..., type a new category name. <em>See:</em> in Figures &gt; Categories, a card with that name.</p>
+<h3>Patterns, Gallery and Utilities</h3>
+<p><strong>I1a.</strong> Gallery &gt; Ideabook &gt; 3D (or scans, ideas, generative): open a picture. <em>See:</em> Run script greyed (pale), and nothing happens under the mouse.</p>
+<p><strong>I5.</strong> Gallery &gt; Ideabook &gt; Pursuit, open a picture, Run script. <em>See:</em> an overlay over the page titled "Hint script:" and the picture's name: the drawing large on the left, its sliders in a column on the right. Move a slider: the drawing changes.</p>
+<p><strong>I6.</strong> Close the overlay (× at its top right). <em>See:</em> the picture as before, Run script still there; pressing it again opens the overlay again.</p>
+<p><strong>G4.</strong> Gallery &gt; Ideabook. <em>See:</em> each card shows about six rows of pictures; a longer card scrolls inside itself. Scroll one card part way and scroll the page down; go to Draw and back. <em>See:</em> both where you left them.</p>
+<h3>Help</h3>
+<p><strong>HT1.</strong> Home &gt; Help &gt; Tutorials. The revised ones say "revised 4 December 2026" under the title: 2, 4, 5, 7, 8, 11, 12, 16, 19, 21 and 22, with 14 and 18 corrected; 23 (Templates, scaffolds and flattening) is new. Read 23 and 7.</p>
+<p><strong>HT2.</strong> Home &gt; Help &gt; Build Documents. <em>See:</em> the documents rebuilt on 4 December (this guide among them).</p>
 </body>
 </html>

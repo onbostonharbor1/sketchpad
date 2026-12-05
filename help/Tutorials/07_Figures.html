@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 7: Figures</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026; revised 4 December 2026 (inserting, points mode, welds, templates and artifacts). Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -26,7 +26,7 @@ order: each builds on the one before.</p><p>Help &gt; Design &gt; Tabs &gt; Figu
 <li>7.6 Magic points</li>
 <li>7.7 Welds</li>
 <li>7.8 Break apart</li>
-<li>7.9 Templates as guide layers</li>
+<li>7.9 Templates, artifacts and the alignment grid</li>
 <li>7.10 Nails and the image for Snagit</li>
 <li>7.11 Saving and opening</li>
 <li>7.12 Stepping in Figures</li>
@@ -45,13 +45,10 @@ file is opened.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Save a small figure and read its .json beside docs/FIGURE_FORMAT_V1.md, field by field.</p></div>
 
 <h2>7.2 Inserting layers</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureLayers.js (<code>insertLayer</code>, <code>offsetParams</code>, <code>listInsertableObjects</code>, <code>wireInstance</code>, <code>rebuildInstances</code>); ui/figures/figuresNav.js (<code>addCaptionTools</code>); ui/figures/figureInsertPanel.js (<code>openInsertPanel</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Layers come from the caption buttons (Line, Parabola), the Insert Object list
-and the Insert... picture panel (Shapes and Curves first, then every other object). <code>insertLayer(tabId, key)</code> makes a private copy of the registry object, shifts its handles a
-little so a second copy does not sit exactly on the first (<code>offsetParams</code>), adds the layer data, puts it at the top of
-drawOrder, makes it active and redraws. <code>wireInstance</code> connects the copy's controls and handles to the figure.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>insertLayer</code>; press Rectangle.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Insert the same object twice and compare their params: what did <code>offsetParams</code> change?</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureLayers.js (<code>insertLayer</code>, <code>offsetParams</code>, <code>listInsertableObjects</code>, <code>insertableGroups</code>, <code>wireInstance</code>, <code>rebuildInstances</code>); ui/figures/figuresNav.js (<code>addCaptionTools</code>, <code>updateFigureButtons</code>); ui/figures/figureInsertPanel.js (<code>openInsertPanel</code>); ui/menuManager.js (pull-offs).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Layers come from the caption buttons (Line, Parabola), the Insert Object menu and the Insert... picture panel. Since 4 December the menu and the panel share one grouping, <code>insertableGroups()</code>: Shapes, Curves, then the other objects by their Draw category. The menu shows each group as a pull-off (menuManager items of the form <code>{ label, submenu }</code>); a group of one object sits on the top level. In the panel each group is a box that scrolls on its own. <code>insertLayer(tabId, key)</code> makes a private copy of the registry object, shifts its handles a little so a second copy does not sit exactly on the first (<code>offsetParams</code>), adds the layer data, puts it at the top of drawOrder, makes it active and redraws. <code>wireInstance</code> connects the copy's controls and handles to the figure, including the hooks the interactor calls while a handle is dragged (<code>beforeMove</code>, <code>afterMove</code>, <code>onGrab</code>, <code>onRelease</code>, <code>snapPoint</code>). The Parabola button is the one exception to "a plain copy": its parabola arrives with its two corner handles welded (7.7).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>insertLayer</code>; open Insert Object, rest on Curves, click Astroid.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Insert the same object twice and compare their params: what did <code>offsetParams</code> change? Then find where a one-object group is put on the top level of the menu.</p></div>
 
 <h2>7.3 Drawing a figure</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureDraw.js (<code>redrawFigure</code>).</p></div>
@@ -73,13 +70,10 @@ itself never changes; drawLine maps its lines, and handles and discs are mapped 
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Rotate a layer 90 degrees, save, reopen: where is the angle stored?</p></div>
 
 <h2>7.5 Points mode: discs</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figurePoints.js (<code>findCandidate</code>, <code>addAnchoredPoint</code>, <code>addFreePoint</code>, <code>moveFreePoint</code>, <code>deletePoint</code>, <code>refreshPoints</code>, <code>drawFigurePoints</code>, <code>armsOf</code>, <code>armPoint</code>); ui/figures/figurePointer.js.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>In points mode a click on the active layer either selects a disc, places a disc anchored on one of the layer's arms (from
-the object's <code>infrastructure()</code>), or places a free disc. An anchored disc remembers its arm and how far along it is (t), so it
-rides along when the object changes; <code>refreshPoints</code> recomputes every anchored disc's position before drawing. Disc numbers are
-never reused. Free discs can be dragged; anchored ones cannot.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>findCandidate</code>; click near a line in points mode.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Put a disc half way along a Parabola arm, change the step count, and explain why it stays put.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figurePoints.js (<code>findCandidate</code>, <code>addAnchoredPoint</code>, <code>addFreePoint</code>, <code>moveFreePoint</code>, <code>deletePoint</code>, <code>refreshPoints</code>, <code>drawFigurePoints</code>, <code>armsOf</code>, <code>armPoint</code>, <code>nearestOnArm</code>); ui/figures/figurePointer.js; ui/figures/figureWelds.js (<code>weldByClick</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>In points mode a click on the active layer either selects a disc, places a disc anchored on one of the layer's arms (from the object's <code>infrastructure()</code>), or places a free disc. An anchored disc remembers its arm and how far along it is (t), so it rides along when the object changes; <code>refreshPoints</code> recomputes every anchored disc's position before drawing. Disc numbers are never reused. Free discs can be dragged; anchored ones cannot. Since 4 December the click then looks for a disc on another visible layer within the hit radius: if there is one, the two are welded and joined, the active layer moving so they become one point (<code>weldByClick</code>, which uses <code>moveDiscOnto</code> in figureWeldMove.js). Shift-click places a disc without that.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>findCandidate</code>; click near a line in points mode. Then a breakpoint in <code>weldByClick</code> and click a few pixels from another layer's disc.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Put a disc half way along a Parabola arm, change the step count, and explain why it stays put. Then weld by click a disc at a Line's end and one at its middle: which moves the handle and which moves the whole layer?</p></div>
 
 <h2>7.6 Magic points</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureMagic.js (<code>magicCandidates</code>, <code>findFeature</code>, <code>curveFeatures</code>, <code>crossings</code>, <code>drawMagicMarks</code>).</p></div>
@@ -91,14 +85,10 @@ with a cross, the others as open diamonds.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Place a disc on a crossing, move one line, and watch the disc follow.</p></div>
 
 <h2>7.7 Welds</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureWelds.js (<code>weldHandleDrop</code>, <code>toggleWeldAt</code>, <code>discOnHandle</code>, <code>cornerPartners</code>), figureWeldModel.js (<code>createOrJoinWeld</code>, <code>removeFromWeld</code>, <code>weldOf</code>), figureWeldMove.js (<code>propagateAfterChange</code>, <code>applyFollowerMove</code>, <code>translateWholeLayer</code>), figureWeldMarks.js.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A weld is a group of discs that should stay together: <code>figure.welds</code> is a list of groups, members named by disc number.
-Dropping a handle on another layer's handle snaps them and welds them (<code>weldHandleDrop</code>). When a welded point moves, the other
-members follow (<code>propagateAfterChange</code>): their handles are moved, or a whole layer is moved when the weld calls for it. Whether
-a group still meets is not stored; the marks are worked out on each draw, black when they meet and red when not. If a layer's
-point count changes, the weld is not changed: you fix it by hand.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureWelds.js (<code>weldHandleDrop</code>, <code>findDropTarget</code>, <code>scaffoldTarget</code>, <code>weldByClick</code>, <code>toggleWeldAt</code>, <code>detachHandle</code>, <code>removeWeldAtMark</code>, <code>cornerPartners</code>), figureWeldModel.js (<code>createOrJoinWeld</code>, <code>removeFromWeld</code>, <code>weldOf</code>), figureWeldMove.js (<code>propagateAfterChange</code>, <code>applyFollowerMove</code>, <code>followTiedHandle</code>, <code>slideBead</code>, <code>moveDiscOnto</code>, <code>translateWholeLayer</code>), figureWeldMarks.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A weld is a group of discs that should stay together: figure.welds is a list of groups, members named by disc number. Dropping a handle on another layer's handle snaps them and welds them; dropping it on a scaffold's corner or outline attaches it (Tutorial 23). <code>findDropTarget</code> decides which, and the alignment grid asks the same function so a weld target always wins over a grid line. When a welded point moves, the other members follow (<code>propagateAfterChange</code>): their handles are moved, or a whole layer is moved when the weld calls for it, and a layer that moves passes its own moves on to its other welds (the cascade, which lets a grid carry everything attached to it). A tied corner (a Parabola's two corner handles welded together) moves as one (<code>followTiedHandle</code>); the Parabola button makes that tie as it inserts. A disc on a scaffold's outline is a bead: it slides instead of dragging the scaffold (<code>slideBead</code>). Alt-drag pulls a handle loose (<code>detachHandle</code>); right-click a weld mark in normal mode removes it. Whether a group still meets is not stored; the marks are worked out on each draw, black when they meet and red when not.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>propagateAfterChange</code>; drag a welded handle.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Weld three parabolas at one corner, then drag the corner: trace which members move and why.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Weld three parabolas at one corner, then drag the corner: trace which members move and why. Then attach a Line's ends to two points of a scaffold Grid and drag one end: follow the cascade that moves the other.</p></div>
 
 <h2>7.8 Break apart</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureBreakApart.js (<code>canBreakApart</code>, <code>breakApartLayer</code>).</p></div>
@@ -107,12 +97,11 @@ layers (lines and parabolas) that each can be edited, welded where they met.</p>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Insert a Regular Polygon, right-click its layer number &gt; Break apart.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Count the layers and welds made for a 5-sided polygon, then explain the count.</p></div>
 
-<h2>7.9 Templates as guide layers</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureTemplates.js (<code>registerTemplates</code>, <code>insertTemplate</code>, <code>TEMPLATE_CHOICES</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The Template... list inserts a guide: a shape drawn grey to draw against, never printed and left out of Show All. Templates
-are registry objects marked as templates, added to the registry only for Figures.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Insert a template and toggle Show All.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find what marks an object as a template and where Draw hides them.</p></div>
+<h2>7.9 Templates, artifacts and the alignment grid</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureTemplates.js (<code>registerTemplates</code>, <code>insertTemplate</code>, <code>TEMPLATE_CHOICES</code>, <code>ARTIFACT_CHOICES</code>); ui/figures/alignmentGrid.js; utilities/artifacts/; ui/figures/figureFlatten.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The Template... list has two groups. Guides are shapes drawn grey to draw against, never in the image and left out of Show All: a rectangle, a circle, a ruler, and the alignment grid, whose lines pull a dragged handle onto them. Artifacts are scaffolds: layers other layers attach to, which carry what is attached when they move, plus any template you have flattened from a figure. Tutorial 23 takes all of this in order.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Insert a guide and an artifact and toggle Show All.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find what marks an object as a template, and what marks one as an artifact, and where Draw hides both.</p></div>
 
 <h2>7.10 Nails and the image for Snagit</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureImage.js (<code>includedLayers</code>, <code>nailsOf</code>, <code>nailImage</code>, <code>saveNailImage</code>).</p></div>

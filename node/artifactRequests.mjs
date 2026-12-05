@@ -36,6 +36,7 @@ function fileNameFor(title) {
 } // end fileNameFor
 
 
+/* writeFlatArtifact: writes one flattened artifact as utilities/artifacts/flat/<safe title>.json. */
 export async function writeFlatArtifact(payload = {}) {
   const title = assertSimpleName(payload.title, "writeFlatArtifact: title");
   const data  = payload.data;
@@ -51,6 +52,7 @@ export async function writeFlatArtifact(payload = {}) {
 } // end writeFlatArtifact
 
 
+/* listFlatArtifacts: every flattened artifact, read; a damaged file is named with its error. */
 export async function listFlatArtifacts() {
   if (!fs.existsSync(FLAT_DIR)) return { request: "listFlatArtifacts", status: "ok", items: [] };
   const items = [];

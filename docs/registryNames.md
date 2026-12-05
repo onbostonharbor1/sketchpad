@@ -23,6 +23,22 @@ Home > Help > Build Documents.
 | `polygon` | Polygon | shapes | **Ambiguous:** not `regularPolygon`, which draws a stitched polygon (a curve-stitch in each corner). `polygon` is the outline with points along its sides, to be stitched by its Stitch setting or used for nails. |
 | `ellipse` | Ellipse | shapes | **Ambiguous:** not `inEllipse`, which stitches across an ellipse of nodes. `ellipse` is the outline. |
 
+## Templates and artifacts (Figures only; 3 and 4 December 2026)
+
+Kept out of Draw, the Insert menu and Patterns. Saved figures name them, so they are permanent.
+
+| Registry name | Menu name | Kind | Note |
+|---|---|---|---|
+| `guideRectangle`, `guideCircle`, `guideRuler` | Rectangle, Circle, Ruler | guide | Template... > Guides. **Ambiguous:** not the shapes `rectangle` or `ellipse`, nor the artifacts below. |
+| `alignmentGrid` | Alignment grid | guide | Snaps dragged handles; one per figure. |
+| `scaffoldRectangle` | Rectangle | artifact | Template... > Artifacts. **Ambiguous:** not `rectangle` (a shape) or `guideRectangle` (a guide). Also what Bounding box (Artifacts) inserts. |
+| `scaffoldPolygon` | Polygon | artifact | **Ambiguous:** not `polygon` or `regularPolygon`. |
+| `scaffoldEllipse` | Circle / Ellipse | artifact | **Ambiguous:** not `ellipse` or `inEllipse`. |
+| `scaffoldLine` | Line | artifact | **Ambiguous:** not `drawLine`, whose menu name is also Line. |
+| `scaffoldGrid` | Grid | artifact | **Ambiguous:** not `alignmentGrid`, which only snaps and holds nothing. |
+| `scaffoldCurve` | Curve | artifact | A curve fitted between two ends (a Bezier worked out from Bulge and Skew). |
+| `flatArtifact` | (its own name) | artifact | One object behind every template flattened from a figure; the shape is data in the layer, copied from utilities/artifacts/flat/<name>.json. |
+
 ## Older names worth knowing
 
 | Registry name | Menu name | Note |

@@ -30,8 +30,12 @@ path), say so and let him decide.
   Do not start anything until he says go.
 - Once the objective is clear, hand over a whole unit of work, not sentence-level back and forth.
 - Phases come from his numbered list in PHASES.md. Do one phase at a time and stop at the hold he sets.
-- Each phase is done on a branch that he reviews and merges into `claude1` (unless he says otherwise, as for 7b). The working branch is deleted
-  afterward, so the repo has only `main` and `claude1`. Merge only when asked (fast-forward).
+- Since 3 December most work goes straight onto `claude1`; a large batch, or one done while he is away, goes on a branch
+  (`claude/...`) he reviews and fast-forwards into `claude1`. A working branch is deleted afterward, so the repo has only
+  `main` and `claude1`. Merge only when asked (fast-forward). `git fetch` before pushing: another session's branches
+  were once missed and the work forked.
+- He may collect items on the To Do list first ("we are just collecting items"); build them only when he says go.
+- Docs and help wait for his explicit word, then are done together.
 - He works on Windows in VS Code (repo at C:\Users\barry\Desktop\sketchpad). Open-in-editor means VS Code only.
 - Do not end every reply with a question.
 
@@ -79,9 +83,20 @@ path), say so and let him decide.
   `figureLayers.js` (insert, select, delete, hide), `figureDraw.js` (draw, dim), `figureLayerPanel.js` (number strip,
   controls, arming), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
   `figureWeldMarks.js` (welds: make, data, follow, marks), `figureCentroid.js` (centroid, bounding box, move and rotate a
-  layer), `figuresCommands.js`, `figuresDisplay.js`, `figures.js` (TabSpec).
+  layer), `figureTemplates.js` (Template...: Guides and Artifacts), `alignmentGrid.js` (the alignment grid and its
+  snapping), `figureFlatten.js` (Flatten into artifact...), `figureInsertPanel.js` (Insert...), `figuresCommands.js`,
+  `figuresDisplay.js`, `figures.js` (TabSpec).
   A figure is `{name, category, nextPoint, points[], layers[], drawOrder[], activeLayer}` in
   `uiState.figures.tabs[tabId].figure`. Layer numbers are stable; `drawOrder` (top first) is separate.
+- Templates (Phase A1 and 4 December; Tutorial 23): a layer's role is stitch, guide or scaffold. Guides
+  (`figureTemplates.js`, `alignmentGrid.js`) are drawn grey to draw against. Scaffold artifacts live in
+  `utilities/artifacts/` (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve; `flatArtifact` behind every flattened
+  template, whose files are `utilities/artifacts/flat/*.json`): `infrastructure()` arms with `outline: true` and
+  `attachPoints()`. A handle dropped on one attaches (`weldHandleDrop`, `findDropTarget`, `scaffoldTarget` in
+  `figureWelds.js`); followers cascade (`propagateAfterChange`); beads slide (`slideBead`); Alt-drag pulls loose. The
+  interactor's `snapPoint` hook gives the alignment grid its snapping (Shift drags freely). In points mode a click within
+  the hit radius of another layer's disc welds and joins (`weldByClick`, `moveDiscOnto`). The Parabola button inserts
+  with its corner welded.
 - Layer transform (`draw/drawTransform.js`): each figure layer has `transform {angle, tx, ty}`. Objects draw in
   object space; `drawLine` maps through `drawState.transform` (null outside a figure layer) and notes
   `drawState.bounds`. Anything that shows or hits a handle or disc maps through the same transform
@@ -106,6 +121,12 @@ path), say so and let him decide.
 - Patterns categories follow Draw (since 2026-12-02): every Draw category has a Patterns folder of the same name. Start-up
   sends Draw's categories to `ensurePatternCategories` (`ui/patterns/patternCategories.js`, `node/writerRequests.mjs`),
   which makes any that are missing; Save as Pattern writes into the folder named by the object's Draw category.
+- Reading places: `keepScroll(element, key)` (`ui/uiUtilities.js`) keeps a long view's scroll in `uiState.scroll` for the
+  session (Help by page, To Do, Errors, Notes, category cards). Picture cards show about `CARD_ROWS` (6) rows, then scroll.
+- Menus: `menuManager` items may be headings or one-level pull-offs (`{ label, submenu }`); Figures' Insert Object is
+  such a menu, grouped by `insertableGroups()` (Shapes, Curves, then Draw categories), and Insert... uses the same groups.
+- Gallery hint scripts open in an overlay (`toggleIdeabookScript`): the shared canvas moves into `#overlayContainer` and
+  the controls go to the runner's `controlsRegionId`, which the controls renderer honours (`info.targetId`).
 - `node/`: the local Node service on port 5174, request shape `{requestName, payload}`. The page posts to `/dispatch`
   on its own server and Vite passes it on (`vite.config.js`), so it also works in a GitHub Codespace
   (`.devcontainer/`), e.g. from the iPad.
@@ -114,7 +135,11 @@ path), say so and let him decide.
 
 - `npx vite --port 5173 --strictPort` and `node node/sketchpadServer.mjs` (or `sketchpad.bat`).
 - `npm run test:tabs` runs the Playwright tab-switch tests (set `TEST_LOCAL_BOOTSTRAP=1` where the CDN is blocked).
-  Extend it with every phase. Verify changes in the real app, not just by reading code.
+  Extend it with every phase, as a stage file in `tests/stages/` listed in `stageList.mjs`; `npm run test:stage -- <name>`
+  runs one stage alone in under a minute. The full run takes over nine minutes: build, probe, lint, push, then run it
+  (in the background) and fix in follow-up commits. Search the tests for anything a change touches before the first run.
+  Do not edit files under `help/` or other watched folders while a browser test runs: Vite reloads the page and the test
+  fails for no real reason. Verify changes in the real app, not just by reading code.
 - `npm run test:regression` draws every Draw object and every pattern and gallery script and compares each with its
   approved copy in `tests/regression/` (report in `tests/regression/report.html`). Run it before every review. An
   intended change is approved with `npm run test:regression -- accept <name>`, and the new approved copy is committed.
@@ -130,10 +155,10 @@ path), say so and let him decide.
 - Home > To Do shows `home/checklist.md` (things for Barry to check). Add a line there for every hand check a phase
   needs, with its details in that phase's `docs/CHECKLIST_*.md`.
 - Home > Help: `help/Reflections` (Barry's topics, made with New reflection), `help/BuildDocs` (made by
-  `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (22 tutorials; revise one when the code it
+  `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (23 tutorials; revise one when the code it
   names changes). `npm run help:pdf -- <file>` prints the Overview and Tutorials as one PDF (app must be running; not committed).
 - `npm run test:ideabook` tests the Ideabook Run script button and runs every hint script.
-- `npm run lint:globals` must report zero errors. Eleven warnings in gallery scripts are known and are Barry's.
+- `npm run lint:globals` must report zero errors. Seven warnings in gallery scripts are known and are Barry's.
 - Tests that edit manifests change repo files (`gallery/Ideabook/3D/manifest.json`, `home/manifest.json`);
   revert them with `git checkout` before committing.
 

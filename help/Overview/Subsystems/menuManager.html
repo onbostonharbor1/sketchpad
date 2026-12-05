@@ -60,5 +60,8 @@ list it reaches.</p>
 is no key at all (Figures, for instance, passes none yet).</p>
 <p>The help manifest is written by <code>node/generateHelpManifest.mjs</code>, which scans <code>/help</code>.</p>
 
+
+<h2>Since 4 December 2026</h2>
+<p>An item <code>{ label, submenu: [items] }</code> is a pull-off: its items are a second menu inside its row, shown beside it while the mouse rests on the row, one level deep (<code>fillMenu</code>). An item may carry a <code>key</code>, kept as <code>data-key</code> (tests find items by it). Figures' Insert Object menu is built this way.</p>
 </body>
 </html>

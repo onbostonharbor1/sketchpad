@@ -376,6 +376,7 @@ export function deactivatePointsInput() {
    ============================================================ */
 let linesController = null;
 
+/* activateLinesInput: the lines-mode right-click on a weld mark (above). */
 export function activateLinesInput(tabId, redraw) {
   deactivateLinesInput();
   linesController = new AbortController();
@@ -397,6 +398,7 @@ export function activateLinesInput(tabId, redraw) {
   }, { signal });
 } // end activateLinesInput
 
+/* deactivateLinesInput: removes the lines-mode right-click listener. */
 export function deactivateLinesInput() {
   if (linesController) {
     linesController.abort();

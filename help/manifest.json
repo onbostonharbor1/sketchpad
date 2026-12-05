@@ -160,7 +160,8 @@
     "19_State_in_full",
     "20_End_to_end_traces",
     "21_Testing",
-    "22_Working_practices"
+    "22_Working_practices",
+    "23_Templates_scaffolds_and_flattening"
   ],
   "utilities": {
     "Lab": {

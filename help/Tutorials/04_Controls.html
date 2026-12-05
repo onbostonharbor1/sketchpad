@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 4: Controls</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -31,7 +31,7 @@ alone, and what happens when you move one.</p>
 a script (info.controls). A data builder turns each entry into a plain item: key, label, widget, min, max, step, options and
 the current value (from info.parameters, else the default). The group filter (4.3) drops items that should be hidden. The
 renderer then builds each item's widget (<code>buildSingleControl</code>) into #action, or into the interface area for controls marked as
-interface controls.</p></div>
+interface controls. <b>Since 4 December:</b> a script run with its own place for controls (the script runner's <code>controlsRegionId</code>, which sets <code>info.targetId</code>) has them rendered there; everything else still goes to #action. The Gallery's hint-script overlay uses this.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint in <code>buildDrawParameterData</code>; open any Draw object; look at the items array it returns.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read the renderer and find where a hidden control is skipped.</p></div>
 
@@ -57,7 +57,7 @@ objects whose settings depend on a mode.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A control declared by name only (<code>lineWidth: true</code>) is filled from the conventions table: widget, label, range, step and
 default. One change keeps the rest (<code>{ lineWidth: { max: 3 } }</code>). A group stands for several: <code>{ style: "group" }</code> becomes
 colour, line width and transparency. Anything written in full is untouched. <code>expandSchema</code> is applied by the data builders,
-the group filter and the renderer, so all three see the same filled-in description.</p></div>
+the group filter and the renderer, so all three see the same filled-in description. <b>Since 4 December:</b> a second group, <code>{ spacing: "group" }</code>, gives Spacing and Closest at (°) (<code>spacingStrength</code>, <code>spacingCentre</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run test:controls</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Write a tiny script with <code>controls: { style: "group", steps: true }</code> and run it in Utilities &gt; Lab.</p></div>
 

@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 8: Scripts: Patterns, Gallery and Utilities</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -71,7 +71,7 @@ compare it with the current one, line by line. Nothing is written: it only reads
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each Ideabook image may have a hint script named after it (with &amp; , # ? % + ; written as _). The caption's Run script
 button runs it. The hints are sketches of how the picture might be built, using shared routines written StringThing's way:
 defaults for everything, nothing refused, all through drawLine. The pursuit engine is kept in its own file because it is to
-become a draw function.</p></div>
+become a draw function. <b>Since 4 December:</b> Run script opens the hint script in an overlay (<code>#overlayContainer</code>): the shared canvas moves in on the left, the sliders go in a column on the right (<code>controlsRegionId</code>), and Close puts the canvas back. The page keeps showing the picture, so there is no Show image and no Prev or Next inside the overlay (<code>toggleIdeabookScript</code>, <code>moveCanvasTo</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Gallery &gt; Ideabook &gt; Pursuit, open an image, press Run script.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read one hint script's header: what did it guess, and is the guess right?</p></div>
 

@@ -10,7 +10,7 @@
 <body>
 
 <h1>Tutorial 12: Category frames</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
@@ -43,7 +43,7 @@ descriptor is malformed.</p></div>
 <h2>12.3 Pictures in frames</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/thumbnailSettings.js (<code>thumbFromEntryPath</code>, <code>patternsThumb</code>, <code>galleryThumb</code>, <code>figureThumb</code>, <code>drawThumb</code>, <code>setThumbnailsOn</code>, <code>setThumbnailSize</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>When pictures are on, an item with a thumb shows its picture at the chosen size, falling back to its name if the file is
-missing. Each library keeps pictures as images/thumb_&lt;name&gt;.png beside its items; the helpers build those paths.</p></div>
+missing. Each library keeps pictures as images/thumb_&lt;name&gt;.png beside its items; the helpers build those paths. <b>Since 4 December:</b> a card of pictures shows about <code>CARD_ROWS</code> (6) rows and then scrolls on its own; each card, and the page of cards, keeps its reading place for the session (<code>keepScroll</code>, ui/uiUtilities.js).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Utilities &gt; Tools &gt; Thumbnails: toggle pictures and change the size.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Rename one thumbnail file and see the name appear in its place.</p></div>
 
