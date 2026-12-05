@@ -6,7 +6,6 @@
      The things that act on one layer, in one small menu (2026-12-02;
      before then they were in the caption menu):
        Color...                         the system color chooser
-       Keep this layer on top           drawOrder, kept in the saved figure
        Break apart                      Phase 7c
        Delete layer                     asks first; there is no undo
 
@@ -19,7 +18,10 @@
    Every item acts on the active layer, read when the item is clicked.
    The menu is rebuilt each time it opens, so the greyed items are always
    fresh. (Use layer as scaffold and Leave layer out of image were dropped
-   on 2026-12-03: scaffolds are artifacts now, Phase A1.)
+   on 2026-12-03: scaffolds are artifacts now, Phase A1. Keep this layer
+   on top was dropped on 2026-12-04: stacking shows only in Show All,
+   Final and the image, and barely matters there. drawOrder stays in the
+   figure, so saved figures draw the same.)
 
    Exports:
      getLayerMenuItems(tabId)
@@ -28,7 +30,7 @@
 
 import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
-import { deleteLayer, keepLayerOnTop }    from "./figureLayers.js";
+import { deleteLayer }                    from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 
 
@@ -56,13 +58,6 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
-  const onTopItem = {
-    label:    "Keep this layer on top",
-    disabled: !layer,
-    tooltip:  "The chosen layer is drawn on top only while chosen; this keeps it on top for good (and in the saved figure).",
-    onClick:  () => keepLayerOnTop(tabId)
-  };
-
   // Like Insert, not offered in points mode.
   const breakApartItem = {
     label:    "Break apart",
@@ -87,7 +82,6 @@ export function getLayerMenuItems(tabId) {
   return [
     { heading: layer ? "Layer " + (layerIndex + 1) + " · " + layerName : "No layer chosen" },
     colorItem,
-    onTopItem,
     breakApartItem,
     deleteItem
   ];

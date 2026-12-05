@@ -32,6 +32,7 @@
      renderHomeChecklist()   fills #text with the list
    ============================================================ */
 
+import { keepScroll } from "/ui/uiUtilities.js";
 import { uiState }        from "/ui/uiState.js";
 import { nodeDispatch }   from "/ui/nodeLayer.js";
 import { renderTickList } from "/ui/home/homeTickList.js";
@@ -123,6 +124,7 @@ export async function renderHomeChecklist() {
     onAdd: (newText) => save(addChecklistLine(lines, newText))
   });
   div.querySelector(".tick-list").id = "homeChecklistList";
+  keepScroll(document.scrollingElement, "todo");     // opens where it was left (S21)
 } // end renderHomeChecklist
 
 // end homeChecklist.js

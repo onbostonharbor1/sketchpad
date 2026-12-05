@@ -210,7 +210,9 @@
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 2010;      /* Ensure it's on top */
+    z-index: 5;         /* above its neighbouring canvases only. It was 2010,
+                           above the side panels and popups too, so where the
+                           canvas ran under one it took the mouse (2026-12-04) */
     pointer-events: auto; /* CRITICAL: Must be auto to catch the mouse */
     display: block;       /* Ensure it's not hidden */
 }

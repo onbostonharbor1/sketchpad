@@ -10,7 +10,7 @@
    buildParameterControls() the Draw tab uses.
 
    Right-click a layer's number: that layer is chosen and the layer menu
-   opens beside it (figureLayerMenu.js: Color..., Keep on top,
+   opens beside it (figureLayerMenu.js: Color...,
    Break apart, Delete layer). Before 2026-12-02 the right-click
    opened only the color chooser, which is now the menu's first item.
 
@@ -86,7 +86,7 @@ export function renderLayerPanel(tabId) {
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
-      num.title = "Right-click for this layer's menu (color, on top, break apart, delete)";
+      num.title = "Right-click for this layer's menu (color, break apart, delete)";
 
       // Hidden native color picker, opened by the layer menu's Color... item.
       const picker = document.createElement("input");

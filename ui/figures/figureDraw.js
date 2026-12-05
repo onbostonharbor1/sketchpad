@@ -84,7 +84,7 @@ export function redrawFigure(tabId, { dim = true } = {}) {
 
   // drawOrder is top first; paint bottom to top. The active layer is drawn
   // on top while it is chosen, without changing drawOrder (a view change;
-  // keepLayerOnTop in figureLayers.js makes it permanent).
+  // drawOrder itself is the saved stacking).
   const active = figure.activeLayer;
   const paintOrder = figure.drawOrder.includes(active)
     ? [active, ...figure.drawOrder.filter((n) => n !== active)]

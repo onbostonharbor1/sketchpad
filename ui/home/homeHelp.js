@@ -38,6 +38,7 @@
 import "/ui/helpTree.js";                        // loads jQuery and jsTree (window.$)
 import { nodeDispatch }                          from "/ui/nodeLayer.js";
 import { uiState }                               from "/ui/uiState.js";
+import { keepScroll }                            from "/ui/uiUtilities.js";
 
 const GROUPS = [
   { id: "design",      label: "Design",          folder: "Overview" },
@@ -114,6 +115,7 @@ async function showPage(pane, helpPath) {
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
     pane.innerHTML = doc.body ? doc.body.innerHTML : "";
+    keepScroll(pane, "help:" + helpPath);        // each page opens where it was left
   } catch (err) {
     pane.textContent = "Could not show " + helpPath + ": " + err.message;
   }

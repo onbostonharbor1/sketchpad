@@ -16,6 +16,7 @@
    ============================================================ */
 
 import { uiState }                               from "/ui/uiState.js";
+import { keepScroll }                            from "/ui/uiUtilities.js";
 import { readErrorStates, acknowledge, purge }   from "/ui/errorChecklist.js";
 import { renderTickList }                        from "/ui/home/homeTickList.js";
 
@@ -44,6 +45,7 @@ export async function renderHomeErrors() {
     }
   });
   text.querySelector(".tick-list").id = "homeErrorsList";
+  keepScroll(document.scrollingElement, "errors");    // opens where it was left (S21)
 } // end renderHomeErrors
 
 // end homeErrors.js

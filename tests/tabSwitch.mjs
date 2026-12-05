@@ -267,11 +267,11 @@ const order = () => page.evaluate(() => uiState.figures.tabs[uiState.figures.act
 if ((await order()) !== "3,2,1,0") problems.push("[figures order] after inserts: " + await order());
 await page.locator("#figure-sidebar .figure-layer-row span").nth(0).click();
 await page.waitForTimeout(300);
-// Tier A: choosing a layer draws it on top without changing the saved order;
-// Keep this layer on top changes it.
+// Tier A: choosing a layer draws it on top without changing the saved order.
+// (Keep this layer on top was dropped on 2026-12-04; a saved order such as
+// 0,3,2,1, from an older figure, is set directly and must also survive clicks.)
 if ((await order()) !== "3,2,1,0") problems.push("[figures order] clicking 1 should not change the order: " + await order());
-await page.evaluate(async () => (await import("/ui/figures/figureLayers.js")).keepLayerOnTop(uiState.figures.activeSubtab));
-if ((await order()) !== "0,3,2,1") problems.push("[figures order] after Keep on top for 1: " + await order());
+await page.evaluate(() => { uiState.figures.tabs[uiState.figures.activeSubtab].figure.drawOrder = [0, 3, 2, 1]; });
 await page.locator("#figure-sidebar .figure-layer-row span").nth(1).click();
 await page.waitForTimeout(300);
 if ((await order()) !== "0,3,2,1") problems.push("[figures order] clicking 2 should not change the order: " + await order());
@@ -2730,7 +2730,7 @@ stage = "grouped caption menu";
   });
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
-      || JSON.stringify(layerMenu.items) !== '["Color...","Keep this layer on top","Break apart","Delete layer"]') {
+      || JSON.stringify(layerMenu.items) !== '["Color...","Break apart","Delete layer"]') {
     problems.push("[layer menu] " + JSON.stringify({ layerMenu }));
   }
   // Caption > Layer... opens the same menu.

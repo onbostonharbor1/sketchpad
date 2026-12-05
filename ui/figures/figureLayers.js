@@ -42,10 +42,10 @@
    Stacking is separate: figure.drawOrder lists layer indices, top
    first. Choosing a layer draws it on top while it is chosen, but does
    not change drawOrder (Tier A: a view change, so a click never alters
-   the saved figure). keepLayerOnTop() moves the active layer to the
-   front of drawOrder for good. Example, layers 1,2,3 inserted: order
-   3 2 1; click 1: still 3 2 1, with 1 drawn on top; Keep this layer on
-   top: 1 3 2.
+   the saved figure). Example, layers 1,2,3 inserted: order 3 2 1; click
+   1: still 3 2 1, with 1 drawn on top. (Keep this layer on top, which
+   moved a layer to the front of drawOrder for good, was dropped on
+   2026-12-04; drawOrder stays, so saved figures draw the same.)
 
    Split (2026-11-01): this file used to hold the drawing, the layer
    panel and Break Apart as well. They moved, unchanged:
@@ -343,30 +343,12 @@ export function selectLayer(tabId, index) {
   tabState.centroidSelected = false;
 
   // drawOrder is not changed: redrawFigure() draws the active layer on top
-  // (a view change). keepLayerOnTop() makes it permanent.
+  // (a view change).
 
   renderLayerPanel(tabId);
   redrawFigure(tabId);
 
 } // end selectLayer
-
-
-/* ============================================================
-   keepLayerOnTop(tabId)
-   ------------------------------------------------------------
-   Moves the active layer to the front of drawOrder, so it stays on top
-   after another layer is chosen and in the saved figure.
-   [index, ...rest] builds a new array: index first, then every other
-   entry of drawOrder in its old order.
-   ============================================================ */
-export function keepLayerOnTop(tabId) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || tabState.figure.activeLayer < 0) return;
-  const figure = tabState.figure, index = figure.activeLayer;
-  figure.drawOrder = [index, ...figure.drawOrder.filter((n) => n !== index)];
-  renderLayerPanel(tabId);
-  redrawFigure(tabId);
-} // end keepLayerOnTop
 
 
 /* ============================================================

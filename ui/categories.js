@@ -40,6 +40,10 @@
 ------------------------------------------------------------ */
 
 import { uiState } from "/ui/uiState.js";
+import { keepScroll } from "/ui/uiUtilities.js";
+
+// About this many rows of pictures show in a card; more and it scrolls (2026-12-04).
+const CARD_ROWS = 6;
 
 
 /* ============================================================
@@ -74,6 +78,9 @@ export function renderCategories(targetId, descriptor) {
 
   // Clear region
   container.innerHTML = "";
+
+  // Which list this is, for keeping scroll places: the tab and its subtab.
+  const where = targetId + ":" + (uiState.activeTab || "") + ":" + (uiState[uiState.activeTab]?.activeSubtab || "");
 
   // Create outer wrapper
   const outer = document.createElement("div");
@@ -167,7 +174,15 @@ export function renderCategories(targetId, descriptor) {
         itemDesc.secondaryAction,
         thumbSrc
       );
-      if (thumbSrc) content.classList.add("thumb-grid");     // pictures wrap across the frame
+      if (thumbSrc && !content.classList.contains("thumb-grid")) {
+        content.classList.add("thumb-grid");     // pictures wrap across the frame
+        // About CARD_ROWS rows of pictures show; more and the card scrolls
+        // on its own (2026-12-04). A picture's cell is its size plus 2 px
+        // padding and a 1 px border each side; 6 px between rows; 6 px
+        // padding top and bottom.
+        const cell = uiState.thumbnails.size + 6;
+        content.style.maxHeight = (CARD_ROWS * cell + (CARD_ROWS - 1) * 6 + 12) + "px";
+      }
 
       itemEl.setAttribute("data-key", itemDesc.name);
 
@@ -180,7 +195,11 @@ export function renderCategories(targetId, descriptor) {
     });
 
     outer.appendChild(frame);
+    // Each card keeps its own scroll place for the session (keepScroll).
+    keepScroll(content, "cards:" + where + ":" + (frameDesc.title || ""));
   });
+  // The page of cards keeps its place too.
+  keepScroll(document.scrollingElement, "cardsPage:" + where);
 } // end renderCategories
 
 

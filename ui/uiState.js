@@ -48,6 +48,14 @@ export const uiState = {
   },
 
   /* =========================================================
+     Reading places (ui/uiUtilities.js, keepScroll): how far down each
+     long view was scrolled, by key ("help:/help/Tutorials/...",
+     "todo", a category card ...), so a view rebuilt after a tab or
+     subtab change opens where it was left. For the session only.
+  ========================================================= */
+  scroll: {},
+
+  /* =========================================================
      Canvas configuration
   ========================================================= */
   canvasWidth: 800,

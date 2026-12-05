@@ -18,6 +18,8 @@
      renderHomeNotes()   fills #text with the notes
    ============================================================ */
 
+import { keepScroll } from "/ui/uiUtilities.js";
+
 const NOTES_FILE  = "/help/Notes/notes.html";
 const NOTES_TITLE = "Notes and to-do";
 
@@ -68,6 +70,7 @@ export async function renderHomeNotes() {
   } catch (err) {
     body.textContent = "Could not read " + NOTES_FILE + ".";
   }
+  keepScroll(document.scrollingElement, "notes");     // opens where it was left (S21)
 } // end renderHomeNotes
 
 // end homeNotes.js

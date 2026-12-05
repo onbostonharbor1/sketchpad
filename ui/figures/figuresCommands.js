@@ -19,7 +19,7 @@
               (Archive and Reset need a saved figure); Show Script
               (grayed: not built yet)
      LAYER    Layer...  opens the layer menu for the active layer
-              (figureLayerMenu.js: Color, Keep on top,
+              (figureLayerMenu.js: Color,
               Break apart, Delete layer). Right-clicking a layer number
               opens the same menu.
      VIEW     Step through the drawing
@@ -190,7 +190,7 @@ export async function getFiguresCaptionMenuItems(title) {
   const layerItem = {
     label:    "Layer...",
     disabled: !(ts0 && ts0.figure && ts0.figure.activeLayer >= 0),
-    tooltip:  "Color, keep on top, break apart, delete. Right-clicking a layer number opens the same menu.",
+    tooltip:  "Color, break apart, delete. Right-clicking a layer number opens the same menu.",
     onClick:  () => {
       // The caption's "v" button, so the layer menu opens where this one was.
       const anchor = [...document.querySelectorAll("#caption .caption-buttons button")]
