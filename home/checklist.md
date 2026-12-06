@@ -148,6 +148,7 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S2 Parametrics: answer the design questions, then build
 - [ ] S3 Templates: Barry respecifies them after Phase A4 (A4 settles only that scaffolds attach by right-click); alignment marks (the alignment grid, scaffolds, flattening and the Curve are built)
 - [ ] S33 Check the objects with no lines to put points on (6 December): Circular Parabola, Circular Parabola (Multi), Chords in Ellipse, Boxes (temp) and Pursuit (temp). In Figures they can be welded only handle onto handle: no green points, no right-click welds. Barry thinks they are fine; check
+- [ ] S34 Undo in Draw and gallery scripts (discussed 6 December): make figureUndo.js one shared undo module, each tab supplying how to copy and how to put back; Draw and scripts with scriptInfo copy params (sliders and handles write only there; manyRowsColumns keeps everything in params). One stack per open object or script; Ctrl+Z, Ctrl+Y and caption Undo / Redo on every tab. A script keeping state outside params comes back only partly. Check whether Patterns are edited the same way
 - [ ] S4 Asset manager (a first Utilities > Artifacts list, with Flattened, exists)
 - [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing); Spacing (D5) can crowd nodes, so it should show the smallest gap
 - [ ] S6 Badges: problem items as a Home category
