@@ -457,9 +457,9 @@ back to 10.
 **FG1c.** Insert a Parabola; drag one of its corner handles onto its other corner handle. *See:* the corner is tied, as a
 right-click on the corner does.
 
-**FG1d.** *See:* the weld mark on a handle is a + larger than the handle's red dot, not a white ring.
+**FG1d.** *See:* a weld shows as a dark disc; on a handle, the handle's red dot sits inside it (Phase A4).
 
-**FG1e.** Move one welded member so the welded discs no longer meet. *See:* the weld mark turns red.
+(FG1e, a weld mark turning red when its points come apart, went in Phase A4: joins and slides that would pull a weld apart are refused.)
 
 **FG2.** Layer menu (right-click a number) > **Delete layer**, and caption menu > **Copy**, work on any figure. **Archive** and **Reset** are greyed until the
 figure has been saved; then Reset goes back to the saved figure and Archive moves it to the archive.
@@ -814,7 +814,7 @@ card part way and scroll the page down; go to Draw and back. *See:* both where y
 
 ## 20. Phase A4, 6 December: undo and the new way of working in Figures
 
-The steps for U1–U4, P1–P6, X1, R1–R5, W2–W6, T1 and T2 (To Do section 13) are in the Build Documents page
+The steps for U1–U4, P1–P6, X1, R1–R5, W2–W6, T1 and T2 (To Do section 5, with the rest of Figures) are in the Build Documents page
 **CHECKLIST_A4** (docs/CHECKLIST_A4.md), each with what you should see. In short: Ctrl+Z and Ctrl+Y undo and redo
 any change to a figure; points mode is gone; a click on a nail puts a green point there; right-click where two layers'
 lines cross welds them; a weld disc is selected by a click, removed with Delete and slid along a line by dragging; any

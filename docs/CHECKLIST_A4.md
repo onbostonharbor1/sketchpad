@@ -1,6 +1,6 @@
 # Checklist: Phase A4, undo and the new way of working in Figures (6 December 2026)
 
-The hand checks for Phase A4 (PHASES.md, "Phase A4"). Each id matches a line in Home > To Do, section 13. The automated
+The hand checks for Phase A4 (PHASES.md, "Phase A4"). Each id matches a line in Home > To Do, section 5 (Figures). The automated
 tests (`npm run test:stage -- undo` and `npm run test:stage -- interaction`) already check the arithmetic; these checks
 are about how it feels and looks in real use.
 

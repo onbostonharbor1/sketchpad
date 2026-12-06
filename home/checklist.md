@@ -7,8 +7,9 @@ If something does not match, Add item saying what you saw, and tell me.
 Revised 4 December 2026: the dated sections are folded into the topics they belong to, ticked and stale lines are gone,
 and the sections are numbered from 1. Ids are kept, so the Checking guide still matches. Lines an automated test
 already checks are left out.
-6 December 2026 (Phase A4): points mode is gone, so its lines went; section 6 is changed to attaching by right-click,
-and section 13 is new: undo and the new way of working in Figures.
+6 December 2026 (Phase A4): points mode is gone, so its lines went; section 5 now holds all of Figures, undo and the
+new way of working included (FG1e went: with joins and slides refused, a weld no longer comes apart in ordinary use);
+section 6 is changed to attaching by right-click.
 
 ## 1. Starting up and the tests on the PC
 - [x] SP2 With Sketchpad running, double-click sketchpad.bat again: the second window says a port is in use (5173 and 5174) and stops; the first Sketchpad is unaffected
@@ -33,19 +34,48 @@ and section 13 is new: undo and the new way of working in Figures.
 - [x] D5 Draw > Chords in Ellipse: Spacing and Closest at (°) sliders; raise Spacing: the nodes crowd toward the left (180°) and spread toward the right, and the inner curve smooths; Closest at moves the crowded place round; Spacing 0 is as before
 
 ## 5. Figures
-- [ ] FG1d A weld shows as a dark disc; on a handle, the handle's red dot sits inside it
-- [ ] FG1e If a weld's points ever come apart (two paths of welds disagreeing), its disc turns red
-- [ ] FG5a With layer 2 chosen, right-click layer 1's number: layer 1 is chosen and a menu opens beside it with Color..., Break apart and Delete layer (Keep this layer on top is gone); caption menu v > Layer... opens the same menu
+All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
+Layers and inserting
+- [ ] FG5a With layer 2 chosen, right-click layer 1's number: layer 1 is chosen and a menu opens beside it with Color..., Break apart and Delete layer; caption menu v > Layer... opens the same menu
 - [ ] FG8 Color...: pick a color; the number's chip changes as you pick, or at the latest when the chooser closes, without clicking anything else
 - [ ] FG6 Figures Commands (top left): an Editing section with Hit radius and Weld snap radius only; type 150 and press Tab: a red line names it and the box goes back
 - [ ] FG9 Open Insert... with a layer chosen whose handles lie under the panel: the handles do not show through, resting on a picture shows it large, and clicking one inserts it
 - [ ] FG12 Insert Object is a button: it opens Shapes ▸, Curves ▸, then groups by Draw category; resting on a group shows its objects beside it; clicking one inserts it. A group of one object is that object
 - [ ] FG13 Insert...: the pictures in the same groups, each group a box that scrolls on its own
+- [ ] T1 Template layers show as a, b ... in the strip, after the numbered layers; delete a and insert another template: it is a again
+Undo
+- [ ] U1 Insert a layer, press Ctrl+Z: it goes; Ctrl+Y: it comes back. Caption menu v > Edit > Undo and Redo do the same and are greyed when there is nothing to do
+- [ ] U2 Drag a handle, slide a slider, change a layer's color, move a layer by its diamond: each is one Ctrl+Z, and after undoing a slider it shows its old value
+- [ ] U3 Layer menu > Delete layer: no question; the caption says "Ctrl+Z brings it back", and it does. Break apart, then Ctrl+Z: one step
+- [ ] U4 Save As a new name, then Ctrl+Z: the change is undone but the name stays
+Points
+- [ ] P1 No Points Mode tick box under Show All
+- [ ] P2 Rest the mouse on a Parabola's arm: a small plus marks the point (nail) under it
+- [ ] P3 Click that point on a layer that is not chosen: a green point appears, selected (black ring), that layer becomes the chosen one, and the caption says "Green point on layer N"
+- [ ] P4 Arrow keys move the green point one point along its line; Shift moves ten; on a circle or ring it goes round past the end
+- [ ] P5 Drag the green point: it goes point to point along its line, with the plus showing where it is; Delete removes it; Escape or a click on empty canvas deselects it
+- [ ] P6 The other layers' handles show as pale red rings; press one and drag: that layer becomes the chosen one and the handle moves in the same motion
+- [ ] X1 Purple rings with a cross mark where the chosen layer's lines cross the other layers' lines, and only the chosen layer's
+Welds
+- [ ] R1 Two Parabolas whose arms cross: right-click the crossing: "Welded: layers 1, 2." The chosen layer stays; the other shifts so the two points meet (the weld may be a few pixels off where you clicked)
+- [ ] R2 Weld two layers at one crossing, then right-click a second crossing of the same two: "Not welded: it would pull another weld apart." and nothing moves (unless the points already meet there)
+- [ ] R3 Right-click empty canvas, and where two plain Lines cross: a message explains (the stitching can't be welded; a Line's only points are its two ends)
+- [ ] R4 Right-click a green point where another layer's line passes: it becomes a weld. Right-click a weld where a third layer's line passes: "Welded: layers 1, 2, 3."
+- [ ] R5 Right-click near a scaffold (Template... > Artifacts): the scaffold stays and the other layer comes to it, even when the other layer is the chosen one
+- [ ] FG1d A weld shows as a dark disc; on a handle, the handle's red dot sits inside it
 - [ ] W1 Tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: both sides stay joined
+- [ ] W2 Click a weld disc: a ring round it and the caption names its layers; Delete removes the weld, and nothing moves
+- [ ] W3 Drag a weld disc along one layer's line: it goes point to point along it and the other layer follows whole; drag it across the other way: it goes along the other line
+- [ ] W4 Two layers welded at two places: dragging either weld is refused with a message, and the arrow keys too
+- [ ] W5 A handle dropped on another layer's handle (an end-to-end join): dragging the joint reshapes both; the arrow keys nudge it 1 px
+- [ ] W6 A weld where one line's end meets the middle of another line: drag the end's handle along the other line and it slides along it
+Stepping
 - [ ] N2 Step through the drawing in Figures, press |<: only line 1 of layer 1 (the parabola), red; "(layer 1)" in the readout; the slider fills in the parabola, then the rose
 - [ ] N3 Tick Active layer only: the parabola is drawn in full; only the rose is stepped; the count drops to the rose's lines
 - [ ] N4 Done stepping draws everything and the controls go; a tab switch ends stepping
 - [ ] N6 With Show intersections on, move the point and loop sliders to their highest: drawn within about a second; no freeze
+The image
+- [ ] T2 Save image for Snagit: the same nails as before; green points and weld discs are not in it; Final shows none of them either
 - [ ] T6i Save image for Snagit, open the PNG in Snagit, resize and tile it as you normally do: the crosshair centres stay sharp
 
 ## 6. Templates and artifacts
@@ -144,32 +174,6 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] Welding where the visible curves (the stitching) cross, not only where the lines the points sit on cross
 - [ ] Using an algorithm to define the placement of objects
 - [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4)
-
-## 13. Phase A4: undo and the new way of working in Figures (6 December)
-Details and pictures: docs/CHECKLIST_A4.md.
-- [ ] U1 Insert a layer, press Ctrl+Z: it goes; Ctrl+Y: it comes back. Caption menu v > Edit > Undo and Redo do the same and are greyed when there is nothing to do
-- [ ] U2 Drag a handle, slide a slider, change a layer's color, move a layer by its diamond: each is one Ctrl+Z, and after undoing a slider it shows its old value
-- [ ] U3 Layer menu > Delete layer: no question; the caption says "Ctrl+Z brings it back", and it does. Break apart, then Ctrl+Z: one step
-- [ ] U4 Save As a new name, then Ctrl+Z: the change is undone but the name stays
-- [ ] P1 No Points Mode tick box under Show All
-- [ ] P2 Rest the mouse on a Parabola's arm: a small plus marks the point (nail) under it
-- [ ] P3 Click that point on a layer that is not chosen: a green point appears, selected (black ring), that layer becomes the chosen one, and the caption says "Green point on layer N"
-- [ ] P4 Arrow keys move the green point one point along its line; Shift moves ten; on a circle or ring it goes round past the end
-- [ ] P5 Drag the green point: it goes point to point along its line, with the plus showing where it is; Delete removes it; Escape or a click on empty canvas deselects it
-- [ ] P6 The other layers' handles show as pale red rings; press one and drag: that layer becomes the chosen one and the handle moves in the same motion
-- [ ] X1 Purple rings with a cross mark where the chosen layer's lines cross the other layers' lines, and only the chosen layer's
-- [ ] R1 Two Parabolas whose arms cross: right-click the crossing: "Welded: layers 1, 2." The chosen layer stays; the other shifts so the two points meet (the weld may be a few pixels off where you clicked)
-- [ ] R2 Weld two layers at one crossing, then right-click a second crossing of the same two: "Not welded: it would pull another weld apart." and nothing moves (unless the points already meet there)
-- [ ] R3 Right-click empty canvas, and where two plain Lines cross: a message explains (the stitching can't be welded; a Line's only points are its two ends)
-- [ ] R4 Right-click a green point where another layer's line passes: it becomes a weld. Right-click a weld where a third layer's line passes: "Welded: layers 1, 2, 3."
-- [ ] R5 Right-click near a scaffold (Template... > Artifacts): the scaffold stays and the other layer comes to it, even when the other layer is the chosen one
-- [ ] W2 Click a weld disc: a ring round it and the caption names its layers; Delete removes the weld, and nothing moves
-- [ ] W3 Drag a weld disc along one layer's line: it goes point to point along it and the other layer follows whole; drag it across the other way: it goes along the other line
-- [ ] W4 Two layers welded at two places: dragging either weld is refused with a message, and the arrow keys too
-- [ ] W5 A handle dropped on another layer's handle (an end-to-end join): dragging the joint reshapes both; the arrow keys nudge it 1 px
-- [ ] W6 A weld where one line's end meets the middle of another line: drag the end's handle along the other line and it slides along it
-- [ ] T1 Template layers show as a, b ... in the strip, after the numbered layers; delete a and insert another template: it is a again
-- [ ] T2 Save image for Snagit: the same nails as before; green points and weld discs are not in it; Final shows none of them either
 
 ## Added Items
 - [ ] Enhancement: I set up a system whereby a parameter type is really a control; that is, declaring line width expands. In the old days, this would have been an CPP expansion. Specifically, there is a control called "line width", and the system knows how to do dal with it.
