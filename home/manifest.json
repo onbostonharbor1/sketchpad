@@ -228,6 +228,12 @@
     "status": "new"
   },
   {
+    "file": "test1",
+    "path": "/figures/test/test1.json",
+    "title": "test1",
+    "status": "new"
+  },
+  {
     "file": "twoEllipses",
     "path": "/patterns/circles/twoEllipses.js",
     "title": "Two Ellipses",

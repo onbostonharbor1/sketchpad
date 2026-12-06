@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "test1",
+  "category": "test",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 3,
+  "points": [
+    {
+      "n": 1,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "arm1",
+      "t": 1,
+      "x": 50,
+      "y": 350,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 2,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "arm2",
+      "t": 0,
+      "x": 50,
+      "y": 350,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "inverseStar",
+      "lid": "L1",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "visible": true,
+      "color": "#00ff80",
+      "params": {
+        "midpoint": {
+          "x": 300,
+          "y": 300
+        },
+        "radius": 200,
+        "numNodes": 5,
+        "numSteps": 20,
+        "rotate": 0,
+        "shorten": 0,
+        "xScale": 1,
+        "yScale": 1,
+        "color": "blue",
+        "lineWidth": 1,
+        "points": [
+          {
+            "x": 300,
+            "y": 300
+          }
+        ]
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "parabola",
+      "lid": "L2",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "visible": true,
+      "color": "#2471a3",
+      "params": {
+        "line1_pt1": {
+          "x": 50,
+          "y": 50
+        },
+        "line1_pt2": {
+          "x": 50,
+          "y": 350
+        },
+        "line2_pt1": {
+          "x": 50,
+          "y": 350
+        },
+        "line2_pt2": {
+          "x": 350,
+          "y": 350
+        },
+        "numSteps": 20,
+        "truncate": 0,
+        "shorten": 0,
+        "color": "#008800",
+        "lineWidth": 1,
+        "points": [
+          {
+            "x": 50,
+            "y": 50
+          },
+          {
+            "x": 50,
+            "y": 350
+          },
+          {
+            "x": 50,
+            "y": 200
+          },
+          {
+            "x": 50,
+            "y": 350
+          },
+          {
+            "x": 350,
+            "y": 350
+          },
+          {
+            "x": 200,
+            "y": 350
+          }
+        ]
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "scaffoldRectangle",
+      "lid": "L3",
+      "objectVersion": 1,
+      "role": "scaffold",
+      "includeInOutput": true,
+      "visible": true,
+      "color": "#1e8449",
+      "params": {
+        "size": 100,
+        "appliedSize": 100,
+        "color": "#2f7fb5",
+        "points": [
+          {
+            "x": 250,
+            "y": 250
+          },
+          {
+            "x": 550,
+            "y": 250
+          },
+          {
+            "x": 550,
+            "y": 450
+          },
+          {
+            "x": 250,
+            "y": 450
+          }
+        ]
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      },
+      "letter": "a"
+    }
+  ],
+  "drawOrder": [
+    2,
+    1,
+    0
+  ],
+  "activeLayer": 2,
+  "welds": [
+    {
+      "members": [
+        {
+          "layer": 1,
+          "n": 1
+        },
+        {
+          "layer": 1,
+          "n": 2
+        }
+      ]
+    }
+  ]
+}
