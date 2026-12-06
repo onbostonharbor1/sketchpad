@@ -119,8 +119,8 @@ already checks are left out.
 Everything still to be coded, in no particular order. A line goes when it is built.
 
 - [ ] S1 Undo / redo (open: how many steps; Draw tab as well as Figures?)
-- [ ] S2 Parametrics: answer the design questions, then build
-- [ ] S3 Templates: alignment marks (the alignment grid, scaffolds, flattening and the Curve are built)
+- [ ] S2 Parametrics: answer the design questions, then build. Green points are expected to become magic points here (lobe tips, cusps, middles; deferred from Phase A4)
+- [ ] S3 Templates: Barry respecifies them after Phase A4 (A4 settles only that scaffolds attach by right-click); alignment marks (the alignment grid, scaffolds, flattening and the Curve are built)
 - [ ] S4 Asset manager (a first Utilities > Artifacts list, with Flattened, exists)
 - [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing); Spacing (D5) can crowd nodes, so it should show the smallest gap
 - [ ] S6 Badges: problem items as a Home category

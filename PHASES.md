@@ -184,6 +184,9 @@ middle of a line no longer welds, on scaffolds too. Right-click to weld.
 
 ### 10. Templates
 
+Barry, 2026-12-06: he will respecify templates later. Settled now: scaffolds attach by right-click, like any other
+weld. The rest of this section is a placeholder until he does.
+
 - Scaffolds attach by right-click, like any other weld. The auto-weld on dropping onto a scaffold's outline goes.
 - Beads stop being a special case. A handle welded part way along a scaffold line is a weld point, and dragging it
   slides along the line by section 7.
@@ -204,8 +207,8 @@ middle of a line no longer welds, on scaffolds too. Right-click to weld.
   - the points-mode click weld (S22: `weldByClick`, `moveDiscOnto`, built 4 December);
   - right-click toggling (`toggleWeldAt`) and right-click unwelding (`removeWeldAtMark`).
 - Phase 8b's magic points as places to mark or weld. Middles, lobe tips and cusps that are not nails can no longer be
-  used, since points are now nails only. The crossing finder stays, for the crossing marks. This is a lost
-  capability; tips and cusps could come back as extra nails on curves if wanted.
+  used, since points are now nails only. The crossing finder stays, for the crossing marks. Deferred (Barry,
+  2026-12-06): he expects green points to become magic points, with the parametrics To Do item (S2).
 - Beads (`slideBead`, the `slide` field), automatic scaffold discs (`auto`, `dropUnweldedAutoDiscs`),
   `scaffoldTarget`, `discOnScaffold`, and the attach markers that do not sit on nails (Rectangle's and Polygon's
   corners, which are handles anyway).
@@ -270,11 +273,11 @@ docs are done.
 4. A green point keeps its fraction when the step count changes, rather than snapping to a nail.
 5. The weld disc is dark; it does not take a layer's color.
 6. With undo in place, Delete layer no longer asks first.
-7. A flattened template's recorded places become nails.
+7. A flattened template's recorded places become nails (waits for Barry's templates respecification).
 8. A hold after undo, so it can be tried on Figures as they are now before the interaction changes. Undo is what
    makes the rest safe to play with.
 
-Suggested, not in the phase unless Barry wants it: a Divisions slider on Rectangle, Polygon and Circle / Ellipse, so
+Suggested, for the templates respecification: a Divisions slider on Rectangle, Polygon and Circle / Ellipse, so
 the spacing of what can be welded to is his.
 
 ### 17. Order
