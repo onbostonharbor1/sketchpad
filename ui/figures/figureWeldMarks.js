@@ -31,8 +31,8 @@ export const WELD_DISC_RADIUS = 9;
 const WELD_COLOR   = "#333333";
 const UNMET_COLOR  = "#d00000";
 const SELECT_GAP   = 4;     // the selected weld's black ring, outside the disc
-const PLUS_HALO    = 8;     // the small plus: its white backing
-const PLUS_ARM     = 7;     // and its arms
+const PLUS_HALO    = 11;    // the small plus: its white backing (8 until S36, 6 December)
+const PLUS_ARM     = 10;    // and its arms (7 until S36), the size the old weld mark was
 
 
 /* ============================================================
