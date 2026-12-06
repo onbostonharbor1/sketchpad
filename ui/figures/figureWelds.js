@@ -24,7 +24,9 @@
          layer's line passes: the point clicked stays and the other
          layer comes to it, joining the weld (a weld holds any number
          of layers).
-       - Guides are never welded to; nor are two lines of one layer.
+       - Guides are never welded to; nor are two lines of one layer. A
+         point at a Parabola's corner takes the corner's other handle
+         into the weld too (cornerPartners), so the corner stays whole.
        - A line counts only if one of its nails is within NAIL_REACH
          (40 px) of the weld point: a plain Line's only nails are its
          ends, so where two Lines cross there is nothing to weld.
@@ -68,7 +70,7 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 import { addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint, refreshPoints, deletePoint } from "./figurePoints.js";
-import { EPS, weldOf, createOrJoinWeld, weldPlace, unmetWelds } from "./figureWeldModel.js";
+import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, unmetWelds } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial } from "./figureWeldMove.js";
 import { linesNear, nearestNailOnArm } from "./figureNails.js";
 import { layerLabel } from "./figureModel.js";
@@ -238,6 +240,13 @@ export function weldAtClick(tabId, x, y, radius) {
     moveDiscOnto(tabId, point, at.x, at.y);
     refreshPoints(tabState);
     createOrJoinWeld(figure, anchorN, point.n);
+  }
+  // A point at a Parabola's corner takes the corner's other handle in too, or
+  // the weld would pull the object's own corner apart (cornerPartners).
+  for (const m of [...weldOf(figure, anchorN).members]) {
+    const p = pointByN(figure, m.n);
+    if (!p || tabState.instances?.[p.layer]?.scaffold) continue;
+    for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
   }
   refreshPoints(tabState);
 

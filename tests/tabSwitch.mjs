@@ -336,43 +336,20 @@ await page.waitForTimeout(1200);
 if ((await page.locator("#figure-sidebar .figure-layer-row").count()) !== 4) problems.push("[figures return] layer rows lost");
 if (!((await inked()) > blank)) problems.push("[figures return] picture not redrawn");
 
-/* ---- Part 6: Points mode (Phase 6b, 6c) ---------------------
-   Points mode is a checkbox. A click places a disc on the ACTIVE layer
-   only: anchored (on an infrastructure point) or free. Only free discs
-   can be dragged; the object's own handles are draggable in both modes,
-   and anchored discs ride along. Anchored discs keep their fraction when
-   the step count changes. A disc can be deleted; numbers are never
-   reused. The selected disc is drawn with a red ring. Discs take their
-   layer's color and are dimmed (50%) on layers that are not active.
-   The tools that add layers are grayed out in points mode. */
-stage = "points mode";
-await page.click("#figures-tab");
-await page.waitForTimeout(800);
-await page.locator("#subtabs button", { hasText: "Categories" }).click();
-await page.waitForTimeout(300);
-await page.click("#createFigureButton");
-await page.waitForTimeout(500);
-await page.click("#figureInsert_drawLine");
-await plainParabola();
-await page.waitForTimeout(400);
-if ((await page.locator("#figureNumbersButton").count()) !== 0) problems.push("[points mode] Numbers button still present");
-if ((await page.locator("#figureModeButton").count()) !== 0) problems.push("[points mode] old Points Mode button still present");
-await page.check("#figureModeCheck");
-await page.waitForTimeout(400);
+/* ---- Part 6: Points mode (Phase 6b, 6c) went in Phase A4 (2026-12-06) ----
+   Its checkbox is gone; green points, welds and the rest of the new
+   interaction are tested in tests/stages/interaction.mjs, undo in
+   tests/stages/undo.mjs. The helpers below are still used by later parts. */
+stage = "points mode gone";
+if ((await page.locator("#figureModeCheck").count()) !== 0) problems.push("[points mode gone] the Points Mode checkbox is still there");
 
 const rect = () => page.evaluate(() => {
   const b = document.getElementById("interaction-layer").getBoundingClientRect();
   return [b.left, b.top, b.width, b.height];
 });
-// With Shift held: since 4 December (S22) a plain points-mode click near
-// another layer's disc welds and joins them; these older stages place
-// coincident discs on purpose and weld them by right-click, so they place
-// without that (the batch stage, tests/stages/batchDec4.mjs, tests S22).
 const clickAt = async (x, y) => {
   const r = await rect();
-  await page.keyboard.down("Shift");
   await page.mouse.click(r[0] + x * r[2] / 800, r[1] + y * r[3] / 800);
-  await page.keyboard.up("Shift");
   await page.waitForTimeout(150);
 };
 const dragTo = async (x0, y0, x1, y1) => {
@@ -428,170 +405,10 @@ const layerMenuItems = async () => {
   return items;
 };
 
-stage = "points tools grayed";
-for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertMenu"]) {
-  if (!(await page.locator("#" + id).isDisabled())) problems.push(`[points tools] ${id} should be disabled in points mode`);
-}
-
-stage = "points mode";
-await pickLayer(0);               // layer 1, the line (handles at 200,200 / 400,400 / 300,300)
-await clickAt(203, 198);          // on the line's start handle: a click places an anchored disc
-await clickAt(700, 100);          // empty canvas: free, on layer 1
-await clickAt(203, 198);          // same spot again selects disc 1, makes no new one
-let pl = await points();
-if (pl.length !== 2) problems.push("[points] clicking an existing disc made a new one: " + JSON.stringify(pl));
-await pickLayer(1);               // layer 2, the parabola
-await clickAt(52, 125);           // parabola arm 1, division 5 of 20 (t = 0.25)
-pl = await points();
-if (pl.length !== 3 || pl.map(p => p.n).join() !== "1,2,3") problems.push("[points] numbers: " + JSON.stringify(pl));
-if (pl.map(p => p.kind).join() !== "anchored,free,anchored") problems.push("[points] kinds: " + pl.map(p => p.kind));
-if (pl.map(p => p.layer).join() !== "0,0,1") problems.push("[points] layers: " + pl.map(p => p.layer));
-
-stage = "points active layer only";
-// Layer 2 is active. Disc 1 belongs to layer 1 and sits at the line's start:
-// clicking there must not select it, and must not anchor to the line either.
-await clickAt(203, 198);
-pl = await points();
-const stray = pl.find(p => p.n === 4);
-if (!stray || stray.kind !== "free" || stray.layer !== 1) problems.push("[points active layer] expected free disc 4 on layer 2: " + JSON.stringify(pl));
-if ((await selected()) !== 4) problems.push("[points active layer] selected: " + (await selected()));
-await page.keyboard.press("Delete");
-await page.waitForTimeout(200);
-if ((await points()).some(p => p.n === 4)) problems.push("[points active layer] disc 4 not deleted");
-await clickAt(52, 125);           // select disc 3 on layer 2
-if ((await selected()) !== 3) problems.push("[points active layer] disc 3 not selected: " + (await selected()));
-await pickLayer(0);
-if ((await selected()) !== null) problems.push("[points active layer] selection survived a layer change");
-await pickLayer(1);
-
-stage = "points proportional";
-// Steps 20 -> 30 (and back to 12): the anchored disc keeps t = 0.25 exactly.
-for (const steps of [30, 12]) {
-  await page.evaluate((v) => {
-    const el = [...document.querySelectorAll("#drawControls input[type=range]")].find(i => i.max === "30");
-    el.value = String(v);
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-  }, steps);
-  await page.waitForTimeout(250);
-  const q = (await points()).find(p => p.n === 3);
-  if (Math.abs(q.t - 0.25) > 1e-9 || Math.abs(q.x - 50) > 0.01 || Math.abs(q.y - 125) > 0.01) {
-    problems.push(`[points proportional] steps ${steps}: ${JSON.stringify(q)}`);
-  }
-}
-
-stage = "points colors and dimming";
-// Layer 1 is red (#c0392b), layer 2 blue (#2471a3). Free disc 2 (layer 1) sits at 700,100.
-const chip = await page.locator("#figure-sidebar .figure-layer-row span").nth(0).evaluate(e => getComputedStyle(e).backgroundColor);
-if (chip !== "rgb(192, 57, 43)") problems.push("[points colors] layer 1 chip color: " + chip);
-const dimmedDisc = await px(705, 100);          // layer 2 is active: disc 2 is dimmed
-await pickLayer(0);
-const fullDisc = await px(705, 100);
-if (!(fullDisc[1] < 80 && fullDisc[0] > 150)) problems.push("[points colors] active disc not layer 1 red: " + fullDisc);
-if (!(dimmedDisc[1] > fullDisc[1] + 50)) problems.push(`[points colors] dimmed disc not lighter: ${dimmedDisc} vs ${fullDisc}`);
-// A new color from the strip's picker repaints the disc.
-await page.evaluate(() => {
-  const input = document.querySelector("#figure-sidebar .figure-layer-row input[type=color]");
-  input.value = "#00aa00";
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-});
-await page.waitForTimeout(200);
-const green = await px(705, 100);
-if (!(green[1] > 120 && green[0] < 60)) problems.push("[points colors] changed layer color not applied to disc: " + green);
-// Hiding a layer hides its discs, in points mode too. (Hiding the active layer
-// makes the other layer active, so show it again by selecting it first.)
-await page.locator("#figureLayerShow").click();
-await page.waitForTimeout(250);
-const gone = await px(705, 100);
-if (!(gone[0] > 240 && gone[1] > 240 && gone[2] > 240)) problems.push("[points colors] disc of a hidden layer still shown: " + gone);
-await pickLayer(0);
-await page.locator("#figureLayerShow").check();
-await page.waitForTimeout(250);
-
-stage = "points drag";
-// A free disc drags. An anchored disc does not.
-await dragTo(700, 100, 600, 300);
-const dragged = (await points()).find(p => p.n === 2);
-if (Math.abs(dragged.x - 600) > 2 || Math.abs(dragged.y - 300) > 2) problems.push("[points drag] free disc: " + JSON.stringify(dragged));
-await dragTo(600, 300, 700, 100);   // back to where later tests expect it
-await pickLayer(1);
-const before3 = (await points()).find(p => p.n === 3);
-await dragTo(50, 125, 90, 275);
-const after3 = (await points()).find(p => p.n === 3);
-if (Math.abs(after3.x - before3.x) > 0.01 || Math.abs(after3.y - before3.y) > 0.01 || after3.t !== before3.t) problems.push("[points drag] anchored disc moved: " + JSON.stringify(after3));
-if ((await points()).length !== 3) problems.push("[points drag] a drag made or removed a disc");
-await pickLayer(0);
-
-stage = "points handles drag";
-// Handles still drag in points mode, and the anchored disc 1 rides along.
-await dragTo(200, 200, 230, 250);
-const handle0 = await page.evaluate(() => {
-  const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  return { ...t.instances[0].params.points[0] };
-});
-if (Math.abs(handle0.x - 230) > 3 || Math.abs(handle0.y - 250) > 3) problems.push("[points handles] handle did not drag: " + JSON.stringify(handle0));
-const rode = (await points()).find(p => p.n === 1);
-if (Math.abs(rode.x - handle0.x) > 0.5 || Math.abs(rode.y - handle0.y) > 0.5) problems.push("[points handles] anchored disc did not follow: " + JSON.stringify(rode));
-if ((await points()).length !== 3) problems.push("[points handles] dragging a handle made a disc");
-
-stage = "points delete";
-await clickAt(700, 100);          // select disc 2 (free, layer 1)
-if ((await selected()) !== 2) problems.push("[points delete] disc 2 not selected");
-await page.keyboard.press("Delete");
-await page.waitForTimeout(200);
-pl = await points();
-if (pl.some(p => p.n === 2)) problems.push("[points delete] disc 2 still there");
-await clickAt(500, 500);          // empty canvas: a new free disc
-pl = await points();
-if (!pl.some(p => p.n === 5) || pl.some(p => p.n === 2 || p.n === 4)) problems.push("[points delete] number reuse: " + pl.map(p => p.n));
-
-stage = "points selected shown";
-// Disc 5 is selected and drawn with an outer red ring 13 px from its center.
-if (!isRed(await px(513, 500))) problems.push("[points selected] no red ring on the selected disc: " + (await px(513, 500)));
-await clickAt(500, 400);          // another free disc takes the selection
-if (isRed(await px(513, 500))) problems.push("[points selected] old disc still shows selected");
-await page.keyboard.press("Delete");
-await page.waitForTimeout(200);
-
-stage = "points hit radius";
-await clickAt(505, 503);          // inside disc 5's marker: selects it, makes nothing
-if ((await points()).length !== pl.length) problems.push("[points hit radius] click on a marker made a new disc");
-await pickLayer(1);
-// Arm 2 of the parabola has divisions every 25 px (12 steps), e.g. (125,350).
-await page.evaluate(() => { uiState.figures.hitRadius = 1; });
-await clickAt(125, 354);          // 4 px off the division: outside radius 1 -> free disc
-let last = (await points()).at(-1);
-if (last.kind !== "free") problems.push("[points hit radius] radius 1 should give a free disc: " + JSON.stringify(last));
-await page.evaluate(() => { uiState.figures.hitRadius = 5; });
-await clickAt(175, 354);          // 4 px off the division at 175: inside radius 5 -> anchored
-last = (await points()).at(-1);
-if (last.kind !== "anchored" || last.arm !== "arm2") problems.push("[points hit radius] radius 5 should anchor: " + JSON.stringify(last));
-
-stage = "points menu";
-await pickLayer(1);
-await clickAt(175, 354);          // a disc of layer 2 is selected
-// Delete selected point left the caption menu (2026-12-02); the Delete key does it.
-let items = await menuItems();
-if (items.some(m => /Delete selected/.test(m[0]))) problems.push("[points menu] Delete selected point should no longer be in the caption menu");
-
-stage = "points back to lines";
-await page.uncheck("#figureModeCheck");
-await page.waitForTimeout(300);
-for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertMenu"]) {
-  if (await page.locator("#" + id).isDisabled()) problems.push(`[points tools] ${id} still disabled in lines mode`);
-}
-const mode = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].mode);
-if (mode !== "lines") problems.push("[points back to lines] mode: " + mode);
-// Discs stay visible in lines mode, in their layer's color (disc 5, layer 1, is dimmed
-// because layer 2 is active, so it is a light tint of the color chosen above: green).
-const face = await px(506, 500);
-if (!(face[1] > face[0] + 30 && face[1] > 120 && face[1] < 250)) problems.push("[points back to lines] disc not shown in lines mode: " + face);
-if (!(await page.locator("#figureInsert_parabola").isVisible())) problems.push("[points back to lines] caption tools missing");
-
 /* ---- Part 7: Handle nudging (Phase 7) and the 6c review fixes ----
    A press on a handle selects it. The arrow keys then move it 1 px, or 10 px
-   with Shift, in both modes; a press elsewhere clears the selection. A
-   click that slips still places a disc. Hiding the active layer makes the
-   next visible layer active. Points mode works on objects with no handles. */
+   with Shift; a press elsewhere clears the selection. Hiding the active
+   layer makes the next visible layer active. */
 const newFigure = async () => {
   await page.locator("#subtabs button", { hasText: "Categories" }).click();
   await page.waitForTimeout(300);
@@ -641,32 +458,7 @@ await clickAt(610, 600);                    // a press elsewhere clears the sele
 await page.keyboard.press("ArrowRight");
 if (!near((await layerT()).tx, 10)) problems.push("[nudge] moved after the selection was cleared");
 
-stage = "nudge in points mode";
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await clickAt(210, 200);                    // the start handle again, now at 210 on screen (and a disc placed on it)
-await page.keyboard.press("ArrowRight");
-h = await handles();                        // object space: 200 + 1; the layer is 10 px over
-if (!near(h[0].x, 201)) problems.push("[nudge points mode] " + JSON.stringify(h[0]));
-const rider = (await points()).find(p => p.kind === "anchored");
-if (!rider || Math.abs(rider.x - (h[0].x + 10)) > 0.5) problems.push("[nudge points mode] the disc did not ride along: " + JSON.stringify(rider));
-
-stage = "points click slip";
-const nDiscs = (await points()).length;
-{
-  const r = await rect();
-  const sx = (x) => r[0] + x * r[2] / 800, sy = (y) => r[1] + y * r[3] / 800;
-  await page.mouse.move(sx(600), sy(600));
-  await page.mouse.down();
-  await page.mouse.move(sx(610), sy(600));    // a 10 px slip
-  await page.mouse.up();
-  await page.waitForTimeout(150);
-}
-if ((await points()).length !== nDiscs + 1) problems.push("[points slip] a click that slipped placed no disc");
-
 stage = "hide active layer";
-await page.uncheck("#figureModeCheck");
-await page.waitForTimeout(300);
 await plainParabola();
 await page.waitForTimeout(300);
 const layerState = () => page.evaluate(() => {
@@ -679,31 +471,6 @@ await page.locator("#figureLayerShow").click();
 await page.waitForTimeout(250);
 ls = await layerState();
 if (ls.active !== 0 || ls.order !== "1,0" || ls.vis !== "true,false") problems.push("[hide active] layer 1 should become active, order unchanged: " + JSON.stringify(ls));
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-const discsBefore = (await points()).length;
-await clickAt(500, 700);
-if ((await points()).length !== discsBefore + 1) problems.push("[hide active] click on the new active layer placed no disc");
-await page.locator("#figureLayerShow").click();   // now every layer is hidden
-await page.waitForTimeout(250);
-await clickAt(450, 700);
-if ((await points()).length !== discsBefore + 1) problems.push("[hide active] a disc was placed on a hidden layer");
-const cursor = await page.evaluate(() => getComputedStyle(document.getElementById("interaction-layer")).cursor);
-if (cursor !== "not-allowed") problems.push("[hide active] cursor over a hidden layer: " + cursor);
-
-stage = "points on objects without handles";
-for (const key of ["parametrics", "regularPursuit"]) {
-  await newFigure();
-  await insertObject(key);
-  await page.waitForTimeout(300);
-  await page.check("#figureModeCheck");
-  await page.waitForTimeout(300);
-  await clickAt(700, 700);
-  const got = (await points()).length;
-  if (got !== 1) problems.push(`[no handles] ${key}: first click in points mode made ${got} discs`);
-}
-
-
 // ---------------------------------------------------------------------------
 // Phase 7b: centroid, bounding box, move and rotate through the layer transform
 // ---------------------------------------------------------------------------
@@ -763,29 +530,22 @@ if (Math.abs(s0.x - 470) > 1 || Math.abs(s0.y - 230) > 1) problems.push("[7b han
 h = await handles();
 if (!near(h[1].x, 400) || !near(h[1].y, 400)) problems.push("[7b handle] the other end moved: " + JSON.stringify(h[1]));
 
-stage = "7b discs travel";
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await clickAt(600, 600);                        // a free disc
-let free = (await points()).find(p => p.kind === "free");
-if (!free || Math.abs(free.x - 600) > 1 || Math.abs(free.y - 600) > 1) problems.push("[7b discs] free disc: " + JSON.stringify(free));
-await clickAt(470, 230);                        // an anchored disc on the start of the rotated line
-let anch = (await points()).find(p => p.kind === "anchored");
-if (!anch || Math.abs(anch.x - 470) > 1 || Math.abs(anch.y - 230) > 1) problems.push("[7b discs] anchored disc: " + JSON.stringify(anch));
-const nBefore = (await points()).length;
+stage = "7b points travel";
+// A green point on the line's far end (put there directly: a Line's only nails
+// are its ends, which are handles, so a click there takes the handle). Moving
+// the layer by its centroid carries it.
+await page.evaluate(async () => {
+  const { addAnchoredPoint } = await import("/ui/figures/figurePoints.js");
+  const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+  const id = uiState.figures.activeSubtab;
+  addAnchoredPoint(uiState.figures.tabs[id].figure, { layer: 0, arm: "line", t: 1, x: 0, y: 0 });
+  redrawFigure(id);
+});
 const cen = await centroidXY();
-await clickAt(cen.x, cen.y);                    // points mode: the centroid is not active, a click places a disc
-if ((await points()).length !== nBefore + 1) problems.push("[7b discs] a click on the centroid in points mode placed no disc");
-await page.keyboard.press("Delete");
-await page.uncheck("#figureModeCheck");
-await page.waitForTimeout(300);
-const freeBefore = (await points()).find(p => p.kind === "free");
 const anchBefore = (await points()).find(p => p.kind === "anchored");
 await dragTo(cen.x, cen.y, cen.x + 20, cen.y);  // move the layer 20 px right
-free = (await points()).find(p => p.kind === "free");
-anch = (await points()).find(p => p.kind === "anchored");
-if (!free || Math.abs(free.x - (freeBefore.x + 20)) > 0.5 || Math.abs(free.y - freeBefore.y) > 0.5) problems.push("[7b discs] free disc did not travel: " + JSON.stringify(free));
-if (!anch || Math.abs(anch.x - (anchBefore.x + 20)) > 0.5 || Math.abs(anch.y - anchBefore.y) > 0.5) problems.push("[7b discs] anchored disc did not travel: " + JSON.stringify(anch));
+const anch = (await points()).find(p => p.kind === "anchored");
+if (!anch || Math.abs(anch.x - (anchBefore.x + 20)) > 0.5 || Math.abs(anch.y - anchBefore.y) > 0.5) problems.push("[7b points] the green point did not travel: " + JSON.stringify(anch));
 
 stage = "7b deselect";
 await clickAt(700, 100);                        // a press elsewhere on the canvas deselects
@@ -913,14 +673,12 @@ let side0 = arms.find(a => a.id === "side0");
 if (!side0 || !near(side0.a.x, mid.x + 300) || !near(side0.a.y, mid.y)) problems.push("[7d polygon] side0 start: " + JSON.stringify(side0));
 let c = await center();
 if (!near(c.x, mid.x) || !near(c.y, mid.y)) problems.push("[7d polygon] center(): " + JSON.stringify(c));
-// Click right on node 0: an anchored disc on side0 at t = 0.
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await clickAt(side0.a.x, side0.a.y);
+// Click side0's second nail (t = 1/20): a green point there (Phase A4).
+const nail1 = { x: side0.a.x + (side0.b.x - side0.a.x) / 20, y: side0.a.y + (side0.b.y - side0.a.y) / 20 };
+await clickAt(nail1.x, nail1.y);
 let disc = (await points()).find(p => p.kind === "anchored");
-if (!disc || disc.arm !== "side0" || Math.abs(disc.t) > 1e-6) problems.push("[7d polygon] click at node 0: " + JSON.stringify(disc));
-if (Math.abs(disc.x - side0.a.x) > 1 || Math.abs(disc.y - side0.a.y) > 1) problems.push("[7d polygon] disc position: " + JSON.stringify(disc));
-await page.uncheck("#figureModeCheck");
+if (!disc || disc.arm !== "side0" || Math.abs(disc.t - 0.05) > 1e-6) problems.push("[7d polygon] click at side0's nail 1: " + JSON.stringify(disc));
+else if (Math.abs(disc.x - nail1.x) > 1 || Math.abs(disc.y - nail1.y) > 1) problems.push("[7d polygon] green point position: " + JSON.stringify(disc));
 
 // Shorten trims the start of every side the same way Break apart already relies on.
 await page.evaluate(() => {
@@ -964,16 +722,11 @@ if (arms.length !== 1 || arms[0].id !== "ring") problems.push("[7d mystic rose] 
 if (arms[0].points.length !== 20 || arms[0].steps !== 19 || arms[0].from !== 0 || arms[0].to !== 19) problems.push("[7d mystic rose] range: " + JSON.stringify({ n: arms[0].points.length, steps: arms[0].steps, from: arms[0].from, to: arms[0].to }));
 let node0 = arms[0].points[0];
 if (!near(node0.x, mid.x + 200) || !near(node0.y, mid.y)) problems.push("[7d mystic rose] node 0: " + JSON.stringify(node0));
-// Real click: node 0, same end-to-end check as the polygon one above.
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await clickAt(node0.x, node0.y);
+// Real click on node 3 (clear of any handle): a green point on the ring at t = 3/19.
+const node3 = arms[0].points[3];
+await clickAt(node3.x, node3.y);
 disc = (await points()).find(p => p.kind === "anchored");
-if (!disc || disc.arm !== "ring" || Math.abs(disc.t) > 1e-6) problems.push("[7d mystic rose] click at node 0: " + JSON.stringify(disc));
-// Cursor: the points-mode layer should use the custom offset cursor, not the plain system crosshair.
-const cursorValue = await page.evaluate(() => document.getElementById("interaction-layer")?.style.cursor || "");
-if (!cursorValue.startsWith("url(")) problems.push("[7d cursor] points-mode cursor not the custom one: " + cursorValue);
-await page.uncheck("#figureModeCheck");
+if (!disc || disc.arm !== "ring" || Math.abs(disc.t - 3 / 19) > 1e-6) problems.push("[7d mystic rose] click at node 3: " + JSON.stringify(disc));
 
 stage = "7d mystic rose ellipse";
 await newFigure();
@@ -1049,27 +802,19 @@ const setActiveParams = (patch) => page.evaluate(async (patch) => {
   m.redrawFigure(uiState.figures.activeSubtab);
 }, patch);
 
+// Phase A4: welds are made by right-click where lines of two layers meet (the
+// top layer stays, the other comes by the follow rule), selected by a click and
+// removed with Delete. tests/stages/interaction.mjs covers the rest.
 stage = "8 weld creation, direct handle propagation";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });   // layer 0
 await insertExact("drawLine", { pt1: { x: 400, y: 400 }, pt2: { x: 600, y: 600 } });   // layer 1, coincides at pt1/pt2
 await page.waitForTimeout(300);
 
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await pickLayer(0);
-await clickAt(400, 400);                                   // anchored disc, layer 0, t = 1 (pt2)
-await pickLayer(1);
-await clickAt(400, 400);                                   // anchored disc, layer 1, t = 0 (pt1)
-let ds = (await points()).filter(p => p.kind === "anchored" && near(p.x, 400) && near(p.y, 400));
-if (ds.length !== 2) problems.push("[8 weld] setup: expected two coincident discs, got " + ds.length);
-
 await rightClickAt(400, 400);
 let w = await welds();
 if (w.length !== 1 || w[0].members.length !== 2) problems.push("[8 weld] after right-click: " + JSON.stringify(w));
 
-await page.uncheck("#figureModeCheck");
-await page.waitForTimeout(300);
 await pickLayer(0);
 await dragTo(400, 400, 450, 430);                           // drag layer 0's pt2 (the weld's driving end)
 let h1 = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[1].params);
@@ -1081,48 +826,20 @@ let h0 = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSu
 if (!near(h0.pt1.x, 200) || !near(h0.pt1.y, 200)) problems.push("[8 weld] layer 0's own other end moved: " + JSON.stringify(h0.pt1));
 
 stage = "8 unweld";
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await rightClickAt(450, 430);
+await clickAt(450, 430);                                     // selects the weld
+await page.keyboard.press("Delete");
+await page.waitForTimeout(200);
 w = await welds();
 if (w.length !== 0) problems.push("[8 unweld] weld should be gone: " + JSON.stringify(w));
+if ((await points()).length !== 0) problems.push("[8 unweld] the weld's points should have gone with it: " + JSON.stringify(await points()));
 
 stage = "8 nothing to weld";
-await rightClickAt(100, 650);                               // empty canvas, no candidate, no disc
+await rightClickAt(100, 650);                               // empty canvas
 w = await welds();
 if (w.length !== 0) problems.push("[8 nothing to weld] a weld appeared from an empty click: " + JSON.stringify(w));
-if ((await points()).some(p => near(p.x, 100) && near(p.y, 650))) problems.push("[8 nothing to weld] a disc was created where there was nothing to weld");
-await page.uncheck("#figureModeCheck");
+if ((await points()).length !== 0) problems.push("[8 nothing to weld] a point was created where there was nothing to weld");
 
-stage = "8 whole-layer fallback (no handle at the arm's end)";
-await newFigure();
-await insertObject("regularPolygon");   // layer 0: no handle sits at any node
-await page.waitForTimeout(300);
-let polyArms = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].infrastructure());
-const polyNode0 = polyArms[0].a;
-await insertExact("drawLine", {                             // layer 1, pt1 lands exactly on the polygon's node 0
-  pt1: { x: polyNode0.x, y: polyNode0.y }, pt2: { x: polyNode0.x + 100, y: polyNode0.y + 100 }
-});
-await page.waitForTimeout(300);
-
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await pickLayer(0);
-await clickAt(polyNode0.x, polyNode0.y);                     // anchored disc on the polygon's side0, t = 0
-await pickLayer(1);
-await clickAt(polyNode0.x, polyNode0.y);                     // anchored disc on the line's pt1
-await rightClickAt(polyNode0.x, polyNode0.y);
-w = await welds();
-if (w.length !== 1) problems.push("[8 fallback] weld not created: " + JSON.stringify(w));
-
-await page.uncheck("#figureModeCheck");
-await page.waitForTimeout(300);
-await pickLayer(1);
-await dragTo(polyNode0.x, polyNode0.y, polyNode0.x + 30, polyNode0.y - 15);
-let polyT = await page.evaluate(() => ({ ...uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[0].transform }));
-if (Math.abs(polyT.tx - 30) > 1 || Math.abs(polyT.ty - (-15)) > 1) problems.push("[8 fallback] the polygon's whole layer did not translate: " + JSON.stringify(polyT));
-
-stage = "8 disc disappears with its arm, taking its weld with it";
+stage = "8 point disappears with its arm, taking its weld with it";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });   // layer 0
 await insertExact("parabola", {                             // layer 1, arm1 start coincides with layer 0's pt1
@@ -1130,13 +847,6 @@ await insertExact("parabola", {                             // layer 1, arm1 sta
   line2_pt1: { x: 200, y: 500 }, line2_pt2: { x: 500, y: 500 }
 });
 await page.waitForTimeout(300);
-
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await pickLayer(0);
-await clickAt(200, 200);
-await pickLayer(1);
-await clickAt(200, 200);                                     // anchored on arm1, t = 0
 await rightClickAt(200, 200);
 w = await welds();
 if (w.length !== 1) problems.push("[8 disappear] weld not created: " + JSON.stringify(w));
@@ -1144,8 +854,7 @@ if (w.length !== 1) problems.push("[8 disappear] weld not created: " + JSON.stri
 await setActiveParams({ shorten: 20 });                       // trims arm1's whole range away (steps default 20)
 w = await welds();
 if (w.length !== 0) problems.push("[8 disappear] the weld should have dissolved with its vanished member: " + JSON.stringify(w));
-if ((await points()).some(p => near(p.x, 200) && near(p.y, 200) && p.layer === 1)) problems.push("[8 disappear] the disc should have disappeared, not just the weld");
-await page.uncheck("#figureModeCheck");
+if ((await points()).length !== 0) problems.push("[8 disappear] the points should have gone, not just the weld: " + JSON.stringify(await points()));
 
 stage = "8 corner tie (a Parabola's two corner handles are separate fields)";
 await newFigure();
@@ -1158,40 +867,24 @@ await insertExact("parabola", {
 await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 500 } });
 await page.waitForTimeout(300);
 
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await pickLayer(0);
-await clickAt(200, 200);                                   // findCandidate's tie-break always lands this on arm1 (line1_pt2)
-await pickLayer(1);
-await clickAt(200, 200);                                   // the Line's pt1
-let cornerSetup = await points();
-if (cornerSetup.filter(p => near(p.x, 200) && near(p.y, 200)).length !== 2) problems.push("[8 corner] setup: " + JSON.stringify(cornerSetup));
-
 await rightClickAt(200, 200);
 w = await welds();
-// A single right-click here should also have reached across to arm2's
-// matching candidate (line2_pt1) on the SAME layer and pulled it into
-// the same group -- otherwise welding the Line to just one of the
-// Parabola's two corner handles would split the Parabola's own corner
-// the moment the weld moves it (the bug this stage exists to catch).
+// The weld must take in both of the Parabola's corner handles (line1_pt2 and
+// line2_pt1), or welding the Line to just one of them would split the
+// Parabola's own corner the moment the weld moves it.
 if (w.length !== 1 || w[0].members.length !== 3) problems.push("[8 corner] weld should have three members (both corner handles, plus the line): " + JSON.stringify(w));
 
-await page.uncheck("#figureModeCheck");
-await page.waitForTimeout(300);
 await pickLayer(1);
 await dragTo(200, 200, 250, 260);                           // drag the Line's end, the weld's driving end
 let pp = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params);
 if (Math.abs(pp.line1_pt2.x - 250) > 1 || Math.abs(pp.line1_pt2.y - 260) > 1) problems.push("[8 corner] line1_pt2 did not follow: " + JSON.stringify(pp.line1_pt2));
 if (Math.abs(pp.line2_pt1.x - 250) > 1 || Math.abs(pp.line2_pt1.y - 260) > 1) problems.push("[8 corner] line2_pt1 did not follow -- the Parabola's own corner split: " + JSON.stringify(pp.line2_pt1));
 
-stage = "8 right-click is only a weld toggle (no handle drag, no stray disc)";
+stage = "8 right-click never drags a handle or makes a point";
 // Found in real use: a right-press on a handle grabbed it (hand jitter
-// dragged it to the cursor), and on release ran as a left click too,
-// placing a disc. Neither may happen.
+// dragged it to the cursor). A right-click with one line under it only says so.
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });
-await page.waitForTimeout(300);
-await page.check("#figureModeCheck");
 await page.waitForTimeout(300);
 {
   const r = await rect();
@@ -1204,28 +897,7 @@ await page.waitForTimeout(300);
 }
 h = await handles();
 if (!near(h[0].x, 200) || !near(h[0].y, 200)) problems.push("[8 right-click] the line's start handle moved: " + JSON.stringify(h[0]));
-if ((await points()).length !== 0) problems.push("[8 right-click] a right-click placed a disc: " + JSON.stringify(await points()));
-
-stage = "8 a free disc on its own object's handle is not a corner";
-// The other half of the same report: a free disc lying exactly on its own
-// layer's handle was "corner tied" to that handle's candidate. A fresh
-// figure, so this does not depend on the stage above.
-await page.uncheck("#figureModeCheck");
-await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });
-await page.waitForTimeout(300);
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-await page.evaluate(async () => {
-  const m = await import("/ui/figures/figurePoints.js");
-  const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
-  m.addFreePoint(ts.figure, 200, 200, ts.figure.layers[0].transform);
-});
-await rightClickAt(200, 200);
-w = await welds();
-if (w.length !== 0) problems.push("[8 free not corner] a free disc was welded to its own object: " + JSON.stringify(w));
-if ((await points()).length !== 1) problems.push("[8 free not corner] a disc was added: " + JSON.stringify(await points()));
-await page.uncheck("#figureModeCheck");
+if ((await points()).length !== 0) problems.push("[8 right-click] a right-click placed a point: " + JSON.stringify(await points()));
 
 /* ---- Sweep 1: fast tab clicks, Utilities Result, Gallery script path ---- */
 const tabState = () => page.evaluate(() => ({
@@ -1418,9 +1090,9 @@ const delRes = await page.evaluate(async () => {
   const id = uiState.figures.activeSubtab;
   const ts = uiState.figures.tabs[id];
   const f  = ts.figure;
-  // Free discs on the shared corner (300,300) of A, B, C, and one on C's far end.
-  const disc = (n, layer, x, y) => ({ n, kind: "free", layer, x, y, dx: 0, dy: 0, ox: x, oy: y });
-  f.points.push(disc(1, 0, 300, 300), disc(2, 1, 300, 300), disc(3, 2, 300, 300), disc(4, 2, 500, 500), disc(5, 0, 100, 100));
+  // Points on the shared corner (300,300) of A, B, C, one on C's far end and one on A's start.
+  const disc = (n, layer, t, x, y) => ({ n, kind: "anchored", layer, arm: "line", t, x, y, dx: 0, dy: 0 });
+  f.points.push(disc(1, 0, 1, 300, 300), disc(2, 1, 0, 300, 300), disc(3, 2, 0, 300, 300), disc(4, 2, 1, 500, 500), disc(5, 0, 0, 100, 100));
   f.nextPoint = 6;
   f.welds = [ { members: [ { layer: 0, n: 1 }, { layer: 1, n: 2 }, { layer: 2, n: 3 } ] },
               { members: [ { layer: 2, n: 4 }, { layer: 0, n: 5 } ] } ];
@@ -1435,7 +1107,9 @@ const delRes = await page.evaluate(async () => {
   const afterNext = snap();
   return { afterC, afterNext, layers: f.layers.length };
 });
-const wantC = JSON.stringify({ points: [1, 2, 5], welds: [[1, 2]], rows: 2, deleted: [false, false, true] });
+// Point 5 goes too: its weld with 4 is left with one member and dissolves, and
+// a dissolved weld's last point goes with it (Phase A4).
+const wantC = JSON.stringify({ points: [1, 2], welds: [[1, 2]], rows: 2, deleted: [false, false, true] });
 const gotC  = JSON.stringify({ points: delRes.afterC.points, welds: delRes.afterC.welds, rows: delRes.afterC.rows, deleted: delRes.afterC.deleted });
 if (gotC !== wantC) problems.push("[delete layer] after deleting layer 3: " + gotC + " wanted " + wantC);
 if (delRes.afterC.order.includes(2) || delRes.afterC.active === 2) problems.push("[delete layer] layer 3 still in the stack or active: " + JSON.stringify(delRes.afterC));
@@ -1453,8 +1127,8 @@ await insertExact("drawLine", { pt1: { x: 300, y: 300 }, pt2: { x: 500, y: 100 }
 await page.waitForTimeout(300);
 await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
-  f.points.push({ n: 1, kind: "free", layer: 0, x: 300, y: 300, dx: 0, dy: 0, ox: 300, oy: 300 },
-                { n: 2, kind: "free", layer: 1, x: 300, y: 300, dx: 0, dy: 0, ox: 300, oy: 300 });
+  f.points.push({ n: 1, kind: "anchored", layer: 0, arm: "line", t: 1, x: 300, y: 300, dx: 0, dy: 0 },
+                { n: 2, kind: "anchored", layer: 1, arm: "line", t: 0, x: 300, y: 300, dx: 0, dy: 0 });
   f.nextPoint = 3;
   f.welds = [{ members: [{ layer: 0, n: 1 }, { layer: 1, n: 2 }] }];
 });
@@ -2080,8 +1754,8 @@ w = await welds();
 if (w.length !== 1 || w[0].members.length !== 2 || w[0].members[0].layer === w[0].members[1].layer)
   problems.push("[8 next drop] expected one weld across the two layers: " + JSON.stringify(w));
 if ((await notice()) !== "Welded.") problems.push("[8 next drop] notice: " + (await notice()));
-// The + must show past a handle's dot (radius 5), which is drawn over it.
-if (!(await px(408, 400)).slice(0, 3).every(c => c < 80)) problems.push("[8 next drop] the weld mark's arm is not visible past the handle: " + JSON.stringify(await px(408, 400)));
+// The weld disc (radius 9, dark) must show round the handle's dot (radius 5), which is drawn over it.
+if (!(await px(408, 400)).slice(0, 3).every(c => c < 80)) problems.push("[8 next drop] the weld disc does not show round the handle: " + JSON.stringify(await px(408, 400)));
 await pickLayer(0);
 await dragTo(400, 400, 450, 430);                          // the weld now moves the other line
 q1 = await params(1);
@@ -2184,56 +1858,20 @@ await page.waitForTimeout(300);
 const tr = await page.evaluate(() => ({ ...uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[0].transform }));
 if (tr.tx !== 0 || tr.ty !== 0 || tr.angle !== 0) problems.push("[8 next centroid] a right-press moved the layer: " + JSON.stringify(tr));
 
-/* v1-finish item 4: magic points (Phase 8b). */
-stage = "8b magic points";
+/* v1-finish item 4: magic points (Phase 8b) went in Phase A4: points sit only on
+   nails ("creation of magic points" is on the To Do list for after release).
+   Parametrics keeps the infrastructure it got then. */
+stage = "parametrics infrastructure";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
-await insertExact("drawLine", { pt1: { x: 100, y: 300 }, pt2: { x: 300, y: 100 } });   // L2, active
-await page.check("#figureModeCheck");
-await page.waitForTimeout(300);
-const magic = await page.evaluate(async () => {
-  const { magicCandidates } = await import("/ui/figures/figureMagic.js");
-  const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  return magicCandidates(t, 1).map((c) => [c.feature, Math.round(c.x), Math.round(c.y)]);
-});
-const hasMid   = magic.some(([f, x, y]) => f === "mid line" && x === 200 && y === 200);
-const hasCross = magic.some(([f, x, y]) => f === "cross L1.line #1" && x === 200 && y === 200);
-if (!hasMid || !hasCross) problems.push("[8b magic] candidates on L2: " + JSON.stringify(magic));
-await clickAt(203, 198);
-const onCross = (await points()).find((p) => p.feature === "cross L1.line #1");
-if (!onCross || onCross.layer !== 1 || Math.abs(onCross.x - 200) > 0.5 || Math.abs(onCross.y - 200) > 0.5) {
-  problems.push("[8b magic] disc on the crossing: " + JSON.stringify(await points()));
-}
-// Move L1's start: the crossing moves along L2, and the disc goes with it.
-await page.evaluate(async () => {
-  const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  t.instances[0].params.points[0] = { x: 100, y: 140 };
-  const { redrawFigure } = await import("/ui/figures/figureDraw.js");
-  redrawFigure(uiState.figures.activeSubtab);
-});
-const crossMoved = (await points()).find((p) => p.feature === "cross L1.line #1");
-// L1 now runs (100,140)-(300,300); it meets L2 (y = 400 - x) at x = 340 / 1.8.
-if (!crossMoved || Math.abs(crossMoved.x - 340 / 1.8) > 0.5 || Math.abs(crossMoved.y - (400 - 340 / 1.8)) > 0.5) {
-  problems.push("[8b magic] disc did not follow the crossing: " + JSON.stringify(crossMoved));
-}
-// Parametrics now has infrastructure, and its curve has tips or cusps.
 const para = await page.evaluate(async () => {
   const id = uiState.figures.activeSubtab;
   const t = uiState.figures.tabs[id];
   const { insertLayer } = await import("/ui/figures/figureLayers.js");
-  const { magicCandidates } = await import("/ui/figures/figureMagic.js");
   insertLayer(id, "parametrics");
-  const i = t.figure.layers.length - 1;
-  const arms = t.instances[i].infrastructure();
-  const kinds = magicCandidates(t, i).map((c) => c.feature.split(" ")[0]);
-  return { arms: arms.length, armPoints: arms[0]?.points.length, tips: kinds.filter((k) => k === "tip").length,
-           cusps: kinds.filter((k) => k === "cusp").length };
+  const arms = t.instances[t.figure.layers.length - 1].infrastructure();
+  return { arms: arms.length, armPoints: arms[0]?.points.length };
 });
-if (para.arms !== 1 || !(para.armPoints > 50 && para.armPoints <= 721) || para.tips + para.cusps === 0) {
-  problems.push("[8b magic] parametrics: " + JSON.stringify(para));
-}
-await page.uncheck("#figureModeCheck");
-await page.waitForTimeout(200);
+if (para.arms !== 1 || !(para.armPoints > 50 && para.armPoints <= 721)) problems.push("[parametrics infrastructure] " + JSON.stringify(para));
 
 /* v1-finish item 5: print aids (Phase 9). */
 stage = "9 print aids";
@@ -2244,30 +1882,27 @@ page.on("dialog", onPrintDialog);
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
 await insertExact("drawLine", { pt1: { x: 300, y: 300 }, pt2: { x: 500, y: 100 } });   // L2
-await page.evaluate(() => {
-  const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
-  const free = (n, layer, x, y) => ({ n, kind: "free", layer, x, y, dx: 0, dy: 0, ox: x, oy: y });
-  f.points.push(free(1, 0, 100, 100), free(2, 0, 300, 300), free(3, 1, 300, 300), free(4, 1, 100, 100));
-  f.nextPoint = 5;
-  f.welds = [{ members: [{ layer: 0, n: 2 }, { layer: 1, n: 3 }] }];
+// The nails are the stitch ends, the shared end counted once (Phase A4: green
+// points and welds are markers, never nails). A green point changes nothing.
+await page.evaluate(async () => {
+  const { addAnchoredPoint } = await import("/ui/figures/figurePoints.js");
+  addAnchoredPoint(uiState.figures.tabs[uiState.figures.activeSubtab].figure, { layer: 0, arm: "line", t: 0, x: 100, y: 100 });
 });
 const nailInfo = await page.evaluate(async () => {
   const m = await import("/ui/figures/figureImage.js");
   const r = m.nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]);
-  return { source: r.source, labels: r.nails.map((n) => n.label).sort(), coincident: r.coincident };
+  return { source: r.source, count: r.nails.length };
 });
-if (nailInfo.source !== "discs" || JSON.stringify(nailInfo.labels) !== JSON.stringify(["1+4", "2+3"]) || nailInfo.coincident !== 1) {
-  problems.push("[9 nails] nails: " + JSON.stringify(nailInfo));
-}
+if (nailInfo.source !== "stitch ends" || nailInfo.count !== 3) problems.push("[9 nails] nails: " + JSON.stringify(nailInfo));
 const leftOut = await page.evaluate(async () => {
   const m = await import("/ui/figures/figureImage.js");
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   t.figure.layers[1].includeInOutput = false;
-  const labels = m.nailsOf(t).nails.map((n) => n.label).sort();
+  const count = m.nailsOf(t).nails.length;
   t.figure.layers[1].includeInOutput = true;
-  return labels;
+  return count;
 });
-if (JSON.stringify(leftOut) !== JSON.stringify(["1", "2"])) problems.push("[9 nails] layer left out: " + JSON.stringify(leftOut));
+if (leftOut !== 2) problems.push("[9 nails] layer left out: " + leftOut);
 // The nail image for Snagit (2026-12-02; replaced true-size printing): a large
 // white PNG, longer side 4000 px, a crosshair per nail, black or coloured in
 // turn (always: no black choice since 2026-12-02); the caption menu item
@@ -2287,7 +1922,7 @@ await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click
 await page.locator(".caption-menu-item", { hasText: "Save image for Snagit..." }).click();
 const download = await downloadPromise;
 const downloadName = download ? download.suggestedFilename() : null;
-if (Math.max(imageInfo.w, imageInfo.h) !== 4000 || imageInfo.nails !== 2 || imageInfo.corner.join() !== "255,255,255"
+if (Math.max(imageInfo.w, imageInfo.h) !== 4000 || imageInfo.nails !== 3 || imageInfo.corner.join() !== "255,255,255"
     || imageInfo.redCentre[0] < 150 || imageInfo.redCentre[1] > 60
     || !/\.png$/.test(downloadName || "") || printDialogs.length !== 0) {
   problems.push("[snagit image] " + JSON.stringify({ imageInfo, downloadName, questions: printDialogs }));
@@ -3037,4 +2672,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, points mode and 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), 8b magic points, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, scaffold artifacts, templates (joined parabola, alignment grid, flatten), draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, no points mode, 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), parametrics infrastructure, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, scaffold artifacts, templates (joined parabola, alignment grid, flatten), Phase A4 undo and interaction, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
