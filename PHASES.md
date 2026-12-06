@@ -39,12 +39,14 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | A1 | Scaffold artifacts: templates that other layers weld to by being dropped on them (see "Phase A1: scaffold artifacts") | Built 2026-12-03 on `claude1`; hand checks in Home > To Do section 22; docs and help deferred |
 | A2 | Templates: Parabola button joins its corner; alignment grid guide with snapping (Shift drags freely); Flatten into artifact (one shape from a figure, four corners reshape it; `flatArtifact`, files in `utilities/artifacts/flat/`) | Built 2026-12-04 on `claude1`; hand checks in Home > To Do section 23; docs and help deferred |
 | A3 | 4 December batch: S15 node spacing (Spacing, Closest at), S19 side panels above the canvas, S20 Keep this layer on top removed, S21 reading places (keepScroll), S22 points-mode click welds and joins, S23 greyed caption buttons look greyed, S24 picture cards scroll after about six rows, S25 hint scripts in an overlay, S26 grouped Insert Object menu, S27 Curve artifact; To Do regrouped; docs, tutorials (23 new) and CLAUDE.md revised | Built 2026-12-04 on `claude/batch-dec4`, waiting for review and fast-forward into `claude1` |
+| A4 | Figures interaction redo, undo first: points mode goes; green points on nails; right-click welds at crossings; weld points slide along lines; any layer can be grabbed; templates attach by right-click (see "Phase A4") | Designed 2026-12-05; nothing built; waits for go |
 
 ## Remaining (decided with Barry, 3 December 2026)
 
-1. Undo / redo.
+1. Undo / redo (now the first part of Phase A4).
 2. Templates phase: alignment grids (built 2026-12-04, A2), alignment marks, scaffolding with one-way attachment and release,
-   asset manager, and whether an object placed on a template follows it when the template moves.
+   asset manager, and whether an object placed on a template follows it when the template moves. (A4 redoes how
+   templates attach.)
 3. Review of near-neighbour nails before output.
 4. Badges, as a Home category.
 5. Incorporate pursuit into the draw registry.
@@ -56,6 +58,229 @@ dispatcher, CSS !important pass, a separate drawing pass, the filesystem boundar
 
 Barry's "Deferred" and "Dropped" lists belong here too. Paste them in from his original list; they are not
 reproduced above.
+
+## Phase A4: Figures interaction redo (Barry, 2026-12-05)
+
+Barry: "Every time I play with figures, it feels awkward. I think the best approach is to throw out the interaction
+model and create something different from scratch. We will substantially redo templates." How objects are placed on
+the canvas does not change, and neither does the layer model. Points mode mostly goes. One phase, undo first. Nothing
+here is built yet.
+
+Words used below:
+- **Nail**: one of the evenly spaced points of an infrastructure line, where stitch lines end and a nail goes in.
+- **Green point**: a marker on a nail. It is only a marker: it adds nothing to the template.
+- **Weld point**: a place where lines of two or more layers are welded.
+- **Top**: the top layer as drawn. That is the chosen layer if it is one of the layers concerned, otherwise the
+  highest in `drawOrder`.
+
+### 1. Undo (first)
+
+This is built as the 27 October proposal (Home > Help > Design > Design Notes > Undo in Figures). Phase 10's
+`rebuildInstances` is the rebuild path the proposal asked for.
+- Before each action, take one copy of the figure. `structuredClone` works because the figure is plain data, the
+  same data the file holds. Undo puts the copy back and rebuilds the drawing objects the way Open does. No action has
+  to know how to reverse itself.
+- Each action is one step:
+  - a drag, taken on its first movement (a click that moves nothing is no step);
+  - a slider slide, taken on its first movement (the proposal said on release, but by then the figure has already
+    changed);
+  - a run of arrow-key presses on one thing;
+  - Insert, Delete layer, Break apart, Flatten, a template, a color, Hide and Show, a weld, a green point, a Delete.
+- Keys: Ctrl+Z undoes; Ctrl+Y and Ctrl+Shift+Z redo. They are left to the browser while you type in a text box.
+  Undo and Redo also go in the Figures caption menu, greyed when there is nothing to undo or redo.
+- Each figure subtab has one stack, kept in its tabState and not saved with the figure, 50 steps deep:
+  - a new action after an undo clears redo;
+  - opening a figure starts a fresh stack;
+  - Save is not undone.
+- Undo clears selections, since the thing selected may be gone.
+- This covers Figures only. Draw's sliders could get the same later.
+
+### 2. Points mode goes
+
+The Points Mode checkbox goes, along with the tools greyed while it was on, the offset cursor, free discs, placing
+discs, and disc numbering. Everything below happens in normal mode. Final and the Snagit image are unchanged: they
+draw every layer's nails, and green points and weld marks never print.
+
+### 3. Any layer can be grabbed
+
+- Pressing a handle, a green point or a weld point on any visible layer makes that layer the chosen one: it is drawn
+  on top and its sliders show. The drag carries on in the same motion.
+- The chosen layer's handles are red, as now. Other visible layers' handles show as pale red rings, so you can see
+  what there is to grab.
+- Where two things overlap without being welded, the top one wins.
+- Nothing on a hidden layer can be clicked or grabbed.
+- The centroid and the rotate box stay with the chosen layer.
+
+### 4. Green points
+
+- A click on a nail of any visible layer marks it with a green point, and that layer becomes the chosen one. A green
+  point looks like a handle, but green.
+- A click on a handle selects the handle, as now. Ends need no green point, since they are weld points already.
+- While the mouse is over a nail, the small plus shows where a click will land. Nails are often 15 px apart, so this
+  tells you which one you will get.
+- A click on a green point selects it, shown by a black ring as on a selected handle. Delete removes it. Deleting
+  always takes the Delete key: no click deletes anything.
+- Dragging a green point moves it along its line, nail to nail. The small plus shows the nail it will land on.
+  Points off a line are gone ("abandoned for now").
+- The arrow keys step a selected green point to the neighbouring nail that lies in that arrow's direction; with
+  Shift, 10 nails. Handles keep their 1 px nudge (10 px with Shift).
+- If its line's step count changes, a green point keeps its fraction along the line (today's rule, so a middle point
+  stays in the middle). It may then sit between nails until it is next dragged or stepped.
+
+### 5. Crossings
+
+Where lines of different layers cross, a light mark shows in normal mode. It is the purple ring with a cross that
+points mode uses now. Marks are worked out on each redraw, as now.
+
+### 6. Welding by right-click
+
+- Right-click where lines of two or more layers come within the hit radius of the click:
+  - the top layer's nail nearest the click is the weld point, which may be a little off from where you clicked;
+  - the top layer stays put;
+  - each other layer comes to it, so that its nail nearest the weld point lands exactly on it.
+- The exception: a template (scaffold) always stays, so things come to the frame, not the frame to them.
+- The others come by the follow rule (section 8). A layer whose nail is one of its own handles moves just that
+  handle. Any other layer shifts whole. At a plain crossing both nails are mid-line, so the second object shifts.
+- A weld can hold any number of layers. Right-clicking a weld point where another layer's line passes adds that
+  layer. Right-clicking a green point where another layer's line passes makes it a weld point.
+- Right-click never deletes. If only one line is within reach, a right-click does nothing except show a short
+  caption message. The browser's own menu is suppressed over the canvas.
+- Lines of the same layer are not welded by right-click, since a layer cannot shift onto itself. A Parabola's own
+  corner stays tied, as now.
+
+### 7. Weld points
+
+- A weld point is shown by the disc, dark with a white edge, red when its members no longer meet. The small plus is
+  now only the drag indicator.
+- A click selects a weld point. Delete removes the weld and its marks; nothing moves.
+- Dragging a weld point where any member sits mid-line:
+  - the point travels along a line, nail to nail, with the plus showing where it will land;
+  - the line is the one whose direction at that point best matches the way you drag. It is decided after the first
+    few pixels (the 4 px click slop) and kept until you let go ("self evident");
+  - the layer that owns that line does not move. Every other member follows by the follow rule.
+- Dragging a weld point where every member is at its own handle (an end-to-end join): the point is free. It moves
+  anywhere and every handle in it follows, reshaping each object, as now. The alignment grid snaps this kind of
+  drag, and Shift drags freely.
+- A press on a handle that is in a weld drags the weld point by the two rules above. Alt-press still pulls the
+  handle loose.
+- The arrow keys step a selected weld point to the neighbouring nail, choosing the line the same way as a drag.
+
+### 8. The follow rule: one rule everywhere
+
+When a weld point moves, each member layer that has to follow does one of two things:
+- if the weld sits at one of its handles, that handle moves, and the object reshapes;
+- otherwise the whole layer shifts.
+
+The same rule applies whether a weld point, a green point or a handle was dragged, and when a right-click brings
+layers together. Followers cascade through further welds, as now.
+
+This replaces today's three cases. The middle case goes: a weld mid-arm, where that arm has a handle at each end,
+used to move both ends. So a Parabola welded mid-arm now shifts whole instead of reshaping.
+
+### 9. Ends are weld points
+
+Dropping a handle on another layer's handle still welds them; Shift drops without welding. Dropping a handle on the
+middle of a line no longer welds, on scaffolds too. Right-click to weld.
+
+### 10. Templates
+
+- Scaffolds attach by right-click, like any other weld. The auto-weld on dropping onto a scaffold's outline goes.
+- Beads stop being a special case. A handle welded part way along a scaffold line is a weld point, and dragging it
+  slides along the line by section 7.
+- Attach points become nails. Scaffold lines already carry evenly spaced points:
+  - 10 per side for Rectangle, Polygon and flattened shapes;
+  - the rim points of Circle / Ellipse;
+  - Line's divisions, Grid's points and Curve's nails.
+- `attachPoints()` goes. The hollow markers stay where they mark nails (Line's divisions, Grid's points, Curve's
+  nails). A flattened template's recorded places (ends, corners, crossings) become nails on its lines, so what was
+  attachable stays attachable.
+- Grid: a handle welded to a grid point that is not a corner slides along its row. Today it moves the whole grid;
+  the new behaviour follows from section 7.
+- Guides (grey lines to draw against, and the alignment grid) cannot be welded to, as now.
+
+### 11. What goes
+
+- Points mode, including:
+  - the points-mode click weld (S22: `weldByClick`, `moveDiscOnto`, built 4 December);
+  - right-click toggling (`toggleWeldAt`) and right-click unwelding (`removeWeldAtMark`).
+- Phase 8b's magic points as places to mark or weld. Middles, lobe tips and cusps that are not nails can no longer be
+  used, since points are now nails only. The crossing finder stays, for the crossing marks. This is a lost
+  capability; tips and cusps could come back as extra nails on curves if wanted.
+- Beads (`slideBead`, the `slide` field), automatic scaffold discs (`auto`, `dropUnweldedAutoDiscs`),
+  `scaffoldTarget`, `discOnScaffold`, and the attach markers that do not sit on nails (Rectangle's and Polygon's
+  corners, which are handles anyway).
+- The middle case of the follow rule.
+- The one saved figure, `figures/test/archive/two parabs.json`, with its thumbnail (Barry: "Just delete the existing
+  figure."). Deleted 2026-12-06, ahead of the phase. There is no converter: Open drops point kinds it no longer knows.
+
+### 12. Data
+
+The figure stays plain data, and the format only gains fields. Points keep their `n`, since welds refer to them by
+it. Two kinds are still made:
+- `anchored`: a green point, or a weld member on a line;
+- `handle`: a weld member at a handle.
+
+`free` points are no longer made. `figure.welds` is unchanged. FIGURE_FORMAT_V1.md gets a line saying so when the
+docs are done.
+
+### 13. Code, roughly
+
+- New:
+  - `ui/figures/figureUndo.js`: the stacks;
+  - `ui/figures/figureNails.js`: a line's nails, the nail nearest a place, and the neighbouring nail in a
+    direction.
+- `figurePointer.js` is rewritten as the normal-mode pointer: clicks, right-click, dragging green and weld points,
+  Delete, and the arrow keys.
+- `interactor.js` gets:
+  - a way to start a drag on a given handle, so one press can switch layers and drag;
+  - one selection at a time across handles and points.
+- `figureWelds.js`, `figureWeldMove.js`, `figurePoints.js`, `figureMagic.js` and `figureWeldMarks.js` lose the
+  removals above and gain the weld disc, the drag plus, right-click joining and the single follow rule.
+- `figuresNav.js`, `figureDraw.js`, `alignmentGrid.js`, `figureCentroid.js`, `figureLayerMenu.js`, `figuresSave.js`
+  and `ui/thumbnailMaker.js` lose their points-mode references.
+- Scaffold artifacts lose `attachPoints()`. In `flatArtifact`, the recorded places become nails.
+
+### 14. Tests and checks
+
+- New stages `tests/stages/undo.mjs` and `tests/stages/interaction.mjs`, written from this note:
+  - every action is undone and redone back to the same figure;
+  - green points: mark, select, delete, drag, arrow keys;
+  - right-click joining: which layer stays, a three-layer weld;
+  - weld drag along a line, with the line chosen by direction; end-to-end drag; the follow rule;
+  - grabbing any layer; crossing marks; templates attached by right-click.
+- `tabSwitch.mjs` has about 15 points-mode checks. The A1, A2 and A3 stages lean on auto-weld, beads and the
+  points-mode click. All of these are rewritten or removed along with the code.
+- Regression is unaffected: it draws Draw objects, patterns and gallery scripts, not figures.
+- To Do: the points-mode lines go. New lines are added for the hand checks, with details in
+  `docs/CHECKLIST_A4.md`.
+
+### 15. Docs, on Barry's word
+
+- Tutorials 3, 7, 14 and 23.
+- The Overview's Figures page, and its pointDragging, intersections, curvesShapes and ui_utilities pages.
+- The Undo design note, which becomes "as built".
+- FIGURE_FORMAT_V1.md.
+- CLAUDE.md's Figures and Templates paragraphs.
+
+### 16. Calls made in this note (Barry has not ruled on these; each is easy to change)
+
+1. A template always stays put when joining, whatever the drawing order.
+2. Other layers' handles show as pale red rings.
+3. The small plus shows over a nail before a click, not only while dragging.
+4. A green point keeps its fraction when the step count changes, rather than snapping to a nail.
+5. The weld disc is dark; it does not take a layer's color.
+6. With undo in place, Delete layer no longer asks first.
+7. A flattened template's recorded places become nails.
+8. A hold after undo, so it can be tried on Figures as they are now before the interaction changes. Undo is what
+   makes the rest safe to play with.
+
+Suggested, not in the phase unless Barry wants it: a Divisions slider on Rectangle, Polygon and Circle / Ellipse, so
+the spacing of what can be welded to is his.
+
+### 17. Order
+
+This goes on a branch (`claude/figures-redo`) from `claude1`, after A3 is fast-forwarded in. Undo comes first, then
+the hold (call 8), then the interaction and templates.
 
 ## Phase A1: scaffold artifacts (Barry, 2026-12-03)
 
