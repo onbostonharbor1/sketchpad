@@ -30,9 +30,15 @@
        - A line counts only if one of its nails is within NAIL_REACH
          (40 px) of the weld point: a plain Line's only nails are its
          ends, so where two Lines cross there is nothing to weld.
-       - If the move would pull another weld apart (two layers already
-         welded elsewhere cannot both be moved), nothing changes and a
-         message says why. Right-click never deletes anything.
+       - If shifting a layer would pull another weld apart (a layer
+         already welded elsewhere), it bends instead (S37, Barry
+         2026-12-06): it is tried plainly first, and if a weld comes
+         apart, everything is put back and tried again with that layer's
+         arm bending about its held end (figureWeldMove.js bendArm). For
+         a bending layer the nail chosen is the one near the weld point
+         that moves the free end least. Only if that fails too (both
+         ends held, or a ring or curve) nothing changes and a message
+         says why. Right-click never deletes anything.
 
    Dropping a handle on a handle (weldHandleDrop(), Phase 8 next pass):
      When a drag of one of the active layer's handles ends (interactor.js
@@ -71,7 +77,8 @@ import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 import { addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint, refreshPoints, deletePoint } from "./figurePoints.js";
 import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, unmetWelds } from "./figureWeldModel.js";
-import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial } from "./figureWeldMove.js";
+import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
+         bendCost, heldElsewhere } from "./figureWeldMove.js";
 import { linesNear, nearestNailOnArm } from "./figureNails.js";
 import { layerLabel } from "./figureModel.js";
 import { rememberCopy } from "./figureUndo.js";
@@ -91,7 +98,8 @@ const NO_LINES = "Nothing to weld here. Right-click where lines of two layers cr
                  "The stitching (the curves you see) can't be welded, only the lines its points sit on.";
 const ONE_LINE = "Only one layer has a line with a point near here. A weld joins the lines of two or more layers " +
                  "at their points; the stitching (the curves you see) can't be welded.";
-const REFUSED  = "Not welded: it would pull another weld apart.";
+const REFUSED  = "Not welded: it would pull another weld apart, and bending the line does not help " +
+                 "(both its ends are held, the other weld is on the same line, or it is a ring or a curve).";
 
 
 /* ============================================================
@@ -187,6 +195,27 @@ function pointOnNail(figure, layerIndex, arm, i, at) {
 } // end pointOnNail
 
 
+/* bendingNail: for a joining line whose layer is welded elsewhere (so it
+   will bend, S37), the nail within NAIL_REACH of the weld point that
+   moves the arm's free end least, as { i, x, y }; null if the layer is
+   not welded elsewhere or its arm cannot bend, and the nearest nail is
+   used as usual. */
+function bendingNail(tabState, line, at) {
+  const figure = tabState.figure;
+  if (!heldElsewhere(tabState, { layer: line.layer, n: null })) return null;
+  const xform = figure.layers[line.layer].transform || null;
+  let best = null;
+  for (let i = line.arm.from; i <= line.arm.to; i++) {
+    const t  = i / line.arm.steps;
+    const pt = armPoint(line.arm, t, xform);
+    if (Math.hypot(pt.x - at.x, pt.y - at.y) > NAIL_REACH) continue;
+    const cost = bendCost(tabState, line.layer, line.arm, t, at);
+    if (cost < Infinity && (!best || cost < best.cost)) best = { i, x: pt.x, y: pt.y, cost };
+  }
+  return best;
+} // end bendingNail
+
+
 /* ============================================================
    weldAtClick(tabId, x, y, radius)
    ------------------------------------------------------------
@@ -229,33 +258,42 @@ export function weldAtClick(tabId, x, y, radius) {
   if (!comers.length) return { message: weld || green ? "No other layer's line passes here." : ONE_LINE };
 
   // 3. Try it: bring each layer's nearest nail onto the weld point and weld.
+  //    Keep it only if no weld that was whole has come apart. If one has,
+  //    put everything back and try again letting the layers welded
+  //    elsewhere bend (S37); if that fails too, refuse.
   const undoCopy    = structuredClone(figure);
   const trial       = trialState(figure);
   const unmetBefore = unmetWelds(figure);
+  const anchorPlace = anchor;
 
-  if (anchorN === null) anchorN = pointOnNail(figure, anchor.layer, anchor.arm, anchor.i, at).n;
-  for (const c of comers) {
-    const q     = nailNear(c, at);
-    const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
-    moveDiscOnto(tabId, point, at.x, at.y);
+  const tryJoin = (bend) => {
+    anchorN = (weld || green) ? anchorN
+                              : pointOnNail(figure, anchorPlace.layer, anchorPlace.arm, anchorPlace.i, at).n;
+    for (const c of comers) {
+      const q     = (bend && bendingNail(tabState, c, at)) || nailNear(c, at);
+      const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
+      moveDiscOnto(tabId, point, at.x, at.y, { bend });
+      refreshPoints(tabState);
+      createOrJoinWeld(figure, anchorN, point.n);
+    }
+    // A point at a Parabola's corner takes the corner's other handle in too, or
+    // the weld would pull the object's own corner apart (cornerPartners).
+    for (const m of [...weldOf(figure, anchorN).members]) {
+      const p = pointByN(figure, m.n);
+      if (!p || tabState.instances?.[p.layer]?.scaffold) continue;
+      for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
+    }
     refreshPoints(tabState);
-    createOrJoinWeld(figure, anchorN, point.n);
-  }
-  // A point at a Parabola's corner takes the corner's other handle in too, or
-  // the weld would pull the object's own corner apart (cornerPartners).
-  for (const m of [...weldOf(figure, anchorN).members]) {
-    const p = pointByN(figure, m.n);
-    if (!p || tabState.instances?.[p.layer]?.scaffold) continue;
-    for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
-  }
-  refreshPoints(tabState);
+    return ![...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
+  };
 
-  // 4. Keep it only if no weld that was whole has come apart.
-  const pulledApart = [...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
-  if (pulledApart) {
+  if (!tryJoin(false)) {
     restoreTrial(tabState, trial);
-    redrawFigure(tabId);
-    return { message: REFUSED };
+    if (!tryJoin(true)) {
+      restoreTrial(tabState, trial);
+      redrawFigure(tabId);
+      return { message: REFUSED };
+    }
   }
   rememberCopy(tabId, undoCopy);
   tabState.selectedPoint = anchorN;

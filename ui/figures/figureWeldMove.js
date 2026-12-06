@@ -20,7 +20,18 @@
          point, or a point at t = 0 or 1 whose arm end is a handle) ->
          that handle moves by the same canvas delta, and the object
          reshapes;
-       - otherwise -> the whole layer shifts by the delta.
+       - otherwise -> the whole layer shifts by the delta;
+       - and if that shift would pull another weld apart, the arm bends
+         instead (S37, Barry 2026-12-06): the arm's end that is not
+         held (not in a weld, not a corner shared with another handle)
+         moves so the point lands exactly, the arm pivoting and
+         stretching about its held end (bendArm). A ring, a curve, or
+         an arm held at both ends cannot bend, and then the weld comes
+         apart as before (a join or a slide is refused instead).
+     How "would pull apart" is found: propagateAfterChange does the
+     plain walk first; if that leaves a weld apart, it puts everything
+     back and walks again letting the layers that are welded elsewhere
+     bend, and keeps whichever leaves fewer welds apart.
      So ends bend and crossings carry: a weld at handles reshapes the
      objects in it and goes no further, while a weld mid-line moves
      the other layer whole, and on through its other welds. (Until
@@ -57,7 +68,9 @@
      snapshotWeldMembers(figure, layerIndex)
      propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle)
      memberHandle(tabState, point)
-     moveDiscOnto(tabId, point, x, y)
+     moveDiscOnto(tabId, point, x, y, { bend })
+     bendCost(tabState, layerIndex, arm, t, at)
+     heldElsewhere(tabState, point)
      slideWeldPoint(tabId, n, layerIndex, arm, i)
      trialState(figure), restoreTrial(tabState, state)
    ============================================================ */
@@ -65,7 +78,7 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
-import { EPS, pointByN, weldOf } from "./figureWeldModel.js";
+import { EPS, pointByN, weldOf, unmetWelds } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
 // function body, well after every module has finished loading.
@@ -142,6 +155,127 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
 } // end translateWholeLayer
 
 
+/* ------------------------------------------------------------
+   endIsHeld(tabState, layerIndex, h, layerMoved)
+   True if handle h of the layer must stay where it is while one of
+   its arms bends (S37): it has already moved this pass, another of
+   the layer's own handles sits on it (a Parabola's corner: moving one
+   of the two would split the corner), or a welded point of the layer
+   sits on it.
+   ------------------------------------------------------------ */
+function endIsHeld(tabState, layerIndex, h, layerMoved) {
+  if (layerMoved && layerMoved.handles.has(h)) return true;
+  const figure   = tabState.figure;
+  const instance = tabState.instances?.[layerIndex];
+  const pts      = instance?.params?.points || [];
+  const here     = pts[h];
+  if (!here) return true;
+  for (let k = 0; k < pts.length; k++) {
+    if (k !== h && Math.abs(pts[k].x - here.x) < 1e-6 && Math.abs(pts[k].y - here.y) < 1e-6) return true;
+  }
+  for (const weld of figure.welds || []) {
+    for (const m of weld.members) {
+      if (m.layer !== layerIndex) continue;
+      const p = pointByN(figure, m.n);
+      if (p && memberHandle(tabState, p) === h) return true;
+    }
+  }
+  return false;
+} // end endIsHeld
+
+
+/* ------------------------------------------------------------
+   planBend(tabState, layerIndex, arm, t, at, layerMoved)
+   How to bend a straight arm so its point at fraction t lands on
+   `at` (canvas space): { h, dx, dy, cost }, the handle to move, by
+   how much on the canvas, and how far that is; or null if the arm
+   cannot bend (a ring or curve, or both ends held).
+
+   The arithmetic. With A and B the arm's ends on the canvas, its
+   point at t is A + t (B - A). Holding A and moving B, the point
+   lands on W when B' = A + (W - A) / t. Holding B and moving A, when
+   A' = (W - t B) / (1 - t). If both ends are free, the end that has
+   to move less is chosen (the far end, usually). A layer's transform
+   only turns and shifts, so fractions are the same on the canvas as
+   in object space.
+   ------------------------------------------------------------ */
+function planBend(tabState, layerIndex, arm, t, at, layerMoved) {
+  if (!arm || arm.points) return null;
+  const instance = tabState.instances?.[layerIndex];
+  if (!instance) return null;
+  const xform = tabState.figure.layers[layerIndex]?.transform || null;
+  const A = applyTransform(xform, arm.a);
+  const B = applyTransform(xform, arm.b);
+  const ia = findHandleIndex(instance, arm.a);
+  const ib = findHandleIndex(instance, arm.b);
+
+  let best = null;
+  const consider = (h, from, to) => {
+    const dx = to.x - from.x, dy = to.y - from.y;
+    const cost = Math.hypot(dx, dy);
+    if (!best || cost < best.cost) best = { h, dx, dy, cost };
+  };
+  if (ib >= 0 && t > 1e-6 && !endIsHeld(tabState, layerIndex, ib, layerMoved)) {
+    consider(ib, B, { x: A.x + (at.x - A.x) / t, y: A.y + (at.y - A.y) / t });
+  }
+  if (ia >= 0 && t < 1 - 1e-6 && !endIsHeld(tabState, layerIndex, ia, layerMoved)) {
+    consider(ia, A, { x: (at.x - t * B.x) / (1 - t), y: (at.y - t * B.y) / (1 - t) });
+  }
+  return best;
+} // end planBend
+
+
+/* ============================================================
+   bendCost(tabState, layerIndex, arm, t, at)
+   ------------------------------------------------------------
+   How far the free end would have to move for the arm's point at t
+   to land on `at`, or Infinity if the arm cannot bend. A right-click
+   join uses it to pick, among the nails near the weld point, the one
+   that moves the free end least (figureWelds.js weldAtClick).
+   ============================================================ */
+export function bendCost(tabState, layerIndex, arm, t, at) {
+  const plan = planBend(tabState, layerIndex, arm, t, at, null);
+  return plan ? plan.cost : Infinity;
+} // end bendCost
+
+
+/* ============================================================
+   heldElsewhere(tabState, point)
+   ------------------------------------------------------------
+   True if the point's layer has a welded point in some other weld
+   than the point's own: shifting that layer whole would carry the
+   other weld along, so it is a layer that may need to bend.
+   ============================================================ */
+export function heldElsewhere(tabState, point) {
+  const figure = tabState.figure;
+  const own    = weldOf(figure, point.n);
+  for (const weld of figure.welds || []) {
+    if (weld === own) continue;
+    if (weld.members.some((m) => m.layer === point.layer && m.n !== point.n)) return true;
+  }
+  return false;
+} // end heldElsewhere
+
+
+/* ------------------------------------------------------------
+   bendArm(tabState, point, dx, dy, layerMoved)
+   Bends the arm a point sits on so the point moves by (dx, dy) on the
+   canvas (planBend). True if it bent.
+   ------------------------------------------------------------ */
+function bendArm(tabState, point, dx, dy, layerMoved) {
+  if (point.kind !== "anchored") return false;
+  const instance = tabState.instances?.[point.layer];
+  if (!instance || typeof instance.infrastructure !== "function") return false;
+  const arm  = instance.infrastructure().find((a) => a.id === point.arm);
+  const plan = planBend(tabState, point.layer, arm, point.t, { x: point.x + dx, y: point.y + dy }, layerMoved);
+  if (!plan) return false;
+  const xform = tabState.figure.layers[point.layer]?.transform || null;
+  moveFollowerHandle(instance, plan.h, xform, plan.dx, plan.dy);
+  layerMoved.handles.add(plan.h);
+  return true;
+} // end bendArm
+
+
 /* ============================================================
    memberHandle(tabState, point)
    ------------------------------------------------------------
@@ -164,10 +298,12 @@ export function memberHandle(tabState, point) {
 
 
 /* ------------------------------------------------------------
-   applyFollowerMove(tabState, point, dx, dy, moved)
+   applyFollowerMove(tabState, point, dx, dy, moved, bend)
    Moves one follower point's layer by the canvas delta, by the follow
-   rule in the header: its handle, or the whole layer. True if
-   something moved.
+   rule in the header: its handle, or the whole layer. With bend true
+   (the second try, S37), a layer welded elsewhere bends the point's
+   arm instead of shifting, if the arm can bend. True if something
+   moved.
 
    moved tracks what has already been done to each layer THIS drag, at
    the right grain to tell a real conflict from two independent moves
@@ -179,7 +315,7 @@ export function memberHandle(tabState, point) {
    exactly how a weld ties two of an object's own corner handles
    together (a joined Parabola corner) and moves them as one.
    ------------------------------------------------------------ */
-function applyFollowerMove(tabState, point, dx, dy, moved) {
+function applyFollowerMove(tabState, point, dx, dy, moved, bend = false) {
 
   const figure = tabState.figure;
   const xform  = figure.layers[point.layer]?.transform || null;
@@ -199,6 +335,8 @@ function applyFollowerMove(tabState, point, dx, dy, moved) {
     return true;
   }
 
+  if (bend && heldElsewhere(tabState, point) && bendArm(tabState, point, dx, dy, layerMoved)) return true;
+
   if (layerMoved.handles.size) return false;   // handles already moved piecemeal; a whole move now would double them
   if (!translateWholeLayer(figure, point.layer, dx, dy)) return false;
   layerMoved.whole = true;
@@ -208,22 +346,23 @@ function applyFollowerMove(tabState, point, dx, dy, moved) {
 
 
 /* ============================================================
-   moveDiscOnto(tabId, point, x, y)
+   moveDiscOnto(tabId, point, x, y, { bend })
    ------------------------------------------------------------
    Moves a point's layer so the point lands on (x, y), canvas space:
    a right-click weld brings each joining layer's nail onto the weld
    point this way (figureWelds.js weldAtClick). It moves the way a
    weld follower moves (applyFollowerMove): the handle the point sits
-   on, or the whole layer. Anything already welded to that layer
-   follows (propagateAfterChange). True if something moved.
+   on, or the whole layer, or with bend true and the layer welded
+   elsewhere, its arm bends (S37). Anything already welded to that
+   layer follows (propagateAfterChange). True if something moved.
    ============================================================ */
-export function moveDiscOnto(tabId, point, x, y) {
+export function moveDiscOnto(tabId, point, x, y, { bend = false } = {}) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !point) return false;
   const dx = x - point.x, dy = y - point.y;
   if (Math.hypot(dx, dy) < 1e-9) return false;
   const snapshot = snapshotWeldMembers(tabState.figure, point.layer);
-  const didMove  = applyFollowerMove(tabState, point, dx, dy, new Map());
+  const didMove  = applyFollowerMove(tabState, point, dx, dy, new Map(), bend);
   if (!didMove) return false;
   refreshPoints(tabState);
   propagateAfterChange(tabId, point.layer, snapshot);
@@ -277,6 +416,40 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
   if (!tabState || !snapshot || !snapshot.size) return;
   const figure = tabState.figure;
 
+  // S37: the plain walk first. If it leaves a weld apart, put everything
+  // back and walk again letting the layers welded elsewhere bend; keep
+  // whichever leaves fewer welds apart. A weld that was already apart
+  // before this change stays apart either way, so only a real gain
+  // counts.
+  const before   = trialState(figure);
+  let followed   = walkWelds(tabState, layerIndex, snapshot, drivenHandle, false);
+  const apart    = unmetWelds(figure).size;
+  if (apart > 0) {
+    const plain = trialState(figure);
+    restoreTrial(tabState, before);
+    const bent = walkWelds(tabState, layerIndex, snapshot, drivenHandle, true);
+    if (unmetWelds(figure).size < apart) followed = bent;
+    else restoreTrial(tabState, plain);
+  }
+
+  if (followed) {
+    refreshPoints(tabState);
+    redrawFigure(tabId);
+  }
+
+} // end propagateAfterChange
+
+
+/* ------------------------------------------------------------
+   walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend)
+   One walk of the weld graph for propagateAfterChange (its header
+   explains it); bend is passed to every follower's move. True if
+   anything followed.
+   ------------------------------------------------------------ */
+function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
+
+  const figure = tabState.figure;
+
   // What has already been done to each layer this call -- see
   // applyFollowerMove's own header for why this is per-handle, not just
   // per-layer. The driving layer itself counts as fully spoken for
@@ -328,7 +501,7 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
       const layerBefore = tiedHere ? null : snapshotWeldMembers(figure, mp.layer);
 
       const didMove = tiedHere ? followTiedHandle(tabState, mp, dx, dy)
-                               : applyFollowerMove(tabState, mp, dx, dy, moved);
+                               : applyFollowerMove(tabState, mp, dx, dy, moved, bend);
       if (!didMove) continue;
 
       queued.add(m.n);
@@ -347,12 +520,10 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
     }
   }
 
-  if (followed) {
-    refreshPoints(tabState);
-    redrawFigure(tabId);
-  }
+  if (followed) refreshPoints(tabState);
+  return followed;
 
-} // end propagateAfterChange
+} // end walkWelds
 
 
 /* ============================================================
@@ -395,7 +566,13 @@ export function slideWeldPoint(tabId, n, layerIndex, arm, i) {
    transform, the points, the welds); restoreTrial puts the copies
    back. Each layer's params object is kept and only its contents are
    replaced, because the layer's live object shares it (figureLayers.js
-   header), and the object is told to update.
+   header), and the object is built afresh from them (init). An array in the params
+   (points, above all) is kept too and refilled, because the handle
+   dragger (interactor.js) holds the chosen layer's points array while
+   a drag goes on, and a drag can now try a move and take it back
+   (propagateAfterChange, S37). What is put back is a fresh copy of
+   the state, so one state can be put back more than once (a join
+   tries twice, S37).
    ============================================================ */
 export function trialState(figure) {
   return {
@@ -410,14 +587,24 @@ export function trialState(figure) {
 export function restoreTrial(tabState, state) {
   const figure = tabState.figure;
   figure.layers.forEach((layer, i) => {
-    for (const key of Object.keys(layer.params)) delete layer.params[key];
-    Object.assign(layer.params, state.params[i]);
-    layer.transform = state.transforms[i];
+    const saved = structuredClone(state.params[i]);
+    for (const key of Object.keys(layer.params)) if (!(key in saved)) delete layer.params[key];
+    for (const [key, value] of Object.entries(saved)) {
+      const current = layer.params[key];
+      if (Array.isArray(current) && Array.isArray(value)) { current.length = 0; current.push(...value); }
+      else layer.params[key] = value;
+    }
+    layer.transform = structuredClone(state.transforms[i]);
+    // init(), not update(): an object keeps working geometry of its own
+    // (a Parabola's two Line objects), and update() would take the restored
+    // handles as a drag of that geometry (a moved middle handle shifts the
+    // whole arm). init() builds it afresh from the params, as opening a
+    // saved figure does (figureLayers.js rebuildInstances).
     const inst = tabState.instances?.[i];
-    if (inst && typeof inst.update === "function") inst.update(inst.params);
+    if (inst && typeof inst.init === "function") inst.init();
   });
-  figure.points    = state.points;
-  figure.welds     = state.welds;
+  figure.points    = structuredClone(state.points);
+  figure.welds     = structuredClone(state.welds);
   figure.nextPoint = state.nextPoint;
   refreshPoints(tabState);
 } // end restoreTrial

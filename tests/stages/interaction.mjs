@@ -12,9 +12,10 @@
      - right-click at a crossing: the top layer stays, the other
        shifts so its nail lands on the weld point
      - dragging the weld point slides it along the line the drag
-       follows; the other layer follows whole
-     - two layers welded at two places: a join or slide that would
-       pull a weld apart is refused
+       follows; the other layer follows
+     - two layers welded at two places (S37): a join, a slide or a
+       drag that a shift would spoil bends an arm about its held end
+       instead; a join that cannot bend is refused
      - a press on another layer's handle chooses that layer and drags
      - a weld is selected by a click and removed with Delete
      - right-click on empty canvas explains, and changes nothing
@@ -148,62 +149,98 @@ export async function run({ page, problems, newFigure }) {
   if (!near(s.tx[1][0], 0) || !near(s.tx[1][1], 0)) say("layer 2 moved: " + JSON.stringify(s.tx[1]));
   if (!/Welded/.test(s.note)) say("weld note: " + s.note);
 
-  // The second crossing: layer 1's arm2 is now at x = 503 with nails every 15 from
-  // y = 400, so its nearest nail to (503, 600) is at 595: joining would shift layer 1
-  // down 5 and pull the first weld apart. Refused, and nothing changes.
+  // The second crossing (S37, bend before refusing): layer 1's arm2 is now at
+  // x = 503 with nails every 15 from y = 400. Shifting layer 1 would pull the
+  // first weld apart, so its arm2 bends instead: the corner is held, so the far
+  // end moves. Of the nails near (503, 600) the one at 595 (t = 13/20) moves it
+  // least, to y = 400 + 200 / 0.65 = 707.69.
+  const params = (li) => page.evaluate((li) => structuredClone(uiState.figures.tabs[uiState.figures.activeSubtab].instances[li].params), li);
+  const apart  = () => page.evaluate(async () => {
+    const { unmetWelds } = await import("/ui/figures/figureWeldModel.js");
+    return unmetWelds(uiState.figures.tabs[uiState.figures.activeSubtab].figure).size;
+  });
   const before2 = await state();
   await click(503, 600, { button: "right" });
   s = await state();
-  if (s.welds.length !== 1) say("the second join was not refused: " + JSON.stringify(s.welds));
-  if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the refused join moved something: " + JSON.stringify(s.tx));
-  if (!/pull another weld apart/.test(s.note)) {
-    const why = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-      return { canvas: [window.drawCanvas.width, window.drawCanvas.height], hit: uiState.figures.hitRadius,
-               arms: t.instances.map((i) => (i.infrastructure ? i.infrastructure() : []).map((a) => [a.id, a.steps, a.from, a.to, a.a, a.b])),
-               welds: t.figure.welds, points: t.figure.points.map((p) => [p.n, p.layer, p.kind, p.arm, p.t, Math.round(p.x), Math.round(p.y)]) }; });
-    say("refusal note: " + s.note + " " + JSON.stringify(why));
-  }
+  let p1 = await params(0);
+  if (s.welds.length !== 2) say("the second join did not bend and weld: " + JSON.stringify(s.welds) + " note: " + s.note);
+  if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the bending join shifted a layer: " + JSON.stringify(s.tx));
+  if (!near(p1.line2_pt2.x, 500) || !near(p1.line2_pt2.y, 707.69)) say("layer 1's far end did not bend to (500, 707.69): " + JSON.stringify(p1.line2_pt2));
+  if (!near(p1.line1_pt2.x, 500) || !near(p1.line1_pt2.y, 400)) say("layer 1's corner moved: " + JSON.stringify(p1.line1_pt2));
+  if (!/Welded/.test(s.note)) say("bending join note: " + s.note);
 
-  // Slide the weld along layer 1's line (horizontal): to the nail nearest (345, 402),
-  // x = 343. Layer 1 stays; layer 2 follows whole, by (40, 0).
+  // Slide the first weld along layer 1's line (horizontal) to the nail nearest
+  // (345, 402), x = 343. Layer 2 is welded at two places, so instead of following
+  // whole it bends its arm1 about its corner: its first end goes from (303, 200)
+  // to (383, 200). No layer shifts, and both welds stay whole.
   await pull(303, 400, 345, 402);
   s = await state();
-  const weldPt = s.points.find((p) => p.layer === 1);
-  if (!near(s.tx[1][0], 40) || !near(s.tx[1][1], 0)) say("layer 2 did not follow the slide by (40, 0): " + JSON.stringify(s.tx[1]));
-  if (!near(s.tx[0][0], 3)) say("layer 1 moved during its own slide: " + JSON.stringify(s.tx[0]));
+  const p2 = await params(1);
+  if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the slide shifted a layer: " + JSON.stringify(s.tx));
+  if (!near(p2.line1_pt1.x, 383) || !near(p2.line1_pt1.y, 200)) say("layer 2's arm1 did not bend to (383, 200): " + JSON.stringify(p2.line1_pt1));
+  if (await apart()) say("the slide left a weld apart");
+  const weldPt = s.points.find((p) => p.layer === 1 && p.arm === "arm1");
   if (!weldPt || !near(weldPt.x, 343) || !near(weldPt.y, 400)) say("weld point not at (343, 400): " + JSON.stringify(weldPt));
 
-  // Slide it down layer 2's line (vertical) one nail: layer 1 shifts down 20.
-  await pull(343, 400, 344, 421);
-  s = await state();
-  if (!near(s.tx[0][1], 20) || !near(s.tx[1][0], 40)) say("vertical slide: " + JSON.stringify(s.tx));
-
   // A press on a handle of the other layer chooses it and drags: choose layer 1,
-  // then drag layer 2's far end, now at (703 + 40, 600).
+  // then drag layer 2's far end (703, 600) down 50. The second weld, half way
+  // along that arm, moves down 25; layer 1 bends its arm2 again (far end to
+  // y = 400 + 225 / 0.65 = 746.15) instead of shifting.
   await page.evaluate(async () => { const { selectLayer } = await import("/ui/figures/figureLayers.js"); selectLayer(uiState.figures.activeSubtab, 0); });
   await page.waitForTimeout(200);
-  const endBefore = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[1].params.points[4]);
-  await pull(743, 600, 743, 650);
+  const endBefore = (await params(1)).points[4];
+  await pull(703, 600, 703, 650);
   s = await state();
-  const endAfter = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[1].params.points[4]);
+  const endAfter = (await params(1)).points[4];
+  p1 = await params(0);
   if (s.active !== 1) say("pressing layer 2's handle did not choose layer 2: active " + s.active);
   if (!(Math.abs(endAfter.y - endBefore.y - 50) < 2)) say("the other layer's handle did not drag: " + JSON.stringify([endBefore, endAfter]));
+  if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the drag shifted a layer: " + JSON.stringify(s.tx));
+  if (!(Math.abs(p1.line2_pt2.y - 746.15) < 2)) say("layer 1's arm2 did not bend with the drag: " + JSON.stringify(p1.line2_pt2));
+  if (await apart()) say("the drag left a weld apart");
 
-  // Click the weld disc to select it; Delete removes the weld and its points.
-  const wp = (await state()).points.find((p) => p.layer === 1);
-  if (!wp) { say("no weld point left to select: " + JSON.stringify(await state())); for (const i of issues) problems.push("[interaction] " + i); return; }
-  await click(wp.x, wp.y);
-  s = await state();
-  if (s.selected === null) say("clicking the weld disc did not select it");
-  if (!/Weld: layers/.test(s.note)) say("selected weld note: " + s.note);
-  await page.keyboard.press("Delete"); await page.waitForTimeout(200);
-  s = await state();
-  if (s.welds.length !== 0 || s.points.length !== 0) say("Delete left " + JSON.stringify({ welds: s.welds, points: s.points.length }));
+  // Click a weld disc to select it; Delete removes that weld and its points.
+  // Then the other one.
+  for (const left of [1, 0]) {
+    const wp = (await state()).points.find((p) => p.layer === 1);
+    if (!wp) { say("no weld point left to select: " + JSON.stringify(await state())); break; }
+    await click(wp.x, wp.y);
+    s = await state();
+    if (s.selected === null) say("clicking the weld disc did not select it");
+    if (!/Weld: layers/.test(s.note)) say("selected weld note: " + s.note);
+    await page.keyboard.press("Delete"); await page.waitForTimeout(200);
+    s = await state();
+    if (s.welds.length !== left) say("Delete left " + JSON.stringify({ welds: s.welds, points: s.points.length }));
+  }
+  if (s.points.length !== 0) say("points left after deleting both welds: " + s.points.length);
 
   // Right-click on empty canvas: a message, no change.
   await click(60, 60, { button: "right" });
   s = await state();
   if (!/Nothing to weld/.test(s.note) || s.welds.length !== 0) say("empty right-click: " + s.note);
+
+  // S37: a join that cannot bend is still refused. A new figure: layer 1 as
+  // before; layer 2's arm1 runs diagonally (300, 300) to (600, 600), crossing
+  // layer 1's arm1 at (400, 400) and its arm2 at (500, 500). Weld the first
+  // crossing (layer 2 shifts by (-5, -5)), then right-click the second: layer 2
+  // would have to bend the same arm the first weld is on, which pulls that weld
+  // apart, so nothing changes.
+  await newFigure();
+  await parabola({ x: 100, y: 400 }, { x: 500, y: 400 }, { x: 500, y: 700 });
+  await parabola({ x: 300, y: 300 }, { x: 600, y: 600 }, { x: 800, y: 600 });
+  await page.evaluate(async () => { const { selectLayer } = await import("/ui/figures/figureLayers.js"); selectLayer(uiState.figures.activeSubtab, 0); });
+  await page.waitForTimeout(300);
+  await click(400, 400, { button: "right" });
+  s = await state();
+  if (s.welds.length !== 1) say("diagonal: the first join failed: " + s.note);
+  const before3 = await state();
+  const p3 = await params(1);
+  await click(500, 500, { button: "right" });
+  s = await state();
+  if (s.welds.length !== 1) say("diagonal: the second join was not refused: " + JSON.stringify(s.welds));
+  if (JSON.stringify(s.tx) !== JSON.stringify(before3.tx)) say("diagonal: the refused join moved a layer: " + JSON.stringify(s.tx));
+  if (JSON.stringify(await params(1)) !== JSON.stringify(p3)) say("diagonal: the refused join changed layer 2");
+  if (!/pull another weld apart/.test(s.note) || !/bending the line/.test(s.note)) say("diagonal: refusal note: " + s.note);
 
   for (const i of issues) problems.push("[interaction] " + i);
 }
