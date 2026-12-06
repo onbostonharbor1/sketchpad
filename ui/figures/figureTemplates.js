@@ -9,9 +9,8 @@
      box). A template is an ordinary layer whose role is "guide": it is
      drawn in grey, it is never in the nail image (figureImage.js takes only
      "stitch" layers), and Show All and Final leave it out
-     (figureDraw.js). Its handles drag like any object's, and discs can
-     sit on its edges, so a guide can carry the points other layers are
-     welded to.
+     (figureDraw.js). Its handles drag like any object's. Guides are never
+     welded to (figureNails.js linesNear leaves them out).
 
    The template objects have the same shape as draw registry objects
    (params, controls, init, update, draw, infrastructure), so layers,

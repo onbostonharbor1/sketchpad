@@ -618,9 +618,9 @@ window.drawRegistry_mysticRose</code></pre>
   and records the extent for the centroid. Direct <code>ctx</code> drawing would not move with the layer.</li>
 <li><strong>Handles in <code>params.points</code></strong>, with <code>interactive: true</code>. The interactor drags these.
   The object's <code>update()</code> reads them back (and decides what a moved midpoint means).</li>
-<li><strong><code>infrastructure()</code></strong> (optional): returns the object's arms, the lines discs can sit on,
-  as <code>{ id, a, b, steps, from, to }</code> or <code>{ id, points, from, to }</code>. Without it, only free discs can
-  be placed on the object. Nine of the sixteen registry objects have one.</li>
+<li><strong><code>infrastructure()</code></strong> (optional): returns the object's arms, the lines whose nails can take green points and welds,
+  as <code>{ id, a, b, steps, from, to }</code> or <code>{ id, points, from, to }</code>. Without it the object has no nails in Figures:
+  it can be welded only handle onto handle. Most registry objects have one; Home &gt; To Do lists those without.</li>
 <li><strong><code>decompose()</code></strong> (optional): returns <code>[{ key, params }]</code>, the pieces for Break apart.
   Only Regular Polygon has one so far.</li>
 </ul>

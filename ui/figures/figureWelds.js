@@ -139,7 +139,7 @@ export function greenAt(tabState, x, y, reach) {
    end; arm2's start is a different field entirely, untouched by
    anything that moves arm1's. This finds the other arm(s) of the
    SAME layer that also have a candidate sitting exactly on point's
-   spot, numbering one there (figurePoints.js already has a disc there
+   spot, numbering one there (figurePoints.js already has a point there
    only by coincidence, never by sharing a number) if none exists yet.
    Returns the points found, so weldHandleDrop can weld them in too:
    dropping a handle on a Parabola's corner ties both of its corner
@@ -270,10 +270,10 @@ export function weldAtClick(tabId, x, y, radius) {
 /* ------------------------------------------------------------
    discOnHandle(tabState, layerIndex, h)
    ------------------------------------------------------------
-   A disc on handle h of the layer, found or made. Prefers, in turn:
-   an existing handle disc on that same handle; an existing anchored
-   disc at the handle's spot; a new anchored disc on an infrastructure
-   point at the spot; a new handle disc. Never a free disc, since a free
+   A point on handle h of the layer, found or made. Prefers, in turn:
+   an existing handle point on that same handle; an existing anchored
+   disc at the handle's spot; a new anchored point on an infrastructure
+   point at the spot; a new handle point. Never a free point, since a free
    disc does not follow the handle. Null if the layer has no handle h.
    ------------------------------------------------------------ */
 function discOnHandle(tabState, layerIndex, h) {

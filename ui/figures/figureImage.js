@@ -15,7 +15,7 @@
    points Final mode shows), stitch ends on the same spot counted once.
    Green points and weld points are markers for working, not nails, so
    they change nothing here (Phase A4, 2026-12-06; until then, a figure
-   with discs printed only its discs). A layer goes in when it is not
+   with discs printed only its points). A layer goes in when it is not
    deleted, its role is "stitch", and includeInOutput is true. Hidden
    layers still go in (hiding is for editing).
 

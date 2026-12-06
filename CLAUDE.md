@@ -41,10 +41,13 @@ path), say so and let him decide.
 
 ## Vocabulary
 
-- Handle: one of an object's own draggable red dots (`params.points`). The only draggable points.
-- Disc: the filled circle placed on a layer, anchored to an infrastructure line or free. Not draggable; it rides
-  along with its object. (Formerly "drag circle".)
-- Infrastructure line: carries discs. Stitch lines do not.
+- Handle: one of an object's own draggable red dots (`params.points`). In Figures the chosen layer's are red; other
+  layers' show as pale rings and can be grabbed too.
+- Nail (or point; Barry uses both): one of the evenly spaced points of an infrastructure line, where stitching ends.
+- Green point: a marker on a nail, put there with a click (Phase A4). Only a marker: it adds nothing to the template.
+- Weld disc: the dark disc that shows a weld (points of two or more layers held together). Since Phase A4 the word
+  "disc" means this; points mode and its numbered discs are gone.
+- Infrastructure line: carries nails, green points and welds. Stitch lines do not.
 
 ## Design rules (his, hard)
 
@@ -78,28 +81,36 @@ path), say so and let him decide.
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.
 - `ui/controls`: `buildParameterControls(info, "tab-draw", true)` renders an object's sliders into `#action`.
 - `ui/interactor.js`: drag handles on `params.points` for one armed object at a time. A pressed handle is selected
-  and the arrow keys nudge it (1 px, 10 with Shift). All handle moves go through `moveHandle`.
+  and the arrow keys nudge it (1 px, 10 with Shift). All handle moves go through `moveHandle`. Figures hands it a press
+  on another layer's handle (`pressInteractor`) after choosing that layer.
 - Figures (`ui/figures/`): `figureModel.js` (data), `figuresNav.js` (subtabs, caption tools, left buttons),
-  `figureLayers.js` (insert, select, delete, hide), `figureDraw.js` (draw, dim), `figureLayerPanel.js` (number strip,
-  controls, arming), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
-  `figureWeldMarks.js` (welds: make, data, follow, marks), `figureCentroid.js` (centroid, bounding box, move and rotate a
+  `figureLayers.js` (insert, select, delete, hide), `figureDraw.js` (draw, dim, marks), `figureLayerPanel.js` (number
+  strip, controls, arming), `figurePointer.js` (the mouse and keys: green points, welds, grabbing any layer,
+  right-click), `figureNails.js` (nails along a layer's lines), `figurePoints.js` (point data), `figureUndo.js` (undo
+  and redo, Ctrl+Z / Ctrl+Y), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
+  `figureWeldMarks.js` (welds: make, data, follow, discs and the small plus), `figureMagic.js` (crossing marks), `figureCentroid.js` (centroid, bounding box, move and rotate a
   layer), `figureTemplates.js` (Template...: Guides and Artifacts), `alignmentGrid.js` (the alignment grid and its
   snapping), `figureFlatten.js` (Flatten into artifact...), `figureInsertPanel.js` (Insert...), `figuresCommands.js`,
   `figuresDisplay.js`, `figures.js` (TabSpec).
   A figure is `{name, category, nextPoint, points[], layers[], drawOrder[], activeLayer}` in
-  `uiState.figures.tabs[tabId].figure`. Layer numbers are stable; `drawOrder` (top first) is separate.
+  `uiState.figures.tabs[tabId].figure`. Layer numbers are stable; `drawOrder` (top first) is separate. Template layers
+  show as letters (`layer.letter`, `layerLabel`).
+- Figures interaction (Phase A4, PHASES.md; Tutorial 7): no points mode. A click on a nail marks a green point;
+  right-click where lines of two or more layers meet welds them (`weldAtClick`: a scaffold, else the top layer, stays;
+  the others come by the follow rule, handle or whole layer, `figureWeldMove.js`); a weld is selected by a click,
+  removed with Delete, slid along a line by dragging (`slideWeldPoint`); a move or join that would pull another weld
+  apart is refused (`trialState`, `restoreTrial`). Undo is a copy of the figure per action (`rememberForUndo`).
 - Templates (Phase A1 and 4 December; Tutorial 23): a layer's role is stitch, guide or scaffold. Guides
   (`figureTemplates.js`, `alignmentGrid.js`) are drawn grey to draw against. Scaffold artifacts live in
   `utilities/artifacts/` (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve; `flatArtifact` behind every flattened
   template, whose files are `utilities/artifacts/flat/*.json`): `infrastructure()` arms with `outline: true` and
-  `attachPoints()`. A handle dropped on one attaches (`weldHandleDrop`, `findDropTarget`, `scaffoldTarget` in
-  `figureWelds.js`); followers cascade (`propagateAfterChange`); beads slide (`slideBead`); Alt-drag pulls loose. The
-  interactor's `snapPoint` hook gives the alignment grid its snapping (Shift drags freely). In points mode a click within
-  the hit radius of another layer's disc welds and joins (`weldByClick`, `moveDiscOnto`). The Parabola button inserts
-  with its corner welded.
+  `attachPoints()`. Since Phase A4 a scaffold attaches by right-click like anything else; a handle dropped on another
+  handle (a scaffold's corner included) welds (`weldHandleDrop`, `findDropTarget`); followers cascade
+  (`propagateAfterChange`); Alt-drag pulls loose. Barry will respecify templates. The interactor's `snapPoint` hook
+  gives the alignment grid its snapping (Shift drags freely). The Parabola button inserts with its corner welded.
 - Layer transform (`draw/drawTransform.js`): each figure layer has `transform {angle, tx, ty}`. Objects draw in
   object space; `drawLine` maps through `drawState.transform` (null outside a figure layer) and notes
-  `drawState.bounds`. Anything that shows or hits a handle or disc maps through the same transform
+  `drawState.bounds`. Anything that shows or hits a handle or point maps through the same transform
   (`interactor.js` via `getTransform`, `figurePoints.js`). No ctx.translate or ctx.rotate.
 - Errors (`ui/errorReport.js`): catch only at choke points (a figure layer's draw, the Draw redraw, a tab switch,
   opening a file) and call `reportError(where, err)`; never scatter try/catch through logic. It shows the red

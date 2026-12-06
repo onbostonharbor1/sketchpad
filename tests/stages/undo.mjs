@@ -32,7 +32,8 @@ export async function run({ page, problems, newFigure }) {
   const parabola = (a, corner, b) => page.evaluate(async ([a, corner, b]) => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
     insertLayer(uiState.figures.activeSubtab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
-      line1_pt1: a, line1_pt2: corner, line2_pt1: { ...corner }, line2_pt2: b, points: [] } });
+      line1_pt1: a, line1_pt2: corner, line2_pt1: { ...corner }, line2_pt2: b, points: [],
+      numSteps: 20, truncate: 0, shorten: 0 } });       // set, not taken from the registry, which other stages may have changed
   }, [a, corner, b]);
   const fig = () => page.evaluate(() => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];

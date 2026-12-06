@@ -36,7 +36,7 @@ new one, naming it, and the checks it must pass.</p>
 (its registry key, permanent), <code>version</code>, <code>category</code>, <code>handleNames</code> (what each handle is), <code>params</code> (its settings, including
 <code>points</code>, the handle positions), <code>controls</code> (the sliders and pickers for its params), and four functions. <code>init()</code> builds its
 working pieces (elements) from params; <code>update(incoming)</code> brings them in line after a change; <code>draw()</code> draws, only through
-drawLine; <code>infrastructure()</code>, optional, lists the lines that can carry discs in Figures.</p><p>The registry object is a single shared copy. Figures and Sweep make private copies with <code>Object.create(entry)</code> and their own
+drawLine; <code>infrastructure()</code>, optional, lists the lines whose nails (points) can be marked and welded in Figures.</p><p>The registry object is a single shared copy. Figures and Sweep make private copies with <code>Object.create(entry)</code> and their own
 <code>structuredClone(entry.params)</code>, then call <code>init()</code>; that is how two layers of the same object have different settings.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>Object.keys(window.drawRegistry)</code> and <code>window.drawRegistry.parabola.params</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>For drawLine.js, write down the order init, update and draw run in when you drag the midpoint handle, then check with breakpoints.</p></div>
@@ -46,9 +46,9 @@ drawLine; <code>infrastructure()</code>, optional, lists the lines that can carr
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Line has three handles: the two ends and the midpoint. <code>init()</code> fills params.points if empty and builds a Line and a
 StringThing. <code>update()</code> looks at whether the midpoint handle moved: if it did, the whole line moves (<code>moveMidpointTo</code>);
 otherwise the ends were dragged and the line takes them. Then the params and handles are written back from the Line so they
-agree. <code>infrastructure()</code> says the line is one arm with its two end points, so in Figures a disc can sit on either end.</p></div>
+agree. <code>infrastructure()</code> says the line is one arm with its two end points, so in Figures its only nails are its two ends (which are also its handles).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint in Line's <code>update</code>; drag the midpoint, then an end, and see which branch runs.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Change <code>infrastructure()</code> in a copy so the line offers 10 points along its length (steps: 10, to: 10) and try Points Mode in Figures.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Change <code>infrastructure()</code> in a copy so the line offers 10 points along its length (steps: 10, to: 10) and click along it in Figures: each new point takes a green point.</p></div>
 
 <h2>3.3 A stitched one: Parabola, then Inverse Star</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/parabola.js; drawRegistry/inverseStar.js with draw/drawRegular.js (<code>drawInverseStar</code>, <code>createArms</code>, <code>createParabs</code>).</p></div>
@@ -63,8 +63,8 @@ and a draw function in draw/ does the work.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/mysticRose.js, drawRegistry/cycloid.js; draw/drawUnicorns.js (<code>drawMysticRose</code>, <code>drawCycloid</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>These start from one ring of nodes. Mystic Rose joins every node to every other; Cycloid joins node i to node
 (i x loops) mod n, the times-table rule. Their only handle is the centre. Their <code>infrastructure()</code> returns the node ring as one
-arm, so in Figures every node can carry a disc.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>window.drawRegistry.cycloid.infrastructure</code> and read it; then in Figures insert a Cycloid and tick Points Mode.</p></div>
+arm, so in Figures every node is a nail that can take a green point or a weld.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>window.drawRegistry.cycloid.infrastructure</code> and read it; then in Figures insert a Cycloid and rest the mouse on its ring: the small plus marks each node.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Predict how many lines Mystic Rose draws with 20 nodes (n(n-1)/2), then count them with stepping.</p></div>
 
 <h2>3.5 The ring-object maker: how Rose is built</h2>
@@ -73,7 +73,7 @@ arm, so in Figures every node can carry a disc.</p></div>
 Rose's own: name, id, category, the points function, and its extra setting (Petals). <code>makeRingObject</code> adds everything else:
 the centre and size handles, Points, Stitch, Skip, Factor, colour and line width; <code>update()</code> keeps the size handle and the Size
 slider in step (whichever changed last wins); <code>draw()</code> gets the points and joins them by the stitch setting with a connector;
-<code>infrastructure()</code> offers the points for discs.</p></div>
+<code>infrastructure()</code> offers its points as nails.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint in the maker's <code>update</code>; drag Rose's size handle, then move the Size slider.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make a thirteenth curve in a copy: a points function in curves.js and a file like rose.js, then register it (3.8).</p></div>
 

@@ -10,7 +10,7 @@
    What a point is (Phase A4, 2026-12-06): a place on one of a
    layer's lines. A point not in a weld is a green point, a marker
    Barry puts on a nail with a click (figurePointer.js); a point in a
-   weld is one member of it, and the weld is drawn as one disc
+   weld is one member of it, and the weld is drawn as one point
    (figureWeldMarks.js). Points off a line (the old free points) are
    gone, and so is points mode.
 
@@ -35,7 +35,7 @@
               Made when a handle is dropped on another handle and no nail
               sits under it, since a weld needs a point on each side. It
               disappears if the object no longer has handle h.
-     dx, dy   label offsets from the numbered discs of Phase 6b; always
+     dx, dy   label offsets from the numbered points of Phase 6b; always
               0, kept because the file format only gains fields.
    An older file may hold kind "free" (a point off any line) or a
    feature name (Phase 8b's magic points); refreshPoints drops free
@@ -220,7 +220,7 @@ export function addHandlePoint(figure, layer, h, x, y, hname) {
    ------------------------------------------------------------
    The name of handle number h, from the object's handleNames (a
    list, or a prefix such as "circle" for circle1, circle2 ...).
-   Saved with a handle disc so the file says which handle it rides
+   Saved with a handle point so the file says which handle it rides
    on by name, not only by position. "h3" if the object names none.
    ============================================================ */
 export function handleNameOf(instance, h) {
@@ -278,7 +278,7 @@ export function refreshPoints(tabState) {
     // made them, is gone (Phase A4), so it is dropped.
     if (p.kind !== "handle" && p.kind !== "anchored") { gone.push(p.n); continue; }
 
-    // A handle disc: wherever its handle is now (Phase 8 next pass).
+    // A handle point: wherever its handle is now (Phase 8 next pass).
     if (p.kind === "handle") {
       const hp = instances[p.layer]?.params?.points?.[p.h];
       if (!hp) { gone.push(p.n); continue; }
@@ -288,7 +288,7 @@ export function refreshPoints(tabState) {
       continue;
     }
 
-    // An anchored disc: its arm, as the object is shaped right now.
+    // An anchored point: its arm, as the object is shaped right now.
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
 

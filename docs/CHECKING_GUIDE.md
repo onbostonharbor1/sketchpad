@@ -743,11 +743,7 @@ Curve stitch, Fundamental, Unicorns ...), and single objects (Parametrics, Pursu
 
 **FG13.** Open Insert... *See:* the same groups, each a bordered box; a long group scrolls inside its box.
 
-**FG10.** Insert two Lines that nearly touch at one end (drag one end within 3 or 4 px of the other's end). Tick Points Mode.
-Choose layer 1 and click its end: a disc. Choose layer 2 and click its end, next to that disc. *See:* "Welded." and layer 2's
-end moves onto layer 1's disc, so they are one point. Untick Points Mode and drag layer 1's end: layer 2's end follows.
-
-**FG11.** As FG10, but hold Shift for the second click. *See:* a disc on layer 2, no "Welded.", nothing moves.
+(FG10 and FG11, the points-mode click weld, went with points mode in Phase A4: see section 20.)
 
 ### Templates and artifacts
 
@@ -757,7 +753,8 @@ Artifacts > Rectangle. *See:* a blue rectangle with square markers at its corner
 Parabola and choose it: the rectangle stays full strength (not dimmed). Caption **v** > Final and Save image for Snagit:
 no rectangle in either.
 
-**A1b–A1k.** As written on the To Do list; each says where to click and what to see. For A1e, report how the bead feels.
+**A1b–A1k.** As written on the To Do list; each says where to click and what to see. Since Phase A4 (6 December) a
+scaffold is attached by right-click, and a weld part way along a side slides along it when dragged.
 
 **A2a–A2j.** As written on the To Do list. For A2c, the snap happens while you drag, within the Weld snap radius of a line
 or intersection (Figures Commands); further away the handle moves freely.
@@ -815,3 +812,10 @@ card part way and scroll the page down; go to Draw and back. *See:* both where y
 
 **HT2.** Home > Help > Build Documents. *See:* the documents rebuilt on 4 December (this guide among them).
 
+## 20. Phase A4, 6 December: undo and the new way of working in Figures
+
+The steps for U1–U4, P1–P6, X1, R1–R5, W2–W6, T1 and T2 (To Do section 13) are in the Build Documents page
+**CHECKLIST_A4** (docs/CHECKLIST_A4.md), each with what you should see. In short: Ctrl+Z and Ctrl+Y undo and redo
+any change to a figure; points mode is gone; a click on a nail puts a green point there; right-click where two layers'
+lines cross welds them; a weld disc is selected by a click, removed with Delete and slid along a line by dragging; any
+layer's handle can be grabbed; template layers show as letters.

@@ -55,7 +55,14 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const grids = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.filter((l) => l.id === "alignmentGrid").length);
   if (!near(g1[4], { x: 250, y: 200 })) issues.push("grid snap " + JSON.stringify(g1[4]));
   if (near(g2[4], { x: 250, y: 200 }) || near(g2[4], { x: 250, y: 250 })) issues.push("shift drags freely " + JSON.stringify(g2[4]));
-  if (!near(g3[1], { x: 100, y: 250 }) || !near(g3[3], { x: 100, y: 250 })) issues.push("joined corner snaps " + JSON.stringify([g3[1], g3[3]]));
+  if (!near(g3[1], { x: 100, y: 250 }) || !near(g3[3], { x: 100, y: 250 })) {
+    const why = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+      const grid = t.figure.layers.find((l) => l.id === "alignmentGrid");
+      return { grid: grid && { ...grid.params, points: undefined }, welds: t.figure.welds, active: t.figure.activeLayer,
+               points: t.figure.points.map((p) => [p.n, p.layer, p.kind, p.arm, p.t, p.h]), canvas: window.drawCanvas.width,
+               note: document.getElementById("figureWeldNotice")?.textContent || "" }; });
+    issues.push("joined corner snaps " + JSON.stringify([g2[1], g3[1], g3[3]]) + " " + JSON.stringify(why));
+  }
   if (grids !== 1) issues.push("one grid per figure: " + grids);
 
   // Flatten: a rectangle with a line across its middle, top to bottom.

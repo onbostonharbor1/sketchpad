@@ -85,7 +85,7 @@ export function renderLayerPanel(tabId) {
         (i === figure.activeLayer ? " background:rgba(0,0,0,0.18); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the
-      // layer's discs. Right-click it for the layer menu.
+      // layer's points. Right-click it for the layer menu.
       if (!layer.color) layer.color = LAYER_COLORS[i % LAYER_COLORS.length];
 
       const num = document.createElement("span");
@@ -162,7 +162,7 @@ export function renderLayerPanel(tabId) {
   if (!active) {
     action.textContent = "Use Insert Object, Line or Parabola to begin.";
   } else {
-    // A slider or tick box change: the layer's welded discs are noted just
+    // A slider or tick box change: the layer's welded points are noted just
     // before the redraw moves them, and anything welded to them follows
     // (Phase A1: resizing a scaffold carries what is attached to it).
     const activeIndex = figure.activeLayer;

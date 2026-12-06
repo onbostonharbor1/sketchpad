@@ -35,20 +35,20 @@
 
    A worked example. Layer 1 is a Parabola with its far end
    (line2_pt2) at (350, 350); layer 0 is a Line whose start (pt1) is
-   also at (350, 350). Disc 2 sits on the Parabola's arm2 at t = 1,
-   disc 1 on the Line at t = 0, and figure.welds is
+   also at (350, 350). Point 2 sits on the Parabola's arm2 at t = 1,
+   point 1 on the Line at t = 0, and figure.welds is
      [ { members: [ { layer: 0, n: 1 }, { layer: 1, n: 2 } ] } ]
    You drag the Line's start to (410, 310):
      1. interactor.js calls beforeMove: snapshot { 1 -> (350, 350) }
-        (only layer 0's welded discs; the Line is the layer moving).
-     2. the handle moves, the Line redraws, refreshPoints puts disc 1
+        (only layer 0's welded points; the Line is the layer moving).
+     2. the handle moves, the Line redraws, refreshPoints puts point 1
         at (410, 310).
-     3. afterMove calls propagateAfterChange: disc 1 moved by
+     3. afterMove calls propagateAfterChange: point 1 moved by
         (+60, -40), so it seeds the walk.
-     4. its weld's other member is disc 2: anchored, t = 1, and the
+     4. its weld's other member is point 2: anchored, t = 1, and the
         end of arm2 is the Parabola's own handle line2_pt2. So that
         one handle moves by (+60, -40), to (410, 310).
-     5. disc 2 is queued in turn, but its weld has no member left
+     5. point 2 is queued in turn, but its weld has no member left
         that hasn't been reached, so the walk ends; one redraw.
    The Parabola's other end and its corner do not move: only the
    welded end follows, and the parabola reshapes.
@@ -248,7 +248,7 @@ function followTiedHandle(tabState, point, dx, dy) {
 /* ============================================================
    propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle)
    ------------------------------------------------------------
-   Compares the welded discs of layerIndex against snapshot (from
+   Compares the welded points of layerIndex against snapshot (from
    snapshotWeldMembers, taken before the change) and walks the weld
    graph outward for every one that moved. Redraws once at the end if
    anything followed. A layer moves at most once per call.
@@ -284,9 +284,9 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
   // loops back to it), since the user's own drag already moved it.
   // The one exception is a tied corner (followTiedHandle below).
   // A Map is a lookup table: moved.get(layer) / moved.set(layer, value).
-  // queue is the work list of discs whose move still has to be passed
+  // queue is the work list of points whose move still has to be passed
   // on (first in, first out: a breadth-first walk). queued remembers
-  // every disc already reached, so a loop of welds cannot go round
+  // every point already reached, so a loop of welds cannot go round
   // forever.
   const moved = new Map([[layerIndex, drivenHandle === null
     ? { whole: true,  handles: new Set() }
@@ -315,14 +315,14 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
       const mp = pointByN(figure, m.n);
       if (!mp) continue;
 
-      // A disc of the driving layer that was on the same spot as a dragged
+      // A point of the driving layer that was on the same spot as a dragged
       // one, and stayed behind, is the other handle of a tied corner.
       const before = snapshot.get(n);
       const tiedHere = m.layer === layerIndex && before &&
                        Math.hypot(mp.x - before.x, mp.y - before.y) <= EPS;
 
-      // The follower's layer's welded discs, before it moves: moving it can
-      // carry its OTHER welded discs too (a whole-layer move, or a scaffold
+      // The follower's layer's welded points, before it moves: moving it can
+      // carry its OTHER welded points too (a whole-layer move, or a scaffold
       // corner that reshapes its sides), and each of those passes its own
       // move on to its partners (Phase A1).
       const layerBefore = tiedHere ? null : snapshotWeldMembers(figure, mp.layer);
@@ -336,7 +336,7 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
       queue.push({ n: m.n, dx, dy });   // chain onward, same delta
 
       if (!layerBefore) continue;
-      refreshPoints(tabState);          // where that layer's discs are now
+      refreshPoints(tabState);          // where that layer's points are now
       for (const [k, was] of layerBefore) {
         if (k === m.n || queued.has(k)) continue;
         const q = pointByN(figure, k);

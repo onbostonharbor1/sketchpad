@@ -46,7 +46,7 @@ behaves exactly like a tiny drag.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>In Figures a layer can be moved and rotated, but its object still draws in its own coordinates; drawLine maps every line
 through the layer's transform. Handles must be mapped the same way: drawn at the mapped position (<code>toCanvas</code>) and, when the
 mouse moves, the canvas position mapped back into the object's coordinates (<code>toObject</code>, using <code>inverseTransform</code>). That is why a
-handle stays under the mouse even on a rotated layer. Discs use the same transform (figurePoints.js).</p></div>
+handle stays under the mouse even on a rotated layer. Green points and welds use the same transform (figurePoints.js).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Figures: rotate a layer (centroid, then the box handle), then drag one of its handles.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Explain why there is no ctx.rotate anywhere: what would break in hit testing if there were?</p></div>
 

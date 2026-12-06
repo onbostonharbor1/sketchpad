@@ -44,9 +44,9 @@ armed. Dragging a handle goes through moveHandle, update and redraw. Moving a sl
 
 <h2>20.3 A figure: three layers, a weld, the image</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureLayers.js (<code>insertLayer</code>), figureDraw.js, figureWelds.js (<code>weldHandleDrop</code>), figureWeldMove.js, figureImage.js (<code>nailsOf</code>, <code>nailImage</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Create Figure; insert three layers; drop one handle on another (weld); drag the weld and watch partners follow; Save image for
-Snagit, which turns discs and welds into nails and draws them as a PNG.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoints: <code>insertLayer</code>, <code>weldHandleDrop</code>, <code>propagateAfterChange</code>, <code>nailsOf</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Create Figure; insert three layers; drop one handle on another, or right-click where two layers cross (weld); drag the weld and watch partners follow; Save image for
+Snagit, which turns the stitch ends into nails and draws them as a PNG (green points and welds are markers, not nails).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoints: <code>insertLayer</code>, <code>weldHandleDrop</code>, <code>weldAtClick</code>, <code>propagateAfterChange</code>, <code>nailsOf</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Predict the nail count before printing.</p></div>
 
 <h2>20.4 A gallery script, then its history</h2>

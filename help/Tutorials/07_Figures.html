@@ -10,33 +10,35 @@
 <body>
 
 <h1>Tutorial 7: Figures</h1>
-<p class="note">Written 6 November 2026; revised 4 December 2026 (inserting, points mode, welds, templates and artifacts). Files and functions are named rather than
+<p class="note">Written 6 November 2026; revised 4 December 2026 (inserting, templates and artifacts) and 6 December 2026 (Phase A4: points mode gone, green points, right-click welds, undo, template letters). Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
-<p>A figure is several Draw objects (layers) arranged together, with discs that become nails, welds that join points, and print
-aids that make the template. It is the largest part of Sketchpad and the part most worth knowing well. Read the tutorials in
+<p>A figure is several Draw objects (layers) arranged together, with welds that join them, green points that mark places,
+and the image that makes the template. It is the largest part of Sketchpad and the part most worth knowing well. Read the tutorials in
 order: each builds on the one before.</p><p>Help &gt; Design &gt; Tabs &gt; Figures is the overview to read first.</p>
 <ul>
 <li>7.1 The figure data model</li>
 <li>7.2 Inserting layers</li>
 <li>7.3 Drawing a figure</li>
 <li>7.4 Layer transforms: move and rotate</li>
-<li>7.5 Points mode: discs</li>
-<li>7.6 Magic points</li>
+<li>7.5 Nails and green points</li>
+<li>7.6 The mouse and keys</li>
 <li>7.7 Welds</li>
 <li>7.8 Break apart</li>
 <li>7.9 Templates, artifacts and the alignment grid</li>
 <li>7.10 Nails and the image for Snagit</li>
 <li>7.11 Saving and opening</li>
 <li>7.12 Stepping in Figures</li>
+<li>7.13 Undo and redo</li>
 </ul>
 
 <h2>7.1 The figure data model</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureModel.js (<code>createEmptyFigure</code>, <code>newLayerFields</code>, <code>upgradeFigureV1</code>, <code>snapshotOfFigure</code>, <code>hasUnsavedChanges</code>, <code>checkFigureFormat</code>); docs/FIGURE_FORMAT_V1.md.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A figure is plain data in <code>uiState.figures.tabs[tabId].figure</code>: name and category; <code>layers</code> (each with its registry id,
-a permanent lid such as L1, objectVersion, role, includeInOutput, visible, params and transform); <code>points</code> (the discs, each
-with a number n that is never reused, a layer, and either a position or an anchor on an arm); <code>welds</code>; <code>drawOrder</code> (layer
+a permanent lid such as L1, objectVersion, role, includeInOutput, visible, params and transform, and for a template layer the
+letter it shows in the strip, a, b ...); <code>points</code> (green points and the members of welds, each
+with a number n that is never reused, a layer, and an anchor on an arm or a handle); <code>welds</code>; <code>drawOrder</code> (layer
 indexes, top first); <code>activeLayer</code>; <code>nextPoint</code>; and the print settings <code>units</code>, <code>scale</code> and <code>nail</code>. Layer numbers never change:
 a deleted layer stays as a marked entry. The working objects that draw each layer live beside it in <code>instances</code>, rebuilt from the
 data. <code>snapshotOfFigure</code> and <code>hasUnsavedChanges</code> compare against the last save; <code>checkFigureFormat</code> lists any problems when a
@@ -56,40 +58,36 @@ file is opened.</p></div>
 lifted to the top while it is chosen. Each layer gets its transform, bounds and stitch-end collector set in drawState, is dimmed
 if it is not active, runs update() and draw() inside the time-limit clock and the stepping pass, and is caught on its own if it
 fails, so the other layers still draw. Roles decide what shows: guides (templates) are left out of Show All and Final; scaffold
-is shown while working and in Show All but never in Final or print. After the layers come the discs, the magic-point marks, the
-the weld marks and the centroid.</p></div>
+is shown while working and in Show All but never in Final or print. After the layers come the marks: the green points, the
+chosen layer's crossing marks, pale rings on the other layers' handles (<code>drawOtherHandles</code>) and the weld discs, then the
+centroid. Final draws none of the marks; Show All only the points and welds. The small plus that follows the mouse is not
+drawn here: it lives on its own overlay canvas ("nodes").</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint at the top of the layer loop; watch <code>drawState.transform</code> change per layer.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make a layer scaffold (right-click its number) and see where it disappears: Final, print, Show All.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Insert a scaffold (Template... &gt; Artifacts) and see where it disappears: Final, the image, Show All.</p></div>
 
 <h2>7.4 Layer transforms: move and rotate</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/drawTransform.js; ui/figures/figureCentroid.js (<code>drawCentroid</code>, <code>centroidHit</code>, <code>activateCentroid</code>, <code>geometry</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each layer's transform is an angle and an offset. Dragging the centroid changes the offset (<code>translateTransform</code>);
 selecting it shows the bounding box, whose handle rotates the layer about its centre (<code>rotateTransformAbout</code>). The object
-itself never changes; drawLine maps its lines, and handles and discs are mapped the same way.</p></div>
+itself never changes; drawLine maps its lines, and handles and points are mapped the same way.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: the active layer's <code>transform</code> before and after a rotation.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Rotate a layer 90 degrees, save, reopen: where is the angle stored?</p></div>
 
-<h2>7.5 Points mode: discs</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figurePoints.js (<code>findCandidate</code>, <code>addAnchoredPoint</code>, <code>addFreePoint</code>, <code>moveFreePoint</code>, <code>deletePoint</code>, <code>refreshPoints</code>, <code>drawFigurePoints</code>, <code>armsOf</code>, <code>armPoint</code>, <code>nearestOnArm</code>); ui/figures/figurePointer.js; ui/figures/figureWelds.js (<code>weldByClick</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>In points mode a click on the active layer either selects a disc, places a disc anchored on one of the layer's arms (from the object's <code>infrastructure()</code>), or places a free disc. An anchored disc remembers its arm and how far along it is (t), so it rides along when the object changes; <code>refreshPoints</code> recomputes every anchored disc's position before drawing. Disc numbers are never reused. Free discs can be dragged; anchored ones cannot. Since 4 December the click then looks for a disc on another visible layer within the hit radius: if there is one, the two are welded and joined, the active layer moving so they become one point (<code>weldByClick</code>, which uses <code>moveDiscOnto</code> in figureWeldMove.js). Shift-click places a disc without that.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>findCandidate</code>; click near a line in points mode. Then a breakpoint in <code>weldByClick</code> and click a few pixels from another layer's disc.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Put a disc half way along a Parabola arm, change the step count, and explain why it stays put. Then weld by click a disc at a Line's end and one at its middle: which moves the handle and which moves the whole layer?</p></div>
-
-<h2>7.6 Magic points</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureMagic.js (<code>magicCandidates</code>, <code>findFeature</code>, <code>curveFeatures</code>, <code>crossings</code>, <code>drawMagicMarks</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Beyond the evenly spaced points, some places are worth a disc: the middle of a straight arm, a lobe tip, a cusp, and a
-crossing with another arm. Each has a name ("mid arm1", "tip ring #3", "cross L2.arm1 #1"), so a disc placed on one finds
-it again after the shape changes (<code>findFeature</code>). Crossings use the fast search of tutorial 2.9; they are drawn as purple rings
-with a cross, the others as open diamonds.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>crossings</code>; tick Points Mode on two crossing lines.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Place a disc on a crossing, move one line, and watch the disc follow.</p></div>
-
+<h2>7.5 Nails and green points</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureNails.js (<code>layersTopFirst</code>, <code>nearestNail</code>, <code>nearestNailOnArm</code>, <code>linesNear</code>, <code>stepAlong</code>, <code>nailsAt</code>, <code>isClosed</code>); ui/figures/figurePoints.js (<code>armsOf</code>, <code>armPoint</code>, <code>addAnchoredPoint</code>, <code>deletePoint</code>, <code>refreshPoints</code>, <code>drawFigurePoints</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A layer's lines are the arms its object returns from <code>infrastructure()</code>; an arm's nails are its evenly spaced points, i = from..to at t = i / steps, the places where stitching ends. Points mode is gone (Phase A4, 6 December): a click on a nail of any visible layer puts a green point there, a marker the size of a handle that adds nothing to the template. A point is stored by arm and t, so it rides along when the object moves, and keeps its fraction if the step count changes; <code>refreshPoints</code> works out every point's place before drawing and drops one whose arm has gone. <code>figureNails.js</code> answers the questions the mouse asks: which nail is nearest (top layer first), which lines pass near a right-click, and which neighbouring nail lies in a given direction (<code>stepAlong</code>, which wraps round a ring). An object with no <code>infrastructure()</code> has no nails, so nothing on it can be marked or welded except handle onto handle.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>nearestNail</code>; rest the mouse on a Parabola arm and watch the small plus appear.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Put a green point half way along a Parabola arm, change Steps, and explain where it goes. Then find why a click on a Line's end selects the handle instead of marking a point.</p></div>
+<h2>7.6 The mouse and keys</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figurePointer.js (<code>activateFigureInput</code>, <code>lineChoices</code>, <code>bestStep</code>, <code>moveAlong</code>, <code>markNail</code>, <code>selectPoint</code>, <code>weldIsFree</code>); ui/interactor.js (<code>pressInteractor</code>, <code>clearInteractorSelection</code>); ui/figures/figureWeldMarks.js (<code>showPlus</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>One set of window listeners does everything but drag the chosen layer's handles (the interactor) and its centroid. Its press listener runs in the capture phase, ahead of theirs, and takes the press in this order: the centroid (left to it), a weld disc, a green point, the chosen layer's handle (left to the interactor), another layer's handle (that layer is chosen, then <code>pressInteractor</code> hands the same press on, so one motion switches layer and drags), a nail (a click marks it). Dragging a green point or a weld goes nail to nail along a line: <code>lineChoices</code> lists the lines it could go along, and after the first 4 pixels <code>bestStep</code> keeps the one closest to the way the mouse set off. Delete removes the selected point or weld, the arrow keys step it, Escape deselects; right-click is a weld (7.7). Hovering shows the small plus on the nail a click would mark.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint at the top of the press listener in <code>activateFigureInput</code>; press on another layer's pale handle ring.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where a press on a green point is stopped from reaching the interactor, and why the drag state is kept outside the activation.</p></div>
 <h2>7.7 Welds</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureWelds.js (<code>weldHandleDrop</code>, <code>findDropTarget</code>, <code>scaffoldTarget</code>, <code>weldByClick</code>, <code>toggleWeldAt</code>, <code>detachHandle</code>, <code>removeWeldAtMark</code>, <code>cornerPartners</code>), figureWeldModel.js (<code>createOrJoinWeld</code>, <code>removeFromWeld</code>, <code>weldOf</code>), figureWeldMove.js (<code>propagateAfterChange</code>, <code>applyFollowerMove</code>, <code>followTiedHandle</code>, <code>slideBead</code>, <code>moveDiscOnto</code>, <code>translateWholeLayer</code>), figureWeldMarks.js.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A weld is a group of discs that should stay together: figure.welds is a list of groups, members named by disc number. Dropping a handle on another layer's handle snaps them and welds them; dropping it on a scaffold's corner or outline attaches it (Tutorial 23). <code>findDropTarget</code> decides which, and the alignment grid asks the same function so a weld target always wins over a grid line. When a welded point moves, the other members follow (<code>propagateAfterChange</code>): their handles are moved, or a whole layer is moved when the weld calls for it, and a layer that moves passes its own moves on to its other welds (the cascade, which lets a grid carry everything attached to it). A tied corner (a Parabola's two corner handles welded together) moves as one (<code>followTiedHandle</code>); the Parabola button makes that tie as it inserts. A disc on a scaffold's outline is a bead: it slides instead of dragging the scaffold (<code>slideBead</code>). Alt-drag pulls a handle loose (<code>detachHandle</code>); right-click a weld mark in normal mode removes it. Whether a group still meets is not stored; the marks are worked out on each draw, black when they meet and red when not.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>propagateAfterChange</code>; drag a welded handle.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Weld three parabolas at one corner, then drag the corner: trace which members move and why. Then attach a Line's ends to two points of a scaffold Grid and drag one end: follow the cascade that moves the other.</p></div>
-
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureWelds.js (<code>weldAtClick</code>, <code>weldAt</code>, <code>greenAt</code>, <code>weldHandleDrop</code>, <code>findDropTarget</code>, <code>detachHandle</code>, <code>cornerPartners</code>), figureWeldModel.js (<code>createOrJoinWeld</code>, <code>removeFromWeld</code>, <code>weldOf</code>, <code>weldIsMet</code>, <code>unmetWelds</code>), figureWeldMove.js (<code>propagateAfterChange</code>, <code>applyFollowerMove</code>, <code>memberHandle</code>, <code>moveDiscOnto</code>, <code>slideWeldPoint</code>, <code>trialState</code>, <code>restoreTrial</code>), figureWeldMarks.js (<code>drawWeldMarks</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A weld is a group of points that stay one point: figure.welds is a list of groups, members named by point number, drawn as one dark disc (red if its points have come apart). Two ways to make one. Right-click where lines of two or more layers meet (<code>weldAtClick</code>): a scaffold stays put if one is there, otherwise the top layer; its nail nearest the click is the weld point, and each other layer's nearest nail is brought onto it by the follow rule. Or drop a handle on another handle (<code>weldHandleDrop</code>): ends are weld points. The follow rule, used everywhere a weld moves (<code>applyFollowerMove</code>): if the weld sits at one of the follower's handles, that handle moves and the object reshapes; otherwise the whole layer shifts. So ends bend and crossings carry, and a layer that moves passes its moves on to its other welds (<code>propagateAfterChange</code>). Dragging a weld disc slides it along one of its lines (<code>slideWeldPoint</code>); an end-to-end join drags freely instead. Any join or slide that would pull another weld apart is tried, checked with <code>unmetWelds</code> and taken back (<code>trialState</code>, <code>restoreTrial</code>). A click selects a weld and Delete removes it with its points; Alt-press pulls a handle loose. A right-click needs a nail within 40 px, so where two plain Lines cross (their only nails are their ends) nothing happens.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>weldAtClick</code>; right-click where two Parabolas' arms cross.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Weld two Parabolas at two crossings and try to slide one weld: follow the code that refuses it. Then weld three Parabolas at one point and drag it: trace which layer stays and which ones move.</p></div>
 <h2>7.8 Break apart</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureBreakApart.js (<code>canBreakApart</code>, <code>breakApartLayer</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A composite object, such as a polygon of stitched parabolas or Inverse Star, can be replaced by its pieces: separate
@@ -105,13 +103,14 @@ layers (lines and parabolas) that each can be edited, welded where they met.</p>
 
 <h2>7.10 Nails and the image for Snagit</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureImage.js (<code>includedLayers</code>, <code>nailsOf</code>, <code>nailImage</code>, <code>saveNailImage</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>nailsOf</code> turns the figure into nails: every disc on a layer that goes into the image, a weld group as one nail,
-unwelded discs on one spot as one nail, or the stitch ends if there are no discs. <code>nailImage</code> draws them on a new
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>nailsOf</code> turns the figure into nails: the stitch ends of every layer that goes into the image, those on one spot
+counted once. Green points and weld discs are markers, not nails, so they never change the image (until Phase A4 a figure with
+discs printed only its discs). <code>nailImage</code> draws them on a new
 canvas about 4000 pixels on its longer side, a thin crosshair each, coloured in turn, and <code>saveNailImage</code>
 downloads it as a PNG. Sizing and tiling happen in Snagit, so there is no scale, sheet or spacing check here (they were
 removed on 2 December 2026).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>(await import('/ui/figures/figureImage.js')).nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]).nails.length</code>.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Weld two discs and confirm the nail count drops by one.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Add a green point and a weld and confirm the nail count does not change.</p></div>
 
 <h2>7.11 Saving and opening</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figuresSave.js (<code>saveFigureAs</code>, <code>saveFigureTab</code>, <code>sendSave</code>, <code>openSavedFigure</code>, <code>copyFigureTab</code>, <code>resetFigureTab</code>, <code>archiveFigureTab</code>, <code>writeFigureThumbnail</code>); node/figureFiles.mjs (<code>saveFigure</code>).</p></div>
@@ -129,6 +128,12 @@ is stepped bottom layer first, or, with Active layer only, just the active layer
 names the layer.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Step a two-layer figure and watch the layer number change in the readout.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Use Active layer only to find a fault in one layer of a busy figure.</p></div>
+
+<h2>7.13 Undo and redo</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureUndo.js (<code>rememberForUndo</code>, <code>rememberCopy</code>, <code>armUndo</code>, <code>commitArmedUndo</code>, <code>holdUndo</code>, <code>undoFigure</code>, <code>redoFigure</code>, <code>activateUndoKeys</code>); ui/figures/figureLayers.js (<code>rebuildInstances</code>); help/Overview/Design Notes/figuresUndo.html.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A figure is plain data, so undo is a copy of it taken before each action and put back on Ctrl+Z, with the live objects rebuilt the way Open rebuilds them. No action has to know how to reverse itself. One step per action: calls with the same key less than 1.5 seconds apart are one step (a drag, a run of arrow presses, a colour being chosen); a slider is armed when the mouse goes down on the controls and becomes a step only if it changes something; <code>holdUndo</code> makes a compound action (Break apart, the Parabola button) one step. Each figure subtab has its own stacks, 50 deep, not saved with the figure. Undo keeps the current name and category, and files already written stay written.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>uiState.figures.tabs[uiState.figures.activeSubtab].undo.past.length</code> before and after a drag.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find every place <code>rememberForUndo</code> is called, and explain why the slider uses <code>armUndo</code> instead.</p></div>
 
 </body>
 </html>

@@ -10,31 +10,35 @@
 
 <h1>Figures Tab — A First Discussion</h1>
 
-<p class="note">Written 27 October 2026, after Phase 8 (welds) was merged into <code>claude1</code>. This is a
+<p class="note">Written 27 October 2026, after Phase 8 (welds) was merged into <code>claude1</code>; revised 6 December 2026 for Phase A4. This is a
 preliminary account: what the tab is for, the ideas it is built on, how it is used today, how the code is
 laid out, and where the phases stand. The authority for the phases is <code>PHASES.md</code>.</p>
 
 
-<h2>Where things stand (revised 4 December 2026)</h2>
+<h2>Where things stand (revised 6 December 2026)</h2>
 <ul>
+<li><b>Phase A4: a new way of working.</b> Points mode is gone. A click on a nail (one of the points along a layer's
+  lines) puts a green point there; right-click where two layers' lines cross welds them; a weld is a dark disc you click
+  to select, delete with Delete, and drag to slide along a line. Any layer's handle can be grabbed. Ctrl+Z and Ctrl+Y
+  undo and redo every change. Template layers show as letters. Tutorial 7 has it all.</li>
 <li><b>Inserting.</b> Line and Parabola buttons in the caption; Insert Object, a menu whose groups pull off
   (Shapes, Curves, then the other objects by their Draw category); Insert..., the same groups as pictures. The Parabola
   button's parabola comes with its corner joined.</li>
 <li><b>Templates.</b> Template... has two groups. <i>Guides</i> (Rectangle, Circle, Ruler, Alignment grid, Bounding
   box) are drawn grey to draw against. <i>Artifacts</i> (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve,
-  Bounding box, and your flattened ones) are scaffolds: drop a handle on one and it attaches, and moving the scaffold
-  carries what is attached. See Tutorial 23.</li>
+  Bounding box, and your flattened ones) are scaffolds: right-click to attach a layer to one, and moving the scaffold
+  carries what is attached. Barry will respecify templates. See Tutorial 23.</li>
 <li><b>Alignment grid.</b> Lines over the whole canvas; a dragged handle snaps to a line or intersection near it.
-  Hold Shift to drag freely. A scaffold under the grid still wins.</li>
+  Hold Shift to drag freely. A handle to weld to under the grid still wins.</li>
 <li><b>Flatten into artifact...</b> (caption menu, Figure group): what the figure draws becomes one artifact,
   offered in Template... and shown in Utilities &gt; Artifacts. Its four corners reshape the whole of it.</li>
-<li><b>Layer menu.</b> Right-click a layer's number, or caption menu &gt; Layer...: Color..., Break apart, Delete layer.
-  (Keep this layer on top, Use layer as scaffold and Leave layer out of image are gone.)</li>
-<li><b>Choosing a layer</b> draws it on top while it is chosen, without changing the figure.</li>
-<li><b>Save image for Snagit...</b>: the nails as one PNG, about 4000 pixels on its longer side, a thin coloured
-  crosshair per nail; sizing and tiling are done in Snagit.</li>
-<li><b>Step through the drawing</b> (caption menu): the whole figure or the active layer only. Crossings have their
-  own mark in points mode, a purple ring with a cross.</li>
+<li><b>Layer menu.</b> Right-click a layer's number, or caption menu &gt; Layer...: Color..., Break apart, Delete layer
+  (no question asked: Ctrl+Z brings it back).</li>
+<li><b>Choosing a layer</b> draws it on top while it is chosen, without changing the figure. Pressing any layer's
+  handle, green point or nail chooses that layer.</li>
+<li><b>Save image for Snagit...</b>: the nails (the stitch ends) as one PNG, about 4000 pixels on its longer side, a thin
+  coloured crosshair per nail; sizing and tiling are done in Snagit. Green points and welds are never in it.</li>
+<li><b>Step through the drawing</b> (caption menu): the whole figure or the active layer only.</li>
 <li>Hit radius and Weld snap radius are in Figures Commands.</li>
 </ul>
 
@@ -53,88 +57,91 @@ settled quietly.</p>
 
 <h2>The ideas, in the order they build on each other</h2>
 <dl>
-<dt>Figure</dt><dd>One design, in its own subtab ("Untitled 1"). Plain data: name, layers, discs, welds. It lives in
-  <code>uiState.figures.tabs[tabId].figure</code>, so it survives switching tabs, and is saved to disk with Save.</dd>
+<dt>Figure</dt><dd>One design, in its own subtab ("Untitled 1"). Plain data: name, layers, points, welds. It lives in
+  <code>uiState.figures.tabs[tabId].figure</code>, so it survives switching tabs, and is saved to disk with Save. Being
+  plain data is also what makes undo simple: a copy before each change.</dd>
 <dt>Layer</dt><dd>One inserted registry object (a Line, a Parabola, a Regular Polygon...) with its parameters, a
-  visibility flag, an identity color, a transform and a role: stitch, guide or scaffold. Layer numbers never change.
-  Stacking order is kept separately (drawOrder); the chosen layer is drawn on top while chosen.</dd>
+  visibility flag, an identity color, a transform and a role: stitch, guide or scaffold. Layer numbers never change;
+  a template layer (guide or scaffold) shows as a letter, a, b ..., after the numbered ones. Stacking order is kept
+  separately (drawOrder); the chosen layer is drawn on top while chosen.</dd>
 <dt>Instance</dt><dd>The live object that draws a layer: a private copy of the registry object, so two Parabolas do not
   share parameters. Kept beside the figure, not in it.</dd>
 <dt>Transform</dt><dd>How far a layer has been moved and turned: <code>{ angle, tx, ty }</code>. The object keeps its own
-  numbers; only the transform changes. Every drawn line, handle and disc goes through it.</dd>
-<dt>Handle</dt><dd>One of the object's own red dots. The only thing that drags the object's shape. Arrow keys nudge the
-  selected one (1 px, 10 with Shift).</dd>
+  numbers; only the transform changes. Every drawn line, handle and point goes through it.</dd>
+<dt>Handle</dt><dd>One of the object's own red dots. The only thing that drags the object's shape. The chosen layer's are
+  red; the others' are pale rings, and pressing one chooses its layer and drags it. Arrow keys nudge the selected one
+  (1 px, 10 with Shift).</dd>
 <dt>Infrastructure</dt><dd>The skeleton of an object: the lines (arms) the stitches run between. Each arm is divided
-  into candidate points, the places a disc can sit. A scaffold's outline arms are the ones a handle can slide along.</dd>
-<dt>Disc</dt><dd>A numbered point, drawn as a filled circle in its layer's color. Anchored: sits at a fixed
-  fraction along an arm and rides with the object. Free: placed anywhere and moved only by dragging it.</dd>
+  into nails, evenly spaced, the places where stitching ends.</dd>
+<dt>Green point</dt><dd>A marker on a nail, put there with a click. It rides along its line, can be dragged or stepped with
+  the arrow keys along it, and is removed with Delete. It adds nothing to the template.</dd>
 <dt>Centroid</dt><dd>The diamond at the center of the active layer's extent. Drag it to move the layer; click it for a box
   with a rotation handle.</dd>
-<dt>Weld</dt><dd>A group of discs, on different layers (or two corners of one object), that stay on the same spot.
-  Drag one, and the others' objects follow, and whatever is welded to those follows in turn.</dd>
-<dt>Scaffold</dt><dd>A layer other layers attach to (an artifact). Dropping a handle on its corner or marker attaches
-  it; dropping it on its outline makes a bead that slides along. Alt-drag pulls a handle loose.</dd>
+<dt>Weld</dt><dd>Points of two or more layers held together as one, drawn as a dark disc. Made by right-click where
+  layers' lines meet, or by dropping a handle on another handle. When it moves, each other layer follows by one rule:
+  its handle, if the weld sits on one (the object reshapes), otherwise the whole layer; and whatever is welded to
+  those follows in turn. Drag the disc to slide the weld along a line. A move that would pull another weld apart is
+  refused.</dd>
+<dt>Scaffold</dt><dd>A layer other layers attach to (an artifact). It always stays put when something is welded to it.</dd>
 <dt>Guide</dt><dd>A layer to draw against that does nothing else; the alignment grid also pulls handles onto its lines.</dd>
 </dl>
 
 <h2>The screen</h2>
 <ul>
 <li><b>Left column:</b> Commands (Rebuild &amp; Validate, Help, Hit radius, Weld snap radius); Show All (every layer
-  at full strength, hidden ones too); Points Mode; Create Figure (on Categories) or Insert Object and Insert... (in a figure).</li>
+  at full strength, hidden ones too); Create Figure (on Categories) or Insert Object and Insert... (in a figure).</li>
 <li><b>Caption bar:</b> the figure's name; Line, Parabola and Template...; "Layer N · Name" and its Show checkbox; the
-  "v" menu (Help, Notes, then Figure, Layer, View and Image groups).</li>
-<li><b>Layer strip,</b> left of the canvas: one numbered chip per layer, in its color. Click to make it active;
-  right-click for the layer menu. A hidden layer's number is struck through; a scaffold's is in italics.</li>
-<li><b>Canvas:</b> the layers, the discs, the weld marks; above it the centroid overlay and the handles.</li>
+  "v" menu (Help, Notes, then Edit, Figure, Layer, View and Image groups); short messages about what you did.</li>
+<li><b>Layer strip,</b> left of the canvas: one chip per layer, in its color, numbers first, then template layers by
+  letter. Click to make it active; right-click for the layer menu. A hidden layer's label is struck through; a template's
+  is in italics.</li>
+<li><b>Canvas:</b> the layers, then the marks: green points, purple crossing marks for the chosen layer, pale rings on
+  the other layers' handles, weld discs. Above it the small plus on the nail under the mouse, the centroid overlay and
+  the chosen layer's handles.</li>
 <li><b>Action panel:</b> the active layer's sliders, built by the same code the Draw tab uses.</li>
 </ul>
 
 <h2>How it is used today</h2>
-<h3>Lines mode (the default)</h3>
 <ul>
 <li>Insert objects. A second copy of the same object is offset so it does not land on the first.</li>
-<li>Drag handles to shape the active object. Drop a handle on another layer's handle to weld them, or on a scaffold to
-  attach it. Drag the diamond to move the layer; click it and drag the round handle to turn it.</li>
-<li>Right-click a weld mark to remove that weld; Alt-drag a handle to pull it loose.</li>
+<li>Drag handles to shape an object, on any layer. Drag the diamond to move the chosen layer; click it and drag the
+  round handle to turn it.</li>
+<li>Click a nail to put a green point on it; drag it, or use the arrow keys, to move it along its line.</li>
+<li>Right-click a crossing to weld: the chosen layer (or a scaffold) stays, the other comes to it. Right-click a weld
+  where a third layer's line passes to add that layer.</li>
+<li>Drop a handle on another layer's handle to weld the two ends.</li>
+<li>Click a weld disc to select it; drag it to slide it along a line; Delete to remove it. Alt-drag a handle to pull it
+  loose.</li>
+<li>Ctrl+Z and Ctrl+Y (or caption &gt; Edit) undo and redo any change.</li>
 <li>Hide a layer while working (it still appears in Show All and the final drawing).</li>
 <li>Break apart: a composite object becomes separate layers, one per piece. The original is hidden.</li>
-</ul>
-<h3>Points mode</h3>
-<ul>
-<li>Layers show only their points. Only the active layer can be changed, and the insert tools are grayed.</li>
-<li>Left-click near a candidate: an anchored disc. Elsewhere: a free disc. On a disc: select it. Drag a free
-  disc to move it. Delete or Backspace removes the selected disc.</li>
-<li>A click within the hit radius of a disc on another layer welds them and makes them one point: the active layer
-  moves onto the other. Shift-click places a disc without that.</li>
-</ul>
-<h3>Making a weld</h3>
-<ul>
-<li>Lines mode: drag one object's handle onto the other's. "Welded."</li>
-<li>Points mode: put a disc on one layer, choose the other layer, and click next to that disc. "Welded."</li>
 </ul>
 
 <h2>The code</h2>
 <table>
 <tr><th>File</th><th>Owns</th></tr>
 <tr><td><code>figures.js</code></td><td>the TabSpec; init; the left-column controls</td></tr>
-<tr><td><code>figuresNav.js</code></td><td>subtabs: open, switch, close; wiring the checkboxes, the Insert Object menu and Template...</td></tr>
+<tr><td><code>figuresNav.js</code></td><td>subtabs: open, switch, close; wiring Show All, the Insert Object menu and Template...</td></tr>
 <tr><td><code>figuresCommands.js</code></td><td>Commands panel; the caption menu</td></tr>
 <tr><td><code>figureLayerMenu.js</code></td><td>the layer menu (right-click a layer number, or caption &gt; Layer...)</td></tr>
 <tr><td><code>figureImage.js</code></td><td>the nails, and the image for Snagit</td></tr>
 <tr><td><code>figuresDisplay.js</code></td><td>the saved-figure category list</td></tr>
 <tr><td><code>figuresState.js</code></td><td>navigation bookkeeping</td></tr>
-<tr><td><code>figureModel.js</code></td><td>the figure as plain data</td></tr>
+<tr><td><code>figureModel.js</code></td><td>the figure as plain data; template letters</td></tr>
 <tr><td><code>figureLayers.js</code></td><td>insert, select, delete, hide layers; rebuild a saved figure</td></tr>
-<tr><td><code>figureDraw.js</code></td><td>drawing the figure: layers, discs, weld marks, centroid</td></tr>
-<tr><td><code>figureLayerPanel.js</code></td><td>the layer number strip, the active layer's controls, arming the mouse handling</td></tr>
+<tr><td><code>figureDraw.js</code></td><td>drawing the figure: layers, marks, centroid</td></tr>
+<tr><td><code>figureLayerPanel.js</code></td><td>the layer strip, the active layer's controls, arming the mouse handling</td></tr>
+<tr><td><code>figureUndo.js</code></td><td>undo and redo</td></tr>
 <tr><td><code>figureBreakApart.js</code></td><td>break apart a layer into pieces</td></tr>
-<tr><td><code>figurePoints.js</code></td><td>discs: data, finding candidates, drawing</td></tr>
-<tr><td><code>figurePointer.js</code></td><td>mouse and keys in points mode</td></tr>
+<tr><td><code>figurePoints.js</code></td><td>points: data, refreshing, drawing the green ones</td></tr>
+<tr><td><code>figureNails.js</code></td><td>nails along a layer's lines: nearest, next along, lines near a click</td></tr>
+<tr><td><code>figurePointer.js</code></td><td>the mouse and keys: green points, weld drags, grabbing any layer, right-click, Delete</td></tr>
 <tr><td><code>figureCentroid.js</code></td><td>moving and turning a whole layer</td></tr>
-<tr><td><code>figureWelds.js</code></td><td>welds: make and unmake (a handle dropped on a handle or a scaffold, a click in points mode, right-click, Alt-pull)</td></tr>
-<tr><td><code>figureWeldModel.js</code></td><td>welds: the data (find, join, remove)</td></tr>
-<tr><td><code>figureWeldMove.js</code></td><td>welds: partners follow a move</td></tr>
-<tr><td><code>figureWeldMarks.js</code></td><td>welds: the plus marks</td></tr>
+<tr><td><code>figureWelds.js</code></td><td>welds: make (right-click, a handle dropped on a handle) and pull loose</td></tr>
+<tr><td><code>figureWeldModel.js</code></td><td>welds: the data (find, join, remove, whether they meet)</td></tr>
+<tr><td><code>figureWeldMove.js</code></td><td>welds: the follow rule, sliding, trying a move and taking it back</td></tr>
+<tr><td><code>figureWeldMarks.js</code></td><td>welds: the discs; the small plus</td></tr>
+<tr><td><code>figureMagic.js</code></td><td>the crossing marks</td></tr>
 <tr><td><code>figureTemplates.js</code></td><td>Template...: guides and artifacts</td></tr>
 <tr><td><code>alignmentGrid.js</code></td><td>the alignment grid and its snapping</td></tr>
 <tr><td><code>figureFlatten.js</code></td><td>Flatten into artifact..., and the list of flattened artifacts</td></tr>
@@ -142,26 +149,27 @@ settled quietly.</p>
 <tr><td><code>utilities/artifacts/</code></td><td>the scaffold artifacts, one file each, and the flattened-template object</td></tr>
 <tr><td><code>draw/drawTransform.js</code></td><td>the transform math</td></tr>
 </table>
-<p>A separate document, <em>The Figures code, commented</em> (<code>docs/Figures-code.pdf</code>), has every
-one of these files in full, with comments for reading and two actions traced end to end.</p>
+<p>A separate document, <em>The Figures code, commented</em> (<code>docs/Figures-code.pdf</code>), has the files as they
+were before Phase A4, with comments for reading and two actions traced end to end.</p>
 <p>Shared pieces Figures relies on: <code>interactor.js</code> (handle dragging; see "Point Dragging"),
 <code>drawLine</code> in <code>draw/drawUtilities.js</code> (every line goes through it, which is how the
 transform reaches every object), <code>buildParameterControls()</code>, and each registry object's
 <code>infrastructure()</code> and, for Break apart, <code>decompose()</code>.</p>
 
 <h2>Where the phases stand</h2>
-<p>Every phase through 15, Phase A1 (scaffold artifacts) and the 4 December templates work (joined parabola, alignment
-grid, flattening, the Curve, click-to-weld in points mode) are built. PHASES.md has the full table and what remains;
-Home &gt; To Do has the hand checks.</p>
+<p>Every phase through 15, Phase A1 (scaffold artifacts), the 4 December templates work (joined parabola, alignment
+grid, flattening, the Curve) and Phase A4 (undo, the new interaction model) are built. PHASES.md has the full table and
+what remains; Home &gt; To Do has the hand checks.</p>
 
-<h2>Known gaps (4 December 2026)</h2>
+<h2>Known gaps (6 December 2026)</h2>
 <ul>
-<li>There is no undo yet (see "Undo in Figures: a proposal" under Design Notes); it is the next open task.</li>
-<li>A right-press on the centroid diamond (lines mode) starts a move; the same right-button fix made to
-  handles and points mode has not been made there.</li>
-<li>A weld moves its partners by shifting them. Turning a welded layer turns that layer; its partners are
-  pulled along, not turned.</li>
-<li>Objects without <code>infrastructure()</code> take only free discs.</li>
+<li>Objects with no <code>infrastructure()</code> (Circular Parabola, Circular Parabola (Multi), Chords in Ellipse,
+  Boxes and Pursuit, both temporary) have no nails: they can be welded only handle onto handle. On the To Do list to
+  check.</li>
+<li>Only the lines points sit on can be welded, not the stitching: two curves that visibly cross cannot be welded there.
+  An After release item, as are placing objects by an algorithm and making magic points (tips, cusps, middles).</li>
+<li>A weld moves its partners by shifting them or moving one handle. Turning a welded layer turns that layer; its
+  partners are pulled along, not turned.</li>
 <li>Changing a Polygon artifact's number of sides re-forms it and warns; what was attached is not re-placed.</li>
 <li>A flattened artifact cannot be edited piece by piece: change the figure it came from and flatten again.</li>
 </ul>

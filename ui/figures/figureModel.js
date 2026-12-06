@@ -31,18 +31,21 @@
                     2026-12-02, kept for the same reason
      nextPoint   -- the next point number to hand out. Numbers are
                     never reused, even after a point is deleted, so
-                    a number names one disc for good (welds refer to
-                    discs by number).
-     points      -- every disc of every layer, in one flat array.
-                    Three shapes (figurePoints.js has the details):
+                    a number names one point for good (welds refer to
+                    points by number).
+     points      -- every point of every layer, in one flat array:
+                    green points and weld members (Phase A4). Since
+                    Phase A4 only anchored and handle points are made;
+                    "free" is from older files and is dropped when
+                    drawn (figurePoints.js has the details):
                       { n, kind: "anchored", layer, arm, t, x, y, dx, dy, feature? }
                       { n, kind: "free",     layer, x, y, dx, dy, ox, oy }
                       { n, kind: "handle",   layer, h, hname, x, y, dx, dy }
-                    An anchored disc sits at fraction t along an
+                    An anchored point sits at fraction t along an
                     infrastructure arm of its layer's object and
-                    follows it. A free disc sits where it was put,
+                    follows it. A free point sits where it was put,
                     stored in its layer's object space (ox, oy). A
-                    handle disc rides on handle number h, whose name
+                    handle point rides on handle number h, whose name
                     (hname) comes from the object's handleNames.
                     "layer" is the layer's index, which is permanent.
      layers      -- one entry per inserted object (figureLayers.js):
@@ -70,7 +73,7 @@
      welds       -- added by figureWeldModel.js on the first weld (absent
                     until then):
                       [ { members: [ { layer, n }, ... ] }, ... ]
-                    Each entry ties together discs that must stay
+                    Each entry ties together points that must stay
                     on the same spot.
 
    Exports:
@@ -89,7 +92,7 @@
 
 // A new, empty figure. Called by openNewFigureTab() in figuresNav.js.
 // "welds" is not listed here; figureWeldModel.js creates it the first
-// time two discs are welded, and every reader allows for it being
+// time two points are welded, and every reader allows for it being
 // missing (figure.welds || []).
 export function createEmptyFigure(name) {
   return {

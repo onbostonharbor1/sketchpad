@@ -40,10 +40,10 @@
    unused in Figures. The mouse is read from window, like interactor.js, so
    an object with no handles still works.
 
-   Welds (Phase 8): moving or turning a layer moves its welded discs, so
+   Welds (Phase 8): moving or turning a layer moves its welded points, so
    setTransform() below takes a snapshot of them first and lets their
    partners follow afterwards (figureWeldMove.js). A turn is handed to the
-   partners as a plain shift of each disc, which is exact for the discs
+   partners as a plain shift of each point, which is exact for the points
    themselves but means a welded partner is shifted, not turned.
 
    Mouse button: only the left button starts a move or turn (fixed
@@ -246,7 +246,7 @@ export function activateCentroid(tabId, redraw) {
 
   // Writes a transform into the layer without replacing the object, so
   // everything holding the layer sees it. Phase 8: the layer's welded
-  // discs are snapshotted first, then let follow once redraw() has
+  // points are snapshotted first, then let follow once redraw() has
   // moved everything and refreshed the points.
   const setTransform = (ts, t) => {
     const layer      = activeLayer(ts);

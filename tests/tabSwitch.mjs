@@ -577,7 +577,7 @@ await page.waitForTimeout(300);
 const canvasShot = () => page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   const m = await import("/ui/figures/figureDraw.js");
-  m.redrawFigure(uiState.figures.activeSubtab, { dim: false });   // every visible layer at full strength
+  m.redrawFigure(uiState.figures.activeSubtab, { dim: false, marks: false });   // every visible layer at full strength, no marks
   const c = window.drawCanvas;
   return Array.from(c.getContext("2d").getImageData(0, 0, c.width, c.height).data);
 });
@@ -1755,7 +1755,7 @@ if (w.length !== 1 || w[0].members.length !== 2 || w[0].members[0].layer === w[0
   problems.push("[8 next drop] expected one weld across the two layers: " + JSON.stringify(w));
 if ((await notice()) !== "Welded.") problems.push("[8 next drop] notice: " + (await notice()));
 // The weld disc (radius 9, dark) must show round the handle's dot (radius 5), which is drawn over it.
-if (!(await px(408, 400)).slice(0, 3).every(c => c < 80)) problems.push("[8 next drop] the weld disc does not show round the handle: " + JSON.stringify(await px(408, 400)));
+if (!(await px(407, 400)).slice(0, 3).every(c => c < 80)) problems.push("[8 next drop] the weld disc does not show round the handle: " + JSON.stringify(await px(407, 400)));
 await pickLayer(0);
 await dragTo(400, 400, 450, 430);                          // the weld now moves the other line
 q1 = await params(1);
@@ -2365,7 +2365,7 @@ stage = "grouped caption menu";
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   const gone = ["Hit radius", "Weld snap", "Nail size", "Print units", "Print size", "Print template", "SVG", "nail spacing",
                 "Break apart", "Delete layer", "Keep this layer", "scaffold", "out of", "Delete selected"];
-  if (JSON.stringify(caption.headings) !== '["FIGURE","LAYER","VIEW","IMAGE"]'
+  if (JSON.stringify(caption.headings) !== '["EDIT","FIGURE","LAYER","VIEW","IMAGE"]'
       || !caption.items.includes("Layer...") || !caption.items.includes("Save image for Snagit...") || caption.items.includes("Settings...")
       || gone.some((g) => caption.items.some((i) => i.includes(g))) || caption.items.length > 15) {
     problems.push("[grouped caption menu] " + JSON.stringify(caption));

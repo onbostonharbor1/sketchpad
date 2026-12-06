@@ -32,7 +32,7 @@
      main canvas  the layers, then the marks (redrawFigure below)
 
    Exports:
-     redrawFigure(tabId, { dim })
+     redrawFigure(tabId, { dim, marks })
    ============================================================ */
 
 import { beginStepPass, endStepPass, stepLayer } from "/ui/draw/drawStep.js";
@@ -69,8 +69,10 @@ const OTHER_HANDLE_COLOR = "rgba(201, 26, 9, 0.45)";
         (figureMagic.js), the other layers' handles, the weld discs
         (figureWeldMarks.js)
      3. the centroid overlay
+   { marks: false } leaves out pass 2: a picture of the figure alone (a
+   thumbnail) has no green points, weld discs or crossing marks.
    ============================================================ */
-export function redrawFigure(tabId, { dim = true } = {}) {
+export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return;
@@ -137,9 +139,10 @@ export function redrawFigure(tabId, { dim = true } = {}) {
   endStepPass();                       // stepping: bring the slider and readout up to date
 
   // The marks. Points follow their layers, so refresh first. Final draws no
-  // marks (they never print); Show All only the points and welds.
+  // marks (they never print); Show All only the points and welds; a picture of
+  // the figure itself (a thumbnail, a test's comparison) asks for none.
   refreshPoints(tabState);
-  if (!wasFinal) {
+  if (!wasFinal && marks) {
     drawFigurePoints(tabState, { showAll, dimming });
     if (!showAll) {
       drawCrossingMarks(tabState);

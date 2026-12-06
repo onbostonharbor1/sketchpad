@@ -40,7 +40,7 @@ export function canBreakApart(tabId) {
    new layer of its own, on top of the stack, with the same transform, so
    the picture does not change. The original layer is hidden, not deleted:
    layer numbers are never reused and deleting layers waits for Phase 11.
-   Its discs stay with it. The last piece becomes the active layer.
+   Its points stay with it. The last piece becomes the active layer.
    ============================================================ */
 export function breakApartLayer(tabId) {
 

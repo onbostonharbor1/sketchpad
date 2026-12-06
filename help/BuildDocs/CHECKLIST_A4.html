@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Checklist: Phase A4, undo and the new way of working in Figures (6 December 2026)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<p class="buildDocSource"><em>Copied from docs/CHECKLIST_A4.md by npm run help:builddocs.</em></p>
+<h1>Checklist: Phase A4, undo and the new way of working in Figures (6 December 2026)</h1>
+<p>The hand checks for Phase A4 (PHASES.md, "Phase A4"). Each id matches a line in Home &gt; To Do, section 13. The automated tests (<code>npm run test:stage -- undo</code> and <code>npm run test:stage -- interaction</code>) already check the arithmetic; these checks are about how it feels and looks in real use.</p>
+<p>Words: a <strong>nail</strong> (or point) is one of the evenly spaced points on a layer's lines, where the stitching ends. A <strong>green point</strong> is a marker you put on one. A <strong>weld</strong> joins points of two or more layers and shows as a dark <strong>disc</strong>. The <strong>small plus</strong> shows which nail the mouse is on.</p>
+<h2>Undo</h2>
+<p><strong>U1.</strong> A new figure, Line button. Press Ctrl+Z. <em>See:</em> the Line goes. Ctrl+Y. <em>See:</em> it comes back. Open caption <strong>v</strong>: under Edit, Undo (Ctrl+Z) and Redo (Ctrl+Y). On a new figure both are grey.</p>
+<p><strong>U2.</strong> With a Parabola: drag a handle and let go; slide Steps; Color... and pick a colour; drag the layer's blue diamond. After each, Ctrl+Z. <em>See:</em> each change goes back in one step, and Steps shows its old value again.</p>
+<p><strong>U3.</strong> Right-click a layer's number &gt; Delete layer. <em>See:</em> no question; the caption says "Layer N deleted. Ctrl+Z brings it back." Ctrl+Z. <em>See:</em> the layer is back. Break apart a polygon, then Ctrl+Z. <em>See:</em> the polygon is back whole in one step.</p>
+<p><strong>U4.</strong> Save As with a new name, change something, Ctrl+Z. <em>See:</em> the change goes; the figure keeps its new name.</p>
+<h2>Points</h2>
+<p><strong>P1.</strong> <em>See:</em> under Show All there is no Points Mode tick box.</p>
+<p><strong>P2.</strong> Two Parabolas. Rest the mouse on an arm of the one that is not chosen. <em>See:</em> a small black plus on the nail nearest the mouse (within the hit radius).</p>
+<p><strong>P3.</strong> Click there. <em>See:</em> a green dot the size of a handle, with a black ring (selected); the other layer is now the chosen one (its number highlighted, its sliders shown); the caption says "Green point on layer N".</p>
+<p><strong>P4.</strong> Arrow keys. <em>See:</em> the green point steps along its line one nail at a time, in the arrow's direction; with Shift, ten. On a ring (Mystic Rose, a circle scaffold) it goes on round past the start.</p>
+<p><strong>P5.</strong> Drag the green point. <em>See:</em> it jumps nail to nail along its line (never off it) with the plus on it. Delete. <em>See:</em> it goes. Escape, or a click on empty canvas, deselects a green point without deleting it.</p>
+<p><strong>P6.</strong> <em>See:</em> the handles of the layers that are not chosen show as pale red rings. Press one and drag. <em>See:</em> that layer becomes the chosen one and the handle follows the mouse, in one motion.</p>
+<p><strong>X1.</strong> Two Parabolas whose arms cross. <em>See:</em> a small purple ring with a cross where the chosen layer's arms cross the other's. Choose the other layer: the marks are for that one's crossings now. Two curves that only look as if they cross (their stitching crosses, their arms do not) get no mark.</p>
+<h2>Welds</h2>
+<p><strong>R1.</strong> Right-click a crossing mark. <em>See:</em> "Welded: layers 1, 2." and a dark disc. The chosen layer did not move; the other moved a little (a few pixels at most) so that its nearest nail lies exactly on the chosen layer's nail.</p>
+<p><strong>R2.</strong> Two Parabolas placed so their arms cross twice. Weld one crossing, then right-click the other. <em>See:</em> "Not welded: it would pull another weld apart." Nothing moves. (If the nails already meet at the second crossing it welds.)</p>
+<p><strong>R3.</strong> Right-click empty canvas. <em>See:</em> a message saying there is nothing to weld and that the stitching can't be welded. Two plain Lines crossing, right-click the crossing. <em>See:</em> the same kind of message: a Line's only points are its ends.</p>
+<p><strong>R4.</strong> Put a green point on a Parabola's arm where another layer's arm passes, and right-click the green point. <em>See:</em> it becomes a weld disc. Add a third Parabola whose arm passes through the weld and right-click the disc. <em>See:</em> "Welded: layers 1, 2, 3."</p>
+<p><strong>R5.</strong> Template... &gt; Artifacts &gt; Rectangle. Drag a Parabola's corner near the middle of a side and right-click there. <em>See:</em> the rectangle does not move; the Parabola's corner goes onto the side's nearest point, even though the Parabola is the chosen layer.</p>
+<p><strong>W2.</strong> Click a weld disc. <em>See:</em> a black ring round it; the caption names its layers. Delete. <em>See:</em> "Weld removed."; nothing moves.</p>
+<p><strong>W3.</strong> Drag a weld disc along one layer's arm. <em>See:</em> it moves nail to nail along that arm, and the other layer slides along with it, whole. Start a drag across the other way. <em>See:</em> now it goes along the other layer's arm and the first layer follows.</p>
+<p><strong>W4.</strong> Two layers welded at two places (R2 with nails that meet). Drag either disc, or use the arrow keys on it. <em>See:</em> "Not moved: it would pull another weld apart." and it stays.</p>
+<p><strong>W5.</strong> Drop a Line's end on another Line's end (an end-to-end join). Drag the joint. <em>See:</em> both Lines bend; the joint goes anywhere, not only along a line. Arrow keys after a click on it: 1 px nudges.</p>
+<p><strong>W6.</strong> Drag a Line's end near the middle of a Parabola's arm and right-click. Then drag the Line's end handle. <em>See:</em> it slides along the Parabola's arm.</p>
+<h2>Templates and output</h2>
+<p><strong>T1.</strong> Template... &gt; Guides &gt; Rectangle, then Artifacts &gt; Line. <em>See:</em> in the strip, under the numbered layers, a and b. Delete a, insert another template. <em>See:</em> it is a again.</p>
+<p><strong>T2.</strong> Caption <strong>v</strong> &gt; Save image for Snagit... and Final. <em>See:</em> the same nails as before Phase A4: green points and weld discs are in neither.</p>
+</body>
+</html>

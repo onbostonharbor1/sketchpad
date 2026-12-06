@@ -61,7 +61,7 @@ export function armInteractor(instance) {
         // Figures: true when a press at (x, y) belongs to the centroid, which
         // wins over a handle sitting under it.
         yieldTo: instance.yieldTo,
-        // Figures, Phase 8: snapshot the layer's welded discs just before a
+        // Figures, Phase 8: snapshot the layer's welded points just before a
         // handle moves, and let them follow just after. Undefined (the
         // Draw tab, or a layer with no welds) means moveHandle below does
         // nothing extra.
@@ -203,7 +203,7 @@ function activatePointPicker(points, config = {}) {
 
     // The one place a handle is moved, by drag or by arrow key. (x, y) is a
     // canvas position. Anything that must follow a handle (welds, Phase 8)
-    // hooks in here: beforeMove sees the layer's discs before the move,
+    // hooks in here: beforeMove sees the layer's points before the move,
     // afterMove after onUpdate has synced and redrawn it.
     // Both hooks are told which handle (i) is moving.
     function moveHandle(i, x, y) {

@@ -258,7 +258,7 @@ async function renderTarget(t) {
     uiState.figures.tabs[tabId] = { type: "figure", figure, preview: true, selectedPoint: null, centroidSelected: false };
     try {
       fig.rebuildInstances(tabId);
-      draw.redrawFigure(tabId);
+      draw.redrawFigure(tabId, { marks: false });     // the figure alone: no green points or weld discs
     } finally {
       delete uiState.figures.tabs[tabId];
     }

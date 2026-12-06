@@ -42,11 +42,17 @@ Save refuses to write a figure that fails the check, so every file on disk is we
 | `color` | The layer's identity colour (its number chip and discs), not its drawing colour. |
 | `params` | The object's settings, as the registry object keeps them. Includes `points`, the object's own copy of its handle positions, which mirrors named fields such as `pt1`. Readers should prefer the named fields. A `flatArtifact` layer carries its whole shape here (`title`, `segments` as `[u1, v1, u2, v2]` fractions of its box, `attach` as `[segment, t]`, `width`, `height`), so it never depends on the file it came from. |
 | `transform` | `{ angle, tx, ty }`: the layer moved and turned as a whole. |
+| `letter` | Optional (Phase A4, 6 December 2026). A template layer (`role` `"guide"` or `"scaffold"`) is shown by a letter, `"a"`, `"b"` ..., the lowest free one when it was made. Display only; points and welds still refer to the layer by index. Files without it get one when opened. |
 
 A layer's index in `layers` is permanent (layers are never removed), so points and welds refer to layers by index.
 `lid` is always `"L"` plus the index plus one.
 
-## Point (disc)
+## Point
+
+Since Phase A4 (6 December 2026) a point not in a weld is a green point, a marker on a nail; a point in a weld is one of
+its members. Points mode is gone, so new figures have only `anchored` and `handle` points; `free` points and the
+`feature`, `auto` and `slide` fields below are no longer written. An older file's `free` points are dropped when it is
+drawn, and `feature`, `auto` and `slide` are ignored. They stay in this list because the format only gains fields.
 
 | Kind | Fields | Meaning |
 |---|---|---|

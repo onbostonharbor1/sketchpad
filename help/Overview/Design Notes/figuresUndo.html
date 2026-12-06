@@ -3,12 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Undo in Figures: a Proposal</title>
+  <title>Undo in Figures: the Proposal, and as Built</title>
   <link rel="stylesheet" href="/help/help_treatise.css" />
 </head>
 <body>
 
-<h1>Undo in Figures: a Proposal</h1>
+<h1>Undo in Figures: the Proposal, and as Built</h1>
+
+<h2>As built (6 December 2026, Phase A4)</h2>
+<p>Built in <code>ui/figures/figureUndo.js</code> much as proposed below: a copy of the figure before each action, put back
+with <code>rebuildInstances</code> (Phase 10's rebuild path). Ctrl+Z undoes, Ctrl+Y and Ctrl+Shift+Z redo, and caption
+<b>v</b> &gt; Edit has Undo and Redo, greyed when there is nothing to do. One stack per figure subtab, 50 steps, not saved.
+The open questions were settled as proposed: 50 steps; a slider move is one step; built before Phase A4's interaction
+redo rather than with Phase 10.</p>
+<p>Where it differs from the proposal:</p>
+<ul>
+<li><b>Runs of one action</b> are one step by a key: calls of <code>rememberForUndo(tabId, key)</code> with the same key
+  less than 1.5 seconds apart. A drag calls it on every move, a run of arrow presses on every press, the colour chooser on
+  every change; each comes out as one step.</li>
+<li><b>Sliders</b>: the proposal said "when the slider is let go", but by then the figure has already changed. Instead a
+  copy is taken as the mouse or a key goes down on the controls (<code>armUndo</code>) and becomes a step only if a change
+  follows (<code>commitArmedUndo</code>).</li>
+<li><b>Compound actions</b> (Break apart, the Parabola button's insert and weld) are one step: <code>holdUndo</code>
+  switches steps off while they run.</li>
+<li><b>Refused actions</b> leave no step: a right-click weld that would pull another weld apart takes its own copy first
+  and pushes it only if it goes ahead (<code>rememberCopy</code>).</li>
+<li><b>The name stays.</b> Undo keeps the figure's current name and category, so a Save As is never undone; files already
+  written (Save, Flatten into artifact...) stay written.</li>
+<li><b>Delete layer</b> no longer asks first.</li>
+</ul>
+<p>The proposal follows as written, for the reasoning.</p>
+
+<h2>The proposal (27 October 2026)</h2>
 
 <p class="note">Written 27 October 2026 for discussion. Nothing here is built. Barry asked where undo came
 from: it came up while specifying the next weld pass (an accidental handle drop would weld, and there is

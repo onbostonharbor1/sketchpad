@@ -39,7 +39,7 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | A1 | Scaffold artifacts: templates that other layers weld to by being dropped on them (see "Phase A1: scaffold artifacts") | Built 2026-12-03 on `claude1`; hand checks in Home > To Do section 22; docs and help deferred |
 | A2 | Templates: Parabola button joins its corner; alignment grid guide with snapping (Shift drags freely); Flatten into artifact (one shape from a figure, four corners reshape it; `flatArtifact`, files in `utilities/artifacts/flat/`) | Built 2026-12-04 on `claude1`; hand checks in Home > To Do section 23; docs and help deferred |
 | A3 | 4 December batch: S15 node spacing (Spacing, Closest at), S19 side panels above the canvas, S20 Keep this layer on top removed, S21 reading places (keepScroll), S22 points-mode click welds and joins, S23 greyed caption buttons look greyed, S24 picture cards scroll after about six rows, S25 hint scripts in an overlay, S26 grouped Insert Object menu, S27 Curve artifact; To Do regrouped; docs, tutorials (23 new) and CLAUDE.md revised | Built 2026-12-04 on `claude/batch-dec4`, waiting for review and fast-forward into `claude1` |
-| A4 | Figures interaction redo, undo first: points mode goes; green points on nails; right-click welds at crossings; weld points slide along lines; any layer can be grabbed; templates attach by right-click (see "Phase A4") | Designed 2026-12-05; nothing built; waits for go |
+| A4 | Figures interaction redo, undo first: points mode goes; green points on nails; right-click welds at crossings; weld points slide along lines; any layer can be grabbed; templates attach by right-click (see "Phase A4") | Built 2026-12-06 on `claude/figures-redo` (on top of `claude/batch-dec4`); hand checks in Home > To Do section 13 and docs/CHECKLIST_A4.md; docs and tutorials revised |
 
 ## Remaining (decided with Barry, 3 December 2026)
 
@@ -64,7 +64,7 @@ reproduced above.
 Barry: "Every time I play with figures, it feels awkward. I think the best approach is to throw out the interaction
 model and create something different from scratch. We will substantially redo templates." How objects are placed on
 the canvas does not change, and neither does the layer model. Points mode mostly goes. One phase, undo first. Nothing
-here is built yet.
+here was built until Barry's go on 6 December; see "A4 as built" at the end of this section.
 
 Words used below:
 - **Nail**: one of the evenly spaced points of an infrastructure line, where stitch lines end and a nail goes in.
@@ -284,6 +284,53 @@ the spacing of what can be welded to is his.
 
 This goes on a branch (`claude/figures-redo`) from `claude1`, after A3 is fast-forwarded in. Undo comes first, then
 the hold (call 8), then the interaction and templates.
+
+### A4 as built (2026-12-06)
+
+Barry's answers to the last round (6 December): green points will become magic points later (deferred; "Creation of
+magic points" is an After release item); templates will be respecified later, so section 10 is a placeholder; a
+two-place weld refuses the move; crossing marks for the chosen layer only; lines lying on top of each other are
+theoretical (doing it for real would need point reuse); undo redraws the sliders and does not take back files; "nail"
+and "point" mean the same; rings wrap; accidental marks are fine; the caption names a selected weld's layers. Also new:
+template layers show as letters, a, b ..., after the numbered layers. Then "Execute" (build all of it, no hold after
+undo), and revise the help and tutorials.
+
+Built on `claude/figures-redo`, branched from `claude/batch-dec4` (A3 had not been fast-forwarded yet), in three
+commits: undo with the letters, the interaction model with points mode removed, then the tests.
+
+Where it differs from the note, or goes further (each easy to change):
+- **Template layers** keep their letter in `layer.letter` (the lowest free one when the layer is made). The strip lists
+  numbered layers, then lettered ones; the caption and the layer menu use the letter too (`layerLabel` in
+  `figureModel.js`).
+- **Right-click needs a nail within 40 px** of the weld point (`NAIL_REACH`, `figureWelds.js`). A plain Line's only
+  nails are its ends, so without this a right-click where two Lines cross dragged an end across the canvas.
+- **A Parabola corner** reached by a right-click weld brings the corner's other handle into the weld
+  (`cornerPartners`), as dropping a handle there always did, so the corner stays whole.
+- **A dissolved weld's last point goes too** (`removeFromWeld`): deleting a layer or pulling a handle loose would
+  otherwise leave stray green points.
+- **An end-to-end join** (every member at a handle) is selected by a click, so Delete removes it, but its arrow keys
+  nudge the handle 1 px as for any handle; it does not step along a line.
+- **Green point drags choose the layer at the end**: a green point on another layer becomes that layer's when you let
+  go, so the panel is not rebuilt mid-drag.
+- **The nail image** (Save image for Snagit) always uses the stitch ends. Until A4, a figure with any discs printed only
+  its discs; green points are markers, so that rule went.
+- **Templates (section 10)**: only what the new model forces. Scaffolds attach by right-click; the auto-weld on dropping
+  onto an outline or attach point, beads and the automatic discs are gone. `attachPoints()` and the hollow markers stay
+  until Barry respecifies templates; a flattened template's recorded places are not nails yet (call 7 waits).
+- **Undo** follows the 27 October proposal with two changes: a slider's step is taken when the mouse or a key goes down
+  on the controls (kept only if a change follows), and a refused right-click weld leaves no step (`rememberCopy`). Undo
+  keeps the figure's name and category, so a Save As is never undone.
+- **Points mode leftovers**: `figure.points` keeps `anchored` and `handle` points only; an older file's `free` points are
+  dropped when it is drawn. `figureMagic.js` keeps only the crossing marks.
+
+Files: new `ui/figures/figureUndo.js` and `ui/figures/figureNails.js`; `figurePointer.js` rewritten; `figureWelds.js`,
+`figureWeldMove.js`, `figureWeldModel.js`, `figureWeldMarks.js`, `figurePoints.js`, `figureMagic.js` cut down and
+extended; `interactor.js` gained `pressInteractor` and `clearInteractorSelection`; points-mode references gone from
+the rest.
+
+Tests: new stages `tests/stages/undo.mjs` and `tests/stages/interaction.mjs`; the scaffold, templates and 4 December
+stages attach by right-click; in `tests/tabSwitch.mjs` the points-mode stages are gone and the 7b, 7d, 8, delete-layer,
+save and nail-image stages use green points, right-click welds and stitch-end nails.
 
 ## Phase A1: scaffold artifacts (Barry, 2026-12-03)
 

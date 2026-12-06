@@ -40,7 +40,7 @@ nothing is missed, and the answer is exactly the every-pair answer (the tests ch
 
 <h2>What it returns</h2>
 <p><code>{ points, notes }</code>. Each point is <code>{ x, y, a, b }</code>; <code>a</code> and <code>b</code> name the two
-segments (path, segment number, and how far along, 0 to 1), so a disc on a crossing can find it again. <code>notes</code>
+segments (path, segment number, and how far along, 0 to 1), which the Figures crossing marks use. <code>notes</code>
 says when a limit cut the search short.</p>
 
 <h2>Where it is used</h2>
@@ -48,7 +48,7 @@ says when a limit cut the search short.</p>
 <li><b>Parametrics</b>, Show intersections: the old rule is kept (segments up to 2 apart not tested, 1% at each segment
 end not counted), and an object or script may pass <code>thing.intersections</code> to change any setting. Any note is kept
 in <code>thing.intersectionNotes</code>.</li>
-<li><b>Figures</b>, crossing marks (points mode): each arm against each other arm, ends that touch counted, named in
+<li><b>Figures</b>, crossing marks (since Phase A4 in normal mode, the chosen layer's arms against the other layers'): each pair of arms, ends that touch counted, named in
 order along the arm as before.</li>
 <li>Gallery scripts that carry their own copy of the old search (harmonograph, roseRhodena and others) are unchanged:
 they are Barry's playpen.</li>

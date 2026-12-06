@@ -21,7 +21,7 @@
    and bounding box.
 
    color is the layer's identity color: it fills the layer's number in the
-   strip and the layer's discs. It is not the color of the drawing. A new
+   strip and the layer's points. It is not the color of the drawing. A new
    layer takes the next color of LAYER_COLORS; right-click the number of
    a layer in the strip to pick another.
 
@@ -244,7 +244,7 @@ function wireInstance(tabId, instance, layer, index) {
   instance.getTransform  = () => layer.transform;
   instance.yieldTo       = (x, y) => centroidHit(uiState.figures.tabs[tabId], x, y);
   // Phase 8: a handle's own weld followers. beforeMove snapshots this
-  // layer's welded discs; afterMove (called once the drag has synced and
+  // layer's welded points; afterMove (called once the drag has synced and
   // redrawn the layer) compares and walks the weld graph outward.
   // weldSnapshot is a variable private to this one layer's callbacks
   // (a "closure"): each inserted layer has its own.
@@ -387,7 +387,7 @@ export function selectLayer(tabId, index) {
    ------------------------------------------------------------
    Deletes the active layer. Layer numbers never change, so the entry
    stays in figure.layers marked deleted (and hidden), and leaves
-   figure.drawOrder, the strip and every drawing. Its discs are
+   figure.drawOrder, the strip and every drawing. Its points are
    deleted; deletePoint takes each out of its weld. A weld whose
    members were all on this layer disappears with it; a weld that also
    reaches other layers keeps its other members, unless that leaves

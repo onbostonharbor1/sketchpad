@@ -166,7 +166,7 @@ async function writeFigureThumbnail(tabId, category, name) {
   const wasPreview = tabState.preview;
   try {
     tabState.preview = true;
-    redrawFigure(tabId);
+    redrawFigure(tabId, { marks: false });      // the figure alone: no green points or weld discs
     pngBase64 = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
   } finally {
     tabState.preview = wasPreview;

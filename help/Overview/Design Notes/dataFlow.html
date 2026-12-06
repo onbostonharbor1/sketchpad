@@ -388,7 +388,7 @@ fallback when there is no service. See <i>Lists from the folders</i>.</p>
 <p>Figures adds a fifth kind of data and a variation on the drawing loop.</p>
 <h3>E. Figure data (uiState.figures.tabs[tabId].figure)</h3>
 <ul>
-<li>Plain data: layers (registry id, parameters, color, visibility, transform), discs, welds, stacking order,
+<li>Plain data: layers (registry id, parameters, color, visibility, transform), points, welds, stacking order,
   active layer. Not saved to disk yet (Phase 10).</li>
 <li>Beside it, not in it: one live instance per layer (<code>tabState.instances</code>), a private copy of the
   registry object made with <code>Object.create</code>. A layer's <code>params</code> and its instance's
@@ -396,12 +396,12 @@ fallback when there is no service. See <i>Lists from the folders</i>.</p>
 </ul>
 <h3>Loop 5: the figure drawing loop</h3>
 <ol>
-<li>A control, handle, disc click or centroid drag changes the figure data (through the shared params, or
+<li>A control, handle, click on a nail or centroid drag changes the figure data (through the shared params, or
   directly).</li>
 <li><code>redrawFigure()</code> draws every visible layer bottom to top. While a layer draws,
   <code>drawState.transform</code> holds its transform and <code>drawLine</code> maps every line through it.</li>
-<li>Anchored discs are recomputed from their arm and fraction; then discs and weld marks are drawn.</li>
-<li>If the change moved welded discs, their partners on other layers are moved the same amount, and the
+<li>Points are recomputed from their arm and fraction; then green points, crossing marks and weld discs are drawn.</li>
+<li>If the change moved welded points, their partners on other layers are moved the same amount, and the
   figure is drawn once more.</li>
 </ol>
 <p>The rule from Loop 3 still holds inside each layer: the object's <code>draw()</code> reads its own elements.

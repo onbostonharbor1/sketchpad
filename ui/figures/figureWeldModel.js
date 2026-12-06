@@ -9,7 +9,7 @@
 
    Data (figure.welds, not yet saved -- Phase 10):
      figure.welds = [ { members: [ { layer, n }, ... ] } ]
-     members   the discs in the group, by their figure.points number.
+     members   the points in the group, by their figure.points number.
      Whether a group is satisfied (its members still coincide) is not
      stored at all. drawWeldMarks() works it out on every draw and
      shows an unsatisfied group with a red mark instead of a black one.
@@ -36,7 +36,7 @@ export const EPS = 0.5;
 /* ------------------------------------------------------------
    pointByN(figure, n)
    ------------------------------------------------------------ */
-/* pointByN: the figure's point (disc) with number n, or null. */
+/* pointByN: the figure's point with number n, or null. */
 export function pointByN(figure, n) {
   return figure.points.find((p) => p.n === n) || null;
 } // end pointByN

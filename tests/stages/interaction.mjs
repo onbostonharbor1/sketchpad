@@ -43,7 +43,8 @@ export async function run({ page, problems, newFigure }) {
   const parabola = (a, corner, b) => page.evaluate(async ([a, corner, b]) => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
     insertLayer(uiState.figures.activeSubtab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
-      line1_pt1: a, line1_pt2: corner, line2_pt1: { ...corner }, line2_pt2: b, points: [] } });
+      line1_pt1: a, line1_pt2: corner, line2_pt1: { ...corner }, line2_pt2: b, points: [],
+      numSteps: 20, truncate: 0, shorten: 0 } });       // set, not taken from the registry, which other stages may have changed
   }, [a, corner, b]);
   const state = () => page.evaluate(() => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab], f = t.figure;
@@ -155,7 +156,13 @@ export async function run({ page, problems, newFigure }) {
   s = await state();
   if (s.welds.length !== 1) say("the second join was not refused: " + JSON.stringify(s.welds));
   if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the refused join moved something: " + JSON.stringify(s.tx));
-  if (!/pull another weld apart/.test(s.note)) say("refusal note: " + s.note);
+  if (!/pull another weld apart/.test(s.note)) {
+    const why = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+      return { canvas: [window.drawCanvas.width, window.drawCanvas.height], hit: uiState.figures.hitRadius,
+               arms: t.instances.map((i) => (i.infrastructure ? i.infrastructure() : []).map((a) => [a.id, a.steps, a.from, a.to, a.a, a.b])),
+               welds: t.figure.welds, points: t.figure.points.map((p) => [p.n, p.layer, p.kind, p.arm, p.t, Math.round(p.x), Math.round(p.y)]) }; });
+    say("refusal note: " + s.note + " " + JSON.stringify(why));
+  }
 
   // Slide the weld along layer 1's line (horizontal): to the nail nearest (345, 402),
   // x = 343. Layer 1 stays; layer 2 follows whole, by (40, 0).

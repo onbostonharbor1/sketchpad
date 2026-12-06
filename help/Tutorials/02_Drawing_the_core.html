@@ -49,8 +49,7 @@ lands exactly over the line it belongs to. <code>resetCanvas</code> clears the s
 points (or two indexes into drawState.pts, turned into points by <code>numbersToPoints</code>). Then the time limit: <code>checkClock()</code>
 throws once a drawing has run too long (tutorial 17). Then the layer transform: the two ends are noted for the layer's
 bounds (<code>noteBounds</code>) and mapped through <code>drawState.transform</code> (<code>mapPoint</code>); outside a figure layer both do nothing. Then the
-print-aid collector: while a figure layer draws, each end is pushed to <code>drawState.collect</code>, which is how a figure without
-discs can still be printed. Then stepping (tutorial 6): count, record, draw only the first k, mark line k. Then Final mode:
+print-aid collector: while a figure layer draws, each end is pushed to <code>drawState.collect</code>, which is how a figure's nails are found for the image. Then stepping (tutorial 6): count, record, draw only the first k, mark line k. Then Final mode:
 if <code>drawState.final</code> is true, only the two end points are drawn as dots. Otherwise the line is stroked with its colour and
 width, inside ctx.save() and ctx.restore() so nothing leaks.</p><p>The rule that every registry object draws only through drawLine is what makes all of these features work everywhere at
 once. <b>Since 4 December:</b> <code>drawState.record</code>, when it is a list, gets every line <code>drawLine</code> draws, in canvas space, and <code>drawCircle</code> adds a circle as 48 short lines. Only Flatten into artifact sets it (Tutorial 23).</p></div>
