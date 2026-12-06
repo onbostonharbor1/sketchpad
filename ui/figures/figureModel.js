@@ -55,6 +55,13 @@
                     "guide", "scaffold" or "image". A layer's number is
                     its index plus one and never changes; a deleted
                     layer stays, marked deleted.
+                    letter (Phase A4, 2026-12-06): a template layer
+                    (role "guide" or "scaffold") is shown in the strip
+                    by a letter, "a", "b" ..., not its number, and
+                    after the numbered layers. The letter is the
+                    lowest one free when the layer is made, so a
+                    deleted template's letter is used again; the
+                    number stays the layer's real name.
      drawOrder   -- layer indices, top of the stack first. Kept
                     separate from layers so restacking never
                     renumbers anything.
@@ -69,6 +76,9 @@
    Exports:
      createEmptyFigure(name)
      newLayerFields(index, entry)
+     isTemplateLayer(layer)
+     nextTemplateLetter(figure)
+     layerLabel(figure, index)
      upgradeFigureV1(figure)
      checkFigureFormat(figure)
      snapshotOfFigure(figure)
@@ -160,6 +170,40 @@ export function newLayerFields(index, entry) {
 
 
 /* ============================================================
+   isTemplateLayer(layer) / nextTemplateLetter(figure) /
+   layerLabel(figure, index)
+   ------------------------------------------------------------
+   Template layers (guides and scaffolds) go by letters (Phase A4).
+   letterName(0) is "a", 25 "z", 26 "aa", 27 "ab" and so on.
+   layerLabel is what the strip, the caption and messages call a
+   layer: its letter if it is a template, otherwise its number.
+   ============================================================ */
+export function isTemplateLayer(layer) {
+  return !!layer && (layer.role === "guide" || layer.role === "scaffold");
+} // end isTemplateLayer
+
+function letterName(k) {
+  const a = "a".charCodeAt(0);
+  return k < 26 ? String.fromCharCode(a + k)
+                : letterName(Math.floor(k / 26) - 1) + String.fromCharCode(a + (k % 26));
+} // end letterName
+
+// The lowest letter not held by a template layer that still exists.
+export function nextTemplateLetter(figure) {
+  const used = new Set(figure.layers.filter((l) => !l.deleted && isTemplateLayer(l) && l.letter).map((l) => l.letter));
+  let k = 0;
+  while (used.has(letterName(k))) k++;
+  return letterName(k);
+} // end nextTemplateLetter
+
+export function layerLabel(figure, index) {
+  const layer = figure.layers[index];
+  if (isTemplateLayer(layer) && layer.letter) return layer.letter;
+  return String(index + 1);
+} // end layerLabel
+
+
+/* ============================================================
    upgradeFigureV1(figure)
    ------------------------------------------------------------
    Fills in any format field a figure is missing, with its default, so
@@ -179,6 +223,7 @@ export function upgradeFigureV1(figure) {
     if (layer.objectVersion   === undefined) layer.objectVersion   = 1;
     if (layer.role            === undefined) layer.role            = "stitch";
     if (layer.includeInOutput === undefined) layer.includeInOutput = true;
+    if (isTemplateLayer(layer) && !layer.deleted && !layer.letter) layer.letter = nextTemplateLetter(figure);
   });
   return figure;
 } // end upgradeFigureV1
@@ -221,6 +266,7 @@ export function checkFigureFormat(figure) {
     need(typeof l.includeInOutput === "boolean", at + "includeInOutput is not true or false");
     need(l.params && typeof l.params === "object", at + "no params");
     need(l.transform && typeof l.transform.angle === "number", at + "no transform");
+    if (l.letter !== undefined) need(typeof l.letter === "string" && /^[a-z]+$/.test(l.letter), at + "letter is not lower-case letters");
   });
   const numbers = new Set();
   for (const p of figure.points) {

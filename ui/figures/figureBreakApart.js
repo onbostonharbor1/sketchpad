@@ -12,6 +12,7 @@
    ============================================================ */
 
 import { insertLayer } from "./figureLayers.js";
+import { rememberForUndo, holdUndo } from "./figureUndo.js";
 
 
 /* ============================================================
@@ -51,15 +52,20 @@ export function breakApartLayer(tabId) {
   const layer  = figure.layers[index];
   const pieces = ts.instances[index].decompose();
 
-  layer.visible          = false;
-  ts.selectedPoint       = null;
-  ts.centroidSelected    = false;
+  // One undo step for the whole break (Phase A4): the inserts below would
+  // each be a step of their own otherwise.
+  rememberForUndo(tabId);
+  holdUndo(tabId, () => {
+    layer.visible          = false;
+    ts.selectedPoint       = null;
+    ts.centroidSelected    = false;
 
-  // insertLayer copies the transform ({ ...transform }), so the pieces
-  // can later be moved without moving each other or the hidden original.
-  for (const piece of pieces) {
-    insertLayer(tabId, piece.key, { params: piece.params, transform: layer.transform });
-  }
+    // insertLayer copies the transform ({ ...transform }), so the pieces
+    // can later be moved without moving each other or the hidden original.
+    for (const piece of pieces) {
+      insertLayer(tabId, piece.key, { params: piece.params, transform: layer.transform });
+    }
+  });
 
 } // end breakApartLayer
 

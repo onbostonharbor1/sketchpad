@@ -54,6 +54,7 @@ import {
 import { menuManager }        from "/ui/menuManager.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
+import { rememberForUndo, holdUndo, deactivateUndoKeys } from "./figureUndo.js";
 import { deactivatePointsInput } from "./figurePointer.js";
 import { deactivateCentroid }    from "./figureCentroid.js";
 import {
@@ -213,15 +214,19 @@ function addCaptionTools(tabId) {
     b.textContent = label;
     b.title = tip;
     b.onclick = () => {
-      insertLayer(tabId, key);
-      // The Parabola button's parabola comes with its corner joined (Barry,
-      // 2026-12-04): its two corner handles (1, line1_pt2, and 3, line2_pt1)
-      // are welded, as if the corner had been dropped on itself. The Draw
-      // tab's Parabola and the Insert panel's are not joined.
-      if (key === "parabola") {
-        const figure = uiState.figures.tabs[tabId].figure;
-        weldHandleDrop(tabId, figure.layers.length - 1, 1);
-      }
+      // One undo step for the insert and, for the Parabola, its joined corner.
+      rememberForUndo(tabId);
+      holdUndo(tabId, () => {
+        insertLayer(tabId, key);
+        // The Parabola button's parabola comes with its corner joined (Barry,
+        // 2026-12-04): its two corner handles (1, line1_pt2, and 3, line2_pt1)
+        // are welded, as if the corner had been dropped on itself. The Draw
+        // tab's Parabola and the Insert panel's are not joined.
+        if (key === "parabola") {
+          const figure = uiState.figures.tabs[tabId].figure;
+          weldHandleDrop(tabId, figure.layers.length - 1, 1);
+        }
+      });
     };
     mid.appendChild(b);
   }
@@ -487,6 +492,7 @@ export function closeTab(tabId) {
   disarmInteractor();
   deactivatePointsInput();
   deactivateCentroid();
+  deactivateUndoKeys();
 
   if (uiState.figures.activeSubtab === tabId) {
     switchToCategories();

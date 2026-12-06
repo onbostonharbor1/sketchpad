@@ -29,6 +29,8 @@ import { redrawFigure }           from "./figureDraw.js";
 import { selectLayer, setLayerVisible, LAYER_COLORS } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
+import { isTemplateLayer, layerLabel } from "./figureModel.js";
+import { rememberForUndo, armUndo, commitArmedUndo, activateUndoKeys } from "./figureUndo.js";
 
 
 /* ============================================================
@@ -59,12 +61,19 @@ export function renderLayerPanel(tabId) {
   const instances = tabState.instances || [];
 
   // ---- layer numbers in the strip ----------------------------------
+  // Object layers by number, then template layers (guides and scaffolds)
+  // by letter, a, b ... (Phase A4, 2026-12-06).
   if (strip) {
     strip.innerHTML = "";
 
-    figure.layers.forEach((layer, i) => {
+    const live      = figure.layers.map((layer, i) => i).filter((i) => !figure.layers[i].deleted);
+    const objects   = live.filter((i) => !isTemplateLayer(figure.layers[i]));
+    const templates = live.filter((i) => isTemplateLayer(figure.layers[i]))
+                          .sort((a, b) => layerLabel(figure, a).localeCompare(layerLabel(figure, b), "en", { numeric: true }));
 
-      if (layer.deleted) return;        // a deleted layer keeps its number but has no row
+    [...objects, ...templates].forEach((i) => {
+
+      const layer = figure.layers[i];
 
       const reg = window.drawRegistry?.[layer.id];
 
@@ -82,7 +91,7 @@ export function renderLayerPanel(tabId) {
 
       const num = document.createElement("span");
       num.className = "figure-layer-number";
-      num.textContent = String(i + 1);
+      num.textContent = layerLabel(figure, i);
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
@@ -97,6 +106,7 @@ export function renderLayerPanel(tabId) {
       // repaint is found afresh by its row's data-layer, not held from here.
       // Both events: some choosers send only change, when they close.
       const applyColor = () => {
+        rememberForUndo(tabId, "color:" + i);    // one step however long the chooser is dragged
         layer.color = picker.value;
         const chip = document.querySelector('#figure-sidebar .figure-layer-row[data-layer="' + i + '"] .figure-layer-number') || num;
         chip.style.background = layer.color;
@@ -161,6 +171,7 @@ export function renderLayerPanel(tabId) {
       drawRegistry:  active,           // controls come from the registry entry
       parameters:    active.params,
       redrawHandler: () => {
+        commitArmedUndo(tabId, "controls:" + activeIndex);   // Phase A4: the copy armed below becomes a step
         const snapshot = snapshotWeldMembers(figure, activeIndex);
         redrawFigure(tabId);
         propagateAfterChange(tabId, activeIndex, snapshot);
@@ -172,6 +183,11 @@ export function renderLayerPanel(tabId) {
       onParamChange: () => {}          // dirty tracking arrives with Save As
     };
     buildParameterControls(info, "tab-draw", true);
+    // Phase A4: a slider reports after it has changed the figure, so the copy
+    // for undo is taken as the mouse or a key goes down on the controls, and
+    // kept only if a change follows (figureUndo.js).
+    action.onpointerdown = () => armUndo(tabId);
+    action.onkeydown     = () => armUndo(tabId);
   }
 
   updateLayerInfo(tabId);
@@ -202,6 +218,7 @@ export function renderLayerPanel(tabId) {
   if (pointsMode) activatePointsInput(tabId, () => redrawFigure(tabId));
   else            activateLinesInput(tabId, () => redrawFigure(tabId));   // right-click a weld mark to remove it
   activateCentroid(tabId, () => redrawFigure(tabId));
+  activateUndoKeys(tabId);              // Ctrl+Z, Ctrl+Y (figureUndo.js)
 
 } // end renderLayerPanel
 
@@ -251,7 +268,7 @@ export function updateLayerInfo(tabId) {
   const reg = window.drawRegistry?.[layer.id];
   // · is the middle dot character.
   const ruler = rulerText(layer);       // a ruler shows its length here
-  label.textContent = "Layer " + (figure.activeLayer + 1) + " · " + (layer.params?.title || reg?.name || layer.id) + (ruler ? " · " + ruler : "");
+  label.textContent = "Layer " + layerLabel(figure, figure.activeLayer) + " · " + (layer.params?.title || reg?.name || layer.id) + (ruler ? " · " + ruler : "");
   box.checked  = layer.visible;
   box.disabled = false;
 

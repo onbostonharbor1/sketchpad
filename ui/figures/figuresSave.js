@@ -38,6 +38,7 @@ import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
 import { snapshotOfFigure, nextFigureTabId, upgradeFigureV1, checkFigureFormat } from "./figureModel.js";
+import { rememberForUndo } from "./figureUndo.js";
 import { reportError, reportProblems } from "/ui/errorReport.js";
 import { rebuildInstances } from "./figureLayers.js";
 import { redrawFigure }     from "./figureDraw.js";
@@ -320,6 +321,7 @@ export async function resetFigureTab(tabId) {
   upgradeFigureV1(saved);
   saved.name     = figure.name;
   saved.category = figure.category;
+  rememberForUndo(tabId);               // Phase A4: Ctrl+Z goes back to the changes Reset threw away
   tabState.figure           = saved;
   tabState.mode             = "lines";
   tabState.selectedPoint    = null;

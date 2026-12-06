@@ -77,6 +77,7 @@ import {
   rotateTransformAbout
 } from "/draw/drawTransform.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
+import { rememberForUndo } from "./figureUndo.js";
 
 const BOX_PAD     = 6;     // box margin around the bounds, canvas pixels
 const STEM        = 26;    // from the box's top edge up to the rotation handle
@@ -252,6 +253,7 @@ export function activateCentroid(tabId, redraw) {
   const setTransform = (ts, t) => {
     const layer      = activeLayer(ts);
     const layerIndex = ts.figure.activeLayer;
+    rememberForUndo(tabId, "transform:" + layerIndex);   // a drag or a run of arrow presses is one undo step
     const snapshot    = snapshotWeldMembers(ts.figure, layerIndex);
     if (!layer.transform) layer.transform = newTransform();
     Object.assign(layer.transform, t);

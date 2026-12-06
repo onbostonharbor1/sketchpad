@@ -78,9 +78,10 @@ import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform }     from "/draw/drawTransform.js";
-import { newLayerFields }   from "./figureModel.js";
+import { newLayerFields, isTemplateLayer, nextTemplateLetter } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
+import { rememberForUndo }  from "./figureUndo.js";
 
 // Experiment switch: true = the last layer clicked goes on top.
 // Identity colors handed out to layers in turn (dark enough for white text).
@@ -170,6 +171,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
 
   const entry = window.drawRegistry?.[registryKey];
   if (!entry) throw new Error("insertLayer: registry object not found: " + registryKey);
+  rememberForUndo(tabId);               // Phase A4: one undo step (a no-op inside holdUndo)
 
   // The registry entry is a shared singleton. Make a private instance.
   // Object.create(entry) makes a new, empty object that falls back on
@@ -207,6 +209,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   };
   if (role) layer.role = role;           // "guide" for a template (figureTemplates.js)
   else if (entry.scaffold) layer.role = "scaffold";   // a scaffold artifact is always scaffold (Phase A1)
+  if (isTemplateLayer(layer)) layer.letter = nextTemplateLetter(figure);   // shown as a, b ... (Phase A4)
   figure.layers.push(layer);
   tabState.instances.push(instance);
 
@@ -249,6 +252,8 @@ function wireInstance(tabId, instance, layer, index) {
   // layer's other handles (a tied corner travels together, Phase A1).
   let weldSnapshot = null;
   instance.beforeMove = (h) => {
+    // Phase A4: a drag, or a run of arrow presses, on one handle is one undo step.
+    rememberForUndo(tabId, "handle:" + index + ":" + h);
     weldSnapshot = snapshotWeldMembers(figure, index);
   };
   instance.afterMove = (h) => {
@@ -256,7 +261,9 @@ function wireInstance(tabId, instance, layer, index) {
   };
   // Phase A1: pressing a handle with Alt held pulls it loose from its welds.
   instance.onGrab = (h, { alt } = {}) => {
-    if (alt && detachHandle(tabId, index, h)) { showWeldNotice("Pulled loose."); redrawFigure(tabId); }
+    if (!alt) return;
+    rememberForUndo(tabId, "handle:" + index + ":" + h);   // the same step as the drag that follows
+    if (detachHandle(tabId, index, h)) { showWeldNotice("Pulled loose."); redrawFigure(tabId); }
   };
   // 2026-12-04: while a handle is dragged, the alignment grid pulls it onto
   // a line or intersection, unless something it would weld to is nearer
@@ -395,6 +402,7 @@ export function deleteLayer(tabId) {
 
   const index = figure.activeLayer;
   const layer = figure.layers[index];
+  rememberForUndo(tabId);
 
   // Collect the numbers first: deletePoint changes figure.points.
   const numbers = figure.points.filter((p) => p.layer === index).map((p) => p.n);
@@ -429,6 +437,7 @@ export function setLayerVisible(tabId, index, visible) {
   if (!tabState) return;
 
   const figure = tabState.figure;
+  rememberForUndo(tabId);
   figure.layers[index].visible = !!visible;
   tabState.centroidSelected = false;
 

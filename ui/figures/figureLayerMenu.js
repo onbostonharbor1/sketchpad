@@ -7,7 +7,8 @@
      before then they were in the caption menu):
        Color...                         the system color chooser
        Break apart                      Phase 7c
-       Delete layer                     asks first; there is no undo
+       Delete layer                     no question since Phase A4:
+                                        Ctrl+Z brings the layer back
 
    Two ways to open it:
      * right-click a layer's number in the strip by the canvas. That
@@ -32,6 +33,8 @@ import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
 import { deleteLayer }                    from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
+import { layerLabel }                     from "./figureModel.js";
+import { showWeldNotice }                 from "./figurePointer.js";
 
 
 /* getLayerMenuItems: the layer menu's items for the active layer of a
@@ -42,13 +45,12 @@ export function getLayerMenuItems(tabId) {
   const figure      = tabState && tabState.figure;
   const layerIndex  = figure ? figure.activeLayer : -1;
   const layer       = figure && layerIndex >= 0 ? figure.layers[layerIndex] : null;
-  const inPoints    = tabState && tabState.mode === "points";
   const layerName   = layer ? (layer.params?.title || window.drawRegistry?.[layer.id]?.name || layer.id) : "";   // a flattened template by its own name
 
   const colorItem = {
     label:    "Color...",
     disabled: !layer,
-    tooltip:  "The color of this layer's number and discs.",
+    tooltip:  "The color of this layer's number in the strip.",
     onClick:  () => {
       // The hidden color chooser sits in the layer's row in the strip.
       const n = uiState.figures.tabs[tabId]?.figure?.activeLayer;
@@ -58,29 +60,28 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
-  // Like Insert, not offered in points mode.
   const breakApartItem = {
     label:    "Break apart",
-    disabled: !(layer && !inPoints && canBreakApart(tabId)),
+    disabled: !(layer && canBreakApart(tabId)),
     tooltip:  "Replaces this object with its pieces, each on its own layer. The original is hidden.",
     onClick:  () => breakApartLayer(tabId)
   };
 
   const deleteItem = {
     label:    "Delete layer",
-    disabled: !(layer && !inPoints),
-    tooltip:  "Removes this layer and its discs. Welds to other layers keep their other members. Cannot be undone.",
+    disabled: !layer,
+    tooltip:  "Removes this layer and its points. Welds to other layers keep their other members. Ctrl+Z brings it back.",
     onClick:  () => {
+      // Phase A4: with undo there is no question first.
       const f = uiState.figures.tabs[tabId]?.figure;
       if (!f || f.activeLayer < 0) return;
-      const n = f.activeLayer + 1;
-      if (!window.confirm("Delete layer " + n + " and its points? This cannot be undone.")) return;
-      deleteLayer(tabId);
+      const name = layerLabel(f, f.activeLayer);
+      if (deleteLayer(tabId)) showWeldNotice("Layer " + name + " deleted. Ctrl+Z brings it back.");
     }
   };
 
   return [
-    { heading: layer ? "Layer " + (layerIndex + 1) + " · " + layerName : "No layer chosen" },
+    { heading: layer ? "Layer " + layerLabel(figure, layerIndex) + " · " + layerName : "No layer chosen" },
     colorItem,
     breakApartItem,
     deleteItem

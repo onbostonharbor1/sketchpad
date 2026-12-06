@@ -14,6 +14,8 @@
    it was one flat list of 23):
      Help, Notes          the shared items every tab has; grayed when
                           there is nothing to show
+     EDIT     Undo, Redo (figureUndo.js, Phase A4); grayed when there
+              is nothing to undo or redo
      FIGURE   Save, Save As... (figuresSave.js); Copy; Flatten into
               artifact... (figureFlatten.js, 2026-12-04); Archive, Reset
               (Archive and Reset need a saved figure); Show Script
@@ -52,6 +54,7 @@ import { redrawFigure }                    from "./figureDraw.js";
 import { saveFigureTab, saveFigureAs, isSavedFigure, copyFigureTab, resetFigureTab, archiveFigureTab } from "./figuresSave.js";
 import { hasUnsavedChanges }       from "./figureModel.js";
 import { flattenFigure }           from "./figureFlatten.js";
+import { undoFigure, redoFigure, canUndo, canRedo } from "./figureUndo.js";
 
 
 /* ============================================================
@@ -199,6 +202,20 @@ export async function getFiguresCaptionMenuItems(title) {
     }
   };
 
+  // Phase A4: undo and redo (figureUndo.js), also Ctrl+Z and Ctrl+Y.
+  const undoItem = {
+    label:    "Undo (Ctrl+Z)",
+    disabled: !canUndo(ts0),
+    tooltip:  "Takes back the last change to the figure. Files already written (Save, Flatten) stay written.",
+    onClick:  () => undoFigure(uiState.figures.activeSubtab)
+  };
+  const redoItem = {
+    label:    "Redo (Ctrl+Y)",
+    disabled: !canRedo(ts0),
+    tooltip:  "Puts back the change Undo took back.",
+    onClick:  () => redoFigure(uiState.figures.activeSubtab)
+  };
+
   const saveItem = {
     label:   "Save",
     tooltip: "Saves the figure. The first time it asks for a category and a name.",
@@ -248,6 +265,9 @@ export async function getFiguresCaptionMenuItems(title) {
   return [
     await makeHelpItem("figures", null),
     await makeNotesItem(null, title),
+    { heading: "Edit" },
+    undoItem,
+    redoItem,
     { heading: "Figure" },
     saveItem,
     saveAsItem,
