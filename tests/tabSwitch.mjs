@@ -2414,6 +2414,21 @@ stage = "grouped caption menu";
 
 /* Stages kept in their own files (tests/stages/, newest last), so each can
    also run alone: npm run test:stage -- <name>. */
+// A fresh page first (Phase A4, 6 December): earlier stages rewrite files that
+// Vite hot-reloads, after which a test's own import("/ui/figures/...") can get a
+// second copy of a module the page already holds, with its own listeners. The
+// stage files import Figures modules directly, so they start clean, as they do
+// when run alone (tests/tabStage.mjs).
+stage = "fresh page for the stage files";
+const loadedTwice = await page.evaluate(() => {
+  const names = performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /\/ui\/figures\/figurePointer\.js/.test(n));
+  return [...new Set(names)];
+});
+console.log("figurePointer.js loaded as: " + JSON.stringify(loadedTwice));
+await page.reload({ waitUntil: "networkidle" });
+await page.waitForTimeout(1500);
+await page.click("#figures-tab");
+await page.waitForTimeout(800);
 for (const file of STAGE_FILES) {
   const stageModule = await import("./stages/" + file);
   stage = stageModule.title;
