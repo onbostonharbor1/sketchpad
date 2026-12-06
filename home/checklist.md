@@ -11,26 +11,26 @@ already checks are left out.
 and section 13 is new: undo and the new way of working in Figures.
 
 ## 1. Starting up and the tests on the PC
-- [ ] SP2 With Sketchpad running, double-click sketchpad.bat again: the second window says a port is in use (5173 and 5174) and stops; the first Sketchpad is unaffected
-- [ ] SP3 With only the Node service left running (close the Vite window), run sketchpad.bat: the check names port 5174 and stops
-- [ ] SP4 Close Sketchpad's windows the way you normally do, then start again: it starts; if it says a port is busy, find the stray node in Task Manager and note how you closed the window (Add item)
-- [ ] T8 After an intended drawing change, the regression report shows approved, now, overlay, flicker and difference
-- [ ] T9 npm run test:stage lists the stages that run alone; npm run test:stage -- batch runs one in well under a minute and ends in PASS
+- [x] SP2 With Sketchpad running, double-click sketchpad.bat again: the second window says a port is in use (5173 and 5174) and stops; the first Sketchpad is unaffected
+- [x] SP3 With only the Node service left running (close the Vite window), run sketchpad.bat: the check names port 5174 and stops
+- [x] SP4 Close Sketchpad's windows the way you normally do, then start again: it starts; if it says a port is busy, find the stray node in Task Manager and note how you closed the window (Add item)
+- [x] T8 After an intended drawing change, the regression report shows approved, now, overlay, flicker and difference
+- [x] T9 npm run test:stage lists the stages that run alone; npm run test:stage -- batch runs one in well under a minute and ends in PASS
 
 ## 2. Every tab, menus and Commands
-- [ ] D3 On each tab, Commands (top left): Rebuild & Validate shows its report, Help closes the panel and opens help. Figures still has its two radius boxes, Utilities its timings
-- [ ] D4 Open the "v" menu on a Draw object, a pattern, a gallery script, a Home item and a utility: each has the items it had before, and Edit Manifest still works
-- [ ] B1 A greyed caption button looks greyed (pale text and border) and does not light up when the mouse rests on it
+- [x] D3 On each tab, Commands (top left): Rebuild & Validate shows its report, Help closes the panel and opens help. Figures still has its two radius boxes, Utilities its timings
+- [x] D4 Open the "v" menu on a Draw object, a pattern, a gallery script, a Home item and a utility: each has the items it had before, and Edit Manifest still works
+- [x] B1 A greyed caption button looks greyed (pale text and border) and does not light up when the mouse rests on it
 
 ## 3. Home and Help
-- [ ] H1 Home > To Do: scroll well down, go to another tab, come back to To Do: it opens where you were
-- [ ] H2 Home > Help: open a long tutorial and scroll halfway; open a reflection; go back to the tutorial: halfway again. Leave Home and come back: the same
-- [ ] H3 Home > Errors and Home > Notes keep their places the same way (for the session; a reload starts at the top)
+- [x] H1 Home > To Do: scroll well down, go to another tab, come back to To Do: it opens where you were
+- [x] H2 Home > Help: open a long tutorial and scroll halfway; open a reflection; go back to the tutorial: halfway again. Leave Home and come back: the same
+- [x] H3 Home > Errors and Home > Notes keep their places the same way (for the session; a reload starts at the top)
 
 ## 4. Draw
-- [ ] D2 Draw > Linked Circles > v > Step through the drawing, press |<: only the first circle shows, in red, and the words say "circle at ..., radius 100"
-- [ ] N9 Draw > Rose, Points 400, Stitch All pairs: a dense drawing well under 2 seconds; no red bar
-- [ ] D5 Draw > Chords in Ellipse: Spacing and Closest at (°) sliders; raise Spacing: the nodes crowd toward the left (180°) and spread toward the right, and the inner curve smooths; Closest at moves the crowded place round; Spacing 0 is as before
+- [x] D2 Draw > Linked Circles > v > Step through the drawing, press |<: only the first circle shows, in red, and the words say "circle at ..., radius 100"
+- [x] N9 Draw > Rose, Points 400, Stitch All pairs: a dense drawing well under 2 seconds; no red bar
+- [x] D5 Draw > Chords in Ellipse: Spacing and Closest at (°) sliders; raise Spacing: the nodes crowd toward the left (180°) and spread toward the right, and the inner curve smooths; Closest at moves the crowded place round; Spacing 0 is as before
 
 ## 5. Figures
 - [ ] FG1d A weld shows as a dark disc; on a handle, the handle's red dot sits inside it
@@ -84,8 +84,8 @@ and section 13 is new: undo and the new way of working in Figures.
 - [ ] C5 Figures > Save As... with a new category name: a new card appears in Figures > Categories
 
 ## 8. Patterns, Gallery and Utilities
-- [ ] I1a In 3D, scans, ideas or generative (no hint scripts) the Run script button is greyed and does not light up under the mouse
-- [ ] I5 On a picture with a hint script, Run script: an overlay opens, the drawing on the left and its sliders on the right, titled Hint script: and the picture's name; the sliders change the drawing
+- [x] I1a In 3D, scans, ideas or generative (no hint scripts) the Run script button is greyed and does not light up under the mouse
+- [x] I5 On a picture with a hint script, Run script: an overlay opens, the drawing on the left and its sliders on the right, titled Hint script: and the picture's name; the sliders change the drawing
 - [ ] I6 Close (x) the overlay: back to the picture, nothing else changed; Run script works again
 - [ ] I2 Spot-check a few hints in each Ideabook folder; the Notes item (caption menu v > Notes) shows what each guessed
 - [ ] I3 Read gallery/Ideabook/scripts/ideabookRoutines.js: its header lists every routine; everything draws through drawLine
@@ -104,8 +104,8 @@ and section 13 is new: undo and the new way of working in Figures.
 - [ ] N11 Patterns and gallery scripts you know, including slow ones, run as before; none says "Drawing stopped"
 
 ## 9. Help and tutorials (revised 4 December)
-- [ ] HT1 Home > Help > Tutorials: read the ones revised on 6 December (7 and 23 above all, then 1, 3, 5, 14 and 20); each matches what you see on screen
-- [ ] HT2 Home > Help > Build Documents: rebuilt; the Checking guide's ids match this list
+- [x] HT1 Home > Help > Tutorials: read the ones revised on 6 December (7 and 23 above all, then 1, 3, 5, 14 and 20); each matches what you see on screen
+- [x] HT2 Home > Help > Build Documents: rebuilt; the Checking guide's ids match this list
 
 ## 10. Decisions still yours
 - [ ] Q4 Templates still to spec: draggable alignment marks, the simplified-curve overlay, the settings page
