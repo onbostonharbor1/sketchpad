@@ -24,8 +24,10 @@
      * Drawing the figure                    -> figures/figureDraw.js
      * Layer strip, controls, arming         -> figures/figureLayerPanel.js
      * Break apart                           -> figures/figureBreakApart.js
-     * Discs (numbered points)               -> figures/figurePoints.js
-     * Mouse and keys in points mode         -> figures/figurePointer.js
+     * Points (green points, weld members)   -> figures/figurePoints.js
+     * Points along a layer's lines          -> figures/figureNails.js
+     * Mouse and keys                        -> figures/figurePointer.js
+     * Undo and redo                         -> figures/figureUndo.js
      * Moving and turning a whole layer      -> figures/figureCentroid.js
      * Welds: making them (clicks, drops)    -> figures/figureWelds.js
      * Welds: the data                       -> figures/figureWeldModel.js
@@ -220,12 +222,11 @@ function consumeLaunchIfForFigures() {
    Builds the Figures controls in the permanent #button div, under
    the Commands button, in this order:
      Show All checkbox      (figure subtabs only)
-     Points Mode checkbox   (figure subtabs only)
      Create Figure button   (Categories subtab only)
      Insert Object menu     (figure subtabs only)
    They are all built here once and shown or hidden per subtab by
-   updateFigureButtons() in figuresNav.js, which also wires the two
-   checkboxes and fills the list. Every element carries the class
+   updateFigureButtons() in figuresNav.js, which also wires the
+   checkbox and the menu. (The Points Mode checkbox went in Phase A4.) Every element carries the class
    "tab-extra" so clearDivs() removes them when another main tab
    is shown (CLAUDE.md: no ad hoc divs; #button is permanent).
    ------------------------------------------------------------ */
@@ -256,25 +257,6 @@ function setFiguresAction() {
   prevLabel.appendChild(prevCheck);
   prevLabel.appendChild(document.createTextNode(" Show All"));
   buttonDiv.appendChild(prevLabel);
-
-  // Points Mode checkbox (figure tabs only; wired in figuresNav.js). A label
-  // wraps the checkbox so the text is clickable too.
-  const brM = document.createElement("br");
-  brM.id = "figureBrMode";
-  brM.className = "tab-extra";
-  buttonDiv.appendChild(brM);
-
-  const modeLabel = document.createElement("label");
-  modeLabel.id        = "figureModeLabel";
-  modeLabel.className = "tab-extra";
-  modeLabel.title     = "Show only points. Click to place a point on the active layer; Delete removes the selected one. The object's handles still drag.";
-
-  const modeCheck = document.createElement("input");
-  modeCheck.type = "checkbox";
-  modeCheck.id   = "figureModeCheck";
-  modeLabel.appendChild(modeCheck);
-  modeLabel.appendChild(document.createTextNode(" Points Mode"));
-  buttonDiv.appendChild(modeLabel);
 
   const br = document.createElement("br");
   br.id = "figureBr1";

@@ -28,12 +28,11 @@
 
    Rules:
      * Only the active layer has a centroid, and only while it is visible.
-       Show All (preview), final mode and points mode hide it. Points mode
-       is left alone on purpose: the middle of a Line is both its centroid
-       and the natural place for a disc, and a click must reach the disc.
+       Show All (preview) and final mode hide it.
      * A press on the centroid or the rotation handle wins over an object
-       handle under it (centroidHit; the interactor asks).
-     * Selecting a layer, hiding it, or toggling points mode deselects.
+       handle, a green point or a weld under it (centroidHit; the
+       interactor and figurePointer.js ask).
+     * Selecting a layer, hiding it, or selecting a green point deselects.
        The selection is tabState.centroidSelected (not saved).
      * Not built: scaling, snapping the angle with Shift.
 
@@ -101,7 +100,6 @@ let controller = null;   // AbortController of the active listeners
 function geometry(ts) {
 
   if (!ts || !ts.figure || ts.preview || drawState.final) return null;
-  if (ts.mode === "points") return null;     // see "Rules" in the header
 
   const figure = ts.figure;
   const layer  = figure.layers[figure.activeLayer];

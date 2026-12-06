@@ -5,14 +5,16 @@
    full run (npm run test:tabs). Self-contained: it starts from a new
    figure and leaves nothing behind.
    ------------------------------------------------------------ */
-/* Phase A1 (2026-12-03): scaffold artifacts. Template... has Guides and
-   Artifacts; a handle dropped on a scaffold corner or outline attaches
-   (welds) by itself; moving or resizing the scaffold carries what is
-   attached; an outline attachment slides like a bead; Alt-drag pulls a
-   handle loose; right-clicking a weld mark in normal mode removes it; a
-   tied Parabola corner travels together; a grid carries every attached
-   layer; changing a polygon's sides warns; Utilities > Artifacts lists
-   and shows them; artifacts stay out of Draw, Insert and Patterns. */
+/* Phase A1 (2026-12-03), as changed by Phase A4 (2026-12-06): scaffold
+   artifacts. Template... has Guides and Artifacts; a handle dropped on a
+   scaffold's corner welds (ends are weld points); elsewhere on a scaffold
+   it attaches by right-click; moving or resizing the scaffold carries
+   what is attached; a weld part way along a side slides along it when
+   dragged; Alt-drag pulls a handle loose; a weld is clicked and deleted
+   with Delete; a tied Parabola corner travels together; a weld on a grid
+   point slides along its row; changing a polygon's sides warns;
+   Utilities > Artifacts lists and shows them; artifacts stay out of Draw,
+   Insert and Patterns. */
 
 export const title = "scaffold artifacts";
 
@@ -45,12 +47,14 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const groups = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect optgroup")].map((g) => g.label + ":" + [...g.children].map((o) => o.value).join(",")));
   if (groups.length !== 2 || !groups[0].startsWith("Guides:") || !/artifact:scaffoldRectangle.*artifact:scaffoldGrid.*artifact:boundingBox/.test(groups[1])) issues.push("template groups " + JSON.stringify(groups));
 
-  // Rectangle + Parabola: attach at a corner, follow, resize, bead, Alt, right-click.
+  // Rectangle + Parabola: weld at a corner, follow, resize, attach to a side by
+  // right-click, slide along it, Alt, Delete.
+  const rightClick = async (x, y) => { const p = await at(x, y); await page.mouse.click(...p, { button: "right" }); await page.waitForTimeout(300); };
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldRectangle"); await page.waitForTimeout(400);
   await plainParabola(); await page.waitForTimeout(400);
   await pull(50, 50, 255, 247);
   let s1 = await state();
-  if (s1.roles.join() !== "scaffold,stitch" || s1.welds !== 1 || s1.note !== "Attached." || !near(s1.h[1][0], { x: 250, y: 250 }) || !s1.points.every((p) => p.auto)) issues.push("attach corner " + JSON.stringify(s1));
+  if (s1.roles.join() !== "scaffold,stitch" || s1.welds !== 1 || s1.note !== "Welded." || !near(s1.h[1][0], { x: 250, y: 250 })) issues.push("attach corner " + JSON.stringify(s1));
   await pull(350, 350, 548, 453);
   await pick(0); await pull(550, 450, 600, 500);
   let s2 = await state();
@@ -61,31 +65,38 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await pick(1);
   const left = { x: (s3.h[0][0].x + s3.h[0][3].x) / 2, y: (s3.h[0][0].y + s3.h[0][3].y) / 2 };
   await pull(s3.h[1][1].x, s3.h[1][1].y, left.x + 6, left.y);
+  await rightClick(left.x + 6, left.y);
   let s4 = await state();
-  const bead = s4.points.find((p) => p.slide);
-  if (!bead || s4.note !== "Attached (slides)." || !near(s4.h[1][1], left, 1)) issues.push("attach to a side " + JSON.stringify({ note: s4.note, h: s4.h[1][1], left, bead }));
-  await pull(left.x, left.y, left.x + 30, left.y + 15);
+  if (s4.welds !== s3.welds + 1 || !/^Welded/.test(s4.note) || !near(s4.h[1][1], left, 1)) issues.push("attach to a side " + JSON.stringify({ note: s4.note, h: s4.h[1][1], left }));
+  // Drag the weld down the side: it slides along the side (the drag's direction),
+  // the parabola's corner handle follows, the rectangle stays.
+  await pull(left.x, left.y, left.x + 2, left.y + 40);
   let s5 = await state();
-  const b5 = s5.points.find((p) => p.slide);
-  if (!b5 || !near(s5.h[1][1], b5, 0.6) || Math.abs(s5.h[1][1].x - left.x) > 0.6) issues.push("bead slides along the side " + JSON.stringify({ h: s5.h[1][1], bead: b5, left }));
+  if (Math.abs(s5.h[1][1].x - left.x) > 0.6 || !(s5.h[1][1].y > left.y + 10) || JSON.stringify(s5.h[0]) !== JSON.stringify(s4.h[0])) {
+    issues.push("weld slides along the side " + JSON.stringify({ h: s5.h[1][1], left, rect: s5.h[0] }));
+  }
   await pull(s5.h[1][0].x, s5.h[1][0].y, s5.h[1][0].x - 60, s5.h[1][0].y - 60, true);
   let s6 = await state();
   if (s6.welds !== s5.welds - 1 || s6.note !== "Pulled loose." || s6.points.length !== s5.points.length - 2) issues.push("alt pulls loose " + JSON.stringify({ before: s5.welds, after: s6.welds, note: s6.note }));
-  const mark = s6.points.find((p) => p.layer === 0 && !p.slide);
-  const m = await at(mark.x, mark.y); await page.mouse.click(...m, { button: "right" }); await page.waitForTimeout(300);
+  // The side weld: a click selects it, Delete removes it.
+  const mark = s6.points.find((p) => p.layer === 0);
+  const m = await at(mark.x, mark.y); await page.mouse.click(...m); await page.waitForTimeout(250);
+  await page.keyboard.press("Delete"); await page.waitForTimeout(300);
   let s7 = await state();
-  if (s7.welds !== s6.welds - 1 || s7.note !== "Weld removed.") issues.push("right-click removes a weld " + JSON.stringify({ before: s6.welds, after: s7.welds, note: s7.note }));
+  if (s7.welds !== s6.welds - 1 || s7.note !== "Weld removed.") issues.push("Delete removes a weld " + JSON.stringify({ before: s6.welds, after: s7.welds, note: s7.note }));
 
-  // Circle / Ellipse: attach to the rim, slide, widen; the handle stays on the rim.
+  // Circle / Ellipse: attach to the rim by right-click, then slide round it: the
+  // parabola's end stays on the rim.
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldEllipse"); await page.waitForTimeout(400);
   await plainParabola(); await page.waitForTimeout(400);
-  await pull(350, 350, 552, 400);
-  await pull(550, 400, 560, 330);
-  await pick(0); await pull(550, 400, 600, 400);
-  const e = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const p = t.instances[0].params; return { c: p.center, rx: p.rx, ry: p.ry, h: t.instances[1].params.points[4] }; });
+  await pull(350, 350, 552, 404);
+  await rightClick(552, 404);
+  const w0 = (await state()).points.find((p) => p.layer === 0);
+  if (w0) await pull(w0.x, w0.y, 560, 330);
+  const e = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const p = t.instances[0].params; return { c: p.center, rx: p.rx, ry: p.ry, h: t.instances[1].params.points[4], welds: (t.figure.welds || []).length }; });
   const onRim = Math.abs(((e.h.x - e.c.x) / e.rx) ** 2 + ((e.h.y - e.c.y) / e.ry) ** 2 - 1);
-  if (Math.abs(e.rx - 200) > 0.5 || Math.abs(e.ry - 200) > 0.5 || onRim > 0.02 || e.h.y > 395) issues.push("ellipse rim bead " + JSON.stringify({ e, onRim }));
+  if (!w0 || e.welds !== 1 || onRim > 0.02 || e.h.y > 395) issues.push("ellipse rim slide " + JSON.stringify({ e, onRim }));
 
   // A tied Parabola corner travels together (fixed with this phase).
   await newFigure();
@@ -95,16 +106,21 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const tie = (await state()).h[0];
   if (!near(tie[1], tie[3])) issues.push("tied corner splits " + JSON.stringify(tie));
 
-  // Grid: two attachments; dragging one carries the grid and the other.
+  // Grid: both ends of a Line attached by right-click; dragging one along its row
+  // slides it to the next grid point, the grid and the other end stay.
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldGrid"); await page.waitForTimeout(400);
   await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
-  await pull(200, 200, 352, 348);
-  await pull(400, 400, 451, 452);
+  await pull(200, 200, 352, 348); await rightClick(352, 348);
+  await pull(400, 400, 451, 452); await rightClick(451, 452);
   const g0 = (await state()).h[1];
-  await pull(g0[0].x, g0[0].y, g0[0].x - 50, g0[0].y);
+  const grid0 = (await state()).h[0];
+  await pull(g0[0].x, g0[0].y, g0[0].x - 95, g0[0].y);     // grid points are 100 apart
   const g1 = (await state()).h[1];
-  if (!near(g1[0], { x: 300, y: 350 }, 1) || !near(g1[1], { x: 400, y: 450 }, 1) || !near(g1[2], { x: 350, y: 400 }, 1)) issues.push("grid carries both attachments " + JSON.stringify({ g0, g1 }));
+  const grid1 = (await state()).h[0];
+  if (!near(g0[0], { x: 350, y: 350 }, 1) || !near(g1[0], { x: 250, y: 350 }, 1) || !near(g1[1], { x: 450, y: 450 }, 1) || JSON.stringify(grid0) !== JSON.stringify(grid1)) {
+    issues.push("grid row slide " + JSON.stringify({ g0, g1 }));
+  }
 
   // Polygon: changing the sides warns. Bounding box (artifact): a scaffold rectangle.
   await newFigure();

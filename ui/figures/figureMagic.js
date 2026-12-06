@@ -1,224 +1,110 @@
 /* figureMagic.js
    ============================================================
-   Figures Tab -- Magic Points (Phase 8b)
+   Figures Tab -- Crossing Marks (Phase 8b; cut down in Phase A4)
    ============================================================
    Role:
-     Finds the points on a layer's infrastructure worth naming, beyond
-     the evenly spaced step points: places a disc (and so a nail, or a
-     weld) is most often wanted. Each one has a name that says what it
-     is, so a disc placed on it can find it again after the object
-     changes shape or step count.
+     Marks where the chosen layer's lines cross the lines of the other
+     visible layers: the places a right-click can weld (figureWelds.js
+     weldAtClick). Only the chosen layer's crossings are marked, so a
+     dense figure is not buried in marks (Barry, 2026-12-06).
 
-   Kinds, and their names:
-     mid <arm>             the middle of a straight arm
-     cross <lid>.<arm> #k  where this arm crosses another arm of a
-                           visible layer (its own layer's other arms
-                           included, but not itself); k counts along
-                           this arm
-     tip <arm> #k          a lobe tip: a point of a curve farther from
-                           the curve's centre than its neighbours
-     cusp <arm> #k         a sharp turn in a curve (more than 100 degrees)
-   "lid" is the other layer's permanent name (L1, L2 ...). Where two
-   magic points fall on the same spot, the more telling one is offered:
-   a crossing, then a cusp, then a tip, then a middle. Tips and
-   cusps are only looked for on arms made of a list of points (rings,
-   arcs, the Parametrics curve), never on straight arms.
+   The mark: a small purple ring with a cross in it, as points mode
+   used to show. Only infrastructure lines count -- the lines a
+   layer's points sit on -- never the stitching, so two curves that
+   visibly cross but whose lines do not get no mark (welding where
+   stitching crosses is an After release item). Lines that merely
+   meet at their ends (a corner, a weld) are not crossings, and nor
+   are lines lying on top of each other. Guides and the alignment
+   grid are left out. Worked out afresh on every redraw.
 
-   A magic candidate has the same shape as an ordinary one from
-   findCandidate(), plus its name: { layer, arm, t, x, y, feature }.
-   The disc made from it is an ordinary anchored disc that also
-   records feature (figurePoints.js refreshPoints() looks it up again
-   on every redraw and moves t to wherever the feature now is).
-
-   Circular imports: figurePoints.js imports this file and this file
-   imports armsOf and armPoint from it. Both are only used inside
-   function bodies, after both modules have loaded, so it is safe.
-
-   Marks (points mode): crossings, the intersections that are nail
-   candidates, are a purple ring with a cross; middles, tips and cusps
-   are open black diamonds.
+   History: Phase 8b's magic points (middles, crossings, lobe tips and
+   cusps as named places to put a disc) were removed in Phase A4,
+   since points now sit only on nails. "Creation of magic points" is
+   on the To Do list for after release; git has the old code.
 
    Exports:
-     magicCandidates(tabState, layerIndex)
-     findFeature(tabState, layerIndex, armId, feature)
-     drawMagicMarks(tabState)
+     chosenLayerCrossings(tabState)
+     drawCrossingMarks(tabState)
    ============================================================ */
 
 import { armsOf, armPoint } from "./figurePoints.js";
+import { layersTopFirst } from "./figureNails.js";
 import { findIntersections } from "/draw/intersections.js";
 
-const CUSP_DEGREES = 100;   // a turn sharper than this counts as a cusp
-const MAX_PER_KIND = 400;   // more tips or cusps than this: the curve is noise, not features
-const TIP_STANDOUT = 1.5;   // pixels: a tip must stand this far out from the points around it
-const TIP_SPAN     = 3;     // ... looking this many points either side
-const MARK_SIZE    = 5;     // half-width of the diamond drawn in points mode
-const INTERSECTION_COLOUR = "#a000c8";   // crossings get their own mark: a purple ring with a cross
+const MARK_SIZE = 5;                      // radius of the crossing mark
+const INTERSECTION_COLOUR = "#a000c8";    // purple
 
 
-// The arm as a list of canvas points, each with its t along the arm.
-// A straight arm is just its two ends; a list arm is its points from..to.
+// The arm as a list of canvas points. A straight arm is just its two
+// ends; a list arm is its points from..to.
 function polyline(arm, xform) {
-  if (!arm.points) {
-    return [{ t: 0, ...armPoint(arm, 0, xform) }, { t: 1, ...armPoint(arm, 1, xform) }];
-  }
+  if (!arm.points) return [armPoint(arm, 0, xform), armPoint(arm, 1, xform)];
   const out = [];
-  for (let i = arm.from; i <= arm.to; i++) out.push({ t: i / arm.steps, ...armPoint(arm, i / arm.steps, xform) });
+  for (let i = arm.from; i <= arm.to; i++) out.push(armPoint(arm, i / arm.steps, xform));
   return out;
 } // end polyline
 
 
-// Tips and cusps of one list arm, in order along it.
-function curveFeatures(arm, pts) {
-  const out = [];
-  if (!arm.points || pts.length < 8) return out;
-
-  const c = pts.reduce((s, p) => ({ x: s.x + p.x / pts.length, y: s.y + p.y / pts.length }), { x: 0, y: 0 });
-  const dist = pts.map((p) => Math.hypot(p.x - c.x, p.y - c.y));
-  const tips = [];
-  for (let j = 1; j < pts.length - 1; j++) {
-    if (!(dist[j] > dist[j - 1] && dist[j] >= dist[j + 1])) continue;
-    // A real lobe, not a wiggle: clearly farther out than the points around it.
-    let low = dist[j];
-    for (let k = Math.max(0, j - TIP_SPAN); k <= Math.min(pts.length - 1, j + TIP_SPAN); k++) low = Math.min(low, dist[k]);
-    if (dist[j] - low >= TIP_STANDOUT) tips.push(j);
-  }
-  if (tips.length >= 2 && tips.length <= MAX_PER_KIND) {
-    tips.forEach((j, k) => out.push({ t: pts[j].t, x: pts[j].x, y: pts[j].y, feature: "tip " + arm.id + " #" + (k + 1) }));
-  }
-
-  const cusps = [];
-  for (let j = 1; j < pts.length - 1; j++) {
-    const ax = pts[j].x - pts[j - 1].x, ay = pts[j].y - pts[j - 1].y;
-    const bx = pts[j + 1].x - pts[j].x, by = pts[j + 1].y - pts[j].y;
-    const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
-    if (la < 1e-9 || lb < 1e-9) continue;
-    const turn = Math.acos(Math.max(-1, Math.min(1, (ax * bx + ay * by) / (la * lb)))) * 180 / Math.PI;
-    if (turn > CUSP_DEGREES && (!cusps.length || j - cusps[cusps.length - 1] > 2)) cusps.push(j);
-  }
-  if (cusps.length && cusps.length <= MAX_PER_KIND) {
-    cusps.forEach((j, k) => out.push({ t: pts[j].t, x: pts[j].x, y: pts[j].y, feature: "cusp " + arm.id + " #" + (k + 1) }));
-  }
-  return out;
-} // end curveFeatures
-
-
-// Every crossing of one arm of the layer with the arms of every visible
-// layer, named by the other arm and counted along this arm.
-function crossings(tabState, layerIndex, arm, pts) {
+/* ============================================================
+   chosenLayerCrossings(tabState)
+   ------------------------------------------------------------
+   Every place where a line of the chosen layer crosses a line of
+   another usable layer (figureNails.js layersTopFirst), guides left
+   out: [{ x, y }]. Uses the grid search of draw/intersections.js,
+   one pair of lines at a time; ends that only touch are dropped.
+   ============================================================ */
+export function chosenLayerCrossings(tabState) {
   const figure    = tabState.figure;
   const instances = tabState.instances || [];
-  const found     = [];
+  const chosen    = figure.activeLayer;
+  const layers    = layersTopFirst(tabState);
+  if (!layers.includes(chosen)) return [];
 
-  figure.layers.forEach((layer, li) => {
-    if (!layer || layer.deleted || !layer.visible) return;
-    const xform = layer.transform || null;
-    for (const other of armsOf(instances[li])) {
-      // A curve crossing itself is not offered: a dense curve does so
-      // thousands of times (deferred in October, item I2).
-      if (li === layerIndex && other.id === arm.id) continue;
-      const qts  = polyline(other, xform);
-      const hits = [];
-      // The grid search of draw/intersections.js: this arm (path 0) against
-      // the other (path 1) only; ends that touch count, as before.
-      const result = findIntersections([pts, qts], { mode: "between", countEnds: true, mergeDistance: 0 });
-      for (const h of result.points) {
-        const mine = h.a.path === 0 ? h.a : h.b;                         // the crossing as seen on this arm
-        const j = mine.segment;
-        const t = pts[j].t + (pts[j + 1].t - pts[j].t) * mine.t;
-        if (hits.some((e) => Math.abs(e.t - t) < 1e-6)) continue;       // the same spot from two segments
-        hits.push({ t, x: h.x, y: h.y });
-      }
-      // Ends that merely meet (a corner, a weld) are not crossings.
-      const real = hits.filter((e) => e.t > 1e-6 && e.t < 1 - 1e-6);
-      real.sort((a, b) => a.t - b.t);
-      const tag = (layer.lid || "L" + (li + 1)) + "." + other.id;
-      real.forEach((e, k) => found.push({ ...e, feature: "cross " + tag + " #" + (k + 1) }));
-    }
-  });
-  return found;
-} // end crossings
-
-
-/* ============================================================
-   magicCandidates(tabState, layerIndex)
-   ------------------------------------------------------------
-   Every magic point on the layer's infrastructure, as candidates
-   { layer, arm, t, x, y, feature }.
-   ============================================================ */
-export function magicCandidates(tabState, layerIndex) {
-  const figure   = tabState.figure;
-  const layer    = figure.layers[layerIndex];
-  const instance = (tabState.instances || [])[layerIndex];
-  if (!layer || layer.deleted) return [];
-  const xform = layer.transform || null;
-  const out = [];
-
-  for (const arm of armsOf(instance)) {
-    const pts = polyline(arm, xform);
-    const put = (c) => out.push({ layer: layerIndex, arm: arm.id, t: c.t, x: c.x, y: c.y, feature: c.feature });
-    if (!arm.points) {
-      const half = Math.round(0.5 * arm.steps);
-      if (half >= arm.from && half <= arm.to) {
-        const m = armPoint(arm, 0.5, xform);
-        put({ t: 0.5, x: m.x, y: m.y, feature: "mid " + arm.id });
+  const others = layers.filter((li) => li !== chosen && figure.layers[li].role !== "guide");
+  const found  = [];
+  for (const arm of armsOf(instances[chosen])) {
+    const pts = polyline(arm, figure.layers[chosen].transform || null);
+    for (const li of others) {
+      for (const other of armsOf(instances[li])) {
+        const qts    = polyline(other, figure.layers[li].transform || null);
+        const result = findIntersections([pts, qts], { mode: "between", countEnds: true, mergeDistance: 0 });
+        for (const h of result.points) {
+          // An end of either line touching the other is a meeting, not a crossing.
+          const ends = [pts[0], pts[pts.length - 1], qts[0], qts[qts.length - 1]];
+          if (ends.some((e) => Math.hypot(e.x - h.x, e.y - h.y) < 1e-6)) continue;
+          if (!found.some((f) => Math.hypot(f.x - h.x, f.y - h.y) < 0.5)) found.push({ x: h.x, y: h.y });
+        }
       }
     }
-    curveFeatures(arm, pts).forEach(put);
-    crossings(tabState, layerIndex, arm, pts).forEach(put);
   }
-  return out;
-} // end magicCandidates
+  return found;
+} // end chosenLayerCrossings
 
 
 /* ============================================================
-   findFeature(tabState, layerIndex, armId, feature)
+   drawCrossingMarks(tabState)
    ------------------------------------------------------------
-   Where the named feature is now on that arm, as t, or null if the
-   object no longer has it (the other layer moved away, say).
+   A small purple ring with a cross on each crossing of the chosen
+   layer, on the main canvas.
    ============================================================ */
-export function findFeature(tabState, layerIndex, armId, feature) {
-  const hit = magicCandidates(tabState, layerIndex).find((c) => c.arm === armId && c.feature === feature);
-  return hit ? hit.t : null;
-} // end findFeature
-
-
-/* ============================================================
-   drawMagicMarks(tabState)
-   ------------------------------------------------------------
-   In points mode, a small open diamond on every magic point of the
-   active layer, so it is visible where a click will land on one.
-   ============================================================ */
-export function drawMagicMarks(tabState) {
-  const figure = tabState.figure;
-  if (tabState.mode !== "points" || figure.activeLayer < 0) return;
-  const layer = figure.layers[figure.activeLayer];
-  if (!layer || !layer.visible) return;
+export function drawCrossingMarks(tabState) {
+  const crossings = chosenLayerCrossings(tabState);
+  if (!crossings.length) return;
 
   ctx.save();
   ctx.lineWidth   = 1.3;
-  ctx.strokeStyle = "#000000";
+  ctx.strokeStyle = INTERSECTION_COLOUR;
   ctx.fillStyle   = "#ffffff";
-  for (const c of magicCandidates(tabState, figure.activeLayer)) {
+  const d = MARK_SIZE * 0.7;
+  for (const c of crossings) {
     ctx.beginPath();
-    if (String(c.feature).startsWith("cross")) {
-      // An intersection (a nail candidate, Tier A): a purple ring with a cross in it.
-      ctx.strokeStyle = INTERSECTION_COLOUR;
-      ctx.arc(c.x, c.y, MARK_SIZE, 0, 2 * Math.PI);
-      ctx.fill();
-      ctx.moveTo(c.x - MARK_SIZE * 0.7, c.y - MARK_SIZE * 0.7); ctx.lineTo(c.x + MARK_SIZE * 0.7, c.y + MARK_SIZE * 0.7);
-      ctx.moveTo(c.x + MARK_SIZE * 0.7, c.y - MARK_SIZE * 0.7); ctx.lineTo(c.x - MARK_SIZE * 0.7, c.y + MARK_SIZE * 0.7);
-      ctx.stroke();
-      ctx.strokeStyle = "#000000";
-      continue;
-    }
-    // Any other magic point (middle, tip, cusp): an open diamond.
-    ctx.moveTo(c.x, c.y - MARK_SIZE); ctx.lineTo(c.x + MARK_SIZE, c.y);
-    ctx.lineTo(c.x, c.y + MARK_SIZE); ctx.lineTo(c.x - MARK_SIZE, c.y);
-    ctx.closePath();
+    ctx.arc(c.x, c.y, MARK_SIZE, 0, 2 * Math.PI);
     ctx.fill();
+    ctx.moveTo(c.x - d, c.y - d); ctx.lineTo(c.x + d, c.y + d);
+    ctx.moveTo(c.x + d, c.y - d); ctx.lineTo(c.x - d, c.y + d);
     ctx.stroke();
   }
   ctx.restore();
-} // end drawMagicMarks
+} // end drawCrossingMarks
 
 // end figureMagic.js

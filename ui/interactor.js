@@ -1,5 +1,20 @@
 /* ===========================================================
    interactor.js – Unified Interaction Manager
+   ===========================================================
+   Drags the handles (params.points) of one armed object at a time:
+   the Draw tab's object, a gallery script's, or the chosen layer in
+   Figures. A pressed handle is selected; the arrow keys nudge it
+   (1 px, 10 with Shift). Every move goes through moveHandle.
+
+   Figures (Phase A4) also uses:
+     pressInteractor(x, y, alt)   start a drag at (x, y) as if the
+                                  mouse had gone down there: a press on
+                                  another layer's handle makes that
+                                  layer the chosen one, arms it, and
+                                  hands the same press on, so one
+                                  motion switches layers and drags
+     clearInteractorSelection()   a green point or weld was selected
+                                  instead, so the arrow keys are theirs
    =========================================================== */
 import { canvasLayerManager } from "./canvasLayerManager.js";
 import { uiState } from "/ui/uiState.js";
@@ -14,6 +29,8 @@ export const PointPickerPresets = {
 
 let deactivateCurrent = null;
 let renderCurrent     = null;   // redraws the armed object's handles, or null
+let pressCurrent      = null;   // presses at a canvas point, as a mouse-down would, or null
+let clearSelCurrent   = null;   // clears the selected handle, or null
 
 /* ===========================================================
    DRAW SIDE: Coordination Logic
@@ -100,6 +117,17 @@ export function armInteractor(instance) {
 // turning a whole layer).
 export function refreshInteractor() {
     if (renderCurrent) renderCurrent();
+}
+
+// Figures (Phase A4): a press at (x, y), canvas space, handed on from
+// figurePointer.js after it armed another layer. True if a handle was hit.
+export function pressInteractor(x, y, alt = false) {
+    return pressCurrent ? pressCurrent({ x, y }, alt) : false;
+}
+
+// Figures (Phase A4): forget the selected handle.
+export function clearInteractorSelection() {
+    if (clearSelCurrent) clearSelCurrent();
 }
 
 export function disarmInteractor() {
@@ -225,8 +253,12 @@ function activatePointPicker(points, config = {}) {
         // Left button only. A right-click (Figures: weld) must not grab a
         // handle, or the smallest hand jitter drags it to the cursor.
         if (e.button !== 0) return;
+        pressAt(getCanvasCoords(e), e.altKey);
+    };
 
-        const mouse = getCanvasCoords(e);
+    // A press at a canvas point: grab the handle there, or clear the
+    // selection. Returns true if a handle was grabbed.
+    function pressAt(mouse, alt) {
 
         // The centroid (Figures) outranks a handle under it. Let it have the press.
         if (settings.yieldTo && settings.yieldTo(mouse.x, mouse.y)) {
@@ -235,7 +267,7 @@ function activatePointPicker(points, config = {}) {
                 selectedIndex = null;
                 render();
             }
-            return;
+            return false;
         }
 
         for (let i = 0; i < points.length; i++) {
@@ -245,9 +277,9 @@ function activatePointPicker(points, config = {}) {
                 draggedIndex  = i;
                 selectedIndex = i;
                 dragMoved     = false;
-                if (settings.onGrab) settings.onGrab(i, { alt: e.altKey });
+                if (settings.onGrab) settings.onGrab(i, { alt });
                 render();
-                return;
+                return true;
             }
         }
         // A press anywhere else clears the selection.
@@ -255,7 +287,8 @@ function activatePointPicker(points, config = {}) {
             selectedIndex = null;
             render();
         }
-    };
+        return false;
+    }
 
     const handleMouseMove = (e) => {
         const mouse = getCanvasCoords(e);
@@ -329,11 +362,19 @@ function activatePointPicker(points, config = {}) {
 
     // Initial render call to show dots immediately
     render();
-    renderCurrent = render;
+    renderCurrent   = render;
+    pressCurrent    = pressAt;
+    clearSelCurrent = () => {
+        if (selectedIndex === null) return;
+        selectedIndex = null;
+        render();
+    };
 
     // The cleanup function returned to 'deactivateCurrent'
     return () => {
-        renderCurrent = null;
+        renderCurrent   = null;
+        pressCurrent    = null;
+        clearSelCurrent = null;
         controller.abort();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         canvas.style.display = "none";

@@ -255,7 +255,7 @@ async function renderTarget(t) {
     const draw = await import("/ui/figures/figureDraw.js");
     const tabId = "tab-thumbnail-temp";
     prepareSharedCanvas();
-    uiState.figures.tabs[tabId] = { type: "figure", figure, mode: "lines", preview: true, selectedPoint: null, centroidSelected: false };
+    uiState.figures.tabs[tabId] = { type: "figure", figure, preview: true, selectedPoint: null, centroidSelected: false };
     try {
       fig.rebuildInstances(tabId);
       draw.redrawFigure(tabId);

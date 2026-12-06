@@ -11,13 +11,13 @@
      sheets and calibration line, Save template as one SVG, Print
      size, and the nail spacing check.
 
-   Nails. Every disc on a layer that goes into the image is a nail, with
-   three rules: the discs of one weld group are one nail; discs that sit
-   on the same spot without being welded are also one nail; and a
-   figure with no discs at all uses the stitch ends instead (the points
-   Final mode shows). A layer goes in when it is not deleted, its role
-   is "stitch", and includeInOutput is true (layer menu > Leave layer
-   out of image). Hidden layers still go in (hiding is for editing).
+   Nails: the stitch ends of every layer that goes into the image (the
+   points Final mode shows), stitch ends on the same spot counted once.
+   Green points and weld points are markers for working, not nails, so
+   they change nothing here (Phase A4, 2026-12-06; until then, a figure
+   with discs printed only its discs). A layer goes in when it is not
+   deleted, its role is "stitch", and includeInOutput is true. Hidden
+   layers still go in (hiding is for editing).
 
    The picture. About IMAGE_SIZE pixels on its longer side, white, each
    nail a thin crosshair: when Snagit enlarges the picture a filled dot
@@ -70,55 +70,21 @@ function groupBySpot(points) {
 /* ============================================================
    nailsOf(tabState)
    ------------------------------------------------------------
-   { source: "discs" | "stitch ends", nails: [{ x, y, label }],
-     coincident: <how many unwelded discs shared a spot> }.
-   x, y are canvas pixels. label is the disc numbers ("3" or "3+7"),
-   or "" for stitch ends. fresh: false uses the stitch ends from the
-   last redraw instead of redrawing (for use during a redraw).
+   { source: "stitch ends", nails: [{ x, y, label }] }, x and y in
+   canvas pixels, label "". Hidden layers are not drawn while editing,
+   so the figure is drawn once with every layer shown to collect the
+   stitch ends, then drawn as it was. fresh: false uses the stitch
+   ends from the last redraw instead (for use during a redraw).
    ============================================================ */
 export function nailsOf(tabState, { fresh = true } = {}) {
-  const figure = tabState.figure;
-  const layers = new Set(includedLayers(figure));
-  const discs  = figure.points.filter((p) => layers.has(p.layer));
-
-  if (discs.length) {
-    // A weld group is one nail, wherever its first member is.
-    const inWeld = new Map();
-    for (const w of (figure.welds || [])) for (const m of w.members) inWeld.set(m.n, w);
-    const units = [];
-    const seenWeld = new Set();
-    for (const p of discs) {
-      const w = inWeld.get(p.n);
-      if (w) {
-        if (seenWeld.has(w)) continue;
-        seenWeld.add(w);
-        const members = w.members.map((m) => m.n).filter((n) => discs.some((d) => d.n === n));
-        units.push({ x: p.x, y: p.y, numbers: members, welded: true });
-      } else {
-        units.push({ x: p.x, y: p.y, numbers: [p.n], welded: false });
-      }
-    }
-    // Unwelded discs on one spot are one nail too (decision G-3), counted.
-    const groups = groupBySpot(units);
-    let coincident = 0;
-    const nails = groups.map((g) => {
-      if (g.members.length > 1) coincident += g.members.length - 1;
-      const numbers = g.members.flatMap((u) => u.numbers).sort((a, b) => a - b);
-      return { x: g.x, y: g.y, label: numbers.join("+") };
-    });
-    return { source: "discs", nails, coincident };
-  }
-
-  // No discs: the stitch ends of the layers that go into the image. Hidden layers are not
-  // drawn while editing, so draw once with every layer shown to collect them.
-  // (Not when called during a redraw, fresh: false, which would loop.)
+  const layers = new Set(includedLayers(tabState.figure));
   const tabId = fresh ? Object.keys(uiState.figures.tabs).find((k) => uiState.figures.tabs[k] === tabState) : null;
   const wasPreview = tabState.preview;
   if (tabId) { tabState.preview = true; redrawFigure(tabId, { dim: false }); }
   const ends = [];
   for (const i of layers) ends.push(...(tabState.instances?.[i]?.stitchEnds || []));
   if (tabId) { tabState.preview = wasPreview; redrawFigure(tabId); }
-  return { source: "stitch ends", nails: groupBySpot(ends).map((g) => ({ x: g.x, y: g.y, label: "" })), coincident: 0 };
+  return { source: "stitch ends", nails: groupBySpot(ends).map((g) => ({ x: g.x, y: g.y, label: "" })) };
 } // end nailsOf
 
 
@@ -166,7 +132,7 @@ export function saveNailImage(tabId) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts || !ts.figure) return null;
   const image = nailImage(ts);
-  if (!image) { window.alert("The figure has no nails: no discs or stitches on layers that go into the image."); return null; }
+  if (!image) { window.alert("The figure has no nails: no stitches on layers that go into the image."); return null; }
   image.canvas.toBlob((blob) => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);

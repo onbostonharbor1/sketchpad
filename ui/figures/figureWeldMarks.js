@@ -1,76 +1,109 @@
 /* figureWeldMarks.js
    ============================================================
-   Figures Tab -- Weld Marks (Phase 8)
+   Figures Tab -- Weld Discs and the Small Plus (Phase 8; Phase A4)
    ============================================================
    Role:
-     Draws one plus mark per weld group on the main canvas. Moved here
-     from figureWelds.js (2026-11-01), unchanged.
+     Draws one disc per weld on the main canvas, and the small plus
+     that shows which nail the mouse is on.
 
-   Why the weld mark is large: the mark is drawn on the main canvas,
-   but the handles are drawn on the interaction layer above it. With
-   arms 5 long, a weld on a handle had the handle's dot (radius 5) right
-   on top of the + and only the white halo showed, as a ring. The arms
-   are now 10 (Phase 8 next pass), so the + reaches past the dot.
+   The weld disc (Phase A4, Barry 2026-12-05: "the disc used
+   previously can be the indicator"): dark, with a white rim, red while
+   the weld's members have come apart. The selected weld has a black
+   ring outside it. A handle in the weld is drawn over it on the
+   interaction layer (a red dot in a dark ring).
+
+   The small plus (until Phase A4 it was the weld mark): it marks a
+   nail -- the one under the mouse, where a click would put a green
+   point, and the one a dragged point will land on. It goes on the
+   "nodes" overlay canvas (canvasLayerManager.js), which nothing else in
+   Figures uses, so it can come and go without redrawing the figure.
 
    Exports:
      drawWeldMarks(tabState)
+     showPlus(x, y), clearPlus()
+     WELD_DISC_RADIUS
    ============================================================ */
 
-import { EPS, pointByN } from "./figureWeldModel.js";
+import { canvasLayerManager } from "/ui/canvasLayerManager.js";
+import { weldPlace, weldIsMet } from "./figureWeldModel.js";
 
-// The mark is drawn on the main canvas, and a handle's dot (radius 5) is
-// drawn over it on the interaction layer. Its arms reach well past the dot,
-// so a weld on a handle still reads as a plus, not a ring.
-const MARK_RADIUS = 11;  // the plus mark's white halo
-const MARK_ARM    = 10;  // the plus mark's arm length
+export const WELD_DISC_RADIUS = 9;
+const WELD_COLOR   = "#333333";
+const UNMET_COLOR  = "#d00000";
+const SELECT_GAP   = 4;     // the selected weld's black ring, outside the disc
+const PLUS_HALO    = 8;     // the small plus: its white backing
+const PLUS_ARM     = 7;     // and its arms
 
 
 /* ============================================================
    drawWeldMarks(tabState)
    ------------------------------------------------------------
-   One mark per weld group, at any one member's position (all of a
-   satisfied group's members coincide): a black plus on a white halo,
-   or red while the group's members have drifted apart (unsatisfiable
-   this drag). Figured fresh every call, nothing is stored.
+   One disc per weld, at its first member's spot (all of a whole
+   weld's members are there). A weld none of whose layers is visible
+   is not drawn. Figured fresh every call, nothing is stored.
    ============================================================ */
 export function drawWeldMarks(tabState) {
 
   const figure = tabState.figure;
   if (!figure.welds || !figure.welds.length) return;
 
+  ctx.save();
   for (const weld of figure.welds) {
-    const pts = weld.members.map((m) => pointByN(figure, m.n)).filter(Boolean);
-    if (!pts.length) continue;
-
-    const visible = pts.some((p) => figure.layers[p.layer]?.visible);
+    const at = weldPlace(figure, weld);
+    if (!at) continue;
+    const visible = weld.members.some((m) => figure.layers[m.layer]?.visible && !figure.layers[m.layer]?.deleted);
     if (!visible) continue;
 
-    // every(...) is true only if the test holds for every member: here,
-    // all within half a pixel of the first one.
-    const satisfied = pts.every((p) =>
-      Math.hypot(p.x - pts[0].x, p.y - pts[0].y) <= EPS
-    );
+    ctx.beginPath();
+    ctx.arc(at.x, at.y, WELD_DISC_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle   = weldIsMet(figure, weld) ? WELD_COLOR : UNMET_COLOR;
+    ctx.fill();
+    ctx.lineWidth   = 1.5;
+    ctx.strokeStyle = "white";
+    ctx.stroke();
 
-    drawPlusMark(pts[0].x, pts[0].y, satisfied ? "#000000" : "#d00000");
+    // some(...) is true if the test holds for any member.
+    if (weld.members.some((m) => m.n === tabState.selectedPoint)) {
+      ctx.beginPath();
+      ctx.arc(at.x, at.y, WELD_DISC_RADIUS + SELECT_GAP, 0, Math.PI * 2);
+      ctx.lineWidth   = 1.5;
+      ctx.strokeStyle = "black";
+      ctx.stroke();
+    }
   }
+  ctx.restore();
 
 } // end drawWeldMarks
 
 
-/* drawPlusMark: a weld mark: a white disc with a plus in the given colour. */
-function drawPlusMark(x, y, color) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x, y, MARK_RADIUS, 0, Math.PI * 2);
-  ctx.fillStyle = "white";
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(x - MARK_ARM, y); ctx.lineTo(x + MARK_ARM, y);
-  ctx.moveTo(x, y - MARK_ARM); ctx.lineTo(x, y + MARK_ARM);
-  ctx.stroke();
-  ctx.restore();
-} // end drawPlusMark
+/* ============================================================
+   showPlus(x, y) / clearPlus()
+   ------------------------------------------------------------
+   The small plus on the "nodes" overlay canvas: a black plus on a
+   white backing, at (x, y) in canvas pixels. Only one at a time.
+   ============================================================ */
+export function showPlus(x, y) {
+  const canvas = canvasLayerManager.get("nodes");
+  if (!canvas) return;
+  const c = canvas.getContext("2d");
+  c.clearRect(0, 0, canvas.width, canvas.height);
+  c.save();
+  c.beginPath();
+  c.arc(x, y, PLUS_HALO, 0, Math.PI * 2);
+  c.fillStyle = "rgba(255,255,255,0.85)";
+  c.fill();
+  c.lineWidth   = 2;
+  c.strokeStyle = "#000000";
+  c.beginPath();
+  c.moveTo(x - PLUS_ARM, y); c.lineTo(x + PLUS_ARM, y);
+  c.moveTo(x, y - PLUS_ARM); c.lineTo(x, y + PLUS_ARM);
+  c.stroke();
+  c.restore();
+} // end showPlus
+
+export function clearPlus() {
+  const canvas = canvasLayerManager.get("nodes");
+  if (canvas) canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+} // end clearPlus
 
 // end figureWeldMarks.js

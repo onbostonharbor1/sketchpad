@@ -10,8 +10,8 @@
 
    What is saved: the figure's plain data (figureModel.js), nothing
    else. The live drawing objects are rebuilt when a figure is
-   opened (rebuildInstances in figureLayers.js). View state (mode,
-   selection, Show All) is not saved.
+   opened (rebuildInstances in figureLayers.js). View state (the
+   selection, Show All, the undo stacks) is not saved.
 
    Asking: Save As uses the browser's prompt and confirm boxes. A name that is already used in that
    category is not replaced until you confirm.
@@ -230,7 +230,6 @@ export async function openSavedFigure(category, fileName) {
   tabs[tabId] = {
     type:             "figure",
     figure,
-    mode:             "lines",
     selectedPoint:    null,
     centroidSelected: false
   };
@@ -282,7 +281,6 @@ export function copyFigureTab(tabId) {
   tabs[newId] = {
     type:             "figure",
     figure:           structuredClone(from),
-    mode:             "lines",
     selectedPoint:    null,
     centroidSelected: false
   };
@@ -323,7 +321,6 @@ export async function resetFigureTab(tabId) {
   saved.category = figure.category;
   rememberForUndo(tabId);               // Phase A4: Ctrl+Z goes back to the changes Reset threw away
   tabState.figure           = saved;
-  tabState.mode             = "lines";
   tabState.selectedPoint    = null;
   tabState.centroidSelected = false;
   rebuildInstances(tabId);

@@ -63,7 +63,11 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldRectangle"); await page.waitForTimeout(400);
   await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
   const l0 = await handles(1);
-  await pull(l0[0].x, l0[0].y, 400, 252); await pull(l0[1].x, l0[1].y, 400, 448);
+  // Each end dragged near a side and attached there by right-click (Phase A4:
+  // only a corner welds on a drop).
+  const rightClick = async (x, y) => { const p = await at(x, y); await page.mouse.click(...p, { button: "right" }); await page.waitForTimeout(300); };
+  await pull(l0[0].x, l0[0].y, 400, 252); await rightClick(400, 252);
+  await pull(l0[1].x, l0[1].y, 400, 448); await rightClick(400, 448);
   const answer = (d) => d.type() === "prompt" ? d.accept("Test flattened box") : d.accept();
   page.on("dialog", answer);
   await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);

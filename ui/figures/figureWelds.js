@@ -1,90 +1,129 @@
 /* figureWelds.js
    ============================================================
-   Figures Tab -- Welds (Phase 8)
+   Figures Tab -- Making Welds (Phase 8; redone in Phase A4)
    ============================================================
    Role:
-     A weld ties together discs that sit at the same spot on different
-     layers (or, for a corner, two discs on the same layer). A weld is
-     not itself draggable: dragging one of its member discs (because the
-     disc is on a handle, or is a free disc) moves every other member's
-     layer to follow, so the figure keeps meeting at that point.
+     A weld ties together points on the lines of different layers (or,
+     for a corner, two handles of one layer) so that they stay one
+     point. Moving any of it moves the rest (figureWeldMove.js). This
+     file makes welds and finds what is under the mouse.
 
-   Creating and removing a weld (right-click, figurePointer.js):
-     toggleWeldAt() is the whole of it. Right-click a disc already in a
-     group to drop it out (dissolving the group if that leaves fewer
-     than two members). Right-click a disc not in a group: if another
-     disc (any layer, the same layer included, for tying a corner) sits
-     within hit radius, join or start a group with it. Right-click a
-     bare infrastructure point: numbers it first (the same as a left
-     click would), but only if that creates a disc that lands on an
-     existing one, or on another arm of its own object at the same
-     spot -- otherwise nothing happens, so right-clicking empty
-     infrastructure cannot litter the figure with lone discs.
-     Creating a weld never moves anything: discs must already coincide.
-
-     cornerPartners(): an object's own corner handles (a Parabola's
-     line1_pt2 and line2_pt1, say) are separate fields, independent by
-     default (Phase 7's "fan/bowtie" finding) -- only one of them is
-     ever the disc a corner click lands on (findCandidate's own tie-
-     break always prefers the first arm), so welding just that one to
-     something else leaves the object's OTHER corner handle behind,
-     splitting the object's own corner the moment the weld moves it.
-     toggleWeldAt() calls cornerPartners() on every weld it makes, so
-     reaching another arm's matching candidate at the same spot numbers
-     it too and pulls it into the same group -- this is what actually
-     makes "two members on the same layer, for a corner" (the spec's
-     own words) reachable from a single right-click, not just a shape
-     the data model happens to allow.
+   Right-click (weldAtClick, Phase A4, Barry 2026-12-05):
+     Right-click where lines of two or more layers come within the hit
+     radius (at least 8 px) of the click.
+       - The layer that stays: a template (scaffold) if one is there,
+         otherwise the top layer (the chosen layer if it is one of
+         them). The weld point is its nail nearest the click, which
+         may be a little off from where you clicked.
+       - Every other layer comes to it: its nail nearest the weld point
+         is moved onto it by the follow rule (figureWeldMove.js): if
+         that nail is one of its handles, just that handle moves;
+         otherwise the whole layer shifts. At a plain crossing both
+         nails are mid-line, so the second object shifts.
+       - Right-click a weld point, or a green point, where another
+         layer's line passes: the point clicked stays and the other
+         layer comes to it, joining the weld (a weld holds any number
+         of layers).
+       - Guides are never welded to; nor are two lines of one layer.
+       - A line counts only if one of its nails is within NAIL_REACH
+         (40 px) of the weld point: a plain Line's only nails are its
+         ends, so where two Lines cross there is nothing to weld.
+       - If the move would pull another weld apart (two layers already
+         welded elsewhere cannot both be moved), nothing changes and a
+         message says why. Right-click never deletes anything.
 
    Dropping a handle on a handle (weldHandleDrop(), Phase 8 next pass):
      When a drag of one of the active layer's handles ends (interactor.js
      onRelease) within uiState.figures.snapRadius (10 px; Figures
-     Figures Commands > Weld snap radius) of another handle -- any handle of
+     Commands > Weld snap radius) of another handle -- any handle of
      any visible layer, the same layer included -- the dropped handle
-     snaps exactly onto that one and the two weld. No points mode and no
-     discs to place first. A weld is made of discs, so each side gets one
-     if it has none: an anchored disc where an infrastructure point sits
-     under the handle, otherwise a handle disc (figurePoints.js, kind
-     "handle") that rides on the handle itself. cornerPartners() runs as
-     for a right-click, so dropping on a Parabola corner ties both of its
-     corner handles, and dropping a Parabola's corner handle on its own
-     twin ties its corner. Only on release: dragging across a handle on
-     the way somewhere else does nothing. A wrong weld is undone the
-     usual way, right-click in points mode.
+     snaps exactly onto that one and the two weld: ends are weld points.
+     Shift drops without welding (alignment grid off), and so does Alt.
+     A weld is made of points, so each side gets one if it has none: an
+     anchored point where a nail sits under the handle, otherwise a
+     handle point (figurePoints.js, kind "handle") that rides on the
+     handle itself. cornerPartners() ties both corner handles of a
+     Parabola corner dropped on. Only on release: dragging across a
+     handle on the way somewhere else does nothing.
 
-   Scaffold artifacts (Phase A1, 2026-12-03): a handle dropped within
-     snap range of a scaffold (utilities/artifacts/) holds on to it with
-     no right-click needed: on an attach point (a corner, a division
-     point, a grid point) it snaps there; anywhere on an outline it
-     snaps to the nearest spot and is marked to slide along it
-     (figureWeldMove.js). Alt held on release drops without welding;
-     Alt-drag pulls a welded handle loose (detachHandle); right-click a
-     weld mark in normal mode removes the weld (removeWeldAtMark). Discs
-     made by these automatic welds (auto: true) are deleted when their
-     weld goes.
+   Pulling loose: Alt-press a welded handle (detachHandle). Deleting a
+   weld: click it and press Delete (figurePointer.js).
 
-   Split (2026-11-01): this file used to hold the weld data, the
-   follow-on moves and the marks as well. They moved, unchanged:
-     figureWeldModel.js  the weld groups: find, join, remove
-     figureWeldMove.js   moving a weld: snapshot, propagate
-     figureWeldMarks.js  the plus marks
+   Split (2026-11-01): the weld data, the follow-on moves and the marks
+   live in their own files:
+     figureWeldModel.js  the weld groups: find, join, remove, met
+     figureWeldMove.js   moving a weld: follow, slide, try and take back
+     figureWeldMarks.js  the weld discs and the small plus
 
    Exports:
-     toggleWeldAt(tabState, x, y, radius)
+     weldAt(tabState, x, y, reach)
+     greenAt(tabState, x, y, reach)
+     weldAtClick(tabId, x, y, radius)
      weldHandleDrop(tabId, layerIndex, h, { alt })
+     hasWeldTargetNear(tabId, layerIndex, h, at)
      detachHandle(tabId, layerIndex, h)
-     removeWeldAtMark(tabState, x, y, radius)
+     WELD_REACH, GREEN_REACH
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
-import { findCandidate, addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint,
-         nearestOnArm, deletePoint } from "./figurePoints.js";
-import { EPS, weldOf, createOrJoinWeld, removeFromWeld } from "./figureWeldModel.js";
-import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto } from "./figureWeldMove.js";
+import { addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint, refreshPoints, deletePoint } from "./figurePoints.js";
+import { EPS, weldOf, createOrJoinWeld, weldPlace, unmetWelds } from "./figureWeldModel.js";
+import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial } from "./figureWeldMove.js";
+import { linesNear, nearestNailOnArm } from "./figureNails.js";
+import { layerLabel } from "./figureModel.js";
+import { rememberCopy } from "./figureUndo.js";
 // figureDraw.js imports figureWeldMarks.js, not this file, so this is
 // not a circular import.
 import { redrawFigure } from "./figureDraw.js";
+
+export const WELD_REACH  = 11;   // a weld disc (radius 9) and a little more
+export const GREEN_REACH = 8;    // a green point (radius 5) and a little more
+// A line counts for a right-click weld only if it has a nail this close to
+// the weld point. A plain Line's only nails are its two ends, so without
+// this a right-click where two Lines cross would drag an end across the
+// canvas to weld it.
+const NAIL_REACH = 40;
+
+const NO_LINES = "Nothing to weld here. Right-click where lines of two layers cross. " +
+                 "The stitching (the curves you see) can't be welded, only the lines its points sit on.";
+const ONE_LINE = "Only one layer has a line with a point near here. A weld joins the lines of two or more layers " +
+                 "at their points; the stitching (the curves you see) can't be welded.";
+const REFUSED  = "Not welded: it would pull another weld apart.";
+
+
+/* ============================================================
+   weldAt(tabState, x, y, reach) / greenAt(tabState, x, y, reach)
+   ------------------------------------------------------------
+   The weld whose disc is nearest (x, y) within reach (a weld with a
+   member on a visible layer), or null. The green point (a point in
+   no weld) nearest within reach, on a visible layer, or null.
+   ============================================================ */
+export function weldAt(tabState, x, y, reach) {
+  const figure = tabState.figure;
+  let best = null, bestD = reach;
+  for (const weld of figure.welds || []) {
+    if (!weld.members.some((m) => figure.layers[m.layer]?.visible && !figure.layers[m.layer]?.deleted)) continue;
+    const at = weldPlace(figure, weld);
+    if (!at) continue;
+    const d = Math.hypot(at.x - x, at.y - y);
+    if (d <= bestD) { bestD = d; best = weld; }
+  }
+  return best;
+} // end weldAt
+
+export function greenAt(tabState, x, y, reach) {
+  const figure = tabState.figure;
+  let best = null, bestD = reach;
+  for (const p of figure.points) {
+    if (p.kind !== "anchored" || weldOf(figure, p.n)) continue;
+    const layer = figure.layers[p.layer];
+    if (!layer || layer.deleted || !layer.visible) continue;
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d <= bestD) { bestD = d; best = p; }
+  }
+  return best;
+} // end greenAt
 
 
 /* ------------------------------------------------------------
@@ -100,17 +139,14 @@ import { redrawFigure } from "./figureDraw.js";
    SAME layer that also have a candidate sitting exactly on point's
    spot, numbering one there (figurePoints.js already has a disc there
    only by coincidence, never by sharing a number) if none exists yet.
-   Returns the discs found, so the caller can weld them in too -- this
-   is what actually makes "weld a corner" (same-layer members) reachable
-   from a single right-click, since right-clicking an already-anchored
-   spot otherwise only ever finds the ONE disc already sitting there.
+   Returns the points found, so weldHandleDrop can weld them in too:
+   dropping a handle on a Parabola's corner ties both of its corner
+   handles.
    ------------------------------------------------------------ */
 function cornerPartners(tabState, point) {
 
-  // Only an anchored disc sits on an arm of its object, so only it can be
-  // at a corner. A free disc has no arm: without this check every arm of
-  // its layer looked like "another arm", and a free disc lying on its own
-  // object's handle was "corner tied" to it.
+  // Only an anchored point sits on an arm of its object, so only it can be
+  // at a corner.
   if (point.kind !== "anchored") return [];
 
   const figure   = tabState.figure;
@@ -140,116 +176,86 @@ function cornerPartners(tabState, point) {
 } // end cornerPartners
 
 
+/* pointOnNail: the layer's point on that spot (any kind), or a new one on
+   nail i of the arm. */
+function pointOnNail(figure, layerIndex, arm, i, at) {
+  const there = figure.points.find((p) => p.layer === layerIndex && Math.hypot(p.x - at.x, p.y - at.y) <= EPS);
+  if (there) return there;
+  return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, t: i / arm.steps, x: at.x, y: at.y });
+} // end pointOnNail
+
+
 /* ============================================================
-   weldByClick(tabId, point, radius)
+   weldAtClick(tabId, x, y, radius)
    ------------------------------------------------------------
-   S22 (2026-12-04): the points-mode click rule. If a point on another
-   visible layer is within radius of `point` (on the active layer),
-   the two are welded and joined: `point`'s layer moves so that it
-   lands on the other (moveDiscOnto), then the weld is made. Returns
-   the notice to show, or null when there is nothing to weld or the
-   two are already welded.
+   The right-click action (see the header). Returns { message }; the
+   figure is changed only when the message says "Welded".
    ============================================================ */
-export function weldByClick(tabId, point, radius) {
+export function weldAtClick(tabId, x, y, radius) {
+
   const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || !point) return null;
-  const figure = tabState.figure;
+  const figure   = tabState.figure;
+  const xformOf  = (li) => figure.layers[li].transform || null;
 
-  let other = null, best = radius;
-  for (const p of figure.points) {
-    if (p.layer === point.layer) continue;
-    const layer = figure.layers[p.layer];
-    if (!layer || !layer.visible || layer.deleted) continue;
-    const d = Math.hypot(p.x - point.x, p.y - point.y);
-    if (d <= best) { best = d; other = p; }
+  // 1. What was right-clicked: a weld point, a green point, or bare lines.
+  const weld  = weldAt(tabState, x, y, WELD_REACH);
+  const green = weld ? null : greenAt(tabState, x, y, GREEN_REACH);
+  const near  = weld ? weldPlace(figure, weld) : green ? { x: green.x, y: green.y } : { x, y };
+  const nailNear = (line, place) => nearestNailOnArm(line.arm, place.x, place.y, xformOf(line.layer));
+  const lines = linesNear(tabState, near.x, near.y, radius).filter((l) => nailNear(l, near).d <= NAIL_REACH);
+
+  // 2. What stays put, and where the weld point is.
+  let anchorN = null;
+  let anchor  = null;                  // bare lines: { layer, arm, i } of the nail that stays
+  let at      = near;
+  const stays = new Set();             // layers already at the weld point
+  if (weld) {
+    anchorN = weld.members[0].n;
+    for (const m of weld.members) stays.add(m.layer);
+  } else if (green) {
+    anchorN = green.n;
+    stays.add(green.layer);
+  } else {
+    if (lines.length < 2) return { message: lines.length ? ONE_LINE : NO_LINES };
+    const stay = lines.find((l) => figure.layers[l.layer].role === "scaffold") || lines[0];
+    const nail = nailNear(stay, near);
+    anchor = { layer: stay.layer, arm: stay.arm, i: nail.i };
+    at = { x: nail.x, y: nail.y };
+    stays.add(stay.layer);
   }
-  if (!other) return null;
-  const weld = weldOf(figure, point.n);
-  if (weld && weld.members.some((m) => m.n === other.n)) return null;     // already one point
+  const comers = lines.filter((l) => !stays.has(l.layer) && nailNear(l, at).d <= NAIL_REACH);
+  if (!comers.length) return { message: weld || green ? "No other layer's line passes here." : ONE_LINE };
 
-  moveDiscOnto(tabId, point, other.x, other.y);
-  createOrJoinWeld(figure, point.n, other.n);
-  return "Welded.";
-} // end weldByClick
+  // 3. Try it: bring each layer's nearest nail onto the weld point and weld.
+  const undoCopy    = structuredClone(figure);
+  const trial       = trialState(figure);
+  const unmetBefore = unmetWelds(figure);
 
-
-/* ============================================================
-   toggleWeldAt(tabState, x, y, radius)
-   ------------------------------------------------------------
-   The right-click action. Returns { kind: "weld"|"unweld"|"none",
-   message, point? }.
-   ============================================================ */
-export function toggleWeldAt(tabState, x, y, radius) {
-
-  const figure = tabState.figure;
-
-  // The disc nearest (px, py) within radius, on ANY visible layer (not
-  // just the active one -- a weld joins layers), optionally skipping one
-  // disc by number. Used twice: for the disc under the cursor, then for
-  // a partner sitting on that disc.
-  const discAt = (px, py, excludeN = null) => {
-    let best = null, bestDist = radius;
-    for (const p of figure.points) {
-      if (p.n === excludeN) continue;
-      const layer = figure.layers[p.layer];
-      if (!layer || !layer.visible) continue;
-      const d = Math.hypot(p.x - px, p.y - py);
-      if (d < bestDist) { bestDist = d; best = p; }
-    }
-    return best;
-  };
-
-  let clicked = discAt(x, y);
-
-  if (!clicked) {
-    // No disc there yet. A bare infrastructure point is only numbered
-    // if doing so lands it on a disc that is already there, or on
-    // another arm of its own object's candidates at the same spot (a
-    // Parabola corner reached from its empty side) -- otherwise there
-    // is nothing to weld, and nothing is created.
-    const candidate = findCandidate(tabState, x, y, radius);
-    if (!candidate) return { kind: "none", message: "Nothing to weld here." };
-
-    const partner = discAt(candidate.x, candidate.y);
-    const probe   = { kind: "anchored", layer: candidate.layer, arm: candidate.arm, x: candidate.x, y: candidate.y };
-    if (!partner && !cornerPartners(tabState, probe).length) {
-      return { kind: "none", message: "Nothing to weld here." };
-    }
-
-    clicked = addAnchoredPoint(figure, candidate);
+  if (anchorN === null) anchorN = pointOnNail(figure, anchor.layer, anchor.arm, anchor.i, at).n;
+  for (const c of comers) {
+    const q     = nailNear(c, at);
+    const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
+    moveDiscOnto(tabId, point, at.x, at.y);
+    refreshPoints(tabState);
+    createOrJoinWeld(figure, anchorN, point.n);
   }
+  refreshPoints(tabState);
 
-  if (weldOf(figure, clicked.n)) {
-    removeFromWeld(figure, clicked.n);
-    return { kind: "unweld", point: clicked, message: "Weld removed." };
+  // 4. Keep it only if no weld that was whole has come apart.
+  const pulledApart = [...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
+  if (pulledApart) {
+    restoreTrial(tabState, trial);
+    redrawFigure(tabId);
+    return { message: REFUSED };
   }
+  rememberCopy(tabId, undoCopy);
+  tabState.selectedPoint = anchorN;
+  redrawFigure(tabId);
+  const members = weldOf(figure, anchorN).members.map((m) => m.layer);
+  const names   = [...new Set(members)].map((li) => layerLabel(figure, li));
+  return { message: "Welded: layers " + names.join(", ") + "." };
 
-  // Same-layer partners are allowed on purpose: that is how two corner
-  // handles of one object get tied together. corners finds them even
-  // when clicked is the only one of them with a disc of its own yet.
-  const partner = discAt(clicked.x, clicked.y, clicked.n);
-  const corners = cornerPartners(tabState, clicked);
-
-  if (!partner && !corners.length) {
-    return { kind: "none", point: clicked, message: "Nothing to weld here." };
-  }
-
-  // S22: two points on different layers become one: the active layer's
-  // point moves onto the other before they are welded.
-  if (partner && partner.layer !== clicked.layer) {
-    const mover  = clicked.layer === figure.activeLayer ? clicked : (partner.layer === figure.activeLayer ? partner : null);
-    const target = mover === clicked ? partner : clicked;
-    if (mover) moveDiscOnto(uiState.figures.activeSubtab, mover, target.x, target.y);
-  }
-  if (partner) createOrJoinWeld(figure, clicked.n, partner.n);
-  for (const c of corners) createOrJoinWeld(figure, clicked.n, c.n);
-
-  return {
-    kind: "weld", point: clicked,
-    message: corners.length ? "Welded (corner tied)." : "Welded."
-  };
-
-} // end toggleWeldAt
+} // end weldAtClick
 
 
 /* ------------------------------------------------------------
@@ -294,92 +300,13 @@ function discOnHandle(tabState, layerIndex, h) {
 
 
 /* ------------------------------------------------------------
-   scaffoldTarget(tabState, layerIndex, at)
+   findDropTarget(tabState, layerIndex, h, at, skip)
    ------------------------------------------------------------
-   Phase A1: where a handle dropped at canvas point "at" would hold on
-   a scaffold artifact (any visible layer but the dropped handle's own
-   whose object is marked scaffold). An attach point within snap range
-   wins (the nearest); failing that, the nearest spot on an outline arm
-   within snap range. Returns { layer, arm, t, x, y, d, slide } (slide
-   true for an outline spot) or null.
-   ------------------------------------------------------------ */
-function scaffoldTarget(tabState, layerIndex, at) {
-
-  const figure    = tabState.figure;
-  const instances = tabState.instances || [];
-  const snap      = uiState.figures.snapRadius;
-  let point = null, outline = null;
-
-  figure.layers.forEach((layer, li) => {
-    const inst = instances[li];
-    if (li === layerIndex || !layer || layer.deleted || !layer.visible || !inst || !inst.scaffold) return;
-    const xform = layer.transform || null;
-    const arms  = armsOf(inst);
-
-    for (const ap of (typeof inst.attachPoints === "function" ? inst.attachPoints() : [])) {
-      const arm = arms.find((x) => x.id === ap.arm);
-      if (!arm) continue;
-      const c = armPoint(arm, ap.t, xform);
-      const d = Math.hypot(c.x - at.x, c.y - at.y);
-      if (d <= snap && (!point || d < point.d)) point = { layer: li, arm: arm.id, t: ap.t, x: c.x, y: c.y, d, slide: false };
-    }
-    for (const arm of arms) {
-      if (!arm.outline) continue;
-      const near = nearestOnArm(arm, at.x, at.y, xform);
-      if (near && near.d <= snap && (!outline || near.d < outline.d)) {
-        outline = { layer: li, arm: arm.id, t: near.t, x: near.x, y: near.y, d: near.d, slide: true };
-      }
-    }
-  });
-
-  return point || outline;
-
-} // end scaffoldTarget
-
-
-/* ------------------------------------------------------------
-   discOnScaffold(tabState, target)
-   ------------------------------------------------------------
-   The scaffold's side of an automatic weld: an anchored disc on the
-   target's arm at its t (an existing one at that spot if there is
-   one), marked slide for an outline spot and auto when made here.
-   ------------------------------------------------------------ */
-function discOnScaffold(tabState, target) {
-  const figure = tabState.figure;
-  const existing = figure.points.find((p) =>
-    p.layer === target.layer && p.kind === "anchored" && Math.hypot(p.x - target.x, p.y - target.y) <= EPS);
-  if (existing) return existing;
-  const disc = addAnchoredPoint(figure, { layer: target.layer, arm: target.arm, t: target.t, x: target.x, y: target.y });
-  disc.auto = true;
-  if (target.slide) disc.slide = true;
-  return disc;
-} // end discOnScaffold
-
-
-/* ------------------------------------------------------------
-   dropUnweldedAutoDiscs(figure)
-   ------------------------------------------------------------
-   Discs an automatic weld made (auto: true) that are no longer in any
-   weld are deleted, so undoing an attachment leaves nothing behind.
-   ------------------------------------------------------------ */
-function dropUnweldedAutoDiscs(figure) {
-  for (const p of [...figure.points]) {
-    if (p.auto && !weldOf(figure, p.n)) deletePoint(figure, p.n);
-  }
-} // end dropUnweldedAutoDiscs
-
-
-/* ------------------------------------------------------------
-   findDropTarget(tabState, layerIndex, h, at)
-   ------------------------------------------------------------
-   What handle h of layer layerIndex would weld to if dropped at `at`
-   (canvas space): { target, onScaffold } with exactly one of them set,
-   or null. target is the nearest other handle on a visible layer within
-   the snap radius; onScaffold a scaffold attach point or outline
-   (scaffoldTarget) when that is nearer, or when the handle target is a
-   scaffold's own corner (a corner counts as its attach point, so the drop
-   is an attachment, marked auto, rather than a plain handle weld). The
-   alignment grid's origin is never a target.
+   The handle that handle h of layer layerIndex would weld to if dropped
+   at `at` (canvas space): the nearest other handle on a visible layer
+   within the snap radius, as { layer, h, x, y }, or null. skip is a Set
+   of "layer:handle" strings to pass over. The alignment grid's origin is
+   never a target.
 ------------------------------------------------------------ */
 function findDropTarget(tabState, layerIndex, h, at, skip = null) {
   const figure    = tabState.figure;
@@ -388,7 +315,7 @@ function findDropTarget(tabState, layerIndex, h, at, skip = null) {
   let target = null;
   let best   = uiState.figures.snapRadius;
   figure.layers.forEach((layer, li) => {
-    if (!layer || !layer.visible || instances[li]?.alignmentGrid) return;
+    if (!layer || !layer.visible || layer.deleted || instances[li]?.alignmentGrid) return;
     const pts = instances[li]?.params?.points || [];
     pts.forEach((pt, hi) => {
       if (li === layerIndex && hi === h) return;
@@ -398,19 +325,13 @@ function findDropTarget(tabState, layerIndex, h, at, skip = null) {
       if (d <= best) { best = d; target = { layer: li, h: hi, x: c.x, y: c.y }; }
     });
   });
-
-  // Phase A1: a scaffold attach point or outline, if nearer (or no handle is near).
-  const onScaffold = scaffoldTarget(tabState, layerIndex, at);
-  const targetOnScaffold = target && instances[target.layer]?.scaffold;
-  if (onScaffold && (!target || onScaffold.d < best || (targetOnScaffold && onScaffold.d <= best + EPS))) target = null;
-  if (!target && !onScaffold) return null;
-  return { target, onScaffold: target ? null : onScaffold };
+  return target;
 } // end findDropTarget
 
 
 /* hasWeldTargetNear: true when handle h of layer layerIndex, dropped at
-   `at` (canvas space), would weld or attach to something. The alignment
-   grid gives way to such a target (alignmentGrid.js). */
+   `at` (canvas space), would weld to something. The alignment grid gives
+   way to such a target (alignmentGrid.js). */
 export function hasWeldTargetNear(tabId, layerIndex, h, at) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return false;
@@ -444,16 +365,12 @@ function travellingHandles(tabState, layerIndex, h) {
    ------------------------------------------------------------
    Called when a drag of handle h of layer layerIndex ends (see the
    header). Returns null for an ordinary drag that ended nowhere near
-   another handle or a scaffold (nothing to say), otherwise { message }.
-
-   Phase A1 (scaffold artifacts): failing a handle within snap range,
-   a scaffold attach point or outline within snap range is the target;
-   the handle snaps there and welds to a disc made on the scaffold
-   (discOnScaffold). Whichever target is nearer wins when both a handle
-   and a scaffold attach point are in range. alt (the Alt key held on
-   release) drops the handle where it is, welding nothing.
-   A handle dropped back next to the partner it is already welded to
-   says nothing (it used to say "Already welded." after every drag).
+   another handle (nothing to say), otherwise { message }. alt (the
+   Alt key held on release) drops the handle where it is, welding
+   nothing. A handle dropped back next to the partner it is already
+   welded to says nothing. (Until Phase A4 a handle dropped on a
+   scaffold's outline or attach point welded too; scaffolds attach by
+   right-click now, like everything else.)
    ============================================================ */
 export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
@@ -470,16 +387,14 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
   const xform   = figure.layers[layerIndex]?.transform || null;
   const dropped = applyTransform(xform, own);
 
-  // 1. What it was dropped on: another handle, or a scaffold.
-  const found = findDropTarget(tabState, layerIndex, h, dropped);
-  if (!found) return null;
-  const { target, onScaffold } = found;
-  const spot = target || onScaffold;
+  // 1. What it was dropped on: another handle.
+  const target = findDropTarget(tabState, layerIndex, h, dropped);
+  if (!target) return null;
+  const spot = target;
 
   // 2. Snap the dropped handle exactly onto the spot. This is a move
   //    like any other, so anything already welded to the dropped handle
   //    follows it the last few pixels.
-  const firstNew = figure.nextPoint;
   const snapshot = snapshotWeldMembers(figure, layerIndex);
   const o = inverseTransform(xform, spot.x, spot.y);
   own.x = o.x;
@@ -488,13 +403,12 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
   redrawFigure(tabId);
   propagateAfterChange(tabId, layerIndex, snapshot, h);
 
-  // 3. A disc on each side, plus the other corner handle of any corner
+  // 3. A point on each side, plus the other corner handle of any corner
   //    either one sits on (not on a scaffold: its corners are single handles).
   const discs = [];
   const add = (d) => { if (d && !discs.includes(d)) discs.push(d); };
   add(discOnHandle(tabState, layerIndex, h));
-  if (target) add(discOnHandle(tabState, target.layer, target.h));
-  else        add(discOnScaffold(tabState, onScaffold));
+  add(discOnHandle(tabState, target.layer, target.h));
   let corner = false;
   for (const d of [...discs]) {
     if (instances[d.layer]?.scaffold) continue;
@@ -503,8 +417,6 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
       add(c);
     }
   }
-  // A disc made here for an attachment goes again when the attachment is undone.
-  if (onScaffold && !target) for (const d of discs) if (d.n >= firstNew) d.auto = true;
 
   if (discs.length < 2) {
     redrawFigure(tabId);
@@ -519,7 +431,6 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
   for (const d of discs.slice(1)) createOrJoinWeld(figure, discs[0].n, d.n);
   redrawFigure(tabId);
-  if (onScaffold && !target) return { message: onScaffold.slide ? "Attached (slides)." : "Attached." };
   return { message: corner ? "Welded (corner tied)." : "Welded." };
 
 } // end weldHandleDrop
@@ -528,10 +439,11 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 /* ============================================================
    detachHandle(tabId, layerIndex, h)
    ------------------------------------------------------------
-   Phase A1: Alt-drag pulls a handle loose. Every disc of the layer
-   that rides on handle h (a handle disc on it, or an anchored disc at
-   its spot) leaves its weld, and discs an automatic weld made are
-   deleted. Returns true if anything was pulled loose.
+   Phase A1: Alt-drag pulls a handle loose. Every point of the layer
+   that rides on handle h (a handle point on it, or an anchored point
+   at its spot) leaves its weld and is deleted (and a weld left with
+   one member goes, figureWeldModel.js). Returns true if anything was
+   pulled loose.
    ============================================================ */
 export function detachHandle(tabId, layerIndex, h) {
   const tabState = uiState.figures.tabs[tabId];
@@ -540,38 +452,14 @@ export function detachHandle(tabId, layerIndex, h) {
   if (!figure || !hp) return false;
   const at = applyTransform(figure.layers[layerIndex]?.transform || null, hp);
   let loose = false;
+  const gone = [];                       // collected first: deleting changes figure.points
   for (const p of figure.points) {
     if (p.layer !== layerIndex || !weldOf(figure, p.n)) continue;
     const onIt = (p.kind === "handle" && p.h === h) || Math.hypot(p.x - at.x, p.y - at.y) <= EPS;
-    if (onIt) { removeFromWeld(figure, p.n); loose = true; }
+    if (onIt) { gone.push(p.n); loose = true; }
   }
-  if (loose) dropUnweldedAutoDiscs(figure);
+  for (const n of gone) deletePoint(figure, n);   // its weld point goes with it
   return loose;
 } // end detachHandle
-
-
-/* ============================================================
-   removeWeldAtMark(tabState, x, y, radius)
-   ------------------------------------------------------------
-   Phase A1: right-clicking a weld mark in normal (lines) mode removes
-   that whole weld, and the discs an automatic weld made for it.
-   Returns { message } or null when no weld mark is within radius.
-   ============================================================ */
-export function removeWeldAtMark(tabState, x, y, radius) {
-  const figure = tabState.figure;
-  let found = null, bestD = radius;
-  for (const weld of figure.welds || []) {
-    for (const m of weld.members) {
-      const p = figure.points.find((q) => q.n === m.n);
-      if (!p) continue;
-      const d = Math.hypot(p.x - x, p.y - y);
-      if (d <= bestD) { bestD = d; found = weld; }
-    }
-  }
-  if (!found) return null;
-  for (const m of [...found.members]) removeFromWeld(figure, m.n);
-  dropUnweldedAutoDiscs(figure);
-  return { message: "Weld removed." };
-} // end removeWeldAtMark
 
 // end figureWelds.js

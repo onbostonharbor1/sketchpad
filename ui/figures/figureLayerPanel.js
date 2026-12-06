@@ -22,7 +22,7 @@
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
-import { activatePointsInput, deactivatePointsInput, activateLinesInput, deactivateLinesInput, showWeldNotice } from "./figurePointer.js";
+import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./figurePointer.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { activateCentroid }       from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
@@ -42,13 +42,12 @@ import { rememberForUndo, armUndo, commitArmedUndo, activateUndoKeys } from "./f
    layer's controls. The subtab bar item for the active layer
    (name and Show checkbox) is refreshed. Arms the point
    interactor (the object's handles) on the active layer when it is
-   visible, or always in points mode, and the points-mode mouse
-   input as well in points mode.
+   visible, and the figure's own mouse and key input
+   (figurePointer.js), the centroid and the undo keys.
 
-   Called whenever which layer is active, or the mode, changes. It
-   tears down every mouse listener (handles, points mode, centroid)
-   and sets up the ones that fit the new situation, so nothing from
-   the previous layer is ever left listening.
+   Called whenever which layer is active changes. It tears down every
+   mouse listener and sets up the ones that fit the new situation, so
+   nothing from the previous layer is ever left listening.
    ============================================================ */
 export function renderLayerPanel(tabId) {
 
@@ -200,23 +199,19 @@ export function renderLayerPanel(tabId) {
     syncOverlayToCanvas("interaction", canvas);
     syncOverlayToCanvas("guides", canvas);
     syncOverlayToCanvas("bbox", canvas);
+    syncOverlayToCanvas("nodes", canvas);      // the small plus (figureWeldMarks.js)
   }
 
-  // The active object's own handles are the only draggable points, in both
-  // modes, and a hidden layer has none. In points mode figurePointer.js also
-  // takes clicks (place, select, delete). It is set up after the interactor:
-  // an object with no handles makes the interactor hide the interaction
-  // layer, and the pointer input has to show it again.
+  // The chosen object's handles are dragged by the interactor; a hidden
+  // layer has none. Everything else the mouse does -- green points, welds,
+  // grabbing another layer's handle, right-click -- is figurePointer.js
+  // (Phase A4).
   disarmInteractor();
-  deactivatePointsInput();
-
-  const pointsMode = tabState.mode === "points";
+  deactivateFigureInput();
   if (active && figure.layers[figure.activeLayer].visible) {
     armInteractor(active);
   }
-  deactivateLinesInput();
-  if (pointsMode) activatePointsInput(tabId, () => redrawFigure(tabId));
-  else            activateLinesInput(tabId, () => redrawFigure(tabId));   // right-click a weld mark to remove it
+  activateFigureInput(tabId, () => redrawFigure(tabId));
   activateCentroid(tabId, () => redrawFigure(tabId));
   activateUndoKeys(tabId);              // Ctrl+Z, Ctrl+Y (figureUndo.js)
 

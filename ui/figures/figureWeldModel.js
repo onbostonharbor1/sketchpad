@@ -24,6 +24,9 @@
      weldOf(figure, n)
      createOrJoinWeld(figure, nA, nB)
      removeFromWeld(figure, n)
+     weldPlace(figure, weld)
+     weldIsMet(figure, weld)
+     unmetWelds(figure)
    ============================================================ */
 
 // Canvas pixels: "the same spot" and "didn't move". Shared by every weld file.
@@ -53,9 +56,9 @@ export function weldOf(figure, n) {
 /* ------------------------------------------------------------
    createOrJoinWeld(figure, nA, nB)
    Joins the two points into one weld group, merging their groups if
-   each already had one. Does not check coincidence -- the caller
-   (toggleWeldAt) only calls this once it has found two discs at the
-   same spot.
+   each already had one. Does not check coincidence -- the callers
+   (weldAtClick, weldHandleDrop in figureWelds.js) only call this once
+   the two points are on the same spot.
    ------------------------------------------------------------ */
 export function createOrJoinWeld(figure, nA, nB) {
   if (!figure.welds) figure.welds = [];
@@ -90,8 +93,10 @@ export function createOrJoinWeld(figure, nA, nB) {
    Drops point n out of its weld group, dissolving the group if that
    leaves fewer than two members. True if n was welded. Also called
    (figurePoints.js) whenever a point disappears for some other reason
-   -- deleted by the person, or its anchor arm has gone -- since a
-   vanished member leaves its weld the same way an explicit unweld does.
+   -- deleted, its layer deleted, or its arm gone -- since a vanished
+   member leaves its weld the same way. When a weld dissolves, its last
+   point goes too (Phase A4): it was a weld's point, not a green point
+   anyone put there, and leaving it would scatter green points about.
    ============================================================ */
 export function removeFromWeld(figure, n) {
   const weld = weldOf(figure, n);
@@ -99,8 +104,39 @@ export function removeFromWeld(figure, n) {
   weld.members = weld.members.filter((m) => m.n !== n);
   if (weld.members.length < 2) {
     figure.welds = figure.welds.filter((w) => w !== weld);
+    const lone = new Set(weld.members.map((m) => m.n));
+    figure.points = figure.points.filter((p) => !lone.has(p.n));
   }
   return true;
 } // end removeFromWeld
+
+
+/* ============================================================
+   weldPlace(figure, weld) / weldIsMet(figure, weld) / unmetWelds(figure)
+   ------------------------------------------------------------
+   Phase A4. weldPlace: where the weld is drawn, its first member's
+   spot ({ x, y }, or null if that point has gone). weldIsMet: true
+   when every member is on the same spot (within EPS). unmetWelds: the
+   welds that are not, as a Set, so a move can tell whether it pulled
+   apart a weld that was whole before (figurePointer.js refuses such
+   a move). Positions are as the last refreshPoints left them.
+   ============================================================ */
+export function weldPlace(figure, weld) {
+  const p = pointByN(figure, weld.members[0]?.n);
+  return p ? { x: p.x, y: p.y } : null;
+} // end weldPlace
+
+export function weldIsMet(figure, weld) {
+  const at = weldPlace(figure, weld);
+  if (!at) return false;
+  return weld.members.every((m) => {
+    const p = pointByN(figure, m.n);
+    return p && Math.hypot(p.x - at.x, p.y - at.y) <= EPS;
+  });
+} // end weldIsMet
+
+export function unmetWelds(figure) {
+  return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w)));
+} // end unmetWelds
 
 // end figureWeldModel.js

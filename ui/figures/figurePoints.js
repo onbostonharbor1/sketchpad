@@ -1,114 +1,97 @@
 /* figurePoints.js
    ============================================================
-   Figures Tab -- Numbered Points (data, picking, drawing)
+   Figures Tab -- Points (data, refreshing, green points)
    ============================================================
    Role:
-     The numbered points of a figure: creating, finding, moving,
-     deleting and drawing them. No event handling (that is
-     figurePointer.js) and no layer drawing (figureDraw.js).
+     The points of a figure: making, refreshing, deleting and drawing
+     them. No event handling (that is figurePointer.js) and no layer
+     drawing (figureDraw.js).
+
+   What a point is (Phase A4, 2026-12-06): a place on one of a
+   layer's lines. A point not in a weld is a green point, a marker
+   Barry puts on a nail with a click (figurePointer.js); a point in a
+   weld is one member of it, and the weld is drawn as one disc
+   (figureWeldMarks.js). Points off a line (the old free points) are
+   gone, and so is points mode.
 
    Point record, in figure.points:
-     { n, kind: "anchored", layer, arm, t, x, y, dx, dy, feature?, slide?, auto? }
-     { n, kind: "free",     layer,          x, y, dx, dy, ox, oy }
-     { n, kind: "handle",   layer, h,       x, y, dx, dy }
+     { n, kind: "anchored", layer, arm, t, x, y, dx, dy }
+     { n, kind: "handle",   layer, h, hname, x, y, dx, dy }
 
      n        permanent number, taken from figure.nextPoint. Never
-              reused, even after the point is deleted. It is an id only:
-              the disc is drawn without it.
-     layer    index into figure.layers (layer numbers never change). A
-              free point belongs to the layer that was active when it
-              was placed. Only the active layer's points can be selected,
-              added or deleted.
-     feature  an anchored point on a magic point only (Phase 8b): its
-              name, such as "mid line" or "cross L2.arm1 #1"
-              (figureMagic.js). The point follows the feature, not
-              just the fraction t.
-     slide    an anchored point on a scaffold's outline (Phase A1): it
-              holds a welded handle like a bead on a wire, sliding along
-              the outline when that handle is dragged (figureWeldMove.js).
-     auto     made by an automatic weld (a handle dropped on a scaffold,
-              Phase A1), so it goes again when that weld is undone.
+              reused, even after the point is deleted. Welds refer to
+              points by it.
+     layer    index into figure.layers (layer numbers never change).
      arm, t   an anchored point sits on an infrastructure line of its
-              layer (arm id) at fraction t of its length. It always
-              keeps exactly that fraction, so it follows its object
-              when the object is moved or its step count changes.
-     x, y     where the point is now, in canvas pixels. For an anchored
-              point this is recomputed from layer, arm and t on every
-              redraw. Points are never dragged except free ones
-              (moveFreePoint): an anchored point rides along with its
-              object. The object's own handles are dragged by interactor.js.
-     ox, oy   a free point only: where it is in its layer's object space.
-              x, y are recomputed from these on every redraw, so a free
-              disc travels with its layer when the layer is moved or turned
-              (Phase 7b). Where the layer has no transform, ox = x, oy = y.
-     h        a handle point only (Phase 8 next pass): it sits on its
-              object's own handle number h (an index into params.points)
-              and follows that handle wherever it goes. Made only when a
-              handle is dropped on another handle and no infrastructure
-              point sits under it (a Line's midpoint, say, or the far end
-              of a trimmed Parabola arm), since a weld needs a disc on
-              each side. It disappears if the object no longer has
-              handle h.
+              layer (arm id) at fraction t of its length: t = i / steps
+              for the line's i-th nail. It keeps that fraction when the
+              object is moved or its step count changes, so a middle
+              point stays in the middle (it may then sit between nails
+              until it is next dragged or stepped).
+     x, y     where the point is now, in canvas pixels, recomputed on
+              every redraw (refreshPoints).
+     h        a handle point only (Phase 8 next pass): it rides on its
+              object's own handle number h (an index into params.points).
+              Made when a handle is dropped on another handle and no nail
+              sits under it, since a weld needs a point on each side. It
+              disappears if the object no longer has handle h.
+     dx, dy   label offsets from the numbered discs of Phase 6b; always
+              0, kept because the file format only gains fields.
+   An older file may hold kind "free" (a point off any line) or a
+   feature name (Phase 8b's magic points); refreshPoints drops free
+   points and ignores feature.
 
    Layer transform (Phase 7b): a layer may carry layer.transform (see
-   draw/drawTransform.js). Infrastructure arms come from the object in object
-   space; every arm is mapped through the transform of its layer before a
-   disc is found or placed on it, so all disc positions are in canvas space.
-     dx, dy   offset of a number label from the point. Discs are drawn
-              without numbers now, so this is always 0; kept for
-              Phase 7, which may drop it.
-
-   Vocabulary: Barry's name for a drawn point is "disc" (a filled circle,
-   in the color of its layer, drawn without its number). Code and tests
-   still say "point".
+   draw/drawTransform.js). Infrastructure arms come from the object in
+   object space; every arm is mapped through the transform of its layer
+   before a point is found or placed on it, so all point positions are
+   in canvas space.
 
    Infrastructure: a registry object may define infrastructure(),
    returning arms. An arm is either { id, a, b, steps, from, to } (a
    straight run between two points) or { id, points, from, to } (an
    explicit array, for an arc or a ring of nodes; steps = points.length - 1
-   so the same t = i/steps still picks out index i). The candidate points
-   (the places a click can pick) are t = i / steps for i = from..to.
-   Stitch lines are not infrastructure and cannot carry points.
+   so the same t = i/steps still picks out index i). Its nails are the
+   spots t = i / steps for i = from..to (figureNails.js). Stitch lines
+   are not infrastructure and carry no points.
 
    A worked example: a Parabola with Steps 20 has two arms. Its arm2 runs
    from line2_pt1 (50, 350) to line2_pt2 (350, 350), steps 20, from 0 to
-   20. The candidates are 21 spots, 15 px apart: t = 0, 0.05, 0.10 ...
-   1.0. A click at (262, 351) with hit radius 5 is nearest to i = 14
-   (t = 0.7, x = 50 + 300 * 0.7 = 260), 2.2 px away, so it numbers an
-   anchored disc { arm: "arm2", t: 0.7 }. Drag line2_pt2 elsewhere and
-   that disc stays at 70% of the way along the arm.
+   20. Its nails are 21 spots, 15 px apart: t = 0, 0.05, 0.10 ... 1.0. A
+   click at (262, 351) is nearest to i = 14 (t = 0.7, x = 50 + 300 * 0.7
+   = 260), so the green point is { arm: "arm2", t: 0.7 }. Drag
+   line2_pt2 elsewhere and the point stays at 70% of the way along.
 
-   Phase 8: refreshPoints() removes an anchored point outright, instead
-   of keeping its last position, once its arm is gone or its t has
-   fallen outside from..to (the object was replaced, or Trim Bottom /
-   Shorten Top trimmed its spot away). A point that disappears this way
-   leaves its weld, the same as deletePoint().
+   Phase 8: refreshPoints() removes an anchored point outright once its
+   arm is gone or its t has fallen outside from..to (the object was
+   replaced, or Trim Bottom / Shorten Top trimmed its spot away). A
+   point that disappears this way leaves its weld, the same as
+   deletePoint().
 
    Exports:
      armsOf(instance)
      armPoint(arm, t, transform)
      nearestOnArm(arm, x, y, transform)
-     findCandidate(tabState, x, y, radius)
-     findPoint(figure, x, y, radius)
-     addAnchoredPoint(figure, candidate)
-     addFreePoint(figure, x, y, transform)
+     addAnchoredPoint(figure, place)
      addHandlePoint(figure, layer, h, x, y, hname)
      handleNameOf(instance, h)
-     moveFreePoint(point, x, y, transform)
      deletePoint(figure, n)
      refreshPoints(tabState)
      drawFigurePoints(tabState, { showAll, dimming })
+     GREEN_RADIUS
    ============================================================ */
 
-import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
-import { magicCandidates, findFeature } from "./figureMagic.js";
-import { removeFromWeld } from "./figureWeldModel.js";
+import { applyTransform } from "/draw/drawTransform.js";
+import { removeFromWeld, weldOf } from "./figureWeldModel.js";
 
-const MARKER_RADIUS = 9;   // drawn size of a numbered point
-const HALO_GAP      = 4;   // selected point: gap from the marker to its outer ring
-// Alpha for the discs of layers that are not the active one, while editing.
-// Layers themselves are dimmed harder (DIM_ALPHA in figureDraw.js).
-const DISC_DIM_ALPHA = 0.5;
+// A green point looks like a handle (interactor.js: radius 5, white rim),
+// but green (Barry, 2026-12-05).
+export const GREEN_RADIUS = 5;
+const GREEN_COLOR  = "#1e9e3c";
+const SELECT_GAP   = 4;     // the selected point's black ring, outside the dot
+// Alpha for the green points of layers other than the chosen one, while
+// editing. Layers themselves are dimmed harder (DIM_ALPHA in figureDraw.js).
+const GREEN_DIM_ALPHA = 0.6;
 
 
 /* ------------------------------------------------------------
@@ -116,9 +99,9 @@ const DISC_DIM_ALPHA = 0.5;
    Exported for figureWelds.js (Phase 8), which has to look across an
    object's own other arms -- a Parabola's two corner handles, say --
    when a weld is made at a spot more than one arm touches.
-   An object without infrastructure() (most gallery-derived objects
-   before Phase 7d) simply has no arms, so no anchored discs: a click
-   on it makes a free disc.
+   An object without infrastructure() simply has no arms, so no nails:
+   nothing on it can be marked or welded except its handles (handle
+   onto handle). Home > To Do lists the objects to check.
    ------------------------------------------------------------ */
 export function armsOf(instance) {
   return (instance && typeof instance.infrastructure === "function")
@@ -195,93 +178,10 @@ function layerTransform(figure, i) {
 
 
 /* ============================================================
-   findCandidate(tabState, x, y, radius)
+   addAnchoredPoint(figure, place)
    ------------------------------------------------------------
-   The infrastructure point nearest to (x, y) within radius, or
-   null. Only the active layer is searched.
-   Returns { layer, arm, t, x, y }.
-
-   Ties: the comparison is "d < bestDist" (strictly less), so when two
-   arms have a candidate at the same distance -- a Parabola's corner,
-   where arm1 ends and arm2 starts -- the arm checked first (arm1)
-   wins. figureWelds.js (cornerPartners) exists partly because of this.
-   ============================================================ */
-export function findCandidate(tabState, x, y, radius) {
-
-  const figure    = tabState.figure;
-  const instances = tabState.instances || [];
-  const layer     = figure.activeLayer;
-  const xform     = layerTransform(figure, layer);
-
-  let best     = null;
-  let bestDist = radius;      // anything farther than radius never qualifies
-
-  // A magic point (Phase 8b, figureMagic.js) within reach wins over a
-  // plain step point, so the disc gets its name ("mid line", "cross L2.arm1 #1").
-  // Where two magic points sit together (a line's middle that is also a
-  // crossing), the more telling one wins: crossing, cusp, tip, middle. The
-  // small bonus decides a tie without beating a candidate clearly closer.
-  const BONUS = { cross: 0.6, cusp: 0.4, tip: 0.2, mid: 0 };
-  let magicScore = Infinity;
-  for (const c of magicCandidates(tabState, layer)) {
-    const d = Math.hypot(c.x - x, c.y - y);
-    if (d >= radius) continue;
-    const score = d - (BONUS[c.feature.split(" ")[0]] || 0);
-    if (score < magicScore) { magicScore = score; best = c; }
-  }
-  if (best) return best;
-
-  for (const arm of armsOf(instances[layer])) {
-    for (let i = arm.from; i <= arm.to; i++) {
-      const t  = i / arm.steps;
-      const pt = armPoint(arm, t, xform);
-      const d  = Math.hypot(pt.x - x, pt.y - y);   // straight-line distance
-      if (d < bestDist) {
-        bestDist = d;
-        best = { layer, arm: arm.id, t, x: pt.x, y: pt.y };
-      }
-    }
-  }
-
-  return best;
-
-} // end findCandidate
-
-
-/* ============================================================
-   findPoint(figure, x, y, radius)
-   ------------------------------------------------------------
-   The numbered point of the active layer nearest to (x, y) within
-   radius, or null. The radius is never smaller than the drawn
-   marker, so a click anywhere on a marker finds it. Points of other
-   layers are ignored.
-   ============================================================ */
-export function findPoint(figure, x, y, radius) {
-
-  const reach = Math.max(radius, MARKER_RADIUS);
-
-  let best     = null;
-  let bestDist = reach;
-
-  for (const p of figure.points) {
-    if (p.layer !== figure.activeLayer) continue;
-    const d = Math.hypot(p.x - x, p.y - y);
-    if (d < bestDist) {
-      bestDist = d;
-      best = p;
-    }
-  }
-
-  return best;
-
-} // end findPoint
-
-
-/* ============================================================
-   addAnchoredPoint(figure, candidate) / addFreePoint(figure, x, y)
-   ------------------------------------------------------------
-   Allocate the next number and add the point. Returns the point. A
-   free point goes on the active layer.
+   place is { layer, arm, t, x, y }. Allocates the next number and
+   adds the point. Returns the point.
 
    "figure.nextPoint++" uses the current value and then adds one, so
    the first point is 1, the next 2, and so on, never repeating.
@@ -293,27 +193,10 @@ export function addAnchoredPoint(figure, c) {
     layer: c.layer, arm: c.arm, t: c.t,
     x: c.x, y: c.y, dx: 0, dy: 0
   };
-  if (c.feature) p.feature = c.feature;      // a magic point keeps its name
   figure.points.push(p);
   return p;
 
 } // end addAnchoredPoint
-
-
-// transform: the active layer's transform, so the free disc's position
-// can be stored in that layer's object space (ox, oy) and travel with
-// the layer from then on. "= null" is a default for callers that omit it.
-export function addFreePoint(figure, x, y, transform = null) {
-
-  const o = inverseTransform(transform, x, y);
-  const p = {
-    n: figure.nextPoint++, kind: "free", layer: figure.activeLayer,
-    x, y, dx: 0, dy: 0, ox: o.x, oy: o.y
-  };
-  figure.points.push(p);
-  return p;
-
-} // end addFreePoint
 
 
 /* ============================================================
@@ -349,34 +232,10 @@ export function handleNameOf(instance, h) {
 
 
 /* ============================================================
-   moveFreePoint(point, x, y)
-   ------------------------------------------------------------
-   Drags a free point to (x, y). An anchored point is never moved
-   this way (it rides along with its object); returns false for it.
-
-   Used by a points-mode drag (figurePointer.js) and by a weld that
-   has to bring a free member along (figureWeldMove.js).
-   ============================================================ */
-export function moveFreePoint(point, x, y, transform = null) {
-
-  if (point.kind !== "free") return false;
-
-  const o = inverseTransform(transform, x, y);
-  point.x  = x;
-  point.y  = y;
-  point.ox = o.x;
-  point.oy = o.y;
-  return true;
-
-} // end moveFreePoint
-
-
-/* ============================================================
    deletePoint(figure, n)
    ------------------------------------------------------------
    Removes the point. Its number stays used: nextPoint never
-   goes back. A welded point leaves its weld first (Phase 8), the same
-   as right-clicking it to unweld.
+   goes back. A welded point leaves its weld first (Phase 8).
 
    filter() builds a new array of every point except number n, and
    that new array replaces figure.points.
@@ -415,14 +274,9 @@ export function refreshPoints(tabState) {
   for (const p of figure.points) {
     const xform = layerTransform(figure, p.layer);
 
-    // A free disc: object-space position, through its layer's transform.
-    if (p.kind === "free") {
-      if (typeof p.ox !== "number") continue;
-      const pt = applyTransform(xform, { x: p.ox, y: p.oy });
-      p.x = pt.x;
-      p.y = pt.y;
-      continue;
-    }
+    // A free point (off any line) from an older file: points mode, which
+    // made them, is gone (Phase A4), so it is dropped.
+    if (p.kind !== "handle" && p.kind !== "anchored") { gone.push(p.n); continue; }
 
     // A handle disc: wherever its handle is now (Phase 8 next pass).
     if (p.kind === "handle") {
@@ -437,13 +291,6 @@ export function refreshPoints(tabState) {
     // An anchored disc: its arm, as the object is shaped right now.
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
-
-    // A disc on a named feature goes wherever that feature is now. If the
-    // feature has gone (the crossing layer moved away), it keeps its t.
-    if (p.feature) {
-      const t = findFeature(tabState, p.layer, p.arm, p.feature);
-      if (t !== null) p.t = t;
-    }
 
     const i = Math.round(p.t * arm.steps);
     if (i < arm.from || i > arm.to) { gone.push(p.n); continue; }
@@ -464,13 +311,12 @@ export function refreshPoints(tabState) {
 /* ============================================================
    drawFigurePoints(tabState, { showAll, dimming })
    ------------------------------------------------------------
-   Draws every disc on the main canvas: a filled circle in the color
-   of its layer with a black rim, no number. The same visibility
-   rules as the layers apply: a disc of a hidden layer is left out
-   unless showAll. While dimming, the discs of layers other than the
-   active one are drawn at DISC_DIM_ALPHA. The selected disc has a
-   thick red rim and a second red ring just outside it, so it stands
-   out even when it sits on a handle or a stitch line.
+   Draws the green points on the main canvas: every anchored point
+   that is in no weld (a welded one is part of its weld's disc,
+   figureWeldMarks.js). A green point of a hidden layer is left out
+   unless showAll; while dimming, those of layers other than the
+   chosen one are fainter. The selected one gets a black ring, as a
+   selected handle does.
 
    Drawing a circle on a canvas: beginPath() starts a shape,
    arc(x, y, r, start, end) traces it (0 to 2 pi radians is a full
@@ -483,27 +329,26 @@ export function drawFigurePoints(tabState, { showAll = false, dimming = false } 
   ctx.save();
 
   for (const p of figure.points) {
+    if (p.kind !== "anchored" || weldOf(figure, p.n)) continue;
     const layer = figure.layers[p.layer];
-    if (!layer) continue;
+    if (!layer || layer.deleted) continue;
     if (!layer.visible && !showAll) continue;
 
-    const selected = p.n === tabState.selectedPoint;
-
-    ctx.globalAlpha = (dimming && p.layer !== figure.activeLayer) ? DISC_DIM_ALPHA : 1;
+    ctx.globalAlpha = (dimming && p.layer !== figure.activeLayer) ? GREEN_DIM_ALPHA : 1;
 
     ctx.beginPath();
-    ctx.arc(p.x, p.y, MARKER_RADIUS, 0, Math.PI * 2);
-    ctx.fillStyle   = layer.color || "#888888";
+    ctx.arc(p.x, p.y, GREEN_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle   = GREEN_COLOR;
     ctx.fill();
-    ctx.lineWidth   = selected ? 3 : 1.5;
-    ctx.strokeStyle = selected ? "#d00000" : "#000000";
+    ctx.lineWidth   = 1.5;
+    ctx.strokeStyle = "white";
     ctx.stroke();
 
-    if (selected) {
+    if (p.n === tabState.selectedPoint) {
       ctx.beginPath();
-      ctx.arc(p.x, p.y, MARKER_RADIUS + HALO_GAP, 0, Math.PI * 2);
-      ctx.lineWidth   = 2;
-      ctx.strokeStyle = "#d00000";
+      ctx.arc(p.x, p.y, GREEN_RADIUS + SELECT_GAP, 0, Math.PI * 2);
+      ctx.lineWidth   = 1.5;
+      ctx.strokeStyle = "black";
       ctx.stroke();
     }
   }

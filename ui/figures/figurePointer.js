@@ -1,121 +1,114 @@
 /* figurePointer.js
    ============================================================
-   Figures Tab -- Mouse and Keyboard in Points Mode
+   Figures Tab -- Mouse and Keyboard (Phase A4, 2026-12-06)
    ============================================================
    Role:
-     While a figure is in points mode, the (transparent) interaction
-     layer over the canvas receives the mouse. Only the active layer
-     can be changed.
+     Everything the mouse and keys do on a figure besides dragging the
+     chosen layer's handles (interactor.js) and its centroid
+     (figureCentroid.js). Points mode is gone (Barry, 2026-12-05); all
+     of this works in the one normal mode.
 
-     Drag (press, move, release):
-       on a free disc              moves it. This is the one thing in
-                                   Figures that drags a disc: a free
-                                   disc depends on nothing, so no
-                                   drawing routine has to know about it
-       on an anchored disc         nothing (it rides along with its
-                                   object)
-       on a handle of the object   the interactor drags the handle
-                                   (interactor.js); a free disc under
-                                   the handle stays put
+   Press (left button), first match wins:
+     the centroid diamond        left to figureCentroid.js
+     a weld disc (any layer)     selects the weld, then a drag:
+                                   - if any member sits mid-line, slides
+                                     the weld point along a line, nail to
+                                     nail (see "Sliding" below);
+                                   - if every member is at its own handle
+                                     (an end-to-end join), drags that
+                                     handle freely and the others follow
+                                     (interactor.js), reshaping them; the
+                                     alignment grid snaps it, Shift drags
+                                     freely
+     a green point (any layer)   selects it; a drag slides it along its
+                                 line, nail to nail. Its layer becomes
+                                 the chosen one when you let go
+     a handle of the chosen      left to interactor.js
+     layer
+     a handle of another layer   that layer becomes the chosen one
+                                 (drawn on top, its sliders shown) and
+                                 the same press drags the handle
+     a nail of any layer         a click (a press that does not move)
+                                 marks it with a green point, selects it
+                                 and makes its layer the chosen one
+     anything else               clears the selection
+   Alt-press on a handle skips the weld rules: the handle is pulled
+   loose (figureWelds.js detachHandle) and dragged on its own.
 
-     Click (a press that is not a drag; see below):
+   Sliding: the line is the one, among the weld's lines, whose
+   direction at the point best matches the way you drag (Barry: "self
+   evident"), decided after the first CLICK_SLOP pixels and kept until
+   you let go. The layer owning that line does not move; every other
+   member follows by the follow rule (figureWeldMove.js). The small
+   plus shows where the point is. A move that would pull another weld
+   apart is refused, with a message, and the point stays.
 
-       on a numbered point         select it
-       near a candidate            number that infrastructure point
-                                   (anchored point) and select it
-       anywhere else               a free point, numbered where you
-                                   clicked
-       Delete / Backspace          delete the selected point
+   Keys, with a green point or weld selected:
+     Delete, Backspace   removes it (a weld goes with its points; nothing
+                         moves). Deleting always takes a key: no click
+                         deletes anything
+     arrow keys          step it to the neighbouring nail in the arrow's
+                         direction, choosing the line the same way as a
+                         drag; Shift steps 10 nails. A ring wraps round.
+                         An end-to-end join is a handle: the arrows nudge
+                         it 1 px (interactor.js), as they nudge any handle
+     Escape              clears the selection
+   Handles keep their own arrow nudge (interactor.js). Ctrl+Z and
+   Ctrl+Y are figureUndo.js.
 
-     Right-click (Phase 8, figureWelds.js): toggles whether the disc
-     under the cursor is welded. Already welded -> drops it out of its
-     group. Not welded, with another disc (any layer, the same layer
-     included, for tying a corner) at the same spot -> welds them. A
-     bare infrastructure point is numbered first, but only if that
-     lands it on an existing disc -- otherwise nothing happens. Either
-     way a short message shows in the caption bar. The browser's own
-     context menu is suppressed on both the right mousedown and the
-     contextmenu event, so it never flashes up first.
+   Right-click: welds where lines of two or more layers meet
+   (figureWelds.js weldAtClick). The browser's own menu is suppressed
+   over the canvas.
 
-     Only the left button clicks, places, selects or drags. A right
-     press used to be taken as a left one too: it placed or selected a
-     disc on release, and (in interactor.js) grabbed a handle, which
-     any hand jitter then dragged under the cursor. That put a stray
-     disc on the wrong layer and produced a "corner tied" weld of a
-     line to itself (bug found in real use, 2026-10-27, PHASES.md).
+   Hover: the small plus marks the nail under the mouse (within the hit
+   radius), where a click would put a green point.
 
-     Both this file and the interactor listen at the same time in
-     points mode. A press on a handle belongs to the interactor, so a
-     disc is dragged only when the press is clear of the handles. A
-     click on a handle does not move it, so a disc can be placed on
-     an end point.
+   Listening: every listener is on the window, registered with { signal }
+   from one AbortController, so deactivateFigureInput() removes them all
+   at once. The press listener runs in the capture phase, before the
+   interactor's and the centroid's, so it can take a press (a weld or a
+   green point) away from them by stopping the event there. Only
+   events over the drawing canvas count (inside #sketchpad-stack).
 
-     What counts as a click: a press on a handle is a click only if it
-     does not move (more than CLICK_SLOP), because a moving press is the
-     handle being dragged. A press anywhere else is always a click at the
-     spot where it went down, even if the hand slips, since dragging on
-     empty canvas means nothing else. A press that dragged a free disc
-     only selects it.
-
-     A hidden active layer cannot be edited: its discs would not be
-     drawn. Clicks are ignored then and the pointer shows "not-allowed".
-
-     "Near" means within the hit radius, uiState.figures.hitRadius
-     canvas pixels. Numbers are never reused.
+   The drag in progress (drag, pending) is kept outside the activation:
+   choosing a layer rebuilds the panel, which activates these listeners
+   afresh, and a drag must survive that.
 
    Exports:
-     activatePointsInput(tabId, redraw)
-     deactivatePointsInput()
+     activateFigureInput(tabId, redraw)
+     deactivateFigureInput()
+     showWeldNotice(message)
    ============================================================ */
 
-import { canvasLayerManager } from "/ui/canvasLayerManager.js";
-import { uiState }            from "/ui/uiState.js";
-import { PointPickerPresets } from "/ui/interactor.js";
-import { applyTransform }      from "/draw/drawTransform.js";
-import {
-  findCandidate,
-  findPoint,
-  addAnchoredPoint,
-  addFreePoint,
-  moveFreePoint,
-  deletePoint
-} from "./figurePoints.js";
-import { toggleWeldAt, removeWeldAtMark, weldByClick } from "./figureWelds.js";
+import { uiState }        from "/ui/uiState.js";
+import { applyTransform } from "/draw/drawTransform.js";
+import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/ui/interactor.js";
+import { addAnchoredPoint, deletePoint, armsOf } from "./figurePoints.js";
+import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, nailIndexNear, layersTopFirst } from "./figureNails.js";
+import { weldAt, greenAt, weldAtClick, WELD_REACH, GREEN_REACH } from "./figureWelds.js";
+import { weldOf, weldPlace, pointByN, unmetWelds } from "./figureWeldModel.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial } from "./figureWeldMove.js";
+import { centroidHit }     from "./figureCentroid.js";
+import { selectLayer }     from "./figureLayers.js";
+import { rememberForUndo } from "./figureUndo.js";
+import { showPlus, clearPlus } from "./figureWeldMarks.js";
+import { layerLabel }      from "./figureModel.js";
 
-const CLICK_SLOP = 4;    // canvas pixels a press may move and still be a click
-
-// Points-mode cursor (Barry, 2026-10-27): the system crosshair sits dead
-// center on the real cursor position, which buries the disc you're
-// dragging right when you need to see it land on or near another one.
-// This is a custom cursor instead: a dot, offset from the actual pointer
-// position, joined to it by a thin line. The "2 2" after the url() is the
-// hotspot -- the pixel of the SVG that the browser treats as the real
-// cursor position -- and (2,2) is blank, so nothing is drawn over the
-// point you're actually pointing at. CURSOR_OFFSET is how far away the
-// visible dot sits; 14px clears a disc's own 9px radius plus its selected
-// halo. Tune by eye and re-measure against MARKER_RADIUS/HALO_GAP in
-// figurePoints.js if those ever change.
-const CURSOR_OFFSET = 14;
-const CURSOR_HOT = 2;
-const CURSOR_SVG =
-  `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">` +
-  `<line x1="${CURSOR_HOT}" y1="${CURSOR_HOT}" x2="${CURSOR_HOT + CURSOR_OFFSET}" y2="${CURSOR_HOT + CURSOR_OFFSET}" ` +
-  `stroke="#1565c0" stroke-width="1.5"/>` +
-  `<circle cx="${CURSOR_HOT + CURSOR_OFFSET}" cy="${CURSOR_HOT + CURSOR_OFFSET}" r="4" ` +
-  `fill="#1565c0" stroke="white" stroke-width="1"/>` +
-  `</svg>`;
-const POINTS_CURSOR =
-  `url("data:image/svg+xml,${encodeURIComponent(CURSOR_SVG)}") ${CURSOR_HOT} ${CURSOR_HOT}, crosshair`;
+const CLICK_SLOP        = 4;    // canvas pixels a press may move and still be a click
+const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far, whatever the hit radius
+const SHIFT_STEPS       = 10;   // nails per arrow press with Shift
+const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
 
 let controller = null;   // AbortController of the active listeners
+let drag       = null;   // { tabId, n, from, choices, choice, moved, layerWhenDone }
+let pending    = null;   // { tabId, nail, from }: a press on a nail that may become a click
 
 
 /* ------------------------------------------------------------
    showWeldNotice(message)
-   A short-lived note in the caption bar (Phase 8: weld created,
-   removed, or nothing nearby to weld). Self-clearing, so it never
-   needs to be remembered to be cleaned up. Exported for figureLayers.js,
-   which reports a weld made by dropping a handle on a handle.
+   A short-lived note in the caption bar (a weld made, a move refused,
+   what is selected). Self-clearing, so it never needs to be
+   remembered to be cleaned up.
    ------------------------------------------------------------ */
 export function showWeldNotice(message) {
   const caption = document.getElementById("caption");
@@ -130,281 +123,408 @@ export function showWeldNotice(message) {
   }
   el.textContent = message;
   clearTimeout(el._weldTimer);
-  el._weldTimer = setTimeout(() => { el.textContent = ""; }, 2500);
+  el._weldTimer = setTimeout(() => { el.textContent = ""; }, 4000);
 } // end showWeldNotice
 
 
+/* ------------------------------------------------------------
+   Small helpers
+   ------------------------------------------------------------ */
+
+// Where a mouse event is, in canvas pixels (the canvas may be shown larger
+// or smaller than its own size).
+function coords(e) {
+  const main = window.drawCanvas;
+  const rect = main.getBoundingClientRect();
+  return { x: (e.clientX - rect.left) * (main.width / rect.width),
+           y: (e.clientY - rect.top)  * (main.height / rect.height) };
+} // end coords
+
+// True when the event is over the drawing canvas, not a panel or menu.
+function onTheCanvas(e) {
+  return !!(e.target && e.target.closest && e.target.closest("#sketchpad-stack"));
+} // end onTheCanvas
+
+function xformOf(tabState, layerIndex) {
+  return tabState.figure.layers[layerIndex]?.transform || null;
+} // end xformOf
+
+// The handle of the layer within the interactor's grab distance of (x, y), or -1.
+function handleAt(tabState, layerIndex, x, y) {
+  const pts = tabState.instances?.[layerIndex]?.params?.points || [];
+  for (let h = 0; h < pts.length; h++) {
+    const c = applyTransform(xformOf(tabState, layerIndex), pts[h]);
+    if (Math.hypot(c.x - x, c.y - y) < PointPickerPresets.hitTolerance) return h;
+  }
+  return -1;
+} // end handleAt
+
+// The first layer other than the chosen one, top first, with a handle at (x, y).
+function otherLayerHandleAt(tabState, x, y) {
+  for (const li of layersTopFirst(tabState)) {
+    if (li === tabState.figure.activeLayer) continue;
+    const h = handleAt(tabState, li, x, y);
+    if (h >= 0) return { layer: li, h };
+  }
+  return null;
+} // end otherLayerHandleAt
+
+// The canvas spot of handle h of a layer.
+function handleSpot(tabState, layerIndex, h) {
+  return applyTransform(xformOf(tabState, layerIndex), tabState.instances[layerIndex].params.points[h]);
+} // end handleSpot
+
+// "layers 1, 3, a": the layers of a weld, by their strip labels.
+function weldNames(figure, weld) {
+  const layers = [...new Set(weld.members.map((m) => m.layer))];
+  return "layers " + layers.map((li) => layerLabel(figure, li)).join(", ");
+} // end weldNames
+
+
+/* weldIsFree: true when point n is in a weld every member of which sits at
+   its own handle (an end-to-end join), which drags freely. */
+function weldIsFree(tabState, n) {
+  const weld = weldOf(tabState.figure, n);
+  if (!weld) return false;
+  return weld.members.every((m) => {
+    const p = pointByN(tabState.figure, m.n);
+    return p && memberHandle(tabState, p) >= 0;
+  });
+} // end weldIsFree
+
+
 /* ============================================================
-   activatePointsInput(tabId, redraw)
+   lineChoices(tabState, n)
+   ------------------------------------------------------------
+   The lines point n can slide along, each with the nail it is on:
+   [{ layer, arm, i, n }], n being the member on that line. A green
+   point has its own line. A weld point has every line of its members
+   that has a nail on the spot, except on a layer with two members in
+   the weld (a tied corner cannot carry the point away from itself)
+   and on hidden or guide layers.
+   ============================================================ */
+function lineChoices(tabState, n) {
+  const figure = tabState.figure;
+  const point  = pointByN(figure, n);
+  if (!point) return [];
+  const weld = weldOf(figure, n);
+
+  if (!weld) {
+    const arm = armsOf(tabState.instances?.[point.layer]).find((a) => a.id === point.arm);
+    return arm ? [{ layer: point.layer, arm, i: nailIndexNear(arm, point.t), n }] : [];
+  }
+
+  const at  = weldPlace(figure, weld);
+  const out = [];
+  for (const m of weld.members) {
+    const layer = figure.layers[m.layer];
+    if (!layer || layer.deleted || !layer.visible || layer.role === "guide") continue;
+    if (weld.members.filter((o) => o.layer === m.layer).length > 1) continue;
+    for (const { arm, i } of nailsAt(tabState, m.layer, at.x, at.y)) out.push({ layer: m.layer, arm, i, n: m.n });
+  }
+  return out;
+} // end lineChoices
+
+
+/* bestStep: of all the choices, the one whose neighbouring nail lies best in
+   the direction (vx, vy): { choice, i }, or null if none lies that way. */
+function bestStep(tabState, choices, vx, vy) {
+  let best = null;
+  for (const c of choices) {
+    const s = stepAlong(c.arm, c.i, xformOf(tabState, c.layer), vx, vy);
+    if (s && (!best || s.score > best.score)) best = { choice: c, i: s.i, score: s.score };
+  }
+  return best;
+} // end bestStep
+
+
+/* ============================================================
+   moveAlong(tabId, choice, i)
+   ------------------------------------------------------------
+   Slides the point on choice's line to nail i (slideWeldPoint), then
+   checks that no weld which was whole has come apart; if one has,
+   puts everything back. True if the point moved.
+   ============================================================ */
+function moveAlong(tabId, choice, i) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState.figure;
+  const unmetBefore = unmetWelds(figure);
+  const trial       = trialState(figure);
+
+  slideWeldPoint(tabId, choice.n, choice.layer, choice.arm, i);
+
+  const pulledApart = [...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
+  if (pulledApart) {
+    restoreTrial(tabState, trial);
+    return false;
+  }
+  choice.i = i;
+  return true;
+} // end moveAlong
+
+
+/* deleteSelected: Delete on a selected green point or weld. */
+function deleteSelected(tabId) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState.figure;
+  const n        = tabState.selectedPoint;
+  if (!pointByN(figure, n)) return false;
+  rememberForUndo(tabId);
+  const weld = weldOf(figure, n);
+  if (weld) {
+    for (const m of [...weld.members]) deletePoint(figure, m.n);
+    showWeldNotice("Weld removed.");
+  } else {
+    deletePoint(figure, n);
+  }
+  tabState.selectedPoint = null;
+  return true;
+} // end deleteSelected
+
+
+/* stepSelected: an arrow key on a selected green point or weld. */
+function stepSelected(tabId, vx, vy, steps) {
+  const tabState = uiState.figures.tabs[tabId];
+  const n = tabState.selectedPoint;
+  rememberForUndo(tabId, "point:" + n);          // a run of presses is one undo step
+  for (let k = 0; k < steps; k++) {
+    const best = bestStep(tabState, lineChoices(tabState, n), vx, vy);
+    if (!best) return;
+    if (!moveAlong(tabId, best.choice, best.i)) { showWeldNotice(REFUSED_MOVE); return; }
+  }
+} // end stepSelected
+
+
+/* selectPoint: selects a green point or weld and says so in the caption. */
+function selectPoint(tabState, n) {
+  const figure = tabState.figure;
+  tabState.selectedPoint    = n;
+  tabState.centroidSelected = false;
+  clearInteractorSelection();                    // the arrow keys are the point's now
+  const weld = weldOf(figure, n);
+  if (weld) showWeldNotice("Weld: " + weldNames(figure, weld) + ". Drag to slide it along a line; Delete removes it.");
+  else      showWeldNotice("Green point on layer " + layerLabel(figure, pointByN(figure, n).layer) + ". Drag it along its line; Delete removes it.");
+} // end selectPoint
+
+
+/* markNail: a click on a nail: a green point there (or the one already
+   there), selected, and its layer chosen. */
+function markNail(tabId, nail) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState.figure;
+  let point = figure.points.find((p) => p.layer === nail.layer && p.kind === "anchored" &&
+                                        p.arm === nail.arm.id && Math.abs(p.t - nail.t) < 1e-9);
+  if (!point) {
+    rememberForUndo(tabId);
+    point = addAnchoredPoint(figure, { layer: nail.layer, arm: nail.arm.id, t: nail.t, x: nail.x, y: nail.y });
+  }
+  if (figure.activeLayer !== nail.layer) selectLayer(tabId, nail.layer);   // clears the selection, so first
+  selectPoint(tabState, point.n);
+} // end markNail
+
+
+/* ============================================================
+   activateFigureInput(tabId, redraw)
    ------------------------------------------------------------
    redraw() redraws the whole figure. Replaces any earlier
-   activation. Called after armInteractor() (renderLayerPanel in
-   figureLayerPanel.js does this): both use the same interaction layer,
-   the interactor draws the handles on it, and an object with no
-   handles makes the interactor hide that layer, which has to be
-   shown again here.
-
-   How the listeners are organized: every listener is registered with
-   { signal } from one AbortController. deactivatePointsInput() calls
-   controller.abort(), which removes all of them at once -- no list of
-   listeners to keep and take down one by one.
-
-   The mouse state between press and release lives in four variables
-   (pressedAt, dragged, moved, onHandleAtPress). They are local to this
-   activation, so a new activation starts clean.
+   activation. Called by renderLayerPanel (figureLayerPanel.js) after
+   it has armed the interactor.
    ============================================================ */
-export function activatePointsInput(tabId, redraw) {
+export function activateFigureInput(tabId, redraw) {
 
-  deactivatePointsInput();
-
-  const layer = canvasLayerManager.get("interaction");
-  const main  = window.drawCanvas;
-  if (!layer || !main) return;
-
-  // Resizing a canvas clears it, and the interactor may already have drawn
-  // the handles here, so only resize when the size really differs.
-  if (layer.width  !== main.width)  layer.width  = main.width;
-  if (layer.height !== main.height) layer.height = main.height;
-  layer.style.display       = "block";
-  layer.style.pointerEvents = "auto";
-
-  // True when the active layer is visible, so a disc placed on it can be seen.
-  const editable = () => {
-    const f = uiState.figures.tabs[tabId]?.figure;
-    return !!f && !!f.layers[f.activeLayer]?.visible;
-  };
-  layer.style.cursor = editable() ? POINTS_CURSOR : "not-allowed";
-
+  deactivateFigureInput();
   controller = new AbortController();
   const { signal } = controller;
 
   const tabState = () => uiState.figures.tabs[tabId];
+  const live = () => uiState.activeTab === "figures" && uiState.figures.activeSubtab === tabId && !!tabState()?.figure;
+  const hitRadius = () => uiState.figures.hitRadius;
 
-  // Mouse position in canvas pixels. The canvas may be shown larger or
-  // smaller than its own pixel size (CSS scaling), so the offset from
-  // its corner is scaled by width / shown width.
-  const coords = (e) => {
-    const rect = layer.getBoundingClientRect();
-    return {
-      x: (e.clientX - rect.left) * (layer.width  / rect.width),
-      y: (e.clientY - rect.top)  * (layer.height / rect.height)
-    };
-  };
-
-  // True when (x, y) is within grab range of a handle of the active
-  // object, the same range the interactor uses.
-  const onHandle = (ts, x, y) => {
-    const pts = ts.instances?.[ts.figure.activeLayer]?.params?.points;
-    if (!pts) return false;
-    const xform = layerTransformOf(ts);
-    return pts.some((p) => {
-      const c = applyTransform(xform, p);        // handles are stored in object space
-      return Math.hypot(c.x - x, c.y - y) < PointPickerPresets.hitTolerance;
-    });
-  };
-
-  // The transform of the active layer, or null.
-  const layerTransformOf = (ts) => ts.figure.layers[ts.figure.activeLayer]?.transform || null;
-
-  let pressedAt = null;    // where the mouse went down, or null
-  let dragged   = null;    // the free disc being dragged, or null
-  let moved     = false;   // true once the press has moved more than a click
-  let onHandleAtPress = false;   // the press began on a handle of the object
-
-  layer.addEventListener("mousedown", (e) => {
-    // Left button only. A right-click is the weld toggle (below); without
-    // this it would also run as a click on release and place or select a
-    // disc before the weld code looks (on Windows the contextmenu event
-    // comes after mouseup).
-    if (e.button !== 0) return;
-
+  // ---- press ----------------------------------------------------------
+  window.addEventListener("mousedown", (e) => {
+    if (e.button !== 0 || !live() || !onTheCanvas(e)) return;
     const ts = tabState();
-    if (!ts) return;
+    const m  = coords(e);
+    const take = () => { e.stopImmediatePropagation(); e.preventDefault(); };   // the press is ours alone
+    pending = null;
+    clearPlus();
 
-    pressedAt = coords(e);
-    moved     = false;
-    dragged   = null;
+    if (centroidHit(ts, m.x, m.y)) return;
 
-    onHandleAtPress = onHandle(ts, pressedAt.x, pressedAt.y);
-    if (onHandleAtPress) return;               // the interactor's
+    if (!e.altKey) {
+      // A weld disc.
+      const weld = weldAt(ts, m.x, m.y, WELD_REACH);
+      if (weld) {
+        const members = weld.members.map((mm) => pointByN(ts.figure, mm.n)).filter(Boolean);
+        const free    = weldIsFree(ts, weld.members[0].n);
+        if (free) {
+          // An end-to-end join: drag one of its handles, the chosen layer's
+          // if it has one, and the rest follow. The weld is selected too, so
+          // Delete removes it; the arrow keys nudge the handle (see keys).
+          const own = members.find((p) => p.layer === ts.figure.activeLayer) ||
+                      members.find((p) => ts.figure.layers[p.layer].visible) || members[0];
+          const h   = memberHandle(ts, own);
+          take();
+          if (own.layer !== ts.figure.activeLayer) selectLayer(tabId, own.layer);
+          selectPoint(ts, weld.members[0].n);
+          const spot = handleSpot(ts, own.layer, h);
+          pressInteractor(spot.x, spot.y, false);
+          redraw();
+          return;
+        }
+        take();
+        selectPoint(ts, weld.members[0].n);
+        drag = { tabId, n: weld.members[0].n, from: m, choices: lineChoices(ts, weld.members[0].n), choice: null, moved: false, layerWhenDone: null };
+        redraw();
+        return;
+      }
 
-    const hit = findPoint(ts.figure, pressedAt.x, pressedAt.y, uiState.figures.hitRadius);
-    if (hit && hit.kind === "free") dragged = hit;
-  }, { signal });
+      // A green point.
+      const green = greenAt(ts, m.x, m.y, GREEN_REACH);
+      if (green) {
+        take();
+        selectPoint(ts, green.n);
+        drag = { tabId, n: green.n, from: m, choices: lineChoices(ts, green.n), choice: null, moved: false, layerWhenDone: green.layer };
+        redraw();
+        return;
+      }
+    }
 
-  // Listens on window, not the layer, so a drag that strays off the
-  // canvas is still followed. Until the press has moved more than
-  // CLICK_SLOP it is still a click; after that only a free disc moves.
+    // A handle of the chosen layer: the interactor's.
+    if (handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
+      if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
+      return;
+    }
+
+    // A handle of another layer: choose that layer and drag in one motion.
+    const other = otherLayerHandleAt(ts, m.x, m.y);
+    if (other) {
+      take();
+      ts.selectedPoint = null;
+      selectLayer(tabId, other.layer);
+      pressInteractor(m.x, m.y, e.altKey);
+      return;
+    }
+
+    // A nail: a click there marks it (on release).
+    const nail = nearestNail(ts, m.x, m.y, hitRadius());
+    if (nail) pending = { tabId, nail, from: m };
+
+    if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
+  }, { signal, capture: true });
+
+  // ---- move -----------------------------------------------------------
   window.addEventListener("mousemove", (e) => {
-    if (!pressedAt) return;
-    const m = coords(e);
-    if (!moved && Math.hypot(m.x - pressedAt.x, m.y - pressedAt.y) <= CLICK_SLOP) return;
-    moved = true;
-
-    if (!dragged) return;
+    if (!live()) return;
     const ts = tabState();
-    if (!ts) return;
-    moveFreePoint(dragged, m.x, m.y, layerTransformOf(ts));
-    ts.selectedPoint = dragged.n;
-    redraw();
+    const m  = coords(e);
+
+    if (drag && drag.tabId === tabId) {
+      if (!drag.moved) {
+        if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP) return;
+        drag.moved = true;
+        // The line: the one that best matches the way the mouse set off.
+        const best = bestStep(ts, drag.choices, m.x - drag.from.x, m.y - drag.from.y);
+        drag.choice = best ? best.choice : drag.choices[0] || null;
+        if (!drag.choice) { drag = null; return; }
+        rememberForUndo(tabId);                    // the whole drag is one step
+      }
+      const c    = drag.choice;
+      const near = nearestNailOnArm(c.arm, m.x, m.y, xformOf(ts, c.layer));
+      if (near.i !== c.i) {
+        if (!moveAlong(tabId, c, near.i)) showWeldNotice(REFUSED_MOVE);
+        redraw();
+      }
+      const p = pointByN(ts.figure, drag.n);
+      if (p) showPlus(p.x, p.y);                   // where the point is
+      return;
+    }
+
+    // Hover: the small plus on the nail a click would mark.
+    if (e.buttons !== 0 || !onTheCanvas(e)) { clearPlus(); return; }
+    const overSomething =
+      weldAt(ts, m.x, m.y, WELD_REACH) || greenAt(ts, m.x, m.y, GREEN_REACH) ||
+      (ts.figure.layers[ts.figure.activeLayer]?.visible && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0) ||
+      otherLayerHandleAt(ts, m.x, m.y) || centroidHit(ts, m.x, m.y);
+    const nail = overSomething ? null : nearestNail(ts, m.x, m.y, hitRadius());
+    if (nail) showPlus(nail.x, nail.y);
+    else      clearPlus();
   }, { signal });
 
-  // The release decides what the press was. In order:
-  //   pressed on a free disc         -> select it (it may have been dragged)
-  //   dragged a handle               -> nothing more (the interactor moved it)
-  //   on a disc of the active layer  -> select it
-  //   near a candidate               -> number an anchored disc there
-  //   anywhere else                  -> a free disc where the press began
-  // Then, unless Shift is held, the point is welded to (and joined with)
-  // a point on another visible layer within the hit radius (S22).
-  // A right press never gets here: mousedown left pressedAt null.
+  // ---- release --------------------------------------------------------
   window.addEventListener("mouseup", (e) => {
-    if (!pressedAt) return;
-    const wasDrag  = moved;
-    const wasFree  = dragged;
-    const m        = pressedAt;               // a click happens where it went down
-    pressedAt = null;
-    dragged   = null;
-
-    const ts = tabState();
-    if (!ts) return;
-    if (!editable()) return;                  // hidden active layer
-
-    if (wasFree) {                            // on a free disc (maybe dragged): select it
-      ts.selectedPoint = wasFree.n;
+    if (drag && drag.tabId === tabId) {
+      const done = drag;
+      drag = null;
+      clearPlus();
+      // A green point's layer becomes the chosen one (choosing it now, not at
+      // the press, keeps the panel from being rebuilt mid-drag).
+      const ts = tabState();
+      if (ts && done.layerWhenDone !== null && ts.figure.activeLayer !== done.layerWhenDone) {
+        selectLayer(tabId, done.layerWhenDone);
+        selectPoint(ts, done.n);
+      }
       redraw();
       return;
     }
-    if (wasDrag && onHandleAtPress) return;   // the interactor dragged a handle
-
-    const radius = uiState.figures.hitRadius;
-    const figure = ts.figure;
-
-    let point = findPoint(figure, m.x, m.y, radius);
-
-    if (!point) {
-      const c = findCandidate(ts, m.x, m.y, radius);
-      point = c ? addAnchoredPoint(figure, c)
-                : addFreePoint(figure, m.x, m.y, layerTransformOf(ts));
+    if (pending && pending.tabId === tabId && live()) {
+      const was = pending;
+      pending = null;
+      const m = coords(e);
+      if (Math.hypot(m.x - was.from.x, m.y - was.from.y) < CLICK_SLOP) {
+        markNail(tabId, was.nail);
+        redraw();
+      }
     }
+  }, { signal });
 
-    // S22 (2026-12-04): a point within the hit radius of a point on
-    // another visible layer is welded to it, and joined: the active
-    // layer's point moves onto the other (its handle, its arm, or its
-    // whole layer), so the two become one. Shift-click places without
-    // welding.
-    if (!e.shiftKey) {
-      const message = weldByClick(tabId, point, radius);
-      if (message) showWeldNotice(message);
+  // ---- keys -----------------------------------------------------------
+  window.addEventListener("keydown", (e) => {
+    if (!live()) return;
+    const ts = tabState();
+    if (ts.selectedPoint === null || ts.selectedPoint === undefined) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+    if (e.key === "Delete" || e.key === "Backspace") {
+      e.preventDefault();
+      if (deleteSelected(tabId)) redraw();
+      return;
     }
-
-    ts.selectedPoint = point.n;
+    if (e.key === "Escape") {
+      ts.selectedPoint = null;
+      redraw();
+      return;
+    }
+    const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const v = arrows[e.key];
+    if (!v) return;
+    if (weldIsFree(ts, ts.selectedPoint)) return;   // an end-to-end join: the interactor nudges its handle
+    e.preventDefault();
+    stepSelected(tabId, v[0], v[1], e.shiftKey ? SHIFT_STEPS : 1);
     redraw();
   }, { signal });
 
-  // Right-click: toggle the weld under the cursor (figureWelds.js).
-  // Both the mousedown and the contextmenu event are suppressed, so the
-  // browser's own menu never appears.
-  layer.addEventListener("mousedown", (e) => {
-    if (e.button === 2) e.preventDefault();
-  }, { signal });
-
-  layer.addEventListener("contextmenu", (e) => {
-    e.preventDefault();
-    const ts = tabState();
-    if (!ts || !editable()) return;
-
+  // ---- right-click: weld ------------------------------------------------
+  window.addEventListener("contextmenu", (e) => {
+    if (!live() || !onTheCanvas(e)) return;
+    e.preventDefault();                          // no browser menu over the canvas
     const m = coords(e);
-    const result = toggleWeldAt(ts, m.x, m.y, uiState.figures.hitRadius);
-    if (result.point) ts.selectedPoint = result.point.n;
+    const result = weldAtClick(tabId, m.x, m.y, Math.max(hitRadius(), RIGHT_CLICK_REACH));
     showWeldNotice(result.message);
     redraw();
   }, { signal });
 
-  // Delete or Backspace removes the selected disc -- but not while the
-  // keyboard is in a text box, slider or list, where those keys belong
-  // to the control.
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Delete" && e.key !== "Backspace") return;
-    if (uiState.activeTab !== "figures") return;
-
-    const tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-
-    const ts = tabState();
-    if (!ts || ts.selectedPoint == null) return;
-
-    e.preventDefault();
-    deletePoint(ts.figure, ts.selectedPoint);
-    ts.selectedPoint = null;
-    redraw();
-  }, { signal });
-
-} // end activatePointsInput
+} // end activateFigureInput
 
 
-/* ============================================================
-   deactivatePointsInput()
-   ------------------------------------------------------------
-   Removes every points-mode listener (one abort) and hides the
-   interaction layer. Safe to call when nothing is active.
-   ============================================================ */
-export function deactivatePointsInput() {
-
+/* deactivateFigureInput: removes every listener with one abort, and the plus. */
+export function deactivateFigureInput() {
   if (controller) {
     controller.abort();
     controller = null;
   }
-
-  const layer = canvasLayerManager.get("interaction");
-  if (layer) {
-    layer.style.display       = "none";
-    layer.style.pointerEvents = "none";
-  }
-
-} // end deactivatePointsInput
-
-/* ============================================================
-   activateLinesInput(tabId, redraw) / deactivateLinesInput()
-   ------------------------------------------------------------
-   Phase A1: in normal (lines) mode, right-clicking a weld mark removes
-   that weld (removeWeldAtMark in figureWelds.js), so an automatic
-   attachment made by mistake is one right-click to undo. The listener
-   is on the window (the drawing canvas does not take mouse events in
-   lines mode) and only acts on a right-click over the drawing canvas
-   while Figures is the active tab and the figure is in lines mode.
-   ============================================================ */
-let linesController = null;
-
-/* activateLinesInput: the lines-mode right-click on a weld mark (above). */
-export function activateLinesInput(tabId, redraw) {
-  deactivateLinesInput();
-  linesController = new AbortController();
-  const { signal } = linesController;
-
-  window.addEventListener("contextmenu", (e) => {
-    const canvas = window.drawCanvas;
-    const ts = uiState.figures.tabs[tabId];
-    if (!canvas || !ts || !ts.figure || ts.mode === "points" || uiState.activeTab !== "figures") return;
-    const rect = canvas.getBoundingClientRect();
-    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
-    const x = (e.clientX - rect.left) * (canvas.width  / rect.width);
-    const y = (e.clientY - rect.top)  * (canvas.height / rect.height);
-    const result = removeWeldAtMark(ts, x, y, Math.max(uiState.figures.hitRadius, 8));
-    if (!result) return;                      // not on a weld mark: leave the browser's menu alone
-    e.preventDefault();
-    showWeldNotice(result.message);
-    redraw();
-  }, { signal });
-} // end activateLinesInput
-
-/* deactivateLinesInput: removes the lines-mode right-click listener. */
-export function deactivateLinesInput() {
-  if (linesController) {
-    linesController.abort();
-    linesController = null;
-  }
-} // end deactivateLinesInput
-
+  clearPlus();
+} // end deactivateFigureInput
 
 // end figurePointer.js

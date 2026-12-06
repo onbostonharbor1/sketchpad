@@ -5,11 +5,10 @@
    run (npm run test:tabs). The 4 December batch:
      S19  the canvas's handle layer sits below the side panels
      S20  the layer menu has no Keep this layer on top
-     S22  a points-mode click within the hit radius welds and joins;
-          Shift-click does not
+     S22  (gone with points mode in Phase A4)
      S24  a card of pictures scrolls after about six rows
      S26  Insert Object is a grouped menu with pull-offs
-     S27  the Curve artifact: its nails are attach points
+     S27  the Curve artifact: its nails are where things attach
    S25's hint-script overlay is tested in test:ideabook; S21's reading
    places and S15's spacing by hand (Home > To Do, sections on them).
    ------------------------------------------------------------ */
@@ -57,27 +56,11 @@ export async function run({ page, problems, newFigure }) {
   await page.keyboard.press("Escape");
   if (menu.includes("Keep this layer on top")) issues.push("S20 layer menu " + JSON.stringify(menu));
 
-  // S22: points-mode click welds and joins; Shift-click does not.
-  await newFigure();
-  await insertWith("drawLine", [{ x: 100, y: 400 }, { x: 300, y: 400 }]);
-  await insertWith("drawLine", [{ x: 303, y: 403 }, { x: 500, y: 600 }]);
-  await insertWith("drawLine", [{ x: 103, y: 397 }, { x: 100, y: 200 }]);
-  await pick(0);
-  await page.check("#figureModeCheck"); await page.waitForTimeout(300);
-  await page.mouse.click(...await at(300, 400)); await page.waitForTimeout(250);
-  await page.mouse.click(...await at(100, 400)); await page.waitForTimeout(250);
-  await pick(1);
-  await page.mouse.click(...await at(303, 403)); await page.waitForTimeout(300);
-  const joined = await fig();
-  if (joined.welds !== 1 || joined.note !== "Welded." || Math.hypot(joined.h[1][0].x - 300, joined.h[1][0].y - 400) > 0.5) issues.push("S22 click weld " + JSON.stringify({ welds: joined.welds, note: joined.note, h: joined.h[1][0] }));
-  await pick(2);
-  const shiftAt = await at(103, 397);
-  await page.keyboard.down("Shift"); await page.mouse.click(...shiftAt); await page.keyboard.up("Shift"); await page.waitForTimeout(300);
-  const shifted = await fig();
-  if (shifted.welds !== 1 || Math.hypot(shifted.h[2][0].x - 103, shifted.h[2][0].y - 397) > 0.5) issues.push("S22 shift-click " + JSON.stringify({ welds: shifted.welds, h: shifted.h[2][0] }));
-  await page.uncheck("#figureModeCheck"); await page.waitForTimeout(300);
+  // S22 (a points-mode click welds and joins) went with points mode in Phase A4;
+  // tests/stages/interaction.mjs tests right-click welding instead.
 
-  // S27: the Curve artifact; a handle dropped on one of its nails attaches.
+  // S27: the Curve artifact; a handle dragged near one of its nails attaches
+  // there by right-click (Phase A4).
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldCurve"); await page.waitForTimeout(400);
   const nails = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; return t.instances[0].nailPoints(); });
@@ -85,8 +68,9 @@ export async function run({ page, problems, newFigure }) {
   if (nails.length !== 12 || Math.max(...gaps) - Math.min(...gaps) > 0.5) issues.push("S27 nails " + JSON.stringify({ n: nails.length, gaps }));
   await insertWith("drawLine", [{ x: 100, y: 100 }, { x: 150, y: 120 }]);
   await pull(150, 120, nails[5].x + 2, nails[5].y - 2);
+  await page.mouse.click(...await at(nails[5].x + 2, nails[5].y - 2), { button: "right" }); await page.waitForTimeout(300);
   const curved = await fig();
-  if (curved.welds !== 1 || !/Attached/.test(curved.note) || Math.hypot(curved.h[1][1].x - nails[5].x, curved.h[1][1].y - nails[5].y) > 0.6) {
+  if (curved.welds !== 1 || !/Welded/.test(curved.note) || Math.hypot(curved.h[1][1].x - nails[5].x, curved.h[1][1].y - nails[5].y) > 0.6) {
     issues.push("S27 attach to a nail " + JSON.stringify({ welds: curved.welds, note: curved.note, h: curved.h[1][1], nail: nails[5] }));
   }
 

@@ -8,24 +8,28 @@
 
    Drawing: visible layers bottom to top, i.e. drawOrder backwards.
    Every layer except the active one is dimmed (DIM_ALPHA) while
-   editing, and so are its discs (DISC_DIM_ALPHA in figurePoints.js).
-   Dimming is skipped, and hidden layers are drawn, when
-   drawState.final is set or the tab is in preview (Show All), or
-   when redrawFigure is called with { dim: false }. Points mode obeys
-   the same rules; it only changes what each layer draws (just its
-   points) and what a click does.
+   editing, and so are its green points (figurePoints.js). Dimming is
+   skipped, and hidden layers are drawn, when drawState.final is set
+   or the tab is in preview (Show All), or when redrawFigure is called
+   with { dim: false }.
+
+   Marks (Phase A4): while editing, the green points, the weld discs,
+   the chosen layer's crossings and pale rings on the other layers'
+   handles (so you can see what you can grab) are drawn over the
+   layers. Show All draws the green points and weld discs only; Final
+   draws none of them (they never print).
 
    Controls: the active layer's controls are built with the same
    buildParameterControls() the Draw tab uses.
 
    What is on screen, in front-to-back order (each its own canvas,
    stacked; see canvasLayerManager.js):
-     interaction  the active object's handles (interactor.js), and in
-                  points mode the mouse input (figurePointer.js)
+     interaction  the active object's handles (interactor.js)
+     nodes        the small plus on the nail under the mouse
+                  (figureWeldMarks.js, figurePointer.js)
      bbox         the centroid diamond, box and rotation handle
                   (figureCentroid.js)
-     main canvas  the layers, then the discs, then the weld marks
-                  (redrawFigure below)
+     main canvas  the layers, then the marks (redrawFigure below)
 
    Exports:
      redrawFigure(tabId, { dim })
@@ -39,11 +43,15 @@ import { newBounds }              from "/draw/drawTransform.js";
 import { refreshPoints, drawFigurePoints } from "./figurePoints.js";
 import { drawCentroid }           from "./figureCentroid.js";
 import { drawWeldMarks }          from "./figureWeldMarks.js";
-import { drawMagicMarks }         from "./figureMagic.js";
+import { drawCrossingMarks }      from "./figureMagic.js";
+import { applyTransform }         from "/draw/drawTransform.js";
+import { PointPickerPresets }     from "/ui/interactor.js";
 import { updateLayerInfo }        from "./figureLayerPanel.js";
 
 // Alpha for layers that are not the active one.
 const DIM_ALPHA = 0.2;
+// The other layers' handles: pale red rings (Phase A4).
+const OTHER_HANDLE_COLOR = "rgba(201, 26, 9, 0.45)";
 
 
 /* ============================================================
@@ -54,12 +62,13 @@ const DIM_ALPHA = 0.2;
 
    This is the one place a figure is drawn. Nearly every change ends
    by calling it: a slider, a handle drag (through
-   instance.redrawHandler), a disc click, a weld, a mode switch. It
-   draws in three passes:
+   instance.redrawHandler), a click, a weld. It draws in three passes:
      1. the layers (each object's own draw(), through drawLine)
-     2. the discs (figurePoints.js), after recomputing where anchored
-        ones now are
-     3. the weld marks (figureWelds.js), then the centroid overlay
+     2. the marks: green points (figurePoints.js, after recomputing
+        where the points now are), the chosen layer's crossings
+        (figureMagic.js), the other layers' handles, the weld discs
+        (figureWeldMarks.js)
+     3. the centroid overlay
    ============================================================ */
 export function redrawFigure(tabId, { dim = true } = {}) {
 
@@ -72,15 +81,10 @@ export function redrawFigure(tabId, { dim = true } = {}) {
   const instances = tabState.instances || [];
   // Preview (the Show All checkbox, not saved) and final mode draw every
   // layer at full strength, hidden ones included. Guide layers (templates,
-  // figureTemplates.js) are left out of both. Points mode sets
-  // drawState.final while the layers draw, so they show only their points
-  // (one flag, set here, restored below), but it follows the same
-  // visibility and dimming rules as lines mode.
-  const pointsMode = tabState.mode === "points";
+  // figureTemplates.js) are left out of both.
   const showAll    = drawState.final || !!tabState.preview;
   const dimming    = dim && !showAll;
   const wasFinal   = drawState.final;
-  if (pointsMode) drawState.final = true;
 
   // drawOrder is top first; paint bottom to top. The active layer is drawn
   // on top while it is chosen, without changing drawOrder (a view change;
@@ -130,15 +134,19 @@ export function redrawFigure(tabId, { dim = true } = {}) {
     ctx.restore();
   }
 
-  drawState.final = wasFinal;
   endStepPass();                       // stepping: bring the slider and readout up to date
 
-  // Discs are always shown, in both modes, by the same visibility and dimming
-  // rules as the layers. Anchored ones follow their layers, so refresh first.
+  // The marks. Points follow their layers, so refresh first. Final draws no
+  // marks (they never print); Show All only the points and welds.
   refreshPoints(tabState);
-  drawFigurePoints(tabState, { showAll, dimming });
-  drawMagicMarks(tabState);           // points mode only: where the magic points are
-  drawWeldMarks(tabState);
+  if (!wasFinal) {
+    drawFigurePoints(tabState, { showAll, dimming });
+    if (!showAll) {
+      drawCrossingMarks(tabState);
+      drawOtherHandles(tabState);
+    }
+    drawWeldMarks(tabState);
+  }
 
   // The active layer's centroid, and its box and rotation handle when selected.
   drawCentroid(tabState);
@@ -147,5 +155,31 @@ export function redrawFigure(tabId, { dim = true } = {}) {
   if (uiState.figures.activeSubtab === tabId) updateLayerInfo(tabId);
 
 } // end redrawFigure
+
+
+/* ------------------------------------------------------------
+   drawOtherHandles(tabState)
+   Pale red rings on the handles of every visible layer but the chosen
+   one (whose handles the interactor draws in full), so it shows what
+   can be grabbed: pressing one makes its layer the chosen one and
+   drags it (figurePointer.js). Same size as a handle.
+   ------------------------------------------------------------ */
+function drawOtherHandles(tabState) {
+  const figure    = tabState.figure;
+  const instances = tabState.instances || [];
+  ctx.save();
+  ctx.lineWidth   = 1.5;
+  ctx.strokeStyle = OTHER_HANDLE_COLOR;
+  figure.layers.forEach((layer, i) => {
+    if (i === figure.activeLayer || !layer || layer.deleted || !layer.visible) return;
+    for (const pt of instances[i]?.params?.points || []) {
+      const c = applyTransform(layer.transform || null, pt);
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, PointPickerPresets.handleRadius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  });
+  ctx.restore();
+} // end drawOtherHandles
 
 // end figureDraw.js

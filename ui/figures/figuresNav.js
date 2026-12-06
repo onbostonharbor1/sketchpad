@@ -26,8 +26,9 @@
      figure            the plain data (figureModel.js)
      instances         one live drawing object per layer, same index
                        as figure.layers (figureLayers.js)
-     mode              "lines" or "points"
-     selectedPoint     the number of the selected disc, or null
+     selectedPoint     the number of the selected green point or weld
+                       member, or null (figurePointer.js)
+     undo              the undo and redo stacks (figureUndo.js)
      centroidSelected  true while the active layer's diamond is selected
      preview           true while Show All is ticked
    All but figure are view state: they would not be saved with the
@@ -55,7 +56,7 @@ import { menuManager }        from "/ui/menuManager.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo, deactivateUndoKeys } from "./figureUndo.js";
-import { deactivatePointsInput } from "./figurePointer.js";
+import { deactivateFigureInput } from "./figurePointer.js";
 import { deactivateCentroid }    from "./figureCentroid.js";
 import {
   createEmptyFigure,
@@ -284,9 +285,8 @@ function addCaptionTools(tabId) {
    Categories tab; the Insert Object list shows only on a figure
    tab. Both are created by figures.js (setFiguresAction).
 
-   Also wires the Points Mode and Show All checkboxes to the active
-   figure, grays out the insert tools in points mode, and refills
-   the Insert Object list. It runs on every subtab change, so the
+   Also wires the Show All checkbox to the active figure and the
+   Insert Object menu. It runs on every subtab change, so the
    wiring always points at the figure on screen.
    ============================================================ */
 export function updateFigureButtons() {
@@ -309,30 +309,6 @@ export function updateFigureButtons() {
   show("figureBr2",          live);
   show("figurePreviewLabel",  live);
   show("figureBrPreview",     live);
-  show("figureModeLabel",     live);
-  show("figureBrMode",        live);
-
-  const ts = uiState.figures.tabs[tabId];
-  const pointsMode = !!ts?.mode && ts.mode === "points";
-
-  // Points Mode checkbox. Switching mode clears both selections (a disc
-  // selected in points mode means nothing in lines mode, and the
-  // centroid is hidden in points mode), then rebuilds the controls and
-  // listeners for the new mode (renderLayerPanel) and redraws.
-  const modeCheck = document.getElementById("figureModeCheck");
-  if (modeCheck) {
-    modeCheck.checked = pointsMode;
-    modeCheck.onchange = () => {
-      const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-      if (!t || !t.figure) return;
-      t.mode = modeCheck.checked ? "points" : "lines";
-      t.selectedPoint = null;
-      t.centroidSelected = false;
-      updateFigureButtons();
-      renderLayerPanel(uiState.figures.activeSubtab);
-      redrawFigure(uiState.figures.activeSubtab);
-    };
-  }
 
   // Show All checkbox: tabState.preview. redrawFigure reads it.
   const prev = document.getElementById("figurePreviewCheck");
@@ -344,13 +320,6 @@ export function updateFigureButtons() {
       t.preview = prev.checked;
       redrawFigure(uiState.figures.activeSubtab);
     };
-  }
-
-  // Points mode places discs on the active layer only, so the tools that
-  // add layers are grayed out and inactive until it is turned off.
-  for (const id of ["figureInsert_drawLine", "figureInsert_parabola", "figureInsertMenu", "figureInsertPictures"]) {
-    const el = document.getElementById(id);
-    if (el) el.disabled = pointsMode;
   }
 
   // Insert Object: a menu of groups that pull off to the right (S26). A
@@ -462,7 +431,6 @@ export function openNewFigureTab() {
   tabs[tabId] = {
     type:        "figure",
     figure:      createEmptyFigure(nextUntitledName(tabs)),
-    mode:        "lines",     // "lines" or "points" (view state, not saved)
     selectedPoint: null,
     centroidSelected: false   // the active layer's centroid is selected (view state)
   };
@@ -490,7 +458,7 @@ export function closeTab(tabId) {
 
   delete uiState.figures.tabs[tabId];
   disarmInteractor();
-  deactivatePointsInput();
+  deactivateFigureInput();
   deactivateCentroid();
   deactivateUndoKeys();
 

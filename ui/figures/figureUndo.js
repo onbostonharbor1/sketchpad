@@ -49,6 +49,7 @@
 
    Exports:
      rememberForUndo(tabId, key)
+     rememberCopy(tabId, copy)
      armUndo(tabId), commitArmedUndo(tabId, key)
      holdUndo(tabId, fn)
      undoFigure(tabId), redoFigure(tabId)
@@ -117,6 +118,17 @@ export function rememberForUndo(tabId, key = null) {
   const copy = copyOf(tabState.figure);
   if (copy) pushStep(stacks, copy, key);
 } // end rememberForUndo
+
+
+/* rememberCopy: pushes a copy the caller took before trying an action that may
+   be refused (a right-click weld that would pull another weld apart), so a
+   refused action leaves no step. */
+export function rememberCopy(tabId, copy) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !copy) return;
+  const stacks = stacksOf(tabState);
+  if (!stacks.held) pushStep(stacks, copy, null);
+} // end rememberCopy
 
 
 /* armUndo: a copy taken as the mouse or a key goes down on the layer's controls. */
