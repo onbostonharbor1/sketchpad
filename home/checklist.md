@@ -178,6 +178,7 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] Welding where the visible curves (the stitching) cross, not only where the lines the points sit on cross
 - [ ] Using an algorithm to define the placement of objects
 - [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4)
+- [ ] Welding a Line to a crossing point: a right-click right on a purple crossing mark welds the two lines where they cross, and nothing moves; a Line's end can then join that weld, so the image puts a nail at the crossing. Details in the note "Welding a Line to a Crossing Point" (Home > Help > Build Documents)
 
 ## Added Items
 - [ ] Enhancement: I set up a system whereby a parameter type is really a control; that is, declaring line width expands. In the old days, this would have been an CPP expansion. Specifically, there is a control called "line width", and the system knows how to do dal with it.

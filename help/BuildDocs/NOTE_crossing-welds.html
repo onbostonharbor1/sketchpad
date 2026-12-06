@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Welding a Line to a Crossing Point</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<p class="buildDocSource"><em>Copied from docs/NOTE_crossing-welds.md by npm run help:builddocs.</em></p>
+<h1>Welding a Line to a Crossing Point</h1>
+<p>Barry, 6 December 2026. A note behind an After release item in Home &gt; To Do (section 12). Discussion only: nothing is built.</p>
+<h2>Why</h2>
+<p>R3 (To Do section 5) is right as built: a right-click where two plain Lines cross shows a message, because a Line's only points (nails) are its two ends and the stitching can't be welded. But Barry once added a Line whose end sat on a crossing point, and the Phase A4 model has no way to do that.</p>
+<h2>The idea</h2>
+<p>Let a crossing itself be a place to weld. A right-click right on a purple crossing mark welds the two lines at the exact crossing, and nothing moves: both lines already pass through that spot, so neither layer has to come to the other. Each member of the weld is an anchored point at its fraction along its own line, even though no nail is there.</p>
+<p>A right-click anywhere else works as now, on the nearest nails.</p>
+<h2>Barry's case, step by step</h2>
+<ol><li>Choose one of the two crossing layers. Its crossings get purple marks.</li><li>Right-click the mark. The two lines are welded at the exact crossing. This works even for two plain Lines, since no nail is needed.</li><li>Drag the new Line's end near the weld disc and right-click the disc. This already works ("right-click a weld where another layer's line passes" adds that layer): the Line's nearest nail is its end, which is a handle, so the end moves onto the weld. Three layers are now held at the crossing.</li></ol>
+<h2>A small extra</h2>
+<p>Let a handle dropped on a weld disc join it, the same as a handle dropped on a handle. Step 3 becomes a plain drop. It fits "ends are weld points". Today <code>findDropTarget</code> (<code>figureWelds.js</code>) finds handles only.</p>
+<h2>What the template gets</h2>
+<p>The crossing weld and its disc are markers. The new Line's end is a stitch end, so the image (which always uses stitch ends) puts a nail exactly at the crossing. That is what a nail board needs.</p>
+<h2>Things to know</h2>
+<ul><li><strong>Magic points.</strong> This brings back one of the deferred magic points, the crossing, ahead of the rest. Lobe tips, cusps and middles stay with the After release item "Creation of magic points".</li><li><strong>Not the stitching item.</strong> It is not the same as the After release item "Welding where the visible curves (the stitching) cross". That one is about the stitching; this one is about the lines the points sit on.</li><li><strong>After the weld.</strong> It behaves like any weld. Drag one of the lines and the others follow by the follow rule (and S37's bend, once built). The spot is then simply where they are held, not a recomputed crossing. Before A4 a weld on a crossing recorded a <code>feature</code> and followed the crossing when an object changed; that is not proposed here, since "where they are held" matches every other weld.</li><li><strong>Sliding.</strong> The weld's points sit between nails. Sliding steps along a line onto the nails: the first step lands on the neighbouring nail in the drag's direction. Once moved off, the exact crossing is gone; Undo brings it back.</li><li><strong>Choosing.</strong> Only the chosen layer's crossings are marked, so one of the two crossing layers must be chosen first. Choosing the new Line won't show where the other two cross.</li><li><strong>R3 changes.</strong> Two plain Lines can now be welded, but only right on their crossing mark. Off the mark, the message stays. R3's wording in To Do, and Tutorial 7, change with it.</li><li><strong>Refusals.</strong> As for any join: a weld that would pull another weld apart is refused.</li></ul>
+<h2>Where it touches the code</h2>
+<ul><li><code>figureMagic.js</code>: <code>chosenLayerCrossings</code> already finds the crossings for the marks, but returns only <code>{ x, y }</code>. It would also give each crossing's two layers, arms and fractions.</li><li><code>figureWelds.js</code>: <code>weldAtClick</code> tries a crossing mark first (within a few pixels) and makes a weld of two anchored points that moves nothing. <code>findDropTarget</code> for the small extra.</li><li><code>figureNails.js</code> and <code>figurePointer.js</code>: <code>stepAlong</code> starts from a nail number; a weld point between nails needs its first step to land on a neighbouring nail.</li><li>Figure format: no new fields. Anchored points already carry their fraction <code>t</code> (<code>FIGURE_FORMAT_V1.md</code>).</li><li>Tests: the interaction stage gains a weld at the crossing of two Lines, then a third Line's end joined to it.</li><li>Help: Tutorial 7 and the Overview figures page, when built.</li></ul>
+<h2>Cost</h2>
+<p>About the size of S37, or smaller: fractions at the crossing, a weld that moves nothing, the first slide step off it, and the optional drop onto a weld disc.</p>
+</body>
+</html>
