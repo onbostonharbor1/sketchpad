@@ -23,6 +23,7 @@ section 6 is changed to attaching by right-click.
 - [ ] TD1 Home > To Do: Add item with **two words** and *one* in it: the first shows bold, the second italic. A plain 2 * 3 * 4 stays as typed. Home > Errors shows its messages as written
 
 ## 4. Draw
+- [ ] N6 Draw > Parametrics > Parametrics: tick Show Intersection Dots, then move Pointy-ness and Loops to their highest: drawn within about a second; no freeze (the time limit, not Figures)
 - [ ] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
 - [ ] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
 
@@ -49,7 +50,6 @@ Stepping
 - [ ] N2 Step through the drawing in Figures, press |<: only line 1 of layer 1 (the parabola), red; "(layer 1)" in the readout; the slider fills in the parabola, then the rose
 - [ ] N3 Tick Active layer only: the parabola is drawn in full; only the rose is stepped; the count drops to the rose's lines
 - [ ] N4 Done stepping draws everything and the controls go; a tab switch ends stepping
-- [ ] N6 With Show intersections on, move the point and loop sliders to their highest: drawn within about a second; no freeze
 The image
 - [ ] T2 Save image for Snagit: the same nails as before; green points and weld discs are not in it; Final shows none of them either
 - [ ] T6i Save image for Snagit, open the PNG in Snagit, resize and tile it as you normally do: the crosshair centres stay sharp
