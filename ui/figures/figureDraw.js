@@ -50,6 +50,7 @@ import { updateLayerInfo }        from "./figureLayerPanel.js";
 
 // Alpha for layers that are not the active one.
 const DIM_ALPHA = 0.2;
+const GRID_DIM_ALPHA = 0.6;   // the alignment grid stays readable behind the layer being worked on (S40, 7 December)
 // The other layers' handles: pale red rings (Phase A4).
 const OTHER_HANDLE_COLOR = "rgba(201, 26, 9, 0.45)";
 
@@ -111,7 +112,10 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
     ctx.save();
     // A scaffold artifact is never dimmed: it is what you attach to while
     // another layer is active (Phase A1).
-    if (dimming && i !== figure.activeLayer && !inst.scaffold) ctx.globalAlpha = DIM_ALPHA;
+    // The alignment grid is dimmed less (S40): its thin grey lines vanished at DIM_ALPHA.
+    if (dimming && i !== figure.activeLayer && !inst.scaffold) {
+      ctx.globalAlpha = figure.layers[i].id === "alignmentGrid" ? GRID_DIM_ALPHA : DIM_ALPHA;
+    }
     // drawLine maps what the object draws through this layer's transform and
     // notes its extent in drawState.bounds. Both are null again afterwards.
     drawState.transform = figure.layers[i].transform || null;
