@@ -15,20 +15,13 @@ section 6 is changed to attaching by right-click.
 
 ## 2. Every tab, menus and Commands
 6 December batch (S31, S34); steps in docs/CHECKLIST_dec6.md.
-- [ ] SS1 Draw > any object > caption menu v > Show Script: the side panel shows its file (drawRegistry/...). Figures: Show Script is grey until the figure is saved, then shows the saved file. Notes (any tab) has only Open in VS Code
-- [ ] UN1 Draw > Parabola: drag a handle, press Ctrl+Z: it goes back; Ctrl+Y: it comes again. Move a slider, Ctrl+Z: the old value, and the slider shows it. Caption menu v > Edit > Undo and Redo do the same and are grey when there is nothing to do; Reset Parameters is one Ctrl+Z
-- [ ] UN2 Gallery > Scripts > Curve Stitch > Joined Parabolas (M×N): change Parabolas/Row, then Ctrl+Z; drag a shared point, then Ctrl+Z. The caption menu ends with Edit > Undo, Redo (only for scripts with sliders or handles)
-- [ ] VS1 Go round every tab and subtab, open Help, Notes, an overlay and a menu: everything shows and hides as before (S13: one function does all showing and hiding now)
-- [ ] VS2 Draw and Figures category lists and the sliders look as before after several tab switches (S14: they are index.html's own elements, reused)
-- [ ] RT1 Leave and return to each tab: each comes back as it was left (S10: the never-used save hooks are gone)
 
 ## 3. Home and Help
-- [ ] TD1 Home > To Do: Add item with **two words** and *one* in it: the first shows bold, the second italic. A plain 2 * 3 * 4 stays as typed. Home > Errors shows its messages as written
 
 ## 4. Draw
-- [ ] N6 Draw > Parametrics > Parametrics: tick Show Intersection Dots, then move Pointy-ness and Loops to their highest: drawn within about a second; no freeze (the time limit, not Figures)
-- [ ] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
-- [ ] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
+- [x] N6 Draw > Parametrics > Parametrics: tick Show Intersection Dots, then move Pointy-ness and Loops to their highest: drawn within about a second; no freeze (the time limit, not Figures)
+- [x] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
+- [x] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
 
 ## 5. Figures
 All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
@@ -36,12 +29,8 @@ Layers and inserting
 Undo
 Points
 Welds
-- [ ] R4 Right-click a green point where another layer's line passes: it becomes a weld. Right-click a weld where a third layer's line passes: "Welded: layers 1, 2, 3."
-- [ ] R5 Right-click near a scaffold (Template... > Artifacts): the scaffold stays and the other layer comes to it, even when the other layer is the chosen one
-- [ ] FG1d A weld shows as a dark disc; on a handle, the handle's red dot sits inside it
-- [ ] W1 Tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: both sides stay joined
-- [ ] W2 Click a weld disc: a ring round it and the caption names its layers; Delete removes the weld, and nothing moves
-- [ ] W3 Drag a weld disc along one layer's line: it goes point to point along it and the other layer follows whole; drag it across the other way: it goes along the other line
+- [x] R4 Right-click a green point where another layer's line passes: it becomes a weld. Right-click a weld where a third layer's line passes: "Welded: layers 1, 2, 3."
+- [x] R5 Right-click near a scaffold (Template... > Artifacts): the scaffold stays and the other layer comes to it, even when the other layer is the chosen one
 - [ ] B1 Bend before refusing (S37): two Parabolas whose arms cross twice. Weld one crossing, then right-click the other: "Welded", and the joining Parabola's arm bends about its corner (its far end moves) instead of the layer shifting
 - [ ] B2 Then slide either weld disc along a line, or drag a handle of either Parabola: the other one bends to follow; both discs stay dark (none red). The arrow keys on a disc do the same
 - [ ] B3 A second weld on the same arm as the first (an arm crossing both arms of the other Parabola): refused, "Not welded: it would pull another weld apart, and bending the line does not help ..."; nothing moves

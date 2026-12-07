@@ -4,5 +4,11 @@
     "path": "test1.json",
     "title": "test1",
     "status": "new"
+  },
+  {
+    "filename": "weldProblem",
+    "path": "weldProblem.json",
+    "title": "weldProblem",
+    "status": "new"
   }
 ]

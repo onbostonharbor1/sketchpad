@@ -252,6 +252,12 @@
     "status": "favorite"
   },
   {
+    "file": "weldProblem",
+    "path": "/figures/test/weldProblem.json",
+    "title": "weldProblem",
+    "status": "new"
+  },
+  {
     "file": "whirlsInCircle",
     "path": "/patterns/circles/whirlsInCircle.js",
     "title": "Whirls In Circle",
