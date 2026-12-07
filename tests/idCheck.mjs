@@ -15,8 +15,6 @@ const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
 // Ids that code creates. Keep in step with "Built by code" in index.html.
 const builtByCode = new Set([
   "sharedCanvas",         // draw/drawState.js
-  "categories",           // ui/categories.js
-  "drawControls",         // ui/controls/rendering/renderer.js
   "ideabookRunScript",    // ui/caption.js extraButtons (Ideabook Run script)
 ]);
 

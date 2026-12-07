@@ -43,6 +43,7 @@ import { uiState } from "/ui/uiState.js";
 import { keepScroll } from "/ui/uiUtilities.js";
 
 import { showElement } from "/ui/visibility.js";
+import { declaredElement } from "/ui/uiUtilities.js";
 // About this many rows of pictures show in a card; more and it scrolls (2026-12-04).
 const CARD_ROWS = 6;
 
@@ -84,9 +85,7 @@ export function renderCategories(targetId, descriptor) {
   const where = targetId + ":" + (uiState.activeTab || "") + ":" + (uiState[uiState.activeTab]?.activeSubtab || "");
 
   // Create outer wrapper
-  const outer = document.createElement("div");
-  outer.id = "categories";
-  container.appendChild(outer);
+  const outer = declaredElement("categories", container);   // declared in index.html (S14)
 
   // ------------------------------------------------------------
   // Sort categories by title (case-insensitive)
@@ -425,9 +424,7 @@ export function buildCategoryFrame(targetId) {
 
   container.innerHTML = "";
 
-  const outer = document.createElement("div");
-  outer.id = "categories";
-  container.appendChild(outer);
+  const outer = declaredElement("categories", container);   // declared in index.html (S14)
 
   return outer;
 } // end buildCategoryFrame

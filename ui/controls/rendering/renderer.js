@@ -19,6 +19,7 @@ import { setThumbnailGridControl } from "../widgets/thumbnailWidget.js";
 import { setNumberControl }        from "../widgets/numberWidget.js";
 
 import { showElement } from "/ui/visibility.js";
+import { declaredElement } from "/ui/uiUtilities.js";
 /* renderParameterControls: builds the controls listed in controlData into the tab's controls area (and its
    interface area for interface controls). */
 export function renderParameterControls(
@@ -46,15 +47,16 @@ export function renderParameterControls(
   // ---------------------------------------------------------
   // CONTROLS CONTAINER
   //
-  // We locate or create #drawControls within #action (elsewhere, a
+  // We locate #drawControls within #action (elsewhere, a
   // container of the same class without the id, which #action's keeps).
   // We clear ONLY this container, preserving other tools (like checkboxes).
   // ---------------------------------------------------------
-  let controlsDiv = hostId === "action" ? document.getElementById("drawControls")
+  // In #action it is the #drawControls declared in index.html (S14), put
+  // back at the end of #action if a tab switch took it out.
+  let controlsDiv = hostId === "action" ? declaredElement("drawControls", actionDiv)
                                         : actionDiv.querySelector(".draw-controls");
   if (!controlsDiv) {
     controlsDiv = document.createElement("div");
-    if (hostId === "action") controlsDiv.id = "drawControls";
     controlsDiv.className = "draw-controls";
     actionDiv.appendChild(controlsDiv);
   }

@@ -21,6 +21,28 @@ import { showElement } from "/ui/visibility.js";
    Arguments:
      args - optional string id of an extra div to clear in addition
 ------------------------------------------------------------ */
+/* Elements declared in index.html inside a region that is emptied on a tab
+   switch (S14, 7 December). Emptying a region takes them out of the page but
+   does not destroy them, so they are kept here, found once when this file
+   loads (index.html has been read by then), and put back by declaredElement. */
+const DECLARED = {
+  categories:   document.getElementById("categories"),
+  drawControls: document.getElementById("drawControls")
+};
+
+/* declaredElement: the element declared in index.html with this id (one of
+   DECLARED), emptied, and put back at the end of host if it is not already
+   in it (where a new one used to be added). Each use starts from an empty
+   element, as a new one did before. */
+export function declaredElement(id, host) {
+  const el = DECLARED[id];
+  if (!el) throw new Error("declaredElement: #" + id + " is not declared in index.html");
+  el.innerHTML = "";
+  if (host && el.parentNode !== host) host.appendChild(el);
+  return el;
+} // end declaredElement
+
+
 function clearDivs(args = "") {
     // 0. The whole page's reading place belongs to the view being torn
     //    down; stop recording it before the page shrinks (keepScroll).
