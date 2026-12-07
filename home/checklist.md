@@ -119,14 +119,12 @@ The image
 Everything still to be coded, in no particular order. A line goes when it is built.
 
 - [ ] S4 Asset manager (a first Utilities > Artifacts list, with Flattened, exists)
-- [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing); Spacing (D5) can crowd nodes, so it should show the smallest gap
 - [ ] S6 Badges: problem items as a Home category
 - [ ] S7 Incorporate pursuit into draw registry
 - [ ] S8 Delete Pursuit (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
 - [ ] S10 Restore cleanup (separate from undo)
 - [ ] S11 Settings page, part of Utilities (contents undecided)
 - [ ] S13 Show/hide held in state
-- [ ] S14 Fixed containers
 - [ ] S16 Develop joined shapes algorithms
 - [ ] S18 Add animation similar to sweep
 - [ ] S32 Chords in Ellipse, part 2 (part 1, Taper smooth, built 6 December; TS1): if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look
