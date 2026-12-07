@@ -130,15 +130,15 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S16 Develop joined shapes algorithms
 - [ ] S18 Add animation similar to sweep
 - [ ] S32 Chords in Ellipse, part 2 (part 1, Taper smooth, built 6 December; TS1): if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look
+- [ ] S38 Change the existing Line object so it has its own points (Barry, 6 December: in curve stitch a line is a series of points, not just two ends; a change to the existing object, not a new one). `drawRegistry/drawLine.js` gets a Points slider: evenly spaced points (nails) between and including its ends; in Final it shows them. It already has Color and Line width. A saved Line has no count, so a missing count means 2, its ends only, and old figures draw as today; the object keeps its name. Decided (Barry, 6 December): scale and rotation sliders are one-time moves of the endpoints (nothing stored, so the ends stay the only record of where the line is); when the count changes, a weld on an inner point keeps its relative position (its fraction along the line) and slides with it; welds on the ends are unaffected. R3's message changes with it
 
 ## 12. Version 1.0
 - [ ] Test frame capability
 - [ ] Finish joined shapes scripts
 - [ ] Welding where the visible curves (the stitching) cross, not only where the lines the points sit on cross
 - [ ] Using an algorithm to define the placement of objects
-- [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4)
+- [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4). General strategy (Barry, 6 December): a weld on a magic point keeps its relative position when the object changes, as S38's welds do when a Line's count changes
 - [ ] Welding a Line to a crossing point: a right-click right on a purple crossing mark welds the two lines where they cross, and nothing moves; a Line's end can then join that weld, so the image puts a nail at the crossing. Details in the note "Welding a Line to a Crossing Point" (Home > Help > Build Documents)
-- [ ] Change the existing Line object so it has its own points (Barry, 6 December: in curve stitch a line is a series of points, not just two ends; a change to the existing object, not a new one). `drawRegistry/drawLine.js` gets a slider for its number of evenly spaced points (nails) between and including its ends; in Final it shows them. It already has Color and Line width. A saved Line has no count, so a missing count means 2, its ends only, and old figures draw as today; the object keeps its name. Open: scale and rotation sliders would be a second way to move the ends, fighting the handles and welds (a figure layer already rotates by its centroid), so drop them or make them one-shot moves of the ends; changing the count moves the inner points, so a weld on one either stops the change or keeps its fraction and slides (welds on the ends are safe). R3's message changes with it. Related ideas: a parabola as two such Lines joined point to point; one "path that gives N points" for line, arc and Bezier
 
 ## 13. Parametrics
 - [ ] S2 Parametrics: answer the design questions, then build

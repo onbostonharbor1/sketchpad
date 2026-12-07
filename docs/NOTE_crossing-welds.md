@@ -53,7 +53,7 @@ ends) puts a nail exactly at the crossing. That is what a nail board needs.
 - **R3 changes.** Two plain Lines can now be welded, but only right on their crossing mark. Off the mark, the message
   stays. R3's wording in To Do, and Tutorial 7, change with it.
 - **Refusals.** As for any join: a weld that would pull another weld apart is refused.
-- **Lines with their own points.** Another After release item gives a Line its own number of points. Two such Lines
+- **Lines with their own points.** To Do item S38 gives a Line its own number of points. Two such Lines
   crossing can already be welded at their nearest points, as any two lines with nails can. The crossing weld still
   matters for a Line left at its two ends, and wherever the exact crossing falls between points.
 
