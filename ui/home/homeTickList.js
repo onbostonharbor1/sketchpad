@@ -27,8 +27,35 @@
          onPurge()                Purge ticked was confirmed
          onAdd(text)              optional: adds the Add item box
          canUntick: boolean       may a ticked item be unticked (Show all)?
+         marks:     boolean       show **bold** and *italic* in item text
+                                  (To Do, 6 December; Errors leaves its
+                                  messages exactly as written)
        }
    ============================================================ */
+
+
+// **bold** or *italic* in a To Do line (withMarks below).
+const MARKS = /\*\*([^*]+)\*\*|\*([^*\s](?:[^*]*[^*\s])?)\*/g;
+
+/* withMarks: an item's text as pieces for the page, with **bold** and
+   *italic* shown so (Barry, 6 December). Each piece is a text node or a
+   <strong> / <em> element holding plain text, so nothing in a line is ever
+   read as HTML. An italic's text must start and end with something other
+   than a space, so "2 * 3 * 4" and a lone * are left as typed. */
+function withMarks(text) {
+  const pieces = [];
+  let last = 0;
+  for (const found of text.matchAll(MARKS)) {
+    if (found.index > last) pieces.push(document.createTextNode(text.slice(last, found.index)));
+    const bold = found[1] !== undefined;
+    const mark = document.createElement(bold ? "strong" : "em");
+    mark.textContent = bold ? found[1] : found[2];
+    pieces.push(mark);
+    last = found.index + found[0].length;
+  }
+  if (last < text.length) pieces.push(document.createTextNode(text.slice(last)));
+  return pieces;
+} // end withMarks
 
 
 /* renderTickList: fill container with the controls and the list. */
@@ -107,7 +134,7 @@ export function renderTickList(container, spec) {
     box.checked = !!item.done;
     box.disabled = item.done && !spec.canUntick;
     box.onchange = () => spec.onTick(item, box.checked);
-    label.append(box, " " + item.text);
+    label.append(box, " ", ...(spec.marks ? withMarks(item.text) : [item.text]));
     if (item.done) label.style.color = "#888";
     li.appendChild(label);
     ul.appendChild(li);

@@ -20,10 +20,17 @@ section 6 is changed to attaching by right-click.
 - [x] UN2 Gallery > Scripts > Curve Stitch > Joined Parabolas (M×N): change Parabolas/Row, then Ctrl+Z; drag a shared point, then Ctrl+Z. The caption menu ends with Edit > Undo, Redo (only for scripts with sliders or handles)
 
 ## 3. Home and Help
+- [ ] TD1 Home > To Do: Add item with **two words** and *one* in it: the first shows bold, the second italic. A plain 2 * 3 * 4 stays as typed. Home > Errors shows its messages as written
 
 ## 4. Draw
+<<<<<<< HEAD
 - [x] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
 - [x] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
+=======
+- [ ] N6 Draw > Parametrics > Parametrics: tick Show Intersection Dots, then move Pointy-ness and Loops to their highest: drawn within about a second; no freeze (the time limit, not Figures)
+- [ ] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
+- [ ] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
+>>>>>>> e4c2bada008dca8a0f14af0000e93d85bc14713e
 
 ## 5. Figures
 All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
@@ -45,10 +52,16 @@ Welds
 - [x] W5 A handle dropped on another layer's handle (an end-to-end join): dragging the joint reshapes both; the arrow keys nudge it 1 px
 - [x] W6 A weld where one line's end meets the middle of another line: drag the end's handle along the other line and it slides along it
 Stepping
+<<<<<<< HEAD
 - [x] N2 Step through the drawing in Figures, press |<: only line 1 of layer 1 (the parabola), red; "(layer 1)" in the readout; the slider fills in the parabola, then the rose
 - [x] N3 Tick Active layer only: the parabola is drawn in full; only the rose is stepped; the count drops to the rose's lines
 - [x] N4 Done stepping draws everything and the controls go; a tab switch ends stepping
 - [ ] N6 With Show intersections on, move the point and loop sliders to their highest: drawn within about a second; no freeze
+=======
+- [ ] N2 Step through the drawing in Figures, press |<: only line 1 of layer 1 (the parabola), red; "(layer 1)" in the readout; the slider fills in the parabola, then the rose
+- [ ] N3 Tick Active layer only: the parabola is drawn in full; only the rose is stepped; the count drops to the rose's lines
+- [ ] N4 Done stepping draws everything and the controls go; a tab switch ends stepping
+>>>>>>> e4c2bada008dca8a0f14af0000e93d85bc14713e
 The image
 - [ ] T2 Save image for Snagit: the same nails as before; green points and weld discs are not in it; Final shows none of them either
 - [ ] T6i Save image for Snagit, open the PNG in Snagit, resize and tile it as you normally do: the crosshair centres stay sharp
@@ -121,13 +134,27 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S4 Asset manager (a first Utilities > Artifacts list, with Flattened, exists)
 - [ ] S6 Badges: problem items as a Home category
 - [ ] S7 Incorporate pursuit into draw registry
+<<<<<<< HEAD
 - [ ] S8 __Delete Pursuit__ (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
 - [ ] S10 Restore cleanup (separate from undo)
 - [ ] S11 Settings page, part of Utilities (contents undecided)
 - [ ] S13 Show/hide held in state
 - [ ] S14 Fixed containers
+=======
+- [ ] S8 Delete Pursuit (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
+- [ ] S10 Restore cleanup: one way for every tab to come back. On a return, setUI starts a tab afresh (init) or restores it; each tab has its own init, save and restore, and they have drifted apart (no tab's save() is ever called, so those are dead code; Figures has no restore, its init does both). Settle one convention, delete the dead code, write the convention down: back toward Barry's design of regions rebuilt from state by one orchestrator. Nothing changes on screen. Test Draw and Utilities live (the old note's warning). ("Separate from undo": nothing to do with Undo)
+- [ ] S11 Settings page, part of Utilities (contents undecided)
+- [ ] S13 Show/hide held in state, applied by one function (Barry, 6 December: one function is the cleaner way). About 60 places in ui/ set element.style.display directly, so whether a thing shows lives only on the page. Each gets a named flag in uiState; one small function (ui/visibility.js) applies the flags, and runs again whenever a region is rebuilt; nothing else sets style.display. Done a group at a time, lowest risk first, each with its own check (recipe: Runbook Job 2 in the project; the groups: CHECKLIST_sweep-1 section 7)
+- [ ] S14 Fixed containers declared in index.html (Barry, 6 December: he prefers them declared, not built by code). #categories (made by ui/categories.js inside #text) becomes its own region beside #text, and #drawControls (made by ui/controls/rendering/renderer.js inside #action) its own region beside #action, both listed in ui/regions.js, emptied and hidden on a tab switch, shown by S13's one function; so do it after S13. Size: medium, about 10 to 15 files and 150 to 250 lines, plus 36 test lines that look for "#text .item" (a plain rename), the CSS for both, and the undo arming on #action (S34) moving to the controls' region. Check with a pixel comparison: nothing should look different
+- [ ] S16 Develop joined shapes algorithms
+>>>>>>> e4c2bada008dca8a0f14af0000e93d85bc14713e
 - [ ] S18 Add animation similar to sweep
 - [ ] S32 Chords in Ellipse, part 2 (part 1, Taper smooth, built 6 December; TS1): if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look
+- [ ] S38 Change the existing Line object so it has its own points (Barry, 6 December: in curve stitch a line is a series of points, not just two ends; a change to the existing object, not a new one). `drawRegistry/drawLine.js` gets a Points slider: evenly spaced points (nails) between and including its ends; in Final it shows them. It already has Color and Line width. A saved Line has no count, so a missing count means 2, its ends only, and old figures draw as today; the object keeps its name. Decided (Barry, 6 December): scale and rotation sliders are one-time moves of the endpoints (nothing stored, so the ends stay the only record of where the line is); when the count changes, a weld on an inner point keeps its relative position (its fraction along the line) and slides with it; welds on the ends are unaffected. R3's message changes with it
+- [ ] S39 Join two points of the same object (Barry, 6 December: true for all objects; some post version 1 changes need it). Today right-click welds only lines of different layers, so a loose Parabola corner can be joined only by the wiggle (W1). Proposed: right-click where two of one object's lines (or two of its handles) come together welds their nearest points, e.g. a loose Parabola corner, or two arms crossing in a bowtie; a handle dropped on a point of its own object joins too. One point comes to the other by its handle, else its arm bends (S37's bend); a layer never shifts to meet itself. Following: when one of the two moves, the other follows the same way (handle, else bend), generalising today's tied corner. Refused, with a message, when both points are on one straight arm, or on a curve or shape made from a formula (its points are fixed by the formula, so two of them meet only if the formula puts them together). Message for the corner: "Corner joined: layer N". Size: about S37's
+- [ ] S40 The alignment grid a little darker when it is not the chosen layer (Barry, 6 December): its lines are too hard to see. Today it is light grey (#a0a0a0, lines 0.75 px) and, like every layer but the chosen one, drawn at DIM_ALPHA when another layer is chosen (ui/figures/alignmentGrid.js GRID_COLOR, ui/figures/figureDraw.js). Dim it less than other layers, or not at all (scaffolds are never dimmed), so it stays readable behind the layer being worked on
+- [ ] S41 Resize a layer by dragging a corner of its bounding box (Barry, 6 December; planned in Phase 7b, whose corners were left free for it). Click the centroid, drag a corner: the layer grows or shrinks about its centroid, keeping its proportions (Shift might stretch width and height apart later; a circle becomes an ellipse, and it is harder on a turned layer). Kept as a scale in the layer's transform, beside angle, tx and ty (draw/drawTransform.js, ui/figures/figureCentroid.js), so the object itself is untouched and every object resizes the same way. Welded partners follow, as for a move or turn; a saved figure without a scale opens at 1; one undo step per drag. Shrinking packs the nails closer on the board. Size: medium-small
+- [ ] S42 Make the points selectable on every object that has none in Figures (Barry, 7 December): Circular Parabola, Circular Parabola (Multi), Chords in Ellipse, Pursuit (temp), and Boxes (temp) if it joins the registry. Each gets the list of lines its stitching runs between (infrastructure()), built by the same function its drawing uses so the two cannot disagree: Circular Parabola's spokes (centre to rim, Steps points each, Shorten included) and its rim (a ring of nodes x steps points); Multi the same for each copy; Chords in Ellipse its ring of nodes; Pursuit its polygon sides. Then green points, the plus, right-click welds, crossing marks and sliding work on them. A spoke cannot bend (its rim end is not a handle), so a second weld that would pull the first apart is refused. Size: small each, about 20 to 30 lines
 
 ## 12. Version 1.0
 - [ ] Test frame capability
@@ -135,9 +162,8 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S16 Develop joined shapes algorithms
 - [ ] Welding where the visible curves (the stitching) cross, not only where the lines the points sit on cross
 - [ ] Using an algorithm to define the placement of objects
-- [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4)
+- [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4). General strategy (Barry, 6 December): a weld on a magic point keeps its relative position when the object changes, as S38's welds do when a Line's count changes
 - [ ] Welding a Line to a crossing point: a right-click right on a purple crossing mark welds the two lines where they cross, and nothing moves; a Line's end can then join that weld, so the image puts a nail at the crossing. Details in the note "Welding a Line to a Crossing Point" (Home > Help > Build Documents)
-- [ ] Change the existing Line object so it has its own points (Barry, 6 December: in curve stitch a line is a series of points, not just two ends; a change to the existing object, not a new one). `drawRegistry/drawLine.js` gets a slider for its number of evenly spaced points (nails) between and including its ends; in Final it shows them. It already has Color and Line width. A saved Line has no count, so a missing count means 2, its ends only, and old figures draw as today; the object keeps its name. Open: scale and rotation sliders would be a second way to move the ends, fighting the handles and welds (a figure layer already rotates by its centroid), so drop them or make them one-shot moves of the ends; changing the count moves the inner points, so a weld on one either stops the change or keeps its fraction and slides (welds on the ends are safe). R3's message changes with it. Related ideas: a parabola as two such Lines joined point to point; one "path that gives N points" for line, arc and Bezier
 
 ## 13. Parametrics
 - [ ] S2 Parametrics: answer the design questions, then build

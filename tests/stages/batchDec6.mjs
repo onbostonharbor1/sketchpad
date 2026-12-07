@@ -13,10 +13,18 @@
      - S34 Draw: a handle drag and a slider are each one undo step;
        Ctrl+Z and Ctrl+Y; the caption menu has Undo and Redo
      - S34 a Gallery script with sliders and handles: the same
+     - To Do lines show **bold** and *italic* (Errors does not)
+     - a saved figure with a scaffold layer, opened before Figures has
+       used any template, is not reported as using an unknown object
    It ends back on the Figures tab, where the stages start.
    ------------------------------------------------------------ */
 
+import fs   from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 export const title = "6 December batch";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /* run: t is { page, problems, newFigure, plainParabola } from the runner. */
 export async function run({ page, problems, newFigure }) {
@@ -203,6 +211,63 @@ export async function run({ page, problems, newFigure }) {
   await page.keyboard.press("Control+z"); await page.waitForTimeout(400);
   const s4 = await script();
   if (Math.abs(s4.p0.x - s0.p0.x) > 0.01) say("S34: Ctrl+Z did not put the script's handle back: " + JSON.stringify([s0.p0, s4.p0]));
+
+  /* ---- To Do: **bold** and *italic* (6 December) ---------------- */
+  const marked = await page.evaluate(async () => {
+    const { renderTickList } = await import("/ui/home/homeTickList.js");
+    const box = document.createElement("div");
+    const items = [{ text: "a **bold** b *it* c 2 * 3 * 4 <i>x</i>", done: false }];
+    const spec = { intro: "", items, showAll: false, canUntick: true, marks: true,
+                   onShowAll() {}, onTick() {}, onPurge() {} };
+    renderTickList(box, spec);
+    const label = box.querySelector("li label");
+    const plain = document.createElement("div");
+    renderTickList(plain, { ...spec, marks: false });
+    return { strong: label.querySelector("strong")?.textContent, em: label.querySelector("em")?.textContent,
+             text: label.textContent, tags: label.querySelectorAll("i").length,
+             plain: plain.querySelector("li label").querySelectorAll("strong").length };
+  });
+  if (marked.strong !== "bold" || marked.em !== "it") say("To Do marks: " + JSON.stringify(marked));
+  if (!/2 \* 3 \* 4/.test(marked.text) || marked.tags !== 0) say("To Do marks changed plain text or let HTML in: " + JSON.stringify(marked));
+  if (marked.plain !== 0) say("Errors (marks off) showed bold");
+
+  /* ---- A saved figure with a scaffold, opened first (6 December) ---- */
+  // Barry's test1.json reported "scaffoldRectangle is not in the draw
+  // registry": the file was checked before the artifacts were registered.
+  // A figure with a scaffold Rectangle is written to a scratch category, the
+  // artifacts are taken out of the registry (as on a fresh start), and the
+  // file is opened.
+  await page.click("#figures-tab");
+  await page.waitForTimeout(800);
+  await newFigure();
+  const saved = await page.evaluate(async () => {
+    const { insertTemplate } = await import("/ui/figures/figureTemplates.js");
+    const tab = uiState.figures.activeSubtab;
+    insertTemplate(tab, "artifact:scaffoldRectangle");
+    const copy = structuredClone(uiState.figures.tabs[tab].figure);
+    copy.name = "scaffold"; copy.category = "zzStageTest";
+    return JSON.stringify(copy, null, 2);
+  });
+  const scratch = path.join(ROOT, "figures", "zzStageTest");
+  fs.mkdirSync(scratch, { recursive: true });
+  fs.writeFileSync(path.join(scratch, "scaffold.json"), saved);
+  try {
+    const opened = await page.evaluate(async () => {
+      for (const key of Object.keys(window.drawRegistry)) if (/^scaffold|^guide|^alignmentGrid$|^flatArtifact$/.test(key)) delete window.drawRegistry[key];
+      const bar = document.getElementById("errorBar");
+      const before = bar ? bar.textContent : "";
+      const { openSavedFigure } = await import("/ui/figures/figuresSave.js");
+      const tabId = await openSavedFigure("zzStageTest", "scaffold.json");
+      const after = bar ? bar.textContent : "";
+      const unknown = /not in the draw registry/;
+      return { tabId, flagged: unknown.test(after) && !unknown.test(before), text: after, registered: !!window.drawRegistry.scaffoldRectangle };
+    });
+    if (!opened.tabId) say("the scaffold figure did not open");
+    if (opened.flagged) say("opening a figure with a scaffold reported it unknown: " + opened.text);
+    if (!opened.registered) say("opening a figure with a scaffold did not register the artifacts");
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
 
   // Back to Figures, where the stages start.
   await page.click("#figures-tab");

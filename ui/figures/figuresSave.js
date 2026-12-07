@@ -41,6 +41,8 @@ import { snapshotOfFigure, nextFigureTabId, upgradeFigureV1, checkFigureFormat }
 import { rememberForUndo } from "./figureUndo.js";
 import { reportError, reportProblems } from "/ui/errorReport.js";
 import { rebuildInstances } from "./figureLayers.js";
+import { registerTemplates } from "./figureTemplates.js";
+import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE }           from "/ui/thumbnailSettings.js";
@@ -214,6 +216,12 @@ export async function openSavedFigure(category, fileName) {
     }
     // These read every layer, point and weld, so a damaged entry (a null in a list) fails here, by name.
     upgradeFigureV1(figure);       // fills in any field added to the format since the file was written
+    // Templates and scaffold artifacts join the draw registry only when
+    // Figures first needs them, so they are added before the check, or a
+    // file with a template layer would be reported as using an unknown object
+    // when it is the first thing opened (6 December).
+    registerTemplates();
+    registerArtifacts();
     // A file with problems still opens (it did before this check), but each
     // problem is named in the error bar and the error log.
     reportProblems("Figure file " + category + "/" + fileName, checkFigureFormat(figure));
