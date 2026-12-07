@@ -9,8 +9,7 @@
        1. UtilityTabSpec -- the object consumed by setUI.js to
           drive tab activation (init / restore / save).
 
-       2. Lifecycle functions -- initUtilityTab(), restoreUtilityTab(),
-          saveUtilityState(), refreshUtilitiesFromManifestEdit().
+       2. Lifecycle functions -- initUtilityTab(), restoreUtilityTab(), refreshUtilitiesFromManifestEdit().
 
        3. Cache loading -- loads manifest data for Tools and Lab
           domains during init and restore.
@@ -27,8 +26,7 @@ import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { clearDivs } from "/ui/uiUtilities.js";
 import {
   resetUtilitiesState,
-  setHasRunUtility,
-  getHasRunUtility
+  setHasRunUtility
 }                                            from "/ui/utilities/utilitiesState.js";
 import {
   setUtilitySubtabs,
@@ -44,7 +42,6 @@ import { displayUtilityResult }              from "/ui/utilities/utilitiesDispla
 export const UtilityTabSpec = {
   theme:   "theme-utilities",
   init:    initUtilityTab,
-  save:    saveUtilityState,
   restore: restoreUtilityTab,
 
   action:    () => {},
@@ -182,27 +179,6 @@ async function restoreUtilityTab() {
   }
 
 } // end restoreUtilityTab
-
-
-/* ============================================================
-   saveUtilityState()
-   ============================================================ */
-/* saveUtilityState: the Utilities tab's remembered state (subtab, category, item). */
-export function saveUtilityState() {
-
-  const s = {
-    activeUtilityTabId:   uiState.utilities.activeUtilityTabId,
-    lastUtilitySubtab:    uiState.utilities.lastUtilitySubtab    || null,
-    lastUtilityCategory:  uiState.utilities.activeUtilityCategory || null,
-    lastUtilityItem:      uiState.utilities.activeUtilityItem     || null,
-    lastResult:           uiState.utilities.lastResult            || "",
-    hasRunUtility:        getHasRunUtility()
-  };
-
-  uiState.utilities.saved = s;
-  return s;
-
-} // end saveUtilityState
 
 
 /* ============================================================

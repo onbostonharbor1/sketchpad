@@ -106,16 +106,15 @@ import { showElement } from "/ui/visibility.js";
    setUI.js activates every main tab through one of these. Its
    decision order: if the tab needs an update, init(true); else if
    it was saved, restore; else init(false). Figures keeps its state
-   in uiState (see above), so save() has nothing extra to hand back,
-   uiState.figures.saved stays null, and setUI therefore always calls
-   init(). There is no restore: init() itself shows whatever subtab
-   was active last.
+   in uiState (see above), uiState.figures.saved stays null, and setUI
+   therefore always calls init(), which itself shows whatever subtab was
+   active last; so it needs no restore. (The save() hooks went on
+   7 December, S10: nothing ever called them.)
    ============================================================ */
 export const FiguresTabSpec = {
   theme: "theme-figures",
 
   init: initFiguresTab,
-  save: () => ({}),
 
   action:    setFiguresAction,
   subtabs:   setFiguresSubtabs,

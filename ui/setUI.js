@@ -2,6 +2,22 @@
    ------------------------------------------------------------
    Sketchpad Tab Orchestrator (TabSpec Architecture)
    ------------------------------------------------------------
+   How a tab comes back (the one convention, S10, 7 December):
+     * A tab keeps what it needs to come back in uiState[tab], written
+       the moment it changes (Barry's rule: state is written through,
+       so nothing has to be saved on the way out). Where it was left,
+       the view and the item open, goes in uiState[tab].saved.
+     * On a return, setUI decides: if uiState[tab].needsUpdate (its
+       files changed), init(true); else if uiState[tab].saved is set,
+       restore(), which shows that view again; else init(false).
+     * Every TabSpec has init(restored); a tab that sets saved also has
+       restore(). Home, Draw, Patterns, Gallery and Utilities have both;
+       Figures keeps its subtabs in uiState.figures.tabs and its init
+       shows them, so it has no restore. There are no save() hooks: they
+       were never called, and went on 7 December.
+     * Each switch empties the shared regions first (clearDivs) and ends
+       by putting every recorded show / hide back (applyVisibility).
+   ------------------------------------------------------------
 */
 
 import { reportError } from "/ui/errorReport.js";

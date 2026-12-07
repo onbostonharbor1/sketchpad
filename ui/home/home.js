@@ -8,8 +8,7 @@
        1. HomeTabSpec -- the object consumed by setUI.js to drive
           tab activation (init / restore / save).
 
-       2. Lifecycle functions -- initHomeTab(), restoreHomeTab(),
-          saveHomeState().
+       2. Lifecycle functions -- initHomeTab(), restoreHomeTab().
 
        3. Region builder stubs -- setHomeText(), setHomeAction(),
           setHomeSketchpad().
@@ -62,7 +61,6 @@ export const HomeTabSpec = {
 
   init:    initHomeTab,
   restore() { restoreHomeTab(); },
-  save:    saveHomeState,
 
   buildSubtabs:   setHomeSubtabs,
   clearCaption:   clearHomeCaption,
@@ -147,16 +145,6 @@ function restoreHomeTab() {
   switchHomeView(uiState.home.saved.view);
 
 } // end restoreHomeTab
-
-
-/* ============================================================
-   saveHomeState()
-   ============================================================ */
-/* saveHomeState: Home's remembered state (the view and the item open). */
-export function saveHomeState() {
-  ensureHomeSavedState();
-  return uiState.home.saved;
-} // end saveHomeState
 
 
 /* ============================================================

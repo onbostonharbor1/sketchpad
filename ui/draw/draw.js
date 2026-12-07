@@ -8,8 +8,8 @@
        1. DrawTabSpec / DrawController -- the objects consumed by
           setUI.js and external callers.
 
-       2. Lifecycle functions -- initDrawTab(), restoreDrawTab(),
-          saveDrawState(). These orchestrate the full tab.
+       2. Lifecycle functions -- initDrawTab(), restoreDrawTab().
+          These orchestrate the full tab.
 
        3. Launch intent -- consumeLaunchIfForDraw(), clearLaunch().
           Handles incoming navigation intent from other tabs (e.g.
@@ -24,7 +24,6 @@
    ============================================================ */
 
 import { uiState }                    from "/ui/uiState.js";
-import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { clearDivs } from "/ui/uiUtilities.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { drawActiveTab, setDrawSketchpad }   from "/ui/draw/drawRunner.js";
@@ -72,7 +71,6 @@ export const DrawTabSpec = {
 
   init:    initDrawTab,
   restore() { restoreDrawTab(); },
-  save:    saveDrawState,
 
   buildSubtabs:          setDrawSubtabs,
   clearCaption:          clearDrawCaption,
@@ -89,7 +87,6 @@ export const DrawTabSpec = {
 export const DrawController = {
   initDrawTab,
   drawActiveTab,
-  saveDrawState,
   setDrawSubtabs,
   addDrawSubtab,
   deleteTab,
@@ -188,49 +185,6 @@ function restoreDrawTab() {
   switchTab(activeId);
 
 } // end restoreDrawTab
-
-
-/* ============================================================
-   saveDrawState()
-   ============================================================ */
-/* saveDrawState: keeps each open Draw subtab's object key and settings, so the tab can be restored. */
-export function saveDrawState() {
-
-  const shallowTabs = {};
-
-  for (const [id, info] of Object.entries(uiState.draw.tabs || {})) {
-    let key         = null;
-    let savedParams = {};
-
-    if (info.drawRegistry) {
-      key = registryKeyOf(info.drawRegistry);
-
-      const allParams = info.parameters || {};
-      const controls  = info.drawRegistry.controls || {};
-
-      for (const pKey in allParams) {
-        const def = controls[pKey];
-        if (def && def.control) continue;
-        savedParams[pKey] = allParams[pKey];
-      }
-    } else {
-      savedParams = info.parameters || {};
-    }
-
-    shallowTabs[id] = {
-      type:         info.type,
-      dirty:        info.dirty,
-      parameters:   structuredClone(savedParams),
-      drawRegistry: key
-    };
-  }
-
-  return {
-    activeDrawTab: uiState.draw.activeSubtab || null,
-    drawTabs:      shallowTabs
-  };
-
-} // end saveDrawState
 
 
 /* ============================================================

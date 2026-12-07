@@ -75,7 +75,7 @@ path), say so and let him decide.
 ## Architecture in brief
 
 - `ui/setUI.js`: tab activation. Decision order: needsUpdate, then init(true); else saved, then restore;
-  else init(false). Tabs are TabSpecs (init, save, restore, action, subtabs, caption, text, sketchpad).
+  else init(false). Tabs are TabSpecs (init, restore, action, subtabs, caption, text, sketchpad); the convention is in setUI.js's header (S10).
 - `drawRegistry/*.js`: one file per drawable object, each a singleton with `params`, `controls`, `init`,
   `update`, `draw`. Assembled in `drawRegistry/drawRegistry.js`. For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.

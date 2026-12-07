@@ -9,8 +9,7 @@
        1. GalleryTabSpec -- the object consumed by setUI.js to
           drive tab activation (init / restore / save).
 
-       2. Lifecycle functions -- initGalleryTab(), restoreGalleryTab(),
-          saveGalleryState(), rehydrateGalleryState().
+       2. Lifecycle functions -- initGalleryTab(), restoreGalleryTab(), rehydrateGalleryState().
 
        3. Cache loading -- ensureGalleryCacheLoaded().
 
@@ -69,7 +68,6 @@ export const GalleryTabSpec = {
 
   init:    initGalleryTab,
   restore: restoreGalleryTab,
-  save:    saveGalleryState,
 
   buildCaption:   () => {},
   buildText:      () => {},
@@ -222,12 +220,3 @@ export async function restoreGalleryTab() {
 } // end restoreGalleryTab
 
 
-/* ============================================================
-   saveGalleryState()
-   ============================================================ */
-export function saveGalleryState() {
-
-  // The gallery writes uiState.gallery.saved itself as it navigates.
-  return uiState.gallery.saved;
-
-} // end saveGalleryState

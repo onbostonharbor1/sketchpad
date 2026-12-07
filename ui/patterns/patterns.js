@@ -9,8 +9,7 @@
        1. PatternsTabSpec -- the object consumed by setUI.js to
           drive tab activation (init / restore / save).
 
-       2. Lifecycle functions -- initPatternsTab(), restorePatternsTab(),
-          savePatternsState(), rehydratePatternsState().
+       2. Lifecycle functions -- initPatternsTab(), restorePatternsTab(), rehydratePatternsState().
 
        3. Cache loading -- ensurePatternsManifestLoaded().
 
@@ -55,7 +54,6 @@ export const PatternsTabSpec = {
 
   init:    initPatternsTab,
   restore: restorePatternsTab,
-  save:    savePatternsState,
 
   buildCaption:  () => {},
   buildText:     () => {},
@@ -170,29 +168,6 @@ export async function restorePatternsTab() {
   }
 
 } // end restorePatternsTab
-
-
-/* ============================================================
-   savePatternsState()
-   ============================================================ */
-/* savePatternsState: the Patterns tab's remembered state (view, category, item). */
-export function savePatternsState() {
-
-  if (!uiState.patterns || !uiState.patterns.saved) {
-    return {
-      view:           "categories",
-      activeCategory: null,
-      activeItem:     null
-    };
-  }
-
-  return {
-    view:           uiState.patterns.saved.view,
-    activeCategory: uiState.patterns.saved.activeCategory,
-    activeItem:     uiState.patterns.saved.activeItem
-  };
-
-} // end savePatternsState
 
 
 /* ============================================================
