@@ -164,9 +164,11 @@ else {
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForTimeout(1200);
 
+// Circular Parabola has had a header since 7 December (S42), so its Notes
+// is offered now; an object with no header would still grey it.
 menu = await drawMenuItems("Circular Parabola");
 const none = menu.find(m => m[0] === "Notes");
-if (!none || !none[1]) problems.push("[draw menu Circular Parabola] Notes should be grayed out");
+if (!none || none[1]) problems.push("[draw menu Circular Parabola] Notes should be offered (it has a header now)");
 
 /* Patterns scripts get the same Notes item */
 await page.click("#patterns-tab");

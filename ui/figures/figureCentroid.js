@@ -91,6 +91,7 @@ const STEM        = 26;    // from the box's top edge up to the rotation handle
 const DIAMOND     = 7;     // half-size of the centroid diamond
 const HANDLE_R    = 6;     // radius of the rotation handle
 const CORNER      = 4;     // half-size of a corner's resize square (S41)
+const CORNER_REACH = 6;    // its grab range: small, so a handle at the corner of the bounds (a Line's end, 8.5 px away) still wins
 const MIN_SIZE    = 0.05;  // a resize never shrinks a layer to nothing
 const HIT_RADIUS  = 9;     // grab range of the diamond and of the handle
 const NUDGE       = 1;     // arrow key step; Shift makes it 10
@@ -144,7 +145,7 @@ function geometry(ts) {
 
 /* cornerAt: the index of the box corner within reach of (x, y), or -1. */
 function cornerAt(g, x, y) {
-  return g.corners.findIndex((p) => Math.hypot(p.x - x, p.y - y) < HIT_RADIUS);
+  return g.corners.findIndex((p) => Math.hypot(p.x - x, p.y - y) < CORNER_REACH);
 } // end cornerAt
 
 
