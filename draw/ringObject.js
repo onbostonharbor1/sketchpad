@@ -15,7 +15,9 @@
        object; [1] the size handle, whose distance from the centre is the
        size. Dragging the size handle resizes; moving the size slider
        moves the size handle.
-     Settings: steps (how many points on the curve), outline (a tick
+     Settings: steps (how many points on the curve), Spacing and
+       Closest at (S28, 2026-12-06: the points crowd toward one place
+       round the curve; 0 lays them as before), outline (a tick
        box), stitch (none, chords, times table or all pairs), skip (shown
        only for chords), factor (shown only for the times table), colour
        and line width, plus the object's own. Skip and factor are hidden
@@ -44,6 +46,9 @@
 
 import { polyline, chords, timesTable, allPairs } from "./connectors.js";
 import { drawPairs } from "./drawUtilities.js";
+import { spacingFractions } from "./shapers.js";
+
+const FINE = 32;   // Spacing reads its points off the curve drawn this many times finer
 
 const STITCHES = [
   { value: "none",       label: "None" },
@@ -102,6 +107,8 @@ export function makeRingObject(spec) {
       stitch:    "none",
       skip:      10,
       factor:    2,
+      spacingStrength: 0,                  // S28: 0 lays the points as before
+      spacingCentre:   180,                // degrees round from the first point where they are closest
       color:     "#0044cc",
       lineWidth: 1,
       ...(spec.params || {}),
@@ -111,6 +118,7 @@ export function makeRingObject(spec) {
     controls: {
       size:      { widget: "range", min: 20, max: 400, step: 5, label: "Size:" },
       steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Points:" },
+      spacing:   "group",                  // Spacing and Closest at (ui/controls/builders/conventions.js)
       outline:   { widget: "checkbox", label: "Outline" },
       stitch:    { widget: "select", options: STITCHES, label: "Stitch:", showsGroup: true },
       skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip:", belongsToGroup: "chords" },
@@ -124,6 +132,9 @@ export function makeRingObject(spec) {
     init() {
       const p = this.params;
       upgradeOldStitch(p);
+      // Saved before Spacing came (S28): the points lie as they did.
+      if (p.spacingStrength === undefined) p.spacingStrength = 0;
+      if (p.spacingCentre === undefined)   p.spacingCentre   = 180;
       if (p.points.length === 0) {
         p.points.push({ x: p.midpoint.x, y: p.midpoint.y });
         p.points.push({ x: p.midpoint.x + p.size, y: p.midpoint.y });
@@ -151,10 +162,33 @@ export function makeRingObject(spec) {
       this.elements = { c: { ...c }, h: { ...h }, size: p.size };
     },
 
-    /* curvePoints: the object's points now. */
+    /* curvePoints: the object's points now. With Spacing above 0 (S28)
+       the same number of points is moved along the curve so they lie
+       closest together at Closest at (degrees round from the first point)
+       and spread smoothly apart opposite it (spacingFractions,
+       draw/shapers.js). To keep them on the curve, the curve is worked
+       out FINE times finer and each point is read off that, between its
+       two nearest fine points. Spacing 0 gives the points exactly as
+       before. */
     curvePoints() {
-      const p = this.params;
-      return spec.points(p.points[0], p.size, p.steps, p);
+      const p        = this.params;
+      const plain    = spec.points(p.points[0], p.size, p.steps, p);
+      const strength = Number(p.spacingStrength) || 0;
+      if (strength <= 0 || plain.length < 3) return plain;
+
+      const closed    = spec.closed !== false;
+      const fineCount = closed ? plain.length * FINE : (plain.length - 1) * FINE + 1;
+      const fine      = spec.points(p.points[0], p.size, fineCount, p);
+      const gaps      = closed ? fine.length : fine.length - 1;   // a closed curve wraps back to its first point
+      const centre    = ((Number(p.spacingCentre ?? 180) % 360) + 360) % 360 / 360;
+      return spacingFractions(plain.length, strength, centre, closed).map((f) => {
+        const at = f * gaps;
+        const i  = Math.floor(at);
+        if (!closed && i >= fine.length - 1) return { ...fine[fine.length - 1] };
+        const a = fine[i % fine.length], b = fine[(i + 1) % fine.length];
+        const part = at - i;
+        return { x: a.x + (b.x - a.x) * part, y: a.y + (b.y - a.y) * part };
+      });
     },
 
     /* draw: the outline if ticked, then the stitch lines. An old file is

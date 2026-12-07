@@ -189,7 +189,11 @@ export class Ellipse {
       // --------------------------------------------------------
       spacingBias: 0.0,     // -1 → +1 (non-uniform spacing)
       jitter:      0.0,     // pixel jitter amount
-      jitterMode:  "xy" // "radial", "tangent", "xy"
+      jitterMode:  "xy", // "radial", "tangent", "xy"
+
+      // Taper smoothness (S32, 2026-12-06): 0 straight ramps (as before),
+      // up to 1 an S-curve (draw/drawEllipse.js renderPattern)
+      taperSmooth: 0
     };
 
     // Shallow merge

@@ -87,6 +87,56 @@ function renderPattern(thing, nodes) {
         return (j + 1) % len;
     }
 
+    /* easedSpans: Taper smoothness (S32, 2026-12-06). The spans of a
+       taper's chords (how many nodes each chord reaches across), rising
+       from dist toward chordLength, one per chord. smooth 0 gives today's
+       straight ramp: dist, dist + 1, ... chordLength - 1. Above 0 the
+       span eases in and out along an S-curve (smoothstep, 3u^2 - 2u^3,
+       blended with the straight ramp by smooth), so there is no corner
+       where the taper hands over to the steady chords. The taper is made
+       longer, by up to half again at smooth 1, so that the span never
+       grows by more than one node from one chord to the next. */
+    function easedSpans(chordLength, dist, smooth) {
+        const rise  = Math.max(0, chordLength - dist);
+        const count = Math.round(rise * (1 + 0.5 * smooth));
+        const spans = [];
+        for (let i = 0; i < count; i++) {
+            const u     = i / count;
+            const eased = (1 - smooth) * u + smooth * (3 * u * u - 2 * u * u * u);
+            spans.push(dist + Math.round(rise * eased));
+        }
+        return spans;
+    }
+
+    /* drawStartEased: the taper-in with eased spans (easedSpans). Like
+       drawStart, each chord starts one node on from the last; its span
+       comes from the list. Returns the first unused node after it. */
+    function drawStartEased(nodes, spans, thing, start) {
+        const len = nodes.length;
+        let j = start;
+        for (let i = 0; i < spans.length; i++) {
+            j = (start + i) % len;
+            drawLine(nodes[j], nodes[(j + spans[i]) % len], thing.color, thing.lineWidth);
+        }
+        return spans.length ? (j + 1) % len : start;
+    }
+
+    /* drawEndEased: the taper-out with eased spans, the mirror of
+       drawStartEased. Each chord ends one node on from the last, and its
+       span is the taper-in's spans taken backwards (plus one, as in
+       drawEnd), so the start end of the chords steps one node at a time
+       where the taper hands over, two only in the middle. With smooth 0
+       this draws exactly what drawEnd draws. */
+    function drawEndEased(nodes, spans, chordLength, thing, start) {
+        const len = nodes.length;
+        const n   = spans.length;
+        for (let i = 0; i < n; i++) {
+            const end  = start + chordLength + i;
+            const span = spans[n - 1 - i] + 1;
+            drawLine(nodes[(end - span) % len], nodes[end % len], thing.color, thing.lineWidth);
+        }
+    }
+
     function extendWithArms(nodes, arm1, arm2) {
         // Helper: optionally extend ellipse with attached arms
         // If arm1 shares first circle point, remove overlap before concat
@@ -154,21 +204,33 @@ function renderPattern(thing, nodes) {
 
     const sSkip = thing.startSkip || 0;
 
+    // Taper smoothness (S32): 0 draws exactly as before, by the original
+    // drawStart and drawEnd. Above 0 the eased tapers are drawn instead;
+    // they are longer by `extra` chords, so the steady section before a
+    // taper-out is that much shorter and the pattern still ends where it did.
+    const smooth = Math.max(0, Math.min(1, Number(thing.taperSmooth) || 0));
+    const spans  = smooth > 0 ? easedSpans(chordLength, DISTANCE, smooth) : null;
+    const extra  = spans ? spans.length - Math.max(0, chordLength - DISTANCE) : 0;
+    const taperIn  = (from) => spans ? drawStartEased(nodes, spans, thing, from)
+                                     : drawStart(nodes, chordLength, thing, from, DISTANCE);
+    const taperOut = (from, len) => spans ? drawEndEased(nodes, spans, chordLength, thing, from)
+                                          : drawEnd(nodes, chordLength, thing, from, len);
+
     if (thing.withinCirc == START_END) {
         drawWithin(nodes, chordLength, thing, start, length);
     } else if (thing.withinCirc == START_TAPER) {
-        start = drawStart(nodes, chordLength, thing, start, DISTANCE);
+        start = taperIn(start);
         drawWithin(nodes, chordLength, thing, start, length - start + sSkip);
     } else if (thing.withinCirc == END_TAPER) {
-        let endIdx = length - chordLength + DISTANCE;
+        let endIdx = length - chordLength + DISTANCE - extra;
         start = drawWithin(nodes, chordLength, thing, start, endIdx);
-        drawEnd(nodes, chordLength, thing, start, length - sSkip);
+        taperOut(start, length - sSkip);
     } else {
         // TAPER: both ramp-in and ramp-out
-        start = drawStart(nodes, chordLength, thing, start, DISTANCE); // fade in
-        let endIdx = length - chordLength + DISTANCE - start + sSkip; // middle section
-        start = drawWithin(nodes, chordLength, thing, start, endIdx); // steady section
-        drawEnd(nodes, chordLength, thing, start, length); // fade out
+        start = taperIn(start);                                                // fade in
+        let endIdx = length - chordLength + DISTANCE - start + sSkip - extra;  // middle section
+        start = drawWithin(nodes, chordLength, thing, start, endIdx);          // steady section
+        taperOut(start, length);                                               // fade out
     }
 }
 
