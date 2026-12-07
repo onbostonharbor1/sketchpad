@@ -30,6 +30,9 @@
        - A line counts only if one of its nails is within NAIL_REACH
          (40 px) of the weld point: a plain Line's only nails are its
          ends, so where two Lines cross there is nothing to weld.
+       - Where only one layer's lines are (S39): two points of that one
+         object are joined instead, if two of its handles or two of its
+         lines meet there (joinWithinObject).
        - If shifting a layer would pull another weld apart (a layer
          already welded elsewhere), it bends instead (S37, Barry
          2026-12-06): it is tried plainly first, and if a weld comes
@@ -75,11 +78,11 @@
 
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
-import { addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint, refreshPoints, deletePoint } from "./figurePoints.js";
+import { addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
 import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, unmetWelds } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
-         bendCost, heldElsewhere } from "./figureWeldMove.js";
-import { linesNear, nearestNailOnArm } from "./figureNails.js";
+         bendCost, heldElsewhere, bringWithinLayer, memberHandle } from "./figureWeldMove.js";
+import { linesNear, nearestNailOnArm, layersTopFirst } from "./figureNails.js";
 import { layerLabel } from "./figureModel.js";
 import { rememberCopy } from "./figureUndo.js";
 // figureDraw.js imports figureWeldMarks.js, not this file, so this is
@@ -98,6 +101,10 @@ const NO_LINES = "Nothing to weld here. Right-click where lines of two layers cr
                  "The stitching (the curves you see) can't be welded, only the lines its points sit on.";
 const ONE_LINE = "Only one layer has a line with a point near here. A weld joins the lines of two or more layers " +
                  "at their points; the stitching (the curves you see) can't be welded.";
+const SAME_FIXED   = "Not joined: this line belongs to a curve or shape made from a formula, so its points are fixed; " +
+                     "two of them meet only where the formula puts them.";
+const SAME_REFUSED = "Not joined: one point cannot reach the other without pulling a weld apart, or the first point " +
+                     "would move with it (both on one straight line, or both ends held).";
 const REFUSED  = "Not welded: it would pull another weld apart, and bending the line does not help " +
                  "(both its ends are held, the other weld is on the same line, or it is a ring or a curve).";
 
@@ -217,6 +224,90 @@ function bendingNail(tabState, line, at) {
 
 
 /* ============================================================
+   joinWithinObject(tabId, near, radius)
+   ------------------------------------------------------------
+   S39 (Barry, 6 December: joining two points of the same object is
+   true for all objects). A right-click where only one layer has lines
+   tries, on the topmost such layer:
+     A. two of its own handles on the same spot (a Parabola's corner
+        left loose): they are welded, as a handle dropped on its
+        partner is. "Corner joined: layer N."
+     B. two of its own lines passing the click: the nearest point of
+        the nearer line stays; the nearest point of the other comes to
+        it by its handle, else its line bends about its held end
+        (bringWithinLayer). The layer never shifts to meet itself.
+        Refused when the coming point is on a curve or shape made from
+        a formula (its points are fixed), or when the move would pull
+        another weld apart or the first point along with it.
+   Returns { message } when it did or refused something, or null to
+   let the usual message stand.
+   ============================================================ */
+function joinWithinObject(tabId, near, radius) {
+
+  const tabState  = uiState.figures.tabs[tabId];
+  const figure    = tabState.figure;
+  const instances = tabState.instances || [];
+
+  for (const li of layersTopFirst(tabState)) {
+    if (figure.layers[li].role === "guide") continue;
+    const inst  = instances[li];
+    const xform = figure.layers[li].transform || null;
+
+    // A. Two of its handles on one spot near the click.
+    const handles = (inst?.params?.points || []).map((q, h) => ({ h, at: applyTransform(xform, q) }))
+      .filter((q) => Math.hypot(q.at.x - near.x, q.at.y - near.y) <= WELD_REACH);
+    for (const a of handles) {
+      const partner = handles.find((b) => b.h !== a.h && Math.hypot(b.at.x - a.at.x, b.at.y - a.at.y) <= 0.5);
+      if (!partner) continue;
+      const before = (figure.welds || []).length;
+      weldHandleDrop(tabId, li, a.h);
+      if ((figure.welds || []).length > before) return { message: "Corner joined: layer " + layerLabel(figure, li) + "." };
+    }
+
+    // B. Two of its own lines passing the click.
+    const passing = armsOf(inst).map((arm) => ({ arm, d: nearestOnArm(arm, near.x, near.y, xform)?.d ?? Infinity }))
+      .filter((c) => c.d <= radius).sort((a, b) => a.d - b.d);
+    if (passing.length < 2) {
+      if (passing.length || handles.length) return null;   // this layer is the one here: the usual message
+      continue;
+    }
+    const stayArm = passing[0].arm, comeArm = passing[1].arm;
+    const stayNail = nearestNailOnArm(stayArm, near.x, near.y, xform);
+    const at = { x: stayNail.x, y: stayNail.y };
+    const comeNail = nearestNailOnArm(comeArm, at.x, at.y, xform);
+    if (!comeNail || comeNail.d > NAIL_REACH) return null;
+
+    const undoCopy    = structuredClone(figure);
+    const trial       = trialState(figure);
+    const unmetBefore = unmetWelds(figure);
+    const stayN = pointOnNail(figure, li, stayArm, stayNail.i, stayNail).n;
+    const come  = pointOnNail(figure, li, comeArm, comeNail.i, comeNail);
+    const stayPoint = pointByN(figure, stayN);
+    const held = [memberHandle(tabState, stayPoint)].filter((h) => h >= 0);
+    const moved = comeNail.d <= EPS || bringWithinLayer(tabState, come, at.x, at.y, held);
+    refreshPoints(tabState);
+    const stayNow = pointByN(figure, stayN), comeNow = pointByN(figure, come.n);
+    const together = moved && stayNow && comeNow &&
+                     Math.hypot(stayNow.x - at.x, stayNow.y - at.y) <= 0.5 &&
+                     Math.hypot(comeNow.x - at.x, comeNow.y - at.y) <= 0.5;
+    if (together) createOrJoinWeld(figure, stayN, come.n);
+    const apart = [...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
+    if (!together || apart) {
+      restoreTrial(tabState, trial);
+      redrawFigure(tabId);
+      return { message: comeArm.points ? SAME_FIXED : SAME_REFUSED };
+    }
+    rememberCopy(tabId, undoCopy);
+    tabState.selectedPoint = stayN;
+    redrawFigure(tabId);
+    return { message: "Joined: two points of layer " + layerLabel(figure, li) + "." };
+  }
+  return null;
+
+} // end joinWithinObject
+
+
+/* ============================================================
    weldAtClick(tabId, x, y, radius)
    ------------------------------------------------------------
    The right-click action (see the header). Returns { message }; the
@@ -247,7 +338,13 @@ export function weldAtClick(tabId, x, y, radius) {
     anchorN = green.n;
     stays.add(green.layer);
   } else {
-    if (lines.length < 2) return { message: lines.length ? ONE_LINE : NO_LINES };
+    if (lines.length < 2) {
+      // Two points of one object (S39): two of its handles together (a loose
+      // Parabola corner), or two of its own lines meeting here.
+      const own = joinWithinObject(tabId, near, radius);
+      if (own) return own;
+      return { message: lines.length ? ONE_LINE : NO_LINES };
+    }
     const stay = lines.find((l) => figure.layers[l.layer].role === "scaffold") || lines[0];
     const nail = nailNear(stay, near);
     anchor = { layer: stay.layer, arm: stay.arm, i: nail.i };

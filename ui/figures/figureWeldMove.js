@@ -28,6 +28,10 @@
          stretching about its held end (bendArm). A ring, a curve, or
          an arm held at both ends cannot bend, and then the weld comes
          apart as before (a join or a slide is refused instead).
+     A weld between two points of the SAME layer (S39, 7 December): when
+     one of them moves with its layer's own handle, the other follows by
+     its handle, else its arm bends (followWithinLayer); a layer never
+     shifts to meet itself.
      How "would pull apart" is found: propagateAfterChange does the
      plain walk first; if that leaves a weld apart, it puts everything
      back and walks again letting the layers that are welded elsewhere
@@ -69,6 +73,7 @@
      propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle)
      memberHandle(tabState, point)
      moveDiscOnto(tabId, point, x, y, { bend })
+     bringWithinLayer(tabState, point, x, y, heldHandles)
      bendCost(tabState, layerIndex, arm, t, at)
      heldElsewhere(tabState, point)
      slideWeldPoint(tabId, n, layerIndex, arm, i)
@@ -384,6 +389,36 @@ function followTiedHandle(tabState, point, dx, dy) {
 } // end followTiedHandle
 
 
+/* followWithinLayer: a point of a layer moves by (dx, dy) without its layer
+   shifting (S39): by its handle, if it sits on one that has not already
+   moved this pass, else by bending its arm (bendArm). True if it moved. */
+function followWithinLayer(tabState, point, dx, dy, layerMoved) {
+  const instance = tabState.instances?.[point.layer];
+  if (!instance) return false;
+  const idx = memberHandle(tabState, point);
+  if (idx >= 0 && !layerMoved.handles.has(idx)) {
+    moveFollowerHandle(instance, idx, tabState.figure.layers[point.layer].transform || null, dx, dy);
+    layerMoved.handles.add(idx);
+    return true;
+  }
+  return bendArm(tabState, point, dx, dy, layerMoved);
+} // end followWithinLayer
+
+
+/* ============================================================
+   bringWithinLayer(tabState, point, x, y, heldHandles)
+   ------------------------------------------------------------
+   Moves a point onto canvas spot (x, y) without moving its layer as a
+   whole (S39, joining two points of one object): by its handle, else
+   by bending its arm. heldHandles: handles of the layer that must stay
+   (the other point's). True if it moved.
+   ============================================================ */
+export function bringWithinLayer(tabState, point, x, y, heldHandles = []) {
+  const layerMoved = { whole: false, handles: new Set(heldHandles) };
+  return followWithinLayer(tabState, point, x - point.x, y - point.y, layerMoved);
+} // end bringWithinLayer
+
+
 /* ============================================================
    propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle)
    ------------------------------------------------------------
@@ -500,8 +535,15 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
       // move on to its partners (Phase A1).
       const layerBefore = tiedHere ? null : snapshotWeldMembers(figure, mp.layer);
 
-      const didMove = tiedHere ? followTiedHandle(tabState, mp, dx, dy)
-                               : applyFollowerMove(tabState, mp, dx, dy, moved, bend);
+      // Another point of the driving layer, welded to the one that moved (S39):
+      // it comes by its handle or by bending, never by shifting its own layer.
+      // A tied corner is the case where it sits on a handle, so it is checked
+      // first; a point between nails on the same spot is not a tied corner.
+      const sameLayer = m.layer === layerIndex;
+
+      const didMove = tiedHere && memberHandle(tabState, mp) >= 0 ? followTiedHandle(tabState, mp, dx, dy)
+                    : sameLayer ? followWithinLayer(tabState, mp, dx, dy, moved.get(layerIndex))
+                                : applyFollowerMove(tabState, mp, dx, dy, moved, bend);
       if (!didMove) continue;
 
       queued.add(m.n);
