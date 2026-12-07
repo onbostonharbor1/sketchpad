@@ -348,7 +348,9 @@ r = await call("editManifestEntry", { manifestPath: "/figures/Boxes/manifest.jso
 check("editManifestEntry works on a figure manifest", r.status === 200 && readScratchJson("figures", "Boxes", "manifest.json").some((e) => e.path === "Second.json" && e.status === "current"), "status " + r.status + " " + JSON.stringify(r.json));
 r = await call("manifestMaintenance", {});
 { const home = exists("home", "home.json") ? [] : readScratchJson("home", "manifest.json");
-  const f = home.filter((e) => String(e.path).startsWith("/figures/"));
+  // Only the test's own category: the copy holds Barry's real figures too, and
+  // any of them with a status is listed as well (test1, 6 December).
+  const f = home.filter((e) => String(e.path).startsWith("/figures/Boxes/"));
   check("Home list includes figures that have a status", f.length === 2 && f.some((e) => e.path === "/figures/Boxes/First try.json" && e.status === "favorite"),
     "status " + r.status + " " + JSON.stringify(f)); }
 r = await call("saveFigure", { category: "Boxes", name: "To archive", figure: sample });

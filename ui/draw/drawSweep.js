@@ -29,6 +29,7 @@ import { makeDrawInstance }       from "/ui/draw/drawInstance.js";
 import { drawActiveTab }          from "/ui/draw/drawRunner.js";
 import { showOffcanvas }          from "/ui/offcanvas.js";
 import { filterControlsByActiveGroups } from "/ui/controls/builders/groupFilter.js";
+import { expandSchema } from "/ui/controls/builders/conventions.js";
 
 const PICTURE = 140;   // pixels across each picture in the panel
 
@@ -37,8 +38,10 @@ const PICTURE = 140;   // pixels across each picture in the panel
 // on screen now, as { key, label, min, max, step }. A slider hidden by its
 // group (belongsToGroup, e.g. Skip when Stitch is not Chords) is left out;
 // the same filter the controls use decides (groupFilter.js).
+// Controls declared by name or as a group ({ spacing: "group" }) are read
+// expanded, as the controls themselves are (conventions.js expandSchema).
 export function sweepableSettings(info) {
-  const controls = info?.drawRegistry?.controls || {};
+  const controls = expandSchema(info?.drawRegistry?.controls || {});
   const shown    = new Set(filterControlsByActiveGroups(
     Object.keys(controls).map((key) => ({ key })), info).map((item) => item.key));
   return Object.entries(controls)
