@@ -140,18 +140,26 @@ else {
   console.log("Notes popup:", JSON.stringify(shown.slice(0, 60)));
   const buttons = await page.evaluate(() =>
     [...document.querySelectorAll(".overlayHelpToolbar button")].map(b => b.innerText));
-  if (buttons.join("|") !== "Show Script|Open in VS Code") {
+  // S31 (6 December): the popup keeps only Open in VS Code; Show Script is
+  // on the caption menu.
+  if (buttons.join("|") !== "Open in VS Code") {
     problems.push(`[draw menu Cycloid] popup buttons are: ${buttons.join("|")}`);
   }
-  // Show Script must tear the popup down and show the script panel
-  await page.click("#notesAction0");
+  await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(1200);
-  const state = await page.evaluate(() => ({
-    overlay: document.getElementById("overlayContainer").style.display,
-    panel:   document.getElementById("offcanvasPanel").classList.contains("show")
-  }));
-  if (state.overlay !== "none") problems.push("[show script] notes popup was not closed");
-  if (!state.panel)             problems.push("[show script] script panel not shown");
+  const drawItems = await drawMenuItems("Cycloid");
+  const showItem  = drawItems.find(m => m[0] === "Show Script");
+  if (!showItem || showItem[1]) problems.push("[draw menu Cycloid] no Show Script item, or it is grayed: " + JSON.stringify(drawItems));
+  else {
+    await page.click(".caption-menu-item:has-text('Show Script')");
+    await page.waitForTimeout(1200);
+    const state = await page.evaluate(() => ({
+      panel: document.getElementById("offcanvasPanel").classList.contains("show"),
+      text:  document.querySelector("#offcanvasPanel .offcanvas-body")?.innerText || ""
+    }));
+    if (!state.panel)                       problems.push("[show script] script panel not shown");
+    else if (!/drawRegistry_cycloid|cycloid/i.test(state.text)) problems.push("[show script] the panel does not show cycloid.js");
+  }
 }
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForTimeout(1200);

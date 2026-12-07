@@ -17,9 +17,8 @@
 
 import { openScriptHistory } from "/ui/scriptHistory.js";
 import { nodeDispatch } from "./nodeLayer.js";
-import { showNotesOverlay, closeNotesOverlay } from "./overlay.js";
+import { showNotesOverlay } from "./overlay.js";
 import { extractHeaderNotes, reflowNotes } from "./notes.js";
-import { showScriptOffcanvas } from "./scriptView.js";
 
 
 /* ============================================================
@@ -168,8 +167,8 @@ export function makeArchiveItem(handler) {
      * Fetches the file and extracts its header notes.
      * Grayed out (disabled) when the file has no notes, the same
        way Help is grayed out when it has no help page.
-     * The popup offers Show Script (closes the popup first) and
-       Open in VS Code.
+     * The popup offers Open in VS Code. (Show Script left the popup
+       on 6 December, S31: it is on every tab's caption menu now.)
 
    Arguments:
      scriptPath - URL path of the source, e.g. "/drawRegistry/cycloid.js"
@@ -206,7 +205,6 @@ export async function makeNotesItem(scriptPath, label) {
     onClick:  () => {
       if (!enabled) return;
       showNotesOverlay((label || scriptPath) + " Notes", reflowNotes(notes), [
-        { label: "Show Script",     onClick: () => { closeNotesOverlay(); showScriptOffcanvas(scriptPath, label); } },
         { label: "Open in VS Code", onClick: openIn("vscode") }
       ]);
     }

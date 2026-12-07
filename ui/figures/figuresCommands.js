@@ -19,7 +19,8 @@
      FIGURE   Save, Save As... (figuresSave.js); Copy; Flatten into
               artifact... (figureFlatten.js, 2026-12-04); Archive, Reset
               (Archive and Reset need a saved figure); Show Script
-              (grayed: not built yet)
+              (S31, 6 December: the saved figure's file,
+              figures/<category>/<name>.json; grayed until saved)
      LAYER    Layer...  opens the layer menu for the active layer
               (figureLayerMenu.js: Color,
               Break apart, Delete layer). Right-clicking a layer number
@@ -47,7 +48,8 @@ import { setCaptionBar }            from "/ui/caption.js";
 import { saveNailImage }          from "./figureImage.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { menuManager }              from "/ui/menuManager.js";
-import { makeHelpItem, makeNotesItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeNotesItem, makeShowScriptItem } from "/ui/menuCmds.js";
+import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { setCommandsButtonLabel, setCommandsPanel } from "/ui/commandsButton.js";
 import { uiState }                  from "/ui/uiState.js";
 import { redrawFigure }                    from "./figureDraw.js";
@@ -166,14 +168,6 @@ export function setFiguresCaption(title = "Figures", withMenu = false) {
    ============================================================ */
 export async function getFiguresCaptionMenuItems(title) {
 
-  // Not built yet: shown grayed out so the menu has its final shape.
-  const later = (label) => ({
-    label,
-    disabled: true,
-    tooltip:  "Not available yet",
-    onClick:  () => {}
-  });
-
   // The active figure tab, read when the item is clicked.
   const activeTab = () => uiState.figures.tabs[uiState.figures.activeSubtab];
 
@@ -275,7 +269,9 @@ export async function getFiguresCaptionMenuItems(title) {
     flattenItem,
     archiveItem,
     resetItem,
-    later("Show Script"),
+    makeShowScriptItem({ isScript: isSavedFigure(ts0),
+                         scriptPath: isSavedFigure(ts0) ? "/figures/" + ts0.figure.category + "/" + ts0.figure.name + ".json" : "",
+                         filename: title }, showScriptOffcanvas),
     { heading: "Layer" },
     layerItem,
     { heading: "View" },

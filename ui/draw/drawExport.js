@@ -186,6 +186,19 @@ export async function createPatternScript(spec = {}) {
 
 } // end createPatternScript
 
+/* madeLine: "Made: 6 December 2026, 18:42", the day and time a generated
+   script was written, local time. S35 (Barry, 6 December 2026): the date
+   a script file was made, for him; nothing in the system reads it. The
+   file name's stamp has no year, so this is the full date. */
+const MONTHS = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+function madeLine(when) {
+  const hours   = String(when.getHours()).padStart(2, "0");
+  const minutes = String(when.getMinutes()).padStart(2, "0");
+  return "Made: " + when.getDate() + " " + MONTHS[when.getMonth()] + " " + when.getFullYear() + ", " + hours + ":" + minutes;
+} // end madeLine
+
+
 /* ============================================================
     createPatternScriptTextFromDrawRegistry(entry, params)
 
@@ -240,6 +253,7 @@ function createPatternScriptTextFromDrawRegistry(spec) {
   lines.push("   -----------------------------------------------------------");
   lines.push("   Category: " + category);
   lines.push("   drawRegistry id: " + idName);
+  lines.push("   " + madeLine(new Date()));
   lines.push("   Notes:");
   lines.push("     - This file is generated from the CURRENT Draw parameters.");
   lines.push("     - It rehydrates by importing the drawRegistry module and");
