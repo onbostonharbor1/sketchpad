@@ -87,7 +87,8 @@ path), say so and let him decide.
   `figureLayers.js` (insert, select, delete, hide), `figureDraw.js` (draw, dim, marks), `figureLayerPanel.js` (number
   strip, controls, arming), `figurePointer.js` (the mouse and keys: green points, welds, grabbing any layer,
   right-click), `figureNails.js` (nails along a layer's lines), `figurePoints.js` (point data), `figureUndo.js` (undo
-  and redo, Ctrl+Z / Ctrl+Y), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
+  and redo, Ctrl+Z / Ctrl+Y; Figures' book for the shared `ui/undo.js`, which Draw's `ui/draw/drawUndo.js` and scripts'
+  `ui/scriptUndo.js` use too), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
   `figureWeldMarks.js` (welds: make, data, follow, discs and the small plus), `figureMagic.js` (crossing marks), `figureCentroid.js` (centroid, bounding box, move and rotate a
   layer), `figureTemplates.js` (Template...: Guides and Artifacts), `alignmentGrid.js` (the alignment grid and its
   snapping), `figureFlatten.js` (Flatten into artifact...), `figureInsertPanel.js` (Insert...), `figuresCommands.js`,
@@ -99,7 +100,9 @@ path), say so and let him decide.
   right-click where lines of two or more layers meet welds them (`weldAtClick`: a scaffold, else the top layer, stays;
   the others come by the follow rule, handle or whole layer, `figureWeldMove.js`); a weld is selected by a click,
   removed with Delete, slid along a line by dragging (`slideWeldPoint`); a move or join that would pull another weld
-  apart is refused (`trialState`, `restoreTrial`). Undo is a copy of the figure per action (`rememberForUndo`).
+  apart bends the arm about its held end instead (S37, `bendArm`: tried plain, then bending), and a join or slide is
+  refused only if that fails too (`trialState`, `restoreTrial`). Undo is a copy of the figure per action
+  (`rememberForUndo`).
 - Templates (Phase A1 and 4 December; Tutorial 23): a layer's role is stitch, guide or scaffold. Guides
   (`figureTemplates.js`, `alignmentGrid.js`) are drawn grey to draw against. Scaffold artifacts live in
   `utilities/artifacts/` (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve; `flatArtifact` behind every flattened

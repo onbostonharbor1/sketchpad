@@ -14,10 +14,16 @@ section 6 is changed to attaching by right-click.
 ## 1. Starting up and the tests on the PC
 
 ## 2. Every tab, menus and Commands
+6 December batch (S31, S34); steps in docs/CHECKLIST_dec6.md.
+- [ ] SS1 Draw > any object > caption menu v > Show Script: the side panel shows its file (drawRegistry/...). Figures: Show Script is grey until the figure is saved, then shows the saved file. Notes (any tab) has only Open in VS Code
+- [ ] UN1 Draw > Parabola: drag a handle, press Ctrl+Z: it goes back; Ctrl+Y: it comes again. Move a slider, Ctrl+Z: the old value, and the slider shows it. Caption menu v > Edit > Undo and Redo do the same and are grey when there is nothing to do; Reset Parameters is one Ctrl+Z
+- [ ] UN2 Gallery > Scripts > Curve Stitch > Joined Parabolas (M×N): change Parabolas/Row, then Ctrl+Z; drag a shared point, then Ctrl+Z. The caption menu ends with Edit > Undo, Redo (only for scripts with sliders or handles)
 
 ## 3. Home and Help
 
 ## 4. Draw
+- [ ] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
+- [ ] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
 
 ## 5. Figures
 All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
@@ -31,7 +37,11 @@ Welds
 - [ ] W1 Tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: both sides stay joined
 - [ ] W2 Click a weld disc: a ring round it and the caption names its layers; Delete removes the weld, and nothing moves
 - [ ] W3 Drag a weld disc along one layer's line: it goes point to point along it and the other layer follows whole; drag it across the other way: it goes along the other line
-- [ ] W4 Two layers welded at two places: dragging either weld is refused with a message, and the arrow keys too
+- [ ] B1 Bend before refusing (S37): two Parabolas whose arms cross twice. Weld one crossing, then right-click the other: "Welded", and the joining Parabola's arm bends about its corner (its far end moves) instead of the layer shifting
+- [ ] B2 Then slide either weld disc along a line, or drag a handle of either Parabola: the other one bends to follow; both discs stay dark (none red). The arrow keys on a disc do the same
+- [ ] B3 A second weld on the same arm as the first (an arm crossing both arms of the other Parabola): refused, "Not welded: it would pull another weld apart, and bending the line does not help ..."; nothing moves
+- [ ] P4 The small plus over a point is larger than before (S36)
+- [ ] OL1 Circular Parabola, Circular Parabola (Multi), Chords in Ellipse and Pursuit (temp) in a figure: right-click says there is nothing to weld; a handle dropped on another's handle welds and follows (S33; the tests check this too)
 - [ ] W5 A handle dropped on another layer's handle (an end-to-end join): dragging the joint reshapes both; the arrow keys nudge it 1 px
 - [ ] W6 A weld where one line's end meets the middle of another line: drag the end's handle along the other line and it slides along it
 Stepping
@@ -96,6 +106,7 @@ The image
 - [ ] CB2 Its Controls for list: Shapes shows the shapes' sliders, Frame the frame's; a slider in each changes only its own part
 - [ ] CB3 Drag a shapes handle in the combination; then open Curve Stitch > Alternating Shapes: it is unchanged
 - [ ] N11 Patterns and gallery scripts you know, including slow ones, run as before; none says "Drawing stopped"
+- [ ] MD1 Draw > any object > Save as Pattern: open the new file in Patterns > caption v > Notes: its header has "Made: <day> <month> <year>, <time>" (S35)
 
 ## 9. Help and tutorials (revised 4 December)
 
@@ -107,11 +118,6 @@ The image
 
 Everything still to be coded, in no particular order. A line goes when it is built.
 
-- [ ] S33 Check the objects with no lines to put points on (6 December): Circular Parabola, Circular Parabola (Multi), Chords in Ellipse, Boxes (temp) and Pursuit (temp). In Figures they can be welded only handle onto handle: no green points, no right-click welds. Barry thinks they are fine; check
-- [ ] S34 Undo in Draw and gallery scripts (discussed 6 December): make figureUndo.js one shared undo module, each tab supplying how to copy and how to put back; Draw and scripts with scriptInfo copy params (sliders and handles write only there; manyRowsColumns keeps everything in params). One stack per open object or script; Ctrl+Z, Ctrl+Y and caption Undo / Redo on every tab. A script keeping state outside params comes back only partly. Check whether Patterns are edited the same way
-- [ ] S35 The date a file was made, in the script files Sketchpad creates (Barry, 6 December: when made, only script files; it is for him, nothing in the system uses it). Today the only one is Save as Pattern's .js (patterns/<category>/<name><stamp>.js; the stamp in its name has month, day and time but no year). Suggested: a Made: line in the file's header, which the Notes popup shows. Not saved figures, flattened artifacts or Draw's saved settings (JSON, not scripts), nor the lists
-- [ ] S36 The small plus over a point (P2) a little larger (Barry, 6 December): PLUS_ARM 7 and PLUS_HALO 8 in ui/figures/figureWeldMarks.js; perhaps 10 and 11, the size the old weld mark was
-- [ ] S37 Bend before refusing (Barry, 6 December: a second weld between two layers was refused; welding a parabola's two arms into another's corner must work). When bringing a layer's point onto a weld point by shifting the layer would pull another weld apart, bend the arm instead: move the arm's end that is not held (not in a weld, not a tied corner) so the point lands exactly, the arm pivoting and stretching about its held end. Refuse only if both ends are held, or the arm is a ring or curve. Applies wherever a weld moves (right-click joins, slides, drags), so two welds reshape instead of locking. Pick the nearby point that moves the free end least. Follow rule becomes: handle moves; else the layer shifts; else the arm bends. Do it first among the Figures items
 - [ ] S4 Asset manager (a first Utilities > Artifacts list, with Flattened, exists)
 - [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing); Spacing (D5) can crowd nodes, so it should show the smallest gap
 - [ ] S6 Badges: problem items as a Home category
@@ -123,11 +129,9 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S14 Fixed containers
 - [ ] S16 Develop joined shapes algorithms
 - [ ] S18 Add animation similar to sweep
-- [ ] S28 Spacing for the curve library and shapes: give makeRingObject the spacing group, so every curve gets Spacing and Closest at (Chords in Ellipse has it now)
-- [ ] S31 Show Script on the caption menu on every tab, Draw included (drawRegistry/<object>.js); the Notes popup keeps only Open in VS Code
-- [ ] S32 Smooth the inner curve of Chords in Ellipse without changing the number of nodes (5 December). (1) Taper smoothness: the chord span eases in and out of the taper along an S-curve instead of straight ramps, and the end shrinks one node at a time, not two; this removes the corners where the taper hands over (renderPattern, draw/drawEllipse.js); 0 = today. (2) If facets remain: local crowding opposite the start point (Rotation moves it), Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged (the rest gives a little room). Replaces today's whole-loop Spacing; Closest at goes
+- [ ] S32 Chords in Ellipse, part 2 (part 1, Taper smooth, built 6 December; TS1): if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look
 
-## 12. Verson 1.0
+## 12. Version 1.0
 - [ ] Test frame capability
 - [ ] Finish joined shapes scripts
 - [ ] Welding where the visible curves (the stitching) cross, not only where the lines the points sit on cross

@@ -50,8 +50,10 @@ other's. Choose the other layer: the marks are for that one's crossings now. Two
 **R1.** Right-click a crossing mark. *See:* "Welded: layers 1, 2." and a dark disc. The chosen layer did not move; the
 other moved a little (a few pixels at most) so that its nearest nail lies exactly on the chosen layer's nail.
 
-**R2.** Two Parabolas placed so their arms cross twice. Weld one crossing, then right-click the other. *See:* "Not welded:
-it would pull another weld apart." Nothing moves. (If the nails already meet at the second crossing it welds.)
+**R2.** *Changed by S37 (6 December), see CHECKLIST_dec6 B1 and B3:* the second weld now bends the joining arm instead
+of being refused. As built in A4: Two Parabolas placed so their arms cross twice. Weld one crossing, then right-click the
+other. *See:* "Not welded: it would pull another weld apart." Nothing moves. (If the nails already meet at the second
+crossing it welds.)
 
 **R3.** Right-click empty canvas. *See:* a message saying there is nothing to weld and that the stitching can't be welded.
 Two plain Lines crossing, right-click the crossing. *See:* the same kind of message: a Line's only points are its ends.
@@ -71,8 +73,9 @@ nothing moves.
 along with it, whole. Start a drag across the other way. *See:* now it goes along the other layer's arm and the first layer
 follows.
 
-**W4.** Two layers welded at two places (R2 with nails that meet). Drag either disc, or use the arrow keys on it. *See:*
-"Not moved: it would pull another weld apart." and it stays.
+**W4.** *Changed by S37 (6 December), see CHECKLIST_dec6 B2:* the other layer bends to follow. As built in A4: Two
+layers welded at two places (R2 with nails that meet). Drag either disc, or use the arrow keys on it. *See:* "Not moved:
+it would pull another weld apart." and it stays.
 
 **W5.** Drop a Line's end on another Line's end (an end-to-end join). Drag the joint. *See:* both Lines bend; the joint goes
 anywhere, not only along a line. Arrow keys after a click on it: 1 px nudges.
