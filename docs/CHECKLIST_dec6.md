@@ -103,3 +103,10 @@ How it is built: `ui/undo.js` keeps the lists, the steps, the arming of sliders 
 tab; each tab gives it a "book" saying where the list lives, how to copy (Figures the figure, Draw and scripts the params)
 and how to put a copy back. Figures' undo works as before through it. Patterns: a generated pattern has no sliders, so
 there is nothing to undo; a hand-written pattern with scriptInfo gets the same undo as a Gallery script.
+
+## To Do: bold and italic (added later on 6 December)
+
+**TD1.** Home > To Do, Add item: `Check **two words** and *one*`. *See:* "two words" in bold and "one" in italics. In
+the file (VS Code) the line reads as typed. An italic's text must start and end with something other than a space, so
+`2 * 3 * 4` and a lone `*` stay as typed. Nothing in a line is read as HTML. Home > Errors uses the same list but leaves
+its messages exactly as written. (`ui/home/homeTickList.js` withMarks; To Do turns it on with `marks: true`.)

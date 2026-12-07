@@ -20,6 +20,7 @@ section 6 is changed to attaching by right-click.
 - [ ] UN2 Gallery > Scripts > Curve Stitch > Joined Parabolas (M×N): change Parabolas/Row, then Ctrl+Z; drag a shared point, then Ctrl+Z. The caption menu ends with Edit > Undo, Redo (only for scripts with sliders or handles)
 
 ## 3. Home and Help
+- [ ] TD1 Home > To Do: Add item with **two words** and *one* in it: the first shows bold, the second italic. A plain 2 * 3 * 4 stays as typed. Home > Errors shows its messages as written
 
 ## 4. Draw
 - [ ] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
@@ -122,9 +123,10 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S6 Badges: problem items as a Home category
 - [ ] S7 Incorporate pursuit into draw registry
 - [ ] S8 Delete Pursuit (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
-- [ ] S10 Restore cleanup (separate from undo)
+- [ ] S10 Restore cleanup: one way for every tab to come back. On a return, setUI starts a tab afresh (init) or restores it; each tab has its own init, save and restore, and they have drifted apart (no tab's save() is ever called, so those are dead code; Figures has no restore, its init does both). Settle one convention, delete the dead code, write the convention down: back toward Barry's design of regions rebuilt from state by one orchestrator. Nothing changes on screen. Test Draw and Utilities live (the old note's warning). ("Separate from undo": nothing to do with Undo)
 - [ ] S11 Settings page, part of Utilities (contents undecided)
-- [ ] S13 Show/hide held in state
+- [ ] S13 Show/hide held in state, applied by one function (Barry, 6 December: one function is the cleaner way). About 60 places in ui/ set element.style.display directly, so whether a thing shows lives only on the page. Each gets a named flag in uiState; one small function (ui/visibility.js) applies the flags, and runs again whenever a region is rebuilt; nothing else sets style.display. Done a group at a time, lowest risk first, each with its own check (recipe: Runbook Job 2 in the project; the groups: CHECKLIST_sweep-1 section 7)
+- [ ] S14 Fixed containers declared in index.html (Barry, 6 December: he prefers them declared, not built by code). #categories (made by ui/categories.js inside #text) becomes its own region beside #text, and #drawControls (made by ui/controls/rendering/renderer.js inside #action) its own region beside #action, both listed in ui/regions.js, emptied and hidden on a tab switch, shown by S13's one function; so do it after S13. Size: medium, about 10 to 15 files and 150 to 250 lines, plus 36 test lines that look for "#text .item" (a plain rename), the CSS for both, and the undo arming on #action (S34) moving to the controls' region. Check with a pixel comparison: nothing should look different
 - [ ] S16 Develop joined shapes algorithms
 - [ ] S18 Add animation similar to sweep
 - [ ] S32 Chords in Ellipse, part 2 (part 1, Taper smooth, built 6 December; TS1): if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look

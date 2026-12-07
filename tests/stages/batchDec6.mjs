@@ -13,6 +13,7 @@
      - S34 Draw: a handle drag and a slider are each one undo step;
        Ctrl+Z and Ctrl+Y; the caption menu has Undo and Redo
      - S34 a Gallery script with sliders and handles: the same
+     - To Do lines show **bold** and *italic* (Errors does not)
    It ends back on the Figures tab, where the stages start.
    ------------------------------------------------------------ */
 
@@ -203,6 +204,25 @@ export async function run({ page, problems, newFigure }) {
   await page.keyboard.press("Control+z"); await page.waitForTimeout(400);
   const s4 = await script();
   if (Math.abs(s4.p0.x - s0.p0.x) > 0.01) say("S34: Ctrl+Z did not put the script's handle back: " + JSON.stringify([s0.p0, s4.p0]));
+
+  /* ---- To Do: **bold** and *italic* (6 December) ---------------- */
+  const marked = await page.evaluate(async () => {
+    const { renderTickList } = await import("/ui/home/homeTickList.js");
+    const box = document.createElement("div");
+    const items = [{ text: "a **bold** b *it* c 2 * 3 * 4 <i>x</i>", done: false }];
+    const spec = { intro: "", items, showAll: false, canUntick: true, marks: true,
+                   onShowAll() {}, onTick() {}, onPurge() {} };
+    renderTickList(box, spec);
+    const label = box.querySelector("li label");
+    const plain = document.createElement("div");
+    renderTickList(plain, { ...spec, marks: false });
+    return { strong: label.querySelector("strong")?.textContent, em: label.querySelector("em")?.textContent,
+             text: label.textContent, tags: label.querySelectorAll("i").length,
+             plain: plain.querySelector("li label").querySelectorAll("strong").length };
+  });
+  if (marked.strong !== "bold" || marked.em !== "it") say("To Do marks: " + JSON.stringify(marked));
+  if (!/2 \* 3 \* 4/.test(marked.text) || marked.tags !== 0) say("To Do marks changed plain text or let HTML in: " + JSON.stringify(marked));
+  if (marked.plain !== 0) say("Errors (marks off) showed bold");
 
   // Back to Figures, where the stages start.
   await page.click("#figures-tab");

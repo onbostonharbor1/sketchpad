@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-924 functions in ui, draw, classes, drawRegistry, node; 17 without a comment above them.
+925 functions in ui, draw, classes, drawRegistry, node; 17 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -22,7 +22,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `addCaptionTools` | ui/figures/figuresNav.js:193 | Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button). |
 | `addCategory` | node/figureFiles.mjs:111 | The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it. |
 | `addCells` | ui/figures/figureInsertPanel.js:78 | one picture button per object into grid. |
-| `addChecklistLine` | ui/home/homeChecklist.js:66 | a copy of lines with "- [ ] text" added as the last item of the "Added Items" section. |
+| `addChecklistLine` | ui/home/homeChecklist.js:67 | a copy of lines with "- [ ] text" added as the last item of the "Added Items" section. |
 | `addDrawSubtab` | ui/draw/drawNav.js:98 | opens an object in its own subtab (or switches to it if already open) and draws it. |
 | `addHandlePoint` | ui/figures/figurePoints.js:209 | A disc that rides on handle number h of the layer's object (see "h" in the header). |
 | `addPatternSubtab` | ui/patterns/patternsNav.js:101 | adds (or relabels) the subtab for the pattern being shown. |
@@ -539,21 +539,21 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openOverlay` | ui/overlay.js:115 | Panel-style overlay open/close (rarely used) |
 | `openSavedFigure` | ui/figures/figuresSave.js:190 | Reads the file, makes a new figure subtab for it and rebuilds the live objects. |
 | `openScriptHistory` | ui/scriptHistory.js:72 | the side panel of a script's saved versions. |
-| `openSweepPanel` | ui/draw/drawSweep.js:122 | The side panel: setting, from, to, how many, Sweep. |
+| `openSweepPanel` | ui/draw/drawSweep.js:125 | The side panel: setting, from, to, how many, Sweep. |
 | `otherLayerHandleAt` | ui/figures/figurePointer.js:163 | The first layer other than the chosen one, top first, with a handle at (x, y). |
 | `outside` | draw/shapers.js:307 | only the points outside the shape (a hole left in a pattern). |
 | `page` | node/copyBuildDocs.mjs:144 | a complete help page around a body. |
 | `pagesIn` | node/makeHelpPdf.mjs:30 | the .html files of a help folder, each { file, title }, A to Z by title. |
 | `pairwise` | draw/connectors.js:49 | point i of A joined to point i+offset of B. |
 | `para` | ui/scriptHistory.js:215 | a paragraph holding text. |
-| `parseChecklist` | ui/home/homeChecklist.js:49 | the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov... |
+| `parseChecklist` | ui/home/homeChecklist.js:50 | the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov... |
 | `parseErrorLog` | ui/homeAlert.js:59 | The error log (errors_<date>.txt, written by appendErrorLog in node/logAndEditorRequests.mjs): every line that starts with a date is one error. |
 | `parseMaintenanceSummary` | ui/homeAlert.js:39 | the problems listed at the top of a manifest check log. |
-| `parseValueList` | ui/draw/drawSweep.js:89 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
+| `parseValueList` | ui/draw/drawSweep.js:92 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
 | `part` | draw/shapers.js:94 | the points from index `from` up to, but not including, index `to`. |
 | `patternsThumb` | ui/thumbnailSettings.js:110 | where a pattern's thumbnail picture is. |
 | `pictureExists` | ui/thumbnailAuto.js:115 | whether a picture file is there. |
-| `pictureOf` | ui/draw/drawSweep.js:96 | One picture of the open object with some settings changed (overrides is { key: value, ... |
+| `pictureOf` | ui/draw/drawSweep.js:99 | One picture of the open object with some settings changed (overrides is { key: value, ... |
 | `pictureOfEntry` | ui/thumbnailMaker.js:292 | draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the... |
 | `placeOf` | ui/errorReport.js:97 | The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104"). |
 | `planBend` | ui/figures/figureWeldMove.js:202 | How to bend a straight arm so its point at fraction t lands on `at` (canvas space): { h, dx, dy, cost }, the handle to move, by how much on the canvas, and h... |
@@ -635,7 +635,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderDrawCategories` | ui/draw/drawCategories.js:86 | the Draw categories view: a frame per category with each object's picture or name. |
 | `renderHomeCategories` | ui/home/homeNav.js:234 | the Home categories view: a frame per status. |
 | `renderHomeCategoriesIfReady` | ui/home/homeNav.js:214 | shows the Home categories if the list has been read, otherwise says it is loading. |
-| `renderHomeChecklist` | ui/home/homeChecklist.js:89 | read the file, show the list, and wire the changes. |
+| `renderHomeChecklist` | ui/home/homeChecklist.js:90 | read the file, show the list, and wire the changes. |
 | `renderHomeErrors` | ui/home/homeErrors.js:25 | read the logs, then show the list. |
 | `renderHomeHelp` | ui/home/homeHelp.js:126 | the buttons, the tree and the page pane, side by side. |
 | `renderHomeImageEntryToText` | ui/home/homeResults.js:118 | shows a picture item in #text. |
@@ -650,7 +650,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderSubtabs` | ui/figures/figuresNav.js:111 | Rebuilds the whole bar from uiState.figures.tabs. |
 | `renderTarget` | ui/thumbnailMaker.js:217 | Draws the target on the shared canvas and returns the canvas, or null when the target is skipped. |
 | `renderThumbnailGrid` | ui/thumbnails.js:22 | a grid of pictures in a region, each running onClick when clicked. |
-| `renderTickList` | ui/home/homeTickList.js:35 | fill container with the controls and the list. |
+| `renderTickList` | ui/home/homeTickList.js:62 | fill container with the controls and the list. |
 | `reportError` | ui/errorReport.js:56 | where: a few words naming what was running ("Figure layer 3 (parabola)"). |
 | `reportProblems` | ui/errorReport.js:90 | For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error. |
 | `reportServerError` | node/sketchpadServer.mjs:104 | says in plain words that the service cannot start because the port is taken (a second Sketchpad is probably running), then exits so the launcher stops too in... |
@@ -843,10 +843,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `stripExt` | node/maintain_manifests.mjs:414 | Removes the specified extension from a string. |
 | `summaryLines` | node/maintain_manifests.mjs:266 | The lines that go at the top of the log: the problems, then the files added to manifests. |
 | `superellipsePoints` | draw/curves.js:110 | \|x\|^p + \|y\|^p = 1. |
-| `sweepableSettings` | ui/draw/drawSweep.js:40 | The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }. |
-| `sweepGrid` | ui/draw/drawSweep.js:80 | A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across). |
-| `sweepPictures` | ui/draw/drawSweep.js:71 | One picture (a data URL) per value, of the open object with key set to it. |
-| `sweepValues` | ui/draw/drawSweep.js:53 | count values evenly across from..to, each on one of the slider's steps. |
+| `sweepableSettings` | ui/draw/drawSweep.js:43 | The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }. |
+| `sweepGrid` | ui/draw/drawSweep.js:83 | A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across). |
+| `sweepPictures` | ui/draw/drawSweep.js:74 | One picture (a data URL) per value, of the open object with key set to it. |
+| `sweepValues` | ui/draw/drawSweep.js:56 | count values evenly across from..to, each on one of the slider's steps. |
 | `switchHomeView` | ui/home/homeNav.js:146 | shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and remembers it. |
 | `switchTab` | ui/draw/drawNav.js:198 | makes a subtab the active one and draws what it holds. |
 | `switchToCategories` | ui/figures/figuresNav.js:347 | Shows the category list (#text) and hides the drawing area, the layer strip and the controls. |
@@ -917,6 +917,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wirePatternsCommandsButton` | ui/patterns/patternsCommands.js:38 | the Commands button opens the Patterns Maintenance panel (setCommandsPanel in commandsButton.js). |
 | `wireTimings` | ui/utilities/utilitiesCommands.js:61 | the Record timings box and its two buttons. |
 | `wireUtilitiesCommandsButton` | ui/utilities/utilitiesCommands.js:38 | the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js). |
+| `withMarks` | ui/home/homeTickList.js:45 | an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December). |
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |
 | `writeFigureThumbnail` | ui/figures/figuresSave.js:159 | After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE. |
 | `writeFileAtomicSync` | node/serviceFileHelpers.mjs:48 | Writes to a temporary file in the same folder, then renames it over the real file. |

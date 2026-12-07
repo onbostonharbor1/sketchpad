@@ -5,7 +5,8 @@
    Role:
      Shows home/checklist.md as a list with checkboxes (homeTickList.js).
      The file is plain Markdown in GitHub's task-list form, so it reads
-     the same in VS Code:
+     the same in VS Code; **bold** and *italic* in a line show as bold
+     and italic (6 December):
 
          - [ ] T2 Step through the drawing: Draw > Cycloid > ...
          - [x] F1 Figure files: ...
@@ -114,6 +115,7 @@ export async function renderHomeChecklist() {
     items,
     showAll: uiState.home.showAllChecks,
     canUntick: true,
+    marks:     true,                  // **bold** and *italic* in a line show so (homeTickList.js)
     onShowAll: (on) => { uiState.home.showAllChecks = on; renderHomeChecklist(); },
     onTick: (item, done) => {
       const copy = [...lines];
