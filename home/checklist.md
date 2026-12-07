@@ -15,15 +15,15 @@ section 6 is changed to attaching by right-click.
 
 ## 2. Every tab, menus and Commands
 6 December batch (S31, S34); steps in docs/CHECKLIST_dec6.md.
-- [ ] SS1 Draw > any object > caption menu v > Show Script: the side panel shows its file (drawRegistry/...). Figures: Show Script is grey until the figure is saved, then shows the saved file. Notes (any tab) has only Open in VS Code
-- [ ] UN1 Draw > Parabola: drag a handle, press Ctrl+Z: it goes back; Ctrl+Y: it comes again. Move a slider, Ctrl+Z: the old value, and the slider shows it. Caption menu v > Edit > Undo and Redo do the same and are grey when there is nothing to do; Reset Parameters is one Ctrl+Z
-- [ ] UN2 Gallery > Scripts > Curve Stitch > Joined Parabolas (M×N): change Parabolas/Row, then Ctrl+Z; drag a shared point, then Ctrl+Z. The caption menu ends with Edit > Undo, Redo (only for scripts with sliders or handles)
+- [x] SS1 Draw > any object > caption menu v > Show Script: the side panel shows its file (drawRegistry/...). Figures: Show Script is grey until the figure is saved, then shows the saved file. Notes (any tab) has only Open in VS Code
+- [x] UN1 Draw > Parabola: drag a handle, press Ctrl+Z: it goes back; Ctrl+Y: it comes again. Move a slider, Ctrl+Z: the old value, and the slider shows it. Caption menu v > Edit > Undo and Redo do the same and are grey when there is nothing to do; Reset Parameters is one Ctrl+Z
+- [x] UN2 Gallery > Scripts > Curve Stitch > Joined Parabolas (M×N): change Parabolas/Row, then Ctrl+Z; drag a shared point, then Ctrl+Z. The caption menu ends with Edit > Undo, Redo (only for scripts with sliders or handles)
 
 ## 3. Home and Help
 
 ## 4. Draw
-- [ ] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
-- [ ] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
+- [x] SP1 Any curve or shape (Rose, Rectangle, Polygon ...): Spacing and Closest at (°) under Points. Raise Spacing: the points crowd toward Closest at and spread opposite it, the count the same; at 0 it is as before (S28)
+- [x] TS1 Chords in Ellipse, Mode Taper (Both): move Taper smooth from 0 to 1. The tapers get longer and the place where each taper meets the steady chords loses its corner; 0 is as before. Then look for facets left in the inner curve: that decides S32's second part (S32)
 
 ## 5. Figures
 All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
@@ -31,23 +31,23 @@ Layers and inserting
 Undo
 Points
 Welds
-- [ ] R4 Right-click a green point where another layer's line passes: it becomes a weld. Right-click a weld where a third layer's line passes: "Welded: layers 1, 2, 3."
+- [x] R4 Right-click a green point where another layer's line passes: it becomes a weld. Right-click a weld where a third layer's line passes: "Welded: layers 1, 2, 3."
 - [ ] R5 Right-click near a scaffold (Template... > Artifacts): the scaffold stays and the other layer comes to it, even when the other layer is the chosen one
-- [ ] FG1d A weld shows as a dark disc; on a handle, the handle's red dot sits inside it
-- [ ] W1 Tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: both sides stay joined
-- [ ] W2 Click a weld disc: a ring round it and the caption names its layers; Delete removes the weld, and nothing moves
-- [ ] W3 Drag a weld disc along one layer's line: it goes point to point along it and the other layer follows whole; drag it across the other way: it goes along the other line
-- [ ] B1 Bend before refusing (S37): two Parabolas whose arms cross twice. Weld one crossing, then right-click the other: "Welded", and the joining Parabola's arm bends about its corner (its far end moves) instead of the layer shifting
-- [ ] B2 Then slide either weld disc along a line, or drag a handle of either Parabola: the other one bends to follow; both discs stay dark (none red). The arrow keys on a disc do the same
-- [ ] B3 A second weld on the same arm as the first (an arm crossing both arms of the other Parabola): refused, "Not welded: it would pull another weld apart, and bending the line does not help ..."; nothing moves
-- [ ] P4 The small plus over a point is larger than before (S36)
-- [ ] OL1 Circular Parabola, Circular Parabola (Multi), Chords in Ellipse and Pursuit (temp) in a figure: right-click says there is nothing to weld; a handle dropped on another's handle welds and follows (S33; the tests check this too)
-- [ ] W5 A handle dropped on another layer's handle (an end-to-end join): dragging the joint reshapes both; the arrow keys nudge it 1 px
-- [ ] W6 A weld where one line's end meets the middle of another line: drag the end's handle along the other line and it slides along it
+- [x] FG1d A weld shows as a dark disc; on a handle, the handle's red dot sits inside it
+- [x] W1 Tie a Parabola's corner (wiggle its corner handle 2 px), then drag the corner: both sides stay joined
+- [x] W2 Click a weld disc: a ring round it and the caption names its layers; Delete removes the weld, and nothing moves
+- [x] W3 Drag a weld disc along one layer's line: it goes point to point along it and the other layer follows whole; drag it across the other way: it goes along the other line
+- [x] B1 Bend before refusing (S37): two Parabolas whose arms cross twice. Weld one crossing, then right-click the other: "Welded", and the joining Parabola's arm bends about its corner (its far end moves) instead of the layer shifting
+- [x] B2 Then slide either weld disc along a line, or drag a handle of either Parabola: the other one bends to follow; both discs stay dark (none red). The arrow keys on a disc do the same
+- [x] B3 A second weld on the same arm as the first (an arm crossing both arms of the other Parabola): refused, "Not welded: it would pull another weld apart, and bending the line does not help ..."; nothing moves
+- [x] P4 The small plus over a point is larger than before (S36)
+- [x] OL1 Circular Parabola, Circular Parabola (Multi), Chords in Ellipse and Pursuit (temp) in a figure: right-click says there is nothing to weld; a handle dropped on another's handle welds and follows (S33; the tests check this too)
+- [x] W5 A handle dropped on another layer's handle (an end-to-end join): dragging the joint reshapes both; the arrow keys nudge it 1 px
+- [x] W6 A weld where one line's end meets the middle of another line: drag the end's handle along the other line and it slides along it
 Stepping
-- [ ] N2 Step through the drawing in Figures, press |<: only line 1 of layer 1 (the parabola), red; "(layer 1)" in the readout; the slider fills in the parabola, then the rose
-- [ ] N3 Tick Active layer only: the parabola is drawn in full; only the rose is stepped; the count drops to the rose's lines
-- [ ] N4 Done stepping draws everything and the controls go; a tab switch ends stepping
+- [x] N2 Step through the drawing in Figures, press |<: only line 1 of layer 1 (the parabola), red; "(layer 1)" in the readout; the slider fills in the parabola, then the rose
+- [x] N3 Tick Active layer only: the parabola is drawn in full; only the rose is stepped; the count drops to the rose's lines
+- [x] N4 Done stepping draws everything and the controls go; a tab switch ends stepping
 - [ ] N6 With Show intersections on, move the point and loop sliders to their highest: drawn within about a second; no freeze
 The image
 - [ ] T2 Save image for Snagit: the same nails as before; green points and weld discs are not in it; Final shows none of them either
@@ -119,21 +119,20 @@ The image
 Everything still to be coded, in no particular order. A line goes when it is built.
 
 - [ ] S4 Asset manager (a first Utilities > Artifacts list, with Flattened, exists)
-- [ ] S5 Nail review before output: nails too close to hammer (needs a size to measure against now that Snagit does the sizing); Spacing (D5) can crowd nodes, so it should show the smallest gap
 - [ ] S6 Badges: problem items as a Home category
 - [ ] S7 Incorporate pursuit into draw registry
-- [ ] S8 Delete Pursuit (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
+- [ ] S8 __Delete Pursuit__ (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
 - [ ] S10 Restore cleanup (separate from undo)
 - [ ] S11 Settings page, part of Utilities (contents undecided)
 - [ ] S13 Show/hide held in state
 - [ ] S14 Fixed containers
-- [ ] S16 Develop joined shapes algorithms
 - [ ] S18 Add animation similar to sweep
 - [ ] S32 Chords in Ellipse, part 2 (part 1, Taper smooth, built 6 December; TS1): if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look
 
 ## 12. Version 1.0
 - [ ] Test frame capability
 - [ ] Finish joined shapes scripts
+- [ ] S16 Develop joined shapes algorithms
 - [ ] Welding where the visible curves (the stitching) cross, not only where the lines the points sit on cross
 - [ ] Using an algorithm to define the placement of objects
 - [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4)
