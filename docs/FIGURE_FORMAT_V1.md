@@ -41,7 +41,7 @@ Save refuses to write a figure that fails the check, so every file on disk is we
 | `deleted` | Optional, `true` for a deleted layer. The entry stays so numbers never change. |
 | `color` | The layer's identity colour (its number chip and discs), not its drawing colour. |
 | `params` | The object's settings, as the registry object keeps them. Includes `points`, the object's own copy of its handle positions, which mirrors named fields such as `pt1`. Readers should prefer the named fields. A `flatArtifact` layer carries its whole shape here (`title`, `segments` as `[u1, v1, u2, v2]` fractions of its box, `attach` as `[segment, t]`, `width`, `height`), so it never depends on the file it came from. |
-| `transform` | `{ angle, tx, ty }`: the layer moved and turned as a whole. |
+| `transform` | `{ angle, tx, ty }`, and `scale` once the layer has been resized (S41; none means 1): the layer moved, turned and sized as a whole. |
 | `letter` | Optional (Phase A4, 6 December 2026). A template layer (`role` `"guide"` or `"scaffold"`) is shown by a letter, `"a"`, `"b"` ..., the lowest free one when it was made. Display only; points and welds still refer to the layer by index. Files without it get one when opened. |
 
 A layer's index in `layers` is permanent (layers are never removed), so points and welds refer to layers by index.

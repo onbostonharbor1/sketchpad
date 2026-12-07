@@ -34,7 +34,14 @@
        interactor and figurePointer.js ask).
      * Selecting a layer, hiding it, or selecting a green point deselects.
        The selection is tabState.centroidSelected (not saved).
-     * Not built: scaling, snapping the angle with Shift.
+     * Resizing (S41, 7 December): while the diamond is selected, each
+       corner of the box has a small square. Drag one and the layer
+       grows or shrinks about its centroid, keeping its proportions, by
+       how far the mouse is from the centroid now against at the press.
+       It is a scale in the layer's transform, so the object itself is
+       untouched; welded partners follow as for a move or a turn.
+     * Not built: snapping the angle with Shift; stretching width and
+       height apart.
 
    The drawing goes on the "bbox" overlay canvas, which is otherwise
    unused in Figures. The mouse is read from window, like interactor.js, so
@@ -73,7 +80,8 @@ import {
   newTransform,
   applyTransform,
   translateTransform,
-  rotateTransformAbout
+  rotateTransformAbout,
+  scaleTransformAbout
 } from "/draw/drawTransform.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -82,6 +90,8 @@ const BOX_PAD     = 6;     // box margin around the bounds, canvas pixels
 const STEM        = 26;    // from the box's top edge up to the rotation handle
 const DIAMOND     = 7;     // half-size of the centroid diamond
 const HANDLE_R    = 6;     // radius of the rotation handle
+const CORNER      = 4;     // half-size of a corner's resize square (S41)
+const MIN_SIZE    = 0.05;  // a resize never shrinks a layer to nothing
 const HIT_RADIUS  = 9;     // grab range of the diamond and of the handle
 const NUDGE       = 1;     // arrow key step; Shift makes it 10
 const NUDGE_SHIFT = 10;
@@ -132,6 +142,12 @@ function geometry(ts) {
 } // end geometry
 
 
+/* cornerAt: the index of the box corner within reach of (x, y), or -1. */
+function cornerAt(g, x, y) {
+  return g.corners.findIndex((p) => Math.hypot(p.x - x, p.y - y) < HIT_RADIUS);
+} // end cornerAt
+
+
 /* ============================================================
    centroidHit(tabState, x, y)
    ------------------------------------------------------------
@@ -144,7 +160,8 @@ export function centroidHit(ts, x, y) {
   if (!g) return false;
 
   if (Math.hypot(g.center.x - x, g.center.y - y) < HIT_RADIUS) return true;
-  return !!ts.centroidSelected && Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS;
+  if (!ts.centroidSelected) return false;
+  return Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS || cornerAt(g, x, y) >= 0;
 
 } // end centroidHit
 
@@ -182,6 +199,14 @@ export function drawCentroid(ts) {
     c.moveTo(g.stemFrom.x, g.stemFrom.y);
     c.lineTo(g.handle.x, g.handle.y);
     c.stroke();
+
+    for (const p of g.corners) {         // resize squares (S41)
+      c.fillStyle = "white";
+      c.fillRect(p.x - CORNER, p.y - CORNER, CORNER * 2, CORNER * 2);
+      c.lineWidth = 1.5;
+      c.strokeRect(p.x - CORNER, p.y - CORNER, CORNER * 2, CORNER * 2);
+    }
+    c.lineWidth = 1;
 
     c.beginPath();                       // rotation handle
     c.arc(g.handle.x, g.handle.y, HANDLE_R, 0, Math.PI * 2);
@@ -260,7 +285,7 @@ export function activateCentroid(tabId, redraw) {
     propagateAfterChange(tabId, layerIndex, snapshot);
   };
 
-  let drag = null;   // { kind: "move"|"turn", from: {x,y}, start: transform, center, angle0 }
+  let drag = null;   // { kind: "move"|"turn"|"size", from: {x,y}, start: transform, center, angle0, d0 }
 
   // Every move is computed from where the drag STARTED (drag.start and
   // drag.from), not from the previous mouse position. Small rounding
@@ -285,6 +310,18 @@ export function activateCentroid(tabId, redraw) {
         start:  { ...(activeLayer(ts).transform || newTransform()) },
         center: g.center,
         angle0: Math.atan2(m.y - g.center.y, m.x - g.center.x)
+      };
+      return;
+    }
+
+    // A corner of the box (S41): the layer is resized by the ratio of the
+    // mouse's distance from the centroid now to its distance at the press.
+    if (g && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
+      drag = {
+        kind:   "size",
+        start:  { ...(activeLayer(ts).transform || newTransform()) },
+        center: g.center,
+        d0:     Math.max(1, Math.hypot(m.x - g.center.x, m.y - g.center.y))
       };
       return;
     }
@@ -316,6 +353,11 @@ export function activateCentroid(tabId, redraw) {
 
     if (drag.kind === "move") {
       setTransform(ts, translateTransform(drag.start, m.x - drag.from.x, m.y - drag.from.y));
+    } else if (drag.kind === "size") {
+      const f = Math.hypot(m.x - drag.center.x, m.y - drag.center.y) / drag.d0;
+      const startSize = drag.start.scale ?? 1;
+      const factor = Math.max(MIN_SIZE / startSize, f);
+      setTransform(ts, scaleTransformAbout(drag.start, drag.center.x, drag.center.y, factor));
     } else {
       // Math.atan2(dy, dx) is the direction from the centroid to the mouse,
       // as an angle. The layer turns by how far that direction has swung

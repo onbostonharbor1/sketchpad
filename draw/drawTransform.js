@@ -8,10 +8,13 @@
      own coordinates); the layer's transform turns those into canvas
      coordinates. No canvas operations (ctx.translate, ctx.rotate) are used.
 
-   A transform is a plain object:  { angle, tx, ty }
+   A transform is a plain object:  { angle, tx, ty, scale }
      angle  rotation in radians
      tx, ty offset in canvas pixels
-   canvas point = rotate(object point, angle) + (tx, ty)
+     scale  size, 1 = as drawn (S41, 7 December: a corner of the bounding
+            box resizes the layer). A transform without scale means 1, so
+            figures saved before it open unchanged.
+   canvas point = rotate(object point * scale, angle) + (tx, ty)
    The identity transform is { angle: 0, tx: 0, ty: 0 }. A missing (null or
    undefined) transform means the identity, so the Draw tab never has to
    know about any of this.
@@ -50,6 +53,8 @@
      translateTransform(t, dx, dy)         a copy moved by (dx, dy) canvas px
      rotateTransformAbout(t, cx, cy, d)    a copy turned by d radians about
                                            the canvas point (cx, cy)
+     scaleTransformAbout(t, cx, cy, f)     a copy made f times the size about
+                                           the canvas point (cx, cy) (S41)
      mapPoint(pt)                          applyTransform with drawState.transform
      newBounds()                           an empty bounds object
      noteBounds(pt)                        grow drawState.bounds to include pt
@@ -60,6 +65,11 @@ import { drawState } from "./drawState.js";
 
 // A fresh identity transform: no turn, no shift. A new object each call,
 // so two layers never share (and so never jointly change) one transform.
+// keptScale: { scale } if the transform has one, else nothing (S41).
+function keptScale(t) {
+  return t.scale === undefined ? {} : { scale: t.scale };
+} // end keptScale
+
 export function newTransform() {
   return { angle: 0, tx: 0, ty: 0 };
 } // end newTransform
@@ -78,8 +88,9 @@ export function applyTransform(t, pt) {
 
   if (!t) return { x: pt.x, y: pt.y };     // no transform: the identity
 
-  const c = Math.cos(t.angle);
-  const s = Math.sin(t.angle);
+  const k = t.scale ?? 1;                  // S41: the size; none means 1
+  const c = Math.cos(t.angle) * k;
+  const s = Math.sin(t.angle) * k;
   return {
     x: c * pt.x - s * pt.y + t.tx,
     y: s * pt.x + c * pt.y + t.ty
@@ -103,11 +114,12 @@ export function inverseTransform(t, x, y) {
 
   const c  = Math.cos(t.angle);
   const s  = Math.sin(t.angle);
+  const k  = t.scale ?? 1;      // S41: the size, divided out last
   const ux = x - t.tx;          // shift taken off
   const uy = y - t.ty;
   return {
-    x:  c * ux + s * uy,        // turned back by -angle
-    y: -s * ux + c * uy
+    x: ( c * ux + s * uy) / k,  // turned back by -angle
+    y: (-s * ux + c * uy) / k
   };
 
 } // end inverseTransform
@@ -121,7 +133,9 @@ export function inverseTransform(t, x, y) {
 export function translateTransform(t, dx, dy) {
 
   const from = t || newTransform();
-  return { angle: from.angle, tx: from.tx + dx, ty: from.ty + dy };
+  // A scale is carried over only if there is one (S41), so a transform that
+  // was never resized keeps its old three fields.
+  return { angle: from.angle, tx: from.tx + dx, ty: from.ty + dy, ...keptScale(from) };
 
 } // end translateTransform
 
@@ -147,10 +161,33 @@ export function rotateTransformAbout(t, cx, cy, d) {
   return {
     angle: from.angle + d,
     tx: cx + c * rx - s * ry,   // turned by d, back from the pivot
-    ty: cy + s * rx + c * ry
+    ty: cy + s * rx + c * ry,
+    ...keptScale(from)
   };
 
 } // end rotateTransformAbout
+
+
+/* ------------------------------------------------------------
+   scaleTransformAbout(t, cx, cy, f) -> a new transform
+   Makes the whole picture f times the size about the canvas point
+   (cx, cy) (S41). A canvas point p goes to c + f (p - c); applied to
+   R(angle) * scale * object + (tx, ty), the scale multiplies by f and
+   the shift, measured from the pivot, is stretched by f. The angle is
+   untouched. The bounding box's corners (figureCentroid.js) use it with
+   the pivot at the layer's centroid, so the layer grows in place.
+   ------------------------------------------------------------ */
+export function scaleTransformAbout(t, cx, cy, f) {
+
+  const from = t || newTransform();
+  return {
+    angle: from.angle,
+    tx: cx + f * (from.tx - cx),
+    ty: cy + f * (from.ty - cy),
+    scale: (from.scale ?? 1) * f
+  };
+
+} // end scaleTransformAbout
 
 
 /* ------------------------------------------------------------
