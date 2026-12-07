@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>The 7 December batch: what was built, and how to check it</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<p class="buildDocSource"><em>Copied from docs/CHECKLIST_dec7.md by npm run help:builddocs.</em></p>
+<h1>The 7 December batch: what was built, and how to check it</h1>
+<p>Barry, 7 December 2026: "update the code with the to do items", the items he raised on 6 and 7 December. Built on <code>claude/figures-redo</code>. The short lines are in Home &gt; To Do (sections 2 and 5).</p>
+<table><thead><tr><th>Item</th><th>What</th><th>Files</th></tr></thead><tbody><tr><td>S40</td><td>The alignment grid dimmed less when another layer is chosen</td><td><code>ui/figures/figureDraw.js</code></td></tr><tr><td>S38</td><td>The Line's own points; Size and Turn</td><td><code>drawRegistry/drawLine.js</code></td></tr><tr><td>S42</td><td>Points on Circular Parabola, its Multi, Chords in Ellipse, Pursuit</td><td><code>draw/drawRegular.js</code>, those four registry files</td></tr><tr><td>S41</td><td>Resize a layer by a corner of its box</td><td><code>draw/drawTransform.js</code>, <code>ui/figures/figureCentroid.js</code></td></tr><tr><td>S39</td><td>Join two points of the same object</td><td><code>ui/figures/figureWelds.js</code>, <code>ui/figures/figureWeldMove.js</code></td></tr><tr><td>S13</td><td>Show and hide held in state, one function</td><td><code>ui/visibility.js</code> (new), 31 files</td></tr><tr><td>S14</td><td>#categories and #drawControls declared in index.html</td><td><code>index.html</code>, <code>ui/uiUtilities.js</code>, <code>ui/categories.js</code>, the renderer</td></tr><tr><td>S10</td><td>One way for every tab to come back</td><td><code>ui/setUI.js</code> and the six tab files</td></tr></tbody></table>
+<p>Help and tutorials are not revised (they wait for Barry's word).</p>
+<h2>S40</h2>
+<p><strong>G1.</strong> A figure with the alignment grid; choose another layer. <em>See:</em> the grid at 60% strength, the other layers at 20%.</p>
+<h2>S38 The Line</h2>
+<p><strong>L1.</strong> Insert a Line. Points (2 to 60): that many evenly spaced points, ends included; the plus, green points and right-click welds use them; Final and the nail image show every one. Size and Turn move the two ends about the middle by however far the slider moves; nothing else is kept, so a saved figure opens with Size at 1 and Turn at 0 and the line where it was left. A Line saved before has 2 points and looks as before. <strong>L2.</strong> Weld something to an inner point, then change Points: the weld keeps its fraction along the line.</p>
+<h2>S42 Points on the objects that had none</h2>
+<p><strong>SP2.</strong> Circular Parabola (spokes and rim), Circular Parabola (Multi) (each copy), Chords in Ellipse (its ring), Pursuit (its sides). The lines come from the same functions the drawing uses. A spoke's outer end is not a handle, so it cannot bend: a second weld that would pull the first apart is refused.</p>
+<h2>S41 Resize</h2>
+<p><strong>RS1.</strong> Click the centroid; each corner of the box has a small square. Drag one: the layer grows or shrinks about its centroid by the ratio of the mouse's distance from it now to at the press, proportions kept, never below 5%. It is a <code>scale</code> in the layer's transform (none means 1), so the object is untouched. Welded layers follow; Ctrl+Z undoes; line widths do not change. Shrinking packs the nails closer.</p>
+<h2>S39 Two points of one object</h2>
+<p><strong>J1.</strong> A Parabola from Insert Object has a loose corner. Right-click it: "Corner joined: layer N". <strong>J2.</strong> Two arms of one Parabola crossing: right-click there. The nearer arm's point stays; the other's comes by its handle, else its arm bends. "Joined: two points of layer N". Later drags keep the join: the other point follows by its handle or by bending, never by shifting the layer. Refused, with a message, on a curve or shape (its points are fixed by its formula) or when it would pull another weld apart. Not built: dropping a handle on a point partway along a line of its own object (right-click does it; a handle dropped on another handle already welds).</p>
+<h2>S13 Show and hide</h2>
+<p><strong>VS1.</strong> <code>ui/visibility.js</code> is the only place <code>style.display</code> is set. A fixed element (with an id) is recorded in <code>uiState.visibility</code> and applied; one built by code is set directly. setUI applies the record again after every tab switch. Nothing should look different.</p>
+<h2>S14 Declared containers</h2>
+<p><strong>VS2.</strong> <code>#categories</code> (inside <code>#text</code>) and <code>#drawControls</code> (inside <code>#action</code>) are written in index.html. A tab switch takes them out of the page; <code>declaredElement</code> puts them back, emptied, where a new one used to be added. Nothing should look different.</p>
+<h2>S10 Coming back to a tab</h2>
+<p><strong>RT1.</strong> The convention is in setUI.js's header: state written as it changes, <code>uiState[tab].saved</code> for where a tab was left, restore() when it is set, init otherwise. The save() hooks, never called, are gone. Each tab should come back as before.</p>
+</body>
+</html>

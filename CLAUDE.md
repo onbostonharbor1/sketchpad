@@ -111,10 +111,12 @@ path), say so and let him decide.
   handle (a scaffold's corner included) welds (`weldHandleDrop`, `findDropTarget`); followers cascade
   (`propagateAfterChange`); Alt-drag pulls loose. Barry will respecify templates. The interactor's `snapPoint` hook
   gives the alignment grid its snapping (Shift drags freely). The Parabola button inserts with its corner welded.
-- Layer transform (`draw/drawTransform.js`): each figure layer has `transform {angle, tx, ty}`. Objects draw in
+- Layer transform (`draw/drawTransform.js`): each figure layer has `transform {angle, tx, ty}`, plus `scale` once resized by a box corner (S41; none means 1). Objects draw in
   object space; `drawLine` maps through `drawState.transform` (null outside a figure layer) and notes
   `drawState.bounds`. Anything that shows or hits a handle or point maps through the same transform
   (`interactor.js` via `getTransform`, `figurePoints.js`). No ctx.translate or ctx.rotate.
+- Show and hide (S13): only `ui/visibility.js` sets `style.display` (`setShown`, `showElement`; recorded in `uiState.visibility`).
+  `#categories` and `#drawControls` are declared in index.html inside `#text` and `#action`; `declaredElement` puts them back.
 - Errors (`ui/errorReport.js`): catch only at choke points (a figure layer's draw, the Draw redraw, a tab switch,
   opening a file) and call `reportError(where, err)`; never scatter try/catch through logic. It shows the red
   `#errorBar` (all tabs) and appends once to `utilities/logfiles/errors_<date>.txt`; Home summarises the newest log.
