@@ -7,7 +7,7 @@
 */
 import { Line, Point }     from "../classes/classes.js";
 import { CurveStitch }     from "../classes/curveStitchClass.js";
-import { drawRegularPolygon, regularPolygonPieces } from "../draw/drawRegular.js";
+import { drawRegularPolygon, regularPolygonPieces, regularPolygonSides, armOfPoints } from "../draw/drawRegular.js";
 
 window.drawRegistry_regularPursuit = {
     name:         "Pursuit (temp)",
@@ -101,6 +101,12 @@ window.drawRegistry_regularPursuit = {
   // ==========================================================
   // 3. draw() – render using existing CurveStitch
   // ==========================================================
+  /* infrastructure: the polygon's sides, the lines its stitching runs
+     between (S42, 7 December). */
+  infrastructure() {
+    return regularPolygonSides(this.elements.element).map((arm, k) => armOfPoints("side" + k, arm));
+  },
+
   draw() {
     const thing = this.elements.element;
     drawRegularPolygon(thing);

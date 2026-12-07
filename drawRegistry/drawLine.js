@@ -1,6 +1,15 @@
-/* drawRegistry/line.js */
+/* drawRegistry/line.js
+   Line: a straight line with draggable ends and a middle handle that
+   moves it whole. S38 (Barry, 6 December: in curve stitch a line is a
+   series of points, not just two ends): Points sets how many evenly
+   spaced points it has, ends included, and in Final they are what is
+   shown; a saved Line without a count has 2, its ends, and draws as
+   before. Size and Turn are one-time moves of the two ends about the
+   middle: nothing they do is kept apart from the ends themselves, so a
+   saved Line opens with them back at 1 and 0. A weld on a point between
+   the ends keeps its fraction along the line when the count changes. */
 import { Line, Point, StringThing } from "/classes/classes.js";
-import { drawALine }                from "/draw/drawUtilities.js";
+import { drawALine, drawLine }      from "/draw/drawUtilities.js";
 
 window.drawRegistry_line = {
   name:        "Line",
@@ -27,17 +36,31 @@ window.drawRegistry_line = {
     midpoint:  { x: 300, y: 300 },
     color:     "#0044cc",
     lineWidth: 2,
+    numPoints: 2,        // S38: points along the line, ends included
+    scale:     1,        // S38: Size, a one-time move of the ends (back to 1 when opened)
+    rotate:    0,        // S38: Turn in degrees, likewise (back to 0)
     points:    [] // [0]=pt1, [1]=pt2, [2]=midpoint for the overlay system
   },
 
   controls: {
     color:     { widget: "colorPicker", label: "Color:" },
-    lineWidth: { widget: "range", min: 0.5, max: 2.5, step: 0.5, label: "Line wid.:" }
-    // Points are handled by the canvas overlay (pointPicker logic removed)
+    lineWidth: { widget: "range", min: 0.5, max: 2.5, step: 0.5, label: "Line wid.:" },
+    numPoints: { widget: "range", min: 2, max: 60, step: 1, label: "Points:" },
+    scale:     { widget: "range", min: 0.25, max: 3, step: 0.05, label: "Size:" },
+    rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Turn:" }
+    // The handles are dragged on the canvas (interactor.js)
   },
 
   init() {
     const p = this.params;
+
+    // S38: a Line saved before Points came has its two ends only. Size and
+    // Turn start from where they rest, whatever the file says.
+    if (p.numPoints === undefined) p.numPoints = 2;
+    p.scale  = 1;
+    p.rotate = 0;
+    this.lastScale  = 1;
+    this.lastRotate = 0;
 
     // Seed the points array for the interactive overlay
     if (p.points.length === 0) {
@@ -72,12 +95,36 @@ window.drawRegistry_line = {
    */
   infrastructure() {
     const p = this.params;
-    return [{ id: "line", a: p.pt1, b: p.pt2, steps: 1, from: 0, to: 1 }];
+    const steps = Math.max(1, Math.round(Number(p.numPoints) || 2) - 1);   // S38: Points, ends included
+    return [{ id: "line", a: p.pt1, b: p.pt2, steps, from: 0, to: steps }];
+  },
+
+  /* moveEnds: Size and Turn (S38). When either slider has moved since the
+     last update, both ends are scaled by the change in Size and turned by
+     the change in Turn about the middle, as if they had been dragged. */
+  moveEnds() {
+    const p = this.params;
+    const scale  = Number(p.scale)  || 1;
+    const rotate = Number(p.rotate) || 0;
+    if (scale === this.lastScale && rotate === this.lastRotate) return;
+    const factor = scale / (this.lastScale || 1);
+    const turn   = (rotate - this.lastRotate) * Math.PI / 180;
+    this.lastScale  = scale;
+    this.lastRotate = rotate;
+    const mid = { x: (p.points[0].x + p.points[1].x) / 2, y: (p.points[0].y + p.points[1].y) / 2 };
+    const cos = Math.cos(turn), sin = Math.sin(turn);
+    for (const k of [0, 1]) {
+      const dx = (p.points[k].x - mid.x) * factor, dy = (p.points[k].y - mid.y) * factor;
+      p.points[k] = { x: mid.x + dx * cos - dy * sin, y: mid.y + dx * sin + dy * cos };
+    }
   },
 
   update(incoming) {
     const p = this.params;
     const { line, thing } = this.elements;
+
+    // 0. Size and Turn move the ends (S38)
+    this.moveEnds();
 
     // 1. Handle Point Interaction (The definitive source)
     if (incoming.points) {
@@ -118,6 +165,15 @@ window.drawRegistry_line = {
 
   draw() {
     const { line, thing } = this.elements;
-    drawALine(thing.color, thing.lineWidth, line);
+    const count = Math.max(2, Math.round(Number(this.params.numPoints) || 2));
+    if (count === 2) { drawALine(thing.color, thing.lineWidth, line); return; }   // as before S38
+    // S38: one piece between each pair of points, so Final shows every point
+    // and the nail image has a nail at each.
+    const a = line.startPt(), b = line.endPt();
+    for (let k = 0; k < count - 1; k++) {
+      const t0 = k / (count - 1), t1 = (k + 1) / (count - 1);
+      drawLine(new Point(a.x + (b.x - a.x) * t0, a.y + (b.y - a.y) * t0),
+               new Point(a.x + (b.x - a.x) * t1, a.y + (b.y - a.y) * t1), thing.color, thing.lineWidth);
+    }
   }
 };

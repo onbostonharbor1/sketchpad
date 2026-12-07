@@ -17,6 +17,8 @@ import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }
                                   from "../classes/ellipseClass.js";
 import { Point }                  from "../classes/classes.js";
 import { drawInEllipse }          from "../draw/drawEllipse.js";
+import { createNodes }            from "../draw/createNodes.js";
+import { armOfPoints }            from "../draw/drawRegular.js";
 
 window.drawRegistry_inEllipse = {
   name: "Chords in Ellipse",
@@ -111,6 +113,13 @@ window.drawRegistry_inEllipse = {
         e[key] = val;
       }
     }
+  },
+
+  /* infrastructure: the ring of nodes the chords run between (S42,
+     7 December), made the same way the drawing makes it (createNodes),
+     so Figures can put points and welds on it. */
+  infrastructure() {
+    return [armOfPoints("ring", createNodes(this.elements.ellipse), true)];
   },
 
   draw() {

@@ -89,7 +89,7 @@ import { redrawFigure } from "./figureDraw.js";
 export const WELD_REACH  = 11;   // a weld disc (radius 9) and a little more
 export const GREEN_REACH = 8;    // a green point (radius 5) and a little more
 // A line counts for a right-click weld only if it has a nail this close to
-// the weld point. A plain Line's only nails are its two ends, so without
+// the weld point. A Line left at 2 points has only its two ends as nails, so without
 // this a right-click where two Lines cross would drag an end across the
 // canvas to weld it.
 const NAIL_REACH = 40;

@@ -181,25 +181,51 @@ function changeLine(arm, truncate = 0, shorten = 0) {
 
 
 
+/* ------------------------------------------------------------
+   circularParabolaLines(thing)
+   The lines a Circular Parabola stitches between: { spokes, rim }.
+   spokes: one arm (an array of points, Steps + 1 of them, Shorten
+   applied) from the centre to each of the Nodes points on the circle.
+   rim: the Nodes x Steps points round the circle, in order. The
+   drawing (drawCircularParabola) and the points Figures can select
+   (the object's infrastructure(), S42, 7 December) both come from here,
+   so the two cannot disagree.
+   ------------------------------------------------------------ */
+function circularParabolaLines(thing) {
+  const origNodes = thing.numNodes;
+  const spokes = createArms(thing, createLinesFromNodesMiddle(createNodes(thing), thing.midpoint));
+  thing.numNodes = origNodes * thing.numSteps;
+  const rim = createNodes(thing);
+  thing.numNodes = origNodes;
+  return { spokes, rim };
+} // end circularParabolaLines
+
+/* armOfPoints: one entry of an object's infrastructure() (the lines Figures
+   finds points on, S42) from an array of points: { id, points, steps, from,
+   to }, each point copied as plain { x, y }. closed: a ring, whose first
+   point is repeated at the end so stepping wraps round (figureNails.js
+   isClosed). */
+function armOfPoints(id, pts, closed = false) {
+  const points = pts.map((q) => ({ x: q.x, y: q.y }));
+  if (closed && points.length) points.push({ ...points[0] });
+  return { id, points, steps: points.length - 1, from: 0, to: points.length - 1 };
+} // end armOfPoints
+
 /* drawCircularParabola: Circular Parabola: arms taken round the ring of nodes, each stitched to the next. */
 function drawCircularParabola(thing) {
 
   const numSteps = thing.numSteps;
 
   // ------------------------------------------------------------
-  // Arms1: radial arms from center to the N polygon nodes
-  // ------------------------------------------------------------
-  const origNodes = thing.numNodes;
-
-  let nodes = createNodes(thing);
-  const linesInner = createLinesFromNodesMiddle(nodes, thing.midpoint);
-  let arms1 = createArms(thing, linesInner);
-  // ------------------------------------------------------------
+  // Arms1: radial arms from center to the N polygon nodes.
   // Arms2: subdivide the circle perimeter into N arc-arms,
   // each with (numSteps + 1) points INCLUDING BOTH ENDPOINTS.
   // ------------------------------------------------------------
+  const origNodes = thing.numNodes;
+  const lines = circularParabolaLines(thing);
+  let arms1 = lines.spokes;
   thing.numNodes = origNodes * numSteps;
-  nodes = createNodes(thing);
+  let nodes = lines.rim;
 
   // Confining circle
   drawNodes(thing, nodes);
@@ -358,10 +384,15 @@ function regularPolygonPieces(thing) {
 
 
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
+/* regularPolygonSides: the arms a regular polygon stitches between: one per
+   side, an array of points each (createArms). The drawing and the points
+   Figures can select (Pursuit's infrastructure(), S42) both use it. */
+function regularPolygonSides(thing) {
+  return createArms(thing, createLinesFromNodesOuter(createNodes(thing)));
+} // end regularPolygonSides
+
 function drawRegularPolygon(thing) {
-  const nodes = createNodes(thing);
-  const lines = createLinesFromNodesOuter(nodes);
-  const arms = createArms(thing, lines);
+  const arms = regularPolygonSides(thing);
   const parabs = [];
   for (let i = 0; i < arms.length; i++) {
     let j = (i + 1) % arms.length;
@@ -416,6 +447,9 @@ function drawRegularPolygonTouch(thing) {
 export {
     drawAParab,
     drawCircularParabola,
+    circularParabolaLines,
+    regularPolygonSides,
+    armOfPoints,
     drawInnerStar,
     drawInverseStar,
     drawManyParabs,
