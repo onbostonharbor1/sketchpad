@@ -40,6 +40,7 @@
 import { nodeDispatch } from "/ui/nodeLayer.js";
 import { acknowledge }  from "/ui/errorChecklist.js";
 
+import { showElement } from "/ui/visibility.js";
 const SHOWN = 5;                 // how many different errors the bar lists
 
 // Every different error seen since the page was loaded, in order:
@@ -116,7 +117,7 @@ function writeToLog(entry) {
 function showBar() {
   const bar = document.getElementById("errorBar");
   if (!bar) return;
-  if (seen.length === 0) { bar.innerHTML = ""; bar.style.display = "none"; return; }
+  if (seen.length === 0) { bar.innerHTML = ""; showElement(bar, false); return; }
 
   bar.innerHTML = "";
   const head = document.createElement("div");
@@ -164,7 +165,7 @@ function showBar() {
     foot.textContent = footText;
     bar.appendChild(foot);
   }
-  bar.style.display = "block";
+  showElement(bar, true, "block");
 } // end showBar
 
 

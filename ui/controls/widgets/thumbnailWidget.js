@@ -7,6 +7,7 @@ import { CONTROL_CLASSES } from "../shared/constants.js";
 import { buildDrawParameterData } from "/ui/controls/builders/dataBuilder.js";
 import { renderParameterControls } from "/ui/controls/rendering/renderer.js";
 
+import { showElement } from "/ui/visibility.js";
 /* setThumbnailGridControl: a grid of small pictures, one per option; clicking one chooses it. */
 export function setThumbnailGridControl(field, label, def, value, info, key, tabId) {
 
@@ -27,7 +28,7 @@ export function setThumbnailGridControl(field, label, def, value, info, key, tab
 
   const grid = document.createElement("div");
   grid.className = "ctrl-thumb-grid";
-  grid.style.display = "grid";
+  showElement(grid, true, "grid");
   grid.style.gridTemplateColumns = "repeat(6, 1fr)";
   grid.style.gap = "4px";
   grid.style.width = "100%";

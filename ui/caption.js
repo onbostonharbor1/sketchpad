@@ -26,6 +26,7 @@ import {
   disableNextPrevOverlay
 } from "./nextPrevOverlay.js";
 
+import { showElement } from "/ui/visibility.js";
 /* ------------------------------------------------------------
    setCaptionBar(config)
    ------------------------------------------------------------
@@ -68,7 +69,7 @@ export function setCaptionBar(config) {
   if (!el) throw new Error(`setCaptionBar: #${targetId} not found`);
 
   el.innerHTML = "";
-  el.style.display        = "flex";
+  showElement(el, true, "flex");
   el.style.justifyContent = "space-between";
   el.style.alignItems     = "center";
 

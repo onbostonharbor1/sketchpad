@@ -16,6 +16,7 @@ import { escapeHtml }      from "/ui/htmlText.js";
 import { showHelpOverlay } from "./overlay.js";
 import { overlayManager }  from "./overlay.js";
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
    buildFullHelpHtmlDocument(titleText, fileName, bodyHtml)
 
@@ -206,7 +207,7 @@ export function openHelpEditorTinyMCE(helpPath, titleText, options = {}) {
 
   const container = document.getElementById("overlayContainer");
   if (!container) throw new Error("openHelpEditorTinyMCE: #overlayContainer missing");
-  container.style.display = "block";
+  showElement(container, true, "block");
 
   const cfg = getTinyMceConfig({
     selector: "#helpEditorArea",

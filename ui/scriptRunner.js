@@ -71,6 +71,7 @@ import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { setUndoScript } from "/ui/scriptUndo.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* ===========================================================
    loadScriptModule(path)
 =========================================================== */
@@ -300,7 +301,7 @@ export async function executeScriptToCanvas(mod, title, options = {}) {
   // If targeting the main sketchpad, ensure the wrapper is visible
   if (regionId === "sketchpad") {
     const wrapper = document.getElementById("sketchpad-wrapper");
-    if (wrapper) wrapper.style.display = "flex";
+    if (wrapper) showElement(wrapper, true, "flex");
   }
 
   // Ensure the physical canvas is in the right place

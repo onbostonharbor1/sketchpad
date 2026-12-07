@@ -13,6 +13,7 @@ import { overlayManager }   from "./overlay.js";
 import { buildHelpJsTreeData, initHelpJsTree, onHelpTreeNodeSelected,
          setHelpBrowserDefaultPage } from "./helpTree.js";
 
+import { showElement } from "/ui/visibility.js";
 export let helpManifest = null;
 
 /* loadHelpManifest: the help tree (help/manifest.json), read once and kept. */
@@ -117,7 +118,7 @@ export function openHelpHomeOverlay() {
 
   const container = document.getElementById("overlayContainer");
   if (!container) throw new Error("openHelpHomeOverlay: #overlayContainer missing");
-  container.style.display = "block";
+  showElement(container, true, "block");
 
   // ----------------------------------------------------------
   // Default startup page + jsTree init

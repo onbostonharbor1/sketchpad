@@ -40,6 +40,7 @@ import { nodeDispatch }                          from "/ui/nodeLayer.js";
 import { uiState }                               from "/ui/uiState.js";
 import { keepScroll }                            from "/ui/uiUtilities.js";
 
+import { showElement } from "/ui/visibility.js";
 const GROUPS = [
   { id: "design",      label: "Design",          folder: "Overview" },
   { id: "reflections", label: "Reflections",     folder: "Reflections" },
@@ -126,7 +127,7 @@ async function showPage(pane, helpPath) {
 export async function renderHomeHelp() {
   const text = document.getElementById("text");
   if (!text) throw new Error("renderHomeHelp: #text not found");
-  text.style.display = "block";
+  showElement(text, true, "block");
   text.innerHTML = "";
 
   const newBtn = document.createElement("button");

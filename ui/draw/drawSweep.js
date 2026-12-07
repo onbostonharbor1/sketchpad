@@ -31,6 +31,7 @@ import { showOffcanvas }          from "/ui/offcanvas.js";
 import { filterControlsByActiveGroups } from "/ui/controls/builders/groupFilter.js";
 import { expandSchema } from "/ui/controls/builders/conventions.js";
 
+import { showElement } from "/ui/visibility.js";
 const PICTURE = 140;   // pixels across each picture in the panel
 
 
@@ -176,7 +177,7 @@ export function openSweepPanel() {
           for (const pic of sweepPictures(info, a.key, valuesA)) cells.push({ src: pic.src, set: { [a.key]: pic.value }, label: String(pic.value) });
         } else {
           const valuesB = valuesOf(b.key, $("sweepFrom2"), $("sweepTo2"), $("sweepCount2"), $("sweepList2"), 8);
-          grid.style.display = "grid";
+          showElement(grid, true, "grid");
           grid.style.gridTemplateColumns = "repeat(" + valuesA.length + ", auto)";
           for (const row of sweepGrid(info, a.key, valuesA, b.key, valuesB)) {
             for (const pic of row) cells.push({ src: pic.src, set: { [a.key]: pic.a, [b.key]: pic.b }, label: pic.a + ", " + pic.b });

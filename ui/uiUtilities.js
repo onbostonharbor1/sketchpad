@@ -13,6 +13,7 @@ import { disarmInteractor } from "/ui/interactor.js";
 import { REGIONS, BUTTON_EXTRA_SELECTOR } from "/ui/regions.js";
 import { uiState } from "/ui/uiState.js";
 
+import { showElement } from "/ui/visibility.js";
 /* ------------------------------------------------------------
    clearDivs(args="")
    Empties the core divs shared by all tabs.
@@ -35,12 +36,12 @@ function clearDivs(args = "") {
         const el = document.getElementById(id);
         if (!el) return;
         if (clear === "hide") {
-            el.style.display = "none";     // tabs must explicitly show it again
+            showElement(el, false);     // tabs must explicitly show it again
             return;
         }
         el.innerHTML = "";
-        if (clear === "empty-show") el.style.display = "";
-        if (clear === "empty-hide") el.style.display = "none";
+        if (clear === "empty-show") showElement(el, true, "");
+        if (clear === "empty-hide") showElement(el, false);
     });
 
     // Remove per-tab additions to the permanent #button div.

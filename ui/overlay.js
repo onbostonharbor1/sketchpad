@@ -1,4 +1,5 @@
 import { disarmInteractor } from "/ui/interactor.js";
+import { showElement } from "/ui/visibility.js";
 ////////////////////////////////////////////////////////////////
 // overlay.js --  CLEAN FINAL VERSION
 ////////////////////////////////////////////////////////////////
@@ -23,20 +24,20 @@ export const overlayManager = {
     disarmInteractor();
 
     el.innerHTML = html;
-    el.style.display = "block";
+    showElement(el, true, "block");
   }, // end show
 
   hide(name) {
     const el = this.layers[name];
     if (!el) throw new Error("overlayManager.hide: unknown layer " + name);
-    el.style.display = "none";
+    showElement(el, false);
   }, // end hide
 
   clearLayer(name) {
     const el = this.layers[name];
     if (!el) throw new Error("overlayManager.clearLayer: unknown layer " + name);
     el.innerHTML = "";
-    el.style.display = "none";
+    showElement(el, false);
   }, // end clearLayer
 
   clearAll() {
@@ -45,7 +46,7 @@ export const overlayManager = {
     for (const name in this.layers) {
       const el = this.layers[name];
       el.innerHTML = "";
-      el.style.display = "none";
+      showElement(el, false);
     }
   } // end clearAll
 
@@ -89,7 +90,7 @@ export function initOverlay() {
     overlayPanel.style.maxWidth = "";
     overlayPanel.style.maxHeight = "";
 
-    document.getElementById("overlayContainer").style.display = "none";
+    showElement(document.getElementById("overlayContainer"), false);
     overlayManager.clearAll();  // panel overlays only
   }; // end onclick
 
@@ -195,7 +196,7 @@ export function showHelpOverlay(helpPath, titleText, options = {}) {
       // IMPORTANT: do NOT append " Help" --  the page title is the overlay title.
       header.textContent = pageTitle;
 
-      document.getElementById("overlayContainer").style.display = "block";
+      showElement(document.getElementById("overlayContainer"), true, "block");
 
       // Only wire Edit if it exists
       if (allowEdit) {
@@ -247,7 +248,7 @@ export function showNotesOverlay(titleText, notesText, actions = []) {
   if (!header) throw new Error("showNotesOverlay: #overlayTitle missing");
   header.textContent = titleText;
 
-  document.getElementById("overlayContainer").style.display = "block";
+  showElement(document.getElementById("overlayContainer"), true, "block");
 
   const status = document.getElementById("notesStatus");
 

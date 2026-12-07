@@ -43,6 +43,7 @@ import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { uiState }               from "/ui/uiState.js";
 import { THUMB_FILE_SIZE, patternsThumb, galleryThumb, figureThumb, drawThumb } from "/ui/thumbnailSettings.js";
 
+import { showElement } from "/ui/visibility.js";
 export const THUMB_SETS = ["Patterns", "Gallery scripts", "Gallery images", "Draw", "Figures"];
 
 const ANIMATED = /requestAnimationFrame|setInterval/;
@@ -275,7 +276,7 @@ function prepareSharedCanvas() {
   const host = document.getElementById("sketchpad");
   if (!host || !window.drawCanvas) throw new Error("The shared canvas is not available on this tab.");
   const wrapper = document.getElementById("sketchpad-wrapper");
-  if (wrapper) wrapper.style.display = "flex";
+  if (wrapper) showElement(wrapper, true, "flex");
   host.innerHTML = "";
   host.appendChild(window.drawCanvas);
   resetCanvas();
@@ -303,7 +304,7 @@ export function pictureOfEntry(entry, size) {
   const host = document.getElementById("sketchpad");
   if (host) host.innerHTML = "";
   const wrapper = document.getElementById("sketchpad-wrapper");
-  if (wrapper) wrapper.style.display = "none";
+  if (wrapper) showElement(wrapper, false);
   return "data:image/png;base64," + png;
 } // end pictureOfEntry
 

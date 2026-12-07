@@ -20,6 +20,7 @@
 
 import { keepScroll } from "/ui/uiUtilities.js";
 
+import { showElement } from "/ui/visibility.js";
 const NOTES_FILE  = "/help/Notes/notes.html";
 const NOTES_TITLE = "Notes and to-do";
 
@@ -38,7 +39,7 @@ async function readNotesBody() {
 export async function renderHomeNotes() {
   const text = document.getElementById("text");
   if (!text) throw new Error("renderHomeNotes: #text not found");
-  text.style.display = "block";
+  showElement(text, true, "block");
   text.innerHTML = "";
 
   const edit = document.createElement("button");

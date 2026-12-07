@@ -99,6 +99,7 @@ import { loadFiguresCategories }     from "/ui/figures/figuresDisplay.js";
 import { openSavedFigure }           from "/ui/figures/figuresSave.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
    FiguresTabSpec
    ------------------------------------------------------------
@@ -317,6 +318,6 @@ function setFiguresSketchpad() {
 
   if (sketchpad && canvas && !sketchpad.contains(canvas)) {
     sketchpad.appendChild(canvas);
-    canvas.style.display = "block";
+    showElement(canvas, true, "block");
   }
 } // end setFiguresSketchpad

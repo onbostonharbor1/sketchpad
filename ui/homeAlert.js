@@ -29,6 +29,7 @@ import { nodeListLogFiles, nodeReadLogFile } from "/ui/nodeLayer.js";
 import { uiState } from "/ui/uiState.js";
 import { readOpenErrors } from "/ui/errorChecklist.js";
 
+import { showElement } from "/ui/visibility.js";
 const SHOWN = 5;          // how many problems the bar lists
 
 
@@ -115,7 +116,7 @@ export async function showHomeAlert() {
   }
 
   bar.innerHTML = "";
-  if (!parts.length) { bar.style.display = "none"; return; }
+  if (!parts.length) { showElement(bar, false); return; }
 
   for (const part of parts) {
     const section = document.createElement("div");
@@ -131,7 +132,7 @@ export async function showHomeAlert() {
     dismiss.addEventListener("click", () => {
       part.dismiss();
       section.remove();
-      if (!bar.children.length) bar.style.display = "none";
+      if (!bar.children.length) showElement(bar, false);
     });
     head.appendChild(title);
     head.appendChild(dismiss);
@@ -153,7 +154,7 @@ export async function showHomeAlert() {
     bar.appendChild(section);
   }
 
-  bar.style.display = "block";
+  showElement(bar, true, "block");
 
 } // end showHomeAlert
 

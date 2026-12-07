@@ -38,6 +38,7 @@ import { uiState }        from "/ui/uiState.js";
 import { nodeDispatch }   from "/ui/nodeLayer.js";
 import { renderTickList } from "/ui/home/homeTickList.js";
 
+import { showElement } from "/ui/visibility.js";
 const FILE = "/home/checklist.md";
 const ITEM = /^- \[( |x|X)\] (.*)$/;
 const HEADING = /^## (.*)$/;
@@ -90,7 +91,7 @@ export function addChecklistLine(lines, text) {
 export async function renderHomeChecklist() {
   const div = document.getElementById("text");
   if (!div) throw new Error("renderHomeChecklist: #text not found");
-  div.style.display = "block";
+  showElement(div, true, "block");
 
   let text = "";
   try {

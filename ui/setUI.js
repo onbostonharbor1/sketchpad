@@ -20,6 +20,7 @@ import { uiState }          from "/ui/uiState.js";
 import { disableAllNextPrevOverlays } from "./nextPrevOverlay.js";
 import { timed }                from "/ui/instrument.js";
 
+import { showElement, applyVisibility } from "/ui/visibility.js";
 const START = "START_APP";
 
 /* ============================================================
@@ -137,6 +138,7 @@ async function activateTab(tab) {
 
   uiState.activeTab = tabKey;
   setActiveTab(tabKey);
+  applyVisibility();      // S13: the regions as the state says, after the tab rebuilt them
 }
 
 /* ============================================================
@@ -259,7 +261,7 @@ async function onDomContentLoaded() {
   } catch (e) {
     const box = document.getElementById("text");
     if (box) {
-      box.style.display = "block";
+      showElement(box, true, "block");
       box.textContent = "Sketchpad failed to start. See the console for the stage that failed: " + e.message;
     }
   }

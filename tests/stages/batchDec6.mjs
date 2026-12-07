@@ -112,7 +112,9 @@ export async function run({ page, problems, newFigure }) {
       return { message, drop: drop && drop.message, welds: (t.figure.welds || []).length,
                bar: document.getElementById("errorBar")?.style.display === "block" };
     }, key);
-    if (!/Nothing to weld/.test(r.message)) say("S33 " + key + ": right-click said " + r.message);
+    // S42 (7 December): these objects have lines now, so the right-click no
+    // longer says there is nothing to weld; it must not raise an error.
+    if (typeof r.message !== "string") say("S33 " + key + ": right-click gave no message");
     if (r.welds !== 1)                     say("S33 " + key + ": handle onto handle did not weld: " + r.drop);
     if (r.bar)                              say("S33 " + key + ": the error bar showed");
   }

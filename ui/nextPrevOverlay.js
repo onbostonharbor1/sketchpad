@@ -19,6 +19,7 @@
        position:relative target container).
 */
 
+import { showElement } from "/ui/visibility.js";
 const OVERLAY_ID = "overlay-nextprev";
 
 let overlayEl     = null;
@@ -43,7 +44,7 @@ function ensureOverlayElement() {
   }
 
   overlayEl.innerHTML = "";
-  overlayEl.style.display = "none";
+  showElement(overlayEl, false);
 
   // Build hit zones once; we only move the overlay around.
   const left  = document.createElement("div");
@@ -119,7 +120,7 @@ export function enableNextPrevOverlay(spec) {
   currentOnPrev = spec.onPrev;
   currentOnNext = spec.onNext;
 
-  overlayEl.style.display = "block";
+  showElement(overlayEl, true, "block");
 
 } // end enableNextPrevOverlay
 
@@ -133,7 +134,7 @@ export function disableNextPrevOverlay() {
 
   ensureOverlayElement();
 
-  overlayEl.style.display = "none";
+  showElement(overlayEl, false);
 
   currentOnPrev = null;
   currentOnNext = null;

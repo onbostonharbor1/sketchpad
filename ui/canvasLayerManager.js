@@ -27,6 +27,7 @@
    ============================================================ */
 
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
    canvasLayerManager
    ============================================================
@@ -159,7 +160,7 @@ export function syncLayerToCanvas(name, referenceCanvas) {
   layer.style.width = referenceCanvas.width + "px";
   layer.style.height = referenceCanvas.height + "px";
   layer.style.pointerEvents = "none";
-  layer.style.display = "block";
+  showElement(layer, true, "block");
 
   // 2. Sync Internal Drawing Buffer (Safely)
   // Only update if the size actually differs to prevent

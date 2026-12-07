@@ -70,6 +70,7 @@ import { loadFlatArtifacts, fillFlatOptions } from "./figureFlatten.js";
 import { uiState }          from "/ui/uiState.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
    setFiguresSubtabs()
    ------------------------------------------------------------
@@ -300,7 +301,7 @@ export function updateFigureButtons() {
   // "none" hides it.
   const show = (id, on) => {
     const el = document.getElementById(id);
-    if (el) el.style.display = on ? "" : "none";
+    if (el) showElement(el, on, "");
   };
   show("createFigureButton", !live);
   show("figureBr1",          !live);
@@ -350,19 +351,19 @@ export function switchToCategories() {
   uiState.figures.activeSubtab = "tab-categories";
   renderSubtabs();
 
-  document.getElementById("text").style.display = "block";
+  showElement(document.getElementById("text"), true, "block");
 
   const wrapper = document.getElementById("sketchpad-wrapper");
-  if (wrapper) wrapper.style.display = "none";
+  if (wrapper) showElement(wrapper, false);
 
-  document.getElementById("action").style.display = "none";
+  showElement(document.getElementById("action"), false);
 
   setFiguresCaption("Figures", false);
 
   const btnContainer = document.getElementById("figure-sidebar");
   if (btnContainer) {
     btnContainer.innerHTML  = "";
-    btnContainer.style.display = "none";
+    showElement(btnContainer, false);
   }
 
   // Set elsewhere when the saved-figure list has changed; reload it once.
@@ -392,16 +393,16 @@ export function switchToFigureTab(tabId) {
   uiState.figures.activeSubtab = tabId;
   renderSubtabs();
 
-  document.getElementById("text").style.display = "none";
+  showElement(document.getElementById("text"), false);
 
   const wrapper = document.getElementById("sketchpad-wrapper");
-  if (wrapper) wrapper.style.display = "flex";
+  if (wrapper) showElement(wrapper, true, "flex");
 
   const sidebar = document.getElementById("figure-sidebar");
-  if (sidebar) sidebar.style.display = "flex";
+  if (sidebar) showElement(sidebar, true, "flex");
 
   const action = document.getElementById("action");
-  action.style.display = "block";
+  showElement(action, true, "block");
 
   setFiguresCaption(tabState.figure.name, true);
   addCaptionTools(tabId);

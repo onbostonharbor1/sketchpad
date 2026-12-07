@@ -21,6 +21,7 @@ import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
 import { commitArmedDrawStep, wireDrawUndo } from "/ui/draw/drawUndo.js";
 
+import { showElement } from "/ui/visibility.js";
 /**
  * drawActiveTab()
  * Core execution logic for the active Draw object.
@@ -40,7 +41,7 @@ export function drawActiveTab() {
 
   // Ensure wrapper is visible
   const wrapper = document.getElementById("sketchpad-wrapper");
-  if (wrapper) wrapper.style.display = "flex";
+  if (wrapper) showElement(wrapper, true, "flex");
 
   const sketchpad = document.getElementById("sketchpad");
   if (!sketchpad) throw new Error("drawActiveTab: #sketchpad not found");

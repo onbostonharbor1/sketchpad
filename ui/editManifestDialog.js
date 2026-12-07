@@ -12,6 +12,7 @@ import { overlayManager } from "./overlay.js";
 import { escapeHtml } from "/ui/htmlText.js";
 import { manifest } from "./manifest.js";
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
     openEditManifestDialog(spec)
     ------------------------------------------------------------
@@ -52,7 +53,7 @@ export function openEditManifestDialog(spec) {
     const titleEl = document.getElementById("overlayTitle");
     if (!titleEl) throw new Error("openEditManifestDialog: overlayTitle missing");
 
-    container.style.display = "block";
+    showElement(container, true, "block");
     titleEl.textContent = spec.dialogTitle || "Edit Manifest";
 
     overlayManager.show("forms", buildEditManifestHtml(spec));
@@ -377,7 +378,7 @@ function closeFormsOverlay() {
   if (!container) throw new Error("closeFormsOverlay: overlayContainer missing");
 
   overlayManager.clearLayer("forms");
-  container.style.display = "none";
+  showElement(container, false);
 
 } // end closeFormsOverlay
 

@@ -44,6 +44,7 @@ import { setGalleryCaption }   from "./galleryCommands.js";
 import { nodeListIdeabookScripts } from "/ui/nodeLayer.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
    Constants
    ============================================================ */
@@ -223,7 +224,7 @@ export function showGalleryImage(domain, category, entry) {
   const img = document.createElement("img");
   img.src             = fullPath;
   img.alt             = entry.title || entry.filename || entry.path || "(image)";
-  img.style.display   = "block";
+  showElement(img, true, "block");
   img.style.maxWidth  = drawState.canvasWidth  + "px";
   img.style.maxHeight = drawState.canvasHeight + "px";
   img.style.margin    = "0 auto";
@@ -336,7 +337,7 @@ export async function toggleIdeabookScript(category) {
   const panel = document.getElementById("overlayPanel");
   panel.style.width = "92vw";  panel.style.maxWidth  = "92vw";
   panel.style.height = "86vh"; panel.style.maxHeight = "86vh";
-  document.getElementById("overlayContainer").style.display = "block";
+  showElement(document.getElementById("overlayContainer"), true, "block");
 
   // The canvas fits the overlay while it is there (its drawing size is unchanged).
   const canvas = window.drawCanvas;

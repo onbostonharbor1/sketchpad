@@ -44,6 +44,7 @@ import {
 }                                            from "/ui/home/homeCommands.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
    Constants
    ============================================================ */
@@ -192,5 +193,5 @@ function setHomeSketchpad() {
   if (!el) throw new Error("setHomeSketchpad: #sketchpad not found");
   el.innerHTML = "";
   const wrapper = document.getElementById("sketchpad-wrapper");
-  if (wrapper) wrapper.style.display = "block";
+  if (wrapper) showElement(wrapper, true, "block");
 } // end setHomeSketchpad

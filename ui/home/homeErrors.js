@@ -21,11 +21,12 @@ import { readErrorStates, acknowledge, purge }   from "/ui/errorChecklist.js";
 import { renderTickList }                        from "/ui/home/homeTickList.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* renderHomeErrors: read the logs, then show the list. */
 export async function renderHomeErrors() {
   const text = document.getElementById("text");
   if (!text) throw new Error("renderHomeErrors: #text not found");
-  text.style.display = "block";
+  showElement(text, true, "block");
   text.innerHTML = "<p>Reading the error logs...</p>";
 
   const errors = await readErrorStates();

@@ -55,6 +55,12 @@ export const uiState = {
   ========================================================= */
   scroll: {},
 
+  // Show and hide (S13, 7 December): whether each fixed element of the page
+  // shows, by its id: { shown, how }, how being the display it takes when
+  // shown ("" for its normal one). Written by ui/visibility.js only, the
+  // one place anything is shown or hidden; not saved.
+  visibility: {},
+
   /* =========================================================
      Canvas configuration
   ========================================================= */

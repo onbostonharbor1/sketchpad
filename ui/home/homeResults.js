@@ -32,6 +32,7 @@ import {
 }                                         from "./homeState.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* ============================================================
    renderHomeResults()
    ============================================================ */
@@ -138,7 +139,7 @@ async function renderHomeImageEntryToText(entry, myToken) {
     throw new Error("renderHomeImageEntryToText: image failed to load: " + entry.path);
   }
 
-  img.style.display   = "block";
+  showElement(img, true, "block");
   img.style.maxWidth  = "800px";
   img.style.maxHeight = "800px";
   img.style.margin    = "0 auto";

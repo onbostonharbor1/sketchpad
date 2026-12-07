@@ -535,11 +535,13 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
       // move on to its partners (Phase A1).
       const layerBefore = tiedHere ? null : snapshotWeldMembers(figure, mp.layer);
 
-      // Another point of the driving layer, welded to the one that moved (S39):
+      // Another point of the driving layer, welded to a point of that same layer
+      // that moved (a weld within one object, S39):
       // it comes by its handle or by bending, never by shifting its own layer.
       // A tied corner is the case where it sits on a handle, so it is checked
       // first; a point between nails on the same spot is not a tied corner.
-      const sameLayer = m.layer === layerIndex;
+      const movedPoint = pointByN(figure, n);
+      const sameLayer  = !!movedPoint && movedPoint.layer === m.layer && m.layer === layerIndex;
 
       const didMove = tiedHere && memberHandle(tabState, mp) >= 0 ? followTiedHandle(tabState, mp, dx, dy)
                     : sameLayer ? followWithinLayer(tabState, mp, dx, dy, moved.get(layerIndex))

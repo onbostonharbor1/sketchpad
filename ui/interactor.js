@@ -20,6 +20,7 @@ import { canvasLayerManager } from "./canvasLayerManager.js";
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 
+import { showElement } from "/ui/visibility.js";
 export const PointPickerPresets = {
     handleRadius: 5,        // Normal size
     hitTolerance: 10,       // Grab tolerance
@@ -147,7 +148,7 @@ export function disarmInteractor() {
         // Wipe all pixels
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         // Hide the layer so it cannot capture events or show "ghosts"
-        canvas.style.display = "none";
+        showElement(canvas, false);
         canvas.style.pointerEvents = "none";
     }
 }
@@ -166,7 +167,7 @@ function activatePointPicker(points, config = {}) {
     if (mainCanvas) {
         canvas.width = mainCanvas.width;
         canvas.height = mainCanvas.height;
-        canvas.style.display = "block";
+        showElement(canvas, true, "block");
         canvas.style.pointerEvents = "auto";
     }
 
@@ -380,7 +381,7 @@ function activatePointPicker(points, config = {}) {
         clearSelCurrent = null;
         controller.abort();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        canvas.style.display = "none";
+        showElement(canvas, false);
     };
 }
 

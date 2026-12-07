@@ -23,6 +23,7 @@
 // import { loadHelpManifest } from "./help.js";
 import { buildHelpItem }    from "./help.js";
 
+import { showElement } from "/ui/visibility.js";
 let menuEl = null;
 let outsideHandler = null;
 let escHandler = null;
@@ -180,8 +181,8 @@ function fillMenu(menuBox, items) {
       sub.className = "caption-menu caption-submenu";
       fillMenu(sub, item.submenu);
       el.appendChild(sub);
-      el.addEventListener("mouseenter", () => { sub.style.display = "block"; });
-      el.addEventListener("mouseleave", () => { sub.style.display = "none"; });
+      el.addEventListener("mouseenter", () => { showElement(sub, true, "block"); });
+      el.addEventListener("mouseleave", () => { showElement(sub, false); });
       menuBox.appendChild(el);
       return;
     }

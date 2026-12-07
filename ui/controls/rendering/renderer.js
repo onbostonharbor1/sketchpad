@@ -18,6 +18,7 @@ import { setAccordionControl } from "../widgets/accordionWidget.js";
 import { setThumbnailGridControl } from "../widgets/thumbnailWidget.js";
 import { setNumberControl }        from "../widgets/numberWidget.js";
 
+import { showElement } from "/ui/visibility.js";
 /* renderParameterControls: builds the controls listed in controlData into the tab's controls area (and its
    interface area for interface controls). */
 export function renderParameterControls(
@@ -143,7 +144,7 @@ export function renderParameterControls(
     if (field) {
         if (item.isInterface && interfaceDiv) {
             interfaceDiv.appendChild(field);
-            interfaceDiv.style.display = "block"; // Ensure visible if it has content
+            showElement(interfaceDiv, true, "block"); // Ensure visible if it has content
         } else {
             controlsDiv.appendChild(field);
         }

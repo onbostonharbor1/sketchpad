@@ -35,6 +35,7 @@ import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager
 import { resetCanvas }           from "/draw/drawState.js";
 
 
+import { showElement } from "/ui/visibility.js";
 /* showArtifactList: a card of the built-in artifacts, a picture each, and
    a second card, Flattened, of the templates flattened from figures
    (figureFlatten.js), when there are any. */
@@ -59,7 +60,7 @@ export async function showArtifactList() {
   const cards = [{ title: "Artifacts", items: builtIn }];
   if (flattened.length) cards.push({ title: "Flattened", items: flattened });
   textDiv.innerHTML = "";
-  textDiv.style.display = "";
+  showElement(textDiv, true, "");
   renderCategories("text", cards);
 } // end showArtifactList
 
@@ -98,7 +99,7 @@ export function showArtifact(key) {
     "<a href='#' id='artifactsBack'>Back to the artifacts</a></p>";
   document.getElementById("artifactsBack").onclick = (e) => { e.preventDefault(); showArtifactList(); };
 
-  if (wrapper) wrapper.style.display = "flex";
+  if (wrapper) showElement(wrapper, true, "flex");
   host.innerHTML = "";
   host.appendChild(canvas);
   syncOverlayToCanvas("interaction", canvas);

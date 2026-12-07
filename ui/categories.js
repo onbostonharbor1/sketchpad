@@ -42,6 +42,7 @@
 import { uiState } from "/ui/uiState.js";
 import { keepScroll } from "/ui/uiUtilities.js";
 
+import { showElement } from "/ui/visibility.js";
 // About this many rows of pictures show in a card; more and it scrolls (2026-12-04).
 const CARD_ROWS = 6;
 
@@ -334,7 +335,7 @@ function buildCategoryFrameElement(title, count) {
 function buildCategoryItemElement(name, hasSubitems, secondaryAction, thumbSrc) {
   const itemEl = document.createElement("div");
   itemEl.className = "item";
-  itemEl.style.display = "flex";
+  showElement(itemEl, true, "flex");
   itemEl.style.alignItems = "center";
   itemEl.style.justifyContent = "space-between";
 

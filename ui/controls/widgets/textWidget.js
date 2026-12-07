@@ -5,6 +5,7 @@
 
 import { CONTROL_CLASSES } from "../shared/constants.js";
 
+import { showElement } from "/ui/visibility.js";
 /* setDefaultControl: a text box (or the input type the control names), the control used when no other fits. */
 export function setDefaultControl(field, label, def, value, info, key, tabId) {
   const input = document.createElement("input");
@@ -60,14 +61,14 @@ export function setStaticTextControl(field, label, def, value, info, key, tabId)
   }
 
   // Force this control row to behave like a block, not a label+input flex row.
-  field.style.display = "block";
+  showElement(field, true, "block");
 
   const box = document.createElement("div");
   box.className = "ctrl-static-text";
   box.id = tabId + "-" + key;
 
   // Make it expand to full available width (fixes the "one word per line" collapse).
-  box.style.display = "block";
+  showElement(box, true, "block");
   box.style.width = "100%";
   box.style.boxSizing = "border-box";
 
