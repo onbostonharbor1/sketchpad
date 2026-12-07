@@ -7,6 +7,11 @@
      taken before each change, and puts one back on Undo. Built as
      the 27 October proposal (help/Overview/Design Notes/figuresUndo.html).
 
+   S34 (6 December): the stacks, steps, runs, arming and keys are now
+   the shared undo in ui/undo.js, used by Draw and Gallery scripts too;
+   this file is Figures' "book" for it (what to copy, how to put it
+   back) and keeps its own names for the callers.
+
    How it works: a figure is plain data (figureModel.js), so
    structuredClone() copies it whole. Before an action changes
    anything, rememberForUndo() pushes a copy. Undo pops the copy, puts
@@ -44,8 +49,9 @@
    is never undone. Files written (Save, Flatten into artifact...)
    are not taken back either.
 
-   Keys: Ctrl+Z undoes; Ctrl+Y and Ctrl+Shift+Z redo. Left to the
-   browser while the keyboard is in a text box.
+   Keys: Ctrl+Z undoes; Ctrl+Y and Ctrl+Shift+Z redo (ui/undo.js
+   registerUndoKeys). Left to the browser while the keyboard is in a
+   text box.
 
    Exports:
      rememberForUndo(tabId, key)
@@ -57,49 +63,29 @@
      activateUndoKeys(tabId), deactivateUndoKeys()
    ============================================================ */
 
-import { uiState }     from "/ui/uiState.js";
-import { reportError } from "/ui/errorReport.js";
+import { uiState } from "/ui/uiState.js";
+import { rememberStep, rememberCopyStep, armStep, commitArmedStep, holdSteps,
+         undoStep, redoStep, canUndoStep, canRedoStep, registerUndoKeys } from "/ui/undo.js";
 // Circular imports (figureLayers.js and figureLayerPanel.js import this
 // file). Safe: these are only used inside function bodies.
 import { rebuildInstances } from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { redrawFigure }     from "./figureDraw.js";
 
-const LIMIT   = 50;     // steps kept per figure
-const RUN_GAP = 1500;   // milliseconds: same-key calls closer than this are one step
 
-let keysController = null;
-
-
-/* stacksOf: the figure subtab's undo record, made on first use. */
-function stacksOf(tabState) {
-  if (!tabState.undo) tabState.undo = { past: [], future: [], lastKey: null, lastTime: 0, armed: null, held: false };
-  return tabState.undo;
-} // end stacksOf
-
-
-/* pushStep: adds one copy to past, unless it continues the run in progress. */
-function pushStep(stacks, copy, key) {
-  const now     = Date.now();
-  const sameRun = key !== null && key === stacks.lastKey && now - stacks.lastTime < RUN_GAP;
-  stacks.lastKey  = key;
-  stacks.lastTime = now;
-  if (sameRun) return;
-  stacks.past.push(copy);
-  if (stacks.past.length > LIMIT) stacks.past.shift();   // shift() drops the oldest
-  stacks.future = [];
-} // end pushStep
-
-
-/* copyOf: a deep copy of the figure, or null (reported) if it cannot be copied. */
-function copyOf(figure) {
-  try {
-    return structuredClone(figure);
-  } catch (err) {
-    reportError("Undo: copying the figure", err);
-    return null;
-  }
-} // end copyOf
+/* figureBook: the figure subtab's book for ui/undo.js (see its header):
+   the stacks live in the subtab's state, a copy is the whole figure, and
+   putting one back rebuilds the drawing the way Open does. Null if the
+   subtab holds no figure. */
+function figureBook(tabId) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return null;
+  return {
+    holder:  tabState,
+    copy:    () => structuredClone(tabState.figure),
+    putBack: (figure) => putBack(tabId, figure)
+  };
+} // end figureBook
 
 
 /* ============================================================
@@ -109,14 +95,7 @@ function copyOf(figure) {
    header for key.
    ============================================================ */
 export function rememberForUndo(tabId, key = null) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || !tabState.figure) return;
-  const stacks = stacksOf(tabState);
-  if (stacks.held) return;
-  const sameRun = key !== null && key === stacks.lastKey && Date.now() - stacks.lastTime < RUN_GAP;
-  if (sameRun) { stacks.lastTime = Date.now(); return; }   // no copy needed: the run's first copy stands
-  const copy = copyOf(tabState.figure);
-  if (copy) pushStep(stacks, copy, key);
+  rememberStep(figureBook(tabId), key);
 } // end rememberForUndo
 
 
@@ -124,54 +103,34 @@ export function rememberForUndo(tabId, key = null) {
    be refused (a right-click weld that would pull another weld apart), so a
    refused action leaves no step. */
 export function rememberCopy(tabId, copy) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || !copy) return;
-  const stacks = stacksOf(tabState);
-  if (!stacks.held) pushStep(stacks, copy, null);
+  rememberCopyStep(figureBook(tabId), copy);
 } // end rememberCopy
 
 
 /* armUndo: a copy taken as the mouse or a key goes down on the layer's controls. */
 export function armUndo(tabId) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || !tabState.figure) return;
-  stacksOf(tabState).armed = copyOf(tabState.figure);
+  armStep(figureBook(tabId));
 } // end armUndo
 
 
 /* commitArmedUndo: a control has changed the figure; the armed copy becomes a step. */
 export function commitArmedUndo(tabId, key = null) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || !tabState.figure) return;
-  const stacks = stacksOf(tabState);
-  if (!stacks.armed || stacks.held) return;
-  const copy = stacks.armed;
-  stacks.armed = null;
-  pushStep(stacks, copy, key);
+  commitArmedStep(figureBook(tabId), key);
 } // end commitArmedUndo
 
 
 /* holdUndo: runs fn with steps switched off, so a compound action is one step. */
 export function holdUndo(tabId, fn) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!tabState) return fn();
-  const stacks = stacksOf(tabState);
-  const was = stacks.held;
-  stacks.held = true;
-  try {
-    return fn();
-  } finally {
-    stacks.held = was;
-  }
+  return holdSteps(figureBook(tabId), fn);
 } // end holdUndo
 
 
 /* canUndo / canRedo: whether there is a step to take (the caption menu greys the items). */
 export function canUndo(tabState) {
-  return !!tabState?.undo?.past.length;
+  return canUndoStep(tabState);
 }
 export function canRedo(tabState) {
-  return !!tabState?.undo?.future.length;
+  return canRedoStep(tabState);
 }
 
 
@@ -196,60 +155,30 @@ function putBack(tabId, figure) {
    back. Redo the other way round. True if anything happened.
    ============================================================ */
 export function undoFigure(tabId) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!canUndo(tabState)) return false;
-  const stacks = stacksOf(tabState);
-  stacks.future.push(tabState.figure);
-  stacks.lastKey = null;                // the next action starts a new step
-  stacks.armed   = null;
-  putBack(tabId, stacks.past.pop());
-  return true;
+  return undoStep(figureBook(tabId));
 } // end undoFigure
 
 export function redoFigure(tabId) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!canRedo(tabState)) return false;
-  const stacks = stacksOf(tabState);
-  stacks.past.push(tabState.figure);
-  stacks.lastKey = null;
-  stacks.armed   = null;
-  putBack(tabId, stacks.future.pop());
-  return true;
+  return redoStep(figureBook(tabId));
 } // end redoFigure
 
 
 /* ============================================================
    activateUndoKeys(tabId) / deactivateUndoKeys()
    ------------------------------------------------------------
-   Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while this figure is on screen.
-   A text box keeps its own undo; a slider or tick box does not have
-   one, so the figure's undo works there too.
+   Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for
+   the figure showing (ui/undo.js registerUndoKeys). The shared
+   listener only acts for the tab on screen, so there is nothing to
+   switch off; deactivateUndoKeys stays for its callers.
    ============================================================ */
-export function activateUndoKeys(tabId) {
-  deactivateUndoKeys();
-  keysController = new AbortController();
-
-  window.addEventListener("keydown", (e) => {
-    if (!(e.ctrlKey || e.metaKey)) return;
-    if (uiState.activeTab !== "figures" || uiState.figures.activeSubtab !== tabId) return;
-    const target = e.target;
-    const typing = target && (target.tagName === "TEXTAREA" || target.isContentEditable ||
-      (target.tagName === "INPUT" && !["range", "checkbox", "radio", "color", "button"].includes(target.type)));
-    if (typing) return;
-
-    const key = e.key.toLowerCase();
-    if (key === "z" && !e.shiftKey)                      undoFigure(tabId);
-    else if (key === "y" || (key === "z" && e.shiftKey)) redoFigure(tabId);
-    else return;
-    e.preventDefault();                 // the browser's own undo does nothing useful here
-  }, { signal: keysController.signal });
+export function activateUndoKeys() {
+  registerUndoKeys("figures", {
+    undo: () => undoFigure(uiState.figures.activeSubtab),
+    redo: () => redoFigure(uiState.figures.activeSubtab)
+  });
 } // end activateUndoKeys
 
 export function deactivateUndoKeys() {
-  if (keysController) {
-    keysController.abort();
-    keysController = null;
-  }
 } // end deactivateUndoKeys
 
 // end figureUndo.js

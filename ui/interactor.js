@@ -65,7 +65,10 @@ export function armInteractor(instance) {
         // handle moves, and let them follow just after. Undefined (the
         // Draw tab, or a layer with no welds) means moveHandle below does
         // nothing extra.
-        beforeMove: instance.beforeMove,
+        // Read when the handle moves, not when it is armed (S34): the Draw tab
+        // sets its undo hook on the object as it draws, which can be after
+        // the handles were armed.
+        beforeMove: (i) => { if (typeof instance.beforeMove === "function") instance.beforeMove(i); },
         afterMove:  instance.afterMove,
         // Figures, Phase 8 next pass: called with the handle's index when a
         // drag ends (the mouse comes up after the handle actually moved),

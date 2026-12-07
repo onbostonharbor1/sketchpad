@@ -32,6 +32,7 @@ import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { setCaptionBar } from "/ui/caption.js";
 import { makeHelpItem, makeNotesItem, makeShowScriptItem } from "/ui/menuCmds.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
+import { drawUndoMenuItems } from "/ui/draw/drawUndo.js";
 import { uiState } from "/ui/uiState.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { createPngFromActiveDrawObject, createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
@@ -160,6 +161,8 @@ export async function getDrawCaptionMenuItems(entry) {
     makeShowScriptItem({ isScript: !!registryKey, scriptPath: registryKey ? `/drawRegistry/${registryKey}.js` : "",
                          filename: entry.name }, showScriptOffcanvas),
     await makeNotesItem(registryKey ? `/drawRegistry/${registryKey}.js` : null, entry.name),
+    ...drawUndoMenuItems(uiState.draw.activeSubtab),     // S34: Edit, Undo, Redo
+    { heading: "Object" },
     savePngItem,
     savePatternItem,
     copyItem,

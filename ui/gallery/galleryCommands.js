@@ -24,6 +24,7 @@ import { manifest } from "/ui/manifest.js";
 import { setCaptionBar } from "/ui/caption.js";
 import { menuManager } from "/ui/menuManager.js";
 import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeEditManifestItem, makeNotesItem, makeArchiveItem } from "/ui/menuCmds.js";
+import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { getCurrentCategory } from "./galleryState.js";
 import { showPrevGalleryItem, showNextGalleryItem, normalizeGalleryEntryPath, ideabookHasScript, toggleIdeabookScript } from "./galleryResults.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
@@ -150,7 +151,8 @@ export async function getGalleryCaptionMenuItems(info) {
     makeScriptHistoryItem(info),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editGalleryManifestItem(info)),
-    makeArchiveItem(() => archiveGalleryItem(info))
+    makeArchiveItem(() => archiveGalleryItem(info)),
+    ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];
 
 } // end getGalleryCaptionMenuItems

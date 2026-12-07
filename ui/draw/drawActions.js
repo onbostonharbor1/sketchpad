@@ -19,6 +19,7 @@
 
 import { makeDrawInstance, registryKeyOf } from "/ui/draw/drawInstance.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
+import { rememberDrawStep } from "/ui/draw/drawUndo.js";
 import { createGalleryPatternPng, createPatternScript } from "/ui/draw/drawExport.js";
 import { saveSecondary, archiveSecondary, deleteSecondary } from "/ui/draw/secondaryObjects.js";
 import { uiState } from "/ui/uiState.js";
@@ -146,6 +147,7 @@ export async function resetActiveDrawObject() {
   const oldEntry = info.drawRegistry;
   const key = registryKeyOf(oldEntry);
   if (!key) throw new Error("Reset: registry key not found");
+  rememberDrawStep(tabId);          // S34: Reset is one undo step (drawUndo.js)
 
   // Fresh defaults: load the object's file again and take its params. The
   // shared registry object itself is kept (every open copy of it, here and

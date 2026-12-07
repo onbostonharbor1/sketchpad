@@ -23,6 +23,7 @@
 import { setCaptionBar } from "/ui/caption.js";
 import { menuManager } from "/ui/menuManager.js";
 import { makeHelpItem, makeShowScriptItem, makeNotesItem, makeEditManifestItem, makeArchiveItem } from "/ui/menuCmds.js";
+import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { setInstrumenting, clearTimings, formatTimings } from "/ui/instrument.js";
@@ -129,7 +130,8 @@ export async function getUtilitiesCaptionMenuItems(info) {
     makeShowScriptItem(info, showScriptOffcanvas),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editUtilitiesManifestItem(info)),
-    makeArchiveItem(() => archiveUtilitiesItem(info))
+    makeArchiveItem(() => archiveUtilitiesItem(info)),
+    ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];
 
 } // end getUtilitiesCaptionMenuItems

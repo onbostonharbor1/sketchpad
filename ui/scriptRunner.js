@@ -68,6 +68,7 @@ import { drawState, resetCanvas, resetDrawStateForScript, startClock, stopClock 
 */
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
+import { setUndoScript } from "/ui/scriptUndo.js";
 
 
 /* ===========================================================
@@ -342,6 +343,11 @@ export async function executeScriptToCanvas(mod, title, options = {}) {
     controlsRegionId: options.controlsRegionId || "action"
   });
 
+  // 5. Undo (S34, scriptUndo.js): a script showing its controls gets Undo
+  // and Redo for its params. Thumbnails run scripts without controls and
+  // leave the one on screen alone.
+  if (options.enableControls) setUndoScript(info && info.parameters ? info : null);
+
 } // end executeScriptToCanvas
 
 
@@ -411,6 +417,7 @@ export async function runScriptByPath(path, mode, options = {}) {
   // 1. TEARDOWN: Clear the interaction layer before starting a new script.
   // This prevents ghost dots from a previous script.
   disarmInteractor();
+  if (options.enableControls) setUndoScript(null);   // the last script's undo goes with it (S34)
 
   if (activeModule && typeof activeModule.stop === "function") {
     try {

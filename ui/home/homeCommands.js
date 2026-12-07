@@ -28,6 +28,7 @@
 import { menuManager } from "/ui/menuManager.js";
 import { setCaptionBar } from "/ui/caption.js";
 import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeEditManifestItem } from "/ui/menuCmds.js";
+import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { isJsPath } from "./homeResults.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
@@ -155,7 +156,8 @@ export async function getHomeCaptionMenuItems(info) {
     await makeHelpItem("home", info.helpKey),
     makeShowScriptItem(info, showScriptOffcanvas),
     makeScriptHistoryItem(info),
-    makeEditManifestItem(() => editHomeManifestItem(info))
+    makeEditManifestItem(() => editHomeManifestItem(info)),
+    ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];
 
 } // end getHomeCaptionMenuItems

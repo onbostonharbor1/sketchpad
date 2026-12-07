@@ -7,6 +7,7 @@
      - Render active drawRegistry objects to the shared canvas
      - Manage the #sketchpad DOM and interaction overlay sync
      - Handle coordinate alignment for the interaction layer
+     - Undo (S34): each draw wires the object's undo (drawUndo.js)
      (The export of a Draw object as a Pattern script is in ui/menuCmds.js.)
    ------------------------------------------------------------ */
 
@@ -18,6 +19,7 @@ import { buildParameterControls } from "/ui/parameterControls.js";
 import { markTabDirty }           from "/ui/draw/drawNav.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
+import { commitArmedDrawStep, wireDrawUndo } from "/ui/draw/drawUndo.js";
 
 /**
  * drawActiveTab()
@@ -63,7 +65,12 @@ export function drawActiveTab() {
   state.redrawHandler = drawActiveTab;
   state.onParamChange = () => markTabDirty(tabId);
 
+  // S34: a slider that changed the params since the controls were pressed
+  // becomes one undo step (drawUndo.js).
+  commitArmedDrawStep(tabId);
+
   buildParameterControls(state, "tab-draw", true);
+  wireDrawUndo(tabId, entry);       // handle moves, presses on the controls, Ctrl+Z
 
   try {
     const params = (state.parameters = entry.params);
