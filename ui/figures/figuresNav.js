@@ -31,6 +31,7 @@
      undo              the undo and redo stacks (figureUndo.js)
      centroidSelected  true while the active layer's diamond is selected
      preview           true while Show All is ticked
+     seePoints         true while See points is ticked (every layer's points drawn)
    All but figure are view state: they would not be saved with the
    figure.
 
@@ -38,6 +39,7 @@
      setFiguresSubtabs()
      renderSubtabs()
      updateFigureButtons()
+     setSeePoints(tabId, on)
      switchToCategories()
      switchToFigureTab(tabId)
      openNewFigureTab()
@@ -311,6 +313,8 @@ export function updateFigureButtons() {
   show("figureBr2",          live);
   show("figurePreviewLabel",  live);
   show("figureBrPreview",     live);
+  show("figureSeePointsLabel", live);
+  show("figureBrSeePoints",    live);
 
   // Show All checkbox: tabState.preview. redrawFigure reads it.
   const prev = document.getElementById("figurePreviewCheck");
@@ -322,6 +326,14 @@ export function updateFigureButtons() {
       t.preview = prev.checked;
       redrawFigure(uiState.figures.activeSubtab);
     };
+  }
+
+  // See points checkbox: tabState.seePoints. redrawFigure reads it;
+  // Ctrl+right-click on the canvas flips it too (figurePointer.js).
+  const see = document.getElementById("figureSeePointsCheck");
+  if (see) {
+    see.checked = !!uiState.figures.tabs[tabId]?.seePoints;
+    see.onchange = () => setSeePoints(uiState.figures.activeSubtab, see.checked);
   }
 
   // Insert Object: a menu of groups that pull off to the right (S26). A
@@ -338,6 +350,23 @@ export function updateFigureButtons() {
   };
 
 } // end updateFigureButtons
+
+
+/* ============================================================
+   setSeePoints(tabId, on)
+   ------------------------------------------------------------
+   Turns See points on or off for a figure tab (tabState.seePoints),
+   keeps the checkbox in step, and redraws. The checkbox and
+   Ctrl+right-click both come here.
+   ============================================================ */
+export function setSeePoints(tabId, on) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return;
+  tabState.seePoints = on;
+  const see = document.getElementById("figureSeePointsCheck");
+  if (see) see.checked = on;
+  redrawFigure(tabId);
+} // end setSeePoints
 
 
 /* ============================================================

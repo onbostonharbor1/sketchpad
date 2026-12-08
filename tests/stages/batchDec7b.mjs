@@ -10,6 +10,7 @@
        hollow ring where it would be refused, and the reason
      - a Figures note stays until its Tick is pressed
      - Parametrics' pattern-variant list marks the chosen variant
+     - See points: the checkbox, and Ctrl+right-click flips it without welding
    It starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
@@ -127,6 +128,23 @@ export async function run({ page, problems, newFigure }) {
     return { first, after: rows() };
   });
   if (variants.first.join() !== "true,false" || variants.after.join() !== "false,true") say("a list does not mark its chosen item: " + JSON.stringify(variants));
+
+  /* ---- See points ---- */
+  await newFigure();
+  await page.click("#figureInsert_drawLine");
+  await page.waitForTimeout(300);
+  const box = await page.evaluate(() => { const r = window.drawCanvas.getBoundingClientRect(); return { x: r.left, y: r.top }; });
+  await page.keyboard.down("Control");
+  await page.mouse.click(box.x + 600, box.y + 600, { button: "right" });
+  await page.keyboard.up("Control");
+  await page.waitForTimeout(200);
+  const seeOn = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    return { on: !!t.seePoints, box: document.getElementById("figureSeePointsCheck").checked, welds: (t.figure.welds || []).length }; });
+  await page.click("#figureSeePointsCheck");
+  await page.waitForTimeout(200);
+  const seeOff = await page.evaluate(() => !!uiState.figures.tabs[uiState.figures.activeSubtab].seePoints);
+  if (!seeOn.on || !seeOn.box || seeOn.welds !== 0) say("Ctrl+right-click did not tick See points (or it welded): " + JSON.stringify(seeOn));
+  if (seeOff) say("unticking See points did not turn it off");
 
   for (const i of issues) problems.push("[" + title + "] " + i);
 }

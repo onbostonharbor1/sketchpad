@@ -58,7 +58,8 @@
 
    Right-click: welds where lines of two or more layers meet
    (figureWelds.js weldAtClick). The browser's own menu is suppressed
-   over the canvas.
+   over the canvas. Ctrl+right-click ticks or unticks See points
+   (figuresNav.js setSeePoints) instead.
 
    Hover: the small plus marks the nail under the mouse (within the hit
    radius), where a click would put a green point.
@@ -88,6 +89,7 @@ import { addAnchoredPoint, deletePoint, armsOf } from "./figurePoints.js";
 import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, nailIndexNear, layersTopFirst } from "./figureNails.js";
 import { weldAt, greenAt, weldAtClick, WELD_REACH, GREEN_REACH } from "./figureWelds.js";
 import { crossingMarksStale } from "./figureMagic.js";
+import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { memberHandle, slideWeldPoint, trialState, restoreTrial } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
@@ -565,6 +567,12 @@ export function activateFigureInput(tabId, redraw) {
   window.addEventListener("contextmenu", (e) => {
     if (!live() || !onTheCanvas(e)) return;
     e.preventDefault();                          // no browser menu over the canvas
+    // Ctrl+right-click ticks or unticks See points (Barry, 7 December); it
+    // never welds.
+    if (e.ctrlKey) {
+      setSeePoints(tabId, !tabState().seePoints);
+      return;
+    }
     const m = coords(e);
     const result = weldAtClick(tabId, m.x, m.y, Math.max(hitRadius(), RIGHT_CLICK_REACH));
     showWeldNotice(result.message);

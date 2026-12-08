@@ -40,7 +40,8 @@ import { reportError } from "/ui/errorReport.js";
 import { resetCanvas, drawState, startClock, stopClock } from "/draw/drawState.js";
 import { uiState }               from "/ui/uiState.js";
 import { newBounds }              from "/draw/drawTransform.js";
-import { refreshPoints, drawFigurePoints } from "./figurePoints.js";
+import { refreshPoints, drawFigurePoints, armsOf } from "./figurePoints.js";
+import { layersTopFirst, nailOf } from "./figureNails.js";
 import { drawCentroid }           from "./figureCentroid.js";
 import { drawWeldMarks }          from "./figureWeldMarks.js";
 import { drawCrossingMarks }      from "./figureMagic.js";
@@ -50,6 +51,7 @@ import { updateLayerInfo }        from "./figureLayerPanel.js";
 
 // Alpha for layers that are not the active one.
 const DIM_ALPHA = 0.2;
+const SEE_POINT_RADIUS = 2.5;   // See points: the dot on each nail
 const GRID_DIM_ALPHA = 0.6;   // the alignment grid stays readable behind the layer being worked on (S40, 7 December)
 // The other layers' handles: pale red rings (Phase A4).
 const OTHER_HANDLE_COLOR = "rgba(201, 26, 9, 0.45)";
@@ -150,6 +152,7 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
   // the figure itself (a thumbnail, a test's comparison) asks for none.
   refreshPoints(tabState);
   if (!wasFinal && marks) {
+    if (tabState.seePoints) drawSeePoints(tabState);   // under the green points and weld discs
     drawFigurePoints(tabState, { showAll, dimming });
     if (!showAll) {
       drawCrossingMarks(tabId);
@@ -165,6 +168,38 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
   if (uiState.figures.activeSubtab === tabId) updateLayerInfo(tabId);
 
 } // end redrawFigure
+
+
+/* ------------------------------------------------------------
+   drawSeePoints(tabState)
+   See points (Barry, 7 December): every nail of every layer that can
+   be welded (figureNails.js layersTopFirst: visible, not deleted, not
+   the alignment grid; guides left out) as a small dot on top of the
+   lines, in the layer's own colour, so you can see exactly where a
+   weld can go. Drawn before the weld discs and green points, which
+   stay on top. Only shows; clicks and right-clicks work as always.
+   ------------------------------------------------------------ */
+function drawSeePoints(tabState) {
+  const figure = tabState.figure;
+  ctx.save();
+  for (const li of layersTopFirst(tabState)) {
+    if (figure.layers[li].role === "guide") continue;
+    const xform = figure.layers[li].transform || null;
+    ctx.fillStyle   = tabState.instances[li].params?.color || "#000000";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth   = 1;
+    for (const arm of armsOf(tabState.instances[li])) {
+      for (let i = arm.from; i <= arm.to; i++) {
+        const at = nailOf(arm, i, xform);
+        ctx.beginPath();
+        ctx.arc(at.x, at.y, SEE_POINT_RADIUS, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+} // end drawSeePoints
 
 
 /* ------------------------------------------------------------

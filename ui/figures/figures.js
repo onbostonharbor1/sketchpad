@@ -226,7 +226,7 @@ function consumeLaunchIfForFigures() {
      Insert Object menu     (figure subtabs only)
    They are all built here once and shown or hidden per subtab by
    updateFigureButtons() in figuresNav.js, which also wires the
-   checkbox and the menu. (The Points Mode checkbox went in Phase A4.) Every element carries the class
+   checkboxes and the menu. (The Points Mode checkbox went in Phase A4; See points, 7 December, only shows the points.) Every element carries the class
    "tab-extra" so clearDivs() removes them when another main tab
    is shown (CLAUDE.md: no ad hoc divs; #button is permanent).
    ------------------------------------------------------------ */
@@ -257,6 +257,26 @@ function setFiguresAction() {
   prevLabel.appendChild(prevCheck);
   prevLabel.appendChild(document.createTextNode(" Show All"));
   buttonDiv.appendChild(prevLabel);
+
+  // See points (Barry, 7 December): every visible layer's points drawn on
+  // top of its lines. Ctrl+right-click on the canvas ticks and unticks it
+  // (figurePointer.js). Figure tabs only; wired in figuresNav.js.
+  const brS = document.createElement("br");
+  brS.id = "figureBrSeePoints";
+  brS.className = "tab-extra";
+  buttonDiv.appendChild(brS);
+
+  const seeLabel = document.createElement("label");
+  seeLabel.id        = "figureSeePointsLabel";
+  seeLabel.className = "tab-extra";
+  seeLabel.title     = "Draw every visible layer's points (nails) on top of its lines, so you can see where a weld can go. Ctrl+right-click on the canvas ticks and unticks it";
+
+  const seeCheck = document.createElement("input");
+  seeCheck.type = "checkbox";
+  seeCheck.id   = "figureSeePointsCheck";
+  seeLabel.appendChild(seeCheck);
+  seeLabel.appendChild(document.createTextNode(" See points"));
+  buttonDiv.appendChild(seeLabel);
 
   const br = document.createElement("br");
   br.id = "figureBr1";

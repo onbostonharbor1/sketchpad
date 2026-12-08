@@ -10,6 +10,7 @@ checking N6. Built on `claude/figures-redo`. Home > To Do (`home/checklist.md`) 
 | W3 | Pivot-stretch: a line welded once turns and stretches about that weld | `ui/figures/figureWeldMove.js` (`heldOnArm`, `planBend`, `whyNoBend`), `figureWelds.js` |
 | W4 | Crossing marks: a cross only where a right-click welds; hollow where it would not | `ui/figures/figureMagic.js`, `figureWelds.js` (`weldAtClick` with `trial`), `figureDraw.js`, `figurePointer.js` |
 | W5 | Figures notes stay until Tick | `ui/figures/figurePointer.js` (`showWeldNotice`), `css/wrapper.css` |
+| W7 | See points: every layer's points drawn on its lines; Ctrl+right-click flips it | `ui/figures/figures.js`, `figuresNav.js` (`setSeePoints`), `figureDraw.js` (`drawSeePoints`), `figurePointer.js` |
 | W6 | A list of choices marks the chosen one (Parametrics' pattern variant) | `ui/controls/widgets/accordionWidget.js`, `drawRegistry/parametrics.js`, `css/parameterControls.css`, `selectWidget.js` |
 
 Help and tutorials are not revised (they wait for Barry's word). Tutorial 7 still describes the old refusal message.
@@ -53,3 +54,9 @@ happens still goes the way the mouse goes (the press point is worked out again o
 **C1.** Draw > Parametrics > Parametrics. *See:* in Select Pattern Variant, the chosen variant is bold with a tick. Choose
 the other: the tick moves.
 **C2.** Drop-down lists (selects) already showed their choice; a choice stored as a number now matches its option too.
+
+## W7 See points
+**S1.** In a figure, tick See points (left panel, under Show All). *See:* a small dot in the layer's colour on every point
+of every visible layer's lines; green points, weld discs and handles stay on top. Untick: the dots go.
+**S2.** Ctrl+right-click on the canvas: See points ticks; again: unticks. It never welds. The tick box follows.
+**S3.** With the dots showing, right-click a crossing: the weld lands on the point the cross marks.
