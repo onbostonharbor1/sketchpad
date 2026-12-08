@@ -18,17 +18,11 @@ section 6 is changed to attaching by right-click.
 - [ ] VS1 Switch through every tab and back, open and close items: nothing looks different (S13: show and hide now done in one place, ui/visibility.js)
 - [ ] VS2 Draw > Categories, open an object, switch tabs and come back: the category cards and the sliders are where they were (S14: #categories and #drawControls are written in index.html)
 - [ ] RT1 Leave each tab somewhere (an open item, a scrolled list), go to another tab and back: each comes back as you left it (S10)
-<<<<<<< HEAD
-=======
->>>>>>> 8f8b0e03a019279a4fa554b3d50ff67474f04c30
 
 ## 3. Home and Help
 
 ## 4. Draw
 - [ ] PV1 Draw > Parametrics > Parametrics: in Select Pattern Variant the chosen variant is bold with a tick; choose the other and the tick moves (7 December)
-<<<<<<< HEAD
-=======
->>>>>>> 8f8b0e03a019279a4fa554b3d50ff67474f04c30
 
 ## 5. Figures
 All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
@@ -36,10 +30,6 @@ Layers and inserting
 Undo
 Points
 Welds
-<<<<<<< HEAD
-=======
-- [x] R5 Right-click near a scaffold (Template... > Artifacts): the scaffold stays and the other layer comes to it, even when the other layer is the chosen one
->>>>>>> 8f8b0e03a019279a4fa554b3d50ff67474f04c30
 - [x] L1 Line: Points slider (2 to 60): the line gets that many evenly spaced points; green points, the plus and welds use them; Final and the nail image show them. Size and Turn move the two ends about the middle; open the figure again and both sliders are back at 1 and 0 with the line where you left it (S38)
 - [x] L2 Weld to a Line's inner point, then change Points: the weld stays at the same fraction along the line (S38)
 - [ ] SP2 Circular Parabola, Circular Parabola (Multi), Chords in Ellipse, Pursuit: the plus, green points and right-click welds work on their spokes, rims, rings and sides (S42)
