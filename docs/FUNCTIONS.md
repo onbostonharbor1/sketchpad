@@ -2,14 +2,14 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-935 functions in ui, draw, classes, drawRegistry, node; 19 without a comment above them.
+947 functions in ui, draw, classes, drawRegistry, node; 20 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
 | `_m` | draw/drawUtilities.js:529 | the point half way between a and b (short name for midpoint). |
 | `acknowledge` | ui/errorChecklist.js:94 | write "Acknowledged: <key>" to today's error log. |
-| `activateCentroid` | ui/figures/figureCentroid.js:243 | Starts listening. |
-| `activateFigureInput` | ui/figures/figurePointer.js:333 | redraw() redraws the whole figure. |
+| `activateCentroid` | ui/figures/figureCentroid.js:244 | Starts listening. |
+| `activateFigureInput` | ui/figures/figurePointer.js:349 | redraw() redraws the whole figure. |
 | `activateGallerySubtab` | ui/gallery/galleryNav.js:177 | marks one Gallery subtab as active. |
 | `activateHomeSubtabButton` | ui/home/homeNav.js:135 | marks the subtab for a view as active. |
 | `activatePointPicker` | ui/interactor.js:160 | CORE PICKER LOGIC |
@@ -29,10 +29,11 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `adjustStartEnd` | draw/drawEllipse.js:158 | where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length. |
 | `allPairs` | draw/connectors.js:129 | every point joined to every other, each pair once. |
 | `alongCorners` | draw/curves.js:141 | n points spread evenly by distance round the closed outline through the corners given, starting at the first corner. |
+| `apartPoints` | ui/figures/figureWeldModel.js:159 | the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what newlyApart compares with afterwards. |
 | `appendErrorLog` | node/logAndEditorRequests.mjs:247 | TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's |
 | `appendManifestEntry` | node/writerRequests.mjs:106 | Adds one entry to the end of a manifest (a JSON array). |
 | `applyEditManifest` | ui/editManifestDialog.js:291 | sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild. |
-| `applyFollowerMove` | ui/figures/figureWeldMove.js:323 | Moves one follower point's layer by the canvas delta, by the follow rule in the header: its handle, or the whole layer. |
+| `applyFollowerMove` | ui/figures/figureWeldMove.js:422 | Moves one follower point's layer by the canvas delta, by the follow rule in the header: its handle, or the whole layer. |
 | `applyTheme` | ui/setUI.js:81 | sets the page's colour theme for the tab. |
 | `applyTransform` | draw/drawTransform.js:87 | Object space to canvas space: turn about the object-space origin (0, 0) by t.angle, then shift by (t.tx, t.ty). |
 | `applyValue` | ui/controls/widgets/rangeWidget.js:115 | sets the slider, its readout and the parameter to a new value (kept in range), then redraws. |
@@ -57,6 +58,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `armsOf` | ui/figures/figurePoints.js:106 | Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two corner handles, say -- when a weld is made at ... |
 | `armStep` | ui/undo.js:137 | a copy taken as the mouse or a key goes down on the controls. |
 | `armUndo` | ui/figures/figureUndo.js:111 | a copy taken as the mouse or a key goes down on the layer's controls. |
+| `armWeldedPartway` | ui/figures/figureWeldMove.js:397 | true if the straight arm the point sits on has another of its layer's welded points partway along it (heldOnArm). |
 | `assertDirectoryExists` | node/serviceFileHelpers.mjs:95 | Fail-fast directory existence check. |
 | `assertFileExists` | node/serviceFileHelpers.mjs:106 | Fail-fast file existence check. |
 | `assertFileName` | node/figureFiles.mjs:36 | refuses a name that cannot be a file name on Windows (< > : " \| ? *, or a leading or trailing dot or space). |
@@ -67,14 +69,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `axesOf` | ui/figures/alignmentGrid.js:49 | The grid's two directions for an angle in degrees: along (the direction of the horizontal lines) and across (of the vertical lines). |
 | `background` | draw/background.js:5 | fills the shared canvas with a colour and, if grid is true, draws a light grid over it. |
 | `beginStepPass` | ui/draw/drawStep.js:83 | a redraw is starting; count from zero again. |
-| `bendArm` | ui/figures/figureWeldMove.js:270 | Bends the arm a point sits on so the point moves by (dx, dy) on the canvas (planBend). |
-| `bendCost` | ui/figures/figureWeldMove.js:241 | How far the free end would have to move for the arm's point at t to land on `at`, or Infinity if the arm cannot bend. |
-| `bendingNail` | ui/figures/figureWelds.js:210 | for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH of the weld point that moves the arm's free end least, ... |
-| `bestStep` | ui/figures/figurePointer.js:231 | of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way. |
+| `bendArm` | ui/figures/figureWeldMove.js:358 | Bends the arm a point sits on so the point moves by (dx, dy) on the canvas (planBend): one end moves, or for an arm already welded partway along, both (pivot... |
+| `bendCost` | ui/figures/figureWeldMove.js:328 | How far the free end would have to move for the arm's point at t to land on `at`, or Infinity if the arm cannot bend. |
+| `bendingNail` | ui/figures/figureWelds.js:209 | for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH of the weld point that moves the arm's free end least, ... |
+| `bestStep` | ui/figures/figurePointer.js:247 | of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way. |
 | `bodyOf` | node/makeHelpPdf.mjs:41 | the inside of a page's body element. |
 | `boxOfFigure` | ui/figures/figureTemplates.js:181 | The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet. |
 | `breakApartLayer` | ui/figures/figureBreakApart.js:45 | Replaces the active layer's object with its pieces (Phase 7c). |
-| `bringWithinLayer` | ui/figures/figureWeldMove.js:416 | Moves a point onto canvas spot (x, y) without moving its layer as a whole (S39, joining two points of one object): by its handle, else by bending its arm. |
+| `bringWithinLayer` | ui/figures/figureWeldMove.js:522 | Moves a point onto canvas spot (x, y) without moving its layer as a whole (S39, joining two points of one object): by its handle, else by bending its arm. |
 | `buildAllToAllPairs` | draw/drawLinkedCircles.js:33 | every pair of circle numbers once, for the all-to-all link style. |
 | `buildCanvasThumbnailBase64` | ui/thumbnails.js:67 | Crops excess whitespace and scales the result to fit within w x h while MAINTAINING ASPECT RATIO. |
 | `buildCategoryDescriptor` | ui/categories.js:244 | Helper function to build a category descriptor array from a grouped data structure. |
@@ -112,7 +114,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `canUndoStep` | ui/undo.js:173 | canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items). |
 | `cardioidPoints` | draw/curves.js:95 | the heart, r = (1 + cos t) / 2: the epicycloid with one cusp, which sits at the centre c, the curve reaching r to the right. |
 | `categoriesOf` | node/libraryIndex.mjs:70 | the category folders of a library, in order. |
-| `centroidHit` | ui/figures/figureCentroid.js:157 | True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected. |
+| `centroidHit` | ui/figures/figureCentroid.js:158 | True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected. |
 | `changeLine` | draw/drawRegular.js:136 | an arm with points removed: truncate drops points from the start, shorten from the end, always leaving at least two. |
 | `checkClock` | draw/drawState.js:185 | throws if the drawing has run past its deadline. |
 | `checkDrawRegistry` | ui/registryCheck.js:98 | every problem in the whole draw registry, each naming its object. |
@@ -121,7 +123,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `checkManifestEntries` | node/maintain_manifests.mjs:215 | Looks for manifest entries that point at nothing, and categories that are listed but not there. |
 | `checkRegistryEntry` | ui/registryCheck.js:40 | every problem with one registry object (missing name, params, init, update or draw ...), as sentences. |
 | `chords` | draw/connectors.js:87 | within one array, point i joined to point i+skip. |
-| `chosenLayerCrossings` | ui/figures/figureMagic.js:56 | Every place where a line of the chosen layer crosses a line of another usable layer (figureNails.js layersTopFirst), guides left out: [{ x, y }]. |
+| `chosenLayerCrossings` | ui/figures/figureMagic.js:79 | Every place where a line of the chosen layer crosses a line of another usable layer (figureNails.js layersTopFirst), guides left out: [{ x, y }]. |
 | `circlePoints` | draw/drawLinkedCircles.js:22 | The numPoints points evenly spaced around one circle, in the same order and starting angle drawLinkedCircles() stitches from. |
 | `circularParabolaLines` | draw/drawRegular.js:194 | The lines a Circular Parabola stitches between: { spokes, rim }. |
 | `clamp01` | draw/background.js:110 | v kept between 0 and 1. |
@@ -141,6 +143,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `clearPatternsCaption` | ui/patterns/patternsNav.js:203 | empties the caption bar. |
 | `clearPlus` | ui/figures/figureWeldMarks.js:104 | (no comment) |
 | `clearTimings` | ui/instrument.js:70 | forgets every timing taken. |
+| `clientSpot` | ui/figures/figurePointer.js:155 | Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it. |
 | `clonePoints` | classes/linkedCircles.js:147 | Creates a deep-ish clone of an array of Points. |
 | `clonePoints` | classes/overlayClass.js:156 | Creates a deep-ish clone of an array of Points. |
 | `close` | ui/menuManager.js:104 | removes the open menu and stops listening for clicks outside it. |
@@ -158,14 +161,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `consumeLaunchIfForDraw` | ui/draw/draw.js:195 | the waiting launch request (from Home or Figures) if it is for the Draw tab, cleared once read; null otherwise. |
 | `consumeLaunchIfForFigures` | ui/figures/figures.js:198 | If Home launched this tab for a saved figure, clears the launch request and opens the figure. |
 | `convertParabPtsToLines` | draw/drawUtilities.js:91 | each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled). |
-| `coords` | ui/figures/figurePointer.js:136 | Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size). |
+| `coords` | ui/figures/figurePointer.js:146 | Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size). |
 | `copyActiveDrawObject` | ui/draw/drawActions.js:94 | opens a copy of the open object in a new subtab, with the same settings (Copy Object). |
 | `copyBuildDocs` | node/copyBuildDocs.mjs:151 | empty help/BuildDocs and fill it again from docs/. |
 | `copyFigureTab` | ui/figures/figuresSave.js:277 | Opens a copy of the figure in a new subtab. |
 | `copyFrom` | ui/undo.js:81 | the book's copy, or null (reported) if it cannot be made. |
 | `corner` | draw/connectors.js:78 | the curve stitch most used in the ideabook. |
-| `cornerAt` | ui/figures/figureCentroid.js:146 | the index of the box corner within reach of (x, y), or -1. |
-| `cornerPartners` | ui/figures/figureWelds.js:163 | A Parabola's two corner handles (line1_pt2 and line2_pt1, say) are two separate fields, independent by default (Phase 7's "fan/bowtie" finding): they only st... |
+| `cornerAt` | ui/figures/figureCentroid.js:147 | the index of the box corner within reach of (x, y), or -1. |
+| `cornerPartners` | ui/figures/figureWelds.js:162 | A Parabola's two corner handles (line1_pt2 and line2_pt1, say) are two separate fields, independent by default (Phase 7's "fan/bowtie" finding): they only st... |
 | `countStatusItems` | node/maintain_manifests.mjs:419 | Counts entries in an array that have a defined status property. |
 | `createArms` | draw/drawRegular.js:66 | the points along each line (the arms that get stitched), each trimmed by the truncate and shorten settings. |
 | `createEmptyFigure` | ui/figures/figureModel.js:97 | A new, empty figure. |
@@ -176,7 +179,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `createMenuItem` | ui/menuManager.js:78 | one menu item. |
 | `createNewCategory` | node/createFigureService.mjs:121 | Branch B — executed before Branch A when isNewCategory is true. |
 | `createNodes` | draw/createNodes.js:25 | the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter. |
-| `createOrJoinWeld` | ui/figures/figureWeldModel.js:63 | Joins the two points into one weld group, merging their groups if each already had one. |
+| `createOrJoinWeld` | ui/figures/figureWeldModel.js:65 | Joins the two points into one weld group, merging their groups if each already had one. |
 | `createParab` | draw/drawRegular.js:96 | two arms stitched point for point (stitcher), the shorter arm first. |
 | `createParabs` | draw/drawRegular.js:112 | Creates an array of parabolas by stitching together corresponding arms from two arrays. |
 | `createPatternFromActiveDrawObject` | ui/draw/drawActions.js:60 | writes the open Draw object, with its present settings, as a pattern script (Save as Pattern). |
@@ -186,9 +189,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `createPngFromActiveDrawObject` | ui/draw/drawActions.js:34 | saves the canvas as a PNG in the Gallery (Save as PNG). |
 | `createPrintNodes` | draw/drawUtilities.js:68 | CREATE PRINT NODES |
 | `crossHair` | draw/drawUnicorns.js:9 | a grey cross 40 pixels wide over each point, to mark it. |
+| `crossingMarksStale` | ui/figures/figureMagic.js:129 | True when the marks kept for this figure no longer match it, so a redraw on the mouse's release has something to show. |
 | `crossingOf` | draw/intersections.js:55 | where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null. |
-| `deactivateCentroid` | ui/figures/figureCentroid.js:407 | Removes all four listeners with one abort. |
-| `deactivateFigureInput` | ui/figures/figurePointer.js:522 | removes every listener with one abort, and the plus. |
+| `deactivateCentroid` | ui/figures/figureCentroid.js:408 | Removes all four listeners with one abort. |
+| `deactivateFigureInput` | ui/figures/figurePointer.js:563 | removes every listener with one abort, and the plus. |
 | `deactivateUndoKeys` | ui/figures/figureUndo.js:181 | (no comment) |
 | `declaredElement` | ui/uiUtilities.js:37 | the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ... |
 | `decodeEntities` | node/homeListRequests.mjs:74 | the few HTML entities a title is likely to hold. |
@@ -198,15 +202,15 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `deletePoint` | ui/figures/figurePoints.js:243 | Removes the point. |
 | `deleteSecondary` | ui/draw/secondaryObjects.js:55 | Deletes a secondary object for good: its file, its picture and its manifest entry (no archive copy). |
 | `deleteSecondaryObject` | node/secondaryRequests.mjs:173 | TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_<name>.png) and its manifest e... |
-| `deleteSelected` | ui/figures/figurePointer.js:267 | Delete on a selected green point or weld. |
+| `deleteSelected` | ui/figures/figurePointer.js:283 | Delete on a selected green point or weld. |
 | `deleteTab` | ui/draw/drawNav.js:176 | closes an object's subtab and shows its neighbour. |
 | `deriveHomeOriginFromPath` | ui/home/homeResults.js:189 | which tab an item belongs to, from its path (Patterns, Gallery, Utilities, Figures). |
 | `destroyHelpJsTree` | ui/helpTree.js:47 | Destroys any existing jsTree instance and unhooks events. |
-| `detachHandle` | ui/figures/figureWelds.js:592 | Phase A1: Alt-drag pulls a handle loose. |
+| `detachHandle` | ui/figures/figureWelds.js:647 | Phase A1: Alt-drag pulls a handle loose. |
 | `disableAllNextPrevOverlays` | ui/nextPrevOverlay.js:150 | Exists for API symmetry and future expansion. |
 | `disableNextPrevOverlay` | ui/nextPrevOverlay.js:133 | hides the Prev and Next overlay and forgets its handlers. |
 | `disarmInteractor` | ui/interactor.js:137 | 1. |
-| `discOnHandle` | ui/figures/figureWelds.js:414 | A point on handle h of the layer, found or made. |
+| `discOnHandle` | ui/figures/figureWelds.js:469 | A point on handle h of the layer, found or made. |
 | `dispatchService` | node/sketchpadService.mjs:156 | runs the request named, with its payload, through the table above. |
 | `displayPoint` | draw/drawUtilities.js:129 | Draws a circle on the canvas with a default radius of 2 and a default color of yellow. |
 | `displayUtilityResult` | ui/utilities/utilitiesDisplay.js:193 | shows a utility's result (HTML) in #text. |
@@ -216,10 +220,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawAParab` | draw/drawRegular.js:129 | stitches the corner made by two lines (line1 start to end, then line2) and draws it. |
 | `drawBook` | ui/draw/drawUndo.js:50 | the subtab's book for ui/undo.js, or null if the subtab does not hold an object (the Categories subtab). |
 | `drawCategories` | ui/patterns/patternCategories.js:29 | the distinct, non-empty category names of the draw registry's objects, in the order they first appear. |
-| `drawCentroid` | ui/figures/figureCentroid.js:175 | Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer. |
+| `drawCentroid` | ui/figures/figureCentroid.js:176 | Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer. |
 | `drawCircle` | draw/drawUtilities.js:148 | a stroked circle (not filled). |
 | `drawCircularParabola` | draw/drawRegular.js:215 | Circular Parabola: arms taken round the ring of nodes, each stitched to the next. |
-| `drawCrossingMarks` | ui/figures/figureMagic.js:90 | A small purple ring with a cross on each crossing of the chosen layer, on the main canvas. |
+| `drawCrossingMarks` | ui/figures/figureMagic.js:171 | The crossing marks of the chosen layer, on the main canvas: a ring with a cross where a right-click welds, a hollow ring where it would not. |
 | `drawCycloid` | draw/drawUnicorns.js:25 | Cycloid: the ring of nodes joined by the times-table rule, numCycloids loops. |
 | `drawEnd` | draw/drawEllipse.js:70 | Draws the taper-down phase at the end of the pattern. |
 | `drawEndEased` | draw/drawEllipse.js:130 | the taper-out with eased spans, the mirror of drawStartEased. |
@@ -241,7 +245,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawManyParabs` | draw/drawUtilities.js:104 | draws each parabola of a list (3-point corners have their middle point doubled first). |
 | `drawMysticRose` | draw/drawUnicorns.js:52 | Mystic Rose: every node joined to every other node. |
 | `drawNodes` | draw/drawUtilities.js:186 | joins the nodes in order round the ring, the last back to the first: the outline of the shape. |
-| `drawOtherHandles` | ui/figures/figureDraw.js:174 | Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi... |
+| `drawOtherHandles` | ui/figures/figureDraw.js:177 | Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi... |
 | `drawPairs` | draw/drawUtilities.js:799 | draw the lines a connector returned (draw/connectors.js). |
 | `drawParab` | draw/drawRegular.js:167 | PURPOSE - Build two arms from two lines and stitch them into a parabola. |
 | `drawParabs` | draw/drawUtilities.js:114 | draws the stitch lines of each parabola, leaving out the last thing.truncate lines. |
@@ -276,7 +280,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `editUtilitiesManifestItem` | ui/utilities/utilitiesActions.js:21 | opens Edit Manifest for the utility shown (title, status). |
 | `ellipsePoints` | draw/curves.js:132 | an ellipse of half-width r and half-height r * ratio. |
 | `enableNextPrevOverlay` | ui/nextPrevOverlay.js:102 | Args: spec = { targetEl: <HTMLElement>, |
-| `endIsHeld` | ui/figures/figureWeldMove.js:171 | True if handle h of the layer must stay where it is while one of its arms bends (S37): it has already moved this pass, another of the layer's own handles sit... |
+| `endIsHeld` | ui/figures/figureWeldMove.js:176 | True if handle h of the layer must stay where it is while one of its arms bends (S37): it has already moved this pass, another of the layer's own handles sit... |
 | `endStepPass` | ui/draw/drawStep.js:92 | a redraw has finished; bring the slider and the readout up to date (the number of lines can change when a setting changes). |
 | `ensureArray` | ui/menuManager.js:45 | value if it is an array; throws otherwise. |
 | `ensureGalleryCacheLoaded` | ui/gallery/gallery.js:95 | reads the lists of the three Gallery areas (Ideabook, Patterns, Scripts). |
@@ -304,6 +308,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `extractHeaderNotes` | ui/notes.js:20 | the header comment at the top of a file's text, for the Notes popup. |
 | `fetchJson` | ui/thumbnailMaker.js:144 | a JSON file's contents, or null if it cannot be read. |
 | `figureBook` | ui/figures/figureUndo.js:80 | the figure subtab's book for ui/undo.js (see its header): the stacks live in the subtab's state, a copy is the whole figure, and putting one back rebuilds th... |
+| `figureKey` | ui/figures/figureMagic.js:114 | A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose... |
 | `figureThumb` | ui/thumbnailSettings.js:120 | where a figure's thumbnail picture is. |
 | `fileNameFor` | node/artifactRequests.mjs:32 | a title made safe as a file name: letters, digits, - and _ kept, anything else becomes _. |
 | `fillFlatOptions` | ui/figures/figureFlatten.js:278 | the flattened artifacts at the end of Template...'s Artifacts group (each marked with the class flat, so a refill replaces them). |
@@ -311,8 +316,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `fillPanel` | ui/scriptHistory.js:81 | reads the script's saved versions from VS Code's history and lists them, each with Run and Compare. |
 | `filterControlsByActiveGroups` | ui/controls/builders/groupFilter.js:38 | Get the schema (controls definitions) |
 | `findAttachPoints` | ui/figures/figureFlatten.js:107 | crossings, and the extra points given, closer together than 1 px counted once. |
-| `findDropTarget` | ui/figures/figureWelds.js:455 | The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad... |
-| `findHandleIndex` | ui/figures/figureWeldMove.js:124 | Matching by position (to a millionth of a pixel) rather than by name works for every object without a table of field names: an arm's a and b are the object's... |
+| `findDropTarget` | ui/figures/figureWelds.js:510 | The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad... |
+| `findHandleIndex` | ui/figures/figureWeldMove.js:128 | Matching by position (to a millionth of a pixel) rather than by name works for every object without a table of field names: an arm's a and b are the object's... |
 | `findHistory` | node/scriptHistoryRequests.mjs:71 | The history folder and entries for one file, or null when VS Code has none. |
 | `findIntersections` | draw/intersections.js:70 | see the header. |
 | `findMissingThumbnails` | ui/thumbnailMaker.js:191 | Asks for each picture file. |
@@ -321,13 +326,13 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `flatEntry` | ui/utilities/utilitiesArtifacts.js:70 | a flattened artifact as a registry-shaped entry with its own params, so it is pictured and shown like the built-in ones. |
 | `flatParams` | ui/figures/figureFlatten.js:266 | the params a layer of one flattened artifact starts with. |
 | `flattenFigure` | ui/figures/figureFlatten.js:174 | Asks for a name, flattens the figure's visible non-guide layers and saves the result. |
-| `followTiedHandle` | ui/figures/figureWeldMove.js:384 | The driving layer's own other handle at a tied corner (a Parabola's line1_pt2 and line2_pt1, say): moves just that handle, never the layer, which the user is... |
-| `followWithinLayer` | ui/figures/figureWeldMove.js:395 | a point of a layer moves by (dx, dy) without its layer shifting (S39): by its handle, if it sits on one that has not already moved this pass, else by bending... |
+| `followTiedHandle` | ui/figures/figureWeldMove.js:490 | The driving layer's own other handle at a tied corner (a Parabola's line1_pt2 and line2_pt1, say): moves just that handle, never the layer, which the user is... |
+| `followWithinLayer` | ui/figures/figureWeldMove.js:501 | a point of a layer moves by (dx, dy) without its layer shifting (S39): by its handle, if it sits on one that has not already moved this pass, else by bending... |
 | `formatRebuildReportShared` | ui/rebuildSync.js:59 | a rebuild's report as text for the panel: problems first, then what was added. |
 | `formatTimings` | ui/instrument.js:82 | The slowest entries first, then every entry in the order it started. |
 | `freeFileName` | node/serviceFileHelpers.mjs:124 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
 | `galleryThumb` | ui/thumbnailSettings.js:115 | where a gallery item's thumbnail picture is. |
-| `geometry` | ui/figures/figureCentroid.js:110 | Where everything is, in canvas pixels, or null when the active layer has no centroid right now (none, hidden, nothing drawn, Show All). |
+| `geometry` | ui/figures/figureCentroid.js:111 | Where everything is, in canvas pixels, or null when the active layer has no centroid right now (none, hidden, nothing drawn, Show All). |
 | `getCanvasCoords` | ui/interactor.js:185 | where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller). |
 | `getCurrentCategory` | ui/gallery/galleryState.js:48 | the category shown. |
 | `getCurrentCategory` | ui/patterns/patternsState.js:33 | Getters |
@@ -363,20 +368,21 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getTinyMceConfig` | ui/helpEditor.js:63 | Returns a TinyMCE init config object. |
 | `getUtilitiesCache` | ui/utilities/utilities.js:69 | the Tools and Lab lists, each as { category: [entries] }. |
 | `getUtilitiesCaptionMenuItems` | ui/utilities/utilitiesCommands.js:124 | the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...). |
-| `greenAt` | ui/figures/figureWelds.js:132 | (no comment) |
+| `greenAt` | ui/figures/figureWelds.js:131 | (no comment) |
 | `groupBySpot` | ui/figures/figureImage.js:60 | Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group. |
 | `groupEntriesByCategory` | ui/draw/drawCategories.js:64 | the entries grouped by category, categories and entries in alphabetical order. |
 | `groupHomeEntriesByStatus` | ui/home/homeManifest.js:111 | the Home list grouped by status ({ Queue: [...], fix: [...] }). |
 | `growingChords` | draw/connectors.js:103 | round a loop, point i joined to point i + skip0 + i*grow. |
-| `handleAt` | ui/figures/figurePointer.js:153 | The handle of the layer within the interactor's grab distance of (x, y), or -1. |
+| `handleAt` | ui/figures/figurePointer.js:169 | The handle of the layer within the interactor's grab distance of (x, y), or -1. |
 | `handleDispatch` | node/sketchpadServer.mjs:200 | DESCRIPTION Reads JSON request body, calls dispatchService(), and returns the result as JSON. |
 | `handleNameOf` | ui/figures/figurePoints.js:226 | The name of handle number h, from the object's handleNames (a list, or a prefix such as "circle" for circle1, circle2 ...). |
 | `handleRequest` | node/sketchpadServer.mjs:162 | DESCRIPTION Main HTTP router. |
-| `handleSpot` | ui/figures/figurePointer.js:173 | The canvas spot of handle h of a layer. |
+| `handleSpot` | ui/figures/figurePointer.js:189 | The canvas spot of handle h of a layer. |
 | `handleTabChange` | ui/setUI.js:238 | --- Tab Handling Logic --- |
 | `hasUnsavedChanges` | ui/figures/figureModel.js:126 | True when closing this figure subtab would lose work. |
-| `hasWeldTargetNear` | ui/figures/figureWelds.js:479 | true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something. |
-| `heldElsewhere` | ui/figures/figureWeldMove.js:254 | True if the point's layer has a welded point in some other weld than the point's own: shifting that layer whole would carry the other weld along, so it is a ... |
+| `hasWeldTargetNear` | ui/figures/figureWelds.js:534 | true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something. |
+| `heldElsewhere` | ui/figures/figureWeldMove.js:341 | True if the point's layer has a welded point in some other weld than the point's own: shifting that layer whole would carry the other weld along, so it is a ... |
+| `heldOnArm` | ui/figures/figureWeldMove.js:204 | The fractions along the arm of the layer's welded points that sit on it partway (not at a handle end, which endIsHeld covers), other than the point at t itself. |
 | `hideHelp` | ui/overlay.js:109 | hides the help overlay. |
 | `hideOffcanvas` | ui/offcanvas.js:93 | slides the side panel out and removes its backdrop. |
 | `historyRoot` | node/scriptHistoryRequests.mjs:41 | The folder VS Code keeps its local history in, on this computer. |
@@ -422,7 +428,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `isTemplate` | ui/figures/figureTemplates.js:174 | true for a template object. |
 | `isTemplateLayer` | ui/figures/figureModel.js:184 | layerLabel(figure, index) Template layers (guides and scaffolds) go by letters (Phase A4). |
 | `itemsOf` | node/libraryIndex.mjs:83 | the items of one category folder, as list entries. |
-| `joinWithinObject` | ui/figures/figureWelds.js:245 | S39 (Barry, 6 December: joining two points of the same object is true for all objects). |
+| `joinWithinObject` | ui/figures/figureWelds.js:247 | S39 (Barry, 6 December: joining two points of the same object is true for all objects). |
 | `keepScroll` | ui/uiUtilities.js:106 | Keeps a long view's reading place (2026-12-04). |
 | `keptScale` | draw/drawTransform.js:69 | A fresh identity transform: no turn, no shift. |
 | `launchDetached` | node/logAndEditorRequests.mjs:208 | Starts a command detached from this service. |
@@ -432,7 +438,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `layerTransform` | ui/figures/figurePoints.js:175 | The transform of layer number i of the figure, or null. |
 | `letterName` | ui/figures/figureModel.js:188 | (no comment) |
 | `limaconPoints` | draw/curves.js:102 | r = (1 + loop cos t) / (1 + loop). |
-| `lineChoices` | ui/figures/figurePointer.js:206 | The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line. |
+| `lineChoices` | ui/figures/figurePointer.js:222 | The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line. |
 | `lineDiff` | ui/scriptHistory.js:45 | The lines of both texts in order, each marked as kept (" "), removed ("-") or added ("+"). |
 | `linePoints` | draw/shapers.js:61 | steps+1 points evenly spaced from a to b, both ends included. |
 | `linesNear` | ui/figures/figureNails.js:135 | For a right-click weld: every usable layer one of whose lines passes within radius of (x, y), top first, each with its nearest such line: [{ layer, arm, d }]. |
@@ -483,23 +489,24 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `manifestRoots` | node/safePaths.mjs:33 | the absolute paths of the folders that may hold manifests. |
 | `mapPoint` | draw/drawTransform.js:199 | being drawn (drawState.transform). |
 | `mapTabIdToKey` | ui/setUI.js:68 | a tab button's id as the tab's name ("draw-tab" gives "draw"). |
+| `markChosen` | ui/controls/widgets/accordionWidget.js:230 | marks each row whose item says it is the current choice (class is-chosen; the tick comes from the style sheet). |
 | `markdownToHtml` | node/copyBuildDocs.mjs:65 | a Markdown document as the HTML of a page body. |
 | `markFarthest` | draw/shapers.js:261 | the working part of simplified. |
 | `markListsForRedraw` | ui/thumbnailSettings.js:94 | Each tab that lists its items with pictures builds its list again the next time it is opened (the same needsUpdate flag a manifest rebuild uses). |
-| `markNail` | ui/figures/figurePointer.js:312 | a click on a nail: a green point there (or the one already there), selected, and its layer chosen. |
+| `markNail` | ui/figures/figurePointer.js:328 | a click on a nail: a green point there (or the one already there), selected, and its layer chosen. |
 | `markSelectedThumbnail` | ui/thumbnails.js:7 | thumbnails.js Thumbnail grids (draw, mark the selected one) and making a cropped canvas thumbnail. |
 | `markTabClean` | ui/draw/drawNav.js:259 | clears a subtab's changed mark. |
 | `markTabDirty` | ui/draw/drawNav.js:239 | marks a subtab as changed since it was opened (a mark on its label). |
 | `measureParametricBounds` | draw/drawParametrics.js:178 | Evaluates the curve functions across all sample points to find the mathematical min/max bounding box. |
-| `memberHandle` | ui/figures/figureWeldMove.js:292 | The index of the object's own handle a point sits on, or -1: a handle point's h, or for an anchored point at either end of a straight arm (t = 0 or 1), the h... |
+| `memberHandle` | ui/figures/figureWeldMove.js:382 | The index of the object's own handle a point sits on, or -1: a handle point's h, or for an anchored point at either end of a straight arm (t = 0 or 1), the h... |
 | `mesh` | draw/connectors.js:151 | a grid given as rows (an array of arrays of points). |
 | `midpoint` | draw/drawUtilities.js:525 | the point half way between a and b. |
 | `mirrored` | draw/shapers.js:141 | every point reflected across the line through a and b. |
-| `moveAlong` | ui/figures/figurePointer.js:248 | Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back. |
+| `moveAlong` | ui/figures/figurePointer.js:264 | Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back. |
 | `moveCanvasTo` | ui/scriptRunner.js:214 | attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes). |
 | `moved` | draw/shapers.js:54 | a copy of point p at (x, y). |
-| `moveDiscOnto` | ui/figures/figureWeldMove.js:364 | Moves a point's layer so the point lands on (x, y), canvas space: a right-click weld brings each joining layer's nail onto the weld point this way (figureWel... |
-| `moveFollowerHandle` | ui/figures/figureWeldMove.js:141 | The delta is in canvas pixels but handles are stored in object space, so: handle to canvas, add the delta, back to object space. |
+| `moveDiscOnto` | ui/figures/figureWeldMove.js:470 | Moves a point's layer so the point lands on (x, y), canvas space: a right-click weld brings each joining layer's nail onto the weld point this way (figureWel... |
+| `moveFollowerHandle` | ui/figures/figureWeldMove.js:145 | The delta is in canvas pixels but handles are stored in object space, so: handle to canvas, add the delta, back to object space. |
 | `moveHandle` | ui/interactor.js:213 | The one place a handle is moved, by drag or by arrow key. |
 | `nailImage` | ui/figures/figureImage.js:98 | The nails drawn on a new canvas (not the page's), scaled so the longer side of the nails' box fills IMAGE_SIZE less the margins. |
 | `nailIndexNear` | ui/figures/figureNails.js:79 | the nail index nearest a fraction t along the arm (a point left between nails by a step-count change counts as on the nearer one). |
@@ -512,6 +519,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `neighbours` | ui/figures/figureNails.js:158 | The nail indices either side of nail i: [before, after], either null at the end of an open line. |
 | `newBounds` | draw/drawTransform.js:207 | An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four. |
 | `newLayerFields` | ui/figures/figureModel.js:165 | The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer). |
+| `newlyApart` | ui/figures/figureWeldModel.js:165 | (no comment) |
 | `newTransform` | draw/drawTransform.js:73 | (no comment) |
 | `nextFigureTabId` | ui/figures/figureModel.js:152 | Smallest "tab-figure-N" id not used in the tabs object. |
 | `nextTemplateLetter` | ui/figures/figureModel.js:195 | The lowest letter not held by a template layer that still exists. |
@@ -533,7 +541,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `onHelpTreeNodeSelected` | ui/helpTree.js:302 | jsTree selection handler. |
 | `onNext` | ui/patterns/patternsDisplay.js:165 | shows the pattern after the current one (the last wraps to the first). |
 | `onPrev` | ui/patterns/patternsDisplay.js:137 | shows the pattern before the current one (the first wraps to the last). |
-| `onTheCanvas` | ui/figures/figurePointer.js:144 | True when the event is over the drawing canvas, not a panel or menu. |
+| `onTheCanvas` | ui/figures/figurePointer.js:160 | True when the event is over the drawing canvas, not a panel or menu. |
 | `onUtilityItemClick` | ui/utilities/utilitiesDisplay.js:87 | runs the utility clicked in a categories frame. |
 | `onWhichLine` | ui/figures/figureFlatten.js:155 | [segment index, t] for the line a point lies on, or null. |
 | `open` | ui/menuManager.js:122 | shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes the menu. |
@@ -550,7 +558,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openSavedFigure` | ui/figures/figuresSave.js:192 | Reads the file, makes a new figure subtab for it and rebuilds the live objects. |
 | `openScriptHistory` | ui/scriptHistory.js:72 | the side panel of a script's saved versions. |
 | `openSweepPanel` | ui/draw/drawSweep.js:126 | The side panel: setting, from, to, how many, Sweep. |
-| `otherLayerHandleAt` | ui/figures/figurePointer.js:163 | The first layer other than the chosen one, top first, with a handle at (x, y). |
+| `otherLayerHandleAt` | ui/figures/figurePointer.js:179 | The first layer other than the chosen one, top first, with a handle at (x, y). |
 | `outside` | draw/shapers.js:307 | only the points outside the shape (a hole left in a pattern). |
 | `page` | node/copyBuildDocs.mjs:144 | a complete help page around a body. |
 | `pagesIn` | node/makeHelpPdf.mjs:30 | the .html files of a help folder, each { file, title }, A to Z by title. |
@@ -566,14 +574,14 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `pictureOf` | ui/draw/drawSweep.js:100 | One picture of the open object with some settings changed (overrides is { key: value, ... |
 | `pictureOfEntry` | ui/thumbnailMaker.js:293 | draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the... |
 | `placeOf` | ui/errorReport.js:98 | The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104"). |
-| `planBend` | ui/figures/figureWeldMove.js:207 | How to bend a straight arm so its point at fraction t lands on `at` (canvas space): { h, dx, dy, cost }, the handle to move, by how much on the canvas, and h... |
+| `planBend` | ui/figures/figureWeldMove.js:248 | How to bend a straight arm so its point at fraction t lands on `at` (canvas space): { moves: [{ h, dx, dy }], cost, kind }, the handles to move and by how mu... |
 | `pointAtArcLength` | draw/drawEllipse.js:260 | Given cumulative arc-lengths (S) and corresponding points (X), returns the interpolated point at the specified arc length. |
-| `pointByN` | ui/figures/figureWeldModel.js:40 | the figure's point with number n, or null. |
-| `pointOnNail` | ui/figures/figureWelds.js:198 | the layer's point on that spot (any kind), or a new one on nail i of the arm. |
+| `pointByN` | ui/figures/figureWeldModel.js:42 | the figure's point with number n, or null. |
+| `pointOnNail` | ui/figures/figureWelds.js:197 | the layer's point on that spot (any kind), or a new one on nail i of the arm. |
 | `pointPickerDotId` | ui/controls/shared/helpers.js:9 | Generate a unique dot ID for point picker overlays |
 | `polygonPoints` | draw/curves.js:169 | a regular polygon of the given number of sides, corners on a circle of radius r, the first corner at the top, n points spread round its sides. |
 | `polyline` | draw/connectors.js:140 | each point joined to the next. |
-| `polyline` | ui/figures/figureMagic.js:40 | The arm as a list of canvas points. |
+| `polyline` | ui/figures/figureMagic.js:63 | The arm as a list of canvas points. |
 | `positionMenu` | ui/menuManager.js:87 | places the menu just below the button that opened it, or to its right when opensRight is set. |
 | `prepareCategoryFolder` | node/writerRequests.mjs:31 | Finds <rootDir>/<category>, makes its images/ folder if it is missing, and checks its manifest.json exists. |
 | `prepareSharedCanvas` | ui/thumbnailMaker.js:275 | Puts the shared canvas in #sketchpad on a white page, as running a script does. |
@@ -588,7 +596,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `processGalleryScripts` | node/maintain_manifests.mjs:117 | Scans the gallery/Scripts directory and updates local manifests. |
 | `processPatterns` | node/maintain_manifests.mjs:84 | Scans the patterns directory and updates local manifest.json files. |
 | `processUtilities` | node/maintain_manifests.mjs:180 | Scans Utilities/Tools and Utilities/Lab directories for script files. |
-| `propagateAfterChange` | ui/figures/figureWeldMove.js:448 | Compares the welded points of layerIndex against snapshot (from snapshotWeldMembers, taken before the change) and walks the weld graph outward for every one ... |
+| `propagateAfterChange` | ui/figures/figureWeldMove.js:554 | Compares the welded points of layerIndex against snapshot (from snapshotWeldMembers, taken before the change) and walks the weld graph outward for every one ... |
 | `ptsOnLine` | draw/drawUtilities.js:611 | PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform. |
 | `ptsOnStraightLine` | draw/drawUtilities.js:620 | --- base helper: straight interpolation --- |
 | `purge` | ui/errorChecklist.js:86 | write "Purged: <key>" for each key, so those errors no longer appear, even with Show all. |
@@ -627,6 +635,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `refreshInteractor` | ui/interactor.js:122 | Redraws the handles of the armed object. |
 | `refreshPoints` | ui/figures/figurePoints.js:268 | Recomputes where each anchored point is from its layer's current geometry, keeping its fraction t. |
 | `refreshUtilitiesFromManifestEdit` | ui/utilities/utilities.js:188 | reads the Utilities and Home lists again after an edit. |
+| `refusalFor` | ui/figures/figureWelds.js:443 | why every way of making the weld failed. |
 | `regenerateThumbnails` | ui/thumbnailMaker.js:161 | Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones"). |
 | `registerTemplates` | ui/figures/figureTemplates.js:165 | adds the template objects to the draw registry (for Figures only). |
 | `registerUndoKeys` | ui/undo.js:236 | Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab). |
@@ -640,7 +649,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `rememberDrawStep` | ui/draw/drawUndo.js:87 | call before a change; key as in ui/undo.js. |
 | `rememberForUndo` | ui/figures/figureUndo.js:97 | Call at the start of an action, before anything changes. |
 | `rememberStep` | ui/undo.js:115 | Call at the start of an action, before anything changes. |
-| `removeFromWeld` | ui/figures/figureWeldModel.js:101 | Drops point n out of its weld group, dissolving the group if that leaves fewer than two members. |
+| `removeFromWeld` | ui/figures/figureWeldModel.js:103 | Drops point n out of its weld group, dissolving the group if that leaves fewer than two members. |
 | `removePointPickerDots` | ui/controls/shared/helpers.js:16 | Remove all point picker dots from a container |
 | `render` | ui/interactor.js:222 | CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted. |
 | `renderCategories` | ui/categories.js:62 | Render an array of category frames into the specified target container. |
@@ -685,7 +694,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `restoreHomeTab` | ui/home/home.js:135 | shows the Home tab again in the view it was left in. |
 | `restorePatternsTab` | ui/patterns/patterns.js:134 | shows the Patterns tab again as it was left. |
 | `restoreTab` | ui/setUI.js:107 | Lifecycle: Restore & Init |
-| `restoreTrial` | ui/figures/figureWeldMove.js:631 | (no comment) |
+| `restoreTrial` | ui/figures/figureWeldMove.js:737 | (no comment) |
 | `restoreUtilityTab` | ui/utilities/utilities.js:156 | shows the Utilities tab again as it was left. |
 | `retryWhileBusy` | node/serviceFileHelpers.mjs:76 | On Windows a rename or delete fails for a moment when another program has the file open (VS Code, Windows Defender, the search indexer): EPERM, EBUSY or EACCES. |
 | `reversed` | draw/shapers.js:86 | the same points in the opposite order. |
@@ -725,11 +734,11 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `scriptShowing` | ui/scriptUndo.js:122 | the scriptInfo setUndoScript was last given, or null (the tests read the live params through it). |
 | `scriptUndoMenuItems` | ui/scriptUndo.js:139 | the Edit group for a caption menu, or nothing when the script showing has no scriptInfo (its menu is then as before). |
 | `selectLayer` | ui/figures/figureLayers.js:366 | Makes a layer active (a click on its number in the strip). |
-| `selectPoint` | ui/figures/figurePointer.js:299 | selects a green point or weld and says so in the caption. |
+| `selectPoint` | ui/figures/figurePointer.js:315 | selects a green point or weld and says so in the caption. |
 | `sendCorsPreflight` | node/sketchpadServer.mjs:323 | DESCRIPTION Responds to browser CORS preflight for POST /dispatch. |
 | `sendJson` | node/sketchpadServer.mjs:300 | DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access. |
 | `sendSave` | ui/figures/figuresSave.js:103 | One round trip. |
-| `setAccordionControl` | ui/controls/widgets/accordionWidget.js:10 | an accordion (sections that open and close) holding buttons or items, for one control. |
+| `setAccordionControl` | ui/controls/widgets/accordionWidget.js:17 | an accordion (sections that open and close) holding buttons or items, for one control. |
 | `setActiveItem` | ui/categories.js:270 | Marks the clicked item as active within the rendered frame. |
 | `setActiveTab` | ui/setUI.js:57 | Helpers |
 | `setButtonControl` | ui/controls/widgets/buttonWidget.js:8 | Resolve the action function (fail-fast) |
@@ -798,6 +807,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setUtilityCategories` | ui/utilities/utilitiesDisplay.js:39 | the categories view of Tools or Lab: a frame per category. |
 | `setUtilitySubtabs` | ui/utilities/utilitiesNav.js:97 | builds the Utilities subtab bar. |
 | `setVariantAndRedraw` | drawRegistry/parametrics.js:74 | switch the Parametrics curve to another variant (Four Circles, Four Ended ...) and draw it again. |
+| `shortOfNails` | ui/figures/figureWelds.js:429 | the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH): which layer, and what to do about it. |
 | `showArtifact` | ui/utilities/utilitiesArtifacts.js:84 | one artifact on the canvas, with its controls and handles. |
 | `showArtifactList` | ui/utilities/utilitiesArtifacts.js:42 | a card of the built-in artifacts, a picture each, and a second card, Flattened, of the templates flattened from figures (figureFlatten.js), when there are any. |
 | `showBar` | ui/errorReport.js:117 | The error bar |
@@ -829,11 +839,11 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showScriptsCategories` | ui/gallery/galleryNav.js:277 | the gallery Scripts view: a frame per category of scripts. |
 | `showSecondaryOffcanvas` | ui/draw/drawNav.js:340 | the side panel listing an object's saved settings; choosing one opens it. |
 | `showSelectedPattern` | ui/patterns/patternsDisplay.js:75 | runs one pattern of a category on the canvas and sets the caption. |
-| `showWeldNotice` | ui/figures/figurePointer.js:113 | A short-lived note in the caption bar (a weld made, a move refused, what is selected). |
+| `showWeldNotice` | ui/figures/figurePointer.js:116 | A note in the caption bar (a weld made or refused, a move refused, what is selected). |
 | `simplified` | draw/shapers.js:249 | drop points that change nothing. |
-| `slideWeldPoint` | ui/figures/figureWeldMove.js:586 | Phase A4: moves a weld point along one of its lines to nail i. |
+| `slideWeldPoint` | ui/figures/figureWeldMove.js:692 | Phase A4: moves a weld point along one of its lines to nail i. |
 | `snapshotOfFigure` | ui/figures/figureModel.js:118 | The figure as text, for telling whether it changed since it was last saved or opened. |
-| `snapshotWeldMembers` | ui/figures/figureWeldMove.js:99 | The current canvas position of every welded disc on one layer, taken just before that layer is about to change. |
+| `snapshotWeldMembers` | ui/figures/figureWeldMove.js:103 | The current canvas position of every welded disc on one layer, taken just before that layer is about to change. |
 | `snapToAlignmentGrid` | ui/figures/alignmentGrid.js:131 | at: a place in canvas space. |
 | `sortCaseInsensitive` | node/generateHelpManifest.mjs:62 | compares two names ignoring upper and lower case, for sorting. |
 | `spacingFractions` | draw/shapers.js:190 | where n points go along a path, as fractions of its length from 0 to 1, when the gap between neighbours grows smoothly from smallest at `centre` (a fraction ... |
@@ -845,7 +855,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `statusForError` | node/sketchpadServer.mjs:93 | A plain Error thrown by a handler for bad input has no system error code and says what is wrong with the request. |
 | `stepAlong` | ui/figures/figureNails.js:180 | The neighbouring nail of nail i that lies in the direction (vx, vy) -- an arrow key, or the way the mouse is going -- or null if neither does. |
 | `stepLayer` | ui/draw/drawStep.js:74 | called by the figure redraw before each layer draws. |
-| `stepSelected` | ui/figures/figurePointer.js:286 | an arrow key on a selected green point or weld. |
+| `stepSelected` | ui/figures/figurePointer.js:302 | an arrow key on a selected green point or weld. |
 | `stitcher` | draw/drawUtilities.js:585 |    returns an array of lines |
 | `stitchPairs` | draw/ringObject.js:73 | the stitch lines for a list of points, by the stitch setting; none for "none". |
 | `stopClock` | draw/drawState.js:179 | the drawing has finished; no limit applies until the next start. |
@@ -872,7 +882,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `timesTable` | draw/connectors.js:117 | round a loop of n points, point i joined to point (i*factor) mod n. |
 | `titleOf` | node/copyBuildDocs.mjs:137 | the first heading of a Markdown document, else the fallback. |
 | `toCanvas` | ui/interactor.js:198 | Handles live in object space. |
-| `toggleAccordionSection` | ui/controls/widgets/accordionWidget.js:223 | Opens a closed section (and closes the others, so one section is open at a time) or closes an open one. |
+| `toggleAccordionSection` | ui/controls/widgets/accordionWidget.js:241 | Opens a closed section (and closes the others, so one section is open at a time) or closes an open one. |
 | `toggleIdeabookScript` | ui/gallery/galleryResults.js:326 | Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right. |
 | `toHexColor` | ui/controls/widgets/colorWidget.js:51 | Any CSS color text as "#rrggbb". |
 | `toObject` | ui/interactor.js:203 | canvas coordinates as the armed object's own coordinates (back through its layer transform). |
@@ -881,17 +891,17 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `toSafeName` | node/createFigureService.mjs:250 | Helpers |
 | `translated` | draw/shapers.js:119 | every point moved by dx, dy. |
 | `translateTransform` | draw/drawTransform.js:133 | The same transform, moved (dx, dy) canvas pixels. |
-| `translateWholeLayer` | ui/figures/figureWeldMove.js:155 | The fallback for a node with no real handle of its own. |
-| `travellingHandles` | ui/figures/figureWelds.js:490 | the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings. |
+| `translateWholeLayer` | ui/figures/figureWeldMove.js:159 | The fallback for a node with no real handle of its own. |
+| `travellingHandles` | ui/figures/figureWelds.js:545 | the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings. |
 | `treeData` | ui/home/homeHelp.js:94 | the jsTree nodes. |
-| `trialState` | ui/figures/figureWeldMove.js:621 | Phase A4: try a move and take it back if it pulls a weld apart. |
+| `trialState` | ui/figures/figureWeldMove.js:727 | Phase A4: try a move and take it back if it pulls a weld apart. |
 | `trimmedRange` | draw/drawRegular.js:476 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
 | `undoDraw` | ui/draw/drawUndo.js:105 | undoDraw / redoDraw: one step back or forward. |
 | `undoFigure` | ui/figures/figureUndo.js:157 | Undo: the figure now goes to future, the last copy in past comes back. |
 | `undoMenuItems` | ui/undo.js:220 | The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do. |
 | `undoScript` | ui/scriptUndo.js:128 | undoScript / redoScript: one step back or forward. |
 | `undoStep` | ui/undo.js:188 | Undo: a copy of the state now goes to future, the last copy in past comes back. |
-| `unmetWelds` | ui/figures/figureWeldModel.js:138 | (no comment) |
+| `unmetWelds` | ui/figures/figureWeldModel.js:140 | (no comment) |
 | `updateFigureButtons` | ui/figures/figuresNav.js:293 | The left command area. |
 | `updateLayerInfo` | ui/figures/figureLayerPanel.js:247 | Fills the "Layer N . |
 | `updateReadout` | ui/draw/drawStep.js:109 | slider range and position, and the words under it. |
@@ -906,15 +916,16 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `validateOpenSecondaryTabs` | ui/draw/drawNav.js:277 | closes any open saved-settings subtab whose file has gone (archived or deleted). |
 | `walkFindManifestJson` | node/maintain_manifests.mjs:330 | Recursively searches a directory for manifest.json files. |
 | `walkFindManifests` | node/manifestRequests.mjs:389 | every manifest.json under a folder, node_modules skipped. |
-| `walkWelds` | ui/figures/figureWeldMove.js:484 | One walk of the weld graph for propagateAfterChange (its header explains it); bend is passed to every follower's move. |
-| `weldAt` | ui/figures/figureWelds.js:119 | The weld whose disc is nearest (x, y) within reach (a weld with a member on a visible layer), or null. |
-| `weldAtClick` | ui/figures/figureWelds.js:316 | The right-click action (see the header). |
-| `weldHandleDrop` | ui/figures/figureWelds.js:519 | Called when a drag of handle h of layer layerIndex ends (see the header). |
-| `weldIsFree` | ui/figures/figurePointer.js:186 | true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely. |
-| `weldIsMet` | ui/figures/figureWeldModel.js:129 | (no comment) |
-| `weldNames` | ui/figures/figurePointer.js:178 | "layers 1, 3, a": the layers of a weld, by their strip labels. |
-| `weldOf` | ui/figures/figureWeldModel.js:50 | The weld group point n belongs to, or null. |
-| `weldPlace` | ui/figures/figureWeldModel.js:124 | Phase A4. |
+| `walkWelds` | ui/figures/figureWeldMove.js:590 | One walk of the weld graph for propagateAfterChange (its header explains it); bend is passed to every follower's move. |
+| `weldAt` | ui/figures/figureWelds.js:118 | The weld whose disc is nearest (x, y) within reach (a weld with a member on a visible layer), or null. |
+| `weldAtClick` | ui/figures/figureWelds.js:326 | The right-click action (see the header). |
+| `weldHandleDrop` | ui/figures/figureWelds.js:574 | Called when a drag of handle h of layer layerIndex ends (see the header). |
+| `weldIsFree` | ui/figures/figurePointer.js:202 | true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely. |
+| `weldIsMet` | ui/figures/figureWeldModel.js:131 | (no comment) |
+| `weldNames` | ui/figures/figurePointer.js:194 | "layers 1, 3, a": the layers of a weld, by their strip labels. |
+| `weldOf` | ui/figures/figureWeldModel.js:52 | The weld group point n belongs to, or null. |
+| `weldPlace` | ui/figures/figureWeldModel.js:126 | Phase A4. |
+| `whyNoBend` | ui/figures/figureWeldMove.js:297 | Why the arm a point sits on cannot bend, in words for a refusal message (figureWelds.js), or "" if it can. |
 | `wireControls` | ui/scriptUndo.js:91 | presses on the script's controls arm a step; letting go keeps it if anything changed. |
 | `wireDrawCommandsButton` | ui/draw/drawCommands.js:45 | the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js). |
 | `wireDrawUndo` | ui/draw/drawUndo.js:128 | Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ... |
@@ -928,6 +939,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wireTimings` | ui/utilities/utilitiesCommands.js:61 | the Record timings box and its two buttons. |
 | `wireUtilitiesCommandsButton` | ui/utilities/utilitiesCommands.js:38 | the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js). |
 | `withMarks` | ui/home/homeTickList.js:45 | an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December). |
+| `workOutMarks` | ui/figures/figureMagic.js:144 | One mark for each crossing of the chosen layer: { x, y, ok }. |
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |
 | `writeFigureThumbnail` | ui/figures/figuresSave.js:161 | After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE. |
 | `writeFileAtomicSync` | node/serviceFileHelpers.mjs:48 | Writes to a temporary file in the same folder, then renames it over the real file. |
@@ -940,4 +952,4 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `writePatternThumbnail` | node/writerRequests.mjs:147 | TASK: writePatternThumbnail DESCRIPTION Writes a PNG thumbnail provided by the browser (200x200 since the category lists show pictures; any size is accepted). |
 | `writeThumbnail` | node/thumbnailRequests.mjs:34 | the request (see the header above). |
 | `writeToLog` | ui/errorReport.js:106 | Appends one error to today's error log. |
-| `xformOf` | ui/figures/figurePointer.js:148 | (no comment) |
+| `xformOf` | ui/figures/figurePointer.js:164 | (no comment) |

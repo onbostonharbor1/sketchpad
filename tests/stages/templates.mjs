@@ -60,7 +60,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
       const grid = t.figure.layers.find((l) => l.id === "alignmentGrid");
       return { grid: grid && { ...grid.params, points: undefined }, welds: t.figure.welds, active: t.figure.activeLayer,
                points: t.figure.points.map((p) => [p.n, p.layer, p.kind, p.arm, p.t, p.h]), canvas: window.drawCanvas.width,
-               note: document.getElementById("figureWeldNotice")?.textContent || "" }; });
+               note: document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "" }; });
     issues.push("joined corner snaps " + JSON.stringify([g2[1], g3[1], g3[3]]) + " " + JSON.stringify(why));
   }
   if (grids !== 1) issues.push("one grid per figure: " + grids);

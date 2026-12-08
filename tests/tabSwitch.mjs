@@ -1750,7 +1750,7 @@ await page.waitForTimeout(1200);
 /* Phase 8 next pass: a handle dropped on another handle welds. */
 const params = (i) => page.evaluate((i) =>
   structuredClone(uiState.figures.tabs[uiState.figures.activeSubtab].instances[i].params), i);
-const notice = () => page.evaluate(() => document.getElementById("figureWeldNotice")?.textContent || "");
+const notice = () => page.evaluate(() => document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "");
 
 stage = "8 next: a handle dropped on another handle snaps and welds";
 await newFigure();

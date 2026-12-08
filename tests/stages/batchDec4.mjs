@@ -33,7 +33,7 @@ export async function run({ page, problems, newFigure }) {
   const fig = () => page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
     return { welds: (t.figure.welds || []).length, layers: t.figure.layers.map((l) => l.id),
              h: t.instances.map((i) => i.params.points.map((p) => ({ x: p.x, y: p.y }))),
-             note: document.getElementById("figureWeldNotice")?.textContent || "" }; });
+             note: document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "" }; });
 
   // S19: the handle layer is below the side panels.
   const z = await page.evaluate(() => Number(getComputedStyle(document.getElementById("interaction-layer")).zIndex));

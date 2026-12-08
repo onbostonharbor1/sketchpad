@@ -36,7 +36,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
              h: t.instances.map((i) => i.params.points.map((p) => ({ x: p.x, y: p.y }))),
              welds: (t.figure.welds || []).length,
              points: t.figure.points.map((p) => ({ n: p.n, layer: p.layer, slide: !!p.slide, auto: !!p.auto, x: p.x, y: p.y })),
-             note: document.getElementById("figureWeldNotice")?.textContent || "" };
+             note: document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "" };
   });
   const slider = (value) => page.evaluate((v) => { const r = document.querySelector("#action input[type=range]");
     r.value = v; r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); }, value);

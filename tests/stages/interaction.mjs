@@ -55,7 +55,7 @@ export async function run({ page, problems, newFigure }) {
       points:  f.points.map((p) => ({ n: p.n, layer: p.layer, kind: p.kind, arm: p.arm, t: p.t, x: p.x, y: p.y })),
       welds:   (f.welds || []).map((w) => w.members.map((m) => m.layer)),
       tx:      f.layers.map((l) => [l.transform.tx, l.transform.ty]),
-      note:    document.getElementById("figureWeldNotice")?.textContent || ""
+      note:    document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || ""
     };
   });
   const near = (a, b, tol = 0.6) => Math.abs(a - b) <= tol;
@@ -219,12 +219,14 @@ export async function run({ page, problems, newFigure }) {
   s = await state();
   if (!/Nothing to weld/.test(s.note) || s.welds.length !== 0) say("empty right-click: " + s.note);
 
-  // S37: a join that cannot bend is still refused. A new figure: layer 1 as
-  // before; layer 2's arm1 runs diagonally (300, 300) to (600, 600), crossing
-  // layer 1's arm1 at (400, 400) and its arm2 at (500, 500). Weld the first
-  // crossing (layer 2 shifts by (-5, -5)), then right-click the second: layer 2
-  // would have to bend the same arm the first weld is on, which pulls that weld
-  // apart, so nothing changes.
+  // S37 and the second 7 December batch: layer 2's arm1 runs diagonally (300,
+  // 300) to (600, 600), crossing layer 1's arm1 at (400, 400) and its arm2 at
+  // (500, 500). Weld the first crossing (layer 2 shifts by (-5, -5)), then
+  // right-click the second. Layer 2 cannot come: its arm would have to bend
+  // about the first weld with its corner held. Until 7 December that was
+  // refused; now each layer is tried as the one that stays, so layer 2 stays
+  // and layer 1's arm2 bends about its corner to meet it. Both welds hold and
+  // layer 2 does not change.
   await newFigure();
   await parabola({ x: 100, y: 400 }, { x: 500, y: 400 }, { x: 500, y: 700 });
   await parabola({ x: 300, y: 300 }, { x: 600, y: 600 }, { x: 800, y: 600 });
@@ -237,10 +239,10 @@ export async function run({ page, problems, newFigure }) {
   const p3 = await params(1);
   await click(500, 500, { button: "right" });
   s = await state();
-  if (s.welds.length !== 1) say("diagonal: the second join was not refused: " + JSON.stringify(s.welds));
-  if (JSON.stringify(s.tx) !== JSON.stringify(before3.tx)) say("diagonal: the refused join moved a layer: " + JSON.stringify(s.tx));
-  if (JSON.stringify(await params(1)) !== JSON.stringify(p3)) say("diagonal: the refused join changed layer 2");
-  if (!/pull another weld apart/.test(s.note) || !/bending the line/.test(s.note)) say("diagonal: refusal note: " + s.note);
+  if (s.welds.length !== 2 || !/^Welded/.test(s.note)) say("diagonal: the second join did not weld by bending layer 1: " + JSON.stringify(s.welds) + " " + s.note);
+  if (JSON.stringify(s.tx) !== JSON.stringify(before3.tx)) say("diagonal: the join shifted a layer: " + JSON.stringify(s.tx));
+  if (JSON.stringify(await params(1)) !== JSON.stringify(p3)) say("diagonal: the join changed layer 2, which should have stayed");
+  if (await apart()) say("diagonal: a weld came apart");
 
   for (const i of issues) problems.push("[interaction] " + i);
 }
