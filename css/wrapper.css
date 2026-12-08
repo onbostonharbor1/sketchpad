@@ -491,6 +491,14 @@ body {
 }
 
 /* Figures caption note (figurePointer.js showWeldNotice): stays until Tick. */
-#figureWeldNotice { margin-left: 12px; }
-#figureWeldNotice .figureWeldNoticeText { font-style: italic; opacity: 0.85; margin-right: 8px; }
-#figureWeldNotice .alert-dismiss { font-size: 0.72rem; padding: 0 8px; }
+/* Its size is fixed, empty or not, so a note never moves the canvas below. */
+#figureWeldNotice {
+  margin-left: 12px;
+  flex: 0 0 34%;
+  line-height: 1.3;
+  height: 3.9em;     /* three lines; a longer note scrolls */
+  overflow-y: auto;
+  align-self: center;
+}
+#figureWeldNotice .figureWeldNoticeText { font-style: italic; opacity: 0.85; }
+#figureWeldNotice .alert-dismiss { font-size: 0.72rem; padding: 0 8px; margin-right: 8px; }
