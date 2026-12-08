@@ -15,6 +15,9 @@ section 6 is changed to attaching by right-click.
 
 ## 2. Every tab, menus and Commands
 6 December batch (S31, S34); steps in docs/CHECKLIST_dec6.md.
+- [ ] VS1 Switch through every tab and back, open and close items: nothing looks different (S13: show and hide now done in one place, ui/visibility.js)
+- [ ] VS2 Draw > Categories, open an object, switch tabs and come back: the category cards and the sliders are where they were (S14: #categories and #drawControls are written in index.html)
+- [ ] RT1 Leave each tab somewhere (an open item, a scrolled list), go to another tab and back: each comes back as you left it (S10)
 <<<<<<< HEAD
 =======
 >>>>>>> 8f8b0e03a019279a4fa554b3d50ff67474f04c30
@@ -22,6 +25,7 @@ section 6 is changed to attaching by right-click.
 ## 3. Home and Help
 
 ## 4. Draw
+- [ ] C1 Draw > Parametrics > Parametrics: in Select Pattern Variant the chosen variant is bold with a tick; choose the other and the tick moves (7 December)
 <<<<<<< HEAD
 =======
 >>>>>>> 8f8b0e03a019279a4fa554b3d50ff67474f04c30
@@ -43,6 +47,20 @@ Welds
 - [ ] J1 Insert a Parabola from Insert Object (its corner loose), right-click the corner: "Corner joined: layer N" (S39)
 - [ ] J2 Drag one Parabola arm across the other (a bowtie), right-click where they cross: "Joined: two points of layer N"; drag either end and the join holds, the other arm bending (S39)
 - [ ] G1 Choose another layer: the alignment grid stays readable, dimmed less than the other layers (S40)
+- [ ] S1 Tick See points (left panel, under Show All): a small dot in the layer's colour on every point of every visible layer's lines; green points, weld discs and handles stay on top. Untick: the dots go (7 December)
+- [ ] S2 Ctrl+right-click on the canvas: See points ticks; again: unticks; it never welds, and the tick box follows (7 December)
+- [ ] R1 Open figures/test/weldProblem.json, right-click where pink, green and blue cross (upper left): "Welded: layers 2, 3, 1."; the red weld on the right stays red (an old weld already apart no longer blocks a new one)
+- [ ] P1 Insert a Circular Parabola, then a Line across it (Points 7) crossing a spoke and the rim. Right-click the spoke crossing: welded. Right-click the rim crossing: welded; both ends of the Line moved, it turned and stretched about the first weld, both weld discs dark (pivot-stretch)
+- [ ] P2 With that Line welded in two places, right-click a third crossing: refused, and the note names each layer and why it cannot move
+- [ ] P3 A Parabola arm welded partway along whose corner is held is still refused (both ends must be free to turn and stretch)
+- [ ] M1 Two Lines crossing, Points 2: a hollow purple ring (no cross) at the crossing; right-click it: "Not welded: layer N has no point near here ... Raise its Points, or drag an end onto the other line."
+- [ ] M2 Raise Points on both to 3: the ring gets its cross, on the point where the weld will go (See points shows it); right-click: welded
+- [ ] M3 While dragging a handle or a slider there are no crossing marks; let go and they come back for the new shape
+- [ ] M4 Two Circular Parabola (Multi) layers crossing: after a quarter of a second the checking stops and the rest of the crossings show as grey hollow rings; a right-click on one still tries
+- [ ] M5 A crossing that already has a weld disc has no mark
+- [ ] N1 Any right-click weld or refusal: the note in the caption stays, with Tick in front; Tick clears it; the next note replaces it. A long note scrolls inside its box
+- [ ] N2 A note arriving or going never moves the canvas: a drag started just as a note appears goes the way the mouse goes
+- [ ] D1 Decide: a handle drag that cannot keep every weld (a layer welded to another in two places) goes ahead and leaves a weld red, while a right-click or slide is refused in the same case. Should a drag stop instead? (This is how the blue-green weld in weldProblem.json came apart)
 Stepping
 The image
 - [ ] T2 Save image for Snagit: the same nails as before; green points and weld discs are not in it; Final shows none of them either
