@@ -39,7 +39,7 @@ Welds
 - [x] L1 Line: Points slider (2 to 60): the line gets that many evenly spaced points; green points, the plus and welds use them; Final and the nail image show them. Size and Turn move the two ends about the middle; open the figure again and both sliders are back at 1 and 0 with the line where you left it (S38)
 - [x] L2 Weld to a Line's inner point, then change Points: the weld stays at the same fraction along the line (S38)
 - [ ] SP2 Circular Parabola, Circular Parabola (Multi), Chords in Ellipse, Pursuit: the plus, green points and right-click welds work on their spokes, rims, rings and sides (S42)
-- [ ] RS1 Click a layer's centroid, drag a corner square of its box: the layer grows or shrinks about its centroid, keeping its shape; welded layers follow; Ctrl+Z undoes it; a saved figure opens at the size it was saved (S41)
+- [x] RS1 Click a layer's centroid, drag a corner square of its box: the layer grows or shrinks about its centroid, keeping its shape; welded layers follow; Ctrl+Z undoes it; a saved figure opens at the size it was saved (S41)
 - [ ] J1 Insert a Parabola from Insert Object (its corner loose), right-click the corner: "Corner joined: layer N" (S39)
 - [ ] J2 Drag one Parabola arm across the other (a bowtie), right-click where they cross: "Joined: two points of layer N"; drag either end and the join holds, the other arm bending (S39)
 - [ ] G1 Choose another layer: the alignment grid stays readable, dimmed less than the other layers (S40)
