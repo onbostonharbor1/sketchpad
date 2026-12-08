@@ -25,7 +25,7 @@ section 6 is changed to attaching by right-click.
 ## 3. Home and Help
 
 ## 4. Draw
-- [ ] C1 Draw > Parametrics > Parametrics: in Select Pattern Variant the chosen variant is bold with a tick; choose the other and the tick moves (7 December)
+- [ ] PV1 Draw > Parametrics > Parametrics: in Select Pattern Variant the chosen variant is bold with a tick; choose the other and the tick moves (7 December)
 <<<<<<< HEAD
 =======
 >>>>>>> 8f8b0e03a019279a4fa554b3d50ff67474f04c30
@@ -47,8 +47,8 @@ Welds
 - [ ] J1 Insert a Parabola from Insert Object (its corner loose), right-click the corner: "Corner joined: layer N" (S39)
 - [ ] J2 Drag one Parabola arm across the other (a bowtie), right-click where they cross: "Joined: two points of layer N"; drag either end and the join holds, the other arm bending (S39)
 - [ ] G1 Choose another layer: the alignment grid stays readable, dimmed less than the other layers (S40)
-- [ ] S1 Tick See points (left panel, under Show All): a small dot in the layer's colour on every point of every visible layer's lines; green points, weld discs and handles stay on top. Untick: the dots go (7 December)
-- [ ] S2 Ctrl+right-click on the canvas: See points ticks; again: unticks; it never welds, and the tick box follows (7 December)
+- [ ] SE1 Tick See points (left panel, under Show All): a small dot in the layer's colour on every point of every visible layer's lines; green points, weld discs and handles stay on top. Untick: the dots go (7 December)
+- [ ] SE2 Ctrl+right-click on the canvas: See points ticks; again: unticks; it never welds, and the tick box follows (7 December)
 - [ ] R1 Open figures/test/weldProblem.json, right-click where pink, green and blue cross (upper left): "Welded: layers 2, 3, 1."; the red weld on the right stays red (an old weld already apart no longer blocks a new one)
 - [ ] P1 Insert a Circular Parabola, then a Line across it (Points 7) crossing a spoke and the rim. Right-click the spoke crossing: welded. Right-click the rim crossing: welded; both ends of the Line moved, it turned and stretched about the first weld, both weld discs dark (pivot-stretch)
 - [ ] P2 With that Line welded in two places, right-click a third crossing: refused, and the note names each layer and why it cannot move
