@@ -78,6 +78,7 @@
      activateFigureInput(tabId, redraw)
      deactivateFigureInput()
      showWeldNotice(message)
+     ensureWeldNotice()
    ============================================================ */
 
 import { uiState }        from "/ui/uiState.js";
@@ -114,15 +115,8 @@ let pending    = null;   // { tabId, nail, from }: a press on a nail that may be
    bar's (class alert-dismiss).
    ------------------------------------------------------------ */
 export function showWeldNotice(message) {
-  const caption = document.getElementById("caption");
-  if (!caption) return;
-
-  let notice = document.getElementById("figureWeldNotice");
-  if (!notice) {
-    notice = document.createElement("span");
-    notice.id = "figureWeldNotice";
-    caption.appendChild(notice);
-  }
+  const notice = ensureWeldNotice();
+  if (!notice) return;
   notice.textContent = "";
   const text = document.createElement("span");
   text.className   = "figureWeldNoticeText";
@@ -133,8 +127,29 @@ export function showWeldNotice(message) {
   tickButton.textContent = "Tick";
   tickButton.title       = "Dismiss this note";
   tickButton.addEventListener("click", () => { notice.textContent = ""; });
-  notice.append(text, tickButton);
+  notice.append(tickButton, text);   // Tick first: a long note scrolls, and the button stays in sight
 } // end showWeldNotice
+
+
+/* ------------------------------------------------------------
+   ensureWeldNotice()
+   The note's place in the caption bar, made empty if it is not there
+   yet (figuresNav.js makes it with the caption, so it is there before
+   the first note). Its size is fixed in css/wrapper.css, so a note
+   arriving, wrapping or being ticked away never moves the canvas: a
+   drag that starts just as a note appears goes where the mouse goes.
+   ------------------------------------------------------------ */
+export function ensureWeldNotice() {
+  const caption = document.getElementById("caption");
+  if (!caption) return null;
+  let notice = document.getElementById("figureWeldNotice");
+  if (!notice) {
+    notice = document.createElement("span");
+    notice.id = "figureWeldNotice";
+    caption.appendChild(notice);
+  }
+  return notice;
+} // end ensureWeldNotice
 
 
 /* ------------------------------------------------------------

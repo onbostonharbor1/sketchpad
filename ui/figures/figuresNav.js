@@ -56,7 +56,7 @@ import { menuManager }        from "/ui/menuManager.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo, deactivateUndoKeys } from "./figureUndo.js";
-import { deactivateFigureInput } from "./figurePointer.js";
+import { deactivateFigureInput, ensureWeldNotice } from "./figurePointer.js";
 import { deactivateCentroid }    from "./figureCentroid.js";
 import {
   createEmptyFigure,
@@ -251,6 +251,7 @@ function addCaptionTools(tabId) {
   };
   mid.appendChild(tpl);
   caption.insertBefore(mid, btnRow);
+  ensureWeldNotice();               // the notes' place, its size fixed so a note never moves the canvas
 
   // ---- right: active layer name and Show checkbox ----------------
   const info = document.createElement("span");
