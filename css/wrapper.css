@@ -489,3 +489,8 @@ body {
   font-size: 0.72rem;
   padding: 0 8px;
 }
+
+/* Figures caption note (figurePointer.js showWeldNotice): stays until Tick. */
+#figureWeldNotice { margin-left: 12px; }
+#figureWeldNotice .figureWeldNoticeText { font-style: italic; opacity: 0.85; margin-right: 8px; }
+#figureWeldNotice .alert-dismiss { font-size: 0.72rem; padding: 0 8px; }

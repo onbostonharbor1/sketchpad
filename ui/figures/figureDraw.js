@@ -77,6 +77,9 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return;
+  // The crossing marks are trying welds and putting them back
+  // (figureMagic.js): nothing is painted until they are done.
+  if (tabState.tryingMarks) return;
 
   resetCanvas();
 
@@ -149,7 +152,7 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
   if (!wasFinal && marks) {
     drawFigurePoints(tabState, { showAll, dimming });
     if (!showAll) {
-      drawCrossingMarks(tabState);
+      drawCrossingMarks(tabId);
       drawOtherHandles(tabState);
     }
     drawWeldMarks(tabState);

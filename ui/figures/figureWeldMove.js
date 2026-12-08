@@ -25,9 +25,12 @@
          instead (S37, Barry 2026-12-06): the arm's end that is not
          held (not in a weld, not a corner shared with another handle)
          moves so the point lands exactly, the arm pivoting and
-         stretching about its held end (bendArm). A ring, a curve, or
-         an arm held at both ends cannot bend, and then the weld comes
-         apart as before (a join or a slide is refused instead).
+         stretching about its held end (bendArm). An arm already
+         welded partway along turns and stretches about that weld
+         instead, both ends moving (pivot-stretch, Barry 7 December).
+         A ring, a curve, an arm held at both ends, or one welded at two
+         places along it cannot bend, and then the weld comes apart as
+         before (a join or a slide is refused instead).
      A weld between two points of the SAME layer (S39, 7 December): when
      one of them moves with its layer's own handle, the other follows by
      its handle, else its arm bends (followWithinLayer); a layer never
@@ -76,6 +79,7 @@
      bringWithinLayer(tabState, point, x, y, heldHandles)
      bendCost(tabState, layerIndex, arm, t, at)
      heldElsewhere(tabState, point)
+     whyNoBend(tabState, layerIndex, armId, t)
      slideWeldPoint(tabId, n, layerIndex, arm, i)
      trialState(figure), restoreTrial(tabState, state)
    ============================================================ */
@@ -161,14 +165,15 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
 
 
 /* ------------------------------------------------------------
-   endIsHeld(tabState, layerIndex, h, layerMoved)
+   endIsHeld(tabState, layerIndex, h, layerMoved, skipN)
    True if handle h of the layer must stay where it is while one of
    its arms bends (S37): it has already moved this pass, another of
    the layer's own handles sits on it (a Parabola's corner: moving one
    of the two would split the corner), or a welded point of the layer
-   sits on it.
+   sits on it. skipN: the point being moved, whose own weld does not
+   hold it.
    ------------------------------------------------------------ */
-function endIsHeld(tabState, layerIndex, h, layerMoved) {
+function endIsHeld(tabState, layerIndex, h, layerMoved, skipN = null) {
   if (layerMoved && layerMoved.handles.has(h)) return true;
   const figure   = tabState.figure;
   const instance = tabState.instances?.[layerIndex];
@@ -180,7 +185,7 @@ function endIsHeld(tabState, layerIndex, h, layerMoved) {
   }
   for (const weld of figure.welds || []) {
     for (const m of weld.members) {
-      if (m.layer !== layerIndex) continue;
+      if (m.layer !== layerIndex || m.n === skipN) continue;
       const p = pointByN(figure, m.n);
       if (p && memberHandle(tabState, p) === h) return true;
     }
@@ -190,21 +195,57 @@ function endIsHeld(tabState, layerIndex, h, layerMoved) {
 
 
 /* ------------------------------------------------------------
-   planBend(tabState, layerIndex, arm, t, at, layerMoved)
+   heldOnArm(tabState, layerIndex, arm, t)
+   The fractions along the arm of the layer's welded points that sit
+   on it partway (not at a handle end, which endIsHeld covers), other
+   than the point at t itself. A bend must keep each of them where it
+   is: moving one end would slide such a point off its weld.
+   ------------------------------------------------------------ */
+function heldOnArm(tabState, layerIndex, arm, t) {
+  const figure = tabState.figure;
+  const held   = [];
+  for (const weld of figure.welds || []) {
+    for (const m of weld.members) {
+      if (m.layer !== layerIndex) continue;
+      const p = pointByN(figure, m.n);
+      if (!p || p.kind !== "anchored" || p.arm !== arm.id) continue;
+      if (Math.abs(p.t - t) < 1e-6) continue;                        // the point being moved
+      if (memberHandle(tabState, p) >= 0) continue;                   // an end on a handle: endIsHeld's case
+      if (!held.some((s) => Math.abs(s - p.t) < 1e-6)) held.push(p.t);
+    }
+  }
+  return held;
+} // end heldOnArm
+
+
+/* ------------------------------------------------------------
+   planBend(tabState, layerIndex, arm, t, at, layerMoved, skipN)
    How to bend a straight arm so its point at fraction t lands on
-   `at` (canvas space): { h, dx, dy, cost }, the handle to move, by
-   how much on the canvas, and how far that is; or null if the arm
-   cannot bend (a ring or curve, or both ends held).
+   `at` (canvas space): { moves: [{ h, dx, dy }], cost, kind }, the
+   handles to move and by how much on the canvas, and how far the
+   furthest moves; or null if the arm cannot bend. kind is "bend" or
+   "pivot".
 
    The arithmetic. With A and B the arm's ends on the canvas, its
-   point at t is A + t (B - A). Holding A and moving B, the point
-   lands on W when B' = A + (W - A) / t. Holding B and moving A, when
-   A' = (W - t B) / (1 - t). If both ends are free, the end that has
-   to move less is chosen (the far end, usually). A layer's transform
-   only turns and shifts, so fractions are the same on the canvas as
-   in object space.
+   point at t is A + t (B - A).
+   - Bend (S37): holding A and moving B, the point lands on W when
+     B' = A + (W - A) / t. Holding B and moving A, when
+     A' = (W - t B) / (1 - t). If both ends are free, the end that has
+     to move less is chosen (the far end, usually).
+   - Pivot-stretch (Barry, 7 December): when the arm is already welded
+     partway along, at fraction s (point S), moving one end would slide
+     S off its weld. Instead both ends move, turning and stretching the
+     arm about S: the arm's direction becomes D = (W - S) / (t - s), so
+     A' = S - s D and B' = A' + D. The point at s stays on S and the
+     point at t lands on W. Both ends must be free to move. Nails stay
+     evenly spaced, so their spacing changes.
+   Why null: a ring or curve (arm.points); two or more points already
+   welded partway along (no straight line keeps them all); an end that
+   must move is held. whyNoBend says which, for the refusal message.
+   A layer's transform turns, shifts and scales evenly, so fractions are
+   the same on the canvas as in object space.
    ------------------------------------------------------------ */
-function planBend(tabState, layerIndex, arm, t, at, layerMoved) {
+function planBend(tabState, layerIndex, arm, t, at, layerMoved, skipN = null) {
   if (!arm || arm.points) return null;
   const instance = tabState.instances?.[layerIndex];
   if (!instance) return null;
@@ -213,21 +254,67 @@ function planBend(tabState, layerIndex, arm, t, at, layerMoved) {
   const B = applyTransform(xform, arm.b);
   const ia = findHandleIndex(instance, arm.a);
   const ib = findHandleIndex(instance, arm.b);
+  const aFree = ia >= 0 && !endIsHeld(tabState, layerIndex, ia, layerMoved, skipN);
+  const bFree = ib >= 0 && !endIsHeld(tabState, layerIndex, ib, layerMoved, skipN);
+  const held  = heldOnArm(tabState, layerIndex, arm, t);
+
+  // Already welded partway along: pivot-stretch about that point, or nothing.
+  if (held.length > 1) return null;
+  if (held.length === 1) {
+    if (!aFree || !bFree) return null;
+    const s  = held[0];
+    const S  = { x: A.x + s * (B.x - A.x), y: A.y + s * (B.y - A.y) };
+    const D  = { x: (at.x - S.x) / (t - s), y: (at.y - S.y) / (t - s) };
+    const A2 = { x: S.x - s * D.x, y: S.y - s * D.y };
+    const B2 = { x: A2.x + D.x, y: A2.y + D.y };
+    const moves = [{ h: ia, dx: A2.x - A.x, dy: A2.y - A.y }, { h: ib, dx: B2.x - B.x, dy: B2.y - B.y }];
+    return { moves, cost: Math.max(...moves.map((m) => Math.hypot(m.dx, m.dy))), kind: "pivot" };
+  }
 
   let best = null;
   const consider = (h, from, to) => {
     const dx = to.x - from.x, dy = to.y - from.y;
     const cost = Math.hypot(dx, dy);
-    if (!best || cost < best.cost) best = { h, dx, dy, cost };
+    if (!best || cost < best.cost) best = { moves: [{ h, dx, dy }], cost, kind: "bend" };
   };
-  if (ib >= 0 && t > 1e-6 && !endIsHeld(tabState, layerIndex, ib, layerMoved)) {
+  if (bFree && t > 1e-6) {
     consider(ib, B, { x: A.x + (at.x - A.x) / t, y: A.y + (at.y - A.y) / t });
   }
-  if (ia >= 0 && t < 1 - 1e-6 && !endIsHeld(tabState, layerIndex, ia, layerMoved)) {
+  if (aFree && t < 1 - 1e-6) {
     consider(ia, A, { x: (at.x - t * B.x) / (1 - t), y: (at.y - t * B.y) / (1 - t) });
   }
   return best;
 } // end planBend
+
+
+/* ============================================================
+   whyNoBend(tabState, layerIndex, armId, t)
+   ------------------------------------------------------------
+   Why the arm a point sits on cannot bend, in words for a refusal
+   message (figureWelds.js), or "" if it can. Checked in the order
+   planBend checks.
+   ============================================================ */
+export function whyNoBend(tabState, layerIndex, armId, t) {
+  const instance = tabState.instances?.[layerIndex];
+  const arm = instance?.infrastructure?.().find((a) => a.id === armId);
+  if (!arm) return "";
+  if (arm.points) return "its line is part of a curve or ring, which cannot bend";
+  const figure = tabState.figure;
+  const onNail = figure.points.find((p) => p.layer === layerIndex && p.kind === "anchored" && p.arm === armId &&
+                                           Math.abs(p.t - t) < 1e-6 && weldOf(figure, p.n));
+  if (onNail) return "its point nearest here is already in a weld";
+  const held = heldOnArm(tabState, layerIndex, arm, t);
+  if (held.length > 1) return "its line is already welded at two places along it";
+  const ia = findHandleIndex(instance, arm.a);
+  const ib = findHandleIndex(instance, arm.b);
+  const aFree = ia >= 0 && !endIsHeld(tabState, layerIndex, ia, null);
+  const bFree = ib >= 0 && !endIsHeld(tabState, layerIndex, ib, null);
+  if (held.length === 1 && !(aFree && bFree)) {
+    return "its line is welded partway along and an end is held, so it cannot turn and stretch about that weld";
+  }
+  if (held.length === 0 && !aFree && !bFree) return "both ends of its line are held";
+  return "";
+} // end whyNoBend
 
 
 /* ============================================================
@@ -265,18 +352,21 @@ export function heldElsewhere(tabState, point) {
 /* ------------------------------------------------------------
    bendArm(tabState, point, dx, dy, layerMoved)
    Bends the arm a point sits on so the point moves by (dx, dy) on the
-   canvas (planBend). True if it bent.
+   canvas (planBend): one end moves, or for an arm already welded
+   partway along, both (pivot-stretch). True if it bent.
    ------------------------------------------------------------ */
 function bendArm(tabState, point, dx, dy, layerMoved) {
   if (point.kind !== "anchored") return false;
   const instance = tabState.instances?.[point.layer];
   if (!instance || typeof instance.infrastructure !== "function") return false;
   const arm  = instance.infrastructure().find((a) => a.id === point.arm);
-  const plan = planBend(tabState, point.layer, arm, point.t, { x: point.x + dx, y: point.y + dy }, layerMoved);
+  const plan = planBend(tabState, point.layer, arm, point.t, { x: point.x + dx, y: point.y + dy }, layerMoved, point.n);
   if (!plan) return false;
   const xform = tabState.figure.layers[point.layer]?.transform || null;
-  moveFollowerHandle(instance, plan.h, xform, plan.dx, plan.dy);
-  layerMoved.handles.add(plan.h);
+  for (const move of plan.moves) {
+    moveFollowerHandle(instance, move.h, xform, move.dx, move.dy);
+    layerMoved.handles.add(move.h);
+  }
   return true;
 } // end bendArm
 
@@ -300,6 +390,15 @@ export function memberHandle(tabState, point) {
   if (Math.abs(point.t - 1) < 1e-9) return findHandleIndex(instance, arm.b);
   return -1;
 } // end memberHandle
+
+
+/* armWeldedPartway: true if the straight arm the point sits on has another
+   of its layer's welded points partway along it (heldOnArm). */
+function armWeldedPartway(tabState, point) {
+  if (point.kind !== "anchored") return false;
+  const arm = tabState.instances?.[point.layer]?.infrastructure?.().find((a) => a.id === point.arm);
+  return !!arm && !arm.points && heldOnArm(tabState, point.layer, arm, point.t).length > 0;
+} // end armWeldedPartway
 
 
 /* ------------------------------------------------------------
@@ -331,6 +430,13 @@ function applyFollowerMove(tabState, point, dx, dy, moved, bend = false) {
 
   const instance = tabState.instances?.[point.layer];
   if (!instance) return false;
+
+  // An arm welded partway along (a Line welded once, then welded again at
+  // its end): moving the end's handle alone would slide the first weld's
+  // point off it, so on the bending try the arm turns and stretches about
+  // that weld instead (pivot-stretch, planBend).
+  if (bend && heldElsewhere(tabState, point) && armWeldedPartway(tabState, point) &&
+      bendArm(tabState, point, dx, dy, layerMoved)) return true;
 
   const h = memberHandle(tabState, point);
   if (h >= 0) {

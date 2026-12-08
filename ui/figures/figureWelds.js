@@ -79,9 +79,9 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 import { addAnchoredPoint, addHandlePoint, handleNameOf, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
-import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, unmetWelds } from "./figureWeldModel.js";
+import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, weldIsMet, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
-         bendCost, heldElsewhere, bringWithinLayer, memberHandle } from "./figureWeldMove.js";
+         bendCost, heldElsewhere, bringWithinLayer, memberHandle, whyNoBend } from "./figureWeldMove.js";
 import { linesNear, nearestNailOnArm, layersTopFirst } from "./figureNails.js";
 import { layerLabel } from "./figureModel.js";
 import { rememberCopy } from "./figureUndo.js";
@@ -105,8 +105,7 @@ const SAME_FIXED   = "Not joined: this line belongs to a curve or shape made fro
                      "two of them meet only where the formula puts them.";
 const SAME_REFUSED = "Not joined: one point cannot reach the other without pulling a weld apart, or the first point " +
                      "would move with it (both on one straight line, or both ends held).";
-const REFUSED  = "Not welded: it would pull another weld apart, and bending the line does not help " +
-                 "(both its ends are held, the other weld is on the same line, or it is a ring or a curve).";
+const REFUSED  = "Not welded: every way of bringing the lines together would pull another weld apart.";
 
 
 /* ============================================================
@@ -216,6 +215,9 @@ function bendingNail(tabState, line, at) {
     const t  = i / line.arm.steps;
     const pt = armPoint(line.arm, t, xform);
     if (Math.hypot(pt.x - at.x, pt.y - at.y) > NAIL_REACH) continue;
+    // A nail already in a weld cannot come: moving it would pull that weld apart.
+    const there = figure.points.find((p) => p.layer === line.layer && Math.hypot(p.x - pt.x, p.y - pt.y) <= EPS);
+    if (there && weldOf(figure, there.n)) continue;
     const cost = bendCost(tabState, line.layer, line.arm, t, at);
     if (cost < Infinity && (!best || cost < best.cost)) best = { i, x: pt.x, y: pt.y, cost };
   }
@@ -279,7 +281,7 @@ function joinWithinObject(tabId, near, radius) {
 
     const undoCopy    = structuredClone(figure);
     const trial       = trialState(figure);
-    const unmetBefore = unmetWelds(figure);
+    const apartBefore = apartPoints(figure);
     const stayN = pointOnNail(figure, li, stayArm, stayNail.i, stayNail).n;
     const come  = pointOnNail(figure, li, comeArm, comeNail.i, comeNail);
     const stayPoint = pointByN(figure, stayN);
@@ -291,7 +293,7 @@ function joinWithinObject(tabId, near, radius) {
                      Math.hypot(stayNow.x - at.x, stayNow.y - at.y) <= 0.5 &&
                      Math.hypot(comeNow.x - at.x, comeNow.y - at.y) <= 0.5;
     if (together) createOrJoinWeld(figure, stayN, come.n);
-    const apart = [...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
+    const apart = newlyApart(figure, apartBefore);
     if (!together || apart) {
       restoreTrial(tabState, trial);
       redrawFigure(tabId);
@@ -308,12 +310,20 @@ function joinWithinObject(tabId, near, radius) {
 
 
 /* ============================================================
-   weldAtClick(tabId, x, y, radius)
+   weldAtClick(tabId, x, y, radius, { trial })
    ------------------------------------------------------------
-   The right-click action (see the header). Returns { message }; the
-   figure is changed only when the message says "Welded".
+   The right-click action (see the header). Returns { message, ok };
+   the figure is changed only when ok is true (the message says
+   "Welded"). With trial true nothing is kept either way: the weld is
+   tried and put back, and ok says whether a right-click there would
+   weld. The crossing marks ask this (figureMagic.js), so a mark with a
+   cross means a right-click will weld, and a hollow mark's reason is
+   the message the right-click would give.
+   At bare crossing lines, each layer is tried in turn as the one that
+   stays (a scaffold first, then top down): a Line welded once can
+   only come to a ring by turning about its weld, not the ring to it.
    ============================================================ */
-export function weldAtClick(tabId, x, y, radius) {
+export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
 
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
@@ -324,49 +334,52 @@ export function weldAtClick(tabId, x, y, radius) {
   const green = weld ? null : greenAt(tabState, x, y, GREEN_REACH);
   const near  = weld ? weldPlace(figure, weld) : green ? { x: green.x, y: green.y } : { x, y };
   const nailNear = (line, place) => nearestNailOnArm(line.arm, place.x, place.y, xformOf(line.layer));
-  const lines = linesNear(tabState, near.x, near.y, radius).filter((l) => nailNear(l, near).d <= NAIL_REACH);
+  const nearLines = linesNear(tabState, near.x, near.y, radius);
+  const lines = nearLines.filter((l) => nailNear(l, near).d <= NAIL_REACH);
 
-  // 2. What stays put, and where the weld point is.
-  let anchorN = null;
-  let anchor  = null;                  // bare lines: { layer, arm, i } of the nail that stays
-  let at      = near;
-  const stays = new Set();             // layers already at the weld point
-  if (weld) {
-    anchorN = weld.members[0].n;
-    for (const m of weld.members) stays.add(m.layer);
-  } else if (green) {
-    anchorN = green.n;
-    stays.add(green.layer);
+  // 2. The ways to make the weld: what stays put, where the weld point is,
+  //    and which layers come to it. A weld or green point clicked stays;
+  //    at bare lines each layer is a candidate to stay.
+  const plans = [];
+  if (weld || green) {
+    const stays = new Set(weld ? weld.members.map((m) => m.layer) : [green.layer]);
+    const comers = lines.filter((l) => !stays.has(l.layer) && nailNear(l, near).d <= NAIL_REACH);
+    if (!comers.length) return { ok: false, message: "No other layer's line passes here." };
+    plans.push({ anchorN: weld ? weld.members[0].n : green.n, anchor: null, at: near, comers });
   } else {
     if (lines.length < 2) {
+      if (trial) return { ok: false, message: shortOfNails(tabState, nearLines, near, nailNear) };
       // Two points of one object (S39): two of its handles together (a loose
       // Parabola corner), or two of its own lines meeting here.
       const own = joinWithinObject(tabId, near, radius);
       if (own) return own;
-      return { message: lines.length ? ONE_LINE : NO_LINES };
+      return { ok: false, message: shortOfNails(tabState, nearLines, near, nailNear) };
     }
-    const stay = lines.find((l) => figure.layers[l.layer].role === "scaffold") || lines[0];
-    const nail = nailNear(stay, near);
-    anchor = { layer: stay.layer, arm: stay.arm, i: nail.i };
-    at = { x: nail.x, y: nail.y };
-    stays.add(stay.layer);
+    const order = [...lines.filter((l) => figure.layers[l.layer].role === "scaffold"),
+                   ...lines.filter((l) => figure.layers[l.layer].role !== "scaffold")];
+    for (const stay of order) {
+      const nail = nailNear(stay, near);
+      const at = { x: nail.x, y: nail.y };
+      const comers = lines.filter((l) => l.layer !== stay.layer && nailNear(l, at).d <= NAIL_REACH);
+      if (comers.length) plans.push({ anchorN: null, anchor: { layer: stay.layer, arm: stay.arm, i: nail.i }, at, comers });
+      if (figure.layers[stay.layer].role === "scaffold") break;   // a scaffold always stays
+    }
+    if (!plans.length) return { ok: false, message: shortOfNails(tabState, nearLines, near, nailNear) };
   }
-  const comers = lines.filter((l) => !stays.has(l.layer) && nailNear(l, at).d <= NAIL_REACH);
-  if (!comers.length) return { message: weld || green ? "No other layer's line passes here." : ONE_LINE };
 
-  // 3. Try it: bring each layer's nearest nail onto the weld point and weld.
-  //    Keep it only if no weld that was whole has come apart. If one has,
-  //    put everything back and try again letting the layers welded
-  //    elsewhere bend (S37); if that fails too, refuse.
-  const undoCopy    = structuredClone(figure);
-  const trial       = trialState(figure);
-  const unmetBefore = unmetWelds(figure);
-  const anchorPlace = anchor;
+  // 3. Try each way: bring each joining layer's nearest nail onto the weld
+  //    point and weld. Keep it only if no weld that was whole has come
+  //    apart. If one has, put everything back and try again letting the
+  //    layers welded elsewhere bend (S37) or turn about a weld (pivot-
+  //    stretch); then the next way; if every one fails, refuse.
+  const undoCopy    = trial ? null : structuredClone(figure);
+  const start       = trialState(figure);
+  const apartBefore = apartPoints(figure);
 
-  const tryJoin = (bend) => {
-    anchorN = (weld || green) ? anchorN
-                              : pointOnNail(figure, anchorPlace.layer, anchorPlace.arm, anchorPlace.i, at).n;
-    for (const c of comers) {
+  const tryJoin = (plan, bend) => {
+    const at = plan.at;
+    const anchorN = plan.anchorN ?? pointOnNail(figure, plan.anchor.layer, plan.anchor.arm, plan.anchor.i, at).n;
+    for (const c of plan.comers) {
       const q     = (bend && bendingNail(tabState, c, at)) || nailNear(c, at);
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
       moveDiscOnto(tabId, point, at.x, at.y, { bend });
@@ -381,25 +394,67 @@ export function weldAtClick(tabId, x, y, radius) {
       for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
     }
     refreshPoints(tabState);
-    return ![...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
+    const together = weldIsMet(figure, weldOf(figure, anchorN));
+    return together && !newlyApart(figure, apartBefore) ? anchorN : null;
   };
 
-  if (!tryJoin(false)) {
-    restoreTrial(tabState, trial);
-    if (!tryJoin(true)) {
-      restoreTrial(tabState, trial);
-      redrawFigure(tabId);
-      return { message: REFUSED };
+  let anchorN  = null;
+  let weldSpot = null;
+  for (const plan of plans) {
+    for (const bend of [false, true]) {
+      anchorN = tryJoin(plan, bend);
+      if (anchorN !== null) { weldSpot = plan.at; break; }
+      restoreTrial(tabState, start);
     }
+    if (anchorN !== null) break;
+  }
+
+  if (anchorN === null || trial) {
+    if (anchorN !== null) restoreTrial(tabState, start);
+    if (!trial) redrawFigure(tabId);
+    return { ok: anchorN !== null, at: weldSpot, message: anchorN !== null ? "A right-click here welds." : refusalFor(tabState, plans) };
   }
   rememberCopy(tabId, undoCopy);
   tabState.selectedPoint = anchorN;
   redrawFigure(tabId);
   const members = weldOf(figure, anchorN).members.map((m) => m.layer);
   const names   = [...new Set(members)].map((li) => layerLabel(figure, li));
-  return { message: "Welded: layers " + names.join(", ") + "." };
+  return { ok: true, message: "Welded: layers " + names.join(", ") + "." };
 
 } // end weldAtClick
+
+
+/* shortOfNails: the message for a place where lines cross but a layer has no
+   nail near enough (NAIL_REACH): which layer, and what to do about it. */
+function shortOfNails(tabState, nearLines, at, nailNear) {
+  const figure = tabState.figure;
+  if (nearLines.length < 2) return nearLines.length ? ONE_LINE : NO_LINES;
+  const short  = nearLines.filter((l) => nailNear(l, at).d > NAIL_REACH);
+  if (!short.length) return ONE_LINE;
+  const names = short.map((l) => layerLabel(figure, l.layer)).join(", ");
+  return "Not welded: layer " + names + " has no point near here (its points are where stitching ends). " +
+         "Raise its Points, or drag an end onto the other line.";
+} // end shortOfNails
+
+
+/* refusalFor: why every way of making the weld failed. For each layer that
+   would have had to move and whose line cannot bend, which layer and why
+   (whyNoBend); the generic REFUSED if none says. */
+function refusalFor(tabState, plans) {
+  const figure  = tabState.figure;
+  const reasons = [];
+  const seen    = new Set();
+  for (const plan of plans) {
+    for (const c of plan.comers) {
+      if (seen.has(c.layer)) continue;
+      seen.add(c.layer);
+      const nail = nearestNailOnArm(c.arm, plan.at.x, plan.at.y, figure.layers[c.layer].transform || null);
+      const why  = whyNoBend(tabState, c.layer, c.arm.id, nail.i / c.arm.steps);
+      if (why) reasons.push("layer " + layerLabel(figure, c.layer) + " cannot move without pulling another weld apart: " + why);
+    }
+  }
+  return reasons.length ? "Not welded: " + reasons.join("; and ") + "." : REFUSED;
+} // end refusalFor
 
 
 /* ------------------------------------------------------------

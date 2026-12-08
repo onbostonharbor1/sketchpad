@@ -27,6 +27,8 @@
      weldPlace(figure, weld)
      weldIsMet(figure, weld)
      unmetWelds(figure)
+     apartPoints(figure)
+     newlyApart(figure, apartBefore)
    ============================================================ */
 
 // Canvas pixels: "the same spot" and "didn't move". Shared by every weld file.
@@ -138,5 +140,33 @@ export function weldIsMet(figure, weld) {
 export function unmetWelds(figure) {
   return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w)));
 } // end unmetWelds
+
+
+/* ============================================================
+   apartPoints(figure) / newlyApart(figure, apartBefore)
+   ------------------------------------------------------------
+   apartPoints: the point numbers of every weld that is apart now, as a
+   Set of numbers -- taken before a change, it is what newlyApart
+   compares with afterwards. newlyApart: true if a weld is apart now
+   that was not apart before.
+   Welds are matched by their points' numbers, not as objects: a try
+   that is put back (restoreTrial) leaves copies of the welds, so an
+   old red weld compared as an object would look newly apart (found in
+   figures/test/weldProblem.json, Barry, 7 December). A weld apart now
+   counts as new only if none of its points was in a weld already
+   apart, so joining a weld that was already red is not blamed for it.
+   ============================================================ */
+export function apartPoints(figure) {
+  const numbers = new Set();
+  for (const weld of unmetWelds(figure)) for (const m of weld.members) numbers.add(m.n);
+  return numbers;
+} // end apartPoints
+
+export function newlyApart(figure, apartBefore) {
+  for (const weld of unmetWelds(figure)) {
+    if (!weld.members.some((m) => apartBefore.has(m.n))) return true;
+  }
+  return false;
+} // end newlyApart
 
 // end figureWeldModel.js

@@ -86,7 +86,8 @@ import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/
 import { addAnchoredPoint, deletePoint, armsOf } from "./figurePoints.js";
 import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, nailIndexNear, layersTopFirst } from "./figureNails.js";
 import { weldAt, greenAt, weldAtClick, WELD_REACH, GREEN_REACH } from "./figureWelds.js";
-import { weldOf, weldPlace, pointByN, unmetWelds } from "./figureWeldModel.js";
+import { crossingMarksStale } from "./figureMagic.js";
+import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { memberHandle, slideWeldPoint, trialState, restoreTrial } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
@@ -106,24 +107,33 @@ let pending    = null;   // { tabId, nail, from }: a press on a nail that may be
 
 /* ------------------------------------------------------------
    showWeldNotice(message)
-   A short-lived note in the caption bar (a weld made, a move refused,
-   what is selected). Self-clearing, so it never needs to be
-   remembered to be cleaned up.
+   A note in the caption bar (a weld made or refused, a move refused,
+   what is selected). It stays until its Tick button is pressed or the
+   next note replaces it (Barry, 7 December: a refusal vanishing after
+   4 seconds could not be read). Tick is the same button as the error
+   bar's (class alert-dismiss).
    ------------------------------------------------------------ */
 export function showWeldNotice(message) {
   const caption = document.getElementById("caption");
   if (!caption) return;
 
-  let el = document.getElementById("figureWeldNotice");
-  if (!el) {
-    el = document.createElement("span");
-    el.id = "figureWeldNotice";
-    el.style.cssText = "margin-left:12px; font-style:italic; opacity:0.85;";
-    caption.appendChild(el);
+  let notice = document.getElementById("figureWeldNotice");
+  if (!notice) {
+    notice = document.createElement("span");
+    notice.id = "figureWeldNotice";
+    caption.appendChild(notice);
   }
-  el.textContent = message;
-  clearTimeout(el._weldTimer);
-  el._weldTimer = setTimeout(() => { el.textContent = ""; }, 4000);
+  notice.textContent = "";
+  const text = document.createElement("span");
+  text.className   = "figureWeldNoticeText";
+  text.textContent = message;
+  const tickButton = document.createElement("button");
+  tickButton.type        = "button";
+  tickButton.className   = "alert-dismiss";
+  tickButton.textContent = "Tick";
+  tickButton.title       = "Dismiss this note";
+  tickButton.addEventListener("click", () => { notice.textContent = ""; });
+  notice.append(text, tickButton);
 } // end showWeldNotice
 
 
@@ -139,6 +149,12 @@ function coords(e) {
   return { x: (e.clientX - rect.left) * (main.width / rect.width),
            y: (e.clientY - rect.top)  * (main.height / rect.height) };
 } // end coords
+
+// Where a mouse event happened on the page, kept so it can be turned into
+// canvas pixels again later (coords) if the page has moved under it.
+function clientSpot(e) {
+  return { clientX: e.clientX, clientY: e.clientY };
+} // end clientSpot
 
 // True when the event is over the drawing canvas, not a panel or menu.
 function onTheCanvas(e) {
@@ -248,12 +264,12 @@ function bestStep(tabState, choices, vx, vy) {
 function moveAlong(tabId, choice, i) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
-  const unmetBefore = unmetWelds(figure);
+  const apartBefore = apartPoints(figure);
   const trial       = trialState(figure);
 
   slideWeldPoint(tabId, choice.n, choice.layer, choice.arm, i);
 
-  const pulledApart = [...unmetWelds(figure)].some((w) => !unmetBefore.has(w));
+  const pulledApart = newlyApart(figure, apartBefore);
   if (pulledApart) {
     restoreTrial(tabState, trial);
     return false;
@@ -340,6 +356,26 @@ export function activateFigureInput(tabId, redraw) {
   const live = () => uiState.activeTab === "figures" && uiState.figures.activeSubtab === tabId && !!tabState()?.figure;
   const hitRadius = () => uiState.figures.hitRadius;
 
+  // ---- a button held, for the crossing marks ---------------------------
+  // While any mouse button is held (a drag, a slider) the crossing marks are
+  // not drawn; on the release they are worked out again if the figure has
+  // changed (figureMagic.js). Capture, so this runs before anything else
+  // can stop the event.
+  window.addEventListener("mousedown", () => {
+    const ts = tabState();
+    if (ts) ts.mouseHeld = true;
+  }, { signal, capture: true });
+  const released = () => {
+    const ts = tabState();
+    if (!ts || !ts.mouseHeld) return;
+    ts.mouseHeld = false;
+    if (live() && crossingMarksStale(ts)) redraw();
+  };
+  window.addEventListener("mouseup", released, { signal, capture: true });
+  // A release outside the window is never seen; the next move with no button
+  // down counts as it.
+  window.addEventListener("mousemove", (e) => { if (e.buttons === 0) released(); }, { signal, capture: true });
+
   // ---- press ----------------------------------------------------------
   window.addEventListener("mousedown", (e) => {
     if (e.button !== 0 || !live() || !onTheCanvas(e)) return;
@@ -374,7 +410,7 @@ export function activateFigureInput(tabId, redraw) {
         }
         take();
         selectPoint(ts, weld.members[0].n);
-        drag = { tabId, n: weld.members[0].n, from: m, choices: lineChoices(ts, weld.members[0].n), choice: null, moved: false, layerWhenDone: null };
+        drag = { tabId, n: weld.members[0].n, from: m, pressedAt: clientSpot(e), choices: lineChoices(ts, weld.members[0].n), choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }
@@ -384,7 +420,7 @@ export function activateFigureInput(tabId, redraw) {
       if (green) {
         take();
         selectPoint(ts, green.n);
-        drag = { tabId, n: green.n, from: m, choices: lineChoices(ts, green.n), choice: null, moved: false, layerWhenDone: green.layer };
+        drag = { tabId, n: green.n, from: m, pressedAt: clientSpot(e), choices: lineChoices(ts, green.n), choice: null, moved: false, layerWhenDone: green.layer };
         redraw();
         return;
       }
@@ -408,7 +444,7 @@ export function activateFigureInput(tabId, redraw) {
 
     // A nail: a click there marks it (on release).
     const nail = nearestNail(ts, m.x, m.y, hitRadius());
-    if (nail) pending = { tabId, nail, from: m };
+    if (nail) pending = { tabId, nail, from: m, pressedAt: clientSpot(e) };
 
     if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
   }, { signal, capture: true });
@@ -421,6 +457,10 @@ export function activateFigureInput(tabId, redraw) {
 
     if (drag && drag.tabId === tabId) {
       if (!drag.moved) {
+        // Where the press was, on the canvas as it is laid out now: a note in
+        // the caption may have wrapped onto another line since the press and
+        // moved the canvas down the page.
+        drag.from = coords(drag.pressedAt);
         if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP) return;
         drag.moved = true;
         // The line: the one that best matches the way the mouse set off.
@@ -471,6 +511,7 @@ export function activateFigureInput(tabId, redraw) {
       const was = pending;
       pending = null;
       const m = coords(e);
+      was.from = coords(was.pressedAt);   // the canvas may have moved since the press (see the drag above)
       if (Math.hypot(m.x - was.from.x, m.y - was.from.y) < CLICK_SLOP) {
         markNail(tabId, was.nail);
         redraw();

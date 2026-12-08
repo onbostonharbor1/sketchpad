@@ -8,8 +8,25 @@
      weldAtClick). Only the chosen layer's crossings are marked, so a
      dense figure is not buried in marks (Barry, 2026-12-06).
 
-   The mark: a small purple ring with a cross in it, as points mode
-   used to show. Only infrastructure lines count -- the lines a
+   Two marks (Barry, 7 December: a cross must mean a right-click will
+   weld there):
+     - a small purple ring with a cross in it: a right-click here
+       welds. The weld is tried behind the scenes with the
+       right-click's own code and put back (weldAtClick with trial),
+       and the cross is drawn where the weld point would be, the
+       nearest nail, which may be a little off the exact crossing;
+     - a hollow purple ring, no cross: the lines cross but a
+       right-click would be refused. Right-clicking it says why (no
+       point near enough, a weld in the way, a ring that cannot bend).
+     - a hollow grey ring: not tried. The tries stop after a quarter
+       of a second (TRY_BUDGET_MS), so a figure whose layers cross
+       hundreds of times stays quick; a right-click there still tries.
+   The tries are made only once the figure has settled: while a mouse
+   button is held (a drag, a slider) no marks are drawn, and they are
+   worked out again on the release (figurePointer.js) and kept until
+   the figure changes (tabState.crossingMarks), so a plain redraw does
+   not repeat them. A crossing already holding a weld disc gets no mark.
+   Only infrastructure lines count -- the lines a
    layer's points sit on -- never the stitching, so two curves that
    visibly cross but whose lines do not get no mark (welding where
    stitching crosses is an After release item). Lines that merely
@@ -24,15 +41,21 @@
 
    Exports:
      chosenLayerCrossings(tabState)
-     drawCrossingMarks(tabState)
+     crossingMarksStale(tabState)
+     drawCrossingMarks(tabId)
    ============================================================ */
 
+import { uiState } from "/ui/uiState.js";
 import { armsOf, armPoint } from "./figurePoints.js";
 import { layersTopFirst } from "./figureNails.js";
 import { findIntersections } from "/draw/intersections.js";
+import { weldAt, weldAtClick, WELD_REACH } from "./figureWelds.js";
 
 const MARK_SIZE = 5;                      // radius of the crossing mark
 const INTERSECTION_COLOUR = "#a000c8";    // purple
+const UNTRIED_COLOUR = "#a0a0a0";         // grey: a crossing there was no time to try
+const TRY_BUDGET_MS  = 250;               // tries stop after this long; the rest are marked untried
+const MARK_REACH = 8;                     // how near a line a mark's try looks (as a right-click on the mark)
 
 
 // The arm as a list of canvas points. A straight arm is just its two
@@ -81,27 +104,94 @@ export function chosenLayerCrossings(tabState) {
 } // end chosenLayerCrossings
 
 
+/* ------------------------------------------------------------
+   figureKey(tabState)
+   A text that changes whenever anything a weld try depends on changes:
+   each layer's params, transform, role and visibility, the points, the
+   welds and the chosen layer. Two equal keys mean the marks worked out
+   for one are still right for the other.
+   ------------------------------------------------------------ */
+function figureKey(tabState) {
+  const figure = tabState.figure;
+  return JSON.stringify([
+    figure.activeLayer, figure.drawOrder, figure.welds, figure.points,
+    figure.layers.map((l) => [l.params, l.transform, l.role, l.visible, l.deleted])
+  ]);
+} // end figureKey
+
+
 /* ============================================================
-   drawCrossingMarks(tabState)
+   crossingMarksStale(tabState)
    ------------------------------------------------------------
-   A small purple ring with a cross on each crossing of the chosen
-   layer, on the main canvas.
+   True when the marks kept for this figure no longer match it, so a
+   redraw on the mouse's release has something to show.
    ============================================================ */
-export function drawCrossingMarks(tabState) {
-  const crossings = chosenLayerCrossings(tabState);
-  if (!crossings.length) return;
+export function crossingMarksStale(tabState) {
+  return !tabState?.crossingMarks || tabState.crossingMarks.key !== figureKey(tabState);
+} // end crossingMarksStale
+
+
+/* ------------------------------------------------------------
+   workOutMarks(tabId)
+   One mark for each crossing of the chosen layer: { x, y, ok }. ok
+   true when a right-click there would weld, and then x, y is where the
+   weld point would be; false when it would be refused; null when it
+   was not tried, because the tries had already taken TRY_BUDGET_MS (a
+   dense figure can cross itself hundreds of times). tabState.tryingMarks tells redrawFigure not to
+   paint while the tries move layers about and put them back; the
+   try/finally only makes sure that flag is cleared.
+   ------------------------------------------------------------ */
+function workOutMarks(tabId) {
+  const tabState = uiState.figures.tabs[tabId];
+  const marks = [];
+  tabState.tryingMarks = true;
+  try {
+    const started = performance.now();
+    for (const c of chosenLayerCrossings(tabState)) {
+      if (weldAt(tabState, c.x, c.y, WELD_REACH)) continue;   // already welded here
+      if (performance.now() - started > TRY_BUDGET_MS) { marks.push({ x: c.x, y: c.y, ok: null }); continue; }
+      const result = weldAtClick(tabId, c.x, c.y, MARK_REACH, { trial: true });
+      marks.push(result.ok && result.at ? { x: result.at.x, y: result.at.y, ok: true } : { x: c.x, y: c.y, ok: false });
+    }
+  } finally {
+    tabState.tryingMarks = false;
+  }
+  return marks;
+} // end workOutMarks
+
+
+/* ============================================================
+   drawCrossingMarks(tabId)
+   ------------------------------------------------------------
+   The crossing marks of the chosen layer, on the main canvas: a ring
+   with a cross where a right-click welds, a hollow ring where it would
+   not. None while a mouse button is held; worked out afresh only when
+   the figure has changed since they were last worked out.
+   ============================================================ */
+export function drawCrossingMarks(tabId) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (tabState.mouseHeld) return;
+  if (crossingMarksStale(tabState)) {
+    const marks = workOutMarks(tabId);
+    tabState.crossingMarks = { key: figureKey(tabState), marks };
+  }
+  const marks = tabState.crossingMarks.marks;
+  if (!marks.length) return;
 
   ctx.save();
   ctx.lineWidth   = 1.3;
   ctx.strokeStyle = INTERSECTION_COLOUR;
   ctx.fillStyle   = "#ffffff";
   const d = MARK_SIZE * 0.7;
-  for (const c of crossings) {
+  for (const c of marks) {
     ctx.beginPath();
     ctx.arc(c.x, c.y, MARK_SIZE, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.moveTo(c.x - d, c.y - d); ctx.lineTo(c.x + d, c.y + d);
-    ctx.moveTo(c.x + d, c.y - d); ctx.lineTo(c.x - d, c.y + d);
+    ctx.strokeStyle = c.ok === null ? UNTRIED_COLOUR : INTERSECTION_COLOUR;
+    if (c.ok) {
+      ctx.fill();
+      ctx.moveTo(c.x - d, c.y - d); ctx.lineTo(c.x + d, c.y + d);
+      ctx.moveTo(c.x + d, c.y - d); ctx.lineTo(c.x - d, c.y + d);
+    }
     ctx.stroke();
   }
   ctx.restore();
