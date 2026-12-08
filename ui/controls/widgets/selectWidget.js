@@ -19,11 +19,11 @@ export function setSelectControl(field, label, def, value, info, key, tabId) {
     if (typeof opt === "object" && opt !== null) {
       o.value = opt.value;
       o.textContent = opt.label ?? String(opt.value);
-      if (opt.value === value) o.selected = true;
+      if (String(opt.value) === String(value)) o.selected = true;   // "3" and 3 are the same choice
     } else {
       o.value = opt;
       o.textContent = opt;
-      if (opt === value) o.selected = true;
+      if (String(opt) === String(value)) o.selected = true;
     }
 
     select.appendChild(o);

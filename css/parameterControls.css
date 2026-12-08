@@ -371,6 +371,14 @@ input.ctrl-text[type="text"] {
   opacity: 0.35;
 }
 
+/* The current choice in a list (accordionWidget.js, item.chosen) */
+.ctrl-accordion-item.is-chosen {
+  font-weight: bold;
+}
+.ctrl-accordion-item.is-chosen::before {
+  content: "\2713  ";
+}
+
 /* Optional hover affordance (subtle) */
 .ctrl-accordion-item:hover {
   text-decoration: underline;

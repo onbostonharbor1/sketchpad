@@ -76,8 +76,8 @@ window.drawRegistry_parametrics = {
             self.draw();
         }
         self.controls.parametricChooser.sections[0].items = [
-            { label: "Four Circles", action() { setVariantAndRedraw("fourCircles"); } },
-            { label: "Four Ended",  action() { setVariantAndRedraw("fourEnded");   } }
+            { label: "Four Circles", action() { setVariantAndRedraw("fourCircles"); }, chosen: () => self.params.variant === "fourCircles" },
+            { label: "Four Ended",   action() { setVariantAndRedraw("fourEnded");   }, chosen: () => self.params.variant === "fourEnded" }
         ];
         const p = self.params;
         if (!p.center) p.center = { x: (window.drawCanvas?.width || 800) / 2, y: (window.drawCanvas?.height || 800) / 2 };

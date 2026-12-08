@@ -1,6 +1,13 @@
 /* controls/widgets/accordionWidget.js
    ============================================================
    ACCORDION WIDGET
+   ============================================================
+   Sections that open and close, holding a clickable list (items) or
+   nested controls. An item may say whether it is the current choice
+   with chosen: () => true/false (Barry, 7 December: Parametrics' list
+   of pattern variants gave no sign of which was chosen). The chosen
+   row is marked (class is-chosen, a tick before its label) when the
+   list is built and again after every click.
    ============================================================ */
 
 import { CONTROL_CLASSES } from "../shared/constants.js";
@@ -93,6 +100,7 @@ export function setAccordionControl(field, label, def, value, info, key, tabId) 
     // --------------------------------------------------------
     if (hasItems) {
 
+      const chosenRows = [];   // { row, chosen }: items that can say they are the current choice
       const list = document.createElement("div");
       list.className = (typeof sec.listClass === "string" && sec.listClass.trim() !== "")
         ? sec.listClass
@@ -118,6 +126,7 @@ export function setAccordionControl(field, label, def, value, info, key, tabId) 
 
         row.textContent = it.label;
         row.style.cursor = "pointer";
+        if (typeof it.chosen === "function") chosenRows.push({ row, chosen: it.chosen });
 
         // CLICK LISTENER WITH SYSTEM-LEVEL CLEARING
         row.addEventListener("click", (e) => {
@@ -135,6 +144,7 @@ export function setAccordionControl(field, label, def, value, info, key, tabId) 
           }
 
           it.action();
+          markChosen(chosenRows);
         });
 
         list.appendChild(row);
@@ -147,6 +157,7 @@ export function setAccordionControl(field, label, def, value, info, key, tabId) 
         }
       }
 
+      markChosen(chosenRows);
       body.appendChild(list);
     }
 
@@ -212,6 +223,13 @@ export function setAccordionControl(field, label, def, value, info, key, tabId) 
   field.appendChild(wrap);
 
 } // end setAccordionControl
+
+
+/* markChosen: marks each row whose item says it is the current choice
+   (class is-chosen; the tick comes from the style sheet). */
+function markChosen(chosenRows) {
+  for (const { row, chosen } of chosenRows) row.classList.toggle("is-chosen", !!chosen());
+} // end markChosen
 
 
 /* ------------------------------------------------------------
