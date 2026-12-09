@@ -121,7 +121,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 
 /* ---- 3. every request name, empty payload: never a 500 ---- */
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
-  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories",
+  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
   "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "writeFlatArtifact", "listFlatArtifacts"];
 for (const n of NAMES) {
@@ -414,6 +414,18 @@ r = await call("writeThumbnail", { kind: "gallery", domain: "Scripts", category:
 check("writeThumbnail: gallery picture is written", r.status === 200 && r.json.status === "ok", "status " + r.status + " " + JSON.stringify(r.json));
 r = await call("writeThumbnail", { kind: "drawRegistry", category: "cycloid", name: "cycloid", pngBase64: PNG_1PX });
 check("writeThumbnail: a Draw object's folder is made", r.status === 200 && exists("drawRegistry", "circles", "cycloid", "images", "thumb_cycloid.png"), "status " + r.status + " " + JSON.stringify(r.json));
+
+// 8 December: a note on a Draw object in its category manifest, and the settings file.
+r = await call("setDrawObjectNote", { key: "rose", field: "notInFigures", value: true });
+const roseNotes = JSON.parse(fs.readFileSync(path.join(scratch, "drawRegistry", "curves", "manifest.json"), "utf8"));
+check("setDrawObjectNote writes the flag", r.status === 200 && roseNotes.some((e) => e.path === "rose.js" && e.notInFigures === true), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("setDrawObjectNote", { key: "nosuchobject", field: "notInFigures", value: true });
+check("setDrawObjectNote refuses an unknown object", r.status === 400, "status " + r.status);
+r = await call("writeSettings", { settings: { Drawing: { timeLimit: 3 } } });
+const readBack = await call("readSettings", {});
+check("writeSettings then readSettings", r.status === 200 && readBack.json?.settings?.Drawing?.timeLimit === 3, "status " + r.status + " " + JSON.stringify(readBack.json));
+r = await call("writeSettings", { settings: [1, 2] });
+check("writeSettings refuses a list", r.status === 400, "status " + r.status);
 for (const [label, payload] of [
   ["not a PNG",            { kind: "patterns", category: patCat2, name: "x", pngBase64: Buffer.from("hello world, not a png").toString("base64") }],
   ["category ..",          { kind: "patterns", category: "..", name: "x", pngBase64: PNG_1PX }],
