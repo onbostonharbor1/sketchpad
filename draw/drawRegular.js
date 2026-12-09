@@ -461,6 +461,7 @@ export {
     drawRegularPolygonTouch,
     createLinesFromNodesMiddle,
     createLinesFromNodesOuter,
+    createArms,
     trimmedRange
 };
 

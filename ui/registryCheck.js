@@ -10,14 +10,13 @@
      - by Utilities > Tools > Validate Draw Registry, which also runs
        checkDrawsThroughDrawLine() (it draws, so it is not run at start-up).
 
-   What an object must have (the current shape, November 2026):
-     name, id (the same as its registry key), version (a whole number,
-     1 or more), category, firstOrder (true/false), interactive
-     (true/false), elements, params and controls (objects), and the
-     functions init, update and draw. Optional functions (infrastructure,
-     decompose, center, refreshElements) must be functions when present.
-     handleNames: a list with one name for each entry of params.points, or
-     a prefix string (Linked Circles).
+   What an object must have (9 December, Barry: a definition is the
+   minimum): name, id (the same as its registry key), category (from its
+   folder), params and controls (objects) and a draw function. The rest
+   is checked only when an object has it: version (a whole number, 1 or
+   more), firstOrder and interactive (true/false), and the functions
+   init, update, infrastructure, decompose, center and refreshElements.
+   (handleNames and the elements field are no longer asked for.)
      Each slider (widget "range") whose name is a setting in params: the
      setting is a number and its default lies inside the slider's min and
      max. (A slider with no setting of its own name is mapped by the
@@ -45,13 +44,12 @@ export function checkRegistryEntry(key, entry) {
 
   need(typeof entry.name === "string" && entry.name, "name is missing");
   need(entry.id === key, "id is \"" + entry.id + "\", not its registry key \"" + key + "\"");
-  need(Number.isInteger(entry.version) && entry.version >= 1, "version is not a whole number 1 or more");
+  if ("version" in entry) need(Number.isInteger(entry.version) && entry.version >= 1, "version is not a whole number 1 or more");
   need(typeof entry.category === "string" && entry.category, "category is missing");
-  need(typeof entry.firstOrder === "boolean", "firstOrder is not true or false");
-  need(typeof entry.interactive === "boolean", "interactive is not true or false");
-  // elements is empty (null) until init() builds it, so only its presence is checked.
-  need("elements" in entry, "elements is missing");
-  for (const f of ["init", "update", "draw"]) need(typeof entry[f] === "function", f + " is not a function");
+  if ("firstOrder" in entry)  need(typeof entry.firstOrder === "boolean", "firstOrder is not true or false");
+  if ("interactive" in entry) need(typeof entry.interactive === "boolean", "interactive is not true or false");
+  need(typeof entry.draw === "function", "draw is not a function");
+  for (const f of ["init", "update"]) if (f in entry) need(typeof entry[f] === "function", f + " is present but not a function");
   for (const f of OPTIONAL_FUNCTIONS) {
     if (f in entry) need(typeof entry[f] === "function", f + " is present but not a function");
   }
@@ -61,19 +59,6 @@ export function checkRegistryEntry(key, entry) {
   need(params && typeof params === "object", "params is missing");
   need(controls && typeof controls === "object", "controls is missing");
   if (!params || !controls) return problems;
-
-  // Handle names: one per handle, or a prefix.
-  const points = params.points;
-  if (typeof entry.handleNames === "string") {
-    need(entry.handleNames.length > 0, "handleNames is an empty prefix");
-  } else if (Array.isArray(entry.handleNames)) {
-    if (Array.isArray(points) && points.length) {
-      need(entry.handleNames.length === points.length,
-           "handleNames has " + entry.handleNames.length + " names for " + points.length + " handles");
-    }
-  } else {
-    need(false, "handleNames is not a list or a prefix");
-  }
 
   // Sliders: each names a number setting whose default is in range.
   for (const [ckey, def] of Object.entries(controls)) {

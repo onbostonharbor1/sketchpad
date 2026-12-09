@@ -22,6 +22,7 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 ## 4. Draw
 
 ## 5. Figures
+- [ ] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): two red handles, at opposite corners; drag one: the rectangle stretches, the other corner and the angle stay. Rotation (°) turns it about its middle; Square makes the sides equal (the first corner stays); Steps sets the points on each side, every corner a point (9 December: two points and a rotation)
 - [ ] TW1 Weld a Line (Steps 6) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
 - [ ] GR1 **While dragging a handle or a slider**: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
 - [ ] DS1 Drag a handle (or move, turn or resize a layer by its centroid) so that a weld would come apart: the drag stops where every weld still holds, and a note says which weld ("Stopped: ...") until Tick; move the mouse back and the drag follows again. Alt-drag still pulls loose (8 December, D1)

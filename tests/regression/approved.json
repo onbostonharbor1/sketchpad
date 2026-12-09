@@ -1484,8 +1484,8 @@
   "picture": "draw_radiate.png"
  },
  "draw:rectangle": {
-  "lines": 120,
-  "fingerprint": "dfdc25574393ea03",
+  "lines": 40,
+  "fingerprint": "d3f24eb7cd0f854f",
   "error": "",
   "stable": true,
   "picture": "draw_rectangle.png"
