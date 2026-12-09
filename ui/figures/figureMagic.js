@@ -22,8 +22,9 @@
        of a second (TRY_BUDGET_MS), so a figure whose layers cross
        hundreds of times stays quick; a right-click there still tries.
    The tries are made only once the figure has settled: while a mouse
-   button is held (a drag, a slider) no marks are drawn, and they are
-   worked out again on the release (figurePointer.js) and kept until
+   button is held (a drag, a slider) every crossing is drawn where it is
+   now as a grey ring, nothing tried (8 December), and the tries are made
+   again on the release (figurePointer.js) and kept until
    the figure changes (tabState.crossingMarks), so a plain redraw does
    not repeat them. A crossing already holding a weld disc gets no mark.
    Only infrastructure lines count -- the lines a
@@ -165,17 +166,27 @@ function workOutMarks(tabId) {
    ------------------------------------------------------------
    The crossing marks of the chosen layer, on the main canvas: a ring
    with a cross where a right-click welds, a hollow ring where it would
-   not. None while a mouse button is held; worked out afresh only when
-   the figure has changed since they were last worked out.
+   not. While a mouse button is held, grey rings at the crossings as
+   they are now, nothing tried; otherwise worked out afresh only when the
+   figure has changed since they were last worked out.
    ============================================================ */
 export function drawCrossingMarks(tabId) {
   const tabState = uiState.figures.tabs[tabId];
-  if (tabState.mouseHeld) return;
-  if (crossingMarksStale(tabState)) {
-    const marks = workOutMarks(tabId);
-    tabState.crossingMarks = { key: figureKey(tabState), marks };
+  let marks;
+  if (tabState.mouseHeld) {
+    // While a button is held (a drag, a slider): every crossing where it is
+    // now, as a grey ring, with no weld tried (Barry, 8 December). The tries
+    // run on the release, below.
+    marks = chosenLayerCrossings(tabState)
+      .filter((c) => !weldAt(tabState, c.x, c.y, WELD_REACH))
+      .map((c) => ({ x: c.x, y: c.y, ok: null }));
+  } else {
+    if (crossingMarksStale(tabState)) {
+      const tried = workOutMarks(tabId);
+      tabState.crossingMarks = { key: figureKey(tabState), marks: tried };
+    }
+    marks = tabState.crossingMarks.marks;
   }
-  const marks = tabState.crossingMarks.marks;
   if (!marks.length) return;
 
   ctx.save();
