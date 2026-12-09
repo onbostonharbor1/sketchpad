@@ -42,7 +42,8 @@ import { acknowledge }  from "/ui/errorChecklist.js";
 import { noteOpenError, forgetOpenError } from "/ui/openErrors.js";
 
 import { showElement } from "/ui/visibility.js";
-const SHOWN = 5;                 // how many different errors the bar lists
+import { setting } from "/ui/settings.js";
+const SHOWN = () => setting("errorBarShown");                 // how many different errors the bar lists  // Utilities > Settings (S11); default 5
 
 // Every different error seen since the page was loaded, in order:
 // { key, where, message, place, count, logged }
@@ -142,7 +143,7 @@ function showBar() {
   bar.appendChild(head);
 
   const ul = document.createElement("ul");
-  for (const e of seen.slice(-SHOWN)) {
+  for (const e of seen.slice(-SHOWN())) {
     const li = document.createElement("li");
     li.textContent = e.where + ": " + e.message +
                      (e.place ? "  (" + e.place + ")" : "") +
@@ -163,7 +164,7 @@ function showBar() {
   // than are shown, or errors that could not be logged. (Logging that worked
   // is not mentioned: Barry, 30 November 2026.)
   const notLogged = seen.some((e) => e.logged === false);
-  const footText = (seen.length > SHOWN ? "...and " + (seen.length - SHOWN) + " earlier. " : "") +
+  const footText = (seen.length > SHOWN() ? "...and " + (seen.length - SHOWN()) + " earlier. " : "") +
     (notLogged ? "Not written to the error log: the Node service is not running." : "");
   if (footText) {
     const foot = document.createElement("div");

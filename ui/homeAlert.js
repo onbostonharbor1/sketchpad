@@ -30,7 +30,8 @@ import { uiState } from "/ui/uiState.js";
 import { readOpenErrors } from "/ui/errorChecklist.js";
 
 import { showElement } from "/ui/visibility.js";
-const SHOWN = 5;          // how many problems the bar lists
+import { setting } from "/ui/settings.js";
+const SHOWN = () => setting("homeBarShown");          // how many problems the bar lists  // Utilities > Settings (S11); default 5
 
 
 /* ------------------------------------------------------------
@@ -93,8 +94,8 @@ export async function showHomeAlert() {
     if (problems.length) {
       parts.push({
         title: "The last manifest check found " + problems.length + (problems.length === 1 ? " problem" : " problems") + ":",
-        items: problems.slice(0, SHOWN),
-        more:  problems.length - SHOWN,
+        items: problems.slice(0, SHOWN()),
+        more:  problems.length - SHOWN(),
         log:   manifestLog.name,
         dismiss: () => { uiState.homeAlert.dismissedLog = manifestLog.name; }
       });
@@ -108,8 +109,8 @@ export async function showHomeAlert() {
   if (open.length && uiState.homeAlert.dismissedErrors !== key) {
     parts.push({
       title: open.length + (open.length === 1 ? " error is" : " errors are") + " not yet ticked (Home > Errors; latest last):",
-      items: open.slice(-SHOWN).map((e) => e.line),
-      more:  open.length - SHOWN,
+      items: open.slice(-SHOWN()).map((e) => e.line),
+      more:  open.length - SHOWN(),
       log:   list.find((f) => f.name.startsWith("errors_"))?.name,
       dismiss: () => { uiState.homeAlert.dismissedErrors = key; }
     });

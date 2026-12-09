@@ -117,6 +117,10 @@ ensurePatternCategoriesForDraw();
 import { loadDrawNotes } from "/ui/draw/drawNotes.js";
 loadDrawNotes().catch((err) => console.warn("Draw notes not read:", err));
 
+// Settings (S11, ui/settings.js): utilities/settings.json, read first.
+import { loadSettings } from "/ui/settings.js";
+loadSettings().catch((err) => console.warn("Settings not read:", err));
+
 // The open errors, for badges on cards (S6, ui/openErrors.js).
 import { loadOpenErrors } from "/ui/openErrors.js";
 loadOpenErrors().catch((err) => console.warn("Open errors not read:", err));

@@ -4,7 +4,8 @@
    ============================================================
    Role:
      Owns everything related to building the Utilities subtab
-     bar and switching between tabs (Tools / Lab / Artifacts / Result).
+     bar and switching between tabs (Tools / Lab / Artifacts / Settings / Result).
+     Settings (S11) shows every setting of ui/settings.js (utilitiesSettings.js).
      Artifacts (Phase A1) lists the scaffold artifacts and shows one
      (utilitiesArtifacts.js).
 
@@ -35,13 +36,14 @@ const TAB_TOOLS  = "tab-tools";
 const TAB_LAB    = "tab-lab";
 const TAB_RESULT    = "tab-result";
 const TAB_ARTIFACTS = "tab-artifacts";
+const TAB_SETTINGS  = "tab-settings";   // S11, 8 December
 const CSS_CLASS  = "utilities-subtabs";
 
 
 /* ============================================================
    buildUtilitiesAdapter()
    ============================================================ */
-/* buildUtilitiesAdapter: the description of the Utilities subtabs (Tools, Lab, Artifacts, Result) for the shared subtab
+/* buildUtilitiesAdapter: the description of the Utilities subtabs (Tools, Lab, Artifacts, Settings, Result) for the shared subtab
    builder. */
 function buildUtilitiesAdapter() {
   return {
@@ -74,6 +76,14 @@ function buildUtilitiesAdapter() {
         async onClick() {
           setCommandsButtonLabel("Utilities Commands");
           await switchUtilityTab(TAB_ARTIFACTS);
+        }
+      },
+      {
+        id:    TAB_SETTINGS,
+        label: "Settings",
+        async onClick() {
+          setCommandsButtonLabel("Utilities Commands");
+          await switchUtilityTab(TAB_SETTINGS);
         }
       },
       {
@@ -123,7 +133,11 @@ export async function switchUtilityTab(tabId) {
   disarmInteractor();                  // an artifact being tried out has live handles
   clearDivs();
 
-  if (tabId === TAB_ARTIFACTS) {
+  if (tabId === TAB_SETTINGS) {
+    const { showSettingsPage } = await import("/ui/utilities/utilitiesSettings.js");
+    showSettingsPage();
+
+  } else if (tabId === TAB_ARTIFACTS) {
     const { showArtifactList } = await import("/ui/utilities/utilitiesArtifacts.js");
     await showArtifactList();
 

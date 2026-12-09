@@ -21,18 +21,19 @@
    Exports:
      drawWeldMarks(tabState)
      showPlus(x, y), clearPlus()
-     WELD_DISC_RADIUS
+     WELD_DISC_RADIUS()
    ============================================================ */
 
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
 import { weldPlace, weldIsMet } from "./figureWeldModel.js";
+import { setting } from "/ui/settings.js";
 
-export const WELD_DISC_RADIUS = 9;
+export const WELD_DISC_RADIUS = () => setting("weldDiscSize");  // Utilities > Settings (S11); default 9
 const WELD_COLOR   = "#333333";
 const UNMET_COLOR  = "#d00000";
 const SELECT_GAP   = 4;     // the selected weld's black ring, outside the disc
-const PLUS_HALO    = 11;    // the small plus: its white backing (8 until S36, 6 December)
-const PLUS_ARM     = 10;    // and its arms (7 until S36), the size the old weld mark was
+const PLUS_HALO    = () => setting("plusSize") + 1;    // the small plus: its white backing (8 until S36, 6 December)  // Utilities > Settings (S11); default 11
+const PLUS_ARM     = () => setting("plusSize");    // and its arms (7 until S36), the size the old weld mark was  // Utilities > Settings (S11); default 10
 
 
 /* ============================================================
@@ -55,7 +56,7 @@ export function drawWeldMarks(tabState) {
     if (!visible) continue;
 
     ctx.beginPath();
-    ctx.arc(at.x, at.y, WELD_DISC_RADIUS, 0, Math.PI * 2);
+    ctx.arc(at.x, at.y, WELD_DISC_RADIUS(), 0, Math.PI * 2);
     ctx.fillStyle   = weldIsMet(figure, weld) ? WELD_COLOR : UNMET_COLOR;
     ctx.fill();
     ctx.lineWidth   = 1.5;
@@ -65,7 +66,7 @@ export function drawWeldMarks(tabState) {
     // some(...) is true if the test holds for any member.
     if (weld.members.some((m) => m.n === tabState.selectedPoint)) {
       ctx.beginPath();
-      ctx.arc(at.x, at.y, WELD_DISC_RADIUS + SELECT_GAP, 0, Math.PI * 2);
+      ctx.arc(at.x, at.y, WELD_DISC_RADIUS() + SELECT_GAP, 0, Math.PI * 2);
       ctx.lineWidth   = 1.5;
       ctx.strokeStyle = "black";
       ctx.stroke();
@@ -89,14 +90,14 @@ export function showPlus(x, y) {
   c.clearRect(0, 0, canvas.width, canvas.height);
   c.save();
   c.beginPath();
-  c.arc(x, y, PLUS_HALO, 0, Math.PI * 2);
+  c.arc(x, y, PLUS_HALO(), 0, Math.PI * 2);
   c.fillStyle = "rgba(255,255,255,0.85)";
   c.fill();
   c.lineWidth   = 2;
   c.strokeStyle = "#000000";
   c.beginPath();
-  c.moveTo(x - PLUS_ARM, y); c.lineTo(x + PLUS_ARM, y);
-  c.moveTo(x, y - PLUS_ARM); c.lineTo(x, y + PLUS_ARM);
+  c.moveTo(x - PLUS_ARM(), y); c.lineTo(x + PLUS_ARM(), y);
+  c.moveTo(x, y - PLUS_ARM()); c.lineTo(x, y + PLUS_ARM());
   c.stroke();
   c.restore();
 } // end showPlus

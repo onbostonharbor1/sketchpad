@@ -22,7 +22,7 @@
    action began", so whatever the action goes on to change is undone
    together. What makes one action:
      key     rememberStep(book, key): calls with the same key less
-             than RUN_GAP apart are one step. A drag calls it on every
+             than RUN_GAP() apart are one step. A drag calls it on every
              move, a run of arrow presses on every press; each is one
              step. Without a key, every call is its own step.
      armed   sliders: the state has already changed by the time a
@@ -34,7 +34,7 @@
              ignored, for an action made of other actions.
 
    The stacks, in holder.undo (view state, never saved to a file):
-     past      copies, oldest first, at most LIMIT
+     past      copies, oldest first, at most LIMIT()
      future    states undone, for Redo
      lastKey, lastTime   the run in progress (see key above)
      armed     the copy armStep took, or null
@@ -60,9 +60,10 @@
 
 import { uiState }     from "/ui/uiState.js";
 import { reportError } from "/ui/errorReport.js";
+import { setting } from "/ui/settings.js";
 
-const LIMIT   = 50;     // steps kept per holder
-const RUN_GAP = 1500;   // milliseconds: same-key calls closer than this are one step
+const LIMIT   = () => setting("undoSteps");     // steps kept per holder  // Utilities > Settings (S11); default 50
+const RUN_GAP = () => setting("undoGap") * 1000;   // milliseconds: same-key calls closer than this are one step  // Utilities > Settings (S11); default 1500
 
 // The tabs' Ctrl+Z / Ctrl+Y actions, by tab name ("figures", "draw" ...),
 // and whether the one keydown listener has been started.
@@ -90,7 +91,7 @@ function copyFrom(book) {
 
 /* sameRun: true if a call with this key continues the run in progress. */
 function sameRun(stacks, key) {
-  return key !== null && key === stacks.lastKey && Date.now() - stacks.lastTime < RUN_GAP;
+  return key !== null && key === stacks.lastKey && Date.now() - stacks.lastTime < RUN_GAP();
 } // end sameRun
 
 
@@ -101,7 +102,7 @@ function pushStep(stacks, copy, key) {
   stacks.lastTime = Date.now();
   if (continuing) return;
   stacks.past.push(copy);
-  if (stacks.past.length > LIMIT) stacks.past.shift();   // shift() drops the oldest
+  if (stacks.past.length > LIMIT()) stacks.past.shift();   // shift() drops the oldest
   stacks.future = [];
 } // end pushStep
 

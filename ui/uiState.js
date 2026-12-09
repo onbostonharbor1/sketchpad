@@ -101,6 +101,12 @@ export const uiState = {
   drawNotes: {},
 
   /* =========================================================
+     Settings changed from their defaults (S11; ui/settings.js), from
+     utilities/settings.json: { key: value }.
+  ========================================================= */
+  settings: {},
+
+  /* =========================================================
      Open errors (not ticked, not purged), for badges on cards (S6;
      ui/openErrors.js): [{ key, item }], item "draw:<key>" or
      "file:<path>" or null. Read at start-up, kept up to date.

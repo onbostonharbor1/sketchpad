@@ -49,6 +49,7 @@
      • listHomeItems                  the Home list: every item with a status (libraryIndex.mjs)
      • listLibrary                    a library's category lists, from its folders (libraryIndex.mjs)
      • setDrawObjectNote              a note on a Draw object in its category manifest (drawNotesRequests.mjs)
+     • readSettings, writeSettings    utilities/settings.json (settingsRequests.mjs)
      • listHelpTopics                 the topics of help/Overview, help/Reflections or help/BuildDocs (Home > Help)
 
    Every path built from request text is checked by safePaths.mjs.
@@ -90,6 +91,7 @@ import { listScriptHistory, readScriptHistoryVersion, listIdeabookScripts } from
 import { writeChecklist, listHelpTopics } from "./homeListRequests.mjs";
 import { listLibrary, listHomeItems } from "./libraryIndex.mjs";
 import { setDrawObjectNote } from "./drawNotesRequests.mjs";
+import { readSettings, writeSettings } from "./settingsRequests.mjs";
 import { writeFlatArtifact, listFlatArtifacts } from "./artifactRequests.mjs";
 
 
@@ -152,7 +154,9 @@ const HANDLERS = {
   listHelpTopics:                   listHelpTopics,
   listLibrary:                      listLibrary,
   listHomeItems:                    listHomeItems,
-  setDrawObjectNote:                setDrawObjectNote
+  setDrawObjectNote:                setDrawObjectNote,
+  readSettings:                     readSettings,
+  writeSettings:                    writeSettings
 };
 
 /* dispatchService: runs the request named, with its payload, through the table above. */

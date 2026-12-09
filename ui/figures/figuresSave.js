@@ -48,6 +48,7 @@ import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE }           from "/ui/thumbnailSettings.js";
 import { archiveItem }               from "/ui/archiveItem.js";
 import { rebuildAllManifests }       from "/ui/rebuildSync.js";
+import { setting } from "/ui/settings.js";
 
 
 /* ------------------------------------------------------------
@@ -239,7 +240,8 @@ export async function openSavedFigure(category, fileName) {
     type:             "figure",
     figure,
     selectedPoint:    null,
-    centroidSelected: false
+    centroidSelected: false,
+    seePoints:        setting("seePointsStart")   // Settings (S11)
   };
 
   try {
@@ -290,7 +292,8 @@ export function copyFigureTab(tabId) {
     type:             "figure",
     figure:           structuredClone(from),
     selectedPoint:    null,
-    centroidSelected: false
+    centroidSelected: false,
+    seePoints:        setting("seePointsStart")   // Settings (S11)
   };
   tabs[newId].figure.name = name;       // category kept; savedSnapshot stays unset, so it counts as unsaved
 

@@ -517,3 +517,9 @@ body {
   background: #d00000;
   border: 1px solid #ffffff;
 }
+
+/* Utilities > Settings (S11, ui/utilities/utilitiesSettings.js) */
+.settingsPage { padding: 6px 12px; }
+.settingsPage h4 { margin: 14px 0 4px; }
+.settingsTable td { padding: 2px 8px 2px 0; vertical-align: middle; }
+.settingsTable .settingsNote { font-size: 0.85em; color: #555; }

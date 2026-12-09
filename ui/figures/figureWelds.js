@@ -27,7 +27,7 @@
        - Guides are never welded to; nor are two lines of one layer. A
          point at a Parabola's corner takes the corner's other handle
          into the weld too (cornerPartners), so the corner stays whole.
-       - A line counts only if one of its nails is within NAIL_REACH
+       - A line counts only if one of its nails is within NAIL_REACH()
          (40 px) of the weld point: a plain Line's only nails are its
          ends, so where two Lines cross there is nothing to weld.
        - Where only one layer's lines are (S39): two points of that one
@@ -88,6 +88,7 @@ import { rememberCopy } from "./figureUndo.js";
 // figureDraw.js imports figureWeldMarks.js, not this file, so this is
 // not a circular import.
 import { redrawFigure } from "./figureDraw.js";
+import { setting } from "/ui/settings.js";
 
 export const WELD_REACH  = 11;   // a weld disc (radius 9) and a little more
 export const GREEN_REACH = 8;    // a green point (radius 5) and a little more
@@ -95,7 +96,7 @@ export const GREEN_REACH = 8;    // a green point (radius 5) and a little more
 // the weld point. A Line left at 2 points has only its two ends as nails, so without
 // this a right-click where two Lines cross would drag an end across the
 // canvas to weld it.
-const NAIL_REACH = 40;
+const NAIL_REACH = () => setting("weldReach");  // Utilities > Settings (S11); default 40
 
 const NO_LINES = "Nothing to weld here. Right-click where lines of two layers cross. " +
                  "The stitching (the curves you see) can't be welded, only the lines its points sit on.";
@@ -202,7 +203,7 @@ function pointOnNail(figure, layerIndex, arm, i, at) {
 
 
 /* bendingNail: for a joining line whose layer is welded elsewhere (so it
-   will bend, S37), the nail within NAIL_REACH of the weld point that
+   will bend, S37), the nail within NAIL_REACH() of the weld point that
    moves the arm's free end least, as { i, x, y }; null if the layer is
    not welded elsewhere or its arm cannot bend, and the nearest nail is
    used as usual. */
@@ -214,7 +215,7 @@ function bendingNail(tabState, line, at) {
   for (let i = line.arm.from; i <= line.arm.to; i++) {
     const t  = i / line.arm.steps;
     const pt = armPoint(line.arm, t, xform);
-    if (Math.hypot(pt.x - at.x, pt.y - at.y) > NAIL_REACH) continue;
+    if (Math.hypot(pt.x - at.x, pt.y - at.y) > NAIL_REACH()) continue;
     // A nail already in a weld cannot come: moving it would pull that weld apart.
     const there = figure.points.find((p) => p.layer === line.layer && Math.hypot(p.x - pt.x, p.y - pt.y) <= EPS);
     if (there && weldOf(figure, there.n)) continue;
@@ -277,7 +278,7 @@ function joinWithinObject(tabId, near, radius) {
     const stayNail = nearestNailOnArm(stayArm, near.x, near.y, xform);
     const at = { x: stayNail.x, y: stayNail.y };
     const comeNail = nearestNailOnArm(comeArm, at.x, at.y, xform);
-    if (!comeNail || comeNail.d > NAIL_REACH) return null;
+    if (!comeNail || comeNail.d > NAIL_REACH()) return null;
 
     const undoCopy    = structuredClone(figure);
     const trial       = trialState(figure);
@@ -335,7 +336,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const near  = weld ? weldPlace(figure, weld) : green ? { x: green.x, y: green.y } : { x, y };
   const nailNear = (line, place) => nearestNailOnArm(line.arm, place.x, place.y, xformOf(line.layer));
   const nearLines = linesNear(tabState, near.x, near.y, radius);
-  const lines = nearLines.filter((l) => nailNear(l, near).d <= NAIL_REACH);
+  const lines = nearLines.filter((l) => nailNear(l, near).d <= NAIL_REACH());
 
   // 2. The ways to make the weld: what stays put, where the weld point is,
   //    and which layers come to it. A weld or green point clicked stays;
@@ -343,7 +344,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const plans = [];
   if (weld || green) {
     const stays = new Set(weld ? weld.members.map((m) => m.layer) : [green.layer]);
-    const comers = lines.filter((l) => !stays.has(l.layer) && nailNear(l, near).d <= NAIL_REACH);
+    const comers = lines.filter((l) => !stays.has(l.layer) && nailNear(l, near).d <= NAIL_REACH());
     if (!comers.length) return { ok: false, message: "No other layer's line passes here." };
     plans.push({ anchorN: weld ? weld.members[0].n : green.n, anchor: null, at: near, comers });
   } else {
@@ -360,7 +361,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     for (const stay of order) {
       const nail = nailNear(stay, near);
       const at = { x: nail.x, y: nail.y };
-      const comers = lines.filter((l) => l.layer !== stay.layer && nailNear(l, at).d <= NAIL_REACH);
+      const comers = lines.filter((l) => l.layer !== stay.layer && nailNear(l, at).d <= NAIL_REACH());
       if (comers.length) plans.push({ anchorN: null, anchor: { layer: stay.layer, arm: stay.arm, i: nail.i }, at, comers });
       if (figure.layers[stay.layer].role === "scaffold") break;   // a scaffold always stays
     }
@@ -425,11 +426,11 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
 
 
 /* shortOfNails: the message for a place where lines cross but a layer has no
-   nail near enough (NAIL_REACH): which layer, and what to do about it. */
+   nail near enough (NAIL_REACH()): which layer, and what to do about it. */
 function shortOfNails(tabState, nearLines, at, nailNear) {
   const figure = tabState.figure;
   if (nearLines.length < 2) return nearLines.length ? ONE_LINE : NO_LINES;
-  const short  = nearLines.filter((l) => nailNear(l, at).d > NAIL_REACH);
+  const short  = nearLines.filter((l) => nailNear(l, at).d > NAIL_REACH());
   if (!short.length) return ONE_LINE;
   const names = short.map((l) => layerLabel(figure, l.layer)).join(", ");
   return "Not welded: layer " + names + " has no point near here (its points are where stitching ends). " +

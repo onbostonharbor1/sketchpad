@@ -23,7 +23,7 @@
      centroid  the center of those bounds. (The center of the bounding box,
                not an average of the points: it is cheap, steady while the
                shape is edited, and the same for every object.)
-     box       the bounds grown by BOX_PAD on every side, turned by the
+     box       the bounds grown by BOX_PAD() on every side, turned by the
                layer's angle.
 
    Rules:
@@ -86,17 +86,18 @@ import {
 import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
 import { showWeldNotice } from "./figurePointer.js";
 import { rememberForUndo } from "./figureUndo.js";
+import { setting } from "/ui/settings.js";
 
-const BOX_PAD     = 6;     // box margin around the bounds, canvas pixels
-const STEM        = 26;    // from the box's top edge up to the rotation handle
-const DIAMOND     = 7;     // half-size of the centroid diamond
-const HANDLE_R    = 6;     // radius of the rotation handle
-const CORNER      = 4;     // half-size of a corner's resize square (S41)
-const CORNER_REACH = 6;    // its grab range: small, so a handle at the corner of the bounds (a Line's end, 8.5 px away) still wins
+const BOX_PAD     = () => setting("boxPad");     // box margin around the bounds, canvas pixels  // Utilities > Settings (S11); default 6
+const STEM        = () => setting("rotationStem");    // from the box's top edge up to the rotation handle  // Utilities > Settings (S11); default 26
+const DIAMOND     = () => setting("centroidSize");     // half-size of the centroid diamond  // Utilities > Settings (S11); default 7
+const HANDLE_R    = () => setting("rotationHandle");     // radius of the rotation handle  // Utilities > Settings (S11); default 6
+const CORNER      = () => setting("cornerSquare");     // half-size of a corner's resize square (S41)  // Utilities > Settings (S11); default 4
+const CORNER_REACH = () => setting("cornerGrab");    // its grab range: small, so a handle at the corner of the bounds (a Line's end, 8.5 px away) still wins  // Utilities > Settings (S11); default 6
 const MIN_SIZE    = 0.05;  // a resize never shrinks a layer to nothing
-const HIT_RADIUS  = 9;     // grab range of the diamond and of the handle
-const NUDGE       = 1;     // arrow key step; Shift makes it 10
-const NUDGE_SHIFT = 10;
+const HIT_RADIUS  = () => setting("centroidGrab");     // grab range of the diamond and of the handle  // Utilities > Settings (S11); default 9
+const NUDGE       = () => setting("nudge");     // arrow key step; Shift makes it 10  // Utilities > Settings (S11); default 1
+const NUDGE_SHIFT = () => setting("nudgeShift");  // Utilities > Settings (S11); default 10
 const COLOR       = "#1565c0";
 const COLOR_ON    = "#FE8A18";   // selected (same orange as an active handle)
 
@@ -126,8 +127,8 @@ function geometry(ts) {
   const t  = layer.transform || null;
   const cx = (b.minX + b.maxX) / 2;
   const cy = (b.minY + b.maxY) / 2;
-  const x0 = b.minX - BOX_PAD, x1 = b.maxX + BOX_PAD;
-  const y0 = b.minY - BOX_PAD, y1 = b.maxY + BOX_PAD;
+  const x0 = b.minX - BOX_PAD(), x1 = b.maxX + BOX_PAD();
+  const y0 = b.minY - BOX_PAD(), y1 = b.maxY + BOX_PAD();
 
   return {
     center:   applyTransform(t, { x: cx, y: cy }),
@@ -138,7 +139,7 @@ function geometry(ts) {
       applyTransform(t, { x: x0, y: y1 })
     ],
     stemFrom: applyTransform(t, { x: cx, y: y0 }),
-    handle:   applyTransform(t, { x: cx, y: y0 - STEM })
+    handle:   applyTransform(t, { x: cx, y: y0 - STEM() })
   };
 
 } // end geometry
@@ -146,7 +147,7 @@ function geometry(ts) {
 
 /* cornerAt: the index of the box corner within reach of (x, y), or -1. */
 function cornerAt(g, x, y) {
-  return g.corners.findIndex((p) => Math.hypot(p.x - x, p.y - y) < CORNER_REACH);
+  return g.corners.findIndex((p) => Math.hypot(p.x - x, p.y - y) < CORNER_REACH());
 } // end cornerAt
 
 
@@ -161,9 +162,9 @@ export function centroidHit(ts, x, y) {
   const g = geometry(ts);
   if (!g) return false;
 
-  if (Math.hypot(g.center.x - x, g.center.y - y) < HIT_RADIUS) return true;
+  if (Math.hypot(g.center.x - x, g.center.y - y) < HIT_RADIUS()) return true;
   if (!ts.centroidSelected) return false;
-  return Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS || cornerAt(g, x, y) >= 0;
+  return Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS() || cornerAt(g, x, y) >= 0;
 
 } // end centroidHit
 
@@ -204,14 +205,14 @@ export function drawCentroid(ts) {
 
     for (const p of g.corners) {         // resize squares (S41)
       c.fillStyle = "white";
-      c.fillRect(p.x - CORNER, p.y - CORNER, CORNER * 2, CORNER * 2);
+      c.fillRect(p.x - CORNER(), p.y - CORNER(), CORNER() * 2, CORNER() * 2);
       c.lineWidth = 1.5;
-      c.strokeRect(p.x - CORNER, p.y - CORNER, CORNER * 2, CORNER * 2);
+      c.strokeRect(p.x - CORNER(), p.y - CORNER(), CORNER() * 2, CORNER() * 2);
     }
     c.lineWidth = 1;
 
     c.beginPath();                       // rotation handle
-    c.arc(g.handle.x, g.handle.y, HANDLE_R, 0, Math.PI * 2);
+    c.arc(g.handle.x, g.handle.y, HANDLE_R(), 0, Math.PI * 2);
     c.fillStyle = "white";
     c.fill();
     c.lineWidth = 2;
@@ -221,10 +222,10 @@ export function drawCentroid(ts) {
 
   c.save();                              // the diamond, always
   c.beginPath();
-  c.moveTo(g.center.x,           g.center.y - DIAMOND);
-  c.lineTo(g.center.x + DIAMOND, g.center.y);
-  c.lineTo(g.center.x,           g.center.y + DIAMOND);
-  c.lineTo(g.center.x - DIAMOND, g.center.y);
+  c.moveTo(g.center.x,           g.center.y - DIAMOND());
+  c.lineTo(g.center.x + DIAMOND(), g.center.y);
+  c.lineTo(g.center.x,           g.center.y + DIAMOND());
+  c.lineTo(g.center.x - DIAMOND(), g.center.y);
   c.closePath();
   c.fillStyle   = on ? COLOR_ON : COLOR;
   c.fill();
@@ -308,7 +309,7 @@ export function activateCentroid(tabId, redraw) {
     const g  = geometry(ts);
 
     if (g && ts.centroidSelected &&
-        Math.hypot(g.handle.x - m.x, g.handle.y - m.y) < HIT_RADIUS) {
+        Math.hypot(g.handle.x - m.x, g.handle.y - m.y) < HIT_RADIUS()) {
       drag = {
         kind:   "turn",
         start:  { ...(activeLayer(ts).transform || newTransform()) },
@@ -330,7 +331,7 @@ export function activateCentroid(tabId, redraw) {
       return;
     }
 
-    if (g && Math.hypot(g.center.x - m.x, g.center.y - m.y) < HIT_RADIUS) {
+    if (g && Math.hypot(g.center.x - m.x, g.center.y - m.y) < HIT_RADIUS()) {
       drag = {
         kind:  "move",
         from:  m,
@@ -384,7 +385,7 @@ export function activateCentroid(tabId, redraw) {
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
 
-    const step = e.shiftKey ? NUDGE_SHIFT : NUDGE;
+    const step = e.shiftKey ? NUDGE_SHIFT() : NUDGE();
     let dx = 0;
     let dy = 0;
     switch (e.key) {

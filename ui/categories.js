@@ -46,8 +46,9 @@ import { refreshBadges } from "/ui/openErrors.js";
 
 import { showElement } from "/ui/visibility.js";
 import { declaredElement } from "/ui/uiUtilities.js";
+import { setting } from "/ui/settings.js";
 // About this many rows of pictures show in a card; more and it scrolls (2026-12-04).
-const CARD_ROWS = 6;
+const CARD_ROWS = () => setting("cardRows");  // Utilities > Settings (S11); default 6
 
 
 /* ============================================================
@@ -183,7 +184,7 @@ export function renderCategories(targetId, descriptor) {
         // padding and a 1 px border each side; 6 px between rows; 6 px
         // padding top and bottom.
         const cell = uiState.thumbnails.size + 6;
-        content.style.maxHeight = (CARD_ROWS * cell + (CARD_ROWS - 1) * 6 + 12) + "px";
+        content.style.maxHeight = (CARD_ROWS() * cell + (CARD_ROWS() - 1) * 6 + 12) + "px";
       }
 
       itemEl.setAttribute("data-key", itemDesc.name);

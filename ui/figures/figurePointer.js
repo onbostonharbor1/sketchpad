@@ -37,7 +37,7 @@
 
    Sliding: the line is the one, among the weld's lines, whose
    direction at the point best matches the way you drag (Barry: "self
-   evident"), decided after the first CLICK_SLOP pixels and kept until
+   evident"), decided after the first CLICK_SLOP() pixels and kept until
    you let go. The layer owning that line does not move; every other
    member follows by the follow rule (figureWeldMove.js). The small
    plus shows where the point is. A move that would pull another weld
@@ -97,10 +97,11 @@ import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
 import { layerLabel }      from "./figureModel.js";
+import { setting } from "/ui/settings.js";
 
-const CLICK_SLOP        = 4;    // canvas pixels a press may move and still be a click
+const CLICK_SLOP        = () => setting("clickSlop");    // canvas pixels a press may move and still be a click  // Utilities > Settings (S11); default 4
 const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far, whatever the hit radius
-const SHIFT_STEPS       = 10;   // nails per arrow press with Shift
+const SHIFT_STEPS       = () => setting("nailsPerShift");   // nails per arrow press with Shift  // Utilities > Settings (S11); default 10
 const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
 
 let controller = null;   // AbortController of the active listeners
@@ -478,7 +479,7 @@ export function activateFigureInput(tabId, redraw) {
         // the caption may have wrapped onto another line since the press and
         // moved the canvas down the page.
         drag.from = coords(drag.pressedAt);
-        if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP) return;
+        if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP()) return;
         drag.moved = true;
         // The line: the one that best matches the way the mouse set off.
         const best = bestStep(ts, drag.choices, m.x - drag.from.x, m.y - drag.from.y);
@@ -529,7 +530,7 @@ export function activateFigureInput(tabId, redraw) {
       pending = null;
       const m = coords(e);
       was.from = coords(was.pressedAt);   // the canvas may have moved since the press (see the drag above)
-      if (Math.hypot(m.x - was.from.x, m.y - was.from.y) < CLICK_SLOP) {
+      if (Math.hypot(m.x - was.from.x, m.y - was.from.y) < CLICK_SLOP()) {
         markNail(tabId, was.nail);
         redraw();
       }
@@ -559,7 +560,7 @@ export function activateFigureInput(tabId, redraw) {
     if (!v) return;
     if (weldIsFree(ts, ts.selectedPoint)) return;   // an end-to-end join: the interactor nudges its handle
     e.preventDefault();
-    stepSelected(tabId, v[0], v[1], e.shiftKey ? SHIFT_STEPS : 1);
+    stepSelected(tabId, v[0], v[1], e.shiftKey ? SHIFT_STEPS() : 1);
     redraw();
   }, { signal });
 

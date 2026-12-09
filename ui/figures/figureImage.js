@@ -19,7 +19,7 @@
    deleted, its role is "stitch", and includeInOutput is true. Hidden
    layers still go in (hiding is for editing).
 
-   The picture. About IMAGE_SIZE pixels on its longer side, white, each
+   The picture. About IMAGE_SIZE() pixels on its longer side, white, each
    nail a thin crosshair: when Snagit enlarges the picture a filled dot
    turns into a blob, but a crosshair's centre stays exact. Always
    coloured red, green, orange, blue, yellow in turn (Barry's O-14; the
@@ -36,12 +36,13 @@
 
 import { uiState } from "/ui/uiState.js";
 import { redrawFigure } from "./figureDraw.js";
+import { setting } from "/ui/settings.js";
 
 const SAME_SPOT_PX = 0.5;     // closer than this (canvas px): the same nail
-const IMAGE_SIZE   = 4000;    // pixels on the picture's longer side
-const MARGIN_PX    = 120;     // white round the nails, in picture pixels
-const ARM_PX       = 14;      // half the width of a crosshair
-const LINE_PX      = 2;       // the crosshair's line width
+const IMAGE_SIZE   = () => setting("imageSize");    // pixels on the picture's longer side  // Utilities > Settings (S11); default 4000
+const MARGIN_PX    = () => setting("imageMargin");     // white round the nails, in picture pixels  // Utilities > Settings (S11); default 120
+const ARM_PX       = () => setting("crosshairArm");      // half the width of a crosshair  // Utilities > Settings (S11); default 14
+const LINE_PX      = () => setting("crosshairLine");       // the crosshair's line width  // Utilities > Settings (S11); default 2
 const NAIL_COLOURS = ["#d00000", "#008000", "#ff8c00", "#0040ff", "#d4b000"];
 
 
@@ -92,7 +93,7 @@ export function nailsOf(tabState, { fresh = true } = {}) {
    nailImage(tabState)
    ------------------------------------------------------------
    The nails drawn on a new canvas (not the page's), scaled so the
-   longer side of the nails' box fills IMAGE_SIZE less the margins.
+   longer side of the nails' box fills IMAGE_SIZE() less the margins.
    Returns { canvas, nails } or null when there are no nails.
    ============================================================ */
 export function nailImage(tabState) {
@@ -102,24 +103,24 @@ export function nailImage(tabState) {
   const xs = nails.map((n) => n.x), ys = nails.map((n) => n.y);
   const minX = Math.min(...xs), minY = Math.min(...ys);
   const spanX = Math.max(...xs) - minX, spanY = Math.max(...ys) - minY;
-  const room  = IMAGE_SIZE - 2 * MARGIN_PX;
+  const room  = IMAGE_SIZE() - 2 * MARGIN_PX();
   const zoom  = Math.max(spanX, spanY) > 0 ? room / Math.max(spanX, spanY) : 1;   // one nail: no zoom
 
   const canvas = document.createElement("canvas");
-  canvas.width  = Math.round(spanX * zoom + 2 * MARGIN_PX);
-  canvas.height = Math.round(spanY * zoom + 2 * MARGIN_PX);
+  canvas.width  = Math.round(spanX * zoom + 2 * MARGIN_PX());
+  canvas.height = Math.round(spanY * zoom + 2 * MARGIN_PX());
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.lineWidth = LINE_PX;
+  ctx.lineWidth = LINE_PX();
 
   nails.forEach((nail, i) => {
-    const x = (nail.x - minX) * zoom + MARGIN_PX;
-    const y = (nail.y - minY) * zoom + MARGIN_PX;
+    const x = (nail.x - minX) * zoom + MARGIN_PX();
+    const y = (nail.y - minY) * zoom + MARGIN_PX();
     ctx.strokeStyle = NAIL_COLOURS[i % NAIL_COLOURS.length];
     ctx.beginPath();
-    ctx.moveTo(x - ARM_PX, y); ctx.lineTo(x + ARM_PX, y);
-    ctx.moveTo(x, y - ARM_PX); ctx.lineTo(x, y + ARM_PX);
+    ctx.moveTo(x - ARM_PX(), y); ctx.lineTo(x + ARM_PX(), y);
+    ctx.moveTo(x, y - ARM_PX()); ctx.lineTo(x, y + ARM_PX());
     ctx.stroke();
   });
   return { canvas, nails: nails.length };

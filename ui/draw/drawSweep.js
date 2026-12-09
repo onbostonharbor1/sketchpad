@@ -32,7 +32,8 @@ import { filterControlsByActiveGroups } from "/ui/controls/builders/groupFilter.
 import { expandSchema } from "/ui/controls/builders/conventions.js";
 
 import { showElement } from "/ui/visibility.js";
-const PICTURE = 140;   // pixels across each picture in the panel
+import { setting } from "/ui/settings.js";
+const PICTURE = () => setting("sweepPicture");   // pixels across each picture in the panel  // Utilities > Settings (S11); default 140
 
 
 // The settings a sweep can run over: every slider (range control) that is
@@ -72,7 +73,7 @@ export function sweepValues(def, from, to, count) {
 
 
 // One picture (a data URL) per value, of the open object with key set to it.
-export function sweepPictures(info, key, values, size = PICTURE) {
+export function sweepPictures(info, key, values, size = PICTURE()) {
   const pics = values.map((v) => ({ value: v, src: pictureOf(info, { [key]: v }, size) }));
   drawActiveTab();                 // the open object, as it was
   return pics;
@@ -81,7 +82,7 @@ export function sweepPictures(info, key, values, size = PICTURE) {
 
 // A grid over two settings: one row per value of keyB (down), one picture
 // per value of keyA (across). Returns rows of { a, b, src }.
-export function sweepGrid(info, keyA, valuesA, keyB, valuesB, size = PICTURE) {
+export function sweepGrid(info, keyA, valuesA, keyB, valuesB, size = PICTURE()) {
   const rows = valuesB.map((b) => valuesA.map((a) => ({ a, b, src: pictureOf(info, { [keyA]: a, [keyB]: b }, size) })));
   drawActiveTab();                 // the open object, as it was
   return rows;
@@ -188,7 +189,7 @@ export function openSweepPanel() {
           cell.className = "sweep-cell";
           cell.style.cssText = "margin:0; text-align:center; cursor:pointer; border:1px solid #999;";
           cell.title = "Use " + Object.entries(cellInfo.set).map(([k, v]) => k + " = " + v).join(", ");
-          cell.innerHTML = "<img src='" + cellInfo.src + "' width='" + PICTURE + "' height='" + PICTURE + "'><figcaption>" + cellInfo.label + "</figcaption>";
+          cell.innerHTML = "<img src='" + cellInfo.src + "' width='" + PICTURE() + "' height='" + PICTURE() + "'><figcaption>" + cellInfo.label + "</figcaption>";
           cell.onclick = () => {
             Object.assign(info.parameters, cellInfo.set);
             info.onParamChange?.();       // marks the tab changed

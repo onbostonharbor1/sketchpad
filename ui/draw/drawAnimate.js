@@ -44,11 +44,12 @@ import { sweepableSettings }  from "/ui/draw/drawSweep.js";
 import { rememberDrawStep }   from "/ui/draw/drawUndo.js";
 import { overlayManager }     from "/ui/overlay.js";
 import { showElement }        from "/ui/visibility.js";
+import { setting } from "/ui/settings.js";
 
 const FRAME_PX   = 420;     // the overlay's picture, pixels across (fits the overlay panel)
 const RATE_MIN   = 0.2;     // seconds per frame, fastest
 const RATE_MAX   = 3;       // slowest
-const RATE_START = 1;       // where the slider starts
+const RATE_START = () => setting("animateRate");       // where the slider starts  // Utilities > Settings (S11); default 1
 
 
 /* ------------------------------------------------------------
@@ -117,7 +118,7 @@ export function openAnimatePanel() {
     "<label>From <input id='animFrom2' type='number' style='width:6em'></label> " +
     "<label>To <input id='animTo2' type='number' style='width:6em'></label><br>" +
     "<label>Seconds per frame <input id='animRate' type='range' min='" + RATE_MIN + "' max='" + RATE_MAX +
-    "' step='0.1' value='" + RATE_START + "'> <span id='animRateText'></span></label><br>" +
+    "' step='0.1' value='" + RATE_START() + "'> <span id='animRateText'></span></label><br>" +
     "<button id='animStart' type='button'>Start</button> " +
     "<button id='animStop' type='button'>Stop</button> " +
     "<button id='animBack' type='button'>&lt; Step</button> " +

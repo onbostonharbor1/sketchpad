@@ -38,6 +38,7 @@
 
 import { clearDivs } from "/ui/uiUtilities.js";
 import { isRegistryEntry, makeDrawInstance } from "/ui/draw/drawInstance.js";
+import { applyObjectDefaults } from "/ui/settings.js";
 import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
 import { renderThumbnailGrid } from "/ui/thumbnails.js";
 import { getIDsWithSecondaries, listSecondaries, loadSecondary } from "/ui/draw/secondaryObjects.js";
@@ -145,7 +146,9 @@ export function addDrawSubtab(item) {
 
     // A private copy of a shared registry object (drawInstance.js); a tab's
     // own copy, handed back when the subtabs are rebuilt, is used as it is.
-    const entry = isRegistryEntry(item.entry) ? makeDrawInstance(item.entry) : item.entry;
+    const fresh = isRegistryEntry(item.entry);
+    const entry = fresh ? makeDrawInstance(item.entry) : item.entry;
+    if (fresh) applyObjectDefaults(entry.params);   // Settings > New objects (S11)
     entry.init();
 
     if (entry.interactive && entry.params.points) {

@@ -73,6 +73,7 @@ import { uiState }          from "/ui/uiState.js";
 
 
 import { showElement } from "/ui/visibility.js";
+import { setting } from "/ui/settings.js";
 /* ============================================================
    setFiguresSubtabs()
    ------------------------------------------------------------
@@ -463,7 +464,8 @@ export function openNewFigureTab() {
     type:        "figure",
     figure:      createEmptyFigure(nextUntitledName(tabs)),
     selectedPoint: null,
-    centroidSelected: false   // the active layer's centroid is selected (view state)
+    centroidSelected: false,   // the active layer's centroid is selected (view state)
+    seePoints:        setting("seePointsStart")   // Settings (S11)
   };
 
   switchToFigureTab(tabId);

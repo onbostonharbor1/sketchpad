@@ -19,7 +19,7 @@
        right-click would be refused. Right-clicking it says why (no
        point near enough, a weld in the way, a ring that cannot bend).
      - a hollow grey ring: not tried. The tries stop after a quarter
-       of a second (TRY_BUDGET_MS), so a figure whose layers cross
+       of a second (TRY_BUDGET_MS()), so a figure whose layers cross
        hundreds of times stays quick; a right-click there still tries.
    The tries are made only once the figure has settled: while a mouse
    button is held (a drag, a slider) every crossing is drawn where it is
@@ -51,11 +51,12 @@ import { armsOf, armPoint } from "./figurePoints.js";
 import { layersTopFirst } from "./figureNails.js";
 import { findIntersections } from "/draw/intersections.js";
 import { weldAt, weldAtClick, WELD_REACH } from "./figureWelds.js";
+import { setting } from "/ui/settings.js";
 
-const MARK_SIZE = 5;                      // radius of the crossing mark
+const MARK_SIZE = () => setting("crossingMarkSize");                      // radius of the crossing mark  // Utilities > Settings (S11); default 5
 const INTERSECTION_COLOUR = "#a000c8";    // purple
 const UNTRIED_COLOUR = "#a0a0a0";         // grey: a crossing there was no time to try
-const TRY_BUDGET_MS  = 250;               // tries stop after this long; the rest are marked untried
+const TRY_BUDGET_MS  = () => setting("markTryTime");               // tries stop after this long; the rest are marked untried  // Utilities > Settings (S11); default 250
 const MARK_REACH = 8;                     // how near a line a mark's try looks (as a right-click on the mark)
 
 
@@ -150,7 +151,7 @@ function workOutMarks(tabId) {
     const started = performance.now();
     for (const c of chosenLayerCrossings(tabState)) {
       if (weldAt(tabState, c.x, c.y, WELD_REACH)) continue;   // already welded here
-      if (performance.now() - started > TRY_BUDGET_MS) { marks.push({ x: c.x, y: c.y, ok: null }); continue; }
+      if (performance.now() - started > TRY_BUDGET_MS()) { marks.push({ x: c.x, y: c.y, ok: null }); continue; }
       const result = weldAtClick(tabId, c.x, c.y, MARK_REACH, { trial: true });
       marks.push(result.ok && result.at ? { x: result.at.x, y: result.at.y, ok: true } : { x: c.x, y: c.y, ok: false });
     }
@@ -193,10 +194,10 @@ export function drawCrossingMarks(tabId) {
   ctx.lineWidth   = 1.3;
   ctx.strokeStyle = INTERSECTION_COLOUR;
   ctx.fillStyle   = "#ffffff";
-  const d = MARK_SIZE * 0.7;
+  const d = MARK_SIZE() * 0.7;
   for (const c of marks) {
     ctx.beginPath();
-    ctx.arc(c.x, c.y, MARK_SIZE, 0, 2 * Math.PI);
+    ctx.arc(c.x, c.y, MARK_SIZE(), 0, 2 * Math.PI);
     ctx.strokeStyle = c.ok === null ? UNTRIED_COLOUR : INTERSECTION_COLOUR;
     if (c.ok) {
       ctx.fill();

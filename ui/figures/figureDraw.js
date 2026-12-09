@@ -7,7 +7,7 @@
      figureLayers.js (2026-11-01), unchanged.
 
    Drawing: visible layers bottom to top, i.e. drawOrder backwards.
-   Every layer except the active one is dimmed (DIM_ALPHA) while
+   Every layer except the active one is dimmed (DIM_ALPHA()) while
    editing, and so are its green points (figurePoints.js). Dimming is
    skipped, and hidden layers are drawn, when drawState.final is set
    or the tab is in preview (Show All), or when redrawFigure is called
@@ -48,11 +48,12 @@ import { drawCrossingMarks }      from "./figureMagic.js";
 import { applyTransform }         from "/draw/drawTransform.js";
 import { PointPickerPresets }     from "/ui/interactor.js";
 import { updateLayerInfo }        from "./figureLayerPanel.js";
+import { setting } from "/ui/settings.js";
 
 // Alpha for layers that are not the active one.
-const DIM_ALPHA = 0.2;
-const SEE_POINT_RADIUS = 2.5;   // See points: the dot on each nail
-const GRID_DIM_ALPHA = 0.6;   // the alignment grid stays readable behind the layer being worked on (S40, 7 December)
+const DIM_ALPHA = () => setting("dimOtherLayers");  // Utilities > Settings (S11); default 0.2
+const SEE_POINT_RADIUS = () => setting("seePointSize");   // See points: the dot on each nail  // Utilities > Settings (S11); default 2.5
+const GRID_DIM_ALPHA = () => setting("dimGrid");   // the alignment grid stays readable behind the layer being worked on (S40, 7 December)  // Utilities > Settings (S11); default 0.6
 // The other layers' handles: pale red rings (Phase A4).
 const OTHER_HANDLE_COLOR = "rgba(201, 26, 9, 0.45)";
 
@@ -119,7 +120,7 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
     // another layer is active (Phase A1).
     // The alignment grid is dimmed less (S40): its thin grey lines vanished at DIM_ALPHA.
     if (dimming && i !== figure.activeLayer && !inst.scaffold) {
-      ctx.globalAlpha = figure.layers[i].id === "alignmentGrid" ? GRID_DIM_ALPHA : DIM_ALPHA;
+      ctx.globalAlpha = figure.layers[i].id === "alignmentGrid" ? GRID_DIM_ALPHA() : DIM_ALPHA();
     }
     // drawLine maps what the object draws through this layer's transform and
     // notes its extent in drawState.bounds. Both are null again afterwards.
@@ -193,7 +194,7 @@ function drawSeePoints(tabState) {
       for (let i = arm.from; i <= arm.to; i++) {
         const at = nailOf(arm, i, xform);
         ctx.beginPath();
-        ctx.arc(at.x, at.y, SEE_POINT_RADIUS, 0, 2 * Math.PI);
+        ctx.arc(at.x, at.y, SEE_POINT_RADIUS(), 0, 2 * Math.PI);
         ctx.fill();
         ctx.stroke();
       }

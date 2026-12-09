@@ -83,6 +83,7 @@
 
 import { applyTransform } from "/draw/drawTransform.js";
 import { removeFromWeld, weldOf } from "./figureWeldModel.js";
+import { setting } from "/ui/settings.js";
 
 // A green point looks like a handle (interactor.js: radius 5, white rim),
 // but green (Barry, 2026-12-05).
@@ -91,7 +92,7 @@ const GREEN_COLOR  = "#1e9e3c";
 const SELECT_GAP   = 4;     // the selected point's black ring, outside the dot
 // Alpha for the green points of layers other than the chosen one, while
 // editing. Layers themselves are dimmed harder (DIM_ALPHA in figureDraw.js).
-const GREEN_DIM_ALPHA = 0.6;
+const GREEN_DIM_ALPHA = () => setting("dimGreen");  // Utilities > Settings (S11); default 0.6
 
 
 /* ------------------------------------------------------------
@@ -334,7 +335,7 @@ export function drawFigurePoints(tabState, { showAll = false, dimming = false } 
     if (!layer || layer.deleted) continue;
     if (!layer.visible && !showAll) continue;
 
-    ctx.globalAlpha = (dimming && p.layer !== figure.activeLayer) ? GREEN_DIM_ALPHA : 1;
+    ctx.globalAlpha = (dimming && p.layer !== figure.activeLayer) ? GREEN_DIM_ALPHA() : 1;
 
     ctx.beginPath();
     ctx.arc(p.x, p.y, GREEN_RADIUS, 0, Math.PI * 2);

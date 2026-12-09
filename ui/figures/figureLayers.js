@@ -83,6 +83,7 @@ import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { isNotInFigures } from "/ui/draw/drawNotes.js";
 import { rememberForUndo }  from "./figureUndo.js";
+import { setting, applyObjectDefaults } from "/ui/settings.js";
 
 // Experiment switch: true = the last layer clicked goes on top.
 // Identity colors handed out to layers in turn (dark enough for white text).
@@ -92,7 +93,7 @@ export const LAYER_COLORS = [
   "#7d3c98", "#117a8b", "#a04000", "#566573"
 ];
 // Offset in canvas pixels per earlier layer of the same object.
-const INSERT_STEP = 20;
+const INSERT_STEP = () => setting("insertOffset");  // Utilities > Settings (S11); default 20
 
 
 /* ============================================================
@@ -184,6 +185,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   // no nested point object is shared with the registry either.
   const instance    = Object.create(entry);
   instance.params   = structuredClone(entry.params);
+  if (!params) applyObjectDefaults(instance.params);   // Settings > New objects (S11); a copy keeps its own
   instance.elements = null;
   // Break apart hands over the exact values the piece needs.
   if (params) Object.assign(instance.params, structuredClone(params));
@@ -197,7 +199,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   // Identical objects must not land on the same spot. init() fills in
   // the default positions, so the shift comes after it.
   const same = figure.layers.filter((l) => l.id === registryKey).length;
-  if (same > 0 && !params) offsetParams(instance.params, same * INSERT_STEP);
+  if (same > 0 && !params) offsetParams(instance.params, same * INSERT_STEP());
 
   if (!tabState.instances) tabState.instances = [];
 
