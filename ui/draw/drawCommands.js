@@ -12,7 +12,7 @@
      * Does NOT render objects or build subtabs: drawRunner.js, drawNav.js.
 
    Caption menu, top to bottom: Help, Notes, Save as PNG, Save as
-   Pattern, Copy Object, Reset Parameters, Sweep a setting, Step
+   Pattern, Copy Object, Reset Parameters, Sweep a setting, Animate a setting, Step
    through the drawing; then Save as Secondary (an object) or Save
    Secondary and Archive Secondary (a saved setting); Delete
    Secondary (grayed on an object).
@@ -27,6 +27,7 @@
 
 import { menuManager } from "/ui/menuManager.js";
 import { openSweepPanel } from "/ui/draw/drawSweep.js";
+import { openAnimatePanel } from "/ui/draw/drawAnimate.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { isNotInFigures, setNotInFigures } from "/ui/draw/drawNotes.js";
@@ -153,6 +154,11 @@ export async function getDrawCaptionMenuItems(entry) {
     tooltip: "Pictures of the object across a range of one setting; click one to use it.",
     onClick: () => openSweepPanel()
   };
+  const animateItem = {
+    label:   "Animate a setting...",
+    tooltip: "Run the object slowly through a range of one or two settings, in an overlay; use the values of any frame.",
+    onClick: () => openAnimatePanel()
+  };
   const stepItem = {
     label:   "Step through the drawing",
     tooltip: "Draw the object one line at a time; the current line is marked in red.",
@@ -193,6 +199,7 @@ export async function getDrawCaptionMenuItems(entry) {
     copyItem,
     resetItem,
     sweepItem,
+    animateItem,
     stepItem,
     // A saved setting (secondary) is saved or archived; a primary object is saved as one.
     ...(isSecondary ? [saveSecondaryItem, archiveSecondaryItem] : [saveAsSecondaryItem]),
