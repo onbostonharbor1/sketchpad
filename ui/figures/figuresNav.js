@@ -32,6 +32,8 @@
      centroidSelected  true while the active layer's diamond is selected
      preview           true while Show All is ticked
      seePoints         true while See points is ticked (every layer's points drawn)
+     groupLayers       layers added to the chosen one with Ctrl+click, moved
+                       together by the box (figureCentroid.js, TP1)
    All but figure are view state: they would not be saved with the
    figure.
 
@@ -465,7 +467,8 @@ export function openNewFigureTab() {
     figure:      createEmptyFigure(nextUntitledName(tabs)),
     selectedPoint: null,
     centroidSelected: false,   // the active layer's centroid is selected (view state)
-    seePoints:        setting("seePointsStart")   // Settings (S11)
+    seePoints:        setting("seePointsStart"),  // Settings (S11)
+    groupLayers:      []                          // Ctrl+click set of layers (TP1)
   };
 
   switchToFigureTab(tabId);

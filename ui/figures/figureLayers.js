@@ -382,6 +382,7 @@ export function selectLayer(tabId, index) {
   figure.activeLayer = index;
   tabState.selectedPoint = null;   // only the active layer's points can be selected
   tabState.centroidSelected = false;
+  tabState.groupLayers = [];       // a plain choice ends a set of layers (TP1, Ctrl+click)
 
   // drawOrder is not changed: redrawFigure() draws the active layer on top
   // (a view change).

@@ -5,4 +5,4 @@
    npm run test:stage -- <part of its file name> (tests/tabStage.mjs).
    A new phase adds its stage here as a file of its own (2026-12-04).
    ------------------------------------------------------------ */
-export const STAGE_FILES = ["scaffoldArtifacts.mjs", "templates.mjs", "batchDec4.mjs", "undo.mjs", "interaction.mjs", "batchDec6.mjs", "batchDec7.mjs", "batchDec7b.mjs", "batchDec8.mjs"];
+export const STAGE_FILES = ["scaffoldArtifacts.mjs", "templates.mjs", "batchDec4.mjs", "undo.mjs", "interaction.mjs", "batchDec6.mjs", "batchDec7.mjs", "batchDec7b.mjs", "batchDec8.mjs", "templatesTP.mjs"];

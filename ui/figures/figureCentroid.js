@@ -40,15 +40,30 @@
        how far the mouse is from the centroid now against at the press.
        It is a scale in the layer's transform, so the object itself is
        untouched; welded partners follow as for a move or a turn.
-     * Not built: snapping the angle with Shift; stretching width and
-       height apart.
+     * Stretching (TP1, 9 December): each side of the box has a small
+       square at its middle. Drag one and the layer stretches along the
+       direction from the centroid to that side, by how far the mouse is
+       along it now against at the press; across it nothing changes. A
+       turned layer stretches along its own turned sides. A stretched
+       layer's transform keeps all four numbers (m, drawTransform.js),
+       circles draw as ellipses, and welded partners follow as for any
+       other change.
+     * A set of layers (TP1): Ctrl+click a layer's number to add it to the
+       chosen layer, or take it out again (tabState.groupLayers, view
+       state, not saved; choosing a layer with a plain click empties it).
+       Then the diamond, box and squares are those of the whole set: the
+       box is square to the canvas around all of them, and a move, turn,
+       resize or stretch is one map of the canvas given to every layer of
+       the set (mapTransform), so welds among them stay met. Welds to
+       layers outside the set follow as usual.
+     * Not built: snapping the angle with Shift.
 
    The drawing goes on the "bbox" overlay canvas, which is otherwise
    unused in Figures. The mouse is read from window, like interactor.js, so
    an object with no handles still works.
 
    Welds (Phase 8): moving or turning a layer moves its welded points, so
-   setTransform() below takes a snapshot of them first and lets their
+   applyMap() below takes a snapshot of them first and lets their
    partners follow afterwards (figureWeldMove.js). A turn is handed to the
    partners as a plain shift of each point, which is exact for the points
    themselves but means a welded partner is shifted, not turned.
@@ -70,6 +85,9 @@
      deactivateCentroid()
      centroidHit(tabState, x, y)
      drawCentroid(tabState)
+     groupMembers(tabState)       the chosen layer and any added with Ctrl+click
+     toggleGroupLayer(tabId, i)   adds layer i to the set, or takes it out
+     mapLayers(tabId, starts, map, redraw)   one canvas map given to several layers
    ============================================================ */
 
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
@@ -79,13 +97,16 @@ import { drawState }          from "/draw/drawState.js";
 import {
   newTransform,
   applyTransform,
-  translateTransform,
-  rotateTransformAbout,
-  scaleTransformAbout
+  mapTransform,
+  mapAbout,
+  stretchMap
 } from "/draw/drawTransform.js";
 import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
 import { showWeldNotice } from "./figurePointer.js";
 import { rememberForUndo } from "./figureUndo.js";
+// figureDraw.js imports this file too; redrawFigure is only used inside a
+// function body, after every module has loaded, so the loop is harmless.
+import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
 
 const BOX_PAD     = () => setting("boxPad");     // box margin around the bounds, canvas pixels  // Utilities > Settings (S11); default 6
@@ -105,44 +126,116 @@ let controller = null;   // AbortController of the active listeners
 
 
 /* ------------------------------------------------------------
+   groupMembers(tabState) -> [layer index, ...]
+   The layers the box acts on: the chosen layer first, then any added to
+   it with Ctrl+click (TP1), leaving out deleted or hidden ones.
+   ------------------------------------------------------------ */
+export function groupMembers(ts) {
+
+  const figure = ts?.figure;
+  if (!figure) return [];
+  const usable = (i) => figure.layers[i] && !figure.layers[i].deleted && figure.layers[i].visible;
+  const list = [figure.activeLayer, ...(ts.groupLayers || [])];
+  return [...new Set(list)].filter(usable);
+
+} // end groupMembers
+
+
+/* toggleGroupLayer(tabId, i): Ctrl+click on layer i's number (figureLayerPanel.js).
+   The chosen layer itself is never taken out. */
+export function toggleGroupLayer(tabId, i) {
+
+  const ts = uiState.figures.tabs[tabId];
+  if (!ts?.figure || i === ts.figure.activeLayer) return;
+  const set = new Set(ts.groupLayers || []);
+  if (set.has(i)) set.delete(i); else set.add(i);
+  ts.groupLayers = [...set];
+  ts.centroidSelected = ts.groupLayers.length > 0;   // a set shows its box at once
+  drawCentroid(ts);
+
+} // end toggleGroupLayer
+
+
+/* ------------------------------------------------------------
    geometry(tabState)
-   Where everything is, in canvas pixels, or null when the active layer has
-   no centroid right now (none, hidden, nothing drawn, Show All).
-   Returns { center, corners[4], stemFrom, handle }.
+   Where everything is, in canvas pixels, or null when there is no
+   centroid right now (no layer, hidden, nothing drawn, Show All).
+   Returns { center, corners[4], sides[4], stemFrom, handle }.
+   corners go round from the top left; sides[k] is the middle of the side
+   from corners[k] to corners[k + 1] (top, right, bottom, left).
    ------------------------------------------------------------ */
 function geometry(ts) {
 
   if (!ts || !ts.figure || ts.preview || drawState.final) return null;
 
-  const figure = ts.figure;
-  const layer  = figure.layers[figure.activeLayer];
-  const inst   = ts.instances?.[figure.activeLayer];
-  const b      = inst?.bounds;
-  if (!layer || !layer.visible || !b || !isFinite(b.minX)) return null;
+  const figure  = ts.figure;
+  const members = groupMembers(ts).filter((i) => {
+    const b = ts.instances?.[i]?.bounds;
+    return b && isFinite(b.minX);
+  });
+  if (!members.length || members[0] !== figure.activeLayer) return null;
 
-  // Everything is worked out in object space (where the bounds are),
-  // then each spot is sent to the canvas through the layer's transform.
-  // That is why the box turns with the layer instead of staying square
-  // to the screen.
-  const t  = layer.transform || null;
-  const cx = (b.minX + b.maxX) / 2;
-  const cy = (b.minY + b.maxY) / 2;
-  const x0 = b.minX - BOX_PAD(), x1 = b.maxX + BOX_PAD();
-  const y0 = b.minY - BOX_PAD(), y1 = b.maxY + BOX_PAD();
-
-  return {
-    center:   applyTransform(t, { x: cx, y: cy }),
-    corners:  [
+  if (members.length === 1) {
+    // One layer: everything is worked out in object space (where the
+    // bounds are), then each spot is sent to the canvas through the layer's
+    // transform. That is why the box turns with the layer instead of
+    // staying square to the screen.
+    const b  = ts.instances[members[0]].bounds;
+    const t  = figure.layers[members[0]].transform || null;
+    const cx = (b.minX + b.maxX) / 2;
+    const cy = (b.minY + b.maxY) / 2;
+    const x0 = b.minX - BOX_PAD(), x1 = b.maxX + BOX_PAD();
+    const y0 = b.minY - BOX_PAD(), y1 = b.maxY + BOX_PAD();
+    return finish(applyTransform(t, { x: cx, y: cy }), [
       applyTransform(t, { x: x0, y: y0 }),
       applyTransform(t, { x: x1, y: y0 }),
       applyTransform(t, { x: x1, y: y1 }),
       applyTransform(t, { x: x0, y: y1 })
-    ],
-    stemFrom: applyTransform(t, { x: cx, y: y0 }),
-    handle:   applyTransform(t, { x: cx, y: y0 - STEM() })
-  };
+    ], applyTransform(t, { x: cx, y: y0 }), applyTransform(t, { x: cx, y: y0 - STEM() }));
+  }
+
+  // A set of layers: a box square to the canvas around every member's
+  // turned box.
+  const all = newBoundsBox();
+  for (const i of members) {
+    const b = ts.instances[i].bounds;
+    const t = figure.layers[i].transform || null;
+    for (const p of [{ x: b.minX, y: b.minY }, { x: b.maxX, y: b.minY },
+                     { x: b.maxX, y: b.maxY }, { x: b.minX, y: b.maxY }]) {
+      const q = applyTransform(t, p);
+      all.minX = Math.min(all.minX, q.x); all.maxX = Math.max(all.maxX, q.x);
+      all.minY = Math.min(all.minY, q.y); all.maxY = Math.max(all.maxY, q.y);
+    }
+  }
+  const x0 = all.minX - BOX_PAD(), x1 = all.maxX + BOX_PAD();
+  const y0 = all.minY - BOX_PAD(), y1 = all.maxY + BOX_PAD();
+  const cx = (x0 + x1) / 2;
+  return finish({ x: cx, y: (y0 + y1) / 2 },
+                [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }],
+                { x: cx, y: y0 }, { x: cx, y: y0 - STEM() });
 
 } // end geometry
+
+
+// An empty box for growing (as newBounds in drawTransform.js).
+function newBoundsBox() {
+  return { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+} // end newBoundsBox
+
+// finish: the geometry object, with the middles of the four sides added.
+function finish(center, corners, stemFrom, handle) {
+  const sides = corners.map((p, k) => {
+    const q = corners[(k + 1) % 4];
+    return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+  });
+  return { center, corners, sides, stemFrom, handle };
+} // end finish
+
+
+/* sideAt: the index of the side square within reach of (x, y), or -1 (TP1). */
+function sideAt(g, x, y) {
+  return g.sides.findIndex((p) => Math.hypot(p.x - x, p.y - y) < CORNER_REACH());
+} // end sideAt
 
 
 /* cornerAt: the index of the box corner within reach of (x, y), or -1. */
@@ -164,7 +257,7 @@ export function centroidHit(ts, x, y) {
 
   if (Math.hypot(g.center.x - x, g.center.y - y) < HIT_RADIUS()) return true;
   if (!ts.centroidSelected) return false;
-  return Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS() || cornerAt(g, x, y) >= 0;
+  return Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS() || cornerAt(g, x, y) >= 0 || sideAt(g, x, y) >= 0;
 
 } // end centroidHit
 
@@ -203,7 +296,7 @@ export function drawCentroid(ts) {
     c.lineTo(g.handle.x, g.handle.y);
     c.stroke();
 
-    for (const p of g.corners) {         // resize squares (S41)
+    for (const p of [...g.corners, ...g.sides]) {   // resize squares (S41) and stretch squares (TP1)
       c.fillStyle = "white";
       c.fillRect(p.x - CORNER(), p.y - CORNER(), CORNER() * 2, CORNER() * 2);
       c.lineWidth = 1.5;
@@ -238,6 +331,41 @@ export function drawCentroid(ts) {
 
 
 /* ============================================================
+   mapLayers(tabId, starts, map, redraw)
+   ------------------------------------------------------------
+   Gives every layer in starts (a Map: layer index -> its transform at
+   the start of the drag) the canvas map, without replacing the layer
+   objects, so everything holding a layer sees it (TP1). Phase 8: the
+   layers' welded points are snapshotted first, then let follow once
+   redraw() has moved everything and refreshed the points; a weld
+   outside the set that would come apart stops the step (D1). Returns
+   the stop message, or "".
+   ============================================================ */
+export function mapLayers(tabId, starts, map, redraw = () => redrawFigure(tabId)) {
+
+  const ts = uiState.figures.tabs[tabId];
+  const layers = [...starts.keys()];
+  rememberForUndo(tabId, "transform:" + layers.join(","));   // a drag or a run of arrow presses is one undo step
+  const snapshot = snapshotWeldMembers(ts.figure, layers);
+  const start    = startStep(ts.figure);   // put back if a weld would come apart (D1, 8 December)
+  for (const [i, from] of starts) {
+    const layer = ts.figure.layers[i];
+    if (!layer.transform) layer.transform = newTransform();
+    const t = mapTransform(map, from);
+    if (!t.m) delete layer.transform.m;               // a stretch taken back off
+    if (t.scale === undefined) delete layer.transform.scale;
+    Object.assign(layer.transform, t);
+  }
+  redraw();
+  refreshInteractor();
+  const stopped = followOrStop(tabId, layers.length === 1 ? layers[0] : layers, snapshot, start);
+  if (stopped) { refreshInteractor(); showWeldNotice(stopped); }
+  return stopped;
+
+} // end mapLayers
+
+
+/* ============================================================
    activateCentroid(tabId, redraw)
    ------------------------------------------------------------
    Starts listening. redraw() redraws the whole figure (which also redraws
@@ -269,36 +397,24 @@ export function activateCentroid(tabId, redraw) {
     };
   };
 
-  // The layer being moved or turned.
-  const activeLayer = (ts) => ts.figure.layers[ts.figure.activeLayer];
+  // The layers being moved, turned, resized or stretched: the chosen one,
+  // and any added to it (TP1).
+  const startsOf = (ts) => new Map(groupMembers(ts).map((i) =>
+    [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
 
-  // Writes a transform into the layer without replacing the object, so
-  // everything holding the layer sees it. Phase 8: the layer's welded
-  // points are snapshotted first, then let follow once redraw() has
-  // moved everything and refreshed the points.
-  const setTransform = (ts, t) => {
-    const layer      = activeLayer(ts);
-    const layerIndex = ts.figure.activeLayer;
-    rememberForUndo(tabId, "transform:" + layerIndex);   // a drag or a run of arrow presses is one undo step
-    const snapshot    = snapshotWeldMembers(ts.figure, layerIndex);
-    const start       = startStep(ts.figure);   // put back if a weld would come apart (D1, 8 December)
-    if (!layer.transform) layer.transform = newTransform();
-    Object.assign(layer.transform, t);
-    redraw();
-    refreshInteractor();
-    const stopped = followOrStop(tabId, layerIndex, snapshot, start);
-    if (stopped) { refreshInteractor(); showWeldNotice(stopped); }
-  };
+  const applyMap = (ts, starts, map) => mapLayers(tabId, starts, map, redraw);
 
-  let drag = null;   // { kind: "move"|"turn"|"size", from: {x,y}, start: transform, center, angle0, d0 }
+  const moveMap = (dx, dy) => ({ a: 1, b: 0, c: 0, d: 1, e: dx, f: dy });
 
-  // Every move is computed from where the drag STARTED (drag.start and
+  let drag = null;   // { kind: "move"|"turn"|"size"|"stretch", from, starts, center, angle0, d0, axis }
+
+  // Every move is computed from where the drag STARTED (drag.starts and
   // drag.from), not from the previous mouse position. Small rounding
   // errors therefore never pile up over a long drag.
   //
   // Press order of precedence: the rotation handle (only while
-  // selected), then the diamond, then anywhere else on the canvas,
-  // which deselects.
+  // selected), a corner, a side, then the diamond, then anywhere else on
+  // the canvas, which deselects.
   window.addEventListener("mousedown", (e) => {
     // Left button only, like the interactor and the points-mode handlers:
     // a right-press on the diamond must not start a move.
@@ -312,7 +428,7 @@ export function activateCentroid(tabId, redraw) {
         Math.hypot(g.handle.x - m.x, g.handle.y - m.y) < HIT_RADIUS()) {
       drag = {
         kind:   "turn",
-        start:  { ...(activeLayer(ts).transform || newTransform()) },
+        starts: startsOf(ts),
         center: g.center,
         angle0: Math.atan2(m.y - g.center.y, m.x - g.center.x)
       };
@@ -324,18 +440,36 @@ export function activateCentroid(tabId, redraw) {
     if (g && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
       drag = {
         kind:   "size",
-        start:  { ...(activeLayer(ts).transform || newTransform()) },
+        starts: startsOf(ts),
         center: g.center,
         d0:     Math.max(1, Math.hypot(m.x - g.center.x, m.y - g.center.y))
       };
       return;
     }
 
+    // A side of the box (TP1): a stretch along the direction from the
+    // centroid to that side's middle, by the ratio of how far the mouse is
+    // along that direction now to how far it was at the press.
+    const k = g && ts.centroidSelected ? sideAt(g, m.x, m.y) : -1;
+    if (k >= 0) {
+      const sx = g.sides[k].x - g.center.x, sy = g.sides[k].y - g.center.y;
+      const len = Math.max(1e-9, Math.hypot(sx, sy));
+      const axis = { x: sx / len, y: sy / len };
+      drag = {
+        kind:   "stretch",
+        starts: startsOf(ts),
+        center: g.center,
+        axis,
+        d0:     Math.max(1, (m.x - g.center.x) * axis.x + (m.y - g.center.y) * axis.y)
+      };
+      return;
+    }
+
     if (g && Math.hypot(g.center.x - m.x, g.center.y - m.y) < HIT_RADIUS()) {
       drag = {
-        kind:  "move",
-        from:  m,
-        start: { ...(activeLayer(ts).transform || newTransform()) }
+        kind:   "move",
+        from:   m,
+        starts: startsOf(ts)
       };
       if (!ts.centroidSelected) {
         ts.centroidSelected = true;
@@ -355,20 +489,25 @@ export function activateCentroid(tabId, redraw) {
     if (!drag || !live()) return;
     const ts = tabState();
     const m  = coords(e);
+    const c  = drag.center;
 
     if (drag.kind === "move") {
-      setTransform(ts, translateTransform(drag.start, m.x - drag.from.x, m.y - drag.from.y));
+      applyMap(ts, drag.starts, moveMap(m.x - drag.from.x, m.y - drag.from.y));
     } else if (drag.kind === "size") {
-      const f = Math.hypot(m.x - drag.center.x, m.y - drag.center.y) / drag.d0;
-      const startSize = drag.start.scale ?? 1;
+      const f = Math.hypot(m.x - c.x, m.y - c.y) / drag.d0;
+      const startSize = Math.min(...[...drag.starts.values()].map((t) => t.scale ?? 1));
       const factor = Math.max(MIN_SIZE / startSize, f);
-      setTransform(ts, scaleTransformAbout(drag.start, drag.center.x, drag.center.y, factor));
+      applyMap(ts, drag.starts, mapAbout(c.x, c.y, { a: factor, b: 0, c: 0, d: factor }));
+    } else if (drag.kind === "stretch") {
+      const along = (m.x - c.x) * drag.axis.x + (m.y - c.y) * drag.axis.y;
+      const factor = Math.max(MIN_SIZE, along / drag.d0);
+      applyMap(ts, drag.starts, stretchMap(c.x, c.y, drag.axis.x, drag.axis.y, factor));
     } else {
       // Math.atan2(dy, dx) is the direction from the centroid to the mouse,
       // as an angle. The layer turns by how far that direction has swung
       // since the press (see the worked example in the header).
-      const now = Math.atan2(m.y - drag.center.y, m.x - drag.center.x);
-      setTransform(ts, rotateTransformAbout(drag.start, drag.center.x, drag.center.y, now - drag.angle0));
+      const d = Math.atan2(m.y - c.y, m.x - c.x) - drag.angle0;
+      applyMap(ts, drag.starts, mapAbout(c.x, c.y, { a: Math.cos(d), b: Math.sin(d), c: -Math.sin(d), d: Math.cos(d) }));
     }
   }, { signal });
 
@@ -397,7 +536,7 @@ export function activateCentroid(tabId, redraw) {
     }
 
     e.preventDefault();
-    setTransform(ts, translateTransform(activeLayer(ts).transform, dx, dy));
+    applyMap(ts, startsOf(ts), moveMap(dx, dy));
   }, { signal });
 
 } // end activateCentroid

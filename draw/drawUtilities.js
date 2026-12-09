@@ -57,7 +57,7 @@ import { Point, Line } from "/classes/classes.js";
 import { drawState, checkClock } from "./drawState.js";
 import { drawParab }   from "/draw/drawRegular.js";
 import { createNodes } from "/draw/createNodes.js";
-import { mapPoint, noteBounds } from "./drawTransform.js";
+import { mapPoint, noteBounds, linearOf } from "./drawTransform.js";
 
 const toRadians = (deg) => deg * (Math.PI / 180);
 const toDegrees = (rad) => rad * (180 / Math.PI);
@@ -143,20 +143,28 @@ function displayPoint(pt, color = "red") {
 }
 
 /* drawCircle: a stroked circle (not filled). For registry objects it is drawLine's partner: it notes the
-   circle's extent for the layer's bounds, maps the center through the layer transform (the radius is
-   unchanged), keeps the time limit and counts as one step in the stepping view. Final mode does not hide it. */
+   circle's extent for the layer's bounds, maps it through the layer transform, keeps the time limit and
+   counts as one step in the stepping view. Final mode does not hide it. A layer that is turned or sized
+   draws a circle (its radius sized too, fixed 9 December); a stretched or slanted one (TP1) draws the
+   ellipse the circle becomes, as 96 short lines through the transform. */
 function drawCircle(midpoint, radius, color = "black", width = 1) {
   checkClock();
   noteBounds({ x: midpoint.x - radius, y: midpoint.y - radius });
   noteBounds({ x: midpoint.x + radius, y: midpoint.y + radius });
   const c = mapPoint(midpoint);     // layer transform (Figures); identity elsewhere
+  // Does the layer keep circles round? Only a turn and a size do (a = d, b = -c);
+  // then the radius is sized by the transform's scale.
+  const L = linearOf(drawState.transform);
+  const round = Math.abs(L.a - L.d) < 1e-6 && Math.abs(L.b + L.c) < 1e-6;
+  const shownRadius = radius * Math.hypot(L.a, L.b);
+  // The edge at angle a, through the transform: used for a stretched layer and for Flatten.
+  const edge = (a) => mapPoint({ x: midpoint.x + radius * Math.cos(a), y: midpoint.y + radius * Math.sin(a) });
 
   // Flattening (figureFlatten.js): the circle as 48 short lines, in canvas space.
   if (drawState.record) {
     for (let i = 0; i < 48; i++) {
       const a0 = 2 * Math.PI * i / 48, a1 = 2 * Math.PI * (i + 1) / 48;
-      drawState.record.push({ a: { x: c.x + radius * Math.cos(a0), y: c.y + radius * Math.sin(a0) },
-                              b: { x: c.x + radius * Math.cos(a1), y: c.y + radius * Math.sin(a1) } });
+      drawState.record.push({ a: edge(a0), b: edge(a1) });
     }
   }
 
@@ -165,7 +173,7 @@ function drawCircle(midpoint, radius, color = "black", width = 1) {
   if (drawState.step && drawState.step.counting !== false) {
     const step = drawState.step;
     step.count++;
-    step.lines.push({ a: { x: c.x, y: c.y }, radius, color, layer: step.layer });
+    step.lines.push({ a: { x: c.x, y: c.y }, radius: shownRadius, color, layer: step.layer });
     if (step.count > step.limit) return;
     if (step.count === step.limit) {
       color = "#ff0000";
@@ -177,7 +185,14 @@ function drawCircle(midpoint, radius, color = "black", width = 1) {
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
   ctx.beginPath();
-  ctx.arc(c.x, c.y, radius, 0, (Math.PI / 180) * 360);
+  if (round) {
+    ctx.arc(c.x, c.y, shownRadius, 0, (Math.PI / 180) * 360);
+  } else {
+    for (let i = 0; i <= 96; i++) {
+      const p = edge(2 * Math.PI * i / 96);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+  }
   ctx.stroke();
   ctx.restore();
 } // end drawCircle

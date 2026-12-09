@@ -9,6 +9,9 @@
    Controls: the active layer's controls are built with the same
    buildParameterControls() the Draw tab uses.
 
+   Ctrl+click a layer's number: it joins the chosen layer as a set (or
+   leaves it), moved, turned, sized and stretched together by the box
+   (figureCentroid.js, TP1).
    Right-click a layer's number: that layer is chosen and the layer menu
    opens beside it (figureLayerMenu.js: Color...,
    Break apart, Delete layer). Before 2026-12-02 the right-click
@@ -24,7 +27,7 @@ import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./figurePointer.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
-import { activateCentroid }       from "./figureCentroid.js";
+import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
 import { selectLayer, setLayerVisible, LAYER_COLORS } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
@@ -82,7 +85,8 @@ export function renderLayerPanel(tabId) {
       row.title = layer.params?.title || reg?.name || layer.id;      // the tooltip names the object (a flattened template by its own name)
       row.style.cssText =
         "display:flex; align-items:center; justify-content:center; width:100%; padding:1px 4px; cursor:pointer;" +
-        (i === figure.activeLayer ? " background:rgba(0,0,0,0.18); font-weight:bold;" : "");
+        (i === figure.activeLayer ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
+         (tabState.groupLayers || []).includes(i) ? " background:rgba(0,0,0,0.09); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the
       // layer's points. Right-click it for the layer menu.
@@ -137,7 +141,12 @@ export function renderLayerPanel(tabId) {
         row.title += layer.role === "guide" ? " (guide)" : " (scaffold)";
       }
 
-      row.onclick = () => selectLayer(tabId, i);
+      // Ctrl+click adds the layer to the chosen one, or takes it out (TP1):
+      // the box then moves, turns, sizes and stretches them together.
+      row.onclick = (e) => {
+        if (e.ctrlKey || e.metaKey) { toggleGroupLayer(tabId, i); renderLayerPanel(tabId); return; }
+        selectLayer(tabId, i);
+      };
       row.appendChild(num);
       row.appendChild(picker);
       // A guide has an X that hides it (shown again from its number, or by

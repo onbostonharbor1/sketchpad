@@ -101,16 +101,18 @@ import { redrawFigure } from "./figureDraw.js";
 /* ============================================================
    snapshotWeldMembers(figure, layerIndex)
    ------------------------------------------------------------
-   The current canvas position of every welded disc on one layer,
-   taken just before that layer is about to change. { n -> {x,y} }.
+   The current canvas position of every welded disc on one layer (or on
+   each of a list of layers, TP1), taken just before it is about to
+   change. { n -> {x,y} }.
    ============================================================ */
 export function snapshotWeldMembers(figure, layerIndex) {
   const snap = new Map();
   if (!figure.welds || !figure.welds.length) return snap;
+  const layers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];   // TP1: one layer or several
 
   for (const weld of figure.welds) {
     for (const m of weld.members) {
-      if (m.layer !== layerIndex) continue;
+      if (!layers.includes(m.layer)) continue;
       const p = pointByN(figure, m.n);
       if (p) snap.set(p.n, { x: p.x, y: p.y });
     }
@@ -746,9 +748,12 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
   // on (first in, first out: a breadth-first walk). queued remembers
   // every point already reached, so a loop of welds cannot go round
   // forever.
-  const moved = new Map([[layerIndex, drivenHandle === null
+  // layerIndex may be a list (TP1: several layers moved together by one
+  // map); each of them is spoken for, as the one driving layer is.
+  const drivers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];
+  const moved = new Map(drivers.map((li) => [li, drivenHandle === null
     ? { whole: true,  handles: new Set() }
-    : { whole: false, handles: new Set([drivenHandle]) }]]);
+    : { whole: false, handles: new Set([drivenHandle]) }]));
   const queue = [];
   const queued = new Set();
 
@@ -776,7 +781,7 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
       // A point of the driving layer that was on the same spot as a dragged
       // one, and stayed behind, is the other handle of a tied corner.
       const before = snapshot.get(n);
-      const tiedHere = m.layer === layerIndex && before &&
+      const tiedHere = drivers.includes(m.layer) && before &&
                        Math.hypot(mp.x - before.x, mp.y - before.y) <= EPS;
 
       // The follower's layer's welded points, before it moves: moving it can
@@ -791,7 +796,7 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
       // A tied corner is the case where it sits on a handle, so it is checked
       // first; a point between nails on the same spot is not a tied corner.
       const movedPoint = pointByN(figure, n);
-      const sameLayer  = !!movedPoint && movedPoint.layer === m.layer && m.layer === layerIndex;
+      const sameLayer  = !!movedPoint && movedPoint.layer === m.layer && drivers.includes(m.layer);
 
       // A layer welded at two places whose partners have both moved follows
       // both at once (Barry, 8 December): fitted through the two new places
@@ -820,7 +825,7 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
       }
 
       const didMove = tiedHere && memberHandle(tabState, mp) >= 0 ? followTiedHandle(tabState, mp, dx, dy)
-                    : sameLayer ? followWithinLayer(tabState, mp, dx, dy, moved.get(layerIndex))
+                    : sameLayer ? followWithinLayer(tabState, mp, dx, dy, moved.get(m.layer))
                                 : applyFollowerMove(tabState, mp, dx, dy, moved, bend);
       if (!didMove) continue;
 
