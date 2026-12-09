@@ -11,8 +11,13 @@
    manifest, as it does for patterns and gallery items, and not in
    the figure file.
 
+   The same request saves a template (TP10, 9 December): root
+   "templates" writes templates/<category>/<name>.json, in the figure
+   file format, with its manifest entry and directoryRegistry.json line
+   the same way (but no help folder). Root is "figures" when not given.
+
    Request handled here:
-     saveFigure   payload { category, name, figure, overwrite }
+     saveFigure   payload { category, name, figure, overwrite, root }
        Returns { status: "ok", ... }, or { status: "exists", ... }
        when that name is already in that category and overwrite is
        not true (nothing is written then). A bad request throws a
@@ -26,6 +31,9 @@ import fs   from "fs";
 import path from "path";
 import { RequestError, assertSimpleName } from "./safePaths.mjs";
 import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync } from "./serviceFileHelpers.mjs";
+
+// The roots saveFigure may write in: figures, and templates (TP10).
+const LIBRARY_ROOTS = ["figures", "templates"];
 
 // Characters that cannot be in a file name on Windows (the strictest of
 // the systems this runs on), plus control characters.
@@ -53,6 +61,8 @@ export function assertFileName(value, label) {
 export async function saveFigure(payload = {}) {
 
   const { category, name, figure, overwrite } = payload;
+  const root = payload.root ?? "figures";
+  if (!LIBRARY_ROOTS.includes(root)) throw new RequestError("saveFigure: root must be one of " + LIBRARY_ROOTS.join(", "));
 
   assertFileName(category, "saveFigure: category");
   assertFileName(name,     "saveFigure: name");
@@ -66,8 +76,8 @@ export async function saveFigure(payload = {}) {
     throw new RequestError("saveFigure: figure needs layers, points and drawOrder arrays");
   }
 
-  const figuresRoot = path.resolve("./figures");
-  if (!fs.existsSync(figuresRoot)) throw new RequestError("saveFigure: figures folder missing", 500);
+  const figuresRoot = path.resolve("./" + root);
+  if (!fs.existsSync(figuresRoot)) throw new RequestError("saveFigure: " + root + " folder missing", 500);
 
   const categoryDir  = path.join(figuresRoot, category);
   const fileName     = name + ".json";
@@ -80,7 +90,7 @@ export async function saveFigure(payload = {}) {
   }
 
   const isNewCategory = !fs.existsSync(categoryDir);
-  if (isNewCategory) addCategory(figuresRoot, category, categoryDir, manifestPath);
+  if (isNewCategory) addCategory(figuresRoot, category, categoryDir, manifestPath, root === "figures");
 
   // The figure file, written to a temporary file and renamed into place.
   writeFileAtomicSync(figurePath, JSON.stringify(figure, null, 2) + "\n", "utf8");
@@ -98,7 +108,7 @@ export async function saveFigure(payload = {}) {
   }
   writeJsonFileSync(manifestPath, manifest);
 
-  return { request: "saveFigure", status: "ok", category, name, path: fileName, newCategory: isNewCategory, replaced: !!entry };
+  return { request: "saveFigure", status: "ok", root, category, name, path: fileName, newCategory: isNewCategory, replaced: !!entry };
 
 } // end saveFigure
 
@@ -108,7 +118,7 @@ export async function saveFigure(payload = {}) {
    The folder, an empty manifest, the line in directoryRegistry.json
    (kept sorted) and the help folder that mirrors it.
    ------------------------------------------------------------ */
-function addCategory(figuresRoot, category, categoryDir, manifestPath) {
+function addCategory(figuresRoot, category, categoryDir, manifestPath, withHelp = true) {
 
   const registryPath = path.join(figuresRoot, "directoryRegistry.json");
   const registry = fs.existsSync(registryPath) ? readJsonFileSync(registryPath) : [];
@@ -123,7 +133,7 @@ function addCategory(figuresRoot, category, categoryDir, manifestPath) {
     writeJsonFileSync(registryPath, registry);
   }
 
-  fs.mkdirSync(path.resolve("./help", "figures", category), { recursive: true });
+  if (withHelp) fs.mkdirSync(path.resolve("./help", "figures", category), { recursive: true });
 
 } // end addCategory
 

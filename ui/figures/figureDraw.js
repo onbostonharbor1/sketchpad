@@ -220,7 +220,9 @@ function drawOtherHandles(tabState) {
   ctx.strokeStyle = OTHER_HANDLE_COLOR;
   figure.layers.forEach((layer, i) => {
     if (i === figure.activeLayer || !layer || layer.deleted || !layer.visible) return;
-    if (isTemplateLayer(layer)) return;   // TP4: a template's handles are locked until it is chosen
+    // TP4: a template's handles are locked until it is chosen (all of a
+    // catalog template's layers count as chosen with it, TP6).
+    if (isTemplateLayer(layer) && !(layer.group && layer.group === figure.layers[figure.activeLayer]?.group)) return;
     for (const pt of instances[i]?.params?.points || []) {
       const c = applyTransform(layer.transform || null, pt);
       ctx.beginPath();

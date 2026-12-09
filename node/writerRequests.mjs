@@ -18,6 +18,7 @@
 import fs from "fs";
 import path from "path";
 import { RequestError, assertSimpleName, isInside } from "./safePaths.mjs";
+import { assertFileName } from "./figureFiles.mjs";
 import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, assertDirectoryExists, assertFileExists, makeTimestampForFilename } from "./serviceFileHelpers.mjs";
 
 /* -----------------------------------------------------------
@@ -76,6 +77,56 @@ function ensurePatternCategory(name) {
   }
   return made;
 } // end ensurePatternCategory
+
+
+/* ===========================================================
+   TASK: newCategory (TP13, Barry 9 December)
+
+   Payload:  { library, name }
+     library  one of NEW_CATEGORY_LIBRARIES (Figures and Templates make
+              their categories with Save As)
+     name     the new category: a folder name, refused if it cannot be a
+              file name on Windows (as Save As refuses) or if a category of
+              that name is there already, whatever its capitals (Windows
+              does not tell case apart)
+   Makes <library>/<name> with an empty manifest.json and an images/
+   folder, and adds the name to <library>/directoryRegistry.json so it has
+   a place in the order. For Draw it also makes the Patterns folder of the
+   same name (every Draw category has one). The lists only show a category
+   once it has an item.
+   Returns:  { request, status: "ok", library, name, alsoPatterns }
+=========================================================== */
+export const NEW_CATEGORY_LIBRARIES = ["patterns", "gallery/Scripts", "gallery/Ideabook", "gallery/Patterns",
+                                       "drawRegistry", "utilities/Tools", "utilities/Lab"];
+
+export async function newCategory(payload = {}) {
+  const { library, name } = payload;
+  if (!NEW_CATEGORY_LIBRARIES.includes(library)) {
+    throw new RequestError("newCategory: library must be one of " + NEW_CATEGORY_LIBRARIES.join(", "));
+  }
+  assertFileName(name, "newCategory: name");
+  const root = path.resolve("./" + library);
+  assertDirectoryExists(root, "newCategory: library folder missing: " + root);
+  const taken = fs.readdirSync(root, { withFileTypes: true })
+    .some((d) => d.isDirectory() && d.name.toLowerCase() === name.toLowerCase());
+  if (taken) throw new RequestError("newCategory: there is already a category called " + name);
+
+  // A Draw category holds <key>.js files and a <key>/ folder per object, so
+  // it gets no images/ folder; the other libraries keep pictures there.
+  const categoryDir = path.join(root, name);
+  fs.mkdirSync(library === "drawRegistry" ? categoryDir : path.join(categoryDir, "images"), { recursive: true });
+  writeJsonFileSync(path.join(categoryDir, "manifest.json"), []);
+
+  const registryPath = path.join(root, "directoryRegistry.json");
+  const registry = fs.existsSync(registryPath) ? readJsonFileSync(registryPath) : [];
+  if (Array.isArray(registry) && !registry.includes(name)) {
+    registry.push(name);
+    writeJsonFileSync(registryPath, registry);
+  }
+
+  const alsoPatterns = library === "drawRegistry" ? ensurePatternCategory(name) : false;
+  return { request: "newCategory", status: "ok", library, name, alsoPatterns };
+} // end newCategory
 
 
 /* ===========================================================

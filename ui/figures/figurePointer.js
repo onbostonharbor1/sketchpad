@@ -199,12 +199,19 @@ function handleAt(tabState, layerIndex, x, y) {
 function otherLayerHandleAt(tabState, x, y) {
   for (const li of layersTopFirst(tabState)) {
     if (li === tabState.figure.activeLayer) continue;
-    if (isTemplateLayer(tabState.figure.layers[li])) continue;
+    if (isTemplateLayer(tabState.figure.layers[li]) && !sameGroup(tabState.figure, li)) continue;
     const h = handleAt(tabState, li, x, y);
     if (h >= 0) return { layer: li, h };
   }
   return null;
 } // end otherLayerHandleAt
+
+// sameGroup: the layer is in the chosen layer's catalog template (TP6), whose
+// handles can all be grabbed while it is chosen.
+function sameGroup(figure, li) {
+  const g = figure.layers[li]?.group;
+  return !!g && g === figure.layers[figure.activeLayer]?.group;
+} // end sameGroup
 
 // The canvas spot of handle h of a layer.
 function handleSpot(tabState, layerIndex, h) {

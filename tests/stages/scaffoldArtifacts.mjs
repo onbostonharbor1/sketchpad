@@ -147,7 +147,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
 
   // Utilities > Artifacts: one card, six pictures; clicking one shows it with its controls.
   await page.click("#utilities-tab"); await page.waitForTimeout(800);
-  await page.locator("#subtabs button", { hasText: "Artifacts" }).click(); await page.waitForTimeout(1500);
+  await page.locator("#subtabs button", { hasText: "Templates" }).click(); await page.waitForTimeout(1500);
   const list = await page.evaluate(() => ({ frames: document.querySelectorAll("#text .frame, #text .category-frame").length,
     items: document.querySelectorAll("#text .item").length, pictures: [...document.querySelectorAll("#text img")].filter((i) => i.src.startsWith("data:image/png")).length }));
   await page.locator("#text .item").nth(5).click(); await page.waitForTimeout(800);

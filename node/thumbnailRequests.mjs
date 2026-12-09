@@ -4,7 +4,7 @@
 
    Request handled here:
      writeThumbnail   payload { kind, domain, category, name, pngBase64 }
-       kind      "patterns", "gallery", "figures" or "drawRegistry"
+       kind      "patterns", "gallery", "figures", "templates" (TP10) or "drawRegistry"
        domain    only for "gallery": "Ideabook", "Patterns" or "Scripts"
        category  the category folder (for "drawRegistry": the object's key)
        name      the item's file name without extension
@@ -45,7 +45,7 @@ export async function writeThumbnail(payload = {}) {
     // (8 December; "category" here is the object's key).
     categoryDir = drawObjectDir(category);
     if (!categoryDir) throw new RequestError("writeThumbnail: no Draw object " + category);
-  } else if (kind === "patterns" || kind === "figures") {
+  } else if (kind === "patterns" || kind === "figures" || kind === "templates") {
     categoryDir = path.resolve("./" + kind, category);
   } else if (kind === "gallery") {
     if (!GALLERY_DOMAINS.includes(domain)) {
@@ -53,7 +53,7 @@ export async function writeThumbnail(payload = {}) {
     }
     categoryDir = path.resolve("./gallery", domain, category);
   } else {
-    throw new RequestError("writeThumbnail: kind must be patterns, gallery, figures or drawRegistry");
+    throw new RequestError("writeThumbnail: kind must be patterns, gallery, figures, templates or drawRegistry");
   }
 
   // A Draw object keeps its pictures in drawRegistry/<category>/<key>/images,

@@ -97,6 +97,7 @@ import {
 }                                    from "/ui/figures/figuresNav.js";
 import { loadFiguresCategories }     from "/ui/figures/figuresDisplay.js";
 import { openSavedFigure }           from "/ui/figures/figuresSave.js";
+import { showWeldNotice }            from "/ui/figures/figurePointer.js";
 
 
 import { showElement } from "/ui/visibility.js";
@@ -193,7 +194,9 @@ export function initFiguresTab(restored = false) {
    ------------------------------------------------------------
    If Home launched this tab for a saved figure, clears the launch
    request and opens the figure. figurePath looks like
-   "/figures/<category>/<file>.json".
+   "/figures/<category>/<file>.json". Utilities > Templates > Edit sends
+   "/templates/<category>/<file>.json": the template opens as a figure of
+   its own, with a note (TP10).
    ============================================================ */
 function consumeLaunchIfForFigures() {
 
@@ -206,9 +209,17 @@ function consumeLaunchIfForFigures() {
   launch.targetTab   = null;
   launch.sourceType  = null;
   launch.figurePath  = null;
-  if (parts.length !== 4 || parts[1] !== "figures") throw new Error("consumeLaunchIfForFigures: bad figure path: " + parts.join("/"));
+  if (parts.length !== 4 || (parts[1] !== "figures" && parts[1] !== "templates")) {
+    throw new Error("consumeLaunchIfForFigures: bad figure path: " + parts.join("/"));
+  }
 
-  openSavedFigure(parts[2], parts[3]);      // alerts by itself if it cannot open
+  // Alerts by itself if it cannot open.
+  openSavedFigure(parts[2], parts[3], parts[1]).then((tabId) => {
+    if (tabId && parts[1] === "templates") {
+      showWeldNotice("Editing the template " + parts[2] + "/" + parts[3].replace(/\.json$/i, "") +
+                     ". Figures that already hold a copy keep their copy; Save As makes a variant.");
+    }
+  });
 
 } // end consumeLaunchIfForFigures
 

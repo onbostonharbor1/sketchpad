@@ -80,6 +80,7 @@
      createEmptyFigure(name)
      newLayerFields(index, entry)
      isTemplateLayer(layer)
+     groupOf(figure, layerIndex)   a catalog template's layers (TP6)
      nextTemplateLetter(figure)
      layerLabel(figure, index)
      upgradeFigureV1(figure)
@@ -181,6 +182,16 @@ export function newLayerFields(index, entry) {
    layerLabel is what the strip, the caption and messages call a
    layer: its letter if it is a template, otherwise its number.
    ============================================================ */
+/* groupOf(figure, layerIndex): the layer indices of the template group the
+   layer belongs to (TP6: a template from the catalog is several layers with
+   one layer.group), itself alone when it has none; deleted ones left out. */
+export function groupOf(figure, layerIndex) {
+  const g = figure.layers[layerIndex]?.group;
+  if (!g) return [layerIndex];
+  return figure.layers.map((l, i) => i).filter((i) => figure.layers[i].group === g && !figure.layers[i].deleted);
+} // end groupOf
+
+
 export function isTemplateLayer(layer) {
   return !!layer && (layer.role === "guide" || layer.role === "scaffold");
 } // end isTemplateLayer

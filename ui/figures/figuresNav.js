@@ -50,6 +50,7 @@
 
 import { setCurrentTabId }     from "./figuresState.js";
 import { TEMPLATE_CHOICES, ARTIFACT_CHOICES, insertTemplate } from "./figureTemplates.js";
+import { fillCatalogOptions } from "./figureTemplateCatalog.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
 import {
   insertableGroups,
@@ -249,6 +250,7 @@ function addCaptionTools(tabId) {
   // then again once the list has been read afresh (figureFlatten.js).
   setTimeout(fillFlatOptions, 0);
   loadFlatArtifacts().then(fillFlatOptions);
+  setTimeout(fillCatalogOptions, 0); // TP6: the template catalog, its own group (once the pulldown is on the page)
   tpl.onchange = () => {
     const choice = tpl.value;
     tpl.value = "";

@@ -27,6 +27,7 @@
      • writePatternThumbnail          50x50 thumbnail PNG for a pattern
      • writePatternFromDrawRegistry   a Pattern script plus thumbnail
      • ensurePatternCategories        a Patterns folder for each Draw category
+     • newCategory                    a new category folder in a library (TP13)
      • writeGalleryPatternPng         a Gallery PNG plus thumbnail
      • writeHelpFile                  one help page under ./help
      • writeFlatArtifact              a flattened artifact (artifactRequests.mjs)
@@ -83,7 +84,7 @@ import { createFigure }           from "./createFigureService.mjs";
 import { saveFigure }             from "./figureFiles.mjs";
 import { writeThumbnail }         from "./thumbnailRequests.mjs";
 import { editManifestEntry, archiveItem }                     from "./manifestRequests.mjs";
-import { writePatternThumbnail, writePatternFromDrawRegistry, ensurePatternCategories,
+import { writePatternThumbnail, writePatternFromDrawRegistry, ensurePatternCategories, newCategory,
          writeGalleryPatternPng, writeHelpFile }                  from "./writerRequests.mjs";
 import { saveSecondaryObject, readSecondaryObject, archiveSecondaryObject, deleteSecondaryObject,
          getSecondaryManifest, getPrimaryObjectsWithSecondaries } from "./secondaryRequests.mjs";
@@ -132,6 +133,7 @@ const HANDLERS = {
   writePatternThumbnail:            writePatternThumbnail,
   writePatternFromDrawRegistry:     writePatternFromDrawRegistry,
   ensurePatternCategories:          ensurePatternCategories,
+  newCategory:                      newCategory,
   writeGalleryPatternPng:           writeGalleryPatternPng,
   writeHelpFile:                    writeHelpFile,
   writeFlatArtifact:                writeFlatArtifact,

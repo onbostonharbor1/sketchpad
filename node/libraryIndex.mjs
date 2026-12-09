@@ -52,6 +52,7 @@ export const LIBRARIES = {
   "utilities/Lab":    SCRIPTS,
   "utilities/Tools":  SCRIPTS,
   "figures":          JSONS,
+  "templates":        JSONS,      // TP10: templates/<category>/<name>.json, figure files; not on Home
   "drawRegistry":     SCRIPTS     // drawRegistry/<category>/<key>.js since 8 December
 };
 

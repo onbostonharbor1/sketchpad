@@ -8,14 +8,15 @@
 /* 2026-12-04: templates. The Figures Parabola button's parabola has its
    corner joined; the alignment grid snaps a dragged handle to an
    intersection (or a line), Shift drags freely, a joined corner snaps
-   too, and there is one grid per figure; Flatten into artifact... saves
-   the figure as one artifact, offered in Template... and Utilities >
-   Artifacts, whose corners reshape it with a bisector staying a bisector. */
+   too, and there is one grid per figure; Save as template... (TP10, which
+   replaced Flatten into artifact...) saves the figure into the template
+   catalog, offered in Template... > Templates and Utilities > Templates,
+   and inserts as one template group with its welds. */
 
 import fs from "node:fs";
 import path from "node:path";
 
-export const title = "templates: joined parabola, alignment grid, flatten";
+export const title = "templates: joined parabola, alignment grid, save as template";
 
 /* run: t is { page, problems, newFigure, plainParabola } from the runner. */
 export async function run({ page, problems, newFigure, plainParabola }) {
@@ -65,7 +66,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   }
   if (grids !== 1) issues.push("one grid per figure: " + grids);
 
-  // Flatten: a rectangle with a line across its middle, top to bottom.
+  // Save as template: a rectangle with a line across its middle, top to bottom.
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:scaffoldRectangle"); await page.waitForTimeout(400);
   await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
@@ -79,38 +80,38 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const rightClick = async (x, y) => { const p = await at(x, y); await page.mouse.click(...p, { button: "right" }); await page.waitForTimeout(300); };
   await pull(l0[0].x, l0[0].y, 400, 252); await rightClick(400, 252);
   await pull(l0[1].x, l0[1].y, 400, 448); await rightClick(400, 448);
-  const answer = (d) => d.type() === "prompt" ? d.accept("Test flattened box") : d.accept();
+  // TP10: Save as template (it replaced Flatten into artifact), then the
+  // template inserted into a new figure as one template group.
+  const answers = ["TestTemplates", "Test box"];
+  const answer = (d) => d.type() === "prompt" ? d.accept(answers.shift() || "") : d.accept();
   page.on("dialog", answer);
   await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
-  await page.locator(".caption-menu-item", { hasText: "Flatten into artifact..." }).click(); await page.waitForTimeout(1500);
+  await page.locator(".caption-menu-item", { hasText: "Save as template..." }).click(); await page.waitForTimeout(2000);
   page.off("dialog", answer);
-  const option = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect option.flat")].map((o) => o.value).find((v) => v === "flat:Test_flattened_box.json"));
-  if (!option) issues.push("flatten: no Template... entry");
+  const option = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect optgroup[label='Templates'] option")].map((o) => o.value).find((v) => v === "tpl:TestTemplates/Test box.json"));
+  if (!option) issues.push("save as template: no Template... > Templates entry");
   else {
     await newFigure();
-    await page.selectOption("#figureTemplateSelect", option); await page.waitForTimeout(500);
-    const flat = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const i = t.instances.at(-1);
-      return { id: t.figure.layers.at(-1).id, role: t.figure.layers.at(-1).role, segments: i.params.segments.length, attach: i.params.attach.length, c: i.params.points.map((p) => ({ x: p.x, y: p.y })) }; });
-    if (flat.id !== "flatArtifact" || flat.role !== "scaffold" || flat.segments !== 5 || flat.attach < 6) issues.push("flattened layer " + JSON.stringify(flat));
-    await pull(flat.c[2].x, flat.c[2].y, flat.c[2].x + 100, flat.c[2].y + 60);
-    // The middle line still runs from the top edge's midpoint to the bottom edge's.
-    const mid = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const i = t.instances.at(-1);
-      const c = i.params.points;
-      const m = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-      const top = m(c[0], c[1]), bottom = m(c[3], c[2]);
-      const close = (p, q) => Math.hypot(p.x - q.x, p.y - q.y) <= 1.5;
-      return { top, bottom, found: i.placedSegments().some((s) => (close(s.a, top) && close(s.b, bottom)) || (close(s.b, top) && close(s.a, bottom))) }; });
-    if (!mid.found) issues.push("bisector stays a bisector " + JSON.stringify(mid));
+    await page.selectOption("#figureTemplateSelect", option); await page.waitForTimeout(1200);
+    const tg = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const f = t.figure;
+      return { roles: f.layers.map((l) => l.role), groups: f.layers.map((l) => l.group), welds: (f.welds || []).length,
+               strip: document.querySelectorAll("#figure-sidebar .figure-layer-row").length, chosen: [f.activeLayer, ...t.groupLayers] }; });
+    if (tg.roles.length !== 2 || tg.roles.some((r) => r !== "scaffold") || tg.groups.some((g) => g !== tg.groups[0] || !g) ||
+        tg.welds !== 2 || tg.strip !== 1 || tg.chosen.length !== 2) issues.push("catalog template inserted " + JSON.stringify(tg));
 
     await page.click("#utilities-tab"); await page.waitForTimeout(800);
-    await page.locator("#subtabs button", { hasText: "Artifacts" }).click(); await page.waitForTimeout(2000);
+    await page.locator("#subtabs button", { hasText: "Templates" }).click(); await page.waitForTimeout(2000);
     const cards = await page.evaluate(() => [...document.querySelectorAll("#text .category-frame, #text .frame")].map((f) => f.innerText.split("\n")[0].trim()));
-    if (!cards.some((c) => /FLATTENED/i.test(c))) issues.push("no Flattened card " + JSON.stringify(cards));
+    if (!cards.some((c) => /TestTemplates/i.test(c))) issues.push("no TestTemplates card " + JSON.stringify(cards));
     await page.click("#figures-tab"); await page.waitForTimeout(800);
   }
-  // The test's own artifact goes again.
-  fs.rmSync(path.resolve("utilities/artifacts/flat/Test_flattened_box.json"), { force: true });
-  try { fs.rmdirSync(path.resolve("utilities/artifacts/flat")); } catch (e) { /* other artifacts are there */ }
+  // The test's own template goes again (its folder, picture and the line in directoryRegistry.json).
+  fs.rmSync(path.resolve("templates/TestTemplates"), { recursive: true, force: true });
+  const registryFile = path.resolve("templates/directoryRegistry.json");
+  try {
+    const registry = JSON.parse(fs.readFileSync(registryFile, "utf8")).filter((c) => c !== "TestTemplates");
+    fs.writeFileSync(registryFile, JSON.stringify(registry, null, 2) + "\n");
+  } catch (e) { /* no registry: nothing to take out */ }
 
   if (issues.length) problems.push("[templates] " + issues.join(" | "));
 }

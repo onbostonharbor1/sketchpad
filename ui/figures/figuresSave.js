@@ -24,6 +24,14 @@
    Also here, because they work on the saved file or on a copy of the
    figure: Copy, Reset and Archive (Figures caption menu).
 
+   Templates (TP10, 9 December): the same save, open, reset and archive
+   serve the template catalog, templates/<category>/<name>.json in the
+   figure file format. A figure subtab opened from there (Utilities >
+   Templates > Edit) has tabState.library = "templates", and its Save,
+   Save As, Reset and Archive work in that folder; every other figure's
+   library is "figures". Nothing is copied: each step takes the library.
+   libraryOf(tabState) says which.
+
    Exports:
      saveFigureAs(tabId)
      saveFigureTab(tabId)           Save: same place if saved before
@@ -32,6 +40,8 @@
      copyFigureTab(tabId)
      resetFigureTab(tabId)          back to the last saved version
      archiveFigureTab(tabId)        move the saved file to archive/
+     libraryOf(tabState)            "figures" or "templates" (TP10)
+     saveFigureTo(tabId, root, category, name)   one save into a library
    ============================================================ */
 
 import { uiState }                   from "/ui/uiState.js";
@@ -49,6 +59,7 @@ import { THUMB_FILE_SIZE }           from "/ui/thumbnailSettings.js";
 import { archiveItem }               from "/ui/archiveItem.js";
 import { rebuildAllManifests }       from "/ui/rebuildSync.js";
 import { setting } from "/ui/settings.js";
+import { manifest } from "/ui/manifest.js";
 
 
 /* ------------------------------------------------------------
@@ -62,11 +73,26 @@ export async function saveFigureTab(tabId) {
   if (!figure) return false;
 
   if (figure.category && uiState.figures.tabs[tabId].savedSnapshot !== undefined) {
-    return await sendSave(tabId, figure.category, figure.name, true);
+    return await sendSave(tabId, figure.category, figure.name, true, libraryOf(uiState.figures.tabs[tabId]));
   }
   return await saveFigureAs(tabId);
 
 } // end saveFigureTab
+
+
+/* libraryOf(tabState): where this figure's file lives: "templates" for one
+   opened from the template catalog (TP10), else "figures". */
+export function libraryOf(tabState) {
+  return tabState?.library === "templates" ? "templates" : "figures";
+} // end libraryOf
+
+
+/* saveFigureTo(tabId, root, category, name): one save into a library,
+   asking before a file of that name is replaced. Save as template uses it
+   with root "templates" (TP10). */
+export async function saveFigureTo(tabId, root, category, name) {
+  return await sendSave(tabId, category, name, false, root);
+} // end saveFigureTo
 
 
 /* ------------------------------------------------------------
@@ -80,9 +106,10 @@ export async function saveFigureAs(tabId) {
   const figure   = tabState?.figure;
   if (!figure) return false;
 
-  const known    = getFiguresRegistry() || [];
+  const root     = libraryOf(tabState);
+  const known    = root === "templates" ? (await templateCategories()) : (getFiguresRegistry() || []);
   const category = window.prompt(
-    "Category for this figure." +
+    (root === "templates" ? "Category for this template." : "Category for this figure.") +
     (known.length ? "\nExisting: " + known.join(", ") : "") +
     "\nType one of them or a new name:",
     figure.category || known[0] || "");
@@ -91,17 +118,31 @@ export async function saveFigureAs(tabId) {
   const name = window.prompt("Name for this figure:", figure.name);
   if (name === null) return false;
 
-  return await sendSave(tabId, category.trim(), name.trim(), false);
+  return await sendSave(tabId, category.trim(), name.trim(), false, root);
 
 } // end saveFigureAs
 
 
+/* templateCategories: the template catalog's categories (folders), for the prompt. */
+async function templateCategories() {
+  try {
+    await manifest.get("templates");
+    return manifest.getRegistry("templates") || [];
+  } catch (err) {
+    return [];
+  }
+} // end templateCategories
+
+
 /* ------------------------------------------------------------
-   sendSave(tabId, category, name, overwrite)
+   sendSave(tabId, category, name, overwrite, root)
    One round trip. If the service says the name is taken and this
    was not already a replace, asks, then sends again with overwrite.
+   root: "figures", or "templates" (TP10). A save into another library
+   than the figure's own (Save as template from a figure) writes the
+   file and leaves the figure as it is: same name, same place.
    ------------------------------------------------------------ */
-async function sendSave(tabId, category, name, overwrite) {
+async function sendSave(tabId, category, name, overwrite, root = "figures") {
 
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
@@ -121,10 +162,10 @@ async function sendSave(tabId, category, name, overwrite) {
 
   let reply;
   try {
-    reply = await nodeDispatch("saveFigure", { category, name, figure: toSave, overwrite });
+    reply = await nodeDispatch("saveFigure", { category, name, figure: toSave, overwrite, root });
     if (reply.status === "exists") {
       if (!window.confirm("\"" + name + "\" already exists in " + category + ". Replace it?")) return false;
-      reply = await nodeDispatch("saveFigure", { category, name, figure: toSave, overwrite: true });
+      reply = await nodeDispatch("saveFigure", { category, name, figure: toSave, overwrite: true, root });
     }
   } catch (err) {
     window.alert("The figure was not saved.\n\n" + err.message);
@@ -135,14 +176,21 @@ async function sendSave(tabId, category, name, overwrite) {
     return false;
   }
 
-  figure.name     = name;
-  figure.category = category;
-  tabState.savedSnapshot = snapshotOfFigure(figure);
+  // Save as template from a figure: the file is written, the figure itself
+  // keeps its own name and place.
+  const ownLibrary = root === libraryOf(tabState);
+  if (ownLibrary) {
+    figure.name     = name;
+    figure.category = category;
+    tabState.savedSnapshot = snapshotOfFigure(figure);
+  }
   uiState.figures.needsUpdate = true;                   // the Categories list reloads when next shown
+  if (root === "templates") manifest.clearCache();      // the catalog lists afresh
 
   // The manifest changed (a new entry, or a refreshed title): rebuild everything so Home lists it too.
   await rebuildAllManifests();
-  await writeFigureThumbnail(tabId, category, name);
+  await writeFigureThumbnail(tabId, category, name, root);
+  if (!ownLibrary) return true;
 
   // Tell figuresNav.js to show the figure again, so the subtab and caption
   // carry the new name. (An event, not an import: figuresNav imports the
@@ -159,7 +207,7 @@ async function sendSave(tabId, category, name, overwrite) {
    draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
    A failure here only warns; the figure itself is already saved.
    ------------------------------------------------------------ */
-async function writeFigureThumbnail(tabId, category, name) {
+async function writeFigureThumbnail(tabId, category, name, root = "figures") {
 
   const tabState = uiState.figures.tabs[tabId];
   const canvas   = document.getElementById("sharedCanvas");
@@ -177,7 +225,7 @@ async function writeFigureThumbnail(tabId, category, name) {
   }
 
   try {
-    await nodeDispatch("writeThumbnail", { kind: "figures", category, name, pngBase64 });
+    await nodeDispatch("writeThumbnail", { kind: root, category, name, pngBase64 });
   } catch (err) {
     console.warn("The figure was saved, but its picture was not: " + err.message);
   }
@@ -186,11 +234,12 @@ async function writeFigureThumbnail(tabId, category, name) {
 
 
 /* ------------------------------------------------------------
-   openSavedFigure(category, fileName)
+   openSavedFigure(category, fileName, root)
    Reads the file, makes a new figure subtab for it and rebuilds
    the live objects. A figure that is already open is just shown.
+   root "templates" opens a template of the catalog for editing (TP10).
    ------------------------------------------------------------ */
-export async function openSavedFigure(category, fileName) {
+export async function openSavedFigure(category, fileName, root = "figures") {
 
   // The figure's name is its file name without ".json". (The manifest title
   // can be changed with Edit Manifest; the name must stay the file's, or Save
@@ -201,7 +250,7 @@ export async function openSavedFigure(category, fileName) {
 
   for (const id in tabs) {
     const f = tabs[id].figure;
-    if (f && f.category === category && f.name === title) {
+    if (f && f.category === category && f.name === title && libraryOf(tabs[id]) === root) {
       document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId: id } }));
       return id;
     }
@@ -209,7 +258,7 @@ export async function openSavedFigure(category, fileName) {
 
   let figure;
   try {
-    const res = await fetch("/figures/" + encodeURIComponent(category) + "/" + encodeURIComponent(fileName), { cache: "no-store" });
+    const res = await fetch("/" + root + "/" + encodeURIComponent(category) + "/" + encodeURIComponent(fileName), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     figure = await res.json();
     if (!figure || !Array.isArray(figure.layers) || !Array.isArray(figure.points) || !Array.isArray(figure.drawOrder)) {
@@ -241,7 +290,8 @@ export async function openSavedFigure(category, fileName) {
     figure,
     selectedPoint:    null,
     centroidSelected: false,
-    seePoints:        setting("seePointsStart")   // Settings (S11)
+    seePoints:        setting("seePointsStart"),  // Settings (S11)
+    library:          root                        // TP10: "templates" when editing a template
   };
 
   try {
@@ -319,7 +369,7 @@ export async function resetFigureTab(tabId) {
 
   let saved;
   try {
-    const res = await fetch("/figures/" + encodeURIComponent(figure.category) + "/" + encodeURIComponent(figure.name + ".json"), { cache: "no-store" });
+    const res = await fetch("/" + libraryOf(uiState.figures.tabs[tabId]) + "/" + encodeURIComponent(figure.category) + "/" + encodeURIComponent(figure.name + ".json"), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     saved = await res.json();
   } catch (err) {
@@ -359,7 +409,7 @@ export async function archiveFigureTab(tabId) {
 
   try {
     await archiveItem({
-      payload:   { manifestPath: "/figures/" + figure.category + "/manifest.json", filename: figure.name + ".json" },
+      payload:   { manifestPath: "/" + libraryOf(tabState) + "/" + figure.category + "/manifest.json", filename: figure.name + ".json" },
       showAlert: true
     });
   } catch (err) {

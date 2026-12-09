@@ -45,16 +45,56 @@ export function wireUtilitiesCommandsButton() {
       await initUtilityTab(false);
     },
     extraHtml: `
+      <div class="cmdButtonRow">
+        <select id="utilitiesNewCatLibrary" title="The library the new category goes in">
+          <option value="patterns">Patterns</option>
+          <option value="gallery/Scripts">Gallery &gt; Scripts</option>
+          <option value="gallery/Ideabook">Gallery &gt; Ideabook</option>
+          <option value="gallery/Patterns">Gallery &gt; Patterns</option>
+          <option value="drawRegistry">Draw</option>
+          <option value="utilities/Tools">Utilities &gt; Tools</option>
+          <option value="utilities/Lab">Utilities &gt; Lab</option>
+        </select>
+        <button id="utilitiesNewCategory" class="cmdButton" type="button">New category...</button>
+      </div>
       <label><input type="checkbox" id="utilitiesTimingsOn"> Record timings</label>
       <div class="cmdButtonRow">
         <button id="utilitiesTimingsShow" class="cmdButton" type="button">Show timings</button>
         <button id="utilitiesTimingsClear" class="cmdButton" type="button">Clear timings</button>
       </div>
       <pre id="utilitiesTimingsReport" class="utilitiesRebuildReport"></pre>`,
-    wireExtra: wireTimings
+    wireExtra: () => { wireTimings(); wireNewCategory(); }
   });
 
 } // end wireUtilitiesCommandsButton
+
+
+/* wireNewCategory: New category... (TP13, Barry 9 December). Figures and
+   Templates make a category with Save As; every other library needed its
+   folder made by hand. Asks for the name, and the Node service makes the
+   folder (newCategory in node/writerRequests.mjs, with Save As's name rules)
+   and gives it a place in the library's order. A category shows in the
+   lists once it has its first item. For Draw the Patterns folder of the
+   same name is made too. */
+function wireNewCategory() {
+  document.getElementById("utilitiesNewCategory").addEventListener("click", async () => {
+    const select  = document.getElementById("utilitiesNewCatLibrary");
+    const library = select.value;
+    const shown   = select.options[select.selectedIndex].textContent;
+    const name    = window.prompt("Name of the new category in " + shown + ":", "");
+    if (name === null || name.trim() === "") return;
+    try {
+      const { nodeDispatch } = await import("/ui/nodeLayer.js");
+      const reply = await nodeDispatch("newCategory", { library, name: name.trim() });
+      window.alert("Created. It will appear when it has its first item." +
+                   (reply.alsoPatterns ? "\nPatterns has a folder of the same name too." : ""));
+      const { manifest } = await import("/ui/manifest.js");
+      manifest.clearCache();
+    } catch (err) {
+      window.alert("Not created.\n\n" + err.message);
+    }
+  });
+} // end wireNewCategory
 
 
 /* wireTimings: the Record timings box and its two buttons. */

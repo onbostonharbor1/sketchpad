@@ -55,7 +55,7 @@ import { uiState }                  from "/ui/uiState.js";
 import { redrawFigure }                    from "./figureDraw.js";
 import { saveFigureTab, saveFigureAs, isSavedFigure, copyFigureTab, resetFigureTab, archiveFigureTab } from "./figuresSave.js";
 import { hasUnsavedChanges }       from "./figureModel.js";
-import { flattenFigure }           from "./figureFlatten.js";
+import { saveAsTemplate }          from "./figureTemplateCatalog.js";
 import { undoFigure, redoFigure, canUndo, canRedo } from "./figureUndo.js";
 
 
@@ -228,11 +228,12 @@ export async function getFiguresCaptionMenuItems(title) {
     tooltip:  "Opens a copy of this figure in a new subtab. The copy is unsaved.",
     onClick:  () => copyFigureTab(uiState.figures.activeSubtab)
   };
-  const flattenItem = {
-    label:    "Flatten into artifact...",
+  // TP10 (Barry, 9 December): Save as template replaces Flatten into artifact.
+  const templateItem = {
+    label:    "Save as template...",
     disabled: !hasFigure,
-    tooltip:  "Makes a template of your own: everything drawn (guides left out) becomes one artifact, offered in Template... > Artifacts. The figure is not changed.",
-    onClick:  () => flattenFigure(uiState.figures.activeSubtab)
+    tooltip:  "Saves this figure into the template catalog (Utilities > Templates), offered in Template... > Templates. The figure is not changed, and the template keeps no link to it.",
+    onClick:  () => saveAsTemplate(uiState.figures.activeSubtab)
   };
   const archiveItem = {
     label:    "Archive",
@@ -266,7 +267,7 @@ export async function getFiguresCaptionMenuItems(title) {
     saveItem,
     saveAsItem,
     copyItem,
-    flattenItem,
+    templateItem,
     archiveItem,
     resetItem,
     makeShowScriptItem({ isScript: isSavedFigure(ts0),

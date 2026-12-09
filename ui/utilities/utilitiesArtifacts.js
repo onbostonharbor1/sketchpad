@@ -1,25 +1,32 @@
 /* utilitiesArtifacts.js
    ============================================================
-   Utilities Tab -- Artifacts (Phase A1, rudimentary)
+   Utilities Tab -- Templates (Phase A1; the template catalog, TP10)
    ============================================================
    Role:
-     The Artifacts subtab of Utilities. Artifacts are reusable pieces
-     kept apart from the Draw objects; the first are the scaffolds in
-     utilities/artifacts/ (Rectangle, Polygon, Circle / Ellipse, Line,
-     Grid). Real artifact management (making, editing, archiving your
-     own) is for later; for now this only lists them and shows one.
+     The Templates subtab of Utilities (called Artifacts until 9
+     December): the template catalog.
 
-     The list: one category card, Artifacts, with a picture of each,
-     drawn on the spot from its defaults (no picture files), and a
-     second, Flattened, of the templates made with Flatten into
-     artifact... in Figures (2026-12-04). Clicking
-     one shows it on the canvas with its controls in the left column
-     and its handles live, to try it out. It is not saved anywhere; in
-     a figure, caption Template... > Artifacts inserts one.
+     The list, top to bottom:
+       Built-in    the template shapes in code (utilities/artifacts/:
+                   Rectangle, Polygon, Circle / Ellipse, Line, Grid,
+                   Curve), a picture of each drawn on the spot. Clicking
+                   one shows it on the canvas with its controls and live
+                   handles, to try it out. No Edit or Archive: they are code.
+       one card per catalog category (templates/<category>/, its
+                   folders), the templates saved with caption > Save as
+                   template... in Figures, with their pictures. Clicking
+                   one offers Edit (opens it in Figures as a figure of its
+                   own; figures that already hold a copy keep their copy)
+                   and Archive (moves it to the category's archive folder).
+       Flattened   the artifacts made with Flatten into artifact...
+                   before Save as template replaced it (kept so figures
+                   using them still open; still offered in Template...).
+     In a figure, caption Template... inserts any of them.
 
    Exports:
      showArtifactList()
      showArtifact(key)
+     showCatalogTemplate(category, path, title)
    ============================================================ */
 
 import { ARTIFACTS, flatArtifact, registerArtifacts } from "/utilities/artifacts/artifacts.js";
@@ -33,6 +40,9 @@ import { buildParameterControls } from "/ui/parameterControls.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
 import { resetCanvas }           from "/draw/drawState.js";
+import { loadTemplateCatalog }   from "/ui/figures/figureTemplateCatalog.js";
+import { archiveItem }           from "/ui/archiveItem.js";
+import { manifest }              from "/ui/manifest.js";
 
 
 import { showElement } from "/ui/visibility.js";
@@ -57,7 +67,17 @@ export async function showArtifactList() {
     return { name: entry.name, thumb: pictureOfEntry(entry, THUMB_FILE_SIZE), onClick: () => showArtifact("flat:" + x.file) };
   });
 
-  const cards = [{ title: "Artifacts", items: builtIn }];
+  // TP10: the catalog, a card per category.
+  const catalog = (await loadTemplateCatalog()).map((c) => ({
+    title: c.category,
+    items: c.items.map((item) => ({
+      name:    item.title,
+      thumb:   "/templates/" + c.category + "/images/thumb_" + item.path.replace(/\.json$/i, "") + ".png",
+      onClick: () => showCatalogTemplate(c.category, item.path, item.title)
+    }))
+  }));
+
+  const cards = [{ title: "Built-in", items: builtIn }, ...catalog];
   if (flattened.length) cards.push({ title: "Flattened", items: flattened });
   textDiv.innerHTML = "";
   showElement(textDiv, true, "");
@@ -124,5 +144,51 @@ export function showArtifact(key) {
   redraw();
   armInteractor(inst);
 } // end showArtifact
+
+/* ------------------------------------------------------------
+   showCatalogTemplate(category, path, title)
+   One template of the catalog: its picture, and Edit and Archive.
+   ------------------------------------------------------------ */
+export function showCatalogTemplate(category, path, title) {
+  const textDiv = document.getElementById("text");
+  if (!textDiv) throw new Error("showCatalogTemplate: #text not found");
+  const name = path.replace(/\.json$/i, "");
+  textDiv.innerHTML =
+    "<p><b>" + title + "</b> (" + category + ")</p>" +
+    "<p><img src='/templates/" + category + "/images/thumb_" + name + ".png' style='max-width:200px;border:1px solid #ccc' alt=''></p>" +
+    "<p><button type='button' class='cmdButton' id='templateEdit'>Edit</button> " +
+    "<button type='button' class='cmdButton' id='templateArchive'>Archive</button></p>" +
+    "<p style='color:#666'>Edit opens the template in Figures as a figure of its own. Figures that already hold a " +
+    "copy keep their copy; Save As there makes a variant. In a figure, Template... &gt; Templates inserts it. " +
+    "<a href='#' id='artifactsBack'>Back to the templates</a></p>";
+  document.getElementById("artifactsBack").onclick = (e) => { e.preventDefault(); showArtifactList(); };
+  document.getElementById("templateEdit").onclick = () => editCatalogTemplate(category, path);
+  document.getElementById("templateArchive").onclick = async () => {
+    if (!window.confirm("Move the template \"" + title + "\" to the archive folder? Figures that hold a copy keep it.")) return;
+    try {
+      await archiveItem({ payload: { manifestPath: "/templates/" + category + "/manifest.json", filename: path }, showAlert: true });
+    } catch (err) {
+      window.alert("Not archived.\n\n" + err.message);
+      return;
+    }
+    manifest.clearCache();
+    showArtifactList();
+  };
+} // end showCatalogTemplate
+
+
+/* editCatalogTemplate: opens the template in Figures (as Home opens a
+   figure), with a note that figures holding a copy are not changed. */
+async function editCatalogTemplate(category, path) {
+  // The same launch request Home uses for a saved figure (homeNav.js); Figures
+  // reads it when it opens (consumeLaunchIfForFigures in figures.js).
+  uiState.launch.pending    = true;
+  uiState.launch.sourceTab  = "utilities";
+  uiState.launch.targetTab  = "figures";
+  uiState.launch.sourceType = "template";
+  uiState.launch.figurePath = "/templates/" + category + "/" + path;
+  const { setUI } = await import("/ui/setUI.js");
+  setUI("figures");
+} // end editCatalogTemplate
 
 // end utilitiesArtifacts.js

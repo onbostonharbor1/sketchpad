@@ -36,7 +36,7 @@ const scratch  = path.join(base, "repo");
 fs.mkdirSync(scratch);
 
 /* ---- copy the working folders, skipping images and big files ---- */
-const COPY = ["patterns", "gallery", "utilities", "drawRegistry", "help", "home", "figures"];
+const COPY = ["patterns", "gallery", "utilities", "drawRegistry", "help", "home", "figures", "templates"];
 for (const dir of COPY) {
   const from = path.join(repoRoot, dir);
   if (!fs.existsSync(from)) continue;
@@ -121,7 +121,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 
 /* ---- 3. every request name, empty payload: never a 500 ---- */
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
-  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "deleteLogFiles", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories",
+  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "deleteLogFiles", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories", "newCategory",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
   "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "writeFlatArtifact", "listFlatArtifacts"];
 for (const n of NAMES) {
@@ -432,6 +432,22 @@ r = await call("deleteLogFiles", { names: ["../manifest.json"] });
 check("deleteLogFiles refuses a path", r.status >= 400, "status " + r.status);
 r = await call("writeSettings", { settings: [1, 2] });
 check("writeSettings refuses a list", r.status === 400, "status " + r.status);
+// TP13: New category, and the template catalog's save (TP10).
+r = await call("newCategory", { library: "gallery/Scripts", name: "SmokeNewCat" });
+const scriptsRegistry = JSON.parse(fs.readFileSync(path.join(scratch, "gallery", "Scripts", "directoryRegistry.json"), "utf8"));
+check("newCategory makes the folder and lists it", r.status === 200 && exists("gallery", "Scripts", "SmokeNewCat", "manifest.json") && scriptsRegistry.includes("SmokeNewCat"), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("newCategory", { library: "gallery/Scripts", name: "smokenewcat" });
+check("newCategory refuses a name already there, whatever its capitals", r.status === 400, "status " + r.status);
+r = await call("newCategory", { library: "figures", name: "X" });
+check("newCategory refuses Figures (Save As makes those)", r.status === 400, "status " + r.status);
+r = await call("newCategory", { library: "patterns", name: "a:b" });
+check("newCategory refuses a name Windows cannot have", r.status === 400, "status " + r.status);
+r = await call("newCategory", { library: "drawRegistry", name: "SmokeDrawCat" });
+check("newCategory for Draw makes the Patterns folder too", r.status === 200 && exists("drawRegistry", "SmokeDrawCat", "manifest.json") && exists("patterns", "SmokeDrawCat", "manifest.json"), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("saveFigure", { root: "templates", category: "SmokeTpl", name: "box", figure: { layers: [], points: [], drawOrder: [] } });
+check("saveFigure saves a template", r.status === 200 && exists("templates", "SmokeTpl", "box.json"), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("saveFigure", { root: "patterns", category: "SmokeTpl", name: "box", figure: { layers: [], points: [], drawOrder: [] } });
+check("saveFigure refuses another root", r.status === 400, "status " + r.status);
 for (const [label, payload] of [
   ["not a PNG",            { kind: "patterns", category: patCat2, name: "x", pngBase64: Buffer.from("hello world, not a png").toString("base64") }],
   ["category ..",          { kind: "patterns", category: "..", name: "x", pngBase64: PNG_1PX }],

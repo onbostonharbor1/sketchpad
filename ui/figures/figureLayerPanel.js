@@ -70,7 +70,10 @@ export function renderLayerPanel(tabId) {
 
     const live      = figure.layers.map((layer, i) => i).filter((i) => !figure.layers[i].deleted);
     const objects   = live.filter((i) => !isTemplateLayer(figure.layers[i]));
-    const templates = live.filter((i) => isTemplateLayer(figure.layers[i]))
+    // A catalog template's layers show as one letter, its first layer (TP6).
+    const firstOfGroup = (i) => !figure.layers[i].group ||
+      live.find((k) => figure.layers[k].group === figure.layers[i].group) === i;
+    const templates = live.filter((i) => isTemplateLayer(figure.layers[i]) && firstOfGroup(i))
                           .sort((a, b) => layerLabel(figure, a).localeCompare(layerLabel(figure, b), "en", { numeric: true }));
 
     [...objects, ...templates].forEach((i) => {
@@ -82,10 +85,10 @@ export function renderLayerPanel(tabId) {
       const row = document.createElement("div");
       row.className = "figure-layer-row";
       row.dataset.layer = String(i);          // the layer menu finds the row by this
-      row.title = layer.params?.title || reg?.name || layer.id;      // the tooltip names the object (a flattened template by its own name)
+      row.title = layer.groupName || layer.params?.title || reg?.name || layer.id;      // the tooltip names the object (a flattened or catalog template by its own name)
       row.style.cssText =
         "display:flex; align-items:center; justify-content:center; width:100%; padding:1px 4px; cursor:pointer;" +
-        (i === figure.activeLayer ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
+        (i === figure.activeLayer || (layer.group && layer.group === figure.layers[figure.activeLayer]?.group) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
          (tabState.groupLayers || []).includes(i) ? " background:rgba(0,0,0,0.09); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the

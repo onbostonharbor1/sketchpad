@@ -72,7 +72,7 @@ function buildUtilitiesAdapter() {
       },
       {
         id:    TAB_ARTIFACTS,
-        label: "Artifacts",
+        label: "Templates",       // the template catalog (TP10; Artifacts until 9 December)
         async onClick() {
           setCommandsButtonLabel("Utilities Commands");
           await switchUtilityTab(TAB_ARTIFACTS);

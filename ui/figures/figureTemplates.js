@@ -42,6 +42,7 @@ import { insertLayer, selectLayer, setLayerVisible } from "./figureLayers.js";
 import { ARTIFACTS } from "/utilities/artifacts/artifacts.js";
 import { alignmentGrid } from "./alignmentGrid.js";
 import { flatParams } from "./figureFlatten.js";
+import { insertCatalogTemplate } from "./figureTemplateCatalog.js";
 
 const GUIDE_COLOR = "#8a8a8a";
 
@@ -214,6 +215,13 @@ export function insertTemplate(tabId, choice) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts || !ts.figure) return -1;
   const f = ts.figure;
+
+  // TP6: a template of the catalog, copied in as one template group.
+  if (choice.startsWith("tpl:")) {
+    const [category, ...rest] = choice.slice("tpl:".length).split("/");
+    insertCatalogTemplate(tabId, category, rest.join("/"));
+    return -1;                       // read from its file, so it arrives a moment later
+  }
 
   // A flattened artifact (figureFlatten.js): its shape copied into the layer.
   if (choice.startsWith("flat:")) {

@@ -45,7 +45,7 @@ import { nodeDispatch } from "./nodeLayer.js";
 // not it has an entry. Without the service (a read-only copy) the lists
 // are read from the manifest files as before.
 const INDEXED = new Set(["patterns", "gallery/Scripts", "gallery/Ideabook", "gallery/Patterns",
-                         "utilities/Lab", "utilities/Tools", "figures", "drawRegistry"]);
+                         "utilities/Lab", "utilities/Tools", "figures", "templates", "drawRegistry"]);
 import { timed }     from "/ui/instrument.js";
 export class ManifestManager {
 

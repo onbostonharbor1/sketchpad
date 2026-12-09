@@ -79,7 +79,7 @@ import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform }     from "/draw/drawTransform.js";
-import { newLayerFields, isTemplateLayer, nextTemplateLetter } from "./figureModel.js";
+import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { isNotInFigures } from "/ui/draw/drawNotes.js";
@@ -387,7 +387,9 @@ export function selectLayer(tabId, index) {
   figure.activeLayer = index;
   tabState.selectedPoint = null;   // only the active layer's points can be selected
   tabState.centroidSelected = false;
-  tabState.groupLayers = [];       // a plain choice ends a set of layers (TP1, Ctrl+click)
+  // A plain choice ends a set of layers (TP1, Ctrl+click); a catalog
+  // template's layers are chosen together (TP6), so its box acts on all.
+  tabState.groupLayers = groupOf(figure, index).filter((i) => i !== index);
 
   // drawOrder is not changed: redrawFigure() draws the active layer on top
   // (a view change).
@@ -417,16 +419,17 @@ export function deleteLayer(tabId) {
   if (!figure || figure.activeLayer < 0) return false;
 
   const index = figure.activeLayer;
-  const layer = figure.layers[index];
   rememberForUndo(tabId);
 
-  // Collect the numbers first: deletePoint changes figure.points.
-  const numbers = figure.points.filter((p) => p.layer === index).map((p) => p.n);
-  for (const n of numbers) deletePoint(figure, n);
-
-  layer.deleted = true;
-  layer.visible = false;
-  figure.drawOrder = figure.drawOrder.filter((i) => i !== index);
+  // A catalog template goes as a whole: all of its layers (TP6).
+  for (const li of groupOf(figure, index)) {
+    // Collect the numbers first: deletePoint changes figure.points.
+    const numbers = figure.points.filter((p) => p.layer === li).map((p) => p.n);
+    for (const n of numbers) deletePoint(figure, n);
+    figure.layers[li].deleted = true;
+    figure.layers[li].visible = false;
+    figure.drawOrder = figure.drawOrder.filter((i) => i !== li);
+  }
 
   // Next layer down the stack becomes active (the top one if none is below).
   const next = figure.drawOrder.find((i) => figure.layers[i].visible) ?? figure.drawOrder[0];
