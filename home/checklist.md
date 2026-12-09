@@ -111,6 +111,8 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] Creation of magic points: green points expected to become magic points (lobe tips, cusps, middles; the Phase 8b kinds removed in Phase A4). General strategy (Barry, 6 December): a weld on a magic point keeps its relative position when the object changes, as S38's welds do when a Line's count changes
 - [ ] Welding a Line to a crossing point: a right-click right on a purple crossing mark welds the two lines where they cross, and nothing moves; a Line's end can then join that weld, so the image puts a nail at the crossing. Details in the note "Welding a Line to a Crossing Point" (Home > Help > Build Documents)
 
+- [ ] Controls as macros (its own session; Barry, 9 December): a control may be { widget: "macro", type: "truncate" }, filled from one table (ui/controls/builders/conventions.js), any field written beside it overriding the table's (max: 15); groups become macros too (type: "style"); the starting value comes from the class defaults, so params list only differences. Replaces the name-only form (truncate: true), which nothing uses
+
 ## 13. Parametrics
 - [ ] S2 Parametrics: answer the design questions, then build
 - [ ] S12 Simplified-curve overlay
