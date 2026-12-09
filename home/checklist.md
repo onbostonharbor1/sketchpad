@@ -25,7 +25,7 @@ section 6 is changed to attaching by right-click.
 - [ ] DF2 An old pattern made from a Draw object (Patterns > circles > cycloid..., curve_stitch > inverseStar...) still runs
 - [ ] LN1 Insert a Line in Figures, or open Line in Draw: it starts with 16 points. An old figure with a Line saved before still has 2
 - [ ] NF1 Open an object in Draw, press Draw Commands: a "Do not use in Figures" box. Tick it, go to Figures: the object is not in Insert Object or Insert...; a figure already using it still opens. Untick: it is back. The tick is kept in drawRegistry/<category>/manifest.json
-- [ ] AN1 Draw > open an object > caption v > Animate a setting...: an overlay. Choose a setting, From, To, Frames, press Start: the frames show one after another at the rate the slider sets, once, stopping on the last frame; the main display does not change (8 December, S18)
+- [ ] AN1 Draw > open an object > caption v > Animate a setting...: a large overlay, the controls on the left. Choose a setting, From, To, Frames, press Start: the frames show one after another at the rate the slider sets, once, stopping on the last frame; the main display does not change (8 December, S18)
 - [ ] AN2 Stop pauses; < Step and Step > move one frame; Start restarts from the first frame; a second setting moves together with the first
 - [ ] AN3 Use these values (the button names them): the open object takes those values and the main display redraws; Ctrl+Z undoes it
 
@@ -78,8 +78,8 @@ The image
 - [ ] C5 Figures > Save As... with a new category name: a new card appears in Figures > Categories
 
 ## 8. Patterns, Gallery and Utilities
-- [ ] ST1 Utilities > Settings: every setting in its group, with its default in brackets. Change one (Drawing time limit, Right-click weld reach, Other layers' strength): it takes effect at once and utilities/settings.json holds it; Reset takes it out of the file (8 December, S11)
-- [ ] ST2 New objects: set Steps (or Line width): a new Parabola in Draw or Figures starts with it; objects without that setting are unchanged; the page lists which objects each one affects
+- [ ] ST1 Utilities > Settings: every setting in its group, with its default in brackets and a ? whose hover text says what it does. Change one (Drawing time limit, Right-click weld reach, Other layers' strength): it takes effect at once and utilities/settings.json holds it; Reset takes it out of the file (8 December, S11)
+- [ ] ST2 New objects: set Steps (or Line width): a new Parabola in Draw or Figures starts with it; objects without that setting are unchanged
 - [ ] ST3 Canvas width or height changed: the canvas has the new size after Sketchpad is started again
 - [ ] I6 Close (x) the overlay: back to the picture, nothing else changed; Run script works again
 - [ ] Z1 Any script that writes its own text and returns nothing keeps that text; one that writes nothing still shows "(Script executed — no HTML returned)"

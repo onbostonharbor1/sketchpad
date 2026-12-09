@@ -24,7 +24,7 @@
    The values read from the file are in uiState.settings: { key: value }.
 
    Exports:
-     SETTINGS                   the table: groups of { key, label, kind, default, min, max, step, unit, note, apply? }
+     SETTINGS                   the table: groups of { key, help, label, kind, default, min, max, step, unit, apply? }
      setting(key)               the value now (the file's, else the default)
      loadSettings()             read the file at start-up and apply
      changeSetting(key, value)  set one value, write the file, apply
@@ -42,83 +42,118 @@ import { PointPickerPresets } from "/ui/interactor.js";
    (a number that may be left empty: then each object keeps its own). */
 export const SETTINGS = [
   { group: "Thumbnails", items: [
-    { key: "thumbnailsOn",   label: "Show pictures in the lists", kind: "boolean", default: true,
+    { key: "thumbnailsOn", help: "Off: the category lists show names instead of pictures.",
+      label: "Show pictures in the lists", kind: "boolean", default: true,
       apply: (v) => { uiState.thumbnails.on = v; } },
-    { key: "thumbnailSize",  label: "Picture size", kind: "number", default: 50, min: 30, max: 200, step: 2, unit: "px",
+    { key: "thumbnailSize", help: "How big each picture is drawn in the category lists.",
+      label: "Picture size", kind: "number", default: 50, min: 30, max: 200, step: 2, unit: "px",
       apply: (v) => { uiState.thumbnails.size = v; } }
   ]},
   { group: "Drawing", items: [
-    { key: "timeLimit",      label: "Drawing time limit", kind: "number", default: 2, min: 0.5, max: 30, step: 0.5, unit: "s",
-      note: "A drawing that runs longer stops with \"Drawing stopped\".",
+    { key: "timeLimit", help: "A drawing that runs longer than this stops, with \"Drawing stopped\" in the error bar, so a slow drawing cannot hang the page.",
+      label: "Drawing time limit", kind: "number", default: 2, min: 0.5, max: 30, step: 0.5, unit: "s",
       apply: (v) => { drawState.timeLimit = v * 1000; } },
-    { key: "canvasWidth",    label: "Canvas width",  kind: "number", default: 800, min: 400, max: 2000, step: 50, unit: "px",
-      note: "Takes effect the next time Sketchpad starts." },
-    { key: "canvasHeight",   label: "Canvas height", kind: "number", default: 800, min: 400, max: 2000, step: 50, unit: "px",
-      note: "Takes effect the next time Sketchpad starts." }
+    { key: "canvasWidth", help: "The drawing canvas's width. Takes effect the next time Sketchpad starts.",
+      label: "Canvas width",  kind: "number", default: 800, min: 400, max: 2000, step: 50, unit: "px" },
+    { key: "canvasHeight", help: "The drawing canvas's height. Takes effect the next time Sketchpad starts.",
+      label: "Canvas height", kind: "number", default: 800, min: 400, max: 2000, step: 50, unit: "px" }
   ]},
   { group: "New objects (empty: each object keeps its own)", items: [
-    { key: "newLineWidth",   param: "lineWidth", label: "Line width", kind: "optional", default: null, min: 0.25, max: 6, step: 0.25 },
-    { key: "newColor",       param: "color",     label: "Colour",     kind: "text",     default: "" },
-    { key: "newRadius",      param: "radius",    label: "Radius",     kind: "optional", default: null, min: 10, max: 600, step: 1 },
-    { key: "newNodes",       param: "numNodes",  label: "Nodes",      kind: "optional", default: null, min: 2, max: 400, step: 1 },
-    { key: "newSteps",       param: "numSteps",  label: "Steps",      kind: "optional", default: null, min: 2, max: 400, step: 1 },
-    { key: "newSkip",        param: "skip",      label: "Skip",       kind: "optional", default: null, min: 0, max: 100, step: 1 },
-    { key: "newPoints",      param: "numPoints", label: "Points (objects with a Points slider)", kind: "optional", default: null, min: 2, max: 60, step: 1 }
+    { key: "newLineWidth", help: "A new object (Draw, or inserted in Figures) starts with this line width, if it has a Line width setting. Empty: each object keeps its own.",   param: "lineWidth", label: "Line width", kind: "optional", default: null, min: 0.25, max: 6, step: 0.25 },
+    { key: "newColor", help: "A new object in Draw starts with this colour (a name such as blue, or #rrggbb). In Figures, layers keep their own cycle of colours. Empty: each object keeps its own.",       param: "color",     label: "Colour",     kind: "text",     default: "" },
+    { key: "newRadius", help: "A new object with a Radius setting starts with this radius. Empty: each object keeps its own.",      param: "radius",    label: "Radius",     kind: "optional", default: null, min: 10, max: 600, step: 1 },
+    { key: "newNodes", help: "A new object with a Nodes setting starts with this many nodes. Empty: each object keeps its own.",       param: "numNodes",  label: "Nodes",      kind: "optional", default: null, min: 2, max: 400, step: 1 },
+    { key: "newSteps", help: "A new object with a Steps setting starts with this many steps. Empty: each object keeps its own.",       param: "numSteps",  label: "Steps",      kind: "optional", default: null, min: 2, max: 400, step: 1 },
+    { key: "newSkip", help: "A new object with a Skip setting starts with this skip. Empty: each object keeps its own.",        param: "skip",      label: "Skip",       kind: "optional", default: null, min: 0, max: 100, step: 1 },
+    { key: "newPoints", help: "A new object with a Points slider (the Line) starts with this many points. Empty: each object keeps its own (a Line has 16).",      param: "numPoints", label: "Points (objects with a Points slider)", kind: "optional", default: null, min: 2, max: 60, step: 1 }
   ]},
   { group: "Figures: seeing", items: [
-    { key: "dimOtherLayers", label: "Other layers' strength", kind: "number", default: 0.2, min: 0.05, max: 1, step: 0.05,
-      note: "1 is full strength." },
-    { key: "dimGrid",        label: "Alignment grid's strength (not chosen)", kind: "number", default: 0.6, min: 0.05, max: 1, step: 0.05 },
-    { key: "dimGreen",       label: "Green points' strength (other layers)", kind: "number", default: 0.6, min: 0.05, max: 1, step: 0.05 },
-    { key: "seePointSize",   label: "See points dot", kind: "number", default: 2.5, min: 1, max: 8, step: 0.5, unit: "px" },
-    { key: "crossingMarkSize", label: "Crossing mark", kind: "number", default: 5, min: 2, max: 12, step: 0.5, unit: "px" },
-    { key: "weldDiscSize",   label: "Weld disc", kind: "number", default: 9, min: 4, max: 20, step: 0.5, unit: "px" },
-    { key: "plusSize",       label: "The small plus", kind: "number", default: 10, min: 4, max: 20, step: 0.5, unit: "px" },
-    { key: "boxPad",         label: "Centroid box margin", kind: "number", default: 6, min: 0, max: 30, step: 1, unit: "px" },
-    { key: "rotationStem",   label: "Rotation handle stem", kind: "number", default: 26, min: 10, max: 80, step: 1, unit: "px" },
-    { key: "centroidSize",   label: "Centroid diamond", kind: "number", default: 7, min: 3, max: 20, step: 0.5, unit: "px" },
-    { key: "rotationHandle", label: "Rotation handle", kind: "number", default: 6, min: 3, max: 20, step: 0.5, unit: "px" },
-    { key: "cornerSquare",   label: "Corner square (resize)", kind: "number", default: 4, min: 2, max: 12, step: 0.5, unit: "px" },
-    { key: "handleSize",     label: "Handle dot", kind: "number", default: 5, min: 2, max: 12, step: 0.5, unit: "px",
+    { key: "dimOtherLayers", help: "In Figures, how strongly the layers you are not working on are drawn: 1 is full strength, small is faint.",
+      label: "Other layers' strength", kind: "number", default: 0.2, min: 0.05, max: 1, step: 0.05 },
+    { key: "dimGrid", help: "How strongly the alignment grid is drawn when it is not the chosen layer.",
+      label: "Alignment grid's strength (not chosen)", kind: "number", default: 0.6, min: 0.05, max: 1, step: 0.05 },
+    { key: "dimGreen", help: "How strongly the green points of the other layers are drawn.",
+      label: "Green points' strength (other layers)", kind: "number", default: 0.6, min: 0.05, max: 1, step: 0.05 },
+    { key: "seePointSize", help: "The size of the dots See points draws on every point.",
+      label: "See points dot", kind: "number", default: 2.5, min: 1, max: 8, step: 0.5, unit: "px" },
+    { key: "crossingMarkSize", help: "The size of the purple crossing marks.",
+      label: "Crossing mark", kind: "number", default: 5, min: 2, max: 12, step: 0.5, unit: "px" },
+    { key: "weldDiscSize", help: "The size of a weld disc.",
+      label: "Weld disc", kind: "number", default: 9, min: 4, max: 20, step: 0.5, unit: "px" },
+    { key: "plusSize", help: "The size of the small plus that shows where a point can be marked.",
+      label: "The small plus", kind: "number", default: 10, min: 4, max: 20, step: 0.5, unit: "px" },
+    { key: "boxPad", help: "How far the centroid's dashed box stands off the layer.",
+      label: "Centroid box margin", kind: "number", default: 6, min: 0, max: 30, step: 1, unit: "px" },
+    { key: "rotationStem", help: "How far above the box the rotation handle sits.",
+      label: "Rotation handle stem", kind: "number", default: 26, min: 10, max: 80, step: 1, unit: "px" },
+    { key: "centroidSize", help: "The size of the centroid's diamond.",
+      label: "Centroid diamond", kind: "number", default: 7, min: 3, max: 20, step: 0.5, unit: "px" },
+    { key: "rotationHandle", help: "The size of the rotation handle.",
+      label: "Rotation handle", kind: "number", default: 6, min: 3, max: 20, step: 0.5, unit: "px" },
+    { key: "cornerSquare", help: "The size of the corner squares that resize a layer.",
+      label: "Corner square (resize)", kind: "number", default: 4, min: 2, max: 12, step: 0.5, unit: "px" },
+    { key: "handleSize", help: "The size of the red handle dots (Draw and Figures).",
+      label: "Handle dot", kind: "number", default: 5, min: 2, max: 12, step: 0.5, unit: "px",
       apply: (v) => { PointPickerPresets.handleRadius = v; } },
-    { key: "seePointsStart", label: "See points ticked in a new figure", kind: "boolean", default: false }
+    { key: "seePointsStart", help: "On: a figure opens with See points ticked.",
+      label: "See points ticked in a new figure", kind: "boolean", default: false }
   ]},
   { group: "Figures: reaching and grabbing", items: [
-    { key: "weldReach",      label: "Right-click weld reach", kind: "number", default: 40, min: 5, max: 200, step: 1, unit: "px",
-      note: "A line counts for a weld only if one of its points is this near." },
-    { key: "clickSlop",      label: "Click slop", kind: "number", default: 4, min: 1, max: 20, step: 1, unit: "px",
-      note: "How far a press may move and still be a click." },
-    { key: "handleGrab",     label: "Handle grab range", kind: "number", default: 10, min: 3, max: 30, step: 1, unit: "px",
+    { key: "weldReach", help: "A right-click welds only lines that have a point this near the click; farther lines are left alone.",
+      label: "Right-click weld reach", kind: "number", default: 40, min: 5, max: 200, step: 1, unit: "px" },
+    { key: "clickSlop", help: "A press that moves less than this still counts as a click, not a drag.",
+      label: "Click slop", kind: "number", default: 4, min: 1, max: 20, step: 1, unit: "px" },
+    { key: "handleGrab", help: "How near a handle a press must be to grab it.",
+      label: "Handle grab range", kind: "number", default: 10, min: 3, max: 30, step: 1, unit: "px",
       apply: (v) => { PointPickerPresets.hitTolerance = v; } },
-    { key: "centroidGrab",   label: "Centroid and rotation handle grab range", kind: "number", default: 9, min: 3, max: 30, step: 1, unit: "px" },
-    { key: "cornerGrab",     label: "Corner square grab range", kind: "number", default: 6, min: 2, max: 30, step: 1, unit: "px" },
-    { key: "nudge",          label: "Arrow key step", kind: "number", default: 1, min: 0.5, max: 20, step: 0.5, unit: "px" },
-    { key: "nudgeShift",     label: "Arrow key step with Shift", kind: "number", default: 10, min: 1, max: 100, step: 1, unit: "px" },
-    { key: "nailsPerShift",  label: "Points per Shift+arrow (sliding a weld)", kind: "number", default: 10, min: 1, max: 50, step: 1 },
-    { key: "insertOffset",   label: "New layer offset (right and down)", kind: "number", default: 20, min: 0, max: 100, step: 1, unit: "px" },
-    { key: "markTryTime",    label: "Crossing marks checked for", kind: "number", default: 250, min: 50, max: 2000, step: 50, unit: "ms" }
+    { key: "centroidGrab", help: "How near the centroid or the rotation handle a press must be to grab it.",
+      label: "Centroid and rotation handle grab range", kind: "number", default: 9, min: 3, max: 30, step: 1, unit: "px" },
+    { key: "cornerGrab", help: "How near a corner square a press must be to grab it.",
+      label: "Corner square grab range", kind: "number", default: 6, min: 2, max: 30, step: 1, unit: "px" },
+    { key: "nudge", help: "How far an arrow key moves a selected handle or layer.",
+      label: "Arrow key step", kind: "number", default: 1, min: 0.5, max: 20, step: 0.5, unit: "px" },
+    { key: "nudgeShift", help: "How far an arrow key moves it with Shift held.",
+      label: "Arrow key step with Shift", kind: "number", default: 10, min: 1, max: 100, step: 1, unit: "px" },
+    { key: "nailsPerShift", help: "How many points a selected weld slides with Shift and an arrow key.",
+      label: "Points per Shift+arrow (sliding a weld)", kind: "number", default: 10, min: 1, max: 50, step: 1 },
+    { key: "insertOffset", help: "A second copy of the same object is inserted this far right and down from the first, so they do not sit on top of each other.",
+      label: "New layer offset (right and down)", kind: "number", default: 20, min: 0, max: 100, step: 1, unit: "px" },
+    { key: "markTryTime", help: "How long the crossing marks are checked after each change; crossings not checked in time show as grey rings.",
+      label: "Crossing marks checked for", kind: "number", default: 250, min: 50, max: 2000, step: 50, unit: "ms" }
   ]},
   { group: "Undo", items: [
-    { key: "undoSteps",      label: "Steps kept", kind: "number", default: 50, min: 5, max: 500, step: 5 },
-    { key: "undoGap",        label: "Pause that separates two steps", kind: "number", default: 1.5, min: 0.2, max: 10, step: 0.1, unit: "s" }
+    { key: "undoSteps", help: "How many steps Undo keeps for each tab or figure.",
+      label: "Steps kept", kind: "number", default: 50, min: 5, max: 500, step: 5 },
+    { key: "undoGap", help: "Changes with the same handle or slider closer together than this are one undo step.",
+      label: "Pause that separates two steps", kind: "number", default: 1.5, min: 0.2, max: 10, step: 0.1, unit: "s" }
   ]},
   { group: "Nail image (Save image for Snagit)", items: [
-    { key: "imageSize",      label: "Picture size (longer side)", kind: "number", default: 4000, min: 500, max: 12000, step: 100, unit: "px" },
-    { key: "imageMargin",    label: "Margin", kind: "number", default: 120, min: 0, max: 1000, step: 10, unit: "px" },
-    { key: "crosshairArm",   label: "Crosshair half-width", kind: "number", default: 14, min: 2, max: 100, step: 1, unit: "px" },
-    { key: "crosshairLine",  label: "Crosshair line width", kind: "number", default: 2, min: 0.5, max: 10, step: 0.5, unit: "px" }
+    { key: "imageSize", help: "Save image for Snagit: the picture's longer side, in pixels.",
+      label: "Picture size (longer side)", kind: "number", default: 4000, min: 500, max: 12000, step: 100, unit: "px" },
+    { key: "imageMargin", help: "Save image for Snagit: the white margin round the nails.",
+      label: "Margin", kind: "number", default: 120, min: 0, max: 1000, step: 10, unit: "px" },
+    { key: "crosshairArm", help: "Save image for Snagit: half the width of each nail's crosshair.",
+      label: "Crosshair half-width", kind: "number", default: 14, min: 2, max: 100, step: 1, unit: "px" },
+    { key: "crosshairLine", help: "Save image for Snagit: the crosshair's line width.",
+      label: "Crosshair line width", kind: "number", default: 2, min: 0.5, max: 10, step: 0.5, unit: "px" }
   ]},
   { group: "Lists and Home", items: [
-    { key: "cardRows",       label: "Rows of pictures in a card before it scrolls", kind: "number", default: 6, min: 1, max: 30, step: 1 },
-    { key: "homeBarShown",   label: "Problems listed in the Home bar", kind: "number", default: 5, min: 1, max: 50, step: 1 },
-    { key: "errorBarShown",  label: "Errors listed in the error bar", kind: "number", default: 5, min: 1, max: 50, step: 1 }
+    { key: "cardRows", help: "About this many rows of pictures show in a category card before it scrolls.",
+      label: "Rows of pictures in a card before it scrolls", kind: "number", default: 6, min: 1, max: 30, step: 1 },
+    { key: "homeBarShown", help: "How many problems the bar at the top of Home lists.",
+      label: "Problems listed in the Home bar", kind: "number", default: 5, min: 1, max: 50, step: 1 },
+    { key: "errorBarShown", help: "How many different errors the red error bar lists.",
+      label: "Errors listed in the error bar", kind: "number", default: 5, min: 1, max: 50, step: 1 }
   ]},
   { group: "Sweep and Animate", items: [
-    { key: "sweepPicture",   label: "Sweep picture size", kind: "number", default: 140, min: 60, max: 400, step: 10, unit: "px" },
-    { key: "animateRate",    label: "Animate's starting rate", kind: "number", default: 1, min: 0.2, max: 3, step: 0.1, unit: "s per frame" }
+    { key: "sweepPicture", help: "The size of each picture in Sweep a setting.",
+      label: "Sweep picture size", kind: "number", default: 140, min: 60, max: 400, step: 10, unit: "px" },
+    { key: "animateRate", help: "Where the Seconds per frame slider starts in Animate a setting.",
+      label: "Animate's starting rate", kind: "number", default: 1, min: 0.2, max: 3, step: 0.1, unit: "s per frame" }
   ]},
   { group: "Housekeeping", items: [
-    { key: "instrument",     label: "Record timings from the start", kind: "boolean", default: false,
+    { key: "instrument", help: "On: Record timings is ticked from the start (Utilities Commands).",
+      label: "Record timings from the start", kind: "boolean", default: false,
       apply: (v) => { if (v) uiState.instrument.on = true; } }
   ]}
 ];

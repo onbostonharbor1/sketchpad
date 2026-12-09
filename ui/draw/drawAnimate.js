@@ -10,7 +10,8 @@
      in the main display or in the object while it runs.
 
    The overlay (the "forms" layer of #overlayContainer, ui/overlay.js; no
-   new divs in index.html):
+   new divs in index.html), large, with the controls on the left as in the
+   other tabs and the Ideabook hint scripts' overlay:
      Setting, From, To, Frames     what to animate (Sweep's choices,
                                    drawSweep.js sweepableSettings)
      Second setting, From, To      optional; both settings move together,
@@ -46,7 +47,7 @@ import { overlayManager }     from "/ui/overlay.js";
 import { showElement }        from "/ui/visibility.js";
 import { setting } from "/ui/settings.js";
 
-const FRAME_PX   = 420;     // the overlay's picture, pixels across (fits the overlay panel)
+const FRAME_PX   = 800;     // the overlay's picture, pixels across (shown as large as the overlay allows)
 const RATE_MIN   = 0.2;     // seconds per frame, fastest
 const RATE_MAX   = 3;       // slowest
 const RATE_START = () => setting("animateRate");       // where the slider starts  // Utilities > Settings (S11); default 1
@@ -107,28 +108,36 @@ export function openAnimatePanel() {
   if (!settings.length) { window.alert("This object has no slider settings to animate."); return; }
 
   const options = settings.map((x) => "<option value='" + x.key + "'>" + x.label + "</option>").join("");
+  // Laid out as the Ideabook hint scripts' overlay (galleryResults.js): a large
+  // panel, the controls on the left as everywhere else, the picture beside them.
+  const row = (html) => "<div class='animRow'>" + html + "</div>";
   overlayManager.show("forms",
-    "<div class='animatePanel'>" +
-    "<div class='animateControls'>" +
-    "<label>Setting <select id='animSetting'>" + options + "</select></label> " +
-    "<label>From <input id='animFrom' type='number' style='width:6em'></label> " +
-    "<label>To <input id='animTo' type='number' style='width:6em'></label> " +
-    "<label>Frames <input id='animCount' type='number' min='2' max='200' value='20' style='width:4em'></label><br>" +
-    "<label>Second setting <select id='animSetting2'><option value=''>(none)</option>" + options + "</select></label> " +
-    "<label>From <input id='animFrom2' type='number' style='width:6em'></label> " +
-    "<label>To <input id='animTo2' type='number' style='width:6em'></label><br>" +
-    "<label>Seconds per frame <input id='animRate' type='range' min='" + RATE_MIN + "' max='" + RATE_MAX +
-    "' step='0.1' value='" + RATE_START() + "'> <span id='animRateText'></span></label><br>" +
-    "<button id='animStart' type='button'>Start</button> " +
-    "<button id='animStop' type='button'>Stop</button> " +
-    "<button id='animBack' type='button'>&lt; Step</button> " +
-    "<button id='animForward' type='button'>Step &gt;</button> " +
-    "<button id='animUse' type='button'>Use these values</button> " +
-    "<span id='animFrameText'></span>" +
+    "<div id='animateView' style='display:flex; gap:16px; align-items:flex-start; height:100%;'>" +
+    "<div id='animateControls' style='flex:0 0 330px; max-height:78vh; overflow-y:auto;'>" +
+    row("<label>Setting <select id='animSetting'>" + options + "</select></label>") +
+    row("<label>From <input id='animFrom' type='number' style='width:6em'></label> " +
+        "<label>To <input id='animTo' type='number' style='width:6em'></label>") +
+    row("<label>Frames <input id='animCount' type='number' min='2' max='200' value='20' style='width:5em'></label>") +
+    row("<label>Second setting <select id='animSetting2'><option value=''>(none)</option>" + options + "</select></label>") +
+    row("<label>From <input id='animFrom2' type='number' style='width:6em'></label> " +
+        "<label>To <input id='animTo2' type='number' style='width:6em'></label>") +
+    row("<label>Seconds per frame<br><input id='animRate' type='range' min='" + RATE_MIN + "' max='" + RATE_MAX +
+        "' step='0.1' value='" + RATE_START() + "' style='width:220px'> <span id='animRateText'></span></label>") +
+    row("<button id='animStart' type='button'>Start</button> " +
+        "<button id='animStop' type='button'>Stop</button>") +
+    row("<button id='animBack' type='button'>&lt; Step</button> " +
+        "<button id='animForward' type='button'>Step &gt;</button>") +
+    row("<button id='animUse' type='button'>Use these values</button>") +
+    row("<span id='animFrameText'></span>") +
     "</div>" +
-    "<canvas id='animCanvas' width='" + FRAME_PX + "' height='" + FRAME_PX + "' style='border:1px solid #999; margin-top:8px; max-width:100%; height:auto;'></canvas>" +
+    "<div style='flex:1 1 auto; min-width:0; text-align:center;'>" +
+    "<canvas id='animCanvas' width='" + FRAME_PX + "' height='" + FRAME_PX + "' style='border:1px solid #999; height:74vh; width:auto; max-width:100%;'></canvas>" +
+    "</div>" +
     "</div>");
   document.getElementById("overlayTitle").textContent = "Animate a setting: " + (info.drawRegistry?.name || "");
+  const panel = document.getElementById("overlayPanel");          // the overlay's Close puts its size back (overlay.js)
+  panel.style.width = "92vw";  panel.style.maxWidth  = "92vw";
+  panel.style.height = "86vh"; panel.style.maxHeight = "86vh";
   showElement(document.getElementById("overlayContainer"), true, "block");
 
   const $ = (id) => document.getElementById(id);

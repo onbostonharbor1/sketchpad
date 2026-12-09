@@ -3,14 +3,12 @@
    Utilities > Settings (S11, Barry, 8 December 2026)
    ============================================================
    The Settings page: every setting of ui/settings.js, in its groups, in
-   #text. Each row has the setting's name, a box for its value, its unit,
-   and Reset. A change is saved at once to utilities/settings.json and
-   takes effect at once (canvas size: at the next start). Reset takes the
-   setting out of the file, back to its default, which is shown beside it.
-
-   For the "New objects" settings each row says which Draw objects have
-   a setting of that name, since only those are affected (an object with
-   no radius is not given one).
+   #text. Each row has the setting's name with a ? (its hover text says
+   what the setting does: the setting's help in ui/settings.js), a box
+   for its value, its unit with the default in brackets, and Reset. A
+   change is saved at once to utilities/settings.json and takes effect at
+   once (canvas size: at the next start). Reset takes the setting out of
+   the file, back to its default.
 
    Exports:
      showSettingsPage()
@@ -19,14 +17,6 @@
 import { uiState }   from "/ui/uiState.js";
 import { SETTINGS, setting, changeSetting, resetSetting } from "/ui/settings.js";
 
-/* objectsWith: the names of the Draw objects whose parameters include param. */
-function objectsWith(param) {
-  return Object.values(window.drawRegistry || {})
-    .filter((entry) => entry && !entry.template && !entry.artifact && entry.params &&
-                       Object.prototype.hasOwnProperty.call(entry.params, param))
-    .map((entry) => entry.name || entry.id)
-    .sort((a, b) => a.localeCompare(b));
-} // end objectsWith
 
 
 /* ============================================================
@@ -39,10 +29,6 @@ export function showSettingsPage() {
 
   const page = document.createElement("div");
   page.className = "settingsPage";
-  const intro = document.createElement("p");
-  intro.textContent = "Changes are saved at once in utilities/settings.json and take effect at once. " +
-                      "Reset puts a setting back to its default (shown in brackets) and takes it out of the file.";
-  page.appendChild(intro);
 
   for (const group of SETTINGS) {
     const heading = document.createElement("h4");
@@ -62,8 +48,14 @@ export function showSettingsPage() {
 function settingRow(item) {
   const row = document.createElement("tr");
 
+  // The name, and a ? whose hover text says what the setting does (Barry, 9 December).
   const nameCell = document.createElement("td");
-  nameCell.textContent = item.label;
+  nameCell.textContent = item.label + " ";
+  const help = document.createElement("span");
+  help.className   = "settingsHelp";
+  help.textContent = "?";
+  help.title       = (item.help || item.label) + " Reset puts back the default, shown in brackets.";
+  nameCell.appendChild(help);
   row.appendChild(nameCell);
 
   const valueCell = document.createElement("td");
@@ -104,13 +96,6 @@ function settingRow(item) {
   resetCell.appendChild(reset);
   row.appendChild(resetCell);
 
-  const noteCell = document.createElement("td");
-  noteCell.className = "settingsNote";
-  const notes = [];
-  if (item.note) notes.push(item.note);
-  if (item.param) notes.push("Affects: " + (objectsWith(item.param).join(", ") || "no object"));
-  noteCell.textContent = notes.join(" ");
-  row.appendChild(noteCell);
 
   // A change: read the box, keep it, refresh the Reset button.
   input.addEventListener("change", async () => {

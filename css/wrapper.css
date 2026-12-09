@@ -522,4 +522,13 @@ body {
 .settingsPage { padding: 6px 12px; }
 .settingsPage h4 { margin: 14px 0 4px; }
 .settingsTable td { padding: 2px 8px 2px 0; vertical-align: middle; }
-.settingsTable .settingsNote { font-size: 0.85em; color: #555; }
+.settingsHelp {
+  display: inline-block;
+  width: 1.2em; height: 1.2em; line-height: 1.2em;
+  text-align: center; font-size: 0.8em; font-weight: bold;
+  border-radius: 50%; background: #e0d4c4; color: #5a3c1e;
+  cursor: help;
+}
+
+/* Animate a setting (ui/draw/drawAnimate.js): one control per line on the left */
+#animateControls .animRow { margin-bottom: 8px; }
