@@ -117,4 +117,8 @@ ensurePatternCategoriesForDraw();
 import { loadDrawNotes } from "/ui/draw/drawNotes.js";
 loadDrawNotes().catch((err) => console.warn("Draw notes not read:", err));
 
+// The open errors, for badges on cards (S6, ui/openErrors.js).
+import { loadOpenErrors } from "/ui/openErrors.js";
+loadOpenErrors().catch((err) => console.warn("Open errors not read:", err));
+
 console.log("Sketchpad loaded under Vite.");

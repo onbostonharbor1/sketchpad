@@ -294,6 +294,7 @@ export async function showScriptsCategories() {
         name:        entry.title || entry.filename || "(untitled)",
         hasSubitems: false,
         thumb:       galleryThumb(DOMAIN_SCRIPTS, cat, entry.filename),
+        badgeKey:    "file:/gallery/Scripts/" + cat + "/" + (entry.path || entry.filename + ".js"),   // its badge (S6)
         onClick: async () => {
           ensureResultsSubtab(DOMAIN_SCRIPTS);
           activateGallerySubtab(SUBTAB_RESULTS);

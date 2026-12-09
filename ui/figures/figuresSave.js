@@ -226,7 +226,7 @@ export async function openSavedFigure(category, fileName) {
     // problem is named in the error bar and the error log.
     reportProblems("Figure file " + category + "/" + fileName, checkFigureFormat(figure));
   } catch (err) {
-    reportError("Opening figure " + category + "/" + fileName, err);
+    reportError("Opening figure " + category + "/" + fileName, err, "file:/figures/" + category + "/" + fileName);
     window.alert("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
     return null;
   }
@@ -245,7 +245,7 @@ export async function openSavedFigure(category, fileName) {
   try {
     rebuildInstances(tabId);
   } catch (err) {
-    reportError("Opening figure " + category + "/" + fileName, err);
+    reportError("Opening figure " + category + "/" + fileName, err, "file:/figures/" + category + "/" + fileName);
     delete tabs[tabId];
     window.alert("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
     return null;

@@ -134,7 +134,8 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
       inst.draw();
     } catch (err) {
       // This layer is left out; the others still draw.
-      reportError(`Figure "${figure.name || tabId}", layer ${i + 1} (${figure.layers[i].id})`, err);
+      reportError(`Figure "${figure.name || tabId}", layer ${i + 1} (${figure.layers[i].id})`, err,
+                  "draw:" + figure.layers[i].id);   // the object's badge (S6)
     }
     stopClock();
     inst.bounds         = drawState.bounds;    // kept for figureCentroid.js

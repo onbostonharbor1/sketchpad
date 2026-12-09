@@ -166,7 +166,7 @@ async function run(scriptPath, text) {
     });
     return true;
   } catch (err) {
-    reportError("Script history, running " + scriptPath, err);
+    reportError("Script history, running " + scriptPath, err, "file:" + scriptPath);
     return false;
   }
 } // end run

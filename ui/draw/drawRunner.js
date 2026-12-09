@@ -12,6 +12,7 @@
    ------------------------------------------------------------ */
 
 import { beginStepPass, endStepPass } from "/ui/draw/drawStep.js";
+import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { reportError } from "/ui/errorReport.js";
 import { uiState }               from "/ui/uiState.js";
 import { resetCanvas, startClock, stopClock } from "/draw/drawState.js";
@@ -89,7 +90,7 @@ export function drawActiveTab() {
     renderScaffoldGuides(entry);
 
   } catch (err) {
-    reportError("Draw tab, " + entry.name, err);
+    reportError("Draw tab, " + entry.name, err, "draw:" + registryKeyOf(entry));   // its badge (S6)
   }
 } // end drawActiveTab
 

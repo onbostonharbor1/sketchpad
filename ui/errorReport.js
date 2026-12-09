@@ -33,12 +33,13 @@
    console, so a fault here cannot loop.
 
    Exports:
-     reportError(where, err)       show and log one error
+     reportError(where, err, item) show and log one error (item: what it is about, for its badge)
      reportProblems(where, list)   the same for a list of problem texts (a check's findings)
    ------------------------------------------------------------ */
 
 import { nodeDispatch } from "/ui/nodeLayer.js";
 import { acknowledge }  from "/ui/errorChecklist.js";
+import { noteOpenError, forgetOpenError } from "/ui/openErrors.js";
 
 import { showElement } from "/ui/visibility.js";
 const SHOWN = 5;                 // how many different errors the bar lists
@@ -53,8 +54,11 @@ const seen = [];
    ------------------------------------------------------------
    where: a few words naming what was running ("Figure layer 3 (parabola)").
    err:   an Error, or anything else (a string is used as the message).
+   item:  optional, the item the error is about, for its badge (S6,
+          ui/openErrors.js): "draw:<registry key>" or "file:<path>".
+          Written to the log inside the "(file:line)" bracket.
    ------------------------------------------------------------ */
-export function reportError(where, err) {
+export function reportError(where, err, item = null) {
   try {
     // An error caught, reported and thrown on (setUI does this) must not be
     // reported a second time by the uncaught-error handlers below.
@@ -71,9 +75,10 @@ export function reportError(where, err) {
     if (old) {
       old.count++;
     } else {
-      const entry = { key, where, message, place, count: 1, logged: null };
+      const entry = { key, where, message, place, item, count: 1, logged: null };
       seen.push(entry);
       writeToLog(entry);
+      noteOpenError(where + ": " + message, item);   // its badge (ui/openErrors.js)
     }
     showBar();
   } catch (inner) {
@@ -105,7 +110,8 @@ function placeOf(err) {
 // Appends one error to today's error log. Never throws; notes whether it worked.
 function writeToLog(entry) {
   nodeDispatch("appendErrorLog", {
-    entries: [{ where: entry.where, message: entry.message, place: entry.place }]
+    entries: [{ where: entry.where, message: entry.message,
+                place: entry.item ? (entry.place ? entry.place + "; " : "") + "item " + entry.item : entry.place }]
   }).then(() => { entry.logged = true; showBar(); })
     .catch(() => { entry.logged = false; showBar(); });
 } // end writeToLog
@@ -173,6 +179,7 @@ function showBar() {
 // the tick only clears the bar (the error stays open on Home > Errors).
 function tick(e) {
   acknowledge(e.where + ": " + e.message).catch(() => {});
+  forgetOpenError(e.where + ": " + e.message);
 } // end tick
 
 

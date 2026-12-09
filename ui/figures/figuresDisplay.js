@@ -78,6 +78,7 @@ export async function loadFiguresCategories() {
             name:        title,
             hasSubitems: false,
             thumb:       figureThumb(categoryName, fileName.replace(/\.json$/i, "")),
+            badgeKey:    "file:/figures/" + categoryName + "/" + fileName,   // its badge (S6)
             // An arrow function: a small function written in place. It
             // remembers filename, categoryName and title from this
             // loop pass, so each item opens its own figure.

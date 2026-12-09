@@ -502,3 +502,18 @@ body {
 }
 #figureWeldNotice .figureWeldNoticeText { font-style: italic; opacity: 0.85; }
 #figureWeldNotice .alert-dismiss { font-size: 0.72rem; padding: 0 8px; margin-right: 8px; }
+
+/* S6 badge: a card whose item has an open error (ui/openErrors.js). A small
+   red dot in the card's top right corner; the error is in its hover text. */
+.item.has-badge { position: relative; }
+.item.has-badge::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d00000;
+  border: 1px solid #ffffff;
+}

@@ -24,6 +24,7 @@
    (homeErrors.js), To Do (homeChecklist.js), Help (homeHelp.js) and Notes (homeNotes.js).
    ============================================================ */
 
+import { openErrorItems } from "/ui/openErrors.js";
 import { renderCategories }              from "/ui/categories.js";
 import { drawThumb, thumbFromEntryPath } from "/ui/thumbnailSettings.js";
 import { buildSubtabBar, activateSubtab } from "/ui/resultsViewController.js";
@@ -232,9 +233,27 @@ export function renderHomeCategoriesIfReady() {
    ============================================================ */
 /* renderHomeCategories: the Home categories view: a frame per status. */
 export function renderHomeCategories(grouped) {
-  const frames = buildHomeCategoryDescriptor(grouped);
+  const frames = buildHomeCategoryDescriptor(withErrorsFrame(grouped));
   renderCategories("text", frames);
 } // end renderHomeCategories
+
+
+/* withErrorsFrame: the status groups plus, while any item has an open error,
+   a group "Errors" listing those items (S6, 8 December). It is made here each
+   time Home is drawn, like the status frames, from the open errors the page
+   keeps (ui/openErrors.js), and is gone when the last one is ticked. */
+function withErrorsFrame(grouped) {
+  const entries = openErrorItems().map((item) => {
+    if (item.startsWith("draw:")) {
+      const key = item.slice(5);
+      return { title: window.drawRegistry?.[key]?.name || key, file: key, sourceType: "drawRegistry", registryKey: key, status: "Errors" };
+    }
+    const path = item.replace(/^file:/, "");
+    const file = path.split("/").pop() || path;
+    return { title: file.replace(/\.[^.]+$/, ""), file, path, status: "Errors" };
+  });
+  return entries.length ? { ...grouped, Errors: entries } : grouped;
+} // end withErrorsFrame
 
 
 /* ============================================================
@@ -260,6 +279,7 @@ function buildHomeCategoryDescriptor(grouped) {
           name,
           hasSubitems: false,
           thumb: entry.sourceType === "drawRegistry" ? drawThumb(entry.registryKey) : thumbFromEntryPath(entry.path),
+          badgeKey: entry.sourceType === "drawRegistry" ? "draw:" + entry.registryKey : (entry.path ? "file:" + entry.path : ""),
           onClick: () => {
             const saved = uiState.home?.saved;
             if (!saved) throw new Error("buildHomeCategoryDescriptor onClick: uiState.home.saved missing");

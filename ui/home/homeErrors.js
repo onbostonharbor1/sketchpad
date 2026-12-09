@@ -18,6 +18,7 @@
 import { uiState }                               from "/ui/uiState.js";
 import { keepScroll }                            from "/ui/uiUtilities.js";
 import { readErrorStates, acknowledge, purge }   from "/ui/errorChecklist.js";
+import { forgetOpenError, loadOpenErrors } from "/ui/openErrors.js";
 import { renderTickList }                        from "/ui/home/homeTickList.js";
 
 
@@ -39,9 +40,10 @@ export async function renderHomeErrors() {
     showAll: uiState.home.showAllErrors,
     canUntick: false,
     onShowAll: (on) => { uiState.home.showAllErrors = on; renderHomeErrors(); },
-    onTick: async (item) => { await acknowledge(item.key).catch(() => {}); renderHomeErrors(); },
+    onTick: async (item) => { await acknowledge(item.key).catch(() => {}); forgetOpenError(item.key); renderHomeErrors(); },
     onPurge: async () => {
       await purge(errors.filter((e) => e.done).map((e) => e.key)).catch(() => {});
+      loadOpenErrors().catch(() => {});   // badges (ui/openErrors.js)
       renderHomeErrors();
     }
   });

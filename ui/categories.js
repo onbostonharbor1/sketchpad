@@ -18,7 +18,8 @@
              name: "Item Name",
              onClick: function,     // required
              hasSubitems: boolean,  // optional
-             thumb: "/path.png"     // optional: a picture shown instead of the name
+             thumb: "/path.png",    // optional: a picture shown instead of the name
+             badgeKey: "draw:rose"  // optional: the item, for its badge (S6, ui/openErrors.js)
            },
            ...
          ]
@@ -41,6 +42,7 @@
 
 import { uiState } from "/ui/uiState.js";
 import { keepScroll } from "/ui/uiUtilities.js";
+import { refreshBadges } from "/ui/openErrors.js";
 
 import { showElement } from "/ui/visibility.js";
 import { declaredElement } from "/ui/uiUtilities.js";
@@ -185,6 +187,9 @@ export function renderCategories(targetId, descriptor) {
       }
 
       itemEl.setAttribute("data-key", itemDesc.name);
+      // S6: the item this card stands for; a card whose item has an open
+      // error gets a badge (ui/openErrors.js refreshBadges, below).
+      if (typeof itemDesc.badgeKey === "string" && itemDesc.badgeKey) itemEl.dataset.badgeKey = itemDesc.badgeKey;
 
       itemEl.addEventListener("click", () => {
         setActiveItem(targetId, itemDesc.name);
@@ -198,6 +203,7 @@ export function renderCategories(targetId, descriptor) {
     // Each card keeps its own scroll place for the session (keepScroll).
     keepScroll(content, "cards:" + where + ":" + (frameDesc.title || ""));
   });
+  refreshBadges();
   // The page of cards keeps its place too.
   keepScroll(document.scrollingElement, "cardsPage:" + where);
 } // end renderCategories

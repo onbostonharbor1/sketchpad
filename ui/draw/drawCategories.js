@@ -94,6 +94,7 @@ export function renderDrawCategories() {
       name:        it.name,
       hasSubitems: false,
       thumb:       drawThumb(it.key),
+      badgeKey:    "draw:" + it.key,      // a badge while an open error names it (S6)
 
       onClick: () => {
         import("/ui/draw/drawNav.js").then((m) => {
