@@ -81,6 +81,7 @@ import { newTransform }     from "/draw/drawTransform.js";
 import { newLayerFields, isTemplateLayer, nextTemplateLetter } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
+import { isNotInFigures } from "/ui/draw/drawNotes.js";
 import { rememberForUndo }  from "./figureUndo.js";
 
 // Experiment switch: true = the last layer clicked goes on top.
@@ -101,7 +102,8 @@ const INSERT_STEP = 20;
    sorted by name.
 
    Read as a pipeline over the registry's keys:
-     filter  drop any key whose entry is missing
+     filter  drop any key whose entry is missing, and any marked
+             "Do not use in Figures" (ui/draw/drawNotes.js)
      map     turn each key into { key, name }
      sort    alphabetical by name (localeCompare is the
              language-aware string comparison)
@@ -112,6 +114,7 @@ export function listInsertableObjects() {
 
   return Object.keys(reg)
     .filter((key) => reg[key] && !reg[key].template && !reg[key].artifact)   // templates and artifacts have their own pulldown
+    .filter((key) => !isNotInFigures(key))                                   // "Do not use in Figures" (Draw Commands, 8 December)
     .map((key) => ({ key, name: reg[key].name || key }))
     .sort((a, b) => a.name.localeCompare(b.name));
 

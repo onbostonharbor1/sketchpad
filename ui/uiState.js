@@ -94,6 +94,12 @@ export const uiState = {
   },
 
 
+  /* =========================================================
+     Notes on Draw objects from their category manifests (ui/draw/drawNotes.js):
+     { <registry key>: { notInFigures: true } }. Read at start-up.
+  ========================================================= */
+  drawNotes: {},
+
   draw: {
     needsUpdate: false,
     activeSubtab: null,     // e.g., "ellipse", "categories"

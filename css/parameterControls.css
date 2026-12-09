@@ -319,6 +319,13 @@ input.ctrl-text[type="text"] {
   margin-bottom: 12px;
 } /* end .cmdButtonRow */
 
+/* A tick box in a Commands panel ("Do not use in Figures", Draw) */
+.cmdCheckRow {
+  display: block;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
 /* ===========================================================
    Accordion list styling (parameterControls accordion widget)
    -----------------------------------------------------------

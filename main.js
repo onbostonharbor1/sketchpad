@@ -112,4 +112,9 @@ reportProblems("Draw registry check", checkDrawRegistry(window.drawRegistry));
 import { ensurePatternCategoriesForDraw } from "/ui/patterns/patternCategories.js";
 ensurePatternCategoriesForDraw();
 
+// Notes on Draw objects from their category manifests: "Do not use in
+// Figures" (ui/draw/drawNotes.js).
+import { loadDrawNotes } from "/ui/draw/drawNotes.js";
+loadDrawNotes().catch((err) => console.warn("Draw notes not read:", err));
+
 console.log("Sketchpad loaded under Vite.");

@@ -18,7 +18,7 @@
    Secondary (grayed on an object).
 
    Exports:
-     wireDrawCommandsButton()
+     wireDrawCommandsButton()        the Draw Maintenance panel (with "Do not use in Figures" for the open object)
      setDrawCaption()
      getDrawCaptionMenuItems()
      clearDrawCaption()
@@ -29,6 +29,13 @@ import { menuManager } from "/ui/menuManager.js";
 import { openSweepPanel } from "/ui/draw/drawSweep.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { registryKeyOf } from "/ui/draw/drawInstance.js";
+import { isNotInFigures, setNotInFigures } from "/ui/draw/drawNotes.js";
+
+/* openRegistryKey: the registry key of the object open in Draw, or null. */
+function openRegistryKey() {
+  const info = uiState.draw.tabs?.[uiState.draw.activeSubtab];
+  return info?.drawRegistry ? registryKeyOf(info.drawRegistry) : null;
+} // end openRegistryKey
 import { setCaptionBar } from "/ui/caption.js";
 import { makeHelpItem, makeNotesItem, makeShowScriptItem } from "/ui/menuCmds.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
@@ -50,6 +57,23 @@ export function wireDrawCommandsButton() {
     refreshTab: async () => {
       const { initDrawTab } = await import("/ui/draw/draw.js");
       await initDrawTab(true);
+    },
+    // "Do not use in Figures" for the object open in Draw (8 December):
+    // ticked, the object is left out of Figures' Insert lists; the tick is
+    // written to its category's manifest (ui/draw/drawNotes.js). With no
+    // object open (the categories page) there is no box.
+    settingsHtml: () => {
+      const key = openRegistryKey();
+      if (!key) return "";
+      const checked = isNotInFigures(key) ? " checked" : "";
+      return `<label class="cmdCheckRow" title="Leave this object out of Insert Object and Insert... in Figures. Figures that already use it still open.">` +
+             `<input type="checkbox" id="drawNotInFigures"${checked}> Do not use in Figures</label>`;
+    },
+    wireExtra: () => {
+      const box = document.getElementById("drawNotInFigures");
+      const key = openRegistryKey();
+      if (!box || !key) return;
+      box.addEventListener("change", () => setNotInFigures(key, box.checked));
     }
   });
 
