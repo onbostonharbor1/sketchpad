@@ -34,7 +34,7 @@ export const scriptInfo = {
   params: {
     numParabs: 3,
     numRows:   2,
-    steps:  19,
+    steps:     19,
     color:     "blue",
     lineWidth: 1,
     alpha:     1.0,
@@ -46,7 +46,7 @@ export const scriptInfo = {
   controls: {
     numParabs: { widget: "range", label: "Parabolas/Row", min: 2, max: 8, step: 1 },
     numRows:   { widget: "range", label: "Rows",          min: 1, max: 6, step: 1 },
-    steps:  { widget: "range", label: "Steps",         min: 7, max: 80, step: 1 },
+    steps:     { widget: "range", label: "Steps",         min: 7, max: 80, step: 1 },
     lineWidth: { widget: "range", label: "Line width",          min: 0.25, max: 6, step: 0.25 },
     color:     { widget: "color", label: "Color" },
     reset: {

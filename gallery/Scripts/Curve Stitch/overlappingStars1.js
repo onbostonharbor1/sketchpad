@@ -24,7 +24,7 @@ export const scriptInfo = {
   },
 
   controls: {
-    steps:  { widget: "range", label: "Steps", min: 3, max: 80, step: 1 },
+    steps:     { widget: "range", label: "Steps", min: 3, max: 80, step: 1 },
     xDist:     { widget: "range", label: "x Scale",   min: 10, max: 250, step: 1 },
     yDist:     { widget: "range", label: "y Scale",   min: 10, max: 250, step: 1 },
     x1:        { widget: "range", label: "x Mid",      min: 0,  max: 500, step: 1 },
