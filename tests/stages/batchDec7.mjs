@@ -57,7 +57,7 @@ export async function run({ page, problems, newFigure }) {
     }
     return { steps0, steps1, doubled, turned, again, rest: [line.params.scale, line.params.rotate], lines };
   });
-  if (objects.steps0 !== 1 || objects.steps1 !== 10) say("S38 Points did not set the nails: " + objects.steps0 + ", " + objects.steps1);
+  if (objects.steps0 !== 15 || objects.steps1 !== 10) say("S38 Points did not set the nails (a new Line has 16 points since 8 December): " + objects.steps0 + ", " + objects.steps1);
   const len = (e) => Math.hypot(e[1].x - e[0].x, e[1].y - e[0].y);
   if (Math.abs(len(objects.doubled) - 2 * Math.hypot(200, 200)) > 0.5) say("S38 Size 2 did not double the line: " + JSON.stringify(objects.doubled));
   if (JSON.stringify(objects.turned) !== JSON.stringify(objects.again)) say("S38 Turn moved the ends again on a second update");

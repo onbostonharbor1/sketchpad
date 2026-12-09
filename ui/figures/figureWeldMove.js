@@ -85,7 +85,8 @@
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
-import { applyTransform, inverseTransform, translateTransform } from "/draw/drawTransform.js";
+import { applyTransform, inverseTransform, translateTransform, rotateTransformAbout,
+         scaleTransformAbout } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
 import { EPS, pointByN, weldOf, unmetWelds } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
@@ -192,6 +193,110 @@ function endIsHeld(tabState, layerIndex, h, layerMoved, skipN = null) {
   }
   return false;
 } // end endIsHeld
+
+
+/* ------------------------------------------------------------
+   secondMovedWeld(tabState, point, queued)
+   For a follower's welded point whose partner has just moved: another
+   welded point of the same layer whose partner has moved too (it is in
+   queued, the points already moved this walk). Returns { point, target }
+   with target the partner's place now, or null if there is none, or more
+   than one (three or more places cannot all be fitted by a turn and a
+   stretch, so the layer follows weld by weld as before).
+   ------------------------------------------------------------ */
+function secondMovedWeld(tabState, point, queued) {
+  const figure = tabState.figure;
+  const found  = [];
+  for (const weld of figure.welds || []) {
+    const mine = weld.members.find((m) => m.layer === point.layer && m.n !== point.n);
+    if (!mine || weld.members.some((m) => m.n === point.n)) continue;
+    const partner = weld.members.find((m) => m.layer !== point.layer && queued.has(m.n));
+    if (!partner) continue;
+    const q = pointByN(figure, mine.n);
+    const p = pointByN(figure, partner.n);
+    if (q && p) found.push({ point: q, target: { x: p.x, y: p.y } });
+  }
+  return found.length === 1 ? found[0] : null;
+} // end secondMovedWeld
+
+
+/* ------------------------------------------------------------
+   fitTwoWelds(tabState, first, second, secondTarget)
+   Moves a follower layer so both of its welded points land on their
+   partners at once (Barry, 8 December: a Line welded twice to a Circular
+   Parabola's ring stretches when the ring is resized). first's target is
+   its partner's place now, found from its weld; second's is given.
+   - Both on one straight arm whose two ends are handles nobody else
+     holds (a Line): the two ends move so the arm runs through both
+     places. With s and t the two points' fractions along the arm and A',
+     B' their targets, the arm's direction becomes D = (B' - A') / (t - s),
+     its first end A' - s D and its second that plus D. The handles are
+     moved in object space through the layer's transform.
+   - Anywhere else on the layer: the whole layer turns about the first
+     point, scales about it and shifts, so both land (rotateTransformAbout,
+     scaleTransformAbout, translateTransform); its shape stays the same.
+   Not used when both points sit on handles: then each handle follows its
+   own weld and the object reshapes, as it always has. A scaffold never
+   follows this way (a scaffold stays put). True if moved.
+   ------------------------------------------------------------ */
+function fitTwoWelds(tabState, first, second, secondTarget) {
+  const figure   = tabState.figure;
+  const layer    = figure.layers[first.layer];
+  const instance = tabState.instances?.[first.layer];
+  if (!layer || !instance || instance.scaffold || layer.role === "scaffold") return false;
+
+  const partnerOf = (pt) => {
+    const weld = weldOf(figure, pt.n);
+    const m = weld?.members.find((w) => w.layer !== pt.layer);
+    return m ? pointByN(figure, m.n) : null;
+  };
+  const firstPartner = partnerOf(first);
+  if (!firstPartner) return false;
+  const A2 = { x: firstPartner.x, y: firstPartner.y };
+  const B2 = secondTarget;
+  const A  = { x: first.x,  y: first.y };
+  const B  = { x: second.x, y: second.y };
+  const span = Math.hypot(B.x - A.x, B.y - A.y);
+  if (span < EPS) return false;                          // the two points are one place: nothing to fit
+  // Both on handles: each handle follows its own weld and the object
+  // reshapes, as before (a Parabola held by two corners of a scaffold).
+  if (memberHandle(tabState, first) >= 0 && memberHandle(tabState, second) >= 0) return false;
+
+  // A straight arm with both points on it and free ends: stretch the arm.
+  if (first.kind === "anchored" && second.kind === "anchored" && first.arm === second.arm &&
+      Math.abs(first.t - second.t) > 1e-6) {
+    const arm = instance.infrastructure?.().find((a) => a.id === first.arm);
+    const ia  = arm && !arm.points ? findHandleIndex(instance, arm.a) : -1;
+    const ib  = arm && !arm.points ? findHandleIndex(instance, arm.b) : -1;
+    if (ia >= 0 && ib >= 0 && !endIsHeld(tabState, first.layer, ia, null, first.n) &&
+        !endIsHeld(tabState, first.layer, ia, null, second.n) &&
+        !endIsHeld(tabState, first.layer, ib, null, first.n) &&
+        !endIsHeld(tabState, first.layer, ib, null, second.n) &&
+        heldOnArm(tabState, first.layer, arm, first.t).filter((t) => Math.abs(t - second.t) > 1e-6).length === 0) {
+      const s = first.t, t = second.t;
+      const D  = { x: (B2.x - A2.x) / (t - s), y: (B2.y - A2.y) / (t - s) };
+      const E1 = { x: A2.x - s * D.x, y: A2.y - s * D.y };
+      const E2 = { x: E1.x + D.x, y: E1.y + D.y };
+      const xform = layer.transform || null;
+      const Aend = applyTransform(xform, arm.a);
+      const Bend = applyTransform(xform, arm.b);
+      moveFollowerHandle(instance, ia, xform, E1.x - Aend.x, E1.y - Aend.y);
+      moveFollowerHandle(instance, ib, xform, E2.x - Bend.x, E2.y - Bend.y);
+      return true;
+    }
+  }
+
+  // Anywhere else: turn, scale and shift the whole layer.
+  const turn  = Math.atan2(B2.y - A2.y, B2.x - A2.x) - Math.atan2(B.y - A.y, B.x - A.x);
+  const scale = Math.hypot(B2.x - A2.x, B2.y - A2.y) / span;
+  let t = rotateTransformAbout(layer.transform, A.x, A.y, turn);
+  t = scaleTransformAbout(t, A.x, A.y, scale);
+  t = translateTransform(t, A2.x - A.x, A2.y - A.y);
+  // Into the layer's own transform object, not a new one, so everything
+  // holding the layer sees it (as figureCentroid.js setTransform does).
+  if (layer.transform) Object.assign(layer.transform, t); else layer.transform = t;
+  return true;
+} // end fitTwoWelds
 
 
 /* ------------------------------------------------------------
@@ -648,6 +753,32 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
       // first; a point between nails on the same spot is not a tied corner.
       const movedPoint = pointByN(figure, n);
       const sameLayer  = !!movedPoint && movedPoint.layer === m.layer && m.layer === layerIndex;
+
+      // A layer welded at two places whose partners have both moved follows
+      // both at once (Barry, 8 December): fitted through the two new places
+      // in one step, instead of following one weld and dropping the other.
+      if (!tiedHere && !sameLayer && !moved.has(mp.layer)) {
+        const second = secondMovedWeld(tabState, mp, queued);
+        if (second && fitTwoWelds(tabState, mp, second.point, second.target)) {
+          moved.set(mp.layer, { whole: true, handles: new Set() });
+          followed = true;
+          refreshPoints(tabState);
+          for (const q of [mp, second.point]) {
+            queued.add(q.n);
+            const now = pointByN(figure, q.n);
+            const was = layerBefore?.get(q.n);
+            queue.push({ n: q.n, dx: was ? now.x - was.x : dx, dy: was ? now.y - was.y : dy });
+          }
+          for (const [k, was] of layerBefore || []) {
+            if (queued.has(k)) continue;
+            const q = pointByN(figure, k);
+            if (!q) continue;
+            const kx = q.x - was.x, ky = q.y - was.y;
+            if (Math.hypot(kx, ky) > EPS) { queued.add(k); queue.push({ n: k, dx: kx, dy: ky }); }
+          }
+          continue;
+        }
+      }
 
       const didMove = tiedHere && memberHandle(tabState, mp) >= 0 ? followTiedHandle(tabState, mp, dx, dy)
                     : sameLayer ? followWithinLayer(tabState, mp, dx, dy, moved.get(layerIndex))
