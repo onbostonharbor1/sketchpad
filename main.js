@@ -22,34 +22,34 @@ import "./draw/drawRegular.js";
 import "./draw/drawEllipse.js";
 import "./draw/drawUnicorns.js";
 
-// === drawRegistry items ===
-import "./drawRegistry/circularParabola.js";
-import "./drawRegistry/circularParabolaMulti.js";
-import "./drawRegistry/cycloid.js";
-import "./drawRegistry/inEllipse.js";
-import "./drawRegistry/inverseStar.js";
-import "./drawRegistry/drawLine.js";
-import "./drawRegistry/linkedCircles.js";
-import "./drawRegistry/mysticRose.js";
-import "./drawRegistry/mysticRoseEllipse.js";
-import "./drawRegistry/parabola.js";
-import "./drawRegistry/parametrics.js";
-import "./drawRegistry/radiate.js";
-import "./drawRegistry/regularPolygon.js";
-import "./drawRegistry/regularPursuit.js";
+// === drawRegistry items === (one folder per Draw category since 8 December: drawRegistry/<category>/<key>.js)
+import "./drawRegistry/curve_stitch/circularParabola.js";
+import "./drawRegistry/curve_stitch/circularParabolaMulti.js";
+import "./drawRegistry/circles/cycloid.js";
+import "./drawRegistry/circles/inEllipse.js";
+import "./drawRegistry/curve_stitch/inverseStar.js";
+import "./drawRegistry/fundamental/drawLine.js";
+import "./drawRegistry/unicorns/linkedCircles.js";
+import "./drawRegistry/unicorns/mysticRose.js";
+import "./drawRegistry/unicorns/mysticRoseEllipse.js";
+import "./drawRegistry/fundamental/parabola.js";
+import "./drawRegistry/parametrics/parametrics.js";
+import "./drawRegistry/fundamental/radiate.js";
+import "./drawRegistry/curve_stitch/regularPolygon.js";
+import "./drawRegistry/pursuit/regularPursuit.js";
 // The curve library and the shape palette (draw/curves.js, draw/ringObject.js)
-import "./drawRegistry/rose.js";
-import "./drawRegistry/lissajous.js";
-import "./drawRegistry/epicycloid.js";
-import "./drawRegistry/hypocycloid.js";
-import "./drawRegistry/astroid.js";
-import "./drawRegistry/cardioid.js";
-import "./drawRegistry/limacon.js";
-import "./drawRegistry/superellipse.js";
-import "./drawRegistry/archimedeanSpiral.js";
-import "./drawRegistry/rectangle.js";
-import "./drawRegistry/polygon.js";
-import "./drawRegistry/ellipse.js";
+import "./drawRegistry/curves/rose.js";
+import "./drawRegistry/curves/lissajous.js";
+import "./drawRegistry/curves/epicycloid.js";
+import "./drawRegistry/curves/hypocycloid.js";
+import "./drawRegistry/curves/astroid.js";
+import "./drawRegistry/curves/cardioid.js";
+import "./drawRegistry/curves/limacon.js";
+import "./drawRegistry/curves/superellipse.js";
+import "./drawRegistry/curves/archimedeanSpiral.js";
+import "./drawRegistry/shapes/rectangle.js";
+import "./drawRegistry/shapes/polygon.js";
+import "./drawRegistry/shapes/ellipse.js";
 
 // Registry collector
 import "./drawRegistry/drawRegistry.js";

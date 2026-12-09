@@ -9,7 +9,7 @@
        then applying the saved params.
 =========================================================== */
 
-import "../../drawRegistry/rose.js";
+import "/drawRegistry/curves/rose.js";
 
 export function runPattern() {
   const entry = window.drawRegistry["rose"];

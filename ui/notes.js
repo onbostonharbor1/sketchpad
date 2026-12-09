@@ -6,7 +6,7 @@
    the file, or "" when the file has no real notes. The first comment
    is either a block comment or a run of leading double-slash lines. A first
    line that is only the file's own path (for example
-   "drawRegistry/cycloid.js") and lines made only of rule characters
+   "drawRegistry/circles/cycloid.js") and lines made only of rule characters
    (=, -, *) are dropped, so a file whose only header is its path
    counts as having no notes.
 

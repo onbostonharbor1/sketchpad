@@ -171,7 +171,7 @@ export function makeArchiveItem(handler) {
        on 6 December, S31: it is on every tab's caption menu now.)
 
    Arguments:
-     scriptPath - URL path of the source, e.g. "/drawRegistry/cycloid.js"
+     scriptPath - URL path of the source, e.g. "/drawRegistry/circles/cycloid.js"
      label      - display name for the popup title
    ------------------------------------------------------------ */
 export async function makeNotesItem(scriptPath, label) {

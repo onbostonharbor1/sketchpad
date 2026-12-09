@@ -76,8 +76,11 @@ path), say so and let him decide.
 
 - `ui/setUI.js`: tab activation. Decision order: needsUpdate, then init(true); else saved, then restore;
   else init(false). Tabs are TabSpecs (init, restore, action, subtabs, caption, text, sketchpad); the convention is in setUI.js's header (S10).
-- `drawRegistry/*.js`: one file per drawable object, each a singleton with `params`, `controls`, `init`,
-  `update`, `draw`. Assembled in `drawRegistry/drawRegistry.js`. For several independent copies (figure layers),
+- `drawRegistry/<category>/<key>.js` (since 8 December; the category is the folder, `drawRegistry.js` notes `entry.category` and
+  `entry.file` from the folders): one file per drawable object, each a singleton with `params`, `controls`, `init`,
+  `update`, `draw`. Assembled in `drawRegistry/drawRegistry.js`. Its pictures and saved settings are in
+  `drawRegistry/<category>/<key>/`; notes (title, status, Do not use in Figures) in `drawRegistry/<category>/manifest.json`
+  (`node/drawRegistryPaths.mjs` finds an object's folder from its key). For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.
 - `ui/controls`: `buildParameterControls(info, "tab-draw", true)` renders an object's sliders into `#action`.
 - `ui/interactor.js`: drag handles on `params.points` for one armed object at a time. A pressed handle is selected

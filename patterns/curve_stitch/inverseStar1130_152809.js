@@ -9,7 +9,7 @@
        then applying the saved params.
 =========================================================== */
 
-import "../../drawRegistry/inverseStar.js";
+import "/drawRegistry/curve_stitch/inverseStar.js";
 
 export function runPattern() {
   const entry = window.drawRegistry["inverseStar"];

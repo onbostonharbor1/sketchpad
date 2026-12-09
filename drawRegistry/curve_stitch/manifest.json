@@ -1,0 +1,26 @@
+[
+  {
+    "filename": "circularParabola",
+    "path": "circularParabola.js",
+    "title": "Circular Parabola",
+    "status": ""
+  },
+  {
+    "filename": "circularParabolaMulti",
+    "path": "circularParabolaMulti.js",
+    "title": "Circular Parabola (Multi)",
+    "status": ""
+  },
+  {
+    "filename": "inverseStar",
+    "path": "inverseStar.js",
+    "title": "Inverse Star",
+    "status": ""
+  },
+  {
+    "filename": "regularPolygon",
+    "path": "regularPolygon.js",
+    "title": "Regular Polygon",
+    "status": ""
+  }
+]

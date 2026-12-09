@@ -12,7 +12,7 @@
      Writes <folder>/images/thumb_<name>.png, replacing any older picture.
      The category folder must already exist; this never creates one. (The
      one exception is a Draw object's folder, which is made when the file
-     drawRegistry/<key>.js exists.)
+     drawRegistry/<category>/<key>.js exists.)
      Returns { status: "ok", path }.
 
    The folders and names are the ones ui/thumbnailSettings.js reads.
@@ -24,6 +24,7 @@ import path from "path";
 import { RequestError, assertSimpleName } from "./safePaths.mjs";
 import { assertFileName } from "./figureFiles.mjs";
 import { writeFileAtomicSync } from "./serviceFileHelpers.mjs";
+import { drawObjectDir } from "./drawRegistryPaths.mjs";
 
 const GALLERY_DOMAINS = ["Ideabook", "Patterns", "Scripts"];
 const MAX_PNG_BYTES   = 1024 * 1024;
@@ -39,7 +40,12 @@ export async function writeThumbnail(payload = {}) {
   assertFileName(name, "writeThumbnail: name");
 
   let categoryDir;
-  if (kind === "patterns" || kind === "figures" || kind === "drawRegistry") {
+  if (kind === "drawRegistry") {
+    // A Draw object's pictures: drawRegistry/<its category>/<key>/images
+    // (8 December; "category" here is the object's key).
+    categoryDir = drawObjectDir(category);
+    if (!categoryDir) throw new RequestError("writeThumbnail: no Draw object " + category);
+  } else if (kind === "patterns" || kind === "figures") {
     categoryDir = path.resolve("./" + kind, category);
   } else if (kind === "gallery") {
     if (!GALLERY_DOMAINS.includes(domain)) {
@@ -50,11 +56,9 @@ export async function writeThumbnail(payload = {}) {
     throw new RequestError("writeThumbnail: kind must be patterns, gallery, figures or drawRegistry");
   }
 
-  // A Draw object keeps its pictures in drawRegistry/<key>/images, but most
-  // have no such folder yet; it is made when the object's file exists.
-  if (kind === "drawRegistry" && !fs.existsSync(categoryDir) && fs.existsSync(path.resolve("./drawRegistry", category + ".js"))) {
-    fs.mkdirSync(categoryDir);
-  }
+  // A Draw object keeps its pictures in drawRegistry/<category>/<key>/images,
+  // but not every object has that folder yet; it is made here.
+  if (kind === "drawRegistry" && !fs.existsSync(categoryDir)) fs.mkdirSync(categoryDir);
   if (!fs.existsSync(categoryDir) || !fs.statSync(categoryDir).isDirectory()) {
     throw new RequestError("writeThumbnail: no such category folder: " + kind + "/" + category);
   }

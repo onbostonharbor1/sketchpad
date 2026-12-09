@@ -1,0 +1,56 @@
+[
+  {
+    "filename": "archimedeanSpiral",
+    "path": "archimedeanSpiral.js",
+    "title": "Archimedean Spiral",
+    "status": ""
+  },
+  {
+    "filename": "astroid",
+    "path": "astroid.js",
+    "title": "Astroid",
+    "status": ""
+  },
+  {
+    "filename": "cardioid",
+    "path": "cardioid.js",
+    "title": "Cardioid",
+    "status": ""
+  },
+  {
+    "filename": "epicycloid",
+    "path": "epicycloid.js",
+    "title": "Epicycloid",
+    "status": ""
+  },
+  {
+    "filename": "hypocycloid",
+    "path": "hypocycloid.js",
+    "title": "Hypocycloid",
+    "status": ""
+  },
+  {
+    "filename": "limacon",
+    "path": "limacon.js",
+    "title": "Limacon",
+    "status": ""
+  },
+  {
+    "filename": "lissajous",
+    "path": "lissajous.js",
+    "title": "Lissajous",
+    "status": ""
+  },
+  {
+    "filename": "rose",
+    "path": "rose.js",
+    "title": "Rose",
+    "status": ""
+  },
+  {
+    "filename": "superellipse",
+    "path": "superellipse.js",
+    "title": "Superellipse",
+    "status": ""
+  }
+]

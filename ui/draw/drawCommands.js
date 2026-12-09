@@ -158,9 +158,10 @@ export async function getDrawCaptionMenuItems(entry) {
   return [
     await makeHelpItem("draw", null),
     // S31 (6 December): the object's own file in drawRegistry/.
-    makeShowScriptItem({ isScript: !!registryKey, scriptPath: registryKey ? `/drawRegistry/${registryKey}.js` : "",
+    // Its path (drawRegistry/<category>/<key>.js) is entry.file (drawRegistry.js).
+    makeShowScriptItem({ isScript: !!registryKey, scriptPath: registryKey ? (window.drawRegistry[registryKey]?.file || "") : "",
                          filename: entry.name }, showScriptOffcanvas),
-    await makeNotesItem(registryKey ? `/drawRegistry/${registryKey}.js` : null, entry.name),
+    await makeNotesItem(registryKey ? (window.drawRegistry[registryKey]?.file || null) : null, entry.name),
     ...drawUndoMenuItems(uiState.draw.activeSubtab),     // S34: Edit, Undo, Redo
     { heading: "Object" },
     savePngItem,

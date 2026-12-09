@@ -272,24 +272,27 @@ function summaryLines(report) {
 } // end summaryLines
 
 /**
- * Performs text analysis on DrawRegistry files to extract metadata (id, status, name).
+ * The Draw objects that have a status. Since 8 December each object's file
+ * is drawRegistry/<category>/<key>.js and its status is in that category
+ * folder's manifest.json (an entry { path: "<key>.js", title, status }),
+ * not in the file.
  */
 async function processDrawRegistry(report, log) {
   if (!fs.existsSync(DRAW_REGISTRY)) return;
-  const files = listFilesByExt(DRAW_REGISTRY, ".js", { exclude: ["drawRegistry.js"] });
-  report.drawRegistry.scanned = files.length;
-
-  for (const file of files) {
-    const src = fs.readFileSync(path.join(DRAW_REGISTRY, file), "utf8");
-    const idM = src.match(/id\s*:\s*["']([^"']+)["']/);
-    const stM = src.match(/status\s*:\s*["']([^"']+)["']/);
-    const nmM = src.match(/name\s*:\s*["']([^"']+)["']/);
-
-    if (idM && stM) {
+  for (const category of fs.readdirSync(DRAW_REGISTRY, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+    const dir   = path.join(DRAW_REGISTRY, category);
+    const files = listFilesByExt(dir, ".js", {});
+    if (!files.length) continue;
+    report.drawRegistry.scanned += files.length;
+    let notes = [];
+    try { notes = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8")); } catch { notes = []; }
+    for (const entry of Array.isArray(notes) ? notes : []) {
+      if (!entry || !entry.status || !files.includes(entry.path)) continue;
+      const key = entry.path.replace(/\.js$/, "");
       report.drawRegistryStatus.push({
-        file, path: `/drawRegistry/${file}`,
-        title: nmM ? nmM[1] : file, status: stM[1],
-        sourceType: "drawRegistry", registryKey: idM[1]
+        file: entry.path, path: `/drawRegistry/${category}/${entry.path}`,
+        title: entry.title || key, status: entry.status,
+        sourceType: "drawRegistry", registryKey: key
       });
       report.drawRegistry.statusItems++;
     }

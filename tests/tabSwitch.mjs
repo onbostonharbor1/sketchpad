@@ -2508,7 +2508,7 @@ stage = "stepping view";
    Linked Circles. */
 stage = "draw delete secondary";
 {
-  const dir = "drawRegistry/linkedCircles/";
+  const dir = "drawRegistry/unicorns/linkedCircles/";   // drawRegistry/<category>/<key>/ since 8 December
   const hadManifest = fs.existsSync(dir + "manifest.json");
   const manifestBefore = hadManifest ? fs.readFileSync(dir + "manifest.json", "utf8") : null;
   const answers = ["zzDeleteMe", true, true];

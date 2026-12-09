@@ -9,7 +9,7 @@
        then applying the saved params.
 =========================================================== */
 
-import "../../drawRegistry/cycloid.js";
+import "/drawRegistry/circles/cycloid.js";
 
 export function runPattern() {
   const entry = window.drawRegistry["cycloid"];

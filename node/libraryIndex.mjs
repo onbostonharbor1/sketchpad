@@ -52,7 +52,7 @@ export const LIBRARIES = {
   "utilities/Lab":    SCRIPTS,
   "utilities/Tools":  SCRIPTS,
   "figures":          JSONS,
-  "drawRegistry":     JSONS
+  "drawRegistry":     SCRIPTS     // drawRegistry/<category>/<key>.js since 8 December
 };
 
 const NOT_CATEGORIES = new Set(["images", "scripts", "archive", "System Volume Information"]);
@@ -110,8 +110,7 @@ export async function listLibrary(payload = {}) {
   const categories = [], items = [];
   for (const c of categoriesOf(baseAbs)) {
     const list = itemsOf(path.join(baseAbs, c), LIBRARIES[basedir]);
-    // A folder not in directoryRegistry.json is a category only if it holds items
-    // (drawRegistry/<object>/images, made by the thumbnail tools, is not).
+    // A folder not in directoryRegistry.json is a category only if it holds items.
     if (!list.length && !(Array.isArray(listed) && listed.includes(c))) continue;
     categories.push(c);
     items.push(list);
@@ -133,7 +132,7 @@ export async function listLibrary(payload = {}) {
               items: [ { file, path: "/patterns/polar/polar1.js", title, status } ] }
    =========================================================== */
 const HOME_LIBRARIES = ["patterns", "gallery/Scripts", "gallery/Ideabook", "gallery/Patterns",
-                        "utilities/Lab", "utilities/Tools", "figures"];
+                        "utilities/Lab", "utilities/Tools", "figures", "drawRegistry"];
 
 /* listHomeItems: the request (see the header above). */
 export async function listHomeItems() {
@@ -143,8 +142,15 @@ export async function listHomeItems() {
     for (const category of categoriesOf(baseAbs)) {
       for (const entry of itemsOf(path.join(baseAbs, category), LIBRARIES[basedir])) {
         if (!entry.status) continue;
-        out.push({ file: entry.filename || entry.file || "unknown", path: "/" + basedir + "/" + category + "/" + entry.path,
-                   title: entry.title || entry.filename || "Untitled", status: entry.status });
+        const item = { file: entry.filename || entry.file || "unknown", path: "/" + basedir + "/" + category + "/" + entry.path,
+                       title: entry.title || entry.filename || "Untitled", status: entry.status };
+        // A Draw object (since 8 December its status is in its category's
+        // manifest): Home opens it in Draw by its registry key.
+        if (basedir === "drawRegistry") {
+          item.sourceType  = "drawRegistry";
+          item.registryKey = String(entry.path).replace(/\.js$/, "");
+        }
+        out.push(item);
       }
     }
   }

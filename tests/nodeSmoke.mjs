@@ -177,17 +177,17 @@ check("writeHelpFile valid", r.status === 200 && exists("help", "test", "ok.html
 r = await call("writePatternThumbnail", { category: cat, filename: "zzthumb", pngBase64: "iVBORw0KGgo=" });
 check("writePatternThumbnail valid", r.status === 200 && exists("patterns", cat, "images", "thumb_zzthumb.png"), "status " + r.status + " " + (r.json && r.json.error));
 r = await call("saveSecondaryObject", { primaryId: "parabola", name: "smoke1", payload: { a: 1 }, thumbBase64: "AAAA" });
-check("saveSecondaryObject valid", r.status === 200 && exists("drawRegistry", "parabola", "smoke1.json"), "status " + r.status + " " + (r.json && r.json.error));
+check("saveSecondaryObject valid", r.status === 200 && exists("drawRegistry", "fundamental", "parabola", "smoke1.json"), "status " + r.status + " " + (r.json && r.json.error));
 // An object whose folder already exists (cycloid has images/) gets its ">" button too.
 r = await call("saveSecondaryObject", { primaryId: "cycloid", name: "smokeC", payload: { a: 1 }, thumbBase64: "AAAA" });
 r = await call("getPrimaryObjectsWithSecondaries", {});
 check("getPrimaryObjectsWithSecondaries finds an object whose folder already existed", r.status === 200 && r.json.ids.includes("cycloid") && r.json.ids.includes("parabola"), JSON.stringify(r.json));
 // Delete Secondary: file, picture and entry go; the last one takes the ">" with it.
 r = await call("deleteSecondaryObject", { primaryId: "cycloid", filename: "smokeC.json" });
-const cycManifest = JSON.parse(fs.readFileSync(path.join(scratch, "drawRegistry", "cycloid", "manifest.json"), "utf8"));
+const cycManifest = JSON.parse(fs.readFileSync(path.join(scratch, "drawRegistry", "circles", "cycloid", "manifest.json"), "utf8"));
 check("deleteSecondaryObject: file, picture and entry gone, nothing archived",
-  r.status === 200 && r.json.remaining === 0 && !exists("drawRegistry", "cycloid", "smokeC.json") && !exists("drawRegistry", "cycloid", "images", "thumb_smokeC.png")
-  && !exists("drawRegistry", "cycloid", "archive", "smokeC.json") && !cycManifest.some((e) => e.filename === "smokeC"), "status " + r.status + " " + JSON.stringify(r.json));
+  r.status === 200 && r.json.remaining === 0 && !exists("drawRegistry", "circles", "cycloid", "smokeC.json") && !exists("drawRegistry", "circles", "cycloid", "images", "thumb_smokeC.png")
+  && !exists("drawRegistry", "circles", "cycloid", "archive", "smokeC.json") && !cycManifest.some((e) => e.filename === "smokeC"), "status " + r.status + " " + JSON.stringify(r.json));
 r = await call("getPrimaryObjectsWithSecondaries", {});
 check("after deleting the last one, the object has no saved settings", r.status === 200 && !r.json.ids.includes("cycloid"), JSON.stringify(r.json));
 r = await call("deleteSecondaryObject", { primaryId: "cycloid", filename: "smokeC.json" });
@@ -197,7 +197,7 @@ check("readSecondaryObject valid", r.status === 200 && r.json.content && r.json.
 r = await call("getSecondaryManifest", { primaryId: "parabola" });
 check("getSecondaryManifest lists it", r.status === 200 && JSON.stringify(r.json.manifest).includes("smoke1"), "status " + r.status);
 r = await call("archiveSecondaryObject", { primaryId: "parabola", filename: "smoke1.json" });
-check("archiveSecondaryObject valid", r.status === 200 && exists("drawRegistry", "parabola", "archive", "smoke1.json"), "status " + r.status + " " + (r.json && r.json.error));
+check("archiveSecondaryObject valid", r.status === 200 && exists("drawRegistry", "fundamental", "parabola", "archive", "smoke1.json"), "status " + r.status + " " + (r.json && r.json.error));
 const manifestPath = path.join(scratch, "patterns", cat, "manifest.json");
 const entry = JSON.parse(fs.readFileSync(manifestPath, "utf8")).find(e => e && e.path && exists("patterns", cat, e.path));
 if (entry) {
@@ -230,7 +230,7 @@ check("archiveItem a third time: stray_v3.js", r.status === 200 && r.json.archiv
 r = await call("saveSecondaryObject", { primaryId: "parabola", name: "smoke1", payload: { a: 2 }, thumbBase64: "AAAA" });
 r = await call("archiveSecondaryObject", { primaryId: "parabola", filename: "smoke1.json" });
 check("archiveSecondaryObject same name again: smoke1_v2.json, the first kept",
-  r.status === 200 && r.json.archivedAs === "smoke1_v2.json" && exists("drawRegistry", "parabola", "archive", "smoke1.json"), "status " + r.status + " " + JSON.stringify(r.json));
+  r.status === 200 && r.json.archivedAs === "smoke1_v2.json" && exists("drawRegistry", "fundamental", "parabola", "archive", "smoke1.json"), "status " + r.status + " " + JSON.stringify(r.json));
 
 /* ---- 5b. more happy paths: the other writers, manifest edit, logs, and the dispatcher table ---- */
 r = await call("writePatternFromDrawRegistry", { category: cat, idName: "zzscript", scriptText: "// smoke\n", thumbBase64: "AAAA" });
@@ -413,7 +413,7 @@ check("writeThumbnail: figures picture is written", r.status === 200 && exists("
 r = await call("writeThumbnail", { kind: "gallery", domain: "Scripts", category: fs.readdirSync(path.join(scratch, "gallery", "Scripts"), { withFileTypes: true }).find((e) => e.isDirectory()).name, name: "Smoke thumb", pngBase64: PNG_1PX });
 check("writeThumbnail: gallery picture is written", r.status === 200 && r.json.status === "ok", "status " + r.status + " " + JSON.stringify(r.json));
 r = await call("writeThumbnail", { kind: "drawRegistry", category: "cycloid", name: "cycloid", pngBase64: PNG_1PX });
-check("writeThumbnail: a Draw object's folder is made", r.status === 200 && exists("drawRegistry", "cycloid", "images", "thumb_cycloid.png"), "status " + r.status + " " + JSON.stringify(r.json));
+check("writeThumbnail: a Draw object's folder is made", r.status === 200 && exists("drawRegistry", "circles", "cycloid", "images", "thumb_cycloid.png"), "status " + r.status + " " + JSON.stringify(r.json));
 for (const [label, payload] of [
   ["not a PNG",            { kind: "patterns", category: patCat2, name: "x", pngBase64: Buffer.from("hello world, not a png").toString("base64") }],
   ["category ..",          { kind: "patterns", category: "..", name: "x", pngBase64: PNG_1PX }],

@@ -34,7 +34,7 @@
        so a disc can sit on any of them.
 
    The spec:
-     { name, id, category, description, tags,
+     { name, id, description, tags,
        points(c, r, n, params),      the curve's points (draw/curves.js)
        closed: true,                 false for an open curve (the spiral)
        params:   { ... },            the object's own settings and defaults
@@ -86,7 +86,6 @@ export function makeRingObject(spec) {
     id:          spec.id,
     version:     1,                        // whole numbers; raise when params change meaning
     handleNames: ["center", "size"],
-    category:    spec.category,
     firstOrder:  true,
     source:      "internal",
     tags:        spec.tags || [],

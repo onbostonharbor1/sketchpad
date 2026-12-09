@@ -9,7 +9,7 @@
        then applying the saved params.
 =========================================================== */
 
-import "../../drawRegistry/inEllipse.js";
+import "/drawRegistry/circles/inEllipse.js";
 
 export function runPattern() {
   const entry = window.drawRegistry["inEllipse"];

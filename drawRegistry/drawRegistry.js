@@ -1,4 +1,17 @@
 // drawRegistry/drawRegistry.js
+// The registry: every Draw object under its permanent key (saved figures and
+// patterns refer to these keys, so they never change).
+//
+// Category (8 December): each object's file sits in a folder named for its
+// Draw category, drawRegistry/<category>/<key>.js, so the category is the
+// folder, as everywhere else in Sketchpad; no file states its own. Below,
+// import.meta.glob (a Vite feature) lists the files in those folders without
+// loading them, and each entry is given:
+//   entry.category  the folder its file is in
+//   entry.file      its path, e.g. "/drawRegistry/fundamental/parabola.js"
+//                   (Show Script, Notes, Reset and Save as Pattern use it)
+// A file in a category folder that is not imported in main.js (boxes.js, a
+// test object) is listed by the glob but has no entry, so nothing happens.
 window.drawRegistry = Object.assign(
   {},
   {
@@ -31,3 +44,14 @@ window.drawRegistry = Object.assign(
     ellipse:            window.drawRegistry_ellipse,
   }
 );
+
+
+const registryFiles = import.meta.glob("./*/*.js");   // { "./fundamental/parabola.js": loader, ... }
+for (const relative of Object.keys(registryFiles)) {
+  const [, category, fileName] = relative.split("/");
+  const key = fileName.replace(/\.js$/, "");
+  const entry = window.drawRegistry[key];
+  if (!entry) continue;
+  entry.category = category;
+  entry.file     = "/drawRegistry/" + category + "/" + fileName;
+}

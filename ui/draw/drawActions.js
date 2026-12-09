@@ -159,11 +159,11 @@ export async function resetActiveDrawObject() {
   const globalName = Object.keys(window).find((name) => name.startsWith("drawRegistry_") && window[name] === original);
   if (!globalName) throw new Error("Reset: no drawRegistry_ global for " + key);
   const oldGlobal  = window[globalName];
-  await import(/* @vite-ignore */`/drawRegistry/${key}.js?t=${Date.now()}`);
+  await import(/* @vite-ignore */`${original.file}?t=${Date.now()}`);   // entry.file: drawRegistry.js
   const reloaded = window[globalName];
   window[globalName]       = oldGlobal;
   window.drawRegistry[key] = original;
-  if (!reloaded || !reloaded.params) throw new Error("Reset: reloading /drawRegistry/" + key + ".js gave no params");
+  if (!reloaded || !reloaded.params) throw new Error("Reset: reloading " + original.file + " gave no params");
 
   const fresh = makeDrawInstance(original, reloaded.params);   // a private copy with the defaults
   info.drawRegistry  = fresh;

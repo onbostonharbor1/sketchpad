@@ -10,13 +10,15 @@ import fs from "fs";
 import path from "path";
 import { assertSimpleName, RequestError } from "./safePaths.mjs";
 import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, freeFileName } from "./serviceFileHelpers.mjs";
+import { drawRegistryRoot, drawCategories, drawObjectDir } from "./drawRegistryPaths.mjs";
 
 
 /* ===========================================================
    TASK: saveSecondaryObject
 
    Saves one set of Draw settings (a secondary object) as JSON plus a
-   thumbnail under drawRegistry/<primaryId>/, and adds it to that
+   thumbnail under drawRegistry/<category>/<primaryId>/ (drawObjectDir,
+   drawRegistryPaths.mjs, since 8 December), and adds it to that
    folder's manifest. Also updates drawRegistry/directoryRegistry.json
    when it creates a new primaryId directory for the first time.
 =========================================================== */
@@ -32,10 +34,11 @@ export async function saveSecondaryObject(payload = {}) {
   if (!jsonContent) throw new Error("saveSecondaryObject: payload (json) missing");
   if (!thumbBase64) throw new Error("saveSecondaryObject: thumbBase64 missing");
 
-  const registryRoot = path.resolve("./drawRegistry");
+  const registryRoot = drawRegistryRoot();
+  const primaryDir   = drawObjectDir(primaryId);
+  if (!primaryDir) throw new RequestError("saveSecondaryObject: no Draw object " + primaryId);
 
   // Check if this is a new primaryId (directory doesn't exist yet)
-  const primaryDir = path.join(registryRoot, primaryId);
   const isNewPrimaryId = !fs.existsSync(primaryDir);
 
   if (isNewPrimaryId) {
@@ -132,8 +135,8 @@ export async function archiveSecondaryObject(payload = {}) {
   assertSimpleName(primaryId, "archiveSecondaryObject: primaryId");
   assertSimpleName(filename, "archiveSecondaryObject: filename");
 
-  const registryRoot = path.resolve("./drawRegistry");
-  const primaryDir = path.join(registryRoot, primaryId);
+  const primaryDir = drawObjectDir(primaryId);
+  if (!primaryDir) throw new RequestError("archiveSecondaryObject: no Draw object " + primaryId);
   const srcPath = path.join(primaryDir, filename);
 
   if (!fs.existsSync(srcPath)) throw new Error("File not found: " + srcPath);
@@ -177,7 +180,8 @@ export async function deleteSecondaryObject(payload = {}) {
   assertSimpleName(primaryId, "deleteSecondaryObject: primaryId");
   assertSimpleName(filename, "deleteSecondaryObject: filename");
 
-  const primaryDir = path.join(path.resolve("./drawRegistry"), primaryId);
+  const primaryDir = drawObjectDir(primaryId);
+  if (!primaryDir) throw new RequestError("deleteSecondaryObject: no Draw object " + primaryId);
   const jsonPath   = path.join(primaryDir, filename);
   if (!fs.existsSync(jsonPath)) throw new RequestError("deleteSecondaryObject: file not found: " + primaryId + "/" + filename);
 
@@ -209,8 +213,8 @@ export async function getSecondaryManifest(payload = {}) {
   const primaryId = payload.primaryId;
   assertSimpleName(primaryId, "getSecondaryManifest: primaryId");
 
-  const registryRoot = path.resolve("./drawRegistry");
-  const manifestPath = path.join(registryRoot, primaryId, "manifest.json");
+  const primaryDir   = drawObjectDir(primaryId);
+  const manifestPath = path.join(primaryDir || "", "manifest.json");
 
   let manifest = [];
   if (fs.existsSync(manifestPath)) {
@@ -238,16 +242,21 @@ export async function getPrimaryObjectsWithSecondaries() {
   // that list gained a name only when Save created the folder, so an object
   // whose folder already existed (for its picture, images/) never got its
   // ">" button (30 November 2026).
-  const registryRoot = path.resolve("./drawRegistry");
+  // Since 8 December the object folders are one level down, inside their
+  // category folders (drawRegistryPaths.mjs).
+  const registryRoot = drawRegistryRoot();
   const withSecondaries = [];
-  for (const dirent of fs.readdirSync(registryRoot, { withFileTypes: true })) {
-    if (!dirent.isDirectory()) continue;
-    const manifestPath = path.join(registryRoot, dirent.name, "manifest.json");
-    if (!fs.existsSync(manifestPath)) continue;
-    try {
-      const m = readJsonFileSync(manifestPath);
-      if (Array.isArray(m) && m.length > 0) withSecondaries.push(dirent.name);
-    } catch {}
+  for (const category of drawCategories()) {
+    const categoryDir = path.join(registryRoot, category);
+    for (const dirent of fs.readdirSync(categoryDir, { withFileTypes: true })) {
+      if (!dirent.isDirectory()) continue;
+      const manifestPath = path.join(categoryDir, dirent.name, "manifest.json");
+      if (!fs.existsSync(manifestPath)) continue;
+      try {
+        const m = readJsonFileSync(manifestPath);
+        if (Array.isArray(m) && m.length > 0) withSecondaries.push(dirent.name);
+      } catch {}
+    }
   }
   withSecondaries.sort();
 
@@ -269,8 +278,9 @@ export async function readSecondaryObject(payload = {}) {
   assertSimpleName(primaryId, "readSecondaryObject: primaryId");
   assertSimpleName(filename, "readSecondaryObject: filename");
 
-  const registryRoot = path.resolve("./drawRegistry");
-  const filePath = path.join(registryRoot, primaryId, filename);
+  const primaryDir = drawObjectDir(primaryId);
+  if (!primaryDir) throw new Error("readSecondaryObject: no Draw object " + primaryId);
+  const filePath = path.join(primaryDir, filename);
 
   if (!fs.existsSync(filePath)) throw new Error("File not found: " + filePath);
 

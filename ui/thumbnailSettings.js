@@ -15,7 +15,7 @@
      Patterns       /patterns/<category>/images/
      Gallery        /gallery/<Ideabook|Patterns|Scripts>/<category>/images/
      Figures        /figures/<category>/images/
-     Draw objects   /drawRegistry/<key>/images/    (thumb_<key>.png)
+     Draw objects   /drawRegistry/<category>/<key>/images/    (thumb_<key>.png)
 
    Exports:
      THUMB_FILE_SIZE, THUMB_MIN_SIZE, THUMB_MAX_SIZE
@@ -123,7 +123,10 @@ export function figureThumb(category, name) {
 
 /* drawThumb: where a Draw object's thumbnail picture is. */
 export function drawThumb(key) {
-  return "/drawRegistry/" + enc(key) + "/images/thumb_" + enc(key) + ".png";
+  // drawRegistry/<category>/<key>/images since 8 December (the category is
+  // the folder the object's file is in; drawRegistry.js notes it on the entry).
+  const category = window.drawRegistry?.[key]?.category || "";
+  return "/drawRegistry/" + enc(category) + "/" + enc(key) + "/images/thumb_" + enc(key) + ".png";
 }
 
 

@@ -262,8 +262,10 @@ function createPatternScriptTextFromDrawRegistry(spec) {
   lines.push("=========================================================== */");
   lines.push("");
 
-  // Patterns/<cat>/<file>.js -> ../../drawRegistry/<idName>.js
-  lines.push(`import "../../drawRegistry/${idName}.js";`);
+  // The object's own file, by its path from the top of the project:
+  // /drawRegistry/<category>/<idName>.js since 8 December (entry.file).
+  const registryFile = window.drawRegistry?.[idName]?.file || ("/drawRegistry/" + idName + ".js");
+  lines.push(`import "${registryFile}";`);
   lines.push("");
 
   lines.push("export function runPattern() {");

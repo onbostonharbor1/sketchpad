@@ -352,7 +352,9 @@ export async function showSecondaryOffcanvas(primaryId) {
       bodyHtml: `<div id="secondaryThumbGrid">Loading thumbnails...</div>`
     });
 
-    const buildSrc = (item) => `/drawRegistry/${primaryId}/${item.thumb}`;
+    // The object's folder: drawRegistry/<category>/<key> since 8 December.
+    const objectFolder = `/drawRegistry/${window.drawRegistry[primaryId]?.category || ""}/${primaryId}`;
+    const buildSrc = (item) => `${objectFolder}/${item.thumb}`;
 
     const onClick = async (item, idx) => {
       await loadSecondaryObjectInTab(primaryId, item, list, idx);
