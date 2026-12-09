@@ -79,7 +79,7 @@ export async function run({ page, problems, newFigure }) {
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     const line = (a, b) => insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: a, pt2: b, midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, points: [] } });
+      pt1: a, pt2: b, midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, numPoints: 2, points: [] } });
     line({ x: 100, y: 100 }, { x: 500, y: 500 });
     line({ x: 100, y: 500 }, { x: 500, y: 100 });
     selectLayer(tab, 1);

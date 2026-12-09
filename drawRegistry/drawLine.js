@@ -36,7 +36,8 @@ window.drawRegistry_line = {
     midpoint:  { x: 300, y: 300 },
     color:     "#0044cc",
     lineWidth: 2,
-    numPoints: 2,        // S38: points along the line, ends included
+    numPoints: 16,       // S38: points along the line, ends included (16 since 8 December: with only its ends a Line has
+                         // nothing to weld to where it crosses something; a Line saved without a count still gets 2, below)
     scale:     1,        // S38: Size, a one-time move of the ends (back to 1 when opened)
     rotate:    0,        // S38: Turn in degrees, likewise (back to 0)
     points:    [] // [0]=pt1, [1]=pt2, [2]=midpoint for the overlay system
