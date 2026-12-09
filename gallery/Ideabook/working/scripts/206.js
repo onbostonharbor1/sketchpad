@@ -14,20 +14,20 @@ export const scriptInfo = {
   title: "Six variations on a circle",
   params: {
     size: 95,
-    nails: 120,
+    steps: 120,
     lineWidth: 0.4
   },
   controls: {
     size: { widget: "range", label: "Each circle", min: 40, max: 150, step: 5 },
-    nails: { widget: "range", label: "Nails", min: 12, max: 360, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 12, max: 360, step: 1 },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle(), g = p.size * 2.3, col = { color: "#6b5b4b", lineWidth: p.lineWidth };
     const at = (k) => P(c.x + ((k % 3) - 1) * g, c.y + (Math.floor(k / 3) - 0.5) * g);
-    [2, 3, 4].forEach((f, k) => timesTable(circlePoints(at(k), p.size, p.nails), { ...col, factor: f }));
-    [0.5, 1, 1.5].forEach((t, k) => stitchWith(circlePoints(at(k + 3), p.size, p.nails),
-      spiralPoints(at(k + 3), p.size * 0.1, p.size * 0.7, t, p.nails - 1), col));
+    [2, 3, 4].forEach((f, k) => timesTable(circlePoints(at(k), p.size, p.steps), { ...col, factor: f }));
+    [0.5, 1, 1.5].forEach((t, k) => stitchWith(circlePoints(at(k + 3), p.size, p.steps),
+      spiralPoints(at(k + 3), p.size * 0.1, p.size * 0.7, t, p.steps - 1), col));
   }
 };
 

@@ -26,7 +26,7 @@ export const scriptInfo = {
     a: 1,
     b: 1,
     steps: 500,
-    userScale: 150,
+    scale: 150,
     color: "#ff33aa",
     lineWidth: 2,
     alpha: 0.9,
@@ -41,7 +41,7 @@ export const scriptInfo = {
     a: { widget: "range", label: "Width (a)", min: 0.1, max: 2, step: 0.1 },
     b: { widget: "range", label: "Height (b)", min: 0.1, max: 2, step: 0.1 },
     steps: { widget: "range", label: "Resolution", min: 50, max: 2000, step: 50 },
-    userScale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
+    scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
     color: { widget: "color", label: "Color" },
     alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 },
     showPoints: { widget: "checkbox", label: "Show Stitches (Points)" }
@@ -74,7 +74,7 @@ scriptInfo.redrawHandler = function() {
   const a = Number(p.a);
   const b = Number(p.b);
   const steps = Math.floor(Number(p.steps));
-  const scale = Number(p.userScale);
+  const scale = Number(p.scale);
 
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 

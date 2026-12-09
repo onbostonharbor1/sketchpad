@@ -9,7 +9,7 @@
    ---------------------------------------
    - translateXFrac / translateYFrac  (canvas placement)
    - cx, cy, rotation
-   - turns, points, startRadius, tightness
+   - turns, steps, startRadius, tightness
    - drawSpiral, spiralWidth, spiralColor
    - fillShell, shellThickness, shellColor
    - ribs, interval, ribEvery, ribAlpha, ribWidth, ribColor
@@ -65,10 +65,10 @@ export const scriptInfo = {
 
     cx:            { label: "Center X",   widget: "range", min: -1000, max: 1000, step: 1,      default: 50 },
     cy:            { label: "Center Y",   widget: "range", min: -1000, max: 1000, step: 1,      default: 150 },
-    rotation:      { label: "Rotation (radians)",   widget: "range", min: -6.283, max: 6.283, step: 0.01, default: -Math.PI * 0.25 },
+    rotation:      { label: "Rotation (°)",   widget: "range", unit: "radians", min: -360, max: 360, step: 1, default: -Math.PI * 0.25 },
 
     turns:         { label: "Turns",      widget: "range", min: 0.25, max: 10.0, step: 0.05, default: 4.0 },
-    points:        { label: "Points",     widget: "range", min: 50,   max: 8000, step: 10,   default: 1600 },
+    steps:         { label: "Steps",     widget: "range", min: 50,   max: 8000, step: 10,   default: 1600 },
 
     startRadius:   { label: "Start Radius", widget: "range", min: 0.1, max: 200, step: 0.1,  default: 4 },
     tightness:     { label: "Tightness",    widget: "range", min: 0.01, max: 1.0, step: 0.01, default: 0.30 },
@@ -109,7 +109,7 @@ export const scriptInfo = {
     rotation: -Math.PI * 0.25,
 
     turns: 4.0,
-    points: 1600,
+    steps: 1600,
 
     startRadius: 4,
     tightness: 0.30,
@@ -229,7 +229,7 @@ function doUpdate(info, params) {
   }
 
   // enforce integer-ish fields (range widgets deliver numbers but not necessarily ints)
-  t.points      = Math.floor(t.points);
+  t.steps       = Math.floor(t.steps);
   t.interval    = Math.floor(t.interval);
   t.ribEvery    = Math.floor(t.ribEvery);
   t.maxChambers = Math.floor(t.maxChambers);
@@ -347,7 +347,7 @@ function drawNautilus(ctx, thing) {
   const theta0 = 0;
   const theta1 = thing.turns * Math.PI * 2;
 
-  const N = Math.max(2, Math.floor(thing.points));
+  const N = Math.max(2, Math.floor(thing.steps));
   const pts = new Array(N);
 
   // --- generate spiral points r = a * e^(bθ)

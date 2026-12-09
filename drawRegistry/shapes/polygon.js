@@ -21,6 +21,6 @@ window.drawRegistry_polygon = makeRingObject({
   closed:      true,
   params:      { sides: 5 },
   controls:    {
-      sides: { widget: "range", min: 3, max: 24, step: 1, label: "Sides:" }
+      sides: { widget: "range", min: 3, max: 24, step: 1, label: "Sides" }
   }
 });

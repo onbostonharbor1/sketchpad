@@ -42,19 +42,19 @@ export const scriptInfo = {
 
 
   controls: {
-    startColor: { widget: "color", label: "Start color:" },
-    endColor:   { widget: "color", label: "End color:" },
+    startColor: { widget: "color", label: "Start color" },
+    endColor:   { widget: "color", label: "End color" },
 
     space: {
       widget:  "select",
-      label:   "Space:",
+      label:   "Space",
       options: ["rgb", "hsl"],
       default: "rgb"
     },
 
     alpha: {
       widget: "range",
-      label:  "Transparency:",
+      label:  "Transparency",
       min:    0,
       max:    1,
       step:   0.01
@@ -62,7 +62,7 @@ export const scriptInfo = {
 
     steps: {
       widget: "range",
-      label:  "Steps:",
+      label:  "Steps",
       min:    2,
       max:    64,
       step:   1

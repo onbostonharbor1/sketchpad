@@ -34,7 +34,7 @@ export const scriptInfo = {
     colorize: false,
     drawRose: true,
     showDots: false,    // New: dots toggle
-    userScale: 1.0,
+    scale: 1.0,
     colorMaurer: "#ffffff",
     colorRose: "#ff0000",
     colorBg: "#000000"
@@ -62,7 +62,7 @@ export const scriptInfo = {
     d: { widget: "range", label: "Overlapping (d)", min: 0.1, max: 30, step: 0.01 },
     maurer: { widget: "range", label: "Maurer Step", min: 0, max: 360, step: 1 },
     size: { widget: "range", label: "Size", min: 5, max: 1000, step: 1 },
-    rotate: { widget: "range", label: "Rotation (radians)", min: 0, max: 6.3, step: 0.01 },
+    rotate: { widget: "range", unit: "radians", label: "Rotation (°)", min: 0, max: 360, step: 1 },
     gg: { widget: "range", label: "Expansion (gg)", min: 0, max: 500, step: 1 },
     lineWidth: { widget: "range", label: "Line width", min: 0.1, max: 5, step: 0.1 },
     alpha: { widget: "range", label: "Transparency", min: 0.01, max: 1.0, step: 0.01 },
@@ -73,7 +73,7 @@ export const scriptInfo = {
     colorMaurer: { widget: "color", label: "Maurer Color" },
     colorRose: { widget: "color", label: "Rose Color" },
     colorBg: { widget: "color", label: "Background" },
-    userScale: { widget: "range", label: "Scale Factor", min: 0.1, max: 2.0, step: 0.05 },
+    scale: { widget: "range", label: "Scale", min: 0.1, max: 2.0, step: 0.05 },
     randomize: { widget: "button", label: "Randomize", action: "randomizeAction", fullRow: true, redraw: true },
     save: { widget: "button", label: "Save Image", action: "saveAction", fullRow: true, redraw: false }
   }
@@ -98,7 +98,7 @@ scriptInfo.redrawHandler = function() {
 
   ctx.save();
   ctx.translate(xStart, yStart);
-  ctx.scale(p.userScale, p.userScale);
+  ctx.scale(p.scale, p.scale);
   ctx.translate(-xStart, -yStart);
 
   // Apply global alpha for line accumulation

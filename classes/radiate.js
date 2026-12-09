@@ -20,4 +20,8 @@ export class Radiate {
     // Assign all merged properties to this instance
     Object.assign(this, merged);
   }
+
+  // steps is another name for numSteps (9 December; see StringThing in classes.js).
+  get steps()  { return this.numSteps; }
+  set steps(v) { this.numSteps = v; }
 }  // end Radiate

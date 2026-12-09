@@ -246,11 +246,11 @@ export const scriptInfo = {
     },
 
     lissDelta: {
-      widget: "range",
-      label: "Lissajous delta (phase)",
+      widget: "range", unit: "radians",
+      label: "Lissajous delta (phase) (°)",
       min: 0,
-      max: Math.PI * 2,
-      step: 0.01
+      max: 360,
+      step: 1
     }
   },
 

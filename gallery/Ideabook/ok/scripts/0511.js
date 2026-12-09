@@ -14,28 +14,26 @@ export const scriptInfo = {
   title: "Nautilus (logarithmic spiral)",
   params: {
     size: 280,
-    steps: 16,
     color: "#c9d1d9",
     lineWidth: 0.5,
     background: "#0b1322",
-    nails: 160,
+    steps: 160,
     growth: 0.17,
     offset: 40
   },
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    nails: { widget: "range", label: "Points", min: 20, max: 400, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 },
     growth: { widget: "range", label: "Growth", min: 0.05, max: 0.4, step: 0.01 },
     offset: { widget: "range", label: "Chord skip", min: 1, max: 120, step: 1 }
   },
   draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
+    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
     const pts = [];
-    for (let i = 0; i < p.nails; i++) {
-      const a = i * 0.12, rad = r * Math.exp(-p.growth * (p.nails - i) * 0.12);
+    for (let i = 0; i < p.steps; i++) {
+      const a = i * 0.12, rad = r * Math.exp(-p.growth * (p.steps - i) * 0.12);
       pts.push(P(c.x + rad * Math.cos(a), c.y + rad * Math.sin(a)));
     }
     polyline(pts, col);

@@ -15,13 +15,13 @@ export const scriptInfo = {
   params: {
     iterations: 8000,
     sigma: 10, rho: 28, beta: 2.666,
-    dt: 0.01, userScale: 15,
+    dt: 0.01, scale: 15,
     color: "#00ff88", alpha: 0.5
   },
   controls: {
     iterations: { widget: "range", label: "Length", min: 1000, max: 30000, step: 1000 },
     rho: { widget: "range", label: "Rho (Shape)", min: 1, max: 50, step: 1 },
-    userScale: { widget: "range", label: "Zoom", min: 5, max: 40, step: 1 },
+    scale: { widget: "range", label: "Scale", min: 5, max: 40, step: 1 },
     color: { widget: "color", label: "Color" }
   }
 };
@@ -29,7 +29,7 @@ export const scriptInfo = {
 scriptInfo.redrawHandler = function() {
   const p = scriptInfo.params;
   const dt = Number(p.dt);
-  const scale = Number(p.userScale);
+  const scale = Number(p.scale);
 
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 

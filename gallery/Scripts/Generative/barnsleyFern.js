@@ -23,7 +23,7 @@ export const scriptInfo = {
     dotSize: 0.5,
     color: "#32cd32",
     alpha: 0.5,
-    userScale: 60,
+    scale: 60,
     yOffset: 40
   },
 
@@ -31,7 +31,7 @@ export const scriptInfo = {
     iterations: { widget: "range", label: "Density", min: 1000, max: 50000, step: 1000 },
     mutation: { widget: "range", label: "Mutation Strength", min: -0.1, max: 0.1, step: 0.005 },
     dotSize: { widget: "range", label: "Leaflet Size", min: 0.1, max: 2, step: 0.1 },
-    userScale: { widget: "range", label: "Zoom", min: 10, max: 150, step: 5 },
+    scale: { widget: "range", label: "Scale", min: 10, max: 150, step: 5 },
     yOffset: { widget: "range", label: "Vertical Shift", min: 0, max: 200, step: 5 },
     color: { widget: "color", label: "Color" },
     alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 }
@@ -48,7 +48,7 @@ scriptInfo.redrawHandler = function() {
   const p = scriptInfo.params;
   const iters = Number(p.iterations);
   const dSize = Number(p.dotSize);
-  const scale = Number(p.userScale);
+  const scale = Number(p.scale);
   const yShift = Number(p.yOffset);
   const mut = Number(p.mutation);
 

@@ -44,7 +44,7 @@ window.drawRegistry_linkedCircles = {
   controls: {
     linkMode: {
       widget: "select",
-      label:  "Link Mode:",
+      label:  "Link Mode",
       options: [
         { value: "pairwise", label: "pairwise" },
         { value: "ring",     label: "ring"     },
@@ -53,17 +53,17 @@ window.drawRegistry_linkedCircles = {
     },
     numCircles: {
       widget: "range",
-      label:  "Circles:",
+      label:  "Circles",
       min: 2,
       max: 7,
       step: 1,
       rebuildControls: true
     },
-    numPoints: { widget: "range", min: 10, max: 400, step: 1, label: "Points:" },
-    radius:    { widget: "range", min: 10, max: 400, step: 1, label: "Radius:" },
-    numSteps:  { widget: "range", min: 0,  max: 200, step: 1, label: "Steps:" },
-    color:     { widget: "color",                       label: "Color:" },
-    lineWidth: { widget: "range", min: 0.5, max: 3.5, step: 0.5, label: "Line width:" }
+    numPoints: { widget: "range", min: 10, max: 400, step: 1, label: "Points" },
+    radius:    { widget: "range", min: 10, max: 400, step: 1, label: "Radius" },
+    numSteps:  { widget: "range", min: 0,  max: 200, step: 1, label: "Steps" },
+    color:     { widget: "color",                       label: "Color" },
+    lineWidth: { widget: "range", min: 0.5, max: 3.5, step: 0.5, label: "Line width" }
   },
 
   init() {

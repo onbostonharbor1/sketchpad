@@ -14,22 +14,20 @@ export const scriptInfo = {
   title: "Yin-yang",
   params: {
     size: 280,
-    steps: 16,
     color: "#222222",
     lineWidth: 0.5,
     background: "#ffffff",
-    nails: 120
+    steps: 120
   },
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    nails: { widget: "range", label: "Nails", min: 10, max: 300, step: 1 }
+    steps: { widget: "range", label: "Steps", min: 10, max: 300, step: 1 }
   },
   draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const ring = circlePoints(c, r, p.nails, { start: 0 });
+    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
+    const ring = circlePoints(c, r, p.steps, { start: 0 });
     timesTable(ring, { ...col, factor: -1 });
     polyline(ring, { ...col, close: true, lineWidth: 1.5 });
     polyline(arcPoints(P(c.x, c.y - r / 2), r / 2, 90, 270, 40), { ...col, lineWidth: 1.5 });

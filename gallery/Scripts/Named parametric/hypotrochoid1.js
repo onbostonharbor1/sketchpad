@@ -20,7 +20,7 @@ export const scriptInfo = {
     d: 80,
     turns: 10,
     step: 0.05,
-    userScale: 1.0,
+    scale: 1.0,
     color: "#ff5500",
     lineWidth: 1.2,
     showIntersections: false
@@ -32,7 +32,7 @@ export const scriptInfo = {
     d: { widget: "range", label: "Pen Offset (d)", min: 0, max: 200, step: 1 },
     turns: { widget: "range", label: "Turns (π * n)", min: 1, max: 100, step: 1 },
     step: { widget: "range", label: "Step (Δt)", min: 0.001, max: 0.5, step: 0.001 },
-    userScale: { widget: "range", label: "Global Scale", min: 0.1, max: 3.0, step: 0.1 },
+    scale: { widget: "range", label: "Scale", min: 0.1, max: 3.0, step: 0.1 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.5, max: 5, step: 0.5 },
     showIntersections: { widget: "checkbox", label: "Show intersections" }
@@ -68,7 +68,7 @@ scriptInfo.redrawHandler = function() {
   const R = parseFloat(p.R);
   const r = parseFloat(p.r);
   const d = parseFloat(p.d);
-  const scale = parseFloat(p.userScale);
+  const scale = parseFloat(p.scale);
   const dt = parseFloat(p.step);
   const tMax = Math.PI * p.turns;
 

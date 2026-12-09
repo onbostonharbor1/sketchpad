@@ -8,6 +8,7 @@
 import { Line, Point }     from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { drawRegularPolygon, regularPolygonPieces, regularPolygonSides, armOfPoints } from "../../draw/drawRegular.js";
+import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_regularPursuit = {
     name:         "Pursuit (temp)",
@@ -32,7 +33,7 @@ window.drawRegistry_regularPursuit = {
 	midpoint: { x: 300, y: 300 },   // converted to Point in init()
 	radius:   150,
 	numNodes: 5,
-	numSteps: 20,
+	steps:    20,
 	rotate:   0,
 	xScale:   1,
 	yScale:   1,
@@ -43,14 +44,14 @@ window.drawRegistry_regularPursuit = {
 
   // --- UI metadata (controls) ---
   controls: {
-    radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius:" },
-    lineWidth: { widget: "range", min: 1,   max: 5,   step: 1,   label: "Line width:" },
-    numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes:" },
-    numSteps:  { widget: "range", min: 10,  max: 64,  step: 1,   label: "Steps:" },
-    rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°):" },
-    xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width:" },
-    yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height:" },
-    color:     { widget: "color",                          label: "Color:" }
+    radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius" },
+    lineWidth: { widget: "range", min: 1,   max: 5,   step: 1,   label: "Line width" },
+    numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes" },
+    steps:     { widget: "range", min: 10,  max: 64,  step: 1,   label: "Steps" },
+    rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°)" },
+    xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
+    yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
+    color:     { widget: "color",                          label: "Color" }
     // The centre is dragged on the canvas (params.points[0]); the old
     // pointPicker control no longer exists and showed as a text box.
   },
@@ -59,6 +60,7 @@ window.drawRegistry_regularPursuit = {
   // 1. init() – build the persistent CurveStitch
   // ==========================================================
   init() {
+    renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
     // Ensure midpoint is a Point object
     const p = this.params.midpoint;
     if (!(p instanceof Point)) this.params.midpoint = new Point(p.x, p.y);

@@ -45,13 +45,13 @@ window.drawRegistry_cycloid = {
     },
 
     controls: {
-        numCycloids: { widget: "range", min: 1,   max: 12,  step: 1,   label: "Loops:" },
-        radius:      { widget: "range", min: 80,  max: 350, step: 5,   label: "Radius:" },
-        numNodes:    { widget: "range", min: 64,  max: 300, step: 10,  label: "Points:" },
-        xScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width:" },
-        yScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height:" },
-        color:       { widget: "color",                          label: "Color:" },
-        lineWidth:   { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width:" }
+        numCycloids: { widget: "range", min: 1,   max: 12,  step: 1,   label: "Loops" },
+        radius:      { widget: "range", min: 80,  max: 350, step: 5,   label: "Radius" },
+        numNodes:    { widget: "range", min: 64,  max: 300, step: 10,  label: "Points" },
+        xScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
+        yScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
+        color:       { widget: "color",                          label: "Color" },
+        lineWidth:   { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" }
     },
 
     init() {

@@ -41,7 +41,7 @@ export async function run({ page, problems, newFigure }) {
     };
     const line = make("drawLine");
     const steps0 = line.infrastructure()[0].steps;
-    line.params.numPoints = 11; line.update(line.params);
+    line.params.steps = 10; line.update(line.params);
     const steps1 = line.infrastructure()[0].steps;
     line.params.scale = 2; line.update(line.params);
     const doubled = [{ ...line.params.pt1 }, { ...line.params.pt2 }];
@@ -101,7 +101,7 @@ export async function run({ page, problems, newFigure }) {
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     const parabola = (l1a, l1b, l2a, l2b) => insertLayer(tab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
-      line1_pt1: l1a, line1_pt2: l1b, line2_pt1: l2a, line2_pt2: l2b, points: [], numSteps: 20, truncate: 0, shorten: 0 } });
+      line1_pt1: l1a, line1_pt2: l1b, line2_pt1: l2a, line2_pt2: l2b, points: [], steps: 20, truncate: 0, shorten: 0 } });
     parabola({ x: 100, y: 200 }, { x: 300, y: 200 }, { x: 300, y: 200 }, { x: 300, y: 350 });      // a loose corner
     const corner = weldAtClick(tab, 300, 200, 8).message;
     parabola({ x: 100, y: 500 }, { x: 500, y: 500 }, { x: 305, y: 400 }, { x: 305, y: 700 });      // arms crossing near (305, 500)

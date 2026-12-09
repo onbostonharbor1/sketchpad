@@ -145,9 +145,9 @@ export const scriptInfo = {
       belongsToGroup: "modulated"
     },
     modPhase: {
-      label: "Mod phase",
-      widget: "range",
-      min: -6.28, max: 6.28, step: 0.01,
+      label: "Mod phase (°)",
+      widget: "range", unit: "radians",
+      min: -360, max: 360, step: 1,
       belongsToGroup: "modulated"
     }
   },

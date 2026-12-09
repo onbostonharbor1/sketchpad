@@ -21,7 +21,7 @@ export const scriptInfo = {
     phase: 0,
     turns: 2,
     step: 0.1,
-    userScale: 150,
+    scale: 150,
     color: "#0077cc",
     lineWidth: 1.5,
     showIntersections: false
@@ -30,10 +30,10 @@ export const scriptInfo = {
   controls: {
     n: { widget: "range", label: "n (numerator)", min: 1, max: 20, step: 1 },
     d: { widget: "range", label: "d (denominator)", min: 1, max: 20, step: 1 },
-    phase: { widget: "range", label: "Phase Shift (φ)", min: 0, max: Math.PI * 2, step: 0.1 },
+    phase: { widget: "range", unit: "radians", label: "Phase Shift (φ) (°)", min: 0, max: 360, step: 1 },
     turns: { widget: "range", label: "Turns (π * n)", min: 0.1, max: 20, step: 0.1 },
     step: { widget: "range", label: "Step (Δt)", min: 0.001, max: 0.5, step: 0.001 },
-    userScale: { widget: "range", label: "Zoom/Scale", min: 10, max: 400, step: 10 },
+    scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.5, max: 5, step: 0.5 },
     showIntersections: { widget: "checkbox", label: "Show intersections" }
@@ -69,7 +69,7 @@ scriptInfo.redrawHandler = function() {
   const n = parseFloat(p.n);
   const d = parseFloat(p.d);
   const phase = parseFloat(p.phase);
-  const scale = parseFloat(p.userScale);
+  const scale = parseFloat(p.scale);
   const dt = parseFloat(p.step);
   const tMax = Math.PI * p.turns;
 

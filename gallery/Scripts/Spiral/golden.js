@@ -82,11 +82,11 @@ export const scriptInfo = {
     },
 
     rotation: {
-      widget: "range",
-      label: "Rotation",
+      widget: "range", unit: "radians",
+      label: "Rotation (°)",
       min: 0,
-      max: Math.PI * 2,
-      step: 0.01,
+      max: 360,
+      step: 1,
       showValue: true,
       showButtons: true
     },

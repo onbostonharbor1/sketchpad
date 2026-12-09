@@ -53,7 +53,7 @@ export const scriptInfo = {
     d2: 0.01,
     duration: 100,
     step: 0.05,
-    userScale: 150,
+    scale: 150,
     color: "#8800ff",
     lineWidth: 1,
     showIntersections: false
@@ -61,14 +61,14 @@ export const scriptInfo = {
 
   controls: {
     f1: { widget: "range", label: "Freq X (f1)", min: 0.1, max: 10, step: 0.01 },
-    p1: { widget: "range", label: "Phase X (p1)", min: 0, max: Math.PI * 2, step: 0.1 },
+    p1: { widget: "range", unit: "radians", label: "Phase X (p1) (°)", min: 0, max: 360, step: 1 },
     d1: { widget: "range", label: "Damping X (d1)", min: 0, max: 0.1, step: 0.001 },
     f2: { widget: "range", label: "Freq Y (f2)", min: 0.1, max: 10, step: 0.01 },
-    p2: { widget: "range", label: "Phase Y (p2)", min: 0, max: Math.PI * 2, step: 0.1 },
+    p2: { widget: "range", unit: "radians", label: "Phase Y (p2) (°)", min: 0, max: 360, step: 1 },
     d2: { widget: "range", label: "Damping Y (d2)", min: 0, max: 0.1, step: 0.001 },
     duration: { widget: "range", label: "Duration", min: 10, max: 1000, step: 10 },
     step: { widget: "range", label: "Step (Δt)", min: 0.001, max: 0.5, step: 0.001 },
-    userScale: { widget: "range", label: "Scale", min: 50, max: 400, step: 10 },
+    scale: { widget: "range", label: "Scale", min: 50, max: 400, step: 10 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.5, max: 5, step: 0.5 },
     showIntersections: { widget: "checkbox", label: "Show intersections" }
@@ -107,7 +107,7 @@ scriptInfo.redrawHandler = function() {
   const f2 = parseFloat(p.f2);
   const p2 = parseFloat(p.p2);
   const d2 = parseFloat(p.d2);
-  const scale = parseFloat(p.userScale);
+  const scale = parseFloat(p.scale);
   const dt = parseFloat(p.step);
   const tMax = parseFloat(p.duration);
 

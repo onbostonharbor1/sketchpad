@@ -102,9 +102,9 @@ export const scriptInfo = {
       min:    1, max: 12, step: 1
     },
     lissDelta: {
-      label:  "Phase delta",
-      widget: "range",
-      min:    0, max: 6.2832, step: 0.01
+      label:  "Phase delta (°)",
+      widget: "range", unit: "radians",
+      min:    0, max: 360, step: 1
     },
 
     /* Sampling */

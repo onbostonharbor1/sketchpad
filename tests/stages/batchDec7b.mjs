@@ -45,7 +45,7 @@ export async function run({ page, problems, newFigure }) {
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     insertLayer(tab, "circularParabola");
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, numPoints: 7, points: [] } });
+      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, steps: 6, points: [] } });
     selectLayer(tab, 1);
     t.mouseHeld = false;
     const first = chosenLayerCrossings(t)[0];
@@ -79,7 +79,7 @@ export async function run({ page, problems, newFigure }) {
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     const line = (a, b) => insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: a, pt2: b, midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, numPoints: 2, points: [] } });
+      pt1: a, pt2: b, midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, steps: 1, points: [] } });
     line({ x: 100, y: 100 }, { x: 500, y: 500 });
     line({ x: 100, y: 500 }, { x: 500, y: 100 });
     selectLayer(tab, 1);
@@ -87,7 +87,7 @@ export async function run({ page, problems, newFigure }) {
     redrawFigure(tab);
     const before = t.crossingMarks.marks.map((m) => m.ok);
     const message = weldAtClick(tab, 300, 300, 8).message;
-    for (const i of [0, 1]) { t.instances[i].params.numPoints = 3; t.instances[i].update(t.instances[i].params); }
+    for (const i of [0, 1]) { t.instances[i].params.steps = 2; t.instances[i].update(t.instances[i].params); }
     redrawFigure(tab);
     const after = t.crossingMarks.marks.map((m) => m.ok);
     t.mouseHeld = true;

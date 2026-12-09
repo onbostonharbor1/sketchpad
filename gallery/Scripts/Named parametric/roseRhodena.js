@@ -43,7 +43,7 @@ export const scriptInfo = {
     d1: { widget: "range", label: "Primary d", min: 1, max: 20, step: 1 },
     n2: { widget: "range", label: "Secondary n", min: 1, max: 20, step: 1 },
     offset: { widget: "range", label: "Inner Intensity", min: 0, max: 2, step: 0.1 },
-    phase: { widget: "range", label: "Phase Shift", min: 0, max: Math.PI * 2, step: 0.1 },
+    phase: { widget: "range", unit: "radians", label: "Phase Shift (°)", min: 0, max: 360, step: 1 },
     turns: { widget: "range", label: "Turns", min: 1, max: 50, step: 1 },
     step: { widget: "range", label: "Resolution", min: 0.001, max: 0.2, step: 0.001 },
     scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },

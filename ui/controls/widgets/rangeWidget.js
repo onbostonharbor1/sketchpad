@@ -1,11 +1,15 @@
 /* controls/widgets/rangeWidget.js
    ============================================================
    RANGE WIDGET
-   ============================================================ */
+   ============================================================
+   A slider for a number. A control with unit: "radians" is shown in
+   degrees (its min, max and step are degrees) and kept in radians
+   (shownValue and storedValue, shared/helpers.js). */
 
 import { CONTROL_CLASSES } from "../shared/constants.js";
 import { buildDrawParameterData} from   "/ui/controls/builders/dataBuilder.js";
 import { renderParameterControls } from "/ui/controls/rendering/renderer.js";
+import { shownValue, storedValue, labelText } from "../shared/helpers.js";
 
 /* setRangeControlUnified: a slider, either with a header row (rangeHeader) or the plain kind. */
 export function setRangeControlUnified(field, label, def, value, info, key, tabId) {
@@ -81,11 +85,12 @@ export function setRangeHeaderControl(field, _label, def, value, info, key, tabI
 
   const lbl = document.createElement("div");
   lbl.className = "ctrl-rangehdr-label";
-  lbl.textContent = def.label || key;
+  lbl.textContent = labelText(def.label || key);
 
+  const shown = shownValue(def, value);      // degrees for an angle kept in radians
   const val = document.createElement("div");
   val.className = "ctrl-rangehdr-value";
-  val.textContent = String(value);
+  val.textContent = String(shown);
 
   head.appendChild(lbl);
   head.appendChild(val);
@@ -100,7 +105,7 @@ export function setRangeHeaderControl(field, _label, def, value, info, key, tabI
   input.min = String(min);
   input.max = String(max);
   input.step = String(step);
-  input.value = String(value);
+  input.value = String(shown);
 
   /* clampValue: v kept within the slider's range. */
   function clampValue(v) {
@@ -119,7 +124,7 @@ export function setRangeHeaderControl(field, _label, def, value, info, key, tabI
     input.value = String(clamped);
 
     val.textContent = String(clamped);
-    info.parameters[key] = clamped;
+    info.parameters[key] = storedValue(def, clamped);
 
     if (typeof info.onParamChange === "function") {
       info.onParamChange();
@@ -206,9 +211,10 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
   const minSpan = document.createElement("span");
   minSpan.textContent = def.min ?? 0;
 
+  const shown = shownValue(def, value);      // degrees for an angle kept in radians
   const readout = document.createElement("span");
   readout.className = "ctrl-readout";
-  readout.textContent = value;
+  readout.textContent = shown;
 
   const maxSpan = document.createElement("span");
   maxSpan.textContent = def.max ?? 100;
@@ -222,7 +228,7 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
   input.min = def.min ?? 0;
   input.max = def.max ?? 100;
   input.step = def.step ?? 1;
-  input.value = value;
+  input.value = shown;
   input.id = tabId + "-" + key;
   input.className = "ctrl-range";
 
@@ -245,7 +251,7 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
 
     // Keep UI + model in sync using the same logic as dragging
     readout.textContent = clamped;
-    info.parameters[key] = clamped;
+    info.parameters[key] = storedValue(def, clamped);
 
     // IMPORTANT:
     // Some scriptInfo objects do not define onParamChange().

@@ -28,23 +28,23 @@
    ============================================================ */
 
 export const CONVENTIONS = {
-  lineWidth:  { widget: "range",  label: "Line width:", min: 0.5, max: 10,  step: 0.5, default: 1 },
-  color:      { widget: "color",  label: "Color:",                                    default: "#0000ff" },
-  alpha:      { widget: "range",  label: "Transparency:", min: 0, max: 1,   step: 0.05, default: 1 },
-  steps:      { widget: "range",  label: "Steps:",      min: 1,   max: 500, step: 1,   default: 20 },
-  numSteps:   { widget: "range",  label: "Steps:",      min: 1,   max: 500, step: 1,   default: 20 },
-  angle:      { widget: "range",  label: "Angle:",      min: 0,   max: 360, step: 1,   default: 0 },
-  rotation:   { widget: "range",  label: "Rotation:",   min: 0,   max: 360, step: 1,   default: 0 },
-  radius:     { widget: "range",  label: "Radius:",     min: 5,   max: 400, step: 1,   default: 150 },
-  skip:       { widget: "range",  label: "Skip:",       min: 1,   max: 100, step: 1,   default: 1 },
-  offset:     { widget: "range",  label: "Offset:",     min: -50, max: 50,  step: 1,   default: 0 },
-  factor:     { widget: "range",  label: "Factor:",     min: -10, max: 10,  step: 0.1, default: 2 },
-  sides:      { widget: "range",  label: "Sides:",      min: 3,   max: 24,  step: 1,   default: 5 },
-  copies:     { widget: "range",  label: "Copies:",     min: 1,   max: 24,  step: 1,   default: 4 },
+  lineWidth:  { widget: "range",  label: "Line width", min: 0.5, max: 10,  step: 0.5, default: 1 },
+  color:      { widget: "color",  label: "Color",                                    default: "#0000ff" },
+  color2:     { widget: "color",  label: "Color 2",                                  default: "#ff0000" },   // a second colour
+  alpha:      { widget: "range",  label: "Transparency", min: 0, max: 1,   step: 0.05, default: 1 },
+  steps:      { widget: "range",  label: "Steps",      min: 1,   max: 500, step: 1,   default: 20 },
+  angle:      { widget: "range",  label: "Angle",      min: 0,   max: 360, step: 1,   default: 0 },
+  rotation:   { widget: "range",  label: "Rotation",   min: 0,   max: 360, step: 1,   default: 0 },
+  radius:     { widget: "range",  label: "Radius",     min: 5,   max: 400, step: 1,   default: 150 },
+  skip:       { widget: "range",  label: "Skip",       min: 1,   max: 100, step: 1,   default: 1 },
+  offset:     { widget: "range",  label: "Offset",     min: -50, max: 50,  step: 1,   default: 0 },
+  factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2 },
+  sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5 },
+  copies:     { widget: "range",  label: "Copies",     min: 1,   max: 24,  step: 1,   default: 4 },
   // Spacing (S15, 2026-12-04): how unevenly the points lie (0 evenly), and
   // where round the curve they are closest, in degrees from the start.
-  spacingStrength: { widget: "range", label: "Spacing:",        min: 0, max: 0.9, step: 0.05, default: 0 },
-  spacingCentre:   { widget: "range", label: "Closest at (°):", min: 0, max: 360, step: 5,    default: 180 }
+  spacingStrength: { widget: "range", label: "Spacing",        min: 0, max: 0.9, step: 0.05, default: 0 },
+  spacingCentre:   { widget: "range", label: "Closest at (°)", min: 0, max: 360, step: 5,    default: 180 }
 };
 
 export const GROUPS = {

@@ -42,5 +42,9 @@ export class CurveStitch {
         this.ellipse = { a: this.radius*2,
                          b: this.radius*2 };
     }
+
+    // steps is another name for numSteps (9 December; see StringThing in classes.js).
+    get steps()  { return this.numSteps; }
+    set steps(v) { this.numSteps = v; }
 }
 

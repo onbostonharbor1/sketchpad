@@ -73,7 +73,7 @@ export async function run({ page, problems, newFigure }) {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
     insertLayer(uiState.figures.activeSubtab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
       line1_pt1: { x: 100, y: 400 }, line1_pt2: { x: 500, y: 400 }, line2_pt1: { x: 500, y: 400 }, line2_pt2: { x: 500, y: 700 },
-      points: [], numSteps: 20, truncate: 0, shorten: 0 } });
+      points: [], steps: 20, truncate: 0, shorten: 0 } });
   });
   await page.waitForTimeout(300);
   // The plus over the nail at (260, 400): 9 px to the right of it is now inside the plus.
@@ -193,11 +193,11 @@ export async function run({ page, problems, newFigure }) {
   const script = () => page.evaluate(async () => {
     const { scriptShowing } = await import("/ui/scriptUndo.js");
     const info = scriptShowing();
-    return info ? { steps: info.params.numSteps, p0: { ...info.params.points[0] } } : null;
+    return info ? { steps: info.params.steps, p0: { ...info.params.points[0] } } : null;
   });
   const s0 = await script();
   if (!s0) { say("S34: the script is not known to the undo"); for (const i of issues) problems.push("[batchDec6] " + i); return; }
-  const stepsId = await page.evaluate(() => [...document.querySelectorAll("#action input[type=range]")].find((i) => /numSteps/.test(i.id))?.id);
+  const stepsId = await page.evaluate(() => [...document.querySelectorAll("#action input[type=range]")].find((i) => /-steps$/.test(i.id))?.id);
   if (!stepsId) say("S34: no Steps slider for the script");
   else {
     await slide(stepsId, s0.steps + 10);

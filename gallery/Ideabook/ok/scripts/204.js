@@ -14,24 +14,22 @@ export const scriptInfo = {
   title: "Cardioid in a ring",
   params: {
     size: 280,
-    steps: 16,
     color: "#ff1111",
     lineWidth: 0.5,
     background: "#ffffff",
-    nails: 200
+    steps: 200
   },
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    nails: { widget: "range", label: "Nails", min: 20, max: 400, step: 1 }
+    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 }
   },
   draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const pts = circlePoints(c, r, p.nails, { start: 180 });
+    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
+    const pts = circlePoints(c, r, p.steps, { start: 180 });
     timesTable(pts, { ...col, factor: 2 });
-    stitchWith(pts, circlePoints(c, r * 1.08, p.nails, { start: 180 }), { ...col, offset: 15, wrap: true });
+    stitchWith(pts, circlePoints(c, r * 1.08, p.steps, { start: 180 }), { ...col, offset: 15, wrap: true });
   }
 };
 

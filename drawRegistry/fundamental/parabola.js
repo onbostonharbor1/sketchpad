@@ -10,6 +10,7 @@
 */
 import { Line, Point, StringThing } from "../../classes/classes.js";
 import { drawAParab, trimmedRange } from "../../draw/drawRegular.js";
+import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_parabola = {
   name:         "Parabola",
@@ -32,7 +33,7 @@ window.drawRegistry_parabola = {
     line1_pt2: { x: 50,  y: 350 },
     line2_pt1: { x: 50,  y: 350 },
     line2_pt2: { x: 350, y: 350 },
-    numSteps:  20,
+    steps:     20,
     truncate:  0,
     shorten:   0,
     color:     "#008800",
@@ -41,11 +42,11 @@ window.drawRegistry_parabola = {
   },
 
   controls: {
-    truncate:  { widget: "range", min: 0,   max: 20, step: 1,   label: "Trim Bottom:" },
-    shorten:   { widget: "range", min: 0,   max: 20, step: 1,   label: "Shorten Top:" },
-    color:     { widget: "color", label: "Color:" },
-    numSteps:  { widget: "range", min: 10,  max: 30, step: 1,   label: "Steps:" },
-    lineWidth: { widget: "range", min: 0.5, max: 3,  step: 0.5, label: "Line width:" }
+    truncate:  { widget: "range", min: 0,   max: 20, step: 1,   label: "Trim Bottom" },
+    shorten:   { widget: "range", min: 0,   max: 20, step: 1,   label: "Shorten Top" },
+    color:     { widget: "color", label: "Color" },
+    steps:     { widget: "range", min: 10,  max: 30, step: 1,   label: "Steps" },
+    lineWidth: { widget: "range", min: 0.5, max: 3,  step: 0.5, label: "Line width" }
   },
 
   /**
@@ -53,6 +54,7 @@ window.drawRegistry_parabola = {
    * and populating the interactor array.
    */
   init() {
+    renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
     const p = this.params;
 
     // 1. LIFECYCLE SYNC: Clear the array to drop old handles
@@ -93,7 +95,7 @@ window.drawRegistry_parabola = {
    */
   infrastructure() {
     const p = this.params;
-    const steps = Number(p.numSteps);
+    const steps = Number(p.steps);
     const { from, to } = trimmedRange(steps, p.truncate, p.shorten);
 
     return [

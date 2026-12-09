@@ -21,6 +21,6 @@ window.drawRegistry_archimedeanSpiral = makeRingObject({
   closed:      false,
   params:      { turns: 3 },
   controls:    {
-      turns: { widget: "range", min: 1, max: 12, step: 0.5, label: "Turns:" }
+      turns: { widget: "range", min: 1, max: 12, step: 0.5, label: "Turns" }
   }
 });

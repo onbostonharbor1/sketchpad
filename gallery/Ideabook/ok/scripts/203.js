@@ -14,24 +14,22 @@ export const scriptInfo = {
   title: "Cardioid",
   params: {
     size: 280,
-    steps: 16,
     color: "#e6d3a3",
     lineWidth: 0.5,
     background: "#3a3a3a",
-    nails: 200,
+    steps: 200,
     factor: 2
   },
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    nails: { widget: "range", label: "Nails", min: 20, max: 400, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 },
     factor: { widget: "range", label: "Factor", min: 0, max: 10, step: 0.05 }
   },
   draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    timesTable(circlePoints(c, r, p.nails, { start: 180 }), { ...col, factor: p.factor });
+    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
+    timesTable(circlePoints(c, r, p.steps, { start: 180 }), { ...col, factor: p.factor });
   }
 };
 

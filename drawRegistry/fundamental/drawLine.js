@@ -1,15 +1,18 @@
-/* drawRegistry/line.js
+/* drawRegistry/fundamental/drawLine.js
    Line: a straight line with draggable ends and a middle handle that
    moves it whole. S38 (Barry, 6 December: in curve stitch a line is a
-   series of points, not just two ends): Points sets how many evenly
-   spaced points it has, ends included, and in Final they are what is
-   shown; a saved Line without a count has 2, its ends, and draws as
-   before. Size and Turn are one-time moves of the two ends about the
-   middle: nothing they do is kept apart from the ends themselves, so a
-   saved Line opens with them back at 1 and 0. A weld on a point between
+   series of points, not just two ends): Steps sets how many even pieces
+   it is cut into (15 steps: 16 points, ends included), and in Final the
+   points are what is shown; a saved Line without a count has 1 step,
+   just its ends, and draws as before. Until 9 December the setting was
+   numPoints, counting the points; init turns a saved count into steps.
+   Size and Turn are one-time moves of the two ends about the middle:
+   nothing they do is kept apart from the ends themselves, so a saved
+   Line opens with them back at 1 and 0. A weld on a point between
    the ends keeps its fraction along the line when the count changes. */
 import { Line, Point, StringThing } from "/classes/classes.js";
 import { drawALine, drawLine }      from "/draw/drawUtilities.js";
+import { renameOldParams }          from "/draw/renameOldParams.js";
 
 window.drawRegistry_line = {
   name:        "Line",
@@ -34,28 +37,30 @@ window.drawRegistry_line = {
     midpoint:  { x: 300, y: 300 },
     color:     "#0044cc",
     lineWidth: 2,
-    numPoints: 16,       // S38: points along the line, ends included (16 since 8 December: with only its ends a Line has
-                         // nothing to weld to where it crosses something; a Line saved without a count still gets 2, below)
+    steps:     15,       // S38: pieces along the line, so 16 points, ends included (since 8 December: with only its ends a
+                         // Line has nothing to weld to where it crosses something; a Line saved without a count gets 1, below)
     scale:     1,        // S38: Size, a one-time move of the ends (back to 1 when opened)
     rotate:    0,        // S38: Turn in degrees, likewise (back to 0)
     points:    [] // [0]=pt1, [1]=pt2, [2]=midpoint for the overlay system
   },
 
   controls: {
-    color:     { widget: "color", label: "Color:" },
-    lineWidth: { widget: "range", min: 0.5, max: 2.5, step: 0.5, label: "Line width:" },
-    numPoints: { widget: "range", min: 2, max: 60, step: 1, label: "Points:" },
-    scale:     { widget: "range", min: 0.25, max: 3, step: 0.05, label: "Size:" },
-    rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Turn:" }
+    color:     { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", min: 0.5, max: 2.5, step: 0.5, label: "Line width" },
+    steps:     { widget: "range", min: 1, max: 59, step: 1, label: "Steps" },
+    scale:     { widget: "range", min: 0.25, max: 3, step: 0.05, label: "Size" },
+    rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Turn" }
     // The handles are dragged on the canvas (interactor.js)
   },
 
   init() {
     const p = this.params;
 
-    // S38: a Line saved before Points came has its two ends only. Size and
-    // Turn start from where they rest, whatever the file says.
-    if (p.numPoints === undefined) p.numPoints = 2;
+    // A Line saved before 9 December counted its points (numPoints); one
+    // saved before S38 has no count and is its two ends only (1 step).
+    // Size and Turn start from where they rest, whatever the file says.
+    renameOldParams(p, { numPoints: "steps" }, { numPoints: (n) => n - 1 });
+    if (p.steps === undefined) p.steps = 1;
     p.scale  = 1;
     p.rotate = 0;
     this.lastScale  = 1;
@@ -94,7 +99,7 @@ window.drawRegistry_line = {
    */
   infrastructure() {
     const p = this.params;
-    const steps = Math.max(1, Math.round(Number(p.numPoints) || 2) - 1);   // S38: Points, ends included
+    const steps = Math.max(1, Math.round(Number(p.steps) || 1));
     return [{ id: "line", a: p.pt1, b: p.pt2, steps, from: 0, to: steps }];
   },
 
@@ -164,7 +169,7 @@ window.drawRegistry_line = {
 
   draw() {
     const { line, thing } = this.elements;
-    const count = Math.max(2, Math.round(Number(this.params.numPoints) || 2));
+    const count = Math.max(1, Math.round(Number(this.params.steps) || 1)) + 1;   // points, ends included
     if (count === 2) { drawALine(thing.color, thing.lineWidth, line); return; }   // as before S38
     // S38: one piece between each pair of points, so Final shows every point
     // and the nail image has a nail at each.

@@ -27,7 +27,7 @@ export function runPattern() {
   const sourceInfo = {
     parameters: { which: "All" },
     controls: {
-      which: { label: "Which pictures:", widget: "select", options: ["All", ...THUMB_SETS] },
+      which: { label: "Which pictures", widget: "select", options: ["All", ...THUMB_SETS] },
       go: {
         label:   "Regenerate",
         widget:  "button",

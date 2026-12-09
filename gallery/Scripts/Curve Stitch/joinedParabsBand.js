@@ -217,7 +217,7 @@ export function bandPairs(params, rings) {
 
 /* drawLattice: every corner of the lattice, stitched, in the lattice colour. */
 export function drawLattice(params) {
-  for (const [a, apex, b] of buildTriplets(params)) drawPairs(corner(a, apex, b, params.numSteps), params.color, params.lineWidth);
+  for (const [a, apex, b] of buildTriplets(params)) drawPairs(corner(a, apex, b, params.steps), params.color, params.lineWidth);
 } // end drawLattice
 
 
@@ -226,7 +226,7 @@ export const scriptInfo = {
   interactive: true,
 
   params: {
-    numParabs: 4, numRows: 3, width: 90, height: 90, scale: 1, numSteps: 15,
+    numParabs: 4, numRows: 3, width: 90, height: 90, scale: 1, steps: 15,
     color: "#0044cc", lineWidth: 1,
     gap: 40, bandWidth: 40, bandPattern: "slant", bandOffset: 3, bandDensity: 4, bandSteps: 12,
     bandColor: "#aa5500", bandLineWidth: 1,
@@ -239,7 +239,7 @@ export const scriptInfo = {
     width:         { widget: "range", label: "Width",         min: 20,  max: 300, step: 1 },
     height:        { widget: "range", label: "Height",        min: 20,  max: 300, step: 1 },
     scale:         { widget: "range", label: "Scale",         min: 0.5, max: 2,   step: 0.05 },
-    numSteps:      { widget: "range", label: "Steps",         min: 3,   max: 80,  step: 1 },
+    steps:      { widget: "range", label: "Steps",         min: 3,   max: 80,  step: 1 },
     lineWidth:     { widget: "range", label: "Line width",          min: 0.25, max: 6,  step: 0.25 },
     color:         { widget: "color", label: "Color" },
     gap:           { widget: "range", label: "Gap (mat)",     min: 0,   max: 200, step: 1 },

@@ -119,7 +119,7 @@ export const scriptInfo = {
   controls: {
     a:         { label: "a (freq x)", widget: "range", min: 1, max: 10, step: 1, default: 3 },
     b:         { label: "b (freq y)", widget: "range", min: 1, max: 10, step: 1, default: 2 },
-    delta:     { label: "δ (phase)",  widget: "range", min: 0, max: 6.28, step: 0.01, default: Math.PI / 2 },
+    delta:     { label: "δ (phase) (°)",  widget: "range", unit: "radians", min: 0, max: 360, step: 1, default: Math.PI / 2 },
 
     A:         { label: "A (amp x)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },
     B:         { label: "B (amp y)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },

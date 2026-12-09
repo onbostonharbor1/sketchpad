@@ -21,8 +21,8 @@ window.drawRegistry_lissajous = makeRingObject({
   closed:      true,
   params:      { a: 3, b: 2, phase: 90 },
   controls:    {
-      a: { widget: "range", min: 1, max: 9, step: 1, label: "a:" },
-      b: { widget: "range", min: 1, max: 9, step: 1, label: "b:" },
-      phase: { widget: "range", min: 0, max: 180, step: 5, label: "Phase:" }
+      a: { widget: "range", min: 1, max: 9, step: 1, label: "a" },
+      b: { widget: "range", min: 1, max: 9, step: 1, label: "b" },
+      phase: { widget: "range", min: 0, max: 180, step: 5, label: "Phase" }
   }
 });

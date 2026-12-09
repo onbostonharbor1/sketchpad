@@ -6,6 +6,7 @@
 import { Point }                from "/classes/classes.js";
 import { CurveStitch }          from "/classes/curveStitchClass.js";
 import { drawCircularParabola, circularParabolaLines, armOfPoints } from "/draw/drawRegular.js";
+import { renameOldParams } from "/draw/renameOldParams.js";
 
 window.drawRegistry_circularParabola = {
     name:         "Circular Parabola",
@@ -31,7 +32,7 @@ window.drawRegistry_circularParabola = {
         midpoint:  { x: 300, y: 300 },
         radius:    150,
         numNodes:  5,
-        numSteps:  20,
+        steps:     20,
         rotate:    0,
         shorten:  0,
         xScale:    1,
@@ -42,18 +43,19 @@ window.drawRegistry_circularParabola = {
     },
 
     controls: {
-        radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius:" },
-        numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes:" },
-        numSteps:  { widget: "range", min: 10,  max: 64,  step: 1,   label: "Steps:" },
-        rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°):" },
-        xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width:" },
-        yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height:" },
-        shorten:   { widget: "range", min: 0,   max: 15,  step: 1,   label: "Shorten:" },
-        color:     { widget: "color",                          label: "Color:" },
-        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width:" }
+        radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius" },
+        numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes" },
+        steps:     { widget: "range", min: 10,  max: 64,  step: 1,   label: "Steps" },
+        rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°)" },
+        xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
+        yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
+        shorten:   { widget: "range", min: 0,   max: 15,  step: 1,   label: "Shorten" },
+        color:     { widget: "color",                          label: "Color" },
+        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" }
     },
 
     init() {
+        renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
         // Initialize points array for the overlay system
         if (this.params.points.length === 0) {
             this.params.points.push({ x: this.params.midpoint.x, y: this.params.midpoint.y });

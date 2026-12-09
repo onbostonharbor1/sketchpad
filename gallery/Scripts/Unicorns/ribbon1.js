@@ -160,7 +160,7 @@ export const scriptInfo = {
     radius:      { label: "Base Radius",        widget: "range", min: 50,  max: 450,  step: 1,  default: 250 },
     radius2Mult: { label: "2nd Radius Mult",    widget: "range", min: 0.2, max: 3.0,  step: 0.05, default: 1.2 },
 
-    offset:      { label: "Offset (radians)",   widget: "range", min: -6.28, max: 6.28, step: 0.01, default: Math.PI / 3 },
+    offset:      { label: "Offset (°)",   widget: "range", unit: "radians", min: -360, max: 360, step: 1, default: Math.PI / 3 },
     scale:       { label: "Scale",             widget: "range", min: 0.1, max: 2.0, step: 0.01, default: 0.6 },
 
     mapMult:     { label: "Mapping Mult",       widget: "range", min: 1, max: 40, step: 1, default: 7 },

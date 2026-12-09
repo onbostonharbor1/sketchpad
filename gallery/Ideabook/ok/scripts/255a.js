@@ -14,30 +14,28 @@ export const scriptInfo = {
   title: "Red teardrop",
   params: {
     size: 280,
-    steps: 16,
     color: "#e03131",
     lineWidth: 0.5,
     background: "#111111",
-    nails: 180,
+    steps: 180,
     skip0: 70,
     grow: 0.2,
-    to: "#ffe066"
+    color2: "#ffe066"
   },
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
+    color: { widget: "color", label: "Color 1" },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    nails: { widget: "range", label: "Nails", min: 20, max: 400, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 },
     skip0: { widget: "range", label: "First skip", min: 1, max: 200, step: 1 },
     grow: { widget: "range", label: "Skip growth", min: 0, max: 2, step: 0.01 },
-    to: { widget: "color", label: "Second colour" }
+    color2: { widget: "color", label: "Color 2" }
   },
   draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const pts = circlePoints(c, r, p.nails);
+    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
+    const pts = circlePoints(c, r, p.steps);
     polyline(pts, { ...col, close: true });
-    growingChords(pts, { ...col, skip0: p.skip0, grow: p.grow, colors: [p.color, p.to] });
+    growingChords(pts, { ...col, skip0: p.skip0, grow: p.grow, colors: [p.color, p.color2] });
   }
 };
 

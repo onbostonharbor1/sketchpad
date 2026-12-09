@@ -5,6 +5,7 @@
 
 import { expandSchema } from "../builders/conventions.js";
 import { WIDGET_TYPES } from "../shared/constants.js";
+import { labelText } from "../shared/helpers.js";
 import { setHiddenControl } from "../widgets/hiddenWidget.js";
 import { setRangeControlUnified } from "../widgets/rangeWidget.js";
 import { setRangeHeaderControl } from "../widgets/rangeWidget.js";
@@ -198,7 +199,10 @@ export function buildSingleControl(info, key, def, value, tabId) {
 
   const label = document.createElement("label");
   label.className = "ctrl-label";
-  label.textContent = def.label || key;
+  // Every label ends in a colon (labelText), except a button's text and
+  // the headings of static text and accordions, which are not labels.
+  const notALabel = ["button", "staticText", "accordion", "thumbnailGrid"].includes(widgetType);
+  label.textContent = notALabel ? (def.label || key) : labelText(def.label || key);
   label.htmlFor = tabId + "-" + key;
 
   switch (widgetType) {

@@ -59,6 +59,14 @@ class StringThing {
 
         this.numCycloids += 1; // intentional offset
     }
+
+    // steps is another name for numSteps (9 December: the controls call a
+    // count of points steps everywhere). A thing made from a script's
+    // params ({ ...params }, or Object.assign(thing, params) on update)
+    // sets numSteps through it, and the drawing functions keep reading
+    // numSteps.
+    get steps()  { return this.numSteps; }
+    set steps(v) { this.numSteps = v; }
 }
 
 

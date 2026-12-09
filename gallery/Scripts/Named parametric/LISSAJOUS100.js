@@ -88,11 +88,11 @@ export const scriptInfo = {
     },
 
     delta: {
-      widget: "range",
-      label: "δ (Phase Shift)",
+      widget: "range", unit: "radians",
+      label: "δ (Phase Shift) (°)",
       min: 0,
-      max: 6.28,
-      step: 0.01
+      max: 360,
+      step: 1
     },
 
     pointCount: {

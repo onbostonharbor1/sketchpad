@@ -23,7 +23,7 @@ export function runPattern() {
 
     controls: {
       inches: {
-        label: "Inches:",
+        label: "Inches",
         widget: "text"
         // NO default here
       }

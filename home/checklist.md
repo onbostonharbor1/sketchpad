@@ -23,11 +23,14 @@ section 6 is changed to attaching by right-click.
 ## 4. Draw
 - [ ] DF1 Draw > Categories shows the same categories and objects as before, with their pictures; open an object, Draw Commands > Show Script and Notes open its file (now drawRegistry/<category>/<name>.js); Reset Parameters works; Save as Pattern makes a pattern that runs (8 December: one folder per Draw category)
 - [ ] DF2 An old pattern made from a Draw object (Patterns > circles > cycloid..., curve_stitch > inverseStar...) still runs
-- [ ] LN1 Insert a Line in Figures, or open Line in Draw: it starts with 16 points. An old figure with a Line saved before still has 2
+- [ ] LN1 Insert a Line in Figures, or open Line in Draw: it starts with Steps 15 (16 points, ends included). An old figure with a Line saved before still has its own count (one saved with Points 16 opens with Steps 15; one from before Points, Steps 1)
 - [ ] NF1 Open an object in Draw, press Draw Commands: a "Do not use in Figures" box. Tick it, go to Figures: the object is not in Insert Object or Insert...; a figure already using it still opens. Untick: it is back. The tick is kept in drawRegistry/<category>/manifest.json
 - [ ] AN1 Draw > open an object > caption v > Animate a setting...: a large overlay, the controls on the left. Choose a setting, From, To, Frames, press Start: the frames show one after another at the rate the slider sets, once, stopping on the last frame; the main display does not change (8 December, S18)
 - [ ] AN2 Stop pauses; < Step and Step > move one frame; Start restarts from the first frame; a second setting moves together with the first
 - [ ] AN3 Use these values (the button names them): the open object takes those values and the main display redraws; Ctrl+Z undoes it
+- [ ] CN1 Every control label ends in one colon (Draw, Figures' layer panel, Gallery scripts, Ideabook hint scripts); buttons and headings have none (9 December)
+- [ ] CN2 Parabola, Radiate, Circular Parabola, Inverse Star, Regular Polygon, Regular Pursuit, Boxes and Line all show Steps. An old figure (Figures > test) and a saved setting (Circular Parabola's 10 lobes) open with their own step counts
+- [ ] CN3 Parametrics: Rotation (°) runs 0 to 360 and turns the drawing as before; Sweep and Animate on Rotation give the same pictures as moving the slider to those degrees
 
 ## 5. Figures
 All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
@@ -37,7 +40,7 @@ Points
 Welds
 Stepping
 The image
-- [ ] TW1 Weld a Line (Points 7) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
+- [ ] TW1 Weld a Line (Steps 6) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
 - [ ] GR1 While dragging a handle or a slider: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
 - [ ] DS1 Drag a handle (or move, turn or resize a layer by its centroid) so that a weld would come apart: the drag stops where every weld still holds, and a note says which weld ("Stopped: ...") until Tick; move the mouse back and the drag follows again. Alt-drag still pulls loose (8 December, D1)
 
@@ -79,7 +82,10 @@ The image
 
 ## 8. Patterns, Gallery and Utilities
 - [ ] ST1 Utilities > Settings: every setting in its group, with its default in brackets and a ? whose hover text says what it does. Change one (Drawing time limit, Right-click weld reach, Other layers' strength): it takes effect at once and utilities/settings.json holds it; Reset takes it out of the file (8 December, S11)
-- [ ] ST2 New objects: set Steps (or Line width): a new Parabola in Draw or Figures starts with it; objects without that setting are unchanged
+- [ ] ST2 New objects: set Steps (or Line width): a new Parabola in Draw or Figures starts with it, and so does a new Line (Steps covers it now; Points is gone from Settings); objects without that setting are unchanged
+- [ ] CN4 Gallery scripts with an angle (Lissajous δ, Rose phase, Golden and Nautilus 2 rotation, the harmonograph phases, Ribbon offsets, Curve Stitch and Oval Boat phase) show degrees (0 to 360, or -360 to 360) and draw as before (9 December)
+- [ ] CN5 Ideabook hint scripts on a ring of nails show Steps (was Nails or Points) and no longer a second Steps slider that did nothing; those with two colours show Color 1 and Color 2
+- [ ] CN6 Harmonograph, Rotary Harmonograph, Superformula, Maurer, Barnsley Fern, Lorenz, Hypocycloid (Many), Hypotrochoid 1 and Interactive, Rose Curve Interactive and Rose Curves (Many) show Scale (was Zoom, Scale Factor and so on) and work as before
 - [ ] LG1 Utilities > Settings > Housekeeping > Keep logs for: set a number of days; Utilities > Tools > Stuff > Show Logs then offers the logs older than that, with Delete them (it asks first); an error log with an error not yet ticked is never offered. Empty: nothing offered (9 December)
 - [ ] ST3 Canvas width or height changed: the canvas has the new size after Sketchpad is started again
 - [ ] I6 Close (x) the overlay: back to the picture, nothing else changed; Run script works again

@@ -12,6 +12,7 @@ import { Line, Point } from "../../classes/classes.js";
 import { Radiate }     from "../../classes/radiate.js";
 import { drawALine }   from "../../draw/drawUtilities.js";
 import { drawRadiate } from "../../draw/drawUnicorns.js";
+import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_radiate = {
   name:         "Radiate",
@@ -30,7 +31,7 @@ window.drawRegistry_radiate = {
 
   interactive: true,
   params: {
-    numSteps:  20,
+    steps:     20,
     color:     "#0044cc",
     lineWidth: 1,
     // points mapping: [0]: radialPt, [1]: start, [2]: end, [3]: midpoint
@@ -38,15 +39,16 @@ window.drawRegistry_radiate = {
   },
 
   controls: {
-    numSteps:  { widget: "range", min: 12, max: 40, step: 1, label: "Steps:" },
-    color:     { widget: "color", label: "Color:" },
-    lineWidth: { widget: "range", min: 0.5, max: 3, step: 0.5, label: "Line width:" }
+    steps:     { widget: "range", min: 12, max: 40, step: 1, label: "Steps" },
+    color:     { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", min: 0.5, max: 3, step: 0.5, label: "Line width" }
   },
 
   /* ==========================================================
      1. init()
      ========================================================== */
   init() {
+    renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
     const p = this.params;
 
     // Clear old handles (ghost prevention)
@@ -75,7 +77,7 @@ window.drawRegistry_radiate = {
       radialPt:  { ...p.points[0] },
       start:     { ...p.points[1] },
       end:       { ...p.points[2] },
-      numSteps:  p.numSteps,
+      numSteps:  p.steps,
       color:     p.color,
       lineWidth: p.lineWidth
     });
@@ -116,7 +118,7 @@ window.drawRegistry_radiate = {
     }
 
     // Apply slider/picker updates
-    if (incoming.numSteps !== undefined) thing.numSteps = p.numSteps = Number(incoming.numSteps);
+    if (incoming.steps !== undefined) thing.numSteps = p.steps = Number(incoming.steps);
     if (incoming.color) thing.color = p.color = incoming.color;
     if (incoming.lineWidth !== undefined) thing.lineWidth = p.lineWidth = Number(incoming.lineWidth);
   },
@@ -126,11 +128,11 @@ window.drawRegistry_radiate = {
      ----------------------------------------------------------
      Only the base segment carries points; the fan lines from the
      radial point are stitch lines, same rule as everywhere else.
-     No Trim or Shorten here, so the full 0..numSteps range stands.
+     No Trim or Shorten here, so the full 0..steps range stands.
      ========================================================== */
   infrastructure() {
     const p = this.params;
-    const steps = Number(p.numSteps);
+    const steps = Number(p.steps);
     return [{ id: "base", a: p.points[1], b: p.points[2], steps, from: 0, to: steps }];
   },
 

@@ -198,7 +198,7 @@ export const scriptInfo = {
   title: "Curve Stitch Oval Band",
 
   controls: {
-    phase:       { label: "Phase",       widget: "range", min: 0,    max: 6.28, step: 0.01, default: 2.35 },
+    phase:       { label: "Phase (°)",       widget: "range", unit: "radians", min: 0,    max: 360, step: 1, default: 2.35 },
     skewAmp:     { label: "Skew Amp",    widget: "range", min: 0,    max: 1.5,  step: 0.01, default: 0.38 },
     innerScale:  { label: "Inner Scale", widget: "range", min: 0.2,  max: 0.95, step: 0.01, default: 0.60 },
     rotationDeg: { label: "Rotation",    widget: "range", min: 0,    max: 90,   step: 1,    default: 18 },

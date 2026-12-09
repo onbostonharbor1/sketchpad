@@ -50,7 +50,7 @@ window.drawRegistry_parametrics = {
         depth:     { widget: "range", min: 0.1, max: 1.5, step: 0.1, label: "Inner Scale" },
         sharpness: { widget: "range", min: 1,   max: 31,   step: 2,   label: "Pointy-ness" }, // Odd steps only
 
-        phase:     { widget: "range", min: 0,   max: 6.28,step: 0.01,label: "Rotation" },
+        phase:     { widget: "range", unit: "radians", min: 0,   max: 360, step: 1, label: "Rotation (°)" },
         thinningHeader: { widget: "staticText", text: "--- Thin Drawing ---" },
 
         // Complexity slider: Lowering this "thins" the ripples to reveal the star.

@@ -16,6 +16,7 @@
 
    Exports:
      sweepableSettings(info)
+     asStored(info, shownValues)   slider values as the parameters keep them (radians)
      sweepValues(def, from, to, count)
      sweepPictures(info, key, values, size)
      sweepGrid(info, keyA, valuesA, keyB, valuesB, size)   two settings (Tier A)
@@ -30,6 +31,7 @@ import { drawActiveTab }          from "/ui/draw/drawRunner.js";
 import { showOffcanvas }          from "/ui/offcanvas.js";
 import { filterControlsByActiveGroups } from "/ui/controls/builders/groupFilter.js";
 import { expandSchema } from "/ui/controls/builders/conventions.js";
+import { storedValue } from "/ui/controls/shared/helpers.js";
 
 import { showElement } from "/ui/visibility.js";
 import { setting } from "/ui/settings.js";
@@ -50,8 +52,18 @@ export function sweepableSettings(info) {
     .filter(([key, def]) => def && def.widget === "range" && typeof info.parameters?.[key] === "number")
     .filter(([key]) => shown.has(key))
     .map(([key, def]) => ({ key, label: String(def.label || key).replace(/:\s*$/, ""),
-                            min: Number(def.min), max: Number(def.max), step: Number(def.step) || 1 }));
+                            min: Number(def.min), max: Number(def.max), step: Number(def.step) || 1, unit: def.unit }));
 } // end sweepableSettings
+
+
+// Values as the sliders show them ({ key: value }) turned into the values the
+// parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
+export function asStored(info, shownValues) {
+  const settings = sweepableSettings(info);
+  const out = {};
+  for (const [key, v] of Object.entries(shownValues)) out[key] = storedValue(settings.find((x) => x.key === key), v);
+  return out;
+} // end asStored
 
 
 // count values evenly across from..to, each on one of the slider's steps.
@@ -100,7 +112,7 @@ export function parseValueList(text) {
 // { key: value, ... }). Draws on the shared canvas and copies it down.
 function pictureOf(info, overrides, size) {
   const canvas = window.drawCanvas;
-  const params = Object.assign(structuredClone(info.parameters), overrides);
+  const params = Object.assign(structuredClone(info.parameters), asStored(info, overrides));
   const inst = makeDrawInstance(Object.getPrototypeOf(info.drawRegistry) || info.drawRegistry, params);
   resetCanvas();
   try {
@@ -191,7 +203,7 @@ export function openSweepPanel() {
           cell.title = "Use " + Object.entries(cellInfo.set).map(([k, v]) => k + " = " + v).join(", ");
           cell.innerHTML = "<img src='" + cellInfo.src + "' width='" + PICTURE() + "' height='" + PICTURE() + "'><figcaption>" + cellInfo.label + "</figcaption>";
           cell.onclick = () => {
-            Object.assign(info.parameters, cellInfo.set);
+            Object.assign(info.parameters, asStored(info, cellInfo.set));
             info.onParamChange?.();       // marks the tab changed
             drawActiveTab();              // redraws and rebuilds the sliders at the new values
             grid.querySelectorAll(".sweep-cell").forEach((c) => { c.style.borderColor = "#999"; });

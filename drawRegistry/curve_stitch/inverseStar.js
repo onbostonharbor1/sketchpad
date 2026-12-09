@@ -4,6 +4,7 @@ import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { drawInverseStar, inverseStarParabolas, createLinesFromNodesMiddle,
          createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
+import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_inverseStar = {
     name:         "Inverse Star",
@@ -29,7 +30,7 @@ window.drawRegistry_inverseStar = {
         midpoint:  { x: 300, y: 300 },
         radius:    200,
         numNodes:  5,
-        numSteps:  20,
+        steps:     20,
         rotate:    0,
         shorten:   0,
         xScale:    1,
@@ -40,18 +41,19 @@ window.drawRegistry_inverseStar = {
     },
 
     controls: {
-        radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius:" },
-        numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes:" },
-        numSteps:  { widget: "range", min: 10,  max: 64,  step: 1,   label: "Steps:" },
-        rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°):" },
-        xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width:" },
-        yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height:" },
-        shorten:   { widget: "range", min: 0,   max: 10,  step: 1,   label: "Shorten:" },
-        color:     { widget: "color",                          label: "Color:" },
-        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width:" }
+        radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius" },
+        numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes" },
+        steps:     { widget: "range", min: 10,  max: 64,  step: 1,   label: "Steps" },
+        rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°)" },
+        xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
+        yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
+        shorten:   { widget: "range", min: 0,   max: 10,  step: 1,   label: "Shorten" },
+        color:     { widget: "color",                          label: "Color" },
+        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" }
     },
 
     init() {
+        renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
         // Initialize interactive points from params.midpoint
         if (this.params.points.length === 0) {
             this.params.points.push({ x: this.params.midpoint.x, y: this.params.midpoint.y });

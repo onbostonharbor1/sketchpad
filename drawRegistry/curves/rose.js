@@ -21,6 +21,6 @@ window.drawRegistry_rose = makeRingObject({
   closed:      true,
   params:      { k: 5 },
   controls:    {
-      k: { widget: "range", min: 0, max: 12, step: 1, label: "Petals (k):" }
+      k: { widget: "range", min: 0, max: 12, step: 1, label: "Petals (k)" }
   }
 });

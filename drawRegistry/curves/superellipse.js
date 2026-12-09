@@ -21,6 +21,6 @@ window.drawRegistry_superellipse = makeRingObject({
   closed:      true,
   params:      { power: 4 },
   controls:    {
-      power: { widget: "range", min: 0.2, max: 10, step: 0.1, label: "Power:" }
+      power: { widget: "range", min: 0.2, max: 10, step: 0.1, label: "Power" }
   }
 });

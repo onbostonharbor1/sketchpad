@@ -49,7 +49,7 @@ export const scriptInfo = {
     resolution: 2000,
     color: "#0000ff",
     lineWidth: 1.5,
-    userScale: 1.0
+    scale: 1.0
   },
   controls: {
     index: {
@@ -60,9 +60,9 @@ export const scriptInfo = {
         src: `./images/${i + 1}.png`
       }))
     },
-    userScale: {
+    scale: {
       widget: "range",
-      label: "Drawing Scale",
+      label: "Scale",
       min: 0.1,
       max: 1.0,
       step: 0.05
@@ -116,7 +116,7 @@ scriptInfo.redrawHandler = function() {
 
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.scale(p.userScale, p.userScale);
+  ctx.scale(p.scale, p.scale);
   ctx.translate(-cx, -cy);
 
   drawParametric(model);

@@ -87,11 +87,11 @@ export const scriptInfo = {
     },
 
     phase: {
-      label: "Phase",
-      widget: "range",
+      label: "Phase (°)",
+      widget: "range", unit: "radians",
       min: 0,
-      max: 6.283,
-      step: 0.01
+      max: 360,
+      step: 1
     },
     skewAmp: {
       label: "Skew Amp",

@@ -14,18 +14,18 @@ export const scriptInfo = {
   title: "Two arcs stitched across",
   params: {
     size: 250,
-    nails: 60,
+    steps: 60,
     lineWidth: 0.5
   },
   controls: {
     size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    nails: { widget: "range", label: "Nails per arc", min: 10, max: 150, step: 1 },
+    steps: { widget: "range", label: "Steps per arc", min: 10, max: 150, step: 1 },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle();
-    const a = arcPoints(P(c.x - p.size * 0.3, c.y), p.size, 200, 340, p.nails);
-    const b = arcPoints(P(c.x + p.size * 0.3, c.y + p.size * 0.2), p.size * 0.9, 20, 160, p.nails);
+    const a = arcPoints(P(c.x - p.size * 0.3, c.y), p.size, 200, 340, p.steps);
+    const b = arcPoints(P(c.x + p.size * 0.3, c.y + p.size * 0.2), p.size * 0.9, 20, 160, p.steps);
     stitchWith(a, b, { color: "#555555", lineWidth: p.lineWidth });
   }
 };

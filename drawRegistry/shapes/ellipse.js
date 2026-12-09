@@ -21,6 +21,6 @@ window.drawRegistry_ellipse = makeRingObject({
   closed:      true,
   params:      { ratio: 0.6 },
   controls:    {
-      ratio: { widget: "range", min: 0.1, max: 2, step: 0.05, label: "Height / width:" }
+      ratio: { widget: "range", min: 0.1, max: 2, step: 0.05, label: "Height / width" }
   }
 });

@@ -41,7 +41,7 @@ import { uiState }            from "/ui/uiState.js";
 import { resetCanvas }        from "/draw/drawState.js";
 import { makeDrawInstance }   from "/ui/draw/drawInstance.js";
 import { drawActiveTab }      from "/ui/draw/drawRunner.js";
-import { sweepableSettings }  from "/ui/draw/drawSweep.js";
+import { sweepableSettings, asStored } from "/ui/draw/drawSweep.js";
 import { rememberDrawStep }   from "/ui/draw/drawUndo.js";
 import { overlayManager }     from "/ui/overlay.js";
 import { showElement }        from "/ui/visibility.js";
@@ -79,7 +79,7 @@ export function frameValues(def, from, to, count) {
    then the open object drawn again on the shared canvas. */
 function drawFrame(info, overrides, target) {
   const shared = window.drawCanvas;
-  const params = Object.assign(structuredClone(info.parameters), overrides);
+  const params = Object.assign(structuredClone(info.parameters), asStored(info, overrides));
   const inst   = makeDrawInstance(Object.getPrototypeOf(info.drawRegistry) || info.drawRegistry, params);
   resetCanvas();
   try {
@@ -208,7 +208,7 @@ export function openAnimatePanel() {
     if (run.index < 0) return;
     stop();
     rememberDrawStep(tabId, "animate");          // one undo step
-    Object.assign(info.parameters, run.frames[run.index]);
+    Object.assign(info.parameters, asStored(info, run.frames[run.index]));
     info.onParamChange?.();
     drawActiveTab();                             // the main display, at the new values
   };

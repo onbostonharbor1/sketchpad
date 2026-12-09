@@ -33,13 +33,13 @@ export async function run({ page, problems, newFigure }) {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
     insertLayer(uiState.figures.activeSubtab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
       line1_pt1: a, line1_pt2: corner, line2_pt1: { ...corner }, line2_pt2: b, points: [],
-      numSteps: 20, truncate: 0, shorten: 0 } });       // set, not taken from the registry, which other stages may have changed
+      steps: 20, truncate: 0, shorten: 0 } });       // set, not taken from the registry, which other stages may have changed
   }, [a, corner, b]);
   const fig = () => page.evaluate(() => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
     return { layers: t.figure.layers.filter((l) => !l.deleted).length, name: t.figure.name,
              welds: (t.figure.welds || []).length,
-             p0: t.instances[0]?.params.points[0], steps: t.figure.layers[0]?.params.numSteps,
+             p0: t.instances[0]?.params.points[0], steps: t.figure.layers[0]?.params.steps,
              past: t.undo?.past.length || 0, future: t.undo?.future.length || 0 };
   });
   const menuState = async () => {

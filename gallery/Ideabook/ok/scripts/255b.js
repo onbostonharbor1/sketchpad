@@ -14,26 +14,24 @@ export const scriptInfo = {
   title: "Gold lattice of chords",
   params: {
     size: 280,
-    steps: 16,
     color: "#e0a84a",
     lineWidth: 0.5,
     background: "#2f3b3b",
-    nails: 48,
+    steps: 48,
     skip: 15
   },
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
     color: { widget: "color", label: "Color" },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    nails: { widget: "range", label: "Nails", min: 10, max: 200, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 10, max: 200, step: 1 },
     skip: { widget: "range", label: "Skip", min: 1, max: 100, step: 1 }
   },
   draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const pts = circlePoints(c, r, p.nails);
+    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
+    const pts = circlePoints(c, r, p.steps);
     chords(pts, { ...col, skip: p.skip });
-    chords(pts, { ...col, skip: p.nails - p.skip });
+    chords(pts, { ...col, skip: p.steps - p.skip });
   }
 };
 

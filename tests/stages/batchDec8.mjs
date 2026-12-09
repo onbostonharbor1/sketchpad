@@ -34,7 +34,7 @@ export async function run({ page, problems, newFigure }) {
     t.mouseHeld = true;
     insertLayer(tab, "circularParabola");
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, numPoints: 7, points: [] } });
+      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, steps: 6, points: [] } });
     selectLayer(tab, 1);
     const first = chosenLayerCrossings(t)[0];
     weldAtClick(tab, first.x, first.y, 8);
@@ -97,11 +97,11 @@ export async function run({ page, problems, newFigure }) {
     uiState.settings.weldReach = 55;
     uiState.settings.newSteps  = 33;
     const changed = setting("weldReach");
-    const params = applyObjectDefaults({ numSteps: 20, lineWidth: 1 });
-    const noRadius = applyObjectDefaults({ numSteps: 20 });
+    const params = applyObjectDefaults({ steps: 20, lineWidth: 1 });
+    const noRadius = applyObjectDefaults({ steps: 20 });
     delete uiState.settings.weldReach;
     delete uiState.settings.newSteps;
-    return { before, changed, after: setting("weldReach"), steps: params.numSteps, radius: "radius" in noRadius };
+    return { before, changed, after: setting("weldReach"), steps: params.steps, radius: "radius" in noRadius };
   });
   if (settings.before !== 40 || settings.changed !== 55 || settings.after !== 40 || settings.steps !== 33 || settings.radius) {
     say("settings: " + JSON.stringify(settings));

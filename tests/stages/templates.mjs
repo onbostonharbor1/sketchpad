@@ -71,7 +71,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
   // The two-point Line this test was written for (a new Line has 16 since 8 December).
   await page.evaluate(async () => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-    t.instances[1].params.numPoints = 2; t.instances[1].update(t.instances[1].params);
+    t.instances[1].params.steps = 1; t.instances[1].update(t.instances[1].params);
     const { redrawFigure } = await import("/ui/figures/figureDraw.js"); redrawFigure(uiState.figures.activeSubtab); });
   const l0 = await handles(1);
   // Each end dragged near a side and attached there by right-click (Phase A4:

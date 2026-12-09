@@ -79,11 +79,11 @@ export const scriptInfo = {
     },
 
     offset: {
-      widget: "range",
-      label: "Outer Offset (radians)",
-      min: -6.283185307179586,
-      max: 6.283185307179586,
-      step: 0.01
+      widget: "range", unit: "radians",
+      label: "Outer Offset (°)",
+      min: -360,
+      max: 360,
+      step: 1
     },
 
     scale: {

@@ -15,7 +15,7 @@ export const scriptInfo = {
   params: {
     size: 360,
     height: 170,
-    nails: 140,
+    steps: 140,
     skip: 45,
     lineWidth: 0.4,
     background: "#1e1e1e"
@@ -23,12 +23,12 @@ export const scriptInfo = {
   controls: {
     size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
     height: { widget: "range", label: "Height", min: 50, max: 300, step: 5 },
-    nails: { widget: "range", label: "Nails", min: 12, max: 360, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 12, max: 360, step: 1 },
     skip: { widget: "range", label: "Skip", min: 1, max: 140, step: 1 },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
-    const c = middle(), pts = circlePoints(c, p.size, p.nails, { ry: p.height, start: 0 });
+    const c = middle(), pts = circlePoints(c, p.size, p.steps, { ry: p.height, start: 0 });
     chords(pts, { skip: p.skip, color: "#e7c6e7", lineWidth: p.lineWidth });
   }
 };

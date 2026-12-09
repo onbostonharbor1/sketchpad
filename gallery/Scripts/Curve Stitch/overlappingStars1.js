@@ -18,13 +18,13 @@ export const scriptInfo = {
     x1: 200,
     y1: 50,
     color: "blue",
-    numSteps: 18,
+    steps: 18,
     lineWidth: 0.8,
     points: [] // [0-19] mapped to drawState.pts[1-20]
   },
 
   controls: {
-    numSteps:  { widget: "range", label: "Steps", min: 3, max: 80, step: 1 },
+    steps:  { widget: "range", label: "Steps", min: 3, max: 80, step: 1 },
     xDist:     { widget: "range", label: "x Scale",   min: 10, max: 250, step: 1 },
     yDist:     { widget: "range", label: "y Scale",   min: 10, max: 250, step: 1 },
     x1:        { widget: "range", label: "x Mid",      min: 0,  max: 500, step: 1 },
@@ -85,7 +85,7 @@ function update(params) {
 
   const s = {
     color: params.color,
-    numSteps: params.numSteps,
+    steps: params.steps,
     lineWidth: params.lineWidth,
     midpoint: _m(drawState.pts[4], drawState.pts[15])
   };

@@ -799,7 +799,7 @@ const welds = () => page.evaluate(() =>
 // A Line here is the two-point Line these tests were written for: since
 // 8 December a new Line has 16 points, so ask for 2 unless a test says otherwise.
 const insertExact = (key, params) => page.evaluate(async ([key, params]) => {
-  if (key === "drawLine" && params && params.numPoints === undefined) params = { ...params, numPoints: 2 };
+  if (key === "drawLine" && params && params.steps === undefined) params = { ...params, steps: 1 };
   const m = await import("/ui/figures/figureLayers.js");
   m.insertLayer(uiState.figures.activeSubtab, key, { params });
 }, [key, params]);

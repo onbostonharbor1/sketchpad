@@ -14,14 +14,14 @@ export const scriptInfo = {
   title: "Spiral bowl of rings",
   params: {
     size: 320,
-    nails: 96,
+    steps: 96,
     rings: 6,
     offset: 9,
     lineWidth: 0.4
   },
   controls: {
     size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    nails: { widget: "range", label: "Nails", min: 12, max: 360, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 12, max: 360, step: 1 },
     rings: { widget: "range", label: "Rings", min: 2, max: 12, step: 1 },
     offset: { widget: "range", label: "Offset", min: -48, max: 48, step: 1 },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
@@ -29,7 +29,7 @@ export const scriptInfo = {
   draw(p) {
     const c = middle();
     for (let k = 0; k + 1 < p.rings; k++) {
-      const a = circlePoints(c, p.size * Math.pow(0.8, k), p.nails), b = circlePoints(c, p.size * Math.pow(0.8, k + 1), p.nails);
+      const a = circlePoints(c, p.size * Math.pow(0.8, k), p.steps), b = circlePoints(c, p.size * Math.pow(0.8, k + 1), p.steps);
       stitchWith(a, b, { offset: p.offset, wrap: true, color: blend("#f0d9a8", "#8a4b12", k / p.rings), lineWidth: p.lineWidth });
     }
   }

@@ -21,6 +21,6 @@ window.drawRegistry_epicycloid = makeRingObject({
   closed:      true,
   params:      { lobes: 3 },
   controls:    {
-      lobes: { widget: "range", min: 1, max: 12, step: 1, label: "Lobes:" }
+      lobes: { widget: "range", min: 1, max: 12, step: 1, label: "Lobes" }
   }
 });

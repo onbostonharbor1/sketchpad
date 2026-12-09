@@ -14,19 +14,19 @@ export const scriptInfo = {
   title: "Deltoid (times table -2)",
   params: {
     size: 280,
-    nails: 150,
+    steps: 150,
     factor: -2,
     lineWidth: 0.5
   },
   controls: {
     size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    nails: { widget: "range", label: "Nails", min: 12, max: 360, step: 1 },
+    steps: { widget: "range", label: "Steps", min: 12, max: 360, step: 1 },
     factor: { widget: "range", label: "Factor", min: -6, max: 6, step: 0.05 },
     lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle();
-    timesTable(circlePoints(c, p.size, p.nails), { factor: p.factor, color: "#2b8a3e", lineWidth: p.lineWidth });
+    timesTable(circlePoints(c, p.size, p.steps), { factor: p.factor, color: "#2b8a3e", lineWidth: p.lineWidth });
   }
 };
 

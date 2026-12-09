@@ -83,6 +83,11 @@ path), say so and let him decide.
   (`node/drawRegistryPaths.mjs` finds an object's folder from its key). For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.
 - `ui/controls`: `buildParameterControls(info, "tab-draw", true)` renders an object's sliders into `#action`.
+  Labels in the source carry no colon: the renderer adds one (`labelText`). A slider with `unit: "radians"` is written and
+  shown in degrees and keeps radians in the parameter (`shownValue`/`storedValue`, `ui/controls/shared/helpers.js`).
+  A count of points is `steps` everywhere (9 December); a Draw object whose name changed copies the old saved name
+  in `init` with `renameOldParams` (`draw/renameOldParams.js`), and StringThing, CurveStitch and Radiate take `steps`
+  as another name for `numSteps`.
 - Settings (S11, 8 December): `ui/settings.js` holds every setting's default (`SETTINGS`); code asks `setting(key)` each time.
   Changed values are in `utilities/settings.json` (in source control; written by the Node service from Utilities > Settings,
   `ui/utilities/utilitiesSettings.js`). Do not edit that file unless Barry asks.

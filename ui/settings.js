@@ -63,9 +63,8 @@ export const SETTINGS = [
     { key: "newColor", help: "A new object in Draw starts with this colour (a name such as blue, or #rrggbb). In Figures, layers keep their own cycle of colours. Empty: each object keeps its own.",       param: "color",     label: "Colour",     kind: "text",     default: "" },
     { key: "newRadius", help: "A new object with a Radius setting starts with this radius. Empty: each object keeps its own.",      param: "radius",    label: "Radius",     kind: "optional", default: null, min: 10, max: 600, step: 1 },
     { key: "newNodes", help: "A new object with a Nodes setting starts with this many nodes. Empty: each object keeps its own.",       param: "numNodes",  label: "Nodes",      kind: "optional", default: null, min: 2, max: 400, step: 1 },
-    { key: "newSteps", help: "A new object with a Steps setting starts with this many steps. Empty: each object keeps its own.",       param: "numSteps",  label: "Steps",      kind: "optional", default: null, min: 2, max: 400, step: 1 },
-    { key: "newSkip", help: "A new object with a Skip setting starts with this skip. Empty: each object keeps its own.",        param: "skip",      label: "Skip",       kind: "optional", default: null, min: 0, max: 100, step: 1 },
-    { key: "newPoints", help: "A new object with a Points slider (the Line) starts with this many points. Empty: each object keeps its own (a Line has 16).",      param: "numPoints", label: "Points (objects with a Points slider)", kind: "optional", default: null, min: 2, max: 60, step: 1 }
+    { key: "newSteps", help: "A new object with a Steps setting (the Line included) starts with this many steps. Empty: each object keeps its own.",       param: "steps",     label: "Steps",      kind: "optional", default: null, min: 1, max: 400, step: 1 },
+    { key: "newSkip", help: "A new object with a Skip setting starts with this skip. Empty: each object keeps its own.",        param: "skip",      label: "Skip",       kind: "optional", default: null, min: 0, max: 100, step: 1 }
   ]},
   { group: "Figures: seeing", items: [
     { key: "dimOtherLayers", help: "In Figures, how strongly the layers you are not working on are drawn: 1 is full strength, small is faint.",

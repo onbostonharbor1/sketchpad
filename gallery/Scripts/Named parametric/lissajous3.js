@@ -75,11 +75,11 @@ export const scriptInfo = {
     },
 
     phase: {
-      widget: "range",
-      label: "Phase Shift (δ)",
+      widget: "range", unit: "radians",
+      label: "Phase Shift (δ) (°)",
       min: 0,
-      max: 6.28,
-      step: 0.01
+      max: 360,
+      step: 1
     },
 
     resolution: {

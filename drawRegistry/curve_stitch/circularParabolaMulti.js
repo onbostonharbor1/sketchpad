@@ -2,6 +2,7 @@
 import { Point } from "../../classes/classes.js";
 import { CurveStitch } from "../../classes/curveStitchClass.js";
 import { drawCircularParabola, circularParabolaLines, armOfPoints } from "../../draw/drawRegular.js";
+import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_circularParabolaMulti = {
     name:         "Circular Parabola (Multi)",
@@ -24,7 +25,7 @@ window.drawRegistry_circularParabolaMulti = {
         radius:    200,                // Internal size (Slider controlled)
         drift:     0,                  // Calculated distance
         numNodes:  6,
-        numSteps:  20,
+        steps:     20,
         rotate:    0,
         color:     "blue",
         lineWidth: 1,
@@ -32,14 +33,15 @@ window.drawRegistry_circularParabolaMulti = {
     },
 
     controls: {
-        radius:    { widget: "range", min: 50,  max: 300, step: 5,   label: "Parabola Size:" },
-        numNodes:  { widget: "range", min: 3,   max: 8,  step: 1,    label: "Petals:" },
-        numSteps:  { widget: "range", min: 10,  max: 35,  step: 1,   label: "Steps:" },
-        color:     { widget: "color",                          label: "Color:" },
-        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width:" }
+        radius:    { widget: "range", min: 50,  max: 300, step: 5,   label: "Parabola Size" },
+        numNodes:  { widget: "range", min: 3,   max: 8,  step: 1,    label: "Petals" },
+        steps:     { widget: "range", min: 10,  max: 35,  step: 1,   label: "Steps" },
+        color:     { widget: "color",                          label: "Color" },
+        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" }
     },
 
     init() {
+        renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
         // Ensure we have our two interactive handles
         if (this.params.points.length < 2) {
             const { midpoint, drift, rotate, numNodes } = this.params;

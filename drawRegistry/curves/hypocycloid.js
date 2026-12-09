@@ -21,6 +21,6 @@ window.drawRegistry_hypocycloid = makeRingObject({
   closed:      true,
   params:      { cusps: 3 },
   controls:    {
-      cusps: { widget: "range", min: 2, max: 12, step: 1, label: "Cusps:" }
+      cusps: { widget: "range", min: 2, max: 12, step: 1, label: "Cusps" }
   }
 });

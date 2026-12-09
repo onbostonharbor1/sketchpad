@@ -37,11 +37,11 @@ export function runPattern() {
         } // end action
       },
       width: {
-        label: "Width (px):",
+        label: "Width (px)",
         widget: "text"
       },
       height: {
-        label: "Height (px):",
+        label: "Height (px)",
         widget: "text"
       },
       apply: {

@@ -32,7 +32,7 @@ export const scriptInfo = {
     width:     100,
     height:    100,
     scale:     1,
-    numSteps:  19,
+    steps:  19,
     color:     "blue",
     lineWidth: 1,
     alpha:     1.0,
@@ -47,7 +47,7 @@ export const scriptInfo = {
     width:     { widget: "range", label: "Width",         min: 20,  max: 300, step: 1 },
     height:    { widget: "range", label: "Height",        min: 20,  max: 300, step: 1 },
     scale:     { widget: "range", label: "Scale",         min: 0.5, max: 2,   step: 0.05 },
-    numSteps:  { widget: "range", label: "Steps",         min: 7,   max: 80,  step: 1 },
+    steps:  { widget: "range", label: "Steps",         min: 7,   max: 80,  step: 1 },
     lineWidth: { widget: "range", label: "Line width",          min: 0.25, max: 6,  step: 0.25 },
     color:     { widget: "color", label: "Color" },
     reset: {

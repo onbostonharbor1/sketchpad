@@ -18,7 +18,7 @@ export function runPattern() {
   const sourceInfo = {
     parameters: { size: uiState.thumbnails.size },
     controls: {
-      size: { label: "Picture size (pixels):", widget: "range", min: THUMB_MIN_SIZE, max: THUMB_MAX_SIZE, step: 10 }
+      size: { label: "Picture size (pixels)", widget: "range", min: THUMB_MIN_SIZE, max: THUMB_MAX_SIZE, step: 10 }
     },
     redrawHandler() {
       setThumbnailSize(this.parameters.size);

@@ -21,6 +21,6 @@ window.drawRegistry_limacon = makeRingObject({
   closed:      true,
   params:      { loop: 1.5 },
   controls:    {
-      loop: { widget: "range", min: 0, max: 3, step: 0.1, label: "Loop:" }
+      loop: { widget: "range", min: 0, max: 3, step: 0.1, label: "Loop" }
   }
 });

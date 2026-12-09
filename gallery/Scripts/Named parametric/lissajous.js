@@ -13,7 +13,7 @@
      effectively "rotates" the 3D projection of the curve. At 0 or PI,
      the curve may collapse into a single line.
 
-   • Complexity (numPoints):
+   • Steps (steps):
      Sets the sampling density. If the dots look "jagged," increase this.
      Higher values also help the intersection math find exact crossings.
 
@@ -55,7 +55,7 @@ function draw() {
         domain: {
             tMin: 0,
             tMax: 2 * Math.PI,
-            numPoints: p.numPoints
+            numPoints: p.steps
         }
     });
 
@@ -87,8 +87,8 @@ export const scriptInfo = {
     controls: {
         a:                 { label: "a (freq x)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 3 },
         b:                 { label: "b (freq y)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 2 },
-        delta:             { label: "δ (phase)",    widget: "range", min: 0,   max: 6.28, step: 0.01, default: 1.57 },
-        numPoints:         { label: "Complexity",   widget: "range", min: 100, max: 2000, step: 100,  default: 800 },
+        delta:             { label: "δ (phase) (°)",    widget: "range", unit: "radians", min: 0,   max: 360, step: 1, default: 1.57 },
+        steps:             { label: "Steps",   widget: "range", min: 100, max: 2000, step: 100,  default: 800 },
         showIntersections: { label: "Show intersections", widget: "checkbox",                 default: true },
         lineWidth:         { label: "Line width",   widget: "range", min: 0.5, max: 5.0,  step: 0.5,  default: 1.5 },
         color:             { label: "Color",        widget: "color",                            default: "#0000ff" }
@@ -98,7 +98,7 @@ export const scriptInfo = {
         a: 3,
         b: 2,
         delta: 1.57,
-        numPoints: 800,
+        steps: 800,
         showIntersections: true,
         lineWidth: 1.5,
         color: "#0000ff"

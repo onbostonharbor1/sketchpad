@@ -35,7 +35,7 @@ const NAUTILUS_INTRO_TEXT =
   "A parametric / logarithmic spiral with chord-stitching produces shell-like ridges."; // end NAUTILUS_INTRO_TEXT
 
 const NAUTILUS_TIP_TEXT =
-  "Tip: increase points and lower opacity for smoother shells. Try different skip values to change ridges."; // end NAUTILUS_TIP_TEXT
+  "Tip: increase steps and lower opacity for smoother shells. Try different skip values to change ridges."; // end NAUTILUS_TIP_TEXT
 
 
 /* ============================================================
@@ -73,14 +73,14 @@ export const scriptInfo = {
       }
     }, // end introText
 
-    points: {
-      label: "Points",
+    steps: {
+      label: "Steps",
       widget: "rangeHeader",
       min: 64,
       max: 3000,
       step: 1,
       default: 600
-    }, // end points
+    }, // end steps
 
     turns: {
       label: "Turns (θ max / 2π)",
@@ -142,7 +142,7 @@ export const scriptInfo = {
     introText: NAUTILUS_INTRO_TEXT,
     tipText:   NAUTILUS_TIP_TEXT,
 
-    points: 600,
+    steps: 600,
     turns:  6,
     b:      0.20,
     skip:   10,
@@ -218,7 +218,7 @@ function doInit(info) {
       introText: p.introText,
       tipText:   p.tipText,
 
-      points: p.points,
+      points: p.steps,
       turns:  p.turns,
       b:      p.b,
       skip:   p.skip,
@@ -243,7 +243,7 @@ function doUpdate(info, params) {
   e.introText = params.introText;
   e.tipText   = params.tipText;
 
-  e.points = parseInt(params.points, 10);
+  e.points = parseInt(params.steps, 10);
   e.turns  = parseInt(params.turns, 10);
   e.b      = parseFloat(params.b);
   e.skip   = parseInt(params.skip, 10);

@@ -15,13 +15,13 @@ export const scriptInfo = {
   title: "Four coloured corner stitches",
   params: {
     size: 320,
-    nails: 40,
+    steps: 40,
     lineWidth: 0.6,
     background: "#1a1a1a"
   },
   controls: {
     size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    nails: { widget: "range", label: "Nails per edge", min: 5, max: 80, step: 1 }
+    steps: { widget: "range", label: "Steps per edge", min: 5, max: 80, step: 1 }
   },
   draw(p) {
     const c = middle(), h = p.size;
@@ -29,7 +29,7 @@ export const scriptInfo = {
     const colors = ["#ffd23f", "#e03131", "#22c3c3", "#9c36b5"];
     for (let k = 0; k < 4; k++) {
       const prev = sq[(k + 3) % 4], here = sq[k], next = sq[(k + 1) % 4];
-      corner(prev, here, next, p.nails, { color: colors[k], lineWidth: p.lineWidth });
+      corner(prev, here, next, p.steps, { color: colors[k], lineWidth: p.lineWidth });
     }
   }
 };

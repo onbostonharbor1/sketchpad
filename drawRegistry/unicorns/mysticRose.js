@@ -44,12 +44,12 @@ window.drawRegistry_mysticRose = {
     },
 
     controls: {
-        radius:    { widget: "range", min: 80,  max: 300, step: 5,   label: "Radius:" },
-        numNodes:  { widget: "range", min: 12,  max: 30,  step: 1,   label: "Nodes:" },
-        xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width:" },
-        yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height:" },
-        color:     { widget: "color",                          label: "Color:" },
-        lineWidth: { widget: "range", min: .25,  max: 3, step: .25,  label: "Line width:" }
+        radius:    { widget: "range", min: 80,  max: 300, step: 5,   label: "Radius" },
+        numNodes:  { widget: "range", min: 12,  max: 30,  step: 1,   label: "Nodes" },
+        xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
+        yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
+        color:     { widget: "color",                          label: "Color" },
+        lineWidth: { widget: "range", min: .25,  max: 3, step: .25,  label: "Line width" }
     },
 
     init() {

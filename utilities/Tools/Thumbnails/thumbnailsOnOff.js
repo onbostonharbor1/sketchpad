@@ -21,7 +21,7 @@ export function runPattern() {
   const sourceInfo = {
     parameters: { show: uiState.thumbnails.on },
     controls: {
-      show: { label: "Show pictures in category lists:", widget: "checkbox" }
+      show: { label: "Show pictures in category lists", widget: "checkbox" }
     },
     redrawHandler() {
       setThumbnailsOn(this.parameters.show);

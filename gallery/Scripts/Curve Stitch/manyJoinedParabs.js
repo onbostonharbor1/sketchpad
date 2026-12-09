@@ -23,7 +23,7 @@ export const scriptInfo = {
     radius: 250,
     rotate: 45,
     xScale: 1,
-    numSteps: 19,
+    steps: 19,
     color: "blue",
     midpointX: 250,
     midpointY: 300,
@@ -39,7 +39,7 @@ export const scriptInfo = {
   controls: {
     radius:    { widget: "range",  label: "Radius",  min: 50,   max: 380, step: 1 },
     rotate:    { widget: "range",  label: "Rotation (°)",  min: 0,    max: 360, step: 1 },
-    numSteps:  { widget: "range",  label: "Steps",   min: 7,    max: 80,  step: 1 },
+    steps:  { widget: "range",  label: "Steps",   min: 7,    max: 80,  step: 1 },
     lineWidth: { widget: "range",  label: "Line width",    min: 0.25, max: 6,   step: 0.25 },
     color:     { widget: "color",  label: "Color" },
     reset: {

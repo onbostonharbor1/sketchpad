@@ -25,7 +25,7 @@ export const scriptInfo = {
     d: 60,
     turns: 33,
     step: 0.028,
-    userScale: 1.0,
+    scale: 1.0,
     color: "#0077cc",
     lineWidth: 1.5,
     showIntersections: false
@@ -67,9 +67,9 @@ export const scriptInfo = {
       max: 0.05,
       step: 0.001
     },
-    userScale: {
+    scale: {
       widget: "range",
-      label: "Scale Factor",
+      label: "Scale",
       min: 0.1,
       max: 1.0,
       step: 0.05
@@ -125,7 +125,7 @@ scriptInfo.redrawHandler = function() {
   ctx.save();
   // Apply post-point-generation scaling
   ctx.translate(cx, cy);
-  ctx.scale(p.userScale, p.userScale);
+  ctx.scale(p.scale, p.scale);
   ctx.translate(-cx, -cy);
 
   try {
