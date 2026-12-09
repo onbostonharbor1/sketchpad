@@ -1152,7 +1152,7 @@ const thumbsSent = [];
 await page.route("**/dispatch", async (route) => {
   const sent = JSON.parse(route.request().postData());
   if (sent.requestName === "writeThumbnail") thumbsSent.push(sent);
-  else if (sent.requestName !== "manifestMaintenance" && sent.requestName !== "listFlatArtifacts") sentSave = sent;      // the rebuild that follows a save is not the save, nor the artifact list the caption reads
+  else if (sent.requestName === "saveFigure" || sent.requestName === "archiveItem") sentSave = sent;      // only the save or archive itself (the caption also lists artifacts and the template catalog, TP10)
   if (sent.requestName === "saveFigure") storedFigure = sent.payload.figure;
   await route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" },
                         body: JSON.stringify({ request: "saveFigure", status: "ok" }) });
@@ -2400,7 +2400,7 @@ stage = "grouped caption menu";
   });
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
-      || JSON.stringify(layerMenu.items) !== '["Color...","Break apart","Delete layer"]') {
+      || JSON.stringify(layerMenu.items) !== '["Color...","Copy layer","Break apart","Delete layer"]') {
     problems.push("[layer menu] " + JSON.stringify({ layerMenu }));
   }
   // Caption > Layer... opens the same menu.
