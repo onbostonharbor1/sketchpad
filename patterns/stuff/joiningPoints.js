@@ -31,7 +31,7 @@ export function runPattern() {
 	drawLine(1,3,"red",4);
 	drawLine(3,0,"red",4);
 	let s = { color: "blue",
-	          numSteps: 25
+	          steps: 25
           };
 	let thing = new StringThing(s);
 	drawManyParabs(thing,[

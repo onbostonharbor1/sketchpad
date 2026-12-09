@@ -74,7 +74,7 @@ export function runPattern() {
 	}
 	let s = { color: "blue",
 //	      color: "cornflowerblue",
-	      numSteps: 18,
+	      steps: 18,
 	      lineWidth: .8,
 //	      shorten:   80,
 	      midpoint: _m(drawState.pts[4],drawState.pts[15])

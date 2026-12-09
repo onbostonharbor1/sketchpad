@@ -6,13 +6,11 @@
 import { Point }                from "/classes/classes.js";
 import { CurveStitch }          from "/classes/curveStitchClass.js";
 import { drawCircularParabola, circularParabolaLines, armOfPoints } from "/draw/drawRegular.js";
-import { renameOldParams } from "/draw/renameOldParams.js";
 
 window.drawRegistry_circularParabola = {
     name:         "Circular Parabola",
     id:           "circularParabola",
     version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-    handleNames: ["center"],   // what each params.points entry is, by index (saved with handle discs)
     firstOrder:   true,
     source:       "internal",
     tags:         ["Curve Stitch"],
@@ -55,7 +53,6 @@ window.drawRegistry_circularParabola = {
     },
 
     init() {
-        renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
         // Initialize points array for the overlay system
         if (this.params.points.length === 0) {
             this.params.points.push({ x: this.params.midpoint.x, y: this.params.midpoint.y });

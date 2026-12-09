@@ -1,11 +1,5 @@
 [
   {
-    "filename": "boxes",
-    "path": "boxes.js",
-    "title": "Boxes (temp)",
-    "status": ""
-  },
-  {
     "filename": "linkedCircles",
     "path": "linkedCircles.js",
     "title": "Linked Circles",

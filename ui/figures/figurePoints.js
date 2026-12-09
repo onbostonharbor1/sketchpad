@@ -16,7 +16,7 @@
 
    Point record, in figure.points:
      { n, kind: "anchored", layer, arm, t, x, y, dx, dy }
-     { n, kind: "handle",   layer, h, hname, x, y, dx, dy }
+     { n, kind: "handle",   layer, h, x, y, dx, dy }
 
      n        permanent number, taken from figure.nextPoint. Never
               reused, even after the point is deleted. Welds refer to
@@ -74,8 +74,7 @@
      nearestOnArm(arm, x, y, transform)
      runLengths(points), pointAtLength(points, t)   by length along a chain (TP3)
      addAnchoredPoint(figure, place)
-     addHandlePoint(figure, layer, h, x, y, hname)
-     handleNameOf(instance, h)
+     addHandlePoint(figure, layer, h, x, y)
      deletePoint(figure, n)
      refreshPoints(tabState)
      drawFigurePoints(tabState, { showAll, dimming })
@@ -236,35 +235,19 @@ export function addAnchoredPoint(figure, c) {
 
 
 /* ============================================================
-   addHandlePoint(figure, layer, h, x, y, hname)
+   addHandlePoint(figure, layer, h, x, y)
    ------------------------------------------------------------
    A disc that rides on handle number h of the layer's object (see
    "h" in the header). x, y is where that handle is now, in canvas
    space. Returns the point.
    ============================================================ */
-export function addHandlePoint(figure, layer, h, x, y, hname) {
+export function addHandlePoint(figure, layer, h, x, y) {
 
-  const p = { n: figure.nextPoint++, kind: "handle", layer, h, hname: hname || "h" + h, x, y, dx: 0, dy: 0 };
+  const p = { n: figure.nextPoint++, kind: "handle", layer, h, x, y, dx: 0, dy: 0 };
   figure.points.push(p);
   return p;
 
 } // end addHandlePoint
-
-
-/* ============================================================
-   handleNameOf(instance, h)
-   ------------------------------------------------------------
-   The name of handle number h, from the object's handleNames (a
-   list, or a prefix such as "circle" for circle1, circle2 ...).
-   Saved with a handle point so the file says which handle it rides
-   on by name, not only by position. "h3" if the object names none.
-   ============================================================ */
-export function handleNameOf(instance, h) {
-  const names = instance?.handleNames;
-  if (Array.isArray(names) && names[h]) return names[h];
-  if (typeof names === "string") return names + (h + 1);
-  return "h" + h;
-} // end handleNameOf
 
 
 /* ============================================================

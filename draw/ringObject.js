@@ -85,7 +85,6 @@ export function makeRingObject(spec) {
     name:        spec.name,
     id:          spec.id,
     version:     1,                        // whole numbers; raise when params change meaning
-    handleNames: ["center", "size"],
     firstOrder:  true,
     source:      "internal",
     tags:        spec.tags || [],

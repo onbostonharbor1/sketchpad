@@ -48,7 +48,7 @@ export function runPattern(){
 	let length = 160;
 	let xCenter = 280;
 	let yCenter = 300;
-	let s = { numSteps:  18 };
+	let s = { steps:  18 };
 	let thing = new StringThing(s);
 	// 0
 	let pt = new Point(xCenter - 1.6*length, yCenter - 1.45*length);
@@ -222,7 +222,7 @@ export function runPattern(){
 		 radius:    length,
 		 midpoint:  new Point(xCenter,yCenter),
 		 numNodes:  4,
-		 numSteps:  18
+		 steps:  18
 		};
 	thing = new StringThing(s);
 	drawInverseStar(thing);

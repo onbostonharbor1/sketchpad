@@ -33,7 +33,7 @@ import { drawLine, ptsOnLine, printTitle } from "/draw/drawUtilities.js";
 export function runPattern() {
     printTitle("Cloth-Style Interlace");
 
-    let s = { numSteps: 20, lineWidth: 1.5 };
+    let s = { steps: 20, lineWidth: 1.5 };
     let thing = new CurveStitch(s);
 
     // Define points for two overlapping parabolas

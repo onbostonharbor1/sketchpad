@@ -40,13 +40,13 @@
                     drawn (figurePoints.js has the details):
                       { n, kind: "anchored", layer, arm, t, x, y, dx, dy, feature? }
                       { n, kind: "free",     layer, x, y, dx, dy, ox, oy }
-                      { n, kind: "handle",   layer, h, hname, x, y, dx, dy }
+                      { n, kind: "handle",   layer, h, x, y, dx, dy }
                     An anchored point sits at fraction t along an
                     infrastructure arm of its layer's object and
                     follows it. A free point sits where it was put,
                     stored in its layer's object space (ox, oy). A
-                    handle point rides on handle number h, whose name
-                    (hname) comes from the object's handleNames.
+                    handle point rides on handle number h (an index
+                    into the object's params.points).
                     "layer" is the layer's index, which is permanent.
      layers      -- one entry per inserted object (figureLayers.js):
                       { kind, id, lid, objectVersion, role,
@@ -291,7 +291,7 @@ export function checkFigureFormat(figure) {
     need(Number.isInteger(p.layer) && p.layer >= 0 && p.layer < figure.layers.length, at + "layer does not exist");
     if (p.kind === "anchored") need(typeof p.arm === "string" && typeof p.t === "number", at + "anchored without arm and t");
     if (p.feature !== undefined) need(typeof p.feature === "string" && p.feature, at + "feature is not a name");
-    if (p.kind === "handle")   need(Number.isInteger(p.h) && typeof p.hname === "string", at + "handle without h and hname");
+    if (p.kind === "handle")   need(Number.isInteger(p.h), at + "handle without h");
   }
   // drawOrder names each layer at most once, and only layers that exist.
   const ordered = new Set();

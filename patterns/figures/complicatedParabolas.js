@@ -39,7 +39,7 @@ export function runPattern() {
 	      radius: 	125,
 	      rotate: 	45,
 	      xScale: 	.7,
-	      numSteps: 12,
+	      steps: 12,
 	      midpoint: new Point(300,300)
 	    };
 	thing = new StringThing(s);
@@ -97,7 +97,7 @@ export function runPattern() {
 				start:	  _m(drawState.pts[4],drawState.pts[9]),
 				end:	    drawState.pts[9],
 	    	color:    "sandybrown",
-	     	numSteps: 8
+	     	steps: 8
 	  		};
 	thing = new Radiate(r);
 	drawRadiate(thing);

@@ -4,7 +4,7 @@
 
    Draws numCircles circles of the same radius, then stitches between
    neighboring circles: points around one circle are joined to points
-   around the next, offset by numSteps positions. linkMode chooses which
+   around the next, offset by steps positions. linkMode chooses which
    circles are linked: pairwise (0-1, 1-2, ...), ring (pairwise plus
    last-to-first) or allToAll.
    The circles themselves are always drawn, including in final mode;
@@ -19,7 +19,6 @@ window.drawRegistry_linkedCircles = {
   name:         "Linked Circles",
   id:           "linkedCircles",
   version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-  handleNames: "circle",   // a prefix: points[0] is circle1, points[1] circle2 ... (saved with handle discs)
   firstOrder:   true,
   source:       "internal",
   tags:         ["Geometry", "String Art", "Circles"],
@@ -35,7 +34,7 @@ window.drawRegistry_linkedCircles = {
     numCircles: 2,
     numPoints:  80,
     radius:     100,
-    numSteps:   10,
+    steps:   10,
     color:      "#0000ff",
     lineWidth:  1,
     points:     [] // The interaction layer holds a reference to THIS specific array
@@ -61,7 +60,7 @@ window.drawRegistry_linkedCircles = {
     },
     numPoints: { widget: "range", min: 10, max: 400, step: 1, label: "Points" },
     radius:    { widget: "range", min: 10, max: 400, step: 1, label: "Radius" },
-    numSteps:  { widget: "range", min: 0,  max: 200, step: 1, label: "Steps" },
+    steps:  { widget: "range", min: 0,  max: 200, step: 1, label: "Steps" },
     color:     { widget: "color",                       label: "Color" },
     lineWidth: { widget: "range", min: 0.5, max: 3.5, step: 0.5, label: "Line width" }
   },
@@ -73,7 +72,7 @@ window.drawRegistry_linkedCircles = {
       linkMode:   p.linkMode,
       radius:     p.radius,
       numPoints:  p.numPoints,
-      numSteps:   p.numSteps,
+      steps:   p.steps,
       color:      p.color,
       lineWidth:  p.lineWidth
     });

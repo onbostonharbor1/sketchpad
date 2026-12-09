@@ -19,7 +19,7 @@ export function runPattern(){
 		interval:  20,
 		container: container,
 //	      interval: [25,18,21,24],
-		numSteps:  30
+		steps:  30
 	};	  // funny triangle
 
     drawSpiral(s);

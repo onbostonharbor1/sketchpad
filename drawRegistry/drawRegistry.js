@@ -10,8 +10,8 @@
 //   entry.category  the folder its file is in
 //   entry.file      its path, e.g. "/drawRegistry/fundamental/parabola.js"
 //                   (Show Script, Notes, Reset and Save as Pattern use it)
-// A file in a category folder that is not imported in main.js (boxes.js, a
-// test object) is listed by the glob but has no entry, so nothing happens.
+// A file in a category folder that is not imported in main.js is listed by
+// the glob but has no entry, so nothing happens.
 window.drawRegistry = Object.assign(
   {},
   {

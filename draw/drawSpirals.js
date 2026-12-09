@@ -225,7 +225,7 @@ export function drawSpiral(s) {
 	}
 	let intervalStep = [];
 	for (let i=0; i<interval.length; i++){
-	    intervalStep[i] = interval[i]/s.numSteps;
+	    intervalStep[i] = interval[i]/s.steps;
 	}
 	// draw outer shape
 	for (let i=0;i < s.container.length;i++){
@@ -239,7 +239,7 @@ export function drawSpiral(s) {
 	}
 
 	// NOW WE REALLY BEGIN
-	for (let i=0; i < s.numSteps; i++) {
+	for (let i=0; i < s.steps; i++) {
 	    for (let j=0;j < s.container.length;j++) {
 		    if (j == (s.container.length-1))
 		        k = 0;

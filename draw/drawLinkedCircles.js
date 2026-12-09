@@ -159,7 +159,7 @@ export function drawLinkedCircles(thing) {
 
     for (let i = 0; i < 2 * Math.PI; i += stepAngle) {
       // Offset angle on the second circle.
-      const h = i + stepAngle * thing.numSteps;
+      const h = i + stepAngle * thing.steps;
 
       // Compute the point on circle 1 at angle i
       const x1 = c1.x + thing.radius * Math.sin(i);

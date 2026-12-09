@@ -26,7 +26,7 @@
        Number of sample points around each circle used to draw
        linking stitches (must be >= 3). Higher = denser.
 
-   - numSteps : Number
+   - steps : Number
        Step offset (phase shift) used to connect circle A angle i
        to circle B angle (i + stepAngle * numSteps). Must be >= 0.
 
@@ -238,11 +238,11 @@ export class LinkedCircles {
     // - Controls sampling density. Higher = more stitches.
     this.numPoints = (s.numPoints === undefined) ? 120 : Number(s.numPoints);
 
-    // numSteps
+    // steps
     // - Default: 6
     // - Controls the “phase shift” between paired circles.
     // - The second circle angle is offset by stepAngle * numSteps.
-    this.numSteps = (s.numSteps === undefined) ? 6 : Number(s.numSteps);
+    this.steps = (s.steps === undefined) ? 6 : Number(s.steps);
 
     // --------------------------------------------------------
     // Style
@@ -297,8 +297,8 @@ export class LinkedCircles {
       throw new Error("LinkedCircles: numPoints must be >= 3");
     }
 
-    if (this.numSteps < 0) {
-      throw new Error("LinkedCircles: numSteps must be >= 0");
+    if (this.steps < 0) {
+      throw new Error("LinkedCircles: steps must be >= 0");
     }
 
     if (this.lineWidth <= 0) {

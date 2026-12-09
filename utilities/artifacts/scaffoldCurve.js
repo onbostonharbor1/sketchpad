@@ -52,7 +52,6 @@ export const scaffoldCurve = {
   scaffold:    true,
   category:    "artifacts",
   description: "A curve that fits between two ends. Attach the ends to a framework; Bulge and Skew shape it; Points sets the nails, evenly along it.",
-  handleNames: ["end 1", "end 2"],
   interactive: true,
   elements:    null,
 

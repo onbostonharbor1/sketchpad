@@ -74,7 +74,6 @@ const pt = (p) => ({ x: p.x, y: p.y });
 // A rectangle from two opposite corners. Handles: the two corners.
 const guideRectangle = {
   name: "Guide rectangle", id: "guideRectangle", version: 1, template: true, category: "templates",
-  handleNames: ["corner1", "corner2"], interactive: true, elements: null,
   params:   { corner1: { x: 200, y: 200 }, corner2: { x: 600, y: 500 }, color: GUIDE_COLOR, points: [] },
   controls: { color: { widget: "colorPicker", label: "Color:" } },
   init() {
@@ -103,7 +102,6 @@ const guideRectangle = {
 // A circle. Handles: the centre, and a point on the rim that sets the radius.
 const guideCircle = {
   name: "Guide circle", id: "guideCircle", version: 1, template: true, category: "templates",
-  handleNames: ["center", "rim"], interactive: true, elements: null,
   params:   { center: { x: 400, y: 400 }, radius: 150, color: GUIDE_COLOR, points: [] },
   controls: { color: { widget: "colorPicker", label: "Color:" } },
   init() {
@@ -142,7 +140,6 @@ const guideCircle = {
 // caption beside the layer's name (rulerText), in pixels.
 const guideRuler = {
   name: "Ruler", id: "guideRuler", version: 1, template: true, category: "templates",
-  handleNames: ["a", "b"], interactive: true, elements: null,
   params:   { a: { x: 250, y: 650 }, b: { x: 550, y: 650 }, color: GUIDE_COLOR, points: [] },
   controls: { color: { widget: "colorPicker", label: "Color:" } },
   init() {

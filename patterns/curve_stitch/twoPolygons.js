@@ -16,7 +16,7 @@ export function runPattern() {
 	let s = { color: "green",
 		  midpoint: new Point(110,110),
 		  radius:   100,
-		  numSteps: 40,
+		  steps: 40,
 		  shorten: 15
 		};
 	let thing = new StringThing(s);
@@ -26,7 +26,7 @@ export function runPattern() {
 	s = { color: "green",
 	      midpoint: new Point(100,110),
 	      rotate: 90,
-	      numSteps: 40,
+	      steps: 40,
 	      radius:   100,
 	      shorten: 15
 	    };
@@ -37,7 +37,7 @@ export function runPattern() {
 	      midpoint: new Point(325,240),
 //	      rotate: .001,
 		  radius:   180,
-		  numSteps: 40,
+		  steps: 40,
 		  shorten: 15
 		};
 	thing = new StringThing(s);

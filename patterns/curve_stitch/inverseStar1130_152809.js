@@ -23,7 +23,7 @@ export function runPattern() {
     },
     "radius": 200,
     "numNodes": 5,
-    "numSteps": 20,
+    "steps": 20,
     "rotate": 210,
     "shorten": 0,
     "xScale": 1.4,

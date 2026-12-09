@@ -10,13 +10,11 @@
 */
 import { Line, Point, StringThing } from "../../classes/classes.js";
 import { drawAParab, trimmedRange } from "../../draw/drawRegular.js";
-import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_parabola = {
   name:         "Parabola",
   id:           "parabola",
   version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-  handleNames: ["line1_pt1", "line1_pt2", "line1_mid", "line2_pt1", "line2_pt2", "line2_mid"],   // what each params.points entry is, by index (saved with handle discs)
   firstOrder:   true,
   source:       "internal",
   tags:         ["Geometry", "Curve Stitch"],
@@ -54,7 +52,6 @@ window.drawRegistry_parabola = {
    * and populating the interactor array.
    */
   init() {
-    renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
     const p = this.params;
 
     // 1. LIFECYCLE SYNC: Clear the array to drop old handles

@@ -13,7 +13,7 @@ import { printTitle }      from "../../draw/drawUtilities.js";
 
 export function runPattern() {
     printTitle("Two Separate Parabolas");
-    let s = { numSteps: 10,
+    let s = { steps: 10,
 	      color:    "blue"};
     let thing = new CurveStitch(s);   
 

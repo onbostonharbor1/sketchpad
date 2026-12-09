@@ -619,12 +619,12 @@ function stitcher(arm1, arm2) {
  *   "flexAtMiddle"  – deflect at midpoint, endpoints fixed
  *   "bendAtMid"     – deflect at midpoint, replace far endpoint
  *
- * @param {StringThing} thing - must have numSteps and lineTransform { type, angle }
+ * @param {StringThing} thing - must have steps and lineTransform { type, angle }
  * @param {Line} line - line with start and end Points
  * @returns {Point[]} array of generated points
  */
 function ptsOnLine(thing, line) {
-  let { numSteps } = thing;
+  let numSteps = thing.steps;
   numSteps ??= thing.numNodes;
   if (numSteps <= 0) return [];
 

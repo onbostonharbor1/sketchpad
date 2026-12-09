@@ -4,13 +4,11 @@ import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { drawInverseStar, inverseStarParabolas, createLinesFromNodesMiddle,
          createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
-import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_inverseStar = {
     name:         "Inverse Star",
     id:           "inverseStar",
     version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-    handleNames: ["center"],   // what each params.points entry is, by index (saved with handle discs)
     firstOrder:   true,
     source:       "internal",
     tags:         ["Curve Stitch"],
@@ -53,7 +51,6 @@ window.drawRegistry_inverseStar = {
     },
 
     init() {
-        renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
         // Initialize interactive points from params.midpoint
         if (this.params.points.length === 0) {
             this.params.points.push({ x: this.params.midpoint.x, y: this.params.midpoint.y });
@@ -107,7 +104,7 @@ window.drawRegistry_inverseStar = {
         const nodes = createNodes(thing);
         const radialLines = createLinesFromNodesMiddle(nodes, thing.midpoint);
         const outerLines  = createLinesFromNodesOuter(nodes);
-        const steps = Number(thing.numSteps);
+        const steps = Number(thing.steps);
         const { from, to } = trimmedRange(steps, thing.truncate, thing.shorten);
 
         const radial = radialLines.map((line, i) => ({
@@ -145,7 +142,7 @@ window.drawRegistry_inverseStar = {
                 line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
                 line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
                 line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
-                numSteps:  part.numSteps,
+                steps:     part.steps,
                 truncate:  0,
                 shorten:   0,
                 color:     t.color,

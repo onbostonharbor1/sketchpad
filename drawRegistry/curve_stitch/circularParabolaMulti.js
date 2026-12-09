@@ -2,13 +2,11 @@
 import { Point } from "../../classes/classes.js";
 import { CurveStitch } from "../../classes/curveStitchClass.js";
 import { drawCircularParabola, circularParabolaLines, armOfPoints } from "../../draw/drawRegular.js";
-import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_circularParabolaMulti = {
     name:         "Circular Parabola (Multi)",
     id:           "circularParabolaMulti",
     version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-    handleNames: ["center", "drift"],   // what each params.points entry is, by index (saved with handle discs)
     firstOrder:   true,
     source:       "internal",
     tags:         ["Curve Stitch", "Interactive"],
@@ -41,7 +39,6 @@ window.drawRegistry_circularParabolaMulti = {
     },
 
     init() {
-        renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
         // Ensure we have our two interactive handles
         if (this.params.points.length < 2) {
             const { midpoint, drift, rotate, numNodes } = this.params;

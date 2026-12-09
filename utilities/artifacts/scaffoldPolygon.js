@@ -38,7 +38,6 @@ export const scaffoldPolygon = {
   scaffold:    true,
   category:    "artifacts",
   description: "Free corners. Drop a handle on a corner to hold it there, or on a side to slide along it.",
-  handleNames: "corner ",                  // corner 1, corner 2 ... (handleNameOf adds the number)
   interactive: true,
   elements:    null,
 

@@ -1812,7 +1812,7 @@ await page.waitForTimeout(300);
 await dragTo(500, 300, 303, 298);                          // onto layer 0's midpoint handle
 let hd = (await points()).filter(p => p.kind === "handle");
 if (hd.length !== 1 || hd[0].layer !== 0) problems.push("[8 next handle disc] expected one handle disc on layer 0: " + JSON.stringify(await points()));
-if (hd.length === 1 && hd[0].hname !== "midpoint") problems.push("[format] handle disc should be named midpoint: " + JSON.stringify(hd[0]));
+if (hd.length === 1 && "hname" in hd[0]) problems.push("[format] a handle disc no longer carries a name (handleNames removed): " + JSON.stringify(hd[0]));
 if ((await welds()).length !== 1) problems.push("[8 next handle disc] no weld: " + JSON.stringify(await welds()));
 await dragTo(300, 300, 340, 320);                          // layer 1's end, still active, pulls layer 0 along
 let q0 = await params(0);

@@ -33,7 +33,7 @@ export function runPattern() {
 	      radius:       radius };
 	let thing       = new Ellipse(s);
 	let pt          = new Point(center.x+radius/2, center.y);
-	thing.numSteps = 21;
+	thing.steps = 21;
 	let line        = new Line(center,pt);
 	thing.arm1      = ptsOnLine(thing,line);
 	let arm1        = thing.arm1;
@@ -50,7 +50,7 @@ export function runPattern() {
 	      color:        "black",
 	      radius:       radius };
 	thing = new Ellipse(s);
-	thing.numSteps = 21;
+	thing.steps = 21;
 	thing.arm2      = ptsOnLine(thing,line);
 	let arm2        = thing.arm2;
 

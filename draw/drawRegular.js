@@ -3,7 +3,7 @@ CREATION & DRAWING ROUTINES
 --------------------------------------------------------------------
 createArms(thing, lines)
 - Converts an array of Line objects into "arms" (arrays of Points)
-  by subdividing each line based on numSteps or numNodes.
+  by subdividing each line based on steps or numNodes.
 
 createLinesFromNodesMiddle(nodes, midpoint)
 - Generates a set of radial Lines connecting a shared central
@@ -194,7 +194,7 @@ function changeLine(arm, truncate = 0, shorten = 0) {
 function circularParabolaLines(thing) {
   const origNodes = thing.numNodes;
   const spokes = createArms(thing, createLinesFromNodesMiddle(createNodes(thing), thing.midpoint));
-  thing.numNodes = origNodes * thing.numSteps;
+  thing.numNodes = origNodes * thing.steps;
   const rim = createNodes(thing);
   thing.numNodes = origNodes;
   return { spokes, rim };
@@ -214,7 +214,7 @@ function armOfPoints(id, pts, closed = false) {
 /* drawCircularParabola: Circular Parabola: arms taken round the ring of nodes, each stitched to the next. */
 function drawCircularParabola(thing) {
 
-  const numSteps = thing.numSteps;
+  const numSteps = thing.steps;
 
   // ------------------------------------------------------------
   // Arms1: radial arms from center to the N polygon nodes.
@@ -305,10 +305,10 @@ function drawInverseStar(thing) {
    ------------------------------------------------------------
    The parts drawRegularPolygon draws, as data instead of pixels
    (Phase 7c, Break apart). One entry per parabola:
-     { line1: [start, end], line2: [start, end], numSteps }
+     { line1: [start, end], line2: [start, end], steps }
    Each line is the stretch of a polygon side that is actually stitched,
    i.e. after Shorten/Trim have cut the arm, so a Parabola given these four
-   points and numSteps draws exactly the same stitches. Same nodes, lines
+   points and steps draws exactly the same stitches. Same nodes, lines
    and arms as drawRegularPolygon; only the drawing is left out.
    ============================================================ */
 function regularPolygonParabolas(thing) {
@@ -322,7 +322,7 @@ function regularPolygonParabolas(thing) {
     parts.push({
       line1:    [a[0], a[a.length - 1]],
       line2:    [b[0], b[b.length - 1]],
-      numSteps: a.length - 1
+      steps: a.length - 1
     });
   }
   return parts;
@@ -354,7 +354,7 @@ function inverseStarParabolas(thing) {
   const add = (a, b) => {
     // createParabs puts the shorter set of arms first; keep that order.
     if (a.length > b.length) [a, b] = [b, a];
-    parts.push({ line1: [a[0], a[a.length - 1]], line2: [b[0], b[b.length - 1]], numSteps: a.length - 1 });
+    parts.push({ line1: [a[0], a[a.length - 1]], line2: [b[0], b[b.length - 1]], steps: a.length - 1 });
   };
   for (let i = 0; i < spokes.length; i++) add(spokes[i], edges[i]);
   for (let i = 0; i < spokes.length; i++) add(spokes[i], back[i]);
@@ -373,7 +373,7 @@ function regularPolygonPieces(thing) {
       line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
       line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
       line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
-      numSteps:  part.numSteps,
+      steps:     part.steps,
       truncate:  0,
       shorten:   0,
       color:     thing.color,

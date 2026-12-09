@@ -50,7 +50,7 @@ export const scriptInfo = {
 
   params: {
     /* Sampling */
-    steps:         1000,
+    samples:         1000,
     thetaMaxTurns: 1,
 
     /* Lissajous geometry */
@@ -70,7 +70,7 @@ export const scriptInfo = {
     /* Curve stitch */
     stitchColor:   "#0044ff",
     stitchWidth:   0.5,
-    numSteps:      20,        // points per arm (stitch density)
+    steps:      20,        // points per arm (stitch density)
     showCurve:     true,
     showStitch:    true,
     checkerOffset: 0          // 0 or 1 — which checkerboard phase
@@ -108,8 +108,8 @@ export const scriptInfo = {
     },
 
     /* Sampling */
-    steps: {
-      label:  "Steps",
+    samples: {
+      label:  "Samples",
       widget: "range",
       min:    200, max: 2000, step: 50
     },
@@ -147,8 +147,8 @@ export const scriptInfo = {
       widget: "range",
       min:    0.2, max: 3, step: 0.1
     },
-    numSteps: {
-      label:  "Stitch density",
+    steps: {
+      label:  "Steps",
       widget: "range",
       min:    5, max: 60, step: 1
     },
@@ -198,8 +198,8 @@ function generatePoints(p) {
   const points   = [];
   const thetaMax = p.thetaMaxTurns * Math.PI * 2;
 
-  for (let i = 0; i < p.steps; i++) {
-    const theta = (thetaMax * i) / p.steps;
+  for (let i = 0; i < p.samples; i++) {
+    const theta = (thetaMax * i) / p.samples;
     const pt    = lissajousPointAt(theta, p);
     points.push({ x: pt.x, y: pt.y, theta });
   }
@@ -239,7 +239,7 @@ function findIntersections(points, p) {
   const hits       = [];
   const hitBuckets = new Map();
 
-  const adjacencyWindow = Math.max(6, Math.floor(p.steps / 300));
+  const adjacencyWindow = Math.max(6, Math.floor(p.samples / 300));
 
   function key(cx, cy) { return cx + "," + cy; }
 
@@ -706,10 +706,10 @@ function toCanvasPts(mathPts) {
 
 
 /* ============================================================
-   Resample arm to numSteps+1 evenly spaced points.
+   Resample arm to steps+1 evenly spaced points.
    stitcher() needs both arms to have the same length.
 ============================================================ */
-function resampleArm(pts, numSteps) {
+function resampleArm(pts, steps) {
 
   if (pts.length < 2) return pts;
 
@@ -724,8 +724,8 @@ function resampleArm(pts, numSteps) {
   if (total === 0) return pts;
 
   const result = [];
-  for (let s = 0; s <= numSteps; s++) {
-    const target = (s / numSteps) * total;
+  for (let s = 0; s <= steps; s++) {
+    const target = (s / steps) * total;
     // Binary search
     let lo = 0, hi = cumLen.length - 1;
     while (lo < hi - 1) {
@@ -787,8 +787,8 @@ function drawStitchedCells(cells, p) {
   for (const cell of cells) {
 
     // Convert to canvas coords and resample to uniform length
-    const canvasArm1 = resampleArm(toCanvasPts(cell.arm1), p.numSteps);
-    const canvasArm2 = resampleArm(toCanvasPts(cell.arm2), p.numSteps);
+    const canvasArm1 = resampleArm(toCanvasPts(cell.arm1), p.steps);
+    const canvasArm2 = resampleArm(toCanvasPts(cell.arm2), p.steps);
 
     if (canvasArm1.length < 2 || canvasArm2.length < 2) continue;
 

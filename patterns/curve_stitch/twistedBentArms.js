@@ -21,7 +21,7 @@ export function runPattern() {
 
     let pts = [coord21, coord20, coord22, coord23];
 
-    let s = { numSteps: 40,
+    let s = { steps: 40,
      	      lineTransform:  {type: "bendAtMid", angle: 20 },
 	      color:    "green"};
     let thing = new CurveStitch(s);

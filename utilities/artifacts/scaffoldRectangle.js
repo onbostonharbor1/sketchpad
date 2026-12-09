@@ -31,7 +31,6 @@ export const scaffoldRectangle = {
   scaffold:    true,
   category:    "artifacts",
   description: "Four free corners. Drop a handle on a corner to hold it there, or on a side to slide along it.",
-  handleNames: ["corner 1", "corner 2", "corner 3", "corner 4"],
   interactive: true,
   elements:    null,
 

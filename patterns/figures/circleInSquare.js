@@ -31,7 +31,7 @@ export function runPattern() {
             radius:   300,
 	        color:    "green",
 	        midpoint: mid,
-	        numSteps: (numNodes/4) - 1,
+	        steps: (numNodes/4) - 1,
 	        rotate:   45,
             lineWidth: .8,
 	        numNodes: 4

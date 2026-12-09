@@ -3,22 +3,17 @@
    moves it whole. S38 (Barry, 6 December: in curve stitch a line is a
    series of points, not just two ends): Steps sets how many even pieces
    it is cut into (15 steps: 16 points, ends included), and in Final the
-   points are what is shown; a saved Line without a count has 1 step,
-   just its ends, and draws as before. Until 9 December the setting was
-   numPoints, counting the points; init turns a saved count into steps.
-   Size and Turn are one-time moves of the two ends about the middle:
-   nothing they do is kept apart from the ends themselves, so a saved
-   Line opens with them back at 1 and 0. A weld on a point between
+   points are what is shown. Size and Turn are one-time moves of the two
+   ends about the middle: nothing they do is kept apart from the ends
+   themselves, so a saved Line opens with them back at 1 and 0. A weld on a point between
    the ends keeps its fraction along the line when the count changes. */
 import { Line, Point, StringThing } from "/classes/classes.js";
 import { drawALine, drawLine }      from "/draw/drawUtilities.js";
-import { renameOldParams }          from "/draw/renameOldParams.js";
 
 window.drawRegistry_line = {
   name:        "Line",
   id:          "drawLine",
   version:     1,   // whole numbers; raise when params change meaning (saved figures record it)
-  handleNames: ["pt1", "pt2", "midpoint"],   // what each params.points entry is, by index (saved with handle discs)
   firstOrder:  true,
   source:      "internal",
   tags:        ["Geometry", "Primitive"],
@@ -38,7 +33,7 @@ window.drawRegistry_line = {
     color:     "#0044cc",
     lineWidth: 2,
     steps:     15,       // S38: pieces along the line, so 16 points, ends included (since 8 December: with only its ends a
-                         // Line has nothing to weld to where it crosses something; a Line saved without a count gets 1, below)
+                         // Line has nothing to weld to where it crosses something)
     scale:     1,        // S38: Size, a one-time move of the ends (back to 1 when opened)
     rotate:    0,        // S38: Turn in degrees, likewise (back to 0)
     points:    [] // [0]=pt1, [1]=pt2, [2]=midpoint for the overlay system
@@ -56,11 +51,7 @@ window.drawRegistry_line = {
   init() {
     const p = this.params;
 
-    // A Line saved before 9 December counted its points (numPoints); one
-    // saved before S38 has no count and is its two ends only (1 step).
     // Size and Turn start from where they rest, whatever the file says.
-    renameOldParams(p, { numPoints: "steps" }, { numPoints: (n) => n - 1 });
-    if (p.steps === undefined) p.steps = 1;
     p.scale  = 1;
     p.rotate = 0;
     this.lastScale  = 1;

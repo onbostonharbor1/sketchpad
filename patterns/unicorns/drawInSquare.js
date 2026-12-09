@@ -20,7 +20,7 @@ export function runPattern() {
 	          radius:   300,
 	          numNodes: 4,
 	          rotate:   45,
-	          numSteps: 36
+	          steps: 36
 	        }
 	let thing = new StringThing(s);
 	let nodes = createNodes(thing);

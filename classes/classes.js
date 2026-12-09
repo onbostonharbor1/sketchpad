@@ -18,7 +18,7 @@ class StringThing {
 
             // USED BY MANY
             midpoint:    new Point(250, 250),
-            numSteps:    20,
+            steps:       20,
 
             // OBJECTS WITH LITTLE NEED
             numCycloids: 1,
@@ -60,13 +60,6 @@ class StringThing {
         this.numCycloids += 1; // intentional offset
     }
 
-    // steps is another name for numSteps (9 December: the controls call a
-    // count of points steps everywhere). A thing made from a script's
-    // params ({ ...params }, or Object.assign(thing, params) on update)
-    // sets numSteps through it, and the drawing functions keep reading
-    // numSteps.
-    get steps()  { return this.numSteps; }
-    set steps(v) { this.numSteps = v; }
 }
 
 
@@ -405,7 +398,7 @@ class Line {
     }
 
     /* Trim variant for curve stitching. shortenRatio removes from start (0–1),
-       truncateSteps removes from end, totalSteps is numSteps from StringThing. */
+       truncateSteps removes from end, totalSteps is steps from StringThing. */
     trimForStitch(shortenRatio, truncateSteps, totalSteps) {
         const tStart = shortenRatio;
         const tEnd   = 1 - (truncateSteps / totalSteps);

@@ -28,7 +28,6 @@ export const scaffoldGrid = {
   scaffold:    true,
   category:    "artifacts",
   description: "Rows and columns of points between four free corners. Drop a handle on a point to hold it there.",
-  handleNames: ["corner 1", "corner 2", "corner 3", "corner 4"],
   interactive: true,
   elements:    null,
 

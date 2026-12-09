@@ -31,9 +31,9 @@ const problems = [];
 const check = (ok, what) => { console.log((ok ? "  ok   " : "  FAIL ") + what); if (!ok) problems.push(what); };
 
 const current = fs.readFileSync(path.join(ROOT, SCRIPT), "utf8");
-const stepsLine = current.split("\n").find((l) => /numSteps\s*:\s*\d+/.test(l));
-if (!stepsLine) { console.error("test needs a numSteps line in " + SCRIPT); process.exit(2); }
-const older = current.replace(stepsLine, stepsLine.replace(/numSteps\s*:\s*(\d+)/, (m, n) => "numSteps: " + (Number(n) + 7)));
+const stepsLine = current.split("\n").find((l) => /steps\s*:\s*\d+/.test(l));
+if (!stepsLine) { console.error("test needs a steps line in " + SCRIPT); process.exit(2); }
+const older = current.replace(stepsLine, stepsLine.replace(/steps\s*:\s*(\d+)/, (m, n) => "steps: " + (Number(n) + 7)));
 
 const executablePath = process.env.PW_CHROMIUM || undefined;
 const browser = await chromium.launch(executablePath ? { executablePath } : {});
@@ -110,7 +110,7 @@ try {
   await page.locator(".script-history-row").nth(0).getByRole("button", { name: "Diff" }).click();
   await page.waitForTimeout(300);
   const shown = await page.locator("#scriptHistoryDiff").textContent();
-  check(shown.includes("- " + stepsLine.replace(/numSteps\s*:\s*(\d+)/, (m, n) => "numSteps: " + (Number(n) + 7))) &&
+  check(shown.includes("- " + stepsLine.replace(/steps\s*:\s*(\d+)/, (m, n) => "steps: " + (Number(n) + 7))) &&
         shown.includes("+ " + stepsLine), "the changed line is shown as - old and + new");
 
   console.log("6. Back to the file");

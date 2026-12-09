@@ -10,7 +10,6 @@ window.drawRegistry_parametrics = {
     name:        "Parametrics",
     id:          "parametrics",
     version:     1,   // whole numbers; raise when params change meaning (saved figures record it)
-    handleNames: ["center", "size"],   // what each params.points entry is, by index (saved with handle discs)
     interactive: true,
     firstOrder:  true,
     source:      "internal",

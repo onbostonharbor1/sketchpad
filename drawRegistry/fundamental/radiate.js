@@ -12,13 +12,11 @@ import { Line, Point } from "../../classes/classes.js";
 import { Radiate }     from "../../classes/radiate.js";
 import { drawALine }   from "../../draw/drawUtilities.js";
 import { drawRadiate } from "../../draw/drawUnicorns.js";
-import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_radiate = {
   name:         "Radiate",
   id:           "radiate",
   version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-  handleNames: ["radialPt", "start", "end", "midpoint"],   // what each params.points entry is, by index (saved with handle discs)
   firstOrder:   true,
   source:       "internal",
   tags:         ["Geometry", "Primitive"],
@@ -48,7 +46,6 @@ window.drawRegistry_radiate = {
      1. init()
      ========================================================== */
   init() {
-    renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
     const p = this.params;
 
     // Clear old handles (ghost prevention)
@@ -77,7 +74,7 @@ window.drawRegistry_radiate = {
       radialPt:  { ...p.points[0] },
       start:     { ...p.points[1] },
       end:       { ...p.points[2] },
-      numSteps:  p.steps,
+      steps:     p.steps,
       color:     p.color,
       lineWidth: p.lineWidth
     });
@@ -118,7 +115,7 @@ window.drawRegistry_radiate = {
     }
 
     // Apply slider/picker updates
-    if (incoming.steps !== undefined) thing.numSteps = p.steps = Number(incoming.steps);
+    if (incoming.steps !== undefined) thing.steps = p.steps = Number(incoming.steps);
     if (incoming.color) thing.color = p.color = incoming.color;
     if (incoming.lineWidth !== undefined) thing.lineWidth = p.lineWidth = Number(incoming.lineWidth);
   },

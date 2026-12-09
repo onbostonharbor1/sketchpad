@@ -16,7 +16,6 @@ window.drawRegistry_cycloid = {
     name:         "Cycloid",
     id:           "cycloid",
     version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-    handleNames: ["center"],   // what each params.points entry is, by index (saved with handle discs)
     firstOrder:   true,
     source:       "internal",
     tags:         ["cycloid"],

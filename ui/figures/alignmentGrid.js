@@ -56,7 +56,6 @@ export const alignmentGrid = {
   name: "Alignment grid", id: "alignmentGrid", version: 1, template: true, category: "templates",
   alignmentGrid: true,      // weld targets and snapping leave this layer out
   description: "Lines over the whole canvas to line things up against. Handles dragged near a line or intersection snap to it; hold Shift to drag freely.",
-  handleNames: ["origin"], interactive: true, elements: null,
 
   params: {
     origin:   { x: 400, y: 400 },

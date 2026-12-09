@@ -13,13 +13,11 @@ import { CurveStitch }           from "../../classes/curveStitchClass.js";
 import { createNodes }          from "../../draw/createNodes.js";
 import { drawRegularPolygon, regularPolygonPieces,
          createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
-import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_regularPolygon = {
   name:         "Regular Polygon",
   id:           "regularPolygon",
   version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-  handleNames: ["center"],   // what each params.points entry is, by index (saved with handle discs)
   firstOrder:   true,
   source:       "internal",
   tags:         ["Curve Stitch"],
@@ -62,7 +60,6 @@ window.drawRegistry_regularPolygon = {
      1. init()
      ========================================================== */
   init() {
-    renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
     const p = this.params;
 
     // Hard-reset handles to prevent ghosting from previous drawings
@@ -133,7 +130,7 @@ window.drawRegistry_regularPolygon = {
     const e = this.elements.element;
     const nodes = createNodes(e);
     const lines = createLinesFromNodesOuter(nodes);
-    const steps = Number(e.numSteps);
+    const steps = Number(e.steps);
     const { from, to } = trimmedRange(steps, e.truncate, e.shorten);
 
     return lines.map((line, i) => ({

@@ -16,7 +16,7 @@
     },
     "radius": 150,
     "numNodes": 10,
-    "numSteps": 20,
+    "steps": 20,
     "rotate": 0,
     "xScale": 1,
     "yScale": 1,

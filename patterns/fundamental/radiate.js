@@ -14,12 +14,12 @@ import { createNodes }            from '/draw/createNodes.js';
 	let radialPt = new Point(300,20);
 	let start    = new Point(20, 150);
     let end      = new Point(500,450);
-	let numSteps = 20;
+	let steps = 20;
 	let r = {
 				radialPt:  radialPt,
                 start:     	start,
                 end:       	end,
-				numSteps: 	numSteps
+				steps: 	steps
 			}
 	let thing    = new Radiate(r);
 

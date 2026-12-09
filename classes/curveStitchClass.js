@@ -8,7 +8,7 @@ export class CurveStitch {
         midBetween:  false,
         midpoint:    new Point(200, 200),
 
-        numSteps:    20,
+        steps:    20,
         numNodes:    4,
         ellipse:     { a: null, b: null },
         radius:      200,
@@ -43,8 +43,5 @@ export class CurveStitch {
                          b: this.radius*2 };
     }
 
-    // steps is another name for numSteps (9 December; see StringThing in classes.js).
-    get steps()  { return this.numSteps; }
-    set steps(v) { this.numSteps = v; }
 }
 

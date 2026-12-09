@@ -16,7 +16,7 @@ export function runPattern() {
 	      lineWidth: .5,
 	      midpoint: new Point(300,300),
 	      numNodes: 4,
-	      numSteps: 20
+	      steps: 20
 	    };
 	let thing = new StringThing(s);
 	drawInnerStar(thing);

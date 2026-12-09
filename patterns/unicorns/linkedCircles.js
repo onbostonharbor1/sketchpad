@@ -17,7 +17,7 @@
       linkMode: "pairwise",     // "pairwise" | "ring" | "allToAll"
       radius: 100,
       numPoints: 80,
-      numSteps: 10,
+      steps: 10,
       color: "blue",
       lineWidth: 1
       // midpoints intentionally omitted

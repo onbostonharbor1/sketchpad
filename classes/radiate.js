@@ -6,7 +6,7 @@ import {Point, Line } from "/classes/classes.js";
 export class Radiate {
   constructor (r = {}) {
     const defaults = {
-      numSteps:   20,
+      steps:   20,
       color:      "blue",
       nodes:      null,
       start:      new Point(30,200),
@@ -21,7 +21,4 @@ export class Radiate {
     Object.assign(this, merged);
   }
 
-  // steps is another name for numSteps (9 December; see StringThing in classes.js).
-  get steps()  { return this.numSteps; }
-  set steps(v) { this.numSteps = v; }
 }  // end Radiate

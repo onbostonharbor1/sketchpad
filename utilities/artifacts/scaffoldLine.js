@@ -21,7 +21,6 @@ export const scaffoldLine = {
   scaffold:    true,
   category:    "artifacts",
   description: "Two ends and equal divisions. Drop a handle on a division point to hold it there, or on the line to slide along it.",
-  handleNames: ["end 1", "end 2"],
   interactive: true,
   elements:    null,
 

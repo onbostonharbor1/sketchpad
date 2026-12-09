@@ -20,7 +20,7 @@ export function runPattern(){
 	      yScale: 1.5,
 	      radius: 300,
 	      rotate: 45,
-	      numSteps: 30
+	      steps: 30
 	    }
 	let thing = new StringThing(s);
 	drawRegularPolygon(thing);

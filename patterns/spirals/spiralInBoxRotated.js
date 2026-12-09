@@ -18,7 +18,7 @@ export function runPattern(){
 	let s = { color:     "blue",
 		container:	container,
 		interval:  20,
-		numSteps:  30
+		steps:  30
 		};
 
 	drawSpiral(s);

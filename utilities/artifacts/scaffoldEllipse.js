@@ -28,7 +28,6 @@ export const scaffoldEllipse = {
   scaffold:    true,
   category:    "artifacts",
   description: "Drop a handle anywhere on the rim to hold it there and slide round it, or on the centre.",
-  handleNames: ["centre", "width", "height"],
   interactive: true,
   elements:    null,
 

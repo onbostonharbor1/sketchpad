@@ -999,7 +999,6 @@ export function slideWeldPoint(tabId, n, layerIndex, arm, i) {
 
   point.kind = "anchored";
   delete point.h;
-  delete point.hname;
   point.arm = arm.id;
   point.t   = i / arm.steps;
   refreshPoints(tabState);

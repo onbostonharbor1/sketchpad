@@ -43,7 +43,6 @@ export const flatArtifact = {
   flat:        true,          // one object for many templates: listed by its files, not by itself
   category:    "artifacts",
   description: "A template flattened from a figure. Four free corners reshape the whole of it.",
-  handleNames: ["corner 1", "corner 2", "corner 3", "corner 4"],
   interactive: true,
   elements:    null,
 

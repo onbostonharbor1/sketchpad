@@ -8,13 +8,11 @@
 import { Line, Point }     from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { drawRegularPolygon, regularPolygonPieces, regularPolygonSides, armOfPoints } from "../../draw/drawRegular.js";
-import { renameOldParams } from "../../draw/renameOldParams.js";
 
 window.drawRegistry_regularPursuit = {
     name:         "Pursuit (temp)",
     id:           "regularPursuit",
     version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
-    handleNames:  ["center"],   // what each params.points entry is, by index (saved with handle discs)
     interactive:  true,
     firstOrder:   true,
     source:       "internal",
@@ -60,7 +58,6 @@ window.drawRegistry_regularPursuit = {
   // 1. init() – build the persistent CurveStitch
   // ==========================================================
   init() {
-    renameOldParams(this.params, { numSteps: "steps" });   // saved before 9 December
     // Ensure midpoint is a Point object
     const p = this.params.midpoint;
     if (!(p instanceof Point)) this.params.midpoint = new Point(p.x, p.y);

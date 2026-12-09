@@ -30,7 +30,7 @@ export function runPattern() {
   let mid = new Point(300, 300);
 
   let s = {
-    numSteps: 20,
+    steps: 20,
     numNodes: 6,
     midpoint: mid,
     color: "blue",
@@ -53,7 +53,7 @@ export function runPattern() {
   }
   for (let i = 0; i < drawState.pts.length; i++) {
       let j = (i+1) % nodes.length;
-    Arm2.push(arcPoints(drawState.pts[i], drawState.pts[j], 0.7, thing.numSteps + 1));
+    Arm2.push(arcPoints(drawState.pts[i], drawState.pts[j], 0.7, thing.steps + 1));
   }
   for (let i = 0; i < drawState.pts.length; i++) {
     Arm3.push(ptsOnLine(thing, new Line(drawState.pts[i], mid)))
@@ -78,7 +78,7 @@ export function runPattern() {
   // // ------------------------------------------------------------
   // // BLUE: first stitching pass
   // // ------------------------------------------------------------
-  let startPos = thing.numSteps+2;
+  let startPos = thing.steps+2;
   let color = "blue";
 
   for (let i = 0; i < loops.length; i++) {
