@@ -25,8 +25,8 @@ export const scriptInfo = {
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
     steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "colorPicker", label: "Colour" },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 },
+    color: { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
     nails: { widget: "range", label: "Points", min: 20, max: 400, step: 1 },
     growth: { widget: "range", label: "Growth", min: 0.05, max: 0.4, step: 0.01 },
     offset: { widget: "range", label: "Chord skip", min: 1, max: 120, step: 1 }

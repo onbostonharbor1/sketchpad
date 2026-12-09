@@ -104,7 +104,7 @@ export const scriptInfo = {
 
     strokeColor: {
       label: "Stroke color",
-      widget: "colorPicker"
+      widget: "color"
     }
 
   },

@@ -34,9 +34,9 @@ export const scriptInfo = {
     turns: { widget: "range", label: "Turns (π * n)", min: 0.1, max: 20, step: 0.1 },
     step: { widget: "range", label: "Step (Δt)", min: 0.001, max: 0.5, step: 0.001 },
     userScale: { widget: "range", label: "Zoom/Scale", min: 10, max: 400, step: 10 },
-    color: { widget: "colorPicker", label: "Stroke Color" },
-    lineWidth: { widget: "range", label: "Line Width", min: 0.5, max: 5, step: 0.5 },
-    showIntersections: { widget: "checkbox", label: "Show Intersections" }
+    color: { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", label: "Line width", min: 0.5, max: 5, step: 0.5 },
+    showIntersections: { widget: "checkbox", label: "Show intersections" }
   }
 };
 

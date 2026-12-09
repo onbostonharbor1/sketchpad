@@ -84,7 +84,7 @@ export const scriptInfo = {
 
     rotation: {
       widget: "range",
-      label: "Rotation (deg)",
+      label: "Rotation (°)",
       min: -180,
       max: 180,
       step: 1
@@ -107,7 +107,7 @@ export const scriptInfo = {
     },
 
     strokeColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Stroke color"
     },
 

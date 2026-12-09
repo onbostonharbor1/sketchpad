@@ -83,7 +83,7 @@
 
    OUTPUT / DISPLAY
    ----------------
-   - The curve polyline is drawn in strokeColor.
+   - The curve polyline is drawn in color.
    - Stitch segments are drawn in stitchColor (usually lighter).
    - Intersections are drawn as small filled circles in dotColor.
 
@@ -108,7 +108,7 @@ export const scriptInfo = {
     // sampling
     count: 1400,          // number of parametric samples (points)
     turns: 1,             // multiply full 2π traversal by this
-    rotationDeg: 0,       // rotate entire figure
+    rotation: 0,       // rotate entire figure
 
     // modulation
     taperPct: 0,          // 0..100; scales pen offset by (1 - taper*sinθ)
@@ -124,7 +124,7 @@ export const scriptInfo = {
     maxSegments: 1200,       // cap number of stitch segments to build
 
     // style
-    strokeColor: "#000000",
+    color: "#000000",
     stitchColor: "#555555",
     dotColor: "#ff0000",
     lineWidth: 1,
@@ -184,9 +184,9 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    rotationDeg: {
+    rotation: {
       widget: "range",
-      label: "Rotation (deg)",
+      label: "Rotation (°)",
       min: 0,
       max: 360,
       step: 1,
@@ -206,7 +206,7 @@ export const scriptInfo = {
 
     skip: {
       widget: "range",
-      label: "Skip (stitch)",
+      label: "Skip",
       min: 1,
       max: 300,
       step: 1,
@@ -226,7 +226,7 @@ export const scriptInfo = {
 
     showIntersections: {
       widget: "checkbox",
-      label: "Show Intersections"
+      label: "Show intersections"
     },
 
     intersectionStride: {
@@ -251,7 +251,7 @@ export const scriptInfo = {
 
     lineWidth: {
       widget: "range",
-      label: "Curve Width",
+      label: "Line width",
       min: 0.5,
       max: 6,
       step: 0.5,
@@ -261,7 +261,7 @@ export const scriptInfo = {
 
     stitchWidth: {
       widget: "range",
-      label: "Stitch Width",
+      label: "Stitch width",
       min: 0.5,
       max: 6,
       step: 0.5,
@@ -279,18 +279,18 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    strokeColor: {
-      widget: "colorPicker",
-      label: "Curve Color"
+    color: {
+      widget: "color",
+      label: "Color"
     },
 
     stitchColor: {
-      widget: "colorPicker",
-      label: "Stitch Color"
+      widget: "color",
+      label: "Stitch color"
     },
 
     dotColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Dot Color"
     }
 
@@ -341,7 +341,7 @@ function update(params) {
   const cx = w / 2;
   const cy = h / 2;
 
-  const rotationRad = params.rotationDeg * Math.PI / 180;
+  const rotationRad = params.rotation * Math.PI / 180;
 
   const pts = computeEpitrochoidPoints(
     params.R,
@@ -658,7 +658,7 @@ function drawCurvePolyline(points) {
 
   ctx.save();
 
-  ctx.strokeStyle = scriptInfo.params.strokeColor;
+  ctx.strokeStyle = scriptInfo.params.color;
   ctx.lineWidth = scriptInfo.params.lineWidth;
 
   ctx.beginPath();

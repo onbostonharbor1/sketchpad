@@ -33,8 +33,8 @@ export const scriptInfo = {
     spacing: { widget: "range", label: "Spacing", min: 1, max: 30, step: 0.5 },
     offset: { widget: "range", label: "Spiral Offset (k)", min: 1, max: 200, step: 1 },
     dotSize: { widget: "range", label: "Dot Size", min: 0, max: 20, step: 1 },
-    color: { widget: "colorPicker", label: "Color" },
-    alpha: { widget: "range", label: "Alpha", min: 0.1, max: 1.0, step: 0.1 },
+    color: { widget: "color", label: "Color" },
+    alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 },
     showDots: { widget: "checkbox", label: "Show Dots" },
     showLines: { widget: "checkbox", label: "Show Spiral Lines" }
   }

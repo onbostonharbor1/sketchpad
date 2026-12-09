@@ -85,7 +85,7 @@ export const scriptInfo = {
     },
 
     rotation: {
-      label: "Rotation (deg)",
+      label: "Rotation (°)",
       widget: "range",
       min: 0,
       max: 360,
@@ -109,7 +109,7 @@ export const scriptInfo = {
     },
 
     skip: {
-      label: "Skip Distance",
+      label: "Skip",
       widget: "range",
       min: 1,
       max: 200,

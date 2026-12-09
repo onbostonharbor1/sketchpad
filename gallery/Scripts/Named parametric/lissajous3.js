@@ -99,13 +99,13 @@ export const scriptInfo = {
     },
 
     color: {
-      widget: "colorPicker",
-      label: "Stroke Color"
+      widget: "color",
+      label: "Color"
     },
 
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.5,
       max: 10,
       step: 0.5

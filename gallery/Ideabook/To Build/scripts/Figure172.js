@@ -27,7 +27,7 @@ export const scriptInfo = {
     rows: { widget: "range", label: "Rows", min: 1, max: 8, step: 1 },
     cols: { widget: "range", label: "Columns", min: 1, max: 12, step: 1 },
     steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle(), col = { color: "#1f3fff", lineWidth: p.lineWidth };

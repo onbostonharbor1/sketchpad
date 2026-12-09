@@ -127,7 +127,7 @@ export const scriptInfo = {
     },
     strokeColor: {
       label:  "Curve color",
-      widget: "colorPicker"
+      widget: "color"
     },
 
     /* Intersection tolerance */
@@ -140,7 +140,7 @@ export const scriptInfo = {
     /* Curve stitch */
     stitchColor: {
       label:  "Stitch color",
-      widget: "colorPicker"
+      widget: "color"
     },
     stitchWidth: {
       label:  "Stitch width",

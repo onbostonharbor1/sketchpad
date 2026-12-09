@@ -22,7 +22,7 @@ export const scriptInfo = {
     size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
     nails: { widget: "range", label: "Nails", min: 20, max: 360, step: 1 },
     factor: { widget: "range", label: "Factor", min: 0, max: 10, step: 0.05 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle(), pts = circlePoints(c, p.size, p.nails);

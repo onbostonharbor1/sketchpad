@@ -27,7 +27,7 @@ export const scriptInfo = {
     inner: { widget: "range", label: "Inner radius", min: 0, max: 300, step: 5 },
     twist: { widget: "range", label: "Twist (degrees)", min: -60, max: 60, step: 1 },
     steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle();

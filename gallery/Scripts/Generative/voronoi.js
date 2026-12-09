@@ -382,12 +382,12 @@ export const scriptInfo = {
 
     stroke: {
       label: "Stroke",
-      widget: "colorPicker",
+      widget: "color",
       default: "#000000"
     },
 
     alpha: {
-      label: "Alpha",
+      label: "Transparency",
       widget: "range",
       min: 0.05,
       max: 1,
@@ -403,7 +403,7 @@ export const scriptInfo = {
 
     outlineStroke: {
       label: "Outline stroke",
-      widget: "colorPicker",
+      widget: "color",
       default: "#999999"
     },
 

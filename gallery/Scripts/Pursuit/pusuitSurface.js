@@ -94,7 +94,7 @@ export const scriptInfo = {
     },
 
     inkColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Ink Color"
     }
 

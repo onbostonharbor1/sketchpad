@@ -98,12 +98,12 @@ export const scriptInfo = {
 
     color: {
       label: "Color",
-      widget: "colorPicker",
+      widget: "color",
       default: "#1b7bd6"
     },
 
     outline: {
-      label: "Show ellipse outline",
+      label: "Outline",
       widget: "checkbox",
       default: true
     },
@@ -166,7 +166,7 @@ export const scriptInfo = {
     },
 
     alpha: {
-      label: "Stitch alpha",
+      label: "Transparency",
       widget: "range",
       min: 0.05,
       max: 1,

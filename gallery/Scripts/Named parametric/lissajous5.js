@@ -145,7 +145,7 @@ export const scriptInfo = {
 
     strokeColor: {
       label: "Stroke color",
-      widget: "colorPicker"
+      widget: "color"
     },
 
     /* Intersections */
@@ -172,7 +172,7 @@ export const scriptInfo = {
 
     markerColor: {
       label: "Marker color",
-      widget: "colorPicker"
+      widget: "color"
     },
 
     /* Rose */

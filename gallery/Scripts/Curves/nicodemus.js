@@ -45,7 +45,7 @@ export const scriptInfo = {
       ]
     },
 
-    rotation:    { label: "Rotation",      widget: "range", min: -180, max: 180, step: 5 },
+    rotation:    { label: "Rotation (°)",      widget: "range", min: -180, max: 180, step: 5 },
     bound:       { label: "Bound Box",     widget: "range", min: 100,  max: 1000, step: 10 },
     color:       { label: "Color",         widget: "color" },
     lineWidth:   { label: "Line width",    widget: "range", min: 0.5,  max: 3,   step: 0.1 }

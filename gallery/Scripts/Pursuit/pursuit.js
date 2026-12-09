@@ -210,8 +210,8 @@ export const scriptInfo = {
     iterations: { label: "Iterations", widget: "range",  min: 10,   max: 2000, step: 10,   default: 200 },
     step:       { label: "Step",       widget: "range",  min: 0.01, max: 0.5,  step: 0.01, default: 0.05 },
     direction:  { label: "Direction",  widget: "select", options: ["cw", "ccw"],            default: "cw" },
-    lineWidth:  { label: "Line Width", widget: "range",  min: 0.2,  max: 4,    step: 0.1,  default: 1 },
-    color:      { label: "Color",      widget: "colorPicker",                              default: "#00ff00" }
+    lineWidth:  { label: "Line width", widget: "range",  min: 0.2,  max: 4,    step: 0.1,  default: 1 },
+    color:      { label: "Color",      widget: "color",                              default: "#00ff00" }
   }, // end controls
 
   params: {

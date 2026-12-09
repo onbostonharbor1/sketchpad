@@ -69,9 +69,9 @@ export const scriptInfo = {
     duration: { widget: "range", label: "Duration", min: 10, max: 1000, step: 10 },
     step: { widget: "range", label: "Step (Δt)", min: 0.001, max: 0.5, step: 0.001 },
     userScale: { widget: "range", label: "Scale", min: 50, max: 400, step: 10 },
-    color: { widget: "colorPicker", label: "Stroke Color" },
-    lineWidth: { widget: "range", label: "Line Width", min: 0.5, max: 5, step: 0.5 },
-    showIntersections: { widget: "checkbox", label: "Show Intersections" }
+    color: { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", label: "Line width", min: 0.5, max: 5, step: 0.5 },
+    showIntersections: { widget: "checkbox", label: "Show intersections" }
   }
 };
 

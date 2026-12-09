@@ -25,7 +25,7 @@ export const scriptInfo = {
     nails: { widget: "range", label: "Nails", min: 20, max: 360, step: 1 },
     skip0: { widget: "range", label: "First skip", min: 1, max: 180, step: 1 },
     grow: { widget: "range", label: "Skip growth", min: 0, max: 2, step: 0.05 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle(), pts = circlePoints(c, p.size, p.nails);

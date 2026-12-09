@@ -144,7 +144,7 @@ export const scriptInfo = {
     stepSize:   { label: "Step Size",   widget: "range", min: 0.001, max: 0.2,  step: 0.001, default: 0.06 },
     steps:      { label: "Steps",       widget: "range", min: 10,    max: 5000, step: 10,    default: 55 },
     trailAlpha: { label: "Trail Alpha", widget: "range", min: 0.01,  max: 1,    step: 0.01,  default: 0.6 },
-    lineWidth:  { label: "Line Width",  widget: "range", min: 0.5,   max: 3,    step: 0.1,   default: 1 }
+    lineWidth:  { label: "Line width",  widget: "range", min: 0.5,   max: 3,    step: 0.1,   default: 1 }
   }, // end controls
 
   params: {

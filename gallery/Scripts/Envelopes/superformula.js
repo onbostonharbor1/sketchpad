@@ -42,8 +42,8 @@ export const scriptInfo = {
     b: { widget: "range", label: "Height (b)", min: 0.1, max: 2, step: 0.1 },
     steps: { widget: "range", label: "Resolution", min: 50, max: 2000, step: 50 },
     userScale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
-    color: { widget: "colorPicker", label: "Stroke Color" },
-    alpha: { widget: "range", label: "Opacity", min: 0.1, max: 1.0, step: 0.1 },
+    color: { widget: "color", label: "Color" },
+    alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 },
     showPoints: { widget: "checkbox", label: "Show Stitches (Points)" }
   }
 };

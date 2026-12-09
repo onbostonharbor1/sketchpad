@@ -237,7 +237,7 @@ export const scriptInfo = {
 
     color: {
       label: "Color",
-      widget: "colorPicker",
+      widget: "color",
       default: "#0000ff"
     }
 

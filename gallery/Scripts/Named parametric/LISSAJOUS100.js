@@ -112,13 +112,13 @@ export const scriptInfo = {
     },
 
     strokeStyle: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Stroke Color"
     },
 
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.5,
       max: 6,
       step: 0.5

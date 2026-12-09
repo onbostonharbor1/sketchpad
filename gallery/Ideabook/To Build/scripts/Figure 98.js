@@ -23,7 +23,7 @@ export const scriptInfo = {
   controls: {
     size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
     steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle(), s = p.size, col = { color: "#a0522d", lineWidth: p.lineWidth };

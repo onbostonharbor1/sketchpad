@@ -26,12 +26,12 @@ export const scriptInfo = {
   controls: {
     size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
     steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "colorPicker", label: "Colour" },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 },
+    color: { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
     nails: { widget: "range", label: "Nails", min: 20, max: 400, step: 1 },
     skip0: { widget: "range", label: "First skip", min: 1, max: 200, step: 1 },
     grow: { widget: "range", label: "Skip growth", min: 0, max: 2, step: 0.01 },
-    to: { widget: "colorPicker", label: "Second colour" }
+    to: { widget: "color", label: "Second colour" }
   },
   draw(p) {
     const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };

@@ -286,7 +286,7 @@ export const scriptInfo = {
     alphaA:     { label: "Alpha A",      widget: "range", min: 0.05, max: 1.0,  step: 0.01, default: 0.35 },
     alphaB:     { label: "Alpha B",      widget: "range", min: 0.05, max: 1.0,  step: 0.01, default: 0.22 },
 
-    lineWidth:  { label: "Line Width",   widget: "range", min: 0.2,  max: 4.0,  step: 0.1,  default: 1.0 },
+    lineWidth:  { label: "Line width",   widget: "range", min: 0.2,  max: 4.0,  step: 0.1,  default: 1.0 },
 
     showNails:  { label: "Show Nails",   widget: "checkbox", default: true },
     showAnchor: { label: "Show Anchor",  widget: "checkbox", default: false },

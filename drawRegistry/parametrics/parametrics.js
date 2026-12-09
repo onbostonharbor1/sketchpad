@@ -45,8 +45,8 @@ window.drawRegistry_parametrics = {
     },
 
     controls: {
-        color:     { widget: "colorPicker", label: "Color" },
-        lineWidth: { widget: "range", min: 0.5, max: 5, step: 0.5, label: "Width" },
+        color:     { widget: "color", label: "Color" },
+        lineWidth: { widget: "range", min: 0.5, max: 5, step: 0.5, label: "Line width" },
         depth:     { widget: "range", min: 0.1, max: 1.5, step: 0.1, label: "Inner Scale" },
         sharpness: { widget: "range", min: 1,   max: 31,   step: 2,   label: "Pointy-ness" }, // Odd steps only
 
@@ -55,7 +55,7 @@ window.drawRegistry_parametrics = {
 
         // Complexity slider: Lowering this "thins" the ripples to reveal the star.
         complexity: { widget: "range", min: 3,   max: 200, step: 1,   label: "Loops" },
-        showIntersections: { widget: "checkbox", label: "Show Intersection Dots" },
+        showIntersections: { widget: "checkbox", label: "Show intersections" },
 
         parametricChooser: {
             widget: "accordion",

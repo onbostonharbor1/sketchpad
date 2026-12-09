@@ -43,9 +43,9 @@ window.drawRegistry_parabola = {
   controls: {
     truncate:  { widget: "range", min: 0,   max: 20, step: 1,   label: "Trim Bottom:" },
     shorten:   { widget: "range", min: 0,   max: 20, step: 1,   label: "Shorten Top:" },
-    color:     { widget: "colorPicker", label: "Color:" },
+    color:     { widget: "color", label: "Color:" },
     numSteps:  { widget: "range", min: 10,  max: 30, step: 1,   label: "Steps:" },
-    lineWidth: { widget: "range", min: 0.5, max: 3,  step: 0.5, label: "Line wid.:" }
+    lineWidth: { widget: "range", min: 0.5, max: 3,  step: 0.5, label: "Line width:" }
   },
 
   /**

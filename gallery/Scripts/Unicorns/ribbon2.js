@@ -104,7 +104,7 @@ export const scriptInfo = {
 
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.1,
       max: 4.0,
       step: 0.1
@@ -112,7 +112,7 @@ export const scriptInfo = {
 
     alpha: {
       widget: "range",
-      label: "Alpha",
+      label: "Transparency",
       min: 0.02,
       max: 1.0,
       step: 0.01

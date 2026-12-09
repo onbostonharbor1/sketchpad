@@ -54,8 +54,8 @@ export const scriptInfo = {
     ellipse_a: { label: "Width", widget: "range", min: 50, max: 600, step: 10 },
     ellipse_b: { label: "Height", widget: "range", min: 50, max: 600, step: 10 },
     chordLength: { label: "Chord length", widget: "range", min: 10, max: 50, step: 1 },
-    numNodes: { label: "# Nodes", widget: "range", min: 50, max: 250, step: 5 },
-    rotate: { label: "Rotation", widget: "range", min: 0, max: 360, step: 5 },
+    numNodes: { label: "Nodes", widget: "range", min: 50, max: 250, step: 5 },
+    rotate: { label: "Rotation (°)", widget: "range", min: 0, max: 360, step: 5 },
 
     variationGroup: { widget: "staticText", text: "--- VARIATION ---" },
     spacingBias: { label: "Spacing bias", widget: "range", min: -1.0, max: 1.0, step: 0.01 },

@@ -65,7 +65,7 @@ export const scriptInfo = {
     },
     userScale: { widget: "range", label: "Scale Factor", min: 0.1, max: 1.0, step: 0.05 },
     resolution: { widget: "range", label: "Resolution", min: 500, max: 8000, step: 100 },
-    lineWidth: { widget: "range", label: "Line Width", min: 0.5, max: 5, step: 0.5 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.5, max: 5, step: 0.5 }
   }
 };
 

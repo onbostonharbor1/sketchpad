@@ -72,7 +72,9 @@ try {
 
   console.log("1. An image with a hint script (" + withScript.cat + ")");
   await show(withScript.cat, withScript.i);
-  await page.waitForTimeout(700);
+  // The first picture after a start can take a while (the page's modules are
+  // still being prepared): wait for the button instead of a fixed time.
+  await page.waitForFunction(() => { const x = document.getElementById("ideabookRunScript"); return x && !x.disabled; }, null, { timeout: 8000 }).catch(() => {});
   const b = await button();
   check(b && b.label === "Run script" && !b.disabled, "Run script is enabled");
 

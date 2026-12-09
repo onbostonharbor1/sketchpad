@@ -114,7 +114,7 @@ export const scriptInfo = {
 
     lineWidth: {
       widget: "range",
-      label: "Line Width (basic)",
+      label: "Line width",
       min: 0.2,
       max: 3.0,
       step: 0.1
@@ -131,12 +131,12 @@ export const scriptInfo = {
     },
 
     backgroundColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Background"
     },
 
     inkColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Ink"
     }
 

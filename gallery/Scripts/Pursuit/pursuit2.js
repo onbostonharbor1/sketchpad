@@ -348,8 +348,8 @@ export const scriptInfo = {
     speedSpread: { label: "Spread",      widget: "range",  min: 0.0,   max: 2.0,  step: 0.05,  default: 0.7 },
     speedSeed:   { label: "Seed",        widget: "range",  min: 0,     max: 20,   step: 1,     default: 3 },
 
-    lineWidth:   { label: "Line Width",  widget: "range",  min: 0.2,   max: 3.0,  step: 0.1,   default: 0.5 },
-    strokeStyle: { label: "Color",       widget: "colorPicker",                               default: "#0044ff" }
+    lineWidth:   { label: "Line width",  widget: "range",  min: 0.2,   max: 3.0,  step: 0.1,   default: 0.5 },
+    strokeStyle: { label: "Color",       widget: "color",                               default: "#0044ff" }
   }, // end controls
 
   params: {

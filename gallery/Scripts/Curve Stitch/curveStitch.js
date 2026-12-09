@@ -124,7 +124,7 @@ export const scriptInfo = {
     },
 
     lineWidth: {
-      label: "Line Width",
+      label: "Line width",
       widget: "range",
       min: 0.1,
       max: 5,

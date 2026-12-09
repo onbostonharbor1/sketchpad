@@ -26,7 +26,7 @@ export const scriptInfo = {
     f: { widget: "range", label: "Fraction per step", min: 0.01, max: 0.3, step: 0.01 },
     steps: { widget: "range", label: "Steps", min: 5, max: 120, step: 1 },
     rows: { widget: "range", label: "Rows", min: 1, max: 12, step: 1 },
-    cols: { widget: "range", label: "Triangles per row", min: 1, max: 20, step: 1 }
+    cols: { widget: "range", label: "Columns", min: 1, max: 20, step: 1 }
   },
   draw(p) {
     const s = p.size, h = s * Math.sqrt(3) / 2;

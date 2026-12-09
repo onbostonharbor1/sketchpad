@@ -20,7 +20,7 @@ export const scriptInfo = {
   controls: {
     size: { widget: "range", label: "Each circle", min: 40, max: 150, step: 5 },
     nails: { widget: "range", label: "Nails", min: 12, max: 360, step: 1 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle(), g = p.size * 2.3, col = { color: "#6b5b4b", lineWidth: p.lineWidth };

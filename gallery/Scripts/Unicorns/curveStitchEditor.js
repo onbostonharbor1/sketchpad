@@ -59,7 +59,7 @@ export const scriptInfo = {
     offsetK: 50,
     multM: 7,
 
-    strokeColor: "#3366cc",
+    color: "#3366cc",
     lineWidth: 1,
 
     showPoints: false,
@@ -117,14 +117,14 @@ export const scriptInfo = {
       step: 1
     },
 
-    strokeColor: {
-      widget: "colorPicker",
-      label: "Line Color"
+    color: {
+      widget: "color",
+      label: "Color"
     },
 
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.5,
       max: 6,
       step: 0.5
@@ -254,7 +254,7 @@ function drawStitch() {
 
   ctx.clearRect(0, 0, e.w, e.h);
 
-  ctx.strokeStyle = p.strokeColor;
+  ctx.strokeStyle = p.color;
   ctx.lineWidth = p.lineWidth;
 
   const pts = e.points;

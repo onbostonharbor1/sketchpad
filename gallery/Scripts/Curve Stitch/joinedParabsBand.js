@@ -240,7 +240,7 @@ export const scriptInfo = {
     height:        { widget: "range", label: "Height",        min: 20,  max: 300, step: 1 },
     scale:         { widget: "range", label: "Scale",         min: 0.5, max: 2,   step: 0.05 },
     numSteps:      { widget: "range", label: "Steps",         min: 3,   max: 80,  step: 1 },
-    lineWidth:     { widget: "range", label: "Line",          min: 0.25, max: 6,  step: 0.25 },
+    lineWidth:     { widget: "range", label: "Line width",          min: 0.25, max: 6,  step: 0.25 },
     color:         { widget: "color", label: "Color" },
     gap:           { widget: "range", label: "Gap (mat)",     min: 0,   max: 200, step: 1 },
     bandWidth:     { widget: "range", label: "Band width",    min: 5,   max: 200, step: 1 },

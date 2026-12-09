@@ -126,8 +126,8 @@ export const scriptInfo = {
 
     steps:     { label: "Steps",      widget: "range", min: 500, max: 8000, step: 100, default: 5000 },
 
-    lineWidth: { label: "Line Width", widget: "range", min: 0.5, max: 6, step: 0.1, default: 2 },
-    color:     { label: "Color",      widget: "colorPicker", default: "#0000ff" }
+    lineWidth: { label: "Line width", widget: "range", min: 0.5, max: 6, step: 0.1, default: 2 },
+    color:     { label: "Color",      widget: "color", default: "#0000ff" }
   },
 
   params: {

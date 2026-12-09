@@ -207,7 +207,7 @@ export const scriptInfo = {
     ry:          { label: "Radius Y",    widget: "range", min: 100,  max: 420,  step: 1,    default: 300 },
 
     lines:       { label: "Lines",       widget: "range", min: 500,  max: 8000, step: 100,  default: 3200 },
-    lineWidth:   { label: "Line Width",  widget: "range", min: 0.1,  max: 2.0,  step: 0.1,  default: 0.5 },
+    lineWidth:   { label: "Line width",  widget: "range", min: 0.1,  max: 2.0,  step: 0.1,  default: 0.5 },
 
     fadeEdges:   { label: "Fade Edges",  widget: "checkbox", default: true }
   },

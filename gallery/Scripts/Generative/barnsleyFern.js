@@ -33,8 +33,8 @@ export const scriptInfo = {
     dotSize: { widget: "range", label: "Leaflet Size", min: 0.1, max: 2, step: 0.1 },
     userScale: { widget: "range", label: "Zoom", min: 10, max: 150, step: 5 },
     yOffset: { widget: "range", label: "Vertical Shift", min: 0, max: 200, step: 5 },
-    color: { widget: "colorPicker", label: "Plant Color" },
-    alpha: { widget: "range", label: "Opacity", min: 0.1, max: 1.0, step: 0.1 }
+    color: { widget: "color", label: "Color" },
+    alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 }
   }
 };
 

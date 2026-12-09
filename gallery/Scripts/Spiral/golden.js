@@ -54,7 +54,7 @@ export const scriptInfo = {
     segments: 50,
     rotation: 0,
 
-    strokeColor: "#000000",
+    color: "#000000",
     lineWidth: 2
 
   },
@@ -93,7 +93,7 @@ export const scriptInfo = {
 
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.5,
       max: 6,
       step: 0.5,
@@ -101,9 +101,9 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    strokeColor: {
-      widget: "colorPicker",
-      label: "Stroke Color"
+    color: {
+      widget: "color",
+      label: "Color"
     }
 
   },
@@ -131,7 +131,7 @@ function init() {
       scale: null,
       segments: null,
       rotation: null,
-      strokeColor: null,
+      color: null,
       lineWidth: null
     }
 
@@ -156,7 +156,7 @@ function update(params) {
     L.scale === params.scale &&
     L.segments === params.segments &&
     L.rotation === params.rotation &&
-    L.strokeColor === params.strokeColor &&
+    L.color === params.color &&
     L.lineWidth === params.lineWidth;
 
   if (same) return;
@@ -164,7 +164,7 @@ function update(params) {
   L.scale = params.scale;
   L.segments = params.segments;
   L.rotation = params.rotation;
-  L.strokeColor = params.strokeColor;
+  L.color = params.color;
   L.lineWidth = params.lineWidth;
 
 } // end update
@@ -181,7 +181,7 @@ function draw() {
   ctx.save();
   ctx.translate(w / 2, h / 2);
 
-  ctx.strokeStyle = scriptInfo.params.strokeColor;
+  ctx.strokeStyle = scriptInfo.params.color;
   ctx.lineWidth = scriptInfo.params.lineWidth;
 
   const phi = (1 + Math.sqrt(5)) / 2;

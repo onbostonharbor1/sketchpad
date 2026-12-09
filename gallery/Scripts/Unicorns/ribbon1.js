@@ -165,7 +165,7 @@ export const scriptInfo = {
 
     mapMult:     { label: "Mapping Mult",       widget: "range", min: 1, max: 40, step: 1, default: 7 },
 
-    lineWidth:   { label: "Line Width",         widget: "range", min: 0.05, max: 2.0, step: 0.05, default: 0.25 },
+    lineWidth:   { label: "Line width",         widget: "range", min: 0.05, max: 2.0, step: 0.05, default: 0.25 },
     strokeStyle: { label: "Stroke RGBA",        widget: "text", default: "rgba(0,0,0,0.2)" }
   },
 

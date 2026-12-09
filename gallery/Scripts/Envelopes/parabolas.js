@@ -204,7 +204,7 @@ export const scriptInfo = {
 
     stitchColor: {
       label: "Stitch color",
-      widget: "colorPicker"
+      widget: "color"
     },
 
     boundaryWidth: {
@@ -217,7 +217,7 @@ export const scriptInfo = {
 
     boundaryColor: {
       label: "Boundary color",
-      widget: "colorPicker"
+      widget: "color"
     },
 
     sampleRadius: {
@@ -230,7 +230,7 @@ export const scriptInfo = {
 
     sampleColor: {
       label: "Sample color",
-      widget: "colorPicker"
+      widget: "color"
     }
 
   },

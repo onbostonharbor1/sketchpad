@@ -148,7 +148,7 @@ export const scriptInfo = {
     },
 
     strokeStyle: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Stroke"
     },
 

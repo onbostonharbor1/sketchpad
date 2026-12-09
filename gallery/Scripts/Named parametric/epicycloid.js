@@ -65,7 +65,7 @@ export const scriptInfo = {
 
     rotation: {
       widget: "range",
-      label: "Rotation (radians)",
+      label: "Rotation",
       min: 0,
       max: Math.PI * 2,
       step: 0.01

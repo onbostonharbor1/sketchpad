@@ -42,8 +42,8 @@ window.drawRegistry_line = {
   },
 
   controls: {
-    color:     { widget: "colorPicker", label: "Color:" },
-    lineWidth: { widget: "range", min: 0.5, max: 2.5, step: 0.5, label: "Line wid.:" },
+    color:     { widget: "color", label: "Color:" },
+    lineWidth: { widget: "range", min: 0.5, max: 2.5, step: 0.5, label: "Line width:" },
     numPoints: { widget: "range", min: 2, max: 60, step: 1, label: "Points:" },
     scale:     { widget: "range", min: 0.25, max: 3, step: 0.05, label: "Size:" },
     rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Turn:" }

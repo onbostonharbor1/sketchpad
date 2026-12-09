@@ -21,7 +21,7 @@ export const scriptInfo = {
   controls: {
     size: { widget: "range", label: "Circle radius", min: 40, max: 200, step: 5 },
     rays: { widget: "range", label: "Rays", min: 12, max: 360, step: 1 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle(), r = p.size, col = { color: "#e9c46a", lineWidth: p.lineWidth };

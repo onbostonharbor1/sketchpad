@@ -19,7 +19,7 @@ export const scriptInfo = {
     n1: 1,
     n2: 1,
     n3: 1,
-    userScale: 150,
+    scale: 150,
     color: "#00d4ff",
     lineWidth: 1.5,
     alpha: 0.8,
@@ -42,8 +42,8 @@ export const scriptInfo = {
     n1: { widget: "range", label: "Sharpness (n1)", min: 0.1, max: 10, step: 0.1 },
     n2: { widget: "range", label: "Concavity (n2)", min: 0.1, max: 10, step: 0.1 },
     n3: { widget: "range", label: "Concavity (n3)", min: 0.1, max: 10, step: 0.1 },
-    userScale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
-    color: { widget: "colorPicker", label: "Color" },
+    scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
+    color: { widget: "color", label: "Color" },
     showPoints: { widget: "checkbox", label: "Show Stitches" }
   }
 };
@@ -111,8 +111,8 @@ scriptInfo.redrawHandler = function() {
   for (let i = 0; i <= steps; i++) {
     const theta = (i / steps) * Math.PI * 2;
     const r = superformula(theta, p.m, p.n1, p.n2, p.n3);
-    const x = cx + r * Math.cos(theta) * p.userScale;
-    const y = cy + r * Math.sin(theta) * p.userScale;
+    const x = cx + r * Math.cos(theta) * p.scale;
+    const y = cy + r * Math.sin(theta) * p.scale;
     const currPt = new Point(x, y);
 
     if (i === 0) firstPt = currPt;

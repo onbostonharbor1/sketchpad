@@ -119,7 +119,7 @@ export const scriptInfo = {
 
     /* Grid */
     rows: { label: "Rows", widget: "range", min: 1, max: 10, step: 1 },
-    cols: { label: "Cols", widget: "range", min: 1, max: 10, step: 1 },
+    cols: { label: "Columns", widget: "range", min: 1, max: 10, step: 1 },
     margin: { label: "Margin (px)", widget: "range", min: 0, max: 80, step: 1 },
 
     /* Unit modulated circle */
@@ -135,11 +135,11 @@ export const scriptInfo = {
 
     /* Rendering */
     stitchWidth: { label: "Stitch width", widget: "range", min: 1, max: 8, step: 1 },
-    stitchColor: { label: "Stitch color", widget: "colorPicker" },
+    stitchColor: { label: "Stitch color", widget: "color" },
 
     showOutline:  { label: "Show outline", widget: "checkbox" },
     outlineWidth: { label: "Outline width", widget: "range", min: 1, max: 8, step: 1 },
-    outlineColor: { label: "Outline color", widget: "colorPicker" },
+    outlineColor: { label: "Outline color", widget: "color" },
 
     /* Generative controls */
     seed:       { label: "Seed", widget: "range", min: 0, max: 1000, step: 1 },

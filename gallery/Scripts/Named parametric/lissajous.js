@@ -89,9 +89,9 @@ export const scriptInfo = {
         b:                 { label: "b (freq y)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 2 },
         delta:             { label: "δ (phase)",    widget: "range", min: 0,   max: 6.28, step: 0.01, default: 1.57 },
         numPoints:         { label: "Complexity",   widget: "range", min: 100, max: 2000, step: 100,  default: 800 },
-        showIntersections: { label: "Show Intersections", widget: "checkbox",                 default: true },
-        lineWidth:         { label: "Line Width",   widget: "range", min: 0.5, max: 5.0,  step: 0.5,  default: 1.5 },
-        color:             { label: "Color",        widget: "colorPicker",                            default: "#0000ff" }
+        showIntersections: { label: "Show intersections", widget: "checkbox",                 default: true },
+        lineWidth:         { label: "Line width",   widget: "range", min: 0.5, max: 5.0,  step: 0.5,  default: 1.5 },
+        color:             { label: "Color",        widget: "color",                            default: "#0000ff" }
     },
 
     params: {

@@ -32,7 +32,7 @@ export const scriptInfo = {
     phase: 0,
     turns: 8,
     step: 0.05,
-    userScale: 120,
+    scale: 120,
     color: "#ff3366",
     lineWidth: 1.5,
     showIntersections: false
@@ -46,9 +46,9 @@ export const scriptInfo = {
     phase: { widget: "range", label: "Phase Shift", min: 0, max: Math.PI * 2, step: 0.1 },
     turns: { widget: "range", label: "Turns", min: 1, max: 50, step: 1 },
     step: { widget: "range", label: "Resolution", min: 0.001, max: 0.2, step: 0.001 },
-    userScale: { widget: "range", label: "Zoom", min: 10, max: 400, step: 10 },
-    color: { widget: "colorPicker", label: "Color" },
-    showIntersections: { widget: "checkbox", label: "Show Intersections" }
+    scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
+    color: { widget: "color", label: "Color" },
+    showIntersections: { widget: "checkbox", label: "Show intersections" }
   }
 };
 
@@ -92,8 +92,8 @@ scriptInfo.redrawHandler = function() {
     // Multifocal Math: Primary + (Offset * Secondary)
     const r = Math.cos(k1 * t + p.phase) + (p.offset * Math.cos(k2 * t));
 
-    const x = cx + (r * Math.cos(t)) * p.userScale;
-    const y = cy + (r * Math.sin(t)) * p.userScale;
+    const x = cx + (r * Math.cos(t)) * p.scale;
+    const y = cy + (r * Math.sin(t)) * p.scale;
     const currPt = new Point(x, y);
 
     if (prevPt) {

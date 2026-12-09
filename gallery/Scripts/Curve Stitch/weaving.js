@@ -128,13 +128,13 @@ export const scriptInfo = {
     },
 
     stringColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Strings"
     },
 
     outlineColor: {
-      widget: "colorPicker",
-      label: "Outline"
+      widget: "color",
+      label: "Outline color"
     },
 
     outlineWidth: {

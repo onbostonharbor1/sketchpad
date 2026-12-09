@@ -69,14 +69,14 @@ window.drawRegistry_inEllipse = {
     ellipse_a: { widget: "range", min: 50, max: 600, step: 10, label: "Width:" },
     ellipse_b: { widget: "range", min: 50, max: 600, step: 10, label: "Height:" },
     chordLength: { widget: "range", min: 10, max: 50, step: 1, label: "Chord len:" },
-    numNodes: { widget: "range", min: 50, max: 400, step: 5, label: "# Nodes:" },
-    rotate: { widget: "range", min: 0, max: 360, step: 5, label: "Rotation:" },
+    numNodes: { widget: "range", min: 50, max: 400, step: 5, label: "Nodes:" },
+    rotate: { widget: "range", min: 0, max: 360, step: 5, label: "Rotation (°):" },
     startSkip: { widget: "range", min: -30, max: 30, step: 1, label: "Start Skip:" },
     endSkip:   { widget: "range", min: -30, max: 30, step: 1, label: "End Skip:" },
     taperSmooth: { widget: "range", min: 0, max: 1, step: 0.1, label: "Taper smooth:" },
     spacing:   "group",      // Spacing and Closest at, from conventions.js (S15)
-    color: { widget: "colorPicker", label: "Color:" },
-    lineWidth: { widget: "range", min: 1, max: 5, step: 1, label: "Line wid.:" },
+    color: { widget: "color", label: "Color:" },
+    lineWidth: { widget: "range", min: 1, max: 5, step: 1, label: "Line width:" },
   },
 
   init() {

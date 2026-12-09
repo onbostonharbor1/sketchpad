@@ -78,7 +78,7 @@ export const scriptInfo = {
     scale:       { label: "Scale",         widget: "range", min: 10,  max: 300, step: 5 },
     loopSize:    { label: "Loop Size",     widget: "range", min: 0.2, max: 3.0, step: 0.05 },
 
-    rotation:    { label: "Rotation",      widget: "range", min: -180, max: 180, step: 10 },
+    rotation:    { label: "Rotation (°)",      widget: "range", min: -180, max: 180, step: 10 },
     bound:       { label: "Bound",         widget: "range", min: 150,  max: 600, step: 10 },
 
     color:       { label: "Color",         widget: "color" },

@@ -65,7 +65,7 @@ export const scriptInfo = {
 
     cx:            { label: "Center X",   widget: "range", min: -1000, max: 1000, step: 1,      default: 50 },
     cy:            { label: "Center Y",   widget: "range", min: -1000, max: 1000, step: 1,      default: 150 },
-    rotation:      { label: "Rotation",   widget: "range", min: -6.283, max: 6.283, step: 0.01, default: -Math.PI * 0.25 },
+    rotation:      { label: "Rotation (radians)",   widget: "range", min: -6.283, max: 6.283, step: 0.01, default: -Math.PI * 0.25 },
 
     turns:         { label: "Turns",      widget: "range", min: 0.25, max: 10.0, step: 0.05, default: 4.0 },
     points:        { label: "Points",     widget: "range", min: 50,   max: 8000, step: 10,   default: 1600 },

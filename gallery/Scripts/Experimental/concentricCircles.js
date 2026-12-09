@@ -117,7 +117,7 @@ export const scriptInfo = {
 
     /* --- POLYGON --- */
     sides: {
-      label: "Polygon Sides",
+      label: "Sides",
       widget: "range",
       min: 3, max: 8, step: 1,
       belongsToGroup: "polygon"

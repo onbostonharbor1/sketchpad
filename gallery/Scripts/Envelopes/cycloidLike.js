@@ -183,7 +183,7 @@ export const scriptInfo = {
 
     stitchColor: {
       label: "Stitch color",
-      widget: "colorPicker"
+      widget: "color"
     },
 
     guideWidth: {
@@ -196,7 +196,7 @@ export const scriptInfo = {
 
     guideColor: {
       label: "Guide color",
-      widget: "colorPicker"
+      widget: "color"
     },
 
     sampleRadius: {
@@ -209,7 +209,7 @@ export const scriptInfo = {
 
     sampleColor: {
       label: "Sample color",
-      widget: "colorPicker"
+      widget: "color"
     }
 
   },

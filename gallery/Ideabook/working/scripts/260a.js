@@ -24,7 +24,7 @@ export const scriptInfo = {
     nails: { widget: "range", label: "Nails", min: 12, max: 360, step: 1 },
     rings: { widget: "range", label: "Rings", min: 2, max: 12, step: 1 },
     offset: { widget: "range", label: "Offset", min: -48, max: 48, step: 1 },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3, step: 0.25 }
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
   },
   draw(p) {
     const c = middle();

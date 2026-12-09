@@ -198,7 +198,7 @@ export const scriptInfo = {
     dt:        { label: "dt",      widget: "range", min: 0.001, max: 0.4, step: 0.001, default: 0.1 },
     speed:     { label: "Speed",   widget: "range", min: 0.01,  max: 2.0, step: 0.01,  default: 0.5 },
     radius:    { label: "Radius",  widget: "range", min: 20,    max: 350, step: 1,     default: 200 },
-    alpha:     { label: "Alpha",   widget: "range", min: 0.01,  max: 1.0, step: 0.01,  default: 0.4 },
+    alpha:     { label: "Transparency",   widget: "range", min: 0.01,  max: 1.0, step: 0.01,  default: 0.4 },
 
     reverseNW: { label: "Reverse NW", widget: "checkbox", default: true },
     reverseSW: { label: "Reverse SW", widget: "checkbox", default: true }

@@ -65,7 +65,7 @@ export const scriptInfo = {
     innerPower: 5,   // “inner loop sharpness” control (was 5)
 
     // drawing controls
-    strokeColor: "#000000",
+    color: "#000000",
     lineWidth: 1,
 
     // sampling controls
@@ -146,14 +146,14 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    strokeColor: {
-      widget: "colorPicker",
-      label: "Stroke Color"
+    color: {
+      widget: "color",
+      label: "Color"
     },
 
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.5,
       max: 6,
       step: 0.5,
@@ -308,7 +308,7 @@ function draw() {
   ctx.save();
   ctx.translate(w / 2, h / 2);
 
-  ctx.strokeStyle = scriptInfo.params.strokeColor;
+  ctx.strokeStyle = scriptInfo.params.color;
   ctx.lineWidth = scriptInfo.params.lineWidth;
 
   const pts = elements.element.points;

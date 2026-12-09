@@ -56,7 +56,7 @@ export const scriptInfo = {
     notchScale: 1.0,
 
     // render
-    strokeColor: "#000000",
+    color: "#000000",
     lineWidth: 1,
     drawBaseCircle: true
 
@@ -126,7 +126,7 @@ export const scriptInfo = {
 
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.5,
       max: 6,
       step: 0.5,
@@ -134,9 +134,9 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    strokeColor: {
-      widget: "colorPicker",
-      label: "Stroke Color"
+    color: {
+      widget: "color",
+      label: "Color"
     },
 
     drawBaseCircle: {
@@ -172,7 +172,7 @@ function init() {
       notchBias: null,
       notchMix: null,
       notchScale: null,
-      strokeColor: null,
+      color: null,
       lineWidth: null,
       drawBaseCircle: null
     }
@@ -210,7 +210,7 @@ function update(params) {
     L.notchBias === params.notchBias &&
     L.notchMix === params.notchMix &&
     L.notchScale === params.notchScale &&
-    L.strokeColor === params.strokeColor &&
+    L.color === params.color &&
     L.lineWidth === params.lineWidth &&
     L.drawBaseCircle === params.drawBaseCircle;
 
@@ -222,7 +222,7 @@ function update(params) {
   L.notchBias = params.notchBias;
   L.notchMix = params.notchMix;
   L.notchScale = params.notchScale;
-  L.strokeColor = params.strokeColor;
+  L.color = params.color;
   L.lineWidth = params.lineWidth;
   L.drawBaseCircle = params.drawBaseCircle;
 
@@ -240,7 +240,7 @@ function draw() {
   ctx.save();
   ctx.translate(w / 2, h / 2);
 
-  ctx.strokeStyle = scriptInfo.params.strokeColor;
+  ctx.strokeStyle = scriptInfo.params.color;
   ctx.lineWidth = scriptInfo.params.lineWidth;
 
   const R = scriptInfo.params.R;

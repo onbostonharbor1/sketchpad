@@ -38,9 +38,9 @@ export const scriptInfo = {
     levelOffset: { widget: "range", label: "Level Offset (L)", min: 0, max: 0.5, step: 0.01 },
     numLevels: { widget: "range", label: "Mirror Levels", min: 1, max: 2, step: 1 },
     resolution: { widget: "range", label: "Smoothness", min: 20, max: 200, step: 5 },
-    color: { widget: "colorPicker", label: "Line Color" },
-    lineWidth: { widget: "range", label: "Line Width", min: 0.5, max: 5, step: 0.5 },
-    alpha: { widget: "range", label: "Opacity", min: 0.1, max: 1.0, step: 0.1 }
+    color: { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", label: "Line width", min: 0.5, max: 5, step: 0.5 },
+    alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 }
   }
 };
 

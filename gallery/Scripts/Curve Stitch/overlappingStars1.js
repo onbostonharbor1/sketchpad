@@ -29,8 +29,8 @@ export const scriptInfo = {
     yDist:     { widget: "range", label: "y Scale",   min: 10, max: 250, step: 1 },
     x1:        { widget: "range", label: "x Mid",      min: 0,  max: 500, step: 1 },
     y1:        { widget: "range", label: "y Mid",      min: 0,  max: 500, step: 1 },
-    color:     { widget: "colorPicker", label: "Color" },
-    lineWidth: { widget: "range", label: "Line", min: 0.25, max: 3.0, step: 0.25 },
+    color:     { widget: "color", label: "Color" },
+    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3.0, step: 0.25 },
     xLength:   { widget: "range", label: "xLength", min: 20, max: 250, step: 1 },
     yLength:   { widget: "range", label: "yLength", min: 20, max: 250, step: 1 }
   }

@@ -136,19 +136,19 @@ export const scriptInfo = {
     // Style controls
     lineWidth: {
       widget: "range",
-      label: "Line Width",
+      label: "Line width",
       min: 0.5,
       max: 10,
       step: 0.5
     },
 
     roseColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Rose Color"
     },
 
     lissColor: {
-      widget: "colorPicker",
+      widget: "color",
       label: "Lissajous Color"
     }
 

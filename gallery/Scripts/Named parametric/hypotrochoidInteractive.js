@@ -75,12 +75,12 @@ export const scriptInfo = {
       step: 0.05
     },
     color: {
-      widget: "colorPicker",
-      label: "Stroke Color"
+      widget: "color",
+      label: "Color"
     },
     showIntersections: {
       widget: "checkbox",
-      label: "Detect Intersections"
+      label: "Show intersections"
     }
   }
 };

@@ -50,8 +50,8 @@ window.drawRegistry_cycloid = {
         numNodes:    { widget: "range", min: 64,  max: 300, step: 10,  label: "Points:" },
         xScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width:" },
         yScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height:" },
-        color:       { widget: "colorPicker",                          label: "Color:" },
-        lineWidth:   { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line wid.:" }
+        color:       { widget: "color",                          label: "Color:" },
+        lineWidth:   { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width:" }
     },
 
     init() {

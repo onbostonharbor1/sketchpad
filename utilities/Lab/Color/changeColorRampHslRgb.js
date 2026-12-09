@@ -42,8 +42,8 @@ export const scriptInfo = {
 
 
   controls: {
-    startColor: { widget: "colorPicker", label: "Start color:" },
-    endColor:   { widget: "colorPicker", label: "End color:" },
+    startColor: { widget: "color", label: "Start color:" },
+    endColor:   { widget: "color", label: "End color:" },
 
     space: {
       widget:  "select",
@@ -54,7 +54,7 @@ export const scriptInfo = {
 
     alpha: {
       widget: "range",
-      label:  "Alpha:",
+      label:  "Transparency:",
       min:    0,
       max:    1,
       step:   0.01

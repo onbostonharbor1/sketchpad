@@ -101,7 +101,7 @@ export const scriptInfo = {
     }, // end b
 
     skip: {
-      label: "Chord skip (connect i → i + skip)",
+      label: "Skip",
       widget: "rangeHeader",
       min: 1,
       max: 200,
@@ -110,7 +110,7 @@ export const scriptInfo = {
     }, // end skip
 
     alpha: {
-      label: "Stroke opacity",
+      label: "Transparency",
       widget: "rangeHeader",
       min: 0.01,
       max: 0.5,

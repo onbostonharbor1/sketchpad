@@ -234,13 +234,13 @@ export const scriptInfo = {
     },
 
     strokeStyle: {
-      widget: "colorPicker",
+      widget: "color",
       label:  "Stroke Color"
     },
 
     lineWidth: {
       widget: "range",
-      label:  "Line Width",
+      label:  "Line width",
       min:    0.2,
       max:    6,
       step:   0.1
@@ -261,13 +261,13 @@ export const scriptInfo = {
     },
 
     stitchColor: {
-      widget: "colorPicker",
-      label:  "Stitch Color"
+      widget: "color",
+      label:  "Stitch color"
     },
 
     stitchWidth: {
       widget: "range",
-      label:  "Stitch Line Width",
+      label:  "Stitch width",
       min:    0.2,
       max:    4,
       step:   0.1
@@ -296,7 +296,7 @@ export const scriptInfo = {
     },
 
     innerColor: {
-      widget: "colorPicker",
+      widget: "color",
       label:  "Inner Circle Color"
     },
 

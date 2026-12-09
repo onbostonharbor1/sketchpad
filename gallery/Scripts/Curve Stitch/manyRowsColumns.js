@@ -47,7 +47,7 @@ export const scriptInfo = {
     numParabs: { widget: "range", label: "Parabolas/Row", min: 2, max: 8, step: 1 },
     numRows:   { widget: "range", label: "Rows",          min: 1, max: 6, step: 1 },
     numSteps:  { widget: "range", label: "Steps",         min: 7, max: 80, step: 1 },
-    lineWidth: { widget: "range", label: "Line",          min: 0.25, max: 6, step: 0.25 },
+    lineWidth: { widget: "range", label: "Line width",          min: 0.25, max: 6, step: 0.25 },
     color:     { widget: "color", label: "Color" },
     reset: {
       widget: "button",
