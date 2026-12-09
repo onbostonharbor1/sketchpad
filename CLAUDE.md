@@ -83,6 +83,12 @@ path), say so and let him decide.
   (`node/drawRegistryPaths.mjs` finds an object's folder from its key). For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.
 - `ui/controls`: `buildParameterControls(info, "tab-draw", true)` renders an object's sliders into `#action`.
+- Settings (S11, 8 December): `ui/settings.js` holds every setting's default (`SETTINGS`); code asks `setting(key)` each time.
+  Changed values are in `utilities/settings.json` (in source control; written by the Node service from Utilities > Settings,
+  `ui/utilities/utilitiesSettings.js`). Do not edit that file unless Barry asks.
+- Badges (S6): `reportError(where, err, item)` records the item ("draw:<key>" or "file:<path>"); `ui/openErrors.js` keeps
+  the open errors in `uiState.openErrors` and marks cards that carry a `badgeKey`; Home shows an Errors frame.
+- Draw notes: `ui/draw/drawNotes.js` (`uiState.drawNotes`, "Do not use in Figures"); Animate a setting: `ui/draw/drawAnimate.js`.
 - `ui/interactor.js`: drag handles on `params.points` for one armed object at a time. A pressed handle is selected
   and the arrow keys nudge it (1 px, 10 with Shift). All handle moves go through `moveHandle`. Figures hands it a press
   on another layer's handle (`pressInteractor`) after choosing that layer.

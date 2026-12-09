@@ -17,8 +17,17 @@ section 6 is changed to attaching by right-click.
 6 December batch (S31, S34); steps in docs/CHECKLIST_dec6.md.
 
 ## 3. Home and Help
+- [ ] BG1 Make an object fail to draw (or open a figure file that fails): its card gets a small red dot in the top right corner, in its own category (Draw, Figures, Gallery Scripts); hover over it: the error. Tick the error (error bar or Home > Errors): the dot goes (8 December, S6)
+- [ ] BG2 While such an error is open, Home > Categories has an Errors frame with that item; click it: it opens. Tick the last one: the frame goes
 
 ## 4. Draw
+- [ ] DF1 Draw > Categories shows the same categories and objects as before, with their pictures; open an object, Draw Commands > Show Script and Notes open its file (now drawRegistry/<category>/<name>.js); Reset Parameters works; Save as Pattern makes a pattern that runs (8 December: one folder per Draw category)
+- [ ] DF2 An old pattern made from a Draw object (Patterns > circles > cycloid..., curve_stitch > inverseStar...) still runs
+- [ ] LN1 Insert a Line in Figures, or open Line in Draw: it starts with 16 points. An old figure with a Line saved before still has 2
+- [ ] NF1 Open an object in Draw, press Draw Commands: a "Do not use in Figures" box. Tick it, go to Figures: the object is not in Insert Object or Insert...; a figure already using it still opens. Untick: it is back. The tick is kept in drawRegistry/<category>/manifest.json
+- [ ] AN1 Draw > open an object > caption v > Animate a setting...: an overlay. Choose a setting, From, To, Frames, press Start: the frames show one after another at the rate the slider sets, once, stopping on the last frame; the main display does not change (8 December, S18)
+- [ ] AN2 Stop pauses; < Step and Step > move one frame; Start restarts from the first frame; a second setting moves together with the first
+- [ ] AN3 Use these values (the button names them): the open object takes those values and the main display redraws; Ctrl+Z undoes it
 
 ## 5. Figures
 All of Figures, the Phase A4 lines (6 December) included; their steps are in docs/CHECKLIST_A4.md.
@@ -28,6 +37,9 @@ Points
 Welds
 Stepping
 The image
+- [ ] TW1 Weld a Line (Points 7) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
+- [ ] GR1 While dragging a handle or a slider: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
+- [ ] DS1 Drag a handle (or move, turn or resize a layer by its centroid) so that a weld would come apart: the drag stops where every weld still holds, and a note says which weld ("Stopped: ...") until Tick; move the mouse back and the drag follows again. Alt-drag still pulls loose (8 December, D1)
 
 ## 6. Templates and artifacts
 - [ ] S3 Templates: Barry respecifies them after Phase A4 (A4 settles only that scaffolds attach by right-click); alignment marks (the alignment grid, scaffolds, flattening and the Curve are built)
@@ -66,6 +78,9 @@ The image
 - [ ] C5 Figures > Save As... with a new category name: a new card appears in Figures > Categories
 
 ## 8. Patterns, Gallery and Utilities
+- [ ] ST1 Utilities > Settings: every setting in its group, with its default in brackets. Change one (Drawing time limit, Right-click weld reach, Other layers' strength): it takes effect at once and utilities/settings.json holds it; Reset takes it out of the file (8 December, S11)
+- [ ] ST2 New objects: set Steps (or Line width): a new Parabola in Draw or Figures starts with it; objects without that setting are unchanged; the page lists which objects each one affects
+- [ ] ST3 Canvas width or height changed: the canvas has the new size after Sketchpad is started again
 - [ ] I6 Close (x) the overlay: back to the picture, nothing else changed; Run script works again
 - [ ] Z1 Any script that writes its own text and returns nothing keeps that text; one that writes nothing still shows "(Script executed — no HTML returned)"
 
