@@ -1958,7 +1958,7 @@ page.off("dialog", onPrintDialog);
 stage = "templates";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
-await page.selectOption("#figureTemplateSelect", "guideRectangle");                       // L2: 200,200 to 600,500
+await page.selectOption("#figureTemplateSelect", "guide:scaffoldRectangle");              // L2: 250,250 to 550,450 (TP3)
 await page.waitForTimeout(300);
 const tplInfo = await page.evaluate(async () => {
   const id = uiState.figures.activeSubtab;
@@ -1967,7 +1967,7 @@ const tplInfo = await page.evaluate(async () => {
   const { collectRegistryEntries } = await import("/ui/draw/drawCategories.js");
   const { includedLayers } = await import("/ui/figures/figureImage.js");
   const { redrawFigure } = await import("/ui/figures/figureDraw.js");
-  const ink = () => Array.from(window.drawCanvas.getContext("2d").getImageData(450, 200, 1, 1).data).slice(0, 3);
+  const ink = () => Array.from(window.drawCanvas.getContext("2d").getImageData(450, 250, 1, 1).data).slice(0, 3);
   const normal = ink();
   t.preview = true; redrawFigure(id); const showAll = ink(); t.preview = false; redrawFigure(id);
   return { layers: t.figure.layers.length, role: t.figure.layers[1].role, id: t.figure.layers[1].id,
@@ -1977,14 +1977,14 @@ const tplInfo = await page.evaluate(async () => {
 });
 const grey = (c) => c[0] > 100 && c[0] < 200 && Math.abs(c[0] - c[2]) < 10;
 const white = (c) => c.every((v) => v > 240);
-if (tplInfo.layers !== 2 || tplInfo.role !== "guide" || tplInfo.id !== "guideRectangle" || tplInfo.inInsert || tplInfo.inDraw
+if (tplInfo.layers !== 2 || tplInfo.role !== "guide" || tplInfo.id !== "scaffoldRectangle" || tplInfo.inInsert || tplInfo.inDraw
     || JSON.stringify(tplInfo.printed) !== "[0]" || !grey(tplInfo.normal) || !white(tplInfo.showAll)) {
   problems.push("[templates] rectangle: " + JSON.stringify(tplInfo));
 }
 await page.locator("#figure-sidebar .figure-guide-x").first().click();
 await page.waitForTimeout(250);
 const hiddenGuide = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[1].visible);
-await page.selectOption("#figureTemplateSelect", "guideRectangle");
+await page.selectOption("#figureTemplateSelect", "guide:scaffoldRectangle");
 await page.waitForTimeout(250);
 const backAgain = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;

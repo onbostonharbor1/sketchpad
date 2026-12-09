@@ -3,8 +3,9 @@
    Figures Tab -- Templates (guide layers)
    ============================================================
    Role:
-     Ready-made guide shapes to draw against: a rectangle, a circle, a
-     ruler, the alignment grid (alignmentGrid.js, which also snaps
+     Ready-made guide shapes to draw against: a rectangle, a polygon, a
+     circle or ellipse and a grid (the template shapes of
+     utilities/artifacts/, inserted as guides, TP3), a ruler, the alignment grid (alignmentGrid.js, which also snaps
      handles), and a rectangle round everything already drawn (bounding
      box). A template is an ordinary layer whose role is "guide": it is
      drawn in grey, it is never in the nail image (figureImage.js takes only
@@ -44,12 +45,19 @@ import { flatParams } from "./figureFlatten.js";
 
 const GUIDE_COLOR = "#8a8a8a";
 
+// TP3 (Barry, 9 December): the built-in guides are grids, rectangles,
+// polygons, circles and ellipses, the same shapes as the weld templates,
+// with their controls, and drawn grey ("guide:<artifact>"). The guide
+// rectangle and circle of before stay registered, so saved figures still
+// open, but are no longer offered.
 export const TEMPLATE_CHOICES = [
-  { value: "guideRectangle", label: "Rectangle" },
-  { value: "guideCircle",    label: "Circle" },
-  { value: "guideRuler",     label: "Ruler" },
-  { value: "alignmentGrid",  label: "Alignment grid" },
-  { value: "boundingBox",    label: "Bounding box" }
+  { value: "guide:scaffoldRectangle", label: "Rectangle" },
+  { value: "guide:scaffoldPolygon",   label: "Polygon" },
+  { value: "guide:scaffoldEllipse",   label: "Circle / Ellipse" },
+  { value: "guide:scaffoldGrid",      label: "Grid" },
+  { value: "guideRuler",              label: "Ruler" },
+  { value: "alignmentGrid",           label: "Alignment grid" },
+  { value: "boundingBox",             label: "Bounding box" }
 ];
 
 // Phase A1: the scaffold artifacts, the second group of the pulldown.
@@ -212,6 +220,20 @@ export function insertTemplate(tabId, choice) {
     const params = flatParams(choice.slice("flat:".length));
     if (!params) { window.alert("That flattened artifact is no longer there."); return -1; }
     insertLayer(tabId, "flatArtifact", { params });
+    return f.layers.length - 1;
+  }
+
+  // TP3: a template shape as a guide: grey, never welded to, but a handle
+  // dragged near it still jumps to its points. A hidden one comes back.
+  if (choice.startsWith("guide:")) {
+    const key = choice.slice("guide:".length);
+    const hidden = f.layers.findIndex((l) => l && !l.deleted && l.id === key && l.role === "guide" && !l.visible);
+    if (hidden >= 0) {
+      setLayerVisible(tabId, hidden, true);
+      selectLayer(tabId, hidden);
+      return hidden;
+    }
+    insertLayer(tabId, key, { role: "guide", params: { color: GUIDE_COLOR } });
     return f.layers.length - 1;
   }
 

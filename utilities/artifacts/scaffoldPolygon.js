@@ -17,7 +17,8 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR, drawAttachMarker, scaleAboutCentre, centreOf } from "./artifactShared.js";
+import { SCAFFOLD_COLOR, drawAttachMarker, scaleAboutCentre, centreOf, spanCount, spanControls, withSpanDefaults,
+         drawSpanPoints } from "./artifactShared.js";
 
 // The corners of a regular polygon, the first at the top.
 function regularCorners(centre, radius, sides) {
@@ -57,6 +58,14 @@ export const scaffoldPolygon = {
     const p = this.params;
     if (!p.points.length) p.points.push(...regularCorners({ x: 400, y: 380 }, 160, p.sides));
     p.formedSides = p.points.length;
+    this.spanSliders();
+  },
+
+  // TP3: one "Side k points" slider per side; made again when the number of
+  // sides changes (the layer panel shows them afresh after a re-form).
+  spanSliders() {
+    withSpanDefaults(this.params, this.params.points.length);
+    this.controls = { ...scaffoldPolygon.controls, ...spanControls(this.params.points.length, "Side") };
   },
 
   update() {
@@ -71,6 +80,7 @@ export const scaffoldPolygon = {
       p.points.push(...fresh);
       p.formedSides = p.sides;
       this.justReformed = true;            // read (and cleared) by the layer panel, which shows the warning
+      this.spanSliders();
     }
     if (p.size !== p.appliedSize) {
       scaleAboutCentre(p.points, p.size / p.appliedSize);
@@ -80,7 +90,8 @@ export const scaffoldPolygon = {
 
   infrastructure() {
     const c = this.params.points, n = c.length;
-    return c.map((corner, i) => ({ id: "side" + (i + 1), a: corner, b: c[(i + 1) % n], steps: 10, from: 0, to: 10, outline: true }));
+    return c.map((corner, i) => ({ id: "side" + (i + 1), a: corner, b: c[(i + 1) % n],
+      steps: spanCount(this.params, i + 1), from: 0, to: spanCount(this.params, i + 1), outline: true }));
   },
 
   attachPoints() {
@@ -91,6 +102,7 @@ export const scaffoldPolygon = {
     const c = this.params.points, color = this.params.color, n = c.length;
     for (let i = 0; i < n; i++) drawLine(c[i], c[(i + 1) % n], color, 1.5);
     for (const corner of c) drawAttachMarker(corner, color);
+    drawSpanPoints(this.infrastructure(), color);
   }
 };
 

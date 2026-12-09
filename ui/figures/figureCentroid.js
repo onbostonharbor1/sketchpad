@@ -108,6 +108,7 @@ import { rememberForUndo } from "./figureUndo.js";
 // function body, after every module has loaded, so the loop is harmless.
 import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
+import { isTemplateLayer } from "./figureModel.js";
 
 const BOX_PAD     = () => setting("boxPad");     // box margin around the bounds, canvas pixels  // Utilities > Settings (S11); default 6
 const STEM        = () => setting("rotationStem");    // from the box's top edge up to the rotation handle  // Utilities > Settings (S11); default 26
@@ -147,6 +148,8 @@ export function toggleGroupLayer(tabId, i) {
 
   const ts = uiState.figures.tabs[tabId];
   if (!ts?.figure || i === ts.figure.activeLayer) return;
+  // A template changes only while it is the chosen layer (TP4), so it never joins a set.
+  if (isTemplateLayer(ts.figure.layers[i])) return;
   const set = new Set(ts.groupLayers || []);
   if (set.has(i)) set.delete(i); else set.add(i);
   ts.groupLayers = [...set];

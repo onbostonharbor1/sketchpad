@@ -80,6 +80,8 @@
                                            (ux, uy) through (cx, cy)
      mapFromThree(from, to)                the map sending three points to three
                                            others (TP2), or null when they line up
+     fitMap(from, to)                      the best map for two lists of points, and
+                                           how far it misses (TP2)
      mapPoint(pt)                          applyTransform with drawState.transform
      newBounds()                           an empty bounds object
      noteBounds(pt)                        grow drawState.bounds to include pt
@@ -319,6 +321,76 @@ export function mapFromThree(from, to) {
            f: to[0].y - (Y.u * p.x + Y.v * p.y) };
 
 } // end mapFromThree
+
+
+/* ------------------------------------------------------------
+   fitMap(from, to) -> { map, worst } or null
+   The map that best sends the points from[i] to to[i] (TP2: a frame's
+   handles before and after an edit), and worst, the largest distance in
+   pixels between where the map puts a point and where it really went.
+   A worst near 0 means the edit was one map (a move, turn, size or
+   stretch); a large one means the shape changed in a way no single map
+   can (one free corner of a polygon dragged).
+     one point:     a move
+     two points:    a move, turn and size that takes the two ends there
+     three or more: the best map by least squares (the sum of the squared
+                    misses is as small as it can be), from the three
+                    "normal equations" for x' and the three for y'
+   null when the lists differ in length or are empty.
+   ------------------------------------------------------------ */
+export function fitMap(from, to) {
+
+  const n = from.length;
+  if (!n || n !== to.length) return null;
+  let map;
+  if (n === 1) {
+    map = { a: 1, b: 0, c: 0, d: 1, e: to[0].x - from[0].x, f: to[0].y - from[0].y };
+  } else if (n === 2) {
+    // As complex numbers: (to1 - to0) = k (from1 - from0), k = a turn and a size.
+    const ux = from[1].x - from[0].x, uy = from[1].y - from[0].y;
+    const vx = to[1].x - to[0].x,     vy = to[1].y - to[0].y;
+    const den = ux * ux + uy * uy;
+    if (den < 1e-12) return null;
+    const kr = (vx * ux + vy * uy) / den, ki = (vy * ux - vx * uy) / den;
+    const L = { a: kr, b: ki, c: -ki, d: kr };
+    map = { ...L, e: to[0].x - (L.a * from[0].x + L.c * from[0].y),
+                  f: to[0].y - (L.b * from[0].x + L.d * from[0].y) };
+  } else {
+    // Sums for the normal equations: [Sxx Sxy Sx; Sxy Syy Sy; Sx Sy n] [a c e] = [SxX SyX SX], and the same for Y.
+    let Sxx = 0, Sxy = 0, Syy = 0, Sx = 0, Sy = 0, SxX = 0, SyX = 0, SX = 0, SxY = 0, SyY = 0, SY = 0;
+    for (let i = 0; i < n; i++) {
+      const p = from[i], q = to[i];
+      Sxx += p.x * p.x; Sxy += p.x * p.y; Syy += p.y * p.y; Sx += p.x; Sy += p.y;
+      SxX += p.x * q.x; SyX += p.y * q.x; SX += q.x;
+      SxY += p.x * q.y; SyY += p.y * q.y; SY += q.y;
+    }
+    const M = [[Sxx, Sxy, Sx], [Sxy, Syy, Sy], [Sx, Sy, n]];
+    const X = solve3(M, [SxX, SyX, SX]);
+    const Y = solve3(M, [SxY, SyY, SY]);
+    if (!X || !Y) return null;
+    map = { a: X[0], c: X[1], e: X[2], b: Y[0], d: Y[1], f: Y[2] };
+  }
+  let worst = 0;
+  for (let i = 0; i < n; i++) {
+    const q = applyMap(map, from[i]);
+    worst = Math.max(worst, Math.hypot(q.x - to[i].x, q.y - to[i].y));
+  }
+  return { map, worst };
+
+} // end fitMap
+
+
+/* solve3(M, v): the three unknowns of M u = v by Cramer's rule, or null
+   when M has no inverse (the points all lie on one line). */
+function solve3(M, v) {
+  const det3 = (A) =>
+    A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) -
+    A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) +
+    A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]);
+  const D = det3(M);
+  if (Math.abs(D) < 1e-9) return null;
+  return [0, 1, 2].map((k) => det3(M.map((row, r) => row.map((x, cIdx) => (cIdx === k ? v[r] : x)))) / D);
+} // end solve3
 
 
 /* ------------------------------------------------------------

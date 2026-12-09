@@ -49,6 +49,7 @@ import { applyTransform }         from "/draw/drawTransform.js";
 import { PointPickerPresets }     from "/ui/interactor.js";
 import { updateLayerInfo }        from "./figureLayerPanel.js";
 import { setting } from "/ui/settings.js";
+import { isTemplateLayer } from "./figureModel.js";
 
 // Alpha for layers that are not the active one.
 const DIM_ALPHA = () => setting("dimOtherLayers");  // Utilities > Settings (S11); default 0.2
@@ -219,6 +220,7 @@ function drawOtherHandles(tabState) {
   ctx.strokeStyle = OTHER_HANDLE_COLOR;
   figure.layers.forEach((layer, i) => {
     if (i === figure.activeLayer || !layer || layer.deleted || !layer.visible) return;
+    if (isTemplateLayer(layer)) return;   // TP4: a template's handles are locked until it is chosen
     for (const pt of instances[i]?.params?.points || []) {
       const c = applyTransform(layer.transform || null, pt);
       ctx.beginPath();

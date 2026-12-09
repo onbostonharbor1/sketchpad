@@ -185,6 +185,7 @@ export function renderLayerPanel(tabId) {
         propagateAfterChange(tabId, activeIndex, snapshot);
         if (active.justReformed) {     // a scaffold polygon's number of sides changed
           active.justReformed = false;
+          renderLayerPanel(tabId);     // TP3: one "Side k points" slider per side, made again
           showWeldNotice("The polygon was re-formed: dragged corners are lost, and welds on corners that are gone were dropped.");
         }
       },

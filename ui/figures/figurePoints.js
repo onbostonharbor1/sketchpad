@@ -72,6 +72,7 @@
      armsOf(instance)
      armPoint(arm, t, transform)
      nearestOnArm(arm, x, y, transform)
+     runLengths(points), pointAtLength(points, t)   by length along a chain (TP3)
      addAnchoredPoint(figure, place)
      addHandlePoint(figure, layer, h, x, y, hname)
      handleNameOf(instance, h)
@@ -123,7 +124,9 @@ export function armsOf(instance) {
 // t * steps coming out as 6.999999 instead of 7.
 export function armPoint(arm, t, transform) {
   let pt;
-  if (arm.points) {
+  if (arm.points && arm.byLength) {
+    pt = pointAtLength(arm.points, t);          // TP3: a template span, t by length
+  } else if (arm.points) {
     // A t between two nodes (a crossing, say: figureMagic.js) lies on the
     // straight run between them; a t on a node gives that node exactly.
     const f  = t * arm.steps;
@@ -157,6 +160,8 @@ export function nearestOnArm(arm, x, y, transform) {
     ? arm.points.slice(0, -1).map((p, i) => [p, arm.points[i + 1], i])
     : [[arm.a, arm.b, 0]];
   const count = arm.points ? arm.steps : 1;
+  // TP3: on a template span t is the fraction of its length, not of its pieces.
+  const lengths = arm.points && arm.byLength ? runLengths(arm.points) : null;
   let best = null;
   for (const [p0, p1, i] of pieces) {
     const a = applyTransform(transform, p0), b = applyTransform(transform, p1);
@@ -166,10 +171,40 @@ export function nearestOnArm(arm, x, y, transform) {
     f = Math.min(1, Math.max(0, f));
     const px = a.x + vx * f, py = a.y + vy * f;
     const d = Math.hypot(px - x, py - y);
-    if (!best || d < best.d) best = { t: (i + f) / count, x: px, y: py, d };
+    const t = lengths ? (lengths.upTo[i] + f * (lengths.upTo[i + 1] - lengths.upTo[i])) / lengths.total
+                      : (i + f) / count;
+    if (!best || d < best.d) best = { t, x: px, y: py, d };
   }
   return best;
 } // end nearestOnArm
+
+
+/* ------------------------------------------------------------
+   runLengths(points) -> { upTo, total }
+   upTo[i] is the length of the chain of points from the first to point i;
+   total the whole length. pointAtLength(points, t): the point a fraction t
+   of the whole length along the chain (TP3: a template span's points and
+   welds are placed by length, so they lie evenly round a circle and keep
+   their place when the span's number of points changes).
+   ------------------------------------------------------------ */
+export function runLengths(points) {
+  const upTo = [0];
+  for (let i = 1; i < points.length; i++) {
+    upTo.push(upTo[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+  }
+  return { upTo, total: upTo[upTo.length - 1] || 1 };
+} // end runLengths
+
+export function pointAtLength(points, t) {
+  const { upTo, total } = runLengths(points);
+  const want = Math.min(1, Math.max(0, t)) * total;
+  let i = 1;
+  while (i < points.length - 1 && upTo[i] < want) i++;
+  const a = points[i - 1], b = points[i];
+  const piece = upTo[i] - upTo[i - 1];
+  const f = piece > 0 ? (want - upTo[i - 1]) / piece : 0;
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+} // end pointAtLength
 
 
 // The transform of layer number i of the figure, or null.

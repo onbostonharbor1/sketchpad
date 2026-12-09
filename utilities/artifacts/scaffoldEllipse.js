@@ -16,7 +16,7 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR } from "./artifactShared.js";
+import { SCAFFOLD_COLOR, spanCount, spanControls, withSpanDefaults, drawSpanPoints } from "./artifactShared.js";
 
 const RIM_STEPS = 120;      // the rim is drawn and searched as this many short straight pieces
 
@@ -50,6 +50,9 @@ export const scaffoldEllipse = {
                     { x: p.center.x + p.rx, y: p.center.y },
                     { x: p.center.x, y: p.center.y - p.ry });
     }
+    // TP3: the rim is one closed span with its own number of points.
+    withSpanDefaults(p, 1, 24);
+    this.controls = { ...scaffoldEllipse.controls, ...spanControls(1) };
   },
 
   update() {
@@ -85,7 +88,12 @@ export const scaffoldEllipse = {
 
   infrastructure() {
     const points = this.rim();
-    return [{ id: "rim", points, steps: RIM_STEPS, from: 0, to: RIM_STEPS, outline: true }];
+    // The rim is drawn and searched as RIM_STEPS short pieces; its points
+    // (span1 of them, TP3) are spaced by length round it (byLength,
+    // figurePoints.js armPoint), so a weld keeps its place on the rim when
+    // the number changes.
+    const n = spanCount(this.params, 1, 24);
+    return [{ id: "rim", points, byLength: true, steps: n, from: 0, to: n, outline: true }];
   },
 
   attachPoints() { return []; },          // the centre is a handle; the rim is all outline
@@ -93,6 +101,7 @@ export const scaffoldEllipse = {
   draw() {
     const r = this.rim(), color = this.params.color;
     for (let i = 0; i < r.length - 1; i++) drawLine(r[i], r[i + 1], color, 1.5);
+    drawSpanPoints(this.infrastructure(), color);
   }
 };
 

@@ -71,8 +71,29 @@
    The Parabola's other end and its corner do not move: only the
    welded end follows, and the parabola reshapes.
 
+   Riding a frame (TP2, Barry 9 December): a scaffold (a weld template)
+   is a frame. A layer is attached to a frame if it is welded to it,
+   directly or through other layers (attachedLayers). When the frame
+   changes -- a handle dragged, its box, a slider -- the change is worked
+   out as one map of the canvas from where its handles were to where they
+   are now (fitMap, drawTransform.js), and every attached layer's
+   transform gets that same map (rideFrame). So every kind of object
+   rides the same way, however many welds hold it, and the welds to the
+   frame stay met because both sides moved alike. Then the usual walk
+   runs with the frame and its riders all counted as already moved, for
+   ordinary welds to layers that are not riding.
+     - A layer attached to two frames does not ride either (a conflict);
+       its welds are left to the usual rules and show red if they part.
+     - A frame edit that is not one map (a free corner of a polygon
+       dragged, its number of sides changed) rides nobody: the usual
+       rules again, until a non-affine map is designed.
+     - The frame wins: a weld that comes apart does not stop a frame edit
+       (followOrStop), it shows red.
+
    Exports:
      snapshotWeldMembers(figure, layerIndex)
+     isFrame(figure, layerIndex)
+     attachedLayers(figure, frameIndex)
      startStep(figure)
      followOrStop(tabId, layerIndex, snapshot, start, drivenHandle)
      propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle)
@@ -88,7 +109,7 @@
 
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, rotateTransformAbout,
-         scaleTransformAbout } from "/draw/drawTransform.js";
+         scaleTransformAbout, fitMap, mapTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
 import { EPS, pointByN, weldOf, unmetWelds, apartPoints } from "./figureWeldModel.js";
 import { layerLabel } from "./figureModel.js";
@@ -117,8 +138,96 @@ export function snapshotWeldMembers(figure, layerIndex) {
       if (p) snap.set(p.n, { x: p.x, y: p.y });
     }
   }
+  // TP2: a frame's handles where they are now, on the canvas, so the
+  // change can be read as one map afterwards (rideFrame).
+  snap.frames = new Map();
+  for (const li of layers) if (isFrame(figure, li)) snap.frames.set(li, frameHandles(figure, li));
   return snap;
 } // end snapshotWeldMembers
+
+
+/* ------------------------------------------------------------
+   isFrame(figure, layerIndex): a scaffold (weld template) is a frame
+   (TP2). A guide is never welded to, so it carries nothing.
+   ------------------------------------------------------------ */
+export function isFrame(figure, layerIndex) {
+  const layer = figure.layers[layerIndex];
+  return !!layer && !layer.deleted && layer.role === "scaffold";
+} // end isFrame
+
+
+// frameHandles: a layer's handles (params.points) on the canvas.
+function frameHandles(figure, layerIndex) {
+  const layer = figure.layers[layerIndex];
+  return (layer.params?.points || []).map((p) => applyTransform(layer.transform || null, p));
+} // end frameHandles
+
+
+/* ------------------------------------------------------------
+   attachedLayers(figure, frameIndex) -> Set of layer indices
+   Every layer welded to the frame, directly or through other layers
+   (TP2). The walk does not go through another frame: what is welded
+   only to that one belongs to it.
+   ------------------------------------------------------------ */
+export function attachedLayers(figure, frameIndex) {
+  const found = new Set();
+  const todo  = [frameIndex];
+  while (todo.length) {
+    const li = todo.shift();
+    for (const weld of figure.welds || []) {
+      if (!weld.members.some((m) => m.layer === li)) continue;
+      for (const m of weld.members) {
+        if (m.layer === frameIndex || found.has(m.layer)) continue;
+        if (figure.layers[m.layer]?.deleted) continue;
+        found.add(m.layer);
+        if (!isFrame(figure, m.layer)) todo.push(m.layer);
+      }
+    }
+  }
+  for (const li of [...found]) if (isFrame(figure, li)) found.delete(li);
+  return found;
+} // end attachedLayers
+
+
+/* ------------------------------------------------------------
+   rideFrame(tabState, drivers, snapshot) -> [rider layer indices]
+   TP2. For each frame among the drivers whose handles were noted in the
+   snapshot: the map from where they were to where they are now; if it
+   is one map (it misses by less than RIDE_MISS px), every layer attached
+   to that frame, and to no other frame, gets it on its transform. The
+   riders' welded points, before they ride, are added to the snapshot so
+   their moves are passed on to layers that are not riding. Returns the
+   riders (empty when nothing rode).
+   ------------------------------------------------------------ */
+const RIDE_MISS = 0.5;
+
+function rideFrame(tabState, drivers, snapshot) {
+  const figure = tabState.figure;
+  const riders = [];
+  if (!snapshot.frames) return riders;
+  for (const [frame, before] of snapshot.frames) {
+    const fit = fitMap(before, frameHandles(figure, frame));
+    if (!fit || fit.worst > RIDE_MISS) continue;            // not one map: the usual rules
+    const isNothing = Math.abs(fit.map.a - 1) < 1e-9 && Math.abs(fit.map.d - 1) < 1e-9 &&
+                      Math.abs(fit.map.b) < 1e-9 && Math.abs(fit.map.c) < 1e-9 &&
+                      Math.abs(fit.map.e) < 1e-9 && Math.abs(fit.map.f) < 1e-9;
+    if (isNothing) continue;
+    const others = [...snapshot.frames.keys()].filter((f) => f !== frame);
+    for (const li of attachedLayers(figure, frame)) {
+      if (drivers.includes(li) || riders.includes(li)) continue;
+      // Attached to another frame too (one not moving with this one): a conflict, no ride.
+      const elsewhere = figure.layers.some((l, f) => f !== frame && !others.includes(f) &&
+                                                    isFrame(figure, f) && attachedLayers(figure, f).has(li));
+      if (elsewhere) continue;
+      for (const [n, at] of snapshotWeldMembers(figure, li)) if (!snapshot.has(n)) snapshot.set(n, at);
+      const layer = figure.layers[li];
+      Object.assign(layer.transform, mapTransform(fit.map, layer.transform));
+      riders.push(li);
+    }
+  }
+  if (riders.length) refreshPoints(tabState);
+  return riders;
+} // end rideFrame
 
 
 /* ------------------------------------------------------------
@@ -667,6 +776,12 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
   if (!tabState || !snapshot || !snapshot.size) return;
   const figure = tabState.figure;
 
+  // TP2: a frame's attached layers ride it first; then they count as
+  // driving layers too, so the walk only reaches layers that are not riding.
+  const drivers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];
+  const riders  = rideFrame(tabState, drivers, snapshot);
+  if (riders.length) layerIndex = [...drivers, ...riders];
+
   // S37: the plain walk first. If it leaves a weld apart, put everything
   // back and walk again letting the layers welded elsewhere bend; keep
   // whichever leaves fewer welds apart. A weld that was already apart
@@ -683,7 +798,7 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
     else restoreTrial(tabState, plain);
   }
 
-  if (followed) {
+  if (followed || riders.length) {
     refreshPoints(tabState);
     redrawFigure(tabId);
   }
@@ -717,6 +832,9 @@ export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = 
   if (!tabState || !start) return "";
   propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
   const figure = tabState.figure;
+  // TP2: the frame wins. A frame edit is never held back by what is attached.
+  const drivers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];
+  if (drivers.some((li) => isFrame(figure, li))) return "";
   const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
   if (!broken) return "";
   const layers = [...new Set(broken.members.map((m) => m.layer))].map((li) => layerLabel(figure, li));
@@ -751,7 +869,9 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
   // layerIndex may be a list (TP1: several layers moved together by one
   // map); each of them is spoken for, as the one driving layer is.
   const drivers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];
-  const moved = new Map(drivers.map((li) => [li, drivenHandle === null
+  // Only the first is the layer whose handle may have been dragged; the
+  // others (a set, TP1, or a frame's riders, TP2) moved whole.
+  const moved = new Map(drivers.map((li, k) => [li, drivenHandle === null || k > 0
     ? { whole: true,  handles: new Set() }
     : { whole: false, handles: new Set([drivenHandle]) }]));
   const queue = [];

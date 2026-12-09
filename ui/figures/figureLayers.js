@@ -74,6 +74,7 @@ import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
 import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
 import { weldHandleDrop, detachHandle, hasWeldTargetNear } from "./figureWelds.js";
+import { snapToTemplates } from "./figureNails.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
@@ -279,9 +280,13 @@ function wireInstance(tabId, instance, layer, index) {
   // a line or intersection, unless something it would weld to is nearer
   // at hand (a scaffold under the grid stays reachable). The grid's own
   // origin does not snap.
+  // TP3: a template's points come before the grid: a handle near a guide
+  // or weld template jumps to its nearest point (snapToTemplates).
   instance.snapPoint = (h, at) => {
     if (instance.alignmentGrid) return at;
     if (hasWeldTargetNear(tabId, index, h, at)) return at;
+    const onTemplate = snapToTemplates(uiState.figures.tabs[tabId], index, at);
+    if (onTemplate) return onTemplate;
     return snapToAlignmentGrid(uiState.figures.tabs[tabId], at);
   };
   // Phase 8 next pass: a handle dropped on another handle welds there;

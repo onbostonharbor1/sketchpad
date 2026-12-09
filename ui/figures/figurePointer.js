@@ -96,7 +96,7 @@ import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
-import { layerLabel }      from "./figureModel.js";
+import { layerLabel, isTemplateLayer } from "./figureModel.js";
 import { setting } from "/ui/settings.js";
 
 const CLICK_SLOP        = () => setting("clickSlop");    // canvas pixels a press may move and still be a click  // Utilities > Settings (S11); default 4
@@ -194,9 +194,12 @@ function handleAt(tabState, layerIndex, x, y) {
 } // end handleAt
 
 // The first layer other than the chosen one, top first, with a handle at (x, y).
+// A template's handles are locked unless its layer is the chosen one (TP4):
+// they are left out here, so a press on one does nothing.
 function otherLayerHandleAt(tabState, x, y) {
   for (const li of layersTopFirst(tabState)) {
     if (li === tabState.figure.activeLayer) continue;
+    if (isTemplateLayer(tabState.figure.layers[li])) continue;
     const h = handleAt(tabState, li, x, y);
     if (h >= 0) return { layer: li, h };
   }

@@ -12,6 +12,10 @@
    ring outside it. A handle in the weld is drawn over it on the
    interaction layer (a red dot in a dark ring).
 
+   A weld to a template (a weld template's point; TP5, Barry 9 December)
+   is one-way -- the template never follows what is welded to it -- and
+   its mark says so: a square instead of a disc, same colours, so it
+   reads as "held by the frame".
    The small plus (until Phase A4 it was the weld mark): it marks a
    nail -- the one under the mouse, where a click would put a green
    point, and the one a dragged point will land on. It goes on the
@@ -55,8 +59,11 @@ export function drawWeldMarks(tabState) {
     const visible = weld.members.some((m) => figure.layers[m.layer]?.visible && !figure.layers[m.layer]?.deleted);
     if (!visible) continue;
 
+    const toTemplate = weld.members.some((m) => figure.layers[m.layer]?.role === "scaffold");
+    const r = WELD_DISC_RADIUS();
     ctx.beginPath();
-    ctx.arc(at.x, at.y, WELD_DISC_RADIUS(), 0, Math.PI * 2);
+    if (toTemplate) ctx.rect(at.x - r * 0.85, at.y - r * 0.85, r * 1.7, r * 1.7);   // TP5: one-way
+    else ctx.arc(at.x, at.y, r, 0, Math.PI * 2);
     ctx.fillStyle   = weldIsMet(figure, weld) ? WELD_COLOR : UNMET_COLOR;
     ctx.fill();
     ctx.lineWidth   = 1.5;

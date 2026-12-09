@@ -30,10 +30,13 @@ export async function run({ page, problems, newFigure, plainParabola }) {
     await page.waitForTimeout(250);
   };
   const pick = async (i) => { await page.locator(`#figure-sidebar .figure-layer-row[data-layer="${i}"] .figure-layer-number`).click(); await page.waitForTimeout(300); };
-  const state = () => page.evaluate(() => {
+  // h: each layer's handles where they are on the canvas (TP2: a layer welded
+  // to a frame rides it by its transform, its own numbers unchanged).
+  const state = () => page.evaluate(async () => {
+    const { applyTransform } = await import("/draw/drawTransform.js");
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
     return { roles: t.figure.layers.map((l) => l.role),
-             h: t.instances.map((i) => i.params.points.map((p) => ({ x: p.x, y: p.y }))),
+             h: t.instances.map((i, k) => i.params.points.map((p) => applyTransform(t.figure.layers[k].transform || null, p))),
              welds: (t.figure.welds || []).length,
              points: t.figure.points.map((p) => ({ n: p.n, layer: p.layer, slide: !!p.slide, auto: !!p.auto, x: p.x, y: p.y })),
              note: document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "" };

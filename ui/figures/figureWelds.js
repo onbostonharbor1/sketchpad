@@ -335,8 +335,13 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const green = weld ? null : greenAt(tabState, x, y, GREEN_REACH);
   const near  = weld ? weldPlace(figure, weld) : green ? { x: green.x, y: green.y } : { x, y };
   const nailNear = (line, place) => nearestNailOnArm(line.arm, place.x, place.y, xformOf(line.layer));
-  const nearLines = linesNear(tabState, near.x, near.y, radius);
+  // A guide is never welded to (TP3): its lines are left out here.
+  const nearLines = linesNear(tabState, near.x, near.y, radius).filter((l) => figure.layers[l.layer].role !== "guide");
   const lines = nearLines.filter((l) => nailNear(l, near).d <= NAIL_REACH());
+  // Two templates are never welded together (TP2): a frame does not follow
+  // anything, so such a weld would have nothing to keep it met.
+  const isScaffold = (li) => figure.layers[li].role === "scaffold";
+  const templatesOnly = "Two templates cannot be welded together.";
 
   // 2. The ways to make the weld: what stays put, where the weld point is,
   //    and which layers come to it. A weld or green point clicked stays;
@@ -344,8 +349,10 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const plans = [];
   if (weld || green) {
     const stays = new Set(weld ? weld.members.map((m) => m.layer) : [green.layer]);
-    const comers = lines.filter((l) => !stays.has(l.layer) && nailNear(l, near).d <= NAIL_REACH());
-    if (!comers.length) return { ok: false, message: "No other layer's line passes here." };
+    const stayIsTemplate = [...stays].some(isScaffold);
+    const reaching = lines.filter((l) => !stays.has(l.layer) && nailNear(l, near).d <= NAIL_REACH());
+    const comers = reaching.filter((l) => !(stayIsTemplate && isScaffold(l.layer)));
+    if (!comers.length) return { ok: false, message: reaching.length ? templatesOnly : "No other layer's line passes here." };
     plans.push({ anchorN: weld ? weld.members[0].n : green.n, anchor: null, at: near, comers });
   } else {
     if (lines.length < 2) {
@@ -361,11 +368,15 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     for (const stay of order) {
       const nail = nailNear(stay, near);
       const at = { x: nail.x, y: nail.y };
-      const comers = lines.filter((l) => l.layer !== stay.layer && nailNear(l, at).d <= NAIL_REACH());
+      const comers = lines.filter((l) => l.layer !== stay.layer && nailNear(l, at).d <= NAIL_REACH() &&
+                                         !(isScaffold(stay.layer) && isScaffold(l.layer)));
       if (comers.length) plans.push({ anchorN: null, anchor: { layer: stay.layer, arm: stay.arm, i: nail.i }, at, comers });
       if (figure.layers[stay.layer].role === "scaffold") break;   // a scaffold always stays
     }
-    if (!plans.length) return { ok: false, message: shortOfNails(tabState, nearLines, near, nailNear) };
+    if (!plans.length) {
+      const onlyTemplates = lines.length >= 2 && lines.every((l) => isScaffold(l.layer));
+      return { ok: false, message: onlyTemplates ? templatesOnly : shortOfNails(tabState, nearLines, near, nailNear) };
+    }
   }
 
   // 3. Try each way: bring each joining layer's nearest nail onto the weld
@@ -590,6 +601,10 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
   // 1. What it was dropped on: another handle.
   const target = findDropTarget(tabState, layerIndex, h, dropped);
   if (!target) return null;
+  // Two templates are never welded together (TP2), and a guide never (TP3).
+  const roleOf = (li) => figure.layers[li]?.role;
+  if ((roleOf(layerIndex) === "scaffold" && roleOf(target.layer) === "scaffold") ||
+      roleOf(layerIndex) === "guide" || roleOf(target.layer) === "guide") return null;
   const spot = target;
 
   // 2. Snap the dropped handle exactly onto the spot. This is a move

@@ -7,6 +7,14 @@
        its handles and points still line up, and a circle draws as an
        ellipse; a set of layers chosen with Ctrl+click moves, turns and
        stretches as one, keeping the welds among them
+     - TP2: a layer welded to a scaffold rides it (box move, corner drag,
+       Size slider), its weld staying met; a corner drag keeps the
+       rectangle a parallelogram
+     - TP3: each side has its own number of points; a weld keeps its
+       fraction when the number changes; the template shapes as guides
+       are never welded to; a dragged handle jumps to a template point;
+       two templates are not welded together
+     - TP4: a template never joins a set of layers
    It starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
@@ -71,6 +79,120 @@ export async function run({ page, problems, newFigure }) {
   if (set.welds !== 1 || set.apart !== 0 || set.stop1 || set.stop2) say("TP1 set: the weld inside the set should stay met: " + JSON.stringify(set));
   if (!set.m0 || !set.m1) say("TP1 set: both layers should be stretched: " + JSON.stringify(set));
   if (set.plain !== 0) say("TP1 set: a plain choice should empty the set");
+
+  /* ---- TP2: riding a frame ---- */
+  await newFigure();
+  const ride = await page.evaluate(async () => {
+    const { insertLayer, selectLayer } = await import("/ui/figures/figureLayers.js");
+    const { insertTemplate } = await import("/ui/figures/figureTemplates.js");
+    const { weldAtClick } = await import("/ui/figures/figureWelds.js");
+    const { chosenLayerCrossings } = await import("/ui/figures/figureMagic.js");
+    const { unmetWelds } = await import("/ui/figures/figureWeldModel.js");
+    const { attachedLayers } = await import("/ui/figures/figureWeldMove.js");
+    const { mapLayers } = await import("/ui/figures/figureCentroid.js");
+    const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+    const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
+    t.mouseHeld = true;
+    insertTemplate(tab, "artifact:scaffoldRectangle");           // layer 0, corners (250,250)-(550,450)
+    const frame = t.figure.layers.length - 1;
+    insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
+      pt1: { x: 300, y: 200 }, pt2: { x: 300, y: 500 }, midpoint: { x: 300, y: 350 }, steps: 6, points: [] } });
+    const line = t.figure.layers.length - 1;
+    selectLayer(tab, line);
+    const cross = chosenLayerCrossings(t);
+    for (const c of cross) weldAtClick(tab, c.x, c.y, 8);
+    t.mouseHeld = false;
+    const out = { welds: t.figure.welds.length, attached: [...attachedLayers(t.figure, frame)] };
+    const tr = () => JSON.stringify(t.figure.layers[line].transform);
+    // the frame's box: a move
+    const t0 = tr();
+    mapLayers(tab, new Map([[frame, { ...t.figure.layers[frame].transform }]]), { a: 1, b: 0, c: 0, d: 1, e: 40, f: 25 });
+    out.moved = tr() !== t0; out.apartAfterMove = unmetWelds(t.figure).size;
+    // a corner dragged: the rectangle stays a parallelogram, the line rides (stretched)
+    const inst = t.instances[frame];
+    inst.beforeMove(2);
+    inst.params.points[2].x += 60; inst.params.points[2].y += 30;
+    redrawFigure(tab);
+    inst.afterMove(2);
+    const c = inst.params.points;
+    out.parallelogram = Math.abs((c[0].x + c[2].x) - (c[1].x + c[3].x)) < 1e-6 && Math.abs((c[0].y + c[2].y) - (c[1].y + c[3].y)) < 1e-6;
+    out.lineStretched = !!t.figure.layers[line].transform.m;
+    out.apartAfterCorner = unmetWelds(t.figure).size;
+    // the Size slider
+    const t1 = tr();
+    inst.params.size = 150;
+    const { snapshotWeldMembers, propagateAfterChange } = await import("/ui/figures/figureWeldMove.js");
+    const snap = snapshotWeldMembers(t.figure, frame);
+    redrawFigure(tab);
+    propagateAfterChange(tab, frame, snap);
+    out.sized = tr() !== t1; out.apartAfterSize = unmetWelds(t.figure).size;
+    return out;
+  });
+  if (ride.welds < 1 || !ride.attached.length) say("TP2: the Line should be welded to the rectangle: " + JSON.stringify(ride));
+  if (!ride.moved || ride.apartAfterMove) say("TP2: moving the frame should carry the Line with its welds met: " + JSON.stringify(ride));
+  if (!ride.parallelogram) say("TP2: a corner drag should keep the rectangle a parallelogram");
+  if (!ride.lineStretched || ride.apartAfterCorner) say("TP2: a corner drag should stretch the Line with it: " + JSON.stringify(ride));
+  if (!ride.sized || ride.apartAfterSize) say("TP2: the Size slider should carry the Line: " + JSON.stringify(ride));
+
+  /* ---- TP3 / TP4 ---- */
+  await newFigure();
+  const pts = await page.evaluate(async () => {
+    const { insertLayer, selectLayer } = await import("/ui/figures/figureLayers.js");
+    const { insertTemplate } = await import("/ui/figures/figureTemplates.js");
+    const { weldAtClick } = await import("/ui/figures/figureWelds.js");
+    const { chosenLayerCrossings } = await import("/ui/figures/figureMagic.js");
+    const { snapToTemplates } = await import("/ui/figures/figureNails.js");
+    const { armsOf, pointByN } = await import("/ui/figures/figurePoints.js").then(async (m) => ({ ...m, ...(await import("/ui/figures/figureWeldModel.js")) }));
+    const { toggleGroupLayer } = await import("/ui/figures/figureCentroid.js");
+    const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+    const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
+    const out = {};
+    insertTemplate(tab, "artifact:scaffoldRectangle");
+    const frame = t.figure.layers.length - 1;
+    out.sliders = Object.keys(t.instances[frame].controls).filter((k) => /^span\d$/.test(k)).length;
+    t.instances[frame].params.span1 = 4;
+    redrawFigure(tab);
+    out.side1 = armsOf(t.instances[frame]).find((a) => a.id === "side1").steps;
+    insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
+      pt1: { x: 400, y: 200 }, pt2: { x: 400, y: 300 }, midpoint: { x: 400, y: 250 }, steps: 4, points: [] } });
+    const line = t.figure.layers.length - 1;
+    selectLayer(tab, line);
+    t.mouseHeld = true;
+    const r = weldAtClick(tab, 400, 250, 8);
+    const member = t.figure.welds[0]?.members.find((m) => m.layer === frame);
+    const before = member && pointByN(t.figure, member.n);
+    t.instances[frame].params.span1 = 7;
+    redrawFigure(tab);
+    const after = member && pointByN(t.figure, member.n);
+    out.weldKept = !!(before && after && Math.abs(before.x - after.x) < 1e-6 && Math.abs(before.y - after.y) < 1e-6);
+    out.r = r;
+    // snapping near a corner of the frame
+    const s = snapToTemplates(t, line, { x: 253, y: 452 });
+    out.snap = s;
+    // a guide: never welded to
+    insertTemplate(tab, "guide:scaffoldEllipse");
+    const guide = t.figure.layers.length - 1;
+    out.guideRole = t.figure.layers[guide].role;
+    // two templates
+    insertTemplate(tab, "artifact:scaffoldPolygon");
+    const poly = t.figure.layers.length - 1;
+    selectLayer(tab, poly);
+    const cr = chosenLayerCrossings(t).filter((c) => true);
+    const both = [];
+    for (const c of cr) { const w = weldAtClick(tab, c.x, c.y, 8, { trial: true }); both.push(w.message || (w.ok ? "ok" : "")); }
+    out.twoTemplates = both;
+    t.mouseHeld = false;
+    selectLayer(tab, line);
+    toggleGroupLayer(tab, frame);
+    out.group = t.groupLayers.length;
+    return out;
+  });
+  if (pts.sliders !== 4 || pts.side1 !== 4) say("TP3: a rectangle should have four side sliders and side 1 four points: " + JSON.stringify(pts));
+  if (!pts.weldKept) say("TP3: a weld should keep its place when the side's number of points changes: " + JSON.stringify(pts));
+  if (!pts.snap || Math.hypot(pts.snap.x - 250, pts.snap.y - 450) > 0.01) say("TP3: a handle near the corner should jump to it: " + JSON.stringify(pts.snap));
+  if (pts.guideRole !== "guide") say("TP3: Template... > Guides > Circle / Ellipse should insert a guide");
+  if (pts.twoTemplates.some((m) => m === "ok")) say("TP3: two templates should not weld: " + JSON.stringify(pts.twoTemplates));
+  if (pts.group !== 0) say("TP4: a template should not join a set of layers");
 
   for (const msg of issues) problems.push(msg);
 }

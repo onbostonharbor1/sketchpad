@@ -34,9 +34,11 @@
      linesNear(tabState, x, y, radius)
      stepAlong(arm, i, transform, vx, vy)
      nailsAt(tabState, layerIndex, x, y)
+     snapToTemplates(tabState, layerIndex, at)
    ============================================================ */
 
 import { armsOf, armPoint, nearestOnArm } from "./figurePoints.js";
+import { uiState } from "/ui/uiState.js";
 
 const SAME_SPOT = 0.5;   // canvas pixels: two places this close are the same spot
 
@@ -215,5 +217,39 @@ export function nailsAt(tabState, layerIndex, x, y) {
   }
   return out;
 } // end nailsAt
+
+/* ============================================================
+   snapToTemplates(tabState, layerIndex, at) -> { x, y } or null
+   ------------------------------------------------------------
+   TP3 (Barry, 9 December): a handle dragged near a template (a guide
+   or a weld template) jumps to the template's nearest point. It only
+   moves the handle; welding stays a right-click. How it jumps follows
+   the alignment grid's Snap setting when the figure has a grid
+   (intersections: to points; lines: anywhere on a span; off: not at
+   all); with no grid it jumps to points. Within the weld snap radius
+   (Figures Commands > Weld snap radius). layerIndex is the layer whose
+   handle is dragged; its own template points are left out.
+   ============================================================ */
+export function snapToTemplates(tabState, layerIndex, at) {
+  const figure = tabState?.figure;
+  if (!figure) return null;
+  const grid = figure.layers.findIndex((l) => l && !l.deleted && l.visible && l.id === "alignmentGrid");
+  const gridSnap = grid >= 0 ? tabState.instances?.[grid]?.params?.snap : null;
+  const mode = gridSnap === "off" ? "off" : gridSnap === "lines" ? "lines" : "points";
+  if (mode === "off") return null;
+
+  const radius = uiState.figures.snapRadius;
+  let best = null;
+  for (const li of layersTopFirst(tabState)) {
+    const role = figure.layers[li].role;
+    if (li === layerIndex || (role !== "guide" && role !== "scaffold")) continue;
+    const xform = figure.layers[li].transform || null;
+    for (const arm of armsOf(tabState.instances[li])) {
+      const spot = mode === "points" ? nearestNailOnArm(arm, at.x, at.y, xform) : nearestOnArm(arm, at.x, at.y, xform);
+      if (spot && spot.d <= radius && (!best || spot.d < best.d)) best = spot;
+    }
+  }
+  return best ? { x: best.x, y: best.y } : null;
+} // end snapToTemplates
 
 // end figureNails.js
