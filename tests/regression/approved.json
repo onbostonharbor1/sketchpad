@@ -1379,8 +1379,8 @@
   "picture": "draw_cycloid.png"
  },
  "draw:drawLine": {
-  "lines": 1,
-  "fingerprint": "bd1d44afaded34f0",
+  "lines": 15,
+  "fingerprint": "145423902d8c2754",
   "error": "",
   "stable": true,
   "picture": "draw_drawLine.png"

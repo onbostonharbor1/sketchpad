@@ -1633,9 +1633,13 @@ await page.waitForTimeout(700);
 await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
 await page.waitForTimeout(500);
 await page.click('#text .item[data-key="Cycloid"]');
+// Cycloid open and its sliders showing (its tab may already exist from the
+// first stage, so its existence alone says nothing; 8 December).
 await page.waitForFunction(async () => {
   const { uiState } = await import("/ui/uiState.js");
-  return !!(uiState.draw.tabs["tab-cycloid"] && uiState.draw.tabs["tab-cycloid"].drawRegistry);
+  return !!(uiState.draw.tabs["tab-cycloid"] && uiState.draw.tabs["tab-cycloid"].drawRegistry) &&
+         uiState.draw.activeSubtab === "tab-cycloid" &&
+         [...document.querySelectorAll("#action input[type=range]")].some((r) => r.min === "80" && r.max === "350");
 }, null, { timeout: 8000 });
 await page.waitForTimeout(800);
 const handle = await page.evaluate(async () => {
