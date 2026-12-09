@@ -119,6 +119,15 @@ path), say so and let him decide.
   too (`trialState`, `restoreTrial`; "newly apart" is judged by weld members, `newlyApart`). At bare lines each layer is
   tried in turn as the one that stays. Figures notes (`showWeldNotice`) stay until their Tick. Undo is a copy of the figure per action
   (`rememberForUndo`).
+- Templates respecified (TP1 to TP13, 9 December; checks in home/checklist.md section 6): a layer transform may carry
+  `m` (stretch; `mapTransform`, `stretchMap`, `fitMap` in `draw/drawTransform.js`); Ctrl+click sets of layers and side
+  squares (`figureCentroid.js`, `mapLayers`). A scaffold is a frame: attached layers ride it (`rideFrame`,
+  `attachedLayers`, `isFrame` in `figureWeldMove.js`), frames never follow, two templates never weld. Template spans have
+  their own point counts (`span1`...; `artifactShared.js`, `byLength` arms); `snapToTemplates` (`figureNails.js`);
+  locked handles (TP4); square weld marks (TP5); `figureTemplateCatalog.js` (Save as template, Template... >
+  Templates, groups `layer.group`, `groupOf` in `figureModel.js`); `templates/<category>/` via `saveFigure` root;
+  Utilities > Templates (`utilitiesArtifacts.js`); New category (`newCategory`, `node/writerRequests.mjs`); Copy layer;
+  Template lines (`tabState.templateLines`); a welded handle slides on its frame (`figureFrameSlide.js`). TP9 is parked.
 - Templates (Phase A1 and 4 December; Tutorial 23): a layer's role is stitch, guide or scaffold. Guides
   (`figureTemplates.js`, `alignmentGrid.js`) are drawn grey to draw against. Scaffold artifacts live in
   `utilities/artifacts/` (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve; `flatArtifact` behind every flattened

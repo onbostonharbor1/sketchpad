@@ -32,6 +32,7 @@
      centroidSelected  true while the active layer's diamond is selected
      preview           true while Show All is ticked
      seePoints         true while See points is ticked (every layer's points drawn)
+     templateLines     true while Template lines is ticked (TP8)
      groupLayers       layers added to the chosen one with Ctrl+click, moved
                        together by the box (figureCentroid.js, TP1)
    All but figure are view state: they would not be saved with the
@@ -320,6 +321,8 @@ export function updateFigureButtons() {
   show("figureBrPreview",     live);
   show("figureSeePointsLabel", live);
   show("figureBrSeePoints",    live);
+  show("figureTemplateLinesLabel", live);
+  show("figureBrTemplateLines",    live);
 
   // Show All checkbox: tabState.preview. redrawFigure reads it.
   const prev = document.getElementById("figurePreviewCheck");
@@ -339,6 +342,19 @@ export function updateFigureButtons() {
   if (see) {
     see.checked = !!uiState.figures.tabs[tabId]?.seePoints;
     see.onchange = () => setSeePoints(uiState.figures.activeSubtab, see.checked);
+  }
+
+  // Template lines checkbox: tabState.templateLines (TP8). redrawFigure and
+  // the nail image read it.
+  const lines = document.getElementById("figureTemplateLinesCheck");
+  if (lines) {
+    lines.checked = !!uiState.figures.tabs[tabId]?.templateLines;
+    lines.onchange = () => {
+      const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+      if (!t || !t.figure) return;
+      t.templateLines = lines.checked;
+      redrawFigure(uiState.figures.activeSubtab);
+    };
   }
 
   // Insert Object: a menu of groups that pull off to the right (S26). A

@@ -15,6 +15,9 @@
        are never welded to; a dragged handle jumps to a template point;
        two templates are not welded together
      - TP4: a template never joins a set of layers
+     - TP7: Copy layer puts the object again on a new layer
+     - TP8: Template lines puts the templates in the nail image
+     - TP12: a handle welded to a frame slides along it, the frame staying
    It starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
@@ -193,6 +196,61 @@ export async function run({ page, problems, newFigure }) {
   if (pts.guideRole !== "guide") say("TP3: Template... > Guides > Circle / Ellipse should insert a guide");
   if (pts.twoTemplates.some((m) => m === "ok")) say("TP3: two templates should not weld: " + JSON.stringify(pts.twoTemplates));
   if (pts.group !== 0) say("TP4: a template should not join a set of layers");
+
+  /* ---- TP7, TP8, TP12 ---- */
+  await newFigure();
+  const more = await page.evaluate(async () => {
+    const { insertLayer, selectLayer, copyLayer } = await import("/ui/figures/figureLayers.js");
+    const { insertTemplate } = await import("/ui/figures/figureTemplates.js");
+    const { weldAtClick } = await import("/ui/figures/figureWelds.js");
+    const { unmetWelds } = await import("/ui/figures/figureWeldModel.js");
+    const { nailImage } = await import("/ui/figures/figureImage.js");
+    const { applyTransform, inverseTransform } = await import("/draw/drawTransform.js");
+    const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+    const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
+    const out = {};
+    insertTemplate(tab, "artifact:scaffoldRectangle");                 // corners (250,250)-(550,450)
+    const frame = t.figure.layers.length - 1;
+    insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
+      pt1: { x: 400, y: 450 }, pt2: { x: 400, y: 600 }, midpoint: { x: 400, y: 525 }, steps: 3, points: [] } });
+    const line = t.figure.layers.length - 1;
+    selectLayer(tab, line);
+    t.mouseHeld = true;
+    out.weld = weldAtClick(tab, 400, 450, 8).ok;
+    t.mouseHeld = false;
+    // TP12: drag the welded end far below and to the right: it stays on the frame's bottom side
+    const inst = t.instances[line];
+    const frameBefore = JSON.stringify(t.instances[frame].params.points);
+    inst.beforeMove(0);
+    const at = inst.snapPoint(0, { x: 470, y: 700 });
+    const o = inverseTransform(t.figure.layers[line].transform, at.x, at.y);
+    inst.params.points[0].x = o.x; inst.params.points[0].y = o.y;
+    inst.update(inst.params);
+    redrawFigure(tab);
+    inst.afterMove(0);
+    const end = applyTransform(t.figure.layers[line].transform, inst.params.points[0]);
+    out.end = end;
+    out.onBottom = Math.abs(end.y - 450) < 0.01 && end.x > 400;
+    out.frameStill = JSON.stringify(t.instances[frame].params.points) === frameBefore;
+    out.apart = unmetWelds(t.figure).size;
+    // TP7
+    const n0 = t.figure.layers.length;
+    copyLayer(tab);
+    out.copied = t.figure.layers.length === n0 + 1 && t.figure.layers.at(-1).id === "drawLine" &&
+                 Math.abs(t.figure.layers.at(-1).transform.tx - (t.figure.layers[line].transform.tx + 20)) < 1e-6;
+    // TP8
+    t.templateLines = false;
+    const plain = nailImage(t);
+    t.templateLines = true;
+    const lined = nailImage(t);
+    t.templateLines = false;
+    out.lines = !!(plain && lined && (lined.canvas.width !== plain.canvas.width || lined.canvas.height !== plain.canvas.height));
+    return out;
+  });
+  if (!more.weld) say("TP12: the Line's end should weld to the rectangle");
+  if (!more.onBottom || !more.frameStill || more.apart) say("TP12: the welded end should slide along the frame, the frame staying: " + JSON.stringify(more));
+  if (!more.copied) say("TP7: Copy layer should add the object again, moved: " + JSON.stringify(more));
+  if (!more.lines) say("TP8: with Template lines the nail image should take in the template");
 
   for (const msg of issues) problems.push(msg);
 }

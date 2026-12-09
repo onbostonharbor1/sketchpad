@@ -66,6 +66,7 @@
      rebuildInstances(tabId)
      selectLayer(tabId, index)
      deleteLayer(tabId)
+     copyLayer(tabId)                 TP7: the active object again, on a new layer
      setLayerVisible(tabId, index, visible)
    ============================================================ */
 
@@ -75,10 +76,11 @@ import { centroidHit }      from "./figureCentroid.js";
 import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
 import { weldHandleDrop, detachHandle, hasWeldTargetNear } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
+import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
-import { newTransform }     from "/draw/drawTransform.js";
+import { newTransform, translateTransform } from "/draw/drawTransform.js";
 import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
@@ -267,6 +269,12 @@ function wireInstance(tabId, instance, layer, index) {
     stepStart    = startStep(figure);
   };
   instance.afterMove = (h) => {
+    // TP12: a handle welded to a frame has slid along it (snapPoint below):
+    // the frame's point goes with it first, so nothing tries to move the frame.
+    if (instance.frameSlide) {
+      applyFrameSlide(uiState.figures.tabs[tabId], index, h, instance.frameSlide);
+      instance.frameSlide = null;
+    }
     const stopped = followOrStop(tabId, index, weldSnapshot, stepStart, Number.isInteger(h) ? h : null);
     if (stopped) showWeldNotice(stopped);
   };
@@ -284,6 +292,10 @@ function wireInstance(tabId, instance, layer, index) {
   // or weld template jumps to its nearest point (snapToTemplates).
   instance.snapPoint = (h, at) => {
     if (instance.alignmentGrid) return at;
+    // TP12: a handle welded to a frame stays on the frame (figureFrameSlide.js).
+    const slide = frameSlideAt(uiState.figures.tabs[tabId], index, h, at);
+    instance.frameSlide = slide;
+    if (slide) return { x: slide.x, y: slide.y };
     if (hasWeldTargetNear(tabId, index, h, at)) return at;
     const onTemplate = snapToTemplates(uiState.figures.tabs[tabId], index, at);
     if (onTemplate) return onTemplate;
@@ -442,6 +454,32 @@ export function deleteLayer(tabId) {
   return true;
 
 } // end deleteLayer
+
+
+/* ============================================================
+   copyLayer(tabId)
+   ------------------------------------------------------------
+   TP7: a copy of the active layer's object on a new layer of its own,
+   on top and chosen: the same object, its settings and its transform,
+   moved INSERT_STEP pixels right and down so it can be seen. Its role
+   comes too (a copied guide is a guide). Points and welds are not
+   copied. One undo step. Returns true when a copy was made.
+   ============================================================ */
+export function copyLayer(tabId) {
+
+  const ts = uiState.figures.tabs[tabId];
+  const figure = ts?.figure;
+  if (!figure || figure.activeLayer < 0) return false;
+  const from = figure.layers[figure.activeLayer];
+  if (!from || from.deleted) return false;
+
+  const step = INSERT_STEP();                       // insertLayer makes the one undo step
+  const transform = translateTransform(from.transform || null, step, step);
+  insertLayer(tabId, from.id, { params: structuredClone(from.params), transform,
+                                role: from.role && from.role !== "stitch" ? from.role : null });
+  return true;
+
+} // end copyLayer
 
 
 /* ============================================================

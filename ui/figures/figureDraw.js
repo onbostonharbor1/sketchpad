@@ -108,8 +108,13 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
     const i = paintOrder[k];
     // Guides (templates) are for drawing against: Show All and Final leave
     // them out. Scaffold is design, shown in Show All, but never in Final.
-    if (showAll && figure.layers[i].role === "guide") continue;
-    if (wasFinal && figure.layers[i].role === "scaffold") continue;
+    // Template lines ticked (TP8, Barry 9 December): both are drawn, as lines
+    // even in Final, so the whole of a design can be seen.
+    const templateLayer = figure.layers[i].role === "guide" || figure.layers[i].role === "scaffold";
+    if (!tabState.templateLines) {
+      if (showAll && figure.layers[i].role === "guide") continue;
+      if (wasFinal && figure.layers[i].role === "scaffold") continue;
+    }
     if (!figure.layers[i].visible && !showAll) continue;
 
     const inst = instances[i];
@@ -130,6 +135,7 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
     drawState.collect   = [];                 // stitch ends, for the nail image (figureImage.js)
     // update() first: it brings the object's internal geometry in line
     // with its params (a slider or a handle may have changed them).
+    if (wasFinal && templateLayer) drawState.final = false;   // TP8: a template as lines, not points
     try {
       inst.update(inst.params);
       startClock(`Figure "${figure.name || tabId}", layer ${i + 1}`);   // time limit (drawState.js)
@@ -140,6 +146,7 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
                   "draw:" + figure.layers[i].id);   // the object's badge (S6)
     }
     stopClock();
+    drawState.final     = wasFinal;
     inst.bounds         = drawState.bounds;    // kept for figureCentroid.js
     inst.stitchEnds     = drawState.collect;   // kept for figureImage.js
     drawState.transform = null;

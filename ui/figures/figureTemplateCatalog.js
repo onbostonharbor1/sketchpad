@@ -43,6 +43,7 @@ import { refreshPoints } from "./figurePoints.js";
 import { redrawFigure } from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { reportError }  from "/ui/errorReport.js";
+import { rememberForUndo, holdUndo } from "./figureUndo.js";
 
 
 /* ------------------------------------------------------------
@@ -116,14 +117,18 @@ export async function insertCatalogTemplate(tabId, category, path) {
   const group = 1 + Math.max(0, ...figure.layers.map((l) => l.group || 0));
   const letter = nextTemplateLetter(figure);
 
-  // Each layer, in the template's own numbering -> its number here.
+  // Each layer, in the template's own numbering -> its number here. The
+  // whole insert is one undo step (holdUndo: the inserts inside ask for none).
+  rememberForUndo(tabId);
   const mapped = new Map();
-  source.layers.forEach((layer, i) => {
-    if (!layer || layer.deleted) return;
-    insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "scaffold" });
-    const here = figure.layers.length - 1;
-    Object.assign(figure.layers[here], { group, groupName: name, letter });
-    mapped.set(i, here);
+  holdUndo(tabId, () => {
+    source.layers.forEach((layer, i) => {
+      if (!layer || layer.deleted) return;
+      insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "scaffold" });
+      const here = figure.layers.length - 1;
+      Object.assign(figure.layers[here], { group, groupName: name, letter });
+      mapped.set(i, here);
+    });
   });
 
   // Points and welds, renumbered. A weld comes in only if all its layers did.

@@ -27,6 +27,10 @@
    neighbouring nails are easy to tell apart while hammering. The file
    downloads as <figure name>.png.
 
+   Template lines (TP8, Barry 9 December): with Template lines ticked in
+   Figures, the guides' and templates' lines go into the picture too, thin
+   and grey, under the nails (templateSegments). They are not nails.
+
    Exports:
      includedLayers(figure)
      nailsOf(tabState)
@@ -37,6 +41,7 @@
 import { uiState } from "/ui/uiState.js";
 import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
+import { drawState } from "/draw/drawState.js";
 
 const SAME_SPOT_PX = 0.5;     // closer than this (canvas px): the same nail
 const IMAGE_SIZE   = () => setting("imageSize");    // pixels on the picture's longer side  // Utilities > Settings (S11); default 4000
@@ -99,8 +104,10 @@ export function nailsOf(tabState, { fresh = true } = {}) {
 export function nailImage(tabState) {
   const { nails } = nailsOf(tabState);
   if (!nails.length) return null;
+  const segments = tabState.templateLines ? templateSegments(tabState) : [];
 
-  const xs = nails.map((n) => n.x), ys = nails.map((n) => n.y);
+  const ends = segments.flatMap((s) => [s.a, s.b]);
+  const xs = [...nails, ...ends].map((n) => n.x), ys = [...nails, ...ends].map((n) => n.y);
   const minX = Math.min(...xs), minY = Math.min(...ys);
   const spanX = Math.max(...xs) - minX, spanY = Math.max(...ys) - minY;
   const room  = IMAGE_SIZE() - 2 * MARGIN_PX();
@@ -112,6 +119,14 @@ export function nailImage(tabState) {
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // The template lines first, so the nails sit on top.
+  ctx.strokeStyle = "#b0b0b0";
+  ctx.lineWidth = 1;
+  const at = (p) => ({ x: (p.x - minX) * zoom + MARGIN_PX(), y: (p.y - minY) * zoom + MARGIN_PX() });
+  for (const s of segments) {
+    const a = at(s.a), b = at(s.b);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
   ctx.lineWidth = LINE_PX();
 
   nails.forEach((nail, i) => {
@@ -125,6 +140,34 @@ export function nailImage(tabState) {
   });
   return { canvas, nails: nails.length };
 } // end nailImage
+
+
+/* templateSegments(tabState): every straight piece the figure's guides and
+   templates draw, in canvas space, [{ a, b }] (TP8). Each such layer draws
+   once with drawState.record set (as Flatten did), then the figure is drawn
+   again so the screen is as it was. */
+function templateSegments(tabState) {
+  const figure = tabState.figure;
+  const out = [];
+  figure.layers.forEach((layer, i) => {
+    if (!layer || layer.deleted || (layer.role !== "guide" && layer.role !== "scaffold")) return;
+    const inst = tabState.instances?.[i];
+    if (!inst) return;
+    drawState.transform = layer.transform || null;
+    drawState.record = [];
+    try {
+      inst.update(inst.params);
+      inst.draw();
+      out.push(...drawState.record);
+    } finally {
+      drawState.record = null;
+      drawState.transform = null;
+    }
+  });
+  const tabId = Object.keys(uiState.figures.tabs).find((k) => uiState.figures.tabs[k] === tabState);
+  if (tabId) redrawFigure(tabId);
+  return out;
+} // end templateSegments
 
 
 /* saveNailImage: downloads the picture as <figure name>.png. Returns the

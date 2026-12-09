@@ -918,6 +918,12 @@ function walkWelds(tabState, layerIndex, snapshot, drivenHandle, bend) {
       const movedPoint = pointByN(figure, n);
       const sameLayer  = !!movedPoint && movedPoint.layer === m.layer && drivers.includes(m.layer);
 
+      // TP2: a frame never follows what is welded to it (only another frame
+      // of the same catalog template, whose welds are its own, TP6).
+      const groupOf = (li) => figure.layers[li]?.group;
+      if (isFrame(figure, mp.layer) &&
+          !(movedPoint && groupOf(movedPoint.layer) && groupOf(movedPoint.layer) === groupOf(mp.layer))) continue;
+
       // A layer welded at two places whose partners have both moved follows
       // both at once (Barry, 8 December): fitted through the two new places
       // in one step, instead of following one weld and dropping the other.

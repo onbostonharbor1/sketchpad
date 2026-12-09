@@ -289,6 +289,25 @@ function setFiguresAction() {
   seeLabel.appendChild(document.createTextNode(" See points"));
   buttonDiv.appendChild(seeLabel);
 
+  // Template lines (TP8, Barry 9 December): Show All leaves guides out and
+  // Final leaves out guides and scaffolds; ticked, both are drawn (as lines),
+  // and the nail image carries them in grey. Wired in figuresNav.js.
+  const brT = document.createElement("br");
+  brT.id = "figureBrTemplateLines";
+  brT.className = "tab-extra";
+  buttonDiv.appendChild(brT);
+
+  const tplLabel = document.createElement("label");
+  tplLabel.id        = "figureTemplateLinesLabel";
+  tplLabel.className = "tab-extra";
+  tplLabel.title     = "Draw the guides and templates in Show All and Final too, and put them in the nail image in grey";
+  const tplCheck = document.createElement("input");
+  tplCheck.type = "checkbox";
+  tplCheck.id   = "figureTemplateLinesCheck";
+  tplLabel.appendChild(tplCheck);
+  tplLabel.appendChild(document.createTextNode(" Template lines"));
+  buttonDiv.appendChild(tplLabel);
+
   const br = document.createElement("br");
   br.id = "figureBr1";
   br.className = "tab-extra";

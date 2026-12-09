@@ -8,16 +8,16 @@ Revised 4 December 2026: the dated sections are folded into the topics they belo
 and the sections are numbered from 1. Ids are kept, so the Checking guide still matches. Lines an automated test
 already checks are left out.
 6 December 2026 (Phase A4): points mode is gone, so its lines went; section 5 now holds all of Figures, undo and the
-new way of working included (FG1e went: with joins and slides refused, a weld no longer comes apart in ordinary use);
-section 6 is changed to attaching by right-click.
+new way of working included (FG1e went: with joins and slides refused, a weld no longer comes apart in ordinary use).
+9 December 2026: section 6 is rewritten for the respecified templates (TP1 to TP13).
 
 ## 1. Starting up and the tests on the PC
 
 ## 2. Every tab, menus and Commands
 
 ## 3. Home and Help
-- [ ] BG1 *Make an object fail to draw (or open a figure file that fails): its card gets a small red dot in the top right corner, in its own category (Draw, Figures, Gallery Scripts); hover over it: the error. Tick the error (error bar or Home > Errors): the dot goes*
-- [ ] BG2 *While such an error is open, Home > Categories has an Errors frame with that item; click it: it opens. Tick the last one: the frame goes*
+- [ ] BG1 Utilities > Tools > Stuff > Test Error Badge: pick a Draw object (Parabola, say) and press Make a test error. Draw > that object's category: its card has a small red dot top right; hover over it: the test error. Tick it in the red bar (or Home > Errors): the dot goes. The same with a saved figure typed as category/name: its card in Figures > Categories
+- [ ] BG2 Make a test error as in BG1 and go to Home > Categories: an Errors frame with that item; click it: the object opens. Tick the error: the frame goes
 
 ## 4. Draw
 
@@ -26,34 +26,58 @@ section 6 is changed to attaching by right-click.
 - [ ] GR1 **While dragging a handle or a slider**: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
 - [ ] DS1 Drag a handle (or move, turn or resize a layer by its centroid) so that a weld would come apart: the drag stops where every weld still holds, and a note says which weld ("Stopped: ...") until Tick; move the mouse back and the drag follows again. Alt-drag still pulls loose (8 December, D1)
 
-## 6. Templates and artifacts
-- [ ] S3 Templates: Barry respecifies them after Phase A4 (A4 settles only that scaffolds attach by right-click); alignment marks (the alignment grid, scaffolds, flattening and the Curve are built)
-- [ ] A1a Template...: two groups, Guides and Artifacts (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve, Bounding box, then any flattened ones); an artifact comes in as its own blue layer with italic number, not dimmed when another layer is chosen, and absent from Final and the Snagit image
-- [ ] A1b Rectangle, then a Parabola: drop a Parabola corner on a rectangle corner: "Welded." (ends are weld points); drag the rectangle corner: the Parabola follows; move Size %: it still follows
-- [ ] A1c Drag a Parabola corner near the middle of a rectangle side and right-click there: "Welded: layers 1, a." and the corner sits on the side's nearest point; drag the weld disc along the side: it goes point to point along the side and the corner follows
-- [ ] A1d Alt-drag an attached handle: "Pulled loose." and it moves freely; click a weld disc and press Delete: "Weld removed."
-- [ ] A1e Circle / Ellipse: drag a handle near the rim and right-click; drag the weld round the rim: it goes round point by point; widen the circle: the handle stays on the rim
-- [ ] A1f Line: set divisions to 5; right-click a handle onto a marker; between markers it goes to the nearer one
-- [ ] A1g Grid: attach a Line's two ends to two grid points by right-click; drag one weld along its row: it goes grid point to grid point and the grid stays; drag a grid corner: the attached points follow
-- [ ] A1h Polygon: change Sides: it re-forms as a regular polygon and the notice warns; anything attached is not re-placed
-- [ ] A1i Bounding box (Artifacts group) on a figure with stitch layers: a scaffold rectangle around them; attach parabolas to its corners and reshape the box
-- [ ] A1j Utilities > Artifacts: a card with six pictures (and Flattened, if you have made any); click one: it shows with its sliders and handles; Back to the artifacts returns
-- [ ] A1k Artifacts do not appear in Draw's categories, the Insert... panel, Insert Object, or Patterns
+## 6. Templates (respecified 9 December)
+A template is a guide (grey, drawn against, never welded) or a weld template (blue, a frame: what is welded to it rides it).
+Both come from Template...; your own are saved with Save as template... and kept in Utilities > Templates.
+
+Stretching and sets of layers (TP1)
+- [ ] TP1a Choose a layer and click its diamond: the box has a small square at each corner and at the middle of each side. Drag a side's square: the layer stretches that way only; a circle in it becomes an ellipse; turn it first and it stretches along its own turned sides
+- [ ] TP1b Ctrl+click another layer's number: it is added (shaded in the strip) and the box goes round both; move, turn, resize or stretch it: both change together and a weld between them stays dark. A plain click on a number ends the set
+
+Riding a frame (TP2)
+- [ ] TP2a Template... > Artifacts > Rectangle, then a Line across it; right-click where the Line crosses each side: two square weld marks (TP5). Drag the rectangle's diamond, turn it, resize it, or move Size %: the Line rides along, both marks stay dark
+- [ ] TP2b Drag a corner of that rectangle: it stays a parallelogram (the opposite corner stays put) and the Line stretches with it. (A free four-sided shape is a Polygon with 4 sides; its corners stay free, and nothing rides when one is dragged)
+- [ ] TP2c Weld a Circular Parabola (or any object) to a rectangle or a circle template at one place only, then move or stretch the template: it rides just the same
+- [ ] TP2d Two templates overlapping: a right-click where they cross says "Two templates cannot be welded together."
+
+Template points and guides (TP3)
+- [ ] TP3a A Rectangle template's controls: Side 1 points to Side 4 points; each side's points show as small dots; a Circle / Ellipse has one Points slider, its dots spaced evenly round it
+- [ ] TP3b Weld a Line's end to a side between two dots, then change that side's points: the weld stays where it was (it may then sit between dots)
+- [ ] TP3c Template... > Guides: Rectangle, Polygon, Circle / Ellipse, Grid, Ruler, Alignment grid, Bounding box. A guide is grey and has the same controls; a right-click on it welds nothing
+- [ ] TP3d Drag another layer's handle near a template (guide or weld template): it jumps to the nearest dot; with the alignment grid showing, its Snap decides (to lines: anywhere on a side; off: no jump); Shift drags freely
+
+Locked templates, marks, undo (TP4, TP5)
+- [ ] TP4a With another layer chosen, a template shows no handle rings and a press on its corner does nothing; choose the template (its letter) and its handles work
+- [ ] TP4b Delete a template layer: everything else stays where it is; the welds to it go
+- [ ] TP5a A weld to a template is a dark square; between two ordinary layers it is a dark disc. Ctrl+Z after riding, sliding or welding puts the whole figure back
+
+Your own templates (TP6, TP10)
+- [ ] TP6a Build a small figure (a rectangle template and a line welded across it), then caption > Save as template...: asks a category and a name; the figure itself is unchanged
+- [ ] TP6b In another figure, Template... > Templates lists it as "category: name"; insert it: one letter in the strip; choose it: its box moves, turns and stretches the whole of it; weld something to it: that rides it; it is not in Final or the Snagit image
+- [ ] TP10a Utilities > Templates (it was Artifacts): Built-in (six pictures, click one to try it), then a card per category of your own with its picture; click one: Edit and Archive
+- [ ] TP10b Edit: Figures opens it as its own figure with a note that figures holding a copy keep theirs; change it and Save: a figure that already had it is unchanged; Save As makes a variant
+- [ ] TP10c Archive: it leaves the list (moved to that category's archive folder)
+- [ ] TP10d Flattened artifacts you made before still insert from Template... > Artifacts and are listed under Flattened
+
+Copy, template lines, sliding a weld (TP7, TP8, TP12)
+- [ ] TP7a Right-click a layer number > Copy layer: the object again on a new layer, a little right and down, chosen; its welds are not copied
+- [ ] TP8a Tick Template lines (left, under See points): Show All and Final also draw the guides and templates; caption > Save image for Snagit... puts them in grey under the nails. Untick: as before
+- [ ] TP12a A Line's end welded to a rectangle template: drag that end anywhere: it slides along the rectangle dot to dot, never leaves it, and the rectangle does not move; bring it near another template's side: it is welded there instead. Delete on the mark, or Alt-drag, still unwelds
+
+Kept from before (reworded)
+- [ ] A1b Rectangle template, then a Parabola: drop a Parabola corner on a rectangle corner: "Welded."; drag the rectangle's other corners or move Size %: the Parabola rides
+- [ ] A1d Alt-drag an attached handle: "Pulled loose." and it moves freely; click a weld mark and press Delete: "Weld removed."
 - [ ] A2a Parabola button: its corner is joined (a weld disc there); drag the corner: both arms go together. Alt-drag the corner, or click its weld disc and press Delete, to part them; Draw's Parabola and the Insert panel's are not joined
 - [ ] A2b Template... > Guides > Alignment grid: grey lines over the whole canvas; its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it
 - [ ] A2c With the grid showing, drag a handle of another layer near an intersection: it snaps there while you drag; Snap: to lines snaps to the nearer line instead; Snap: off stops snapping
 - [ ] A2d Hold Shift while dragging: the handle moves freely; the arrow keys nudge without snapping
-- [ ] A2e A handle dragged onto a scaffold corner lying under the grid still welds (the corner wins over the grid)
+- [ ] A2e A handle dragged onto a weld template's corner lying under the grid still welds (the corner wins over the grid)
 - [ ] A2f Template... > Alignment grid again: the same grid is chosen, not a second one; the grid is not in Final or the Snagit image
-- [ ] A2g Build a rectangle (Artifacts) with lines across its middle, then caption > Flatten into artifact... and give a name: a message gives the lines and attach points; the figure is unchanged
-- [ ] A2h In another figure, Template... > Artifacts lists it at the end; insert it: one blue layer named by its name; drag a corner: lines that bisected the box still bisect it; Size % works; handles attach to its corners, ends and crossings and slide along its lines
-- [ ] A2i Utilities > Artifacts: a second card, Flattened, with its picture; click it to try it
-- [ ] A2j Flatten again under the same name: it asks before replacing
 - [ ] A3a Template... > Artifacts > Curve: two end handles; Bulge bows it either way, Skew leans the bow toward one end, Points sets the markers, evenly spaced along it
-- [ ] A3b Attach a Curve's two ends to two corners of a scaffold Rectangle, then drag the rectangle's corners: the curve follows and keeps its shape
-- [ ] A3c Drag a Parabola end near one of the Curve's markers and right-click: it welds to the marker; drag the weld along the curve: marker to marker
-- [ ] A3d Flatten a figure that has a Curve in it: the flattened artifact's attach points include the curve's markers, not every small joint along it
-- [ ] A3e With the alignment grid showing, drag a flattened artifact's corner near an intersection: it snaps; with Shift it does not
+- [ ] A3b Attach a Curve's two ends to two corners of a Rectangle template, then drag the rectangle's corners: the curve rides and keeps its shape
+
+Still to spec (from Q4 and S4)
+- [ ] TPo Draggable alignment marks; inside an inserted template, only the handles not held by its own welds should be grabbable (now all of them are, while it is chosen)
 
 ## 7. Making categories (outside Figures)
 - [ ] C1 Draw: ask me to give an object a new category (or change one's category value): after a restart, Draw shows the new category, and Patterns has a folder of the same name
@@ -61,20 +85,19 @@ section 6 is changed to attaching by right-click.
 - [ ] C3 An empty new folder in Gallery or Patterns: no card for it and no error
 - [ ] C4 Save as Pattern from an object in one of the newer Draw categories (Circles, say): it lands in Patterns > Circles
 - [ ] C5 Figures > Save As... with a new category name: a new card appears in Figures > Categories
+- [ ] C6 Utilities > Commands (Utilities Maintenance): choose a library and press New category...; type a name: "Created. It will appear when it has its first item."; the folder is there and listed in that library's directoryRegistry.json. A name already there (any capitals) or one Windows refuses (a:b) is refused. For Draw, Patterns gets the same folder (TP13)
 
 ## 8. Patterns, Gallery and Utilities
-- [ ] Z1 *Any script that writes its own text and returns nothing keeps that text; one that writes nothing still shows "(Script executed — no HTML returned)"*
+- [ ] Z1 Utilities > Tools > Stuff > Test Error Badge writes its own text and returns nothing: its text stays. Write Nothing, beside it, writes nothing: it shows "(Script executed — no HTML returned)"
 
 ## 9. Help and tutorials (revised 4 December)
 
 ## 10. Decisions still yours
-- [ ] Q4 Templates still to spec: draggable alignment marks, the simplified-curve overlay, the settings page
 
 ## 11. Open software tasks
 
 Everything still to be coded, in no particular order. A line goes when it is built.
 
-- [ ] S4 Asset manager (a first Utilities > Artifacts list, with Flattened, exists)
 - [ ] S7 Incorporate pursuit into draw registry
 - [ ] S8 **Delete Pursuit** (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention
 - [ ] S16 Develop joined shapes algorithms
@@ -93,6 +116,8 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S12 Simplified-curve overlay
 - [ ] Magic points for parametric curves
 - [ ] Stringify parametric curves
+- [ ] TP9 Chained point counts (parked here with parametrics): link a group of counts so changing one changes all
+- [ ] Templates respecified (TP1 to TP13) were built 9 December; their checks are in section 6. TP9 is the one left, above
 
 ## Added Items
 - [ ] Enhancement: I set up a system whereby a parameter type is really a control; that is, declaring line width expands. In the old days, this would have been an CPP expansion. Specifically, there is a control called "line width", and the system knows how to do dal with it.
