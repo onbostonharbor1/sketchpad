@@ -83,7 +83,8 @@ import {
   rotateTransformAbout,
   scaleTransformAbout
 } from "/draw/drawTransform.js";
-import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
+import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
+import { showWeldNotice } from "./figurePointer.js";
 import { rememberForUndo } from "./figureUndo.js";
 
 const BOX_PAD     = 6;     // box margin around the bounds, canvas pixels
@@ -279,11 +280,13 @@ export function activateCentroid(tabId, redraw) {
     const layerIndex = ts.figure.activeLayer;
     rememberForUndo(tabId, "transform:" + layerIndex);   // a drag or a run of arrow presses is one undo step
     const snapshot    = snapshotWeldMembers(ts.figure, layerIndex);
+    const start       = startStep(ts.figure);   // put back if a weld would come apart (D1, 8 December)
     if (!layer.transform) layer.transform = newTransform();
     Object.assign(layer.transform, t);
     redraw();
     refreshInteractor();
-    propagateAfterChange(tabId, layerIndex, snapshot);
+    const stopped = followOrStop(tabId, layerIndex, snapshot, start);
+    if (stopped) { refreshInteractor(); showWeldNotice(stopped); }
   };
 
   let drag = null;   // { kind: "move"|"turn"|"size", from: {x,y}, start: transform, center, angle0, d0 }

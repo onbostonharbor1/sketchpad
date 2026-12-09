@@ -72,7 +72,7 @@
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
-import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
+import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
 import { weldHandleDrop, detachHandle, hasWeldTargetNear } from "./figureWelds.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
@@ -250,14 +250,19 @@ function wireInstance(tabId, instance, layer, index) {
   // (a "closure"): each inserted layer has its own.
   // Both are told which handle h is moving, so a weld can still move this
   // layer's other handles (a tied corner travels together, Phase A1).
+  // A step that would pull a weld apart is put back, with a note (D1,
+  // 8 December): stepStart is the copy to put back (followOrStop).
   let weldSnapshot = null;
+  let stepStart    = null;
   instance.beforeMove = (h) => {
     // Phase A4: a drag, or a run of arrow presses, on one handle is one undo step.
     rememberForUndo(tabId, "handle:" + index + ":" + h);
     weldSnapshot = snapshotWeldMembers(figure, index);
+    stepStart    = startStep(figure);
   };
   instance.afterMove = (h) => {
-    propagateAfterChange(tabId, index, weldSnapshot, Number.isInteger(h) ? h : null);
+    const stopped = followOrStop(tabId, index, weldSnapshot, stepStart, Number.isInteger(h) ? h : null);
+    if (stopped) showWeldNotice(stopped);
   };
   // Phase A1: pressing a handle with Alt held pulls it loose from its welds.
   instance.onGrab = (h, { alt } = {}) => {

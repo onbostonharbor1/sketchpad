@@ -73,6 +73,8 @@
 
    Exports:
      snapshotWeldMembers(figure, layerIndex)
+     startStep(figure)
+     followOrStop(tabId, layerIndex, snapshot, start, drivenHandle)
      propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle)
      memberHandle(tabState, point)
      moveDiscOnto(tabId, point, x, y, { bend })
@@ -88,7 +90,8 @@ import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, rotateTransformAbout,
          scaleTransformAbout } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
-import { EPS, pointByN, weldOf, unmetWelds } from "./figureWeldModel.js";
+import { EPS, pointByN, weldOf, unmetWelds, apartPoints } from "./figureWeldModel.js";
+import { layerLabel } from "./figureModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
 // function body, well after every module has finished loading.
@@ -684,6 +687,42 @@ export function propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle =
   }
 
 } // end propagateAfterChange
+
+
+/* ============================================================
+   startStep(figure) / followOrStop(tabId, layerIndex, snapshot, start, drivenHandle)
+   ------------------------------------------------------------
+   A drag that would pull a weld apart stops (Barry, 8 December, D1).
+   startStep, taken before a drag step moves anything: a copy of the
+   figure to put back (trialState) and the welds already apart
+   (apartPoints). followOrStop, after the step has moved the dragged
+   handle or layer: the welded layers follow (propagateAfterChange); if a
+   weld that was whole has come apart all the same, everything goes back
+   to how it was before the step, the dragged thing included, and the
+   message for the note is returned ("" when the step stood). The drag
+   goes on: the next step is tried from the mouse's new place, so it
+   follows again once the mouse is somewhere every weld can be kept.
+   A weld already apart before the step stops nothing. Used for handle
+   drags (figureLayers.js) and for moving, turning and resizing a layer
+   by its centroid (figureCentroid.js). Sliders are not stopped.
+   ============================================================ */
+export function startStep(figure) {
+  return { state: trialState(figure), apart: apartPoints(figure) };
+} // end startStep
+
+export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = null) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !start) return "";
+  propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
+  const figure = tabState.figure;
+  const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
+  if (!broken) return "";
+  const layers = [...new Set(broken.members.map((m) => m.layer))].map((li) => layerLabel(figure, li));
+  restoreTrial(tabState, start.state);
+  refreshPoints(tabState);
+  redrawFigure(tabId);
+  return "Stopped: moving this would pull the weld between layers " + layers.join(" and ") + " apart.";
+} // end followOrStop
 
 
 /* ------------------------------------------------------------
