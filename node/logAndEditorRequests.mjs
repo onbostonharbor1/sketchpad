@@ -81,6 +81,29 @@ export async function listLogFiles(payload = {}) {
 
 
 /* ===========================================================
+   TASK: deleteLogFiles (9 December 2026)
+   -----------------------------------------------------------
+   Deletes log files the person has agreed to delete (Show Logs offers
+   the ones older than Settings > Housekeeping > Keep logs). Only plain
+   .txt files directly in utilities/logfiles; anything else is refused.
+     payload:  { names: ["errors_2026-10-01.txt", ...] }
+     returns:  { status: "ok", deleted: [names] }
+=========================================================== */
+export async function deleteLogFiles(payload = {}) {
+  const names = payload.names;
+  if (!Array.isArray(names)) throw new Error("deleteLogFiles: names must be a list");
+  const logDir  = path.resolve("./utilities/logfiles");
+  const deleted = [];
+  for (const name of names) {
+    if (typeof name !== "string" || !/^[\w.-]+\.txt$/.test(name)) throw new Error("deleteLogFiles: not a log file name: " + name);
+    const full = path.join(logDir, name);
+    if (fs.existsSync(full) && fs.statSync(full).isFile()) { fs.unlinkSync(full); deleted.push(name); }
+  }
+  return { request: "deleteLogFiles", status: "ok", deleted };
+} // end deleteLogFiles
+
+
+/* ===========================================================
    TASK: readLogFile
 
    DESCRIPTION

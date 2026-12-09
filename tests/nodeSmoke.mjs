@@ -121,7 +121,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 
 /* ---- 3. every request name, empty payload: never a 500 ---- */
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
-  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories",
+  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "deleteLogFiles", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
   "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "writeFlatArtifact", "listFlatArtifacts"];
 for (const n of NAMES) {
@@ -424,6 +424,12 @@ check("setDrawObjectNote refuses an unknown object", r.status === 400, "status "
 r = await call("writeSettings", { settings: { Drawing: { timeLimit: 3 } } });
 const readBack = await call("readSettings", {});
 check("writeSettings then readSettings", r.status === 200 && readBack.json?.settings?.Drawing?.timeLimit === 3, "status " + r.status + " " + JSON.stringify(readBack.json));
+fs.mkdirSync(path.join(scratch, "utilities", "logfiles"), { recursive: true });
+fs.writeFileSync(path.join(scratch, "utilities", "logfiles", "errors_2000-01-01.txt"), "old\n");
+r = await call("deleteLogFiles", { names: ["errors_2000-01-01.txt"] });
+check("deleteLogFiles deletes an agreed log", r.status === 200 && !exists("utilities", "logfiles", "errors_2000-01-01.txt"), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("deleteLogFiles", { names: ["../manifest.json"] });
+check("deleteLogFiles refuses a path", r.status >= 400, "status " + r.status);
 r = await call("writeSettings", { settings: [1, 2] });
 check("writeSettings refuses a list", r.status === 400, "status " + r.status);
 for (const [label, payload] of [

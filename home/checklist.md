@@ -80,6 +80,7 @@ The image
 ## 8. Patterns, Gallery and Utilities
 - [ ] ST1 Utilities > Settings: every setting in its group, with its default in brackets and a ? whose hover text says what it does. Change one (Drawing time limit, Right-click weld reach, Other layers' strength): it takes effect at once and utilities/settings.json holds it; Reset takes it out of the file (8 December, S11)
 - [ ] ST2 New objects: set Steps (or Line width): a new Parabola in Draw or Figures starts with it; objects without that setting are unchanged
+- [ ] LG1 Utilities > Settings > Housekeeping > Keep logs for: set a number of days; Utilities > Tools > Stuff > Show Logs then offers the logs older than that, with Delete them (it asks first); an error log with an error not yet ticked is never offered. Empty: nothing offered (9 December)
 - [ ] ST3 Canvas width or height changed: the canvas has the new size after Sketchpad is started again
 - [ ] I6 Close (x) the overlay: back to the picture, nothing else changed; Run script works again
 - [ ] Z1 Any script that writes its own text and returns nothing keeps that text; one that writes nothing still shows "(Script executed — no HTML returned)"

@@ -77,14 +77,14 @@ function settingRow(item) {
     if (item.step !== undefined) input.step = item.step;
     const v = setting(item.key);
     input.value = v === null || v === undefined ? "" : v;
-    if (item.kind === "optional") input.placeholder = "(own)";
+    if (item.kind === "optional") input.placeholder = "(" + (item.emptyMeans || "own") + ")";
   }
   valueCell.appendChild(input);
   row.appendChild(valueCell);
 
   const unitCell = document.createElement("td");
   const shownDefault = item.kind === "boolean" ? (item.default ? "on" : "off")
-                     : (item.default === null || item.default === "" ? "own" : item.default);
+                     : (item.default === null || item.default === "" ? (item.emptyMeans || "own") : item.default);
   unitCell.textContent = (item.unit ? item.unit + " " : "") + "(" + shownDefault + ")";
   row.appendChild(unitCell);
 

@@ -152,6 +152,8 @@ export const SETTINGS = [
       label: "Animate's starting rate", kind: "number", default: 1, min: 0.2, max: 3, step: 0.1, unit: "s per frame" }
   ]},
   { group: "Housekeeping", items: [
+    { key: "keepLogsDays", help: "Logs (error logs and manifest checks) older than this many days are offered for deletion in Utilities > Tools > Stuff > Show Logs; nothing is deleted without asking, and an error log with an error not yet ticked is always kept. Empty: keep every log.",
+      label: "Keep logs for", kind: "optional", default: null, emptyMeans: "keep all", min: 1, max: 3650, step: 1, unit: "days" },
     { key: "instrument", help: "On: Record timings is ticked from the start (Utilities Commands).",
       label: "Record timings from the start", kind: "boolean", default: false,
       apply: (v) => { if (v) uiState.instrument.on = true; } }

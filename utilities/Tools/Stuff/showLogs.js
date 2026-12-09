@@ -8,12 +8,21 @@
    manifest checks (manifestMaintenance_*.txt), and any others.
    Selecting a radio displays the log in #text. The newest is shown first.
 
+   Keep logs (9 December): when Utilities > Settings > Housekeeping >
+   Keep logs for is set, the logs older than that many days are offered
+   for deletion at the top of the list, with a button; nothing is
+   deleted until it is pressed and confirmed. An error log that still has
+   an error not yet ticked (uiState.openErrors) is never offered.
+
    Node tasks used:
      - listLogFiles
      - readLogFile
+     - deleteLogFiles
 =========================================================== */
 
-import { nodeListLogFiles, nodeReadLogFile } from "/ui/nodeLayer.js";
+import { nodeListLogFiles, nodeReadLogFile, nodeDispatch } from "/ui/nodeLayer.js";
+import { uiState } from "/ui/uiState.js";
+import { setting } from "/ui/settings.js";
 import { escapeHtml } from "/ui/htmlText.js";
 
 export async function runPattern() {
@@ -27,6 +36,7 @@ export async function runPattern() {
   action.innerHTML = "";
   textDiv.innerHTML = "Loading log list...";
 
+  await offerOldLogs(action);
   const report = await nodeListLogFiles(30);
   if (!report || report.status !== "ok") {
     throw new Error("showLogs: listLogFiles failed: " + JSON.stringify(report));
@@ -54,6 +64,42 @@ export async function runPattern() {
   }
 
 } // end runPattern
+
+
+/* offerOldLogs: the logs older than Keep logs for (Settings), less any error
+   log holding an error not yet ticked, offered for deletion with a button. */
+async function offerOldLogs(actionDiv) {
+  const days = setting("keepLogsDays");
+  if (!days) return;
+  const all = (await nodeListLogFiles(10000)).files || [];
+  const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+  const old = [];
+  for (const f of all) {
+    if (f.mtimeMs >= cutoff) continue;
+    if (f.name.startsWith("errors_")) {
+      const text = (await nodeReadLogFile(f.name)).text || "";
+      if (uiState.openErrors.some((e) => text.includes(e.key))) continue;   // an open error lives here
+    }
+    old.push(f.name);
+  }
+  if (!old.length) return;
+
+  const box = document.createElement("div");
+  box.className = "ctrl-field";
+  const note = document.createElement("div");
+  note.textContent = old.length + (old.length === 1 ? " log is" : " logs are") + " older than " + days + (days === 1 ? " day." : " days.");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Delete them";
+  button.title = old.join("\n");
+  button.addEventListener("click", async () => {
+    if (!window.confirm("Delete " + old.length + " old log file(s)?\n\n" + old.join("\n"))) return;
+    await nodeDispatch("deleteLogFiles", { names: old });
+    await runPattern();                 // the list again, without them
+  });
+  box.append(note, button);
+  actionDiv.appendChild(box);
+} // end offerOldLogs
 
 
 function renderRadioList(actionDiv, files, onSelect) {

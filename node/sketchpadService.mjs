@@ -50,6 +50,7 @@
      • listLibrary                    a library's category lists, from its folders (libraryIndex.mjs)
      • setDrawObjectNote              a note on a Draw object in its category manifest (drawNotesRequests.mjs)
      • readSettings, writeSettings    utilities/settings.json (settingsRequests.mjs)
+     • deleteLogFiles                 log files the person agreed to delete (logAndEditorRequests.mjs)
      • listHelpTopics                 the topics of help/Overview, help/Reflections or help/BuildDocs (Home > Help)
 
    Every path built from request text is checked by safePaths.mjs.
@@ -86,7 +87,7 @@ import { writePatternThumbnail, writePatternFromDrawRegistry, ensurePatternCateg
          writeGalleryPatternPng, writeHelpFile }                  from "./writerRequests.mjs";
 import { saveSecondaryObject, readSecondaryObject, archiveSecondaryObject, deleteSecondaryObject,
          getSecondaryManifest, getPrimaryObjectsWithSecondaries } from "./secondaryRequests.mjs";
-import { listLogFiles, readLogFile, appendErrorLog, openInEditor } from "./logAndEditorRequests.mjs";
+import { listLogFiles, readLogFile, deleteLogFiles, appendErrorLog, openInEditor } from "./logAndEditorRequests.mjs";
 import { listScriptHistory, readScriptHistoryVersion, listIdeabookScripts } from "./scriptHistoryRequests.mjs";
 import { writeChecklist, listHelpTopics } from "./homeListRequests.mjs";
 import { listLibrary, listHomeItems } from "./libraryIndex.mjs";
@@ -145,6 +146,7 @@ const HANDLERS = {
 
   listLogFiles:                     listLogFiles,
   readLogFile:                      readLogFile,
+  deleteLogFiles:                   deleteLogFiles,
   appendErrorLog:                   appendErrorLog,
   listScriptHistory:                listScriptHistory,
   readScriptHistoryVersion:         readScriptHistoryVersion,
