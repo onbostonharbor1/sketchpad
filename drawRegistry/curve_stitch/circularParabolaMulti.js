@@ -1,7 +1,8 @@
 /* drawRegistry/circularParabolaDrift.js */
 import { Point } from "../../classes/classes.js";
 import { CurveStitch } from "../../classes/curveStitchClass.js";
-import { drawCircularParabola, circularParabolaLines, armOfPoints } from "../../draw/drawRegular.js";
+import { drawCircularParabola, circularParabolaLines } from "../../draw/drawRegular.js";
+import { armOfPoints } from "../../draw/infrastructure.js";
 
 window.drawRegistry_circularParabolaMulti = {
     name:         "Circular Parabola (Multi)",

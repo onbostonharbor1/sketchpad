@@ -45,10 +45,6 @@
       "visible": true,
       "color": "#00ff80",
       "params": {
-        "midpoint": {
-          "x": 300,
-          "y": 300
-        },
         "radius": 200,
         "numNodes": 5,
         "steps": 20,

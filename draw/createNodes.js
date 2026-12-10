@@ -19,10 +19,12 @@ PIPELINE:
 import { toRadians } from "/draw/drawUtilities.js";
 import { pointAtArcLength } from "/draw/drawEllipse.js";
 import { spacingFractions } from "/draw/shapers.js";
+import { noteArm, armOfPoints } from "/draw/infrastructure.js";
 
 /* createNodes: the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation,
-   x and y scale, spacing bias and jitter. */
-export function createNodes(thing) {
+   x and y scale, spacing bias and jitter. Given a name, the ring is infrastructure (the line Figures puts
+   nails and welds on) and is noted under that name (draw/infrastructure.js). */
+export function createNodes(thing, name = null) {
     const {
         numNodes, rotate, xScale, yScale,
         spacingBias, jitter, jitterMode, midpoint
@@ -113,5 +115,6 @@ export function createNodes(thing) {
         points[i] = pt;
     }
 
+    if (name) noteArm(armOfPoints(name, points, true));
     return points;
 }

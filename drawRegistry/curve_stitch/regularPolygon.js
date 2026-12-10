@@ -12,7 +12,8 @@ import { Point }                from "../../classes/classes.js";
 import { CurveStitch }           from "../../classes/curveStitchClass.js";
 import { createNodes }          from "../../draw/createNodes.js";
 import { drawRegularPolygon, regularPolygonPieces,
-         createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
+         createLinesFromNodesOuter } from "../../draw/drawRegular.js";
+import { trimmedRange }          from "../../draw/infrastructure.js";
 
 window.drawRegistry_regularPolygon = {
   name:         "Regular Polygon",

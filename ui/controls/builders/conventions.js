@@ -41,6 +41,14 @@ export const CONVENTIONS = {
   factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2 },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5 },
   copies:     { widget: "range",  label: "Copies",     min: 1,   max: 24,  step: 1,   default: 4 },
+  // The ring objects' settings (9 December), named as StringThing names them, so
+  // a registry declaration can say numNodes: true, or numNodes: { max: 16 }.
+  numNodes:   { widget: "range",  label: "Nodes",        min: 3,   max: 36,  step: 1,   default: 4 },
+  rotate:     { widget: "range",  label: "Rotation (°)", min: 0,   max: 360, step: 5,   default: 0 },
+  xScale:     { widget: "range",  label: "Width",        min: 0.5, max: 2,   step: 0.1, default: 1 },
+  yScale:     { widget: "range",  label: "Height",       min: 0.5, max: 2,   step: 0.1, default: 1 },
+  shorten:    { widget: "range",  label: "Shorten",      min: 0,   max: 15,  step: 1,   default: 0 },
+  truncate:   { widget: "range",  label: "Trim",         min: 0,   max: 15,  step: 1,   default: 0 },
   // Spacing (S15, 2026-12-04): how unevenly the points lie (0 evenly), and
   // where round the curve they are closest, in degrees from the start.
   spacingStrength: { widget: "range", label: "Spacing",        min: 0, max: 0.9, step: 0.05, default: 0 },

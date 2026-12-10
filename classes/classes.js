@@ -19,6 +19,9 @@ class StringThing {
             // USED BY MANY
             midpoint:    new Point(250, 250),
             steps:       20,
+            // The object's defining points (its handles, in order). What each one
+            // means is up to the draw function that reads them; its header says.
+            points:      [],
 
             // OBJECTS WITH LITTLE NEED
             numCycloids: 1,
@@ -28,7 +31,8 @@ class StringThing {
             lineTransform: 0,
             numNodes:    4,
             radius:      200,
-            rotate:      0,
+            rotate:      0,      // degrees
+            square:      false,  // drawRectangle: keep the sides equal
             xScale:      1,
             yScale:      1,
             shorten:     0,

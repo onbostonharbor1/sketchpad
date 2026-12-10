@@ -57,18 +57,20 @@ drawRegularPolygonTouch(thing)
 
 import { drawState } from "/draw/drawState.js";
 import { createNodes } from "/draw/createNodes.js";
+import { noteArm, lineArm } from "/draw/infrastructure.js";
 import { Line, Point, StringThing }       from "../classes/classes.js";
-import {  drawLines, drawParabs, drawNodes,
+import {  drawLines, drawParabs, drawNodes, drawLine, toRadians,
 	 ptsOnLine, stitcher, getPreviousIndex }            from "./drawUtilities.js";
 
 /* createArms: the points along each line (the arms that get stitched), each trimmed by the truncate and
-   shorten settings. */
-function createArms(thing, lines) {
+   shorten settings. Given a name, the lines are infrastructure (the lines Figures puts nails and welds on)
+   and each is noted as name + its number: "radial0", "radial1"... (draw/infrastructure.js). */
+function createArms(thing, lines, name = null) {
   const arms = [];
   for (let i = 0; i < lines.length; i++) {
-    let temp = ptsOnLine(thing,lines[i]);
-    arms.push(changeLine(temp, thing.truncate, thing.shorten));
-    // arms.push(ptsOnLine(thing, lines[i]));
+    const pts = ptsOnLine(thing, lines[i]);
+    if (name) noteArm(lineArm(name + i, thing, lines[i], pts));
+    arms.push(changeLine(pts, thing.truncate, thing.shorten));
   }
   return arms;
 }
@@ -186,30 +188,20 @@ function changeLine(arm, truncate = 0, shorten = 0) {
    The lines a Circular Parabola stitches between: { spokes, rim }.
    spokes: one arm (an array of points, Steps + 1 of them, Shorten
    applied) from the centre to each of the Nodes points on the circle.
-   rim: the Nodes x Steps points round the circle, in order. The
-   drawing (drawCircularParabola) and the points Figures can select
-   (the object's infrastructure(), S42, 7 December) both come from here,
-   so the two cannot disagree.
+   rim: the Nodes x Steps points round the circle, in order. The spokes
+   ("spoke0"...) and the rim ("rim") are infrastructure, noted for Figures
+   as they are made (draw/infrastructure.js), so the lines Figures puts
+   nails on and the drawing cannot disagree.
    ------------------------------------------------------------ */
 function circularParabolaLines(thing) {
   const origNodes = thing.numNodes;
-  const spokes = createArms(thing, createLinesFromNodesMiddle(createNodes(thing), thing.midpoint));
+  const spokes = createArms(thing, createLinesFromNodesMiddle(createNodes(thing), thing.midpoint), "spoke");
   thing.numNodes = origNodes * thing.steps;
-  const rim = createNodes(thing);
+  const rim = createNodes(thing, "rim");
   thing.numNodes = origNodes;
   return { spokes, rim };
 } // end circularParabolaLines
 
-/* armOfPoints: one entry of an object's infrastructure() (the lines Figures
-   finds points on, S42) from an array of points: { id, points, steps, from,
-   to }, each point copied as plain { x, y }. closed: a ring, whose first
-   point is repeated at the end so stepping wraps round (figureNails.js
-   isClosed). */
-function armOfPoints(id, pts, closed = false) {
-  const points = pts.map((q) => ({ x: q.x, y: q.y }));
-  if (closed && points.length) points.push({ ...points[0] });
-  return { id, points, steps: points.length - 1, from: 0, to: points.length - 1 };
-} // end armOfPoints
 
 /* drawCircularParabola: Circular Parabola: arms taken round the ring of nodes, each stitched to the next. */
 function drawCircularParabola(thing) {
@@ -283,8 +275,8 @@ function drawInverseStar(thing) {
   const nodes = createNodes(thing);
   const linesInner = createLinesFromNodesMiddle(nodes, thing.midpoint);
   let linesOuter = createLinesFromNodesOuter(nodes);
-  const arms1 = createArms(thing, linesInner);
-  let arms2 = createArms(thing, linesOuter);
+  const arms1 = createArms(thing, linesInner, "radial");
+  let arms2 = createArms(thing, linesOuter, "outer");
   let parabs = createParabs(thing, arms1, arms2);
   drawParabs(thing, parabs);
   // do clockwise
@@ -362,11 +354,11 @@ function inverseStarParabolas(thing) {
 } // end inverseStarParabolas
 
 
-/* regularPolygonPieces: what Break apart returns for a drawRegularPolygon object (Regular Polygon and
-   Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, params }], key being the registry
-   key. Shorten and Trim are already built into the points and the step count, so the pieces start with none. */
-function regularPolygonPieces(thing) {
-  return regularPolygonParabolas(thing).map((part) => ({
+/* parabolaPieces: what Break apart returns, from parts in the shape regularPolygonParabolas() and
+   inverseStarParabolas() give them: one Parabola per part, as [{ key, params }], key being the registry key.
+   Shorten and Trim are already built into the points and the step count, so the pieces start with none. */
+function parabolaPieces(thing, parts) {
+  return parts.map((part) => ({
     key: "parabola",
     params: {
       line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
@@ -380,7 +372,18 @@ function regularPolygonPieces(thing) {
       lineWidth: thing.lineWidth
     }
   }));
+} // end parabolaPieces
+
+/* regularPolygonPieces: Break apart for a drawRegularPolygon object (Regular Polygon and Pursuit). */
+function regularPolygonPieces(thing) {
+  return parabolaPieces(thing, regularPolygonParabolas(thing));
 } // end regularPolygonPieces
+
+/* inverseStarPieces: Break apart for Inverse Star: two Parabolas per node, each spoke with the side on
+   either side of it. */
+function inverseStarPieces(thing) {
+  return parabolaPieces(thing, inverseStarParabolas(thing));
+} // end inverseStarPieces
 
 
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
@@ -388,8 +391,73 @@ function regularPolygonPieces(thing) {
    side, an array of points each (createArms). The drawing and the points
    Figures can select (Pursuit's infrastructure(), S42) both use it. */
 function regularPolygonSides(thing) {
-  return createArms(thing, createLinesFromNodesOuter(createNodes(thing)));
+  return polygonSides(thing, createNodes(thing));
 } // end regularPolygonSides
+
+
+/* ------------------------------------------------------------
+   Polygons, rectangles (9 December). Each layer turns its own
+   definition into corners and hands them to the polygon layer:
+     drawRectangle  two corners and an angle -> four corners
+     drawPolygon    any corners, in order    -> sides -> points
+   so a rectangle is a polygon, as Barry has it, and every polygon's
+   sides are the same kind of line (named "side0"... for Figures).
+   ------------------------------------------------------------ */
+
+/* polygonSides: a polygon's sides as arms: from each corner to the next round the ring, thing.steps points
+   on each (createArms), so the corners are always points. They are infrastructure: "side0", "side1"... */
+function polygonSides(thing, corners) {
+  return createArms(thing, createLinesFromNodesOuter(corners), "side");
+} // end polygonSides
+
+/* drawArms: each arm drawn point to point, so Final shows its points. */
+function drawArms(thing, arms) {
+  for (const arm of arms) {
+    for (let i = 0; i + 1 < arm.length; i++) drawLine(arm[i], arm[i + 1], thing.color, thing.lineWidth);
+  }
+} // end drawArms
+
+/* drawPolygon: a polygon's outline from its corners, in order round it. */
+function drawPolygon(thing, corners) {
+  drawArms(thing, polygonSides(thing, corners));
+} // end drawPolygon
+
+/* sideDirections: the directions of a rectangle's sides at angle degrees: u along the first side, v across
+   it (u turned a quarter turn). */
+function sideDirections(angle) {
+  const r = toRadians(Number(angle) || 0);
+  return { u: { x: Math.cos(r), y: Math.sin(r) }, v: { x: -Math.sin(r), y: Math.cos(r) } };
+} // end sideDirections
+
+/* rectangleCorners: a rectangle's four corners, going round from the first, given two opposite corners
+   (thing.points[0] and [1]) and the angle of its sides (thing.rotate, degrees). The other two corners are
+   where the sides from the given corners, along u and along v, meet. */
+function rectangleCorners(thing) {
+  const [a, b] = thing.points;
+  const { u } = sideDirections(thing.rotate);
+  const along = (b.x - a.x) * u.x + (b.y - a.y) * u.y;      // how far b is from a along the first side
+  return [new Point(a.x, a.y),
+          new Point(a.x + along * u.x, a.y + along * u.y),
+          new Point(b.x, b.y),
+          new Point(b.x - along * u.x, b.y - along * u.y)];
+} // end rectangleCorners
+
+/* squareCorner: where the second corner goes to make the rectangle from corner a to corner b, at angle
+   degrees, a square: both sides as long as the longer one, each still on its own side of a. */
+function squareCorner(a, b, angle) {
+  const { u, v } = sideDirections(angle);
+  const along  = (b.x - a.x) * u.x + (b.y - a.y) * u.y;
+  const across = (b.x - a.x) * v.x + (b.y - a.y) * v.y;
+  const side = Math.max(Math.abs(along), Math.abs(across));
+  const su = Math.sign(along || 1) * side, sv = Math.sign(across || 1) * side;
+  return { x: a.x + su * u.x + sv * v.x, y: a.y + su * u.y + sv * v.y };
+} // end squareCorner
+
+/* drawRectangle: Rectangle: two opposite corners (points[0], points[1]) and the angle of its sides (rotate,
+   degrees) make four corners, drawn as a polygon. */
+function drawRectangle(thing) {
+  drawPolygon(thing, rectangleCorners(thing));
+} // end drawRectangle
 
 function drawRegularPolygon(thing) {
   const arms = regularPolygonSides(thing);
@@ -449,39 +517,18 @@ export {
     drawCircularParabola,
     circularParabolaLines,
     regularPolygonSides,
-    armOfPoints,
+    polygonSides, drawPolygon, drawArms,
+    rectangleCorners, squareCorner, drawRectangle,
     drawInnerStar,
     drawInverseStar,
     drawManyParabs,
     drawParab,
     drawRegularPolygon,
     regularPolygonParabolas, regularPolygonPieces,
-  inverseStarParabolas,
+    inverseStarParabolas, inverseStarPieces,
     drawRegularPolygonCorner,
     drawRegularPolygonTouch,
     createLinesFromNodesMiddle,
     createLinesFromNodesOuter,
-    createArms,
-    trimmedRange
+    createArms
 };
-
-/* ============================================================
-   trimmedRange(steps, truncate, shorten)
-   ------------------------------------------------------------
-   The same clamp changeLine() applies, but returning the index window
-   { from, to } instead of a cut-down array. Used by infrastructure()
-   methods (Phase 7d) that need the trimmed range of an arm without
-   building its points: candidates are t = i/steps for i = from..to,
-   matching Parabola's own infrastructure().
-   ============================================================ */
-function trimmedRange(steps, truncate, shorten) {
-  truncate = Number(truncate) || 0;
-  shorten  = Number(shorten)  || 0;
-  const available = Math.max(0, (steps + 1) - 2);
-  if (truncate + shorten > available) {
-    const ratio = available / (truncate + shorten);
-    truncate = Math.floor(truncate * ratio);
-    shorten  = Math.floor(shorten * ratio);
-  }
-  return { from: shorten, to: steps - truncate };
-}

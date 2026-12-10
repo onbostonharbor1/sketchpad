@@ -17,10 +17,6 @@ export function runPattern() {
 
   // Saved parameters from the Draw tab (current state)
   const s = {
-    "midpoint": {
-      "x": 324,
-      "y": 290.6499938964844
-    },
     "radius": 200,
     "numNodes": 5,
     "steps": 20,

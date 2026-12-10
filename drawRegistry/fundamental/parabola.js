@@ -9,7 +9,8 @@
    Drawing is done by drawAParab() in draw/drawRegular.js.
 */
 import { Line, Point, StringThing } from "../../classes/classes.js";
-import { drawAParab, trimmedRange } from "../../draw/drawRegular.js";
+import { drawAParab } from "../../draw/drawRegular.js";
+import { trimmedRange } from "../../draw/infrastructure.js";
 
 window.drawRegistry_parabola = {
   name:         "Parabola",

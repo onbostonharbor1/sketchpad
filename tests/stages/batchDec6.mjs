@@ -126,7 +126,8 @@ export async function run({ page, problems, newFigure }) {
     const before = inst.curvePoints();
     inst.params.spacingStrength = 0.6;
     const after = inst.curvePoints();
-    return { controls: !!e.controls.spacing, n: [before.length, after.length],
+    // controls: the Spacing group is written out at assembly (drawRegistry.js), so its first member is looked for
+    return { controls: !!e.controls.spacingStrength, n: [before.length, after.length],
              moved: before.some((q, i) => Math.hypot(q.x - after[i].x, q.y - after[i].y) > 1) };
   });
   if (!spaced.controls || spaced.n[0] !== spaced.n[1] || !spaced.moved) say("S28: rose spacing " + JSON.stringify(spaced));

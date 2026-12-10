@@ -7,7 +7,8 @@
 */
 import { Line, Point }     from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
-import { drawRegularPolygon, regularPolygonPieces, regularPolygonSides, armOfPoints } from "../../draw/drawRegular.js";
+import { drawRegularPolygon, regularPolygonPieces, regularPolygonSides } from "../../draw/drawRegular.js";
+import { armOfPoints } from "../../draw/infrastructure.js";
 
 window.drawRegistry_regularPursuit = {
     name:         "Pursuit (temp)",

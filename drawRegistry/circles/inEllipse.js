@@ -18,7 +18,7 @@ import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }
 import { Point }                  from "../../classes/classes.js";
 import { drawInEllipse }          from "../../draw/drawEllipse.js";
 import { createNodes }            from "../../draw/createNodes.js";
-import { armOfPoints }            from "../../draw/drawRegular.js";
+import { armOfPoints }            from "../../draw/infrastructure.js";
 
 window.drawRegistry_inEllipse = {
   name: "Chords in Ellipse",

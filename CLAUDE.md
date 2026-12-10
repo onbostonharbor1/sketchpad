@@ -57,6 +57,16 @@ path), say so and let him decide.
   tears down every tab; keep teardown code minimal. The permanent `#button` div is not cleared, so anything added
   to it per tab must carry the class `tab-extra`, which `clearDivs()` removes.
 - Reuse before inventing: understand the existing data flow, then reuse it or build something similar.
+- Draw functions are recipes of small shared steps, each doing one clearly defined thing (`createNodes`,
+  `createArms`, `createParabs`, `drawParabs`; see `drawInverseStar`). New geometry becomes a named step in `draw/`
+  before anything uses it: never arithmetic inline in a registry file or a draw function. Specialisations stack
+  (`drawRectangle` turns its definition into corners and calls `drawPolygon`). The reason (Barry, 9 December): shared
+  pieces are what let Figures, nails, welds, Break apart and combinations work on every object, and what let
+  separately built things (a frame round a figure) fit together. An object built its own way draws but joins nothing.
+  This is what the gallery is for: a script is written freely, then taken apart into these pieces before promotion.
+- Registry files are declarations (9 December): name, id, description, `drawWith` (the draw function), params (only
+  differences from StringThing's defaults; defining points in `points`) and controls. `drawRegistry.js` gives every
+  entry the rest (its header lists what); an entry's own method wins.
 - UI owns the definition; Draw owns the implementation. Controls live on the UI side and act by redefining
   the definition.
 - Draw registry objects reach the canvas only through `drawLine` and, for circles, `drawCircle` (`draw/drawUtilities.js`). `drawState.final` is
@@ -78,7 +88,10 @@ path), say so and let him decide.
   else init(false). Tabs are TabSpecs (init, restore, action, subtabs, caption, text, sketchpad); the convention is in setUI.js's header (S10).
 - `drawRegistry/<category>/<key>.js` (since 8 December; the category is the folder, `drawRegistry.js` notes `entry.category` and
   `entry.file` from the folders): one file per drawable object, each a singleton with `params`, `controls`, `init`,
-  `update`, `draw`. Assembled in `drawRegistry/drawRegistry.js`. Its pictures and saved settings are in
+  `update`, `draw`; a declared one names `drawWith` (and `breakApartWith`) instead, and `drawRegistry.js` makes the
+  rest: draw from a fresh StringThing, infrastructure from the arms its recipe names as it draws (`createArms(thing,
+  lines, "radial")`, `collectArms` in `draw/infrastructure.js`), controls written out from `conventions.js`.
+  Assembled in `drawRegistry/drawRegistry.js`. Its pictures and saved settings are in
   `drawRegistry/<category>/<key>/`; notes (title, status, Do not use in Figures) in `drawRegistry/<category>/manifest.json`
   (`node/drawRegistryPaths.mjs` finds an object's folder from its key). For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.

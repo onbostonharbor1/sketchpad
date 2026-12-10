@@ -35,6 +35,10 @@ export let drawState = {
   // space (a circle as 48 short lines). While it is set, attach-point
   // markers are not drawn, so they do not become part of the shape.
   record: null,
+  // Infrastructure (9 December, draw/infrastructure.js): null, or the list
+  // the shared builders note their lines on while collectArms runs. While it
+  // is set, drawLine and drawCircle draw nothing.
+  arms: null,
   // Stepping view (Tier A step 2, ui/draw/drawStep.js): null, or
   // { limit, count, lines, box, redraw, activeLayer, onlyActive, counting,
   // layer }. While set (and counting is not false), drawLine counts every line, draws
