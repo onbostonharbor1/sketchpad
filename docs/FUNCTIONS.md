@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1048 functions in ui, draw, classes, drawRegistry, node; 28 without a comment above them.
+1050 functions in ui, draw, classes, drawRegistry, node; 28 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -274,11 +274,11 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawPureSpiralB` | draw/drawSpirals.js:193 | points along a spiral, 10 degrees apart, drawn as dots (ptsToDraw of them). |
 | `drawRabbitPursuitCurve` | draw/drawPursuit.js:9 | the fox-and-rabbit pursuit curve: the fox always runs towards where the rabbit is now, and its path is drawn step by step. |
 | `drawRadiate` | draw/drawUnicorns.js:65 | Radiate: lines from one point (radialPt) to evenly spaced points along a line. |
-| `drawRectangle` | draw/drawRegular.js:436 | Rectangle: two opposite corners (points[0], points[1]) and the angle of its sides (rotate, degrees) make four corners, drawn as a polygon. |
+| `drawRectangle` | draw/drawRegular.js:458 | Rectangle: its four corners (points, in order round it) drawn as a polygon. |
 | `drawRegistryRoot` | node/drawRegistryPaths.mjs:31 | the drawRegistry folder. |
-| `drawRegularPolygon` | draw/drawRegular.js:440 | (no comment) |
-| `drawRegularPolygonCorner` | draw/drawRegular.js:456 | From each node, draw a curve-stitch parabola. |
-| `drawRegularPolygonTouch` | draw/drawRegular.js:480 | a regular polygon whose stitched curves touch across the middle (an even number of sides is used). |
+| `drawRegularPolygon` | draw/drawRegular.js:462 | (no comment) |
+| `drawRegularPolygonCorner` | draw/drawRegular.js:478 | From each node, draw a curve-stitch parabola. |
+| `drawRegularPolygonTouch` | draw/drawRegular.js:502 | a regular polygon whose stitched curves touch across the middle (an even number of sides is used). |
 | `drawSeePoints` | ui/figures/figureDraw.js:192 | See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu... |
 | `drawSpeckledRadialGradient` | draw/background.js:70 | PURPOSE Draw a “speckle field” whose density is LOW near the center and HIGH near the edges. |
 | `drawSpiral` | draw/drawSpirals.js:217 | lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts. |
@@ -348,6 +348,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `findOriginalManifestEntryByRootedPath` | node/manifestRequests.mjs:274 | Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same |
 | `finish` | ui/figures/figureCentroid.js:229 | the geometry object, with the middles of the four sides added. |
 | `fitMap` | draw/drawTransform.js:341 | The map that best sends the points from[i] to to[i] (TP2: a frame's handles before and after an edit), and worst, the largest distance in pixels between wher... |
+| `fitRectangle` | draw/drawRegular.js:435 | keep the four corners of a rectangle a rectangle after corner moved has been dragged (or, with square, made square). |
 | `fitTwoWelds` | ui/figures/figureWeldMove.js:366 | Moves a follower layer so both of its welded points land on their partners at once (Barry, 8 December: a Line welded twice to a Circular Parabola's ring stre... |
 | `flatChoices` | ui/figures/figureFlatten.js:260 | Template...'s entries for the flattened artifacts. |
 | `flatEntry` | ui/utilities/utilitiesArtifacts.js:90 | a flattened artifact as a registry-shaped entry with its own params, so it is pictured and shown like the built-in ones. |
@@ -557,6 +558,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `moveAlong` | ui/figures/figurePointer.js:292 | Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back. |
 | `moveCanvasTo` | ui/scriptRunner.js:214 | attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes). |
 | `moved` | draw/shapers.js:54 | a copy of point p at (x, y). |
+| `movedCorner` | draw/drawRegular.js:427 | the index of the first corner of points that is not where it was in seen, or -1 if none moved. |
 | `moveDiscOnto` | ui/figures/figureWeldMove.js:699 | Moves a point's layer so the point lands on (x, y), canvas space: a right-click weld brings each joining layer's nail onto the weld point this way (figureWel... |
 | `moveFollowerHandle` | ui/figures/figureWeldMove.js:260 | The delta is in canvas pixels but handles are stored in object space, so: handle to canvas, add the delta, back to object space. |
 | `moveHandle` | ui/interactor.js:213 | The one place a handle is moved, by drag or by arrow key. |
@@ -686,8 +688,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `rebuildControls` | ui/controls/rendering/rebuild.js:33 | CONTROL PANEL REBUILD TRIGGER PURPOSE: Provides a self-contained rebuild mechanism for dynamic |
 | `rebuildInstances` | ui/figures/figureLayers.js:323 | For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one. |
 | `recordFigure` | ui/figures/figureFlatten.js:59 | layers draw, in canvas space, and the canvas places of the attach points of any scaffolds among them. |
-| `rectangleCorners` | draw/drawRegular.js:413 | a rectangle's four corners, going round from the first, given two opposite corners (thing.points[0] and [1]) and the angle of its sides (thing.rotate, degrees). |
 | `rectanglePoints` | draw/curves.js:159 | a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner. |
+| `rectangleRest` | draw/drawRegular.js:414 | the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner opposite a is at moved, the sides at angle degrees. |
 | `redoDraw` | ui/draw/drawUndo.js:109 | (no comment) |
 | `redoFigure` | ui/figures/figureUndo.js:160 | (no comment) |
 | `redoScript` | ui/scriptUndo.js:132 | (no comment) |
@@ -935,7 +937,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `sortCaseInsensitive` | node/generateHelpManifest.mjs:62 | compares two names ignoring upper and lower case, for sorting. |
 | `spacingFractions` | draw/shapers.js:190 | where n points go along a path, as fractions of its length from 0 to 1, when the gap between neighbours grows smoothly from smallest at `centre` (a fraction ... |
 | `spiralPoints` | draw/curves.js:119 | an Archimedean spiral from the centre out to r, turns turns. |
-| `squareCorner` | draw/drawRegular.js:425 | where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on... |
+| `squareCorner` | draw/drawRegular.js:447 | where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on... |
 | `stacksOf` | ui/undo.js:75 | the holder's undo record, made on first use. |
 | `startClock` | draw/drawState.js:176 | the drawing named by what may run for drawState.timeLimit milliseconds from now. |
 | `startServer` | node/sketchpadServer.mjs:126 | DESCRIPTION Creates and starts the HTTP server. |

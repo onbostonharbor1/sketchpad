@@ -376,7 +376,7 @@ function regularPolygonSides(thing) {
 /* ------------------------------------------------------------
    Polygons, rectangles (9 December). Each layer turns its own
    definition into corners and hands them to the polygon layer:
-     drawRectangle  two corners and an angle -> four corners
+     drawRectangle  four corners, kept a rectangle -> polygon
      drawPolygon    any corners, in order    -> sides -> points
    so a rectangle is a polygon, as Barry has it, and every polygon's
    sides are the same kind of line (named "side0"... for Figures).
@@ -407,18 +407,40 @@ function sideDirections(angle) {
   return { u: { x: Math.cos(r), y: Math.sin(r) }, v: { x: -Math.sin(r), y: Math.cos(r) } };
 } // end sideDirections
 
-/* rectangleCorners: a rectangle's four corners, going round from the first, given two opposite corners
-   (thing.points[0] and [1]) and the angle of its sides (thing.rotate, degrees). The other two corners are
-   where the sides from the given corners, along u and along v, meet. */
-function rectangleCorners(thing) {
-  const [a, b] = thing.points;
-  const { u } = sideDirections(thing.rotate);
-  const along = (b.x - a.x) * u.x + (b.y - a.y) * u.y;      // how far b is from a along the first side
-  return [new Point(a.x, a.y),
-          new Point(a.x + along * u.x, a.y + along * u.y),
-          new Point(b.x, b.y),
-          new Point(b.x - along * u.x, b.y - along * u.y)];
-} // end rectangleCorners
+/* rectangleRest: the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner
+   opposite a is at moved, the sides at angle degrees. The corners go round 0, 1, 2, 3; side 0 runs along u
+   and side 1 along v, and so on, so the side from a to the next corner runs along u when a is even.
+   Returns [the next corner, the previous corner], each as a new point. */
+function rectangleRest(anchor, moved, anchorIndex, angle) {
+  const { u, v } = sideDirections(angle);
+  const first  = anchorIndex % 2 === 0 ? u : v;     // the side from anchor to the next corner
+  const second = anchorIndex % 2 === 0 ? v : u;     // the side from the previous corner to anchor
+  const d = { x: moved.x - anchor.x, y: moved.y - anchor.y };
+  const alongFirst  = d.x * first.x  + d.y * first.y;
+  const alongSecond = d.x * second.x + d.y * second.y;
+  return [{ x: anchor.x + alongFirst * first.x,   y: anchor.y + alongFirst * first.y },
+          { x: anchor.x + alongSecond * second.x, y: anchor.y + alongSecond * second.y }];
+} // end rectangleRest
+
+/* movedCorner: the index of the first corner of points that is not where it was in seen, or -1 if none
+   moved. A drag moves one corner, so this is the corner that was dragged. */
+function movedCorner(points, seen) {
+  return points.findIndex((q, i) => Math.abs(q.x - seen[i].x) > 1e-9 || Math.abs(q.y - seen[i].y) > 1e-9);
+} // end movedCorner
+
+/* fitRectangle: keep the four corners of a rectangle a rectangle after corner moved has been dragged (or,
+   with square, made square). The corner opposite moved stays where it is (the anchor); moved is put where
+   it was dragged, or squared; the other two corners are worked out from them (rectangleRest). Changes
+   points in place. */
+function fitRectangle(points, moved, angle, square) {
+  const anchorIndex = (moved + 2) % 4;
+  const anchor = points[anchorIndex];
+  const corner = square ? squareCorner(anchor, points[moved], angle) : points[moved];
+  const [next, previous] = rectangleRest(anchor, corner, anchorIndex, angle);
+  Object.assign(points[moved], corner);
+  Object.assign(points[(anchorIndex + 1) % 4], next);
+  Object.assign(points[(anchorIndex + 3) % 4], previous);
+} // end fitRectangle
 
 /* squareCorner: where the second corner goes to make the rectangle from corner a to corner b, at angle
    degrees, a square: both sides as long as the longer one, each still on its own side of a. */
@@ -431,10 +453,10 @@ function squareCorner(a, b, angle) {
   return { x: a.x + su * u.x + sv * v.x, y: a.y + su * u.y + sv * v.y };
 } // end squareCorner
 
-/* drawRectangle: Rectangle: two opposite corners (points[0], points[1]) and the angle of its sides (rotate,
-   degrees) make four corners, drawn as a polygon. */
+/* drawRectangle: Rectangle: its four corners (points, in order round it) drawn as a polygon. The corners are
+   kept a rectangle by the object's update (fitRectangle), so drawing takes them as they are. */
 function drawRectangle(thing) {
-  drawPolygon(thing, rectangleCorners(thing));
+  drawPolygon(thing, thing.points);
 } // end drawRectangle
 
 function drawRegularPolygon(thing) {
@@ -496,7 +518,7 @@ export {
     circularParabolaLines,
     regularPolygonSides,
     polygonSides, drawPolygon, drawArms,
-    rectangleCorners, squareCorner, drawRectangle,
+    rectangleRest, movedCorner, fitRectangle, squareCorner, drawRectangle,
     drawInnerStar,
     drawInverseStar,
     drawManyParabs,
