@@ -1,7 +1,7 @@
 import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }
                                from "/classes/ellipseClass.js";
 import { Line, Point }         from "/classes/classes.js";
-import { drawLine, drawNodes, toRadians } from "./drawUtilities.js";
+import { drawLine, drawNodes, toRadians, midpoint } from "./drawUtilities.js";
 import { createNodes }         from "./createNodes.js";
 const CLOSE     = true;
 const DONT_DRAW = true;
@@ -296,15 +296,14 @@ export function arcPoints(a, b, r_frac, n) {
     const dist = (p1, p2) => Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
     const slope = (p1, p2) => (p2.y - p1.y) / (p2.x - p1.x);
     const invSlope = (p1, p2) => -1 * (1 / slope(p1, p2));
-    const midPoint = (p1, p2) => new Point((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
     const intercept = (p1, p2) => {
         let m = invSlope(p1, p2);
-        let p = midPoint(p1, p2);
+        let p = midpoint(p1, p2);
         return p.y - m * p.x;
     };
 
     // 1. Calculate the Bulge Point (P3) exactly as legacy getP3 did
-    const mid = midPoint(a, b);
+    const mid = midpoint(a, b);
     const m = invSlope(a, b);
     const bLower = b.y < a.y ? -1 : 1;
     const d = 0.5 * dist(a, b) * r_frac;
@@ -369,8 +368,7 @@ export function arcCurvature(pt1, pt2, curve, numPoints = 32) {
     if (R < Rmin)
 	R = Rmin;
 
-    const mx = (pt1.x + pt2.x) / 2;
-    const my = (pt1.y + pt2.y) / 2;
+    const { x: mx, y: my } = midpoint(pt1, pt2);
     const ux = dx / d;
     const uy = dy / d;
     const nx = -uy;

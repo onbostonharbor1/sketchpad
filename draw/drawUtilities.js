@@ -542,9 +542,9 @@ function drawLine(arg1, arg2, arg3 = "blue", arg4 = 1) {
 function midpoint(a, b) {
     return new Point((a.x + b.x)/2, (a.y + b.y)/2);
 }
-/* _m: the point half way between a and b (short name for midpoint). */
+/* _m: the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it). */
 function _m(a, b) {
-    return new Point((a.x + b.x)/2, (a.y + b.y)/2);
+    return midpoint(a, b);
 }
 
 
@@ -658,7 +658,7 @@ function ptsOnLine(thing, line) {
     return ptsOnStraightLine(start, end, numSteps);
   }
 
-    const mid = start.midpointBetween(end);
+    const mid = midpoint(start, end);
     const baseAngle = Math.atan2(end.y - start.y, end.x - start.x);
   const halfLen = start.distanceTo(end) / 2;
   if (type === "flexAtMiddle") {

@@ -72,7 +72,6 @@ class StringThing {
  *  distanceTo       — Euclidean distance to another point
  *  isNear           — fuzzy equality within a tolerance
  *  isSame           — strict equality (===)
- *  midpointBetween  — returns a new Point halfway between this and other
  *  offset           — returns a new Point shifted by (dx, dy)
  *  rotateAround     — returns a new Point rotated around a center
  *  toArray          — returns [x, y]
@@ -98,13 +97,6 @@ class Point {
         return this.x === otherPoint.x && this.y === otherPoint.y;
     }
 
-    /* Returns a new Point halfway between this point and other. */
-    midpointBetween(other) {
-        return new Point(
-            (this.x + other.x) / 2,
-            (this.y + other.y) / 2
-        );
-    }
 
     /* Returns a new Point shifted by (dx, dy). Does not mutate. */
     offset(dx, dy) {
