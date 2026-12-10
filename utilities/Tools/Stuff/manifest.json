@@ -20,11 +20,6 @@
     "title": "Show Logs"
   },
   {
-    "filename": "testErrorBadge",
-    "path": "testErrorBadge.js",
-    "title": "Test Error Badge"
-  },
-  {
     "filename": "writeNothing",
     "path": "writeNothing.js",
     "title": "Write Nothing"

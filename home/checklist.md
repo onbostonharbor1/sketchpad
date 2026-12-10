@@ -90,7 +90,7 @@ Still to spec (from Q4 and S4)
 - [ ] C6 Utilities > Commands (Utilities Maintenance): choose a library and press New category...; type a name: "Created. It will appear when it has its first item."; the folder is there and listed in that library's directoryRegistry.json. A name already there (any capitals) or one Windows refuses (a:b) is refused. For Draw, Patterns gets the same folder (TP13)
 
 ## 8. Patterns, Gallery and Utilities
-- [ ] Z1 Utilities > Tools > Stuff > Test Error Badge writes its own text and returns nothing: its text stays. Write Nothing, beside it, writes nothing: it shows "(Script executed — no HTML returned)"
+- [ ] Z1 Utilities > Tools > Stuff > Write Nothing: it writes nothing and shows "(Script executed — no HTML returned)"
 
 ## 9. Help and tutorials (revised 4 December)
 
