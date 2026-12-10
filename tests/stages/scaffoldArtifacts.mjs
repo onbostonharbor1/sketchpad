@@ -61,10 +61,10 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await pull(350, 350, 548, 453);
   await pick(0); await pull(550, 450, 600, 500);
   let s2 = await state();
-  if (!near(s2.h[1][4], s2.h[0][2])) issues.push("rectangle corner carries the parabola " + JSON.stringify(s2.h));
+  if (!near(s2.h[1][2], s2.h[0][2])) issues.push("rectangle corner carries the parabola " + JSON.stringify(s2.h));
   await slider(50); await page.waitForTimeout(400);
   let s3 = await state();
-  if (!near(s3.h[1][0], s3.h[0][0]) || !near(s3.h[1][4], s3.h[0][2])) issues.push("size slider carries the parabola " + JSON.stringify(s3.h));
+  if (!near(s3.h[1][0], s3.h[0][0]) || !near(s3.h[1][2], s3.h[0][2])) issues.push("size slider carries the parabola " + JSON.stringify(s3.h));
   await pick(1);
   const left = { x: (s3.h[0][0].x + s3.h[0][3].x) / 2, y: (s3.h[0][0].y + s3.h[0][3].y) / 2 };
   await pull(s3.h[1][1].x, s3.h[1][1].y, left.x + 6, left.y);
@@ -97,17 +97,16 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await rightClick(552, 404);
   const w0 = (await state()).points.find((p) => p.layer === 0);
   if (w0) await pull(w0.x, w0.y, 560, 330);
-  const e = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const p = t.instances[0].params; return { c: p.center, rx: p.rx, ry: p.ry, h: t.instances[1].params.points[4], welds: (t.figure.welds || []).length }; });
+  const e = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const p = t.instances[0].params; return { c: p.center, rx: p.rx, ry: p.ry, h: t.instances[1].params.points[2], welds: (t.figure.welds || []).length }; });
   const onRim = Math.abs(((e.h.x - e.c.x) / e.rx) ** 2 + ((e.h.y - e.c.y) / e.ry) ** 2 - 1);
   if (!w0 || e.welds !== 1 || onRim > 0.02 || e.h.y > 395) issues.push("ellipse rim slide " + JSON.stringify({ e, onRim }));
 
-  // A tied Parabola corner travels together (fixed with this phase).
+  // A Parabola's corner is one handle (9 December): dragged, both arms go with it and the ends stay.
   await newFigure();
   await plainParabola(); await page.waitForTimeout(400);
-  await pull(50, 350, 52, 349);
   await pull(50, 350, 120, 300);
   const tie = (await state()).h[0];
-  if (!near(tie[1], tie[3])) issues.push("tied corner splits " + JSON.stringify(tie));
+  if (tie.length !== 3 || !near(tie[1], { x: 120, y: 300 }) || !near(tie[0], { x: 50, y: 50 }) || !near(tie[2], { x: 350, y: 350 })) issues.push("parabola corner " + JSON.stringify(tie));
 
   // Grid: both ends of a Line attached by right-click; dragging one along its row
   // slides it to the next grid point, the grid and the other end stay.
