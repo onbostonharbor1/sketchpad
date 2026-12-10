@@ -707,9 +707,10 @@ await page.waitForTimeout(300);
 arms = await infra();
 if (arms.length !== 10) problems.push("[7d inverse star] arm count: " + arms.length);
 if (!arms.some(a => a.id === "radial0") || !arms.some(a => a.id === "outer0")) problems.push("[7d inverse star] arm ids: " + arms.map(a => a.id).join());
-c = await center();
-mid = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].elements.thing.midpoint);
-if (!near(c.x, mid.x) || !near(c.y, mid.y)) problems.push("[7d inverse star] center(): " + JSON.stringify(c));
+// A declaration since 9 December: its centre is its one handle, where every spoke starts.
+mid = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params.points[0]);
+const radial0 = arms.find(a => a.id === "radial0");
+if (!radial0 || !near(radial0.a.x, mid.x) || !near(radial0.a.y, mid.y)) problems.push("[7d inverse star] spokes start at the handle: " + JSON.stringify(radial0));
 
 stage = "7d radiate";
 await newFigure();
