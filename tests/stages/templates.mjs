@@ -5,10 +5,10 @@
    full run (npm run test:tabs). Self-contained: it starts from a new
    figure and leaves nothing behind.
    ------------------------------------------------------------ */
-/* 2026-12-04: templates. The Figures Parabola button's parabola has its
-   corner joined; the alignment grid snaps a dragged handle to an
-   intersection (or a line), Shift drags freely, a joined corner snaps
-   too, and there is one grid per figure; Save as template... (TP10, which
+/* 2026-12-04: templates. The Figures Parabola button's parabola has
+   three handles, its corner one of them (9 December); the alignment grid
+   snaps a dragged handle to an intersection (or a line), Shift drags
+   freely, the corner snaps too, and there is one grid per figure; Save as template... (TP10, which
    replaced Flatten into artifact...) saves the figure into the template
    catalog, offered in Template... > Templates and Utilities > Templates,
    and inserts as one template group with its welds. */
@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const title = "templates: joined parabola, alignment grid, save as template";
+export const title = "templates: parabola button, alignment grid, save as template";
 
 /* run: t is { page, problems, newFigure, plainParabola } from the runner. */
 export async function run({ page, problems, newFigure, plainParabola }) {
@@ -35,15 +35,15 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const near = (a, b, tol = 0.6) => Math.hypot(a.x - b.x, a.y - b.y) <= tol;
   const issues = [];
 
-  // Joined parabola.
+  // The Parabola button's parabola: three handles, the corner one handle (9 December), no weld needed.
   await newFigure();
   await page.click("#figureInsert_parabola"); await page.waitForTimeout(400);
   const welds0 = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).length);
   await pull(50, 350, 120, 300);
   const p1 = await handles(0);
-  if (welds0 !== 1 || !near(p1[1], p1[3]) || near(p1[1], { x: 50, y: 350 })) issues.push("joined parabola " + JSON.stringify({ welds0, p1 }));
+  if (welds0 !== 0 || p1.length !== 3 || !near(p1[1], { x: 120, y: 300 })) issues.push("parabola button " + JSON.stringify({ welds0, p1 }));
 
-  // Alignment grid (50 px, origin 400,400): intersection snap, Shift free, joined corner, one per figure.
+  // Alignment grid (50 px, origin 400,400): intersection snap, Shift free, the corner, one per figure.
   await page.selectOption("#figureTemplateSelect", "alignmentGrid"); await page.waitForTimeout(400);
   await pick(0);
   await pull(350, 350, 247, 204);
@@ -54,15 +54,15 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const g3 = await handles(0);
   await page.selectOption("#figureTemplateSelect", "alignmentGrid"); await page.waitForTimeout(400);
   const grids = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.filter((l) => l.id === "alignmentGrid").length);
-  if (!near(g1[4], { x: 250, y: 200 })) issues.push("grid snap " + JSON.stringify(g1[4]));
-  if (near(g2[4], { x: 250, y: 200 }) || near(g2[4], { x: 250, y: 250 })) issues.push("shift drags freely " + JSON.stringify(g2[4]));
-  if (!near(g3[1], { x: 100, y: 250 }) || !near(g3[3], { x: 100, y: 250 })) {
+  if (!near(g1[2], { x: 250, y: 200 })) issues.push("grid snap " + JSON.stringify(g1[2]));
+  if (near(g2[2], { x: 250, y: 200 }) || near(g2[2], { x: 250, y: 250 })) issues.push("shift drags freely " + JSON.stringify(g2[2]));
+  if (!near(g3[1], { x: 100, y: 250 })) {
     const why = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
       const grid = t.figure.layers.find((l) => l.id === "alignmentGrid");
       return { grid: grid && { ...grid.params, points: undefined }, welds: t.figure.welds, active: t.figure.activeLayer,
                points: t.figure.points.map((p) => [p.n, p.layer, p.kind, p.arm, p.t, p.h]), canvas: window.drawCanvas.width,
                note: document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "" }; });
-    issues.push("joined corner snaps " + JSON.stringify([g2[1], g3[1], g3[3]]) + " " + JSON.stringify(why));
+    issues.push("corner snaps " + JSON.stringify([g2[1], g3[1]]) + " " + JSON.stringify(why));
   }
   if (grids !== 1) issues.push("one grid per figure: " + grids);
 

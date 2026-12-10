@@ -34,8 +34,7 @@
              press that changes nothing leaves no step.
      held    holdUndo(tabId, fn): steps asked for while fn runs are
              ignored. For an action made of other actions (Break
-             apart inserts several layers; the Parabola button
-             inserts and welds).
+             apart inserts several layers and welds them).
 
    The stacks (view state, not saved with the figure), in
    tabState.undo:

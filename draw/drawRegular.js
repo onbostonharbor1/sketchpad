@@ -64,12 +64,13 @@ import {  drawLines, drawParabs, drawNodes, drawLine, toRadians,
 
 /* createArms: the points along each line (the arms that get stitched), each trimmed by the truncate and
    shorten settings. Given a name, the lines are infrastructure (the lines Figures puts nails and welds on)
-   and each is noted as name + its number: "radial0", "radial1"... (draw/infrastructure.js). */
+   and each is noted as name + its number: "radial0", "radial1"... (draw/infrastructure.js). Given a list of
+   names, line i is noted as names[i]. */
 function createArms(thing, lines, name = null) {
   const arms = [];
   for (let i = 0; i < lines.length; i++) {
     const pts = ptsOnLine(thing, lines[i]);
-    if (name) noteArm(lineArm(name + i, thing, lines[i], pts));
+    if (name) noteArm(lineArm(Array.isArray(name) ? name[i] : name + i, thing, lines[i], pts));
     arms.push(changeLine(pts, thing.truncate, thing.shorten));
   }
   return arms;
@@ -126,6 +127,20 @@ function createParabs(thing, arms1, arms2) {
 function drawManyParabs(thing, parabs) {
   parabs.forEach((parab) => drawParab(thing, parab));
 }
+
+/* parabolaArms: a Parabola's two arms, start to corner (points[0] to points[1]) and corner to end (points[1]
+   to points[2]), each trimmed as createArms trims every arm. They are infrastructure: "arm1" and "arm2". */
+function parabolaArms(thing) {
+  const [start, corner, end] = thing.points.map((pt) => new Point(pt.x, pt.y));
+  return createArms(thing, [new Line(start, corner), new Line(corner, end)], ["arm1", "arm2"]);
+} // end parabolaArms
+
+/* drawParabola: Parabola: its two arms stitched point for point, the way the corners of a Regular Polygon or
+   an Inverse Star are, so a piece Break apart makes draws exactly what it came from. */
+function drawParabola(thing) {
+  const [arm1, arm2] = parabolaArms(thing);
+  drawParabs(thing, createParabs(thing, [arm1], [arm2]));
+} // end drawParabola
 
 /* drawAParab: stitches the corner made by two lines (line1 start to end, then line2) and draws it. */
 function drawAParab(thing, line1, line2) {
@@ -292,82 +307,45 @@ function drawInverseStar(thing) {
   // displayPoint(thing.midpoint);
 }
 
-/* ============================================================
-   regularPolygonParabolas(thing)
-   ------------------------------------------------------------
-   The parts drawRegularPolygon draws, as data instead of pixels
-   (Phase 7c, Break apart). One entry per parabola:
-     { line1: [start, end], line2: [start, end], steps }
-   Each line is the stretch of a polygon side that is actually stitched,
-   i.e. after Shorten/Trim have cut the arm, so a Parabola given these four
-   points and steps draws exactly the same stitches. Same nodes, lines
-   and arms as drawRegularPolygon; only the drawing is left out.
-   ============================================================ */
+/* regularPolygonParabolas: the corners drawRegularPolygon stitches, as data instead of pixels (Break apart):
+   one [start, corner, end] per corner, each side running from one node to the next. The points are the
+   untrimmed ones: a Parabola trims its arms as createArms does, so given the same Steps, Shorten and Trim
+   it draws exactly the same stitches. */
 function regularPolygonParabolas(thing) {
   const nodes = createNodes(thing);
-  const lines = createLinesFromNodesOuter(nodes);
-  const arms  = createArms(thing, lines);
+  const n = nodes.length;
   const parts = [];
-  for (let i = 0; i < arms.length; i++) {
-    const a = arms[i];
-    const b = arms[(i + 1) % arms.length];
-    parts.push({
-      line1:    [a[0], a[a.length - 1]],
-      line2:    [b[0], b[b.length - 1]],
-      steps: a.length - 1
-    });
-  }
+  for (let i = 0; i < n; i++) parts.push([nodes[i], nodes[(i + 1) % n], nodes[(i + 2) % n]]);
   return parts;
 } // end regularPolygonParabolas
 
 
-/* ============================================================
-   inverseStarParabolas(thing)
-   ------------------------------------------------------------
-   The parabolas drawInverseStar draws, as data instead of pixels (Break
-   apart, v1-finish item 7), in the same shape as
-   regularPolygonParabolas(). drawInverseStar stitches each spoke (centre
-   to node i) twice: once with the outer edge that starts at node i, and
-   once with the edge that ends there, run backwards. So there are two
-   parabolas per node. Same nodes, lines and arms as drawInverseStar;
-   only the drawing is left out.
-   ============================================================ */
+/* inverseStarParabolas: the corners drawInverseStar stitches, as data instead of pixels (Break apart), in the
+   same shape as regularPolygonParabolas(). Each spoke (centre to node i) is stitched twice: with the side from
+   node i to the next node, and with the side from node i back to the one before. So two per node. */
 function inverseStarParabolas(thing) {
-  const nodes  = createNodes(thing);
-  const spokes = createArms(thing, createLinesFromNodesMiddle(nodes, thing.midpoint));
-  const edges  = createArms(thing, createLinesFromNodesOuter(nodes));
-  // The same edges, each run from its far end, then shifted by one so
-  // spoke i meets the edge that ends at node i (as drawInverseStar does).
-  const backLines = createLinesFromNodesOuter(nodes).map((l) => new Line(l.end, l.start));
-  let back = createArms(thing, backLines);
-  back = [back[back.length - 1], ...back.slice(0, -1)];
-
+  const nodes = createNodes(thing);
+  const n = nodes.length;
+  const centre = thing.midpoint;
   const parts = [];
-  const add = (a, b) => {
-    // createParabs puts the shorter set of arms first; keep that order.
-    if (a.length > b.length) [a, b] = [b, a];
-    parts.push({ line1: [a[0], a[a.length - 1]], line2: [b[0], b[b.length - 1]], steps: a.length - 1 });
-  };
-  for (let i = 0; i < spokes.length; i++) add(spokes[i], edges[i]);
-  for (let i = 0; i < spokes.length; i++) add(spokes[i], back[i]);
+  for (let i = 0; i < n; i++) parts.push([centre, nodes[i], nodes[(i + 1) % n]]);
+  for (let i = 0; i < n; i++) parts.push([centre, nodes[i], nodes[(i - 1 + n) % n]]);
   return parts;
 } // end inverseStarParabolas
 
 
-/* parabolaPieces: what Break apart returns, from parts in the shape regularPolygonParabolas() and
-   inverseStarParabolas() give them: one Parabola per part, as [{ key, params }], key being the registry key.
-   Shorten and Trim are already built into the points and the step count, so the pieces start with none. */
+/* parabolaPieces: what Break apart returns, from corners in the shape regularPolygonParabolas() and
+   inverseStarParabolas() give them: one Parabola per corner, as [{ key, params }], key being the registry key,
+   with the original's Steps, Shorten, Trim, color and line width. Break apart then welds the pieces where
+   their handles meet (figureBreakApart.js). */
 function parabolaPieces(thing, parts) {
-  return parts.map((part) => ({
+  return parts.map((corner) => ({
     key: "parabola",
     params: {
-      line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
-      line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
-      line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
-      line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
-      steps:     part.steps,
-      truncate:  0,
-      shorten:   0,
+      points:    corner.map((pt) => ({ x: pt.x, y: pt.y })),
+      steps:     thing.steps,
+      truncate:  thing.truncate,
+      shorten:   thing.shorten,
       color:     thing.color,
       lineWidth: thing.lineWidth
     }
@@ -513,7 +491,7 @@ function drawRegularPolygonTouch(thing) {
 }
 
 export {
-    drawAParab,
+    drawAParab, drawParabola, parabolaArms,
     drawCircularParabola,
     circularParabolaLines,
     regularPolygonSides,

@@ -26,6 +26,8 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 - [ ] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): two red handles, at opposite corners; drag one: the rectangle stretches, the other corner and the angle stay. Rotation (°) turns it about its middle; Square makes the sides equal (the first corner stays); Steps sets the points on each side, every corner a point (9 December: two points and a rotation)
 - [ ] DC2 Inverse Star in a figure: green points and right-click welds on its spokes and sides, as before; Shorten moves them as before; Break apart still gives Parabolas (its lines now come from the recipe as it draws, 9 December)
 - [ ] DC3 Circular Parabola in a figure: green points and welds on a spoke and on the rim; with Shorten 3, a green point on a spoke keeps its place along the spoke (the spokes are now whole lines with the trimmed part marked, 9 December)
+- [ ] PB1 Parabola (Draw, the Parabola button, Insert...): three red handles, start, corner and end; drag the corner: both arms go with it. Trim Bottom and Shorten Top cut both arms (9 December: three points)
+- [ ] PB2 Break apart an Inverse Star (Shorten 3) and a Regular Polygon: the picture does not change; each piece is a Parabola with three handles; weld discs where the pieces meet (the star's centre and each node, the polygon's corners); drag a corner: the pieces welded there go with it; click a weld disc and press Delete: that piece comes free; Ctrl+Z puts the whole object back
 - [ ] DC4 Rectangle in a figure: a green point or weld on each of the four sides; Rotation and Square still move the corners (its sides now come from drawPolygon, 9 December)
 - [ ] TW1 Weld a Line (Steps 6) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
 - [ ] GR1 **While dragging a handle or a slider**: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
@@ -72,7 +74,6 @@ Copy, template lines, sliding a weld (TP7, TP8, TP12)
 Kept from before (reworded)
 - [ ] A1b Rectangle template, then a Parabola: drop a Parabola corner on a rectangle corner: "Welded."; drag the rectangle's other corners or move Size %: the Parabola rides
 - [ ] A1d Alt-drag an attached handle: "Pulled loose." and it moves freely; click a weld mark and press Delete: "Weld removed."
-- [ ] A2a Parabola button: its corner is joined (a weld disc there); drag the corner: both arms go together. Alt-drag the corner, or click its weld disc and press Delete, to part them; Draw's Parabola and the Insert panel's are not joined
 - [ ] A2b Template... > Guides > Alignment grid: grey lines over the whole canvas; its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it
 - [ ] A2c With the grid showing, drag a handle of another layer near an intersection: it snaps there while you drag; Snap: to lines snaps to the nearer line instead; Snap: off stops snapping
 - [ ] A2d Hold Shift while dragging: the handle moves freely; the arrow keys nudge without snapping

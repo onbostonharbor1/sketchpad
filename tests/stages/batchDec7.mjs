@@ -6,8 +6,8 @@
      - S42 points on Circular Parabola, its Multi, Chords in Ellipse
        and Pursuit
      - S41 resizing a layer by a corner of its bounding box, and undo
-     - S39 joining two points of one object: a loose Parabola corner,
-       two of its arms crossing; the join follows a later drag
+     - S39 joining two points of one object: a Parabola's corner; the
+       join follows a later drag
      - S13 no style.display outside ui/visibility.js
      - S14 #categories and #drawControls are index.html's own elements
    It starts and ends on the Figures tab.
@@ -100,23 +100,21 @@ export async function run({ page, problems, newFigure }) {
     const { snapshotWeldMembers, propagateAfterChange } = await import("/ui/figures/figureWeldMove.js");
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
-    const parabola = (l1a, l1b, l2a, l2b) => insertLayer(tab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
-      line1_pt1: l1a, line1_pt2: l1b, line2_pt1: l2a, line2_pt2: l2b, points: [], steps: 20, truncate: 0, shorten: 0 } });
-    parabola({ x: 100, y: 200 }, { x: 300, y: 200 }, { x: 300, y: 200 }, { x: 300, y: 350 });      // a loose corner
+    // Since 9 December a Parabola is three points, so its arms meet at one corner handle and cannot cross:
+    // the corner is the one place two of its points can be joined.
+    insertLayer(tab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
+      points: [{ x: 100, y: 200 }, { x: 300, y: 200 }, { x: 300, y: 350 }], steps: 20, truncate: 0, shorten: 0 } });
     const corner = weldAtClick(tab, 300, 200, 8).message;
-    parabola({ x: 100, y: 500 }, { x: 500, y: 500 }, { x: 305, y: 400 }, { x: 305, y: 700 });      // arms crossing near (305, 500)
-    const crossing = weldAtClick(tab, 305, 500, 8).message;
-    const p = t.instances[1].params;
-    const snap = snapshotWeldMembers(t.figure, 1);
+    const p = t.instances[0].params;
+    const snap = snapshotWeldMembers(t.figure, 0);
     p.points[0] = { x: p.points[0].x, y: p.points[0].y + 40 };
-    t.instances[1].update(p);
+    t.instances[0].update(p);
     redrawFigure(tab);
-    propagateAfterChange(tab, 1, snap, 0);
-    return { corner, crossing, welds: t.figure.welds.length, apart: unmetWelds(t.figure).size };
+    propagateAfterChange(tab, 0, snap, 0);
+    return { corner, welds: t.figure.welds.length, apart: unmetWelds(t.figure).size };
   });
-  if (!/Corner joined/.test(joined.corner)) say("S39 a loose corner did not join: " + joined.corner);
-  if (!/Joined: two points/.test(joined.crossing)) say("S39 two crossing arms of one Parabola did not join: " + joined.crossing);
-  if (joined.welds !== 2) say("S39 expected two welds, found " + joined.welds);
+  if (!/Corner joined|Joined/.test(joined.corner)) say("S39 the corner did not join: " + joined.corner);
+  if (joined.welds !== 1) say("S39 expected one weld, found " + joined.welds);
   if (joined.apart !== 0) say("S39 the join did not follow a drag of the same Parabola");
 
   /* ---- S13 and S14: in the files ---- */

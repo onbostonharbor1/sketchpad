@@ -283,12 +283,15 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
    endIsHeld(tabState, layerIndex, h, layerMoved, skipN)
    True if handle h of the layer must stay where it is while one of
    its arms bends (S37): it has already moved this pass, another of
-   the layer's own handles sits on it (a Parabola's corner: moving one
-   of the two would split the corner), or a welded point of the layer
+   the layer's own handles sits on it, or a welded point of the layer
    sits on it. skipN: the point being moved, whose own weld does not
-   hold it.
+   hold it. armId: the arm that is bending; given it, h is also held
+   when it is an end of another of the layer's arms that is welded
+   partway along (9 December: a Parabola's corner is one handle, the
+   end of both arms, so moving it to bend one arm would carry a weld
+   on the other off its place).
    ------------------------------------------------------------ */
-function endIsHeld(tabState, layerIndex, h, layerMoved, skipN = null) {
+function endIsHeld(tabState, layerIndex, h, layerMoved, skipN = null, armId = null) {
   if (layerMoved && layerMoved.handles.has(h)) return true;
   const figure   = tabState.figure;
   const instance = tabState.instances?.[layerIndex];
@@ -303,6 +306,13 @@ function endIsHeld(tabState, layerIndex, h, layerMoved, skipN = null) {
       if (m.layer !== layerIndex || m.n === skipN) continue;
       const p = pointByN(figure, m.n);
       if (p && memberHandle(tabState, p) === h) return true;
+    }
+  }
+  if (armId !== null) {
+    for (const other of instance.infrastructure?.() || []) {
+      if (other.id === armId || other.points) continue;
+      const isEnd = findHandleIndex(instance, other.a) === h || findHandleIndex(instance, other.b) === h;
+      if (isEnd && heldOnArm(tabState, layerIndex, other, -1).length > 0) return true;
     }
   }
   return false;
@@ -382,10 +392,10 @@ function fitTwoWelds(tabState, first, second, secondTarget) {
     const arm = instance.infrastructure?.().find((a) => a.id === first.arm);
     const ia  = arm && !arm.points ? findHandleIndex(instance, arm.a) : -1;
     const ib  = arm && !arm.points ? findHandleIndex(instance, arm.b) : -1;
-    if (ia >= 0 && ib >= 0 && !endIsHeld(tabState, first.layer, ia, null, first.n) &&
-        !endIsHeld(tabState, first.layer, ia, null, second.n) &&
-        !endIsHeld(tabState, first.layer, ib, null, first.n) &&
-        !endIsHeld(tabState, first.layer, ib, null, second.n) &&
+    if (ia >= 0 && ib >= 0 && !endIsHeld(tabState, first.layer, ia, null, first.n, arm.id) &&
+        !endIsHeld(tabState, first.layer, ia, null, second.n, arm.id) &&
+        !endIsHeld(tabState, first.layer, ib, null, first.n, arm.id) &&
+        !endIsHeld(tabState, first.layer, ib, null, second.n, arm.id) &&
         heldOnArm(tabState, first.layer, arm, first.t).filter((t) => Math.abs(t - second.t) > 1e-6).length === 0) {
       const s = first.t, t = second.t;
       const D  = { x: (B2.x - A2.x) / (t - s), y: (B2.y - A2.y) / (t - s) };
@@ -473,8 +483,8 @@ function planBend(tabState, layerIndex, arm, t, at, layerMoved, skipN = null) {
   const B = applyTransform(xform, arm.b);
   const ia = findHandleIndex(instance, arm.a);
   const ib = findHandleIndex(instance, arm.b);
-  const aFree = ia >= 0 && !endIsHeld(tabState, layerIndex, ia, layerMoved, skipN);
-  const bFree = ib >= 0 && !endIsHeld(tabState, layerIndex, ib, layerMoved, skipN);
+  const aFree = ia >= 0 && !endIsHeld(tabState, layerIndex, ia, layerMoved, skipN, arm.id);
+  const bFree = ib >= 0 && !endIsHeld(tabState, layerIndex, ib, layerMoved, skipN, arm.id);
   const held  = heldOnArm(tabState, layerIndex, arm, t);
 
   // Already welded partway along: pivot-stretch about that point, or nothing.
@@ -526,8 +536,8 @@ export function whyNoBend(tabState, layerIndex, armId, t) {
   if (held.length > 1) return "its line is already welded at two places along it";
   const ia = findHandleIndex(instance, arm.a);
   const ib = findHandleIndex(instance, arm.b);
-  const aFree = ia >= 0 && !endIsHeld(tabState, layerIndex, ia, null);
-  const bFree = ib >= 0 && !endIsHeld(tabState, layerIndex, ib, null);
+  const aFree = ia >= 0 && !endIsHeld(tabState, layerIndex, ia, null, null, arm.id);
+  const bFree = ib >= 0 && !endIsHeld(tabState, layerIndex, ib, null, null, arm.id);
   if (held.length === 1 && !(aFree && bFree)) {
     return "its line is welded partway along and an end is held, so it cannot turn and stretch about that weld";
   }

@@ -10,30 +10,7 @@
     "clearance": 4.76
   },
   "nextPoint": 3,
-  "points": [
-    {
-      "n": 1,
-      "kind": "anchored",
-      "layer": 1,
-      "arm": "arm1",
-      "t": 1,
-      "x": 50,
-      "y": 350,
-      "dx": 0,
-      "dy": 0
-    },
-    {
-      "n": 2,
-      "kind": "anchored",
-      "layer": 1,
-      "arm": "arm2",
-      "t": 0,
-      "x": 50,
-      "y": 350,
-      "dx": 0,
-      "dy": 0
-    }
-  ],
+  "points": [],
   "layers": [
     {
       "kind": "draw",
@@ -77,22 +54,6 @@
       "visible": true,
       "color": "#2471a3",
       "params": {
-        "line1_pt1": {
-          "x": 50,
-          "y": 50
-        },
-        "line1_pt2": {
-          "x": 50,
-          "y": 350
-        },
-        "line2_pt1": {
-          "x": 50,
-          "y": 350
-        },
-        "line2_pt2": {
-          "x": 350,
-          "y": 350
-        },
         "steps": 20,
         "truncate": 0,
         "shorten": 0,
@@ -108,19 +69,7 @@
             "y": 350
           },
           {
-            "x": 50,
-            "y": 200
-          },
-          {
-            "x": 50,
-            "y": 350
-          },
-          {
             "x": 350,
-            "y": 350
-          },
-          {
-            "x": 200,
             "y": 350
           }
         ]
@@ -177,18 +126,5 @@
     0
   ],
   "activeLayer": 2,
-  "welds": [
-    {
-      "members": [
-        {
-          "layer": 1,
-          "n": 1
-        },
-        {
-          "layer": 1,
-          "n": 2
-        }
-      ]
-    }
-  ]
+  "welds": []
 }

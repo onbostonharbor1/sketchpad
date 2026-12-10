@@ -44,8 +44,7 @@ export async function run({ page, problems, newFigure }) {
   const parabola = (a, corner, b) => page.evaluate(async ([a, corner, b]) => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
     insertLayer(uiState.figures.activeSubtab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
-      line1_pt1: a, line1_pt2: corner, line2_pt1: { ...corner }, line2_pt2: b, points: [],
-      steps: 20, truncate: 0, shorten: 0 } });       // set, not taken from the registry, which other stages may have changed
+      points: [a, corner, b], steps: 20, truncate: 0, shorten: 0 } });       // set, not taken from the registry, which other stages may have changed
   }, [a, corner, b]);
   const state = () => page.evaluate(() => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab], f = t.figure;
@@ -165,8 +164,8 @@ export async function run({ page, problems, newFigure }) {
   let p1 = await params(0);
   if (s.welds.length !== 2) say("the second join did not bend and weld: " + JSON.stringify(s.welds) + " note: " + s.note);
   if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the bending join shifted a layer: " + JSON.stringify(s.tx));
-  if (!near(p1.line2_pt2.x, 500) || !near(p1.line2_pt2.y, 707.69)) say("layer 1's far end did not bend to (500, 707.69): " + JSON.stringify(p1.line2_pt2));
-  if (!near(p1.line1_pt2.x, 500) || !near(p1.line1_pt2.y, 400)) say("layer 1's corner moved: " + JSON.stringify(p1.line1_pt2));
+  if (!near(p1.points[2].x, 500) || !near(p1.points[2].y, 707.69)) say("layer 1's far end did not bend to (500, 707.69): " + JSON.stringify(p1.points[2]));
+  if (!near(p1.points[1].x, 500) || !near(p1.points[1].y, 400)) say("layer 1's corner moved: " + JSON.stringify(p1.points[1]));
   if (!/Welded/.test(s.note)) say("bending join note: " + s.note);
 
   // Slide the first weld along layer 1's line (horizontal) to the nail nearest
@@ -177,7 +176,7 @@ export async function run({ page, problems, newFigure }) {
   s = await state();
   const p2 = await params(1);
   if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the slide shifted a layer: " + JSON.stringify(s.tx));
-  if (!near(p2.line1_pt1.x, 383) || !near(p2.line1_pt1.y, 200)) say("layer 2's arm1 did not bend to (383, 200): " + JSON.stringify(p2.line1_pt1));
+  if (!near(p2.points[0].x, 383) || !near(p2.points[0].y, 200)) say("layer 2's arm1 did not bend to (383, 200): " + JSON.stringify(p2.points[0]));
   if (await apart()) say("the slide left a weld apart");
   const weldPt = s.points.find((p) => p.layer === 1 && p.arm === "arm1");
   if (!weldPt || !near(weldPt.x, 343) || !near(weldPt.y, 400)) say("weld point not at (343, 400): " + JSON.stringify(weldPt));
@@ -188,15 +187,15 @@ export async function run({ page, problems, newFigure }) {
   // y = 400 + 225 / 0.65 = 746.15) instead of shifting.
   await page.evaluate(async () => { const { selectLayer } = await import("/ui/figures/figureLayers.js"); selectLayer(uiState.figures.activeSubtab, 0); });
   await page.waitForTimeout(200);
-  const endBefore = (await params(1)).points[4];
+  const endBefore = (await params(1)).points[2];
   await pull(703, 600, 703, 650);
   s = await state();
-  const endAfter = (await params(1)).points[4];
+  const endAfter = (await params(1)).points[2];
   p1 = await params(0);
   if (s.active !== 1) say("pressing layer 2's handle did not choose layer 2: active " + s.active);
   if (!(Math.abs(endAfter.y - endBefore.y - 50) < 2)) say("the other layer's handle did not drag: " + JSON.stringify([endBefore, endAfter]));
   if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the drag shifted a layer: " + JSON.stringify(s.tx));
-  if (!(Math.abs(p1.line2_pt2.y - 746.15) < 2)) say("layer 1's arm2 did not bend with the drag: " + JSON.stringify(p1.line2_pt2));
+  if (!(Math.abs(p1.points[2].y - 746.15) < 2)) say("layer 1's arm2 did not bend with the drag: " + JSON.stringify(p1.points[2]));
   if (await apart()) say("the drag left a weld apart");
 
   // Click a weld disc to select it; Delete removes that weld and its points.
@@ -221,12 +220,13 @@ export async function run({ page, problems, newFigure }) {
 
   // S37 and the second 7 December batch: layer 2's arm1 runs diagonally (300,
   // 300) to (600, 600), crossing layer 1's arm1 at (400, 400) and its arm2 at
-  // (500, 500). Weld the first crossing (layer 2 shifts by (-5, -5)), then
-  // right-click the second. Layer 2 cannot come: its arm would have to bend
-  // about the first weld with its corner held. Until 7 December that was
-  // refused; now each layer is tried as the one that stays, so layer 2 stays
-  // and layer 1's arm2 bends about its corner to meet it. Both welds hold and
-  // layer 2 does not change.
+  // (500, 500). Weld the first crossing, then right-click the second. Until
+  // 9 December layer 2's corner was two handles held together, so its arm could
+  // not turn about the first weld and layer 1 bent instead. A Parabola's corner
+  // is one handle now, so layer 1 (chosen, so drawn on top) stays and layer 2's
+  // arm1 turns and stretches about the first weld, its arm2 coming with the
+  // corner. Either way: both welds hold, no layer shifts, and layer 1 does not
+  // change.
   await newFigure();
   await parabola({ x: 100, y: 400 }, { x: 500, y: 400 }, { x: 500, y: 700 });
   await parabola({ x: 300, y: 300 }, { x: 600, y: 600 }, { x: 800, y: 600 });
@@ -236,12 +236,13 @@ export async function run({ page, problems, newFigure }) {
   s = await state();
   if (s.welds.length !== 1) say("diagonal: the first join failed: " + s.note);
   const before3 = await state();
-  const p3 = await params(1);
+  const p3 = await params(0);
   await click(500, 500, { button: "right" });
   s = await state();
-  if (s.welds.length !== 2 || !/^Welded/.test(s.note)) say("diagonal: the second join did not weld by bending layer 1: " + JSON.stringify(s.welds) + " " + s.note);
+  if (s.welds.length !== 2 || !/^Welded/.test(s.note)) say("diagonal: the second join did not weld by bending: " + JSON.stringify(s.welds) + " " + s.note);
   if (JSON.stringify(s.tx) !== JSON.stringify(before3.tx)) say("diagonal: the join shifted a layer: " + JSON.stringify(s.tx));
-  if (JSON.stringify(await params(1)) !== JSON.stringify(p3)) say("diagonal: the join changed layer 2, which should have stayed");
+  const p3after = await params(0);
+  if (JSON.stringify(p3after) !== JSON.stringify(p3)) say("diagonal: the join changed layer 1, which should have stayed: " + JSON.stringify([p3.points, p3after.points]));
   if (await apart()) say("diagonal: a weld came apart");
 
   for (const i of issues) problems.push("[interaction] " + i);

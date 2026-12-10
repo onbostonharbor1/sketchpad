@@ -249,9 +249,9 @@ const insertObject = (key) => page.evaluate((key) => {
   if (!item) throw new Error("Insert Object menu has no " + key);
   item.click();
 }, key);
-// A Parabola with its corner not joined, as the Insert panel makes it. The
-// Parabola button's parabola has its corner welded (2026-12-04, tested in
-// the templates stage); the older stages count discs and welds from none.
+// A Parabola inserted directly, as the Insert panel makes it. (Before 9
+// December the Parabola button welded its corner; its corner is one handle
+// now.) The older stages count discs and welds from none.
 const plainParabola = () => page.evaluate(async () => {
   const { insertLayer } = await import("/ui/figures/figureLayers.js");
   insertLayer(uiState.figures.activeSubtab, "parabola");
@@ -629,6 +629,10 @@ for (const setup of [
   if (!before.some(v => v !== 0)) problems.push(`[7c ${setup.name}] the polygon drew nothing, so the comparison proves nothing`);
   const d = diffCount(before, after);
   if (d > 0) problems.push(`[7c ${setup.name}] the picture changed: ${d} channel values differ`);
+  // Welded where they meet (9 December): each corner of the polygon is the start of one piece, the corner
+  // of the next and the end of the one after, so one weld of three at each.
+  const pieceWelds = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).map((w) => w.members.length));
+  if (pieceWelds.length !== setup.nodes || pieceWelds.some((n) => n !== 3)) problems.push(`[7c ${setup.name}] welds where the pieces meet: ${JSON.stringify(pieceWelds)}`);
 }
 
 stage = "7c not offered";
@@ -857,8 +861,7 @@ stage = "8 point disappears with its arm, taking its weld with it";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });   // layer 0
 await insertExact("parabola", {                             // layer 1, arm1 start coincides with layer 0's pt1
-  line1_pt1: { x: 200, y: 200 }, line1_pt2: { x: 200, y: 500 },
-  line2_pt1: { x: 200, y: 500 }, line2_pt2: { x: 500, y: 500 }
+  points: [{ x: 200, y: 200 }, { x: 200, y: 500 }, { x: 500, y: 500 }]
 });
 await page.waitForTimeout(300);
 await rightClickAt(200, 200);
@@ -870,29 +873,24 @@ w = await welds();
 if (w.length !== 0) problems.push("[8 disappear] the weld should have dissolved with its vanished member: " + JSON.stringify(w));
 if ((await points()).length !== 0) problems.push("[8 disappear] the points should have gone, not just the weld: " + JSON.stringify(await points()));
 
-stage = "8 corner tie (a Parabola's two corner handles are separate fields)";
+stage = "8 corner tie (a weld at a Parabola's corner takes in both its arms)";
 await newFigure();
-// Layer 0: a Parabola whose corner (line1_pt2 == line2_pt1) sits at 200,200.
-await insertExact("parabola", {
-  line1_pt1: { x: 50, y: 50 },   line1_pt2: { x: 200, y: 200 },
-  line2_pt1: { x: 200, y: 200 }, line2_pt2: { x: 350, y: 350 }
-});
+// Layer 0: a Parabola whose corner sits at 200,200.
+await insertExact("parabola", { points: [{ x: 50, y: 50 }, { x: 200, y: 200 }, { x: 350, y: 350 }] });
 // Layer 1: a Line starting at the same spot.
 await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 500 } });
 await page.waitForTimeout(300);
 
 await rightClickAt(200, 200);
 w = await welds();
-// The weld must take in both of the Parabola's corner handles (line1_pt2 and
-// line2_pt1), or welding the Line to just one of them would split the
-// Parabola's own corner the moment the weld moves it.
-if (w.length !== 1 || w[0].members.length !== 3) problems.push("[8 corner] weld should have three members (both corner handles, plus the line): " + JSON.stringify(w));
+// The weld takes in the point on each of the Parabola's arms there (arm1's end and arm2's start), plus the
+// Line's end.
+if (w.length !== 1 || w[0].members.length !== 3) problems.push("[8 corner] weld should have three members (both arms' points, plus the line): " + JSON.stringify(w));
 
 await pickLayer(1);
 await dragTo(200, 200, 250, 260);                           // drag the Line's end, the weld's driving end
 let pp = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params);
-if (Math.abs(pp.line1_pt2.x - 250) > 1 || Math.abs(pp.line1_pt2.y - 260) > 1) problems.push("[8 corner] line1_pt2 did not follow: " + JSON.stringify(pp.line1_pt2));
-if (Math.abs(pp.line2_pt1.x - 250) > 1 || Math.abs(pp.line2_pt1.y - 260) > 1) problems.push("[8 corner] line2_pt1 did not follow -- the Parabola's own corner split: " + JSON.stringify(pp.line2_pt1));
+if (Math.abs(pp.points[1].x - 250) > 1 || Math.abs(pp.points[1].y - 260) > 1) problems.push("[8 corner] the corner did not follow: " + JSON.stringify(pp.points[1]));
 
 stage = "8 right-click never drags a handle or makes a point";
 // Found in real use: a right-press on a handle grabbed it (hand jitter
@@ -1820,29 +1818,14 @@ let q0 = await params(0);
 if (Math.abs(q0.pt1.x - 240) > 1 || Math.abs(q0.pt1.y - 220) > 1 || Math.abs(q0.pt2.x - 440) > 1 || Math.abs(q0.pt2.y - 420) > 1)
   problems.push("[8 next handle disc] layer 0 did not slide with its midpoint: " + JSON.stringify([q0.pt1, q0.pt2]));
 
-stage = "8 next: a Parabola's corner handle dropped on its own twin ties the corner";
+// W1 (rewritten 9 December): a Parabola's corner is one handle, so dragging it moves both arms at once, in one
+// jump and a pixel at a time, and the two ends stay where they are. (The stages that tied two corner handles
+// together went with the second handle.)
+stage = "W1 corner";
 await newFigure();
-await insertExact("parabola", {
-  line1_pt1: { x: 50, y: 50 },   line1_pt2: { x: 200, y: 200 },
-  line2_pt1: { x: 230, y: 230 }, line2_pt2: { x: 350, y: 350 }
-});
+await insertExact("parabola", { points: [{ x: 100, y: 400 }, { x: 100, y: 100 }, { x: 400, y: 100 }] });
 await page.waitForTimeout(300);
-await dragTo(230, 230, 204, 203);
-let pq = await params(0);
-if (!near(pq.line2_pt1.x, 200) || !near(pq.line2_pt1.y, 200)) problems.push("[8 next corner] line2_pt1 did not snap: " + JSON.stringify(pq.line2_pt1));
-w = await welds();
-if (w.length !== 1 || w[0].members.length !== 2 || w[0].members.some(m => m.layer !== 0)) problems.push("[8 next corner] expected a same-layer weld of two: " + JSON.stringify(w));
-
-// W1: a tied corner stays together when dragged, in one jump and a pixel at a time. (The corner
-// is away from the layer's centroid, which would otherwise take the drag.)
-stage = "W1 tied corner";
-await newFigure();
-await insertExact("parabola", {
-  line1_pt1: { x: 100, y: 400 }, line1_pt2: { x: 100, y: 100 },
-  line2_pt1: { x: 130, y: 130 }, line2_pt2: { x: 400, y: 100 }
-});
-await page.waitForTimeout(300);
-await dragTo(130, 130, 104, 103);                       // tie the corner
+let pq;
 for (const [what, from, to, steps] of [["dragged", [100, 100], [180, 60], 8], ["dragged slowly", [180, 60], [183, 60], 20]]) {
   const r = await rect();
   const sx = (x) => r[0] + x * r[2] / 800, sy = (y) => r[1] + y * r[3] / 800;
@@ -1852,10 +1835,9 @@ for (const [what, from, to, steps] of [["dragged", [100, 100], [180, 60], 8], ["
   await page.mouse.up();
   await page.waitForTimeout(200);
   pq = await params(0);
-  const a = pq.line1_pt2, c = pq.line2_pt1;
-  if (Math.hypot(a.x - c.x, a.y - c.y) > 0.5 || Math.hypot(a.x - to[0], a.y - to[1]) > 1.5
-      || !near(pq.line1_pt1.x, 100) || !near(pq.line2_pt2.x, 400)) {
-    problems.push(`[W1 tied corner ${what}] ` + JSON.stringify([pq.line1_pt1, a, c, pq.line2_pt2]));
+  const [start, corner, end] = pq.points;
+  if (Math.hypot(corner.x - to[0], corner.y - to[1]) > 1.5 || !near(start.x, 100) || !near(end.x, 400)) {
+    problems.push(`[W1 corner ${what}] ` + JSON.stringify(pq.points));
   }
 }
 
@@ -1946,7 +1928,7 @@ if (Math.max(imageInfo.w, imageInfo.h) !== 4000 || imageInfo.nails !== 3 || imag
   problems.push("[snagit image] " + JSON.stringify({ imageInfo, downloadName, questions: printDialogs }));
 }
 await newFigure();
-await insertExact("parabola", { line1_pt1: { x: 100, y: 100 }, line1_pt2: { x: 100, y: 300 }, line2_pt1: { x: 100, y: 300 }, line2_pt2: { x: 300, y: 300 } });
+await insertExact("parabola", { points: [{ x: 100, y: 100 }, { x: 100, y: 300 }, { x: 300, y: 300 }] });
 const ends = await page.evaluate(async () => {
   const m = await import("/ui/figures/figureImage.js");
   const r = m.nailsOf(uiState.figures.tabs[uiState.figures.activeSubtab]);
@@ -2044,6 +2026,11 @@ for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shorten
   if (!before.some((v) => v !== 0)) problems.push(`[break apart inverse star ${setup.name}] drew nothing`);
   const d = diffCount(before, after);
   if (d > 0) problems.push(`[break apart inverse star ${setup.name}] the picture changed: ${d} channel values differ`);
+  // Welded where they meet (9 December): every piece at the centre, and four at each node (the two on its
+  // spoke have their corner there; one on each neighbouring spoke ends there).
+  const pieceWelds = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).map((w) => w.members.length).sort((a, b) => b - a));
+  const wantWelds = [2 * setup.nodes, ...Array(setup.nodes).fill(4)];
+  if (JSON.stringify(pieceWelds) !== JSON.stringify(wantWelds)) problems.push(`[break apart inverse star ${setup.name}] welds where the pieces meet: ${JSON.stringify(pieceWelds)}`);
 }
 
 /* Break apart for Pursuit (temp), picture unchanged: as inserted, and with the centre moved. */

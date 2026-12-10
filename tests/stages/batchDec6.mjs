@@ -72,8 +72,7 @@ export async function run({ page, problems, newFigure }) {
   await page.evaluate(async () => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
     insertLayer(uiState.figures.activeSubtab, "parabola", { params: { ...structuredClone(window.drawRegistry.parabola.params),
-      line1_pt1: { x: 100, y: 400 }, line1_pt2: { x: 500, y: 400 }, line2_pt1: { x: 500, y: 400 }, line2_pt2: { x: 500, y: 700 },
-      points: [], steps: 20, truncate: 0, shorten: 0 } });
+      points: [{ x: 100, y: 400 }, { x: 500, y: 400 }, { x: 500, y: 700 }], steps: 20, truncate: 0, shorten: 0 } });
   });
   await page.waitForTimeout(300);
   // The plus over the nail at (260, 400): 9 px to the right of it is now inside the plus.

@@ -148,7 +148,8 @@ path), say so and let him decide.
   `attachPoints()`. Since Phase A4 a scaffold attaches by right-click like anything else; a handle dropped on another
   handle (a scaffold's corner included) welds (`weldHandleDrop`, `findDropTarget`); followers cascade
   (`propagateAfterChange`); Alt-drag pulls loose. Barry will respecify templates. The interactor's `snapPoint` hook
-  gives the alignment grid its snapping (Shift drags freely). The Parabola button inserts with its corner welded.
+  gives the alignment grid its snapping (Shift drags freely). A Parabola is three points (start, corner, end; 9 December), so its corner is one handle; Break apart welds
+  its pieces where their handles meet (`figureBreakApart.js`).
 - Layer transform (`draw/drawTransform.js`): each figure layer has `transform {angle, tx, ty}`, plus `scale` once resized by a box corner (S41; none means 1). Objects draw in
   object space; `drawLine` maps through `drawState.transform` (null outside a figure layer) and notes
   `drawState.bounds`. Anything that shows or hits a handle or point maps through the same transform
