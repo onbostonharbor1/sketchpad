@@ -104,6 +104,7 @@ import {
 import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
 import { showWeldNotice } from "./figurePointer.js";
 import { rememberForUndo } from "./figureUndo.js";
+import { midpoint } from "/draw/drawUtilities.js";
 // figureDraw.js imports this file too; redrawFigure is only used inside a
 // function body, after every module has loaded, so the loop is harmless.
 import { redrawFigure } from "./figureDraw.js";
@@ -228,8 +229,7 @@ function newBoundsBox() {
 // finish: the geometry object, with the middles of the four sides added.
 function finish(center, corners, stemFrom, handle) {
   const sides = corners.map((p, k) => {
-    const q = corners[(k + 1) % 4];
-    return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+    return midpoint(p, corners[(k + 1) % 4]);
   });
   return { center, corners, sides, stemFrom, handle };
 } // end finish
