@@ -35,7 +35,6 @@ window.drawRegistry_line = {
     steps:     15,       // S38: pieces along the line, so 16 points, ends included (since 8 December: with only its ends a
                          // Line has nothing to weld to where it crosses something)
     scale:     1,        // S38: Size, a one-time move of the ends (back to 1 when opened)
-    rotate:    0,        // S38: Turn in degrees, likewise (back to 0)
     points:    [] // [0]=pt1, [1]=pt2, [2]=midpoint for the overlay system
   },
 

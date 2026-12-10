@@ -36,7 +36,6 @@ window.drawRegistry_linkedCircles = {
     radius:     100,
     steps:   10,
     color:      "#0000ff",
-    lineWidth:  1,
     points:     [] // The interaction layer holds a reference to THIS specific array
   },
 

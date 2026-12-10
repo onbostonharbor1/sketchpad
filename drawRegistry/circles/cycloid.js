@@ -35,11 +35,7 @@ window.drawRegistry_cycloid = {
       midpoint:    { x: 300, y: 300 },
       radius:      250,
       numNodes:    240,
-      numCycloids: 2,
-      xScale:      1,
-      yScale:      1,
       color:       "blue",
-      lineWidth:   1,
       points:      [] // Integrated for canvas overlay interaction
     },
 

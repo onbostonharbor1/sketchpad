@@ -29,9 +29,7 @@ window.drawRegistry_radiate = {
 
   interactive: true,
   params: {
-    steps:     20,
     color:     "#0044cc",
-    lineWidth: 1,
     // points mapping: [0]: radialPt, [1]: start, [2]: end, [3]: midpoint
     points:    []
   },

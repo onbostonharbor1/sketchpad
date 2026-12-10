@@ -20,13 +20,10 @@ window.drawRegistry_circularParabolaMulti = {
     interactive: true,
     params: {
         midpoint:  { x: 400, y: 350 }, // The 'Anchor'
-        radius:    200,                // Internal size (Slider controlled)
         drift:     0,                  // Calculated distance
         numNodes:  6,
-        steps:     20,
         rotate:    0,
         color:     "blue",
-        lineWidth: 1,
         points:    []                  // [0] = Center, [1] = Drift Handle
     },
 

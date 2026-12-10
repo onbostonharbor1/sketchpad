@@ -108,7 +108,6 @@ export function makeRingObject(spec) {
       spacingStrength: 0,                  // S28: 0 lays the points as before
       spacingCentre:   180,                // degrees round from the first point where they are closest
       color:     "#0044cc",
-      lineWidth: 1,
       ...(spec.params || {}),
       points:    []
     },

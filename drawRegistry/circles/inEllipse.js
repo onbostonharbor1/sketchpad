@@ -39,14 +39,12 @@ window.drawRegistry_inEllipse = {
   params: {
     midpoint: { x: 300, y: 150 },
     color: "blue",
-    lineWidth: 1,
     ellipse: { a: 500, b: 250 },
     numNodes: 120,
     chordLength: 20,
     startSkip: 0,
     endSkip: 0,
     withinCirc: TAPER,
-    rotate: 0,
     spacingStrength: 0,      // S15: 0 lays the nodes evenly
     spacingCentre: 180,      // degrees round from the start where they are closest
     taperSmooth: 0,          // S32: 0 straight taper ramps (as before), 1 an S-curve

@@ -31,11 +31,7 @@ window.drawRegistry_parabola = {
     line1_pt2: { x: 50,  y: 350 },
     line2_pt1: { x: 50,  y: 350 },
     line2_pt2: { x: 350, y: 350 },
-    steps:     20,
-    truncate:  0,
-    shorten:   0,
     color:     "#008800",
-    lineWidth: 1,
     points:    [] // The interaction layer monitors this array
   },
 

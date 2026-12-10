@@ -12,6 +12,8 @@
 //                   (Show Script, Notes, Reset and Save as Pattern use it)
 // A file in a category folder that is not imported in main.js is listed by
 // the glob but has no entry, so nothing happens.
+import { StringThing } from "../classes/classes.js";
+
 window.drawRegistry = Object.assign(
   {},
   {
@@ -54,4 +56,18 @@ for (const relative of Object.keys(registryFiles)) {
   if (!entry) continue;
   entry.category = category;
   entry.file     = "/drawRegistry/" + category + "/" + fileName;
+}
+
+
+// Defaults (9 December, Barry: a definition gives only its differences). A
+// setting an object has a control for, but does not list in its params, starts
+// at StringThing's default (classes/classes.js), so no object has to repeat a
+// default to make its slider work.
+const stringThingDefaults = new StringThing({});
+for (const entry of Object.values(window.drawRegistry)) {
+  if (!entry || !entry.params) continue;
+  for (const key of Object.keys(entry.controls || {})) {
+    if (key in entry.params || !(key in stringThingDefaults)) continue;
+    entry.params[key] = structuredClone(stringThingDefaults[key]);
+  }
 }

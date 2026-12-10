@@ -35,10 +35,7 @@ window.drawRegistry_mysticRoseEllipse = {
       midpoint:  { x: 300, y: 200 },
       numNodes:  20,
       ellipse:   { a: 400, b: 300 },
-      xScale:    1,
-      yScale:    1,
       color:     "blue",
-      lineWidth: 1,
       points:    [] // For the canvas overlay system
     },
 

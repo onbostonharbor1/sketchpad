@@ -31,12 +31,7 @@ window.drawRegistry_regularPursuit = {
 	midpoint: { x: 300, y: 300 },   // converted to Point in init()
 	radius:   150,
 	numNodes: 5,
-	steps:    20,
-	rotate:   0,
-	xScale:   1,
-	yScale:   1,
 	color:    "blue",
-	lineWidth: 1,
 	points:   []   // [0] the centre handle (v1-finish item 11; was a point picker)
     },
 

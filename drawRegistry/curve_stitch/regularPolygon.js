@@ -33,13 +33,7 @@ window.drawRegistry_regularPolygon = {
   params: {
     radius:    300,
     numNodes:  5,
-    steps:     20,
-    rotate:    0,
-    shorten:   0,
-    xScale:    1,
-    yScale:    1,
     color:     "blue",
-    lineWidth: 1,
     // [0]: midpoint handle
     points:    []
   },

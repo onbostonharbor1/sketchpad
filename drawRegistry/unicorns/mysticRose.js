@@ -33,12 +33,8 @@ window.drawRegistry_mysticRose = {
     interactive:  true,
     params: {
       midpoint:  { x: 300, y: 300 },
-      radius:    200,
       numNodes:  20,
-      xScale:    1,
-      yScale:    1,
       color:     "blue",
-      lineWidth: 1,
       points:    []
     },
 
