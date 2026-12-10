@@ -311,8 +311,10 @@ export function refreshPoints(tabState) {
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
 
-    const i = Math.round(p.t * arm.steps);
-    if (i < arm.from || i > arm.to) { gone.push(p.n); continue; }
+    // 10 December (magic points): t is any fraction of the arm, not only a nail's i / steps (a midpoint
+    // on an odd-stepped arm sits between two nails). armPoint interpolates between them.
+    const f = p.t * arm.steps;
+    if (f < arm.from - 1e-9 || f > arm.to + 1e-9) { gone.push(p.n); continue; }
 
     const pt = armPoint(arm, p.t, xform);
     p.x = pt.x;

@@ -279,6 +279,34 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
 } // end translateWholeLayer
 
 
+/* weldedGroupLayers(figure, layerIndex): the layers joined to layerIndex by welds, directly or through other
+   layers (10 December). They move together when one of them is dragged. */
+export function weldedGroupLayers(figure, layerIndex) {
+  const group = new Set([layerIndex]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const w of figure.welds || []) {
+      const layers = w.members.map((m) => m.layer);
+      if (!layers.some((li) => group.has(li))) continue;
+      for (const li of layers) {
+        if (!group.has(li)) { group.add(li); grew = true; }
+      }
+    }
+  }
+  return [...group];
+} // end weldedGroupLayers
+
+
+/* handleCanvasDelta(layer, before, after): how far a handle moved on the canvas, from its object-space place
+   before a step to after it (through the layer's transform, so a turned or scaled layer is measured right). */
+export function handleCanvasDelta(layer, before, after) {
+  const a = applyTransform(layer.transform, before);
+  const b = applyTransform(layer.transform, after);
+  return { dx: b.x - a.x, dy: b.y - a.y };
+} // end handleCanvasDelta
+
+
 /* ------------------------------------------------------------
    endIsHeld(tabState, layerIndex, h, layerMoved, skipN)
    True if handle h of the layer must stay where it is while one of
@@ -837,7 +865,7 @@ export function startStep(figure) {
   return { state: trialState(figure), apart: apartPoints(figure) };
 } // end startStep
 
-export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = null) {
+export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = null, delta = null) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !start) return "";
   propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
@@ -847,6 +875,19 @@ export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = 
   if (drivers.some((li) => isFrame(figure, li))) return "";
   const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
   if (!broken) return "";
+  // 10 December (Barry: "everything connected; this is how welds work"): a handle drag moves the whole welded
+  // group by the handle's own movement, rigidly, so no weld comes apart. The step is put back first, then the
+  // group is carried. A group with a frame in it is never moved, so it still stops as before.
+  if (delta && !Array.isArray(layerIndex)) {
+    const group = weldedGroupLayers(figure, layerIndex);
+    if (!group.some((li) => isFrame(figure, li))) {
+      restoreTrial(tabState, start.state);
+      for (const li of group) translateWholeLayer(figure, li, delta.dx, delta.dy);
+      refreshPoints(tabState);
+      redrawFigure(tabId);
+      return "";
+    }
+  }
   const layers = [...new Set(broken.members.map((m) => m.layer))].map((li) => layerLabel(figure, li));
   restoreTrial(tabState, start.state);
   refreshPoints(tabState);
