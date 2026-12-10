@@ -16,14 +16,10 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 ## 2. Every tab, menus and Commands
 
 ## 3. Home and Help
-- [ ] BG1 Utilities > Tools > Stuff > Test Error Badge: pick a Draw object (Parabola, say) and press Make a test error. Draw > that object's category: its card has a small red dot top right; hover over it: the test error. Tick it in the red bar (or Home > Errors): the dot goes. The same with a saved figure typed as category/name: its card in Figures > Categories
-- [ ] BG2 Make a test error as in BG1 and go to Home > Categories: an Errors frame with that item; click it: the object opens. Tick the error: the frame goes
 
 ## 4. Draw
-- [ ] DC1 Draw > Inverse Star and Draw > Circular Parabola: every slider and the centre handle work as before, and the picture is the same (both are now declarations, 9 December)
 
 ## 5. Figures
-- [ ] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): two red handles, at opposite corners; drag one: the rectangle stretches, the other corner and the angle stay. Rotation (°) turns it about its middle; Square makes the sides equal (the first corner stays); Steps sets the points on each side, every corner a point (9 December: two points and a rotation)
 - [ ] DC2 Inverse Star in a figure: green points and right-click welds on its spokes and sides, as before; Shorten moves them as before; Break apart still gives Parabolas (its lines now come from the recipe as it draws, 9 December)
 - [ ] DC3 Circular Parabola in a figure: green points and welds on a spoke and on the rim; with Shorten 3, a green point on a spoke keeps its place along the spoke (the spokes are now whole lines with the trimmed part marked, 9 December)
 - [ ] PB1 Parabola (Draw, the Parabola button, Insert...): three red handles, start, corner and end; drag the corner: both arms go with it. Trim Bottom and Shorten Top cut both arms (9 December: three points)
