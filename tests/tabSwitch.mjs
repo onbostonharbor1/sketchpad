@@ -630,8 +630,9 @@ for (const setup of [
   const d = diffCount(before, after);
   if (d > 0) problems.push(`[7c ${setup.name}] the picture changed: ${d} channel values differ`);
   // Welded where they meet (9 December): each corner of the polygon is the start of one piece, the corner
-  // of the next and the end of the one after, so one weld of three at each.
-  const pieceWelds = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).map((w) => w.members.length));
+  // of the next and the end of the one after, so one weld of three pieces at each. (Counted by layer: a
+  // weld at a piece's corner also takes in the point on each of its arms there when they reach it.)
+  const pieceWelds = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).map((w) => new Set(w.members.map((m) => m.layer)).size));
   if (pieceWelds.length !== setup.nodes || pieceWelds.some((n) => n !== 3)) problems.push(`[7c ${setup.name}] welds where the pieces meet: ${JSON.stringify(pieceWelds)}`);
 }
 
@@ -2026,9 +2027,9 @@ for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shorten
   if (!before.some((v) => v !== 0)) problems.push(`[break apart inverse star ${setup.name}] drew nothing`);
   const d = diffCount(before, after);
   if (d > 0) problems.push(`[break apart inverse star ${setup.name}] the picture changed: ${d} channel values differ`);
-  // Welded where they meet (9 December): every piece at the centre, and four at each node (the two on its
-  // spoke have their corner there; one on each neighbouring spoke ends there).
-  const pieceWelds = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).map((w) => w.members.length).sort((a, b) => b - a));
+  // Welded where they meet (9 December), counted by layer: every piece at the centre, and four at each node
+  // (the two on its spoke have their corner there; one on each neighbouring spoke ends there).
+  const pieceWelds = await page.evaluate(() => (uiState.figures.tabs[uiState.figures.activeSubtab].figure.welds || []).map((w) => new Set(w.members.map((m) => m.layer)).size).sort((a, b) => b - a));
   const wantWelds = [2 * setup.nodes, ...Array(setup.nodes).fill(4)];
   if (JSON.stringify(pieceWelds) !== JSON.stringify(wantWelds)) problems.push(`[break apart inverse star ${setup.name}] welds where the pieces meet: ${JSON.stringify(pieceWelds)}`);
 }
