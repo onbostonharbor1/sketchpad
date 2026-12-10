@@ -47,6 +47,8 @@ import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
 import { saveNailImage }          from "./figureImage.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
+import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
+import { hideOffcanvas }            from "/ui/offcanvas.js";
 import { menuManager }              from "/ui/menuManager.js";
 import { makeHelpItem, makeNotesItem, makeShowScriptItem } from "/ui/menuCmds.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
@@ -63,7 +65,10 @@ import { undoFigure, redoFigure, canUndo, canRedo } from "./figureUndo.js";
    wireFiguresCommandsButton()
    ------------------------------------------------------------
    The Commands panel (setCommandsPanel in commandsButton.js:
-   Rebuild & Validate, Help) with a section of its own:
+   Rebuild & Validate, Help) with two sections of its own:
+     Break apart (10 December, Barry): the chosen layer's Break apart,
+       the same command as its layer menu's (breakApartHtml).
+     Editing, for every figure (2026-12-02; before, caption menu items):
      Editing, for every figure (2026-12-02; before, caption menu items):
        Hit radius        how close a points-mode click must be (px)
        Weld snap radius  how close a dropped handle must land to weld (px)
@@ -81,10 +86,32 @@ export function wireFiguresCommandsButton() {
       await initFiguresTab(false);
     },
     settingsHtml: editingSettingsHtml,
-    wireExtra:    wireEditingSettings
+    extraHtml:    breakApartHtml(),
+    wireExtra:    () => { wireEditingSettings(); wireBreakApartButton(); }
   });
 
 } // end wireFiguresCommandsButton
+
+
+/* breakApartHtml: the Break apart button for the Commands panel (Barry, 10 December: the layer menu's
+   command, also here, where it is easier to find). Its state is set when the panel opens (wireBreakApartButton). */
+function breakApartHtml() {
+  return '<div class="cmdButtonRow"><button id="figuresBreakApartButton" class="cmdButton" type="button">Break apart</button></div>';
+} // end breakApartHtml
+
+
+/* wireBreakApartButton: greys the button unless the chosen layer can break apart, and runs the same command as
+   the layer menu's when it is pressed (the panel closes first). */
+function wireBreakApartButton() {
+  const button = document.getElementById("figuresBreakApartButton");
+  const tabId  = uiState.figures.activeSubtab;
+  button.disabled = !canBreakApart(tabId);
+  button.title    = "Replaces the chosen layer with its pieces, each on its own layer. The original is hidden.";
+  button.addEventListener("click", () => {
+    hideOffcanvas();
+    breakApartLayer(tabId);
+  });
+} // end wireBreakApartButton
 
 
 /* editingSettingsHtml: the Editing section of the Commands panel, filled
