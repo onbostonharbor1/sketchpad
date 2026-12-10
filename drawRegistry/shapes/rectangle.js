@@ -17,7 +17,7 @@
    corner 0 (corner 2), as the old two-corner version did.
    ============================================================ */
 
-import { drawRectangle, movedCorner, fitRectangle } from "/draw/drawRegular.js";
+import { drawRectangle, rectanglePieces, movedCorner, fitRectangle } from "/draw/drawRegular.js";
 import { rotated }                                   from "/draw/shapers.js";
 import { midpoint }                                  from "/draw/drawUtilities.js";
 
@@ -26,6 +26,7 @@ window.drawRegistry_rectangle = {
   id:          "rectangle",
   description: "A rectangle with a handle on each corner and a rotation; Square keeps the sides equal.",
   drawWith:    drawRectangle,
+  breakApartWith: rectanglePieces,   // Break apart: its four sides as Lines (10 December)
 
   params: {
     points: [{ x: 250, y: 250 }, { x: 550, y: 250 }, { x: 550, y: 430 }, { x: 250, y: 430 }],

@@ -60,7 +60,7 @@ import { createNodes } from "/draw/createNodes.js";
 import { noteArm, lineArm } from "/draw/infrastructure.js";
 import { Line, Point, StringThing }       from "../classes/classes.js";
 import {  drawLines, drawParabs, drawNodes, drawLine, toRadians,
-	 ptsOnLine, stitcher, getPreviousIndex }            from "./drawUtilities.js";
+	 ptsOnLine, stitcher, getPreviousIndex, midpoint }  from "./drawUtilities.js";
 
 /* createArms: the points along each line (the arms that get stitched), each trimmed by the truncate and
    shorten settings. Given a name, the lines are infrastructure (the lines Figures puts nails and welds on)
@@ -312,12 +312,17 @@ function drawInverseStar(thing) {
    untrimmed ones: a Parabola trims its arms as createArms does, so given the same Steps, Shorten and Trim
    it draws exactly the same stitches. */
 function regularPolygonParabolas(thing) {
-  const nodes = createNodes(thing);
-  const n = nodes.length;
-  const parts = [];
-  for (let i = 0; i < n; i++) parts.push([nodes[i], nodes[(i + 1) % n], nodes[(i + 2) % n]]);
-  return parts;
+  return polygonParabolas(createNodes(thing));
 } // end regularPolygonParabolas
+
+/* polygonParabolas: the corners of any polygon, in order round it, as data for Break apart: one
+   [start, corner, end] per corner (10 December: regularPolygonParabolas is this with the nodes of a regular polygon). */
+function polygonParabolas(corners) {
+  const n = corners.length;
+  const parts = [];
+  for (let i = 0; i < n; i++) parts.push([corners[i], corners[(i + 1) % n], corners[(i + 2) % n]]);
+  return parts;
+} // end polygonParabolas
 
 
 /* inverseStarParabolas: the corners drawInverseStar stitches, as data instead of pixels (Break apart), in the
@@ -356,6 +361,32 @@ function parabolaPieces(thing, parts) {
 function regularPolygonPieces(thing) {
   return parabolaPieces(thing, regularPolygonParabolas(thing));
 } // end regularPolygonPieces
+
+/* sidePieces: Break apart for a polygon with straight sides: one Line per side, from each corner to the next,
+   with the original's Steps, color and line width (10 December). Each Line gets its own middle; Break apart welds
+   the Lines where their ends meet (figureBreakApart.js). */
+function sidePieces(thing, corners) {
+  return corners.map((c, i) => {
+    const d = corners[(i + 1) % corners.length];
+    return {
+      key: "drawLine",
+      params: {
+        pt1: { x: c.x, y: c.y },
+        pt2: { x: d.x, y: d.y },
+        midpoint: midpoint(c, d),
+        steps: thing.steps,
+        color: thing.color,
+        lineWidth: thing.lineWidth,
+        points: []
+      }
+    };
+  });
+} // end sidePieces
+
+/* rectanglePieces: Break apart for Rectangle: its four sides as Lines (sidePieces). */
+function rectanglePieces(thing) {
+  return sidePieces(thing, thing.points);
+} // end rectanglePieces
 
 /* inverseStarPieces: Break apart for Inverse Star: two Parabolas per node, each spoke with the side on
    either side of it. */
@@ -518,7 +549,8 @@ export {
     circularParabolaLines,
     regularPolygonSides,
     polygonSides, drawPolygon, drawArms,
-    rectangleRest, movedCorner, fitRectangle, squareCorner, drawRectangle,
+    rectangleRest, movedCorner, fitRectangle, squareCorner, drawRectangle, rectanglePieces,
+    polygonParabolas,
     drawInnerStar,
     drawInverseStar,
     drawManyParabs,
