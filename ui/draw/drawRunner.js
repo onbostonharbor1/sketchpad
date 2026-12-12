@@ -23,6 +23,7 @@ import { canvasLayerManager } from "/ui/canvasLayerManager.js";
 import { commitArmedDrawStep, wireDrawUndo } from "/ui/draw/drawUndo.js";
 
 import { showElement } from "/ui/visibility.js";
+import { refreshInteractor } from "/ui/interactor.js";
 /**
  * drawActiveTab()
  * Core execution logic for the active Draw object.
@@ -85,6 +86,10 @@ export function drawActiveTab() {
       stopClock();
     }
     endStepPass();
+
+    // 10 December (fix 2): a slider or checkbox redraws the picture only; the red handles
+    // are drawn again here, so they stay on the drawn corners (Square, Rotation, Line's Size).
+    refreshInteractor();
 
     // --- NEW: Render the ghost skeleton for Line 1 ---
     renderScaffoldGuides(entry);
