@@ -107,6 +107,11 @@ import { checkDrawRegistry } from "/ui/registryCheck.js";
 import { reportProblems }    from "/ui/errorReport.js";
 reportProblems("Draw registry check", checkDrawRegistry(window.drawRegistry));
 
+// Keep logs for (12 December): old logs are deleted at start-up. Error logs wait for Show Logs, which can see
+// the open errors.
+import { pruneOldLogs } from "/ui/logRetention.js";
+pruneOldLogs(false);
+
 // Every Draw category has a Patterns folder of the same name; make any
 // that are missing (ui/patterns/patternCategories.js).
 import { ensurePatternCategoriesForDraw } from "/ui/patterns/patternCategories.js";

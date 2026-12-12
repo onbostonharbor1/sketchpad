@@ -96,6 +96,7 @@ Still to spec (from Q4 and S4)
 ## 8. Patterns, Gallery and Utilities
 - [ ] Z2 Utilities > Commands (Utilities Maintenance): one grey rule under Help, and no New category row (it is Create Category, in Stuff)
 - [ ] Z1 Utilities > Tools > Stuff > Write Nothing writes nothing and returns nothing: it shows "(Script executed — no HTML returned)"
+- [ ] LG1 Keep logs for (Utilities > Settings > Housekeeping; set to 7 days): a log older than 7 days goes by itself, with no button. Restart Sketchpad: old manifest and other logs are gone from utilities/logfiles. Open Utilities > Tools > Stuff > Show Logs: old error logs are gone too, unless one still has an error not yet ticked (Home > Errors). Empty the setting: nothing is deleted (12 December, worklist "Logs auto-delete")
 - [ ] ST1 Utilities > Tools > Thumbnails: Thumbnail size and Thumbnails on or off are there. Utilities > Settings no longer has a Thumbnails group (12 December)
 - [ ] ST2 Utilities > Settings: each group (Drawing, Figures: seeing, and so on) is a heading you click to open or close. All start open, and a changed value still takes effect at once (12 December)
 
