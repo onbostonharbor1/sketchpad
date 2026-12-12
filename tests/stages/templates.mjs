@@ -85,8 +85,10 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const answers = ["TestTemplates", "Test box"];
   const answer = (d) => d.type() === "prompt" ? d.accept(answers.shift() || "") : d.accept();
   page.on("dialog", answer);
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
-  await page.locator(".caption-menu-item", { hasText: "Save as template..." }).click(); await page.waitForTimeout(2000);
+  // Save as template is a button in the Figures Commands panel (12 December; it left the caption).
+  await page.click("#commandsButton"); await page.waitForTimeout(400);
+  await page.click("#figSaveTemplate"); await page.waitForTimeout(2000);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   page.off("dialog", answer);
   const option = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect optgroup[label='Templates'] option")].map((o) => o.value).find((v) => v === "tpl:TestTemplates/Test box.json"));
   if (!option) issues.push("save as template: no Template... > Templates entry");

@@ -20,12 +20,16 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 - [ ] BG2 Make a test error as in BG1 and go to Home > Categories: an Errors frame with that item; click it: the object opens. Tick the error: the frame goes
 
 ## 4. Draw
+- [ ] DE1 Draw > open an object > caption menu > Edit Manifest: change the title or status, press OK: the object's card in Draw shows the new title. Cancel leaves it as it was (12 December)
+- [ ] DP1 Draw > Commands: the Draw Maintenance panel holds Do not use in Figures, then Save as PNG, Save as Pattern, Save as Secondary and Delete Secondary. The caption menu no longer has the three saves or Delete Secondary. Save as Secondary is greyed on a secondary; Delete Secondary is greyed unless a secondary is open (12 December)
 
 ## 5. Figures
-- [ ] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): two red handles, at opposite corners; drag one: the rectangle stretches, the other corner and the angle stay. Rotation (°) turns it about its middle; Square makes the sides equal (the first corner stays); Steps sets the points on each side, every corner a point (9 December: two points and a rotation)
+- [ ] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): four red handles, one on each corner. Drag one: the corner opposite it stays put and the other two follow, so it stays a rectangle. Rotation (°) turns it about its middle; Square makes the sides equal with the corner opposite corner 0 moving; Steps sets the points on each side, every corner a point (12 December: four corners, the figures-redo layout)
 - [ ] TW1 Weld a Line (Steps 6) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
 - [ ] GR1 **While dragging a handle or a slider**: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
 - [ ] DS1 Drag a handle (or move, turn or resize a layer by its centroid) so that a weld would come apart: the drag stops where every weld still holds, and a note says which weld ("Stopped: ...") until Tick; move the mouse back and the drag follows again. Alt-drag still pulls loose (8 December, D1)
+- [ ] FM1 Figures > a saved figure > caption menu > Edit Manifest: change the title or status, press OK: the figure's card in Figures > its category shows the new title. Edit Manifest is not in the caption of an unsaved figure (12 December)
+- [ ] FP1 Figures > Commands: Save, Save As..., Save as template... and Archive are buttons in the panel, under the Editing settings. Save and Save As... ask for a category and name the first time. Archive is greyed for an unsaved figure. The figure caption no longer shows those four (12 December)
 
 ## 6. Templates (respecified 9 December)
 A template is a guide (grey, drawn against, never welded) or a weld template (blue, a frame: what is welded to it rides it).
@@ -90,6 +94,8 @@ Still to spec (from Q4 and S4)
 ## 8. Patterns, Gallery and Utilities
 - [ ] Z2 Utilities > Commands (Utilities Maintenance): one grey rule under Help, and no New category row (it is Create Category, in Stuff)
 - [ ] Z1 Utilities > Tools > Stuff > Test Error Badge writes its own text and returns nothing: its text stays. Write Nothing, beside it, writes nothing: it shows "(Script executed — no HTML returned)"
+- [ ] ST1 Utilities > Tools > Thumbnails: Thumbnail size and Thumbnails on or off are there. Utilities > Settings no longer has a Thumbnails group (12 December)
+- [ ] ST2 Utilities > Settings: each group (Drawing, Figures: seeing, and so on) is a heading you click to open or close. All start open, and a changed value still takes effect at once (12 December)
 
 ## 9. Help and tutorials (revised 4 December)
 
