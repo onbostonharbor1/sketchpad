@@ -16,8 +16,6 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 ## 2. Every tab, menus and Commands
 
 ## 3. Home and Help
-- [ ] BG1 Utilities > Tools > Stuff > Test Error Badge: pick a Draw object (Parabola, say) and press Make a test error. Draw > that object's category: its card has a small red dot top right; hover over it: the test error. Tick it in the red bar (or Home > Errors): the dot goes. The same with a saved figure typed as category/name: its card in Figures > Categories
-- [ ] BG2 Make a test error as in BG1 and go to Home > Categories: an Errors frame with that item; click it: the object opens. Tick the error: the frame goes
 
 ## 4. Draw
 - [ ] DE1 Draw > open an object > caption menu > Edit Manifest: change the title or status, press OK: the object's card in Draw shows the new title. Cancel leaves it as it was (12 December)
@@ -27,7 +25,11 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 - [ ] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): four red handles, one on each corner. Drag one: the corner opposite it stays put and the other two follow, so it stays a rectangle. Rotation (°) turns it about its middle; Square makes the sides equal with the corner opposite corner 0 moving; Steps sets the points on each side, every corner a point (12 December: four corners, the figures-redo layout)
 - [ ] TW1 Weld a Line (Steps 6) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
 - [ ] GR1 **While dragging a handle or a slider**: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
-- [ ] DS1 Drag a handle (or move, turn or resize a layer by its centroid) so that a weld would come apart: the drag stops where every weld still holds, and a note says which weld ("Stopped: ...") until Tick; move the mouse back and the drag follows again. Alt-drag still pulls loose (8 December, D1)
+- [ ] DS1 Drag a handle, or drag a weld mark: every layer welded to the dragged layer, directly or through other layers, moves with it by the same amount; bend rules apply where an arm would otherwise be pulled apart (reworded 12 December: replaces the stop and the "Stopped: ..." note; 8 December, D1)
+- [ ] WL1 A locked weld (Delete and Alt-drag refused; a plain drag still moves the welded group): tick "Locked weld" in the Figures Commands panel with a weld selected; Delete and Alt-drag on that weld are refused with the "Locked" note. Welds made by Break apart are not yet locked by default (not built; worklist "Weld lock") (12 December)
+- [ ] WL2 Shift-drag moves a handle freely (no grid snapping); Alt-drag a weld slides it along its line; a plain drag on a weld moves the welded group (12 December)
+- [ ] FB1 Figures > Commands panel > Break apart: with a layer chosen that has pieces, the button is enabled; it breaks that layer apart, the same as the layer menu. Greyed when the layer cannot break apart (12 December, decided 10 December)
+- [ ] DR1 Draw: change a Square, Rotation or Line Size control on a Rectangle: the red handles move to the new corners, not left on the old ones (12 December, Draw only; Figures draws its own handles)
 - [ ] FM1 Figures > a saved figure > caption menu > Edit Manifest: change the title or status, press OK: the figure's card in Figures > its category shows the new title. Edit Manifest is not in the caption of an unsaved figure (12 December)
 - [ ] FP1 Figures > Commands: Save, Save As..., Save as template... and Archive are buttons in the panel, under the Editing settings. Save and Save As... ask for a category and name the first time. Archive is greyed for an unsaved figure. The figure caption no longer shows those four (12 December)
 
@@ -66,12 +68,12 @@ Your own templates (TP6, TP10)
 
 Template lines, sliding a weld (TP8, TP12)
 - [ ] TP8a Tick Template lines (left, under See points): Show All and Final also draw the guides and templates; caption > Save image for Snagit... puts them in grey under the nails. Untick: as before
-- [ ] TP12a A Line's end welded to a rectangle template: drag that end anywhere: it slides along the rectangle dot to dot, never leaves it, and the rectangle does not move; bring it near another template's side: it is welded there instead. Delete on the mark, or Alt-drag, still unwelds
+- [ ] TP12a A Line's end welded to a rectangle template: Alt-drag that end anywhere: it slides along the rectangle dot to dot, never leaves it, and the rectangle does not move; bring it near another template's side: it is welded there instead. Delete on the mark still unwelds
 
 Kept from before (reworded)
 - [ ] A1b Rectangle template, then a Parabola: drop a Parabola corner on a rectangle corner: "Welded."; drag the rectangle's other corners or move Size %: the Parabola rides
-- [ ] A1d Alt-drag an attached handle: "Pulled loose." and it moves freely; click a weld mark and press Delete: "Weld removed."
-- [ ] A2a Parabola button: its corner is joined (a weld disc there); drag the corner: both arms go together. Alt-drag the corner, or click its weld disc and press Delete, to part them; Draw's Parabola and the Insert panel's are not joined
+- [ ] A1d Alt-drag an attached handle: it slides along its line and stays welded; a plain drag moves the welded group with it; click a weld mark and press Delete: "Weld removed." (reworded 12 December: "Pulled loose." is gone)
+- [ ] A2a Parabola button: its corner is joined (a weld disc there); drag the corner: both arms go together. Click its weld disc and press Delete to part them; Draw's Parabola and the Insert panel's are not joined
 - [ ] A2b Template... > Guides > Alignment grid: grey lines over the whole canvas; its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it
 - [ ] A2c With the grid showing, drag a handle of another layer near an intersection: it snaps there while you drag; Snap: to lines snaps to the nearer line instead; Snap: off stops snapping
 - [ ] A2d Hold Shift while dragging: the handle moves freely; the arrow keys nudge without snapping
@@ -93,7 +95,7 @@ Still to spec (from Q4 and S4)
 
 ## 8. Patterns, Gallery and Utilities
 - [ ] Z2 Utilities > Commands (Utilities Maintenance): one grey rule under Help, and no New category row (it is Create Category, in Stuff)
-- [ ] Z1 Utilities > Tools > Stuff > Test Error Badge writes its own text and returns nothing: its text stays. Write Nothing, beside it, writes nothing: it shows "(Script executed — no HTML returned)"
+- [ ] Z1 Utilities > Tools > Stuff > Write Nothing writes nothing and returns nothing: it shows "(Script executed — no HTML returned)"
 - [ ] ST1 Utilities > Tools > Thumbnails: Thumbnail size and Thumbnails on or off are there. Utilities > Settings no longer has a Thumbnails group (12 December)
 - [ ] ST2 Utilities > Settings: each group (Drawing, Figures: seeing, and so on) is a heading you click to open or close. All start open, and a changed value still takes effect at once (12 December)
 
@@ -111,6 +113,8 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] S32 Chords in Ellipse, part 2 (part 1, Taper smooth, built 6 December; TS1): if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look
 
 ## 12. Version 1.0
+- [ ] VB1 Break apart pieces move as one, for objects not built around a centre (Parabola, Rectangle and the rest): after a break apart, moving one piece moves them all by the same amount, and a checkbox in the layer menu (normally checked) turns it off. The bisector-line rule and the centre template come with the centre-based objects first (12 December)
+- [ ] VB2 Controls as macros (Barry, 9 December; deferred to version 1, no instances yet). A control may be { widget: "macro", type: "guides" }, filled from one table in ui/controls/builders/conventions.js; any field written beside it overrides the table's. The starting value comes from the class defaults (normally false), and params list only differences. Replaces the name-only form (truncate: true), which nothing uses. First use: the background guides (VB1). The macro's third member, kind, picks which background is drawn (not "style", which is the group macro's type). One param, guides, holds false or a kind name, so a saved file needs the key only when a background is on. Background guides never record arms, so they cannot collect nails. Open: the kind names, and whether a group macro is used at all in the first version (deferred).
 - [ ] Test frame capability
 - [ ] Finish joined shapes scripts
 - [ ] Welding where the visible curves (the stitching) cross, not only where the lines the points sit on cross
