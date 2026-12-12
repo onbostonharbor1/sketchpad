@@ -105,7 +105,7 @@ window.drawRegistry_rectangle = {
   // The points on each side, corner to corner.
   sides() {
     const thing = new StringThing(this.params);
-    return createArms(thing, createLinesFromNodesOuter(this.corners()));
+    return createArms(thing, createLinesFromNodesOuter(this.corners()), "side", 1);
   },
 
   draw() {
@@ -114,14 +114,6 @@ window.drawRegistry_rectangle = {
       for (let i = 0; i + 1 < side.length; i++) drawLine(side[i], side[i + 1], p.color, p.lineWidth ?? 1);
     }
   },
-
-  // The lines Figures welds to: the four sides.
-  infrastructure() {
-    return this.sides().map((side, i) => ({
-      id: "side" + (i + 1), points: side.map((q) => ({ x: q.x, y: q.y })),
-      steps: side.length - 1, from: 0, to: side.length - 1
-    }));
-  }
 };
 
 // end rectangle.js

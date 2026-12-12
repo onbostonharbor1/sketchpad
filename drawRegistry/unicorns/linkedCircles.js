@@ -14,6 +14,9 @@
 import { LinkedCircles }     from "/classes/linkedCircles.js";
 import { drawLinkedCircles, circlePoints } from "/draw/drawLinkedCircles.js";
 import { Point }             from "../../classes/classes.js";
+import { noteArm } from "../../draw/infrastructure.js";
+import { drawState } from "../../draw/drawState.js";
+import { armOfPoints } from "../../draw/drawRegular.js";
 
 window.drawRegistry_linkedCircles = {
   name:         "Linked Circles",
@@ -121,20 +124,14 @@ window.drawRegistry_linkedCircles = {
   },
 
   draw() {
-    drawLinkedCircles(this.elements.thing);
-  },
-
-  /* ==========================================================
-     infrastructure()  (Figures points mode, Phase 7d)
-     ----------------------------------------------------------
-     One ring per circle. Every linking stitch runs between two single
-     rim points (no arm to subdivide), same as Mystic Rose and Cycloid.
-     ========================================================== */
-  infrastructure() {
     const thing = this.elements.thing;
-    return thing.midpoints.map((center, i) => {
-      const pts = circlePoints(center, thing.radius, thing.numPoints);
-      return { id: "circle" + i, points: pts, steps: pts.length - 1, from: 0, to: pts.length - 1 };
-    });
+    if (drawState.arms) {
+      // Figures: one ring of rim points per circle (draw/infrastructure.js). Every linking stitch
+      // runs between two single rim points, so no arm is subdivided.
+      thing.midpoints.forEach((center, i) => {
+        noteArm(armOfPoints("circle" + i, circlePoints(center, thing.radius, thing.numPoints)));
+      });
+    }
+    drawLinkedCircles(thing);
   }
 };

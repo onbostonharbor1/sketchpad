@@ -47,6 +47,8 @@
 import { polyline, chords, timesTable, allPairs } from "./connectors.js";
 import { drawPairs } from "./drawUtilities.js";
 import { spacingFractions } from "./shapers.js";
+import { noteArm } from "./infrastructure.js";
+import { drawState } from "./drawState.js";
 
 const FINE = 32;   // Spacing reads its points off the curve drawn this many times finer
 
@@ -195,14 +197,11 @@ export function makeRingObject(spec) {
       upgradeOldStitch(p);
       const pts    = this.curvePoints();
       const closed = spec.closed !== false;
+      if (drawState.arms) {                      // Figures: the curve's points as one ring (draw/infrastructure.js)
+        noteArm({ id: "ring", points: pts.map((q) => ({ x: q.x, y: q.y })), steps: pts.length - 1, from: 0, to: pts.length - 1 });
+      }
       if (p.outline) drawPairs(polyline(pts, { close: closed }), p.color, p.lineWidth);
       drawPairs(stitchPairs(pts, p, closed), p.color, p.lineWidth);
-    },
-
-    /* infrastructure: the curve's points as one arm, for discs in Figures. */
-    infrastructure() {
-      const pts = this.curvePoints();
-      return [{ id: "ring", points: pts, steps: pts.length - 1, from: 0, to: pts.length - 1 }];
     }
   };
 } // end makeRingObject

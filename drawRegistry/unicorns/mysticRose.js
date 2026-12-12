@@ -10,6 +10,9 @@
 import { Point, StringThing }       from '../../classes/classes.js';
 import { drawMysticRose }           from '../../draw/drawUnicorns.js';
 import { createNodes }              from '../../draw/createNodes.js';
+import { noteArm }                  from '../../draw/infrastructure.js';
+import { drawState }                 from '../../draw/drawState.js';
+import { armOfPoints }               from '../../draw/drawRegular.js';
 
 window.drawRegistry_mysticRose = {
     name:         "Mystic Rose (circle)",
@@ -82,18 +85,8 @@ window.drawRegistry_mysticRose = {
 
     draw() {
         const thing = this.elements.thing;
+    if (drawState.arms) noteArm(armOfPoints("ring", createNodes(thing)));   // Figures: the node ring (draw/infrastructure.js)
         drawMysticRose(thing);
     },
 
-    /* ==========================================================
-       infrastructure()  (Figures points mode, Phase 7d)
-       ----------------------------------------------------------
-       Every stitch here joins two single nodes directly -- there is no
-       arm to subdivide, so the whole node ring is the one infrastructure
-       arm and every node is a candidate.
-       ========================================================== */
-    infrastructure() {
-        const nodes = createNodes(this.elements.thing);
-        return [{ id: "ring", points: nodes, steps: nodes.length - 1, from: 0, to: nodes.length - 1 }];
-    }
 };

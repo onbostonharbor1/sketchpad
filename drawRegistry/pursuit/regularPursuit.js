@@ -93,12 +93,6 @@ window.drawRegistry_regularPursuit = {
   // ==========================================================
   // 3. draw() – render using existing CurveStitch
   // ==========================================================
-  /* infrastructure: the polygon's sides, the lines its stitching runs
-     between (S42, 7 December). */
-  infrastructure() {
-    return regularPolygonSides(this.elements.element).map((arm, k) => armOfPoints("side" + k, arm));
-  },
-
   draw() {
     const thing = this.elements.element;
     drawRegularPolygon(thing);

@@ -9,7 +9,7 @@
    Drawing is done by drawAParab() in draw/drawRegular.js.
 */
 import { Line, Point, StringThing } from "../../classes/classes.js";
-import { drawAParab, trimmedRange } from "../../draw/drawRegular.js";
+import { drawAParab } from "../../draw/drawRegular.js";
 
 window.drawRegistry_parabola = {
   name:         "Parabola",
@@ -86,17 +86,6 @@ window.drawRegistry_parabola = {
    * the trimming below mirrors changeLine() in draw/drawRegular.js.
    * Each arm: { id, a, b, steps, from, to }; candidates are t = i / steps.
    */
-  infrastructure() {
-    const p = this.params;
-    const steps = Number(p.steps);
-    const { from, to } = trimmedRange(steps, p.truncate, p.shorten);
-
-    return [
-      { id: "arm1", a: p.line1_pt1, b: p.line1_pt2, steps, from, to },
-      { id: "arm2", a: p.line2_pt1, b: p.line2_pt2, steps, from: 0, to: steps }
-    ];
-  },
-
   /**
    * Processes changes from the interaction layer and UI controls,
    * updating the master geometry and styles without breaking references.

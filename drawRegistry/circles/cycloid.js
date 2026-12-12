@@ -11,6 +11,8 @@
 import { Point, StringThing }   from '../../classes/classes.js';
 import { drawCycloid }          from '../../draw/drawUnicorns.js';
 import { createNodes }          from '../../draw/createNodes.js';
+import { noteArm }             from '../../draw/infrastructure.js';
+import { armOfPoints }         from '../../draw/drawRegular.js';
 
 window.drawRegistry_cycloid = {
     name:         "Cycloid",
@@ -86,17 +88,7 @@ window.drawRegistry_cycloid = {
 
     draw() {
         const thing = this.elements.thing;
+        noteArm(armOfPoints("ring", createNodes(thing)));   // Figures: the node ring (draw/infrastructure.js)
         drawCycloid(thing);
     },
-
-    /* ==========================================================
-       infrastructure()  (Figures points mode, Phase 7d)
-       ----------------------------------------------------------
-       Each chord joins node i to node (i * numCycloids) mod numNodes --
-       single nodes, no arm to subdivide. The node ring is the one arm.
-       ========================================================== */
-    infrastructure() {
-        const nodes = createNodes(this.elements.thing);
-        return [{ id: "ring", points: nodes, steps: nodes.length - 1, from: 0, to: nodes.length - 1 }];
-    }
 };

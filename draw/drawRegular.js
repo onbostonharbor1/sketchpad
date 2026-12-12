@@ -64,11 +64,11 @@ import {  drawLines, drawParabs, drawNodes,
 
 /* createArms: the points along each line (the arms that get stitched), each trimmed by the truncate and
    shorten settings. */
-function createArms(thing, lines, name = null) {
+function createArms(thing, lines, name = null, first = 0) {
   const arms = [];
   for (let i = 0; i < lines.length; i++) {
     const pts = ptsOnLine(thing, lines[i]);
-    if (name) noteArm(lineArm(name + i, thing, lines[i], pts));   // Figures: this line's nails (draw/infrastructure.js)
+    if (name) noteArm(lineArm(name + (first + i), thing, lines[i], pts));   // Figures: this line's nails (draw/infrastructure.js); first: the number of the first line, as saved figures name it
     arms.push(changeLine(pts, thing.truncate, thing.shorten));
   }
   return arms;
@@ -175,6 +175,11 @@ function changeLine(arm, truncate = 0, shorten = 0) {
     arm1 = changeLine(arm1, thing.truncate, thing.shorten);
     thing.lineTransform = savedTransform;
     const arm2 = ptsOnLine(thing, line2);
+    // Figures: the two straight lines a Parabola is drawn on, named arm1 and arm2 (arm1 is trimmed).
+    const steps = Number(thing.steps);
+    const { from, to } = trimmedRange(steps, thing.truncate, thing.shorten);
+    noteArm({ id: "arm1", a: { x: line1.start.x, y: line1.start.y }, b: { x: line1.end.x, y: line1.end.y }, steps, from, to });
+    noteArm({ id: "arm2", a: { x: line2.start.x, y: line2.start.y }, b: { x: line2.end.x, y: line2.end.y }, steps, from: 0, to: steps });
     drawLines(thing, stitcher(arm1, arm2));
 
     return { start: arm1[0], end: arm1[arm1.length - 1] };  // trimmed endpoints
@@ -192,12 +197,13 @@ function changeLine(arm, truncate = 0, shorten = 0) {
    (the object's infrastructure(), S42, 7 December) both come from here,
    so the two cannot disagree.
    ------------------------------------------------------------ */
-function circularParabolaLines(thing) {
+function circularParabolaLines(thing, prefix = "") {
   const origNodes = thing.numNodes;
-  const spokes = createArms(thing, createLinesFromNodesMiddle(createNodes(thing), thing.midpoint));
+  const spokes = createArms(thing, createLinesFromNodesMiddle(createNodes(thing), thing.midpoint), prefix + "spoke");
   thing.numNodes = origNodes * thing.steps;
   const rim = createNodes(thing);
   thing.numNodes = origNodes;
+  noteArm(armOfPoints(prefix + "rim", rim, true));   // Figures: the ring of the rim (draw/infrastructure.js)
   return { spokes, rim };
 } // end circularParabolaLines
 
@@ -213,7 +219,7 @@ function armOfPoints(id, pts, closed = false) {
 } // end armOfPoints
 
 /* drawCircularParabola: Circular Parabola: arms taken round the ring of nodes, each stitched to the next. */
-function drawCircularParabola(thing) {
+function drawCircularParabola(thing, prefix = "") {
 
   const numSteps = thing.steps;
 
@@ -223,7 +229,7 @@ function drawCircularParabola(thing) {
   // each with (numSteps + 1) points INCLUDING BOTH ENDPOINTS.
   // ------------------------------------------------------------
   const origNodes = thing.numNodes;
-  const lines = circularParabolaLines(thing);
+  const lines = circularParabolaLines(thing, prefix);
   let arms1 = lines.spokes;
   thing.numNodes = origNodes * numSteps;
   let nodes = lines.rim;

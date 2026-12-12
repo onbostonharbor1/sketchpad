@@ -5,7 +5,7 @@
    points, the plus and right-click welds work on them. */
 import { Point }                from "/classes/classes.js";
 import { CurveStitch }          from "/classes/curveStitchClass.js";
-import { drawCircularParabola, circularParabolaLines, armOfPoints } from "/draw/drawRegular.js";
+import { drawCircularParabola } from "/draw/drawRegular.js";
 
 window.drawRegistry_circularParabola = {
     name:         "Circular Parabola",
@@ -79,14 +79,6 @@ window.drawRegistry_circularParabola = {
                 s[key] = value;
             }
         }
-    },
-
-    /* infrastructure: the lines Figures finds points on: each spoke
-       (Steps + 1 points, Shorten applied) and the rim (Nodes x Steps
-       points, a ring). The same lists the drawing stitches between. */
-    infrastructure() {
-        const { spokes, rim } = circularParabolaLines(this.elements.thing);
-        return [...spokes.map((arm, k) => armOfPoints("spoke" + k, arm)), armOfPoints("rim", rim, true)];
     },
 
     draw() {

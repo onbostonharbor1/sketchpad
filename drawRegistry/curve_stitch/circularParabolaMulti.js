@@ -1,7 +1,7 @@
 /* drawRegistry/circularParabolaDrift.js */
 import { Point } from "../../classes/classes.js";
 import { CurveStitch } from "../../classes/curveStitchClass.js";
-import { drawCircularParabola, circularParabolaLines, armOfPoints } from "../../draw/drawRegular.js";
+import { drawCircularParabola } from "../../draw/drawRegular.js";
 
 window.drawRegistry_circularParabolaMulti = {
     name:         "Circular Parabola (Multi)",
@@ -104,19 +104,7 @@ window.drawRegistry_circularParabolaMulti = {
         }
     },
 
-    /* infrastructure: each copy's spokes and rim (S42, 7 December), as
-       for Circular Parabola; ids carry the copy's number. */
-    infrastructure() {
-        const arms = [];
-        this.elements.forEach((stitch, c) => {
-            const { spokes, rim } = circularParabolaLines(stitch);
-            spokes.forEach((arm, k) => arms.push(armOfPoints("copy" + c + "spoke" + k, arm)));
-            arms.push(armOfPoints("copy" + c + "rim", rim, true));
-        });
-        return arms;
-    },
-
     draw() {
-        this.elements.forEach(stitch => drawCircularParabola(stitch));
+        this.elements.forEach((stitch, c) => drawCircularParabola(stitch, "copy" + c));
     }
 };
