@@ -432,6 +432,20 @@ r = await call("deleteLogFiles", { names: ["../manifest.json"] });
 check("deleteLogFiles refuses a path", r.status >= 400, "status " + r.status);
 r = await call("writeSettings", { settings: [1, 2] });
 check("writeSettings refuses a list", r.status === 400, "status " + r.status);
+// Edit Manifest for a Draw object: its entry in drawRegistry/<category>/manifest.json is editable (11 December).
+{
+  const dm = path.join(scratch, "drawRegistry", "unicorns", "manifest.json");
+  const before = fs.readFileSync(dm, "utf8");
+  const item = JSON.parse(before).find(e => e.path === "mysticRose.js");
+  r = await call("editManifestEntry", { manifestPath: "/drawRegistry/unicorns/manifest.json", matchField: "path", matchValue: "mysticRose.js", title: item.title, status: "working" });
+  check("editManifestEntry takes a Draw category manifest", r.status === 200, "status " + r.status + " " + (r.json && r.json.error));
+  const got = JSON.parse(fs.readFileSync(dm, "utf8")).find(e => e.path === "mysticRose.js");
+  check("editManifestEntry sets the Draw object's status", got && got.status === "working" && got.title === item.title, JSON.stringify(got));
+  r = await call("editManifestEntry", { manifestPath: "/drawRegistry/unicorns/manifest.json", matchField: "path", matchValue: "mysticRose.js", title: item.title, status: item.status || "" });
+  const back = JSON.parse(fs.readFileSync(dm, "utf8")).find(e => e.path === "mysticRose.js");
+  check("editManifestEntry puts the status back", r.status === 200 && (back.status || "") === (item.status || "") && back.title === item.title, JSON.stringify(back));
+}
+
 // TP13: New category, and the template catalog's save (TP10).
 r = await call("newCategory", { library: "gallery/Scripts", name: "SmokeNewCat" });
 const scriptsRegistry = JSON.parse(fs.readFileSync(path.join(scratch, "gallery", "Scripts", "directoryRegistry.json"), "utf8"));

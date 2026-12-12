@@ -2300,8 +2300,9 @@ stage = "save rose as pattern";
 {
   const curvesDir = path.join(repoRoot, "patterns", "curves");
   const before = fs.existsSync(curvesDir) ? fs.readdirSync(curvesDir).filter((f) => f.endsWith(".js")) : [];
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
-  await page.locator(".caption-menu-item", { hasText: "Save as Pattern" }).click(); await page.waitForTimeout(2500);
+  await page.click("#commandsButton"); await page.waitForTimeout(500);   // Save as Pattern is in the Draw Maintenance panel (11 December)
+  await page.click("#drawSavePattern"); await page.waitForTimeout(2500);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(400);
   const after = fs.existsSync(curvesDir) ? fs.readdirSync(curvesDir).filter((f) => f.endsWith(".js")) : [];
   const made = after.filter((f) => !before.includes(f));
   const bar = await page.evaluate(() => document.getElementById("errorBar").style.display !== "none" ? document.getElementById("errorBar").innerText : "");
@@ -2518,19 +2519,18 @@ stage = "draw delete secondary";
   const answers = ["zzDeleteMe", true, true];
   const onDialog = async (d) => { const a = answers.shift(); if (a === true) await d.accept(); else if (a) await d.accept(a); else await d.dismiss(); };
   page.on("dialog", onDialog);
-  const menuLabels = async () => {
-    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
-    await page.waitForTimeout(400);
-    const labels = await page.evaluate(() => [...document.querySelectorAll(".caption-menu-item")].map((e) => (e.classList.contains("disabled") ? "(grey) " : "") + e.innerText.trim()));
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(200);
-    return labels;
+  // Save as Secondary and Delete Secondary are buttons in the Draw Maintenance panel (11 December).
+  const greyedDeleteSecondary = async () => {
+    await page.click("#commandsButton"); await page.waitForTimeout(500);
+    const greyed = await page.evaluate(() => document.getElementById("drawDeleteSecondary")?.disabled === true);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(400);
+    return greyed;
   };
-  const clickMenu = async (text) => {
-    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
-    await page.waitForTimeout(400);
-    await page.locator(".caption-menu-item", { hasText: text }).first().click();
+  const clickPanel = async (id) => {
+    await page.click("#commandsButton"); await page.waitForTimeout(500);
+    await page.click("#" + id);
     await page.waitForTimeout(1500);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(400);
   };
   try {
     await page.click("#draw-tab");
@@ -2539,15 +2539,15 @@ stage = "draw delete secondary";
     await page.waitForTimeout(600);
     await page.click('#text .item[data-key="Linked Circles"]');
     await page.waitForTimeout(1000);
-    if (!(await menuLabels()).includes("(grey) Delete Secondary")) problems.push("[draw delete secondary] not greyed on the primary object");
-    await clickMenu("Save as Secondary");
+    if (!(await greyedDeleteSecondary())) problems.push("[draw delete secondary] not greyed on the primary object");
+    await clickPanel("drawSaveSecondary");
     await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
     await page.waitForTimeout(800);
     await page.locator('#text .item[data-key="Linked Circles"] .secondary-action-btn').click();
     await page.waitForTimeout(1200);
     await page.locator('#secondaryThumbGrid img[alt="zzDeleteMe"]').click();
     await page.waitForTimeout(1500);
-    await clickMenu("Delete Secondary");
+    await clickPanel("drawDeleteSecondary");
     if (fs.existsSync(dir + "zzDeleteMe.json") || fs.existsSync(dir + "images/thumb_zzDeleteMe.png"))
       problems.push("[draw delete secondary] the file or its picture is still there");
     await page.locator("#subtabs button", { hasText: "Categories" }).first().click();

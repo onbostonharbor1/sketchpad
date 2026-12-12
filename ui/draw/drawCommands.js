@@ -11,11 +11,12 @@
      * Does NOT own lifecycle (init/restore/save). That is draw.js.
      * Does NOT render objects or build subtabs: drawRunner.js, drawNav.js.
 
-   Caption menu, top to bottom: Help, Notes, Save as PNG, Save as
-   Pattern, Copy Object, Reset Parameters, Sweep a setting, Animate a setting, Step
-   through the drawing; then Save as Secondary (an object) or Save
-   Secondary and Archive Secondary (a saved setting); Delete
-   Secondary (grayed on an object).
+   Caption menu, top to bottom: Help, Notes, Edit Manifest, Copy Object,
+   Reset Parameters, Sweep a setting, Animate a setting, Step through the
+   drawing; then Save Secondary and Archive Secondary (a saved setting).
+   Draw Maintenance panel (off-screen, Commands button): Do not use in
+   Figures for the open object; Save as PNG, Save as Pattern, Save as
+   Secondary (an object) and Delete Secondary (grayed on an object).
 
    Exports:
      wireDrawCommandsButton()        the Draw Maintenance panel (with "Do not use in Figures" for the open object)
@@ -38,12 +39,25 @@ function openRegistryKey() {
   return info?.drawRegistry ? registryKeyOf(info.drawRegistry) : null;
 } // end openRegistryKey
 import { setCaptionBar } from "/ui/caption.js";
-import { makeHelpItem, makeNotesItem, makeShowScriptItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeNotesItem, makeShowScriptItem, makeEditManifestItem } from "/ui/menuCmds.js";
+import { openEditManifestDialog } from "/ui/editManifestDialog.js";
+import { fileLayer } from "/ui/fileLayer.js";
+import { manifest } from "/ui/manifest.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { drawUndoMenuItems } from "/ui/draw/drawUndo.js";
 import { uiState } from "/ui/uiState.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { createPngFromActiveDrawObject, createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
+
+
+/* panelMenuContext: the id and category the save actions need (the same two
+   fields the caption menu passes), from the object open in Draw. Null when no object is open. */
+function panelMenuContext() {
+  const key = openRegistryKey();
+  const entry = key ? window.drawRegistry[key] : null;
+  if (!entry) return null;
+  return { id: entry.id || entry.name, category: entry.category || "uncategorized" };
+} // end panelMenuContext
 
 
 /* ============================================================
@@ -67,18 +81,74 @@ export function wireDrawCommandsButton() {
       const key = openRegistryKey();
       if (!key) return "";
       const checked = isNotInFigures(key) ? " checked" : "";
+      const secondary = !!uiState.draw.tabs?.[uiState.draw.activeSubtab]?.secondary;
       return `<label class="cmdCheckRow" title="Leave this object out of Insert Object and Insert... in Figures. Figures that already use it still open.">` +
-             `<input type="checkbox" id="drawNotInFigures"${checked}> Do not use in Figures</label>`;
+             `<input type="checkbox" id="drawNotInFigures"${checked}> Do not use in Figures</label>` +
+             `<div class="buttonSeparator"></div>` +
+             `<div class="cmdButtonRow"><button id="drawSavePng" class="cmdButton" type="button">Save as PNG</button></div>` +
+             `<div class="cmdButtonRow"><button id="drawSavePattern" class="cmdButton" type="button">Save as Pattern</button></div>` +
+             `<div class="cmdButtonRow"><button id="drawSaveSecondary" class="cmdButton" type="button"${secondary ? " disabled" : ""}>Save as Secondary</button></div>` +
+             `<div class="cmdButtonRow"><button id="drawDeleteSecondary" class="cmdButton" type="button"${secondary ? "" : " disabled"}` +
+             ` title="${secondary ? "Delete these saved settings for good (file, picture and list entry)" : "Open a saved setting (the > beside an object's picture) to delete it"}">Delete Secondary</button></div>`;
     },
     wireExtra: () => {
       const box = document.getElementById("drawNotInFigures");
       const key = openRegistryKey();
-      if (!box || !key) return;
-      box.addEventListener("change", () => setNotInFigures(key, box.checked));
+      if (box && key) box.addEventListener("change", () => setNotInFigures(key, box.checked));
+      const context = panelMenuContext();
+      if (!context) return;
+      document.getElementById("drawSavePng")?.addEventListener("click", () => createPngFromActiveDrawObject(context));
+      document.getElementById("drawSavePattern")?.addEventListener("click", () => createPatternFromActiveDrawObject(context));
+      document.getElementById("drawSaveSecondary")?.addEventListener("click", () => saveActiveDrawObjectAsSecondary(context));
+      document.getElementById("drawDeleteSecondary")?.addEventListener("click", () => deleteActiveSecondaryObject());
     }
   });
 
 } // end wireDrawCommandsButton
+
+
+/* ============================================================
+   editDrawObjectManifest(key)
+   ------------------------------------------------------------
+   Edit Manifest for one Draw object: its title and status, as the
+   Gallery and Patterns items have it. The entry lives in the manifest of
+   the object's category folder, drawRegistry/<category>/manifest.json,
+   matched by its file name (path). The current title and status are read
+   from that file first; if it cannot be read the dialog does not open, so
+   a blank status can never be saved over a real one.
+   ============================================================ */
+async function editDrawObjectManifest(key) {
+
+  const file = window.drawRegistry[key]?.file || "";         // "/drawRegistry/<category>/<key>.js"
+  const parts = file.split("/");                             // "", "drawRegistry", category, name.js
+  if (parts.length !== 4 || parts[1] !== "drawRegistry") throw new Error("editDrawObjectManifest: no category folder for " + key);
+  const category  = parts[2];
+  const fileName  = parts[3];
+  const basedir   = "drawRegistry/" + category;
+  const manifestPath = "/" + basedir + "/manifest.json";
+
+  let entries;
+  try { entries = await fileLayer.loadJSON(manifestPath); }
+  catch (err) { window.alert("Edit Manifest: cannot read " + manifestPath + ".\n\n" + err.message); return; }
+  const item = Array.isArray(entries) ? entries.find(e => e && e.path === fileName) : null;
+  if (!item) { window.alert("Edit Manifest: " + fileName + " has no entry in " + manifestPath + ".\nAdd one there, or rebuild the manifests."); return; }
+
+  const ok = await openEditManifestDialog({
+    dialogTitle:       "Edit Manifest",
+    manifestPath:      manifestPath,
+    matchField:        "path",
+    matchValue:        fileName,
+    fileLabel:         fileName,
+    initialTitle:      String(item.title  || ""),
+    initialStatus:     String(item.status || ""),
+    statusPresets:     ["new", "working", "current", "favorite"],
+    allowCustomStatus: true,
+    allowClearStatus:  true
+  });
+  if (!ok) return;
+
+  manifest.invalidate(basedir);
+} // end editDrawObjectManifest
 
 
 /* ============================================================
@@ -133,14 +203,6 @@ export async function getDrawCaptionMenuItems(entry) {
   const registryKey = registryKeyOf(entry);
   const isSecondary = !!info?.secondary;
 
-  const savePngItem = {
-    label:   "Save as PNG",
-    onClick: () => createPngFromActiveDrawObject(menuContext)
-  };
-  const savePatternItem = {
-    label:   "Save as Pattern",
-    onClick: () => createPatternFromActiveDrawObject(menuContext)
-  };
   const copyItem = {
     label:   "Copy Object",
     onClick: () => copyActiveDrawObject()
@@ -164,10 +226,6 @@ export async function getDrawCaptionMenuItems(entry) {
     tooltip: "Draw the object one line at a time; the current line is marked in red.",
     onClick: () => startStepping()
   };
-  const saveAsSecondaryItem = {
-    label:   "Save as Secondary",
-    onClick: () => saveActiveDrawObjectAsSecondary(menuContext)
-  };
   const saveSecondaryItem = {
     label:   "Save Secondary",
     onClick: () => saveActiveSecondaryObject(menuContext)
@@ -175,14 +233,6 @@ export async function getDrawCaptionMenuItems(entry) {
   const archiveSecondaryItem = {
     label:   "Archive Secondary",
     onClick: () => archiveActiveSecondaryObject(menuContext)
-  };
-  const deleteSecondaryItem = {
-    label:    "Delete Secondary",
-    disabled: !isSecondary,
-    tooltip:  isSecondary
-      ? "Delete these saved settings for good (file, picture and list entry)"
-      : "Open a saved setting (the > beside an object's picture) to delete it",
-    onClick:  () => deleteActiveSecondaryObject()
   };
 
   return [
@@ -192,18 +242,17 @@ export async function getDrawCaptionMenuItems(entry) {
     makeShowScriptItem({ isScript: !!registryKey, scriptPath: registryKey ? (window.drawRegistry[registryKey]?.file || "") : "",
                          filename: entry.name }, showScriptOffcanvas),
     await makeNotesItem(registryKey ? (window.drawRegistry[registryKey]?.file || null) : null, entry.name),
+    // Edit Manifest for the open object: its title and status in drawRegistry/<category>/manifest.json.
+    ...(registryKey ? [makeEditManifestItem(() => editDrawObjectManifest(registryKey))] : []),
     ...drawUndoMenuItems(uiState.draw.activeSubtab),     // S34: Edit, Undo, Redo
     { heading: "Object" },
-    savePngItem,
-    savePatternItem,
     copyItem,
     resetItem,
     sweepItem,
     animateItem,
     stepItem,
     // A saved setting (secondary) is saved or archived; a primary object is saved as one.
-    ...(isSecondary ? [saveSecondaryItem, archiveSecondaryItem] : [saveAsSecondaryItem]),
-    deleteSecondaryItem
+    ...(isSecondary ? [saveSecondaryItem, archiveSecondaryItem] : []),
   ];
 
 } // end getDrawCaptionMenuItems

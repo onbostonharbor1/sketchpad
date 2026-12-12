@@ -26,7 +26,7 @@ import path from "path";
    the others hold the real per-category manifests, and are the
    only places a file may be archived from.
 ------------------------------------------------------------ */
-export const MANIFEST_FOLDERS_ALL       = ["home", "patterns", "gallery", "utilities", "figures", "templates"];
+export const MANIFEST_FOLDERS_ALL       = ["home", "patterns", "gallery", "utilities", "figures", "templates", "drawRegistry"];
 export const MANIFEST_FOLDERS_ORIGINALS = ["patterns", "gallery", "utilities", "figures", "templates"];
 
 /* manifestRoots: the absolute paths of the folders that may hold manifests. */
