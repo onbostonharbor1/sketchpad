@@ -56,6 +56,7 @@ drawRegularPolygonTouch(thing)
 
 
 import { drawState } from "/draw/drawState.js";
+import { noteArm, lineArm } from "/draw/infrastructure.js";
 import { createNodes } from "/draw/createNodes.js";
 import { Line, Point, StringThing }       from "../classes/classes.js";
 import {  drawLines, drawParabs, drawNodes,
@@ -63,12 +64,12 @@ import {  drawLines, drawParabs, drawNodes,
 
 /* createArms: the points along each line (the arms that get stitched), each trimmed by the truncate and
    shorten settings. */
-function createArms(thing, lines) {
+function createArms(thing, lines, name = null) {
   const arms = [];
   for (let i = 0; i < lines.length; i++) {
-    let temp = ptsOnLine(thing,lines[i]);
-    arms.push(changeLine(temp, thing.truncate, thing.shorten));
-    // arms.push(ptsOnLine(thing, lines[i]));
+    const pts = ptsOnLine(thing, lines[i]);
+    if (name) noteArm(lineArm(name + i, thing, lines[i], pts));   // Figures: this line's nails (draw/infrastructure.js)
+    arms.push(changeLine(pts, thing.truncate, thing.shorten));
   }
   return arms;
 }
@@ -283,8 +284,8 @@ function drawInverseStar(thing) {
   const nodes = createNodes(thing);
   const linesInner = createLinesFromNodesMiddle(nodes, thing.midpoint);
   let linesOuter = createLinesFromNodesOuter(nodes);
-  const arms1 = createArms(thing, linesInner);
-  let arms2 = createArms(thing, linesOuter);
+  const arms1 = createArms(thing, linesInner, "radial");
+  let arms2 = createArms(thing, linesOuter, "outer");
   let parabs = createParabs(thing, arms1, arms2);
   drawParabs(thing, parabs);
   // do clockwise
@@ -293,7 +294,7 @@ function drawInverseStar(thing) {
     line.start = line.end;
     line.end = temp;
   });
-  arms2 = createArms(thing, linesOuter);
+  arms2 = createArms(thing, linesOuter, "outer");
   arms2 = [arms2[arms2.length - 1], ...arms2.slice(0, -1)];
   parabs = createParabs(thing, arms1, arms2);
   drawParabs(thing, parabs);

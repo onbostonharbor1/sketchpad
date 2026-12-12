@@ -148,6 +148,7 @@ function displayPoint(pt, color = "red") {
    draws a circle (its radius sized too, fixed 9 December); a stretched or slanted one (TP1) draws the
    ellipse the circle becomes, as 96 short lines through the transform. */
 function drawCircle(midpoint, radius, color = "black", width = 1) {
+  if (drawState.arms) return;     // only collecting infrastructure (draw/infrastructure.js)
   checkClock();
   noteBounds({ x: midpoint.x - radius, y: midpoint.y - radius });
   noteBounds({ x: midpoint.x + radius, y: midpoint.y + radius });
@@ -462,6 +463,8 @@ function drawLine(arg1, arg2, arg3 = "blue", arg4 = 1) {
         color     = arg3;
         lineWidth = arg4;
     }
+
+    if (drawState.arms) return;         // only collecting infrastructure (draw/infrastructure.js)
 
     // ------------------------------------------------------------
     // Layer transform (Figures). The ends as given are in object

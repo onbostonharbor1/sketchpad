@@ -30,6 +30,9 @@ export let drawState = {
   // position of every stitch end is pushed here, so a figure without discs
   // can still be printed as nails. Null except while a figure layer draws.
   collect: null,
+  // Infrastructure (draw/infrastructure.js): null, or a collection that drawLine and drawCircle
+  // skip drawing into while the lines are gathered (collectArms). Null except while collecting.
+  arms: null,
   // Flattening (2026-12-04, ui/figures/figureFlatten.js): null, or a list
   // that drawLine and drawCircle push every line onto, as { a, b } in canvas
   // space (a circle as 48 short lines). While it is set, attach-point

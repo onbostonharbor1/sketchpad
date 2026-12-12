@@ -13,6 +13,7 @@
 // A file in a category folder that is not imported in main.js is listed by
 // the glob but has no entry, so nothing happens.
 import { StringThing } from "../classes/classes.js";
+import { collectArms } from "../draw/infrastructure.js";
 
 window.drawRegistry = Object.assign(
   {},
@@ -64,6 +65,16 @@ for (const relative of Object.keys(registryFiles)) {
 // at StringThing's default (classes/classes.js), so no object has to repeat a
 // default to make its slider work.
 const stringThingDefaults = new StringThing({});
+// infrastructure(): the lines Figures finds nails on. An object does not write it; the lines its draw
+// records (createArms with a name, draw/infrastructure.js) are the answer. An entry that defines its own
+// infrastructure() keeps it (until its lines are named).
+function drawnInfrastructure() {
+  return collectArms(() => this.draw());
+}
+for (const entry of Object.values(window.drawRegistry)) {
+  if (entry && typeof entry.draw === "function" && !entry.infrastructure) entry.infrastructure = drawnInfrastructure;
+}
+
 for (const entry of Object.values(window.drawRegistry)) {
   if (!entry || !entry.params) continue;
   for (const key of Object.keys(entry.controls || {})) {
