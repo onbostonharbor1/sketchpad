@@ -104,8 +104,11 @@ window.drawRegistry_inverseStar = {
        ========================================================== */
     decompose() {
         const t = this.elements.thing;
-        return inverseStarParabolas(t).map((part) => ({
+        // Two Parabolas per node, in pairs: pieces 2k and 2k+1 are the unit (the radial wedge at node k),
+        // welded together at their shared spoke ends by Break apart (figureBreakApart.js).
+        return inverseStarParabolas(t).map((part, k) => ({
             key: "parabola",
+            unit: Math.floor(k / 2),
             params: {
                 line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
                 line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
