@@ -1,0 +1,1596 @@
+# Functions by file
+
+Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as docs/FUNCTIONS.md, grouped by file in file order. Do not edit by hand.
+
+## classes/linkedCircles.js
+
+- `getMidpointSet` (line 118): Returns the predefined midpoint array for a given circle count.
+- `clonePoints` (line 147): Creates a deep-ish clone of an array of Points.
+- `validateLinkMode` (line 164): Ensures mode is one of the three supported strings.
+
+## classes/overlayClass.js
+
+- `getMidpointSet` (line 127): Returns the predefined midpoint array for a given circle count.
+- `clonePoints` (line 156): Creates a deep-ish clone of an array of Points.
+- `validateLinkMode` (line 173): Ensures mode is one of the three supported strings.
+
+## draw/background.js
+
+- `background` (line 5): fills the shared canvas with a colour and, if grid is true, draws a light grid over it.
+- `drawSpeckledRadialGradient` (line 70): PURPOSE Draw a “speckle field” whose density is LOW near the center and HIGH near the edges.
+- `clamp01` (line 110): v kept between 0 and 1.
+- `edgeWeight` (line 118): Probability and alpha both ramp UP toward edges.
+
+## draw/color.js
+
+- `calculateTintAndShade` (line 3): a lighter (tint) and a darker (shade) version of a colour, percentage of the way to white and to black.
+- `rgbToHex` (line 47): RGB → hex helper
+- `colourNameToHex` (line 75): a CSS colour name ("aliceblue") as its hex code, or false if the name is not known.
+
+## draw/connectors.js
+
+- `pairwise` (line 49): point i of A joined to point i+offset of B.
+- `corner` (line 78): the curve stitch most used in the ideabook.
+- `chords` (line 87): within one array, point i joined to point i+skip.
+- `growingChords` (line 103): round a loop, point i joined to point i + skip0 + i*grow.
+- `timesTable` (line 117): round a loop of n points, point i joined to point (i*factor) mod n.
+- `allPairs` (line 129): every point joined to every other, each pair once.
+- `polyline` (line 140): each point joined to the next.
+- `mesh` (line 151): a grid given as rows (an array of arrays of points).
+
+## draw/createNodes.js
+
+- `createNodes` (line 25): the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter.
+
+## draw/curves.js
+
+- `ring` (line 38): n points, point i at parameter t = i/n of a full turn, from a function giving the point (as a fraction of r) for an angle t.
+- `rosePoints` (line 52): the rose curve r = cos(k t).
+- `lissajousPoints` (line 60): x = sin(a t + phase), y = sin(b t).
+- `epicycloidPoints` (line 69): the path of a point on a small circle rolling round the outside of a big one; lobes is how many cusps.
+- `hypocycloidPoints` (line 79): a small circle rolling round the inside of a big one; cusps is how many points the star has (3 a deltoid, 4 an astroid).
+- `astroidPoints` (line 88): the four-cusped hypocycloid, x = cos^3 t, y = sin^3 t.
+- `cardioidPoints` (line 95): the heart, r = (1 + cos t) / 2: the epicycloid with one cusp, which sits at the centre c, the curve reaching r to the right.
+- `limaconPoints` (line 102): r = (1 + loop cos t) / (1 + loop).
+- `superellipsePoints` (line 110): |x|^p + |y|^p = 1.
+- `spiralPoints` (line 119): an Archimedean spiral from the centre out to r, turns turns.
+- `ellipsePoints` (line 132): an ellipse of half-width r and half-height r * ratio.
+- `alongCorners` (line 141): n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.
+- `rectanglePoints` (line 159): a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.
+- `polygonPoints` (line 169): a regular polygon of the given number of sides, corners on a circle of radius r, the first corner at the top, n points spread round its sides.
+
+## draw/drawEllipse.js
+
+- `renderPattern` (line 19): INTERNAL EXECUTION ENGINE Consolidated logic for drawing patterns within a set of nodes.
+- `drawStart` (line 32): Internal Pattern Helpers (Original Logic & Comments)
+- `drawWithin` (line 52): length = how many nodes to cover starting at `start` (not an index).
+- `drawEnd` (line 70): Draws the taper-down phase at the end of the pattern.
+- `easedSpans` (line 99): Taper smoothness (S32, 2026-12-06).
+- `drawStartEased` (line 114): the taper-in with eased spans (easedSpans).
+- `drawEndEased` (line 130): the taper-out with eased spans, the mirror of drawStartEased.
+- `extendWithArms` (line 140): Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat
+- `adjustStartEnd` (line 158): where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length.
+- `drawInCircle` (line 241): In Circle, which is In Ellipse with both axes set from the radius.
+- `drawInEllipse` (line 250): makes the ring of nodes for the object and stitches them (renderPattern).
+- `pointAtArcLength` (line 260): Given cumulative arc-lengths (S) and corresponding points (X), returns the interpolated point at the specified arc length.
+- `arcPoints` (line 294): PURPOSE: - Replaces the complex, multi-function legacy arc logic.
+- `arcCurvature` (line 350): Lets me specify using a real looking number
+
+## draw/drawLinkedCircles.js
+
+- `circlePoints` (line 22): The numPoints points evenly spaced around one circle, in the same order and starting angle drawLinkedCircles() stitches from.
+- `buildAllToAllPairs` (line 33): every pair of circle numbers once, for the all-to-all link style.
+- `buildCirclePairs` (line 47): which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all.
+- `drawLinkedCircles` (line 67): Fail-fast validation The function expects a fully-formed LinkedCircles object.
+
+## draw/drawParametrics.js
+
+- `drawPolar` (line 34): Converts polar function definitions into Cartesian parametric functions and then hands them off to the main drawing engine.
+- `drawParametric` (line 55): The primary loop for evaluating, auto-fitting, and drawing the curve segments.
+- `autoFitParametricToCanvas` (line 137): Measures the raw mathematical bounds of the curve and updates the 'scale' and 'mid' properties of the Parametric object to fit the canvas.
+- `measureParametricBounds` (line 178): Evaluates the curve functions across all sample points to find the mathematical min/max bounding box.
+
+## draw/drawPursuit.js
+
+- `drawRabbitPursuitCurve` (line 9): the fox-and-rabbit pursuit curve: the fox always runs towards where the rabbit is now, and its path is drawn step by step.
+
+## draw/drawRegular.js
+
+- `createArms` (line 68): the points along each line (the arms that get stitched), each trimmed by the truncate and shorten settings.
+- `createLinesFromNodesMiddle` (line 79): a line from the middle to each node: the spokes of a star.
+- `createLinesFromNodesOuter` (line 88): a line from each node to the next, round the ring: the sides of a polygon.
+- `createParab` (line 98): two arms stitched point for point (stitcher), the shorter arm first.
+- `createParabs` (line 114): Creates an array of parabolas by stitching together corresponding arms from two arrays.
+- `drawManyParabs` (line 126): draws each stitched parabola of a list.
+- `drawAParab` (line 131): stitches the corner made by two lines (line1 start to end, then line2) and draws it.
+- `changeLine` (line 138): an arm with points removed: truncate drops points from the start, shorten from the end, always leaving at least two.
+- `drawParab` (line 169): PURPOSE - Build two arms from two lines and stitch them into a parabola.
+- `circularParabolaLines` (line 201): The lines a Circular Parabola stitches between: { spokes, rim }.
+- `armOfPoints` (line 216): one entry of an object's infrastructure() (the lines Figures finds points on, S42) from an array of points: { id, points, steps, from, to }, each point copie...
+- `drawCircularParabola` (line 223): Circular Parabola: arms taken round the ring of nodes, each stitched to the next.
+- `buildWrappedArm` (line 242): steps+1 nodes of the ring from startIndex, wrapping past the last node to the first.
+- `drawInnerStar` (line 276): a star of stitched corners between neighbouring spokes (lines from the middle to each node).
+- `drawInverseStar` (line 290): Inverse Star: each spoke stitched to a side of the polygon, so the curves bow outward.
+- `regularPolygonParabolas` (line 322): The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart).
+- `inverseStarParabolas` (line 351): The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().
+- `regularPolygonPieces` (line 376): what Break apart returns for a drawRegularPolygon object (Regular Polygon and Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, param...
+- `regularPolygonSides` (line 398): the arms a regular polygon stitches between: one per side, an array of points each (createArms).
+- `drawRegularPolygon` (line 402): (no comment)
+- `drawRegularPolygonCorner` (line 418): From each node, draw a curve-stitch parabola.
+- `drawRegularPolygonTouch` (line 442): a regular polygon whose stitched curves touch across the middle (an even number of sides is used).
+- `sideDirections` (line 467): the directions of a rectangle's sides at angle degrees: u along the first side, v across it (u turned a quarter turn).
+- `rectangleRest` (line 476): the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner opposite a is at moved, the sides at angle degrees.
+- `movedCorner` (line 489): the index of the first corner of points that is not where it was in seen, or -1 if none moved.
+- `squareCorner` (line 495): where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...
+- `fitRectangle` (line 508): keep the four corners of a rectangle a rectangle after corner moved has been dragged (or, with square, made square).
+- `drawRectangle` (line 521): the rectangle's sides from its four corners (thing.points, in order round it), each side drawn point to point (so Final shows the points) with steps points o...
+- `trimmedRange` (line 562): The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array.
+
+## draw/drawSpirals.js
+
+- `drawEulerSpiral` (line 25): Example usage: const myCanvas = document.getElementById("myCanvas");
+- `drawFermatSpiral` (line 56): a Fermat spiral (radius grows with the square root of the angle), from scale, turns and gap.
+- `drawLogarithmicSpiral` (line 104):  drawLogarithmicSpiral    r is the radius from the origin.
+- `drawPureSpiral` (line 136): an Archimedean spiral drawn as a smooth line: radius grows by spread for every radian, up to maxAngle.
+- `drawPureSpiralA` (line 166): an Archimedean spiral drawn as short straight steps, 60 to a turn, gap apart, for numRotations turns.
+- `drawPureSpiralB` (line 193): points along a spiral, 10 degrees apart, drawn as dots (ptsToDraw of them).
+- `drawSpiral` (line 217): lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts.
+- `drawTheodorusSpiral` (line 270): FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT
+- `drawTriangle` (line 274): FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT
+
+## draw/drawState.js
+
+- `resetDrawStateForScript` (line 73): Puts drawState back to its starting values before a pattern or gallery script runs, so nothing one script leaves behind reaches the next: the point list (pts...
+- `resetCanvas` (line 89): Clears the bitmap and resets the context state.
+- `startClock` (line 175): the drawing named by what may run for drawState.timeLimit milliseconds from now.
+- `stopClock` (line 182): the drawing has finished; no limit applies until the next start.
+- `checkClock` (line 188): throws if the drawing has run past its deadline.
+
+## draw/drawTransform.js
+
+- `newTransform` (line 95): A fresh identity transform: no turn, no shift.
+- `applyTransform` (line 109): Object space to canvas space: turn about the object-space origin (0, 0) by t.angle, then shift by (t.tx, t.ty).
+- `inverseTransform` (line 131): The object point that the transform sends to canvas point (x, y).
+- `translateTransform` (line 155): The same transform, moved (dx, dy) canvas pixels.
+- `rotateTransformAbout` (line 176): Turns the whole picture by d radians about the canvas point (cx, cy).
+- `scaleTransformAbout` (line 194): Makes the whole picture f times the size about the canvas point (cx, cy) (S41).
+- `linearOf` (line 209): The turn, size and stretch of a transform as four numbers (see the header).
+- `mapTransform` (line 231): The layer's transform after the canvas map (header): first the layer's own transform, then the map.
+- `transformFromLinear` (line 252): numbers.
+- `applyMap` (line 268): (no comment)
+- `mapAbout` (line 275): point (cx, cy), which stays where it is:  p -> c + L (p - c).
+- `stretchMap` (line 292): A stretch by f along the direction (ux, uy) (a unit vector), through (cx, cy): distances along that direction are multiplied by f, distances across it stay.
+- `mapFromThree` (line 306): The one map sending the three canvas points from[0..2] to to[0..2] (TP2: a frame's corners before and after an edit).
+- `fitMap` (line 341): The map that best sends the points from[i] to to[i] (TP2: a frame's handles before and after an edit), and worst, the largest distance in pixels between wher...
+- `solve3` (line 385): when M has no inverse (the points all lie on one line).
+- `mapPoint` (line 402): being drawn (drawState.transform).
+- `newBounds` (line 410): An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four.
+- `noteBounds` (line 422): caller has asked for bounds by setting drawState.bounds.
+
+## draw/drawUnicorns.js
+
+- `crossHair` (line 9): a grey cross 40 pixels wide over each point, to mark it.
+- `drawCycloid` (line 25): Cycloid: the ring of nodes joined by the times-table rule, numCycloids loops.
+- `drawMysticRose` (line 52): Mystic Rose: every node joined to every other node.
+- `drawRadiate` (line 65): Radiate: lines from one point (radialPt) to evenly spaced points along a line.
+
+## draw/drawUtilities.js
+
+- `createPrintNodes` (line 68): CREATE PRINT NODES
+- `convertParabPtsToLines` (line 91): each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).
+- `drawManyParabs` (line 104): draws each parabola of a list (3-point corners have their middle point doubled first).
+- `drawParabs` (line 114): draws the stitch lines of each parabola, leaving out the last thing.truncate lines.
+- `displayPoint` (line 129): Draws a circle on the canvas with a default radius of 2 and a default color of yellow.
+- `drawCircle` (line 150): a stroked circle (not filled).
+- `drawNodes` (line 202): joins the nodes in order round the ring, the last back to the first: the outline of the shape.
+- `drawManyLines` (line 251): PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.
+- `drawLines` (line 286): draws each Line of a list; with close, also joins the last line's end to the first line's start.
+- `drawLinesAround` (line 338): PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).
+- `drawLinesWithin` (line 387): PURPOSE - Draw many straight line segments between points in an array.
+- `drawALine` (line 426): Defensive check: ensure line has valid structure
+- `drawLine` (line 438): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).
+- `midpoint` (line 543): the point half way between a and b.
+- `_m` (line 547): the point half way between a and b (short name for midpoint).
+- `printCircNum` (line 553): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).
+- `printText` (line 572): text drawn at pt.
+- `printTitle` (line 594): sets the drawing's title (drawState.title).
+- `stitcher` (line 603):    returns an array of lines
+- `ptsOnLine` (line 629): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.
+- `ptsOnStraightLine` (line 638): --- base helper: straight interpolation ---
+- `deflectPoint` (line 650): the point distance away from origin in the direction angle (radians).
+- `getPreviousIndex` (line 696): the index before i in a ring of length items (0 wraps to the last).
+- `numbersToPoints` (line 743): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.
+- `comparePoints` (line 780): true when two points are the same to two decimal places.
+- `getLineEquation` (line 790): the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical).
+- `setPt` (line 805): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.
+- `drawPairs` (line 817): draw the lines a connector returned (draw/connectors.js).
+
+## draw/infrastructure.js
+
+- `plain` (line 42): a point as a plain { x, y }, so a recorded arm shares nothing with the drawing.
+- `isBent` (line 49): true when the thing's lineTransform bends its lines (ptsOnLine in drawUtilities.js), so the points on a line are not on the straight run between its ends.
+- `trimmedRange` (line 58): the clamp changeLine() (drawRegular.js) applies, as the index window { from, to } it leaves of an arm with steps + 1 points, instead of a cut-down array.
+- `lineArm` (line 73): the arm for a line and the points put on it (before any trim): straight from end to end, or the points themselves when the line is bent; from..to is what the...
+- `armOfPoints` (line 83): the arm for a run of points, all of it kept.
+- `noteArm` (line 90): records one arm while collectArms is running; otherwise does nothing.
+- `collectArms` (line 100): runs drawIt() with nothing drawn and returns the arms its builders recorded.
+
+## draw/intersections.js
+
+- `crossingOf` (line 55): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.
+- `findIntersections` (line 70): see the header.
+
+## draw/ringObject.js
+
+- `upgradeOldStitch` (line 65): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.
+- `stitchPairs` (line 75): the stitch lines for a list of points, by the stitch setting; none for "none".
+- `makeRingObject` (line 84): a complete registry object from a spec (see the header).
+
+## draw/shapers.js
+
+- `moved` (line 54): a copy of point p at (x, y).
+- `linePoints` (line 61): steps+1 points evenly spaced from a to b, both ends included.
+- `arcPoints` (line 74): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).
+- `reversed` (line 86): the same points in the opposite order.
+- `part` (line 94): the points from index `from` up to, but not including, index `to`.
+- `everyNth` (line 100): every nth point, beginning at index `start`.
+- `rotateStart` (line 110): treat the points as a closed loop and start it at index k.
+- `translated` (line 119): every point moved by dx, dy.
+- `rotated` (line 125): every point turned about centre c by deg degrees.
+- `scaled` (line 134): every point moved toward or away from centre c by factor k.
+- `mirrored` (line 141): every point reflected across the line through a and b.
+- `resampled` (line 155): n points spaced evenly by distance along the path the points make (corner to corner, not closed).
+- `spacingFractions` (line 190): where n points go along a path, as fractions of its length from 0 to 1, when the gap between neighbours grows smoothly from smallest at `centre` (a fraction ...
+- `respaced` (line 224): the same number of points, laid along the path the points make, closest together at `centre` (a fraction of the way along, 0 to 1) and growing smoothly to wi...
+- `simplified` (line 249): drop points that change nothing.
+- `markFarthest` (line 261): the working part of simplified.
+- `distanceToLine` (line 277): how far p is from the line through a and b (from a itself if a and b are the same point).
+- `isInside` (line 287): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...
+- `inside` (line 301): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).
+- `outside` (line 307): only the points outside the shape (a hole left in a pattern).
+
+## drawRegistry/drawRegistry.js
+
+- `drawnInfrastructure` (line 71): infrastructure(): the lines Figures finds nails on.
+
+## drawRegistry/parametrics/parametrics.js
+
+- `parametricRingArm` (line 12): the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.
+- `setVariantAndRedraw` (line 88): switch the Parametrics curve to another variant (Four Circles, Four Ended ...) and draw it again.
+- `buildCurveFromParams` (line 137): the settings the parametric drawing code needs, gathered from the object's params (centre, zoom, colour, line width, intersections ...).
+
+## node/artifactRequests.mjs
+
+- `fileNameFor` (line 32): a title made safe as a file name: letters, digits, - and _ kept, anything else becomes _.
+- `writeFlatArtifact` (line 40): writes one flattened artifact as utilities/artifacts/flat/<safe title>.json.
+- `listFlatArtifacts` (line 56): every flattened artifact, read; a damaged file is named with its error.
+
+## node/check_ports.mjs
+
+- `probe` (line 4): tries to open a server on port; answers whether the port is free.
+- `main` (line 23): checks that ports 5173 (Vite) and 5174 (the Node service) are free, and stops start-up with a message naming any that are in use.
+
+## node/copyBuildDocs.mjs
+
+- `escapeHtml` (line 36): text made safe to put inside HTML.
+- `inline` (line 43): the marks inside one line of text: `code`, **bold**, *italic*, [text](link).
+- `tableRow` (line 57): the cells of one Markdown table line ("| a | b |").
+- `markdownToHtml` (line 65): a Markdown document as the HTML of a page body.
+- `titleOf` (line 137): the first heading of a Markdown document, else the fallback.
+- `page` (line 144): a complete help page around a body.
+- `copyBuildDocs` (line 151): empty help/BuildDocs and fill it again from docs/.
+
+## node/createFigureService.mjs
+
+- `createFigure` (line 33): writes a new figure file from a figure name, a category (made if new) and its objects.
+- `createNewCategory` (line 121): Branch B — executed before Branch A when isNewCategory is true.
+- `buildFigureScript` (line 167): Generates the ES module source for a figure file.
+- `toSafeName` (line 250): Helpers
+
+## node/drawNotesRequests.mjs
+
+- `setDrawObjectNote` (line 33): the request (see the header).
+
+## node/drawRegistryPaths.mjs
+
+- `drawRegistryRoot` (line 31): the drawRegistry folder.
+- `drawCategories` (line 36): every category folder (a folder holding at least one .js file), sorted.
+- `drawObjectCategory` (line 45): the category folder holding <key>.js, or null.
+- `drawObjectDir` (line 54): drawRegistry/<category>/<key>, or null if the object has no file.
+
+## node/figureFiles.mjs
+
+- `assertFileName` (line 44): refuses a name that cannot be a file name on Windows (< > : " | ? *, or a leading or trailing dot or space).
+- `saveFigure` (line 61): writes figures/<category>/<name>.json atomically; refuses to overwrite unless asked (see the header).
+- `addCategory` (line 121): The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it.
+
+## node/generateHelpManifest.mjs
+
+- `isHtmlFile` (line 52): true for a .html file name.
+- `isSkippableDir` (line 57): folders never scanned (node_modules, .git).
+- `sortCaseInsensitive` (line 62): compares two names ignoring upper and lower case, for sorting.
+- `scanDir` (line 67): one folder of help/ as the manifest shape: its page names, or an object of its subfolders.
+
+## node/homeListRequests.mjs
+
+- `writeChecklist` (line 29): the request (see the header above).
+- `listHelpTopics` (line 51): TASK: listHelpTopics The topics in one help folder, for Home > Help (ui/home/homeHelp.js): every .html file under help/<folder>, with the title from its <title>
+- `decodeEntities` (line 74): the few HTML entities a title is likely to hold.
+
+## node/libraryIndex.mjs
+
+- `readJsonQuietly` (line 65): a JSON file's contents, or the fallback if it is missing or unreadable (a broken notes file must not break a list).
+- `categoriesOf` (line 71): the category folders of a library, in order.
+- `itemsOf` (line 84): the items of one category folder, as list entries.
+- `listLibrary` (line 104): the request.
+- `listHomeItems` (line 139): the request (see the header above).
+
+## node/logAndEditorRequests.mjs
+
+- `listLogFiles` (line 36): TASK: listLogFiles DESCRIPTION Returns newest N log files from ./utilities/logfiles.
+- `deleteLogFiles` (line 92): TASK: deleteLogFiles (9 December 2026) Deletes log files the person has agreed to delete (Show Logs offers the ones older than Settings > Housekeeping > Keep...
+- `readLogFile` (line 124): TASK: readLogFile DESCRIPTION Reads one logfile from ./utilities/logfiles and returns text.
+- `openInEditor` (line 181): the request (see the header above).
+- `launchDetached` (line 231): Starts a command detached from this service.
+- `appendErrorLog` (line 270): TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's
+
+## node/maintain_manifests.mjs
+
+- `runManifestMaintenance` (line 28): Main entry point for the maintenance script.
+- `processPatterns` (line 84): Scans the patterns directory and updates local manifest.json files.
+- `processGalleryScripts` (line 117): Scans the gallery/Scripts directory and updates local manifests.
+- `processGalleryImages` (line 147): Scans Ideabook and Patterns domains in the gallery for image files.
+- `processUtilities` (line 180): Scans Utilities/Tools and Utilities/Lab directories for script files.
+- `checkManifestEntries` (line 215): Looks for manifest entries that point at nothing, and categories that are listed but not there.
+- `summaryLines` (line 266): The lines that go at the top of the log: the problems, then the files added to manifests.
+- `processDrawRegistry` (line 280): The Draw objects that have a status.
+- `buildHomeListFromReport` (line 305): Aggregates all entries with a 'status' from local manifests into a single Home list.
+- `walkFindManifestJson` (line 333): Recursively searches a directory for manifest.json files.
+- `makeRootedPathFromManifest` (line 344): Converts a filesystem path from a manifest entry into a browser-rooted web path.
+- `writeJsonIfChanged` (line 357): Alphabetizes and stringifies JSON data.
+- `ensurePatternDummyThumb` (line 387): Ensures a thumbnail image exists for a pattern by copying a dummy file.
+- `readJson` (line 397): Synchronously reads and parses a JSON file.
+- `listFilesByExt` (line 402): Lists files in a directory that match a specific extension, with exclusion support.
+- `listImageFiles` (line 410): Lists image files in a directory based on standard web extensions.
+- `stripExt` (line 417): Removes the specified extension from a string.
+- `countStatusItems` (line 422): Counts entries in an array that have a defined status property.
+
+## node/makeHelpPdf.mjs
+
+- `pagesIn` (line 30): the .html files of a help folder, each { file, title }, A to Z by title.
+- `bodyOf` (line 41): the inside of a page's body element.
+
+## node/manifestRequests.mjs
+
+- `editManifestEntry` (line 40): Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",
+- `editManifestEntryInSingleFile` (line 192): Updates exactly one manifest file in place (array of entries).
+- `findOriginalManifestEntryByRootedPath` (line 274): Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same
+- `resolveManifestPathAllowed` (line 344): DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.
+- `walkFindManifests` (line 389): every manifest.json under a folder, node_modules skipped.
+- `makeRootedPath` (line 413): an entry's file as a path from the project root ("/patterns/circles/circle.js").
+- `archiveItem` (line 457): TASK: archiveItem  (GENERIC) Payload: {
+
+## node/safePaths.mjs
+
+- `manifestRoots` (line 33): the absolute paths of the folders that may hold manifests.
+- `assertSimpleName` (line 53): The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..".
+- `isInside` (line 73): True when targetAbs is rootAbs itself or somewhere below it.
+- `resolveInside` (line 88): Joins rootAbs and a relative path from the caller.
+
+## node/scriptHistoryRequests.mjs
+
+- `historyRoot` (line 41): The folder VS Code keeps its local history in, on this computer.
+- `scriptFile` (line 51): An app path ("/patterns/circles/circle.js") as a file in the repo.
+- `sameFile` (line 64): Two file paths are the same file (Windows ignores case).
+- `findHistory` (line 71): The history folder and entries for one file, or null when VS Code has none.
+- `listScriptHistory` (line 100): TASK: listScriptHistory Payload:  { path: "/patterns/circles/circle.js" } Returns:  { request, status: "ok", root, found, versions: [ { id, timestamp, iso, s...
+- `readScriptHistoryVersion` (line 119): TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text }
+- `listIdeabookScripts` (line 141): TASK: listIdeabookScripts The hint scripts of one Ideabook category: the .js files in gallery/Ideabook/<category>/scripts/.
+
+## node/secondaryRequests.mjs
+
+- `saveSecondaryObject` (line 26): TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject...
+- `archiveSecondaryObject` (line 131): TASK: archiveSecondaryObject
+- `deleteSecondaryObject` (line 176): TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_<name>.png) and its manifest e...
+- `getSecondaryManifest` (line 212): TASK: getSecondaryManifest
+- `getPrimaryObjectsWithSecondaries` (line 239): TASK: getPrimaryObjectsWithSecondaries
+- `readSecondaryObject` (line 274): TASK: readSecondaryObject
+
+## node/serviceFileHelpers.mjs
+
+- `readJsonFileSync` (line 23): Reads and parses a JSON file.
+- `writeJsonFileSync` (line 33): Writes formatted JSON with a trailing newline.
+- `writeFileAtomicSync` (line 48): Writes to a temporary file in the same folder, then renames it over the real file.
+- `retryWhileBusy` (line 76): On Windows a rename or delete fails for a moment when another program has the file open (VS Code, Windows Defender, the search indexer): EPERM, EBUSY or EACCES.
+- `assertDirectoryExists` (line 95): Fail-fast directory existence check.
+- `assertFileExists` (line 106): Fail-fast file existence check.
+- `freeFileName` (line 124): filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ...
+- `makeTimestampForFilename` (line 137): (no comment)
+
+## node/settingsRequests.mjs
+
+- `readSettings` (line 28): the file's contents, or {} if there is none.
+- `writeSettings` (line 35): replaces the file with the settings given (groups of key: value).
+
+## node/sketchpadServer.mjs
+
+- `isRequestAllowed` (line 82): true when a request comes from Sketchpad's own page (or from this computer with no Origin), and names this service as its host.
+- `statusForError` (line 93): A plain Error thrown by a handler for bad input has no system error code and says what is wrong with the request.
+- `reportServerError` (line 104): says in plain words that the service cannot start because the port is taken (a second Sketchpad is probably running), then exits so the launcher stops too in...
+- `startServer` (line 126): DESCRIPTION Creates and starts the HTTP server.
+- `handleRequest` (line 162): DESCRIPTION Main HTTP router.
+- `handleDispatch` (line 200): DESCRIPTION Reads JSON request body, calls dispatchService(), and returns the result as JSON.
+- `readJsonBody` (line 255): DESCRIPTION Reads the entire request body and parses it as JSON.
+- `sendJson` (line 300): DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.
+- `sendCorsPreflight` (line 323): DESCRIPTION Responds to browser CORS preflight for POST /dispatch.
+
+## node/sketchpadService.mjs
+
+- `dispatchService` (line 167): runs the request named, with its payload, through the table above.
+
+## node/thumbnailRequests.mjs
+
+- `writeThumbnail` (line 35): the request (see the header above).
+
+## node/writerRequests.mjs
+
+- `prepareCategoryFolder` (line 32): Finds <rootDir>/<category>, makes its images/ folder if it is missing, and checks its manifest.json exists.
+- `ensurePatternCategory` (line 59): Makes patterns/<name> if it is missing: the folder, its images/ folder, an empty manifest.json, and the name in patterns/directoryRegistry.json.
+- `newCategory` (line 102): (no comment)
+- `ensurePatternCategories` (line 138): TASK: ensurePatternCategories Payload:  { categories: ["curves", "shapes", ...] }   Draw's categories Returns:  { request, status: "ok", created: [names made...
+- `appendManifestEntry` (line 157): Adds one entry to the end of a manifest (a JSON array).
+- `writePatternThumbnail` (line 198): TASK: writePatternThumbnail DESCRIPTION Writes a PNG thumbnail provided by the browser (200x200 since the category lists show pictures; any size is accepted).
+- `writeHelpFile` (line 278): TASK: writeHelpFile  (CREATE OR OVERWRITE) DESCRIPTION Writes Help HTML back to disk.
+- `writeGalleryPatternPng` (line 360): TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into:
+- `writePatternFromDrawRegistry` (line 542): TASK: writePatternFromDrawRegistry Payload: {
+
+## ui/archiveItem.js
+
+- `archiveItem` (line 29): Canonical call: await archiveItem({ payload: { manifestPath, filename },
+
+## ui/canvasLayerManager.js
+
+- `initCanvasLayers` (line 118): Registers the four canvas overlay layers from the DOM.
+- `syncLayerToCanvas` (line 153): Sizes and positions the named canvas layer to exactly match the dimensions of referenceCanvas.
+
+## ui/caption.js
+
+- `setCaptionBar` (line 55): Builds the caption bar.
+
+## ui/categories.js
+
+- `renderCategories` (line 65): Render an array of category frames into the specified target container.
+- `buildCategoryDescriptor` (line 251): Helper function to build a category descriptor array from a grouped data structure.
+- `setActiveItem` (line 277): Marks the clicked item as active within the rendered frame.
+- `buildCategoryFrameElement` (line 309): <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div>
+- `buildCategoryItemElement` (line 341): <div class="item">   <span>name</span>   [chevron icon if hasSubitems]
+- `clearCategoryFrame` (line 409): Utility: clear a category region entirely.
+- `buildCategoryFrame` (line 424): Utility: create outer #categories wrapper manually.
+
+## ui/commandsButton.js
+
+- `setCommandsButtonLabel` (line 27): Set the Commands button label for the active top-level tab.
+- `setCommandsButtonHandler` (line 45): Replaces the Commands button click handler deterministically.
+- `setCommandsPanel` (line 78): The Commands button opens a slide-in panel ("offcanvas", a Bootstrap term) for things that belong to the tab as a whole: Rebuild & Validate  asks the Node se...
+
+## ui/controls/builders/conventions.js
+
+- `saysNothing` (line 59): true when a control gives no widget of its own, so the table may fill it.
+- `expandSchema` (line 67): a new schema object (the one given is not changed).
+
+## ui/controls/builders/dataBuilder.js
+
+- `buildDrawParameterData` (line 9): Defensive guard: If the Draw tab is not initialized or no registry is active, there are no parameters to expose.
+- `buildScriptParameterData` (line 93): SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.
+
+## ui/controls/builders/groupFilter.js
+
+- `filterControlsByActiveGroups` (line 38): Get the schema (controls definitions)
+
+## ui/controls/controlsCore.js
+
+- `buildParameterControls` (line 59): UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the
+
+## ui/controls/rendering/rebuild.js
+
+- `rebuildControls` (line 33): CONTROL PANEL REBUILD TRIGGER PURPOSE: Provides a self-contained rebuild mechanism for dynamic
+
+## ui/controls/rendering/renderer.js
+
+- `renderParameterControls` (line 26): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).
+- `buildSingleControl` (line 172): - Add a new case: "radio"
+
+## ui/controls/shared/helpers.js
+
+- `pointPickerDotId` (line 9): Generate a unique dot ID for point picker overlays
+- `removePointPickerDots` (line 16): Remove all point picker dots from a container
+- `validateNumeric` (line 24): Validate and clamp numeric input
+- `shownValue` (line 43): Angles kept in radians, shown in degrees (Barry, 9 December) A slider whose control says unit: "radians" shows degrees: its min, max and step are written in ...
+- `storedValue` (line 50): (no comment)
+- `labelText` (line 59): a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio...
+
+## ui/controls/widgets/accordionWidget.js
+
+- `setAccordionControl` (line 17): an accordion (sections that open and close) holding buttons or items, for one control.
+- `markChosen` (line 230): marks each row whose item says it is the current choice (class is-chosen; the tick comes from the style sheet).
+- `toggleAccordionSection` (line 241): Opens a closed section (and closes the others, so one section is open at a time) or closes an open one.
+
+## ui/controls/widgets/buttonWidget.js
+
+- `setButtonControl` (line 8): Resolve the action function (fail-fast)
+
+## ui/controls/widgets/checkboxWidget.js
+
+- `setCheckboxControl` (line 9): a checkbox control; ticking it sets the parameter and redraws.
+
+## ui/controls/widgets/colorWidget.js
+
+- `setColorControl` (line 18): a colour control (the browser's colour picker); a new colour sets the parameter and redraws.
+- `toHexColor` (line 51): Any CSS color text as "#rrggbb".
+
+## ui/controls/widgets/hiddenWidget.js
+
+- `setHiddenControl` (line 6): controls/widgets/hiddenWidget.js HIDDEN WIDGET
+
+## ui/controls/widgets/numberWidget.js
+
+- `setNumberControl` (line 22): -- Build the input ----------------------------------------
+
+## ui/controls/widgets/radioWidget.js
+
+- `setRadioControl` (line 10): a group of radio buttons, one per option; choosing one sets the parameter and redraws.
+
+## ui/controls/widgets/rangeWidget.js
+
+- `setRangeControlUnified` (line 15): a slider, either with a header row (rangeHeader) or the plain kind.
+- `setRangeHeaderControl` (line 48): DESCRIPTION Alternate range control UI: - header line: "Label: <value>"
+- `clampValue` (line 111): v kept within the slider's range.
+- `applyValue` (line 120): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
+- `setRangeControl` (line 203): a slider with its minimum, maximum and current value shown.
+- `clampValue` (line 236): v kept within the slider's range.
+- `applyValue` (line 245): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
+
+## ui/controls/widgets/selectWidget.js
+
+- `setSelectControl` (line 10): a drop-down list of the options; choosing one sets the parameter and redraws.
+
+## ui/controls/widgets/textWidget.js
+
+- `setDefaultControl` (line 10): a text box (or the input type the control names), the control used when no other fits.
+- `setStaticTextControl` (line 34): point picker helpers (local to parameterControls.js)
+
+## ui/controls/widgets/thumbnailWidget.js
+
+- `setThumbnailGridControl` (line 12): a grid of small pictures, one per option; clicking one chooses it.
+
+## ui/draw/draw.js
+
+- `initDrawTab` (line 114): starts the Draw tab (fresh, or restored after a rebuild): finds saved settings, builds the subtabs and shows the categories or the open object.
+- `restoreDrawTab` (line 161): shows the Draw tab again as it was left, handling a launch from Home if one is waiting.
+- `consumeLaunchIfForDraw` (line 195): the waiting launch request (from Home or Figures) if it is for the Draw tab, cleared once read; null otherwise.
+- `clearLaunch` (line 217): empties the launch request.
+
+## ui/draw/drawActions.js
+
+- `createPngFromActiveDrawObject` (line 34): saves the canvas as a PNG in the Gallery (Save as PNG).
+- `createPatternFromActiveDrawObject` (line 60): writes the open Draw object, with its present settings, as a pattern script (Save as Pattern).
+- `copyActiveDrawObject` (line 94): opens a copy of the open object in a new subtab, with the same settings (Copy Object).
+- `resetActiveDrawObject` (line 141): puts the open object's settings back to its defaults (Reset Parameters).
+- `saveActiveDrawObjectAsSecondary` (line 196): Secondary Object Commands
+- `saveActiveSecondaryObject` (line 237): saves the open saved-settings object (a secondary) with its present settings.
+- `archiveActiveSecondaryObject` (line 278): moves the open saved-settings object to its archive folder, after asking.
+- `deleteActiveSecondaryObject` (line 301): deletes the open saved-settings object for good, after asking: its file, picture and list entry.
+
+## ui/draw/drawAnimate.js
+
+- `frameValues` (line 63): count values from "from" to "to", one per frame, each on one of the slider's steps (def: { min, max, step }) and inside its range.
+- `drawFrame` (line 80): one frame (overrides { key: value }) into the overlay's canvas, then the open object drawn again on the shared canvas.
+- `openAnimatePanel` (line 103): (no comment)
+
+## ui/draw/drawCategories.js
+
+- `setDrawText` (line 39): shows the Draw categories in #text.
+- `collectRegistryEntries` (line 48): every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }.
+- `groupEntriesByCategory` (line 64): the entries grouped by category, categories and entries in alphabetical order.
+- `renderDrawCategories` (line 86): the Draw categories view: a frame per category with each object's picture or name.
+
+## ui/draw/drawCommands.js
+
+- `openRegistryKey` (line 37): the registry key of the object open in Draw, or null.
+- `panelMenuContext` (line 55): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
+- `wireDrawCommandsButton` (line 67): the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js).
+- `editDrawObjectManifest` (line 120): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
+- `setDrawCaption` (line 161): Builds the full caption bar for a draw object tab.
+- `getDrawCaptionMenuItems` (line 193): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
+- `clearDrawCaption` (line 265): empties the caption bar.
+- `setDrawAction` (line 277): No-op placeholder -- parameter controls are injected directly by the draw object's own init()/render().
+
+## ui/draw/drawExport.js
+
+- `createGalleryPatternPng` (line 52): UI worker for "Create PNG" (Draw tab).
+- `createPatternScript` (line 117): UI worker for Draw command "Create Pattern".
+- `madeLine` (line 196): "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time.
+- `runPattern` (line 208): (no comment)
+- `createPatternScriptTextFromDrawRegistry` (line 225): Produces a Patterns-style script file: export function runPattern() { const s = {...}
+
+## ui/draw/drawInstance.js
+
+- `isRegistryEntry` (line 25): drawInstance.js Private copies of Draw registry objects Each object in window.drawRegistry is one shared copy.
+- `makeDrawInstance` (line 32): a private copy of a registry object with its own params (see the header).
+- `registryKeyOf` (line 43): Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key.
+
+## ui/draw/drawNav.js
+
+- `setDrawSubtabs` (line 66): builds the Draw subtab bar: Categories, then a subtab for each open object.
+- `addDrawSubtab` (line 99): opens an object in its own subtab (or switches to it if already open) and draws it.
+- `deleteTab` (line 179): closes an object's subtab and shows its neighbour.
+- `switchTab` (line 201): makes a subtab the active one and draws what it holds.
+- `markTabDirty` (line 242): marks a subtab as changed since it was opened (a mark on its label).
+- `markTabClean` (line 262): clears a subtab's changed mark.
+- `validateOpenSecondaryTabs` (line 280): closes any open saved-settings subtab whose file has gone (archived or deleted).
+- `updateSecondariesDiscovery` (line 327): asks the service which objects have saved settings, so their category entries can say so.
+- `showSecondaryOffcanvas` (line 343): the side panel listing an object's saved settings; choosing one opens it.
+- `loadSecondaryObjectInTab` (line 382): reads one saved setting and opens it in a subtab as a copy of its object with those settings.
+
+## ui/draw/drawNotes.js
+
+- `loadDrawNotes` (line 31): reads every Draw category's manifest into uiState.drawNotes.
+- `isNotInFigures` (line 44): true if the object is marked "Do not use in Figures".
+- `setNotInFigures` (line 49): ticks or unticks "Do not use in Figures" for one object.
+
+## ui/draw/drawRunner.js
+
+- `drawActiveTab` (line 36): Core execution logic for the active Draw object.
+- `renderScaffoldGuides` (line 106): Renders the dashed scaffolding for the active drawing's primary arm.
+- `setDrawSketchpad` (line 142): makes the item's subtab active and draws it.
+- `clearCanvas` (line 152): wipes the shared canvas.
+
+## ui/draw/drawStep.js
+
+- `startStepping` (line 50): draw everything once to count the lines, then show the controls with the last line marked.
+- `stopStepping` (line 62): remove the controls and draw the whole picture again.
+- `stepLayer` (line 74): called by the figure redraw before each layer draws.
+- `beginStepPass` (line 83): a redraw is starting; count from zero again.
+- `endStepPass` (line 92): a redraw has finished; bring the slider and the readout up to date (the number of lines can change when a setting changes).
+- `showLine` (line 99): draw up to line k (1 is the first line) and update the readout.
+- `updateReadout` (line 109): slider range and position, and the words under it.
+- `buildControls` (line 132): the stepping controls, appended to #button.
+
+## ui/draw/drawSweep.js
+
+- `sweepableSettings` (line 47): The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.
+- `asStored` (line 61): Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
+- `sweepValues` (line 70): count values evenly across from..to, each on one of the slider's steps.
+- `sweepPictures` (line 88): One picture (a data URL) per value, of the open object with key set to it.
+- `sweepGrid` (line 97): A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across).
+- `parseValueList` (line 106): A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.
+- `pictureOf` (line 113): One picture of the open object with some settings changed (overrides is { key: value, ...
+- `openSweepPanel` (line 139): The side panel: setting, from, to, how many, Sweep.
+
+## ui/draw/drawTabState.js
+
+- `getIdsWithSecondaries` (line 35): Getter
+- `setIdsWithSecondaries` (line 43): Setter
+
+## ui/draw/drawUndo.js
+
+- `drawBook` (line 50): the subtab's book for ui/undo.js, or null if the subtab does not hold an object (the Categories subtab).
+- `refill` (line 62): puts saved's contents into params, keeping params and its arrays.
+- `putBack` (line 73): makes the saved params the object's own and shows them.
+- `rememberDrawStep` (line 87): call before a change; key as in ui/undo.js.
+- `armDrawStep` (line 93): the mouse or a key went down on the controls.
+- `commitArmedDrawStep` (line 99): a redraw; if a control changed the params, a step.
+- `undoDraw` (line 105): undoDraw / redoDraw: one step back or forward.
+- `redoDraw` (line 109): (no comment)
+- `drawUndoMenuItems` (line 115): the caption menu's Edit group for the subtab.
+- `wireDrawUndo` (line 128): Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ...
+
+## ui/draw/secondaryObjects.js
+
+- `saveSecondary` (line 20): Persists a secondary object configuration + thumbnail.
+- `archiveSecondary` (line 38): Moves a secondary object to the archive folder.
+- `deleteSecondary` (line 55): Deletes a secondary object for good: its file, its picture and its manifest entry (no archive copy).
+- `listSecondaries` (line 71): Returns the manifest array for a given primary ID.
+- `getIDsWithSecondaries` (line 86): Returns an array of primary IDs that possess at least one secondary object.
+- `loadSecondary` (line 96): Fetches the JSON content of a secondary object.
+
+## ui/editManifestDialog.js
+
+- `openEditManifestDialog` (line 44): Opens the shared "Edit Manifest" dialog.
+- `validateEditManifestSpec` (line 72): checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not.
+- `buildEditManifestHtml` (line 97): buildEditManifestHtml - TABLE LAYOUT (REFINED)
+- `wireEditManifestHandlers` (line 186): wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)
+- `applyEditManifest` (line 291): sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.
+- `closeFormsOverlay` (line 375): closes the dialog overlay.
+- `escapeAttr` (line 389): text made safe for an HTML attribute.
+
+## ui/errorChecklist.js
+
+- `errorStates` (line 48): go through every log line in order and work out, for each different error, whether it is open or ticked.
+- `openErrors` (line 78): the errors not yet ticked, as { key, line, count }.
+- `purge` (line 86): write "Purged: <key>" for each key, so those errors no longer appear, even with Show all.
+- `acknowledge` (line 94): write "Acknowledged: <key>" to today's error log.
+- `readErrorStates` (line 102): every error from every error log the service lists, read oldest first, with its state (errorStates).
+- `readOpenErrors` (line 120): the errors not yet ticked (for Home's alert).
+
+## ui/errorReport.js
+
+- `reportError` (line 62): where: a few words naming what was running ("Figure layer 3 (parabola)").
+- `reportProblems` (line 97): For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error.
+- `placeOf` (line 104): The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").
+- `writeToLog` (line 112): Appends one error to today's error log.
+- `showBar` (line 124): The error bar
+- `tick` (line 181): Acknowledges one error in the log.
+
+## ui/figures/alignmentGrid.js
+
+- `axesOf` (line 49): The grid's two directions for an angle in degrees: along (the direction of the horizontal lines) and across (of the vertical lines).
+- `snapToAlignmentGrid` (line 130): at: a place in canvas space.
+
+## ui/figures/figureBreakApart.js
+
+- `canBreakApart` (line 24): True when the active layer is visible and its object can come apart (its registry entry has a decompose()).
+- `breakApartLayer` (line 45): Replaces the active layer's object with its pieces (Phase 7c).
+
+## ui/figures/figureCentroid.js
+
+- `groupMembers` (line 134): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted or hidden ones.
+- `toggleGroupLayer` (line 147): The chosen layer itself is never taken out.
+- `geometry` (line 170): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `newBoundsBox` (line 224): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 229): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 239): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 245): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 256): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 274): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 347): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 377): Starts listening.
+- `deactivateCentroid` (line 554): Removes all four listeners with one abort.
+
+## ui/figures/figureDraw.js
+
+- `redrawFigure` (line 80): Clears the canvas and draws every visible layer, bottom to top.
+- `drawSeePoints` (line 192): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...
+- `drawOtherHandles` (line 222): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...
+
+## ui/figures/figureFlatten.js
+
+- `recordFigure` (line 59): layers draw, in canvas space, and the canvas places of the attach points of any scaffolds among them.
+- `findAttachPoints` (line 107): crossings, and the extra points given, closer together than 1 px counted once.
+- `onWhichLine` (line 155): [segment index, t] for the line a point lies on, or null.
+- `flattenFigure` (line 174): Asks for a name, flattens the figure's visible non-guide layers and saves the result.
+- `loadFlatArtifacts` (line 240): reads every flattened artifact into uiState.figures.flatArtifacts ([{ file, data }]); a damaged file is reported and left out.
+- `flatChoices` (line 260): Template...'s entries for the flattened artifacts.
+- `flatParams` (line 266): the params a layer of one flattened artifact starts with.
+- `fillFlatOptions` (line 278): the flattened artifacts at the end of Template...'s Artifacts group (each marked with the class flat, so a refill replaces them).
+
+## ui/figures/figureFrameSlide.js
+
+- `frameWeld` (line 41): The point on handle h of the layer, and the member of its weld that sits on a frame, when there is one.
+- `frameSlideAt` (line 62): Where a dragged handle welded to a frame lands for the mouse at `at`: the nearest point of another frame within the weld snap radius, else the nearest point ...
+- `applyFrameSlide` (line 93): After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t...
+
+## ui/figures/figureImage.js
+
+- `includedLayers` (line 55): The layers whose nails go into the image, by index.
+- `groupBySpot` (line 66): Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group.
+- `nailsOf` (line 85): { source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".
+- `nailImage` (line 104): The nails drawn on a new canvas (not the page's), scaled so the longer side of the nails' box fills IMAGE_SIZE() less the margins.
+- `templateSegments` (line 149): templates draw, in canvas space, [{ a, b }] (TP8).
+- `saveNailImage` (line 175): downloads the picture as <figure name>.png.
+
+## ui/figures/figureInsertPanel.js
+
+- `openInsertPanel` (line 36): the Insert an object side panel: a picture of every object, a larger preview on hover, click to insert.
+- `insertGroups` (line 70): the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name).
+- `addCells` (line 78): one picture button per object into grid.
+
+## ui/figures/figureLayerMenu.js
+
+- `getLayerMenuItems` (line 42): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
+- `openLayerMenu` (line 95): opens the layer menu at anchor.
+
+## ui/figures/figureLayerPanel.js
+
+- `renderLayerPanel` (line 55): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
+- `textColorOn` (line 243): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 260): Fills the "Layer N .
+
+## ui/figures/figureLayers.js
+
+- `listInsertableObjects` (line 114): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.
+- `insertableGroups` (line 136): The insertable objects in groups, for the Insert Object menu and the Insert...
+- `insertLayer` (line 170): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
+- `wireInstance` (line 244): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
+- `rebuildInstances` (line 320): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 356): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 390): Makes a layer active (a click on its number in the strip).
+- `deleteLayer` (line 424): Deletes the active layer.
+- `setLayerVisible` (line 462): The Show checkbox in the caption bar.
+
+## ui/figures/figureMagic.js
+
+- `polyline` (line 65): The arm as a list of canvas points.
+- `chosenLayerCrossings` (line 81): Every place where a line of the chosen layer crosses a line of another usable layer (figureNails.js layersTopFirst), guides left out: [{ x, y }].
+- `figureKey` (line 116): A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose...
+- `crossingMarksStale` (line 131): True when the marks kept for this figure no longer match it, so a redraw on the mouse's release has something to show.
+- `workOutMarks` (line 146): One mark for each crossing of the chosen layer: { x, y, ok }.
+- `drawCrossingMarks` (line 174): The crossing marks of the chosen layer, on the main canvas: a ring with a cross where a right-click welds, a hollow ring where it would not.
+
+## ui/figures/figureModel.js
+
+- `createEmptyFigure` (line 98): A new, empty figure.
+- `snapshotOfFigure` (line 119): The figure as text, for telling whether it changed since it was last saved or opened.
+- `hasUnsavedChanges` (line 127): True when closing this figure subtab would lose work.
+- `nextUntitledName` (line 138): Smallest "Untitled N" not used by an open figure tab.
+- `nextFigureTabId` (line 153): Smallest "tab-figure-N" id not used in the tabs object.
+- `newLayerFields` (line 166): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).
+- `groupOf` (line 188): layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it has none; deleted ones left out.
+- `isTemplateLayer` (line 195): (no comment)
+- `letterName` (line 199): (no comment)
+- `nextTemplateLetter` (line 206): The lowest letter not held by a template layer that still exists.
+- `layerLabel` (line 213): (no comment)
+- `upgradeFigureV1` (line 228): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.
+- `checkFigureFormat` (line 258): every problem found in a figure's data, as sentences (empty when sound); used when a figure file is opened.
+
+## ui/figures/figureNails.js
+
+- `layersTopFirst` (line 52): The layer indices to search, top first (see the header).
+- `nailOf` (line 66): where nail i of an arm is, in canvas space.
+- `isClosed` (line 72): true for a ring, whose last point is its first.
+- `nailIndexNear` (line 81): the nail index nearest a fraction t along the arm (a point left between nails by a step-count change counts as on the nearer one).
+- `nearestNailOnArm` (line 92): The nail of this arm nearest (x, y), however far: { i, t, x, y, d }.
+- `nearestNail` (line 111): The nail of any usable layer nearest (x, y) within radius, or null: { layer, arm, i, t, x, y, d }, arm being the arm object.
+- `linesNear` (line 137): For a right-click weld: every usable layer one of whose lines passes within radius of (x, y), top first, each with its nearest such line: [{ layer, arm, d }].
+- `neighbours` (line 160): The nail indices either side of nail i: [before, after], either null at the end of an open line.
+- `stepAlong` (line 182): The neighbouring nail of nail i that lies in the direction (vx, vy) -- an arrow key, or the way the mouse is going -- or null if neither does.
+- `nailsAt` (line 208): Every arm of the layer that has a nail on the spot (x, y), with that nail: [{ arm, i }].
+- `snapToTemplates` (line 233): TP3 (Barry, 9 December): a handle dragged near a template (a guide or a weld template) jumps to the template's nearest point.
+
+## ui/figures/figurePointer.js
+
+- `showWeldNotice` (line 122): A note in the caption bar (a weld made or refused, a move refused, what is selected).
+- `ensureWeldNotice` (line 147): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 166): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 175): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 180): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 184): (no comment)
+- `handleAt` (line 189): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 201): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 213): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `handleSpot` (line 219): The canvas spot of handle h of a layer.
+- `weldNames` (line 224): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 232): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 252): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 277): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 293): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `moveAlong` (line 316): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 335): Delete on a selected green point or weld.
+- `stepSelected` (line 355): an arrow key on a selected green point or weld.
+- `selectPoint` (line 368): selects a green point or weld and says so in the caption.
+- `markNail` (line 381): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `activateFigureInput` (line 402): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 620): removes every listener with one abort, and the plus.
+
+## ui/figures/figurePoints.js
+
+- `armsOf` (line 107): Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two corner handles, say -- when a weld is made at ...
+- `armPoint` (line 124): The point at fraction t along an arm, in canvas space.
+- `nearestOnArm` (line 157): to (x, y), anywhere along it, not only at its step points.
+- `runLengths` (line 189): upTo[i] is the length of the chain of points from the first to point i; total the whole length.
+- `pointAtLength` (line 197): (no comment)
+- `layerTransform` (line 210): The transform of layer number i of the figure, or null.
+- `addAnchoredPoint` (line 224): place is { layer, arm, t, x, y }.
+- `addHandlePoint` (line 244): A disc that rides on handle number h of the layer's object (see "h" in the header).
+- `deletePoint` (line 262): Removes the point.
+- `refreshPoints` (line 287): Recomputes where each anchored point is from its layer's current geometry, keeping its fraction t.
+- `drawFigurePoints` (line 346): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
+
+## ui/figures/figureTemplateCatalog.js
+
+- `loadTemplateCatalog` (line 55): The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
+- `saveAsTemplate` (line 74): Asks for a category and a name and saves this figure into the catalog.
+- `insertCatalogTemplate` (line 98): Copies the template's layers, points and welds into the figure as one template group (see the header).
+- `fillCatalogOptions` (line 163): the catalog's templates in Template...'s Templates group, "tpl:<category>/<file>", each labelled "category: name".
+
+## ui/figures/figureTemplates.js
+
+- `registerTemplates` (line 171): adds the template objects to the draw registry (for Figures only).
+- `isTemplate` (line 180): true for a template object.
+- `boxOfFigure` (line 187): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.
+- `insertTemplate` (line 210): choice is a value from TEMPLATE_CHOICES.
+- `rulerText` (line 296): "Ruler: 300 px" for a ruler layer, else "".
+
+## ui/figures/figureUndo.js
+
+- `figureBook` (line 80): the figure subtab's book for ui/undo.js (see its header): the stacks live in the subtab's state, a copy is the whole figure, and putting one back rebuilds th...
+- `rememberForUndo` (line 97): Call at the start of an action, before anything changes.
+- `rememberCopy` (line 105): pushes a copy the caller took before trying an action that may be refused (a right-click weld that would pull another weld apart), so a refused action leaves...
+- `armUndo` (line 111): a copy taken as the mouse or a key goes down on the layer's controls.
+- `commitArmedUndo` (line 117): a control has changed the figure; the armed copy becomes a step.
+- `holdUndo` (line 123): runs fn with steps switched off, so a compound action is one step.
+- `canUndo` (line 129): canUndo / canRedo: whether there is a step to take (the caption menu greys the items).
+- `canRedo` (line 132): (no comment)
+- `putBack` (line 138): makes `figure` the subtab's figure and shows it, keeping the current name and category.
+- `undoFigure` (line 157): Undo: the figure now goes to future, the last copy in past comes back.
+- `redoFigure` (line 161): (no comment)
+- `activateUndoKeys` (line 174): Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).
+- `deactivateUndoKeys` (line 181): (no comment)
+
+## ui/figures/figureWeldMarks.js
+
+- `drawWeldMarks` (line 50): One disc per weld, at its first member's spot (all of a whole weld's members are there).
+- `showPlus` (line 93): The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.
+- `clearPlus` (line 112): (no comment)
+
+## ui/figures/figureWeldModel.js
+
+- `pointByN` (line 42): the figure's point with number n, or null.
+- `weldOf` (line 52): The weld group point n belongs to, or null.
+- `createOrJoinWeld` (line 65): Joins the two points into one weld group, merging their groups if each already had one.
+- `removeFromWeld` (line 103): Drops point n out of its weld group, dissolving the group if that leaves fewer than two members.
+- `weldPlace` (line 126): Phase A4.
+- `weldIsMet` (line 131): (no comment)
+- `unmetWelds` (line 140): (no comment)
+- `apartPoints` (line 159): the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what newlyApart compares with afterwards.
+- `newlyApart` (line 165): (no comment)
+
+## ui/figures/figureWeldMove.js
+
+- `snapshotWeldMembers` (line 129): The current canvas position of every welded disc on one layer (or on each of a list of layers, TP1), taken just before it is about to change.
+- `isFrame` (line 153): (TP2).
+- `frameHandles` (line 160): a layer's handles (params.points) on the canvas.
+- `attachedLayers` (line 172): Every layer welded to the frame, directly or through other layers (TP2).
+- `rideFrame` (line 204): (no comment)
+- `findHandleIndex` (line 243): Matching by position (to a millionth of a pixel) rather than by name works for every object without a table of field names: an arm's a and b are the object's...
+- `moveFollowerHandle` (line 260): The delta is in canvas pixels but handles are stored in object space, so: handle to canvas, add the delta, back to object space.
+- `translateWholeLayer` (line 274): The fallback for a node with no real handle of its own.
+- `weldedGroupLayers` (line 284): layers (10 December).
+- `handleCanvasDelta` (line 303): before a step to after it (through the layer's transform, so a turned or scaled layer is measured right).
+- `carryWeldedGroup` (line 313): so no weld comes apart (12 December: a plain drag on a weld moves what it holds).
+- `endIsHeld` (line 330): True if handle h of the layer must stay where it is while one of its arms bends (S37): it has already moved this pass, another of the layer's own handles sit...
+- `secondMovedWeld` (line 360): For a follower's welded point whose partner has just moved: another welded point of the same layer whose partner has moved too (it is in queued, the points a...
+- `fitTwoWelds` (line 395): Moves a follower layer so both of its welded points land on their partners at once (Barry, 8 December: a Line welded twice to a Circular Parabola's ring stre...
+- `heldOnArm` (line 462): The fractions along the arm of the layer's welded points that sit on it partway (not at a handle end, which endIsHeld covers), other than the point at t itself.
+- `planBend` (line 506): How to bend a straight arm so its point at fraction t lands on `at` (canvas space): { moves: [{ h, dx, dy }], cost, kind }, the handles to move and by how mu...
+- `whyNoBend` (line 555): Why the arm a point sits on cannot bend, in words for a refusal message (figureWelds.js), or "" if it can.
+- `bendCost` (line 586): How far the free end would have to move for the arm's point at t to land on `at`, or Infinity if the arm cannot bend.
+- `heldElsewhere` (line 599): True if the point's layer has a welded point in some other weld than the point's own: shifting that layer whole would carry the other weld along, so it is a ...
+- `bendArm` (line 616): Bends the arm a point sits on so the point moves by (dx, dy) on the canvas (planBend): one end moves, or for an arm already welded partway along, both (pivot...
+- `memberHandle` (line 640): The index of the object's own handle a point sits on, or -1: a handle point's h, or for an anchored point at either end of a straight arm (t = 0 or 1), the h...
+- `armWeldedPartway` (line 655): true if the straight arm the point sits on has another of its layer's welded points partway along it (heldOnArm).
+- `applyFollowerMove` (line 680): Moves one follower point's layer by the canvas delta, by the follow rule in the header: its handle, or the whole layer.
+- `moveDiscOnto` (line 728): Moves a point's layer so the point lands on (x, y), canvas space: a right-click weld brings each joining layer's nail onto the weld point this way (figureWel...
+- `followTiedHandle` (line 748): The driving layer's own other handle at a tied corner (a Parabola's line1_pt2 and line2_pt1, say): moves just that handle, never the layer, which the user is...
+- `followWithinLayer` (line 759): a point of a layer moves by (dx, dy) without its layer shifting (S39): by its handle, if it sits on one that has not already moved this pass, else by bending...
+- `bringWithinLayer` (line 780): Moves a point onto canvas spot (x, y) without moving its layer as a whole (S39, joining two points of one object): by its handle, else by bending its arm.
+- `propagateAfterChange` (line 812): Compares the welded points of layerIndex against snapshot (from snapshotWeldMembers, taken before the change) and walks the weld graph outward for every one ...
+- `startStep` (line 865): A drag that would pull a weld apart stops (Barry, 8 December, D1).
+- `followOrStop` (line 869): (no comment)
+- `walkWelds` (line 903): One walk of the weld graph for propagateAfterChange (its header explains it); bend is passed to every follower's move.
+- `slideWeldPoint` (line 1042): Phase A4: moves a weld point along one of its lines to nail i.
+- `trialState` (line 1076): Phase A4: try a move and take it back if it pulls a weld apart.
+- `restoreTrial` (line 1086): (no comment)
+
+## ui/figures/figureWelds.js
+
+- `weldAt` (line 118): The weld whose disc is nearest (x, y) within reach (a weld with a member on a visible layer), or null.
+- `greenAt` (line 131): (no comment)
+- `cornerPartners` (line 162): A Parabola's two corner handles (line1_pt2 and line2_pt1, say) are two separate fields, independent by default (Phase 7's "fan/bowtie" finding): they only st...
+- `pointOnNail` (line 197): the layer's point on that spot (any kind), or a new one on nail i of the arm.
+- `bendingNail` (line 209): for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...
+- `joinWithinObject` (line 247): S39 (Barry, 6 December: joining two points of the same object is true for all objects).
+- `weldAtClick` (line 326): The right-click action (see the header).
+- `shortOfNails` (line 440): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.
+- `refusalFor` (line 454): why every way of making the weld failed.
+- `discOnHandle` (line 480): A point on handle h of the layer, found or made.
+- `findDropTarget` (line 521): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
+- `hasWeldTargetNear` (line 545): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
+- `travellingHandles` (line 556): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
+- `weldHandleDrop` (line 585): Called when a drag of handle h of layer layerIndex ends (see the header).
+
+## ui/figures/figures.js
+
+- `initFiguresTab` (line 134): Called every time the Figures tab is shown.
+- `consumeLaunchIfForFigures` (line 201): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `setFiguresAction` (line 244): Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only)
+- `setFiguresText` (line 356): The #text region holds the category list.
+- `setFiguresSketchpad` (line 364): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+
+## ui/figures/figuresCommands.js
+
+- `wireFiguresCommandsButton` (line 80): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...
+- `figuresPanelHtml` (line 100): the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template...
+- `weldLockHtml` (line 120): when no weld is selected.
+- `setSelectedWeldLocked` (line 129): (no comment)
+- `wireFiguresPanelButtons` (line 140): the Save, Save As..., Save as template...
+- `editFigureManifest` (line 156): <figures or templates>/<category>/manifest.json, matched by file name.
+- `editingSettingsHtml` (line 190): the Editing section of the Commands panel, filled with the current values.
+- `wireEditingSettings` (line 206): writes each Editing value through as it changes.
+- `setFiguresCaption` (line 241): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed
+- `getFiguresCaptionMenuItems` (line 267): Returns the menu as an array of items.
+
+## ui/figures/figuresDisplay.js
+
+- `loadFiguresCategories` (line 51): Reads the category list, then each category's manifest, and hands the result to the shared renderCategories() (ui/categories.js), which draws the same accord...
+
+## ui/figures/figuresNav.js
+
+- `setFiguresSubtabs` (line 89): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
+- `renderSubtabs` (line 119): Rebuilds the whole bar from uiState.figures.tabs.
+- `addCaptionTools` (line 201): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
+- `updateFigureButtons` (line 302): The left command area.
+- `setSeePoints` (line 383): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 399): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 438): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 476): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 504): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+
+## ui/figures/figuresSave.js
+
+- `saveFigureTab` (line 70): Save.
+- `libraryOf` (line 85): opened from the template catalog (TP10), else "figures".
+- `saveFigureTo` (line 93): asking before a file of that name is replaced.
+- `saveFigureAs` (line 103): Asks for a category and a name, then saves.
+- `templateCategories` (line 127): the template catalog's categories (folders), for the prompt.
+- `sendSave` (line 145): One round trip.
+- `writeFigureThumbnail` (line 210): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
+- `openSavedFigure` (line 242): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
+- `isSavedFigure` (line 318): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
+- `copyFigureTab` (line 329): Opens a copy of the figure in a new subtab.
+- `resetFigureTab` (line 362): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
+- `archiveFigureTab` (line 402): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
+
+## ui/figures/figuresState.js
+
+- `getFiguresRegistry` (line 53): Getters
+- `getCurrentTabId` (line 58): the figure subtab now shown.
+- `setFiguresRegistry` (line 66): Setters
+- `setCurrentTabId` (line 71): records the figure subtab now shown.
+- `resetFiguresState` (line 84): Reset (used by init) NOTE: Does NOT clear figuresRegistry -- that cache persists across navigation and is only cleared by explicit cache
+
+## ui/gallery/gallery.js
+
+- `ensureGalleryCacheLoaded` (line 95): reads the lists of the three Gallery areas (Ideabook, Patterns, Scripts).
+- `getGalleryCache` (line 109): the three Gallery areas' lists, each as { category: [entries] }.
+- `initGalleryTab` (line 122): starts the Gallery tab: reads the lists and builds the subtabs and the first view.
+- `restoreGalleryTab` (line 170): shows the Gallery tab again as it was left.
+
+## ui/gallery/galleryActions.js
+
+- `showGalleryScriptSource` (line 28): shows a gallery script's source text.
+- `editGalleryManifestItem` (line 47): opens Edit Manifest for the item shown (title, status).
+- `archiveGalleryItem` (line 78): moves the item shown to its archive folder, after asking.
+- `refreshGalleryFromManifestEdit` (line 120): forgets the Gallery and Home lists and reads them again, after an edit.
+
+## ui/gallery/galleryCommands.js
+
+- `wireGalleryCommandsButton` (line 40): the Commands button opens the Gallery Maintenance panel (setCommandsPanel in commandsButton.js).
+- `setGalleryCaption` (line 58): the caption for the item shown: its category and title, Prev and Next, and the menu.
+- `getGalleryCaptionMenuItems` (line 144): the caption menu for a Gallery item (Help, Show Script, Edit Manifest, Archive ...).
+
+## ui/gallery/galleryNav.js
+
+- `buildGallerySubtabs` (line 63): the Gallery subtab bar: Ideabook, Patterns, Scripts.
+- `buildSubtabButton` (line 108): one subtab button.
+- `ensureResultsSubtab` (line 130): adds the Results subtab (the item being viewed) if it is not there.
+- `activateGallerySubtab` (line 177): marks one Gallery subtab as active.
+- `clearGalleryCaption` (line 191): empties the caption bar.
+- `showIdeabookCategories` (line 201): the Ideabook view: a frame per category of pictures.
+- `showPatternsCategories` (line 239): the gallery Patterns view: a frame per category of pictures.
+- `showScriptsCategories` (line 277): the gallery Scripts view: a frame per category of scripts.
+
+## ui/gallery/galleryResults.js
+
+- `showGalleryResultsImages` (line 58): shows one picture of a category, from startIndex, with Prev and Next.
+- `showGalleryResultsScripts` (line 115): runs one script of a category on the canvas, with Prev and Next.
+- `showPrevGalleryItem` (line 152): shows the item before the current one (the first wraps to the last).
+- `showNextGalleryItem` (line 183): shows the item after the current one (the last wraps to the first).
+- `showGalleryImage` (line 213): puts one picture in #text.
+- `showGalleryScript` (line 241): loads and runs one gallery script, with its controls.
+- `ideabookScriptName` (line 297): The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (& , # ? % + ;) replaced by "_".
+- `ideabookScriptPath` (line 302): The app path of an image's hint script (it may not exist).
+- `ideabookHasScript` (line 310): True if the image has a hint script.
+- `toggleIdeabookScript` (line 326): Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.
+- `normalizeGalleryEntryPath` (line 374): an entry's file as a path from the project root.
+
+## ui/gallery/galleryState.js
+
+- `getGalleryCache` (line 44): Getters
+- `getCurrentDomain` (line 46): the Gallery area shown (Ideabook, Patterns or Scripts).
+- `getCurrentCategory` (line 48): the category shown.
+- `getCurrentList` (line 50): the list being stepped through with Prev and Next.
+- `getCurrentIndex` (line 51): Setters
+- `setGalleryCache` (line 57): Setters
+- `setCurrentDomain` (line 59): records the Gallery area shown.
+- `setCurrentCategory` (line 61): records the category shown.
+- `setCurrentList` (line 63): records the list being stepped through.
+- `setCurrentIndex` (line 64): resetGalleryState()
+- `resetGalleryState` (line 71): forgets the area, category, list and position.
+
+## ui/help.js
+
+- `loadHelpManifest` (line 20): the help tree (help/manifest.json), read once and kept.
+- `openHelpHomeOverlay` (line 64): UPDATED: - This becomes the ONE entry point for opening Help.
+- `buildHelpItem` (line 172): PURPOSE Build a Help menu item ("Help" or "Create Help") using a recursive manifest tree.
+
+## ui/helpEditor.js
+
+- `buildFullHelpHtmlDocument` (line 30): Builds a complete HTML document for saving.
+- `getTinyMceConfig` (line 63): Returns a TinyMCE init config object.
+- `openHelpEditorTinyMCE` (line 180): Reuses the SAME help overlay layer.
+- `saveHelpFile` (line 264): Writes Help HTML via Node dispatch: request: "writeHelpFile" payload: { helpPath, html }
+
+## ui/helpTree.js
+
+- `extractBodyInnerHtml` (line 25): Returns the HTML found BETWEEN <body> ...
+- `destroyHelpJsTree` (line 47): Destroys any existing jsTree instance and unhooks events.
+- `buildHelpJsTreeData` (line 82): Converts the hierarchical help manifest into jsTree data.
+- `manifestNodeToJsTreeNode` (line 121): Recursive converter from manifest subtree to a jsTree node.
+- `computeHelpPathFromParts` (line 223): Builds the canonical help file path for a leaf.
+- `initHelpJsTree` (line 262): Initializes (or re-initializes) jsTree in the left pane.
+- `onHelpTreeNodeSelected` (line 302): jsTree selection handler.
+- `loadHelpHtmlIntoPane` (line 349): Loads an HTML file and injects the <body> inner HTML into the viewer pane.
+- `setHelpBrowserDefaultPage` (line 374): Forces the right pane to show /help/index.html every time the Help Browser overlay opens.
+
+## ui/home/home.js
+
+- `ensureHomeSavedState` (line 78): makes sure Home's remembered state exists, starting on Categories.
+- `initHomeTab` (line 99): starts the Home tab: subtabs, caption, the alert bar and the Home list.
+- `restoreHomeTab` (line 135): shows the Home tab again in the view it was left in.
+- `clearHomeLocalState` (line 154): forgets Home's working values (the grouped list and the render count).
+- `setHomeText` (line 162): Region builder stubs
+- `setHomeAction` (line 172): empties #action (Home has no controls).
+- `setHomeSketchpad` (line 179): empties the canvas area and hides it.
+
+## ui/home/homeActions.js
+
+- `editHomeManifestItem` (line 20): opens Edit Manifest for the item shown (title, status).
+
+## ui/home/homeChecklist.js
+
+- `parseChecklist` (line 51): the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...
+- `addChecklistLine` (line 68): a copy of lines with "- [ ] text" added as the last item of the "Added Items" section.
+- `renderHomeChecklist` (line 91): read the file, show the list, and wire the changes.
+
+## ui/home/homeCommands.js
+
+- `wireHomeCommandsButton` (line 42): the Commands button opens the Home Maintenance panel (setCommandsPanel in commandsButton.js).
+- `clearHomeCaption` (line 60): empties the caption bar.
+- `setHomeCaption` (line 71): the caption bar with just a title.
+- `setHomeCaptionForResult` (line 87): the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu.
+- `getHomeCaptionMenuItems` (line 151): the caption menu for an item opened from Home (Help, Show Script, Edit Manifest ...).
+
+## ui/home/homeErrors.js
+
+- `renderHomeErrors` (line 27): read the logs, then show the list.
+
+## ui/home/homeHelp.js
+
+- `reflectionFileName` (line 54): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.
+- `setEditButton` (line 64): Edit is open for every page but a Build Document.
+- `topicNode` (line 75): one page in the tree.
+- `topicsOf` (line 81): the topics of one help folder, A to Z by title.
+- `treeData` (line 94): the jsTree nodes.
+- `showPage` (line 113): load one help page into the right pane (its <body> only).
+- `renderHomeHelp` (line 127): the buttons, the tree and the page pane, side by side.
+
+## ui/home/homeManifest.js
+
+- `loadHomeManifest` (line 44): loadHomeManifest_async without waiting for it; a failure is reported.
+- `loadHomeManifest_async` (line 60): Home's manifest is a flat array at /home/manifest.json with no directoryRegistry.json.
+- `rereadHomeList` (line 101): Forget the cached Home list and read it again; loadHomeManifest_async redraws Home > Categories if that is the view on screen.
+- `groupHomeEntriesByStatus` (line 111): the Home list grouped by status ({ Queue: [...], fix: [...] }).
+- `refreshHomeCategoriesFromManifestEdit` (line 137): reads the Home list again after an edit and shows it.
+
+## ui/home/homeNav.js
+
+- `buildHomeAdapter` (line 63): the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.
+- `setHomeSubtabs` (line 125): builds Home's subtab bar.
+- `activateHomeSubtabButton` (line 136): marks the subtab for a view as active.
+- `switchHomeView` (line 147): shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and remembers it.
+- `renderHomeCategoriesIfReady` (line 215): shows the Home categories if the list has been read, otherwise says it is loading.
+- `renderHomeCategories` (line 235): the Home categories view: a frame per status.
+- `withErrorsFrame` (line 245): the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December).
+- `buildHomeCategoryDescriptor` (line 264): the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.
+- `launchTabViaSetUI` (line 348): switches to another main tab (used to open an item there).
+
+## ui/home/homeNotes.js
+
+- `readNotesBody` (line 30): the inner HTML of the notes page's body, or null if the file cannot be read.
+- `renderHomeNotes` (line 39): the Edit button and the notes as they stand.
+
+## ui/home/homeResults.js
+
+- `renderHomeResults` (line 40): shows the item chosen on Home: a script runs on the canvas, a picture is shown.
+- `renderHomeJsEntryToCanvas` (line 92): runs a script item on the canvas.
+- `renderHomeImageEntryToText` (line 119): shows a picture item in #text.
+- `showHomeResultsError` (line 157): a message in the canvas area saying the item could not be shown.
+- `isJsPath` (line 175): Path type utilities
+- `isImagePath` (line 181): true for a picture file (png, jpg, jpeg, webp, gif).
+- `deriveHomeOriginFromPath` (line 189): which tab an item belongs to, from its path (Patterns, Gallery, Utilities, Figures).
+
+## ui/home/homeState.js
+
+- `getHomeManifestGrouped` (line 30): Getters
+- `getHomeResultsRenderToken` (line 31): Setters
+- `setHomeManifestGrouped` (line 37): Setters
+- `incrementHomeResultsRenderToken` (line 40): counts one more render, so a slow earlier one can tell it is out of date.
+- `resetHomeState` (line 53): NOTE: homeResultsRenderToken is intentionally NOT reset to 0 here -- resetting it could cause a stale in-flight render from the previous session to match the...
+
+## ui/home/homeTickList.js
+
+- `withMarks` (line 45): an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December).
+- `renderTickList` (line 62): fill container with the controls and the list.
+
+## ui/homeAlert.js
+
+- `parseMaintenanceSummary` (line 41): the problems listed at the top of a manifest check log.
+- `parseErrorLog` (line 61): The error log (errors_<date>.txt, written by appendErrorLog in node/logAndEditorRequests.mjs): every line that starts with a date is one error.
+- `showHomeAlert` (line 76): Two parts, each shown only when it has something to say and has not been dismissed: - the newest manifest check, when it found problems;
+- `readQuietly` (line 164): A log's text, or "" if it cannot be read.
+
+## ui/htmlText.js
+
+- `escapeHtml` (line 7): htmlText.js Text helpers for building HTML strings.
+
+## ui/instrument.js
+
+- `timed` (line 47): work is a function that returns a promise (or a plain value).
+- `setInstrumenting` (line 64): turns timing on or off.
+- `clearTimings` (line 70): forgets every timing taken.
+- `formatTimings` (line 82): The slowest entries first, then every entry in the order it started.
+
+## ui/interactor.js
+
+- `armInteractor` (line 40): DRAW SIDE: Coordination Logic
+- `refreshInteractor` (line 122): Redraws the handles of the armed object.
+- `pressInteractor` (line 128): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
+- `clearInteractorSelection` (line 133): Figures (Phase A4): forget the selected handle.
+- `disarmInteractor` (line 137): 1.
+- `activatePointPicker` (line 160): CORE PICKER LOGIC
+- `getCanvasCoords` (line 185): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
+- `toCanvas` (line 198): Handles live in object space.
+- `toObject` (line 203): canvas coordinates as the armed object's own coordinates (back through its layer transform).
+- `moveHandle` (line 213): The one place a handle is moved, by drag or by arrow key.
+- `render` (line 222): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
+- `pressAt` (line 265): A press at a canvas point: grab the handle there, or clear the selection.
+
+## ui/menuCmds.js
+
+- `makeHelpItem` (line 52): Returns a Help menu item.
+- `makeShowScriptItem` (line 72): Returns a Show Script menu item.
+- `makeScriptHistoryItem` (line 93): Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js).
+- `makeThumbnailItem` (line 115): Returns a Create Thumbnail menu item.
+- `makeEditManifestItem` (line 134): Returns an Edit Manifest menu item.
+- `makeArchiveItem` (line 153): Returns an Archive menu item.
+- `makeNotesItem` (line 177): Returns a Notes menu item for a source file.
+
+## ui/menuManager.js
+
+- `initMenuManager` (line 33): marks the menu manager ready.
+- `ensureReady` (line 38): throws if the menu manager has not been started.
+- `ensureArray` (line 45): value if it is an array; throws otherwise.
+- `validateItems` (line 54): checks that each menu item has a label and an onClick, and throws if not.
+- `createMenuItem` (line 78): one menu item.
+- `positionMenu` (line 87): places the menu just below the button that opened it, or to its right when opensRight is set.
+- `close` (line 104): removes the open menu and stops listening for clicks outside it.
+- `open` (line 122): shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes the menu.
+- `fillMenu` (line 162): the items (headings, items, pull-offs) into a menu element.
+- `clear` (line 211): closes any open menu.
+
+## ui/nextPrevOverlay.js
+
+- `ensureOverlayElement` (line 37): finds the Prev and Next overlay in the page, once.
+- `enableNextPrevOverlay` (line 102): Args: spec = { targetEl: <HTMLElement>,
+- `disableNextPrevOverlay` (line 133): hides the Prev and Next overlay and forgets its handlers.
+- `disableAllNextPrevOverlays` (line 150): Exists for API symmetry and future expansion.
+
+## ui/nodeLayer.js
+
+- `nodeDispatch` (line 44): DESCRIPTION Sends a dispatch request to the Node service and returns the JSON response.
+- `nodeListLogFiles` (line 93): the newest files in utilities/logfiles.
+- `nodeReadLogFile` (line 99): the text of one log file.
+- `nodeListScriptHistory` (line 105): VS Code's saved versions of a script (node/scriptHistoryRequests.mjs).
+- `nodeListIdeabookScripts` (line 111): The Ideabook hint scripts of one category (names without .js).
+- `nodeReadScriptHistoryVersion` (line 117): one saved version of a script, from VS Code's history.
+- `nodeRebuildAndValidateManifests` (line 123): asks the service for a complete rebuild of the manifests (Rebuild & Validate).
+
+## ui/notes.js
+
+- `extractHeaderNotes` (line 20): the header comment at the top of a file's text, for the Notes popup.
+- `reflowNotes` (line 73): Header notes are hard-wrapped for the editor.
+
+## ui/offcanvas.js
+
+- `showOffcanvas` (line 23): Unified offcanvas display function.
+- `showPanel` (line 60): Show #offcanvasPanel as it stands (a caller that filled it in itself uses this).
+- `onEscape` (line 88): Escape closes the side panel.
+- `hideOffcanvas` (line 93): slides the side panel out and removes its backdrop.
+
+## ui/openErrors.js
+
+- `itemOfLine` (line 47): the item recorded in an error-log line ("; item draw:cycloid" inside the bracket at its end), or null.
+- `loadOpenErrors` (line 55): every open error from every error log, into uiState.openErrors.
+- `noteOpenError` (line 62): a new error reported on the page.
+- `forgetOpenError` (line 68): an error ticked or purged.
+- `openErrorFor` (line 74): the first open error naming the item, or null.
+- `openErrorItems` (line 80): every item named by an open error, once each, in order.
+- `refreshBadges` (line 88): marks every card on the page whose item has an open error (class has-badge; the error goes in its hover text).
+
+## ui/overlay.js
+
+- `initOverlay` (line 61): ----- Panel overlays -----
+- `showHelp` (line 103): Help Overlay
+- `hideHelp` (line 109): hides the help overlay.
+- `openOverlay` (line 116): Panel-style overlay open/close (rarely used)
+- `closeOverlay` (line 121): hides the help overlay.
+- `openHelpEditor` (line 129): Open the help editor.
+- `showHelpOverlay` (line 137): overlay.js  (REPLACE showHelpOverlay with this version)
+- `showNotesOverlay` (line 226): Shows a file's header notes in the same "help" overlay layer and with the same toolbar and body classes as showHelpOverlay.
+- `closeNotesOverlay` (line 267): Tears the notes popup down exactly as its close (x) button does.
+
+## ui/patterns/patternCategories.js
+
+- `drawCategories` (line 29): the distinct, non-empty category names of the draw registry's objects, in the order they first appear.
+- `ensurePatternCategoriesForDraw` (line 42): asks the Node service to make the Patterns folders Draw's categories need.
+
+## ui/patterns/patterns.js
+
+- `ensurePatternsManifestLoaded` (line 81): reads the Patterns lists.
+- `initPatternsTab` (line 90): starts the Patterns tab: reads the lists and builds the subtabs and the categories view.
+- `restorePatternsTab` (line 134): shows the Patterns tab again as it was left.
+- `rehydratePatternsState` (line 177): brings back the Patterns state kept in the browser session, if any.
+
+## ui/patterns/patternsActions.js
+
+- `createPatternThumbnail` (line 28): saves the canvas as the pattern's thumbnail picture.
+- `archivePatternsItem` (line 62): moves the pattern shown to its archive folder, after asking, and shows the next one.
+- `showPatternScript` (line 123): shows the pattern script's source text.
+- `editPatternsManifestItem` (line 134): opens Edit Manifest for the pattern shown (title, status).
+
+## ui/patterns/patternsCommands.js
+
+- `wirePatternsCommandsButton` (line 38): the Commands button opens the Patterns Maintenance panel (setCommandsPanel in commandsButton.js).
+- `setPatternsCaption` (line 58): Title rule: "{category}: {title}"
+- `getPatternsCaptionMenuItems` (line 107): the caption menu for a pattern (Help, Show Script, Script history, Edit Manifest, Archive ...).
+
+## ui/patterns/patternsDisplay.js
+
+- `renderPatternThumbGrid` (line 36): the pictures of one Patterns category.
+- `showSelectedPattern` (line 75): runs one pattern of a category on the canvas and sets the caption.
+- `onPrev` (line 137): shows the pattern before the current one (the first wraps to the last).
+- `onNext` (line 165): shows the pattern after the current one (the last wraps to the first).
+
+## ui/patterns/patternsNav.js
+
+- `setPatternsSubtabs` (line 44): the Patterns subtab bar: Categories, and the Pattern subtab when one is open.
+- `addPatternSubtab` (line 101): adds (or relabels) the subtab for the pattern being shown.
+- `showCategoryList` (line 151): the Patterns categories view: a frame per category.
+- `clearPatternsCaption` (line 203): empties the caption bar.
+
+## ui/patterns/patternsState.js
+
+- `getCurrentCategory` (line 33): Getters
+- `getCurrentIndex` (line 38): the position of the pattern shown in its category.
+- `setCurrentCategory` (line 46): Setters
+- `setCurrentIndex` (line 51): records the position of the pattern shown.
+- `resetPatternsState` (line 59): Reset (used by init)
+
+## ui/rebuildSync.js
+
+- `syncSystemStateAfterRebuild` (line 16): Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs.
+- `rebuildAllManifests` (line 44): The complete rebuild (Barry's rule): after anything changes a manifest -- Edit Manifest, Archive, saving a figure, Create Pattern, Create Gallery PNG -- the ...
+- `formatRebuildReportShared` (line 59): a rebuild's report as text for the panel: problems first, then what was added.
+
+## ui/registryCheck.js
+
+- `checkRegistryEntry` (line 39): every problem with one registry object (missing name, params, init, update or draw ...), as sentences.
+- `checkDrawRegistry` (line 83): every problem in the whole draw registry, each naming its object.
+- `checkDrawsThroughDrawLine` (line 104): The rule: registry objects reach the canvas only through drawLine and drawCircle (draw/drawUtilities.js).
+
+## ui/resultsViewController.js
+
+- `buildSubtabBar` (line 64): Builds the subtab bar inside #subtabs from the adapter's tab definitions.
+- `activateSubtab` (line 98): Applies "active" CSS class to the button matching activeId and removes it from all others within the subtab bar.
+- `buildSubtabButton` (line 127): Creates a single <li><button> subtab element.
+
+## ui/scriptHistory.js
+
+- `lineDiff` (line 45): The lines of both texts in order, each marked as kept (" "), removed ("-") or added ("+").
+- `openScriptHistory` (line 72): the side panel of a script's saved versions.
+- `fillPanel` (line 81): reads the script's saved versions from VS Code's history and lists them, each with Run and Compare.
+- `run` (line 160): Runs the script at scriptPath, or text in its place; true if it ran.
+- `showDiff` (line 176): shows two texts line by line, removed lines in red and added lines in green.
+- `lineSpan` (line 206): one line of a comparison, in a colour.
+- `para` (line 215): a paragraph holding text.
+- `button` (line 222): a button with text that runs onClick.
+
+## ui/scriptRunner.js
+
+- `loadScriptModule` (line 79): imports a script file as a module, fresh each time, so it runs as saved.
+- `loadScriptModuleFromText` (line 145): Loads script text as a module, as if it were the file at path.
+- `normalizeScriptInfo` (line 172): Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters <-> scriptInfo.params
+- `attachCanvasToRegion` (line 194): moves the shared canvas into a region of the page.
+- `moveCanvasTo` (line 214): attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).
+- `clearCanvasBackground` (line 223): fills the canvas with one colour (white unless given).
+- `buildControlsIfPresent` (line 250): Builds parameter controls ONLY if scriptInfo exists AND caller requests controls.
+- `executeScriptToCanvas` (line 295): Execute a module into the shared canvas.
+- `executeScriptToText` (line 376): Executes a script module and displays its output as text in the DOM.
+- `runScriptByPath` (line 416): 1.
+
+## ui/scriptUndo.js
+
+- `scriptBook` (line 54): the book for ui/undo.js, or null when no such script is showing.
+- `refill` (line 66): puts saved's contents into params, keeping params and its arrays.
+- `putBack` (line 77): the saved params back in the script, redrawn, sliders and handles renewed.
+- `wireControls` (line 91): presses on the script's controls arm a step; letting go keeps it if anything changed.
+- `setUndoScript` (line 110): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).
+- `scriptShowing` (line 122): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).
+- `undoScript` (line 128): undoScript / redoScript: one step back or forward.
+- `redoScript` (line 132): (no comment)
+- `scriptUndoMenuItems` (line 139): the Edit group for a caption menu, or nothing when the script showing has no scriptInfo (its menu is then as before).
+
+## ui/scriptView.js
+
+- `showScriptOffcanvas` (line 16): the side panel showing a script's source text.
+
+## ui/setUI.js
+
+- `setActiveTab` (line 57): Helpers
+- `mapTabIdToKey` (line 68): a tab button's id as the tab's name ("draw-tab" gives "draw").
+- `applyTheme` (line 81): sets the page's colour theme for the tab.
+- `restoreTab` (line 107): Lifecycle: Restore & Init
+- `initTab` (line 117): clears the page and starts a tab (restored true after a rebuild).
+- `activateTab` (line 130): shows a tab by the decision order: needsUpdate, then init; else saved, then restore; else init.
+- `setUI` (line 173): switches tab; a newer click replaces one still waiting, and switches run one at a time.
+- `activateWithReport` (line 187): Stage names the step that was running if something throws, so a failure at startup says where, not just what.
+- `runSetUI` (line 201): the work of one tab switch, noting each stage so a failure can say where it stopped.
+- `handleTabChange` (line 238): --- Tab Handling Logic ---
+- `onDomContentLoaded` (line 254): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.
+
+## ui/settings.js
+
+- `applyObjectDefaults` (line 164): a new object's parameters with the "New objects" settings that are set laid over them.
+- `setting` (line 177): the value now: the file's if it has one, else the default.
+- `applyOne` (line 186): copies a setting into the object that uses it, if it has an apply.
+- `loadSettings` (line 195): reads utilities/settings.json (Node service) into uiState.settings and applies them.
+- `changeSetting` (line 215): one setting set, the file written, applied at once.
+- `resetSetting` (line 224): back to the default; the setting leaves the file.
+- `writeFile` (line 232): the changed settings, grouped as on the page, to utilities/settings.json.
+- `flatten` (line 244): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
+
+## ui/thumbnailAuto.js
+
+- `makeMissingPicture` (line 46): thumbSrc  the thumbnail path the list asked for and did not find label     the item's name, shown in place of the missing picture If thumbSrc belongs to a Ga...
+- `showPicture` (line 71): in every list item on screen that is showing its name while waiting for thumbSrc, put the picture in place of the name.
+- `saveThumbnailAfterRun` (line 94): Called just after a script was run and drawn for viewing.
+- `pictureExists` (line 115): whether a picture file is there.
+
+## ui/thumbnailMaker.js
+
+- `isAnimatedSource` (line 52): whether a script's text uses a timer to animate.
+- `makeThumbnail` (line 59): draws one target and writes its picture.
+- `listThumbnailTargets` (line 73): every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures).
+- `fetchJson` (line 144): a JSON file's contents, or null if it cannot be read.
+- `regenerateThumbnails` (line 161): Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").
+- `findMissingThumbnails` (line 191): Asks for each picture file.
+- `renderTarget` (line 218): Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.
+- `prepareSharedCanvas` (line 275): Puts the shared canvas in #sketchpad on a white page, as running a script does.
+- `pictureOfEntry` (line 293): draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the...
+- `loadImage` (line 313): a picture loaded into an Image, when it has loaded.
+
+## ui/thumbnailSettings.js
+
+- `loadThumbnailSettings` (line 45): Called once when this file loads (below).
+- `saveThumbnailSettings` (line 60): keeps the thumbnail settings in the browser (on or off, size).
+- `setThumbnailsOn` (line 70): turns pictures in the category lists on or off.
+- `setThumbnailSize` (line 78): Returns the size actually set (clamped and rounded).
+- `markListsForRedraw` (line 94): Each tab that lists its items with pictures builds its list again the next time it is opened (the same needsUpdate flag a manifest rebuild uses).
+- `patternsThumb` (line 110): where a pattern's thumbnail picture is.
+- `galleryThumb` (line 115): where a gallery item's thumbnail picture is.
+- `figureThumb` (line 120): where a figure's thumbnail picture is.
+- `drawThumb` (line 125): where a Draw object's thumbnail picture is.
+- `thumbFromEntryPath` (line 142): Home lists entries from every tab, each with the path of its file: /patterns/<category>/<name>.js /gallery/<domain>/<category>/<name>.js (or an image)
+
+## ui/thumbnails.js
+
+- `markSelectedThumbnail` (line 7): thumbnails.js Thumbnail grids (draw, mark the selected one) and making a cropped canvas thumbnail.
+- `renderThumbnailGrid` (line 22): a grid of pictures in a region, each running onClick when clicked.
+- `buildCanvasThumbnailBase64` (line 67): Crops excess whitespace and scales the result to fit within w x h while MAINTAINING ASPECT RATIO.
+
+## ui/uiUtilities.js
+
+- `declaredElement` (line 37): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...
+- `clearDivs` (line 46): 0.
+- `keepScroll` (line 106): Keeps a long view's reading place (2026-12-04).
+
+## ui/undo.js
+
+- `stacksOf` (line 75): the holder's undo record, made on first use.
+- `copyFrom` (line 82): the book's copy, or null (reported) if it cannot be made.
+- `sameRun` (line 93): true if a call with this key continues the run in progress.
+- `pushStep` (line 99): adds one copy to past, unless it continues the run in progress.
+- `rememberStep` (line 116): Call at the start of an action, before anything changes.
+- `rememberCopyStep` (line 130): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.
+- `armStep` (line 138): a copy taken as the mouse or a key goes down on the controls.
+- `commitArmedStep` (line 147): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.
+- `holdSteps` (line 160): runs fn with steps switched off, so a compound action is one step.
+- `canUndoStep` (line 174): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).
+- `canRedoStep` (line 177): (no comment)
+- `undoStep` (line 189): Undo: a copy of the state now goes to future, the last copy in past comes back.
+- `redoStep` (line 201): (no comment)
+- `undoMenuItems` (line 221): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.
+- `registerUndoKeys` (line 237): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).
+
+## ui/utilities/utilities.js
+
+- `ensureUtilitiesCacheLoaded` (line 59): reads the Tools and Lab lists.
+- `getUtilitiesCache` (line 69): the Tools and Lab lists, each as { category: [entries] }.
+- `initUtilityTab` (line 81): starts the Utilities tab: reads the lists and builds the subtabs and the first view.
+- `restoreUtilityTab` (line 156): shows the Utilities tab again as it was left.
+- `refreshUtilitiesFromManifestEdit` (line 188): reads the Utilities and Home lists again after an edit.
+- `loadCategory` (line 231): Legacy Exports (Compatibility)
+- `runUtilityItem` (line 241): not used: utilities run through onUtilityItemClick (throws if called).
+
+## ui/utilities/utilitiesActions.js
+
+- `editUtilitiesManifestItem` (line 21): opens Edit Manifest for the utility shown (title, status).
+- `archiveUtilitiesItem` (line 53): moves the utility shown to its archive folder, after asking.
+
+## ui/utilities/utilitiesArtifacts.js
+
+- `showArtifactList` (line 52): a card of the built-in artifacts, a picture each, and a second card, Flattened, of the templates flattened from figures (figureFlatten.js), when there are any.
+- `flatEntry` (line 90): a flattened artifact as a registry-shaped entry with its own params, so it is pictured and shown like the built-in ones.
+- `showArtifact` (line 104): one artifact on the canvas, with its controls and handles.
+- `showCatalogTemplate` (line 152): One template of the catalog: its picture, and Edit and Archive.
+- `editCatalogTemplate` (line 182): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
+
+## ui/utilities/utilitiesCommands.js
+
+- `wireUtilitiesCommandsButton` (line 38): the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js).
+- `wireTimings` (line 61): the Record timings box and its two buttons.
+- `setUtilitiesCaption` (line 78): the caption for the utility shown: its category and title, and the menu.
+- `getUtilitiesCaptionMenuItems` (line 124): the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...).
+
+## ui/utilities/utilitiesDisplay.js
+
+- `setUtilityCategories` (line 39): the categories view of Tools or Lab: a frame per category.
+- `onUtilityItemClick` (line 87): runs the utility clicked in a categories frame.
+- `runUtilityEntry` (line 120): loads and runs one utility script, with its caption and controls.
+- `displayUtilityResult` (line 193): shows a utility's result (HTML) in #text.
+
+## ui/utilities/utilitiesNav.js
+
+- `buildUtilitiesAdapter` (line 48): the description of the Utilities subtabs (Tools, Lab, Artifacts, Settings, Result) for the shared subtab builder.
+- `setUtilitySubtabs` (line 107): builds the Utilities subtab bar.
+- `activateUtilitySubtab` (line 116): marks one Utilities subtab as active.
+- `switchUtilityTab` (line 125): shows one Utilities subtab and remembers it.
+
+## ui/utilities/utilitiesSettings.js
+
+- `showSettingsPage` (line 25): (no comment)
+- `settingRow` (line 54): one table row: name, value box, unit and default, Reset, note.
+
+## ui/utilities/utilitiesState.js
+
+- `getCurrentDomain` (line 38): Getters
+- `getCurrentCategory` (line 40): the Utilities category shown.
+- `getCurrentList` (line 42): the list being stepped through.
+- `getCurrentIndex` (line 44): the position in that list.
+- `getHasRunUtility` (line 45): Setters
+- `setCurrentDomain` (line 51): Setters
+- `setCurrentCategory` (line 53): records the category shown.
+- `setCurrentList` (line 55): records the list being stepped through.
+- `setCurrentIndex` (line 57): records the position in that list.
+- `setHasRunUtility` (line 58): resetUtilitiesState() NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible.
+- `resetUtilitiesState` (line 67): NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible.
+
+## ui/visibility.js
+
+- `put` (line 41): writes one element's display.
+- `setShown` (line 47): records whether the element with this id shows, then shows or hides it.
+- `showElement` (line 55): shows or hides an element; one with an id is recorded (setShown).
+- `isShown` (line 63): what the state says about the element with this id (true when nothing is recorded).
+- `applyVisibility` (line 70): puts every recorded fact on the page again (after a rebuild).
+

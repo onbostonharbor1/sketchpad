@@ -115,4 +115,21 @@ let md = "# Function dictionary\n\nMade by `npm run dictionary` from the comment
          "| Function | Where | What it does |\n|---|---|---|\n";
 for (const e of entries) md += `| \`${e.name}\` | ${e.where} | ${e.summary.replace(/\|/g, "\\|")} |\n`;
 fs.writeFileSync(path.join(ROOT, "docs", "FUNCTIONS.md"), md);
-console.log(`docs/FUNCTIONS.md: ${entries.length} functions, ${owed} without a comment.`);
+
+/* Second part (12 December, Barry): the same functions grouped by the file they are in, so one file reads as a unit.
+   Written to docs/FUNCTIONS_BY_FILE.md. */
+const byFile = new Map();
+for (const e of entries) {
+  if (!byFile.has(e.where.split(":")[0])) byFile.set(e.where.split(":")[0], []);
+  byFile.get(e.where.split(":")[0]).push(e);
+}
+let files = "# Functions by file\n\nMade by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as " +
+            "docs/FUNCTIONS.md, grouped by file in file order. Do not edit by hand.\n\n";
+for (const file of [...byFile.keys()].sort()) {
+  files += `## ${file}\n\n`;
+  const sorted = byFile.get(file).sort((a, b) => parseInt(a.where.split(":")[1], 10) - parseInt(b.where.split(":")[1], 10));
+  for (const e of sorted) files += `- \`${e.name}\` (line ${e.where.split(":")[1]}): ${e.summary}\n`;
+  files += "\n";
+}
+fs.writeFileSync(path.join(ROOT, "docs", "FUNCTIONS_BY_FILE.md"), files);
+console.log(`docs/FUNCTIONS.md and docs/FUNCTIONS_BY_FILE.md: ${entries.length} functions, ${owed} without a comment.`);
