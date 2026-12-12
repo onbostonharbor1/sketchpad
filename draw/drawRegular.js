@@ -61,7 +61,7 @@ import { createNodes } from "/draw/createNodes.js";
 import { Line, Point, StringThing }       from "../classes/classes.js";
 import {  drawLines, drawParabs, drawNodes,
 	 ptsOnLine, stitcher, getPreviousIndex,
-	 drawLine, toRadians }                              from "./drawUtilities.js";
+	 drawLine, toRadians, midpoint }                    from "./drawUtilities.js";
 
 /* createArms: the points along each line (the arms that get stitched), each trimmed by the truncate and
    shorten settings. */
@@ -390,6 +390,32 @@ function regularPolygonPieces(thing) {
   }));
 } // end regularPolygonPieces
 
+/* sidePieces: Break apart for a polygon with straight sides: one Line per side, from each corner to the next,
+   with the original's Steps, color and line width. Each Line gets its own middle; Break apart welds the Lines
+   where their ends meet (figureBreakApart.js). */
+function sidePieces(thing, corners) {
+  return corners.map((c, i) => {
+    const d = corners[(i + 1) % corners.length];
+    return {
+      key: "drawLine",
+      params: {
+        pt1: { x: c.x, y: c.y },
+        pt2: { x: d.x, y: d.y },
+        midpoint: midpoint(c, d),
+        steps: thing.steps,
+        color: thing.color,
+        lineWidth: thing.lineWidth,
+        points: []
+      }
+    };
+  });
+} // end sidePieces
+
+/* rectanglePieces: Break apart for Rectangle: its four sides as Lines (sidePieces). */
+function rectanglePieces(thing) {
+  return sidePieces(thing, thing.points);
+} // end rectanglePieces
+
 
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
 /* regularPolygonSides: the arms a regular polygon stitches between: one per
@@ -541,6 +567,7 @@ export {
     drawParab,
     drawRegularPolygon,
     regularPolygonParabolas, regularPolygonPieces,
+    rectanglePieces,
   inverseStarParabolas,
     drawRegularPolygonCorner,
     drawRegularPolygonTouch,

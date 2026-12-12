@@ -16,7 +16,7 @@
    is checked only when an object has it: version (a whole number, 1 or
    more), firstOrder and interactive (true/false), and the functions
    init, update, infrastructure, decompose, center and refreshElements.
-   (handleNames and the elements field are no longer asked for.)
+   (the elements field is no longer asked for.)
      Each slider (widget "range") whose name is a setting in params: the
      setting is a number and its default lies inside the slider's min and
      max. (A slider with no setting of its own name is mapped by the

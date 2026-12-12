@@ -15,7 +15,7 @@
    ============================================================ */
 
 import { StringThing }                 from "/classes/classes.js";
-import { drawRectangle, fitRectangle, movedCorner } from "/draw/drawRegular.js";
+import { drawRectangle, fitRectangle, movedCorner, rectanglePieces } from "/draw/drawRegular.js";
 import { rotated }                     from "/draw/shapers.js";
 import { midpoint }                    from "/draw/drawUtilities.js";
 
@@ -65,6 +65,11 @@ window.drawRegistry_rectangle = {
 
   draw() {
     drawRectangle(new StringThing(this.params));
+  },
+
+  /* decompose() (Figures, Break apart): the four sides as Lines that weld at the corners. */
+  decompose() {
+    return rectanglePieces(new StringThing(this.params));
   }
 };
 
