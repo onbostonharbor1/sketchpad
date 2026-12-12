@@ -1,5 +1,10 @@
 [
   {
+    "filename": "createCategory",
+    "path": "createCategory.js",
+    "title": "Create Category"
+  },
+  {
     "filename": "getLineEquation",
     "path": "getLineEquation.js",
     "title": "Get Equation of Line"

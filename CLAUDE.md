@@ -126,7 +126,7 @@ path), say so and let him decide.
   their own point counts (`span1`...; `artifactShared.js`, `byLength` arms); `snapToTemplates` (`figureNails.js`);
   locked handles (TP4); square weld marks (TP5); `figureTemplateCatalog.js` (Save as template, Template... >
   Templates, groups `layer.group`, `groupOf` in `figureModel.js`); `templates/<category>/` via `saveFigure` root;
-  Utilities > Templates (`utilitiesArtifacts.js`); New category (`newCategory`, `node/writerRequests.mjs`); Copy layer;
+  Utilities > Templates (`utilitiesArtifacts.js`); Create Category (Stuff tool, `newCategory`, `node/writerRequests.mjs`);
   Template lines (`tabState.templateLines`); a welded handle slides on its frame (`figureFrameSlide.js`). TP9 is parked.
 - Templates (Phase A1 and 4 December; Tutorial 23): a layer's role is stitch, guide or scaffold. Guides
   (`figureTemplates.js`, `alignmentGrid.js`) are drawn grey to draw against. Scaffold artifacts live in

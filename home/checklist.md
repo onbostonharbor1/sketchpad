@@ -33,7 +33,7 @@ Both come from Template...; your own are saved with Save as template... and kept
 
 Stretching and sets of layers (TP1)
 - [ ] TP1a Choose a layer and click its diamond: the box has a small square at each corner and at the middle of each side. Drag a side's square: the layer stretches that way only; a circle in it becomes an ellipse; turn it first and it stretches along its own turned sides
-- [ ] TP1b Ctrl+click another layer's number: it is added (shaded in the strip) and the box goes round both; move, turn, resize or stretch it: both change together and a weld between them stays dark. A plain click on a number ends the set
+- [ ] TP1b **Ctrl+click** another layer's number: it is added (shaded in the strip) and the box goes round both; move, turn, resize or stretch it: both change together and a weld between them stays dark. A plain click on a number ends the set
 
 Riding a frame (TP2)
 - [ ] TP2a Template... > Artifacts > Rectangle, then a Line across it; right-click where the Line crosses each side: two square weld marks (TP5). Drag the rectangle's diamond, turn it, resize it, or move Size %: the Line rides along, both marks stay dark
@@ -60,8 +60,7 @@ Your own templates (TP6, TP10)
 - [ ] TP10c Archive: it leaves the list (moved to that category's archive folder)
 - [ ] TP10d Flattened artifacts you made before still insert from Template... > Artifacts and are listed under Flattened
 
-Copy, template lines, sliding a weld (TP7, TP8, TP12)
-- [ ] TP7a Right-click a layer number > Copy layer: the object again on a new layer, a little right and down, chosen; its welds are not copied
+Template lines, sliding a weld (TP8, TP12)
 - [ ] TP8a Tick Template lines (left, under See points): Show All and Final also draw the guides and templates; caption > Save image for Snagit... puts them in grey under the nails. Untick: as before
 - [ ] TP12a A Line's end welded to a rectangle template: drag that end anywhere: it slides along the rectangle dot to dot, never leaves it, and the rectangle does not move; bring it near another template's side: it is welded there instead. Delete on the mark, or Alt-drag, still unwelds
 
@@ -86,9 +85,10 @@ Still to spec (from Q4 and S4)
 - [ ] C3 An empty new folder in Gallery or Patterns: no card for it and no error
 - [ ] C4 Save as Pattern from an object in one of the newer Draw categories (Circles, say): it lands in Patterns > Circles
 - [ ] C5 Figures > Save As... with a new category name: a new card appears in Figures > Categories
-- [ ] C6 Utilities > Commands (Utilities Maintenance): choose a library and press New category...; type a name: "Created. It will appear when it has its first item."; the folder is there and listed in that library's directoryRegistry.json. A name already there (any capitals) or one Windows refuses (a:b) is refused. For Draw, Patterns gets the same folder (TP13)
+- [ ] C6 Utilities > Tools > Stuff > Create Category: type the number of a library, then a name: "Created. It will appear when it has its first item."; the folder is there and listed in that library's directoryRegistry.json. A name already there (any capitals) or one Windows refuses (a:b) is refused. For Draw, Patterns gets the same folder (TP13)
 
 ## 8. Patterns, Gallery and Utilities
+- [ ] Z2 Utilities > Commands (Utilities Maintenance): one grey rule under Help, and no New category row (it is Create Category, in Stuff)
 - [ ] Z1 Utilities > Tools > Stuff > Test Error Badge writes its own text and returns nothing: its text stays. Write Nothing, beside it, writes nothing: it shows "(Script executed — no HTML returned)"
 
 ## 9. Help and tutorials (revised 4 December)

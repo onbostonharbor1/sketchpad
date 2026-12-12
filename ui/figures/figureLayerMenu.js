@@ -6,7 +6,6 @@
      The things that act on one layer, in one small menu (2026-12-02;
      before then they were in the caption menu):
        Color...                         the system color chooser
-       Copy layer                       TP7: the object again, on a new layer
        Break apart                      Phase 7c
        Delete layer                     no question since Phase A4:
                                         Ctrl+Z brings the layer back
@@ -32,7 +31,7 @@
 
 import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
-import { deleteLayer, copyLayer }         from "./figureLayers.js";
+import { deleteLayer }                   from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
 import { showWeldNotice }                 from "./figurePointer.js";
@@ -61,16 +60,6 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
-  // TP7 (Barry, 9 December): until now only the whole figure could be copied.
-  const copyItem = {
-    label:    "Copy layer",
-    disabled: !layer || isTemplateLayer(layer) && !!layer.group,
-    tooltip:  "Puts a copy of this object on a new layer of its own, a little to the right and down. Its welds are not copied.",
-    onClick:  () => {
-      if (copyLayer(tabId)) showWeldNotice("Copied to layer " + layerLabel(uiState.figures.tabs[tabId].figure, uiState.figures.tabs[tabId].figure.activeLayer) + ".");
-    }
-  };
-
   const breakApartItem = {
     label:    "Break apart",
     disabled: !(layer && canBreakApart(tabId)),
@@ -94,7 +83,6 @@ export function getLayerMenuItems(tabId) {
   return [
     { heading: layer ? "Layer " + layerLabel(figure, layerIndex) + " · " + layerName : "No layer chosen" },
     colorItem,
-    copyItem,
     breakApartItem,
     deleteItem
   ];

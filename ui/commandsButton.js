@@ -98,7 +98,7 @@ export function setCommandsPanel({ title, idPrefix, refreshTab, settingsHtml = n
           <div class="buttonSeparator"></div>
           ${settingsHtml ? settingsHtml() + '<div class="buttonSeparator"></div>' : ""}
           <div id="${idPrefix}RebuildReport" class="${idPrefix}RebuildReport"></div>
-          ${extraHtml ? '<div class="buttonSeparator"></div>' + extraHtml : ""}
+          ${extraHtml ? (settingsHtml ? '<div class="buttonSeparator"></div>' : "") + extraHtml : ""}
         `;
 
         const report = document.getElementById(idPrefix + "RebuildReport");

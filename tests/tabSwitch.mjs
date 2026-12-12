@@ -2400,7 +2400,7 @@ stage = "grouped caption menu";
   });
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
-      || JSON.stringify(layerMenu.items) !== '["Color...","Copy layer","Break apart","Delete layer"]') {
+      || JSON.stringify(layerMenu.items) !== '["Color...","Break apart","Delete layer"]') {
     problems.push("[layer menu] " + JSON.stringify({ layerMenu }));
   }
   // Caption > Layer... opens the same menu.

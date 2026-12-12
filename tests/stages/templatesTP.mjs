@@ -15,7 +15,6 @@
        are never welded to; a dragged handle jumps to a template point;
        two templates are not welded together
      - TP4: a template never joins a set of layers
-     - TP7: Copy layer puts the object again on a new layer
      - TP8: Template lines puts the templates in the nail image
      - TP12: a handle welded to a frame slides along it, the frame staying
    It starts and ends on the Figures tab.
@@ -197,10 +196,10 @@ export async function run({ page, problems, newFigure }) {
   if (pts.twoTemplates.some((m) => m === "ok")) say("TP3: two templates should not weld: " + JSON.stringify(pts.twoTemplates));
   if (pts.group !== 0) say("TP4: a template should not join a set of layers");
 
-  /* ---- TP7, TP8, TP12 ---- */
+  /* ---- TP8, TP12 ---- */
   await newFigure();
   const more = await page.evaluate(async () => {
-    const { insertLayer, selectLayer, copyLayer } = await import("/ui/figures/figureLayers.js");
+    const { insertLayer, selectLayer } = await import("/ui/figures/figureLayers.js");
     const { insertTemplate } = await import("/ui/figures/figureTemplates.js");
     const { weldAtClick } = await import("/ui/figures/figureWelds.js");
     const { unmetWelds } = await import("/ui/figures/figureWeldModel.js");
@@ -233,11 +232,6 @@ export async function run({ page, problems, newFigure }) {
     out.onBottom = Math.abs(end.y - 450) < 0.01 && end.x > 400;
     out.frameStill = JSON.stringify(t.instances[frame].params.points) === frameBefore;
     out.apart = unmetWelds(t.figure).size;
-    // TP7
-    const n0 = t.figure.layers.length;
-    copyLayer(tab);
-    out.copied = t.figure.layers.length === n0 + 1 && t.figure.layers.at(-1).id === "drawLine" &&
-                 Math.abs(t.figure.layers.at(-1).transform.tx - (t.figure.layers[line].transform.tx + 20)) < 1e-6;
     // TP8
     t.templateLines = false;
     const plain = nailImage(t);
@@ -249,7 +243,6 @@ export async function run({ page, problems, newFigure }) {
   });
   if (!more.weld) say("TP12: the Line's end should weld to the rectangle");
   if (!more.onBottom || !more.frameStill || more.apart) say("TP12: the welded end should slide along the frame, the frame staying: " + JSON.stringify(more));
-  if (!more.copied) say("TP7: Copy layer should add the object again, moved: " + JSON.stringify(more));
   if (!more.lines) say("TP8: with Template lines the nail image should take in the template");
 
   for (const msg of issues) problems.push(msg);
