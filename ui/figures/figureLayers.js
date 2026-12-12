@@ -72,8 +72,8 @@
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
-import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
-import { weldHandleDrop, detachHandle, hasWeldTargetNear } from "./figureWelds.js";
+import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta } from "./figureWeldMove.js";
+import { weldHandleDrop, hasWeldTargetNear } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
 import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
@@ -261,11 +261,13 @@ function wireInstance(tabId, instance, layer, index) {
   // 8 December): stepStart is the copy to put back (followOrStop).
   let weldSnapshot = null;
   let stepStart    = null;
+  let stepHandle   = null;     // the handle's object-space place before the step (10 December: the group's delta)
   instance.beforeMove = (h) => {
     // Phase A4: a drag, or a run of arrow presses, on one handle is one undo step.
     rememberForUndo(tabId, "handle:" + index + ":" + h);
     weldSnapshot = snapshotWeldMembers(figure, index);
     stepStart    = startStep(figure);
+    stepHandle   = Number.isInteger(h) && instance.params.points?.[h] ? { ...instance.params.points[h] } : null;
   };
   instance.afterMove = (h) => {
     // TP12: a handle welded to a frame has slid along it (snapPoint below):
@@ -274,14 +276,10 @@ function wireInstance(tabId, instance, layer, index) {
       applyFrameSlide(uiState.figures.tabs[tabId], index, h, instance.frameSlide);
       instance.frameSlide = null;
     }
-    const stopped = followOrStop(tabId, index, weldSnapshot, stepStart, Number.isInteger(h) ? h : null);
+    const delta   = stepHandle && instance.params.points?.[h]
+      ? handleCanvasDelta(figure.layers[index], stepHandle, instance.params.points[h]) : null;
+    const stopped = followOrStop(tabId, index, weldSnapshot, stepStart, Number.isInteger(h) ? h : null, delta);
     if (stopped) showWeldNotice(stopped);
-  };
-  // Phase A1: pressing a handle with Alt held pulls it loose from its welds.
-  instance.onGrab = (h, { alt } = {}) => {
-    if (!alt) return;
-    rememberForUndo(tabId, "handle:" + index + ":" + h);   // the same step as the drag that follows
-    if (detachHandle(tabId, index, h)) { showWeldNotice("Pulled loose."); redrawFigure(tabId); }
   };
   // 2026-12-04: while a handle is dragged, the alignment grid pulls it onto
   // a line or intersection, unless something it would weld to is nearer

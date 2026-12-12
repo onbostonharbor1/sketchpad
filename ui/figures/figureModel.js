@@ -312,6 +312,7 @@ export function checkFigureFormat(figure) {
   for (const w of (figure.welds || [])) {
     need(Array.isArray(w.members) && w.members.length >= 2, "a weld has fewer than two members");
     for (const m of (w.members || [])) need(numbers.has(m.n), "a weld names point " + m.n + ", which does not exist");
+    need(w.locked === undefined || typeof w.locked === "boolean", "a weld's locked is not true or false");
   }
   return problems;
 } // end checkFigureFormat

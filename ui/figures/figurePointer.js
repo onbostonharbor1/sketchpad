@@ -32,8 +32,8 @@
                                  marks it with a green point, selects it
                                  and makes its layer the chosen one
      anything else               clears the selection
-   Alt-press on a handle skips the weld rules: the handle is pulled
-   loose (figureWelds.js detachHandle) and dragged on its own.
+   Alt-press on a weld slides it along its line; a plain press moves the
+   welded group with the mouse (12 December).
 
    Sliding: the line is the one, among the weld's lines, whose
    direction at the point best matches the way you drag (Barry: "self
@@ -91,7 +91,8 @@ import { weldAt, greenAt, weldAtClick, WELD_REACH, GREEN_REACH } from "./figureW
 import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial } from "./figureWeldMove.js";
+import { redrawFigure } from "./figureDraw.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial, carryWeldedGroup } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -103,6 +104,7 @@ const CLICK_SLOP        = () => setting("clickSlop");    // canvas pixels a pres
 const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far, whatever the hit radius
 const SHIFT_STEPS       = () => setting("nailsPerShift");   // nails per arrow press with Shift  // Utilities > Settings (S11); default 10
 const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
+const LOCKED_WELD       = "Locked: this weld does not slide, and Delete does not remove it.";
 
 let controller = null;   // AbortController of the active listeners
 let drag       = null;   // { tabId, n, from, choices, choice, moved, layerWhenDone }
@@ -283,6 +285,28 @@ function bestStep(tabState, choices, vx, vy) {
 
 
 /* ============================================================
+   dragGroup(tabId, m)
+   ------------------------------------------------------------
+   A plain drag on a weld: the welded group moves with the mouse, rigidly
+   (carryWeldedGroup). The first step past the click slop is one undo step.
+   ============================================================ */
+function dragGroup(tabId, m) {
+  if (!drag.moved) {
+    drag.from = coords(drag.pressedAt);
+    if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP()) return;
+    drag.moved = true;
+    drag.last  = drag.from;
+    rememberForUndo(tabId);
+  }
+  const dx = m.x - drag.last.x;
+  const dy = m.y - drag.last.y;
+  drag.last = m;
+  carryWeldedGroup(tabId, drag.layer, dx, dy);
+  redrawFigure(tabId);
+} // end dragGroup
+
+
+/* ============================================================
    moveAlong(tabId, choice, i)
    ------------------------------------------------------------
    Slides the point on choice's line to nail i (slideWeldPoint), then
@@ -315,6 +339,7 @@ function deleteSelected(tabId) {
   if (!pointByN(figure, n)) return false;
   rememberForUndo(tabId);
   const weld = weldOf(figure, n);
+  if (weld && weld.locked) { showWeldNotice(LOCKED_WELD); return false; }
   if (weld) {
     for (const m of [...weld.members]) deletePoint(figure, m.n);
     showWeldNotice("Weld removed.");
@@ -415,30 +440,27 @@ export function activateFigureInput(tabId, redraw) {
 
     if (centroidHit(ts, m.x, m.y)) return;
 
-    if (!e.altKey) {
-      // A weld disc.
+    // A weld disc with Alt held slides the weld along its line (12 December: Alt-drag is the slide; a locked weld
+    // does not slide). A plain press on a weld moves its welded group with the mouse (dragGroup).
+    if (e.altKey) {
       const weld = weldAt(ts, m.x, m.y, WELD_REACH);
       if (weld) {
-        const members = weld.members.map((mm) => pointByN(ts.figure, mm.n)).filter(Boolean);
-        const free    = weldIsFree(ts, weld.members[0].n);
-        if (free) {
-          // An end-to-end join: drag one of its handles, the chosen layer's
-          // if it has one, and the rest follow. The weld is selected too, so
-          // Delete removes it; the arrow keys nudge the handle (see keys).
-          const own = members.find((p) => p.layer === ts.figure.activeLayer) ||
-                      members.find((p) => ts.figure.layers[p.layer].visible) || members[0];
-          const h   = memberHandle(ts, own);
-          take();
-          if (own.layer !== ts.figure.activeLayer) selectLayer(tabId, own.layer);
-          selectPoint(ts, weld.members[0].n);
-          const spot = handleSpot(ts, own.layer, h);
-          pressInteractor(spot.x, spot.y, false);
-          redraw();
-          return;
-        }
         take();
         selectPoint(ts, weld.members[0].n);
-        drag = { tabId, n: weld.members[0].n, from: m, pressedAt: clientSpot(e), choices: lineChoices(ts, weld.members[0].n), choice: null, moved: false, layerWhenDone: null };
+        if (weld.locked) showWeldNotice(LOCKED_WELD);
+        else drag = { tabId, mode: "slide", n: weld.members[0].n, from: m, pressedAt: clientSpot(e), choices: lineChoices(ts, weld.members[0].n), choice: null, moved: false, layerWhenDone: null };
+        redraw();
+        return;
+      }
+    }
+
+    if (!e.altKey) {
+      // A weld disc: the welded group moves with the mouse.
+      const weld = weldAt(ts, m.x, m.y, WELD_REACH);
+      if (weld) {
+        take();
+        selectPoint(ts, weld.members[0].n);
+        drag = { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }
@@ -483,6 +505,7 @@ export function activateFigureInput(tabId, redraw) {
     const ts = tabState();
     const m  = coords(e);
 
+    if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
     if (drag && drag.tabId === tabId) {
       if (!drag.moved) {
         // Where the press was, on the canvas as it is laid out now: a note in

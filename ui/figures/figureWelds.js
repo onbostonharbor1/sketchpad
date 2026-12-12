@@ -57,8 +57,8 @@
      Parabola corner dropped on. Only on release: dragging across a
      handle on the way somewhere else does nothing.
 
-   Pulling loose: Alt-press a welded handle (detachHandle). Deleting a
-   weld: click it and press Delete (figurePointer.js).
+   Deleting a weld: click it and press Delete (figurePointer.js). Pulling
+   loose is gone (12 December); Alt-drag on a weld slides it instead.
 
    Split (2026-11-01): the weld data, the follow-on moves and the marks
    live in their own files:
@@ -72,7 +72,6 @@
      weldAtClick(tabId, x, y, radius)
      weldHandleDrop(tabId, layerIndex, h, { alt })
      hasWeldTargetNear(tabId, layerIndex, h, at)
-     detachHandle(tabId, layerIndex, h)
      WELD_REACH, GREEN_REACH
    ============================================================ */
 
@@ -650,31 +649,5 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
 } // end weldHandleDrop
 
-
-/* ============================================================
-   detachHandle(tabId, layerIndex, h)
-   ------------------------------------------------------------
-   Phase A1: Alt-drag pulls a handle loose. Every point of the layer
-   that rides on handle h (a handle point on it, or an anchored point
-   at its spot) leaves its weld and is deleted (and a weld left with
-   one member goes, figureWeldModel.js). Returns true if anything was
-   pulled loose.
-   ============================================================ */
-export function detachHandle(tabId, layerIndex, h) {
-  const tabState = uiState.figures.tabs[tabId];
-  const figure   = tabState?.figure;
-  const hp       = tabState?.instances?.[layerIndex]?.params?.points?.[h];
-  if (!figure || !hp) return false;
-  const at = applyTransform(figure.layers[layerIndex]?.transform || null, hp);
-  let loose = false;
-  const gone = [];                       // collected first: deleting changes figure.points
-  for (const p of figure.points) {
-    if (p.layer !== layerIndex || !weldOf(figure, p.n)) continue;
-    const onIt = (p.kind === "handle" && p.h === h) || Math.hypot(p.x - at.x, p.y - at.y) <= EPS;
-    if (onIt) { gone.push(p.n); loose = true; }
-  }
-  for (const n of gone) deletePoint(figure, n);   // its weld point goes with it
-  return loose;
-} // end detachHandle
 
 // end figureWelds.js
