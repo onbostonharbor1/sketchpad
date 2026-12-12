@@ -66,6 +66,7 @@ Your own templates (TP6, TP10)
 - [ ] TP10b Edit: Figures opens it as its own figure with a note that figures holding a copy keep theirs; change it and Save: a figure that already had it is unchanged; Save As makes a variant
 - [ ] TP10c Archive: it leaves the list (moved to that category's archive folder)
 - [ ] TP10d Flattened artifacts you made before still insert from Template... > Artifacts and are listed under Flattened
+- [ ] TE1 Utilities > Templates > Built-in: click a picture, then Edit: a new Figures figure opens holding that template as its layer. Change it, then Save as template...: it appears in the catalog under its category. Flattened artifacts: Edit does the same (12 December, worklist "Templates editable"; Barry, 9 and 12 December: editable and saved)
 
 Template lines, sliding a weld (TP8, TP12)
 - [ ] TP8a Tick Template lines (left, under See points): Show All and Final also draw the guides and templates; caption > Save image for Snagit... puts them in grey under the nails. Untick: as before

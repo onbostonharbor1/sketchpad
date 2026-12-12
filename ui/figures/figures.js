@@ -98,6 +98,7 @@ import {
 import { loadFiguresCategories }     from "/ui/figures/figuresDisplay.js";
 import { openSavedFigure }           from "/ui/figures/figuresSave.js";
 import { showWeldNotice }            from "/ui/figures/figurePointer.js";
+import { insertTemplate }             from "/ui/figures/figureTemplates.js";
 
 
 import { showElement } from "/ui/visibility.js";
@@ -209,6 +210,15 @@ function consumeLaunchIfForFigures() {
   launch.targetTab   = null;
   launch.sourceType  = null;
   launch.figurePath  = null;
+
+  // "/artifact/<choice>": a built-in or flattened artifact, as a new figure holding it (Edit in Utilities).
+  if (parts.length === 3 && parts[1] === "artifact") {
+    openNewFigureTab();
+    const tabId = uiState.figures.activeSubtab;
+    insertTemplate(tabId, decodeURIComponent(parts[2]));
+    showWeldNotice("A new figure holding the artifact. Save as template keeps it in the catalog.");
+    return;
+  }
   if (parts.length !== 4 || (parts[1] !== "figures" && parts[1] !== "templates")) {
     throw new Error("consumeLaunchIfForFigures: bad figure path: " + parts.join("/"));
   }

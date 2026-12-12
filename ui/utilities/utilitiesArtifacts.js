@@ -114,10 +114,12 @@ export function showArtifact(key) {
 
   textDiv.innerHTML =
     "<p><b>" + entry.name + "</b> (" + entry.id + "): " + entry.description + "</p>" +
-    "<p style='color:#666'>Drag its red handles and try its controls. Nothing here is saved; " +
-    "in a figure, caption Template... &gt; Artifacts inserts one. " +
-    "<a href='#' id='artifactsBack'>Back to the artifacts</a></p>";
+    "<p style='color:#666'>Drag its red handles and try its controls. Edit opens it in Figures as a new figure; " +
+    "Save as template keeps the result in the catalog. " +
+    "<a href='#' id='artifactsBack'>Back to the artifacts</a></p>" +
+    "<p><button type='button' class='cmdButton' id='artifactEdit'>Edit</button></p>";
   document.getElementById("artifactsBack").onclick = (e) => { e.preventDefault(); showArtifactList(); };
+  document.getElementById("artifactEdit").onclick = () => editArtifact(key);
 
   if (wrapper) showElement(wrapper, true, "flex");
   host.innerHTML = "";
@@ -144,6 +146,19 @@ export function showArtifact(key) {
   redraw();
   armInteractor(inst);
 } // end showArtifact
+
+/* editArtifact(key): opens a built-in or flattened artifact in Figures as a new figure holding it as its
+   layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones). Save as template keeps it. */
+async function editArtifact(key) {
+  const choice = key.startsWith("flat:") ? key : "artifact:" + key;
+  uiState.launch.pending    = true;
+  uiState.launch.sourceTab  = "utilities";
+  uiState.launch.targetTab  = "figures";
+  uiState.launch.sourceType = "artifact";
+  uiState.launch.figurePath = "/artifact/" + encodeURIComponent(choice);
+  const { setUI } = await import("/ui/setUI.js");
+  setUI("figures");
+} // end editArtifact
 
 /* ------------------------------------------------------------
    showCatalogTemplate(category, path, title)
