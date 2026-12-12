@@ -53,7 +53,7 @@ export async function run({ page, problems, newFigure }) {
     const lines = {};
     for (const key of ["circularParabola", "circularParabolaMulti", "inEllipse", "regularPursuit"]) {
       const arms = make(key).infrastructure();
-      lines[key] = { count: arms.length, points: arms[0]?.points?.length || 0 };
+      lines[key] = { count: arms.length, points: arms[0] ? arms[0].steps + 1 : 0 };   // a point run or a straight arm: steps + 1 points
     }
     return { steps0, steps1, doubled, turned, again, rest: [line.params.scale, line.params.rotate], lines };
   });
