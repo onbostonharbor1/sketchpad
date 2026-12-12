@@ -60,7 +60,8 @@ import { noteArm, lineArm } from "/draw/infrastructure.js";
 import { createNodes } from "/draw/createNodes.js";
 import { Line, Point, StringThing }       from "../classes/classes.js";
 import {  drawLines, drawParabs, drawNodes,
-	 ptsOnLine, stitcher, getPreviousIndex }            from "./drawUtilities.js";
+	 ptsOnLine, stitcher, getPreviousIndex,
+	 drawLine, toRadians }                              from "./drawUtilities.js";
 
 /* createArms: the points along each line (the arms that get stitched), each trimmed by the truncate and
    shorten settings. */
@@ -451,7 +452,84 @@ function drawRegularPolygonTouch(thing) {
   drawParabs(thing, parabs);
 }
 
+/* ============================================================
+   Rectangle (12 December). The object file (drawRegistry/shapes/rectangle.js)
+   keeps its four corners a rectangle; the geometry is here:
+     drawRectangle     the four corners drawn as its sides, with steps points on each
+     fitRectangle      after a corner is dragged (or the Square box is ticked), works
+                       out the other corners so the shape stays a rectangle
+     movedCorner       which corner was dragged since the last update
+   Sides are named side1..side4 (createArms first = 1): saved welds refer to them.
+   ============================================================ */
+
+/* sideDirections: the directions of a rectangle's sides at angle degrees: u along the first side, v across
+   it (u turned a quarter turn). */
+function sideDirections(angle) {
+  const r = toRadians(Number(angle) || 0);
+  return { u: { x: Math.cos(r), y: Math.sin(r) }, v: { x: -Math.sin(r), y: Math.cos(r) } };
+} // end sideDirections
+
+/* rectangleRest: the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner
+   opposite a is at moved, the sides at angle degrees. The corners go round 0, 1, 2, 3; side 0 runs along u
+   and side 1 along v, and so on, so the side from a to the next corner runs along u when a is even.
+   Returns [the next corner, the previous corner], each as a new point. */
+function rectangleRest(anchor, moved, anchorIndex, angle) {
+  const { u, v } = sideDirections(angle);
+  const first  = anchorIndex % 2 === 0 ? u : v;     // the side from anchor to the next corner
+  const second = anchorIndex % 2 === 0 ? v : u;     // the side from the previous corner to anchor
+  const d = { x: moved.x - anchor.x, y: moved.y - anchor.y };
+  const alongFirst  = d.x * first.x  + d.y * first.y;
+  const alongSecond = d.x * second.x + d.y * second.y;
+  return [{ x: anchor.x + alongFirst * first.x,   y: anchor.y + alongFirst * first.y },
+          { x: anchor.x + alongSecond * second.x, y: anchor.y + alongSecond * second.y }];
+} // end rectangleRest
+
+/* movedCorner: the index of the first corner of points that is not where it was in seen, or -1 if none
+   moved. A drag moves one corner, so this is the corner that was dragged. */
+function movedCorner(points, seen) {
+  return points.findIndex((q, i) => Math.abs(q.x - seen[i].x) > 1e-9 || Math.abs(q.y - seen[i].y) > 1e-9);
+} // end movedCorner
+
+/* squareCorner: where the second corner goes to make the rectangle from corner a to corner b, at angle
+   degrees, a square: both sides as long as the longer one, each still on its own side of a. */
+function squareCorner(a, b, angle) {
+  const { u, v } = sideDirections(angle);
+  const along  = (b.x - a.x) * u.x + (b.y - a.y) * u.y;
+  const across = (b.x - a.x) * v.x + (b.y - a.y) * v.y;
+  const side = Math.max(Math.abs(along), Math.abs(across));
+  const su = Math.sign(along || 1) * side, sv = Math.sign(across || 1) * side;
+  return { x: a.x + su * u.x + sv * v.x, y: a.y + su * u.y + sv * v.y };
+} // end squareCorner
+
+/* fitRectangle: keep the four corners of a rectangle a rectangle after corner moved has been dragged (or,
+   with square, made square). The corner opposite moved stays where it is (the anchor); moved is put where
+   it was dragged, or squared; the other two corners are worked out from them (rectangleRest). Changes
+   points in place. */
+function fitRectangle(points, moved, angle, square) {
+  const anchorIndex = (moved + 2) % 4;
+  const anchor = points[anchorIndex];
+  const corner = square ? squareCorner(anchor, points[moved], angle) : points[moved];
+  const [next, previous] = rectangleRest(anchor, corner, anchorIndex, angle);
+  Object.assign(points[moved], corner);
+  Object.assign(points[(anchorIndex + 1) % 4], next);
+  Object.assign(points[(anchorIndex + 3) % 4], previous);
+} // end fitRectangle
+
+/* drawRectangle: the rectangle's sides from its four corners (thing.points, in order round it), each side
+   drawn point to point (so Final shows the points) with steps points on it. The sides are infrastructure
+   too: createArms records them as side1..side4. */
+function drawRectangle(thing) {
+  const corners = thing.points.map((q) => new Point(q.x, q.y));
+  const arms = createArms(thing, createLinesFromNodesOuter(corners), "side", 1);
+  for (const arm of arms) {
+    for (let i = 0; i + 1 < arm.length; i++) drawLine(arm[i], arm[i + 1], thing.color, thing.lineWidth ?? 1);
+  }
+} // end drawRectangle
+
 export {
+    drawRectangle,
+    fitRectangle,
+    movedCorner,
     drawAParab,
     drawCircularParabola,
     circularParabolaLines,
