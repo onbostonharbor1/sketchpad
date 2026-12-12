@@ -206,4 +206,4 @@ path), say so and let him decide.
 ## Commit hygiene
 
 Small, described commits. Branch per phase. Do not push to `main`.
-Building code always ends with a push to origin (Barry, 12 December): commit, push, then run the tests.
+Building code always ends with a push to origin (Barry, 12 December). Commit everything, push, then begin the tests; the tests run in the background so Barry is not kept waiting (12 December).
