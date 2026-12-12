@@ -53,7 +53,11 @@ import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { setCommandsButtonLabel, setCommandsPanel } from "/ui/commandsButton.js";
 import { uiState }                  from "/ui/uiState.js";
 import { redrawFigure }                    from "./figureDraw.js";
-import { saveFigureTab, saveFigureAs, isSavedFigure, copyFigureTab, resetFigureTab, archiveFigureTab } from "./figuresSave.js";
+import { saveFigureTab, saveFigureAs, isSavedFigure, copyFigureTab, resetFigureTab, archiveFigureTab, libraryOf } from "./figuresSave.js";
+import { makeEditManifestItem } from "/ui/menuCmds.js";
+import { openEditManifestDialog } from "/ui/editManifestDialog.js";
+import { fileLayer } from "/ui/fileLayer.js";
+import { manifest } from "/ui/manifest.js";
 import { hasUnsavedChanges }       from "./figureModel.js";
 import { saveAsTemplate }          from "./figureTemplateCatalog.js";
 import { undoFigure, redoFigure, canUndo, canRedo } from "./figureUndo.js";
@@ -80,11 +84,73 @@ export function wireFiguresCommandsButton() {
       const { initFiguresTab } = await import("./figures.js");
       await initFiguresTab(false);
     },
-    settingsHtml: editingSettingsHtml,
-    wireExtra:    wireEditingSettings
+    settingsHtml: figuresPanelHtml,
+    wireExtra:    () => { wireEditingSettings(); wireFiguresPanelButtons(); }
   });
 
 } // end wireFiguresCommandsButton
+
+
+/* figuresPanelHtml: the Commands panel for Figures (11 December): the Editing
+   settings, then Save, Save As..., Save as template... and Archive, which
+   left the figure caption. Their buttons follow the open figure. */
+function figuresPanelHtml() {
+  const ts0 = uiState.figures.tabs[uiState.figures.activeSubtab];
+  const hasFigure = !!(ts0 && ts0.figure);
+  const saved = isSavedFigure(ts0);
+  const button = (id, label, disabled, tip) =>
+    `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
+  return editingSettingsHtml() +
+    '<div class="buttonSeparator"></div>' +
+    button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
+    button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
+    button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
+    button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and removes it from the list. The figure stays open, unsaved.");
+} // end figuresPanelHtml
+
+
+/* wireFiguresPanelButtons: the Save, Save As..., Save as template... and Archive buttons of the Commands panel. */
+function wireFiguresPanelButtons() {
+  const tabId = () => uiState.figures.activeSubtab;
+  document.getElementById("figSave")?.addEventListener("click", () => saveFigureTab(tabId()));
+  document.getElementById("figSaveAs")?.addEventListener("click", () => saveFigureAs(tabId()));
+  document.getElementById("figSaveTemplate")?.addEventListener("click", () => saveAsTemplate(tabId()));
+  document.getElementById("figArchive")?.addEventListener("click", () => archiveFigureTab(tabId()));
+} // end wireFiguresPanelButtons
+
+
+/* editFigureManifest(ts): Edit Manifest for a saved figure. Its entry is in
+   <figures or templates>/<category>/manifest.json, matched by file name. */
+async function editFigureManifest(ts) {
+
+  const root      = libraryOf(ts);
+  const category  = ts.figure.category;
+  const fileName  = ts.figure.name + ".json";
+  const basedir   = root + "/" + category;
+  const manifestPath = "/" + basedir + "/manifest.json";
+
+  let entries;
+  try { entries = await fileLayer.loadJSON(manifestPath); }
+  catch (err) { window.alert("Edit Manifest: cannot read " + manifestPath + ".\n\n" + err.message); return; }
+  const item = Array.isArray(entries) ? entries.find(e => e && e.path === fileName) : null;
+  if (!item) { window.alert("Edit Manifest: " + fileName + " has no entry in " + manifestPath + ".\nAdd one there, or rebuild the manifests."); return; }
+
+  const ok = await openEditManifestDialog({
+    dialogTitle:       "Edit Manifest",
+    manifestPath:      manifestPath,
+    matchField:        "path",
+    matchValue:        fileName,
+    fileLabel:         fileName,
+    initialTitle:      String(item.title  || ""),
+    initialStatus:     String(item.status || ""),
+    statusPresets:     ["new", "working", "current", "favorite"],
+    allowCustomStatus: true,
+    allowClearStatus:  true
+  });
+  if (!ok) return;
+
+  manifest.invalidate(basedir);
+} // end editFigureManifest
 
 
 /* editingSettingsHtml: the Editing section of the Commands panel, filled
@@ -210,36 +276,12 @@ export async function getFiguresCaptionMenuItems(title) {
     onClick:  () => redoFigure(uiState.figures.activeSubtab)
   };
 
-  const saveItem = {
-    label:   "Save",
-    tooltip: "Saves the figure. The first time it asks for a category and a name.",
-    onClick: () => saveFigureTab(uiState.figures.activeSubtab)
-  };
-  const saveAsItem = {
-    label:   "Save As...",
-    tooltip: "Saves the figure under a category and name you choose.",
-    onClick: () => saveFigureAs(uiState.figures.activeSubtab)
-  };
-
   const hasFigure = !!(ts0 && ts0.figure);
   const copyItem = {
     label:    "Copy",
     disabled: !hasFigure,
     tooltip:  "Opens a copy of this figure in a new subtab. The copy is unsaved.",
     onClick:  () => copyFigureTab(uiState.figures.activeSubtab)
-  };
-  // TP10 (Barry, 9 December): Save as template replaces Flatten into artifact.
-  const templateItem = {
-    label:    "Save as template...",
-    disabled: !hasFigure,
-    tooltip:  "Saves this figure into the template catalog (Utilities > Templates), offered in Template... > Templates. The figure is not changed, and the template keeps no link to it.",
-    onClick:  () => saveAsTemplate(uiState.figures.activeSubtab)
-  };
-  const archiveItem = {
-    label:    "Archive",
-    disabled: !isSavedFigure(ts0),
-    tooltip:  "Moves the saved file to the archive folder and removes it from the list. The figure stays open, unsaved.",
-    onClick:  () => archiveFigureTab(uiState.figures.activeSubtab)
   };
   const resetItem = {
     label:    "Reset",
@@ -260,15 +302,12 @@ export async function getFiguresCaptionMenuItems(title) {
   return [
     await makeHelpItem("figures", null),
     await makeNotesItem(null, title),
+    ...(isSavedFigure(ts0) ? [makeEditManifestItem(() => editFigureManifest(ts0))] : []),
     { heading: "Edit" },
     undoItem,
     redoItem,
     { heading: "Figure" },
-    saveItem,
-    saveAsItem,
     copyItem,
-    templateItem,
-    archiveItem,
     resetItem,
     makeShowScriptItem({ isScript: isSavedFigure(ts0),
                          scriptPath: isSavedFigure(ts0) ? "/figures/" + ts0.figure.category + "/" + ts0.figure.name + ".json" : "",
