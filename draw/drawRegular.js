@@ -389,7 +389,7 @@ function regularPolygonPieces(thing) {
    side, an array of points each (createArms). The drawing and the points
    Figures can select (Pursuit's infrastructure(), S42) both use it. */
 function regularPolygonSides(thing) {
-  return createArms(thing, createLinesFromNodesOuter(createNodes(thing)));
+  return createArms(thing, createLinesFromNodesOuter(createNodes(thing)), "side");
 } // end regularPolygonSides
 
 function drawRegularPolygon(thing) {

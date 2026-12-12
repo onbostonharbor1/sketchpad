@@ -120,18 +120,6 @@ window.drawRegistry_regularPolygon = {
      draw/drawRegular.js; there is no separate truncate control here,
      but trimmedRange() reads it as 0 if it's ever added.
      ========================================================== */
-  infrastructure() {
-    const e = this.elements.element;
-    const nodes = createNodes(e);
-    const lines = createLinesFromNodesOuter(nodes);
-    const steps = Number(e.steps);
-    const { from, to } = trimmedRange(steps, e.truncate, e.shorten);
-
-    return lines.map((line, i) => ({
-      id: "side" + i, a: line.start, b: line.end, steps, from, to
-    }));
-  },
-
   /* ==========================================================
      center()  (Phase 7d)
      ----------------------------------------------------------

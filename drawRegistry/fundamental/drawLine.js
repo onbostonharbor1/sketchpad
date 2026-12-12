@@ -9,6 +9,7 @@
    the ends keeps its fraction along the line when the count changes. */
 import { Line, Point, StringThing } from "/classes/classes.js";
 import { drawALine, drawLine }      from "/draw/drawUtilities.js";
+import { noteArm }                  from "/draw/infrastructure.js";
 
 window.drawRegistry_line = {
   name:        "Line",
@@ -87,12 +88,6 @@ window.drawRegistry_line = {
    * Each arm: { id, a, b, steps, from, to }. Candidate points sit at
    * t = i / steps for i = from..to along a -> b.
    */
-  infrastructure() {
-    const p = this.params;
-    const steps = Math.max(1, Math.round(Number(p.steps) || 1));
-    return [{ id: "line", a: p.pt1, b: p.pt2, steps, from: 0, to: steps }];
-  },
-
   /* moveEnds: Size and Turn (S38). When either slider has moved since the
      last update, both ends are scaled by the change in Size and turned by
      the change in Turn about the middle, as if they had been dragged. */
@@ -160,6 +155,8 @@ window.drawRegistry_line = {
   draw() {
     const { line, thing } = this.elements;
     const count = Math.max(1, Math.round(Number(this.params.steps) || 1)) + 1;   // points, ends included
+    noteArm({ id: "line", a: { x: line.startPt().x, y: line.startPt().y }, b: { x: line.endPt().x, y: line.endPt().y },
+              steps: count - 1, from: 0, to: count - 1 });
     if (count === 2) { drawALine(thing.color, thing.lineWidth, line); return; }   // as before S38
     // S38: one piece between each pair of points, so Final shows every point
     // and the nail image has a nail at each.

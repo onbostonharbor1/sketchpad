@@ -12,6 +12,7 @@ import { Line, Point } from "../../classes/classes.js";
 import { Radiate }     from "../../classes/radiate.js";
 import { drawALine }   from "../../draw/drawUtilities.js";
 import { drawRadiate } from "../../draw/drawUnicorns.js";
+import { noteArm }     from "../../draw/infrastructure.js";
 
 window.drawRegistry_radiate = {
   name:         "Radiate",
@@ -125,17 +126,13 @@ window.drawRegistry_radiate = {
      radial point are stitch lines, same rule as everywhere else.
      No Trim or Shorten here, so the full 0..steps range stands.
      ========================================================== */
-  infrastructure() {
-    const p = this.params;
-    const steps = Number(p.steps);
-    return [{ id: "base", a: p.points[1], b: p.points[2], steps, from: 0, to: steps }];
-  },
-
   /* ==========================================================
      3. draw()
      ========================================================== */
   draw() {
     const { line, thing } = this.elements;
+    const steps = Number(this.params.steps);
+    noteArm({ id: "base", a: { ...this.params.points[1] }, b: { ...this.params.points[2] }, steps, from: 0, to: steps });
     // Draw the base segment
     drawALine(thing.color, thing.lineWidth, line);
     // Draw the radiating fans
