@@ -41,14 +41,6 @@ import { PointPickerPresets } from "/ui/interactor.js";
 /* The table. kind: "number", "boolean", "text" (a colour), or "optional"
    (a number that may be left empty: then each object keeps its own). */
 export const SETTINGS = [
-  { group: "Thumbnails", items: [
-    { key: "thumbnailsOn", help: "Off: the category lists show names instead of pictures.",
-      label: "Show pictures in the lists", kind: "boolean", default: true,
-      apply: (v) => { uiState.thumbnails.on = v; } },
-    { key: "thumbnailSize", help: "How big each picture is drawn in the category lists.",
-      label: "Picture size", kind: "number", default: 50, min: 30, max: 200, step: 2, unit: "px",
-      apply: (v) => { uiState.thumbnails.size = v; } }
-  ]},
   { group: "Drawing", items: [
     { key: "timeLimit", help: "A drawing that runs longer than this stops, with \"Drawing stopped\" in the error bar, so a slow drawing cannot hang the page.",
       label: "Drawing time limit", kind: "number", default: 2, min: 0.5, max: 30, step: 0.5, unit: "s",

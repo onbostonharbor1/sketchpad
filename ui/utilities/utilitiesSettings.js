@@ -30,15 +30,21 @@ export function showSettingsPage() {
   const page = document.createElement("div");
   page.className = "settingsPage";
 
+  // Each group is an accordion: a <details> whose summary is the group's name (11 December).
   for (const group of SETTINGS) {
-    const heading = document.createElement("h4");
-    heading.textContent = group.group;
-    page.appendChild(heading);
+    const section = document.createElement("details");
+    section.className = "settingsSection";
+    section.open = true;
+
+    const summary = document.createElement("summary");
+    summary.textContent = group.group;
+    section.appendChild(summary);
 
     const table = document.createElement("table");
     table.className = "settingsTable";
     for (const item of group.items) table.appendChild(settingRow(item));
-    page.appendChild(table);
+    section.appendChild(table);
+    page.appendChild(section);
   }
   text.appendChild(page);
 } // end showSettingsPage

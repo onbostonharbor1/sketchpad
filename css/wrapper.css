@@ -520,7 +520,8 @@ body {
 
 /* Utilities > Settings (S11, ui/utilities/utilitiesSettings.js) */
 .settingsPage { padding: 6px 12px; }
-.settingsPage h4 { margin: 14px 0 4px; }
+.settingsSection { margin: 6px 0; }
+.settingsSection summary { cursor: pointer; font-weight: bold; margin: 10px 0 4px; }
 .settingsTable td { padding: 2px 8px 2px 0; vertical-align: middle; }
 .settingsHelp {
   display: inline-block;
