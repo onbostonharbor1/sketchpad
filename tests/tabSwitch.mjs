@@ -2161,7 +2161,7 @@ if (sweep2.rows !== 2 || sweep2.cols !== 2 || sweep2.distinct < 3 || JSON.string
 // The panel: Sweep, then click the third picture.
 await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
 await page.waitForTimeout(400);
-await page.locator(".caption-menu-item", { hasText: "Sweep a setting" }).click();
+await page.locator(".caption-menu-item", { hasText: "Sweep settings" }).click();
 await page.waitForTimeout(400);
 await page.selectOption("#sweepSetting", "complexity");
 await page.fill("#sweepCount", "5");
@@ -2344,7 +2344,7 @@ await newFigure();
 await page.click("#figureInsert_drawLine"); await page.waitForTimeout(300);
 await plainParabola(); await page.waitForTimeout(300);
 await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(400);
-await page.locator(".caption-menu-item", { hasText: "Step through the drawing" }).click(); await page.waitForTimeout(800);
+await page.locator(".caption-menu-item", { hasText: "Step" }).click(); await page.waitForTimeout(800);
 const stepInfo = () => page.evaluate(async () => {
   const { drawState } = await import("/draw/drawState.js");
   const s = drawState.step;
@@ -2481,8 +2481,8 @@ if (pursuit.handles !== 1 || JSON.stringify(pursuit.at) !== "[300,300]" || pursu
 stage = "stepping view";
 {
   const items = await drawMenuItems("Cycloid");
-  if (!items.some(([t]) => /Step through the drawing/.test(t))) problems.push("[stepping] no menu item");
-  await page.locator(".caption-menu-item", { hasText: "Step through the drawing" }).click();
+  if (!items.some(([t]) => /^Step$/.test(t))) problems.push("[stepping] no menu item");
+  await page.locator(".caption-menu-item", { hasText: "Step" }).click();
   await page.waitForTimeout(800);
   const total = await page.evaluate(async () => { const { drawState } = await import('/draw/drawState.js'); return drawState.step && drawState.step.lines.length; });
   const lastText = await page.textContent("#drawStepText");
@@ -2500,7 +2500,7 @@ stage = "stepping view";
   // A tab switch while stepping ends it.
   await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
   await page.waitForTimeout(400);
-  await page.locator(".caption-menu-item", { hasText: "Step through the drawing" }).click();
+  await page.locator(".caption-menu-item", { hasText: "Step" }).click();
   await page.waitForTimeout(600);
   await page.click("#utilities-tab"); await page.waitForTimeout(600);
   await page.click("#draw-tab"); await page.waitForTimeout(1200);
@@ -2616,7 +2616,7 @@ stage = "draw copy object";
   const setting = await page.locator("#action input[type=range]").first().inputValue();
   await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
   await page.waitForTimeout(400);
-  await page.locator(".caption-menu-item", { hasText: "Copy Object" }).first().click();
+  await page.locator(".caption-menu-item", { hasText: "Duplicate" }).first().click();
   await page.waitForTimeout(1500);
   const copy = await page.evaluate(() => {
     const t = uiState.draw.tabs[uiState.draw.activeSubtab];

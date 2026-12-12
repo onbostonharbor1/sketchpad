@@ -11,9 +11,8 @@
      * Does NOT own lifecycle (init/restore/save). That is draw.js.
      * Does NOT render objects or build subtabs: drawRunner.js, drawNav.js.
 
-   Caption menu, top to bottom: Help, Notes, Edit Manifest, Copy Object,
-   Reset Parameters, Sweep a setting, Animate a setting, Step through the
-   drawing; then Save Secondary and Archive Secondary (a saved setting).
+   Caption menu, top to bottom: Help, Notes, Edit Manifest, Duplicate,
+   Reset Parameters, Sweep settings, Animate, Step; then Save Secondary and Archive Secondary (a saved setting).
    Draw Maintenance panel (off-screen, Commands button): Do not use in
    Figures for the open object; Save as PNG, Save as Pattern, Save as
    Secondary (an object) and Delete Secondary (grayed on an object).
@@ -204,7 +203,7 @@ export async function getDrawCaptionMenuItems(entry) {
   const isSecondary = !!info?.secondary;
 
   const copyItem = {
-    label:   "Copy Object",
+    label:   "Duplicate",
     onClick: () => copyActiveDrawObject()
   };
   const resetItem = {
@@ -212,17 +211,17 @@ export async function getDrawCaptionMenuItems(entry) {
     onClick: () => resetActiveDrawObject()
   };
   const sweepItem = {
-    label:   "Sweep a setting...",
+    label:   "Sweep settings...",
     tooltip: "Pictures of the object across a range of one setting; click one to use it.",
     onClick: () => openSweepPanel()
   };
   const animateItem = {
-    label:   "Animate a setting...",
+    label:   "Animate...",
     tooltip: "Run the object slowly through a range of one or two settings, in an overlay; use the values of any frame.",
     onClick: () => openAnimatePanel()
   };
   const stepItem = {
-    label:   "Step through the drawing",
+    label:   "Step",
     tooltip: "Draw the object one line at a time; the current line is marked in red.",
     onClick: () => startStepping()
   };
