@@ -14,6 +14,7 @@
      showSettingsPage()
    ============================================================ */
 
+import { BUILD } from "/ui/build.js";
 import { uiState }   from "/ui/uiState.js";
 import { SETTINGS, setting, changeSetting, resetSetting } from "/ui/settings.js";
 
@@ -29,6 +30,12 @@ export function showSettingsPage() {
 
   const page = document.createElement("div");
   page.className = "settingsPage";
+
+  // The build number and date (ui/build.js), at the head of the page.
+  const build = document.createElement("p");
+  build.className = "settingsBuild";
+  build.textContent = "Sketchpad build " + BUILD.number + ", " + BUILD.date;
+  page.appendChild(build);
 
   // Each group is an accordion: a <details> whose summary is the group's name (11 December).
   for (const group of SETTINGS) {

@@ -74,7 +74,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `drawInEllipse` (line 250): makes the ring of nodes for the object and stitches them (renderPattern).
 - `pointAtArcLength` (line 260): Given cumulative arc-lengths (S) and corresponding points (X), returns the interpolated point at the specified arc length.
 - `arcPoints` (line 294): PURPOSE: - Replaces the complex, multi-function legacy arc logic.
-- `arcCurvature` (line 350): Lets me specify using a real looking number
+- `arcCurvature` (line 349): Lets me specify using a real looking number
 
 ## draw/drawLinkedCircles.js
 
@@ -190,7 +190,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `drawALine` (line 426): Defensive check: ensure line has valid structure
 - `drawLine` (line 438): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).
 - `midpoint` (line 543): the point half way between a and b.
-- `_m` (line 547): the point half way between a and b (short name for midpoint).
+- `_m` (line 547): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).
 - `printCircNum` (line 553): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).
 - `printText` (line 572): text drawn at pt.
 - `printTitle` (line 594): sets the drawing's title (drawState.title).
@@ -220,11 +220,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `crossingOf` (line 55): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.
 - `findIntersections` (line 70): see the header.
 
-## draw/ringObject.js
+## draw/ringShared.js
 
-- `upgradeOldStitch` (line 65): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.
-- `stitchPairs` (line 75): the stitch lines for a list of points, by the stitch setting; none for "none".
-- `makeRingObject` (line 84): a complete registry object from a spec (see the header).
+- `upgradeOldStitch` (line 58): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.
+- `stitchPairs` (line 68): the stitch lines for a list of points, by the stitch setting; none for "none".
+- `ringInit` (line 77): (no comment)
+- `ringUpdate` (line 95): the last update wins: the centre moved (the size handle moves with it), the size handle moved (the size follows its distance), or the size slider moved (the ...
+- `ringCurvePoints` (line 121): function from draw/curves.js (for example polygonPoints).
+- `ringDraw` (line 143): upgraded here too, in case it is drawn before init runs.
 
 ## draw/shapers.js
 
@@ -729,16 +732,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureBreakApart.js
 
-- `canBreakApart` (line 24): True when the active layer is visible and its object can come apart (its registry entry has a decompose()).
-- `breakApartLayer` (line 45): Replaces the active layer's object with its pieces (Phase 7c).
+- `canBreakApart` (line 29): True when the active layer is visible and its object can come apart (its registry entry has a decompose()).
+- `breakApartLayer` (line 50): Replaces the active layer's object with its pieces (Phase 7c).
+- `weldUnits` (line 85): its unit at every end they share, so the unit moves as one (Barry, 12 December: break apart along radial lines; the Inverse Star unit is the radial wedge at ...
+- `handleNumber` (line 104): (no comment)
 
 ## ui/figures/figureCentroid.js
 
-- `groupMembers` (line 134): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted or hidden ones.
-- `toggleGroupLayer` (line 147): The chosen layer itself is never taken out.
-- `geometry` (line 170): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `newBoundsBox` (line 224): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 229): the geometry object, with the middles of the four sides added.
+- `groupMembers` (line 135): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted or hidden ones.
+- `toggleGroupLayer` (line 148): The chosen layer itself is never taken out.
+- `geometry` (line 171): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `newBoundsBox` (line 225): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 230): the geometry object, with the middles of the four sides added.
 - `sideAt` (line 239): the index of the side square within reach of (x, y), or -1 (TP1).
 - `cornerAt` (line 245): the index of the box corner within reach of (x, y), or -1.
 - `centroidHit` (line 256): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
@@ -991,11 +996,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figures.js
 
-- `initFiguresTab` (line 134): Called every time the Figures tab is shown.
-- `consumeLaunchIfForFigures` (line 201): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `setFiguresAction` (line 244): Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only)
-- `setFiguresText` (line 356): The #text region holds the category list.
-- `setFiguresSketchpad` (line 364): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `initFiguresTab` (line 135): Called every time the Figures tab is shown.
+- `consumeLaunchIfForFigures` (line 202): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `setFiguresAction` (line 254): Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only)
+- `setFiguresText` (line 366): The #text region holds the category list.
+- `setFiguresSketchpad` (line 374): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1255,6 +1260,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `moveHandle` (line 213): The one place a handle is moved, by drag or by arrow key.
 - `render` (line 222): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
 - `pressAt` (line 265): A press at a canvas point: grab the handle there, or clear the selection.
+
+## ui/logRetention.js
+
+- `pruneOldLogs` (line 18): considered only when includeErrorLogs is true (Show Logs), because only then is uiState.openErrors known.
 
 ## ui/menuCmds.js
 
@@ -1543,8 +1552,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `showArtifactList` (line 52): a card of the built-in artifacts, a picture each, and a second card, Flattened, of the templates flattened from figures (figureFlatten.js), when there are any.
 - `flatEntry` (line 90): a flattened artifact as a registry-shaped entry with its own params, so it is pictured and shown like the built-in ones.
 - `showArtifact` (line 104): one artifact on the canvas, with its controls and handles.
-- `showCatalogTemplate` (line 152): One template of the catalog: its picture, and Edit and Archive.
-- `editCatalogTemplate` (line 182): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
+- `editArtifact` (line 152): layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).
+- `showCatalogTemplate` (line 167): One template of the catalog: its picture, and Edit and Archive.
+- `editCatalogTemplate` (line 197): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
 
 ## ui/utilities/utilitiesCommands.js
 
@@ -1569,8 +1579,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/utilities/utilitiesSettings.js
 
-- `showSettingsPage` (line 25): (no comment)
-- `settingRow` (line 54): one table row: name, value box, unit and default, Reset, note.
+- `showSettingsPage` (line 26): (no comment)
+- `settingRow` (line 61): one table row: name, value box, unit and default, Reset, note.
 
 ## ui/utilities/utilitiesState.js
 

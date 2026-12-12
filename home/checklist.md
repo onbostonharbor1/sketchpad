@@ -20,6 +20,7 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 ## 4. Draw
 - [ ] DE1 Draw > open an object > caption menu > Edit Manifest: change the title or status, press OK: the object's card in Draw shows the new title. Cancel leaves it as it was (12 December)
 - [ ] DP1 Draw > Commands: the Draw Maintenance panel holds Do not use in Figures, then Save as PNG, Save as Pattern, Save as Secondary and Delete Secondary. The caption menu no longer has the three saves or Delete Secondary. Save as Secondary is greyed on a secondary; Delete Secondary is greyed unless a secondary is open (12 December)
+- [ ] RG1 Draw > Curves and Draw > Shapes: every curve and shape (Archimedean Spiral, Astroid, Cardioid, Epicycloid, Hypocycloid, Limacon, Lissajous, Rose, Superellipse, Polygon, Ellipse) draws as before, and its Size, Steps, Spacing, Outline, Stitch, Skip, Factor, Color and Line width work. One check of each is enough (12 December: each definition is now written out in its own file; the shared behaviour is draw/ringShared.js; no picture changes)
 
 ## 5. Figures
 - [ ] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): four red handles, one on each corner. Drag one: the corner opposite it stays put and the other two follow, so it stays a rectangle. Rotation (°) turns it about its middle; Square makes the sides equal with the corner opposite corner 0 moving; Steps sets the points on each side, every corner a point (12 December: four corners, the figures-redo layout)
@@ -97,6 +98,7 @@ Still to spec (from Q4 and S4)
 - [ ] C6 Utilities > Tools > Stuff > Create Category: type the number of a library, then a name: "Created. It will appear when it has its first item."; the folder is there and listed in that library's directoryRegistry.json. A name already there (any capitals) or one Windows refuses (a:b) is refused. For Draw, Patterns gets the same folder (TP13)
 
 ## 8. Patterns, Gallery and Utilities
+- [ ] SB1 Utilities > Settings: the page starts with "Sketchpad build 502, 12 December 2026" (12 December; the build number and date are in ui/build.js)
 - [ ] Z2 Utilities > Commands (Utilities Maintenance): one grey rule under Help, and no New category row (it is Create Category, in Stuff)
 - [ ] Z1 Utilities > Tools > Stuff > Write Nothing writes nothing and returns nothing: it shows "(Script executed — no HTML returned)"
 - [ ] LG1 Keep logs for (Utilities > Settings > Housekeeping; set to 7 days): a log older than 7 days goes by itself, with no button. Restart Sketchpad: old manifest and other logs are gone from utilities/logfiles. Open Utilities > Tools > Stuff > Show Logs: old error logs are gone too, unless one still has an error not yet ticked (Home > Errors). Empty the setting: nothing is deleted (12 December, worklist "Logs auto-delete")
