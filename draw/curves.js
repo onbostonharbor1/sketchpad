@@ -6,7 +6,7 @@
    c, sized by r (roughly its radius in pixels), n points in all, evenly
    spaced in the curve's own parameter. They only compute points: no
    drawing, no state. The registry objects in drawRegistry/ (made by
-   draw/ringObject.js) stitch these points with the connectors in
+   draw/ringShared.js) stitch these points with the connectors in
    draw/connectors.js.
 
    Points are plain { x, y }. Nothing is refused: odd settings give odd

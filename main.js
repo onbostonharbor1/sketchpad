@@ -37,7 +37,7 @@ import "./drawRegistry/parametrics/parametrics.js";
 import "./drawRegistry/fundamental/radiate.js";
 import "./drawRegistry/curve_stitch/regularPolygon.js";
 import "./drawRegistry/pursuit/regularPursuit.js";
-// The curve library and the shape palette (draw/curves.js, draw/ringObject.js)
+// The curve library and the shape palette (draw/curves.js, draw/ringShared.js)
 import "./drawRegistry/curves/rose.js";
 import "./drawRegistry/curves/lissajous.js";
 import "./drawRegistry/curves/epicycloid.js";

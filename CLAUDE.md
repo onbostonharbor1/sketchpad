@@ -150,7 +150,7 @@ path), say so and let him decide.
   shown by the caption's Run script button. Shared routines in `gallery/Ideabook/scripts/ideabookRoutines.js`
   (StringThing style: defaults, nothing refused, all through `drawLine`); the pursuit engine is `pursuitEngine.js`
   beside it, to become a draw function. Hints, not copies; the header of each says what was guessed.
-- Curve library and shape palette: points in `draw/curves.js`, objects made by `makeRingObject` (`draw/ringObject.js`),
+- Curve library and shape palette: points in `draw/curves.js`, each object written out in its own file under drawRegistry/curves and drawRegistry/shapes, sharing `draw/ringShared.js`,
   one small file each in `drawRegistry/` (categories curves and shapes); in Figures they head the Insert... panel (Shapes, Curves, then Other objects; `figureInsertPanel.js`)
 - Intersections: `findIntersections` (`draw/intersections.js`), a fast tunable grid search, used by Parametrics and the
   Figures crossing marks. Time limit: `startClock`/`stopClock`/`checkClock` (`draw/drawState.js`); `drawLine` and the
