@@ -871,15 +871,6 @@ export function startStep(figure) {
 
 /* handleIsWelded(figure, layerIndex, h): true when handle h of that layer is a weld member (13 December).
    A free handle (no weld) is not carried with a welded group when it moves. */
-// handleWeldsToFrame: true when the handle's weld joins another layer that is a frame (14 December).
-function handleWeldsToFrame(figure, layerIndex, h) {
-  if (!Number.isInteger(h)) return false;
-  const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
-  const weld  = point ? weldOf(figure, point.n) : null;
-  return !!weld && weld.members.some((m) => m.layer !== layerIndex && isFrame(figure, m.layer));
-} // end handleWeldsToFrame
-
-
 function handleIsWelded(figure, layerIndex, h) {
   if (!Number.isInteger(h)) return false;
   const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
@@ -890,16 +881,8 @@ function handleIsWelded(figure, layerIndex, h) {
 export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = null, delta = null) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !start) return "";
-  const figure = tabState.figure;
-  // 14 December (Barry): a weld mark dragged to a frame (a rectangle or other template) moves alone: the frame is
-  // the constraint, so the layers on it stay, and the welds it leaves show red. Any other weld moves the object freely.
-  if (drivenHandle !== null && !Array.isArray(layerIndex) && !isFrame(figure, layerIndex) &&
-      handleWeldsToFrame(figure, layerIndex, drivenHandle)) {
-    refreshPoints(tabState);
-    redrawFigure(tabId);
-    return "";
-  }
   propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
+  const figure = tabState.figure;
   // Item 5 (13 December): no frame exception; a template is an ordinary object, so the usual weld rules apply.
   const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
   if (!broken) return "";
