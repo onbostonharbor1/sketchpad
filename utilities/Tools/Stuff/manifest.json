@@ -23,10 +23,5 @@
     "filename": "ShowLogs",
     "path": "showLogs.js",
     "title": "Show Logs"
-  },
-  {
-    "filename": "writeNothing",
-    "path": "writeNothing.js",
-    "title": "Write Nothing"
   }
 ]

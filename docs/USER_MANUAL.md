@@ -352,7 +352,7 @@ Tools show text. Their categories are:
 |---|---|
 | ManifestFiles | Check Missing Images. |
 | Registry | Check Figure Files; Validate Draw Registry. |
-| Stuff | **Create Category** (section 9.5); Get Equation of Line; Inches To Pixels; setCanvasSize.js (it appears under its file name); **Show Logs**; Write Nothing (writes nothing and returns nothing). |
+| Stuff | **Create Category** (section 9.5); Get Equation of Line; Inches To Pixels; setCanvasSize.js (it appears under its file name); **Show Logs**. |
 | Thumbnails | Regenerate thumbnails; Thumbnail size; Thumbnails on or off. |
 
 ### 9.2 Lab
