@@ -130,4 +130,13 @@ loadSettings().catch((err) => console.warn("Settings not read:", err));
 import { loadOpenErrors } from "/ui/openErrors.js";
 loadOpenErrors().catch((err) => console.warn("Open errors not read:", err));
 
+// Start-up time (14 December): from the start of the page load to the first painted frame, put in the error log
+// (utilities/logfiles/errors_<date>.txt) as one line. performance.now() counts from the start of the page load.
+import { nodeDispatch } from "/ui/nodeLayer.js";
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const ms = Math.round(performance.now());
+  nodeDispatch("appendErrorLog", { entries: [{ where: "Start-up", message: "Sketchpad shown " + ms + " ms after the page began loading", place: "" }] })
+    .catch((err) => console.warn("Start-up time not logged:", err));
+}));
+
 console.log("Sketchpad loaded under Vite.");
