@@ -1,6 +1,7 @@
 {
   "root": [
-    "Index"
+    "Index",
+    "build-changes-13-December"
   ],
   "BuildDocs": [
     "Architecture-Rethink",
@@ -63,8 +64,7 @@
   },
   "home": [],
   "Notes": [
-    "notes",
-    "build-changes-13-December"
+    "notes"
   ],
   "Overview": {
     "Design Notes": [
