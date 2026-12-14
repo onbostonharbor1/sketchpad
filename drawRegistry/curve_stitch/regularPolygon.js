@@ -108,7 +108,7 @@ window.drawRegistry_regularPolygon = {
      (regularPolygonPieces in draw/drawRegular.js).
      ========================================================== */
   decompose() {
-    return regularPolygonPieces(this.elements.element);
+    return regularPolygonPieces(this.elements.element, { wedges: true });
   },
 
   /* ==========================================================

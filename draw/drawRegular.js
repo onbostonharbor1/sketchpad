@@ -409,9 +409,11 @@ function inverseStarParabolas(thing) {
 /* regularPolygonPieces: what Break apart returns for a drawRegularPolygon object (Regular Polygon and
    Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, params }], key being the registry
    key. Shorten and Trim are already built into the points and the step count, so the pieces start with none. */
-function regularPolygonPieces(thing) {
-  return regularPolygonParabolas(thing).map((part) => ({
+function regularPolygonPieces(thing, { wedges = false } = {}) {
+  return regularPolygonParabolas(thing).map((part, k) => ({
     key: "parabola",
+    // Item 8 (13 December): with wedges, each piece is one radial wedge (unit k), welded where it shares a radial.
+    ...(wedges ? { unit: k, weldAcross: true } : {}),
     params: {
       line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
       line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
