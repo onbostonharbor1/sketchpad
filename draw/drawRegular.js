@@ -398,6 +398,7 @@ function sidePieces(thing, corners) {
     const d = corners[(i + 1) % corners.length];
     return {
       key: "drawLine",
+      weldAcross: true,      // welded where neighbouring sides meet at a corner (item 20; weldUnits)
       params: {
         pt1: { x: c.x, y: c.y },
         pt2: { x: d.x, y: d.y },
