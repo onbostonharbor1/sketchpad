@@ -220,6 +220,51 @@ function armOfPoints(id, pts, closed = false) {
 } // end armOfPoints
 
 /* drawCircularParabola: Circular Parabola: arms taken round the ring of nodes, each stitched to the next. */
+/* wrappedArm: steps+1 nodes of a ring from startIndex, wrapping past the last node to the first. */
+function wrappedArm(circleNodes, startIndex, steps) {
+  const arm = [];
+  for (let k = 0; k <= steps; k++) {
+    arm.push(circleNodes[(startIndex + k) % circleNodes.length]);
+  }
+  return arm;
+} // end wrappedArm
+
+/* circularParabolaPieces(thing): what Break apart returns for a Circular Parabola: one Parabola per radial
+   (13 December, item 9). Piece i has two arms: spoke i (centre to node i) and the rim arc beside it. Pieces
+   are numbered by unit i. Arms are taken as drawCircularParabola takes them (createParabs, same order). */
+function circularParabolaPieces(thing) {
+  const numSteps = thing.steps;
+  const lines = circularParabolaLines(thing, "");
+  const arms1 = lines.spokes;
+  const nodes = lines.rim;
+  let arms2 = [];
+  for (let i = 0; i < nodes.length; i += numSteps) {
+    arms2.push(wrappedArm(nodes, i, numSteps));
+  }
+  if (arms1[0].length > arms2[0].length) {
+    [arms1, arms2] = [arms2, arms1];
+  }
+  return arms1.map((spoke, i) => {
+    const arc = arms2[i];
+    return {
+      key: "parabola",
+      unit: i,
+      weldAcross: true,
+      params: {
+        line1_pt1: { x: spoke[0].x, y: spoke[0].y },
+        line1_pt2: { x: spoke[spoke.length - 1].x, y: spoke[spoke.length - 1].y },
+        line2_pt1: { x: arc[0].x, y: arc[0].y },
+        line2_pt2: { x: arc[arc.length - 1].x, y: arc[arc.length - 1].y },
+        steps:     arc.length - 1,
+        truncate:  0,
+        shorten:   0,
+        color:     thing.color,
+        lineWidth: thing.lineWidth
+      }
+    };
+  });
+} // end circularParabolaPieces
+
 function drawCircularParabola(thing, prefix = "") {
 
   const numSteps = thing.steps;
@@ -238,18 +283,9 @@ function drawCircularParabola(thing, prefix = "") {
   // Confining circle
   drawNodes(thing, nodes);
 
-  /* buildWrappedArm: steps+1 nodes of the ring from startIndex, wrapping past the last node to the first. */
-  function buildWrappedArm(circleNodes, startIndex, steps) {
-    const arm = [];
-    for (let k = 0; k <= steps; k++) {
-      arm.push(circleNodes[(startIndex + k) % circleNodes.length]);
-    }
-    return arm;
-  } // end buildWrappedArm
-
   let arms2 = [];
   for (let i = 0; i < nodes.length; i += numSteps) {
-    arms2.push(buildWrappedArm(nodes, i, numSteps));
+    arms2.push(wrappedArm(nodes, i, numSteps));
   }
 
 
@@ -569,6 +605,7 @@ export {
     drawRegularPolygon,
     regularPolygonParabolas, regularPolygonPieces,
     rectanglePieces,
+    circularParabolaPieces,
   inverseStarParabolas,
     drawRegularPolygonCorner,
     drawRegularPolygonTouch,
