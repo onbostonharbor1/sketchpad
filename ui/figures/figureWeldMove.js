@@ -874,24 +874,37 @@ export function startStep(figure) {
 /* weldPointAlone(figure, n): true when the weld point n sits on a handle whose weld is constrained (two or more
    welds between the two objects, 14 December). Dragging such a point moves only that point. */
 export function weldPointAlone(figure, n) {
-  const point = pointByN(figure, n);
-  if (!point || point.kind !== "handle") return false;
-  return weldRelationFixed(figure, point.layer, point.h);
+  // 14 December: checks every member of the weld, not only the first. Which member is first depends on the
+  // order the points were welded, so a rectangle listed first hid a constrained Parabola arm.
+  const weld = weldOf(figure, n);
+  if (!weld) return false;
+  return weld.members.some((m) => {
+    const point = pointByN(figure, m.n);
+    return !!point && point.kind === "handle" && weldRelationFixed(figure, point.layer, point.h);
+  });
 } // end weldPointAlone
 
 
 /* moveWeldPointAlone(tabId, n, dx, dy): moves only the handle under weld point n, by a canvas amount (14 December).
    Nothing welded to it follows. */
 export function moveWeldPointAlone(tabId, n, dx, dy) {
+  // 14 December: the weld point is every handle the weld joins, moved by the same amount, so the weld stays
+  // closed. Nothing else (other welds, other handles) moves.
   const ts = uiState.figures.tabs[tabId];
-  const point = ts ? pointByN(ts.figure, n) : null;
-  if (!point) return false;
-  const instance = ts.instances?.[point.layer];
-  const h = memberHandle(ts, point);
-  if (!instance || h < 0) return false;
-  moveFollowerHandle(instance, h, ts.figure.layers[point.layer]?.transform || null, dx, dy);
+  const weld = ts ? weldOf(ts.figure, n) : null;
+  if (!weld) return false;
+  let moved = false;
+  for (const m of weld.members) {
+    const point = pointByN(ts.figure, m.n);
+    if (!point || point.kind !== "handle") continue;
+    const instance = ts.instances?.[point.layer];
+    const h = memberHandle(ts, point);
+    if (!instance || h < 0) continue;
+    moveFollowerHandle(instance, h, ts.figure.layers[point.layer]?.transform || null, dx, dy);
+    moved = true;
+  }
   refreshPoints(ts);
-  return true;
+  return moved;
 } // end moveWeldPointAlone
 
 
