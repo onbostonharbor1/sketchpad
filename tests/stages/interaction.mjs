@@ -173,7 +173,10 @@ export async function run({ page, problems, newFigure }) {
   // (345, 402), x = 343. Layer 2 is welded at two places, so instead of following
   // whole it bends its arm1 about its corner: its first end goes from (303, 200)
   // to (383, 200). No layer shifts, and both welds stay whole.
+  // 14 December: only Alt-drag slides a weld; a plain drag moves its points together.
+  await page.keyboard.down("Alt");
   await pull(303, 400, 345, 402);
+  await page.keyboard.up("Alt");
   s = await state();
   const p2 = await params(1);
   if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the slide shifted a layer: " + JSON.stringify(s.tx));
