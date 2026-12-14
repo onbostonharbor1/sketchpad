@@ -184,7 +184,7 @@ window.drawRegistry_inverseStar = {
     decompose() {
         // The same wedges Draw draws (drawApartWedges with slide 0, the rest position), so Figures and Draw
         // show one picture. Each wedge is two Parabolas, unit k; the wedge's two pieces are welded at their
-        // shared ends (same unit), and adjacent wedges are welded where they share a radial (weldAcross).
+        // shared ends (same unit). Wedges are not welded to one another: break apart divides the object into wedges.
         const t = this.elements.thing;
         const c = this.center();
         const pieces = [];
@@ -197,7 +197,6 @@ window.drawRegistry_inverseStar = {
                 pieces.push({
                     key: "parabola",
                     unit: k,
-                    weldAcross: true,
                     params: {
                         line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
                         line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
