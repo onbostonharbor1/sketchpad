@@ -13,8 +13,6 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 
 ## 1. Starting up and the tests on the PC
 
-- [ ] Start Sketchpad, then open Utilities > Show Logs: a "Start-up times" group lists the start-up time, one line per start, and the Home errors bar does not show it (SL1)
-
 ## 2. Every tab, menus and Commands
 
 ## 3. Home and Help
@@ -114,6 +112,7 @@ Still to spec (from Q4 and S4)
 ## 8. Patterns, Gallery and Utilities
 - [ ] Utilities, Settings: the page starts with "Sketchpad build 502, 12 December 2026" (SB1)
 - [ ] Utilities, Commands (Utilities Maintenance): one grey rule under Help, and no New category row (it is Create Category, in Stuff) (Z2)
+- [ ] Utilities, Tools, Stuff, Write Nothing writes nothing and returns nothing: it shows "(Script executed — no HTML returned)" (Z1)
 - [ ] Keep logs for (Utilities, Settings, Housekeeping; set to 7 days): a log older than 7 days goes by itself, with no button. Restart Sketchpad: old manifest and other logs are gone from utilities/logfiles. Open Utilities, Tools, Stuff, Show Logs: old error logs are gone too, unless one still has an error not yet ticked (Home, Errors). Empty the setting: nothing is deleted (LG1)
 - [ ] Utilities, Tools, Thumbnails: Thumbnail size and Thumbnails on or off are there. Utilities, Settings no longer has a Thumbnails group (ST1)
 - [ ] Utilities, Settings: each group (Drawing, Figures: seeing, and so on) is a heading you click to open or close. All start closed, and each stays as you left it when you switch tabs. A changed value still takes effect at once (ST2)
