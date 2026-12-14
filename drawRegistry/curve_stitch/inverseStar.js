@@ -3,7 +3,7 @@ import { Point }          from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { drawInverseStar, inverseStarParabolas, createLinesFromNodesMiddle,
-         createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
+         createLinesFromNodesOuter, trimmedRange, drawBisectorGuides } from "../../draw/drawRegular.js";
 
 window.drawRegistry_inverseStar = {
     name:         "Inverse Star",
@@ -28,6 +28,7 @@ window.drawRegistry_inverseStar = {
         midpoint:  { x: 300, y: 300 },
         numNodes:  5,
         color:     "blue",
+        guide:     false,   // Bisector guide (13 December, item 1): on or off
         points:    [] // For canvas overlay system interaction
     },
 
@@ -40,7 +41,8 @@ window.drawRegistry_inverseStar = {
         yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
         shorten:   { widget: "range", min: 0,   max: 10,  step: 1,   label: "Shorten" },
         color:     { widget: "color",                          label: "Color" },
-        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" }
+        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" },
+        guide:     { widget: "macro", type: "guide", kind: "bisector", label: "Bisector guide" }
     },
 
     init() {
@@ -83,6 +85,7 @@ window.drawRegistry_inverseStar = {
     draw() {
         const thing = this.elements.thing;
         drawInverseStar(thing);
+        if (this.params.guide) drawBisectorGuides(thing);
     },
 
     /* ==========================================================

@@ -224,6 +224,12 @@ export function buildSingleControl(info, key, def, value, tabId) {
       setCheckboxControl(field, label, def, value, info, key, tabId);
       break;
 
+    // Macro (13 December, item 1): a guide chosen by one parameter. Shown as a checkbox; the kind (for
+    // example "bisector") is read by the object's draw, so the parameter holds only on or off.
+    case "macro":
+      setCheckboxControl(field, label, def, value, info, key, tabId);
+      break;
+
     case "select":
       setSelectControl(field, label, def, value, info, key, tabId);
       break;

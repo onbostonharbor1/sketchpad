@@ -323,6 +323,25 @@ function drawInnerStar(thing) {
 }
 
 /* drawInverseStar: Inverse Star: each spoke stitched to a side of the polygon, so the curves bow outward. */
+/* drawBisectorGuides(thing): the bisector guide of each wedge (13 December, item 1). A line from the centre
+   through the middle of the angle between each node and the next, drawn grey to draw against. Drawn through
+   drawLine, so Figures maps it with the layer. Nodes are those of createNodes(thing). */
+function drawBisectorGuides(thing) {
+  const nodes = createNodes(thing);
+  const c = thing.midpoint;
+  let total = 0;
+  for (const n of nodes) total += Math.hypot(n.x - c.x, n.y - c.y);
+  const radius = nodes.length ? total / nodes.length : 0;
+  for (let k = 0; k < nodes.length; k++) {
+    const a = Math.atan2(nodes[k].y - c.y, nodes[k].x - c.x);
+    let b = Math.atan2(nodes[(k + 1) % nodes.length].y - c.y, nodes[(k + 1) % nodes.length].x - c.x);
+    if (b <= a) b += 2 * Math.PI;                    // the wedge runs from a to b, anticlockwise
+    const mid = (a + b) / 2;
+    const end = { x: c.x + radius * Math.cos(mid), y: c.y + radius * Math.sin(mid) };
+    drawLine({ x: c.x, y: c.y }, end, "#999999");
+  }
+} // end drawBisectorGuides
+
 function drawInverseStar(thing) {
   const nodes = createNodes(thing);
   const linesInner = createLinesFromNodesMiddle(nodes, thing.midpoint);
@@ -606,6 +625,7 @@ export {
     regularPolygonParabolas, regularPolygonPieces,
     rectanglePieces,
     circularParabolaPieces,
+    drawBisectorGuides,
   inverseStarParabolas,
     drawRegularPolygonCorner,
     drawRegularPolygonTouch,
