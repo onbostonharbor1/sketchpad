@@ -229,13 +229,14 @@ function wrappedArm(circleNodes, startIndex, steps) {
   return arm;
 } // end wrappedArm
 
-/* circularParabolaPieces(thing): what Break apart returns for a Circular Parabola: one Parabola per radial
-   (13 December, item 9). Piece i has two arms: spoke i (centre to node i) and the rim arc beside it. Pieces
-   are numbered by unit i. Arms are taken as drawCircularParabola takes them (createParabs, same order). */
+/* circularParabolaPieces(thing): what Break apart returns for a Circular Parabola (13 December item 9, corrected
+   14 December). The drawing makes two sets of parabolas, a clockwise set and a counter-clockwise set, so each
+   radial has two pieces. Piece k of each set shares unit k: one wedge. Each piece has two arms: the spoke (centre
+   to node k) and the rim arc beside it. Arms are taken as drawCircularParabola takes them. */
 function circularParabolaPieces(thing) {
   const numSteps = thing.steps;
   const lines = circularParabolaLines(thing, "");
-  const arms1 = lines.spokes;
+  let arms1 = lines.spokes;
   const nodes = lines.rim;
   let arms2 = [];
   for (let i = 0; i < nodes.length; i += numSteps) {
@@ -244,8 +245,12 @@ function circularParabolaPieces(thing) {
   if (arms1[0].length > arms2[0].length) {
     [arms1, arms2] = [arms2, arms1];
   }
-  return arms1.map((spoke, i) => {
-    const arc = arms2[i];
+  // The counter-clockwise set: each arc reversed, and the list turned by one (as drawCircularParabola does).
+  let backArcs = arms2.map((arc) => [...arc].reverse());
+  backArcs = [backArcs[backArcs.length - 1], ...backArcs.slice(0, -1)];
+
+  const piecesFor = (spokes, arcs, unitOffset) => spokes.map((spoke, i) => {
+    const arc = arcs[i];
     return {
       key: "parabola",
       unit: i,
@@ -263,6 +268,7 @@ function circularParabolaPieces(thing) {
       }
     };
   });
+  return [...piecesFor(arms1, arms2), ...piecesFor(arms1, backArcs)];
 } // end circularParabolaPieces
 
 function drawCircularParabola(thing, prefix = "") {

@@ -120,7 +120,8 @@ export async function run({ page, problems, newFigure }) {
     return { count: pieces.length, numNodes: inst.params.numNodes,
              twoArms: pieces.every((p) => p.params.line1_pt1 && p.params.line2_pt1) };
   });
-  if (cp.count !== cp.numNodes) say("item 9: Circular Parabola gave " + cp.count + " pieces for " + cp.numNodes + " radials");
+  // 14 December: two pieces per radial (the clockwise and counter-clockwise sets), one wedge per radial.
+  if (cp.count !== 2 * cp.numNodes) say("item 9: Circular Parabola gave " + cp.count + " pieces for " + cp.numNodes + " radials (expected two per radial)");
   if (!cp.twoArms) say("item 9: a Circular Parabola piece is missing an arm");
 
   // Item 13: Edit Manifest on an unsaved figure is shown and greyed.
