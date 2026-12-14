@@ -3,6 +3,12 @@
 Barry, 6 December 2026. A note behind an After release item in Home > To Do (section 12). Discussion only: nothing
 is built.
 
+Status on 14 December 2026 (`punch-list`): still not built. Right-clicking a purple crossing mark does not weld at the exact
+crossing; `weldAtClick` still joins the nearest nails (`figureWelds.js`). What has changed around it since 6 December: the crossing marks were made truthful (7 December: a cross
+only where a right-click would weld, grey rings while a drag or slider is held), S37's bend is built, a Line starts with 16
+points (S38, so two Lines can be welded at the nearest points), and (14 December, built but not yet run) a weld is one shared
+point that a plain drag moves alone. The text below is as written on 6 December; where it says "once built" or "S38 gives", read "built".
+
 ## Why
 
 R3 (To Do section 5) is right as built: a right-click where two plain Lines cross shows a message, because a Line's only

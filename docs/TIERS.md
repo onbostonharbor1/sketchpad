@@ -227,3 +227,53 @@ Barry, 4 Nov: do everything not yet done; defer anything that can go wrong and w
   mapped to each cell, layouts of rectangles of different sizes, colour fields underneath. Prototypes: Alternating Shapes,
   Combinations.
 
+
+## 10. Status on 14 December 2026 (`punch-list`)
+
+Sections 1 to 9 are the record up to 6 November and are left as written. This section is a status read from the files on
+`punch-list`, not from running the app: a "built" says the code is there, not that Barry has checked it (Home > To Do holds
+the hand checks). Items it does not mention were not looked at.
+
+**Built (the code is there)**
+
+| # | Item | Where |
+|---|---|---|
+| A1 | Point-array operations (shapers) | `draw/shapers.js` |
+| A2 | Ways of stitching (connectors) | `draw/connectors.js`, `drawPairs` |
+| A3 | Stepping view, in Draw and Figures | `ui/draw/drawStep.js`; Draw caption menu: Step |
+| A4, A5 | Curve library and shape palette | `drawRegistry/curves/`, `drawRegistry/shapes/`; each written out in its own file since 12 December, sharing `draw/ringShared.js` |
+| A6 | Intersections as candidates, with their own mark | `draw/intersections.js`; Figures crossing marks, Parametrics |
+| A12 | Undo and redo in Figures, Draw and scripts | `ui/undo.js`, `figureUndo.js`, `drawUndo.js` (Phase A4, 6 December) |
+| A16 | Templates as starting points | Phase A1 and the 9 December respecification (TP1 to TP13): `utilities/artifacts/`, `figureTemplates.js`, `figureTemplateCatalog.js`, `templates/`; Utilities > Templates |
+| A17 | Document checks when a figure is opened | `checkFigureFormat` |
+| A24 | Library index: folders are the truth | `node/libraryIndex.mjs` |
+| A25 | Error checklist | `ui/errorChecklist.js`, Home > Errors |
+| A26 | Home subtabs | Categories, Errors, Checklist, Help, Notes |
+| A29 | Clickable badges on items with a problem | `ui/openErrors.js` (S6) |
+| A31 | Settings page | `ui/settings.js`, Utilities > Settings (S11, 8 December) |
+| A32, A33 | Name-to-control conventions and control groups | `ui/controls/builders/conventions.js` |
+| A34 | Sweep over two settings; Animate a setting | `ui/draw/drawSweep.js`, `drawAnimate.js` |
+| A36 | Function dictionary, from the comments | `npm run dictionary` writes `docs/FUNCTIONS.md` and, since 12 December, `docs/FUNCTIONS_BY_FILE.md` |
+| A37, A38 | Notes popup from headers; Help stays HTML | as before |
+
+**Not found in the code** (a search of `ui/`, `draw/`, `node/` and `drawRegistry/` for each, on 14 December)
+
+| # | Item |
+|---|---|
+| A7 | Simplified-curve overlay with a precision setting (`simplified` exists in `draw/shapers.js`, as a function only; the To Do list keeps S12) |
+| A8 | Clipping shapers |
+| A18 | Crash recovery |
+| A19 | True-scale SVG template |
+| A22, A23 | Draggable alignment marks; nail colour cycle (TPo in To Do section 6 keeps the marks) |
+| A27 | Important-versus-interesting tag |
+| A28 | Duplicate ids: both load, both badged |
+
+**Not looked at:** A9, A10, A11, A13, A14, A15, A20, A21, A30, A35. A30 (one commands table) is partly there: the Draw and Figures
+Commands panels and the Figures layer menu are built from item lists (`drawCommands.js`, `figuresCommands.js`,
+`figureLayerMenu.js`).
+
+Changes since the plan that the sections above do not say:
+- Break apart (Inverse Star, Regular Polygon, Circular Parabola, Rectangle) now breaks along the radial lines; a layer menu
+  tick box, Rigid move, moves the pieces as one. A break apart makes a centre weld that is locked.
+- Welds: a plain drag on a weld moves its points only; a drag that would pull another weld apart is refused.
+- The nine `docs/CHECKLIST_*.md` files were moved into Home > To Do, section 9, on 13 December, and deleted from `docs/`.

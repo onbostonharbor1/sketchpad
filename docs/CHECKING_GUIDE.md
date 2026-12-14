@@ -1,11 +1,17 @@
 # Checking guide
 
 Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a;
-added to 4 December 2026. This is the long form of Home > To Do. Each check has the same id as its line on the list
-(SP2, FG10, A3c ...). On 4 December the To Do list was regrouped by topic and its sections renumbered, so the section
-numbers below no longer match the list's; search for the id. Section 19 holds the ids added on 3 and 4 December. For each: exactly what to click, and exactly what you
-should see. Pictures show what a correct result looks like. Open this page in Home > Help > Build Documents
-("Checking guide") beside the checklist, or in VS Code (docs/CHECKING_GUIDE.md).
+added to 4 December 2026. Status note, 14 December 2026: this is the long form of Home > To Do as it stood in early
+December. Since then the list has been reworked: a ticked line is removed, so most of the ids in this guide (135 of 203 on 14 December)
+are no longer on the list; in the list, ids now stand at the **end** of each line, in parentheses; and the checks that were in the nine
+`docs/CHECKLIST_*.md` files are in Home > To Do, section 9 ("Moved from the nine docs checklists"), where each line
+carries its own steps. The checks for the 9 to 14 December work (templates TP1 to TP12, Break apart, welds, Rectangle,
+Save and Save As, Settings) are in the list's own lines and have no long form here. This guide was not re-run against the
+app on 14 December: treat its steps as what was true on 6 December, and its branch names (`claude/tier-a`) as history; the
+branch now in use is `punch-list`. Section numbers below do not match the list's; search for the id. Section 19 holds the
+ids added on 3 and 4 December. For each: exactly what to click, and exactly what you should see. Pictures show what a correct
+result looks like. Open this page in Home > Help > Build Documents ("Checking guide") beside the checklist, or in VS Code
+(docs/CHECKING_GUIDE.md).
 
 Words used: the **left column** is the narrow coloured panel on the left; the **subtabs** are the second row of tabs
 (Categories, Errors ...); the **caption** is the bar under the subtabs with the item's name and a **v** button at its
@@ -21,8 +27,8 @@ If something does not match: on Home > To Do type what you saw in the box and pr
 ## 0. Setting up
 
 **S1.** In a VS Code terminal in C:\Users\barry\Desktop\sketchpad type, one at a time:
-`git fetch`, `git checkout claude/tier-a`, `git pull`, `npm install`.
-*See:* `git checkout` says "Switched to branch 'claude/tier-a'" (or "Already on"); `npm install` ends without
+`git fetch`, `git checkout punch-list`, `git pull`, `npm install`.
+*See:* `git checkout` says "Switched to branch 'punch-list'" (or "Already on"); `npm install` ends without
 "ERR!".
 
 **S2.** Close any window running Vite or the Node service. Double-click `sketchpad.bat`.
