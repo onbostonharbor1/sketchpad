@@ -14,7 +14,7 @@
 import { insertLayer } from "./figureLayers.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { createOrJoinWeld } from "./figureWeldModel.js";
-import { addHandlePoint } from "./figurePoints.js";
+import { addHandlePoint, deletePoint } from "./figurePoints.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { createNodes } from "/draw/createNodes.js";
 
@@ -78,7 +78,13 @@ export function breakApartLayer(tabId) {
   // each be a step of their own otherwise.
   rememberForUndo(tabId);
   holdUndo(tabId, () => {
-    layer.visible          = false;
+    // The original object is replaced by its pieces, so it is deleted (as Delete layer does), not hidden:
+    // its points leave their welds, and it leaves the drawing order (14 December).
+    const numbers = figure.points.filter((p) => p.layer === index).map((p) => p.n);
+    for (const n of numbers) deletePoint(figure, n);
+    layer.deleted         = true;
+    layer.visible         = false;
+    figure.drawOrder      = figure.drawOrder.filter((i) => i !== index);
     ts.selectedPoint       = null;
     ts.centroidSelected    = false;
 
