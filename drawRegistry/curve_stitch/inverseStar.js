@@ -97,6 +97,24 @@ window.drawRegistry_inverseStar = {
         return { x: m.x, y: m.y };
     },
     /* ==========================================================
+       wedgeObjects()  (Draw, Break apart; 13 December)
+       ----------------------------------------------------------
+       One Wedge per node, as parameters: [centre, node k, node k+1]
+       with k+1 wrapping round. Draw opens each as its own object.
+       ========================================================== */
+    wedgeObjects() {
+        const c = this.center();
+        const nodes = createNodes(this.elements.thing);
+        const n = nodes.length;
+        return nodes.map((node, k) => ({
+            points: [
+                { x: c.x, y: c.y },
+                { x: node.x, y: node.y },
+                { x: nodes[(k + 1) % n].x, y: nodes[(k + 1) % n].y }
+            ]
+        }));
+    },
+    /* ==========================================================
        decompose()  (Figures, Break apart; v1-finish item 7)
        ----------------------------------------------------------
        The star as separate Parabolas, two per node (each spoke with

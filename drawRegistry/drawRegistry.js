@@ -32,6 +32,7 @@ window.drawRegistry = Object.assign(
     radiate:            window.drawRegistry_radiate,
     regularPolygon:     window.drawRegistry_regularPolygon,
     regularPursuit:     window.drawRegistry_regularPursuit,
+    wedge:              window.drawRegistry_wedge,
     // curve library and shape palette
     rose:               window.drawRegistry_rose,
     lissajous:          window.drawRegistry_lissajous,

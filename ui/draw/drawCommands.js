@@ -225,23 +225,24 @@ export async function getDrawCaptionMenuItems(entry) {
     tooltip: "Draw the object one line at a time; the current line is marked in red.",
     onClick: () => startStepping()
   };
-  // Break apart (13 December): the open object opens in Figures as a new figure, broken apart into its pieces,
-  // each a layer with its own handles, welded where they meet. Draw has no layers, so Figures does the work.
+  // Break apart (13 December): each piece opens as its own Draw object, a Wedge with its two Parabolas.
+  // Only objects that give wedgeObjects() (Inverse Star) can do it so far.
   const apartItem = {
     label:    "Break apart",
-    disabled: typeof entry.decompose !== "function",
-    tooltip:  "Opens the pieces in Figures as separate layers, each with its own handles, welded where they meet.",
+    disabled: typeof entry.wedgeObjects !== "function",
+    tooltip:  "Opens each wedge as its own object in Draw, with its own handles.",
     onClick:  async () => {
       const st = uiState.draw.tabs[uiState.draw.activeSubtab];
-      if (!st || !st.drawRegistry) return;
-      uiState.launch.pending     = true;
-      uiState.launch.sourceTab   = "draw";
-      uiState.launch.targetTab   = "figures";
-      uiState.launch.sourceType  = "object";
-      uiState.launch.registryKey = registryKeyOf(st.drawRegistry);
-      uiState.launch.objectParams = structuredClone(st.drawRegistry.params);
-      const { setUI } = await import("/ui/setUI.js");
-      setUI("figures");
+      if (!st || !st.drawRegistry || typeof st.drawRegistry.wedgeObjects !== "function") return;
+      const wedgeEntry = window.drawRegistry?.wedge;
+      if (!wedgeEntry) throw new Error("Break apart: the Wedge object is not in the registry");
+      const { addDrawSubtab } = await import("/ui/draw/drawNav.js");
+      const { makeDrawInstance } = await import("/ui/draw/drawInstance.js");
+      st.drawRegistry.wedgeObjects().forEach((wedge, k) => {
+        const inst = makeDrawInstance(wedgeEntry);
+        inst.params.points = wedge.points;
+        addDrawSubtab({ name: "Wedge " + (k + 1), entry: inst });
+      });
     }
   };
   const saveSecondaryItem = {
