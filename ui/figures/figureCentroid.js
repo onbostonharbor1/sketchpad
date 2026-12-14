@@ -138,9 +138,30 @@ export function groupMembers(ts) {
   if (!figure) return [];
   const usable = (i) => figure.layers[i] && !figure.layers[i].deleted && figure.layers[i].visible;
   const list = [figure.activeLayer, ...(ts.groupLayers || [])];
+  // Item 6 (13 December): a template that is chosen takes the objects welded to it with it, so resizing,
+  // turning or moving the template changes them to match. Found through welds, directly or through others.
+  const chosen = figure.layers[figure.activeLayer];
+  if (chosen && isTemplateLayer(chosen)) list.push(...welded(figure, figure.activeLayer));
   return [...new Set(list)].filter(usable);
 
 } // end groupMembers
+
+/* welded(figure, index): the layers joined to layer index by welds, directly or through other layers (not index). */
+function welded(figure, index) {
+  const found = new Set();
+  const todo  = [index];
+  while (todo.length) {
+    const li = todo.shift();
+    for (const w of figure.welds || []) {
+      const layers = w.members.map((m) => m.layer);
+      if (!layers.includes(li)) continue;
+      for (const other of layers) {
+        if (other !== index && !found.has(other)) { found.add(other); todo.push(other); }
+      }
+    }
+  }
+  return [...found];
+} // end welded
 
 
 /* toggleGroupLayer(tabId, i): Ctrl+click on layer i's number (figureLayerPanel.js).
