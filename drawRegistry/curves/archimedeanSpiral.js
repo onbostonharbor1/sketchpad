@@ -3,14 +3,13 @@
    Archimedean Spiral (curve library)
    ============================================================
    A spiral from the centre outward, turns turns (not closed).
-   The points come from spiralPoints() in draw/curves.js. The behaviour the
+   The points come from archimedeanSpiralPoints() in draw/curves.js. The behaviour the
    object shares with the other curves and shapes (handles, Spacing,
    outline, stitch, drawing) is in draw/ringShared.js.
    Extra settings: turns: 3.
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";
-import { spiralPoints } from "/draw/curves.js";
 
 window.drawRegistry_archimedeanSpiral = {
   name:        "Archimedean Spiral",
@@ -66,14 +65,9 @@ window.drawRegistry_archimedeanSpiral = {
     ringUpdate(this);
   },
 
-  /* curvePoints: the object's points now (ringCurvePoints, with the Spacing setting). */
-  curvePoints() {
-    return ringCurvePoints(this.params, spiralPoints, false);
-  },
-
   /* draw: the outline if ticked, then the stitch lines (ringDraw). */
   draw() {
-    ringDraw(this.params, this.curvePoints(), false);
+    ringDraw(this.params, ringCurvePoints(this, false), false);
   }
 };
 

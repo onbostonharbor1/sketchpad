@@ -22,7 +22,8 @@
    a loop of imports.
 
    Also here, because they work on the saved file or on a copy of the
-   figure: Copy, Reset and Archive (Figures caption menu).
+   figure: Copy, Reset and Archive (Figures caption menu). Archive closes
+   the figure's tab (13 December) by a "figure-close" event.
 
    Templates (TP10, 9 December): the same save, open, reset and archive
    serve the template catalog, templates/<category>/<name>.json in the
@@ -47,7 +48,7 @@
 import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
-import { snapshotOfFigure, nextFigureTabId, upgradeFigureV1, checkFigureFormat } from "./figureModel.js";
+import { snapshotOfFigure, nextFigureTabId, upgradeFigureV1, checkFigureFormat, hasUnsavedChanges } from "./figureModel.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { reportError, reportProblems } from "/ui/errorReport.js";
 import { rebuildInstances } from "./figureLayers.js";
@@ -397,7 +398,7 @@ export async function resetFigureTab(tabId) {
    archiveFigureTab(tabId)
    Moves the saved file to figures/<category>/archive/ and drops its
    manifest entry (the same service call the other tabs use). The
-   figure stays open, now unsaved. Asks first.
+   figure's tab then closes (13 December). Asks first.
    ------------------------------------------------------------ */
 export async function archiveFigureTab(tabId) {
 
@@ -405,7 +406,11 @@ export async function archiveFigureTab(tabId) {
   if (!isSavedFigure(tabState)) return false;
   const figure = tabState.figure;
 
-  if (!window.confirm("Move the saved file of \"" + figure.name + "\" to the archive folder? The figure stays open, unsaved.")) return false;
+  // 13 December (Barry: "the tab for the archived function is removed"): the tab closes with the archive.
+  // Any edits since the last save are named in the question, since they go with the tab.
+  const unsaved = hasUnsavedChanges(tabState);
+  const note = unsaved ? " Its edits since the last save will be lost." : "";
+  if (!window.confirm("Move the saved file of \"" + figure.name + "\" to the archive folder and close its tab?" + note)) return false;
 
   try {
     await archiveItem({
@@ -417,8 +422,10 @@ export async function archiveFigureTab(tabId) {
     return false;
   }
 
-  delete tabState.savedSnapshot;                   // no file now: closing asks, Save asks for a place
+  delete tabState.savedSnapshot;                   // no file now
   uiState.figures.needsUpdate = true;
+  // figuresNav.js closes the tab (forced: the question above already asked about unsaved edits).
+  document.dispatchEvent(new CustomEvent("figure-close", { detail: { tabId, force: true } }));
   return true;
 
 } // end archiveFigureTab

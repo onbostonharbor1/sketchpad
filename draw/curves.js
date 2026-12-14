@@ -24,7 +24,7 @@
      polygonPoints(c, r, n, s)            a regular polygon, s.sides sides, points spread along the sides
      rectanglePoints(c, r, n, s)          a rectangle; s.ratio is height / width; points along the sides
      rosePoints(c, r, n, s)               a rose r = cos(k t): s.k petals (k odd), 2k petals (k even)
-     spiralPoints(c, r, n, s)             an Archimedean spiral, s.turns turns, out to r (not closed)
+     archimedeanSpiralPoints(c, r, n, s)             an Archimedean spiral, s.turns turns, out to r (not closed)
      superellipsePoints(c, r, n, s)       |x|^p + |y|^p = 1: s.power (2 a circle, 4 a squircle, below 1 a star)
    ============================================================ */
 
@@ -114,9 +114,9 @@ export function superellipsePoints(c, r, n, s = {}) {
 } // end superellipsePoints
 
 
-/* spiralPoints: an Archimedean spiral from the centre out to r, turns
+/* archimedeanSpiralPoints: an Archimedean spiral from the centre out to r, turns
    turns. The one curve here that is not closed. */
-export function spiralPoints(c, r, n, s = {}) {
+export function archimedeanSpiralPoints(c, r, n, s = {}) {
   const turns = Number(s.turns ?? 3);
   const count = Math.max(2, Math.round(n));
   const out = [];
@@ -125,7 +125,7 @@ export function spiralPoints(c, r, n, s = {}) {
     out.push({ x: c.x + r * f * Math.cos(t), y: c.y + r * f * Math.sin(t) });
   }
   return out;
-} // end spiralPoints
+} // end archimedeanSpiralPoints
 
 
 /* ellipsePoints: an ellipse of half-width r and half-height r * ratio. */

@@ -41,7 +41,10 @@ export function showSettingsPage() {
   for (const group of SETTINGS) {
     const section = document.createElement("details");
     section.className = "settingsSection";
-    section.open = true;
+    // 13 December (Barry): the groups start closed, and each keeps its open or closed state across tab switches.
+    uiState.settingsOpen = uiState.settingsOpen || {};
+    section.open = uiState.settingsOpen[group.group] === true;
+    section.addEventListener("toggle", () => { uiState.settingsOpen[group.group] = section.open; });
 
     const summary = document.createElement("summary");
     summary.textContent = group.group;

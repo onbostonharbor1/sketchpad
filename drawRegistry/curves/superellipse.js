@@ -10,7 +10,6 @@
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";
-import { superellipsePoints } from "/draw/curves.js";
 
 window.drawRegistry_superellipse = {
   name:        "Superellipse",
@@ -66,14 +65,9 @@ window.drawRegistry_superellipse = {
     ringUpdate(this);
   },
 
-  /* curvePoints: the object's points now (ringCurvePoints, with the Spacing setting). */
-  curvePoints() {
-    return ringCurvePoints(this.params, superellipsePoints, true);
-  },
-
   /* draw: the outline if ticked, then the stitch lines (ringDraw). */
   draw() {
-    ringDraw(this.params, this.curvePoints(), true);
+    ringDraw(this.params, ringCurvePoints(this, true), true);
   }
 };
 

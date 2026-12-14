@@ -11,6 +11,9 @@
    ------------------------------------------------------------ */
 
 export const uiState = {
+  // 13 December: Utilities > Settings groups that are open, by group name (kept across tab switches; all start closed).
+  settingsOpen: {},
+
   // It is TRANSIENT intent only; it is NOT saved/persisted.
   // It must be cleared after consumption.
   launch: {

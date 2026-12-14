@@ -866,6 +866,15 @@ export function startStep(figure) {
   return { state: trialState(figure), apart: apartPoints(figure) };
 } // end startStep
 
+/* handleIsWelded(figure, layerIndex, h): true when handle h of that layer is a weld member (13 December).
+   A free handle (no weld) is not carried with a welded group when it moves. */
+function handleIsWelded(figure, layerIndex, h) {
+  if (!Number.isInteger(h)) return false;
+  const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
+  return !!point && !!weldOf(figure, point.n);
+} // end handleIsWelded
+
+
 export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = null, delta = null) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !start) return "";
@@ -879,7 +888,9 @@ export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = 
   // 10 December (Barry: "everything connected; this is how welds work"): a handle drag moves the whole welded
   // group by the handle's own movement, rigidly, so no weld comes apart. The step is put back first, then the
   // group is carried. A frame in the group moves with it (12 December).
-  if (delta && !Array.isArray(layerIndex)) {
+  // 13 December (Barry: "a press on a free handle moves only that handle"): the group is carried only when the
+  // pressed handle is itself welded. A free handle that pulls a weld apart is stopped below, not carried.
+  if (delta && !Array.isArray(layerIndex) && handleIsWelded(figure, layerIndex, drivenHandle)) {
     restoreTrial(tabState, start.state);
     for (const li of weldedGroupLayers(figure, layerIndex)) translateWholeLayer(figure, li, delta.dx, delta.dy);
     refreshPoints(tabState);

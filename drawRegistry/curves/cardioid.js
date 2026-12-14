@@ -9,7 +9,6 @@
       ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";
-import { cardioidPoints } from "/draw/curves.js";
 
 window.drawRegistry_cardioid = {
   name:        "Cardioid",
@@ -63,14 +62,9 @@ window.drawRegistry_cardioid = {
     ringUpdate(this);
   },
 
-  /* curvePoints: the object's points now (ringCurvePoints, with the Spacing setting). */
-  curvePoints() {
-    return ringCurvePoints(this.params, cardioidPoints, true);
-  },
-
   /* draw: the outline if ticked, then the stitch lines (ringDraw). */
   draw() {
-    ringDraw(this.params, this.curvePoints(), true);
+    ringDraw(this.params, ringCurvePoints(this, true), true);
   }
 };
 

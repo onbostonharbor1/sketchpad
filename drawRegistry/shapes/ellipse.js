@@ -10,7 +10,6 @@
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";
-import { ellipsePoints } from "/draw/curves.js";
 
 window.drawRegistry_ellipse = {
   name:        "Ellipse",
@@ -66,14 +65,9 @@ window.drawRegistry_ellipse = {
     ringUpdate(this);
   },
 
-  /* curvePoints: the object's points now (ringCurvePoints, with the Spacing setting). */
-  curvePoints() {
-    return ringCurvePoints(this.params, ellipsePoints, true);
-  },
-
   /* draw: the outline if ticked, then the stitch lines (ringDraw). */
   draw() {
-    ringDraw(this.params, this.curvePoints(), true);
+    ringDraw(this.params, ringCurvePoints(this, true), true);
   }
 };
 

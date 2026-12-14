@@ -95,6 +95,10 @@ export function setFiguresSubtabs() {
     document.addEventListener("figure-show", (e) => {
       if (uiState.figures.tabs[e.detail.tabId]) switchToFigureTab(e.detail.tabId);
     });
+    // 13 December: Archive closes the figure's tab (figuresSave.js asks, then sends this).
+    document.addEventListener("figure-close", (e) => {
+      closeTab(e.detail.tabId, { force: e.detail.force === true });
+    });
   }
 
   const el = document.getElementById("subtabs");
@@ -155,7 +159,7 @@ export function renderSubtabs() {
     // of an error); "x || y" gives y when x is empty. So: the figure's
     // name, else a title, else the tab id without its "tab-" prefix.
     const label = document.createElement("span");
-    label.textContent = tab.figure?.name || tab.title || tabId.replace("tab-", "");
+    label.textContent = tab.manifestTitle || tab.figure?.name || tab.title || tabId.replace("tab-", "");
     btn.appendChild(label);
 
     const close = document.createElement("span");
@@ -501,11 +505,12 @@ export function openNewFigureTab() {
    stops every mouse listener that may belong to it, and shows
    another subtab.
    ============================================================ */
-export function closeTab(tabId) {
+export function closeTab(tabId, { force = false } = {}) {
 
-  // A figure with changes since it was saved (or never saved) asks first.
+  // A figure with changes since it was saved (or never saved) asks first,
+  // unless the caller has already asked (force: Archive, 13 December).
   const ts = uiState.figures.tabs[tabId];
-  if (ts && hasUnsavedChanges(ts) &&
+  if (!force && ts && hasUnsavedChanges(ts) &&
       !window.confirm("\"" + ts.figure.name + "\" has changes that are not saved. Close it anyway?")) {
     return;
   }

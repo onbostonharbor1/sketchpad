@@ -123,9 +123,10 @@ export async function run({ page, problems, newFigure }) {
   const spaced = await page.evaluate(() => {
     const e = window.drawRegistry.rose;
     const inst = Object.create(e); inst.params = structuredClone(e.params); inst.init();
-    const before = inst.curvePoints();
+    const { ringCurvePoints } = await import("/draw/ringShared.js");
+    const before = ringCurvePoints(inst, true);
     inst.params.spacingStrength = 0.6;
-    const after = inst.curvePoints();
+    const after = ringCurvePoints(inst, true);
     return { controls: !!e.controls.spacing, n: [before.length, after.length],
              moved: before.some((q, i) => Math.hypot(q.x - after[i].x, q.y - after[i].y) > 1) };
   });

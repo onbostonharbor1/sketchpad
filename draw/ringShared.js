@@ -5,7 +5,7 @@
    Every curve (rose, Lissajous, epicycloid ...) and every shape (rectangle,
    polygon, ellipse) is a registry object of its own, in its own file under
    drawRegistry/. Each file writes out its params, controls and the four
-   methods (init, update, curvePoints, draw) in full, so the definition can
+   methods (init, update, draw) in full, so the definition can
    be read in one place. The behaviour those methods share is here, as plain
    functions: each method hands itself (this) or its params to one of them.
 
@@ -41,6 +41,7 @@ import { drawPairs } from "./drawUtilities.js";
 import { spacingFractions } from "./shapers.js";
 import { noteArm } from "./infrastructure.js";
 import { drawState } from "./drawState.js";
+import * as curves from "./curves.js";
 
 const FINE = 32;   // Spacing reads its points off the curve drawn this many times finer
 
@@ -109,17 +110,20 @@ export function ringUpdate(obj) {
 } // end ringUpdate
 
 
-/* ringCurvePoints(p, points, closed): the object's points now. points is the curve's own
-   function from draw/curves.js (for example polygonPoints). With Spacing above 0 (S28)
+/* ringCurvePoints(entry, closed): the object's points now. The curve's own function is found from the
+   object's id: curves[id + "Points"] in draw/curves.js (for example polygonPoints for id "polygon"), so no
+   registry file names it (13 December). With Spacing above 0 (S28)
    the same number of points is moved along the curve so they lie
    closest together at Closest at (degrees round from the first point)
    and spread smoothly apart opposite it (spacingFractions,
    draw/shapers.js). To keep them on the curve, the curve is worked
    out FINE times finer and each point is read off that, between its
    two nearest fine points. Spacing 0 gives the points exactly as
-   before. Called by curvePoints(). */
-export function ringCurvePoints(p, points, closed) {
-  const plain    = points(p.points[0], p.size, p.steps, p);
+   before. Called by each object's draw(). */
+export function ringCurvePoints(entry, closed) {
+  const p       = entry.params;
+  const points  = curves[entry.id + "Points"];
+  const plain   = points(p.points[0], p.size, p.steps, p);
   const strength = Number(p.spacingStrength) || 0;
   if (strength <= 0 || plain.length < 3) return plain;
 

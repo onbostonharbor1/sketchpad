@@ -111,7 +111,7 @@ function figuresPanelHtml() {
     button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
-    button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and removes it from the list. The figure stays open, unsaved.");
+    button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and closes the figure's tab. Edits since the last save are lost.");
 } // end figuresPanelHtml
 
 
@@ -153,7 +153,7 @@ function wireFiguresPanelButtons() {
 
 /* editFigureManifest(ts): Edit Manifest for a saved figure. Its entry is in
    <figures or templates>/<category>/manifest.json, matched by file name. */
-async function editFigureManifest(ts) {
+async function editFigureManifest(ts, tabId) {
 
   const root      = libraryOf(ts);
   const category  = ts.figure.category;
@@ -181,7 +181,15 @@ async function editFigureManifest(ts) {
   });
   if (!ok) return;
 
+  // 13 December: the tab shows the manifest title after an edit (the file name stays the figure's name).
+  // Read the saved entry again, store the title on the tab, and ask figuresNav.js to redraw the tabs.
+  try {
+    const fresh = await fileLayer.loadJSON(manifestPath);
+    const saved = Array.isArray(fresh) ? fresh.find(e => e && e.path === fileName) : null;
+    if (saved) ts.manifestTitle = String(saved.title || "");
+  } catch (err) { /* the tab keeps its name; the manifest itself was saved */ }
   manifest.invalidate(basedir);
+  document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
 } // end editFigureManifest
 
 
@@ -334,7 +342,7 @@ export async function getFiguresCaptionMenuItems(title) {
   return [
     await makeHelpItem("figures", null),
     await makeNotesItem(null, title),
-    ...(isSavedFigure(ts0) ? [makeEditManifestItem(() => editFigureManifest(ts0))] : []),
+    ...(isSavedFigure(ts0) ? [makeEditManifestItem(() => editFigureManifest(ts0, uiState.figures.activeSubtab))] : []),
     { heading: "Edit" },
     undoItem,
     redoItem,

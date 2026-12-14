@@ -114,10 +114,12 @@ let pending    = null;   // { tabId, nail, from }: a press on a nail that may be
 /* ------------------------------------------------------------
    showWeldNotice(message)
    A note in the caption bar (a weld made or refused, a move refused,
-   what is selected). It stays until its Tick button is pressed or the
-   next note replaces it (Barry, 7 December: a refusal vanishing after
-   4 seconds could not be read). Tick is the same button as the error
-   bar's (class alert-dismiss).
+   what is selected). 13 December (Barry: "only error messages have
+   ticks"; "messages that are not error messages are ephemeral and
+   disappear at the next mouse click (or press)"): an error note (a
+   refusal, stop or lock, see isErrorNote) keeps its Tick until it is
+   ticked or replaced. Any other note has no Tick and is removed by the
+   next mouse press or key press.
    ------------------------------------------------------------ */
 export function showWeldNotice(message) {
   const notice = ensureWeldNotice();
@@ -126,14 +128,40 @@ export function showWeldNotice(message) {
   const text = document.createElement("span");
   text.className   = "figureWeldNoticeText";
   text.textContent = message;
-  const tickButton = document.createElement("button");
-  tickButton.type        = "button";
-  tickButton.className   = "alert-dismiss";
-  tickButton.textContent = "Tick";
-  tickButton.title       = "Dismiss this note";
-  tickButton.addEventListener("click", () => { notice.textContent = ""; });
-  notice.append(tickButton, text);   // Tick first: a long note scrolls, and the button stays in sight
+  if (isErrorNote(message)) {
+    const tickButton = document.createElement("button");
+    tickButton.type        = "button";
+    tickButton.className   = "alert-dismiss";
+    tickButton.textContent = "Tick";
+    tickButton.title       = "Dismiss this note";
+    tickButton.addEventListener("click", () => { notice.textContent = ""; });
+    notice.append(tickButton, text);   // Tick first: a long note scrolls, and the button stays in sight
+  } else {
+    notice.append(text);
+    clearNoticeOnNextPress(notice, text);
+  }
 } // end showWeldNotice
+
+
+/* isErrorNote(message): true for a note that reports a refusal, stop or lock (the error notes that keep their
+   Tick). The notes are written in this build, so they are told apart by how they begin. */
+const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Could not|Cannot|Can't|Not )/;
+function isErrorNote(message) {
+  return ERROR_NOTE_START.test(String(message || ""));
+} // end isErrorNote
+
+
+/* clearNoticeOnNextPress(notice, text): an ephemeral note goes at the next mouse press or key press (13 December).
+   Listeners are added once per note and removed when they fire. */
+function clearNoticeOnNextPress(notice, text) {
+  const clear = () => {
+    document.removeEventListener("pointerdown", clear, true);
+    document.removeEventListener("keydown", clear, true);
+    if (notice.contains(text)) notice.textContent = "";
+  };
+  document.addEventListener("pointerdown", clear, true);
+  document.addEventListener("keydown", clear, true);
+} // end clearNoticeOnNextPress
 
 
 /* ------------------------------------------------------------
