@@ -702,9 +702,6 @@ find the stray node in Task Manager and note how you closed the windows (Add ite
 
 ## 18. Changed 27 and 28 November
 
-**Z1.** A script that writes its own text and returns nothing keeps that text (see G1b). A script that writes nothing at
-all still shows "(Script executed — no HTML returned)".
-
 **Z2.** Read Help > Design > Subsystems > **Home Help** and Help > Design > Tabs > **Home Tab — How It Works**. *See:* Notes
 described as edited in the help editor, and Edit open for Design and Tutorial pages.
 
