@@ -61,7 +61,6 @@ import { manifest } from "/ui/manifest.js";
 import { hasUnsavedChanges }       from "./figureModel.js";
 import { saveAsTemplate }          from "./figureTemplateCatalog.js";
 import { undoFigure, redoFigure, canUndo, canRedo, rememberForUndo } from "./figureUndo.js";
-import { weldOf } from "./figureWeldModel.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { hideOffcanvas } from "/ui/offcanvas.js";
 
@@ -103,7 +102,7 @@ function figuresPanelHtml() {
   const saved = isSavedFigure(ts0);
   const button = (id, label, disabled, tip) =>
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
-  return editingSettingsHtml() + weldLockHtml(ts0) +
+  return editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
     button("figBreakApart", "Break apart", !(hasFigure && canBreakApart(uiState.figures.activeSubtab)),
       "Replaces the chosen layer with its pieces, each on its own layer. The original is hidden.") +
@@ -115,31 +114,11 @@ function figuresPanelHtml() {
 } // end figuresPanelHtml
 
 
-/* weldLockHtml(ts): the Locked weld tick box for the weld that holds the selected point (12 December). Greyed
-   when no weld is selected. A locked weld does not slide (Alt-drag) and Delete does not remove it. */
-function weldLockHtml(ts) {
-  const weld = ts && ts.figure && ts.selectedPoint !== null && ts.selectedPoint !== undefined
-    ? weldOf(ts.figure, ts.selectedPoint) : null;
-  const checked = weld && weld.locked ? " checked" : "";
-  return `<div class="cmdButtonRow"><label><input id="figWeldLocked" type="checkbox"${checked}${weld ? "" : " disabled"} /> Locked weld</label></div>`;
-} // end weldLockHtml
-
-
-/* setSelectedWeldLocked(tabId, locked): sets the lock on the weld that holds the selected point. One undo step. */
-function setSelectedWeldLocked(tabId, locked) {
-  const ts = uiState.figures.tabs[tabId];
-  const weld = ts && ts.figure && ts.selectedPoint !== null ? weldOf(ts.figure, ts.selectedPoint) : null;
-  if (!weld) return;
-  rememberForUndo(tabId);
-  weld.locked = locked;
-  redrawFigure(tabId);
-} // end setSelectedWeldLocked
 
 
 /* wireFiguresPanelButtons: the Save, Save As..., Save as template... and Archive buttons of the Commands panel. */
 function wireFiguresPanelButtons() {
   const tabId = () => uiState.figures.activeSubtab;
-  document.getElementById("figWeldLocked")?.addEventListener("change", (e) => setSelectedWeldLocked(tabId(), e.target.checked));
   document.getElementById("figSave")?.addEventListener("click", () => saveFigureTab(tabId()));
   document.getElementById("figSaveAs")?.addEventListener("click", () => saveFigureAs(tabId()));
   document.getElementById("figSaveTemplate")?.addEventListener("click", () => saveAsTemplate(tabId()));

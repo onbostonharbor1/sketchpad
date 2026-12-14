@@ -35,6 +35,9 @@ import { deleteLayer }                   from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
 import { showWeldNotice }                 from "./figurePointer.js";
+import { weldOf }                         from "./figureWeldModel.js";
+import { redrawFigure }                   from "./figureDraw.js";
+import { rememberForUndo }                from "./figureUndo.js";
 
 
 /* getLayerMenuItems: the layer menu's items for the active layer of a
@@ -80,11 +83,30 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
+  // Locked weld (12 December; moved here 13 December, item 16): a toggle for the weld that holds the
+  // selected point. A locked weld does not slide (Alt-drag) and Delete does not remove it.
+  const selPoint = tabState ? tabState.selectedPoint : null;
+  const selWeld  = figure && selPoint !== null && selPoint !== undefined ? weldOf(figure, selPoint) : null;
+  const lockItem = {
+    label:    (selWeld && selWeld.locked ? "✓ " : "") + "Locked weld",
+    disabled: !selWeld,
+    tooltip:  "Locks the weld that holds the selected point: it does not slide, and Delete does not remove it.",
+    onClick:  () => {
+      const ts = uiState.figures.tabs[tabId];
+      const w  = ts && ts.figure && ts.selectedPoint !== null ? weldOf(ts.figure, ts.selectedPoint) : null;
+      if (!w) return;
+      rememberForUndo(tabId);
+      w.locked = !w.locked;
+      redrawFigure(tabId);
+    }
+  };
+
   return [
     { heading: layer ? "Layer " + layerLabel(figure, layerIndex) + " · " + layerName : "No layer chosen" },
     colorItem,
     breakApartItem,
-    deleteItem
+    deleteItem,
+    lockItem
   ];
 
 } // end getLayerMenuItems
