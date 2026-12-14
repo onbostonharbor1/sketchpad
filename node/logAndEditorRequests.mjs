@@ -298,3 +298,50 @@ export async function appendErrorLog(payload = {}) {
   return { request: "appendErrorLog", status: "ok", name, added: entries.length };
 
 } // end appendErrorLog
+
+
+/* ===========================================================
+   TASK: appendStartupLog
+
+   DESCRIPTION
+   -----------
+   Appends one start-up time to today's start-up log,
+   ./utilities/logfiles/startup_<YYYY-MM-DD>.txt. Start-up times are not
+   errors: they are kept apart from the error log, so they never raise
+   the Home errors bar. A new file starts with a heading line. Each
+   start-up is one line, beginning with its time:
+
+       2026-12-14 15:53:05  Sketchpad shown 6641 ms after the page began loading
+
+   Payload:
+     { ms: <number> }   milliseconds from the start of the page load to
+                        the first painted frame of Sketchpad
+
+   Returns:
+     { request: "appendStartupLog", status: "ok", name: "<filename>", added: 1 }
+=========================================================== */
+export async function appendStartupLog(payload = {}) {
+
+  const ms = payload.ms;
+  if (typeof ms !== "number" || !isFinite(ms) || ms < 0) {
+    throw new Error("appendStartupLog: ms missing or not a number");
+  }
+
+  const logDir = path.resolve("./utilities/logfiles");
+  fs.mkdirSync(logDir, { recursive: true });
+
+  const now  = new Date();
+  const pad  = (n) => String(n).padStart(2, "0");
+  const day  = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  const time = day + " " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+  const name = "startup_" + day + ".txt";
+  const full = path.join(logDir, name);
+
+  let text = "";
+  if (!fs.existsSync(full)) text += "START-UP TIMES reported by Sketchpad on " + day + " (one line each, oldest first)\n";
+  text += time + "  Sketchpad shown " + Math.round(ms) + " ms after the page began loading\n";
+  fs.appendFileSync(full, text, "utf8");
+
+  return { request: "appendStartupLog", status: "ok", name, added: 1 };
+
+} // end appendStartupLog

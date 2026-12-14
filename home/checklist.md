@@ -13,6 +13,8 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 
 ## 1. Starting up and the tests on the PC
 
+- [ ] Start Sketchpad, then open Utilities > Show Logs: a "Start-up times" group lists the start-up time, one line per start, and the Home errors bar does not show it (SL1)
+
 ## 2. Every tab, menus and Commands
 
 ## 3. Home and Help

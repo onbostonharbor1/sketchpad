@@ -3,8 +3,9 @@
    -----------------------------------------------------------
    PURPOSE
    -------
-   Show the newest log files in a radio list (Action panel), in three
+   Show the newest log files in a radio list (Action panel), in four
    groups: error logs (errors_<date>.txt, written by ui/errorReport.js),
+   start-up times (startup_<date>.txt, written by main.js, 14 December),
    manifest checks (manifestMaintenance_*.txt), and any others.
    Selecting a radio displays the log in #text. The newest is shown first.
 
@@ -74,6 +75,7 @@ function renderRadioList(actionDiv, files, onSelect) {
   // Three groups, each newest first. Every file goes in exactly one.
   const groups = [
     { title: "Error logs",      test: (n) => n.startsWith("errors_") },
+    { title: "Start-up times",  test: (n) => n.startsWith("startup_") },
     { title: "Manifest checks", test: (n) => n.startsWith("manifestMaintenance_") },
     { title: "Other logs",      test: () => true }
   ];
@@ -148,6 +150,7 @@ function formatLogLabel(filename) {
   return String(filename)
     .replace(/^newGalleryImages_/, "")
     .replace(/^errors_/, "")
+    .replace(/^startup_/, "")
     .replace(/^manifestMaintenance_/, "")
     .replace(/\.txt$/i, "");
 } // end formatLogLabel

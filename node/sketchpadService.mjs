@@ -43,6 +43,7 @@
    Logs and editor
      • listLogFiles, readLogFile      the files in ./utilities/logfiles
      • appendErrorLog                 adds errors to ./utilities/logfiles/errors_<date>.txt
+     • appendStartupLog               adds a start-up time to ./utilities/logfiles/startup_<date>.txt
      • listScriptHistory, readScriptHistoryVersion   VS Code's saved versions of a script (read only)
      • listIdeabookScripts            the hint scripts in gallery/Ideabook/<category>/scripts/
      • openInEditor                   open a project file in VS Code
@@ -88,7 +89,7 @@ import { writePatternThumbnail, writePatternFromDrawRegistry, ensurePatternCateg
          writeGalleryPatternPng, writeHelpFile }                  from "./writerRequests.mjs";
 import { saveSecondaryObject, readSecondaryObject, archiveSecondaryObject, deleteSecondaryObject,
          getSecondaryManifest, getPrimaryObjectsWithSecondaries } from "./secondaryRequests.mjs";
-import { listLogFiles, readLogFile, deleteLogFiles, appendErrorLog, openInEditor } from "./logAndEditorRequests.mjs";
+import { listLogFiles, readLogFile, deleteLogFiles, appendErrorLog, appendStartupLog, openInEditor } from "./logAndEditorRequests.mjs";
 import { listScriptHistory, readScriptHistoryVersion, listIdeabookScripts } from "./scriptHistoryRequests.mjs";
 import { writeChecklist, listHelpTopics } from "./homeListRequests.mjs";
 import { listLibrary, listHomeItems } from "./libraryIndex.mjs";
@@ -150,6 +151,7 @@ const HANDLERS = {
   readLogFile:                      readLogFile,
   deleteLogFiles:                   deleteLogFiles,
   appendErrorLog:                   appendErrorLog,
+  appendStartupLog:                 appendStartupLog,
   listScriptHistory:                listScriptHistory,
   readScriptHistoryVersion:         readScriptHistoryVersion,
   listIdeabookScripts:              listIdeabookScripts,
