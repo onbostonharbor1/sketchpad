@@ -134,7 +134,7 @@ export function openAnimatePanel() {
     "<canvas id='animCanvas' width='" + FRAME_PX + "' height='" + FRAME_PX + "' style='border:1px solid #999; height:74vh; width:auto; max-width:100%;'></canvas>" +
     "</div>" +
     "</div>");
-  document.getElementById("overlayTitle").textContent = "Animate a setting: " + (info.drawRegistry?.name || "");
+  document.getElementById("overlayTitle").textContent = "Animate: " + (info.drawRegistry?.name || "");
   const panel = document.getElementById("overlayPanel");          // the overlay's Close puts its size back (overlay.js)
   panel.style.width = "92vw";  panel.style.maxWidth  = "92vw";
   panel.style.height = "86vh"; panel.style.maxHeight = "86vh";

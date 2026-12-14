@@ -143,7 +143,7 @@ export function openSweepPanel() {
   if (!settings.length) { window.alert("This object has no slider settings to sweep."); return; }
 
   showOffcanvas({
-    title: "Sweep a setting",
+    title: "Sweep settings",
     buildBody: (body) => {
       const options = settings.map((x) => "<option value='" + x.key + "'>" + x.label + "</option>").join("");
       body.innerHTML =

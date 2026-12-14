@@ -584,7 +584,6 @@ function travellingHandles(tabState, layerIndex, h) {
    ============================================================ */
 export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
-  if (alt) return null;
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
   const figure    = tabState.figure;

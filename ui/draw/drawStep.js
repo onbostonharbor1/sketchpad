@@ -137,7 +137,7 @@ function buildControls(offerLayerOnly = false) {
   box.id = "drawStepBox";
   box.className = "tab-extra";
   box.innerHTML =
-    "<br><b>Step through the drawing</b><br>" +
+    "<br><b>Step</b><br>" +
     "<button type='button' id='drawStepFirst' title='First line'>|&lt;</button> " +
     "<button type='button' id='drawStepPrev' title='Previous line'>&lt;</button> " +
     "<button type='button' id='drawStepNext' title='Next line'>&gt;</button> " +
