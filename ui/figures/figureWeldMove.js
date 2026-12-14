@@ -901,11 +901,18 @@ function weldRelationFixed(figure, layerIndex, h) {
   const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
   const weld  = point ? weldOf(figure, point.n) : null;
   if (!weld) return false;
+  // A weld that joins two points of this same object (a corner of one Parabola): constrained (14 December).
+  if (weld.members.filter((m) => m.layer === layerIndex).length >= 2) return true;
+  // Two or more points of this object welded to another object: constrained. Counted by points, not welds,
+  // because a corner weld of this object joins the other welds into one.
   const others = new Set(weld.members.map((m) => m.layer).filter((li) => li !== layerIndex));
   for (const other of others) {
-    const shared = (figure.welds || []).filter((w) =>
-      w.members.some((m) => m.layer === layerIndex) && w.members.some((m) => m.layer === other)).length;
-    if (shared >= 2) return true;
+    const mine = new Set();
+    for (const w of figure.welds || []) {
+      if (!w.members.some((m) => m.layer === other)) continue;
+      for (const m of w.members) if (m.layer === layerIndex) mine.add(m.n);
+    }
+    if (mine.size >= 2) return true;
   }
   return false;
 } // end weldRelationFixed
