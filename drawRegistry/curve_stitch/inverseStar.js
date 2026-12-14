@@ -189,11 +189,7 @@ window.drawRegistry_inverseStar = {
         const c = this.center();
         const pieces = [];
         apartWedges(c, createNodes(t)).forEach((w, k) => {
-            const parts = [
-                { line1: [c, w.a], line2: [w.a, w.b] },
-                { line1: [c, w.b], line2: [w.b, w.a] }
-            ];
-            for (const part of parts) {
+            for (const part of wedgeParts(w, c, 0, 0)) {
                 pieces.push({
                     key: "parabola",
                     unit: k,
@@ -239,11 +235,20 @@ function drawApartWedges(entry) {
     apartWedges(c, createNodes(entry.elements.thing)).forEach((w, k) => {
         const s = p.slide[k] || 0;
         const dx = w.dir.x * s, dy = w.dir.y * s;
-        const centre   = { x: c.x + dx,   y: c.y + dy };
-        const node     = { x: w.a.x + dx, y: w.a.y + dy };
-        const nextNode = { x: w.b.x + dx, y: w.b.y + dy };
-        drawAParab(thing, new Line(centre, node), new Line(node, nextNode));
-        drawAParab(thing, new Line(centre, nextNode), new Line(nextNode, node));
+        for (const part of wedgeParts(w, c, dx, dy)) drawAParab(thing, part.line1, part.line2);
     });
+}
+
+/* wedgeParts(w, c, dx, dy): the two Parabolas of one wedge, as { line1, line2 } Lines, moved by (dx, dy) along the
+   bisector. The first has its corner at node a (centre to a, then a to b); the second at node b. This is the one
+   place the wedge's lines are made: Draw's drawing and Figures' break apart both use it. */
+function wedgeParts(w, c, dx, dy) {
+    const centre = { x: c.x + dx,   y: c.y + dy };
+    const a      = { x: w.a.x + dx, y: w.a.y + dy };
+    const b      = { x: w.b.x + dx, y: w.b.y + dy };
+    return [
+        { line1: new Line(centre, a), line2: new Line(a, b) },
+        { line1: new Line(centre, b), line2: new Line(b, a) }
+    ];
 }
 
