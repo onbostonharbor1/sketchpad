@@ -90,6 +90,7 @@ export function breakApartLayer(tabId) {
       made.push(figure.layers.length - 1);
     }
     weldUnits(figure, pieces, made);
+    groupUnits(figure, pieces, made);
     // Item 4 (13 December): the rigid-move tick box, checked by default, for the pieces of a break apart.
     for (const i of made) {
       figure.layers[i].breakApart = true;
@@ -108,6 +109,26 @@ export function breakApartLayer(tabId) {
   });
 
 } // end breakApartLayer
+
+
+/* groupUnits(figure, pieces, made): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one
+   group (layer.group, the same set that Ctrl+click and the template groups use), so the unit moves, turns and
+   stretches as one, and the layer strip shows it once (Barry, 13 December). A piece with no unit, or a unit of one
+   piece, is not grouped. The guide's piece has a role and is left out. */
+function groupUnits(figure, pieces, made) {
+  const byUnit = new Map();
+  pieces.forEach((piece, i) => {
+    if (piece.unit === undefined || piece.role) return;
+    if (!byUnit.has(piece.unit)) byUnit.set(piece.unit, []);
+    byUnit.get(piece.unit).push(made[i]);
+  });
+  let next = 1 + Math.max(0, ...figure.layers.map((l) => l.group || 0));
+  for (const members of byUnit.values()) {
+    if (members.length < 2) continue;
+    for (const li of members) figure.layers[li].group = next;
+    next += 1;
+  }
+} // end groupUnits
 
 
 /* weldUnits(figure, pieces, made): pieces are welded where their handles meet (the same coordinates, before any
