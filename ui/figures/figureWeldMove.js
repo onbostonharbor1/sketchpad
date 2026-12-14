@@ -871,66 +871,42 @@ export function startStep(figure) {
 
 /* handleIsWelded(figure, layerIndex, h): true when handle h of that layer is a weld member (13 December).
    A free handle (no weld) is not carried with a welded group when it moves. */
-/* weldPointAlone(figure, n): true when the weld point n sits on a handle whose weld is constrained (two or more
-   welds between the two objects, 14 December). Dragging such a point moves only that point. */
-export function weldPointAlone(figure, n) {
-  // 14 December: checks every member of the weld, not only the first. Which member is first depends on the
-  // order the points were welded, so a rectangle listed first hid a constrained Parabola arm.
-  const weld = weldOf(figure, n);
-  if (!weld) return false;
-  return weld.members.some((m) => {
-    const point = pointByN(figure, m.n);
-    return !!point && point.kind === "handle" && weldRelationFixed(figure, point.layer, point.h);
-  });
-} // end weldPointAlone
-
-
-/* moveWeldPointAlone(tabId, n, dx, dy): moves only the handle under weld point n, by a canvas amount (14 December).
-   Nothing welded to it follows. */
+/* moveWeldPointAlone(tabId, n, dx, dy): a plain drag on a weld moves the weld's points, and nothing else (14
+   December, Barry: "a weld just means a shared point"). A handle point moves its handle. An anchored point (a point on
+   an arm) moves the handle that sits at the same spot, if one does; otherwise it stays. No layer is translated, so
+   the object does not move as a whole. Welds elsewhere are not followed. */
 export function moveWeldPointAlone(tabId, n, dx, dy) {
-  // 14 December: the weld point is every handle the weld joins, moved by the same amount, so the weld stays
-  // closed. Nothing else (other welds, other handles) moves.
   const ts = uiState.figures.tabs[tabId];
   const weld = ts ? weldOf(ts.figure, n) : null;
   if (!weld) return false;
-  let moved = false;
+  // Work out every handle to move before moving any, since a move changes the others' spots.
+  const moves = [];
   for (const m of weld.members) {
     const point = pointByN(ts.figure, m.n);
-    if (!point || point.kind !== "handle") continue;
+    if (!point) continue;
     const instance = ts.instances?.[point.layer];
-    const h = memberHandle(ts, point);
-    if (!instance || h < 0) continue;
-    moveFollowerHandle(instance, h, ts.figure.layers[point.layer]?.transform || null, dx, dy);
-    moved = true;
+    if (!instance) continue;
+    const h = point.kind === "handle" ? memberHandle(ts, point) : handleAtPoint(ts, point);
+    if (h >= 0) moves.push({ instance, h, xform: ts.figure.layers[point.layer]?.transform || null });
   }
+  for (const mv of moves) moveFollowerHandle(mv.instance, mv.h, mv.xform, dx, dy);
   refreshPoints(ts);
-  return moved;
+  return moves.length > 0;
 } // end moveWeldPointAlone
 
 
-// weldRelationFixed(figure, layerIndex, h): true when the handle's weld joins this layer to another layer that
-// is welded to it at two or more places (14 December: the relationship is fixed by several points).
-function weldRelationFixed(figure, layerIndex, h) {
-  const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
-  const weld  = point ? weldOf(figure, point.n) : null;
-  if (!weld) return false;
-  // A weld attached to a rectangle (a frame): constrained, however many points (14 December).
-  if (weld.members.some((m) => m.layer !== layerIndex && isFrame(figure, m.layer))) return true;
-  // A weld that joins two points of this same object (a corner of one Parabola): constrained (14 December).
-  if (weld.members.filter((m) => m.layer === layerIndex).length >= 2) return true;
-  // Two or more points of this object welded to another object: constrained. Counted by points, not welds,
-  // because a corner weld of this object joins the other welds into one.
-  const others = new Set(weld.members.map((m) => m.layer).filter((li) => li !== layerIndex));
-  for (const other of others) {
-    const mine = new Set();
-    for (const w of figure.welds || []) {
-      if (!w.members.some((m) => m.layer === other)) continue;
-      for (const m of w.members) if (m.layer === layerIndex) mine.add(m.n);
-    }
-    if (mine.size >= 2) return true;
+/* handleAtPoint(tabState, point): the index of the handle of point's layer that sits at the point's spot (an
+   anchored point is on an arm, and a corner of a Parabola is a handle's spot too), or -1. */
+function handleAtPoint(tabState, point) {
+  const instance = tabState.instances?.[point.layer];
+  const xform = tabState.figure.layers[point.layer]?.transform || null;
+  const pts = instance?.params?.points || [];
+  for (let i = 0; i < pts.length; i++) {
+    const at = applyTransform(xform, pts[i]);
+    if (Math.abs(at.x - point.x) < 0.5 && Math.abs(at.y - point.y) < 0.5) return i;
   }
-  return false;
-} // end weldRelationFixed
+  return -1;
+} // end handleAtPoint
 
 
 function handleIsWelded(figure, layerIndex, h) {
@@ -944,14 +920,6 @@ export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !start) return "";
   const figure = tabState.figure;
-  // 14 December (Barry): if two objects are fixed to each other by two or more welds, the relationship is
-  // constrained: dragging one weld moves only its point. Otherwise a weld drag moves the object freely.
-  if (drivenHandle !== null && !Array.isArray(layerIndex) && handleIsWelded(figure, layerIndex, drivenHandle) &&
-      weldRelationFixed(figure, layerIndex, drivenHandle)) {
-    refreshPoints(tabState);
-    redrawFigure(tabId);
-    return "";
-  }
   propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
   // Item 5 (13 December): no frame exception; a template is an ordinary object, so the usual weld rules apply.
   const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
