@@ -155,9 +155,9 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] Play with figure 83
 
 
-## 9. Moved from the nine docs checklists (13 December; to validate)
+## 9. Moved from the nine docs checklists (13 December)
 
-Barry (13 December): these lines were moved here from docs/CHECKLIST_*.md, which are deleted. Each is kept as written. Barry validates which are live; nothing is removed until he does.
+These lines were moved here from docs/CHECKLIST_*.md, which are deleted. Each is kept as written.
 
 ### From CHECKLIST_A4.md
 

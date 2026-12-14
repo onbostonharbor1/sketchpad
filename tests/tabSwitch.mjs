@@ -564,7 +564,7 @@ await pickLayer(0);
 if ((await layerInfo()).sel) problems.push("[7b deselect] selection survived a layer change");
 
 stage = "7b every object draws and has a centroid";
-for (const key of await page.evaluate(() => Object.keys(window.drawRegistry).filter((k) => !window.drawRegistry[k].template && !window.drawRegistry[k].artifact))) {
+for (const key of await page.evaluate(() => Object.keys(window.drawRegistry).filter((k) => !window.drawRegistry[k].template && !window.drawRegistry[k].artifact && !uiState.drawNotes?.[k]?.notInFigures))) {   // Do not use in Figures is left out (Barry, 13 December)
   await newFigure();
   await insertObject(key);
   await page.waitForTimeout(250);
@@ -745,15 +745,16 @@ await page.waitForTimeout(300);
 arms = await infra();
 if (arms.length !== 1 || arms[0].id !== "ring" || arms[0].points.length !== 20) problems.push("[7d mystic rose ellipse] arms: " + JSON.stringify({ len: arms.length, id: arms[0]?.id, n: arms[0]?.points.length }));
 
-stage = "7d cycloid";
+stage = "7d cycloid not in Figures";
 await newFigure();
-await insertObject("cycloid");
-await page.waitForTimeout(300);
-arms = await infra();
-mid = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].elements.thing.midpoint);
-if (arms.length !== 1 || arms[0].id !== "ring" || arms[0].points.length !== 240) problems.push("[7d cycloid] arms: " + JSON.stringify({ len: arms.length, id: arms[0]?.id, n: arms[0]?.points.length }));
-node0 = arms[0].points[0];
-if (!near(node0.x, mid.x + 250) || !near(node0.y, mid.y)) problems.push("[7d cycloid] node 0: " + JSON.stringify(node0));
+// Cycloid is marked "Do not use in Figures" (Barry, 13 December), so Insert Object does not offer it.
+const offered = await page.evaluate(() => {
+  document.getElementById("figureInsertMenu").click();
+  return !!document.querySelector('.caption-menu-item[data-key="cycloid"]');
+});
+if (offered) problems.push("[7d cycloid] Insert Object offers Cycloid, which is marked Do not use in Figures");
+await page.keyboard.press("Escape");
+await page.waitForTimeout(200);
 
 stage = "7d linked circles";
 await newFigure();
@@ -1321,11 +1322,8 @@ if (!archived.ok || archived.saved || !archived.open || !sentSave || sentSave.re
     || sentSave.payload.manifestPath !== "/figures/Boxes/manifest.json" || sentSave.payload.filename !== "Demo.json") {
   problems.push("[archive] " + JSON.stringify(archived) + " sent=" + JSON.stringify(sentSave) + " dialogs=" + dialogs.join(" | "));
 }
-// Put it back to the saved state for the steps that follow.
-await page.evaluate(async () => {
-  const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  t.savedSnapshot = (await import("/ui/figures/figureModel.js")).snapshotOfFigure(t.figure);
-});
+// Archive closes the figure's tab (13 December), so the steps that follow work on a new figure.
+await newFigure();
 
 // A change makes it unsaved; closing then asks, and Cancel keeps it.
 await insertExact("drawLine", { pt1: { x: 50, y: 50 }, pt2: { x: 60, y: 90 } });
