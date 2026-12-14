@@ -164,7 +164,7 @@ Barry (13 December): these lines were moved here from docs/CHECKLIST_*.md, which
 
 # Checklist: Phase A4, undo and the new way of working in Figures (6 December 2026)
 
-The hand checks for Phase A4 (PHASES.md, "Phase A4"). Each id matches a line in Home > To Do, section 5 (Figures). The automated
+The hand checks for Phase A4 (PHASES.md, "Phase A4"). Each id matches a line in Home, To Do, section 5 (Figures). The automated
 tests (`npm run test:stage -- undo` and `npm run test:stage -- interaction`) already check the arithmetic; these checks
 are about how it feels and looks in real use.
 
@@ -180,7 +180,7 @@ point** is a marker you put on one. A **weld** joins points of two or more layer
 **U2.** With a Parabola: drag a handle and let go; slide Steps; Color... and pick a colour; drag the layer's blue diamond.
 After each, Ctrl+Z. *See:* each change goes back in one step, and Steps shows its old value again.
 
-**U3.** Right-click a layer's number > Delete layer. *See:* no question; the caption says "Layer N deleted. Ctrl+Z brings
+**U3.** Right-click a layer's number, Delete layer. *See:* no question; the caption says "Layer N deleted. Ctrl+Z brings
 it back." Ctrl+Z. *See:* the layer is back. Break apart a polygon, then Ctrl+Z. *See:* the polygon is back whole in one
 step.
 
@@ -226,7 +226,7 @@ Two plain Lines crossing, right-click the crossing. *See:* the same kind of mess
 becomes a weld disc. Add a third Parabola whose arm passes through the weld and right-click the disc. *See:* "Welded:
 layers 1, 2, 3."
 
-**R5.** Template... > Artifacts > Rectangle. Drag a Parabola's corner near the middle of a side and right-click there.
+**R5.** Template..., Artifacts, Rectangle. Drag a Parabola's corner near the middle of a side and right-click there.
 *See:* the rectangle does not move; the Parabola's corner goes onto the side's nearest point, even though the Parabola is
 the chosen layer.
 
@@ -249,17 +249,17 @@ slides along the Parabola's arm.
 
 ## Templates and output
 
-**T1.** Template... > Guides > Rectangle, then Artifacts > Line. *See:* in the strip, under the numbered layers, a and b.
+**T1.** Template..., Guides, Rectangle, then Artifacts, Line. *See:* in the strip, under the numbered layers, a and b.
 Delete a, insert another template. *See:* it is a again.
 
-**T2.** Caption **v** > Save image for Snagit... and Final. *See:* the same nails as before Phase A4: green points and weld
+**T2.** Caption **v**, Save image for Snagit... and Final. *See:* the same nails as before Phase A4: green points and weld
 discs are in neither.
 
 ### From CHECKLIST_dec3.md
 
 # Checks for the changes of 3 December
 
-The one-line versions are in Home > To Do, section 20. Five branches, each built on the one before:
+The one-line versions are in Home, To Do, section 20. Five branches, each built on the one before:
 `claude/checklist-items`, `claude/pursuit-breakapart`, `claude/linked-circles-damaged-file`, `claude/phase-15-menus`, `claude/todo-and-weld`.
 Checking out the last one gives you all of it.
 
@@ -281,7 +281,7 @@ other handle tied to it stayed behind. `followTiedHandle` (ui/figures/figureWeld
 # The 6 December batch: what was built, and how to check it
 
 Barry, 6 December 2026, while he was away: the items in To Do section 11 that were defined well enough to build. Built
-on `claude/figures-redo`. The short lines are in Home > To Do (sections 2, 4, 5 and 8); the steps are here.
+on `claude/figures-redo`. The short lines are in Home, To Do (sections 2, 4, 5 and 8); the steps are here.
 
 | Item | What | Files |
 |---|---|---|
@@ -339,14 +339,14 @@ at all (`drawRegistry/boxes.js` is loaded but never listed), so it cannot be ins
 
 ## S28 Spacing for curves and shapes
 
-**SP1.** Draw > Rose (or any curve or shape). *See:* Spacing and Closest at (°) under Points. Raise Spacing: the points
+**SP1.** Draw, Rose (or any curve or shape). *See:* Spacing and Closest at (°) under Points. Raise Spacing: the points
 crowd toward Closest at (degrees round from the first point) and spread smoothly apart opposite it; the number of points
 stays the same, and they stay on the curve. Spacing 0 is exactly as before, and saved files without it read as 0. The
 same sliders show on a curve layer in Figures.
 
 ## S32 Taper smooth (part 1)
 
-**TS1.** Draw > Chords in Ellipse, Mode Taper (Both). Move Taper smooth from 0 to 1. *See:* the tapers get longer (by up
+**TS1.** Draw, Chords in Ellipse, Mode Taper (Both). Move Taper smooth from 0 to 1. *See:* the tapers get longer (by up
 to half again at 1) and the span of the chords eases in and out along an S-curve instead of a straight ramp, so there is
 no corner where a taper meets the steady chords; the taper-out steps one node at a time at the hand-over. 0 draws exactly
 as before. Start Taper and End Taper use it too.
@@ -356,26 +356,26 @@ that needs your eye, so it waits (To Do S32).
 
 ## S31 Show Script
 
-**SS1.** Draw > any object > caption menu v > Show Script. *See:* the side panel with the object's file from
+**SS1.** Draw, any object, caption menu v, Show Script. *See:* the side panel with the object's file from
 drawRegistry/. Figures: Show Script is grey until the figure is saved; then it shows the saved figure's file
 (figures/<category>/<name>.json). Patterns, Gallery, Utilities and Home had it already. Notes on any tab now has only
 Open in VS Code.
 
 ## S35 The date made
 
-**MD1.** Draw > any object > Save as Pattern. Open it in Patterns, caption v > Notes. *See:* a line "Made: 6 December 2026,
+**MD1.** Draw, any object, Save as Pattern. Open it in Patterns, caption v, Notes. *See:* a line "Made: 6 December 2026,
 18:42" (the day and time it was saved) in its header. Only Save as Pattern's scripts get it; figures, flattened artifacts
 and Draw's saved settings are JSON, not scripts, and are left alone.
 
 ## S34 Undo in Draw and in scripts
 
-**UN1.** Draw > Parabola. Drag a handle, Ctrl+Z: it goes back; Ctrl+Y: it comes again. Move a slider, Ctrl+Z: the old
+**UN1.** Draw, Parabola. Drag a handle, Ctrl+Z: it goes back; Ctrl+Y: it comes again. Move a slider, Ctrl+Z: the old
 value, and the slider shows it. Caption menu v: an Edit group (Undo, Redo, grey when there is nothing to do), then the
 object's items under Object. Reset Parameters is one Ctrl+Z. Each open object has its own list; a copied object starts
 with none.
 
-**UN2.** Gallery > Scripts > Curve Stitch > Joined Parabolas (M×N). Change Parabolas/Row, Ctrl+Z; drag a shared point,
-Ctrl+Z. *See:* each comes back. The caption menu ends with Edit > Undo, Redo, but only for a script with sliders or handles
+**UN2.** Gallery, Scripts, Curve Stitch, Joined Parabolas (M×N). Change Parabolas/Row, Ctrl+Z; drag a shared point,
+Ctrl+Z. *See:* each comes back. The caption menu ends with Edit, Undo, Redo, but only for a script with sliders or handles
 (scriptInfo); for any other script the menu is as before. Each run of a script starts with no steps. A script that keeps
 state of its own outside its params comes back only partly.
 
@@ -386,9 +386,9 @@ there is nothing to undo; a hand-written pattern with scriptInfo gets the same u
 
 ## To Do: bold and italic (added later on 6 December)
 
-**TD1.** Home > To Do, Add item: `Check **two words** and *one*`. *See:* "two words" in bold and "one" in italics. In
+**TD1.** Home, To Do, Add item: `Check **two words** and *one*`. *See:* "two words" in bold and "one" in italics. In
 the file (VS Code) the line reads as typed. An italic's text must start and end with something other than a space, so
-`2 * 3 * 4` and a lone `*` stay as typed. Nothing in a line is read as HTML. Home > Errors uses the same list but leaves
+`2 * 3 * 4` and a lone `*` stay as typed. Nothing in a line is read as HTML. Home, Errors uses the same list but leaves
 its messages exactly as written. (`ui/home/homeTickList.js` withMarks; To Do turns it on with `marks: true`.)
 
 ### From CHECKLIST_dec7.md
@@ -396,7 +396,7 @@ its messages exactly as written. (`ui/home/homeTickList.js` withMarks; To Do tur
 # The 7 December batch: what was built, and how to check it
 
 Barry, 7 December 2026: "update the code with the to do items", the items he raised on 6 and 7 December. Built on
-`claude/figures-redo`. The short lines are in Home > To Do (sections 2 and 5).
+`claude/figures-redo`. The short lines are in Home, To Do (sections 2 and 5).
 
 | Item | What | Files |
 |---|---|---|
@@ -460,7 +460,7 @@ before.
 # The second 7 December batch: what was built, and how to check it
 
 Barry, 7 December 2026: "do items on your worklist", the six items he raised that evening while welding in Figures and
-checking N6. Built on `claude/figures-redo`. Home > To Do (`home/checklist.md`) is not touched; the checks are here.
+checking N6. Built on `claude/figures-redo`. Home, To Do (`home/checklist.md`) is not touched; the checks are here.
 
 | Item | What | Files |
 |---|---|---|
@@ -510,7 +510,7 @@ next note replaces it.
 happens still goes the way the mouse goes (the press point is worked out again on the first move).
 
 ## W6 Chosen choice
-**C1.** Draw > Parametrics > Parametrics. *See:* in Select Pattern Variant, the chosen variant is bold with a tick. Choose
+**C1.** Draw, Parametrics, Parametrics. *See:* in Select Pattern Variant, the chosen variant is bold with a tick. Choose
 the other: the tick moves.
 **C2.** Drop-down lists (selects) already showed their choice; a choice stored as a number now matches its option too.
 
@@ -531,7 +531,7 @@ hint scripts run without an error). Whether a hint is any use is for you.
 
 **Setup.** `git fetch`, `git checkout claude/ideabook-scripts`, restart Vite and the Node service.
 
-**I1. The button.** Gallery > Ideabook > Pursuit, open any image: **Run script** beside Prev and Next. Press it: the
+**I1. The button.** Gallery, Ideabook, Pursuit, open any image: **Run script** beside Prev and Next. Press it: the
 hint is drawn in place of the photo, with its sliders on the left, and the button reads **Show image**. Next or Prev go
 back to photos. In 3D, scans, ideas or generative (no scripts yet) the button is greyed.
 
@@ -557,7 +557,7 @@ them in a file name).
 
 # Checklist: what to check by hand on `claude/tier-a` (and `claude/codespaces`)
 
-Each item is also a line on Home > To Do, where you tick it. Each says what to do and what failure looks like.
+Each item is also a line on Home, To Do, where you tick it. Each says what to do and what failure looks like.
 Undo for any item: `git revert` the commit named.
 
 **Setup.** `git fetch`, `git checkout claude/tier-a`, `npm install`, restart Vite and the Node service
@@ -568,34 +568,34 @@ Undo for any item: `git revert` the commit named.
 alphabetically. Nothing uses them yet except the tests; the Ideabook routines are yours to rewire. Failure: a test
 fails, or a function you can't follow. Tell me which.
 
-**T2. Step through the drawing** (50b9521). Draw > Cycloid > caption menu v > **Step through the drawing**. The left
-column shows `|<  <  >  >|`, a slider and "Line N of N: (x, y) to (x, y), colour". The last line is red. Press `|<`:
+**T2. Step through the drawing** (50b9521). Draw, Cycloid, caption menu v, **Step through the drawing**. The left
+column shows `|<  < ,  >|`, a slider and "Line N of N: (x, y) to (x, y), colour". The last line is red. Press `|<`:
 only line 1 shows, in red, with a dot at its start. Press `>` a few times, drag the slider, move a Cycloid slider:
 the drawing changes and stepping carries on. **Done stepping** draws everything again. Switch tabs while stepping and
 come back: stepping has ended. Failure: lines missing after Done; the readout not matching the red line.
 
 **T3. Errors as a checklist** (19e56b3, then the Show all and Purge change). Make an error: F12 console,
 `setTimeout(() => { throw new Error("probe") }, 0)`. The red bar lists it with a **Tick** button. Tick it: it leaves
-the bar. Make it again and reload: Home's yellow bar says "1 error is not yet ticked". Home > **Errors**: it's listed
+the bar. Make it again and reload: Home's yellow bar says "1 error is not yet ticked". Home, **Errors**: it's listed
 with a checkbox. Tick it: it goes. Tick **Show all**: it's back, greyed and ticked. **Purge ticked**, then OK: it's gone
 even with Show all. `utilities/logfiles/errors_<today>.txt` still has every line, plus "Acknowledged:" and "Purged:"
 lines. Failure: an error that reappears after a tick without happening again.
 
-**T4. Home > Notes** (19e56b3; help editor 2026-11-28). Shows `help/Notes/notes.html`, formatted. **Edit** opens it in
+**T4. Home, Notes** (19e56b3; help editor 2026-11-28). Shows `help/Notes/notes.html`, formatted. **Edit** opens it in
 the help editor (TinyMCE); Save, then close the window: the new text shows.
 
-**T5. Home > To Do.** This list. Tick an item: it goes. **Show all**: ticked items show greyed; untick one and it's
+**T5. Home, To Do.** This list. Tick an item: it goes. **Show all**: ticked items show greyed; untick one and it's
 back. Type in the box and **Add item** (or press Enter): it's added at the end. **Purge ticked**, then OK: ticked lines
 are removed from `home/checklist.md`. Open the file in VS Code: it's a plain Markdown task list, and you can edit it
 there too.
 
 **C1. A Codespace from the iPad** (claude/codespaces). On github.com, open the repository, choose the branch, then
-Code > Codespaces > Create codespace. Wait for setup: it runs `npm install`, then `npm run dev:all`. Open port 5173
-(Ports panel, or the pop-up). Sketchpad opens. Draw works. Figures > Save As works (it uses the Node service), and the
+Code, Codespaces, Create codespace. Wait for setup: it runs `npm install`, then `npm run dev:all`. Open port 5173
+(Ports panel, or the pop-up). Sketchpad opens. Draw works. Figures, Save As works (it uses the Node service), and the
 error log is written. Stop the Codespace when done (github.com/codespaces). Failure: "The Node service did not answer";
 tell me what the terminal shows.
 
-**C2. The PC after the Codespaces change.** Start as usual. Save a figure, Utilities > Show Logs, Regenerate
+**C2. The PC after the Codespaces change.** Start as usual. Save a figure, Utilities, Show Logs, Regenerate
 thumbnails: all still work. Failure: "did not answer" messages while the Node service window is running.
 
 **T6. Inches and one-sheet SVG** (de9b798). Figures: a figure with discs. Caption menu: **Print size...** asks in inches
@@ -605,7 +605,7 @@ in a browser or Inkscape: nails in red, green, orange, blue, yellow in turn, and
 actual size and measure the line. Cancel instead gives black nails. **Print template...** still gives sheets. Failure:
 wrong size; the line isn't 100 mm.
 
-**T7. Sweep over two settings.** Draw > Cycloid > Sweep a setting... Choose a second setting with 2 pictures: a grid,
+**T7. Sweep over two settings.** Draw, Cycloid, Sweep a setting... Choose a second setting with 2 pictures: a grid,
 first setting across and second down, each labelled with both values. Click one: both sliders take its values. Type
 "3, 5, 8" in a list box: those values are used instead of From and To.
 
@@ -636,7 +636,7 @@ shape, and `outside` those outside, for nails within a boundary or a hole in a p
 
 ## 4 November, later
 
-**H. Home > Help** (d62487e). Home > **Help**: contents tree left, page right. Three groups with counts. **Design** is the
+**H. Home, Help** (d62487e). Home, **Help**: contents tree left, page right. Three groups with counts. **Design** is the
 Help browser's Overview, by subfolder. **Reflections** are your own topics, by title: **New reflection...** asks for a
 title, creates `help/Reflections/<title>.html` and opens the help editor (the one the Help browser uses); **Edit**
 edits a chosen reflection (greyed for the other groups). **Build Documents** are the docs/ documents A to Z: Markdown
@@ -675,7 +675,7 @@ ambiguous ones (polygon, ellipse, archimedeanSpiral), are in `docs/registryNames
 once to give them pictures. Failure: an object that draws nothing at its defaults; a size handle that does not resize;
 discs that do not follow the curve. Undo: `git revert 76f3986`.
 
-**5 November, later.** The explicit, step-by-step version of every check, with pictures, is docs/CHECKING_GUIDE.md (Home > Help > Build Documents > Checking guide).
+**5 November, later.** The explicit, step-by-step version of every check, with pictures, is docs/CHECKING_GUIDE.md (Home, Help, Build Documents, Checking guide).
 
 **Start-up port check** (f055db9, 16 November). `npm run check:ports` now runs first and stops the start if port 5173 or 5174 is already in use (before, `predev` ran it beside the servers with a single `&`, which could not stop anything). The Node service also exits with a plain message if its own port is taken. Checked on Linux only (busy and free ports, exit codes, the `&&` chain); the Windows launch through `sketchpad.bat` is what SP1 to SP4 cover. Failure: the second window keeps going instead of stopping; the first Sketchpad stops working when the second is started; a stray `node` still holds 5174 after you close the window (that case is not fixed: end it in Task Manager). Undo: `git revert f055db9`.
 
@@ -695,7 +695,7 @@ while files changed.
 `setTimeout(() => { throw new Error("test") })`: a red bar appears above the page on every tab, saying what failed,
 where, and that it was written to the error log. Do it again: "[2 times]". Dismiss clears it.
 
-**E2. Error log.** Utilities > Tools > Show Logs: the list now has groups, Error logs first. Today's
+**E2. Error log.** Utilities, Tools, Show Logs: the list now has groups, Error logs first. Today's
 `errors_<date>.txt` has one line per error, with its time. The "test" error from E1 is there once, not twice.
 
 **E3. Start-up summary.** Reload: the Home tab's yellow bar says "The newest error log has N errors" with the latest
@@ -704,16 +704,16 @@ few, and its own Dismiss. A manifest problem, when there is one, shows above it 
 **E4. A failing figure layer.** Hard to cause by hand; `test:errors` does it: the bar names the figure and layer
 ("Figure ..., layer 1 (drawLine): ..."), and the other layers still draw. Before, the figure lost that layer silently.
 
-**E5. Validate Draw Registry.** Utilities > Tools > Validate Draw Registry: #text now lists every object as OK or
+**E5. Validate Draw Registry.** Utilities, Tools, Validate Draw Registry: #text now lists every object as OK or
 with its problems, from the same check that runs at start-up. The drawing check found one real breach of your
 drawLine rule: **Linked Circles strokes its circles itself (`drawOneCircle`), not through `drawLine`.** Not changed;
 your call. Parametrics shows grey "drawing not checked here": it fits itself to the Draw tab's canvas, which the
 Utilities tab does not have. Click a name for detail, as before.
 
-**E6. Figure files.** Utilities > Tools > Check Figure Files: one line per saved figure, OK or its problems. Opening a
+**E6. Figure files.** Utilities, Tools, Check Figure Files: one line per saved figure, OK or its problems. Opening a
 figure with problems still opens it, as before, but names each problem in the error bar and the log.
 
-**E7. Script history.** Open a pattern or gallery script, caption menu v > Script history...: the side panel lists every
+**E7. Script history.** Open a pattern or gallery script, caption menu v, Script history...: the side panel lists every
 version VS Code saved of that script, newest first. **Run** draws that version on the canvas, with its own sliders; the
 file is not touched, and the panel's top line says which version is showing. **Diff** shows what that save changed (red
 "-" removed, green "+" added, a few lines around each change); **against now** compares it with the file as it is.
@@ -745,7 +745,7 @@ it has `format: 1`, `createdBy`, `units`, `scale`, `nail`, and each layer has `l
 `role` and `includeInOutput`. Close and reopen the figure: everything as left. `docs/FIGURE_FORMAT_V1.md` describes every
 field. Failure: Save refuses with "not in the expected form" (tell me the message). Undo: `git revert c433871`.
 
-**F2. Settings stay private (item 2).** Draw > Cycloid: change the radius and colour. Figures: insert a Cycloid. It starts
+**F2. Settings stay private (item 2).** Draw, Cycloid: change the radius and colour. Figures: insert a Cycloid. It starts
 with the defaults, not your Draw values. Patterns: run the Cycloid pattern made from Draw, then go back to Draw: your values
 are still there. Failure: a Figures Cycloid starts with the Draw values. Undo: `git revert a49bfea`.
 
@@ -770,25 +770,25 @@ the crossing, or diamonds in odd places (tell me where). Undo: `git revert c0bfd
 Failure: the line is not 100 mm (tell me what it measures and your printer settings), or nails in the wrong place. Undo:
 `git revert 2355814`.
 
-**F6. Templates (item 6).** Figures caption: Template... > Rectangle, Circle, Ruler, Bounding box. Each is grey; drag its
+**F6. Templates (item 6).** Figures caption: Template..., Rectangle, Circle, Ruler, Bounding box. Each is grey; drag its
 handles; the ruler's length shows beside the layer name (in mm once the print size is set). Show All and Final leave them
 out; they never print. The X beside a guide's number hides it; choosing the same template again brings it back. Menu >
 Use layer as scaffold on an ordinary layer: its number goes italic; it shows in Show All but not in Final or the print.
 Undo: `git revert a448989`.
 
-**F7. Break apart Inverse Star (item 7).** Insert Inverse Star, menu > Break apart: it becomes two Parabolas per node
+**F7. Break apart Inverse Star (item 7).** Insert Inverse Star, menu, Break apart: it becomes two Parabolas per node
 and the picture does not change. Circular Parabola and Mystic Rose were not done (see decision G-7). Undo:
 `git revert 8dac5da`.
 
-**F8. Parametrics handles (item 8).** Draw > Parametrics: two red dots. Drag the centre one: the curve moves. Drag the
+**F8. Parametrics handles (item 8).** Draw, Parametrics: two red dots. Drag the centre one: the curve moves. Drag the
 other: the curve grows or shrinks. Same in Figures (there the centre drag moves the layer). Undo: `git revert 2e15f8f`.
 
-**F9. Sweep (item 9).** Draw > any object > caption menu v > Sweep a setting...: choose a setting, range and number of
+**F9. Sweep (item 9).** Draw, any object, caption menu v, Sweep a setting...: choose a setting, range and number of
 pictures, press Sweep. Click a picture: the object takes that value and the slider follows. This is my guess at the Sweep
 tool; tell me if it is what you meant. Undo: `git revert 24fce1e`.
 
 **F10. Insert by picture (item 10).** Figures: Insert... (beside the Insert Object list) opens pictures of every object;
-rest the mouse on one to see it large; click to insert. Pictures come from Utilities > Tools > Thumbnails > Regenerate
+rest the mouse on one to see it large; click to insert. Pictures come from Utilities, Tools, Thumbnails, Regenerate
 (Draw). Undo: `git revert 9d81a16`.
 
 **F11. Pursuit (temp) (item 11).** Its centre is now a red dot to drag, and the text box that used to appear among its
