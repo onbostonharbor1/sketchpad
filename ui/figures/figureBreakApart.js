@@ -94,7 +94,10 @@ export function breakApartLayer(tabId) {
     pieces.forEach((piece, i) => {
       if (piece.role !== "guide") return;
       for (const w of figure.welds || []) {
-        if (w.members.some((m) => m.layer === made[i])) w.invisible = true;
+        if (w.members.some((m) => m.layer === made[i])) {
+          w.invisible = true;
+          w.locked    = true;      // item 7 (13 December): welds made by code are locked by default
+        }
       }
     });
   });
