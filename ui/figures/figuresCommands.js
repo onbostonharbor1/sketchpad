@@ -342,7 +342,7 @@ export async function getFiguresCaptionMenuItems(title) {
   return [
     await makeHelpItem("figures", null),
     await makeNotesItem(null, title),
-    ...(isSavedFigure(ts0) ? [makeEditManifestItem(() => editFigureManifest(ts0, uiState.figures.activeSubtab))] : []),
+    makeEditManifestItem(() => editFigureManifest(ts0, uiState.figures.activeSubtab), !isSavedFigure(ts0)),
     { heading: "Edit" },
     undoItem,
     redoItem,

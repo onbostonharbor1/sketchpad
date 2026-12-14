@@ -123,18 +123,19 @@ export function makeThumbnailItem(handler) {
 
 
 /* ------------------------------------------------------------
-   makeEditManifestItem(handler)
+   makeEditManifestItem(handler, disabled)
    ------------------------------------------------------------
    Returns an Edit Manifest menu item.
-     • Always enabled — handler validates its own preconditions.
+     • Enabled unless disabled is true; the handler validates its own preconditions.
 
    Arguments:
      handler — async fn() — tab-specific manifest edit + refresh
+     disabled — true greys the item (Figures: an unsaved figure has no manifest)
    ------------------------------------------------------------ */
-export function makeEditManifestItem(handler) {
+export function makeEditManifestItem(handler, disabled = false) {
   return {
     label:    "Edit Manifest",
-    disabled: false,
+    disabled: disabled,
     tooltip:  "Edit title, status, and other metadata",
     onClick:  async () => { await handler(); }
   };
