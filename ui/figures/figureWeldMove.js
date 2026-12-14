@@ -901,13 +901,48 @@ export function moveWeldPointAlone(tabId, n, dx, dy) {
 /* weldDragStep(tabId, n, dx, dy): one step of a plain drag on a weld (14 December: the only constraint is that
    a weld may not be pulled apart). The step is taken, and if it pulls a weld apart it is put back, as a handle
    drag is (followOrStop). Returns the note to show, or "". */
+/* anchoredSpots(figure): where each anchored point (a point on a scaffold's side or a line) is now: Map n -> {x, y}.
+   A frame's side moves when its corner moves, so its anchored points move with it (refreshPoints). */
+function anchoredSpots(figure) {
+  const spots = new Map();
+  for (const p of figure.points || []) if (p.kind === "anchored") spots.set(p.n, { x: p.x, y: p.y });
+  return spots;
+} // end anchoredSpots
+
+
+/* followAnchoredPartners(tabId, spotsBefore): an anchored point that moved (its frame's side moved) takes its welded
+   handles with it: each handle welded to it is moved to its new spot, so the weld is not pulled apart (TP2: anything
+   attached to a template moves with it). Moving a handle goes through moveWeldPointAlone, so its own welds follow. */
+function followAnchoredPartners(tabId, spotsBefore) {
+  const ts = uiState.figures.tabs[tabId];
+  if (!ts) return;
+  refreshPoints(ts);
+  const figure = ts.figure;
+  for (const [n, was] of spotsBefore) {
+    const p = pointByN(figure, n);
+    if (!p || Math.hypot(p.x - was.x, p.y - was.y) < EPS) continue;
+    const w = weldOf(figure, n);
+    if (!w) continue;
+    for (const m of w.members) {
+      if (m.n === n) continue;
+      const q = pointByN(figure, m.n);
+      if (!q || q.kind !== "handle" || Math.hypot(q.x - p.x, q.y - p.y) < EPS) continue;
+      moveWeldPointAlone(tabId, m.n, p.x - q.x, p.y - q.y);
+      refreshPoints(ts);
+    }
+  }
+} // end followAnchoredPartners
+
+
 export function weldDragStep(tabId, n, dx, dy) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts) return "";
   const figure = ts.figure;
   const start = trialState(figure);
   const apartBefore = apartPoints(figure);
+  const spotsBefore = anchoredSpots(figure);
   moveWeldPointAlone(tabId, n, dx, dy);
+  followAnchoredPartners(tabId, spotsBefore);
   if (!newlyApart(figure, apartBefore)) return "";
   restoreTrial(ts, start);
   refreshPoints(ts);
