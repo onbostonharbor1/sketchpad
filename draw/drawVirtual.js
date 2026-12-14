@@ -20,7 +20,9 @@ export function drawVirtualPieces(entry) {
     const base = window.drawRegistry?.[piece.key];
     if (!base || typeof base.draw !== "function") continue;
     const instance    = Object.create(base);
-    instance.params   = structuredClone(piece.params);
+    // A piece gives only the params that differ; the rest (points, for one) come from the registry object's defaults,
+    // as they do for a Figures layer. Without them Parabola's init() fails on params.points (13 December, item 3 fix).
+    instance.params   = { ...structuredClone(base.params), ...structuredClone(piece.params) };
     instance.elements = null;
     instance.init();
     instance.draw();
