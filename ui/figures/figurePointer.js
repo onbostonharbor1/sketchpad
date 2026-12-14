@@ -92,7 +92,7 @@ import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial, moveWeldPointAlone } from "./figureWeldMove.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -329,7 +329,8 @@ function dragGroup(tabId, m) {
   const dx = m.x - drag.last.x;
   const dy = m.y - drag.last.y;
   drag.last = m;
-  moveWeldPointAlone(tabId, drag.n, dx, dy);
+  const stopped = weldDragStep(tabId, drag.n, dx, dy);
+  if (stopped) showWeldNotice(stopped);
   redrawFigure(tabId);
 } // end dragGroup
 

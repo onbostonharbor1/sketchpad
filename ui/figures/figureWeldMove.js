@@ -111,7 +111,7 @@ import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, rotateTransformAbout,
          scaleTransformAbout, fitMap, mapTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
-import { EPS, pointByN, weldOf, unmetWelds, apartPoints } from "./figureWeldModel.js";
+import { EPS, pointByN, weldOf, unmetWelds, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { layerLabel } from "./figureModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
@@ -871,42 +871,63 @@ export function startStep(figure) {
 
 /* handleIsWelded(figure, layerIndex, h): true when handle h of that layer is a weld member (13 December).
    A free handle (no weld) is not carried with a welded group when it moves. */
-/* moveWeldPointAlone(tabId, n, dx, dy): a plain drag on a weld moves the weld's points, and nothing else (14
-   December, Barry: "a weld just means a shared point"). A handle point moves its handle. An anchored point (a point on
-   an arm) moves the handle that sits at the same spot, if one does; otherwise it stays. No layer is translated, so
-   the object does not move as a whole. Welds elsewhere are not followed. */
+/* moveWeldPointAlone(tabId, n, dx, dy): moves the points of the weld n by a canvas amount, and nothing else. A
+   handle point moves its handle. An anchored point (a point on an arm) moves the handles that sit at its spot (a
+   Parabola's corner has two, both at one spot). No layer is translated as a whole. Each handle moves once. */
 export function moveWeldPointAlone(tabId, n, dx, dy) {
   const ts = uiState.figures.tabs[tabId];
   const weld = ts ? weldOf(ts.figure, n) : null;
   if (!weld) return false;
   // Work out every handle to move before moving any, since a move changes the others' spots.
-  const moves = [];
+  const moves = new Map();   // "layer:h" -> the handle to move once
   for (const m of weld.members) {
     const point = pointByN(ts.figure, m.n);
     if (!point) continue;
     const instance = ts.instances?.[point.layer];
     if (!instance) continue;
-    const h = point.kind === "handle" ? memberHandle(ts, point) : handleAtPoint(ts, point);
-    if (h >= 0) moves.push({ instance, h, xform: ts.figure.layers[point.layer]?.transform || null });
+    const hs = point.kind === "handle" ? [memberHandle(ts, point)] : handlesAtPoint(ts, point);
+    for (const h of hs) {
+      if (h < 0) continue;
+      const key = point.layer + ":" + h;
+      if (!moves.has(key)) moves.set(key, { instance, h, xform: ts.figure.layers[point.layer]?.transform || null });
+    }
   }
-  for (const mv of moves) moveFollowerHandle(mv.instance, mv.h, mv.xform, dx, dy);
+  for (const mv of moves.values()) moveFollowerHandle(mv.instance, mv.h, mv.xform, dx, dy);
   refreshPoints(ts);
-  return moves.length > 0;
+  return moves.size > 0;
 } // end moveWeldPointAlone
 
 
-/* handleAtPoint(tabState, point): the index of the handle of point's layer that sits at the point's spot (an
-   anchored point is on an arm, and a corner of a Parabola is a handle's spot too), or -1. */
-function handleAtPoint(tabState, point) {
+/* weldDragStep(tabId, n, dx, dy): one step of a plain drag on a weld (14 December: the only constraint is that
+   a weld may not be pulled apart). The step is taken, and if it pulls a weld apart it is put back, as a handle
+   drag is (followOrStop). Returns the note to show, or "". */
+export function weldDragStep(tabId, n, dx, dy) {
+  const ts = uiState.figures.tabs[tabId];
+  if (!ts) return "";
+  const figure = ts.figure;
+  const start = trialState(figure);
+  const apartBefore = apartPoints(figure);
+  moveWeldPointAlone(tabId, n, dx, dy);
+  if (!newlyApart(figure, apartBefore)) return "";
+  restoreTrial(ts, start);
+  refreshPoints(ts);
+  return "Stopped: moving this would pull a weld apart.";
+} // end weldDragStep
+
+
+/* handlesAtPoint(tabState, point): the indices of the handles of point's layer that sit at the point's spot (an
+   anchored point is on an arm; a Parabola's corner has two handles at one spot), or []. */
+function handlesAtPoint(tabState, point) {
   const instance = tabState.instances?.[point.layer];
   const xform = tabState.figure.layers[point.layer]?.transform || null;
   const pts = instance?.params?.points || [];
+  const found = [];
   for (let i = 0; i < pts.length; i++) {
     const at = applyTransform(xform, pts[i]);
-    if (Math.abs(at.x - point.x) < 0.5 && Math.abs(at.y - point.y) < 0.5) return i;
+    if (Math.abs(at.x - point.x) < 0.5 && Math.abs(at.y - point.y) < 0.5) found.push(i);
   }
-  return -1;
-} // end handleAtPoint
+  return found;
+} // end handlesAtPoint
 
 
 function handleIsWelded(figure, layerIndex, h) {
