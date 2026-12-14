@@ -11,6 +11,7 @@
      (The export of a Draw object as a Pattern script is in ui/menuCmds.js.)
    ------------------------------------------------------------ */
 
+import { drawVirtualPieces } from "/draw/drawVirtual.js";
 import { beginStepPass, endStepPass } from "/ui/draw/drawStep.js";
 import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { reportError } from "/ui/errorReport.js";
@@ -81,6 +82,7 @@ export function drawActiveTab() {
     beginStepPass();          // stepping view: count lines from zero (drawStep.js)
     startClock("Draw object " + entry.name);   // time limit (drawState.js)
     try {
+      if (state.apart) drawVirtualPieces(entry);   // Break apart as a display, behind the object (item 3)
       entry.draw();
     } finally {
       stopClock();
