@@ -164,7 +164,34 @@ const guideRuler = {
   }
 };
 
-const TEMPLATES = { guideRectangle, guideCircle, guideRuler, alignmentGrid };
+// Item 2 (13 December): the centre template Break apart makes for an object with a centre. Its handles are the
+// centre (0) and the nodes after it; it draws the bisector of each wedge from the centre, grey. It is welded
+// invisibly to the centre point (figureBreakApart.js), so it moves with the centre.
+const guideBisectors = {
+  name: "Bisectors", id: "guideBisectors", version: 1, template: true, category: "templates",
+  params:   { color: GUIDE_COLOR, points: [] },
+  controls: { color: { widget: "colorPicker", label: "Color:" } },
+  init() { },
+  update() { },
+  draw() {
+    const pts = this.params.points;
+    if (pts.length < 3) return;
+    const c = pts[0];
+    const nodes = pts.slice(1);
+    let total = 0;
+    for (const n of nodes) total += Math.hypot(n.x - c.x, n.y - c.y);
+    const radius = total / nodes.length;
+    for (let k = 0; k < nodes.length; k++) {
+      const a = Math.atan2(nodes[k].y - c.y, nodes[k].x - c.x);
+      let b = Math.atan2(nodes[(k + 1) % nodes.length].y - c.y, nodes[(k + 1) % nodes.length].x - c.x);
+      if (b <= a) b += 2 * Math.PI;
+      const mid = (a + b) / 2;
+      drawLine(c, { x: c.x + radius * Math.cos(mid), y: c.y + radius * Math.sin(mid) }, this.params.color, 1);
+    }
+  }
+};
+
+const TEMPLATES = { guideRectangle, guideCircle, guideRuler, alignmentGrid, guideBisectors };
 
 
 /* registerTemplates: adds the template objects to the draw registry (for Figures only). */

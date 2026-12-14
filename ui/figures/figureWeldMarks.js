@@ -54,6 +54,7 @@ export function drawWeldMarks(tabState) {
 
   ctx.save();
   for (const weld of figure.welds) {
+    if (weld.invisible) continue;          // a centre template's weld (13 December, item 2): nothing is drawn
     const at = weldPlace(figure, weld);
     if (!at) continue;
     const visible = weld.members.some((m) => figure.layers[m.layer]?.visible && !figure.layers[m.layer]?.deleted);

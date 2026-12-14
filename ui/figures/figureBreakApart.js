@@ -16,6 +16,7 @@ import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { createOrJoinWeld } from "./figureWeldModel.js";
 import { addHandlePoint } from "./figurePoints.js";
 import { applyTransform } from "/draw/drawTransform.js";
+import { createNodes } from "/draw/createNodes.js";
 
 // The handle number of each end of a Parabola's arms (drawRegistry/fundamental/parabola.js, points order).
 const END_HANDLE = { line1_pt1: 0, line1_pt2: 1, line2_pt1: 3, line2_pt2: 4 };
@@ -57,7 +58,21 @@ export function breakApartLayer(tabId) {
   const figure = ts.figure;
   const index  = figure.activeLayer;
   const layer  = figure.layers[index];
-  const pieces = ts.instances[index].decompose();
+  const instance = ts.instances[index];
+  const pieces = instance.decompose();
+  // Item 2 (13 December): an object with a centre gets its centre template (bisectors) as a guide layer, welded
+  // invisibly to the centre point. The guide's only weld end is its centre handle (weldEnds).
+  if (typeof instance.center === "function") {
+    const c = instance.center();
+    const nodes = createNodes(instance.elements.thing);
+    pieces.push({
+      key: "guideBisectors",
+      role: "guide",
+      weldEnds: [0],
+      weldAcross: true,
+      params: { points: [{ x: c.x, y: c.y }, ...nodes.map((n) => ({ x: n.x, y: n.y }))] }
+    });
+  }
 
   // One undo step for the whole break (Phase A4): the inserts below would
   // each be a step of their own otherwise.
@@ -71,10 +86,17 @@ export function breakApartLayer(tabId) {
     // can later be moved without moving each other or the hidden original.
     const made = [];
     for (const piece of pieces) {
-      insertLayer(tabId, piece.key, { params: piece.params, transform: layer.transform });
+      insertLayer(tabId, piece.key, { params: piece.params, transform: layer.transform, role: piece.role || null });
       made.push(figure.layers.length - 1);
     }
     weldUnits(figure, pieces, made);
+    // The centre template's welds are invisible: they bind it, and nothing is drawn for them.
+    pieces.forEach((piece, i) => {
+      if (piece.role !== "guide") return;
+      for (const w of figure.welds || []) {
+        if (w.members.some((m) => m.layer === made[i])) w.invisible = true;
+      }
+    });
   });
 
 } // end breakApartLayer
@@ -107,7 +129,8 @@ function weldUnits(figure, pieces, made) {
 /* endsOf(piece): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends. */
 function endsOf(piece) {
   if (Array.isArray(piece.params.points)) {
-    return piece.params.points.map((q, h) => ({ h, x: q.x, y: q.y }));
+    const all = piece.params.points.map((q, h) => ({ h, x: q.x, y: q.y }));
+    return piece.weldEnds ? all.filter((e) => piece.weldEnds.includes(e.h)) : all;
   }
   return Object.keys(END_HANDLE).map((name) => {
     const q = piece.params[name];
