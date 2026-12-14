@@ -77,6 +77,8 @@
      "state is written through immediately").
    ============================================================ */
 
+import { insertLayer } from "./figureLayers.js";
+import { breakApartLayer } from "./figureBreakApart.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { openInsertPanel } from "./figureInsertPanel.js";
 import { manifest }                  from "/ui/manifest.js";
@@ -205,11 +207,24 @@ function consumeLaunchIfForFigures() {
   if (!launch.pending || launch.targetTab !== "figures") return;
 
   const parts = String(launch.figurePath || "").split("/");     // "", "figures", category, file
+  const objectKey    = launch.sourceType === "object" ? launch.registryKey : null;
+  const objectParams = launch.objectParams;
   launch.pending     = false;
   launch.sourceTab   = null;
   launch.targetTab   = null;
   launch.sourceType  = null;
   launch.figurePath  = null;
+  launch.registryKey = null;
+  launch.objectParams = null;
+
+  // Draw's Break apart: the open object as a new figure, broken apart into its pieces, each a layer with handles (13 December).
+  if (objectKey) {
+    openNewFigureTab();
+    const tabId = uiState.figures.activeSubtab;
+    insertLayer(tabId, objectKey, { params: objectParams });
+    breakApartLayer(tabId);
+    return;
+  }
 
   // "/artifact/<choice>": a built-in or flattened artifact, as a new figure holding it (Edit in Utilities).
   if (parts.length === 3 && parts[1] === "artifact") {

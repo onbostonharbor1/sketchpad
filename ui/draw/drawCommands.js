@@ -225,17 +225,23 @@ export async function getDrawCaptionMenuItems(entry) {
     tooltip: "Draw the object one line at a time; the current line is marked in red.",
     onClick: () => startStepping()
   };
-  // Item 3 (13 December): Break apart as a display; ticked draws the pieces behind the object, unticked removes them.
-  const apartState = uiState.draw.tabs[uiState.draw.activeSubtab];
+  // Break apart (13 December): the open object opens in Figures as a new figure, broken apart into its pieces,
+  // each a layer with its own handles, welded where they meet. Draw has no layers, so Figures does the work.
   const apartItem = {
-    label:    (apartState?.apart ? "✓ " : "") + "Break apart",
+    label:    "Break apart",
     disabled: typeof entry.decompose !== "function",
-    tooltip:  "Shows the pieces this object breaks into, behind it, as a display only. Not saved.",
-    onClick:  () => {
+    tooltip:  "Opens the pieces in Figures as separate layers, each with its own handles, welded where they meet.",
+    onClick:  async () => {
       const st = uiState.draw.tabs[uiState.draw.activeSubtab];
-      if (!st) return;
-      st.apart = !st.apart;
-      st.redrawHandler?.();
+      if (!st || !st.drawRegistry) return;
+      uiState.launch.pending     = true;
+      uiState.launch.sourceTab   = "draw";
+      uiState.launch.targetTab   = "figures";
+      uiState.launch.sourceType  = "object";
+      uiState.launch.registryKey = registryKeyOf(st.drawRegistry);
+      uiState.launch.objectParams = structuredClone(st.drawRegistry.params);
+      const { setUI } = await import("/ui/setUI.js");
+      setUI("figures");
     }
   };
   const saveSecondaryItem = {
