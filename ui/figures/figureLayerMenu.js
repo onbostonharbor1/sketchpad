@@ -88,7 +88,7 @@ export function getLayerMenuItems(tabId) {
   const selPoint = tabState ? tabState.selectedPoint : null;
   const selWeld  = figure && selPoint !== null && selPoint !== undefined ? weldOf(figure, selPoint) : null;
   const lockItem = {
-    label:    (selWeld && selWeld.locked ? "✓ " : "") + "Locked weld",
+    label:    (selWeld && selWeld.locked ? "✓ " : "") + "Lock Weld",
     disabled: !selWeld,
     tooltip:  "Locks the weld that holds the selected point: it does not slide, and Delete does not remove it.",
     onClick:  () => {
