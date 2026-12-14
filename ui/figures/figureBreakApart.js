@@ -12,6 +12,7 @@
    ============================================================ */
 
 import { insertLayer } from "./figureLayers.js";
+import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { createOrJoinWeld } from "./figureWeldModel.js";
 import { addHandlePoint, deletePoint } from "./figurePoints.js";
@@ -115,6 +116,8 @@ export function breakApartLayer(tabId) {
       }
     });
   });
+  // The strip was drawn while the pieces were being inserted, before their groups and break-apart flags were set.
+  renderLayerPanel(tabId);
 
 } // end breakApartLayer
 

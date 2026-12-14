@@ -76,7 +76,16 @@ export function renderLayerPanel(tabId) {
     const templates = live.filter((i) => isTemplateLayer(figure.layers[i]) && firstOfGroup(i))
                           .sort((a, b) => layerLabel(figure, a).localeCompare(layerLabel(figure, b), "en", { numeric: true }));
 
-    [...objects, ...templates].forEach((i) => {
+    // Break-apart pieces (Inverse Star wedges, a Circular Parabola's wedges...) belong to a group, one group per wedge.
+    // The strip shows each group as one row with an arrow; the arrow opens it to show its layers. Closed, the rest of
+    // the group's layers are left out of the strip (they are still on the canvas and in the figure).
+    // tabState.openGroups: the group numbers the user has opened (a view setting, kept for the session).
+    tabState.openGroups = tabState.openGroups || [];
+    const isBreakGroup = (i) => !!figure.layers[i].breakApart && !!figure.layers[i].group;
+    const isGroupOpen  = (i) => tabState.openGroups.includes(figure.layers[i].group);
+    const hiddenInGroup = (i) => isBreakGroup(i) && !isGroupOpen(i) && !firstOfGroup(i);
+
+    [...objects, ...templates].filter((i) => !hiddenInGroup(i)).forEach((i) => {
 
       const layer = figure.layers[i];
 
@@ -150,6 +159,24 @@ export function renderLayerPanel(tabId) {
         if (e.ctrlKey || e.metaKey) { toggleGroupLayer(tabId, i); renderLayerPanel(tabId); return; }
         selectLayer(tabId, i);
       };
+      // The arrow on a break-apart group's first row opens or closes the group (it does not select the layer).
+      if (isBreakGroup(i) && firstOfGroup(i)) {
+        const groupNo = layer.group;
+        const members = live.filter((k) => figure.layers[k].group === groupNo).length;
+        const arrow = document.createElement("span");
+        arrow.className = "figure-group-toggle";
+        arrow.textContent = (isGroupOpen(i) ? "▾ " : "▸ ") + members;
+        arrow.title = isGroupOpen(i) ? "Close this group" : "Open this group to see and change its layers one by one";
+        arrow.style.cssText = "margin-right:4px; font-size:11px; cursor:pointer;";
+        arrow.onclick = (e) => {
+          e.stopPropagation();
+          const at = tabState.openGroups.indexOf(groupNo);
+          if (at >= 0) tabState.openGroups.splice(at, 1);
+          else tabState.openGroups.push(groupNo);
+          renderLayerPanel(tabId);
+        };
+        row.appendChild(arrow);
+      }
       row.appendChild(num);
       row.appendChild(picker);
       // A guide has an X that hides it (shown again from its number, or by
