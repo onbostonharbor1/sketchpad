@@ -90,6 +90,11 @@ export function breakApartLayer(tabId) {
       made.push(figure.layers.length - 1);
     }
     weldUnits(figure, pieces, made);
+    // Item 4 (13 December): the rigid-move tick box, checked by default, for the pieces of a break apart.
+    for (const i of made) {
+      figure.layers[i].breakApart = true;
+      figure.layers[i].rigid      = true;
+    }
     // The centre template's welds are invisible: they bind it, and nothing is drawn for them.
     pieces.forEach((piece, i) => {
       if (piece.role !== "guide") return;

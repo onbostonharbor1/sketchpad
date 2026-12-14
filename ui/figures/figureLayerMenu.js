@@ -101,12 +101,28 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
+  // Rigid move (13 December, item 4): only for the pieces of a break apart; ticked by default.
+  const rigidItem = {
+    label:    (layer && layer.rigid !== false ? "✓ " : "") + "Rigid move",
+    disabled: !(layer && layer.breakApart),
+    tooltip:  "Ticked: moving this piece moves the pieces welded to it by the same amount. Unticked: it moves alone.",
+    onClick:  () => {
+      const ts = uiState.figures.tabs[tabId];
+      const l  = ts?.figure?.layers[ts.figure.activeLayer];
+      if (!l || !l.breakApart) return;
+      rememberForUndo(tabId);
+      l.rigid = l.rigid === false;
+      redrawFigure(tabId);
+    }
+  };
+
   return [
     { heading: layer ? "Layer " + layerLabel(figure, layerIndex) + " · " + layerName : "No layer chosen" },
     colorItem,
     breakApartItem,
     deleteItem,
-    lockItem
+    lockItem,
+    rigidItem
   ];
 
 } // end getLayerMenuItems

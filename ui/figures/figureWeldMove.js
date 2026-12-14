@@ -282,6 +282,9 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
 /* weldedGroupLayers(figure, layerIndex): the layers joined to layerIndex by welds, directly or through other
    layers (10 December). They move together when one of them is dragged. */
 export function weldedGroupLayers(figure, layerIndex) {
+  // Item 4 (13 December): a layer whose rigid move is unticked moves alone, and does not pull the layers it is
+  // welded to. A ticked layer (the default, and always for layers that are not break-apart pieces) moves its group.
+  if (figure.layers[layerIndex]?.rigid === false) return [layerIndex];
   const group = new Set([layerIndex]);
   let grew = true;
   while (grew) {
@@ -290,6 +293,7 @@ export function weldedGroupLayers(figure, layerIndex) {
       const layers = w.members.map((m) => m.layer);
       if (!layers.some((li) => group.has(li))) continue;
       for (const li of layers) {
+        if (figure.layers[li]?.rigid === false) continue;
         if (!group.has(li)) { group.add(li); grew = true; }
       }
     }
