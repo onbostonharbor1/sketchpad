@@ -114,6 +114,12 @@
     "status": "Examine"
   },
   {
+    "file": "test1",
+    "path": "/figures/test/test1.json",
+    "title": "junk",
+    "status": "working"
+  },
+  {
     "file": "LISSAJOUS100",
     "path": "/gallery/Scripts/Named parametric/LISSAJOUS100.js",
     "title": "LISSAJOUS100.js",
@@ -225,12 +231,6 @@
     "file": "superformulaFamilies",
     "path": "/gallery/Scripts/Envelopes/superformulaFamilies.js",
     "title": "superformulaFamilies.js",
-    "status": "new"
-  },
-  {
-    "file": "test1",
-    "path": "/figures/test/test1.json",
-    "title": "test1",
     "status": "new"
   },
   {

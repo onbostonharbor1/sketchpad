@@ -3,7 +3,8 @@
     "filename": "cycloid",
     "path": "cycloid.js",
     "title": "Cycloid",
-    "status": ""
+    "status": "",
+    "notInFigures": true
   },
   {
     "filename": "inEllipse",
