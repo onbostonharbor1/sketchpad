@@ -87,8 +87,8 @@
      - A frame edit that is not one map (a free corner of a polygon
        dragged, its number of sides changed) rides nobody: the usual
        rules again, until a non-affine map is designed.
-     - The frame wins: a weld that comes apart does not stop a frame edit
-       (followOrStop), it shows red.
+     - No frame exception (13 December, item 5): a frame is an ordinary object.
+       A weld that comes apart stops the edit as for any object (followOrStop).
 
    Exports:
      snapshotWeldMembers(figure, layerIndex)
