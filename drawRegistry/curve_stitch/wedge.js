@@ -73,7 +73,7 @@ window.drawRegistry_wedge = {
 /* wedgeParts(points): the two Parabolas of a wedge, as two Lines each. points: [centre, node, next node].
    Each part is { line1, line2 }: the corner is the end of line1 and the start of line2, the same as the
    Inverse Star pieces passed to the Parabola object (drawRegistry/curve_stitch/inverseStar.js decompose). */
-function wedgeParts(points) {
+export function wedgeParts(points) {
   const [centre, node, nextNode] = points;
   // Parabola convention: the corner is the end of line1 and the start of line2.
   return [
