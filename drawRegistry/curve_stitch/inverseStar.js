@@ -1,9 +1,8 @@
 /* drawRegistry/curve_stitch/inverseStar.js */
-import { Point, StringThing } from "../../classes/classes.js";
+import { Line, Point, StringThing } from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { drawAParab }      from "../../draw/drawRegular.js";
-import { wedgeParts }      from "./wedge.js";
 import { drawInverseStar, inverseStarParabolas, createLinesFromNodesMiddle,
          createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
 
@@ -223,7 +222,9 @@ function apartWedges(centre, nodes) {
     });
 }
 
-/* drawApartWedges(entry): draws each wedge (two Parabolas, from wedge.js) moved by its slide along its bisector. */
+/* drawApartWedges(entry): draws each wedge moved by its slide along its bisector. A wedge is two Parabolas: the
+   first has its corner at the node (centre to node, then node to next node); the second has its corner at the
+   next node. Both use drawAParab, the same primitive as the Parabola object. */
 function drawApartWedges(entry) {
     const p = entry.params;
     const c = entry.center();
@@ -231,12 +232,11 @@ function drawApartWedges(entry) {
     apartWedges(c, createNodes(entry.elements.thing)).forEach((w, k) => {
         const s = p.slide[k] || 0;
         const dx = w.dir.x * s, dy = w.dir.y * s;
-        const moved = [
-            { x: c.x + dx, y: c.y + dy },
-            { x: w.a.x + dx, y: w.a.y + dy },
-            { x: w.b.x + dx, y: w.b.y + dy }
-        ];
-        for (const part of wedgeParts(moved)) drawAParab(thing, part.line1, part.line2);
+        const centre   = { x: c.x + dx,   y: c.y + dy };
+        const node     = { x: w.a.x + dx, y: w.a.y + dy };
+        const nextNode = { x: w.b.x + dx, y: w.b.y + dy };
+        drawAParab(thing, new Line(centre, node), new Line(node, nextNode));
+        drawAParab(thing, new Line(centre, nextNode), new Line(nextNode, node));
     });
 }
 

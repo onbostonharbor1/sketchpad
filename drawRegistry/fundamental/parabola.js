@@ -32,6 +32,7 @@ window.drawRegistry_parabola = {
     line2_pt1: { x: 50,  y: 350 },
     line2_pt2: { x: 350, y: 350 },
     color:     "#008800",
+    bulge2:    0,   // 14 December: height of line2's middle above its chord; 0 = straight
     points:    [] // The interaction layer monitors this array
   },
 
@@ -144,6 +145,7 @@ window.drawRegistry_parabola = {
    */
   draw() {
     const { l1, l2, thing } = this.elements;
+    thing.bulge2 = this.params.bulge2 || 0;
 
     // drawAParab and its internal changeLine function handle the point array manipulation.
     drawAParab(thing, l1, l2);

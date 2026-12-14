@@ -166,6 +166,55 @@ function changeLine(arm, truncate = 0, shorten = 0) {
    PURPOSE
    - Build two arms from two lines and stitch them into a parabola.
    ============================================================ */
+/* chordFrame(a, b): the chord's length and its unit normal (the side the height is measured on, to the left of a to b). */
+function chordFrame(a, b) {
+  const len = Math.hypot(b.x - a.x, b.y - a.y);
+  return {
+    len,
+    mid:    { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+    normal: { x: -(b.y - a.y) / len, y: (b.x - a.x) / len }
+  };
+} // end chordFrame
+
+/* arcArm(a, b, height, steps): steps + 1 points on the circular arc from a to b that passes through the point
+   height above the middle of the chord a-b (14 December). Its ends are a and b, and the height is the same
+   wherever the ends are. A height of 0 would be the straight chord; callers do not ask for that. */
+function arcArm(a, b, height, steps) {
+  const f = chordFrame(a, b);
+  const apex = { x: f.mid.x + f.normal.x * height, y: f.mid.y + f.normal.y * height };
+  // Radius of the circle through a, b and the apex; its centre lies on the chord's normal line.
+  const radius = (f.len * f.len / 4 + height * height) / (2 * Math.abs(height));
+  const centre = { x: f.mid.x + f.normal.x * (height - (height < 0 ? -radius : radius)),
+                   y: f.mid.y + f.normal.y * (height - (height < 0 ? -radius : radius)) };
+  const angle = (q) => Math.atan2(q.y - centre.y, q.x - centre.x);
+  const wrap = (x) => Math.atan2(Math.sin(x), Math.cos(x));      // into (-pi, pi]
+  const toApex = wrap(angle(apex) - angle(a));
+  const toEnd  = wrap(angle(b) - angle(a));
+  // Sweep from a to b the way that passes the apex.
+  const sweep = Math.sign(toApex) === Math.sign(toEnd) && Math.abs(toApex) < Math.abs(toEnd)
+    ? toEnd : toEnd - 2 * Math.PI * Math.sign(toEnd);
+  const pts = [];
+  for (let k = 0; k <= steps; k++) {
+    const t = angle(a) + sweep * k / steps;
+    pts.push({ x: centre.x + radius * Math.cos(t), y: centre.y + radius * Math.sin(t) });
+  }
+  pts[0] = { x: a.x, y: a.y };
+  pts[steps] = { x: b.x, y: b.y };
+  return pts;
+} // end arcArm
+
+/* arcHeight(arc): the height of an arc's middle above its chord, the value bulge2 takes (14 December). It is the
+   middle point of the array (the average of the two middle points when there is an even number of steps). */
+function arcHeight(arc) {
+  const a = arc[0], b = arc[arc.length - 1];
+  const n = arc.length;
+  const mid = n % 2 === 1
+    ? arc[(n - 1) / 2]
+    : { x: (arc[n / 2 - 1].x + arc[n / 2].x) / 2, y: (arc[n / 2 - 1].y + arc[n / 2].y) / 2 };
+  const f = chordFrame(a, b);
+  return (mid.x - f.mid.x) * f.normal.x + (mid.y - f.mid.y) * f.normal.y;
+} // end arcHeight
+
    function drawParab(thing, pts) {
     if (pts.length === 3) pts.splice(1, 0, pts[1]);
     const line1 = new Line(pts[0], pts[1]);
@@ -175,12 +224,17 @@ function changeLine(arm, truncate = 0, shorten = 0) {
     let arm1 = ptsOnLine(thing, line1);
     arm1 = changeLine(arm1, thing.truncate, thing.shorten);
     thing.lineTransform = savedTransform;
-    const arm2 = ptsOnLine(thing, line2);
-    // Figures: the two straight lines a Parabola is drawn on, named arm1 and arm2 (arm1 is trimmed).
+    // 14 December (Barry's definition): with bulge2 set, arm2 is an arc from its two ends, through a point bulge2
+    // above the middle of the chord. The chord is the straight line between the ends; the height stays the same
+    // when the ends move.
     const steps = Number(thing.steps);
+    const bulge = Number(thing.bulge2) || 0;
+    const arm2 = bulge ? arcArm(line2.start, line2.end, bulge, steps) : ptsOnLine(thing, line2);
+    // Figures: the two lines a Parabola is drawn on, named arm1 and arm2 (arm1 is trimmed).
     const { from, to } = trimmedRange(steps, thing.truncate, thing.shorten);
     noteArm({ id: "arm1", a: { x: line1.start.x, y: line1.start.y }, b: { x: line1.end.x, y: line1.end.y }, steps, from, to });
-    noteArm({ id: "arm2", a: { x: line2.start.x, y: line2.start.y }, b: { x: line2.end.x, y: line2.end.y }, steps, from: 0, to: steps });
+    if (bulge) noteArm({ id: "arm2", points: arm2.map((q) => ({ x: q.x, y: q.y })), steps, from: 0, to: steps });
+    else noteArm({ id: "arm2", a: { x: line2.start.x, y: line2.start.y }, b: { x: line2.end.x, y: line2.end.y }, steps, from: 0, to: steps });
     drawLines(thing, stitcher(arm1, arm2));
 
     return { start: arm1[0], end: arm1[arm1.length - 1] };  // trimmed endpoints
@@ -260,6 +314,7 @@ function circularParabolaPieces(thing) {
         line1_pt2: { x: spoke[spoke.length - 1].x, y: spoke[spoke.length - 1].y },
         line2_pt1: { x: arc[0].x, y: arc[0].y },
         line2_pt2: { x: arc[arc.length - 1].x, y: arc[arc.length - 1].y },
+        bulge2:    arcHeight(arc),      // 14 December: the rim arc's height, so the piece keeps its curve
         steps:     arc.length - 1,
         truncate:  0,
         shorten:   0,
