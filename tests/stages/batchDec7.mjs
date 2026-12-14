@@ -1,7 +1,7 @@
 /* tests/stages/batchDec7.mjs
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- batchDec7).
-   The 7 December batch (docs/CHECKLIST_dec7.md):
+   The 7 December batch (home/checklist.md, section 9):
      - S38 a Line's Points, Size and Turn
      - S42 points on Circular Parabola, its Multi, Chords in Ellipse
        and Pursuit

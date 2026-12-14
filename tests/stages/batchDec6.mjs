@@ -1,7 +1,7 @@
 /* tests/stages/batchDec6.mjs
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- batchDec6).
-   The 6 December batch (home/checklist.md, docs/CHECKLIST_dec6.md):
+   The 6 December batch (home/checklist.md, section 9):
      - S36 the small plus over a point is larger
      - S33 the objects with no lines (Circular Parabola, Circular
        Parabola (Multi), Chords in Ellipse, Pursuit): in a figure a

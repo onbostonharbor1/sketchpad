@@ -1,7 +1,7 @@
 /* tests/stages/batchDec7b.mjs
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- batchDec7b).
-   The second 7 December batch (docs/CHECKLIST_dec7b.md):
+   The second 7 December batch (home/checklist.md, section 9):
      - an old weld already apart no longer blocks a new weld
        (figures/test/weldProblem.json, the three-way weld)
      - pivot-stretch: a Line welded once to a Circular Parabola welds
