@@ -94,6 +94,8 @@ export function breakApartLayer(tabId) {
     for (const piece of pieces) {
       insertLayer(tabId, piece.key, { params: piece.params, transform: layer.transform, role: piece.role || null });
       made.push(figure.layers.length - 1);
+      // A wedge's bisector (Inverse Star): the layer slides along it (figurePointer.js, wedge mode).
+      if (piece.bisector) figure.layers[made[made.length - 1]].bisector = piece.bisector;
     }
     weldUnits(figure, pieces, made);
     groupUnits(figure, pieces, made);

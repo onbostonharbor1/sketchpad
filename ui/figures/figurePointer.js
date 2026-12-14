@@ -336,6 +336,55 @@ function dragGroup(tabId, m) {
 
 
 /* ============================================================
+   dragWedge(tabId, m)
+   ------------------------------------------------------------
+   A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide
+   does: the mouse's movement is projected on the bisector (on the canvas, through the layer's transform), and
+   every handle of the wedge's group moves by that much. Each weld moves once (weldDragStep moves its members).
+   ============================================================ */
+function dragWedge(tabId, m) {
+  const ts     = uiState.figures.tabs[tabId];
+  const figure = ts.figure;
+  const layer  = figure.layers[drag.layer];
+  if (!drag.moved) {
+    drag.from = coords(drag.pressedAt);
+    if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP()) return;
+    drag.moved = true;
+    drag.last  = drag.from;
+    rememberForUndo(tabId);
+  }
+  // The bisector on the canvas: the centre and the point one unit along it, both through the layer's transform.
+  const b  = drag.bisector;
+  const t  = layer.transform || null;
+  const c0 = applyTransform(t, b.c);
+  const c1 = applyTransform(t, { x: b.c.x + b.dir.x, y: b.c.y + b.dir.y });
+  const sx = c1.x - c0.x, sy = c1.y - c0.y;
+  const len = Math.hypot(sx, sy) || 1;
+  const dx = m.x - drag.last.x, dy = m.y - drag.last.y;
+  drag.last = m;
+  const s = (dx * sx + dy * sy) / len;          // the mouse's movement along the bisector
+  if (s === 0) return;
+  const mx = (sx / len) * s, my = (sy / len) * s;
+
+  // The wedge's layers are the group the break apart gave them (layer.group).
+  const group = layer.group;
+  const inWedge = new Set();
+  figure.layers.forEach((l, i) => { if (l.group === group) inWedge.add(i); });
+  const moved = new Set();
+  let stopped = "";
+  for (const p of [...figure.points]) {
+    if (!inWedge.has(p.layer) || p.kind !== "handle") continue;
+    const w = weldOf(figure, p.n);
+    if (!w || moved.has(w)) continue;
+    moved.add(w);
+    stopped = weldDragStep(tabId, p.n, mx, my) || stopped;
+  }
+  if (stopped) showWeldNotice(stopped);
+  redrawFigure(tabId);
+} // end dragWedge
+
+
+/* ============================================================
    moveAlong(tabId, choice, i)
    ------------------------------------------------------------
    Slides the point on choice's line to nail i (slideWeldPoint), then
@@ -489,7 +538,11 @@ export function activateFigureInput(tabId, redraw) {
       if (weld) {
         take();
         selectPoint(ts, weld.members[0].n);
-        drag = { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        // A wedge of a break-apart Inverse Star slides along its bisector (wedge mode); anything else moves as a group.
+        const bisector = ts.figure.layers[weld.members[0].layer]?.bisector;
+        drag = bisector
+          ? { tabId, mode: "wedge", n: weld.members[0].n, layer: weld.members[0].layer, bisector, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null }
+          : { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }
@@ -535,6 +588,7 @@ export function activateFigureInput(tabId, redraw) {
     const m  = coords(e);
 
     if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
+    if (drag && drag.tabId === tabId && drag.mode === "wedge") { dragWedge(tabId, m); return; }
     if (drag && drag.tabId === tabId) {
       if (!drag.moved) {
         // Where the press was, on the canvas as it is laid out now: a note in
