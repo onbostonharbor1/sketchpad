@@ -180,11 +180,10 @@ export function attachedLayers(figure, frameIndex) {
         if (m.layer === frameIndex || found.has(m.layer)) continue;
         if (figure.layers[m.layer]?.deleted) continue;
         found.add(m.layer);
-        if (!isFrame(figure, m.layer)) todo.push(m.layer);
+        todo.push(m.layer);          // item 5 (13 December): a template is an ordinary object; frames follow too
       }
     }
   }
-  for (const li of [...found]) if (isFrame(figure, li)) found.delete(li);
   return found;
 } // end attachedLayers
 
@@ -884,9 +883,7 @@ export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = 
   if (!tabState || !start) return "";
   propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
   const figure = tabState.figure;
-  // TP2: the frame wins. A frame edit is never held back by what is attached.
-  const drivers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];
-  if (drivers.some((li) => isFrame(figure, li))) return "";
+  // Item 5 (13 December): no frame exception; a template is an ordinary object, so the usual weld rules apply.
   const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
   if (!broken) return "";
   // 10 December (Barry: "everything connected; this is how welds work"): a handle drag moves the whole welded
