@@ -254,7 +254,8 @@ function circularParabolaPieces(thing) {
     return {
       key: "parabola",
       unit: i,
-      weldAcross: true,
+      // No weldAcross: wedges stay detached from one another. The two pieces of one wedge share
+      // unit i and are welded together (weldUnits, figureBreakApart.js).
       params: {
         line1_pt1: { x: spoke[0].x, y: spoke[0].y },
         line1_pt2: { x: spoke[spoke.length - 1].x, y: spoke[spoke.length - 1].y },
