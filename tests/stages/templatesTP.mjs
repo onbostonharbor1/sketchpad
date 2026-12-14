@@ -9,7 +9,9 @@
        stretches as one, keeping the welds among them
      - TP2: a layer welded to a scaffold rides it (box move, corner drag,
        Size slider), its weld staying met; a corner drag keeps the
-       rectangle a parallelogram
+       rectangle a parallelogram; the frame follows the layer when the
+       layer is moved (13 December, item 5: a template is an ordinary
+       object, with no frame exception)
      - TP3: each side has its own number of points; a weld keeps its
        fraction when the number changes; the template shapes as guides
        are never welded to; a dragged handle jumps to a template point;
@@ -128,6 +130,11 @@ export async function run({ page, problems, newFigure }) {
     redrawFigure(tab);
     propagateAfterChange(tab, frame, snap);
     out.sized = tr() !== t1; out.apartAfterSize = unmetWelds(t.figure).size;
+    // item 5 (13 December): the frame follows the layer welded to it when that layer is moved
+    const frameBefore = JSON.stringify(t.figure.layers[frame].transform);
+    mapLayers(tab, new Map([[line, { ...t.figure.layers[line].transform }]]), { a: 1, b: 0, c: 0, d: 1, e: 30, f: 0 });
+    out.frameFollows = JSON.stringify(t.figure.layers[frame].transform) !== frameBefore;
+    out.apartAfterLineMove = unmetWelds(t.figure).size;
     return out;
   });
   if (ride.welds < 1 || !ride.attached.length) say("TP2: the Line should be welded to the rectangle: " + JSON.stringify(ride));
@@ -135,6 +142,7 @@ export async function run({ page, problems, newFigure }) {
   if (!ride.parallelogram) say("TP2: a corner drag should keep the rectangle a parallelogram");
   if (!ride.lineStretched || ride.apartAfterCorner) say("TP2: a corner drag should stretch the Line with it: " + JSON.stringify(ride));
   if (!ride.sized || ride.apartAfterSize) say("TP2: the Size slider should carry the Line: " + JSON.stringify(ride));
+  if (!ride.frameFollows || ride.apartAfterLineMove) say("TP2: moving the Line should carry the frame with its welds met (item 5): " + JSON.stringify(ride));
 
   /* ---- TP3 / TP4 ---- */
   await newFigure();
