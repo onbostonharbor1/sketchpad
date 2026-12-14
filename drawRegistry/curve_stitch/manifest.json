@@ -22,11 +22,5 @@
     "path": "regularPolygon.js",
     "title": "Regular Polygon",
     "status": ""
-  },
-  {
-    "filename": "wedge",
-    "path": "wedge.js",
-    "title": "Wedge",
-    "status": ""
   }
 ]

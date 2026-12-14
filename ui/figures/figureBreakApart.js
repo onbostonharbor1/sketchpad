@@ -82,7 +82,7 @@ export function breakApartLayer(tabId) {
 
 /* weldUnits(figure, pieces, made): pieces are welded where their handles meet (the same coordinates, before any
    move). Two pieces of one unit (decompose's unit number) are welded at every shared end, so the unit moves as one
-   (Barry, 12 December). Two pieces flagged weldAcross (the Wedges of Inverse Star, 13 December) are welded where
+   (Barry, 12 December). Two pieces flagged weldAcross (the Parabolas of Inverse Star, 13 December, item 12) are welded where
    they meet even when their units differ: adjacent wedges share a radial. Other pieces of different units are
    never welded, as before. A piece's ends are its params.points (numbered by position) or the Parabola ends
    (END_HANDLE). */

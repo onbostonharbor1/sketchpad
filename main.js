@@ -28,7 +28,6 @@ import "./drawRegistry/curve_stitch/circularParabolaMulti.js";
 import "./drawRegistry/circles/cycloid.js";
 import "./drawRegistry/circles/inEllipse.js";
 import "./drawRegistry/curve_stitch/inverseStar.js";
-import "./drawRegistry/curve_stitch/wedge.js";
 import "./drawRegistry/fundamental/drawLine.js";
 import "./drawRegistry/unicorns/linkedCircles.js";
 import "./drawRegistry/unicorns/mysticRose.js";

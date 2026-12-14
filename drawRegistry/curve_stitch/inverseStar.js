@@ -104,28 +104,27 @@ window.drawRegistry_inverseStar = {
        ========================================================== */
     decompose() {
         const t = this.elements.thing;
-        // One Wedge per node (13 December: break apart along radial lines). Wedge k is the triangle of the
-        // centre, node k and node k+1. It holds the two Parabolas that the parts of inverseStarParabolas
-        // give: part k (spoke k with edge k, corner at node k) and the part from spoke k+1 with the edge
-        // back (corner at node k+1). The Wedges are welded where they share a radial (weldAcross).
+        // Two Parabolas per node, in pairs: pieces k and n+k+1 are the radial wedge at node k (13 December,
+        // item 12: no wedge object; the wedge is the pair of existing Parabolas). The pieces share the centre
+        // and the radials, so each is flagged weldAcross and break apart welds the ends that coincide.
         const parts = inverseStarParabolas(t);
         const n = parts.length / 2;
-        return Array.from({ length: n }, (_, k) => {
-            const first  = parts[k];
-            const second = parts[n + ((k + 1) % n)];
-            // Each spoke runs from the centre (its first point) to its node (its last point).
-            const centre = first.line1[0], node = first.line1[1], nextNode = second.line1[1];
-            return {
-                key: "wedge",
-                unit: k,
-                weldAcross: true,
-                params: {
-                    points:    [{ x: centre.x, y: centre.y }, { x: node.x, y: node.y }, { x: nextNode.x, y: nextNode.y }],
-                    steps:     first.steps,
-                    color:     t.color,
-                    lineWidth: t.lineWidth
-                }
-            };
-        });
+        const pieces = parts.map((part, k) => ({
+            key: "parabola",
+            unit: k < n ? k : (k - 1) % n,
+            weldAcross: true,
+            params: {
+                line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
+                line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
+                line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
+                line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
+                steps:     part.steps,
+                truncate:  0,
+                shorten:   0,
+                color:     t.color,
+                lineWidth: t.lineWidth
+            }
+        }));
+        return pieces;
     }
 };
