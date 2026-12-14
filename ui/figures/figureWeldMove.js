@@ -871,6 +871,22 @@ export function startStep(figure) {
 
 /* handleIsWelded(figure, layerIndex, h): true when handle h of that layer is a weld member (13 December).
    A free handle (no weld) is not carried with a welded group when it moves. */
+// weldRelationFixed(figure, layerIndex, h): true when the handle's weld joins this layer to another layer that
+// is welded to it at two or more places (14 December: the relationship is fixed by several points).
+function weldRelationFixed(figure, layerIndex, h) {
+  const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
+  const weld  = point ? weldOf(figure, point.n) : null;
+  if (!weld) return false;
+  const others = new Set(weld.members.map((m) => m.layer).filter((li) => li !== layerIndex));
+  for (const other of others) {
+    const shared = (figure.welds || []).filter((w) =>
+      w.members.some((m) => m.layer === layerIndex) && w.members.some((m) => m.layer === other)).length;
+    if (shared >= 2) return true;
+  }
+  return false;
+} // end weldRelationFixed
+
+
 function handleIsWelded(figure, layerIndex, h) {
   if (!Number.isInteger(h)) return false;
   const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
@@ -881,8 +897,16 @@ function handleIsWelded(figure, layerIndex, h) {
 export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = null, delta = null) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !start) return "";
-  propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
   const figure = tabState.figure;
+  // 14 December (Barry): if two objects are fixed to each other by two or more welds, the relationship is
+  // constrained: dragging one weld moves only its point. Otherwise a weld drag moves the object freely.
+  if (drivenHandle !== null && !Array.isArray(layerIndex) && handleIsWelded(figure, layerIndex, drivenHandle) &&
+      weldRelationFixed(figure, layerIndex, drivenHandle)) {
+    refreshPoints(tabState);
+    redrawFigure(tabId);
+    return "";
+  }
+  propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
   // Item 5 (13 December): no frame exception; a template is an ordinary object, so the usual weld rules apply.
   const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
   if (!broken) return "";
