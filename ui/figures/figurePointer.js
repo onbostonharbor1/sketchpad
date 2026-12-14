@@ -92,7 +92,7 @@ import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial, carryWeldedGroup } from "./figureWeldMove.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial, carryWeldedGroup, weldPointAlone, moveWeldPointAlone } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -329,7 +329,8 @@ function dragGroup(tabId, m) {
   const dx = m.x - drag.last.x;
   const dy = m.y - drag.last.y;
   drag.last = m;
-  carryWeldedGroup(tabId, drag.layer, dx, dy);
+  if (drag.alone) moveWeldPointAlone(tabId, drag.n, dx, dy);
+  else carryWeldedGroup(tabId, drag.layer, dx, dy);
   redrawFigure(tabId);
 } // end dragGroup
 
@@ -488,7 +489,8 @@ export function activateFigureInput(tabId, redraw) {
       if (weld) {
         take();
         selectPoint(ts, weld.members[0].n);
-        drag = { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        drag = { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null,
+                 alone: weldPointAlone(ts.figure, weld.members[0].n) };   // 14 December: a constrained weld moves its point alone
         redraw();
         return;
       }

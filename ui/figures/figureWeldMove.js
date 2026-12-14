@@ -871,6 +871,30 @@ export function startStep(figure) {
 
 /* handleIsWelded(figure, layerIndex, h): true when handle h of that layer is a weld member (13 December).
    A free handle (no weld) is not carried with a welded group when it moves. */
+/* weldPointAlone(figure, n): true when the weld point n sits on a handle whose weld is constrained (two or more
+   welds between the two objects, 14 December). Dragging such a point moves only that point. */
+export function weldPointAlone(figure, n) {
+  const point = pointByN(figure, n);
+  if (!point || point.kind !== "handle") return false;
+  return weldRelationFixed(figure, point.layer, point.h);
+} // end weldPointAlone
+
+
+/* moveWeldPointAlone(tabId, n, dx, dy): moves only the handle under weld point n, by a canvas amount (14 December).
+   Nothing welded to it follows. */
+export function moveWeldPointAlone(tabId, n, dx, dy) {
+  const ts = uiState.figures.tabs[tabId];
+  const point = ts ? pointByN(ts.figure, n) : null;
+  if (!point) return false;
+  const instance = ts.instances?.[point.layer];
+  const h = memberHandle(ts, point);
+  if (!instance || h < 0) return false;
+  moveFollowerHandle(instance, h, ts.figure.layers[point.layer]?.transform || null, dx, dy);
+  refreshPoints(ts);
+  return true;
+} // end moveWeldPointAlone
+
+
 // weldRelationFixed(figure, layerIndex, h): true when the handle's weld joins this layer to another layer that
 // is welded to it at two or more places (14 December: the relationship is fixed by several points).
 function weldRelationFixed(figure, layerIndex, h) {
