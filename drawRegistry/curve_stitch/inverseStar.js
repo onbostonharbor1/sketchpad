@@ -3,7 +3,7 @@ import { Line, Point, StringThing } from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { drawAParab }      from "../../draw/drawRegular.js";
-import { drawInverseStar, inverseStarParabolas, createLinesFromNodesMiddle,
+import { drawInverseStar, createLinesFromNodesMiddle,
          createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
 
 window.drawRegistry_inverseStar = {
@@ -182,28 +182,36 @@ window.drawRegistry_inverseStar = {
        step count, so the pieces start with none.
        ========================================================== */
     decompose() {
+        // The same wedges Draw draws (drawApartWedges with slide 0, the rest position), so Figures and Draw
+        // show one picture. Each wedge is two Parabolas, unit k; the wedge's two pieces are welded at their
+        // shared ends (same unit), and adjacent wedges are welded where they share a radial (weldAcross).
         const t = this.elements.thing;
-        // Two Parabolas per node, in pairs: pieces k and n+k+1 are the radial wedge at node k (13 December,
-        // item 12: no wedge object; the wedge is the pair of existing Parabolas). The pieces share the centre
-        // and the radials, so each is flagged weldAcross and break apart welds the ends that coincide.
-        const parts = inverseStarParabolas(t);
-        const n = parts.length / 2;
-        const pieces = parts.map((part, k) => ({
-            key: "parabola",
-            unit: k < n ? k : (k - 1) % n,
-            weldAcross: true,
-            params: {
-                line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
-                line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
-                line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
-                line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
-                steps:     part.steps,
-                truncate:  0,
-                shorten:   0,
-                color:     t.color,
-                lineWidth: t.lineWidth
+        const c = this.center();
+        const pieces = [];
+        apartWedges(c, createNodes(t)).forEach((w, k) => {
+            const parts = [
+                { line1: [c, w.a], line2: [w.a, w.b] },
+                { line1: [c, w.b], line2: [w.b, w.a] }
+            ];
+            for (const part of parts) {
+                pieces.push({
+                    key: "parabola",
+                    unit: k,
+                    weldAcross: true,
+                    params: {
+                        line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
+                        line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
+                        line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
+                        line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
+                        steps:     t.steps,
+                        truncate:  0,
+                        shorten:   0,
+                        color:     t.color,
+                        lineWidth: t.lineWidth
+                    }
+                });
             }
-        }));
+        });
         return pieces;
     }
 };
