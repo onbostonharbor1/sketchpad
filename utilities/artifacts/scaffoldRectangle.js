@@ -11,17 +11,20 @@
    slider grows or shrinks it about its centre, keeping its shape.
 
    Attach points: the four corners. Outline: the four sides (a handle
-   dropped on a side slides along it). Each side has its own number of
-   points (Side 1 points ... Side 4 points; TP3), shown as small dots. It is a scaffold: shown while
+   dropped on a side slides along it). All four sides share one Steps
+   count (Barry, 13 December: one Steps control), shown as small dots. It is a scaffold: shown while
    working and in Show All, never in Final or the nail image.
+   Two boxes: Rectangular (ticked, the default: the corners stay at right
+   angles) and Square (the sides are kept equal; square implies right angles).
+   Unticked, a dragged corner moves alone and the others stay put.
 
    Handles (params.points): corner 1 to corner 4, clockwise from the
    top left. Sides: side1 runs corner 1 to corner 2, and so on.
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR, drawAttachMarker, scaleAboutCentre, spanCount, spanControls, withSpanDefaults,
-         drawSpanPoints } from "./artifactShared.js";
+import { SCAFFOLD_COLOR, drawAttachMarker, scaleAboutCentre, drawSpanPoints } from "./artifactShared.js";
+import { fitRectangle } from "/draw/drawRegular.js";
 
 export const scaffoldRectangle = {
   name:        "Rectangle",
@@ -36,12 +39,18 @@ export const scaffoldRectangle = {
 
   params: {
     size: 100, appliedSize: 100,           // percent; appliedSize is what the corners already reflect
+    steps: 10,                              // points on each side (one count for all four)
+    rectangular: true,
+    square: false,
     color: SCAFFOLD_COLOR,
     points: []
   },
   controls: {
-    size:  { widget: "range", min: 20, max: 300, step: 5, label: "Size (%):" },
-    color: { widget: "colorPicker", label: "Color:" }
+    size:        { widget: "range", min: 20, max: 300, step: 5, label: "Size (%):" },
+    steps:       { widget: "range", min: 1, max: 120, step: 1, label: "Steps:" },
+    rectangular: { widget: "checkbox", label: "Rectangular:" },
+    square:      { widget: "checkbox", label: "Square:" },
+    color:       { widget: "colorPicker", label: "Color:" }
   },
 
   init() {
@@ -49,9 +58,11 @@ export const scaffoldRectangle = {
     if (!p.points.length) {
       p.points.push({ x: 250, y: 250 }, { x: 550, y: 250 }, { x: 550, y: 450 }, { x: 250, y: 450 });
     }
-    // TP3: each side has its own number of points, on its own slider.
-    withSpanDefaults(p, 4);
-    this.controls = { ...scaffoldRectangle.controls, ...spanControls(4, "Side") };
+  },
+
+  // The Steps count, the same for every side (at least 1).
+  stepCount() {
+    return Math.max(1, Math.round(Number(this.params.steps) || 10));
   },
 
   // The Size slider: scale by the change since the last time it was applied.
@@ -68,7 +79,11 @@ export const scaffoldRectangle = {
     const last = this.lastCorners;
     if (last && last.length === 4) {
       const moved = [0, 1, 2, 3].filter((i) => Math.hypot(c[i].x - last[i].x, c[i].y - last[i].y) > 1e-9);
-      if (moved.length === 1) keepParallelogram(c, last, moved[0]);
+      // Rectangular (or Square, which implies it) keeps the right angles; unticked, the dragged corner moves alone.
+      if (moved.length === 1 && (this.params.rectangular !== false || this.params.square)) {
+        const angle = Math.atan2(c[1].y - c[0].y, c[1].x - c[0].x) * 180 / Math.PI;
+        fitRectangle(c, moved[0], angle, !!this.params.square);
+      }
     }
     this.lastCorners = c.map((q) => ({ x: q.x, y: q.y }));
   },
@@ -76,8 +91,8 @@ export const scaffoldRectangle = {
   infrastructure() {
     const c = this.params.points;
     return [0, 1, 2, 3].map((i) => ({
-      id: "side" + (i + 1), a: c[i], b: c[(i + 1) % 4], steps: spanCount(this.params, i + 1),
-      from: 0, to: spanCount(this.params, i + 1), outline: true
+      id: "side" + (i + 1), a: c[i], b: c[(i + 1) % 4], steps: this.stepCount(),
+      from: 0, to: this.stepCount(), outline: true
     }));
   },
 
@@ -93,28 +108,5 @@ export const scaffoldRectangle = {
     drawSpanPoints(this.infrastructure(), color);
   }
 };
-
-/* keepParallelogram(corners, last, k): corner k has been dragged. The new
-   corner, seen from the opposite corner o, is written as amounts of the two
-   old sides from o: drag - o = s * (n1 - o) + u * (n2 - o), where n1 and n2
-   are the corners beside k (two equations, two unknowns). Each side is then
-   stretched by its own amount: n1 = o + s * (n1 - o), n2 = o + u * (n2 - o),
-   and k itself lands on o + (n1 - o) + (n2 - o), exactly where it was dragged
-   when the old shape was a parallelogram. Changes the corner objects in place
-   (the handle dragger holds this very array and its points). */
-function keepParallelogram(c, last, k) {
-  const o  = last[(k + 2) % 4];
-  const n1 = last[(k + 1) % 4], n2 = last[(k + 3) % 4];
-  const e1 = { x: n1.x - o.x, y: n1.y - o.y }, e2 = { x: n2.x - o.x, y: n2.y - o.y };
-  const det = e1.x * e2.y - e1.y * e2.x;
-  if (Math.abs(det) < 1e-9) return;                 // flattened to a line: leave it
-  const dx = c[k].x - o.x, dy = c[k].y - o.y;
-  const s = (dx * e2.y - dy * e2.x) / det;
-  const u = (e1.x * dy - e1.y * dx) / det;
-  Object.assign(c[(k + 2) % 4], { x: o.x, y: o.y });
-  Object.assign(c[(k + 1) % 4], { x: o.x + s * e1.x, y: o.y + s * e1.y });
-  Object.assign(c[(k + 3) % 4], { x: o.x + u * e2.x, y: o.y + u * e2.y });
-  Object.assign(c[k],           { x: o.x + s * e1.x + u * e2.x, y: o.y + s * e1.y + u * e2.y });
-} // end keepParallelogram
 
 // end scaffoldRectangle.js

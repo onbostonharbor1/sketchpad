@@ -23,11 +23,13 @@ new way of working included (FG1e went: with joins and slides refused, a weld no
 - [x] RG1 Draw > Curves and Draw > Shapes: every curve and shape (Archimedean Spiral, Astroid, Cardioid, Epicycloid, Hypocycloid, Limacon, Lissajous, Rose, Superellipse, Polygon, Ellipse) draws as before, and its Size, Steps, Spacing, Outline, Stitch, Skip, Factor, Color and Line width work. One check of each is enough (12 December: each definition is now written out in its own file; the shared behaviour is draw/ringShared.js; no picture changes)
 
 ## 5. Figures
-- [x] DN1 Draw > caption: the items read Duplicate (copies the open object), Sweep settings, Animate, Step (12 December). Duplicate makes a working copy with the same settings; Step draws one line at a time
+- [x] DN1 With a Draw object open, the caption bar's items are Duplicate (copies the open object), Sweep settings, Animate and Step (12 December). Duplicate makes a working copy with the same settings; Step draws one line at a time
 - [x] RB1 Draw > Shapes > Rectangle, then Figures > Insert Object > Shapes > Rectangle > Commands > Break apart (or the layer menu): four Lines, one per side, welded at the corners; the picture does not change (12 December)
 - [x] RC1 Insert Object > Shapes > Rectangle (or Draw > Shapes > Rectangle): four red handles, one on each corner. Drag one: the corner opposite it stays put and the other two follow, so it stays a rectangle. Rotation (°) turns it about its middle; Square makes the sides equal with the corner opposite corner 0 moving; Steps sets the points on each side, every corner a point (12 December: four corners, the figures-redo layout)
-- [ ] RC2 Figures > Insert Object > Shapes > Rectangle, then Commands or the layer panel: the Square tick box is there; ticking it makes the rectangle square about its corner opposite corner 1 (12 December: a check, the control is in the object file; no code change)
-- [ ] IU1 Figures > Inverse Star, then Commands > Break apart (or the layer menu): n units, one per radial wedge (n = nodes), not 2n layers. Each unit is two Parabolas welded at their shared ends (the centre and the node). Drag a weld on one unit: that unit moves; the others stay. The picture does not change (12 December; worklist "Break apart along radials")
+- [ ] RC2 Figures > Insert Object > Shapes > Rectangle, then the layer panel: the Square and Rectangular tick boxes are there, Rectangular ticked by default. Ticking Square makes the sides equal (13 December: the box is present in Draw and in Figures; its effect is to be checked)
+- [ ] IU1 Figures > Inverse Star, then Commands > Break apart (or the layer menu): n Wedges, one per node (n = nodes), not 2n layers. Adjacent Wedges are welded at their shared radial, and all are welded at the centre. The picture does not change (13 December; worklist 'Break apart along radial lines')
+- [ ] WG1 Draw, Curve Stitch, Wedge (or Figures > Insert Object): three red handles, the centre and two nodes. Dragging a node reshapes the two Parabolas inside the wedge; the sides carry nails in Figures (13 December)
+- [ ] RC3 Draw > Shapes > Rectangle: a Rectangular tick box, ticked by default, keeps the corners at right angles. Unticked, a dragged corner moves alone and the others stay put. Square still makes the sides equal (13 December)
 - [x] TW1 Weld a Line (Steps 6) to a Circular Parabola at a spoke and at the rim; resize, turn or move the Circular Parabola: the Line stretches and turns with it and both weld discs stay dark (8 December)
 - [x] GR1 **While dragging a handle or a slider**: grey rings at the crossings, moving with the drag; let go: each becomes a purple cross or a hollow purple ring
 - [ ] DS1 Drag a weld mark (a point shared by two or more layers): every layer welded to it, directly or through other layers, moves by the same amount; bend rules apply where an arm would otherwise be pulled apart. Drag a free handle (one with no weld mark): only that handle moves, even when the template or another line is welded nearby (reworded 13 December; 12 December; 8 December, D1)
@@ -49,12 +51,12 @@ Stretching and sets of layers (TP1)
 
 Riding a frame (TP2)
 - [ ] TP2a Template... > Artifacts > Rectangle, then a Line across it; right-click where the Line crosses each side: two square weld marks (TP5). Drag the rectangle's diamond, turn it, resize it, or move Size %: the Line rides along, both marks stay dark
-- [ ] TP2b Drag a corner of that rectangle: it stays a parallelogram (the opposite corner stays put) and the Line stretches with it. (A free four-sided shape is a Polygon with 4 sides; its corners stay free, and nothing rides when one is dragged)
+- [ ] TP2b Drag a corner of that rectangle with Rectangular ticked (the default): the corners stay at right angles and the opposite corner stays put, and the Line stretches with it. Untick Rectangular and the dragged corner moves alone. Square ticked makes the sides equal (13 December; 9 December's parallelogram rule is replaced)
 - [ ] TP2c Weld a Circular Parabola (or any object) to a rectangle or a circle template at one place only, then move or stretch the template: it rides just the same
 - [ ] TP2d Two templates overlapping: a right-click where they cross says "Two templates cannot be welded together."
 
 Template points and guides (TP3)
-- [ ] TP3a A Rectangle template's controls: Side 1 points to Side 4 points; each side's points show as small dots; a Circle / Ellipse has one Points slider, its dots spaced evenly round it
+- [ ] TP3a A Rectangle template's controls: one Steps slider, the same count on all four sides, with Rectangular and Square tick boxes; each side's points show as small dots. A Circle / Ellipse has one Points slider, its dots spaced evenly round it (13 December: the four Side sliders are removed)
 - [ ] TP3b Weld a Line's end to a side between two dots, then change that side's points: the weld stays where it was (it may then sit between dots)
 - [ ] TP3c Template... > Guides: Rectangle, Polygon, Circle / Ellipse, Grid, Ruler, Alignment grid, Bounding box. A guide is grey and has the same controls; a right-click on it welds nothing
 - [ ] TP3d Drag another layer's handle near a template (guide or weld template): it jumps to the nearest dot; with the alignment grid showing, its Snap decides (to lines: anywhere on a side; off: no jump); Shift drags freely

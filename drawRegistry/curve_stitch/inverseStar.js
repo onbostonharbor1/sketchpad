@@ -104,22 +104,28 @@ window.drawRegistry_inverseStar = {
        ========================================================== */
     decompose() {
         const t = this.elements.thing;
-        // Two Parabolas per node, in pairs: pieces 2k and 2k+1 are the unit (the radial wedge at node k),
-        // welded together at their shared spoke ends by Break apart (figureBreakApart.js).
-        return inverseStarParabolas(t).map((part, k) => ({
-            key: "parabola",
-            unit: Math.floor(k / 2),
-            params: {
-                line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
-                line1_pt2: { x: part.line1[1].x, y: part.line1[1].y },
-                line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
-                line2_pt2: { x: part.line2[1].x, y: part.line2[1].y },
-                steps:     part.steps,
-                truncate:  0,
-                shorten:   0,
-                color:     t.color,
-                lineWidth: t.lineWidth
-            }
-        }));
+        // One Wedge per node (13 December: break apart along radial lines). Wedge k is the triangle of the
+        // centre, node k and node k+1. It holds the two Parabolas that the parts of inverseStarParabolas
+        // give: part k (spoke k with edge k, corner at node k) and the part from spoke k+1 with the edge
+        // back (corner at node k+1). The Wedges are welded where they share a radial (weldAcross).
+        const parts = inverseStarParabolas(t);
+        const n = parts.length / 2;
+        return Array.from({ length: n }, (_, k) => {
+            const first  = parts[k];
+            const second = parts[n + ((k + 1) % n)];
+            // Each spoke runs from the centre (its first point) to its node (its last point).
+            const centre = first.line1[0], node = first.line1[1], nextNode = second.line1[1];
+            return {
+                key: "wedge",
+                unit: k,
+                weldAcross: true,
+                params: {
+                    points:    [{ x: centre.x, y: centre.y }, { x: node.x, y: node.y }, { x: nextNode.x, y: nextNode.y }],
+                    steps:     first.steps,
+                    color:     t.color,
+                    lineWidth: t.lineWidth
+                }
+            };
+        });
     }
 };

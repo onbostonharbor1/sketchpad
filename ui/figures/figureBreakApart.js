@@ -14,6 +14,8 @@
 import { insertLayer } from "./figureLayers.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { createOrJoinWeld } from "./figureWeldModel.js";
+import { addHandlePoint } from "./figurePoints.js";
+import { applyTransform } from "/draw/drawTransform.js";
 
 // The handle number of each end of a Parabola's arms (drawRegistry/fundamental/parabola.js, points order).
 const END_HANDLE = { line1_pt1: 0, line1_pt2: 1, line2_pt1: 3, line2_pt2: 4 };
@@ -78,21 +80,23 @@ export function breakApartLayer(tabId) {
 } // end breakApartLayer
 
 
-/* weldUnits(figure, pieces, made): a piece with a unit number (decompose's unit) is welded to the other pieces of
-   its unit at every end they share, so the unit moves as one (Barry, 12 December: break apart along radial lines;
-   the Inverse Star unit is the radial wedge at one node). Pieces with no unit are left free, as before. Pieces of
-   different units are never welded. The shared ends are found by their coordinates, before any move. */
+/* weldUnits(figure, pieces, made): pieces are welded where their handles meet (the same coordinates, before any
+   move). Two pieces of one unit (decompose's unit number) are welded at every shared end, so the unit moves as one
+   (Barry, 12 December). Two pieces flagged weldAcross (the Wedges of Inverse Star, 13 December) are welded where
+   they meet even when their units differ: adjacent wedges share a radial. Other pieces of different units are
+   never welded, as before. A piece's ends are its params.points (numbered by position) or the Parabola ends
+   (END_HANDLE). */
 function weldUnits(figure, pieces, made) {
   for (let a = 0; a < pieces.length; a++) {
     for (let b = a + 1; b < pieces.length; b++) {
-      if (pieces[a].unit === undefined || pieces[a].unit !== pieces[b].unit) continue;
-      for (const endA of Object.keys(END_HANDLE)) {
-        for (const endB of Object.keys(END_HANDLE)) {
-          const pa = pieces[a].params[endA];
-          const pb = pieces[b].params[endB];
-          if (Math.abs(pa.x - pb.x) > SAME_PLACE || Math.abs(pa.y - pb.y) > SAME_PLACE) continue;
-          const nA = handleNumber(figure, made[a], END_HANDLE[endA]);
-          const nB = handleNumber(figure, made[b], END_HANDLE[endB]);
+      const sameUnit = pieces[a].unit !== undefined && pieces[a].unit === pieces[b].unit;
+      const across   = pieces[a].weldAcross === true && pieces[b].weldAcross === true;
+      if (!sameUnit && !across) continue;
+      for (const endA of endsOf(pieces[a])) {
+        for (const endB of endsOf(pieces[b])) {
+          if (Math.abs(endA.x - endB.x) > SAME_PLACE || Math.abs(endA.y - endB.y) > SAME_PLACE) continue;
+          const nA = handleNumber(figure, made[a], endA);
+          const nB = handleNumber(figure, made[b], endB);
           if (nA !== null && nB !== null) createOrJoinWeld(figure, nA, nB);
         }
       }
@@ -100,10 +104,26 @@ function weldUnits(figure, pieces, made) {
   }
 } // end weldUnits
 
-/* handleNumber(figure, layerIndex, h): the point number of handle h of a layer, or null. */
-function handleNumber(figure, layerIndex, h) {
-  const p = figure.points.find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
-  return p ? p.n : null;
+/* endsOf(piece): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends. */
+function endsOf(piece) {
+  if (Array.isArray(piece.params.points)) {
+    return piece.params.points.map((q, h) => ({ h, x: q.x, y: q.y }));
+  }
+  return Object.keys(END_HANDLE).map((name) => {
+    const q = piece.params[name];
+    return { h: END_HANDLE[name], x: q.x, y: q.y };
+  });
+} // end endsOf
+
+/* handleNumber(figure, layerIndex, end): the point number of the handle end ({ h, x, y }, object space) of a
+   layer. Handle discs are made when a weld is first made (figureWelds.js), and break apart welds before any
+   draw, so the disc is made here if it is not there yet; it sits where the handle is, through the layer's
+   transform. */
+function handleNumber(figure, layerIndex, end) {
+  const found = figure.points.find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === end.h);
+  if (found) return found.n;
+  const at = applyTransform(figure.layers[layerIndex].transform || null, end);
+  return addHandlePoint(figure, layerIndex, end.h, at.x, at.y).n;
 } // end handleNumber
 
 // end figureBreakApart.js

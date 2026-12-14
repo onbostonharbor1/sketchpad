@@ -5,10 +5,12 @@
    Four corners, each a handle, so every corner can be welded.
      points  the four corners, in order round the rectangle
      rotate  the angle of its sides, in degrees
-     square  ticked: the sides are kept equal
+     rectangular  ticked (the default): the corners stay at right angles.
+                  unticked: a dragged corner moves alone; the others stay put
+     square  ticked: the sides are kept equal (this keeps the corners square too)
      steps   points on each side, corner to corner
-   A drag moves one corner; the corner opposite stays put and the other two
-   are worked out (fitRectangle). The Rotation slider turns all four about the
+   A drag moves one corner. Ticked, the corner opposite stays put and the other
+   two are worked out (fitRectangle); unticked, only the dragged corner moves. The Rotation slider turns all four about the
    middle, and the Square box squares the corner opposite corner 0 (corner 2).
    The geometry is in draw/drawRegular.js (drawRectangle, fitRectangle,
    movedCorner); this file keeps the handles and the update.
@@ -28,6 +30,7 @@ window.drawRegistry_rectangle = {
   params: {
     points: [{ x: 250, y: 250 }, { x: 550, y: 250 }, { x: 550, y: 430 }, { x: 250, y: 430 }],
     rotate: 0,
+    rectangular: true,
     square: false,
     steps:  10,
     color:  "#0044cc"
@@ -36,6 +39,7 @@ window.drawRegistry_rectangle = {
   controls: {
     steps:     { widget: "range", min: 1, max: 60, step: 1, label: "Steps" },
     rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Rotation (°)" },
+    rectangular: { widget: "checkbox", label: "Rectangular" },
     square:    { widget: "checkbox", label: "Square" },
     color:     { widget: "color", label: "Color" },
     lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line width" }
@@ -59,7 +63,8 @@ window.drawRegistry_rectangle = {
       turned.forEach((q, i) => { p.points[i].x = q.x; p.points[i].y = q.y; });
       this.turnedTo = angle;
     }
-    if (moved >= 0 || p.square) fitRectangle(p.points, moved >= 0 ? moved : 2, angle, p.square);
+    const keepRight = p.rectangular !== false || p.square;   // unset (older saves) counts as ticked; square implies right angles
+    if (keepRight && (moved >= 0 || p.square)) fitRectangle(p.points, moved >= 0 ? moved : 2, angle, p.square);
     this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
   },
 
