@@ -881,8 +881,16 @@ function handleIsWelded(figure, layerIndex, h) {
 export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = null, delta = null) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !start) return "";
-  propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
   const figure = tabState.figure;
+  // 14 December (Barry): a weld mark dragged moves alone. The layers welded to it stay where they are, and the
+  // welds it leaves show red. A frame's own edit still carries what is welded to it (TP2), so frames are left out.
+  if (drivenHandle !== null && !Array.isArray(layerIndex) && !isFrame(figure, layerIndex) &&
+      handleIsWelded(figure, layerIndex, drivenHandle)) {
+    refreshPoints(tabState);
+    redrawFigure(tabId);
+    return "";
+  }
+  propagateAfterChange(tabId, layerIndex, snapshot, drivenHandle);
   // Item 5 (13 December): no frame exception; a template is an ordinary object, so the usual weld rules apply.
   const broken = [...unmetWelds(figure)].find((w) => !w.members.some((m) => start.apart.has(m.n)));
   if (!broken) return "";
