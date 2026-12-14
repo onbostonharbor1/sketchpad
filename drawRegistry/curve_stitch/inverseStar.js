@@ -195,7 +195,7 @@ window.drawRegistry_inverseStar = {
                     unit: k,
                     // The wedge's bisector in object space (its centre and unit direction): a press on the wedge
                     // slides the whole wedge along it, as Draw's slide does (figurePointer.js, wedge mode).
-                    bisector: { c: { x: c.x, y: c.y }, dir: { x: w.dir.x, y: w.dir.y } },
+                    bisector: { c: { x: c.x, y: c.y }, dir: { x: w.dir.x, y: w.dir.y }, rest: { x: w.rest.x, y: w.rest.y } },
                     params: {
                         line1_pt1: { x: part.line1.start.x, y: part.line1.start.y },
                         line1_pt2: { x: part.line1.end.x,   y: part.line1.end.y },

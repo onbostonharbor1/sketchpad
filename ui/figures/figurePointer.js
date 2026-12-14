@@ -335,6 +335,21 @@ function dragGroup(tabId, m) {
 } // end dragGroup
 
 
+/* wedgeAt(ts, x, y, reach): the break-apart wedge whose outer side's middle (its rest point, through its layer's
+   transform) is within reach of (x, y): { layer, bisector }, or null. */
+const WEDGE_REACH = 24;
+function wedgeAt(tabState, x, y, reach) {
+  let best = null;
+  tabState.figure.layers.forEach((l, i) => {
+    if (!l || l.deleted || !l.visible || !l.bisector) return;
+    const at = applyTransform(l.transform || null, l.bisector.rest);
+    const d = Math.hypot(at.x - x, at.y - y);
+    if (d <= reach && (!best || d < best.d)) best = { d, layer: i, bisector: l.bisector };
+  });
+  return best ? { layer: best.layer, bisector: best.bisector } : null;
+} // end wedgeAt
+
+
 /* ============================================================
    dragWedge(tabId, m)
    ------------------------------------------------------------
@@ -533,16 +548,21 @@ export function activateFigureInput(tabId, redraw) {
     }
 
     if (!e.altKey) {
+      // A press on a wedge's outer side (its rest point, as Draw's slide handle) slides that wedge along its bisector.
+      const wedge = wedgeAt(ts, m.x, m.y, WEDGE_REACH);
+      if (wedge) {
+        take();
+        drag = { tabId, mode: "wedge", n: -1, layer: wedge.layer, bisector: wedge.bisector, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        redraw();
+        return;
+      }
+
       // A weld disc: the welded group moves with the mouse.
       const weld = weldAt(ts, m.x, m.y, WELD_REACH);
       if (weld) {
         take();
         selectPoint(ts, weld.members[0].n);
-        // A wedge of a break-apart Inverse Star slides along its bisector (wedge mode); anything else moves as a group.
-        const bisector = ts.figure.layers[weld.members[0].layer]?.bisector;
-        drag = bisector
-          ? { tabId, mode: "wedge", n: weld.members[0].n, layer: weld.members[0].layer, bisector, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null }
-          : { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        drag = { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }
