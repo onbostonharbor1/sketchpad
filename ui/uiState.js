@@ -22,7 +22,7 @@ export const uiState = {
     targetTab: null,       // string, e.g. "draw"
     sourceType: null,      // string, e.g. "drawRegistry"
     registryKey: null,     // string, e.g. "linkedCircles"
-    figurePath: null       // string, e.g. "/figures/Boxes/Demo.json" (sourceType "figure"),
+    figurePath: null,      // string, e.g. "/figures/Boxes/Demo.json" (sourceType "figure")
     objectParams: null     // object, the Draw object's params for sourceType "object" (13 December: Draw break apart)
   }, // end launch
 
