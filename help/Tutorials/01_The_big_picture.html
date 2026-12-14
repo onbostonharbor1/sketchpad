@@ -53,7 +53,7 @@ top-level divs.</p></div>
 later is reported), then the classes, then drawState (which makes the shared canvas and the <code>ctx</code> getter) and the drawing
 files, then every registry file (each puts its object on <code>window</code> as drawRegistry_&lt;name&gt;), then drawRegistry.js, which
 gathers them into <code>window.drawRegistry</code>. Near the end, main.js runs the registry check (<code>checkDrawRegistry</code>,
-ui/registryCheck.js) and reports any fault to the red bar.</p><p>When the page has loaded, <code>onDomContentLoaded</code> (ui/setUI.js) runs: it starts the menu manager, the overlays and the canvas
+ui/registryCheck.js) and reports any fault to the red bar. The last lines of main.js time start-up: two animation frames after the script runs, the time since the page began loading is written to the error log as a Start-up line (<code>appendErrorLog</code>, 14 December).</p><p>When the page has loaded, <code>onDomContentLoaded</code> (ui/setUI.js) runs: it starts the menu manager, the overlays and the canvas
 layers, wires the six tab buttons to <code>handleTabChange</code>, and calls <code>setUI("START_APP")</code>, which shows Home. Tab state is not
 kept across a reload: every tab starts fresh.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: open ui/setUI.js, set a breakpoint on the first line of <code>onDomContentLoaded</code>, reload, then step over each line (F10).</p></div>
