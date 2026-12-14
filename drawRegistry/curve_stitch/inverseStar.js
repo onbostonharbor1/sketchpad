@@ -3,7 +3,7 @@ import { Point }          from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { drawInverseStar, inverseStarParabolas, createLinesFromNodesMiddle,
-         createLinesFromNodesOuter, trimmedRange, drawBisectorGuides } from "../../draw/drawRegular.js";
+         createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
 
 window.drawRegistry_inverseStar = {
     name:         "Inverse Star",
@@ -85,7 +85,6 @@ window.drawRegistry_inverseStar = {
     draw() {
         const thing = this.elements.thing;
         drawInverseStar(thing);
-        if (this.params.guide) drawBisectorGuides(thing);
     },
 
     /* ==========================================================

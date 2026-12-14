@@ -12,6 +12,7 @@
    ------------------------------------------------------------ */
 
 import { drawVirtualPieces } from "/draw/drawVirtual.js";
+import { drawGuides } from "/draw/drawGuides.js";
 import { beginStepPass, endStepPass } from "/ui/draw/drawStep.js";
 import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { reportError } from "/ui/errorReport.js";
@@ -82,6 +83,7 @@ export function drawActiveTab() {
     beginStepPass();          // stepping view: count lines from zero (drawStep.js)
     startClock("Draw object " + entry.name);   // time limit (drawState.js)
     try {
+      drawGuides(entry);          // guides go first, so they sit behind the object (draw/drawGuides.js, item 1)
       if (state.apart) drawVirtualPieces(entry);   // Break apart as a display, behind the object (item 3)
       entry.draw();
     } finally {
