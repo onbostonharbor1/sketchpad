@@ -901,6 +901,8 @@ function weldRelationFixed(figure, layerIndex, h) {
   const point = (figure.points || []).find((q) => q.layer === layerIndex && q.kind === "handle" && q.h === h);
   const weld  = point ? weldOf(figure, point.n) : null;
   if (!weld) return false;
+  // A weld attached to a rectangle (a frame): constrained, however many points (14 December).
+  if (weld.members.some((m) => m.layer !== layerIndex && isFrame(figure, m.layer))) return true;
   // A weld that joins two points of this same object (a corner of one Parabola): constrained (14 December).
   if (weld.members.filter((m) => m.layer === layerIndex).length >= 2) return true;
   // Two or more points of this object welded to another object: constrained. Counted by points, not welds,
