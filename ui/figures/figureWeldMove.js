@@ -925,9 +925,16 @@ function followAnchoredPartners(tabId, spotsBefore) {
     if (!w) continue;
     for (const m of w.members) {
       if (m.n === n) continue;
+      // 14 December: a welded point that is on an arm end (anchored, with the arm's own handle at its spot) is
+      // carried by that handle, aimed at the anchored point's new spot (one object at a time).
       const q = pointByN(figure, m.n);
-      if (!q || q.kind !== "handle" || Math.hypot(q.x - p.x, q.y - p.y) < EPS) continue;
-      moveWeldPointAlone(tabId, m.n, p.x - q.x, p.y - q.y);
+      if (!q || Math.hypot(q.x - p.x, q.y - p.y) < EPS) continue;
+      const h = memberHandle(ts, q);
+      const inst = ts.instances?.[q.layer];
+      if (h < 0 || !inst) continue;
+      const xform = figure.layers[q.layer]?.transform || null;
+      const now = applyTransform(xform, inst.params.points[h]);
+      moveFollowerHandle(inst, h, xform, p.x - now.x, p.y - now.y);
       refreshPoints(ts);
     }
   }
