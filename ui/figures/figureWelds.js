@@ -397,11 +397,13 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     // the snapped spot misses it by that pixel and is refused.
     const anchorNow = pointByN(figure, anchorN);
     const spot = anchorNow ? { x: anchorNow.x, y: anchorNow.y } : at;
-    // 14 December (Barry: a right-click locates the nearest points and welds them; it moves nothing). Each joining
-    // layer's nearest existing point is welded to the anchor, as it stands.
+    // 14 December (Barry: human placement is never exact; if the weld's point is within the hit radius, the object
+    // being joined moves the few pixels to the spot). Each joining layer's nearest point is moved onto the anchor
+    // (moveDiscOnto) and welded to it.
     for (const c of plan.comers) {
-      const q     = nailNear(c, spot);
+      const q     = (bend && bendingNail(tabState, c, spot)) || nailNear(c, spot);
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
+      moveDiscOnto(tabId, point, spot.x, spot.y, { bend });
       refreshPoints(tabState);
       createOrJoinWeld(figure, anchorN, point.n);
     }
