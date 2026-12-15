@@ -1022,11 +1022,10 @@ export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = 
     redrawFigure(tabId);
     return "";
   }
-  const layers = [...new Set(broken.members.map((m) => m.layer))].map((li) => layerLabel(figure, li));
-  restoreTrial(tabState, start.state);
+  // 14 December (Barry: a move is not refused; a weld it pulls apart shows as broken): the move stands.
   refreshPoints(tabState);
   redrawFigure(tabId);
-  return "Stopped: moving this would pull the weld between layers " + layers.join(" and ") + " apart.";
+  return "";
 } // end followOrStop
 
 
