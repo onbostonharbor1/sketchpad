@@ -385,7 +385,6 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   //    stretch); then the next way; if every one fails, refuse.
   const undoCopy    = trial ? null : structuredClone(figure);
   const start       = trialState(figure);
-  const apartBefore = apartPoints(figure);
 
   const tryJoin = (plan, bend) => {
     const at = plan.at;
@@ -405,8 +404,10 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
       for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
     }
     refreshPoints(tabState);
+    // 14 December (Barry: no refusal without a real problem): a right-click weld is made when its points meet. A
+    // weld that the join leaves apart elsewhere is not refused here; it shows as broken.
     const together = weldIsMet(figure, weldOf(figure, anchorN));
-    return together && !newlyApart(figure, apartBefore) ? anchorN : null;
+    return together ? anchorN : null;
   };
 
   let anchorN  = null;
