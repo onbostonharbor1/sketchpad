@@ -947,6 +947,9 @@ export function weldDragStep(tabId, n, dx, dy) {
   const figure = ts.figure;
   const spotsBefore = anchoredSpots(figure);
   const pointsBefore = new Map(figure.points.map((p) => [p.n, { x: p.x, y: p.y }]));
+  // 14 December (Barry: "if rigid is checked, the entire rectangle moves"): the other layers welded to the grabbed
+  // point's layer move with the drag when their Rigid move box is ticked. An unticked layer moves only its welded point.
+  const carried = rigidPartnersOf(figure, pointByN(figure, n)?.layer);
   // 14 December (Barry: points move, and a weld marks where the point sits on the next object): only the grabbed
   // handle moves by the drag. Its welded partners are then carried to its new spot by the welds (propagateAfterChange
   // below), one object at a time, instead of each being moved by the drag as well.
@@ -971,6 +974,8 @@ export function weldDragStep(tabId, n, dx, dy) {
   }
   // 14 December (Barry: only the welded point moves; the rectangle is not translated): no other layer is moved as a
   // whole here. The welded partners follow their points below.
+  for (const li of carried) translateWholeLayer(figure, li, dx, dy);
+  if (carried.length) refreshPoints(ts);
   followAnchoredPartners(tabId, spotsBefore);
   // 14 December (Barry: the arms welded to a moved point move with it; that is what a weld is): every other weld of
   // a point that moved is walk-followed, as a handle drag is (propagateAfterChange). The move is never put back.
@@ -990,6 +995,31 @@ export function weldGrabMember(tabState, weld) {
   }
   return weld.members[0];
 } // end weldGrabMember
+
+
+/* rigidPartnersOf(figure, layerIndex): the layers welded to layerIndex, directly or through other welds, that have
+   their Rigid move box ticked (14 December). Unlike weldedGroupLayers, layerIndex's own box does not decide this:
+   it is the partners' boxes that say whether they are carried. Returns [] for no layer. */
+function rigidPartnersOf(figure, layerIndex) {
+  if (!Number.isInteger(layerIndex)) return [];
+  const group = new Set([layerIndex]);
+  const out = [];
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const w of figure.welds || []) {
+      const layers = w.members.map((m) => m.layer);
+      if (!layers.some((li) => group.has(li))) continue;
+      for (const li of layers) {
+        if (group.has(li) || figure.layers[li]?.rigid === false) continue;
+        group.add(li);
+        out.push(li);
+        grew = true;
+      }
+    }
+  }
+  return out;
+} // end rigidPartnersOf
 
 
 /* handlesAtPoint(tabState, point): the indices of the handles of point's layer that sit at the point's spot (an
