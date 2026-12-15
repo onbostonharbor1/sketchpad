@@ -176,13 +176,12 @@ function cornerPartners(tabState, point) {
     if (arm.id === point.arm) continue;
 
     for (let i = arm.from; i <= arm.to; i++) {
-      const t  = i / arm.steps;
-      const pt = armPoint(arm, t, xform);
+      const pt = armPoint(arm, i / arm.steps, xform);
       if (Math.hypot(pt.x - point.x, pt.y - point.y) > EPS) continue;
 
       let disc = figure.points.find((p) =>
-        p.layer === point.layer && p.arm === arm.id && Math.abs(p.t - t) < 1e-9);
-      if (!disc) disc = addAnchoredPoint(figure, { layer: point.layer, arm: arm.id, t, x: pt.x, y: pt.y });
+        p.layer === point.layer && p.arm === arm.id && p.i === i);
+      if (!disc) disc = addAnchoredPoint(figure, { layer: point.layer, arm: arm.id, i, x: pt.x, y: pt.y });
       found.push(disc);
       break;   // one candidate on this arm is enough
     }
@@ -197,7 +196,7 @@ function cornerPartners(tabState, point) {
 function pointOnNail(figure, layerIndex, arm, i, at) {
   const there = figure.points.find((p) => p.layer === layerIndex && Math.hypot(p.x - at.x, p.y - at.y) <= EPS);
   if (there) return there;
-  return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, t: i / arm.steps, x: at.x, y: at.y });
+  return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, i, x: at.x, y: at.y });
 } // end pointOnNail
 
 
@@ -212,13 +211,12 @@ function bendingNail(tabState, line, at) {
   const xform = figure.layers[line.layer].transform || null;
   let best = null;
   for (let i = line.arm.from; i <= line.arm.to; i++) {
-    const t  = i / line.arm.steps;
-    const pt = armPoint(line.arm, t, xform);
+    const pt = armPoint(line.arm, i / line.arm.steps, xform);
     if (Math.hypot(pt.x - at.x, pt.y - at.y) > NAIL_REACH()) continue;
     // A nail already in a weld cannot come: moving it would pull that weld apart.
     const there = figure.points.find((p) => p.layer === line.layer && Math.hypot(p.x - pt.x, p.y - pt.y) <= EPS);
     if (there && weldOf(figure, there.n)) continue;
-    const cost = bendCost(tabState, line.layer, line.arm, t, at);
+    const cost = bendCost(tabState, line.layer, line.arm, i, at);
     if (cost < Infinity && (!best || cost < best.cost)) best = { i, x: pt.x, y: pt.y, cost };
   }
   return best;
@@ -460,7 +458,7 @@ function refusalFor(tabState, plans) {
       if (seen.has(c.layer)) continue;
       seen.add(c.layer);
       const nail = nearestNailOnArm(c.arm, plan.at.x, plan.at.y, figure.layers[c.layer].transform || null);
-      const why  = whyNoBend(tabState, c.layer, c.arm.id, nail.i / c.arm.steps);
+      const why  = whyNoBend(tabState, c.layer, c.arm.id, nail.i);
       if (why) reasons.push("layer " + layerLabel(figure, c.layer) + " cannot move without pulling another weld apart: " + why);
     }
   }
@@ -496,10 +494,9 @@ function discOnHandle(tabState, layerIndex, h) {
 
   for (const arm of armsOf(instance)) {
     for (let i = arm.from; i <= arm.to; i++) {
-      const t  = i / arm.steps;
-      const pt = armPoint(arm, t, xform);
+      const pt = armPoint(arm, i / arm.steps, xform);
       if (Math.hypot(pt.x - at.x, pt.y - at.y) <= EPS) {
-        return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, t, x: pt.x, y: pt.y });
+        return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, i, x: pt.x, y: pt.y });
       }
     }
   }

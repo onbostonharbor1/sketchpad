@@ -29,7 +29,6 @@
      nailOf(arm, i, transform)
      isClosed(arm)
      nearestNailOnArm(arm, x, y, transform)
-     nailIndexNear(arm, t)
      nearestNail(tabState, x, y, radius)
      linesNear(tabState, x, y, radius)
      stepAlong(arm, i, transform, vx, vy)
@@ -76,17 +75,9 @@ export function isClosed(arm) {
 } // end isClosed
 
 
-/* nailIndexNear: the nail index nearest a fraction t along the arm (a point
-   left between nails by a step-count change counts as on the nearer one). */
-export function nailIndexNear(arm, t) {
-  const i = Math.round(t * arm.steps);
-  return Math.min(arm.to, Math.max(arm.from, i));
-} // end nailIndexNear
-
-
 /* ------------------------------------------------------------
    nearestNailOnArm(arm, x, y, transform)
-   The nail of this arm nearest (x, y), however far: { i, t, x, y, d }.
+   The nail of this arm nearest (x, y), however far: { i, x, y, d }.
    Used while dragging along a line, where the mouse may wander off it.
    ------------------------------------------------------------ */
 export function nearestNailOnArm(arm, x, y, transform) {
@@ -94,7 +85,7 @@ export function nearestNailOnArm(arm, x, y, transform) {
   for (let i = arm.from; i <= arm.to; i++) {
     const pt = nailOf(arm, i, transform);
     const d  = Math.hypot(pt.x - x, pt.y - y);
-    if (!best || d < best.d) best = { i, t: i / arm.steps, x: pt.x, y: pt.y, d };
+    if (!best || d < best.d) best = { i, x: pt.x, y: pt.y, d };
   }
   return best;
 } // end nearestNailOnArm
@@ -104,7 +95,7 @@ export function nearestNailOnArm(arm, x, y, transform) {
    nearestNail(tabState, x, y, radius)
    ------------------------------------------------------------
    The nail of any usable layer nearest (x, y) within radius, or
-   null: { layer, arm, i, t, x, y, d }, arm being the arm object.
+   null: { layer, arm, i, x, y, d }, arm being the arm object.
    Layers are searched top first and only a strictly nearer nail
    replaces one already found, so at a shared spot the top layer wins.
    ============================================================ */
@@ -118,7 +109,7 @@ export function nearestNail(tabState, x, y, radius) {
       for (let i = arm.from; i <= arm.to; i++) {
         const pt = nailOf(arm, i, xform);
         const d  = Math.hypot(pt.x - x, pt.y - y);
-        if (d <= radius && (!best || d < best.d)) best = { layer: li, arm, i, t: i / arm.steps, x: pt.x, y: pt.y, d };
+        if (d <= radius && (!best || d < best.d)) best = { layer: li, arm, i, x: pt.x, y: pt.y, d };
       }
     }
   }

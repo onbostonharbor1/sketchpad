@@ -38,7 +38,7 @@
                     Phase A4 only anchored and handle points are made;
                     "free" is from older files and is dropped when
                     drawn (figurePoints.js has the details):
-                      { n, kind: "anchored", layer, arm, t, x, y, dx, dy, feature? }
+                      { n, kind: "anchored", layer, arm, i, x, y, dx, dy, feature? }
                       { n, kind: "free",     layer, x, y, dx, dy, ox, oy }
                       { n, kind: "handle",   layer, h, x, y, dx, dy }
                     An anchored point sits at fraction t along an
@@ -289,7 +289,7 @@ export function checkFigureFormat(figure) {
     need(!numbers.has(p.n), at + "number repeated"); numbers.add(p.n);
     need(POINT_KINDS.includes(p.kind), at + "kind is not anchored, free or handle");
     need(Number.isInteger(p.layer) && p.layer >= 0 && p.layer < figure.layers.length, at + "layer does not exist");
-    if (p.kind === "anchored") need(typeof p.arm === "string" && typeof p.t === "number", at + "anchored without arm and t");
+    if (p.kind === "anchored") need(typeof p.arm === "string" && Number.isInteger(p.i), at + "anchored without arm and i");
     if (p.feature !== undefined) need(typeof p.feature === "string" && p.feature, at + "feature is not a name");
     if (p.kind === "handle")   need(Number.isInteger(p.h), at + "handle without h");
   }

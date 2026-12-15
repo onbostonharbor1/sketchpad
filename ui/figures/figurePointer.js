@@ -86,13 +86,13 @@ import { uiState }        from "/ui/uiState.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/ui/interactor.js";
 import { addAnchoredPoint, deletePoint, armsOf } from "./figurePoints.js";
-import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, nailIndexNear, layersTopFirst } from "./figureNails.js";
+import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, layersTopFirst } from "./figureNails.js";
 import { weldAt, greenAt, weldAtClick, WELD_REACH, GREEN_REACH } from "./figureWelds.js";
 import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep } from "./figureWeldMove.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep, weldGrabMember } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -285,7 +285,7 @@ function lineChoices(tabState, n) {
 
   if (!weld) {
     const arm = armsOf(tabState.instances?.[point.layer]).find((a) => a.id === point.arm);
-    return arm ? [{ layer: point.layer, arm, i: nailIndexNear(arm, point.t), n }] : [];
+    return arm ? [{ layer: point.layer, arm, i: point.i, n }] : [];
   }
 
   const at  = weldPlace(figure, weld);
@@ -475,10 +475,10 @@ function markNail(tabId, nail) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
   let point = figure.points.find((p) => p.layer === nail.layer && p.kind === "anchored" &&
-                                        p.arm === nail.arm.id && Math.abs(p.t - nail.t) < 1e-9);
+                                        p.arm === nail.arm.id && p.i === nail.i);
   if (!point) {
     rememberForUndo(tabId);
-    point = addAnchoredPoint(figure, { layer: nail.layer, arm: nail.arm.id, t: nail.t, x: nail.x, y: nail.y });
+    point = addAnchoredPoint(figure, { layer: nail.layer, arm: nail.arm.id, i: nail.i, x: nail.x, y: nail.y });
   }
   if (figure.activeLayer !== nail.layer) selectLayer(tabId, nail.layer);   // clears the selection, so first
   selectPoint(tabState, point.n);
@@ -547,6 +547,13 @@ export function activateFigureInput(tabId, redraw) {
       }
     }
 
+    // A press on a handle of the chosen layer is left to the interactor (a handle drag, which lengthens its arm)
+    // before the weld disc is considered. A welded end point is a handle, so it is dragged this way.
+    if (!e.altKey && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
+      if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
+      return;
+    }
+
     if (!e.altKey) {
       // A press on a wedge's outer side (its rest point, as Draw's slide handle) slides that wedge along its bisector.
       const wedge = wedgeAt(ts, m.x, m.y, WEDGE_REACH);
@@ -561,8 +568,9 @@ export function activateFigureInput(tabId, redraw) {
       const weld = weldAt(ts, m.x, m.y, WELD_REACH);
       if (weld) {
         take();
-        selectPoint(ts, weld.members[0].n);
-        drag = { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        const grab = weldGrabMember(ts, weld);
+        selectPoint(ts, grab.n);
+        drag = { tabId, mode: "group", n: grab.n, layer: grab.layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }

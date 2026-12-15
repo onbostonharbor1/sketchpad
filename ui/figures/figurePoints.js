@@ -15,19 +15,18 @@
    gone, and so is points mode.
 
    Point record, in figure.points:
-     { n, kind: "anchored", layer, arm, t, x, y, dx, dy }
+     { n, kind: "anchored", layer, arm, i, x, y, dx, dy }
      { n, kind: "handle",   layer, h, x, y, dx, dy }
 
      n        permanent number, taken from figure.nextPoint. Never
               reused, even after the point is deleted. Welds refer to
               points by it.
      layer    index into figure.layers (layer numbers never change).
-     arm, t   an anchored point sits on an infrastructure line of its
-              layer (arm id) at fraction t of its length: t = i / steps
-              for the line's i-th nail. It keeps that fraction when the
-              object is moved or its step count changes, so a middle
-              point stays in the middle (it may then sit between nails
-              until it is next dragged or stepped).
+     arm, i   an anchored point sits on nail i of an infrastructure
+              line of its layer (arm id). i is the array position, kept
+              as an integer: the point keeps its number when the object
+              is moved or its end points are dragged. Its position is
+              armPoint(arm, i / steps), recomputed on every redraw.
      x, y     where the point is now, in canvas pixels, recomputed on
               every redraw (refreshPoints).
      h        a handle point only (Phase 8 next pass): it rides on its
@@ -51,19 +50,19 @@
    returning arms. An arm is either { id, a, b, steps, from, to } (a
    straight run between two points) or { id, points, from, to } (an
    explicit array, for an arc or a ring of nodes; steps = points.length - 1
-   so the same t = i/steps still picks out index i). Its nails are the
-   spots t = i / steps for i = from..to (figureNails.js). Stitch lines
+   so the same index i still picks out nail i). Its nails are the
+   spots i / steps for i = from..to (figureNails.js). Stitch lines
    are not infrastructure and carry no points.
 
    A worked example: a Parabola with Steps 20 has two arms. Its arm2 runs
    from line2_pt1 (50, 350) to line2_pt2 (350, 350), steps 20, from 0 to
-   20. Its nails are 21 spots, 15 px apart: t = 0, 0.05, 0.10 ... 1.0. A
-   click at (262, 351) is nearest to i = 14 (t = 0.7, x = 50 + 300 * 0.7
-   = 260), so the green point is { arm: "arm2", t: 0.7 }. Drag
-   line2_pt2 elsewhere and the point stays at 70% of the way along.
+   20. Its nails are 21 spots, 15 px apart: i = 0, 1, 2 ... 20. A
+   click at (262, 351) is nearest to i = 14 (x = 50 + 300 * 14 / 20
+   = 260), so the green point is { arm: "arm2", i: 14 }. Drag
+   line2_pt2 elsewhere and the point stays nail 14.
 
    Phase 8: refreshPoints() removes an anchored point outright once its
-   arm is gone or its t has fallen outside from..to (the object was
+   arm is gone or its i has fallen outside from..to (the object was
    replaced, or Trim Bottom / Shorten Top trimmed its spot away). A
    point that disappears this way leaves its weld, the same as
    deletePoint().
@@ -215,7 +214,7 @@ function layerTransform(figure, i) {
 /* ============================================================
    addAnchoredPoint(figure, place)
    ------------------------------------------------------------
-   place is { layer, arm, t, x, y }. Allocates the next number and
+   place is { layer, arm, i, x, y }. Allocates the next number and
    adds the point. Returns the point.
 
    "figure.nextPoint++" uses the current value and then adds one, so
@@ -225,7 +224,7 @@ export function addAnchoredPoint(figure, c) {
 
   const p = {
     n: figure.nextPoint++, kind: "anchored",
-    layer: c.layer, arm: c.arm, t: c.t,
+    layer: c.layer, arm: c.arm, i: c.i,
     x: c.x, y: c.y, dx: 0, dy: 0
   };
   figure.points.push(p);
@@ -311,12 +310,10 @@ export function refreshPoints(tabState) {
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
 
-    // 10 December (magic points): t is any fraction of the arm, not only a nail's i / steps (a midpoint
-    // on an odd-stepped arm sits between two nails). armPoint interpolates between them.
-    const f = p.t * arm.steps;
-    if (f < arm.from - 1e-9 || f > arm.to + 1e-9) { gone.push(p.n); continue; }
+    // The point is nail p.i of its arm; it is gone when that nail no longer exists.
+    if (p.i < arm.from || p.i > arm.to) { gone.push(p.n); continue; }
 
-    const pt = armPoint(arm, p.t, xform);
+    const pt = armPoint(arm, p.i / arm.steps, xform);
     p.x = pt.x;
     p.y = pt.y;
   }
