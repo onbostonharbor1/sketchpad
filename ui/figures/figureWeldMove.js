@@ -937,11 +937,15 @@ function followAnchoredPartners(tabId, spotsBefore) {
 export function weldDragStep(tabId, n, dx, dy) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts) return "";
-  const spotsBefore = anchoredSpots(ts.figure);
+  const figure = ts.figure;
+  const spotsBefore = anchoredSpots(figure);
+  const pointsBefore = new Map(figure.points.map((p) => [p.n, { x: p.x, y: p.y }]));
   moveWeldPointAlone(tabId, n, dx, dy);
   followAnchoredPartners(tabId, spotsBefore);
-  // 14 December (Barry: let it break and see it, rather than refuse a move without knowing what it refuses): the
-  // move is never put back. A weld that is now apart shows as broken and is fixed where it breaks.
+  // 14 December (Barry: the arms welded to a moved point move with it; that is what a weld is): every other weld of
+  // a point that moved is walk-followed, as a handle drag is (propagateAfterChange). The move is never put back.
+  const point = pointByN(figure, n);
+  if (point) propagateAfterChange(tabId, point.layer, pointsBefore);
   return "";
 } // end weldDragStep
 
