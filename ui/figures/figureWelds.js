@@ -397,23 +397,13 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     // the snapped spot misses it by that pixel and is refused.
     const anchorNow = pointByN(figure, anchorN);
     const spot = anchorNow ? { x: anchorNow.x, y: anchorNow.y } : at;
+    // 14 December (Barry: a right-click locates the nearest points and welds them; it moves nothing). Each joining
+    // layer's nearest existing point is welded to the anchor, as it stands.
     for (const c of plan.comers) {
-      const q     = (bend && bendingNail(tabState, c, spot)) || nailNear(c, spot);
+      const q     = nailNear(c, spot);
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
-      const didMove = moveDiscOnto(tabId, point, spot.x, spot.y, { bend });
       refreshPoints(tabState);
-      // 14 December (WELD-DEBUG log): the move itself can shift the anchor by a pixel or two (the parabola's corner
-      // follows its arms). Aim once more, at where the anchor is now, so the two points meet.
-      const anchorAfter = pointByN(figure, anchorN);
-      const moved = pointByN(figure, point.n);
-      if (anchorAfter && moved && Math.hypot(moved.x - anchorAfter.x, moved.y - anchorAfter.y) >= 0.5) {
-        moveDiscOnto(tabId, moved, anchorAfter.x, anchorAfter.y, { bend });
-        refreshPoints(tabState);
-      }
       createOrJoinWeld(figure, anchorN, point.n);
-      console.log("WELD-DEBUG comer layer " + c.layer + " point " + point.n + " bend " + bend +
-                  " moveDiscOnto " + didMove + " target " + Math.round(spot.x) + "," + Math.round(spot.y) +
-                  " now " + Math.round(point.x) + "," + Math.round(point.y));
     }
     // A point at a Parabola's corner takes the corner's other handle in too, or
     // the weld would pull the object's own corner apart (cornerPartners).
@@ -423,15 +413,9 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
       for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
     }
     refreshPoints(tabState);
-    // 14 December (Barry: no refusal without a real problem): a right-click weld is made when its points meet. A
-    // weld that the join leaves apart elsewhere is not refused here; it shows as broken.
-    const together = weldIsMet(figure, weldOf(figure, anchorN));
-    console.log("WELD-DEBUG together " + together + " members " +
-                JSON.stringify(weldOf(figure, anchorN).members.map((m) => {
-                  const p = pointByN(figure, m.n);
-                  return p ? { n: m.n, layer: p.layer, kind: p.kind, x: Math.round(p.x), y: Math.round(p.y) } : { n: m.n };
-                })));
-    return together ? anchorN : null;
+    // 14 December (Barry: a right-click locates the nearest points and welds them; no refusal, no move): the weld is
+    // made. Whether its points are exactly together shows on the weld's mark, not here.
+    return anchorN;
   };
 
   let anchorN  = null;
