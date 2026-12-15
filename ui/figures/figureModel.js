@@ -168,7 +168,13 @@ export function newLayerFields(index, entry) {
     lid:             "L" + (index + 1),
     objectVersion:   (entry && entry.version) || 1,
     role:            "stitch",
-    includeInOutput: true
+    includeInOutput: true,
+    // Added 15 December 2026 (the format only gains fields). sealed: its shape
+    // cannot change; only its own transform moves it. designOnly: never appears
+    // in the final display. attachable: welds may attach to it.
+    sealed:          false,
+    designOnly:      false,
+    attachable:      true
   };
 } // end newLayerFields
 
@@ -278,6 +284,10 @@ export function checkFigureFormat(figure) {
     need(Number.isInteger(l.objectVersion), at + "objectVersion is not a whole number");
     need(ROLES.includes(l.role), at + "role is not one of " + ROLES.join(", "));
     need(typeof l.includeInOutput === "boolean", at + "includeInOutput is not true or false");
+    // The 15 December flags are optional in older files; when present they are true or false.
+    for (const flag of ["sealed", "designOnly", "attachable"]) {
+      if (l[flag] !== undefined) need(typeof l[flag] === "boolean", at + flag + " is not true or false");
+    }
     need(l.params && typeof l.params === "object", at + "no params");
     need(l.transform && typeof l.transform.angle === "number", at + "no transform");
     if (l.letter !== undefined) need(typeof l.letter === "string" && /^[a-z]+$/.test(l.letter), at + "letter is not lower-case letters");
