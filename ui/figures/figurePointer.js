@@ -547,6 +547,13 @@ export function activateFigureInput(tabId, redraw) {
       }
     }
 
+    // 14 December (Barry: an end point is dragged as a handle, which lengthens its arm): a press on a handle of the
+    // chosen layer is left to the interactor before the weld disc is considered.
+    if (!e.altKey && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
+      if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
+      return;
+    }
+
     if (!e.altKey) {
       // A press on a wedge's outer side (its rest point, as Draw's slide handle) slides that wedge along its bisector.
       const wedge = wedgeAt(ts, m.x, m.y, WEDGE_REACH);

@@ -707,12 +707,10 @@ function applyFollowerMove(tabState, point, dx, dy, moved, bend = false) {
     return true;
   }
 
-  if (bend && heldElsewhere(tabState, point) && bendArm(tabState, point, dx, dy, layerMoved)) return true;
-
-  if (layerMoved.handles.size) return false;   // handles already moved piecemeal; a whole move now would double them
-  if (!translateWholeLayer(figure, point.layer, dx, dy)) return false;
-  layerMoved.whole = true;
-  return true;
+  // 14 December (Barry: the line lengthens and the weld keeps its place on it): a point on a bare arm bends the arm
+  // so the point keeps its fraction along it. A layer is not shifted whole here.
+  if (bendArm(tabState, point, dx, dy, layerMoved)) return true;
+  return false;
 
 } // end applyFollowerMove
 
@@ -918,6 +916,10 @@ function followAnchoredPartners(tabId, spotsBefore) {
   if (!ts) return;
   refreshPoints(ts);
   const figure = ts.figure;
+  // 14 December (Barry: the line a weld sits on gets longer, the weld keeps its place on it: point 15 of 30 stays
+  // point 15): a partner on a bare arm, with no handle of its own at its spot, bends its arm so the point keeps
+  // its fraction along the arm and lands on the moved spot (bendArm, planBend).
+  const movedLayers = new Map();
   for (const [n, was] of spotsBefore) {
     const p = pointByN(figure, n);
     if (!p || Math.hypot(p.x - was.x, p.y - was.y) < EPS) continue;
@@ -931,7 +933,14 @@ function followAnchoredPartners(tabId, spotsBefore) {
       if (!q || Math.hypot(q.x - p.x, q.y - p.y) < EPS) continue;
       const h = memberHandle(ts, q);
       const inst = ts.instances?.[q.layer];
-      if (h < 0 || !inst) continue;
+      if (!inst) continue;
+      if (h < 0) {
+        let layerMoved = movedLayers.get(q.layer);
+        if (!layerMoved) { layerMoved = { whole: false, handles: new Set() }; movedLayers.set(q.layer, layerMoved); }
+        bendArm(ts, q, p.x - q.x, p.y - q.y, layerMoved);
+        refreshPoints(ts);
+        continue;
+      }
       const xform = figure.layers[q.layer]?.transform || null;
       const now = applyTransform(xform, inst.params.points[h]);
       moveFollowerHandle(inst, h, xform, p.x - now.x, p.y - now.y);
@@ -1059,13 +1068,8 @@ export function followOrStop(tabId, layerIndex, snapshot, start, drivenHandle = 
   // group is carried. A frame in the group moves with it (12 December).
   // 13 December (Barry: "a press on a free handle moves only that handle"): the group is carried only when the
   // pressed handle is itself welded. A free handle that pulls a weld apart is stopped below, not carried.
-  if (delta && !Array.isArray(layerIndex) && handleIsWelded(figure, layerIndex, drivenHandle)) {
-    restoreTrial(tabState, start.state);
-    for (const li of weldedGroupLayers(figure, layerIndex)) translateWholeLayer(figure, li, delta.dx, delta.dy);
-    refreshPoints(tabState);
-    redrawFigure(tabId);
-    return "";
-  }
+  // 14 December (Barry: dragging an end point lengthens its arm and the line it is welded to; nothing is carried):
+  // the handle's move stands and the welds follow it (propagateAfterChange above).
   // 14 December (Barry: a move is not refused; a weld it pulls apart shows as broken): the move stands.
   refreshPoints(tabState);
   redrawFigure(tabId);
