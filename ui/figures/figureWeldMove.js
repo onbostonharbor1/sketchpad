@@ -36,6 +36,7 @@ import { EPS, pointByN, weldOf, apartPoints } from "./figureWeldModel.js";
 // circular import, but it is fine: redrawFigure is only used inside a
 // function body, well after every module has finished loading.
 import { redrawFigure } from "./figureDraw.js";
+import { lengthenRectangleSide } from "./figureRectangleSide.js";
 
 // A point counts as moved when it is further than this from where it was known to be.
 const MOVED = 0.001;
@@ -196,11 +197,37 @@ function placeOn(tabState, point, x, y) {
     return true;
   }
   const arm = straightArm(instance, point);
+  if (arm && placeOnRectangleSide(tabState, point, arm, x, y)) return true;
   const plan = bendPlan(tabState, point.layer, arm, point.i, { x, y }, point.n);
   if (!plan) return false;
   setHandle(instance, plan.h, xform, plan.to.x, plan.to.y);
   return true;
 } // end placeOn
+
+
+/* ------------------------------------------------------------
+   placeOnRectangleSide(tabState, point, arm, x, y): a point on one side of a
+   rectangle is moved to (x, y) by lengthening that side (figureRectangleSide.js).
+   Ticked Rectangular: the side and its opposite side move together. Unticked:
+   only the corner at the moving end moves. Returns false when the point is not
+   on a rectangle's side, so the caller uses the bend rule instead.
+   ------------------------------------------------------------ */
+function placeOnRectangleSide(tabState, point, arm, x, y) {
+  const layer = tabState.figure.layers[point.layer];
+  const instance = tabState.instances?.[point.layer];
+  if (!layer || layer.id !== "rectangle" || !instance) return false;
+  const ia = findHandleIndex(instance, arm.a);
+  const ib = findHandleIndex(instance, arm.b);
+  if (ia < 0 || ib < 0) return false;
+  const k = ib === (ia + 1) % 4 ? ia : ib;           // the side runs from corner k to corner k + 1
+  const xform = layer.transform || null;
+  const before = instance.params.points.map((q) => applyTransform(xform, q));
+  const after = lengthenRectangleSide(before, k, { x, y }, instance.params.rectangular !== false);
+  after.forEach((q, h) => {
+    if (q.x !== before[h].x || q.y !== before[h].y) setHandle(instance, h, xform, q.x, q.y);
+  });
+  return true;
+} // end placeOnRectangleSide
 
 
 /* ------------------------------------------------------------
