@@ -3,7 +3,8 @@
     "filename": "linkedCircles",
     "path": "linkedCircles.js",
     "title": "Linked Circles",
-    "status": ""
+    "status": "",
+    "notInFigures": true
   },
   {
     "filename": "mysticRose",

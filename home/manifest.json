@@ -60,6 +60,12 @@
     "status": "Queue"
   },
   {
+    "file": "foo",
+    "path": "/figures/test/foo.json",
+    "title": "foobar",
+    "status": "new"
+  },
+  {
     "file": "generativeModulated",
     "path": "/gallery/Scripts/Elliptical/generativeModulated.js",
     "title": "generativeModulated.js",
@@ -250,12 +256,6 @@
     "path": "/gallery/Scripts/Curve Stitch/weaving.js",
     "title": "weaving.js",
     "status": "favorite"
-  },
-  {
-    "file": "weldProblem",
-    "path": "/figures/test/weldProblem.json",
-    "title": "weldProblem",
-    "status": "new"
   },
   {
     "file": "whirlsInCircle",
