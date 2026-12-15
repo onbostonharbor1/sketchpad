@@ -221,7 +221,7 @@ function placeOn(tabState, point, x, y) {
 function placeOnRectangleSide(tabState, point, arm, x, y) {
   const layer = tabState.figure.layers[point.layer];
   const instance = tabState.instances?.[point.layer];
-  if (!layer || layer.id !== "rectangle" || !instance) return false;
+  if (!layer || !isRectangle(layer) || !instance) return false;
   const ia = findHandleIndex(instance, arm.a);
   const ib = findHandleIndex(instance, arm.b);
   if (ia < 0 || ib < 0) return false;
@@ -401,6 +401,13 @@ export function weldDragStep(tabId, n, dx, dy) {
 } // end weldDragStep
 
 
+/* isRectangle(layer): a figure layer that is a rectangle, the registry shape
+   (rectangle) or the Rectangle artifact (scaffoldRectangle). Both have params.rectangular. */
+function isRectangle(layer) {
+  return layer.id === "rectangle" || layer.id === "scaffoldRectangle";
+} // end isRectangle
+
+
 /* ------------------------------------------------------------
    movesAsWhole(tabState, layerIndex): when a drag on a weld moves this welded
    layer as a whole. A rectangle moves whole when Rectangular is ticked (Barry,
@@ -410,7 +417,7 @@ export function weldDragStep(tabId, n, dx, dy) {
 function movesAsWhole(tabState, layerIndex) {
   const layer = tabState.figure.layers[layerIndex];
   if (!layer) return false;
-  if (layer.id === "rectangle") return tabState.instances?.[layerIndex]?.params.rectangular !== false;
+  if (isRectangle(layer)) return tabState.instances?.[layerIndex]?.params.rectangular !== false;
   return layer.rigid !== false;
 } // end movesAsWhole
 
