@@ -42,7 +42,8 @@
     "build:static": "node scripts/buildStatic.mjs",
     "pixels:save": "node tests/pixelShots.mjs",
     "pixels:compare": "node tests/pixelCompare.mjs",
-    "time:startup": "node tests/timeStartup.mjs"
+    "time:startup": "node tests/timeStartup.mjs",
+    "test:welds": "node --no-warnings tests/welds.mjs"
   },
   "dependencies": {
     "jquery": "^3.7.1",
