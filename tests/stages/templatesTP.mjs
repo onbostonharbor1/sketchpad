@@ -152,7 +152,8 @@ export async function run({ page, problems, newFigure }) {
     const { weldAtClick } = await import("/ui/figures/figureWelds.js");
     const { chosenLayerCrossings } = await import("/ui/figures/figureMagic.js");
     const { snapToTemplates } = await import("/ui/figures/figureNails.js");
-    const { armsOf, pointByN } = await import("/ui/figures/figurePoints.js").then(async (m) => ({ ...m, ...(await import("/ui/figures/figureWeldModel.js")) }));
+    const { armsOf } = await import("/ui/figures/figurePoints.js");
+    const { pointByN } = await import("/ui/figures/figureWeldModel.js");
     const { toggleGroupLayer } = await import("/ui/figures/figureCentroid.js");
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];

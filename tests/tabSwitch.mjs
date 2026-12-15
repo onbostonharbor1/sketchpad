@@ -1201,7 +1201,7 @@ if (!sentSave || sentSave.requestName !== "saveFigure" || sentSave.payload.categ
   const caught = await page.evaluate(async (fig) => {
     const { checkFigureFormat } = await import("/ui/figures/figureModel.js");
     const good = checkFigureFormat(fig).length === 0;
-    const bad = structuredClone(fig); bad.layers[0].role = "bogus"; bad.points[0].layer = 9; bad.format = 2;
+    const bad = structuredClone(fig); if (bad.layers && bad.layers[0]) bad.layers[0].role = "bogus"; if (bad.points && bad.points[0]) bad.points[0].layer = 9; bad.format = 2;
     return { good, badCount: checkFigureFormat(bad).length };
   }, f);
   if (!caught.good || caught.badCount !== 3) problems.push("[format] checkFigureFormat: " + JSON.stringify(caught));

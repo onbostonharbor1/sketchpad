@@ -400,7 +400,7 @@ export function weldDragStep(tabId, n, dx, dy) {
 
 /* isRectangle(layer): a figure layer that is a rectangle, the registry shape
    (rectangle) or the Rectangle artifact (scaffoldRectangle). Both have params.rectangular. */
-function isRectangle(layer) {
+export function isRectangle(layer) {
   return layer.id === "rectangle" || layer.id === "scaffoldRectangle";
 } // end isRectangle
 
