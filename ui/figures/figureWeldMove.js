@@ -110,7 +110,7 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, rotateTransformAbout,
          scaleTransformAbout, fitMap, mapTransform } from "/draw/drawTransform.js";
-import { refreshPoints, armsOf } from "./figurePoints.js";
+import { refreshPoints } from "./figurePoints.js";
 import { EPS, pointByN, weldOf, unmetWelds, apartPoints } from "./figureWeldModel.js";
 import { layerLabel } from "./figureModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
@@ -934,28 +934,6 @@ function followAnchoredPartners(tabId, spotsBefore) {
 } // end followAnchoredPartners
 
 
-/* slideAnchoredMembers(ts, weld, dx, dy): an anchored member of a dragged weld (a point on a straight arm, such as a
-   scaffold's side) slides along its arm toward where the drag puts it, so it stays on the line (14 December: a weld
-   is a shared point, and a point welded to a line stays on it). Its t is the drag's target projected onto the arm,
-   clamped to the arm's own run. An arm of nodes (points array) keeps its t. */
-function slideAnchoredMembers(ts, weld, dx, dy) {
-  for (const m of weld.members) {
-    const point = pointByN(ts.figure, m.n);
-    if (!point || point.kind !== "anchored") continue;
-    const arm = armsOf(ts.instances?.[point.layer]).find((a) => a.id === point.arm);
-    if (!arm || arm.points) continue;
-    const xform = ts.figure.layers[point.layer]?.transform || null;
-    const a = applyTransform(xform, arm.a);
-    const b = applyTransform(xform, arm.b);
-    const len2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
-    if (len2 < EPS) continue;
-    const u = ((point.x + dx - a.x) * (b.x - a.x) + (point.y + dy - a.y) * (b.y - a.y)) / len2;
-    point.t = Math.min(Math.max(u, arm.from / arm.steps), arm.to / arm.steps);
-  }
-  refreshPoints(ts);
-} // end slideAnchoredMembers
-
-
 export function weldDragStep(tabId, n, dx, dy) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts) return "";
@@ -963,8 +941,6 @@ export function weldDragStep(tabId, n, dx, dy) {
   const spotsBefore = anchoredSpots(figure);
   const pointsBefore = new Map(figure.points.map((p) => [p.n, { x: p.x, y: p.y }]));
   moveWeldPointAlone(tabId, n, dx, dy);
-  const weld = weldOf(figure, n);
-  if (weld) slideAnchoredMembers(ts, weld, dx, dy);
   followAnchoredPartners(tabId, spotsBefore);
   // 14 December (Barry: the arms welded to a moved point move with it; that is what a weld is): every other weld of
   // a point that moved is walk-followed, as a handle drag is (propagateAfterChange). The move is never put back.
