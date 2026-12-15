@@ -402,6 +402,14 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
       const didMove = moveDiscOnto(tabId, point, spot.x, spot.y, { bend });
       refreshPoints(tabState);
+      // 14 December (WELD-DEBUG log): the move itself can shift the anchor by a pixel or two (the parabola's corner
+      // follows its arms). Aim once more, at where the anchor is now, so the two points meet.
+      const anchorAfter = pointByN(figure, anchorN);
+      const moved = pointByN(figure, point.n);
+      if (anchorAfter && moved && Math.hypot(moved.x - anchorAfter.x, moved.y - anchorAfter.y) >= 0.5) {
+        moveDiscOnto(tabId, moved, anchorAfter.x, anchorAfter.y, { bend });
+        refreshPoints(tabState);
+      }
       createOrJoinWeld(figure, anchorN, point.n);
       console.log("WELD-DEBUG comer layer " + c.layer + " point " + point.n + " bend " + bend +
                   " moveDiscOnto " + didMove + " target " + Math.round(spot.x) + "," + Math.round(spot.y) +
