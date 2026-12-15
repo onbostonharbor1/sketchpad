@@ -980,6 +980,18 @@ export function weldDragStep(tabId, n, dx, dy) {
 } // end weldDragStep
 
 
+/* weldGrabMember(tabState, weld): the member a press on a weld grabs. A member whose spot has handles of its
+   layer (a parabola's end point, say) is grabbed first, so the handle moves; a member on a bare arm (a rectangle's
+   side) has none, and dragging it would move nothing. Falls back to the first member (14 December). */
+export function weldGrabMember(tabState, weld) {
+  for (const m of weld.members) {
+    const point = pointByN(tabState.figure, m.n);
+    if (point && handlesAtPoint(tabState, point).length) return m;
+  }
+  return weld.members[0];
+} // end weldGrabMember
+
+
 /* handlesAtPoint(tabState, point): the indices of the handles of point's layer that sit at the point's spot (an
    anchored point is on an arm; a Parabola's corner has two handles at one spot), or []. */
 function handlesAtPoint(tabState, point) {

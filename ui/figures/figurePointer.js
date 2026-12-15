@@ -92,7 +92,7 @@ import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep } from "./figureWeldMove.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep, weldGrabMember } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -561,8 +561,9 @@ export function activateFigureInput(tabId, redraw) {
       const weld = weldAt(ts, m.x, m.y, WELD_REACH);
       if (weld) {
         take();
-        selectPoint(ts, weld.members[0].n);
-        drag = { tabId, mode: "group", n: weld.members[0].n, layer: weld.members[0].layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        const grab = weldGrabMember(ts, weld);
+        selectPoint(ts, grab.n);
+        drag = { tabId, mode: "group", n: grab.n, layer: grab.layer, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }
