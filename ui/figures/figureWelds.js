@@ -81,7 +81,7 @@ import { addAnchoredPoint, addHandlePoint, armsOf, armPoint, refreshPoints, dele
 import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, weldIsMet } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
          bendCost, heldElsewhere, bringWithinLayer, memberHandle, whyNoBend } from "./figureWeldMove.js";
-import { linesNear, nearestNailOnArm, layersTopFirst } from "./figureNails.js";
+import { linesNear, nearestNailOnArm, layersTopFirst, snapToTemplates } from "./figureNails.js";
 import { layerLabel } from "./figureModel.js";
 import { rememberCopy } from "./figureUndo.js";
 // figureDraw.js imports figureWeldMarks.js, not this file, so this is
@@ -387,7 +387,10 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const start       = trialState(figure);
 
   const tryJoin = (plan, bend) => {
-    const at = plan.at;
+    // 14 December (Barry: a weld snaps to a template): the weld spot is the template point nearest the click, when
+    // one is in reach (snapToTemplates), so every join lands on the same spot.
+    const anchorLayer = plan.anchor ? plan.anchor.layer : (pointByN(figure, plan.anchorN)?.layer ?? -1);
+    const at = snapToTemplates(tabState, anchorLayer, plan.at) || plan.at;
     const anchorN = plan.anchorN ?? pointOnNail(figure, plan.anchor.layer, plan.anchor.arm, plan.anchor.i, at).n;
     for (const c of plan.comers) {
       const q     = (bend && bendingNail(tabState, c, at)) || nailNear(c, at);
