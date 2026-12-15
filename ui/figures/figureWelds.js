@@ -552,10 +552,19 @@ function findDropTarget(tabState, layerIndex, h, at, skip = null) {
    `at` (canvas space), would weld to something. The alignment grid gives
    way to such a target (alignmentGrid.js). */
 export function hasWeldTargetNear(tabId, layerIndex, h, at) {
-  const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || !tabState.figure) return false;
-  return !!findDropTarget(tabState, layerIndex, h, at, travellingHandles(tabState, layerIndex, h));
+  return weldTargetSpotNear(tabId, layerIndex, h, at) !== null;
 } // end hasWeldTargetNear
+
+
+/* weldTargetSpotNear(tabId, layerIndex, h, at): the spot {x, y} of the weld target near `at` that handle h would
+   weld to, or null. 14 December (Barry: the drag snap comes first): the handle snaps to this spot while dragged, so
+   the two points are together before any right-click. */
+export function weldTargetSpotNear(tabId, layerIndex, h, at) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return null;
+  const target = findDropTarget(tabState, layerIndex, h, at, travellingHandles(tabState, layerIndex, h));
+  return target ? { x: target.x, y: target.y } : null;
+} // end weldTargetSpotNear
 
 
 /* travellingHandles: the handles sitting on handle h of layer layerIndex

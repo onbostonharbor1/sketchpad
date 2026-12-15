@@ -73,7 +73,7 @@ import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
 import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta } from "./figureWeldMove.js";
-import { weldHandleDrop, hasWeldTargetNear } from "./figureWelds.js";
+import { weldHandleDrop, weldTargetSpotNear } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
 import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
@@ -293,7 +293,10 @@ function wireInstance(tabId, instance, layer, index) {
     const slide = frameSlideAt(uiState.figures.tabs[tabId], index, h, at);
     instance.frameSlide = slide;
     if (slide) return { x: slide.x, y: slide.y };
-    if (hasWeldTargetNear(tabId, index, h, at)) return at;
+    // 14 December (Barry: the drag snap brings the points together before any weld): a weld target near the mouse is
+    // the spot the handle snaps to, not the raw mouse position.
+    const weldSpot = weldTargetSpotNear(tabId, index, h, at);
+    if (weldSpot) return weldSpot;
     const onTemplate = snapToTemplates(uiState.figures.tabs[tabId], index, at);
     if (onTemplate) return onTemplate;
     return snapToAlignmentGrid(uiState.figures.tabs[tabId], at);
