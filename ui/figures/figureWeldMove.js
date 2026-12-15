@@ -190,12 +190,6 @@ function bendPlan(tabState, layerIndex, arm, i, at, skipN) {
 function placeOn(tabState, point, x, y) {
   const instance = tabState.instances?.[point.layer];
   if (!instance) return false;
-  // A layer that moves whole (a ticked rectangle) moves by the same amount,
-  // not by one handle, so its shape cannot be skewed.
-  if (movesAsWhole(tabState, point.layer)) {
-    translateWholeLayer(tabState.figure, point.layer, x - point.x, y - point.y);
-    return true;
-  }
   const xform = tabState.figure.layers[point.layer]?.transform || null;
   const h = memberHandle(tabState, point);
   if (h >= 0) {
@@ -278,12 +272,12 @@ export function snapshotWeldMembers(figure, layerIndex) {
    weld still out of place then is left broken; nothing is refused.
    before: each welded point's spot before the change ({ n -> {x, y} }).
    ------------------------------------------------------------ */
-function settle(tabState, before) {
+function settle(tabState, before, { whole = false, moved = [] } = {}) {
   const figure = tabState.figure;
   const known  = new Map(before);
   const queue  = [];
   const queued = new Set();
-  const wholeMoved = new Set();                        // layers moved whole in this settle
+  const wholeMoved = new Set(moved);                   // layers already moved whole in this drag step
 
   // Refresh every point from the arrays, then queue each point whose spot
   // differs from the one it was last known at.
@@ -315,13 +309,15 @@ function settle(tabState, before) {
       if (m.n === n) continue;
       const q = pointByN(figure, m.n);
       if (!q || dist(q, src) <= EPS) continue;
-      // A layer that moves whole is translated once per settle, not once per weld:
-      // a second translation would move the other welds' points again.
-      if (movesAsWhole(tabState, q.layer)) {
+      // During a weld drag, a layer that moves whole (a ticked rectangle) is
+      // translated once, not handle by handle, so its shape cannot be skewed.
+      if (whole && movesAsWhole(tabState, q.layer)) {
         if (wholeMoved.has(q.layer)) continue;
         wholeMoved.add(q.layer);
+        translateWholeLayer(figure, q.layer, src.x - q.x, src.y - q.y);
+      } else {
+        placeOn(tabState, q, src.x, src.y);
       }
-      placeOn(tabState, q, src.x, src.y);
       placed++;
       scan();
     }
@@ -394,8 +390,9 @@ export function weldDragStep(tabId, n, dx, dy) {
     moved.add(m.layer);
   }
   refreshPoints(ts);
-  placeOn(ts, point, point.x + dx, point.y + dy);
-  settle(ts, before);
+  if (movesAsWhole(ts, point.layer)) translateWholeLayer(figure, point.layer, dx, dy);
+  else placeOn(ts, point, point.x + dx, point.y + dy);
+  settle(ts, before, { whole: true, moved: [...moved] });
   redrawFigure(tabId);
   return "";
 } // end weldDragStep
