@@ -92,7 +92,7 @@ import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep, weldGrabMember } from "./figureWeldMove.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -549,7 +549,10 @@ export function activateFigureInput(tabId, redraw) {
 
     // A press on a handle of the chosen layer is left to the interactor (a handle drag, which lengthens its arm)
     // before the weld disc is considered. A welded end point is a handle, so it is dragged this way.
-    if (!e.altKey && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
+    // A welded corner of a ticked Rectangular rectangle goes to the weld drag (below), which moves the whole rectangle.
+    const heldWeld = e.altKey ? null : weldAt(ts, m.x, m.y, WELD_REACH);
+    const wholeWeld = heldWeld ? movesAsWhole(ts, weldGrabMember(ts, heldWeld).layer) : false;
+    if (!e.altKey && !wholeWeld && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
       if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
       return;
     }

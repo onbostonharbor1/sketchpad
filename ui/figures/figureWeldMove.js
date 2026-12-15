@@ -411,7 +411,7 @@ function isRectangle(layer) {
    15 December); other layers when Rigid is not unticked. Unticked: only the
    welded point moves.
    ------------------------------------------------------------ */
-function movesAsWhole(tabState, layerIndex) {
+export function movesAsWhole(tabState, layerIndex) {
   const layer = tabState.figure.layers[layerIndex];
   if (!layer) return false;
   if (isRectangle(layer)) return tabState.instances?.[layerIndex]?.params.rectangular !== false;
