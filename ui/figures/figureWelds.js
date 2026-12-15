@@ -392,14 +392,19 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     const anchorLayer = plan.anchor ? plan.anchor.layer : (pointByN(figure, plan.anchorN)?.layer ?? -1);
     const at = snapToTemplates(tabState, anchorLayer, plan.at) || plan.at;
     const anchorN = plan.anchorN ?? pointOnNail(figure, plan.anchor.layer, plan.anchor.arm, plan.anchor.i, at).n;
+    // 14 December (found with the WELD-DEBUG log): the spot to join is where the anchor point is now, not the click's
+    // snapped spot. A welded corner can sit a pixel off the snapped spot (its arms hold it), and a join that aims at
+    // the snapped spot misses it by that pixel and is refused.
+    const anchorNow = pointByN(figure, anchorN);
+    const spot = anchorNow ? { x: anchorNow.x, y: anchorNow.y } : at;
     for (const c of plan.comers) {
-      const q     = (bend && bendingNail(tabState, c, at)) || nailNear(c, at);
+      const q     = (bend && bendingNail(tabState, c, spot)) || nailNear(c, spot);
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
-      const didMove = moveDiscOnto(tabId, point, at.x, at.y, { bend });
+      const didMove = moveDiscOnto(tabId, point, spot.x, spot.y, { bend });
       refreshPoints(tabState);
       createOrJoinWeld(figure, anchorN, point.n);
       console.log("WELD-DEBUG comer layer " + c.layer + " point " + point.n + " bend " + bend +
-                  " moveDiscOnto " + didMove + " target " + Math.round(at.x) + "," + Math.round(at.y) +
+                  " moveDiscOnto " + didMove + " target " + Math.round(spot.x) + "," + Math.round(spot.y) +
                   " now " + Math.round(point.x) + "," + Math.round(point.y));
     }
     // A point at a Parabola's corner takes the corner's other handle in too, or
