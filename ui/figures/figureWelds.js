@@ -392,9 +392,12 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     for (const c of plan.comers) {
       const q     = (bend && bendingNail(tabState, c, at)) || nailNear(c, at);
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
-      moveDiscOnto(tabId, point, at.x, at.y, { bend });
+      const didMove = moveDiscOnto(tabId, point, at.x, at.y, { bend });
       refreshPoints(tabState);
       createOrJoinWeld(figure, anchorN, point.n);
+      console.log("WELD-DEBUG comer layer " + c.layer + " point " + point.n + " bend " + bend +
+                  " moveDiscOnto " + didMove + " target " + Math.round(at.x) + "," + Math.round(at.y) +
+                  " now " + Math.round(point.x) + "," + Math.round(point.y));
     }
     // A point at a Parabola's corner takes the corner's other handle in too, or
     // the weld would pull the object's own corner apart (cornerPartners).
@@ -407,6 +410,11 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     // 14 December (Barry: no refusal without a real problem): a right-click weld is made when its points meet. A
     // weld that the join leaves apart elsewhere is not refused here; it shows as broken.
     const together = weldIsMet(figure, weldOf(figure, anchorN));
+    console.log("WELD-DEBUG together " + together + " members " +
+                JSON.stringify(weldOf(figure, anchorN).members.map((m) => {
+                  const p = pointByN(figure, m.n);
+                  return p ? { n: m.n, layer: p.layer, kind: p.kind, x: Math.round(p.x), y: Math.round(p.y) } : { n: m.n };
+                })));
     return together ? anchorN : null;
   };
 
