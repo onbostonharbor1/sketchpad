@@ -190,6 +190,12 @@ function bendPlan(tabState, layerIndex, arm, i, at, skipN) {
 function placeOn(tabState, point, x, y) {
   const instance = tabState.instances?.[point.layer];
   if (!instance) return false;
+  // A layer that moves whole (a ticked rectangle) moves by the same amount,
+  // not by one handle, so its shape cannot be skewed.
+  if (movesAsWhole(tabState, point.layer)) {
+    translateWholeLayer(tabState.figure, point.layer, x - point.x, y - point.y);
+    return true;
+  }
   const xform = tabState.figure.layers[point.layer]?.transform || null;
   const h = memberHandle(tabState, point);
   if (h >= 0) {
@@ -277,6 +283,7 @@ function settle(tabState, before) {
   const known  = new Map(before);
   const queue  = [];
   const queued = new Set();
+  const wholeMoved = new Set();                        // layers moved whole in this settle
 
   // Refresh every point from the arrays, then queue each point whose spot
   // differs from the one it was last known at.
@@ -308,6 +315,12 @@ function settle(tabState, before) {
       if (m.n === n) continue;
       const q = pointByN(figure, m.n);
       if (!q || dist(q, src) <= EPS) continue;
+      // A layer that moves whole is translated once per settle, not once per weld:
+      // a second translation would move the other welds' points again.
+      if (movesAsWhole(tabState, q.layer)) {
+        if (wholeMoved.has(q.layer)) continue;
+        wholeMoved.add(q.layer);
+      }
       placeOn(tabState, q, src.x, src.y);
       placed++;
       scan();
@@ -376,7 +389,7 @@ export function weldDragStep(tabId, n, dx, dy) {
 
   const moved = new Set([point.layer]);
   for (const m of weld.members) {
-    if (moved.has(m.layer) || figure.layers[m.layer]?.rigid === false) continue;
+    if (moved.has(m.layer) || !movesAsWhole(ts, m.layer)) continue;
     translateWholeLayer(figure, m.layer, dx, dy);
     moved.add(m.layer);
   }
@@ -386,6 +399,20 @@ export function weldDragStep(tabId, n, dx, dy) {
   redrawFigure(tabId);
   return "";
 } // end weldDragStep
+
+
+/* ------------------------------------------------------------
+   movesAsWhole(tabState, layerIndex): when a drag on a weld moves this welded
+   layer as a whole. A rectangle moves whole when Rectangular is ticked (Barry,
+   15 December); other layers when Rigid is not unticked. Unticked: only the
+   welded point moves.
+   ------------------------------------------------------------ */
+function movesAsWhole(tabState, layerIndex) {
+  const layer = tabState.figure.layers[layerIndex];
+  if (!layer) return false;
+  if (layer.id === "rectangle") return tabState.instances?.[layerIndex]?.params.rectangular !== false;
+  return layer.rigid !== false;
+} // end movesAsWhole
 
 
 /* ------------------------------------------------------------
