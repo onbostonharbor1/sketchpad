@@ -969,19 +969,8 @@ export function weldDragStep(tabId, n, dx, dy) {
     }
     refreshPoints(ts);
   }
-  // 14 December (Barry: the point's movement is assigned to the other object it belongs to): a welded point that sits
-  // on another layer's line (anchored) moves that layer with the drag, if the layer's Rigid move box is ticked.
-  const draggedLayer = pointByN(figure, n)?.layer;
-  const weld = weldOf(figure, n);
-  const movedLayers = new Set();
-  for (const m of weld ? weld.members : []) {
-    const point = pointByN(figure, m.n);
-    if (!point || point.kind !== "anchored" || point.layer === draggedLayer || movedLayers.has(point.layer)) continue;
-    if (figure.layers[point.layer]?.rigid === false) continue;
-    movedLayers.add(point.layer);
-    translateWholeLayer(figure, point.layer, dx, dy);
-  }
-  if (movedLayers.size) refreshPoints(ts);
+  // 14 December (Barry: only the welded point moves; the rectangle is not translated): no other layer is moved as a
+  // whole here. The welded partners follow their points below.
   followAnchoredPartners(tabId, spotsBefore);
   // 14 December (Barry: the arms welded to a moved point move with it; that is what a weld is): every other weld of
   // a point that moved is walk-followed, as a handle drag is (propagateAfterChange). The move is never put back.
