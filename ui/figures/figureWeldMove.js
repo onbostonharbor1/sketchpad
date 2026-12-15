@@ -980,7 +980,9 @@ export function weldDragStep(tabId, n, dx, dy) {
   // 14 December (Barry: the arms welded to a moved point move with it; that is what a weld is): every other weld of
   // a point that moved is walk-followed, as a handle drag is (propagateAfterChange). The move is never put back.
   const point = pointByN(figure, n);
-  if (point) propagateAfterChange(tabId, point.layer, pointsBefore);
+  // 14 December (Barry: the rectangle's weld point moved with its rigid layer while the parabola end stayed behind):
+  // the layers carried by a rigid move drive the walk as well.
+  if (point) propagateAfterChange(tabId, [point.layer, ...carried], pointsBefore);
   return "";
 } // end weldDragStep
 
