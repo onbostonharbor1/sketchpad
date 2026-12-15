@@ -627,9 +627,30 @@ function bendArm(tabState, point, dx, dy, layerMoved) {
   for (const move of plan.moves) {
     moveFollowerHandle(instance, move.h, xform, move.dx, move.dy);
     layerMoved.handles.add(move.h);
+    // 14 December (Barry: with Rectangular ticked the other sides must follow so it stays a rectangle): the bent
+    // corner's two neighbours are set so the sides at it stay square, whatever else moved in this pass.
+    if (instance.params.rectangular !== false && instance.params.points?.length === 4) {
+      keepRightAngles(instance.params.points, move.h);
+    }
   }
   return true;
 } // end bendArm
+
+
+/* keepRightAngles(points, h): a four-corner rectangle, corners 0..3 in order, sides 0..3 (side s joins corners s and
+   s+1). Side 0 and side 2 run across, sides 1 and 3 run up and down. Moving corner h, the corner across the side that
+   runs across from it takes its height, and the corner across the side that runs up and down takes its width
+   (14 December). Points are object space. */
+function keepRightAngles(points, h) {
+  const next = (h + 1) % 4, prev = (h + 3) % 4;
+  if (h % 2 === 0) {
+    points[next].y = points[h].y;
+    points[prev].x = points[h].x;
+  } else {
+    points[next].x = points[h].x;
+    points[prev].y = points[h].y;
+  }
+} // end keepRightAngles
 
 
 /* ============================================================
