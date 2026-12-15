@@ -261,6 +261,11 @@ function moveFollowerHandle(instance, idx, xform, dx, dy) {
   const canvasPt = applyTransform(xform, obj);
   const moved = inverseTransform(xform, canvasPt.x + dx, canvasPt.y + dy);
   instance.params.points[idx] = { x: moved.x, y: moved.y };
+  // 14 December (Barry: with Rectangular ticked a rectangle stays square whichever of its corners the walk moves):
+  // every walk move of a corner of a ticked four-corner rectangle sets the corner's neighbours (keepRightAngles).
+  if (instance.params.rectangular !== false && instance.params.points.length === 4) {
+    keepRightAngles(instance.params.points, idx);
+  }
   if (typeof instance.update === "function") instance.update(instance.params);
   return true;
 } // end moveFollowerHandle
@@ -627,11 +632,6 @@ function bendArm(tabState, point, dx, dy, layerMoved) {
   for (const move of plan.moves) {
     moveFollowerHandle(instance, move.h, xform, move.dx, move.dy);
     layerMoved.handles.add(move.h);
-    // 14 December (Barry: with Rectangular ticked the other sides must follow so it stays a rectangle): the bent
-    // corner's two neighbours are set so the sides at it stay square, whatever else moved in this pass.
-    if (instance.params.rectangular !== false && instance.params.points?.length === 4) {
-      keepRightAngles(instance.params.points, move.h);
-    }
   }
   return true;
 } // end bendArm
