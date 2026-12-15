@@ -116,13 +116,30 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
+  // Sealed (15 December): the layer's shape cannot change; only its own
+  // transform moves it. Shown in the strip as a square. Undoable.
+  const sealedItem = {
+    label:    (layer && layer.sealed ? "✓ " : "") + "Sealed",
+    disabled: !layer,
+    tooltip:  "Ticked: the shape is fixed. It moves only by its own turn, move and size.",
+    onClick:  () => {
+      const ts = uiState.figures.tabs[tabId];
+      const l  = ts?.figure?.layers[ts.figure.activeLayer];
+      if (!l) return;
+      rememberForUndo(tabId);
+      l.sealed = !l.sealed;
+      redrawFigure(tabId);
+    }
+  };
+
   return [
     { heading: layer ? "Layer " + layerLabel(figure, layerIndex) + " · " + layerName : "No layer chosen" },
     colorItem,
     breakApartItem,
     deleteItem,
     lockItem,
-    rigidItem
+    rigidItem,
+    sealedItem
   ];
 
 } // end getLayerMenuItems

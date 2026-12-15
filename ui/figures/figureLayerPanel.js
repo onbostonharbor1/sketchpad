@@ -106,7 +106,8 @@ export function renderLayerPanel(tabId) {
 
       const num = document.createElement("span");
       num.className = "figure-layer-number";
-      num.textContent = layerLabel(figure, i);
+      // A sealed layer shows a square before its label (15 December).
+      num.textContent = (layer.sealed ? "■ " : "") + layerLabel(figure, i);
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
