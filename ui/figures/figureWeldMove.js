@@ -111,7 +111,7 @@ import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, rotateTransformAbout,
          scaleTransformAbout, fitMap, mapTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
-import { EPS, pointByN, weldOf, unmetWelds, apartPoints, newlyApart } from "./figureWeldModel.js";
+import { EPS, pointByN, weldOf, unmetWelds, apartPoints } from "./figureWeldModel.js";
 import { layerLabel } from "./figureModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
@@ -937,16 +937,12 @@ function followAnchoredPartners(tabId, spotsBefore) {
 export function weldDragStep(tabId, n, dx, dy) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts) return "";
-  const figure = ts.figure;
-  const start = trialState(figure);
-  const apartBefore = apartPoints(figure);
-  const spotsBefore = anchoredSpots(figure);
+  const spotsBefore = anchoredSpots(ts.figure);
   moveWeldPointAlone(tabId, n, dx, dy);
   followAnchoredPartners(tabId, spotsBefore);
-  if (!newlyApart(figure, apartBefore)) return "";
-  restoreTrial(ts, start);
-  refreshPoints(ts);
-  return "Stopped: moving this would pull a weld apart.";
+  // 14 December (Barry: let it break and see it, rather than refuse a move without knowing what it refuses): the
+  // move is never put back. A weld that is now apart shows as broken and is fixed where it breaks.
+  return "";
 } // end weldDragStep
 
 
