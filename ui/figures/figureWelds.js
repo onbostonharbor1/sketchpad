@@ -281,7 +281,6 @@ function joinWithinObject(tabId, near, radius) {
 
     const undoCopy    = structuredClone(figure);
     const trial       = trialState(figure);
-    const apartBefore = apartPoints(figure);
     const stayN = pointOnNail(figure, li, stayArm, stayNail.i, stayNail).n;
     const come  = pointOnNail(figure, li, comeArm, comeNail.i, comeNail);
     const stayPoint = pointByN(figure, stayN);
@@ -293,8 +292,9 @@ function joinWithinObject(tabId, near, radius) {
                      Math.hypot(stayNow.x - at.x, stayNow.y - at.y) <= 0.5 &&
                      Math.hypot(comeNow.x - at.x, comeNow.y - at.y) <= 0.5;
     if (together) createOrJoinWeld(figure, stayN, come.n);
-    const apart = newlyApart(figure, apartBefore);
-    if (!together || apart) {
+    // 14 December (Barry: a join is legitimate when the two points meet, even if it bends the object): no refusal
+    // for a weld that the join leaves apart elsewhere.
+    if (!together) {
       restoreTrial(tabState, trial);
       redrawFigure(tabId);
       return { message: comeArm.points ? SAME_FIXED : SAME_REFUSED };
