@@ -78,7 +78,7 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 import { addAnchoredPoint, addHandlePoint, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
-import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, weldIsMet, apartPoints, newlyApart } from "./figureWeldModel.js";
+import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, weldIsMet } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
          bendCost, heldElsewhere, bringWithinLayer, memberHandle, whyNoBend } from "./figureWeldMove.js";
 import { linesNear, nearestNailOnArm, layersTopFirst } from "./figureNails.js";
