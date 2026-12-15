@@ -940,7 +940,28 @@ export function weldDragStep(tabId, n, dx, dy) {
   const figure = ts.figure;
   const spotsBefore = anchoredSpots(figure);
   const pointsBefore = new Map(figure.points.map((p) => [p.n, { x: p.x, y: p.y }]));
-  moveWeldPointAlone(tabId, n, dx, dy);
+  // 14 December (Barry: points move, and a weld marks where the point sits on the next object): only the grabbed
+  // handle moves by the drag. Its welded partners are then carried to its new spot by the welds (propagateAfterChange
+  // below), one object at a time, instead of each being moved by the drag as well.
+  const grabbed = pointByN(figure, n);
+  if (grabbed && grabbed.kind === "handle") {
+    moveFollowerHandle(ts.instances[grabbed.layer], grabbed.h, figure.layers[grabbed.layer]?.transform || null, dx, dy);
+    refreshPoints(ts);
+  } else if (grabbed) {
+    // An anchored grabbed point: the handles at its spot move, each to its own target (a tied corner's second handle
+    // moves through the first's update, so it is moved only the rest of the way).
+    const xform = figure.layers[grabbed.layer]?.transform || null;
+    const instance = ts.instances[grabbed.layer];
+    const aims = handlesAtPoint(ts, grabbed).map((h) => {
+      const at = applyTransform(xform, instance.params.points[h]);
+      return { h, x: at.x + dx, y: at.y + dy };
+    });
+    for (const { h, x, y } of aims) {
+      const now = applyTransform(xform, instance.params.points[h]);
+      moveFollowerHandle(instance, h, xform, x - now.x, y - now.y);
+    }
+    refreshPoints(ts);
+  }
   // 14 December (Barry: the point's movement is assigned to the other object it belongs to): a welded point that sits
   // on another layer's line (anchored) moves that layer with the drag, if the layer's Rigid move box is ticked.
   const draggedLayer = pointByN(figure, n)?.layer;
