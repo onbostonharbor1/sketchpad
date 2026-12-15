@@ -16,23 +16,8 @@ and the sections are numbered from 1.
 ## 4. Draw
 
 ## 5. Figures
-- [x] RC2 Figures, Insert Object, Shapes, Rectangle, then Commands or the layer panel: the Square tick box is there; ticking it makes the rectangle square about its corner opposite corner 1 (12 December: a check, the control is in the object file; no code change)
-- [x] Figures, Inverse Star, then Commands, Break apart (or the layer menu): the object becomes one Parabola per wedge, each a separate layer, welded at its shared radial and at the centre. The picture does not change; there is no Wedge object (IU1)
-- [x] Draw, Curve Stitch, Inverse Star: the Wedge object is gone from the library and from Insert Object; Figures' Break apart pieces are Parabolas, not Wedges (WG1)
-- [x] Draw, Shapes, Rectangle: a Rectangular tick box, ticked by default, keeps the corners at right angles. Unticked, a dragged corner moves alone and the others stay put. Square still makes the sides equal (RC3)
-- [x] Drag a weld mark (a point shared by two or more layers): every layer welded to it, directly or through other layers, moves by the same amount; bend rules apply where an arm would otherwise be pulled apart. Drag a free handle (one with no weld mark): only that handle moves, even when the template or another line is welded nearby (DS1)
-- [x] Figures: right-click a layer's number (or use the layer menu) and tick "Locked weld" with a weld selected: the weld does not slide when Alt-dragged, and Delete refuses to remove it. A plain drag still moves the welded group. Untick to unlock (WL1)
-- [x] Figures: the "Locked weld" item is in the layer menu, not the Commands panel. Greyed when no weld is selected; ticked when the selected weld is locked (WL2)
-- [x] Draw, open an object, caption menu, Edit Manifest: change the title or status, press OK: the object's card in Draw shows the new title. Cancel leaves it as it was (DE1)
-- [x] Draw, Commands: the Draw Maintenance panel holds Do not use in Figures, then Save as PNG, Save as Pattern, Save as Secondary and Delete Secondary. The caption menu no longer has the three saves or Delete Secondary. Save as Secondary is greyed on a secondary; Delete Secondary is greyed unless a secondary is open (DP1)
-- [x] Insert Object, Shapes, Rectangle (or Draw, Shapes, Rectangle): four red handles, one on each corner. Drag one: the corner opposite it stays put and the other two follow, so it stays a rectangle. Rotation (°) turns it about its middle; Square makes the sides equal with the corner opposite corner 0 moving; Steps sets the points on each side, every corner a point (RC1)
-- [x] Figures: a Rectangle, Break apart: four Lines, one side each, and each side is welded to the sides it meets at a corner (the four corners stay one point each). (BA1)
-- [x] Draw, Inverse Star: tick Bisector guide: grey lines start at the centre and bisect each wedge between two neighbouring nodes. Untick: they go. A guide is never recorded as arms and is not stitched (GD1)
-- [x] Figures, Inverse Star (or another object with a centre), Break apart: a grey Bisectors guide appears as its own layer, one bisector from the centre per wedge. Nothing is drawn for its weld. Move the object's centre point: the guide moves with it (GD2)
 - [ ] Figures, Break apart on an object with a centre: the centre weld is locked. Alt-drag does not slide it and Delete does not remove it (GD3)
 - [ ] Figures, Break apart an object, then select one piece and open the layer menu: Rigid move is ticked. Move the piece: every piece welded to it moves by the same amount. Untick Rigid move: moving that piece moves it alone. Tick again to restore (RM1)
-- [x] Draw, Shapes, Rectangle and any object with a Sweep settings or Animate button: Sweep settings and Animate are the dialog titles; Step is the menu item (MS2)
-- [x] Figures, a figure: Alt-press on a weld slides it along its line; Alt-press on a handle moves that handle as a plain press does. No other Alt action (MS3)
 - [ ] Figures, Regular Polygon, Break apart: each radial wedge is one piece, and the pieces weld where they share a radial (RP1)
 - [ ] Figures, a template (guide or frame) chosen, with objects welded to it: move, turn or resize the template with the box; the welded objects move, turn or stretch with it. A template has no weld of its own added (TM1)
 - [ ] Figures: a template is an ordinary object with a role. An object welded to a template moves, turns and resizes with it; the template also moves when the object does, as with any weld. A frame is not held back when something welded to it cannot follow. (TM2)
@@ -97,20 +82,8 @@ Still to spec (from Q4 and S4)
 - [ ] TPo Draggable alignment marks; inside an inserted template, only the handles not held by its own welds should be grabbable (now all of them are, while it is chosen)
 
 ## 7. Making categories (outside Figures)
-- [x] Draw: ask me to give an object a new category (or change one's category value): after a restart, Draw shows the new category, and Patterns has a folder of the same name (C1)
-- [x] Make a new folder in gallery/Ideabook (or gallery/Scripts) by hand with one picture (or script) in it: it appears as a category with its picture, with no manifest entry needed; delete it again (C2)
-- [x] An empty new folder in Gallery or Patterns: no card for it and no error (C3)
-- [x] Save as Pattern from an object in one of the newer Draw categories (Circles, say): it lands in Patterns, Circles (C4)
-- [x] Figures, Save As... with a new category name: a new card appears in Figures, Categories (C5)
-- [x] Utilities, Tools, Stuff, Create Category: type the number of a library, then a name: "Created. It will appear when it has its first item."; the folder is there and listed in that library's directoryRegistry.json. A name already there (any capitals) or one Windows refuses (a:b) is refused. For Draw, Patterns gets the same folder (TP13) (C6)
 
 ## 8. Patterns, Gallery and Utilities
-- [x] Utilities, Settings: the page starts with "Sketchpad build 502, 12 December 2026" (SB1)
-- [x] Utilities, Commands (Utilities Maintenance): one grey rule under Help, and no New category row (it is Create Category, in Stuff) (Z2)
-- [x] Utilities, Tools, Stuff, Write Nothing writes nothing and returns nothing: it shows "(Script executed — no HTML returned)" (Z1)
-- [x] Keep logs for (Utilities, Settings, Housekeeping; set to 7 days): a log older than 7 days goes by itself, with no button. Restart Sketchpad: old manifest and other logs are gone from utilities/logfiles. Open Utilities, Tools, Stuff, Show Logs: old error logs are gone too, unless one still has an error not yet ticked (Home, Errors). Empty the setting: nothing is deleted (LG1)
-- [x] Utilities, Tools, Thumbnails: Thumbnail size and Thumbnails on or off are there. Utilities, Settings no longer has a Thumbnails group (ST1)
-- [x] Utilities, Settings: each group (Drawing, Figures: seeing, and so on) is a heading you click to open or close. All start closed, and each stays as you left it when you switch tabs. A changed value still takes effect at once (ST2)
 
 ## 9. Help and tutorials (revised 4 December)
 
@@ -127,7 +100,6 @@ Everything still to be coded, in no particular order. A line goes when it is bui
 - [ ] Chords in Ellipse, part 2: if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look (S32)
 
 ## 12. Version 1.0
-- [x] Break apart pieces move as one, for objects not built around a centre (Parabola, Rectangle and the rest): after a break apart, moving one piece moves them all by the same amount, and a checkbox in the layer menu (normally checked) turns it off. The bisector-line rule and the centre template come with the centre-based objects first (VB1)
 - [ ] Controls as macros. A control may be { widget: "macro", type: "guides" }, filled from one table in ui/controls/builders/conventions.js; any field written beside it overrides the table's. The starting value comes from the class defaults (normally false), and params list only differences. Replaces the name-only form (truncate: true), which nothing uses. First use: the background guides (VB1). The macro's third member, kind, picks which background is drawn (not "style", which is the group macro's type). One param, guides, holds false or a kind name, so a saved file needs the key only when a background is on. Background guides never record arms, so they cannot collect nails. Open: the kind names, and whether a group macro is used at all in the first version (deferred). (VB2)
 - [ ] Test frame capability
 - [ ] Finish joined shapes scripts
