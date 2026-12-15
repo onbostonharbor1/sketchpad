@@ -59,7 +59,13 @@ function frameWeld(tabState, layerIndex, h) {
    the nearest point of its own frame, however far the mouse is. null
    when the handle is not welded to a frame.
    ------------------------------------------------------------ */
+// 14 December (Barry: the weld keeps its point number on the frame; a welded end point that moves lengthens its arm
+// and the frame's line, and the weld does not slide). Off: the handle moves freely and the weld walk bends the frame's
+// arm instead. Set true to restore the TP12 slide.
+const FRAME_SLIDE = false;
+
 export function frameSlideAt(tabState, layerIndex, h, at) {
+  if (!FRAME_SLIDE) return null;
   const fw = frameWeld(tabState, layerIndex, h);
   if (!fw || !fw.frameMember) return null;
   const figure = tabState.figure;
