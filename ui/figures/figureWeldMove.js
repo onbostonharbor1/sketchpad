@@ -674,11 +674,14 @@ export function moveDiscOnto(tabId, point, x, y, options = {}) {
   // First try (no bend): a rigid layer shifts whole, so its nail lands on the weld point
   // (Barry: "the other shifts so its nail lands on the weld point"). A handle is moved, not the layer.
   if (options.bend === false && movesAsWhole(tabState, point.layer) && memberHandle(tabState, point) < 0) {
+    // A plain shift is not settled: a weld it pulls apart stays apart, so the join
+    // sees it and tries the bend instead.
     translateWholeLayer(tabState.figure, point.layer, x - point.x, y - point.y);
     refreshPoints(tabState);
-  } else if (!placeOn(tabState, point, x, y)) {
-    return false;
+    redrawFigure(tabId);
+    return true;
   }
+  if (!placeOn(tabState, point, x, y)) return false;
   settle(tabState, before);
   redrawFigure(tabId);
   return true;
