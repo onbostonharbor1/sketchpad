@@ -1,0 +1,26 @@
+{
+  "name": "templateLine",
+  "id": "drawLine",
+  "version": 1,
+  "category": "fundamental",
+  "firstOrder": true,
+  "source": "secondary",
+  "tags": [
+    "Template"
+  ],
+  "description": "Template line: two ends and equal divisions (was scaffoldLine). Blue, to read as not stitching.",
+  "params": {
+    "pt1": { "x": 200, "y": 600 },
+    "pt2": { "x": 600, "y": 600 },
+    "midpoint": { "x": 400, "y": 600 },
+    "color": "#2f7fb5",
+    "lineWidth": 1.5,
+    "steps": 4,
+    "scale": 1,
+    "points": [
+      { "x": 200, "y": 600 },
+      { "x": 600, "y": 600 },
+      { "x": 400, "y": 600 }
+    ]
+  }
+}
