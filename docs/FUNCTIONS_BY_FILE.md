@@ -274,6 +274,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## drawRegistry/drawRegistry.js
 
 - `drawnInfrastructure` (line 71): infrastructure(): the lines Figures finds nails on.
+- `supplyInfrastructure` (line 76): utilities/artifacts/artifacts.js for the templates it registers later.
 
 ## drawRegistry/parametrics/parametrics.js
 
@@ -658,7 +659,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/draw/drawRunner.js
 
 - `drawActiveTab` (line 38): Core execution logic for the active Draw object.
-- `renderScaffoldGuides` (line 110): Renders the dashed scaffolding for the active drawing's primary arm.
+- `renderTemplateGuides` (line 110): Renders the dashed templateing for the active drawing's primary arm.
 - `setDrawSketchpad` (line 146): makes the item's subtab active and draws it.
 - `clearCanvas` (line 156): wipes the shared canvas.
 
@@ -755,19 +756,20 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureCentroid.js
 
-- `groupMembers` (line 135): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted or hidden ones.
-- `welded` (line 150): (no comment)
-- `toggleGroupLayer` (line 169): The chosen layer itself is never taken out.
-- `geometry` (line 192): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `newBoundsBox` (line 246): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 251): the geometry object, with the middles of the four sides added.
-- `sideAt` (line 260): the index of the side square within reach of (x, y), or -1 (TP1).
-- `cornerAt` (line 266): the index of the box corner within reach of (x, y), or -1.
-- `centroidHit` (line 277): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 295): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 368): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 398): Starts listening.
-- `deactivateCentroid` (line 575): Removes all four listeners with one abort.
+- `anySealed` (line 137): turn, move and uniform size only, so its stretch squares are not drawn and not hit.
+- `groupMembers` (line 141): (no comment)
+- `welded` (line 156): (no comment)
+- `toggleGroupLayer` (line 175): The chosen layer itself is never taken out.
+- `geometry` (line 198): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `newBoundsBox` (line 252): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 257): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 266): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 272): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 283): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 301): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 376): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 406): Starts listening.
+- `deactivateCentroid` (line 584): Removes all four listeners with one abort.
 
 ## ui/figures/figureDraw.js
 
@@ -799,13 +801,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figureLayerMenu.js
 
 - `getLayerMenuItems` (line 45): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
-- `openLayerMenu` (line 150): opens the layer menu at anchor.
+- `openLayerMenu` (line 152): opens the layer menu at anchor.
 
 ## ui/figures/figureLayerPanel.js
 
-- `renderLayerPanel` (line 55): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `textColorOn` (line 271): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 288): Fills the "Layer N .
+- `renderLayerPanel` (line 56): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
+- `textColorOn` (line 276): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 293): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
@@ -813,11 +815,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `insertableGroups` (line 136): The insertable objects in groups, for the Insert Object menu and the Insert...
 - `insertLayer` (line 170): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
 - `wireInstance` (line 244): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
-- `rebuildInstances` (line 320): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
-- `offsetParams` (line 356): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
-- `selectLayer` (line 390): Makes a layer active (a click on its number in the strip).
-- `deleteLayer` (line 424): Deletes the active layer.
-- `setLayerVisible` (line 462): The Show checkbox in the caption bar.
+- `rebuildInstances` (line 322): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 358): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 392): Makes a layer active (a click on its number in the strip).
+- `deleteLayer` (line 426): Deletes the active layer.
+- `setLayerVisible` (line 464): The Show checkbox in the caption bar.
 
 ## ui/figures/figureMagic.js
 
@@ -884,7 +886,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `selectPoint` (line 462): selects a green point or weld and says so in the caption.
 - `markNail` (line 475): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
 - `activateFigureInput` (line 496): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 741): removes every listener with one abort, and the plus.
+- `deactivateFigureInput` (line 743): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -894,18 +896,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `runLengths` (line 191): upTo[i] is the length of the chain of points from the first to point i; total the whole length.
 - `pointAtLength` (line 199): (no comment)
 - `layerTransform` (line 212): The transform of layer number i of the figure, or null.
-- `nailOf` (line 227): (no comment)
+- `nailNumberOf` (line 227): (no comment)
 - `addAnchoredPoint` (line 231): (no comment)
 - `addHandlePoint` (line 251): A disc that rides on handle number h of the layer's object (see "h" in the header).
 - `deletePoint` (line 269): Removes the point.
 - `refreshPoints` (line 294): Recomputes where each anchored point is from its layer's current geometry, keeping its fraction t.
 - `drawFigurePoints` (line 352): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
 
-## ui/figures/figureRectangleSide.js
+## ui/figures/figureSealedControls.js
 
-- `lengthenRectangleSide` (line 27): after side k is lengthened to reach target.
-- `bendRectangleSide` (line 60): fraction t along side k (from corner k toward corner k+1) is moved to target, which lies on the side's line.
-- `moveBy` (line 95): (no comment)
+- `isSealedTemplate` (line 38): (no comment)
+- `sealedControlsInfo` (line 46): buildParameterControls takes for a sealed template's three sliders.
 
 ## ui/figures/figureSolver.js
 
@@ -964,41 +965,42 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureWeldMove.js
 
-- `dist` (line 52): (no comment)
-- `isFrame` (line 60): (no comment)
-- `findHandleIndex` (line 70): object-space position is pt, or -1.
-- `straightArm` (line 81): (a ring or curve, or a point that is not anchored).
-- `memberHandle` (line 93): on the point, or -1.
-- `setHandle` (line 110): canvas spot (x, y), then re-syncs the object.
-- `armHolds` (line 126): and the middle of a straight arm.
-- `bendPlan` (line 160): arm so its nail i lands on the canvas spot at.
-- `placeOn` (line 194): A handle point, or an anchored point at an arm end, moves its handle.
-- `placeOnRectangleSide` (line 219): rectangle is moved to (x, y) by lengthening that side (figureRectangleSide.js).
-- `weldedSpots` (line 243): (no comment)
-- `snapshotWeldMembers` (line 259): one layer, or on each of a list of layers, taken before a change.
-- `attachedToFrame` (line 284): point.
-- `buildModel` (line 295): welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 315): tabState.brokenKeys (weldKey) for the broken-lock mark.
-- `settle` (line 326): (no comment)
-- `settleAndRecord` (line 387): that this change broke (not broken before it).
-- `translateWholeLayer` (line 397): body by a canvas amount (its transform), for Rigid.
-- `propagateAfterChange` (line 408): layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 421): figure to put back, and the welds already apart.
-- `followOrStop` (line 431): the welds follow.
-- `weldDragStep` (line 442): disc).
-- `isRectangle` (line 473): (rectangle) or the Rectangle artifact (scaffoldRectangle).
-- `movesAsWhole` (line 484): layer as a whole.
-- `weldGrabMember` (line 498): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
-- `handlesAtPoint` (line 509): at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 527): its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 549): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 559): would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 569): cannot bend, or "" if it can.
-- `heldElsewhere` (line 585): in some other weld than the point's own.
-- `handleCanvasDelta` (line 600): canvas, from its object-space place before a step to after it.
-- `trialState` (line 613): a move can change.
-- `restoreTrial` (line 623): (no comment)
-- `moveDiscOnto` (line 648): onto the spot (x, y).
+- `dist` (line 51): (no comment)
+- `isFrame` (line 59): (no comment)
+- `findHandleIndex` (line 69): object-space position is pt, or -1.
+- `straightArm` (line 80): (a ring or curve, or a point that is not anchored).
+- `memberHandle` (line 92): on the point, or -1.
+- `indicesAt` (line 108): (a corner shared by two arms is two handles at one spot).
+- `writeTargets` (line 122): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
+- `armHolds` (line 157): and the middle of a straight arm.
+- `bendPlan` (line 205): arm so its nail i lands on the canvas spot at.
+- `planPlace` (line 241): canvas spot (x, y).
+- `weldedSpots` (line 256): (no comment)
+- `snapshotWeldMembers` (line 272): one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 297): point.
+- `rideDelta` (line 308): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
+- `buildModel` (line 328): welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 348): tabState.brokenKeys (weldKey) for the broken-lock mark.
+- `settle` (line 359): (no comment)
+- `settleAndRecord` (line 432): that this change broke (not broken before it).
+- `translateWholeLayer` (line 442): body by a canvas amount (its transform), for Rigid.
+- `propagateAfterChange` (line 453): layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 466): figure to put back, and the welds already apart.
+- `followOrStop` (line 476): the welds follow.
+- `weldDragStep` (line 487): disc).
+- `movesAsWhole` (line 520): layer as a whole.
+- `declaresWhole` (line 530): (its movesWhole method, e.g.
+- `weldGrabMember` (line 541): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
+- `handlesAtPoint` (line 552): at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 570): its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 592): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 602): would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 612): cannot bend, or "" if it can.
+- `heldElsewhere` (line 628): in some other weld than the point's own.
+- `handleCanvasDelta` (line 643): canvas, from its object-space place before a step to after it.
+- `trialState` (line 656): a move can change.
+- `restoreTrial` (line 666): (no comment)
+- `moveDiscOnto` (line 691): onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
@@ -1270,17 +1272,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/interactor.js
 
 - `armInteractor` (line 40): DRAW SIDE: Coordination Logic
-- `refreshInteractor` (line 122): Redraws the handles of the armed object.
-- `pressInteractor` (line 128): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
-- `clearInteractorSelection` (line 133): Figures (Phase A4): forget the selected handle.
-- `disarmInteractor` (line 137): 1.
-- `activatePointPicker` (line 160): CORE PICKER LOGIC
-- `getCanvasCoords` (line 185): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
-- `toCanvas` (line 198): Handles live in object space.
-- `toObject` (line 203): canvas coordinates as the armed object's own coordinates (back through its layer transform).
-- `moveHandle` (line 213): The one place a handle is moved, by drag or by arrow key.
-- `render` (line 222): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
-- `pressAt` (line 265): A press at a canvas point: grab the handle there, or clear the selection.
+- `refreshInteractor` (line 123): Redraws the handles of the armed object.
+- `pressInteractor` (line 129): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
+- `clearInteractorSelection` (line 134): Figures (Phase A4): forget the selected handle.
+- `disarmInteractor` (line 138): 1.
+- `activatePointPicker` (line 161): CORE PICKER LOGIC
+- `getCanvasCoords` (line 186): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
+- `toCanvas` (line 199): Handles live in object space.
+- `toObject` (line 204): canvas coordinates as the armed object's own coordinates (back through its layer transform).
+- `moveHandle` (line 214): The one place a handle is moved, by drag or by arrow key.
+- `render` (line 228): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
+- `pressAt` (line 271): A press at a canvas point: grab the handle there, or clear the selection.
 
 ## ui/logRetention.js
 
@@ -1572,9 +1574,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `showArtifactList` (line 46): a card of the built-in artifacts, a picture each, and the catalog cards.
 - `showArtifact` (line 75): one artifact on the canvas, with its controls and handles.
-- `editArtifact` (line 123): layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).
-- `showCatalogTemplate` (line 138): One template of the catalog: its picture, and Edit and Archive.
-- `editCatalogTemplate` (line 168): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
+- `editArtifact` (line 124): layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).
+- `showCatalogTemplate` (line 139): One template of the catalog: its picture, and Edit and Archive.
+- `editCatalogTemplate` (line 169): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
 
 ## ui/utilities/utilitiesCommands.js
 

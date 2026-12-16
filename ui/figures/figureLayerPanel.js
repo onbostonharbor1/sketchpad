@@ -34,6 +34,7 @@ import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { isTemplateLayer, layerLabel } from "./figureModel.js";
 import { rememberForUndo, armUndo, commitArmedUndo, activateUndoKeys } from "./figureUndo.js";
+import { isSealedTemplate, sealedControlsInfo } from "./figureSealedControls.js";
 
 
 /* ============================================================
@@ -223,6 +224,10 @@ export function renderLayerPanel(tabId) {
       onParamChange: () => {}          // dirty tracking arrives with Save As
     };
     buildParameterControls(info, "tab-draw", true);
+    // 16 December: a sealed template also gets its three operations as sliders (turn, move, uniform size).
+    if (isSealedTemplate(figure.layers[activeIndex])) {
+      buildParameterControls(sealedControlsInfo(tabId, activeIndex), "tab-draw", true);
+    }
     // Phase A4: a slider reports after it has changed the figure, so the copy
     // for undo is taken as the mouse or a key goes down on the controls, and
     // kept only if a change follows (figureUndo.js).
