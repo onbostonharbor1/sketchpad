@@ -72,7 +72,6 @@ import {
 }                             from "./figureModel.js";
 import { disarmInteractor } from "/ui/interactor.js";
 import { weldHandleDrop }   from "./figureWelds.js";
-import { loadFlatArtifacts, fillFlatOptions } from "./figureFlatten.js";
 import { uiState }          from "/ui/uiState.js";
 
 
@@ -251,10 +250,6 @@ function addCaptionTools(tabId) {
   tpl.innerHTML = "<option value=''>Template...</option>" +
     "<optgroup label='Guides'>" + options(TEMPLATE_CHOICES) + "</optgroup>" +
     "<optgroup label='Artifacts'>" + options(ARTIFACT_CHOICES) + "</optgroup>";
-  // The flattened artifacts join the Artifacts group: those known now,
-  // then again once the list has been read afresh (figureFlatten.js).
-  setTimeout(fillFlatOptions, 0);
-  loadFlatArtifacts().then(fillFlatOptions);
   setTimeout(fillCatalogOptions, 0); // TP6: the template catalog, its own group (once the pulldown is on the page)
   tpl.onchange = () => {
     const choice = tpl.value;

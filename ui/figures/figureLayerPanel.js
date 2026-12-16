@@ -94,7 +94,7 @@ export function renderLayerPanel(tabId) {
       const row = document.createElement("div");
       row.className = "figure-layer-row";
       row.dataset.layer = String(i);          // the layer menu finds the row by this
-      row.title = layer.groupName || layer.params?.title || reg?.name || layer.id;      // the tooltip names the object (a flattened or catalog template by its own name)
+      row.title = layer.groupName || layer.params?.title || reg?.name || layer.id;      // the tooltip names the object
       row.style.cssText =
         "display:flex; align-items:center; justify-content:center; width:100%; padding:1px 4px; cursor:pointer;" +
         (i === figure.activeLayer || (layer.group && layer.group === figure.layers[figure.activeLayer]?.group) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :

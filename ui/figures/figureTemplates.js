@@ -41,7 +41,6 @@ import { applyTransform } from "/draw/drawTransform.js";
 import { insertLayer, selectLayer, setLayerVisible } from "./figureLayers.js";
 import { ARTIFACTS } from "/utilities/artifacts/artifacts.js";
 import { alignmentGrid } from "./alignmentGrid.js";
-import { flatParams } from "./figureFlatten.js";
 import { insertCatalogTemplate } from "./figureTemplateCatalog.js";
 
 const GUIDE_COLOR = "#8a8a8a";
@@ -245,14 +244,6 @@ export function insertTemplate(tabId, choice) {
     const [category, ...rest] = choice.slice("tpl:".length).split("/");
     insertCatalogTemplate(tabId, category, rest.join("/"));
     return -1;                       // read from its file, so it arrives a moment later
-  }
-
-  // A flattened artifact (figureFlatten.js): its shape copied into the layer.
-  if (choice.startsWith("flat:")) {
-    const params = flatParams(choice.slice("flat:".length));
-    if (!params) { window.alert("That flattened artifact is no longer there."); return -1; }
-    insertLayer(tabId, "flatArtifact", { params });
-    return f.layers.length - 1;
   }
 
   // TP3: a template shape as a guide: grey, never welded to, but a handle

@@ -30,8 +30,6 @@
      • newCategory                    a new category folder in a library (TP13)
      • writeGalleryPatternPng         a Gallery PNG plus thumbnail
      • writeHelpFile                  one help page under ./help
-     • writeFlatArtifact              a flattened artifact (artifactRequests.mjs)
-     • listFlatArtifacts              every flattened artifact, read
      • createFigure                   a figure file (createFigureService.mjs)
      • saveFigure                     a figure from the Figures tab, as JSON (figureFiles.mjs)
      • writeThumbnail                 the picture shown for an item in a category list (thumbnailRequests.mjs)
@@ -95,7 +93,6 @@ import { writeChecklist, listHelpTopics } from "./homeListRequests.mjs";
 import { listLibrary, listHomeItems } from "./libraryIndex.mjs";
 import { setDrawObjectNote } from "./drawNotesRequests.mjs";
 import { readSettings, writeSettings } from "./settingsRequests.mjs";
-import { writeFlatArtifact, listFlatArtifacts } from "./artifactRequests.mjs";
 
 
 /* ===========================================================
@@ -137,8 +134,6 @@ const HANDLERS = {
   newCategory:                      newCategory,
   writeGalleryPatternPng:           writeGalleryPatternPng,
   writeHelpFile:                    writeHelpFile,
-  writeFlatArtifact:                writeFlatArtifact,
-  listFlatArtifacts:                listFlatArtifacts,
 
   saveSecondaryObject:              saveSecondaryObject,
   readSecondaryObject:              readSecondaryObject,

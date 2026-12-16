@@ -46,7 +46,7 @@
      held      true while holdUndo runs
    A new step clears future. Opening a figure starts with no stack.
    Undo keeps the figure's current name and category, so a Save As
-   is never undone. Files written (Save, Flatten into artifact...)
+   is never undone. Files written (Save)
    are not taken back either.
 
    Keys: Ctrl+Z undoes; Ctrl+Y and Ctrl+Shift+Z redo (ui/undo.js

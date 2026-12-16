@@ -42,7 +42,7 @@ export const GUIDE_COLOR    = "#8a8a8a";   // the same grey as the guides in fig
 
 /* drawAttachMarker: a small hollow square centred on pt. */
 export function drawAttachMarker(pt, color) {
-  if (drawState.record) return;         // being flattened: a marker is not part of the shape
+  if (drawState.record) return;         // being exported as template lines: a marker is not part of the picture
   const h = MARKER_HALF;
   const a = { x: pt.x - h, y: pt.y - h }, b = { x: pt.x + h, y: pt.y - h };
   const c = { x: pt.x + h, y: pt.y + h }, d = { x: pt.x - h, y: pt.y + h };
@@ -105,7 +105,7 @@ export function spanControls(count, word = "Side") {
 
 /* drawSpanPoints: a small dot at each point of each span, so you can see
    where a weld or a snap will land. The ends are left to the corner
-   markers. Not in a flattened copy. */
+   markers. Not in a template export. */
 export function drawSpanPoints(arms, color) {
   if (drawState.record) return;
   for (const arm of arms) {

@@ -34,9 +34,7 @@ const SERVICE = "http://127.0.0.1:" + (process.env.SKETCHPAD_PORT || 5174);
    draw/, drawRegistry/ ...) still reloads the page. (30 November 2026.) */
 const CONTENT_FOLDERS = ["patterns/", "gallery/", "utilities/", "help/", "home/", "figures/"];
 // Except: the artifacts are app code (registry objects the page imports), so a
-// change to one reloads the page like any other code change (Phase A1). Only
-// .js files: a flattened artifact (a .json in utilities/artifacts/flat/) is
-// content, written while figures are open.
+// change to one reloads the page like any other code change (Phase A1).
 const CODE_INSIDE_CONTENT = ["utilities/artifacts/"];
 
 const keepPageOnContentChange = {

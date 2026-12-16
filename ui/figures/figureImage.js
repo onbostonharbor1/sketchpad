@@ -144,7 +144,7 @@ export function nailImage(tabState) {
 
 /* templateSegments(tabState): every straight piece the figure's guides and
    templates draw, in canvas space, [{ a, b }] (TP8). Each such layer draws
-   once with drawState.record set (as Flatten did), then the figure is drawn
+   once with drawState.record set, then the figure is drawn
    again so the screen is as it was. */
 function templateSegments(tabState) {
   const figure = tabState.figure;

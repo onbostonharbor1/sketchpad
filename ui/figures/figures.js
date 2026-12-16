@@ -226,7 +226,7 @@ function consumeLaunchIfForFigures() {
     return;
   }
 
-  // "/artifact/<choice>": a built-in or flattened artifact, as a new figure holding it (Edit in Utilities).
+  // "/artifact/<choice>": a built-in artifact, as a new figure holding it (Edit in Utilities).
   if (parts.length === 3 && parts[1] === "artifact") {
     openNewFigureTab();
     const tabId = uiState.figures.activeSubtab;

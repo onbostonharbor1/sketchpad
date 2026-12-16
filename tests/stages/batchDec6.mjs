@@ -256,7 +256,7 @@ export async function run({ page, problems, newFigure }) {
   fs.writeFileSync(path.join(scratch, "scaffold.json"), saved);
   try {
     const opened = await page.evaluate(async () => {
-      for (const key of Object.keys(window.drawRegistry)) if (/^scaffold|^guide|^alignmentGrid$|^flatArtifact$/.test(key)) delete window.drawRegistry[key];
+      for (const key of Object.keys(window.drawRegistry)) if (/^scaffold|^guide|^alignmentGrid$/.test(key)) delete window.drawRegistry[key];
       const bar = document.getElementById("errorBar");
       const before = bar ? bar.textContent : "";
       const { openSavedFigure } = await import("/ui/figures/figuresSave.js");

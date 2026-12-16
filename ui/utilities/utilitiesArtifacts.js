@@ -18,9 +18,6 @@
                    one offers Edit (opens it in Figures as a figure of its
                    own; figures that already hold a copy keep their copy)
                    and Archive (moves it to the category's archive folder).
-       Flattened   the artifacts made with Flatten into artifact...
-                   before Save as template replaced it (kept so figures
-                   using them still open; still offered in Template...).
      In a figure, caption Template... inserts any of them.
 
    Exports:
@@ -29,8 +26,7 @@
      showCatalogTemplate(category, path, title)
    ============================================================ */
 
-import { ARTIFACTS, flatArtifact, registerArtifacts } from "/utilities/artifacts/artifacts.js";
-import { loadFlatArtifacts, flatParams } from "/ui/figures/figureFlatten.js";
+import { ARTIFACTS, registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { uiState }               from "/ui/uiState.js";
 import { renderCategories }      from "/ui/categories.js";
 import { pictureOfEntry }        from "/ui/thumbnailMaker.js";
@@ -46,27 +42,18 @@ import { manifest }              from "/ui/manifest.js";
 
 
 import { showElement } from "/ui/visibility.js";
-/* showArtifactList: a card of the built-in artifacts, a picture each, and
-   a second card, Flattened, of the templates flattened from figures
-   (figureFlatten.js), when there are any. */
+/* showArtifactList: a card of the built-in artifacts, a picture each, and the catalog cards. */
 export async function showArtifactList() {
   registerArtifacts();
   disarmInteractor();
   const textDiv = document.getElementById("text");
   if (!textDiv) throw new Error("showArtifactList: #text not found");
 
-  await loadFlatArtifacts();
-
   const builtIn = Object.entries(ARTIFACTS).map(([key, entry]) => ({
     name:    entry.name,
     thumb:   pictureOfEntry(entry, THUMB_FILE_SIZE),
     onClick: () => showArtifact(key)
   }));
-  const flattened = uiState.figures.flatArtifacts.map((x) => {
-    const entry = flatEntry(x.file);
-    return { name: entry.name, thumb: pictureOfEntry(entry, THUMB_FILE_SIZE), onClick: () => showArtifact("flat:" + x.file) };
-  });
-
   // TP10: the catalog, a card per category.
   const catalog = (await loadTemplateCatalog()).map((c) => ({
     title: c.category,
@@ -78,31 +65,15 @@ export async function showArtifactList() {
   }));
 
   const cards = [{ title: "Built-in", items: builtIn }, ...catalog];
-  if (flattened.length) cards.push({ title: "Flattened", items: flattened });
   textDiv.innerHTML = "";
   showElement(textDiv, true, "");
   renderCategories("text", cards);
 } // end showArtifactList
 
 
-/* flatEntry: a flattened artifact as a registry-shaped entry with its
-   own params, so it is pictured and shown like the built-in ones. */
-function flatEntry(file) {
-  const params = flatParams(file);
-  if (!params) return null;
-  const from  = uiState.figures.flatArtifacts.find((x) => x.file === file)?.data.from;
-  const entry = Object.create(flatArtifact);
-  entry.params      = { ...structuredClone(flatArtifact.params), ...params };
-  entry.name        = params.title;
-  entry.description = "Flattened from " + (from ? "the figure " + from : "a figure") +
-                      ". Four free corners reshape the whole of it.";
-  return entry;
-} // end flatEntry
-
-
 /* showArtifact: one artifact on the canvas, with its controls and handles. */
 export function showArtifact(key) {
-  const entry = key.startsWith("flat:") ? flatEntry(key.slice("flat:".length)) : ARTIFACTS[key];
+  const entry = ARTIFACTS[key];
   if (!entry) throw new Error("showArtifact: no artifact " + key);
 
   const textDiv   = document.getElementById("text");
@@ -147,10 +118,10 @@ export function showArtifact(key) {
   armInteractor(inst);
 } // end showArtifact
 
-/* editArtifact(key): opens a built-in or flattened artifact in Figures as a new figure holding it as its
+/* editArtifact(key): opens a built-in artifact in Figures as a new figure holding it as its
    layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones). Save as template keeps it. */
 async function editArtifact(key) {
-  const choice = key.startsWith("flat:") ? key : "artifact:" + key;
+  const choice = "artifact:" + key;
   uiState.launch.pending    = true;
   uiState.launch.sourceTab  = "utilities";
   uiState.launch.targetTab  = "figures";

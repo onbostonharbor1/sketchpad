@@ -16,8 +16,8 @@
                           there is nothing to show
      EDIT     Undo, Redo (figureUndo.js, Phase A4); grayed when there
               is nothing to undo or redo
-     FIGURE   Save, Save As... (figuresSave.js); Copy; Flatten into
-              artifact... (figureFlatten.js, 2026-12-04); Archive, Reset
+     FIGURE   Save, Save As... (figuresSave.js); Copy;
+              Archive, Reset
               (Archive and Reset need a saved figure); Show Script
               (S31, 6 December: the saved figure's file,
               figures/<category>/<name>.json; grayed until saved)
@@ -285,7 +285,7 @@ export async function getFiguresCaptionMenuItems(title) {
   const undoItem = {
     label:    "Undo (Ctrl+Z)",
     disabled: !canUndo(ts0),
-    tooltip:  "Takes back the last change to the figure. Files already written (Save, Flatten) stay written.",
+    tooltip:  "Takes back the last change to the figure. Files already written (Save) stay written.",
     onClick:  () => undoFigure(uiState.figures.activeSubtab)
   };
   const redoItem = {

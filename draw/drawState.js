@@ -33,10 +33,10 @@ export let drawState = {
   // Infrastructure (draw/infrastructure.js): null, or a collection that drawLine and drawCircle
   // skip drawing into while the lines are gathered (collectArms). Null except while collecting.
   arms: null,
-  // Flattening (2026-12-04, ui/figures/figureFlatten.js): null, or a list
+  // Template export (TP8, ui/figures/figureImage.js templateSegments): null, or a list
   // that drawLine and drawCircle push every line onto, as { a, b } in canvas
   // space (a circle as 48 short lines). While it is set, attach-point
-  // markers are not drawn, so they do not become part of the shape.
+  // markers are not drawn, so they do not become part of the picture.
   record: null,
   // Stepping view (Tier A step 2, ui/draw/drawStep.js): null, or
   // { limit, count, lines, box, redraw, activeLayer, onlyActive, counting,

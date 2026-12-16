@@ -16,7 +16,6 @@
 
    Exports:
      ARTIFACTS             { registry name -> artifact }, in the order shown
-     flatArtifact          the object behind every flattened template
      registerArtifacts()   adds any missing ones to window.drawRegistry
      isArtifact(entry)
    ============================================================ */
@@ -27,14 +26,8 @@ import { scaffoldEllipse }   from "./scaffoldEllipse.js";
 import { scaffoldLine }      from "./scaffoldLine.js";
 import { scaffoldGrid }      from "./scaffoldGrid.js";
 import { scaffoldCurve }     from "./scaffoldCurve.js";
-import { flatArtifact }      from "./flatArtifact.js";
 
 export const ARTIFACTS = { scaffoldRectangle, scaffoldPolygon, scaffoldEllipse, scaffoldLine, scaffoldGrid, scaffoldCurve };
-
-// The one object behind every flattened template (2026-12-04). Not in
-// ARTIFACTS: it is listed by its files (utilities/artifacts/flat/), not by
-// itself.
-export { flatArtifact };
 
 
 /* registerArtifacts: adds the artifacts to the draw registry once. */
@@ -43,7 +36,6 @@ export function registerArtifacts() {
   for (const [key, entry] of Object.entries(ARTIFACTS)) {
     if (!window.drawRegistry[key]) window.drawRegistry[key] = entry;
   }
-  if (!window.drawRegistry.flatArtifact) window.drawRegistry.flatArtifact = flatArtifact;
 } // end registerArtifacts
 
 
