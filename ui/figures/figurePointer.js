@@ -105,6 +105,7 @@ const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far,
 const SHIFT_STEPS       = () => setting("nailsPerShift");   // nails per arrow press with Shift  // Utilities > Settings (S11); default 10
 const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
 const LOCKED_WELD       = "Locked: this weld does not slide, and Delete does not remove it.";
+const SEALED_MOVE       = "Stopped: this object is sealed, so its shape cannot change. Move it with its own controls.";
 
 let controller = null;   // AbortController of the active listeners
 let drag       = null;   // { tabId, n, from, choices, choice, moved, layerWhenDone }
@@ -553,6 +554,11 @@ export function activateFigureInput(tabId, redraw) {
     const heldWeld = e.altKey ? null : weldAt(ts, m.x, m.y, WELD_REACH);
     const grabLayer = heldWeld ? weldGrabMember(ts, heldWeld).layer : -1;
     const wholeWeld = grabLayer >= 0 && isRectangle(ts.figure.layers[grabLayer]) && movesAsWhole(ts, grabLayer);
+    const activeLayer = ts.figure.layers[ts.figure.activeLayer];
+    if (!e.altKey && !wholeWeld && activeLayer?.sealed && activeLayer.visible && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0) {
+      showWeldNotice(SEALED_MOVE);      // a sealed object's handles do not move (15 December)
+      return;
+    }
     if (!e.altKey && !wholeWeld && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
       if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
       return;

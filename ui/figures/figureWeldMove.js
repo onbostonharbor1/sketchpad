@@ -41,6 +41,7 @@ import { EPS, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.j
 import { redrawFigure } from "./figureDraw.js";
 import { bendRectangleSide } from "./figureRectangleSide.js";
 import { solveWelds } from "./figureSolver.js";
+import { setting } from "/ui/settings.js";
 
 // A point counts as moved when it is further than this from where it was known to be.
 const MOVED = 0.001;
@@ -278,8 +279,19 @@ export function snapshotWeldMembers(figure, layerIndex) {
    weld still out of place then is left broken; nothing is refused.
    before: each welded point's spot before the change ({ n -> {x, y} }).
    ------------------------------------------------------------ */
+/* attachedToFrame(figure, layerIndex): a layer welded to a frame (a scaffold) by any
+   point. Such a layer rides its frame: it moves whole, and the frame never follows (15 December). */
+function attachedToFrame(figure, layerIndex) {
+  for (const weld of figure.welds || []) {
+    const onLayer = weld.members.some((m) => m.layer === layerIndex);
+    if (onLayer && weld.members.some((m) => m.layer !== layerIndex && isFrame(figure, m.layer))) return true;
+  }
+  return false;
+} // end attachedToFrame
+
 /* buildModel(tabState, wholeMoved): the solver's model of the figure now: every
-   welded point's spot, its weld, and whether it is fixed (sealed, or moved whole). */
+   welded point's spot, its weld, and whether it is fixed. Fixed: a sealed object,
+   a layer already moved whole, and a frame (frames never follow). */
 function buildModel(tabState, wholeMoved) {
   const figure = tabState.figure;
   const model = { points: new Map(), welds: [], pulls: [] };
@@ -289,7 +301,7 @@ function buildModel(tabState, wholeMoved) {
       const p = pointByN(figure, m.n);
       if (!p) continue;
       ids.push(m.n);
-      const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
+      const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer) || isFrame(figure, p.layer);
       model.points.set(m.n, { x: p.x, y: p.y, fixed });
     }
     if (ids.length > 1) model.welds.push(ids);
@@ -303,7 +315,7 @@ function buildModel(tabState, wholeMoved) {
 function recordBroken(tabState, wholeMoved) {
   const figure = tabState.figure;
   const model = buildModel(tabState, wholeMoved);
-  const { broken } = solveWelds(model);
+  const { broken } = solveWelds(model, { tolerance: setting("solverTolerance") });
   const keys = new Set();
   for (const w of broken) keys.add(weldKey(figure.welds[w]));
   const old = tabState.brokenKeys || new Set();
@@ -340,7 +352,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
       const p = pointByN(figure, n);
       if (p) model.pulls.push({ id: n, x: p.x, y: p.y });
     }
-    const solved = solveWelds(model).points;   // where every welded point must be
+    const solved = solveWelds(model, { tolerance: setting("solverTolerance") }).points;   // where every welded point must be
 
     let fix = null;
     for (const [n, want] of solved) {
@@ -351,7 +363,10 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
     if (!fix) break;
 
     const { n, p, want } = fix;
-    if (whole && movesAsWhole(tabState, p.layer) && !wholeMoved.has(p.layer)) {
+    if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer)) {
+      wholeMoved.add(p.layer);                           // rides its frame: translated whole
+      translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
+    } else if (whole && movesAsWhole(tabState, p.layer) && !wholeMoved.has(p.layer)) {
       wholeMoved.add(p.layer);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
     } else {
@@ -430,6 +445,10 @@ export function weldDragStep(tabId, n, dx, dy) {
   const point  = figure ? pointByN(figure, n) : null;
   const weld   = figure ? weldOf(figure, n) : null;
   if (!point || !weld) return "";
+  // A sealed object keeps its shape: a drag that would move one of its points alone is refused (15 December).
+  if (figure.layers[point.layer]?.sealed && !movesAsWhole(ts, point.layer)) {
+    return "Stopped: this object is sealed, so its shape cannot change. Move it with its own controls.";
+  }
   const before = weldedSpots(figure);
 
   const moved = new Set([point.layer]);
