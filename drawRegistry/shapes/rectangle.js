@@ -54,6 +54,9 @@ window.drawRegistry_rectangle = {
     this.seen = this.params.points.map((q) => ({ x: q.x, y: q.y }));
   },
 
+  // A weld drag on a corner moves the whole rectangle when Rectangular is ticked (the object's rule).
+  movesWhole(p) { return p.rectangular !== false; },
+
   update() {
     const p = this.params;
     const angle = Number(p.rotate) || 0;

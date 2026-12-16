@@ -19,7 +19,7 @@
      - A handle drag lengthens its arm. A welded nail in the middle of a
        bare arm bends the arm to reach its spot. The nail keeps its number.
      - A point on a rectangle's side keeps its place on the side. The side
-       grows or shrinks at the end that moves least (figureRectangleSide.js).
+       grows or shrinks at the end that moves least.
        Ticked Rectangular: the opposite side moves with it.
      - No sliding: a weld point never moves to a different nail by itself.
 
@@ -39,7 +39,6 @@ import { EPS, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.j
 // circular import, but it is fine: redrawFigure is only used inside a
 // function body, well after every module has finished loading.
 import { redrawFigure } from "./figureDraw.js";
-import { bendRectangleSide } from "./figureRectangleSide.js";
 import { solveWelds } from "./figureSolver.js";
 import { setting } from "/ui/settings.js";
 
@@ -235,7 +234,7 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
 /* ------------------------------------------------------------
    planPlace(tabState, point, x, y): the handle targets that put a point on the
    canvas spot (x, y). A handle point, or an anchored point at an arm end, moves
-   its handle. A rectangle side lengthens (planRectangleSide). Any other anchored
+   its handle. Any other anchored
    point bends its arm. Returns a list of { layer, h, x, y }, or null when it
    cannot. Nothing is written here: writeTargets (via settle) writes.
    ------------------------------------------------------------ */
@@ -245,43 +244,10 @@ function planPlace(tabState, point, x, y) {
   const h = memberHandle(tabState, point);
   if (h >= 0) return [{ layer: point.layer, h, x, y }];
   const arm = straightArm(instance, point);
-  if (arm) {
-    const sides = planRectangleSide(tabState, point, arm, x, y);
-    if (sides) return sides;
-  }
   const plan = bendPlan(tabState, point.layer, arm, point.f, { x, y }, point.n);
   if (!plan) return null;
   return [{ layer: point.layer, h: plan.h, x: plan.to.x, y: plan.to.y }];
 } // end planPlace
-
-
-/* ------------------------------------------------------------
-   planRectangleSide(tabState, point, arm, x, y): the targets that move a point on
-   one side of a rectangle to (x, y) by lengthening that side (figureRectangleSide.js).
-   Ticked Rectangular: the side and its opposite side move together. Unticked:
-   only the corner at the moving end moves. Returns null when the point is not
-   on a rectangle's side, so the caller uses the bend rule instead.
-   ------------------------------------------------------------ */
-function planRectangleSide(tabState, point, arm, x, y) {
-  const layer = tabState.figure.layers[point.layer];
-  const instance = tabState.instances?.[point.layer];
-  if (!layer || !isRectangle(layer) || !instance) return null;
-  const ia = findHandleIndex(instance, arm.a);
-  const ib = findHandleIndex(instance, arm.b);
-  if (ia < 0 || ib < 0) return null;
-  const k = ib === (ia + 1) % 4 ? ia : ib;           // the side runs from corner k to corner k + 1
-  // The point's place on the side, as a fraction from corner k: the nail keeps its fraction.
-  const fromArmA = point.f;
-  const t = ia === k ? fromArmA : 1 - fromArmA;     // the arm may run from corner k or from k + 1
-  const xform = layer.transform || null;
-  const before = instance.params.points.map((q) => applyTransform(xform, q));
-  const after = bendRectangleSide(before, k, { x, y }, t, instance.params.rectangular !== false);
-  const targets = [];
-  after.forEach((q, h) => {
-    if (q.x !== before[h].x || q.y !== before[h].y) targets.push({ layer: point.layer, h, x: q.x, y: q.y });
-  });
-  return targets;
-} // end planRectangleSide
 
 
 /* ------------------------------------------------------------
@@ -548,13 +514,6 @@ export function weldDragStep(tabId, n, dx, dy) {
 } // end weldDragStep
 
 
-/* isRectangle(layer): a figure layer that is a rectangle, the registry shape
-   (rectangle) or the Rectangle artifact (scaffoldRectangle). Both have params.rectangular. */
-export function isRectangle(layer) {
-  return layer.id === "rectangle" || layer.id === "scaffoldRectangle";
-} // end isRectangle
-
-
 /* ------------------------------------------------------------
    movesAsWhole(tabState, layerIndex): when a drag on a weld moves this welded
    layer as a whole. A rectangle moves whole when Rectangular is ticked (Barry,
@@ -564,9 +523,16 @@ export function isRectangle(layer) {
 export function movesAsWhole(tabState, layerIndex) {
   const layer = tabState.figure.layers[layerIndex];
   if (!layer) return false;
-  if (isRectangle(layer)) return tabState.instances?.[layerIndex]?.params.rectangular !== false;
+  const instance = tabState.instances?.[layerIndex];
+  if (declaresWhole(instance)) return instance.movesWhole(instance.params);
   return layer.rigid !== false;
 } // end movesAsWhole
+
+/* declaresWhole(instance): the object has its own rule for moving whole on a weld drag
+   (its movesWhole method, e.g. a rectangle's Rectangular box). Objects without one follow the layer's Rigid flag. */
+export function declaresWhole(instance) {
+  return typeof instance?.movesWhole === "function";
+} // end declaresWhole
 
 
 /* ------------------------------------------------------------

@@ -7,7 +7,6 @@
 
 import assert from "node:assert/strict";
 import { solveWelds } from "../ui/figures/figureSolver.js";
-import { lengthenRectangleSide } from "../ui/figures/figureRectangleSide.js";
 
 const at = (x, y, extra = {}) => ({ x, y, ...extra });
 const spotOf = (result, id) => result.points.get(id);
@@ -195,29 +194,6 @@ for (const c of cases) {
     console.log("FAIL " + c.name + "\n     " + err.message.split("\n").join("\n     "));
   }
 }
-// Rectangle side lengthened by a welded point (figureRectangleSide.js).
-const SQUARE = [at(0, 0), at(100, 0), at(100, 50), at(0, 50)];
-cases.push({ name: "rectangle: ticked, side end pulled out keeps a rectangle", run() {
-  const r = lengthenRectangleSide(SQUARE, 0, { x: 140, y: 0 }, true);
-  assert.deepEqual(r, [at(0, 0), at(140, 0), at(140, 50), at(0, 50)]);
-} });
-cases.push({ name: "rectangle: unticked, only the moving corner moves", run() {
-  const r = lengthenRectangleSide(SQUARE, 0, { x: 140, y: 0 }, false);
-  assert.deepEqual(r, [at(0, 0), at(140, 0), at(100, 50), at(0, 50)]);
-} });
-cases.push({ name: "rectangle: ticked, the start side pulled back keeps a rectangle", run() {
-  const r = lengthenRectangleSide(SQUARE, 0, { x: -30, y: 0 }, true);
-  assert.deepEqual(r, [at(-30, 0), at(100, 0), at(100, 50), at(-30, 50)]);
-} });
-cases.push({ name: "rectangle: a target inside the side changes nothing", run() {
-  const r = lengthenRectangleSide(SQUARE, 0, { x: 40, y: 0 }, true);
-  assert.deepEqual(r, SQUARE);
-} });
-cases.push({ name: "rectangle: input corners are not changed", run() {
-  const before = JSON.stringify(SQUARE);
-  lengthenRectangleSide(SQUARE, 0, { x: 140, y: 0 }, true);
-  assert.equal(JSON.stringify(SQUARE), before);
-} });
 
 console.log(failed ? failed + " of " + cases.length + " failed" : "all " + cases.length + " passed");
 process.exitCode = failed ? 1 : 0;

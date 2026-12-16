@@ -92,7 +92,7 @@ import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, isRectangle } from "./figureWeldMove.js";
+import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, declaresWhole } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -553,7 +553,7 @@ export function activateFigureInput(tabId, redraw) {
     // A welded corner of a ticked Rectangular rectangle goes to the weld drag (below), which moves the whole rectangle.
     const heldWeld = e.altKey ? null : weldAt(ts, m.x, m.y, WELD_REACH);
     const grabLayer = heldWeld ? weldGrabMember(ts, heldWeld).layer : -1;
-    const wholeWeld = grabLayer >= 0 && isRectangle(ts.figure.layers[grabLayer]) && movesAsWhole(ts, grabLayer);
+    const wholeWeld = grabLayer >= 0 && declaresWhole(ts.instances?.[grabLayer]) && movesAsWhole(ts, grabLayer);
     const activeLayer = ts.figure.layers[ts.figure.activeLayer];
     if (!e.altKey && !wholeWeld && activeLayer?.sealed && activeLayer.visible && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0) {
       showWeldNotice(SEALED_MOVE);      // a sealed object's handles do not move (15 December)

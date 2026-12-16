@@ -88,6 +88,9 @@ export const scaffoldRectangle = {
     this.lastCorners = c.map((q) => ({ x: q.x, y: q.y }));
   },
 
+  // A weld drag on a corner moves the whole rectangle when Rectangular is ticked (the object's rule).
+  movesWhole(p) { return p.rectangular !== false; },
+
   infrastructure() {
     const c = this.params.points;
     return [0, 1, 2, 3].map((i) => ({
