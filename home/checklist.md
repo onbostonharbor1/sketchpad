@@ -30,9 +30,9 @@ and the sections are numbered from 1.
 - [ ] Figures, Commands: Save, Save As..., Save as template... and Archive are buttons in the panel, under the Editing settings. Save and Save As... ask for a category and name the first time. Archive is greyed for an unsaved figure. Archive moves the saved file to the archive folder and closes the figure's tab; edits since the last save are named in the question first (FP1)
 - [ ] Figures: a note that is not an error (for example "Weld: layers 3, 2. Drag to slide it along a line; Delete removes it.") has no Tick and goes at your next mouse press or key press. A refusal or stop ("Stopped: ...", "Not moved: ...", "Locked: ...") keeps its Tick (FN1)
 
-- [ ] Figures, a Rectangle with a Parabola welded to one of its lines, Rectangular ticked: drag a parabola end point along the rectangle's line. The end slides along the line, the welded line lengthens or shortens, and the opposite line changes too, so it stays a rectangle. Not built yet (15 December; PR1)
-- [ ] Same setup, Rectangular unticked: drag the parabola end point. The welded line lengthens or shortens and the opposite line stays where it was, so the rectangle is no longer a rectangle. Not built yet (PR2)
-- [ ] Same setup, Rectangular ticked: drag the welded corner. The whole rectangle moves with the parabola. Unticked: only that corner point moves, freely. Not built yet (PR3)
+- [ ] Figures, a Rectangle with a Parabola welded to one of its lines, Rectangular ticked: drag a parabola end point along the rectangle's line. The end slides along the line, the welded line lengthens or shortens, and the opposite line changes too, so it stays a rectangle. Built 15 December (PR1); browser test: test:weld-moves, side drag, ticked.
+- [ ] Same setup, Rectangular unticked: drag the parabola end point. The welded line lengthens or shortens and the opposite line stays where it was, so the rectangle is no longer a rectangle. Built 15 December (PR2); browser test: test:weld-moves, side drag, unticked.
+- [ ] Same setup, Rectangular ticked: drag the welded corner. The whole rectangle moves with the parabola. Unticked: only that corner point moves, freely. Built 15 December (PR3); browser test: test:weld-moves, corner drags.
 - [ ] Figures, Circular Parabola or Inverse Star with a welded rectangle corner: a weld that the solver cannot satisfy shows a broken-lock mark and nothing is refused. Not built yet (SV1)
 
 ## 6. Templates (respecified 9 December)
