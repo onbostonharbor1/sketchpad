@@ -490,10 +490,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   const point  = figure ? pointByN(figure, n) : null;
   const weld   = figure ? weldOf(figure, n) : null;
   if (!point || !weld) return "";
-  // A sealed object keeps its shape: a drag that would move one of its points alone is refused (15 December).
-  if (figure.layers[point.layer]?.sealed && !movesAsWhole(ts, point.layer)) {
-    return "Stopped: this object is sealed, so its shape cannot change. Move it with its own controls.";
-  }
+  // A sealed template's points are fixed (see weldedSpots): nothing is refused. The weld that cannot be met is shown broken.
   const before = weldedSpots(figure);
 
   const moved = new Set([point.layer]);

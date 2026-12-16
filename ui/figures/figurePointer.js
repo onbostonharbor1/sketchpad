@@ -105,7 +105,7 @@ const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far,
 const SHIFT_STEPS       = () => setting("nailsPerShift");   // nails per arrow press with Shift  // Utilities > Settings (S11); default 10
 const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
 const LOCKED_WELD       = "Locked: this weld does not slide, and Delete does not remove it.";
-const SEALED_MOVE       = "Stopped: this object is sealed, so its shape cannot change. Move it with its own controls.";
+const SEALED_MOVE       = "Sealed: the handles of a sealed template do not move. Use its turn, move and size controls.";
 
 let controller = null;   // AbortController of the active listeners
 let drag       = null;   // { tabId, n, from, choices, choice, moved, layerWhenDone }

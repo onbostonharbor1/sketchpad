@@ -132,6 +132,12 @@ let controller = null;   // AbortController of the active listeners
    The layers the box acts on: the chosen layer first, then any added to
    it with Ctrl+click (TP1), leaving out deleted or hidden ones.
    ------------------------------------------------------------ */
+// anySealed(ts): true when a layer of the chosen group is sealed (16 December). A sealed layer takes
+// turn, move and uniform size only, so its stretch squares are not drawn and not hit.
+export function anySealed(ts) {
+  return groupMembers(ts).some((i) => !!ts.figure.layers[i]?.sealed);
+} // end anySealed
+
 export function groupMembers(ts) {
 
   const figure = ts?.figure;
@@ -320,7 +326,9 @@ export function drawCentroid(ts) {
     c.lineTo(g.handle.x, g.handle.y);
     c.stroke();
 
-    for (const p of [...g.corners, ...g.sides]) {   // resize squares (S41) and stretch squares (TP1)
+    // A sealed template has no stretch squares: only the corners (uniform size) are offered (16 December).
+    const squares = anySealed(ts) ? g.corners : [...g.corners, ...g.sides];
+    for (const p of squares) {   // resize squares (S41) and stretch squares (TP1)
       c.fillStyle = "white";
       c.fillRect(p.x - CORNER(), p.y - CORNER(), CORNER() * 2, CORNER() * 2);
       c.lineWidth = 1.5;
@@ -474,7 +482,8 @@ export function activateCentroid(tabId, redraw) {
     // A side of the box (TP1): a stretch along the direction from the
     // centroid to that side's middle, by the ratio of how far the mouse is
     // along that direction now to how far it was at the press.
-    const k = g && ts.centroidSelected ? sideAt(g, m.x, m.y) : -1;
+    // A sealed template takes no stretch (16 December): its sides are not offered.
+    const k = g && ts.centroidSelected && !anySealed(ts) ? sideAt(g, m.x, m.y) : -1;
     if (k >= 0) {
       const sx = g.sides[k].x - g.center.x, sy = g.sides[k].y - g.center.y;
       const len = Math.max(1e-9, Math.hypot(sx, sy));

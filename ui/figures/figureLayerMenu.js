@@ -121,7 +121,7 @@ export function getLayerMenuItems(tabId) {
   const sealedItem = {
     label:    (layer && layer.sealed ? "✓ " : "") + "Sealed",
     disabled: !layer,
-    tooltip:  "Ticked: the shape is fixed. It moves only by its own turn, move and size.",
+    tooltip:  "Ticked: the template's shape is fixed. It moves only by its turn, move and uniform size controls, and its handles do not move.",
     onClick:  () => {
       const ts = uiState.figures.tabs[tabId];
       const l  = ts?.figure?.layers[ts.figure.activeLayer];
@@ -132,15 +132,17 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
-  return [
+  // Sealed is offered only for templates (16 December): a template is a figure, and the sealed template keeps its shape.
+  const items = [
     { heading: layer ? "Layer " + layerLabel(figure, layerIndex) + " · " + layerName : "No layer chosen" },
     colorItem,
     breakApartItem,
     deleteItem,
     lockItem,
-    rigidItem,
-    sealedItem
+    rigidItem
   ];
+  if (isTemplateLayer(layer)) items.push(sealedItem);
+  return items;
 
 } // end getLayerMenuItems
 
