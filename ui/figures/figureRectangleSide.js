@@ -52,6 +52,45 @@ export function lengthenRectangleSide(points, k, target, rectangular) {
   return out;
 }
 
+// bendRectangleSide(points, k, target, t, rectangular): a point that sits at
+// fraction t along side k (from corner k toward corner k+1) is moved to target,
+// which lies on the side's line. Its side grows or shrinks at the end that needs
+// the least movement: corner k+1 (and k+2 when ticked) or corner k (and k+3).
+// Returns new points; the input is not changed.
+export function bendRectangleSide(points, k, target, t, rectangular) {
+  const out = points.map((p) => ({ x: p.x, y: p.y }));
+  const a = out[k];
+  const b = out[(k + 1) % 4];
+  const len = Math.hypot(b.x - a.x, b.y - a.y);
+  if (len < EPS) return out;
+  const ux = (b.x - a.x) / len;
+  const uy = (b.y - a.y) / len;
+  const sT = (target.x - a.x) * ux + (target.y - a.y) * uy;   // target's place along the line from a
+
+  // Moving end b: the point lands at t * (len + d) = sT, so d = sT / t - len.
+  // Moving end a by delta: the point lands at delta * (1 - t) + t * len = sT.
+  let plan = null;
+  if (t > EPS) {
+    const d = sT / t - len;
+    plan = { end: "b", amount: d, cost: Math.abs(d) };
+  }
+  if (t < 1 - EPS) {
+    const delta = (sT - t * len) / (1 - t);
+    if (!plan || Math.abs(delta) < plan.cost) plan = { end: "a", amount: delta, cost: Math.abs(delta) };
+  }
+  if (!plan || plan.cost < EPS) return out;
+
+  const dx = ux * plan.amount, dy = uy * plan.amount;
+  if (plan.end === "b") {
+    moveBy(out, (k + 1) % 4, dx, dy);
+    if (rectangular) moveBy(out, (k + 2) % 4, dx, dy);
+  } else {
+    moveBy(out, k, dx, dy);
+    if (rectangular) moveBy(out, (k + 3) % 4, dx, dy);
+  }
+  return out;
+}
+
 // moveBy(points, i, dx, dy): moves one corner by a canvas amount, in place.
 function moveBy(points, i, dx, dy) {
   points[i] = { x: points[i].x + dx, y: points[i].y + dy };

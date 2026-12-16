@@ -123,7 +123,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
   "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "deleteLogFiles", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories", "newCategory",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
-  "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "writeFlatArtifact", "listFlatArtifacts"];
+  "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "writeFlatArtifact", "listFlatArtifacts", "appendStartupLog"];
 for (const n of NAMES) {
   const r = await call(n, {});
   check("empty payload: " + n + " is not a 500", r.status !== 500 && r.status !== 0, "status " + r.status + " " + (r.json && r.json.error));

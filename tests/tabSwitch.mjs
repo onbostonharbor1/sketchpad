@@ -1236,6 +1236,7 @@ const reopened = await page.evaluate(async () => {
   const id = await m.openSavedFigure("Boxes", "Demo.json");
   await new Promise((r) => setTimeout(r, 400));
   const t = uiState.figures.tabs[id];
+  if (!t) return { failed: true, id };
   const c = document.getElementById("sharedCanvas");
   const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
   let ink = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) ink++;
@@ -1243,6 +1244,7 @@ const reopened = await page.evaluate(async () => {
            sameParams: t.instances[0].params === t.figure.layers[0].params, welds: JSON.stringify(t.figure.welds),
            points: t.figure.points.length, nextPoint: t.figure.nextPoint, ink };
 });
+if (reopened.failed) problems.push("[reopen] openSavedFigure gave no tab; dialogs: " + JSON.stringify(dialogs));
 if (!reopened.id || !reopened.active || reopened.layers !== 2 || reopened.instances !== 2 || !reopened.sameParams
     || reopened.points !== 2 || reopened.nextPoint !== 3 || reopened.ink < 100
     || reopened.welds !== JSON.stringify([{ members: [{ layer: 0, n: 1 }, { layer: 1, n: 2 }] }])) {

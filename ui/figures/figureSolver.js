@@ -17,8 +17,10 @@
                 fixed   true when the point belongs to a sealed container:
                         its shape cannot change, so the other side moves
      welds    array of arrays of ids: each inner array holds one spot
-     pull     optional { id, x, y }: the grabbed point, set to (x, y).
-              A pulled point is never moved by a weld; its partners follow it.
+     pulls    optional array of { id, x, y }: points set to a spot (a grabbed
+              handle, or every point a change moved). A pulled point is never
+              moved by a weld; its partners follow it. Older callers may pass
+              a single `pull`, which is read the same way.
 
    The rules (Barry, 6 to 15 December):
      - Handle movement takes precedence: the pulled point stays where it was
@@ -60,8 +62,8 @@ export function solveWelds(model, options = {}) {
   const spots = new Map();
   for (const [id, p] of model.points) spots.set(id, { x: p.x, y: p.y });
 
-  const pulled = model.pull && spots.has(model.pull.id) ? model.pull.id : null;
-  if (pulled !== null) spots.set(pulled, { x: model.pull.x, y: model.pull.y });
+  const pulls = (model.pulls || (model.pull ? [model.pull] : [])).filter((pl) => spots.has(pl.id));
+  for (const pl of pulls) spots.set(pl.id, { x: pl.x, y: pl.y });
 
   // Which welds each point is on.
   const weldsOf = new Map();
@@ -76,7 +78,7 @@ export function solveWelds(model, options = {}) {
   const known = new Set();
   const queue = [];
   const anchor = (id) => { known.add(id); queue.push(id); };
-  if (pulled !== null) anchor(pulled);
+  for (const pl of pulls) if (!known.has(pl.id)) anchor(pl.id);
   for (const [id, p] of model.points) if (p.fixed && spots.has(id) && !known.has(id)) anchor(id);
 
   // Breadth-first walk: each weld of a known point hands its spot to its other points.

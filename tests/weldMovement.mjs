@@ -96,6 +96,78 @@ test("join: a right-click weld on the corner keeps the weld", async () => {
   assert.equal(welds, 2);
 });
 
+// The parabola's end is joined to the rectangle's left side at (250, 420), then dragged
+// down. The side lengthens to reach it (ticked: the opposite side too; unticked: the
+// moving corner only), and the weld holds.
+async function sideScene() {
+  await freshFigure();
+  await page.evaluate(async () => {
+    const { weldAtClick } = await import("/ui/figures/figureWelds.js");
+    const { refreshPoints } = await import("/ui/figures/figurePoints.js");
+    const { selectLayer } = await import("/ui/figures/figureLayers.js");
+    const tab = uiState.figures.activeSubtab; const ts = uiState.figures.tabs[tab];
+    weldAtClick(tab, 250, 420, 12); refreshPoints(ts);
+    selectLayer(tab, 1);                      // the parabola is active: its end handle is pressed
+  });
+  await page.waitForTimeout(200);
+}
+
+const sideWeld = () => page.evaluate(async () => {
+  const { pointByN } = await import("/ui/figures/figureWeldModel.js");
+  const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
+  const out = [];
+  for (const weld of ts.figure.welds) {
+    const spots = weld.members.map((m) => {
+      const p = pointByN(ts.figure, m.n);
+      return p ? [Math.round(p.x), Math.round(p.y)] : null;
+    });
+    out.push(spots);
+  }
+  return out;
+});
+
+// The end handle of the parabola, at its canvas spot now.
+const parabolaEnd = () => page.evaluate(() => {
+  const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
+  const inst = ts.instances[1];
+  const t = ts.figure.layers[1].transform || { tx: 0, ty: 0 };
+  const pts = inst.params.points;
+  let best = null;
+  for (const p of pts) {
+    const at = [Math.round(t.tx + p.x), Math.round(t.ty + p.y)];
+    if (Math.abs(at[0] - 250) < 1 && at[1] > 400) best = at;
+  }
+  return best;
+});
+
+test("parabola end on the rectangle side, Rectangular ticked: the side lengthens, the rectangle stays square, the weld holds", async () => {
+  await sideScene();
+  const end = await parabolaEnd();
+  assert.ok(end, "parabola end found on the side");
+  await drag(end[0], end[1], 80);
+  const c = (await state()).corners;
+  assert.equal(c[1][0], 550, "right side keeps its x");
+  assert.equal(c[0][0], 250, "left side keeps its x");
+  assert.ok(c[2][1] > 450 && c[2][1] === c[3][1], "bottom side grows, opposite side with it: " + JSON.stringify(c));
+  const welds = await sideWeld();
+  for (const spots of welds) {
+    for (const s of spots) assert.ok(s === null || (Math.abs(s[0] - spots[0][0]) < 2 && Math.abs(s[1] - spots[0][1]) < 2), "weld apart: " + JSON.stringify(welds));
+  }
+});
+
+test("parabola end on the rectangle side, Rectangular unticked: only the moving corner moves", async () => {
+  await sideScene();
+  await page.evaluate(() => { uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params.rectangular = false; });
+  const end = await parabolaEnd();
+  assert.ok(end, "parabola end found on the side");
+  await drag(end[0], end[1], 80);
+  const c = (await state()).corners;
+  assert.deepEqual(c[0], [250, 250], "the top corner stays");
+  assert.deepEqual(c[1], [550, 250], "the other top corner stays");
+  assert.deepEqual(c[2], [550, 450], "the far bottom corner stays");
+  assert.ok(c[3][1] > 450, "the moving corner moves: " + JSON.stringify(c));
+});
+
 let failed = 0;
 for (const c of cases) {
   try { await c.run(); console.log("ok   " + c.name); }

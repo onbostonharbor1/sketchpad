@@ -103,7 +103,7 @@ export async function run({ page, problems, newFigure }) {
   /* ---- a note stays until Tick ---- */
   const note = await page.evaluate(async () => {
     const { showWeldNotice } = await import("/ui/figures/figurePointer.js");
-    showWeldNotice("A test note.");
+    showWeldNotice("Stopped: a test note.");   // a stop keeps its Tick; a plain note does not (FN1)
     return document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "";
   });
   await page.waitForTimeout(4500);

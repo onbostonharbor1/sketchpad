@@ -92,7 +92,15 @@ export async function run({ page, problems, newFigure }) {
     const { weldAtClick } = await import("/ui/figures/figureWelds.js");
     const { chosenLayerCrossings } = await import("/ui/figures/figureMagic.js");
     const { unmetWelds } = await import("/ui/figures/figureWeldModel.js");
-    const { attachedLayers } = await import("/ui/figures/figureWeldMove.js");
+    // The layers welded directly to the frame layer (defined here: the stage no longer imports it).
+    const attachedLayers = (f, frame) => {
+      const out = new Set();
+      for (const w of f.welds || []) {
+        const ls = w.members.map((m) => m.layer);
+        if (ls.includes(frame)) for (const l of ls) if (l !== frame) out.add(l);
+      }
+      return out;
+    };
     const { mapLayers } = await import("/ui/figures/figureCentroid.js");
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];

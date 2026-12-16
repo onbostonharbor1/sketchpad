@@ -34,14 +34,14 @@ const files = [];
   }
 })(root);
 
-// An id also counts as "created by code" when some source file writes it as id="..."
+// An id also counts as "created by code" when some source file writes it as id="...", sets .id, or passes it to button("...") (Figures' Commands panel).
 // inside an HTML string, or assigns it with .id = "...". Those are the dialogs and
 // panels that modules build; the listing below is for the ids with no source at all.
 const createdInCode = new Map();   // id -> first file that creates it
 for (const f of files) {
   const text = fs.readFileSync(f, "utf8");
-  for (const m of text.matchAll(/\bid\s*=\s*\\?["']([A-Za-z][\w-]*)\\?["']|\.id\s*=\s*["']([^"']+)["']/g)) {
-    const id = m[1] || m[2];
+  for (const m of text.matchAll(/\bid\s*=\s*\\?["']([A-Za-z][\w-]*)\\?["']|\.id\s*=\s*["']([^"']+)["']|\bbutton\(\s*["']([A-Za-z][\w-]*)["']/g)) {
+    const id = m[1] || m[2] || m[3];
     if (!createdInCode.has(id)) createdInCode.set(id, path.relative(root, f));
   }
 }

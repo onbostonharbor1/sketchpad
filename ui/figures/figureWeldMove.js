@@ -11,14 +11,16 @@
 
    Rules (Barry, 6 to 14 December):
      - A weld is never refused. A weld that cannot be met is shown broken.
-     - A drag moves the point grabbed. Each point welded to it is placed
-       on the same spot, and so on through the welds (settle).
+     - A drag moves the point grabbed. The solver (figureSolver.js) works out
+       where every welded point must be; settle applies the corrections, one
+       point at a time, until the welds agree.
      - Rigid ticked on a welded layer: a drag on a weld moves that whole
        layer by the drag. Rigid unticked: only the welded point moves.
      - A handle drag lengthens its arm. A welded nail in the middle of a
        bare arm bends the arm to reach its spot. The nail keeps its number.
-     - A ticked Rectangular rectangle keeps its corners square when a
-       corner moves (keepRightAngles).
+     - A point on a rectangle's side keeps its place on the side. The side
+       grows or shrinks at the end that moves least (figureRectangleSide.js).
+       Ticked Rectangular: the opposite side moves with it.
      - No sliding: a weld point never moves to a different nail by itself.
 
    Exports used elsewhere:
@@ -26,6 +28,7 @@
      propagateAfterChange, memberHandle, bendCost, heldElsewhere,
      bringWithinLayer, whyNoBend, slideWeldPoint, trialState, restoreTrial,
      weldDragStep, weldGrabMember, moveDiscOnto
+   Settled 15 December: settle uses figureSolver.js, not the chain walk.
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -36,7 +39,8 @@ import { EPS, pointByN, weldOf, apartPoints } from "./figureWeldModel.js";
 // circular import, but it is fine: redrawFigure is only used inside a
 // function body, well after every module has finished loading.
 import { redrawFigure } from "./figureDraw.js";
-import { lengthenRectangleSide } from "./figureRectangleSide.js";
+import { bendRectangleSide } from "./figureRectangleSide.js";
+import { solveWelds } from "./figureSolver.js";
 
 // A point counts as moved when it is further than this from where it was known to be.
 const MOVED = 0.001;
@@ -220,9 +224,12 @@ function placeOnRectangleSide(tabState, point, arm, x, y) {
   const ib = findHandleIndex(instance, arm.b);
   if (ia < 0 || ib < 0) return false;
   const k = ib === (ia + 1) % 4 ? ia : ib;           // the side runs from corner k to corner k + 1
+  // The point's place on the side, as a fraction from corner k: the nail keeps its fraction.
+  const fromArmA = point.i / arm.steps;
+  const t = ia === k ? fromArmA : 1 - fromArmA;     // the arm may run from corner k or from k + 1
   const xform = layer.transform || null;
   const before = instance.params.points.map((q) => applyTransform(xform, q));
-  const after = lengthenRectangleSide(before, k, { x, y }, instance.params.rectangular !== false);
+  const after = bendRectangleSide(before, k, { x, y }, t, instance.params.rectangular !== false);
   after.forEach((q, h) => {
     if (q.x !== before[h].x || q.y !== before[h].y) setHandle(instance, h, xform, q.x, q.y);
   });
@@ -272,55 +279,67 @@ export function snapshotWeldMembers(figure, layerIndex) {
    weld still out of place then is left broken; nothing is refused.
    before: each welded point's spot before the change ({ n -> {x, y} }).
    ------------------------------------------------------------ */
-function settle(tabState, before, { whole = false, moved = [] } = {}) {
+function settle(tabState, before, { whole = false, moved = [], pulls = null } = {}) {
   const figure = tabState.figure;
-  const known  = new Map(before);
-  const queue  = [];
-  const queued = new Set();
-  const wholeMoved = new Set(moved);                   // layers already moved whole in this drag step
+  const wholeMoved = new Set(moved);                   // layers that move whole in this change
+  refreshPoints(tabState);
 
-  // Refresh every point from the arrays, then queue each point whose spot
-  // differs from the one it was last known at.
-  const scan = () => {
-    refreshPoints(tabState);
+  // Pulled points: the ones the change set (pulls), else every welded point whose spot
+  // moved since before. Their spots are the anchors of the solve.
+  const pullIds = new Set(pulls || []);
+  if (!pulls) {
     for (const weld of figure.welds || []) {
       for (const m of weld.members) {
         const p = pointByN(figure, m.n);
-        if (!p) continue;
-        const was = known.get(m.n);
-        known.set(m.n, { x: p.x, y: p.y });
-        if (was && dist(was, p) > MOVED && !queued.has(m.n)) {
-          queued.add(m.n);
-          queue.push(m.n);
-        }
+        const was = before.get(m.n);
+        if (p && was && dist(was, p) > MOVED) pullIds.add(m.n);
       }
     }
-  };
+  }
+  if (!pullIds.size) return;
 
-  scan();
+  // Each pass: solve where every welded point must be, then correct the first point
+  // that is out of place. Points that cannot be moved are skipped, so nothing loops.
+  const skip = new Set();
   let placed = 0;
-  while (queue.length && placed < SETTLE_LIMIT) {
-    const n = queue.shift();
-    queued.delete(n);
-    const src  = pointByN(figure, n);
-    const weld = weldOf(figure, n);
-    if (!src || !weld) continue;
-    for (const m of weld.members) {
-      if (m.n === n) continue;
-      const q = pointByN(figure, m.n);
-      if (!q || dist(q, src) <= EPS) continue;
-      // During a weld drag, a layer that moves whole (a ticked rectangle) is
-      // translated once, not handle by handle, so its shape cannot be skewed.
-      if (whole && movesAsWhole(tabState, q.layer)) {
-        if (wholeMoved.has(q.layer)) continue;
-        wholeMoved.add(q.layer);
-        translateWholeLayer(figure, q.layer, src.x - q.x, src.y - q.y);
-      } else {
-        placeOn(tabState, q, src.x, src.y);
+  while (placed < SETTLE_LIMIT) {
+    const model = { points: new Map(), welds: [], pulls: [] };
+    for (const weld of figure.welds || []) {
+      const ids = [];
+      for (const m of weld.members) {
+        const p = pointByN(figure, m.n);
+        if (!p) continue;
+        ids.push(m.n);
+        const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
+        model.points.set(m.n, { x: p.x, y: p.y, fixed });
       }
-      placed++;
-      scan();
+      if (ids.length > 1) model.welds.push(ids);
     }
+    for (const n of pullIds) {
+      const p = pointByN(figure, n);
+      if (p) model.pulls.push({ id: n, x: p.x, y: p.y });
+    }
+    const solved = solveWelds(model).points;
+
+    let fix = null;
+    for (const [n, want] of solved) {
+      if (pullIds.has(n) || skip.has(n) || model.points.get(n)?.fixed) continue;
+      const p = pointByN(figure, n);
+      if (p && dist(p, want) > MOVED) { fix = { n, p, want }; break; }
+    }
+    if (!fix) break;
+
+    const { n, p, want } = fix;
+    if (whole && movesAsWhole(tabState, p.layer) && !wholeMoved.has(p.layer)) {
+      wholeMoved.add(p.layer);
+      translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
+    } else {
+      placeOn(tabState, p, want.x, want.y);
+    }
+    refreshPoints(tabState);
+    const after = pointByN(figure, n);
+    if (!after || dist(after, want) > MOVED) skip.add(n);
+    placed++;
   }
   refreshPoints(tabState);
 } // end settle
@@ -392,7 +411,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   refreshPoints(ts);
   if (movesAsWhole(ts, point.layer)) translateWholeLayer(figure, point.layer, dx, dy);
   else placeOn(ts, point, point.x + dx, point.y + dy);
-  settle(ts, before, { whole: true, moved: [...moved] });
+  settle(ts, before, { whole: true, moved: [...moved], pulls: [point.n] });
   redrawFigure(tabId);
   return "";
 } // end weldDragStep

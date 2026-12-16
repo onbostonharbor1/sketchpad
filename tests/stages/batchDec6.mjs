@@ -120,7 +120,7 @@ export async function run({ page, problems, newFigure }) {
   }
 
   /* ---- S28: Spacing on a curve ---------------------------------- */
-  const spaced = await page.evaluate(() => {
+  const spaced = await page.evaluate(async () => {
     const e = window.drawRegistry.rose;
     const inst = Object.create(e); inst.params = structuredClone(e.params); inst.init();
     const { ringCurvePoints } = await import("/draw/ringShared.js");

@@ -56,7 +56,19 @@ export async function run({ page, problems, newFigure }) {
 
   // Item 4 and 21: the rigid move. A piece welded to others: ticked moves the group, unticked moves alone.
   const rig = await page.evaluate(async () => {
-    const { weldedGroupLayers } = await import("/ui/figures/figureWeldMove.js");
+    // The layers welded together, directly or through other welds (defined here: the stage no longer imports it).
+    const weldedGroupLayers = (f, li) => {
+      const seen = new Set([li]);
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const w of f.welds || []) {
+          const ls = w.members.map((m) => m.layer);
+          if (!ls.some((l) => seen.has(l))) continue;
+          for (const l of ls) if (!seen.has(l)) { seen.add(l); grew = true; }
+        }
+      }
+      return [...seen];
+    };
     const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
     const welded = (f.welds || []).flatMap((w) => w.members.map((m) => m.layer))
       .find((li) => f.layers[li] && f.layers[li].role === "stitch" && f.layers[li].breakApart);
