@@ -24,6 +24,7 @@
 
 import gridObject    from "./templates/templateGrid.js";
 import curveObject   from "./templates/templateCurve.js";
+import { collectArms } from "/draw/infrastructure.js";
 import lineFile      from "./templates/templateLine.json";
 import rectangleFile from "./templates/templateRectangle.json";
 import polygonFile   from "./templates/templatePolygon.json";
@@ -64,7 +65,13 @@ function secondaryTemplate(key, primary) {
 
 /* objectTemplate: a template that is an object of its own (grid, curve). */
 function objectTemplate(key, object) {
-  return Object.assign({}, object, GENERIC[key], { id: key, artifact: true, template: true, category: "artifacts", interactive: true, elements: null, params: structuredClone(object.params) });
+  return Object.assign({}, object, GENERIC[key], {
+    id: key, artifact: true, template: true, category: "artifacts", interactive: true, elements: null,
+    params: structuredClone(object.params),
+    // The lines Figures attaches to are the arms its draw records (the same rule drawRegistry.js applies
+    // to the objects it starts with). Registered later than that, so it is given here.
+    infrastructure() { return collectArms(() => this.draw()); }
+  });
 } // end objectTemplate
 
 /* registerArtifacts: adds the templates to the draw registry once. A secondary is made from its primary

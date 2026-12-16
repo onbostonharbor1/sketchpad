@@ -131,3 +131,4 @@ container can be a diverse group of objects. It is mostly just a recursive figur
 - [ ] Play with figure 83
 
 
+- [ ] Templates: look at the Curve template's implementation (utilities/artifacts/templates/templateCurve.js): its outline and attach points, and whether its markers belong in the object or the figure.
