@@ -73,6 +73,7 @@ export async function showArtifactList() {
 
 /* showArtifact: one artifact on the canvas, with its controls and handles. */
 export function showArtifact(key) {
+  registerArtifacts();   // the drawable objects are made here, once
   const entry = ARTIFACTS[key];
   if (!entry) throw new Error("showArtifact: no artifact " + key);
 
@@ -97,7 +98,7 @@ export function showArtifact(key) {
   host.appendChild(canvas);
   syncOverlayToCanvas("interaction", canvas);
 
-  const inst = makeDrawInstance(entry);
+  const inst = makeDrawInstance(window.drawRegistry[key]);   // the drawable object, not the list entry
   inst.init();
 
   // Draw it afresh on a clean white canvas.
