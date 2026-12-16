@@ -136,7 +136,21 @@ function armHolds(tabState, layerIndex, arm, skipN) {
       if (p.h === ib) holds.heldB = true;
       continue;
     }
-    if (p.kind !== "anchored" || p.arm !== arm.id) continue;
+    if (p.kind !== "anchored") continue;
+    if (p.arm !== arm.id) {
+      // A welded nail on another arm of this object that shares one of this arm's
+      // handles: moving that handle would move the nail, so the handle is held.
+      // A corner is shared by the arms that meet at its spot (the parabola's corner pair, diagonal case).
+      const other = instance?.infrastructure?.().find((a) => a.id === p.arm);
+      if (!other) continue;
+      for (const end of [other.a, other.b]) {
+        const h = findHandleIndex(instance, end);
+        if (h < 0) continue;
+        if (h === ia) holds.heldA = true;
+        if (h === ib) holds.heldB = true;
+      }
+      continue;
+    }
     if (p.f <= 1e-9)             holds.heldA = true;
     else if (p.f >= 1 - 1e-9)    holds.heldB = true;
     else                         holds.middle = true;
