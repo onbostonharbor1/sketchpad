@@ -560,7 +560,9 @@ export function activateFigureInput(tabId, redraw) {
       return;
     }
     if (!e.altKey && !wholeWeld && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
-      if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
+      // A welded handle is selected as its weld (the press is still a drag for the interactor, which moves the handle).
+      if (heldWeld) selectPoint(ts, weldGrabMember(ts, heldWeld).n);
+      else if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
       return;
     }
 

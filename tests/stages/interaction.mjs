@@ -209,7 +209,7 @@ export async function run({ page, problems, newFigure }) {
   // Click a weld disc to select it; Delete removes that weld and its points.
   // Then the other one.
   for (const left of [1, 0]) {
-    const wp = (await state()).points.find((p) => p.layer === 1);
+    const wp = (await state()).points.find((p) => p.layer === 1 && p.kind === "anchored");   // a weld point on layer 2
     if (!wp) { say("no weld point left to select: " + JSON.stringify(await state())); break; }
     await click(wp.x, wp.y);
     s = await state();
