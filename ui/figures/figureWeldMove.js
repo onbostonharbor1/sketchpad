@@ -667,11 +667,18 @@ export function restoreTrial(tabState, state) {
    onto the spot (x, y). Human placement is never exact, so the point's object
    moves to meet the anchor; nothing is refused, and the welds follow.
    ------------------------------------------------------------ */
-export function moveDiscOnto(tabId, point, x, y) {
+export function moveDiscOnto(tabId, point, x, y, options = {}) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !point) return false;
   const before = weldedSpots(tabState.figure);
-  if (!placeOn(tabState, point, x, y)) return false;
+  // First try (no bend): a rigid layer shifts whole, so its nail lands on the weld point
+  // (Barry: "the other shifts so its nail lands on the weld point"). A handle is moved, not the layer.
+  if (options.bend === false && movesAsWhole(tabState, point.layer) && memberHandle(tabState, point) < 0) {
+    translateWholeLayer(tabState.figure, point.layer, x - point.x, y - point.y);
+    refreshPoints(tabState);
+  } else if (!placeOn(tabState, point, x, y)) {
+    return false;
+  }
   settle(tabState, before);
   redrawFigure(tabId);
   return true;
