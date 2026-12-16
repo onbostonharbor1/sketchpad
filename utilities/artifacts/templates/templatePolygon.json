@@ -1,0 +1,9 @@
+{
+  "name": "templatePolygon",
+  "id": "polygon",
+  "version": 1,
+  "category": "template",
+  "source": "secondary",
+  "description": "Template polygon: free corners. Replaces scaffoldPolygon.",
+  "params": { "sides": 5, "formedSides": 5, "size": 100, "appliedSize": 100, "color": "#2f7fb5" }
+}
