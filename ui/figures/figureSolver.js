@@ -62,7 +62,9 @@ export function solveWelds(model, options = {}) {
   const spots = new Map();
   for (const [id, p] of model.points) spots.set(id, { x: p.x, y: p.y });
 
-  const pulls = (model.pulls || (model.pull ? [model.pull] : [])).filter((pl) => spots.has(pl.id));
+  // A pull on a fixed (sealed) point is dropped: a sealed point never moves, so the weld shows broken instead (16 December).
+  const pulls = (model.pulls || (model.pull ? [model.pull] : []))
+    .filter((pl) => spots.has(pl.id) && !model.points.get(pl.id)?.fixed);
   for (const pl of pulls) spots.set(pl.id, { x: pl.x, y: pl.y });
 
   // Which welds each point is on.
