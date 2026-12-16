@@ -128,7 +128,10 @@ export async function run({ page, problems, newFigure }) {
   if (!g || !near(g.x, 100)) say("Shift+arrow left did not stop at the end (100): " + JSON.stringify(g));
 
   // Drag it along its line to about (395, 403): it lands on the nail at 400.
-  await pull(100, 400, 395, 403);
+  // The green point is first moved off the arm's end: at (100, 400) a press
+  // lands on the arm's handle, and a handle takes precedence (15 December).
+  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(150);
+  await pull(120, 400, 395, 403);
   g = (await state()).points.find((p) => p.n === green.n);
   if (!g || !near(g.x, 400) || !near(g.y, 400)) say("drag did not slide the green point to (400, 400): " + JSON.stringify(g));
 
