@@ -16,7 +16,7 @@
 
    Units:
      Rotate is shown in degrees and stored as radians in the transform.
-     Translate is in canvas pixels, along x. Scale is a percentage; the
+     Translate across (x) and translate down (y) are in canvas pixels. Scale is a percentage; the
      transform's scale is scale / 100. A stretch (transform.m) is removed, because a
      sealed template takes no stretch.
 
@@ -48,11 +48,13 @@ export function sealedControlsInfo(tabId, layerIndex) {
   if (!layer.transform) layer.transform = newTransform();
   const t = layer.transform;
 
-  // Exactly three sliders (16 December): scale, translate and rotate.
+  // Three operations (16 December): scale, translate and rotate. Translate
+  // has an across (x) and a down (y) slider (17 December, Barry: "add a y axis slider").
   const parameters = {
-    scale:     (t.scale === undefined ? 1 : t.scale) * 100,
-    translate: t.tx || 0,
-    rotate:    (t.angle || 0) * 180 / Math.PI
+    scale:      (t.scale === undefined ? 1 : t.scale) * 100,
+    translateX: t.tx || 0,
+    translateY: t.ty || 0,
+    rotate:     (t.angle || 0) * 180 / Math.PI
   };
 
   // A registry-shaped entry: the controls renderer reads params and controls from it.
@@ -60,9 +62,10 @@ export function sealedControlsInfo(tabId, layerIndex) {
     name:   "Sealed template operations",
     params: parameters,
     controls: {
-      scale:     { widget: "range", min: 10,   max: 400, step: 1, label: "Scale (%):" },
-      translate: { widget: "range", min: -600, max: 600, step: 1, label: "Translate:" },
-      rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (degrees):" }
+      scale:      { widget: "range", min: 10,   max: 400, step: 1, label: "Scale (%):" },
+      translateX: { widget: "range", min: -600, max: 600, step: 1, label: "Translate across (x):" },
+      translateY: { widget: "range", min: -600, max: 600, step: 1, label: "Translate down (y):" },
+      rotate:     { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (degrees):" }
     },
     init()   {},
     update() {},
@@ -78,7 +81,8 @@ export function sealedControlsInfo(tabId, layerIndex) {
       commitArmedUndo(tabId, "sealed:" + layerIndex);   // the same undo step as the other controls
       const snapshot = snapshotWeldMembers(ts.figure, layerIndex);
       cur.transform.angle = parameters.rotate * Math.PI / 180;
-      cur.transform.tx    = parameters.translate;   // translate is along the canvas x axis (a guess; see transcript)
+      cur.transform.tx    = parameters.translateX;
+      cur.transform.ty    = parameters.translateY;
       cur.transform.scale = parameters.scale / 100;
       delete cur.transform.m;                          // no stretch on a sealed template
       redrawFigure(tabId);

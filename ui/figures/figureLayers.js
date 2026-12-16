@@ -217,6 +217,8 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   if (role) layer.role = role;           // "guide" for a template (figureTemplates.js)
   else if (entry.template) layer.role = "template";   // a template artifact is always template (Phase A1)
   if (isTemplateLayer(layer)) layer.letter = nextTemplateLetter(figure);   // shown as a, b ... (Phase A4)
+  // 16 December (Barry, 17 December): a template starts sealed. Untick Sealed in its menu to change its shape.
+  if (isTemplateLayer(layer)) layer.sealed = true;
   figure.layers.push(layer);
   tabState.instances.push(instance);
 

@@ -38,6 +38,7 @@ import { showWeldNotice }                 from "./figurePointer.js";
 import { weldOf }                         from "./figureWeldModel.js";
 import { redrawFigure }                   from "./figureDraw.js";
 import { rememberForUndo }                from "./figureUndo.js";
+import { renderLayerPanel }               from "./figureLayerPanel.js";
 
 
 /* getLayerMenuItems: the layer menu's items for the active layer of a
@@ -121,7 +122,7 @@ export function getLayerMenuItems(tabId) {
   const sealedItem = {
     label:    (layer && layer.sealed ? "✓ " : "") + "Sealed",
     disabled: !layer,
-    tooltip:  "Ticked: the template's shape is fixed. It has no handles and moves only by its three sliders: scale, translate and rotate.",
+    tooltip:  "Ticked: the template's shape is fixed. It has no handles, its own controls are replaced by its operation sliders (scale, translate across and down, rotate), and it moves only by those.",
     onClick:  () => {
       const ts = uiState.figures.tabs[tabId];
       const l  = ts?.figure?.layers[ts.figure.activeLayer];
@@ -129,6 +130,7 @@ export function getLayerMenuItems(tabId) {
       rememberForUndo(tabId);
       l.sealed = !l.sealed;
       redrawFigure(tabId);
+      renderLayerPanel(tabId);      // swaps the sliders and the handle arming (17 December)
     }
   };
 

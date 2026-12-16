@@ -45,19 +45,13 @@ import { insertCatalogTemplate } from "./figureTemplateCatalog.js";
 
 const GUIDE_COLOR = "#8a8a8a";
 
-// TP3 (Barry, 9 December): the built-in guides are grids, rectangles,
-// polygons, circles and ellipses, the same shapes as the weld templates,
-// with their controls, and drawn grey ("guide:<artifact>"). The guide
-// rectangle and circle of before stay registered, so saved figures still
-// open, but are no longer offered.
+// 17 December (Barry): the Guides group holds the grid and the ruler only.
+// The shapes (rectangle, polygon, circle, grid) and the bounding box are in
+// the Artifacts group (ARTIFACT_CHOICES). The guide:<artifact> code paths stay,
+// so saved figures still open. Guess: "grid" is the alignment grid.
 export const TEMPLATE_CHOICES = [
-  { value: "guide:templateRectangle", label: "Rectangle" },
-  { value: "guide:templatePolygon",   label: "Polygon" },
-  { value: "guide:templateEllipse",   label: "Circle / Ellipse" },
-  { value: "guide:templateGrid",      label: "Grid" },
   { value: "guideRuler",              label: "Ruler" },
-  { value: "alignmentGrid",           label: "Alignment grid" },
-  { value: "boundingBox",             label: "Bounding box" }
+  { value: "alignmentGrid",           label: "Alignment grid" }
 ];
 
 // Phase A1: the template artifacts, the second group of the pulldown.

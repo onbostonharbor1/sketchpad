@@ -800,26 +800,26 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureLayerMenu.js
 
-- `getLayerMenuItems` (line 45): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
-- `openLayerMenu` (line 152): opens the layer menu at anchor.
+- `getLayerMenuItems` (line 46): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
+- `openLayerMenu` (line 154): opens the layer menu at anchor.
 
 ## ui/figures/figureLayerPanel.js
 
 - `renderLayerPanel` (line 56): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `textColorOn` (line 277): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 294): Fills the "Layer N .
+- `textColorOn` (line 280): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 297): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
 - `listInsertableObjects` (line 114): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.
 - `insertableGroups` (line 136): The insertable objects in groups, for the Insert Object menu and the Insert...
 - `insertLayer` (line 170): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
-- `wireInstance` (line 244): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
-- `rebuildInstances` (line 322): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
-- `offsetParams` (line 358): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
-- `selectLayer` (line 392): Makes a layer active (a click on its number in the strip).
-- `deleteLayer` (line 426): Deletes the active layer.
-- `setLayerVisible` (line 464): The Show checkbox in the caption bar.
+- `wireInstance` (line 246): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
+- `rebuildInstances` (line 324): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 360): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 394): Makes a layer active (a click on its number in the strip).
+- `deleteLayer` (line 428): Deletes the active layer.
+- `setLayerVisible` (line 466): The Show checkbox in the caption bar.
 
 ## ui/figures/figureMagic.js
 
@@ -922,11 +922,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureTemplates.js
 
-- `registerTemplates` (line 197): adds the template objects to the draw registry (for Figures only).
-- `isTemplate` (line 206): true for a template object.
-- `boxOfFigure` (line 213): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.
-- `insertTemplate` (line 236): choice is a value from TEMPLATE_CHOICES.
-- `rulerText` (line 314): "Ruler: 300 px" for a ruler layer, else "".
+- `registerTemplates` (line 191): adds the template objects to the draw registry (for Figures only).
+- `isTemplate` (line 200): true for a template object.
+- `boxOfFigure` (line 207): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.
+- `insertTemplate` (line 230): choice is a value from TEMPLATE_CHOICES.
+- `rulerText` (line 308): "Ruler: 300 px" for a ruler layer, else "".
 
 ## ui/figures/figureUndo.js
 

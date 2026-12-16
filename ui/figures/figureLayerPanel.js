@@ -223,10 +223,13 @@ export function renderLayerPanel(tabId) {
       },
       onParamChange: () => {}          // dirty tracking arrives with Save As
     };
-    buildParameterControls(info, "tab-draw", true);
-    // 16 December: a sealed template also gets its three operations as sliders (turn, move, uniform size).
+    // 17 December: a sealed template's own controls are swapped out for its
+    // operation sliders (scale, translate across and down, rotate). Unsealed,
+    // the object's own controls are shown as before.
     if (isSealedTemplate(figure.layers[activeIndex])) {
       buildParameterControls(sealedControlsInfo(tabId, activeIndex), "tab-draw", true);
+    } else {
+      buildParameterControls(info, "tab-draw", true);
     }
     // Phase A4: a slider reports after it has changed the figure, so the copy
     // for undo is taken as the mouse or a key goes down on the controls, and
