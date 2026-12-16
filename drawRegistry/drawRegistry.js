@@ -71,9 +71,12 @@ const stringThingDefaults = new StringThing({});
 function drawnInfrastructure() {
   return collectArms(() => this.draw());
 }
-for (const entry of Object.values(window.drawRegistry)) {
+// supplyInfrastructure(entry): gives an entry the drawn lines. Used for every entry at start-up, and by
+// utilities/artifacts/artifacts.js for the templates it registers later.
+export function supplyInfrastructure(entry) {
   if (entry && typeof entry.draw === "function" && !entry.infrastructure) entry.infrastructure = drawnInfrastructure;
 }
+for (const entry of Object.values(window.drawRegistry)) supplyInfrastructure(entry);
 
 for (const entry of Object.values(window.drawRegistry)) {
   if (!entry || !entry.params) continue;
