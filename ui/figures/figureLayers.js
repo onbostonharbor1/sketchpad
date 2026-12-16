@@ -72,7 +72,7 @@
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
-import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta } from "./figureWeldMove.js";
+import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta, writeTargets } from "./figureWeldMove.js";
 import { weldHandleDrop, hasWeldTargetNear } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
 import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
@@ -269,6 +269,8 @@ function wireInstance(tabId, instance, layer, index) {
     stepStart    = startStep(figure);
     stepHandle   = Number.isInteger(h) && instance.params.points?.[h] ? { ...instance.params.points[h] } : null;
   };
+  // A handle drag writes through the layer's one writer (writeTargets), the same as a weld move.
+  instance.placeHandle = (h, x, y) => writeTargets(uiState.figures.tabs[tabId], [{ layer: index, h, x, y }]);
   instance.afterMove = (h) => {
     // TP12: a handle welded to a frame has slid along it (snapPoint below):
     // the frame's point goes with it first, so nothing tries to move the frame.

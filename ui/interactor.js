@@ -71,6 +71,7 @@ export function armInteractor(instance) {
         // the handles were armed.
         beforeMove: (i) => { if (typeof instance.beforeMove === "function") instance.beforeMove(i); },
         afterMove:  instance.afterMove,
+        placeHandle: instance.placeHandle,
         // Figures, Phase 8 next pass: called with the handle's index when a
         // drag ends (the mouse comes up after the handle actually moved),
         // and { alt } saying whether the Alt key was held (Phase A1: Alt
@@ -212,9 +213,14 @@ function activatePointPicker(points, config = {}) {
     // Both hooks are told which handle (i) is moving.
     function moveHandle(i, x, y) {
         if (settings.beforeMove) settings.beforeMove(i);
-        const o = toObject(x, y);
-        points[i].x = o.x;
-        points[i].y = o.y;
+        if (settings.placeHandle) {
+            // Figures: the layer's one writer puts the handle on the spot (figureWeldMove.js writeTargets).
+            settings.placeHandle(i, x, y);
+        } else {
+            const o = toObject(x, y);
+            points[i].x = o.x;
+            points[i].y = o.y;
+        }
         if (settings.onUpdate) settings.onUpdate();
         if (settings.afterMove) settings.afterMove(i);
     }

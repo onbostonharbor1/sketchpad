@@ -103,17 +103,49 @@ export function memberHandle(tabState, point) {
 
 
 /* ------------------------------------------------------------
-   setHandle(instance, h, xform, x, y): puts handle h of an object on the
-   canvas spot (x, y), then re-syncs the object. The canvas spot is mapped
-   back into object space through the layer's transform.
+   indicesAt(points, spot): the indices of every handle sitting at a spot
+   (a corner shared by two arms is two handles at one spot).
    ------------------------------------------------------------ */
-function setHandle(instance, h, xform, x, y) {
-  const obj = inverseTransform(xform, x, y);
-  const points = instance.params.points;
-  points[h] = { x: obj.x, y: obj.y };
-  // The object's own update() keeps a Rectangular rectangle square (scaffoldRectangle.js fitRectangle).
-  if (typeof instance.update === "function") instance.update(instance.params);
-} // end setHandle
+function indicesAt(points, spot) {
+  const out = [];
+  if (!spot) return out;
+  for (let j = 0; j < points.length; j++) {
+    if (Math.abs(points[j].x - spot.x) <= 1e-6 && Math.abs(points[j].y - spot.y) <= 1e-6) out.push(j);
+  }
+  return out;
+} // end indicesAt
+
+/* writeTargets(tabState, targets): THE ONLY place a handle is written. targets is a list of
+   { layer, h, x, y } in canvas spots, produced by planPlace or the solver. A corner is one node:
+   every handle that shared the old spot moves with the target. Canvas spots map back into
+   object space through the layer's transform. Each object's update() runs once,
+   then any corner whose handles the update split is joined again on the value the update gave. */
+export function writeTargets(tabState, targets) {
+  const byLayer = new Map();
+  for (const t of targets) {
+    if (!byLayer.has(t.layer)) byLayer.set(t.layer, []);
+    byLayer.get(t.layer).push(t);
+  }
+  for (const [layer, list] of byLayer) {
+    const instance = tabState.instances?.[layer];
+    if (!instance) continue;
+    const xform = tabState.figure.layers[layer]?.transform || null;
+    const points = instance.params.points;
+    const corners = points.map((q, j) => indicesAt(points, q));     // coincident groups before the write
+    for (const t of list) {
+      const obj = inverseTransform(xform, t.x, t.y);
+      for (const j of indicesAt(points, points[t.h])) points[j] = { x: obj.x, y: obj.y };
+    }
+    const beforeUpdate = points.map((q) => ({ x: q.x, y: q.y }));
+    if (typeof instance.update === "function") instance.update(instance.params);
+    for (const group of corners) {
+      if (group.length < 2) continue;
+      const changed = group.find((j) => points[j].x !== beforeUpdate[j].x || points[j].y !== beforeUpdate[j].y);
+      if (changed === undefined) continue;
+      for (const j of group) points[j] = { x: points[changed].x, y: points[changed].y };
+    }
+  }
+} // end writeTargets
 
 
 /* ------------------------------------------------------------
@@ -201,42 +233,42 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
 
 
 /* ------------------------------------------------------------
-   placeOn(tabState, point, x, y): puts a point on the canvas spot (x, y).
-   A handle point, or an anchored point at an arm end, moves its handle.
-   Any other anchored point bends its arm. Returns false when it cannot.
+   planPlace(tabState, point, x, y): the handle targets that put a point on the
+   canvas spot (x, y). A handle point, or an anchored point at an arm end, moves
+   its handle. A rectangle side lengthens (planRectangleSide). Any other anchored
+   point bends its arm. Returns a list of { layer, h, x, y }, or null when it
+   cannot. Nothing is written here: writeTargets (via settle) writes.
    ------------------------------------------------------------ */
-function placeOn(tabState, point, x, y) {
+function planPlace(tabState, point, x, y) {
   const instance = tabState.instances?.[point.layer];
-  if (!instance) return false;
-  const xform = tabState.figure.layers[point.layer]?.transform || null;
+  if (!instance) return null;
   const h = memberHandle(tabState, point);
-  if (h >= 0) {
-    setHandle(instance, h, xform, x, y);
-    return true;
-  }
+  if (h >= 0) return [{ layer: point.layer, h, x, y }];
   const arm = straightArm(instance, point);
-  if (arm && placeOnRectangleSide(tabState, point, arm, x, y)) return true;
+  if (arm) {
+    const sides = planRectangleSide(tabState, point, arm, x, y);
+    if (sides) return sides;
+  }
   const plan = bendPlan(tabState, point.layer, arm, point.f, { x, y }, point.n);
-  if (!plan) return false;
-  setHandle(instance, plan.h, xform, plan.to.x, plan.to.y);
-  return true;
-} // end placeOn
+  if (!plan) return null;
+  return [{ layer: point.layer, h: plan.h, x: plan.to.x, y: plan.to.y }];
+} // end planPlace
 
 
 /* ------------------------------------------------------------
-   placeOnRectangleSide(tabState, point, arm, x, y): a point on one side of a
-   rectangle is moved to (x, y) by lengthening that side (figureRectangleSide.js).
+   planRectangleSide(tabState, point, arm, x, y): the targets that move a point on
+   one side of a rectangle to (x, y) by lengthening that side (figureRectangleSide.js).
    Ticked Rectangular: the side and its opposite side move together. Unticked:
-   only the corner at the moving end moves. Returns false when the point is not
+   only the corner at the moving end moves. Returns null when the point is not
    on a rectangle's side, so the caller uses the bend rule instead.
    ------------------------------------------------------------ */
-function placeOnRectangleSide(tabState, point, arm, x, y) {
+function planRectangleSide(tabState, point, arm, x, y) {
   const layer = tabState.figure.layers[point.layer];
   const instance = tabState.instances?.[point.layer];
-  if (!layer || !isRectangle(layer) || !instance) return false;
+  if (!layer || !isRectangle(layer) || !instance) return null;
   const ia = findHandleIndex(instance, arm.a);
   const ib = findHandleIndex(instance, arm.b);
-  if (ia < 0 || ib < 0) return false;
+  if (ia < 0 || ib < 0) return null;
   const k = ib === (ia + 1) % 4 ? ia : ib;           // the side runs from corner k to corner k + 1
   // The point's place on the side, as a fraction from corner k: the nail keeps its fraction.
   const fromArmA = point.f;
@@ -244,11 +276,12 @@ function placeOnRectangleSide(tabState, point, arm, x, y) {
   const xform = layer.transform || null;
   const before = instance.params.points.map((q) => applyTransform(xform, q));
   const after = bendRectangleSide(before, k, { x, y }, t, instance.params.rectangular !== false);
+  const targets = [];
   after.forEach((q, h) => {
-    if (q.x !== before[h].x || q.y !== before[h].y) setHandle(instance, h, xform, q.x, q.y);
+    if (q.x !== before[h].x || q.y !== before[h].y) targets.push({ layer: point.layer, h, x: q.x, y: q.y });
   });
-  return true;
-} // end placeOnRectangleSide
+  return targets;
+} // end planRectangleSide
 
 
 /* ------------------------------------------------------------
@@ -357,10 +390,18 @@ function recordBroken(tabState, wholeMoved) {
   return [...keys].filter((k) => !old.has(k));
 } // end recordBroken
 
-function settle(tabState, before, { whole = false, moved = [], pulls = null } = {}) {
+function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null } = {}) {
   const figure = tabState.figure;
   const wholeMoved = new Set(moved);                   // layers that move whole in this change
   refreshPoints(tabState);
+  // A point the change puts on a spot (a join, a drag, a bring-in): its targets are planned and written here.
+  if (to) {
+    const point = pointByN(figure, to.n);
+    const targets = point && planPlace(tabState, point, to.x, to.y);
+    if (!targets) return false;
+    writeTargets(tabState, targets);
+    refreshPoints(tabState);
+  }
 
   // Pulled points: the ones the change set (pulls), else every welded point whose spot
   // moved since before. Their spots are the anchors of the solve.
@@ -374,7 +415,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
       }
     }
   }
-  if (!pullIds.size) return;
+  if (!pullIds.size) return true;
 
   // Each pass: solve where every welded point must be, then correct the first point
   // that is out of place. Points that cannot be moved are skipped, so nothing loops.
@@ -406,7 +447,8 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
       wholeMoved.add(p.layer);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
     } else {
-      placeOn(tabState, p, want.x, want.y);
+      const targets = planPlace(tabState, p, want.x, want.y);
+      if (targets) writeTargets(tabState, targets);
     }
     refreshPoints(tabState);
     const after = pointByN(figure, n);
@@ -415,6 +457,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
   }
   refreshPoints(tabState);
   recordBroken(tabState, wholeMoved);
+  return true;
 } // end settle
 
 
@@ -494,9 +537,10 @@ export function weldDragStep(tabId, n, dx, dy) {
     moved.add(m.layer);
   }
   refreshPoints(ts);
-  if (movesAsWhole(ts, point.layer)) translateWholeLayer(figure, point.layer, dx, dy);
-  else placeOn(ts, point, point.x + dx, point.y + dy);
-  const newlyBroken = settleAndRecord(ts, before, { whole: true, moved: [...moved], pulls: [point.n] });
+  const rigid = movesAsWhole(ts, point.layer);
+  if (rigid) translateWholeLayer(figure, point.layer, dx, dy);
+  const to = rigid ? null : { n: point.n, x: point.x + dx, y: point.y + dy };
+  const newlyBroken = settleAndRecord(ts, before, { whole: true, moved: [...moved], pulls: [point.n], to });
   redrawFigure(tabId);
   return newlyBroken.length
     ? "Stopped: a weld cannot be met, so its lock is broken. Nothing was refused; the broken welds show a bar."
@@ -583,7 +627,7 @@ export function slideWeldPoint(tabId, n, layerIndex, arm, i) {
    that is held is not moved by the array model, so it is not checked here.
    ------------------------------------------------------------ */
 export function bringWithinLayer(tabState, point, x, y) {
-  return placeOn(tabState, point, x, y);
+  return settle(tabState, weldedSpots(tabState.figure), { to: { n: point.n, x, y } }) === true;
 } // end bringWithinLayer
 
 
@@ -695,8 +739,7 @@ export function moveDiscOnto(tabId, point, x, y, options = {}) {
     redrawFigure(tabId);
     return true;
   }
-  if (!placeOn(tabState, point, x, y)) return false;
-  settle(tabState, before);
+  if (!settle(tabState, before, { to: { n: point.n, x, y } })) return false;
   redrawFigure(tabId);
   return true;
 } // end moveDiscOnto
