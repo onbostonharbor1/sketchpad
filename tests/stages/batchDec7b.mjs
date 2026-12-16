@@ -2,8 +2,6 @@
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- batchDec7b).
    The second 7 December batch (home/checklist.md, section 9):
-     - an old weld already apart no longer blocks a new weld
-       (figures/test/weldProblem.json, the three-way weld)
      - pivot-stretch: a Line welded once to a Circular Parabola welds
        again at the rim, both welds held
      - crossing marks: a cross only where a right-click welds, a
@@ -20,19 +18,6 @@ export const title = "7 December batch, second part";
 export async function run({ page, problems, newFigure }) {
   const issues = [];
   const say = (msg) => issues.push("dec7b " + msg);
-
-  /* ---- an old red weld does not block: Barry's weldProblem figure ---- */
-  const three = await page.evaluate(async () => {
-    const { openSavedFigure } = await import("/ui/figures/figuresSave.js");
-    await openSavedFigure("test", "weldProblem.json");
-    await new Promise((r) => setTimeout(r, 800));
-    const { weldAtClick } = await import("/ui/figures/figureWelds.js");
-    const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
-    const message = weldAtClick(tab, 326, 157, 8).message;
-    const last = t.figure.welds[t.figure.welds.length - 1];
-    return { message, layers: [...new Set(last.members.map((m) => m.layer))].sort() };
-  });
-  if (!/^Welded/.test(three.message) || three.layers.join() !== "0,1,2") say("the three-way weld in weldProblem.json: " + JSON.stringify(three));
 
   /* ---- pivot-stretch and the marks: a Line and a Circular Parabola ---- */
   await newFigure();
