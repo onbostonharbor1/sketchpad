@@ -1,6 +1,6 @@
-/* utilities/artifacts/scaffoldPolygon.js
+/* utilities/artifacts/templatePolygon.js
    ============================================================
-   Scaffold artifact: Polygon (registry name scaffoldPolygon)
+   Template artifact: Polygon (registry name templatePolygon)
    ============================================================
    A regular polygon to hang other layers on. Every corner is its own
    handle and moves freely (Barry, 2026-12-03). The Size slider grows
@@ -17,7 +17,7 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR, drawAttachMarker, scaleAboutCentre, centreOf, spanCount, spanControls, withSpanDefaults,
+import { TEMPLATE_COLOR, drawAttachMarker, scaleAboutCentre, centreOf, spanCount, spanControls, withSpanDefaults,
          drawSpanPoints } from "./artifactShared.js";
 
 // The corners of a regular polygon, the first at the top.
@@ -30,12 +30,12 @@ function regularCorners(centre, radius, sides) {
   return out;
 } // end regularCorners
 
-export const scaffoldPolygon = {
+export const templatePolygon = {
   name:        "Polygon",
-  id:          "scaffoldPolygon",
+  id:          "templatePolygon",
   version:     1,
   artifact:    true,
-  scaffold:    true,
+  template:    true,
   category:    "artifacts",
   description: "Free corners. Drop a handle on a corner to hold it there, or on a side to slide along it.",
   interactive: true,
@@ -44,7 +44,7 @@ export const scaffoldPolygon = {
   params: {
     sides: 5, formedSides: 5,               // formedSides: how many corners the handles really have
     size: 100, appliedSize: 100,
-    color: SCAFFOLD_COLOR,
+    color: TEMPLATE_COLOR,
     points: []
   },
   controls: {
@@ -64,7 +64,7 @@ export const scaffoldPolygon = {
   // sides changes (the layer panel shows them afresh after a re-form).
   spanSliders() {
     withSpanDefaults(this.params, this.params.points.length);
-    this.controls = { ...scaffoldPolygon.controls, ...spanControls(this.params.points.length, "Side") };
+    this.controls = { ...templatePolygon.controls, ...spanControls(this.params.points.length, "Side") };
   },
 
   update() {
@@ -105,4 +105,4 @@ export const scaffoldPolygon = {
   }
 };
 
-// end scaffoldPolygon.js
+// end templatePolygon.js

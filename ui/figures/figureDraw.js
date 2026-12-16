@@ -107,13 +107,13 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
   for (let k = paintOrder.length - 1; k >= 0; k--) {
     const i = paintOrder[k];
     // Guides (templates) are for drawing against: Show All and Final leave
-    // them out. Scaffold is design, shown in Show All, but never in Final.
+    // them out. Template is design, shown in Show All, but never in Final.
     // Template lines ticked (TP8, Barry 9 December): both are drawn, as lines
     // even in Final, so the whole of a design can be seen.
-    const templateLayer = figure.layers[i].role === "guide" || figure.layers[i].role === "scaffold";
+    const templateLayer = figure.layers[i].role === "guide" || figure.layers[i].role === "template";
     if (!tabState.templateLines) {
       if (showAll && figure.layers[i].role === "guide") continue;
-      if (wasFinal && figure.layers[i].role === "scaffold") continue;
+      if (wasFinal && figure.layers[i].role === "template") continue;
     }
     if (!figure.layers[i].visible && !showAll) continue;
 
@@ -122,10 +122,10 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
     // save()/restore() bracket each layer so its alpha (dimming) and any
     // style it sets do not leak into the next layer.
     ctx.save();
-    // A scaffold artifact is never dimmed: it is what you attach to while
+    // A template artifact is never dimmed: it is what you attach to while
     // another layer is active (Phase A1).
     // The alignment grid is dimmed less (S40): its thin grey lines vanished at DIM_ALPHA.
-    if (dimming && i !== figure.activeLayer && !inst.scaffold) {
+    if (dimming && i !== figure.activeLayer && !inst.template) {
       ctx.globalAlpha = figure.layers[i].id === "alignmentGrid" ? GRID_DIM_ALPHA() : DIM_ALPHA();
     }
     // drawLine maps what the object draws through this layer's transform and

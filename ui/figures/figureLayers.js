@@ -170,7 +170,7 @@ export function insertableGroups() {
 export function insertLayer(tabId, registryKey, { params = null, transform = null, role = null } = {}) {
 
   registerTemplates();      // guide shapes are registry-shaped objects too (figureTemplates.js)
-  registerArtifacts();      // and so are the scaffold artifacts (utilities/artifacts/artifacts.js)
+  registerArtifacts();      // and so are the template artifacts (utilities/artifacts/artifacts.js)
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) throw new Error("insertLayer: no figure for " + tabId);
@@ -215,7 +215,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
     transform: transform ? { ...transform } : newTransform()   // { ...t } is a shallow copy
   };
   if (role) layer.role = role;           // "guide" for a template (figureTemplates.js)
-  else if (entry.scaffold) layer.role = "scaffold";   // a scaffold artifact is always scaffold (Phase A1)
+  else if (entry.template) layer.role = "template";   // a template artifact is always template (Phase A1)
   if (isTemplateLayer(layer)) layer.letter = nextTemplateLetter(figure);   // shown as a, b ... (Phase A4)
   figure.layers.push(layer);
   tabState.instances.push(instance);
@@ -285,7 +285,7 @@ function wireInstance(tabId, instance, layer, index) {
   };
   // 2026-12-04: while a handle is dragged, the alignment grid pulls it onto
   // a line or intersection, unless something it would weld to is nearer
-  // at hand (a scaffold under the grid stays reachable). The grid's own
+  // at hand (a template under the grid stays reachable). The grid's own
   // origin does not snap.
   // TP3: a template's points come before the grid: a handle near a guide
   // or weld template jumps to its nearest point (snapToTemplates).
@@ -301,7 +301,7 @@ function wireInstance(tabId, instance, layer, index) {
     return snapToAlignmentGrid(uiState.figures.tabs[tabId], at);
   };
   // Phase 8 next pass: a handle dropped on another handle welds there;
-  // Phase A1: or on a scaffold, which attaches it. Alt held: no weld.
+  // Phase A1: or on a template, which attaches it. Alt held: no weld.
   instance.onRelease = (h, { alt } = {}) => {
     const result = weldHandleDrop(tabId, index, h, { alt });
     if (result) showWeldNotice(result.message);
@@ -325,7 +325,7 @@ export function rebuildInstances(tabId) {
   const figure   = tabState.figure;
   tabState.instances = [];
   registerTemplates();      // a saved figure may hold guide layers
-  registerArtifacts();      // or scaffold artifacts
+  registerArtifacts();      // or template artifacts
 
   figure.layers.forEach((layer, index) => {
     const entry = window.drawRegistry?.[layer.id];

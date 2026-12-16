@@ -21,7 +21,7 @@
    layer's snapPoint hook (figureLayers.js), so the handle lands where
    it is shown. Holding Shift drags freely. A weld or attach target
    near the mouse wins over the grid (figureWelds.js, hasWeldTargetNear),
-   so a handle can still be dropped on a scaffold lying under the grid.
+   so a handle can still be dropped on a template lying under the grid.
    The arrow keys nudge without snapping.
 
    One grid per figure: Template... > Alignment grid shows and chooses

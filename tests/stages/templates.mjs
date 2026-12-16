@@ -68,7 +68,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
 
   // Save as template: a rectangle with a line across its middle, top to bottom.
   await newFigure();
-  await page.selectOption("#figureTemplateSelect", "artifact:scaffoldRectangle"); await page.waitForTimeout(400);
+  await page.selectOption("#figureTemplateSelect", "artifact:templateRectangle"); await page.waitForTimeout(400);
   await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
   // The two-point Line this test was written for (a new Line has 16 since 8 December).
   await page.evaluate(async () => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -98,7 +98,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
     const tg = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const f = t.figure;
       return { roles: f.layers.map((l) => l.role), groups: f.layers.map((l) => l.group), welds: (f.welds || []).length,
                strip: document.querySelectorAll("#figure-sidebar .figure-layer-row").length, chosen: [f.activeLayer, ...t.groupLayers] }; });
-    if (tg.roles.length !== 2 || tg.roles.some((r) => r !== "scaffold") || tg.groups.some((g) => g !== tg.groups[0] || !g) ||
+    if (tg.roles.length !== 2 || tg.roles.some((r) => r !== "template") || tg.groups.some((g) => g !== tg.groups[0] || !g) ||
         tg.welds !== 2 || tg.strip !== 1 || tg.chosen.length !== 2) issues.push("catalog template inserted " + JSON.stringify(tg));
 
     await page.click("#utilities-tab"); await page.waitForTimeout(800);

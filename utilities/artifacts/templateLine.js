@@ -1,6 +1,6 @@
-/* utilities/artifacts/scaffoldLine.js
+/* utilities/artifacts/templateLine.js
    ============================================================
-   Scaffold artifact: Line (registry name scaffoldLine)
+   Template artifact: Line (registry name templateLine)
    ============================================================
    A straight line to hang other layers on, cut into equal parts by
    the Divisions slider. Handles (params.points): its two ends.
@@ -11,14 +11,14 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR, drawAttachMarker, lerpPoint } from "./artifactShared.js";
+import { TEMPLATE_COLOR, drawAttachMarker, lerpPoint } from "./artifactShared.js";
 
-export const scaffoldLine = {
+export const templateLine = {
   name:        "Line",
-  id:          "scaffoldLine",
+  id:          "templateLine",
   version:     1,
   artifact:    true,
-  scaffold:    true,
+  template:    true,
   category:    "artifacts",
   description: "Two ends and equal divisions. Drop a handle on a division point to hold it there, or on the line to slide along it.",
   interactive: true,
@@ -26,7 +26,7 @@ export const scaffoldLine = {
 
   params: {
     divisions: 4,
-    color: SCAFFOLD_COLOR,
+    color: TEMPLATE_COLOR,
     points: []
   },
   controls: {
@@ -59,4 +59,4 @@ export const scaffoldLine = {
   }
 };
 
-// end scaffoldLine.js
+// end templateLine.js

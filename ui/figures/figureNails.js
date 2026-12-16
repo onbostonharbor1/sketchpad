@@ -233,7 +233,7 @@ export function snapToTemplates(tabState, layerIndex, at) {
   let best = null;
   for (const li of layersTopFirst(tabState)) {
     const role = figure.layers[li].role;
-    if (li === layerIndex || (role !== "guide" && role !== "scaffold")) continue;
+    if (li === layerIndex || (role !== "guide" && role !== "template")) continue;
     const xform = figure.layers[li].transform || null;
     for (const arm of armsOf(tabState.instances[li])) {
       const spot = mode === "points" ? nearestNailOnArm(arm, at.x, at.y, xform) : nearestOnArm(arm, at.x, at.y, xform);

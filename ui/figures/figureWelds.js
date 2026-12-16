@@ -11,7 +11,7 @@
    Right-click (weldAtClick, Phase A4, Barry 2026-12-05):
      Right-click where lines of two or more layers come within the hit
      radius (at least 8 px) of the click.
-       - The layer that stays: a template (scaffold) if one is there,
+       - The layer that stays: a template (template) if one is there,
          otherwise the top layer (the chosen layer if it is one of
          them). The weld point is its nail nearest the click, which
          may be a little off from where you clicked.
@@ -318,7 +318,7 @@ function joinWithinObject(tabId, near, radius) {
    cross means a right-click will weld, and a hollow mark's reason is
    the message the right-click would give.
    At bare crossing lines, each layer is tried in turn as the one that
-   stays (a scaffold first, then top down): a Line welded once can
+   stays (a template first, then top down): a Line welded once can
    only come to a ring by turning about its weld, not the ring to it.
    ============================================================ */
 export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
@@ -337,7 +337,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const lines = nearLines.filter((l) => nailNear(l, near).d <= NAIL_REACH());
   // Two templates are never welded together (TP2): a frame does not follow
   // anything, so such a weld would have nothing to keep it met.
-  const isScaffold = (li) => figure.layers[li].role === "scaffold";
+  const isTemplate = (li) => figure.layers[li].role === "template";
   const templatesOnly = "Two templates cannot be welded together.";
 
   // 2. The ways to make the weld: what stays put, where the weld point is,
@@ -346,9 +346,9 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const plans = [];
   if (weld || green) {
     const stays = new Set(weld ? weld.members.map((m) => m.layer) : [green.layer]);
-    const stayIsTemplate = [...stays].some(isScaffold);
+    const stayIsTemplate = [...stays].some(isTemplate);
     const reaching = lines.filter((l) => !stays.has(l.layer) && nailNear(l, near).d <= NAIL_REACH());
-    const comers = reaching.filter((l) => !(stayIsTemplate && isScaffold(l.layer)));
+    const comers = reaching.filter((l) => !(stayIsTemplate && isTemplate(l.layer)));
     if (!comers.length) return { ok: false, message: reaching.length ? templatesOnly : "No other layer's line passes here." };
     plans.push({ anchorN: weld ? weld.members[0].n : green.n, anchor: null, at: near, comers });
   } else {
@@ -360,18 +360,18 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
       if (own) return own;
       return { ok: false, message: shortOfNails(tabState, nearLines, near, nailNear) };
     }
-    const order = [...lines.filter((l) => figure.layers[l.layer].role === "scaffold"),
-                   ...lines.filter((l) => figure.layers[l.layer].role !== "scaffold")];
+    const order = [...lines.filter((l) => figure.layers[l.layer].role === "template"),
+                   ...lines.filter((l) => figure.layers[l.layer].role !== "template")];
     for (const stay of order) {
       const nail = nailNear(stay, near);
       const at = { x: nail.x, y: nail.y };
       const comers = lines.filter((l) => l.layer !== stay.layer && nailNear(l, at).d <= NAIL_REACH() &&
-                                         !(isScaffold(stay.layer) && isScaffold(l.layer)));
+                                         !(isTemplate(stay.layer) && isTemplate(l.layer)));
       if (comers.length) plans.push({ anchorN: null, anchor: { layer: stay.layer, arm: stay.arm, i: nail.i }, at, comers });
-      if (figure.layers[stay.layer].role === "scaffold") break;   // a scaffold always stays
+      if (figure.layers[stay.layer].role === "template") break;   // a template always stays
     }
     if (!plans.length) {
-      const onlyTemplates = lines.length >= 2 && lines.every((l) => isScaffold(l.layer));
+      const onlyTemplates = lines.length >= 2 && lines.every((l) => isTemplate(l.layer));
       return { ok: false, message: onlyTemplates ? templatesOnly : shortOfNails(tabState, nearLines, near, nailNear) };
     }
   }
@@ -399,7 +399,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     // the weld would pull the object's own corner apart (cornerPartners).
     for (const m of [...weldOf(figure, anchorN).members]) {
       const p = pointByN(figure, m.n);
-      if (!p || tabState.instances?.[p.layer]?.scaffold) continue;
+      if (!p || tabState.instances?.[p.layer]?.template) continue;
       for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
     }
     refreshPoints(tabState);
@@ -576,7 +576,7 @@ function travellingHandles(tabState, layerIndex, h) {
    Alt key held on release) drops the handle where it is, welding
    nothing. A handle dropped back next to the partner it is already
    welded to says nothing. (Until Phase A4 a handle dropped on a
-   scaffold's outline or attach point welded too; scaffolds attach by
+   template's outline or attach point welded too; templates attach by
    right-click now, like everything else.)
    ============================================================ */
 export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
@@ -598,7 +598,7 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
   if (!target) return null;
   // Two templates are never welded together (TP2), and a guide never (TP3).
   const roleOf = (li) => figure.layers[li]?.role;
-  if ((roleOf(layerIndex) === "scaffold" && roleOf(target.layer) === "scaffold") ||
+  if ((roleOf(layerIndex) === "template" && roleOf(target.layer) === "template") ||
       roleOf(layerIndex) === "guide" || roleOf(target.layer) === "guide") return null;
   const spot = target;
 
@@ -614,14 +614,14 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
   propagateAfterChange(tabId, layerIndex, snapshot, h);
 
   // 3. A point on each side, plus the other corner handle of any corner
-  //    either one sits on (not on a scaffold: its corners are single handles).
+  //    either one sits on (not on a template: its corners are single handles).
   const discs = [];
   const add = (d) => { if (d && !discs.includes(d)) discs.push(d); };
   add(discOnHandle(tabState, layerIndex, h));
   add(discOnHandle(tabState, target.layer, target.h));
   let corner = false;
   for (const d of [...discs]) {
-    if (instances[d.layer]?.scaffold) continue;
+    if (instances[d.layer]?.template) continue;
     for (const c of cornerPartners(tabState, d)) {
       if (!discs.includes(c)) corner = true;
       add(c);

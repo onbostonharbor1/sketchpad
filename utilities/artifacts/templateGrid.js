@@ -1,9 +1,9 @@
-/* utilities/artifacts/scaffoldGrid.js
+/* utilities/artifacts/templateGrid.js
    ============================================================
-   Scaffold artifact: Grid (registry name scaffoldGrid)
+   Template artifact: Grid (registry name templateGrid)
    ============================================================
    Rows and columns of attach points to hang other layers on, a
-   scaffold version of manyRowsColumns. Its four corners are free
+   template version of manyRowsColumns. Its four corners are free
    handles, so the grid can be stretched and skewed; the points stay
    evenly spaced between them.
 
@@ -18,14 +18,14 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR, drawAttachMarker, lerpPoint } from "./artifactShared.js";
+import { TEMPLATE_COLOR, drawAttachMarker, lerpPoint } from "./artifactShared.js";
 
-export const scaffoldGrid = {
+export const templateGrid = {
   name:        "Grid",
-  id:          "scaffoldGrid",
+  id:          "templateGrid",
   version:     1,
   artifact:    true,
-  scaffold:    true,
+  template:    true,
   category:    "artifacts",
   description: "Rows and columns of points between four free corners. Drop a handle on a point to hold it there.",
   interactive: true,
@@ -33,7 +33,7 @@ export const scaffoldGrid = {
 
   params: {
     rows: 4, columns: 4,
-    color: SCAFFOLD_COLOR,
+    color: TEMPLATE_COLOR,
     points: []
   },
   controls: {
@@ -88,4 +88,4 @@ export const scaffoldGrid = {
   }
 };
 
-// end scaffoldGrid.js
+// end templateGrid.js

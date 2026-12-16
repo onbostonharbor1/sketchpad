@@ -1,7 +1,7 @@
 // tests/weldMovement.mjs
 // ============================================================
 // Browser tests for welds and movements in Figures (15 December 2026).
-// Each case makes a fresh figure: a Rectangle (scaffoldRectangle, layer 0)
+// Each case makes a fresh figure: a Rectangle (templateRectangle, layer 0)
 // and a Parabola (layer 1), joined at the corner (250, 250). Drags use the
 // mouse, as a person would. Pure geometry is in tests/welds.mjs.
 // Run: npm run test:weld-moves   (needs the dev server on port 5173)
@@ -32,7 +32,7 @@ async function freshFigure() {
     const { weldAtClick } = await import("/ui/figures/figureWelds.js");
     const { refreshPoints } = await import("/ui/figures/figurePoints.js");
     const tab = uiState.figures.activeSubtab; const ts = uiState.figures.tabs[tab];
-    insertLayer(tab, "scaffoldRectangle");
+    insertLayer(tab, "templateRectangle");
     insertLayer(tab, "parabola", { params: { line1_pt1: { x: 450, y: 250 }, line1_pt2: { x: 250, y: 250 }, line2_pt1: { x: 250, y: 250 }, line2_pt2: { x: 250, y: 420 }, steps: 10, truncate: 0, shorten: 0, color: "#008800", lineWidth: 1 } });
     refreshPoints(ts);
     weldAtClick(tab, 250, 250, 12);

@@ -18,8 +18,8 @@
 
    Every item acts on the active layer, read when the item is clicked.
    The menu is rebuilt each time it opens, so the greyed items are always
-   fresh. (Use layer as scaffold and Leave layer out of image were dropped
-   on 2026-12-03: scaffolds are artifacts now, Phase A1. Keep this layer
+   fresh. (Use layer as template and Leave layer out of image were dropped
+   on 2026-12-03: templates are artifacts now, Phase A1. Keep this layer
    on top was dropped on 2026-12-04: stacking shows only in Show All,
    Final and the image, and barely matters there. drawOrder stays in the
    figure, so saved figures draw the same.)

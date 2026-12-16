@@ -60,7 +60,7 @@ export function drawWeldMarks(tabState) {
     const visible = weld.members.some((m) => figure.layers[m.layer]?.visible && !figure.layers[m.layer]?.deleted);
     if (!visible) continue;
 
-    const toTemplate = weld.members.some((m) => figure.layers[m.layer]?.role === "scaffold");
+    const toTemplate = weld.members.some((m) => figure.layers[m.layer]?.role === "template");
     const r = WELD_DISC_RADIUS();
     ctx.beginPath();
     if (toTemplate) ctx.rect(at.x - r * 0.85, at.y - r * 0.85, r * 1.7, r * 1.7);   // TP5: one-way

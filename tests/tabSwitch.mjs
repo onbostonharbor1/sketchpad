@@ -1957,7 +1957,7 @@ page.off("dialog", onPrintDialog);
 stage = "templates";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
-await page.selectOption("#figureTemplateSelect", "guide:scaffoldRectangle");              // L2: 250,250 to 550,450 (TP3)
+await page.selectOption("#figureTemplateSelect", "guide:templateRectangle");              // L2: 250,250 to 550,450 (TP3)
 await page.waitForTimeout(300);
 const tplInfo = await page.evaluate(async () => {
   const id = uiState.figures.activeSubtab;
@@ -1976,14 +1976,14 @@ const tplInfo = await page.evaluate(async () => {
 });
 const grey = (c) => c[0] > 100 && c[0] < 200 && Math.abs(c[0] - c[2]) < 10;
 const white = (c) => c.every((v) => v > 240);
-if (tplInfo.layers !== 2 || tplInfo.role !== "guide" || tplInfo.id !== "scaffoldRectangle" || tplInfo.inInsert || tplInfo.inDraw
+if (tplInfo.layers !== 2 || tplInfo.role !== "guide" || tplInfo.id !== "templateRectangle" || tplInfo.inInsert || tplInfo.inDraw
     || JSON.stringify(tplInfo.printed) !== "[0]" || !grey(tplInfo.normal) || !white(tplInfo.showAll)) {
   problems.push("[templates] rectangle: " + JSON.stringify(tplInfo));
 }
 await page.locator("#figure-sidebar .figure-guide-x").first().click();
 await page.waitForTimeout(250);
 const hiddenGuide = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[1].visible);
-await page.selectOption("#figureTemplateSelect", "guide:scaffoldRectangle");
+await page.selectOption("#figureTemplateSelect", "guide:templateRectangle");
 await page.waitForTimeout(250);
 const backAgain = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
@@ -2007,17 +2007,17 @@ if (JSON.stringify(boxAndRuler.box) !== "[[100,100],[300,300]]" || boxAndRuler.b
     || boxAndRuler.ruler !== "guideRuler" || !/Ruler: 300 px/.test(boxAndRuler.label)) {
   problems.push("[templates] bounding box and ruler: " + JSON.stringify(boxAndRuler));
 }
-const scaffold = await page.evaluate(async () => {
+const template = await page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   const { includedLayers } = await import("/ui/figures/figureImage.js");
   const { checkFigureFormat } = await import("/ui/figures/figureModel.js");
-  t.figure.layers[0].role = "scaffold";
+  t.figure.layers[0].role = "template";
   const printed = includedLayers(t.figure);
   const problemsFound = checkFigureFormat(t.figure);
   t.figure.layers[0].role = "stitch";
   return { printed, problemsFound };
 });
-if (scaffold.printed.length !== 0 || scaffold.problemsFound.length) problems.push("[templates] scaffold: " + JSON.stringify(scaffold));
+if (template.printed.length !== 0 || template.problemsFound.length) problems.push("[templates] template: " + JSON.stringify(template));
 
 /* v1-finish item 7: Break apart for Inverse Star, picture unchanged. 14 December: two Parabolas per node, no Wedge object. */
 for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shortened, 7 nodes", shorten: 3, nodes: 7 }]) {
@@ -2382,7 +2382,7 @@ stage = "grouped caption menu";
   }));
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   const gone = ["Hit radius", "Weld snap", "Nail size", "Print units", "Print size", "Print template", "SVG", "nail spacing",
-                "Break apart", "Delete layer", "Keep this layer", "scaffold", "out of", "Delete selected"];
+                "Break apart", "Delete layer", "Keep this layer", "template", "out of", "Delete selected"];
   if (JSON.stringify(caption.headings) !== '["EDIT","FIGURE","LAYER","VIEW","IMAGE"]'
       || !caption.items.includes("Layer...") || !caption.items.includes("Save image for Snagit...") || caption.items.includes("Settings...")
       || gone.some((g) => caption.items.some((i) => i.includes(g))) || caption.items.length > 15) {
@@ -2704,4 +2704,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, no points mode, 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), parametrics infrastructure, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, scaffold artifacts, templates (joined parabola, alignment grid, flatten), Phase A4 undo and interaction, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, no points mode, 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, home alert, instrumentation, 8 next pass (handle-to-handle welds), parametrics infrastructure, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, template artifacts, templates (joined parabola, alignment grid, flatten), Phase A4 undo and interaction, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

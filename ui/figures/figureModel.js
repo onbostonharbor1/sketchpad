@@ -55,11 +55,11 @@
                     id is the draw registry key; lid ("L1", "L2" ...)
                     the layer's permanent name; objectVersion the
                     object's version when inserted; role "stitch",
-                    "guide", "scaffold" or "image". A layer's number is
+                    "guide", "template" or "image". A layer's number is
                     its index plus one and never changes; a deleted
                     layer stays, marked deleted.
                     letter (Phase A4, 2026-12-06): a template layer
-                    (role "guide" or "scaffold") is shown in the strip
+                    (role "guide" or "template") is shown in the strip
                     by a letter, "a", "b" ..., not its number, and
                     after the numbered layers. The letter is the
                     lowest one free when the layer is made, so a
@@ -183,7 +183,7 @@ export function newLayerFields(index, entry) {
    isTemplateLayer(layer) / nextTemplateLetter(figure) /
    layerLabel(figure, index)
    ------------------------------------------------------------
-   Template layers (guides and scaffolds) go by letters (Phase A4).
+   Template layers (guides and templates) go by letters (Phase A4).
    letterName(0) is "a", 25 "z", 26 "aa", 27 "ab" and so on.
    layerLabel is what the strip, the caption and messages call a
    layer: its letter if it is a template, otherwise its number.
@@ -199,7 +199,7 @@ export function groupOf(figure, layerIndex) {
 
 
 export function isTemplateLayer(layer) {
-  return !!layer && (layer.role === "guide" || layer.role === "scaffold");
+  return !!layer && (layer.role === "guide" || layer.role === "template");
 } // end isTemplateLayer
 
 function letterName(k) {
@@ -256,7 +256,7 @@ export function upgradeFigureV1(figure) {
    list of plain sentences; an empty list means the figure is fine.
    Save refuses to write a figure with problems.
    ============================================================ */
-const ROLES = ["stitch", "guide", "scaffold", "image"];
+const ROLES = ["stitch", "guide", "template", "image"];
 const POINT_KINDS = ["anchored", "free", "handle"];
 
 /* checkFigureFormat: every problem found in a figure's data, as sentences (empty when sound); used when a

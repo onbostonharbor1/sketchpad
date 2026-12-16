@@ -74,10 +74,10 @@ export async function run({ page, problems, newFigure }) {
   await parabola({ x: 303, y: 200 }, { x: 303, y: 600 }, { x: 703, y: 600 });
   await page.waitForTimeout(300);
 
-  // Template layers: a scaffold Line is shown as "a", after the numbers.
+  // Template layers: a template Line is shown as "a", after the numbers.
   await page.evaluate(async () => {
     const { insertTemplate } = await import("/ui/figures/figureTemplates.js");
-    insertTemplate(uiState.figures.activeSubtab, "artifact:scaffoldLine");
+    insertTemplate(uiState.figures.activeSubtab, "artifact:templateLine");
   });
   await page.waitForTimeout(300);
   const strip = await page.evaluate(() => [...document.querySelectorAll("#figure-sidebar .figure-layer-number")].map((e) => e.textContent));

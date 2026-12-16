@@ -14,7 +14,7 @@
        Ctrl+Z and Ctrl+Y; the caption menu has Undo and Redo
      - S34 a Gallery script with sliders and handles: the same
      - To Do lines show **bold** and *italic* (Errors does not)
-     - a saved figure with a scaffold layer, opened before Figures has
+     - a saved figure with a template layer, opened before Figures has
        used any template, is not reported as using an unknown object
    It ends back on the Figures tab, where the stages start.
    ------------------------------------------------------------ */
@@ -234,10 +234,10 @@ export async function run({ page, problems, newFigure }) {
   if (!/2 \* 3 \* 4/.test(marked.text) || marked.tags !== 0) say("To Do marks changed plain text or let HTML in: " + JSON.stringify(marked));
   if (marked.plain !== 0) say("Errors (marks off) showed bold");
 
-  /* ---- A saved figure with a scaffold, opened first (6 December) ---- */
-  // Barry's test1.json reported "scaffoldRectangle is not in the draw
+  /* ---- A saved figure with a template, opened first (6 December) ---- */
+  // Barry's test1.json reported "templateRectangle is not in the draw
   // registry": the file was checked before the artifacts were registered.
-  // A figure with a scaffold Rectangle is written to a scratch category, the
+  // A figure with a template Rectangle is written to a scratch category, the
   // artifacts are taken out of the registry (as on a fresh start), and the
   // file is opened.
   await page.click("#figures-tab");
@@ -246,28 +246,28 @@ export async function run({ page, problems, newFigure }) {
   const saved = await page.evaluate(async () => {
     const { insertTemplate } = await import("/ui/figures/figureTemplates.js");
     const tab = uiState.figures.activeSubtab;
-    insertTemplate(tab, "artifact:scaffoldRectangle");
+    insertTemplate(tab, "artifact:templateRectangle");
     const copy = structuredClone(uiState.figures.tabs[tab].figure);
-    copy.name = "scaffold"; copy.category = "zzStageTest";
+    copy.name = "template"; copy.category = "zzStageTest";
     return JSON.stringify(copy, null, 2);
   });
   const scratch = path.join(ROOT, "figures", "zzStageTest");
   fs.mkdirSync(scratch, { recursive: true });
-  fs.writeFileSync(path.join(scratch, "scaffold.json"), saved);
+  fs.writeFileSync(path.join(scratch, "template.json"), saved);
   try {
     const opened = await page.evaluate(async () => {
-      for (const key of Object.keys(window.drawRegistry)) if (/^scaffold|^guide|^alignmentGrid$/.test(key)) delete window.drawRegistry[key];
+      for (const key of Object.keys(window.drawRegistry)) if (/^template|^guide|^alignmentGrid$/.test(key)) delete window.drawRegistry[key];
       const bar = document.getElementById("errorBar");
       const before = bar ? bar.textContent : "";
       const { openSavedFigure } = await import("/ui/figures/figuresSave.js");
-      const tabId = await openSavedFigure("zzStageTest", "scaffold.json");
+      const tabId = await openSavedFigure("zzStageTest", "template.json");
       const after = bar ? bar.textContent : "";
       const unknown = /not in the draw registry/;
-      return { tabId, flagged: unknown.test(after) && !unknown.test(before), text: after, registered: !!window.drawRegistry.scaffoldRectangle };
+      return { tabId, flagged: unknown.test(after) && !unknown.test(before), text: after, registered: !!window.drawRegistry.templateRectangle };
     });
-    if (!opened.tabId) say("the scaffold figure did not open");
-    if (opened.flagged) say("opening a figure with a scaffold reported it unknown: " + opened.text);
-    if (!opened.registered) say("opening a figure with a scaffold did not register the artifacts");
+    if (!opened.tabId) say("the template figure did not open");
+    if (opened.flagged) say("opening a figure with a template reported it unknown: " + opened.text);
+    if (!opened.registered) say("opening a figure with a template did not register the artifacts");
   } finally {
     fs.rmSync(scratch, { recursive: true, force: true });
   }

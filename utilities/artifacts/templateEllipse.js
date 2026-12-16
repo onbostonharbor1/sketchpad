@@ -1,6 +1,6 @@
-/* utilities/artifacts/scaffoldEllipse.js
+/* utilities/artifacts/templateEllipse.js
    ============================================================
-   Scaffold artifact: Circle / Ellipse (registry name scaffoldEllipse)
+   Template artifact: Circle / Ellipse (registry name templateEllipse)
    ============================================================
    A circle or ellipse to hang other layers on. One artifact for both
    (Barry, 2026-12-03: with handles and controls they are the same):
@@ -16,16 +16,16 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR, spanCount, spanControls, withSpanDefaults, drawSpanPoints } from "./artifactShared.js";
+import { TEMPLATE_COLOR, spanCount, spanControls, withSpanDefaults, drawSpanPoints } from "./artifactShared.js";
 
 const RIM_STEPS = 120;      // the rim is drawn and searched as this many short straight pieces
 
-export const scaffoldEllipse = {
+export const templateEllipse = {
   name:        "Circle / Ellipse",
-  id:          "scaffoldEllipse",
+  id:          "templateEllipse",
   version:     1,
   artifact:    true,
-  scaffold:    true,
+  template:    true,
   category:    "artifacts",
   description: "Drop a handle anywhere on the rim to hold it there and slide round it, or on the centre.",
   interactive: true,
@@ -34,7 +34,7 @@ export const scaffoldEllipse = {
   params: {
     center: { x: 400, y: 400 }, rx: 150, ry: 150,
     circle: true,
-    color:  SCAFFOLD_COLOR,
+    color:  TEMPLATE_COLOR,
     points: []
   },
   controls: {
@@ -51,7 +51,7 @@ export const scaffoldEllipse = {
     }
     // TP3: the rim is one closed span with its own number of points.
     withSpanDefaults(p, 1, 24);
-    this.controls = { ...scaffoldEllipse.controls, ...spanControls(1) };
+    this.controls = { ...templateEllipse.controls, ...spanControls(1) };
   },
 
   update() {
@@ -104,4 +104,4 @@ export const scaffoldEllipse = {
   }
 };
 
-// end scaffoldEllipse.js
+// end templateEllipse.js

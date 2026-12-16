@@ -12,7 +12,7 @@
 
      Template... > Templates lists the catalog. Inserting one copies it
      in (it is not linked): every layer of the template becomes a layer
-     of the figure with the role scaffold, so it is never printed, accepts
+     of the figure with the role template, so it is never printed, accepts
      welds and carries what is welded to it (TP2), and the layers are
      marked with one group number (layer.group) and the template's name
      (layer.groupName). The layer strip shows the group as one template
@@ -124,7 +124,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
   holdUndo(tabId, () => {
     source.layers.forEach((layer, i) => {
       if (!layer || layer.deleted) return;
-      insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "scaffold" });
+      insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });
       const here = figure.layers.length - 1;
       Object.assign(figure.layers[here], { group, groupName: name, letter });
       mapped.set(i, here);

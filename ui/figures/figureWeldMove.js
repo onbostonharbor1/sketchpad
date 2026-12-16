@@ -54,11 +54,11 @@ function dist(a, b) {
 
 
 /* ------------------------------------------------------------
-   isFrame(figure, layerIndex): a scaffold (weld template) is a frame.
+   isFrame(figure, layerIndex): a template (weld template) is a frame.
    ------------------------------------------------------------ */
 export function isFrame(figure, layerIndex) {
   const layer = figure.layers[layerIndex];
-  return !!layer && !layer.deleted && layer.role === "scaffold";
+  return !!layer && !layer.deleted && layer.role === "template";
 } // end isFrame
 
 
@@ -292,7 +292,7 @@ export function snapshotWeldMembers(figure, layerIndex) {
    weld still out of place then is left broken; nothing is refused.
    before: each welded point's spot before the change ({ n -> {x, y} }).
    ------------------------------------------------------------ */
-/* attachedToFrame(figure, layerIndex): a layer welded to a frame (a scaffold) by any
+/* attachedToFrame(figure, layerIndex): a layer welded to a frame (a template) by any
    point. Such a layer rides its frame: it moves whole, and the frame never follows (15 December). */
 function attachedToFrame(figure, layerIndex) {
   for (const weld of figure.welds || []) {

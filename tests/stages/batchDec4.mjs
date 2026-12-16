@@ -62,7 +62,7 @@ export async function run({ page, problems, newFigure }) {
   // S27: the Curve artifact; a handle dragged near one of its nails attaches
   // there by right-click (Phase A4).
   await newFigure();
-  await page.selectOption("#figureTemplateSelect", "artifact:scaffoldCurve"); await page.waitForTimeout(400);
+  await page.selectOption("#figureTemplateSelect", "artifact:templateCurve"); await page.waitForTimeout(400);
   const nails = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; return t.instances[0].nailPoints(); });
   const gaps = nails.slice(1).map((p, k) => Math.hypot(p.x - nails[k].x, p.y - nails[k].y));
   if (nails.length !== 12 || Math.max(...gaps) - Math.min(...gaps) > 0.5) issues.push("S27 nails " + JSON.stringify({ n: nails.length, gaps }));

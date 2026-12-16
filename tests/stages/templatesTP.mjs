@@ -7,7 +7,7 @@
        its handles and points still line up, and a circle draws as an
        ellipse; a set of layers chosen with Ctrl+click moves, turns and
        stretches as one, keeping the welds among them
-     - TP2: a layer welded to a scaffold rides it (box move, corner drag,
+     - TP2: a layer welded to a template rides it (box move, corner drag,
        Size slider), its weld staying met; a corner drag keeps the
        rectangle a parallelogram; the frame follows the layer when the
        layer is moved (13 December, item 5: a template is an ordinary
@@ -105,7 +105,7 @@ export async function run({ page, problems, newFigure }) {
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     t.mouseHeld = true;
-    insertTemplate(tab, "artifact:scaffoldRectangle");           // layer 0, corners (250,250)-(550,450)
+    insertTemplate(tab, "artifact:templateRectangle");           // layer 0, corners (250,250)-(550,450)
     const frame = t.figure.layers.length - 1;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
       pt1: { x: 300, y: 200 }, pt2: { x: 300, y: 500 }, midpoint: { x: 300, y: 350 }, steps: 6, points: [] } });
@@ -166,7 +166,7 @@ export async function run({ page, problems, newFigure }) {
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     const out = {};
-    insertTemplate(tab, "artifact:scaffoldRectangle");
+    insertTemplate(tab, "artifact:templateRectangle");
     const frame = t.figure.layers.length - 1;
     out.sliders = Object.keys(t.instances[frame].controls).filter((k) => /^span\d$/.test(k)).length;
     t.instances[frame].params.span1 = 4;
@@ -189,11 +189,11 @@ export async function run({ page, problems, newFigure }) {
     const s = snapToTemplates(t, line, { x: 253, y: 452 });
     out.snap = s;
     // a guide: never welded to
-    insertTemplate(tab, "guide:scaffoldEllipse");
+    insertTemplate(tab, "guide:templateEllipse");
     const guide = t.figure.layers.length - 1;
     out.guideRole = t.figure.layers[guide].role;
     // two templates
-    insertTemplate(tab, "artifact:scaffoldPolygon");
+    insertTemplate(tab, "artifact:templatePolygon");
     const poly = t.figure.layers.length - 1;
     selectLayer(tab, poly);
     const cr = chosenLayerCrossings(t).filter((c) => true);
@@ -225,7 +225,7 @@ export async function run({ page, problems, newFigure }) {
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     const out = {};
-    insertTemplate(tab, "artifact:scaffoldRectangle");                 // corners (250,250)-(550,450)
+    insertTemplate(tab, "artifact:templateRectangle");                 // corners (250,250)-(550,450)
     const frame = t.figure.layers.length - 1;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
       pt1: { x: 400, y: 450 }, pt2: { x: 400, y: 600 }, midpoint: { x: 400, y: 525 }, steps: 3, points: [] } });

@@ -63,7 +63,7 @@ export function renderLayerPanel(tabId) {
   const instances = tabState.instances || [];
 
   // ---- layer numbers in the strip ----------------------------------
-  // Object layers by number, then template layers (guides and scaffolds)
+  // Object layers by number, then template layers (guides and templates)
   // by letter, a, b ... (Phase A4, 2026-12-06).
   if (strip) {
     strip.innerHTML = "";
@@ -149,9 +149,9 @@ export function renderLayerPanel(tabId) {
         num.style.outline = "1px dashed #000";        // a dashed box: not in the image
         row.title += " (not in the image)";
       }
-      if (layer.role === "guide" || layer.role === "scaffold") {
+      if (layer.role === "guide" || layer.role === "template") {
         num.style.fontStyle = "italic";               // italic: never in the image
-        row.title += layer.role === "guide" ? " (guide)" : " (scaffold)";
+        row.title += layer.role === "guide" ? " (guide)" : " (template)";
       }
 
       // Ctrl+click adds the layer to the chosen one, or takes it out (TP1):
@@ -204,7 +204,7 @@ export function renderLayerPanel(tabId) {
   } else {
     // A slider or tick box change: the layer's welded points are noted just
     // before the redraw moves them, and anything welded to them follows
-    // (Phase A1: resizing a scaffold carries what is attached to it).
+    // (Phase A1: resizing a template carries what is attached to it).
     const activeIndex = figure.activeLayer;
     const info = {
       drawRegistry:  active,           // controls come from the registry entry
@@ -214,7 +214,7 @@ export function renderLayerPanel(tabId) {
         const snapshot = snapshotWeldMembers(figure, activeIndex);
         redrawFigure(tabId);
         propagateAfterChange(tabId, activeIndex, snapshot);
-        if (active.justReformed) {     // a scaffold polygon's number of sides changed
+        if (active.justReformed) {     // a template polygon's number of sides changed
           active.justReformed = false;
           renderLayerPanel(tabId);     // TP3: one "Side k points" slider per side, made again
           showWeldNotice("The polygon was re-formed: dragged corners are lost, and welds on corners that are gone were dropped.");

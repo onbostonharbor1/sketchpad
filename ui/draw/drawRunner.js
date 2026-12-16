@@ -96,7 +96,7 @@ export function drawActiveTab() {
     refreshInteractor();
 
     // --- NEW: Render the ghost skeleton for Line 1 ---
-    renderScaffoldGuides(entry);
+    renderTemplateGuides(entry);
 
   } catch (err) {
     reportError("Draw tab, " + entry.name, err, "draw:" + registryKeyOf(entry));   // its badge (S6)
@@ -104,11 +104,11 @@ export function drawActiveTab() {
 } // end drawActiveTab
 
 /**
- * Renders the dashed scaffolding for the active drawing's primary arm.
+ * Renders the dashed templateing for the active drawing's primary arm.
  * Targets the 'guides' canvas layer managed by canvasLayerManager.
  */
-function renderScaffoldGuides(entry) {
-  // 1. Safety check: Does this entry have a master scaffold Line?
+function renderTemplateGuides(entry) {
+  // 1. Safety check: Does this entry have a master template Line?
   if (!entry.elements || !entry.elements.l1) return;
 
   try {
@@ -135,9 +135,9 @@ function renderScaffoldGuides(entry) {
     gCtx.restore();
   } catch (err) {
     // Fail silently if the guides layer isn't initialized yet
-    console.warn("renderScaffoldGuides: guides layer not available", err);
+    console.warn("renderTemplateGuides: guides layer not available", err);
   }
-} // end renderScaffoldGuides
+} // end renderTemplateGuides
 
 /**
  * setDrawSketchpad(item)

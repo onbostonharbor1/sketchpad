@@ -315,7 +315,7 @@ function setFiguresAction() {
   buttonDiv.appendChild(seeLabel);
 
   // Template lines (TP8, Barry 9 December): Show All leaves guides out and
-  // Final leaves out guides and scaffolds; ticked, both are drawn (as lines),
+  // Final leaves out guides and templates; ticked, both are drawn (as lines),
   // and the nail image carries them in grey. Wired in figuresNav.js.
   const brT = document.createElement("br");
   brT.id = "figureBrTemplateLines";

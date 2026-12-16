@@ -1,6 +1,6 @@
-/* utilities/artifacts/scaffoldCurve.js
+/* utilities/artifacts/templateCurve.js
    ============================================================
-   Scaffold artifact: Curve (registry name scaffoldCurve)
+   Template artifact: Curve (registry name templateCurve)
    ============================================================
    A curve that fits between two ends (S27, 2026-12-04): attach its two
    end handles to a framework, and the curve works itself out between
@@ -29,7 +29,7 @@
 
 import { drawLine } from "/draw/drawUtilities.js";
 import { resampled } from "/draw/shapers.js";
-import { SCAFFOLD_COLOR, drawAttachMarker } from "./artifactShared.js";
+import { TEMPLATE_COLOR, drawAttachMarker } from "./artifactShared.js";
 
 const FINE = 200;      // samples along the Bezier before resampling
 
@@ -44,12 +44,12 @@ function bezierAt(a, c1, c2, b, u) {
 } // end bezierAt
 
 
-export const scaffoldCurve = {
+export const templateCurve = {
   name:        "Curve",
-  id:          "scaffoldCurve",
+  id:          "templateCurve",
   version:     1,
   artifact:    true,
-  scaffold:    true,
+  template:    true,
   category:    "artifacts",
   description: "A curve that fits between two ends. Attach the ends to a framework; Bulge and Skew shape it; Points sets the nails, evenly along it.",
   interactive: true,
@@ -59,7 +59,7 @@ export const scaffoldCurve = {
     bulge:  30,          // percent of the straight distance between the ends
     skew:   0,           // percent, toward end 2 (positive) or end 1 (negative)
     nails:  12,
-    color:  SCAFFOLD_COLOR,
+    color:  TEMPLATE_COLOR,
     points: []
   },
   controls: {
@@ -122,4 +122,4 @@ export const scaffoldCurve = {
   }
 };
 
-// end scaffoldCurve.js
+// end templateCurve.js

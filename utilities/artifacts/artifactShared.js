@@ -1,8 +1,8 @@
 /* utilities/artifacts/artifactShared.js
    ============================================================
-   Artifacts -- what the scaffold artifacts share
+   Artifacts -- what the template artifacts share
    ============================================================
-   Small helpers used by every scaffold artifact in this folder:
+   Small helpers used by every template artifact in this folder:
    its colour, the hollow square that marks an attach point, and
    the scaling a Size slider applies to free corners.
 
@@ -19,7 +19,7 @@
    never nails, never printed. They are spaced by length along the span.
 
    Exports:
-     SCAFFOLD_COLOR
+     TEMPLATE_COLOR
      GUIDE_COLOR
      spanCount(params, k, fallback)
      spanControls(count, word)
@@ -35,7 +35,7 @@
 import { drawLine } from "/draw/drawUtilities.js";
 import { drawState } from "/draw/drawState.js";
 
-export const SCAFFOLD_COLOR = "#2f7fb5";   // a quiet blue, so a scaffold reads as "not stitching"
+export const TEMPLATE_COLOR = "#2f7fb5";   // a quiet blue, so a template reads as "not stitching"
 export const MARKER_HALF    = 4;           // half the side of an attach-point square, in pixels
 export const GUIDE_COLOR    = "#8a8a8a";   // the same grey as the guides in figureTemplates.js
 

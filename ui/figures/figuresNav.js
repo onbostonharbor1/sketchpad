@@ -245,7 +245,7 @@ function addCaptionTools(tabId) {
   // Templates: guide shapes to draw against (figureTemplates.js).
   const tpl = document.createElement("select");
   tpl.id = "figureTemplateSelect";
-  tpl.title = "Insert a guide (lines to draw against) or an artifact (a scaffold other layers attach to by being dropped on it)";
+  tpl.title = "Insert a guide (lines to draw against) or an artifact (a template other layers attach to by being dropped on it)";
   const options = (list) => list.map((c) => "<option value='" + c.value + "'>" + c.label + "</option>").join("");
   tpl.innerHTML = "<option value=''>Template...</option>" +
     "<optgroup label='Guides'>" + options(TEMPLATE_CHOICES) + "</optgroup>" +

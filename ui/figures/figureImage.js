@@ -150,7 +150,7 @@ function templateSegments(tabState) {
   const figure = tabState.figure;
   const out = [];
   figure.layers.forEach((layer, i) => {
-    if (!layer || layer.deleted || (layer.role !== "guide" && layer.role !== "scaffold")) return;
+    if (!layer || layer.deleted || (layer.role !== "guide" && layer.role !== "template")) return;
     const inst = tabState.instances?.[i];
     if (!inst) return;
     drawState.transform = layer.transform || null;

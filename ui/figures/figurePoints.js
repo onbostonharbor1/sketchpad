@@ -147,7 +147,7 @@ export function armPoint(arm, t, transform) {
    nearestOnArm(arm, x, y, transform) -- the point of an arm nearest
    to (x, y), anywhere along it, not only at its step points. Returns
    { t, x, y, d } in canvas space (d: distance from (x, y)). Used by
-   Phase A1: a handle dropped on a scaffold's outline holds at the
+   Phase A1: a handle dropped on a template's outline holds at the
    nearest spot, and slides to the nearest spot as it is dragged.
 
    Each straight piece is checked in turn: the foot of the

@@ -51,18 +51,18 @@ const GUIDE_COLOR = "#8a8a8a";
 // rectangle and circle of before stay registered, so saved figures still
 // open, but are no longer offered.
 export const TEMPLATE_CHOICES = [
-  { value: "guide:scaffoldRectangle", label: "Rectangle" },
-  { value: "guide:scaffoldPolygon",   label: "Polygon" },
-  { value: "guide:scaffoldEllipse",   label: "Circle / Ellipse" },
-  { value: "guide:scaffoldGrid",      label: "Grid" },
+  { value: "guide:templateRectangle", label: "Rectangle" },
+  { value: "guide:templatePolygon",   label: "Polygon" },
+  { value: "guide:templateEllipse",   label: "Circle / Ellipse" },
+  { value: "guide:templateGrid",      label: "Grid" },
   { value: "guideRuler",              label: "Ruler" },
   { value: "alignmentGrid",           label: "Alignment grid" },
   { value: "boundingBox",             label: "Bounding box" }
 ];
 
-// Phase A1: the scaffold artifacts, the second group of the pulldown.
+// Phase A1: the template artifacts, the second group of the pulldown.
 // "artifact:<registry name>" inserts that artifact; artifact:boundingBox a
-// scaffold rectangle round everything already drawn.
+// template rectangle round everything already drawn.
 export const ARTIFACT_CHOICES = [
   ...Object.values(ARTIFACTS).map((a) => ({ value: "artifact:" + a.id, label: a.name })),
   { value: "artifact:boundingBox", label: "Bounding box" }
@@ -214,7 +214,7 @@ function boxOfFigure(ts) {
   const f = ts.figure;
   let box = null;
   f.layers.forEach((l, i) => {
-    if (!l || l.deleted || !l.visible || l.role === "guide" || l.role === "scaffold") return;
+    if (!l || l.deleted || !l.visible || l.role === "guide" || l.role === "template") return;
     const b = ts.instances?.[i]?.bounds;
     if (!b || !Number.isFinite(b.minX)) return;
     for (const [x, y] of [[b.minX, b.minY], [b.maxX, b.minY], [b.maxX, b.maxY], [b.minX, b.maxY]]) {
@@ -260,13 +260,13 @@ export function insertTemplate(tabId, choice) {
     return f.layers.length - 1;
   }
 
-  // Phase A1: a scaffold artifact (utilities/artifacts/), always made new.
+  // Phase A1: a template artifact (utilities/artifacts/), always made new.
   if (choice.startsWith("artifact:")) {
     const key = choice.slice("artifact:".length);
     if (key === "boundingBox") {
       const box = boxOfFigure(ts);
       if (!box) { window.alert("Nothing is drawn yet, so there is no bounding box."); return -1; }
-      insertLayer(tabId, "scaffoldRectangle", { params: { points: [
+      insertLayer(tabId, "templateRectangle", { params: { points: [
         { x: box.minX, y: box.minY }, { x: box.maxX, y: box.minY }, { x: box.maxX, y: box.maxY }, { x: box.minX, y: box.maxY }] } });
       return f.layers.length - 1;
     }

@@ -1,6 +1,6 @@
-/* utilities/artifacts/scaffoldRectangle.js
+/* utilities/artifacts/templateRectangle.js
    ============================================================
-   Scaffold artifact: Rectangle (registry name scaffoldRectangle)
+   Template artifact: Rectangle (registry name templateRectangle)
    ============================================================
    A rectangle to hang other layers on. Each of its four corners is
    its own handle. A frame deforms by one map of the canvas (TP2, Barry
@@ -12,7 +12,7 @@
 
    Attach points: the four corners. Outline: the four sides (a handle
    dropped on a side slides along it). All four sides share one Steps
-   count (Barry, 13 December: one Steps control), shown as small dots. It is a scaffold: shown while
+   count (Barry, 13 December: one Steps control), shown as small dots. It is a template: shown while
    working and in Show All, never in Final or the nail image.
    Two boxes: Rectangular (ticked, the default: the corners stay at right
    angles) and Square (the sides are kept equal; square implies right angles).
@@ -23,15 +23,15 @@
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
-import { SCAFFOLD_COLOR, drawAttachMarker, scaleAboutCentre, drawSpanPoints } from "./artifactShared.js";
+import { TEMPLATE_COLOR, drawAttachMarker, scaleAboutCentre, drawSpanPoints } from "./artifactShared.js";
 import { fitRectangle } from "/draw/drawRegular.js";
 
-export const scaffoldRectangle = {
+export const templateRectangle = {
   name:        "Rectangle",
-  id:          "scaffoldRectangle",
+  id:          "templateRectangle",
   version:     1,
   artifact:    true,
-  scaffold:    true,
+  template:    true,
   category:    "artifacts",
   description: "Four free corners. Drop a handle on a corner to hold it there, or on a side to slide along it.",
   interactive: true,
@@ -42,7 +42,7 @@ export const scaffoldRectangle = {
     steps: 10,                              // points on each side (one count for all four)
     rectangular: true,
     square: false,
-    color: SCAFFOLD_COLOR,
+    color: TEMPLATE_COLOR,
     points: []
   },
   controls: {
@@ -112,4 +112,4 @@ export const scaffoldRectangle = {
   }
 };
 
-// end scaffoldRectangle.js
+// end templateRectangle.js

@@ -18,7 +18,7 @@ window.drawRegistry_parabola = {
   firstOrder:   true,
   source:       "internal",
   tags:         ["Geometry", "Curve Stitch"],
-  description:  "Stitched parabola with stable scaffold handles and dynamic trimming.",
+  description:  "Stitched parabola with stable template handles and dynamic trimming.",
 
   background: null,
   overlays:   [],

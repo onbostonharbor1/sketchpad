@@ -267,7 +267,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     }
     // These read every layer, point and weld, so a damaged entry (a null in a list) fails here, by name.
     upgradeFigureV1(figure);       // fills in any field added to the format since the file was written
-    // Templates and scaffold artifacts join the draw registry only when
+    // Templates and template artifacts join the draw registry only when
     // Figures first needs them, so they are added before the check, or a
     // file with a template layer would be reported as using an unknown object
     // when it is the first thing opened (6 December).

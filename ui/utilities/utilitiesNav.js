@@ -6,7 +6,7 @@
      Owns everything related to building the Utilities subtab
      bar and switching between tabs (Tools / Lab / Artifacts / Settings / Result).
      Settings (S11) shows every setting of ui/settings.js (utilitiesSettings.js).
-     Artifacts (Phase A1) lists the scaffold artifacts and shows one
+     Artifacts (Phase A1) lists the template artifacts and shows one
      (utilitiesArtifacts.js).
 
    Architectural rules:
