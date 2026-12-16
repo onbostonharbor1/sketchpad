@@ -289,9 +289,29 @@ function attachedToFrame(figure, layerIndex) {
   return false;
 } // end attachedToFrame
 
+/* rideDelta(figure, layerIndex, solved): the one translation every welded point of the layer
+   needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
+   solved: the solver's spot for each welded point. */
+function rideDelta(figure, layerIndex, solved) {
+  let d = null;
+  for (const weld of figure.welds || []) {
+    for (const m of weld.members) {
+      if (m.layer !== layerIndex) continue;
+      const p = pointByN(figure, m.n);
+      const want = solved.get(m.n);
+      if (!p || !want) continue;
+      const delta = { x: want.x - p.x, y: want.y - p.y };
+      if (!d) d = delta;
+      else if (Math.hypot(delta.x - d.x, delta.y - d.y) > 1) return null;
+    }
+  }
+  return d;
+} // end rideDelta
+
 /* buildModel(tabState, wholeMoved): the solver's model of the figure now: every
    welded point's spot, its weld, and whether it is fixed. Fixed: a sealed object,
-   a layer already moved whole, and a frame (frames never follow). */
+   and a layer already moved whole. A frame is not fixed: a welded point of a
+   frame can be moved by the welds that reach it (the rectangle lengthens). */
 function buildModel(tabState, wholeMoved) {
   const figure = tabState.figure;
   const model = { points: new Map(), welds: [], pulls: [] };
@@ -301,7 +321,7 @@ function buildModel(tabState, wholeMoved) {
       const p = pointByN(figure, m.n);
       if (!p) continue;
       ids.push(m.n);
-      const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer) || isFrame(figure, p.layer);
+      const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
       model.points.set(m.n, { x: p.x, y: p.y, fixed });
     }
     if (ids.length > 1) model.welds.push(ids);
@@ -363,9 +383,11 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
     if (!fix) break;
 
     const { n, p, want } = fix;
-    if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer)) {
-      wholeMoved.add(p.layer);                           // rides its frame: translated whole
-      translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
+    if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
+      // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
+      wholeMoved.add(p.layer);
+      const d = rideDelta(figure, p.layer, solved);
+      translateWholeLayer(figure, p.layer, d.x, d.y);
     } else if (whole && movesAsWhole(tabState, p.layer) && !wholeMoved.has(p.layer)) {
       wholeMoved.add(p.layer);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);

@@ -17,7 +17,7 @@
    Point record, in figure.points:
      { n, kind: "anchored", layer, arm, f, x, y, dx, dy }
    f is the stored position: a fraction 0 to 1 along the arm (0 at its a end,
-   1 at its b end). Its nail is f * steps (nailOf). Changing the steps keeps the
+   1 at its b end). Its nail is f * steps (nailNumberOf). Changing the steps keeps the
    point at the same fraction, so it keeps its place along the line (Barry, 15 December).
      { n, kind: "handle",   layer, h, x, y, dx, dy }
 
@@ -223,10 +223,10 @@ function layerTransform(figure, i) {
    "figure.nextPoint++" uses the current value and then adds one, so
    the first point is 1, the next 2, and so on, never repeating.
    ============================================================ */
-/* nailOf(point, arm): the nail number of an anchored point on its arm (the nearest). */
-export function nailOf(point, arm) {
+/* nailNumberOf(point, arm): the nail number of an anchored point on its arm (the nearest). */
+export function nailNumberOf(point, arm) {
   return Math.round(point.f * arm.steps);
-} // end nailOf
+} // end nailNumberOf
 
 export function addAnchoredPoint(figure, c) {
 

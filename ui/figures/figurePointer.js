@@ -85,7 +85,7 @@
 import { uiState }        from "/ui/uiState.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/ui/interactor.js";
-import { addAnchoredPoint, deletePoint, armsOf, nailOf } from "./figurePoints.js";
+import { addAnchoredPoint, deletePoint, armsOf, nailNumberOf } from "./figurePoints.js";
 import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, layersTopFirst } from "./figureNails.js";
 import { weldAt, greenAt, weldAtClick, WELD_REACH, GREEN_REACH } from "./figureWelds.js";
 import { crossingMarksStale } from "./figureMagic.js";
@@ -286,7 +286,7 @@ function lineChoices(tabState, n) {
 
   if (!weld) {
     const arm = armsOf(tabState.instances?.[point.layer]).find((a) => a.id === point.arm);
-    return arm ? [{ layer: point.layer, arm, i: nailOf(point, arm), n }] : [];
+    return arm ? [{ layer: point.layer, arm, i: nailNumberOf(point, arm), n }] : [];
   }
 
   const at  = weldPlace(figure, weld);
