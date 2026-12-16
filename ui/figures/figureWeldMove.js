@@ -34,7 +34,7 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
-import { EPS, pointByN, weldOf, apartPoints } from "./figureWeldModel.js";
+import { EPS, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
 // function body, well after every module has finished loading.
@@ -279,6 +279,39 @@ export function snapshotWeldMembers(figure, layerIndex) {
    weld still out of place then is left broken; nothing is refused.
    before: each welded point's spot before the change ({ n -> {x, y} }).
    ------------------------------------------------------------ */
+/* buildModel(tabState, wholeMoved): the solver's model of the figure now: every
+   welded point's spot, its weld, and whether it is fixed (sealed, or moved whole). */
+function buildModel(tabState, wholeMoved) {
+  const figure = tabState.figure;
+  const model = { points: new Map(), welds: [], pulls: [] };
+  for (const weld of figure.welds || []) {
+    const ids = [];
+    for (const m of weld.members) {
+      const p = pointByN(figure, m.n);
+      if (!p) continue;
+      ids.push(m.n);
+      const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
+      model.points.set(m.n, { x: p.x, y: p.y, fixed });
+    }
+    if (ids.length > 1) model.welds.push(ids);
+  }
+  return model;
+} // end buildModel
+
+/* recordBroken(tabState, wholeMoved): the welds the solver cannot meet now, kept as
+   tabState.brokenKeys (weldKey) for the broken-lock mark. Returns the keys that are
+   newly broken since the last record. */
+function recordBroken(tabState, wholeMoved) {
+  const figure = tabState.figure;
+  const model = buildModel(tabState, wholeMoved);
+  const { broken } = solveWelds(model);
+  const keys = new Set();
+  for (const w of broken) keys.add(weldKey(figure.welds[w]));
+  const old = tabState.brokenKeys || new Set();
+  tabState.brokenKeys = keys;
+  return [...keys].filter((k) => !old.has(k));
+} // end recordBroken
+
 function settle(tabState, before, { whole = false, moved = [], pulls = null } = {}) {
   const figure = tabState.figure;
   const wholeMoved = new Set(moved);                   // layers that move whole in this change
@@ -303,23 +336,12 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
   const skip = new Set();
   let placed = 0;
   while (placed < SETTLE_LIMIT) {
-    const model = { points: new Map(), welds: [], pulls: [] };
-    for (const weld of figure.welds || []) {
-      const ids = [];
-      for (const m of weld.members) {
-        const p = pointByN(figure, m.n);
-        if (!p) continue;
-        ids.push(m.n);
-        const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
-        model.points.set(m.n, { x: p.x, y: p.y, fixed });
-      }
-      if (ids.length > 1) model.welds.push(ids);
-    }
+    const model = buildModel(tabState, wholeMoved);
     for (const n of pullIds) {
       const p = pointByN(figure, n);
       if (p) model.pulls.push({ id: n, x: p.x, y: p.y });
     }
-    const solved = solveWelds(model).points;
+    const solved = solveWelds(model).points;   // where every welded point must be
 
     let fix = null;
     for (const [n, want] of solved) {
@@ -342,8 +364,17 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null } = 
     placed++;
   }
   refreshPoints(tabState);
+  recordBroken(tabState, wholeMoved);
 } // end settle
 
+
+/* settleAndRecord(tabState, before, options): settle, and return the weld keys
+   that this change broke (not broken before it). */
+function settleAndRecord(tabState, before, options) {
+  const old = new Set(tabState.brokenKeys || []);
+  settle(tabState, before, options);
+  return [...(tabState.brokenKeys || [])].filter((k) => !old.has(k));
+} // end settleAndRecord
 
 /* ------------------------------------------------------------
    translateWholeLayer(figure, layerIndex, dx, dy): moves a layer as a rigid
@@ -411,9 +442,11 @@ export function weldDragStep(tabId, n, dx, dy) {
   refreshPoints(ts);
   if (movesAsWhole(ts, point.layer)) translateWholeLayer(figure, point.layer, dx, dy);
   else placeOn(ts, point, point.x + dx, point.y + dy);
-  settle(ts, before, { whole: true, moved: [...moved], pulls: [point.n] });
+  const newlyBroken = settleAndRecord(ts, before, { whole: true, moved: [...moved], pulls: [point.n] });
   redrawFigure(tabId);
-  return "";
+  return newlyBroken.length
+    ? "Stopped: a weld cannot be met, so its lock is broken. Nothing was refused; the broken welds show a bar."
+    : "";
 } // end weldDragStep
 
 

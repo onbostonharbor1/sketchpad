@@ -128,6 +128,12 @@ export function weldPlace(figure, weld) {
   return p ? { x: p.x, y: p.y } : null;
 } // end weldPlace
 
+// weldKey(weld): the weld's identity as its sorted nail numbers, e.g. "3,7,9".
+// Used to remember which welds the solver could not meet.
+export function weldKey(weld) {
+  return weld.members.map((m) => m.n).sort((a, b) => a - b).join(",");
+} // end weldKey
+
 export function weldIsMet(figure, weld) {
   const at = weldPlace(figure, weld);
   if (!at) return false;

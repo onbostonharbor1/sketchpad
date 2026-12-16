@@ -168,6 +168,25 @@ test("parabola end on the rectangle side, Rectangular unticked: only the moving 
   assert.ok(c[3][1] > 450, "the moving corner moves: " + JSON.stringify(c));
 });
 
+test("a weld the solver cannot meet is marked broken and reported with a Tick; nothing is refused", async () => {
+  await freshFigure();
+  const result = await page.evaluate(async () => {
+    const { weldDragStep } = await import("/ui/figures/figureWeldMove.js");
+    const { weldKey } = await import("/ui/figures/figureWeldModel.js");
+    const tab = uiState.figures.activeSubtab; const ts = uiState.figures.tabs[tab];
+    // Both layers sealed; the rectangle is shifted 30 px, so its welded corner no longer meets the parabola's.
+    ts.figure.layers[0].sealed = true;
+    ts.figure.layers[1].sealed = true;
+    ts.figure.layers[0].transform = { ...(ts.figure.layers[0].transform || { angle: 0, tx: 0, ty: 0 }), tx: (ts.figure.layers[0].transform?.tx || 0) + 30 };
+    const weld = ts.figure.welds[0];
+    const note = weldDragStep(tab, weld.members[0].n, 0, 0);
+    return { note, keys: [...(ts.brokenKeys || [])], expected: weldKey(weld), welds: ts.figure.welds.length };
+  });
+  assert.ok(result.note.startsWith("Stopped:"), "a note that keeps its Tick: " + result.note);
+  assert.deepEqual(result.keys, [result.expected], "the weld is recorded as broken");
+  assert.equal(result.welds, 1, "nothing is refused: the weld is still there");
+});
+
 let failed = 0;
 for (const c of cases) {
   try { await c.run(); console.log("ok   " + c.name); }

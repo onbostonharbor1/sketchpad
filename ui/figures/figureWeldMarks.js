@@ -29,7 +29,7 @@
    ============================================================ */
 
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
-import { weldPlace, weldIsMet } from "./figureWeldModel.js";
+import { weldPlace, weldIsMet, weldKey } from "./figureWeldModel.js";
 import { setting } from "/ui/settings.js";
 
 export const WELD_DISC_RADIUS = () => setting("weldDiscSize");  // Utilities > Settings (S11); default 9
@@ -65,11 +65,21 @@ export function drawWeldMarks(tabState) {
     ctx.beginPath();
     if (toTemplate) ctx.rect(at.x - r * 0.85, at.y - r * 0.85, r * 1.7, r * 1.7);   // TP5: one-way
     else ctx.arc(at.x, at.y, r, 0, Math.PI * 2);
-    ctx.fillStyle   = weldIsMet(figure, weld) ? WELD_COLOR : UNMET_COLOR;
+    // Broken lock (SV1, 15 December): the solver could not meet this weld. Red, with a white bar across.
+    const broken = tabState.brokenKeys?.has(weldKey(weld)) === true;
+    ctx.fillStyle   = broken || !weldIsMet(figure, weld) ? UNMET_COLOR : WELD_COLOR;
     ctx.fill();
     ctx.lineWidth   = 1.5;
     ctx.strokeStyle = "white";
     ctx.stroke();
+    if (broken) {
+      ctx.beginPath();
+      ctx.moveTo(at.x - r * 0.7, at.y);
+      ctx.lineTo(at.x + r * 0.7, at.y);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "white";
+      ctx.stroke();
+    }
 
     // some(...) is true if the test holds for any member.
     if (weld.members.some((m) => m.n === tabState.selectedPoint)) {
