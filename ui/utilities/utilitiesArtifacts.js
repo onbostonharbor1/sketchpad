@@ -51,7 +51,7 @@ export async function showArtifactList() {
 
   const builtIn = Object.entries(ARTIFACTS).map(([key, entry]) => ({
     name:    entry.name,
-    thumb:   pictureOfEntry(entry, THUMB_FILE_SIZE),
+    thumb:   pictureOfEntry(window.drawRegistry[key], THUMB_FILE_SIZE),   // the drawable object, not the list entry
     onClick: () => showArtifact(key)
   }));
   // TP10: the catalog, a card per category.

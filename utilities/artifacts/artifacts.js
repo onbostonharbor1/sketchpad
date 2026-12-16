@@ -58,7 +58,8 @@ const SECONDARIES = {
 function secondaryTemplate(key, primary) {
   const { file } = SECONDARIES[key];
   const t = Object.create(primary);
-  Object.assign(t, GENERIC[key], { id: key, artifact: true, template: true, category: "artifacts", interactive: true, elements: null });
+  // id stays the primary's: the primary's draw code reads it (curves[id + "Points"]).
+  Object.assign(t, GENERIC[key], { artifact: true, template: true, category: "artifacts", interactive: true, elements: null });
   t.params = structuredClone(file.params);
   return t;
 } // end secondaryTemplate
