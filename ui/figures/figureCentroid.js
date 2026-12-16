@@ -282,6 +282,7 @@ function cornerAt(g, x, y) {
    ============================================================ */
 export function centroidHit(ts, x, y) {
 
+  if (anySealed(ts)) return false;   // a sealed template has no centroid box (16 December)
   const g = geometry(ts);
   if (!g) return false;
 
@@ -305,6 +306,8 @@ export function drawCentroid(ts) {
   const c = canvas.getContext("2d");
   c.clearRect(0, 0, canvas.width, canvas.height);
 
+  // A sealed template shows no centroid box (16 December): it has no handles and moves by its sliders.
+  if (anySealed(ts)) return;
   const g = geometry(ts);
   if (!g) return;
 
@@ -454,7 +457,8 @@ export function activateCentroid(tabId, redraw) {
     if (!live()) return;
     const ts = tabState();
     const m  = coords(e);
-    const g  = geometry(ts);
+    // A sealed template moves only by its sliders (16 December): no centroid drag, turn or size.
+    const g  = anySealed(ts) ? null : geometry(ts);
 
     if (g && ts.centroidSelected &&
         Math.hypot(g.handle.x - m.x, g.handle.y - m.y) < HIT_RADIUS()) {

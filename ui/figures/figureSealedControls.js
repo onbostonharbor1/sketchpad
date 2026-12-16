@@ -3,23 +3,21 @@
    Figures Tab -- the three sliders of a sealed template (16 December)
    ------------------------------------------------------------
    Role:
-     A sealed template keeps its shape. It moves only by its own three
-     operations: turn, move and uniform size (Barry, 15 December: "I can
-     manipulate the sealed container (probably by sliders) when it is
-     selected. No other kinds of movement are allowed.").
-     This module builds those three sliders for the active layer and
-     writes them into the layer's transform. The centroid tools (turn
-     handle, move, corner squares) act on the same transform, so the
-     sliders are one more way to make the same change.
+     A sealed template keeps its shape and has no handles. It moves only
+     by its three sliders: scale, translate and rotate (Barry, 16
+     December). The centroid box is not shown on it, and its handles are
+     not drawn or grabbed.
+     This module builds the three sliders for the active layer and
+     writes them into the layer's transform.
 
      The sliders are built with the same parameter controls the Draw
      tab uses, so they sit in the action area under the template's own
      controls. Only sealed template layers get them.
 
    Units:
-     Turn is shown in degrees and stored as radians in the transform.
-     Move is in canvas pixels. Size is a percentage; the transform's
-     scale is size / 100. A stretch (transform.m) is removed, because a
+     Rotate is shown in degrees and stored as radians in the transform.
+     Translate is in canvas pixels, along x. Scale is a percentage; the
+     transform's scale is scale / 100. A stretch (transform.m) is removed, because a
      sealed template takes no stretch.
 
    Exports:
@@ -50,11 +48,11 @@ export function sealedControlsInfo(tabId, layerIndex) {
   if (!layer.transform) layer.transform = newTransform();
   const t = layer.transform;
 
+  // Exactly three sliders (16 December): scale, translate and rotate.
   const parameters = {
-    turn:  (t.angle || 0) * 180 / Math.PI,
-    moveX: t.tx || 0,
-    moveY: t.ty || 0,
-    size:  (t.scale === undefined ? 1 : t.scale) * 100
+    scale:     (t.scale === undefined ? 1 : t.scale) * 100,
+    translate: t.tx || 0,
+    rotate:    (t.angle || 0) * 180 / Math.PI
   };
 
   // A registry-shaped entry: the controls renderer reads params and controls from it.
@@ -62,10 +60,9 @@ export function sealedControlsInfo(tabId, layerIndex) {
     name:   "Sealed template operations",
     params: parameters,
     controls: {
-      turn:  { widget: "range", min: -180, max: 180, step: 1,   label: "Turn (degrees):" },
-      moveX: { widget: "range", min: -600, max: 600, step: 1,   label: "Move across:" },
-      moveY: { widget: "range", min: -600, max: 600, step: 1,   label: "Move down:" },
-      size:  { widget: "range", min: 10,   max: 400, step: 1,   label: "Uniform size (%):" }
+      scale:     { widget: "range", min: 10,   max: 400, step: 1, label: "Scale (%):" },
+      translate: { widget: "range", min: -600, max: 600, step: 1, label: "Translate:" },
+      rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (degrees):" }
     },
     init()   {},
     update() {},
@@ -80,10 +77,9 @@ export function sealedControlsInfo(tabId, layerIndex) {
       if (!cur || !cur.transform) return;
       commitArmedUndo(tabId, "sealed:" + layerIndex);   // the same undo step as the other controls
       const snapshot = snapshotWeldMembers(ts.figure, layerIndex);
-      cur.transform.angle = parameters.turn * Math.PI / 180;
-      cur.transform.tx    = parameters.moveX;
-      cur.transform.ty    = parameters.moveY;
-      cur.transform.scale = parameters.size / 100;
+      cur.transform.angle = parameters.rotate * Math.PI / 180;
+      cur.transform.tx    = parameters.translate;   // translate is along the canvas x axis (a guess; see transcript)
+      cur.transform.scale = parameters.scale / 100;
       delete cur.transform.m;                          // no stretch on a sealed template
       redrawFigure(tabId);
       propagateAfterChange(tabId, layerIndex, snapshot);

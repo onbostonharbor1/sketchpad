@@ -121,7 +121,7 @@ export function getLayerMenuItems(tabId) {
   const sealedItem = {
     label:    (layer && layer.sealed ? "✓ " : "") + "Sealed",
     disabled: !layer,
-    tooltip:  "Ticked: the template's shape is fixed. It moves only by its turn, move and uniform size controls, and its handles do not move.",
+    tooltip:  "Ticked: the template's shape is fixed. It has no handles and moves only by its three sliders: scale, translate and rotate.",
     onClick:  () => {
       const ts = uiState.figures.tabs[tabId];
       const l  = ts?.figure?.layers[ts.figure.activeLayer];

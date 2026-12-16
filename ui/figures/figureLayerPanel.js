@@ -254,7 +254,8 @@ export function renderLayerPanel(tabId) {
   // (Phase A4).
   disarmInteractor();
   deactivateFigureInput();
-  if (active && figure.layers[figure.activeLayer].visible) {
+  // A sealed template has no handles, so nothing is armed for it (16 December).
+  if (active && figure.layers[figure.activeLayer].visible && !isSealedTemplate(figure.layers[figure.activeLayer])) {
     armInteractor(active);
   }
   activateFigureInput(tabId, () => redrawFigure(tabId));

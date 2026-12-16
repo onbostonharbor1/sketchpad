@@ -766,10 +766,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `sideAt` (line 266): the index of the side square within reach of (x, y), or -1 (TP1).
 - `cornerAt` (line 272): the index of the box corner within reach of (x, y), or -1.
 - `centroidHit` (line 283): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 301): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 376): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 406): Starts listening.
-- `deactivateCentroid` (line 584): Removes all four listeners with one abort.
+- `drawCentroid` (line 302): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 379): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 409): Starts listening.
+- `deactivateCentroid` (line 588): Removes all four listeners with one abort.
 
 ## ui/figures/figureDraw.js
 
@@ -806,8 +806,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figureLayerPanel.js
 
 - `renderLayerPanel` (line 56): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `textColorOn` (line 276): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 293): Fills the "Layer N .
+- `textColorOn` (line 277): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 294): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
@@ -861,32 +861,32 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figurePointer.js
 
-- `showWeldNotice` (line 125): A note in the caption bar (a weld made or refused, a move refused, what is selected).
-- `isErrorNote` (line 150): (no comment)
-- `clearNoticeOnNextPress` (line 157): Listeners are added once per note and removed when they fire.
-- `ensureWeldNotice` (line 176): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
-- `coords` (line 195): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
-- `clientSpot` (line 204): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
-- `onTheCanvas` (line 209): True when the event is over the drawing canvas, not a panel or menu.
-- `xformOf` (line 213): (no comment)
-- `handleAt` (line 218): The handle of the layer within the interactor's grab distance of (x, y), or -1.
-- `otherLayerHandleAt` (line 230): The first layer other than the chosen one, top first, with a handle at (x, y).
-- `sameGroup` (line 242): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
-- `handleSpot` (line 248): The canvas spot of handle h of a layer.
-- `weldNames` (line 253): "layers 1, 3, a": the layers of a weld, by their strip labels.
-- `weldIsFree` (line 261): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
-- `lineChoices` (line 281): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
-- `bestStep` (line 306): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
-- `dragGroup` (line 322): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `wedgeAt` (line 342): (no comment)
-- `dragWedge` (line 361): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `moveAlong` (line 410): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 429): Delete on a selected green point or weld.
-- `stepSelected` (line 449): an arrow key on a selected green point or weld.
-- `selectPoint` (line 462): selects a green point or weld and says so in the caption.
-- `markNail` (line 475): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `activateFigureInput` (line 496): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 743): removes every listener with one abort, and the plus.
+- `showWeldNotice` (line 124): A note in the caption bar (a weld made or refused, a move refused, what is selected).
+- `isErrorNote` (line 149): (no comment)
+- `clearNoticeOnNextPress` (line 156): Listeners are added once per note and removed when they fire.
+- `ensureWeldNotice` (line 175): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 194): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 203): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 208): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 212): (no comment)
+- `handleAt` (line 217): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 232): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 244): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `handleSpot` (line 250): The canvas spot of handle h of a layer.
+- `weldNames` (line 255): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 263): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 283): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 308): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 324): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `wedgeAt` (line 344): (no comment)
+- `dragWedge` (line 363): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `moveAlong` (line 412): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 431): Delete on a selected green point or weld.
+- `stepSelected` (line 451): an arrow key on a selected green point or weld.
+- `selectPoint` (line 464): selects a green point or weld and says so in the caption.
+- `markNail` (line 477): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `activateFigureInput` (line 498): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 741): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -905,8 +905,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureSealedControls.js
 
-- `isSealedTemplate` (line 38): (no comment)
-- `sealedControlsInfo` (line 46): buildParameterControls takes for a sealed template's three sliders.
+- `isSealedTemplate` (line 36): (no comment)
+- `sealedControlsInfo` (line 44): buildParameterControls takes for a sealed template's three sliders.
 
 ## ui/figures/figureSolver.js
 

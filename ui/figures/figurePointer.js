@@ -105,7 +105,6 @@ const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far,
 const SHIFT_STEPS       = () => setting("nailsPerShift");   // nails per arrow press with Shift  // Utilities > Settings (S11); default 10
 const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
 const LOCKED_WELD       = "Locked: this weld does not slide, and Delete does not remove it.";
-const SEALED_MOVE       = "Sealed: the handles of a sealed template do not move. Use its turn, move and size controls.";
 
 let controller = null;   // AbortController of the active listeners
 let drag       = null;   // { tabId, n, from, choices, choice, moved, layerWhenDone }
@@ -216,6 +215,9 @@ function xformOf(tabState, layerIndex) {
 
 // The handle of the layer within the interactor's grab distance of (x, y), or -1.
 function handleAt(tabState, layerIndex, x, y) {
+  // A sealed template has no handles (16 December): nothing can be grabbed on it.
+  const layer = tabState.figure?.layers?.[layerIndex];
+  if (isTemplateLayer(layer) && layer.sealed) return -1;
   const pts = tabState.instances?.[layerIndex]?.params?.points || [];
   for (let h = 0; h < pts.length; h++) {
     const c = applyTransform(xformOf(tabState, layerIndex), pts[h]);
@@ -555,10 +557,6 @@ export function activateFigureInput(tabId, redraw) {
     const grabLayer = heldWeld ? weldGrabMember(ts, heldWeld).layer : -1;
     const wholeWeld = grabLayer >= 0 && declaresWhole(ts.instances?.[grabLayer]) && movesAsWhole(ts, grabLayer);
     const activeLayer = ts.figure.layers[ts.figure.activeLayer];
-    if (!e.altKey && !wholeWeld && activeLayer?.sealed && activeLayer.visible && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0) {
-      showWeldNotice(SEALED_MOVE);      // a sealed object's handles do not move (15 December)
-      return;
-    }
     if (!e.altKey && !wholeWeld && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
       // A welded handle is selected as its weld (the press is still a drag for the interactor, which moves the handle).
       if (heldWeld) selectPoint(ts, weldGrabMember(ts, heldWeld).n);
