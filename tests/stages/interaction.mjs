@@ -174,8 +174,9 @@ export async function run({ page, problems, newFigure }) {
 
   // Slide the first weld along layer 1's line (horizontal) to the nail nearest
   // (345, 402), x = 343. Layer 2 is welded at two places, so instead of following
-  // whole it bends its arm1 about its corner: its first end goes from (303, 200)
-  // to (383, 200). No layer shifts, and both welds stay whole.
+  // whole it bends its arm1 about the held first end (303, 200): the weld stays at
+  // the arm's midpoint, so the far end goes to (383, 600) (2 x (343, 400) - (303, 200)).
+  // No layer shifts, and both welds stay whole.
   // 14 December: only Alt-drag slides a weld; a plain drag moves its points together.
   await page.keyboard.down("Alt");
   await pull(303, 400, 345, 402);
@@ -183,7 +184,7 @@ export async function run({ page, problems, newFigure }) {
   s = await state();
   const p2 = await params(1);
   if (JSON.stringify(s.tx) !== JSON.stringify(before2.tx)) say("the slide shifted a layer: " + JSON.stringify(s.tx));
-  if (!near(p2.line1_pt1.x, 383) || !near(p2.line1_pt1.y, 200)) say("layer 2's arm1 did not bend to (383, 200): " + JSON.stringify(p2.line1_pt1));
+  if (!near(p2.line1_pt2.x, 383) || !near(p2.line1_pt2.y, 600)) say("layer 2's arm1 did not bend to (383, 600): " + JSON.stringify(p2.line1_pt2));
   if (await apart()) say("the slide left a weld apart");
   const weldPt = s.points.find((p) => p.layer === 1 && p.arm === "arm1");
   if (!weldPt || !near(weldPt.x, 343) || !near(weldPt.y, 400)) say("weld point not at (343, 400): " + JSON.stringify(weldPt));
