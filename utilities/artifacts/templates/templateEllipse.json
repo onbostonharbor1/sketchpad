@@ -1,9 +1,27 @@
 {
-  "name": "templateEllipse",
   "id": "ellipse",
-  "version": 1,
-  "category": "template",
-  "source": "secondary",
-  "description": "Template circle or ellipse: a handle holds on the rim. Replaces scaffoldEllipse.",
-  "params": { "center": { "x": 400, "y": 400 }, "rx": 150, "ry": 150, "circle": true, "color": "#2f7fb5" }
+  "params": {
+    "center": {
+      "x": 400,
+      "y": 400
+    },
+    "rx": 150,
+    "ry": 150,
+    "circle": true,
+    "color": "#2f7fb5",
+    "points": [
+      {
+        "x": 400,
+        "y": 400
+      },
+      {
+        "x": 550,
+        "y": 400
+      },
+      {
+        "x": 400,
+        "y": 250
+      }
+    ]
+  }
 }

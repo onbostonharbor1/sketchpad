@@ -1,9 +1,30 @@
 {
-  "name": "templateLine",
   "id": "drawLine",
-  "version": 1,
-  "category": "template",
-  "source": "secondary",
-  "description": "Template line: two ends and equal divisions. Replaces scaffoldLine.",
-  "params": { "steps": 4, "color": "#2f7fb5", "lineWidth": 1.5 }
+  "params": {
+    "pt1": {
+      "x": 200,
+      "y": 600
+    },
+    "pt2": {
+      "x": 600,
+      "y": 600
+    },
+    "steps": 4,
+    "color": "#2f7fb5",
+    "lineWidth": 1.5,
+    "points": [
+      {
+        "x": 200,
+        "y": 600
+      },
+      {
+        "x": 600,
+        "y": 600
+      },
+      {
+        "x": 400,
+        "y": 600
+      }
+    ]
+  }
 }

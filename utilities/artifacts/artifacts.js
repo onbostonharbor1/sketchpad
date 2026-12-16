@@ -1,45 +1,90 @@
 /* utilities/artifacts/artifacts.js
    ============================================================
-   Artifacts -- the list, and adding them to the draw registry
+   Templates -- the list, and adding them to the draw registry
    ============================================================
-   Artifacts are reusable pieces kept apart from the Draw objects
-   (Barry, 2026-12-03). The first ones are the templates: templates that
-   other layers weld to by being dropped on them. They are built in
-   (each is a draw registry object, so a saved figure can name its
-   layer's object), but stored here in utilities/artifacts/ rather than
-   drawRegistry/, and marked artifact: true, which keeps them out of
-   Draw's lists, the Insert panel and the Patterns categories.
+   A template is a draw registry object kept here, apart from drawRegistry/.
+   Two kinds:
+     - a secondary: a JSON file naming a primary Draw object (id) and the
+       template's parameters (templates/*.json). The template is the primary
+       with those parameters.
+     - an object of its own: a file in templates/ with params, controls,
+       init, update and draw (templateGrid.js, templateCurve.js).
+   The generic properties every template has (name, description, the
+   artifact and template flags) are set here, in code, not in the files.
 
-   They are added to window.drawRegistry only when something needs
-   them: a figure inserting or reopening one (ui/figures/figureLayers.js)
-   and Utilities > Artifacts. Their registry names are permanent.
+   They are added to window.drawRegistry only when something needs them: a
+   figure inserting or reopening one (ui/figures/figureLayers.js) and
+   Utilities > Artifacts. Their registry names are permanent.
 
    Exports:
-     ARTIFACTS             { registry name -> artifact }, in the order shown
+     ARTIFACTS             { registry name -> template }, in the order shown
      registerArtifacts()   adds any missing ones to window.drawRegistry
      isArtifact(entry)
    ============================================================ */
 
-import { templateRectangle } from "./templateRectangle.js";
-import { templatePolygon }   from "./templatePolygon.js";
-import { templateEllipse }   from "./templateEllipse.js";
-import { templateLine }      from "./templateLine.js";
-import { templateGrid }      from "./templateGrid.js";
-import { templateCurve }     from "./templateCurve.js";
+import gridObject    from "./templates/templateGrid.js";
+import curveObject   from "./templates/templateCurve.js";
+import lineFile      from "./templates/templateLine.json";
+import rectangleFile from "./templates/templateRectangle.json";
+import polygonFile   from "./templates/templatePolygon.json";
+import ellipseFile   from "./templates/templateEllipse.json";
 
-export const ARTIFACTS = { templateRectangle, templatePolygon, templateEllipse, templateLine, templateGrid, templateCurve };
+/* The generic properties of every template. */
+const GENERIC = {
+  templateLine:      { name: "Line",            description: "Two ends and equal divisions. Drop a handle on a division point to hold it there, or on the line to slide along it." },
+  templateRectangle: { name: "Rectangle",       description: "Four free corners. Drop a handle on a corner to hold it there, or on a side to slide along it." },
+  templatePolygon:   { name: "Polygon",         description: "Free corners. Drop a handle on a corner to hold it there, or on a side to slide along it." },
+  templateEllipse:   { name: "Circle / Ellipse", description: "Drop a handle anywhere on the rim to hold it there and slide round it, or on the centre." },
+  templateGrid:      { name: "Grid",            description: "Rows and columns of points between four free corners. Drop a handle on a point to hold it there." },
+  templateCurve:     { name: "Curve",           description: "A curve that fits between two ends. Attach the ends to a framework; Bulge and Skew shape it; Points sets the nails, evenly along it." }
+};
 
+/* fromPrimary: a template made from a primary Draw object and the template's own file. The primary
+   is looked up when the template is registered, because the primary may not be registered yet. */
+function fromPrimary(key, file) {
+  return { key, file, primaryId: file.id };
+}
 
-/* registerArtifacts: adds the artifacts to the draw registry once. */
+const SECONDARIES = {
+  templateLine:      fromPrimary("templateLine", lineFile),
+  templateRectangle: fromPrimary("templateRectangle", rectangleFile),
+  templatePolygon:   fromPrimary("templatePolygon", polygonFile),
+  templateEllipse:   fromPrimary("templateEllipse", ellipseFile)
+};
+
+/* secondaryTemplate: a new object that falls back on the primary for its methods, with the template's own
+   parameters and generic properties. */
+function secondaryTemplate(key, primary) {
+  const { file } = SECONDARIES[key];
+  const t = Object.create(primary);
+  Object.assign(t, GENERIC[key], { id: key, artifact: true, template: true, category: "artifacts", interactive: true, elements: null });
+  t.params = structuredClone(file.params);
+  return t;
+} // end secondaryTemplate
+
+/* objectTemplate: a template that is an object of its own (grid, curve). */
+function objectTemplate(key, object) {
+  return Object.assign({}, object, GENERIC[key], { id: key, artifact: true, template: true, category: "artifacts", interactive: true, elements: null, params: structuredClone(object.params) });
+} // end objectTemplate
+
+/* registerArtifacts: adds the templates to the draw registry once. A secondary is made from its primary
+   when the primary is there; until then it is skipped and the next call adds it. */
 export function registerArtifacts() {
   if (!window.drawRegistry) return;
-  for (const [key, entry] of Object.entries(ARTIFACTS)) {
-    if (!window.drawRegistry[key]) window.drawRegistry[key] = entry;
+  for (const key of Object.keys(SECONDARIES)) {
+    if (window.drawRegistry[key]) continue;
+    const primary = window.drawRegistry[SECONDARIES[key].primaryId];
+    if (primary) window.drawRegistry[key] = secondaryTemplate(key, primary);
   }
+  if (!window.drawRegistry.templateGrid)  window.drawRegistry.templateGrid  = objectTemplate("templateGrid", gridObject);
+  if (!window.drawRegistry.templateCurve) window.drawRegistry.templateCurve = objectTemplate("templateCurve", curveObject);
 } // end registerArtifacts
 
+/* ARTIFACTS: the list of templates by registry name, each with its generic properties (name, id, description). The
+   drawable objects themselves are made by registerArtifacts. */
+export const ARTIFACTS = Object.fromEntries(Object.entries(GENERIC).map(([key, g]) => [key, { ...g, id: key, artifact: true, template: true, category: "artifacts" }]));
 
-/* isArtifact: true for an artifact (template) registry object. */
+/* isArtifact: true for a template registry object. */
 export function isArtifact(entry) {
   return !!(entry && entry.artifact);
 } // end isArtifact

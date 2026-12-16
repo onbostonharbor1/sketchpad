@@ -1,9 +1,29 @@
 {
-  "name": "templateRectangle",
   "id": "rectangle",
-  "version": 1,
-  "category": "template",
-  "source": "secondary",
-  "description": "Template rectangle: four free corners. Replaces scaffoldRectangle.",
-  "params": { "size": 100, "appliedSize": 100, "steps": 10, "rectangular": true, "square": false, "color": "#2f7fb5" }
+  "params": {
+    "size": 100,
+    "appliedSize": 100,
+    "steps": 10,
+    "rectangular": true,
+    "square": false,
+    "color": "#2f7fb5",
+    "points": [
+      {
+        "x": 250,
+        "y": 250
+      },
+      {
+        "x": 550,
+        "y": 250
+      },
+      {
+        "x": 550,
+        "y": 450
+      },
+      {
+        "x": 250,
+        "y": 450
+      }
+    ]
+  }
 }
