@@ -180,8 +180,8 @@ function cornerPartners(tabState, point) {
       if (Math.hypot(pt.x - point.x, pt.y - point.y) > EPS) continue;
 
       let disc = figure.points.find((p) =>
-        p.layer === point.layer && p.arm === arm.id && p.i === i);
-      if (!disc) disc = addAnchoredPoint(figure, { layer: point.layer, arm: arm.id, i, x: pt.x, y: pt.y });
+        p.layer === point.layer && p.arm === arm.id && Math.abs(p.f - i / arm.steps) < 1e-9);
+      if (!disc) disc = addAnchoredPoint(figure, { layer: point.layer, arm: arm.id, f: i / arm.steps, x: pt.x, y: pt.y });
       found.push(disc);
       break;   // one candidate on this arm is enough
     }
@@ -196,7 +196,7 @@ function cornerPartners(tabState, point) {
 function pointOnNail(figure, layerIndex, arm, i, at) {
   const there = figure.points.find((p) => p.layer === layerIndex && Math.hypot(p.x - at.x, p.y - at.y) <= EPS);
   if (there) return there;
-  return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, i, x: at.x, y: at.y });
+  return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, f: i / arm.steps, x: at.x, y: at.y });
 } // end pointOnNail
 
 
@@ -496,7 +496,7 @@ function discOnHandle(tabState, layerIndex, h) {
     for (let i = arm.from; i <= arm.to; i++) {
       const pt = armPoint(arm, i / arm.steps, xform);
       if (Math.hypot(pt.x - at.x, pt.y - at.y) <= EPS) {
-        return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, i, x: pt.x, y: pt.y });
+        return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, f: i / arm.steps, x: pt.x, y: pt.y });
       }
     }
   }

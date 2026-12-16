@@ -95,8 +95,8 @@ export function memberHandle(tabState, point) {
   if (point.kind === "handle") return instance.params?.points?.[point.h] ? point.h : -1;
   const arm = straightArm(instance, point);
   if (!arm) return -1;
-  if (point.i === 0)          return findHandleIndex(instance, arm.a);
-  if (point.i === arm.steps)  return findHandleIndex(instance, arm.b);
+  if (point.f <= 1e-9)        return findHandleIndex(instance, arm.a);
+  if (point.f >= 1 - 1e-9)    return findHandleIndex(instance, arm.b);
   return -1;
 } // end memberHandle
 
@@ -136,8 +136,8 @@ function armHolds(tabState, layerIndex, arm, skipN) {
       continue;
     }
     if (p.kind !== "anchored" || p.arm !== arm.id) continue;
-    if (p.i === 0)               holds.heldA = true;
-    else if (p.i === arm.steps)  holds.heldB = true;
+    if (p.f <= 1e-9)             holds.heldA = true;
+    else if (p.f >= 1 - 1e-9)    holds.heldB = true;
     else                         holds.middle = true;
   }
   return holds;
@@ -156,7 +156,7 @@ function armHolds(tabState, layerIndex, arm, skipN) {
    The end that has to move less is chosen. Returns { h, to, from, cost }, or
    null when no end can move.
    ------------------------------------------------------------ */
-function bendPlan(tabState, layerIndex, arm, i, at, skipN) {
+function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
   if (!arm || arm.points) return null;
   const instance = tabState.instances?.[layerIndex];
   const xform = tabState.figure.layers[layerIndex]?.transform || null;
@@ -166,7 +166,6 @@ function bendPlan(tabState, layerIndex, arm, i, at, skipN) {
 
   const A = applyTransform(xform, arm.a);
   const B = applyTransform(xform, arm.b);
-  const t = i / arm.steps;
   const ia = findHandleIndex(instance, arm.a);
   const ib = findHandleIndex(instance, arm.b);
 
@@ -202,7 +201,7 @@ function placeOn(tabState, point, x, y) {
   }
   const arm = straightArm(instance, point);
   if (arm && placeOnRectangleSide(tabState, point, arm, x, y)) return true;
-  const plan = bendPlan(tabState, point.layer, arm, point.i, { x, y }, point.n);
+  const plan = bendPlan(tabState, point.layer, arm, point.f, { x, y }, point.n);
   if (!plan) return false;
   setHandle(instance, plan.h, xform, plan.to.x, plan.to.y);
   return true;
@@ -225,7 +224,7 @@ function placeOnRectangleSide(tabState, point, arm, x, y) {
   if (ia < 0 || ib < 0) return false;
   const k = ib === (ia + 1) % 4 ? ia : ib;           // the side runs from corner k to corner k + 1
   // The point's place on the side, as a fraction from corner k: the nail keeps its fraction.
-  const fromArmA = point.i / arm.steps;
+  const fromArmA = point.f;
   const t = ia === k ? fromArmA : 1 - fromArmA;     // the arm may run from corner k or from k + 1
   const xform = layer.transform || null;
   const before = instance.params.points.map((q) => applyTransform(xform, q));
@@ -515,7 +514,7 @@ export function slideWeldPoint(tabId, n, layerIndex, arm, i) {
   point.kind = "anchored";
   delete point.h;
   point.arm = arm.id;
-  point.i   = i;
+  point.f   = i / arm.steps;
   refreshPoints(tabState);
   settle(tabState, before);
   redrawFigure(tabId);
@@ -539,7 +538,7 @@ export function bringWithinLayer(tabState, point, x, y) {
    right-click join uses it to choose the nail that moves the free end least.
    ------------------------------------------------------------ */
 export function bendCost(tabState, layerIndex, arm, i, at) {
-  const plan = bendPlan(tabState, layerIndex, arm, i, at, null);
+  const plan = bendPlan(tabState, layerIndex, arm, i / arm.steps, at, null);
   return plan ? plan.cost : Infinity;
 } // end bendCost
 

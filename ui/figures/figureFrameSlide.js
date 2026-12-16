@@ -74,7 +74,7 @@ export function frameSlideAt(tabState, layerIndex, h, at) {
     let best = null;
     for (const arm of armsOf(tabState.instances[li])) {
       const nail = nearestNailOnArm(arm, at.x, at.y, figure.layers[li].transform || null);
-      if (nail && (!best || nail.d < best.d)) best = { ...nail, frame: li, arm: arm.id };
+      if (nail && (!best || nail.d < best.d)) best = { ...nail, frame: li, arm: arm.id, f: nail.i / arm.steps };
     }
     return best;
   };
@@ -86,7 +86,7 @@ export function frameSlideAt(tabState, layerIndex, h, at) {
     if (spot && spot.d <= radius && (!other || spot.d < other.d)) other = spot;
   });
   const spot = other || nearestOn(own);
-  return spot ? { x: spot.x, y: spot.y, frame: spot.frame, arm: spot.arm, i: spot.i } : null;
+  return spot ? { x: spot.x, y: spot.y, frame: spot.frame, arm: spot.arm, f: spot.f } : null;
 } // end frameSlideAt
 
 
@@ -102,9 +102,9 @@ export function applyFrameSlide(tabState, layerIndex, h, slide) {
   const figure = tabState.figure;
   if (slide.frame === fw.frameMember.layer) {
     fw.frameMember.arm = slide.arm;
-    fw.frameMember.i   = slide.i;
+    fw.frameMember.f   = slide.f;
   } else {
-    const fresh = addAnchoredPoint(figure, { layer: slide.frame, arm: slide.arm, i: slide.i, x: slide.x, y: slide.y });
+    const fresh = addAnchoredPoint(figure, { layer: slide.frame, arm: slide.arm, f: slide.f, x: slide.x, y: slide.y });
     createOrJoinWeld(figure, fw.mine.n, fresh.n);
     deletePoint(figure, fw.frameMember.n);        // takes it out of the weld too
   }

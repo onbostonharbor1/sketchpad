@@ -15,7 +15,10 @@
    gone, and so is points mode.
 
    Point record, in figure.points:
-     { n, kind: "anchored", layer, arm, i, x, y, dx, dy }
+     { n, kind: "anchored", layer, arm, f, x, y, dx, dy }
+   f is the stored position: a fraction 0 to 1 along the arm (0 at its a end,
+   1 at its b end). Its nail is f * steps (nailOf). Changing the steps keeps the
+   point at the same fraction, so it keeps its place along the line (Barry, 15 December).
      { n, kind: "handle",   layer, h, x, y, dx, dy }
 
      n        permanent number, taken from figure.nextPoint. Never
@@ -56,10 +59,10 @@
 
    A worked example: a Parabola with Steps 20 has two arms. Its arm2 runs
    from line2_pt1 (50, 350) to line2_pt2 (350, 350), steps 20, from 0 to
-   20. Its nails are 21 spots, 15 px apart: i = 0, 1, 2 ... 20. A
-   click at (262, 351) is nearest to i = 14 (x = 50 + 300 * 14 / 20
-   = 260), so the green point is { arm: "arm2", i: 14 }. Drag
-   line2_pt2 elsewhere and the point stays nail 14.
+   20. Its nails are 21 spots, 15 px apart: nail 0, 1, 2 ... 20. A
+   click at (262, 351) is nearest to nail 14 (x = 50 + 300 * 14 / 20
+   = 260), so the green point is { arm: "arm2", f: 14 / 20 }. Drag
+   line2_pt2 elsewhere and the point stays at fraction 14 / 20, nail 14.
 
    Phase 8: refreshPoints() removes an anchored point outright once its
    arm is gone or its i has fallen outside from..to (the object was
@@ -214,17 +217,22 @@ function layerTransform(figure, i) {
 /* ============================================================
    addAnchoredPoint(figure, place)
    ------------------------------------------------------------
-   place is { layer, arm, i, x, y }. Allocates the next number and
+   place is { layer, arm, f, x, y }. Allocates the next number and
    adds the point. Returns the point.
 
    "figure.nextPoint++" uses the current value and then adds one, so
    the first point is 1, the next 2, and so on, never repeating.
    ============================================================ */
+/* nailOf(point, arm): the nail number of an anchored point on its arm (the nearest). */
+export function nailOf(point, arm) {
+  return Math.round(point.f * arm.steps);
+} // end nailOf
+
 export function addAnchoredPoint(figure, c) {
 
   const p = {
     n: figure.nextPoint++, kind: "anchored",
-    layer: c.layer, arm: c.arm, i: c.i,
+    layer: c.layer, arm: c.arm, f: c.f,
     x: c.x, y: c.y, dx: 0, dy: 0
   };
   figure.points.push(p);
@@ -310,10 +318,11 @@ export function refreshPoints(tabState) {
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
 
-    // The point is nail p.i of its arm; it is gone when that nail no longer exists.
-    if (p.i < arm.from || p.i > arm.to) { gone.push(p.n); continue; }
+    // The point sits at fraction p.f of its arm; it is gone when its nail no longer exists.
+    const nail = p.f * arm.steps;
+    if (nail < arm.from - 1e-9 || nail > arm.to + 1e-9) { gone.push(p.n); continue; }
 
-    const pt = armPoint(arm, p.i / arm.steps, xform);
+    const pt = armPoint(arm, p.f, xform);
     p.x = pt.x;
     p.y = pt.y;
   }

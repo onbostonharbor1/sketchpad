@@ -85,7 +85,7 @@
 import { uiState }        from "/ui/uiState.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/ui/interactor.js";
-import { addAnchoredPoint, deletePoint, armsOf } from "./figurePoints.js";
+import { addAnchoredPoint, deletePoint, armsOf, nailOf } from "./figurePoints.js";
 import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, layersTopFirst } from "./figureNails.js";
 import { weldAt, greenAt, weldAtClick, WELD_REACH, GREEN_REACH } from "./figureWelds.js";
 import { crossingMarksStale } from "./figureMagic.js";
@@ -285,7 +285,7 @@ function lineChoices(tabState, n) {
 
   if (!weld) {
     const arm = armsOf(tabState.instances?.[point.layer]).find((a) => a.id === point.arm);
-    return arm ? [{ layer: point.layer, arm, i: point.i, n }] : [];
+    return arm ? [{ layer: point.layer, arm, i: nailOf(point, arm), n }] : [];
   }
 
   const at  = weldPlace(figure, weld);
@@ -475,10 +475,10 @@ function markNail(tabId, nail) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
   let point = figure.points.find((p) => p.layer === nail.layer && p.kind === "anchored" &&
-                                        p.arm === nail.arm.id && p.i === nail.i);
+                                        p.arm === nail.arm.id && Math.abs(p.f - nail.i / nail.arm.steps) < 1e-9);
   if (!point) {
     rememberForUndo(tabId);
-    point = addAnchoredPoint(figure, { layer: nail.layer, arm: nail.arm.id, i: nail.i, x: nail.x, y: nail.y });
+    point = addAnchoredPoint(figure, { layer: nail.layer, arm: nail.arm.id, f: nail.i / nail.arm.steps, x: nail.x, y: nail.y });
   }
   if (figure.activeLayer !== nail.layer) selectLayer(tabId, nail.layer);   // clears the selection, so first
   selectPoint(tabState, point.n);
