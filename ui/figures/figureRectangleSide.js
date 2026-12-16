@@ -65,6 +65,19 @@ export function bendRectangleSide(points, k, target, t, rectangular) {
   if (len < EPS) return out;
   const ux = (b.x - a.x) / len;
   const uy = (b.y - a.y) / len;
+  // Unticked: only one corner moves, and the target may be off the side's line. Put the moving
+  // corner where the point lands exactly on the target: the far corner b' = a + (target - a) / t,
+  // or the near corner a' = (target - t * b) / (1 - t). The one that moves less is used.
+  if (!rectangular) {
+    const cands = [];
+    if (t > EPS) cands.push({ i: (k + 1) % 4, to: { x: a.x + (target.x - a.x) / t, y: a.y + (target.y - a.y) / t } });
+    if (t < 1 - EPS) cands.push({ i: k, to: { x: (target.x - t * b.x) / (1 - t), y: (target.y - t * b.y) / (1 - t) } });
+    if (!cands.length) return out;
+    const cost = (c) => Math.hypot(c.to.x - points[c.i].x, c.to.y - points[c.i].y);
+    const best = cands.reduce((m, c) => (cost(c) < cost(m) ? c : m));
+    out[best.i] = { x: best.to.x, y: best.to.y };
+    return out;
+  }
   const sT = (target.x - a.x) * ux + (target.y - a.y) * uy;   // target's place along the line from a
 
   // Moving end b: the point lands at t * (len + d) = sT, so d = sT / t - len.
