@@ -1,0 +1,164 @@
+/* figureContainers.js
+   ============================================================
+   Figures Tab -- Containers: drawing and the stand-in instance (17 December)
+   ============================================================
+   Role:
+     A container is a layer of kind "container" that holds a whole figure
+     (figureModel.js): its own layers, welds, points and drawOrder, copied
+     in when it was inserted. The container is a UI grouping over arrays
+     (Barry, 17 December), so the container itself has no registry object
+     and no geometry of its own. What it draws is its embedded figure, drawn
+     through the container's transform.
+
+   Three things here:
+     containerStub(layer)        the instance kept beside a container layer in
+                                 tabState.instances (same index, as every layer
+                                 has). It has no geometry, so every reader that
+                                 asks for an arm, a handle or a draw gets nothing.
+     drawContainerLayer(tabState, index, dim)
+                                 draws the container's contents. Each inner
+                                 layer's transform is composed with the
+                                 container's, so the inner figure draws where
+                                 the container puts it. A container inside a
+                                 container recurses with the composed transform.
+     embeddedInstances(figure)   the draw instances of an embedded figure, built
+                                 once per figure object and reused. A change
+                                 makes a new figure object (undo copies, load),
+                                 so the cache is keyed by the object itself.
+
+   Composition (draw/drawTransform.js): mapTransform(map, t) is the layer
+   transform t with the map applied after it. The container's transform C is
+   turned into a map (its turn, size and stretch, then its shift), and each
+   inner layer's transform t gives mapTransform(mapOf(C), t): the inner
+   layer's own position in the container, put on the canvas by C.
+
+   Rules kept from the figure draw:
+     - a guide (template) layer inside a container is not drawn;
+     - in Final a template layer inside a container is not drawn;
+     - an error in one inner layer is reported and that layer is left out.
+
+   Exports:
+     containerStub(layer)
+     drawContainerLayer(tabState, index, dim)
+     embeddedInstances(figure)
+     mapOfTransform(t)
+   ============================================================ */
+
+import { drawState, startClock, stopClock } from "/draw/drawState.js";
+import { linearOf, mapTransform, newBounds } from "/draw/drawTransform.js";
+import { reportError } from "/ui/errorReport.js";
+import { setting } from "/ui/settings.js";
+
+const DIM_ALPHA = () => setting("dimOtherLayers");   // the same dimming as the layers around it
+
+// The map of a transform: canvas point p goes to (a*x + c*y + e, b*x + d*y + f).
+// Same turn, size and stretch as the transform, then its shift.
+export function mapOfTransform(t) {
+  const L = linearOf(t || { angle: 0, tx: 0, ty: 0 });
+  return { a: L.a, b: L.b, c: L.c, d: L.d, e: (t && t.tx) || 0, f: (t && t.ty) || 0 };
+} // end mapOfTransform
+
+
+/* containerStub(layer)
+   The instance kept beside a container layer. It draws nothing itself: the
+   container draws through drawContainerLayer, and the stub answers the
+   questions the other code asks of every instance (no arms, no handles). */
+export function containerStub(layer) {
+  return {
+    container: true,
+    params: layer.params || {},
+    bounds: null,
+    stitchEnds: [],
+    init() {},
+    update() {},
+    draw() {},
+    infrastructure() { return []; },
+    getTransform() { return layer.transform; }
+  };
+} // end containerStub
+
+
+// One cache per figure object. A WeakMap lets an old figure be dropped.
+const instanceCache = new WeakMap();
+
+/* embeddedInstances(figure)
+   The draw instances of an embedded figure, one per layer, in layer order. A
+   container inside gets its own stub. Built from the registry, as the parent's
+   layers are (rebuildInstances in figureLayers.js). */
+export function embeddedInstances(figure) {
+  if (instanceCache.has(figure)) return instanceCache.get(figure);
+  const made = (figure.layers || []).map((layer) => {
+    if (layer.kind === "container") return containerStub(layer);
+    const entry = window.drawRegistry?.[layer.id];
+    if (!entry) return null;                       // reported by checkFigureFormat when the file opens
+    const instance  = Object.create(entry);
+    instance.params = layer.params;                // the same object: a slider's change shows at once
+    instance.elements = null;
+    instance.init();
+    return instance;
+  });
+  instanceCache.set(figure, made);
+  return made;
+} // end embeddedInstances
+
+
+/* drawContainerLayer(tabState, index, dim)
+   Draws the contents of the container at layer index of the figure in
+   tabState. The container sits at the top of the canvas, so its map is its
+   own transform. dim is true when the container is not the active layer: its
+   contents are then drawn at the dimmed alpha, as the figure's layers are.
+   The stub's bounds stay null: a container has no centroid or box yet (a
+   later stage). */
+export function drawContainerLayer(tabState, index, dim) {
+  const layer = tabState.figure.layers[index];
+  const canvasCtx = window.drawCtx;
+  if (canvasCtx) canvasCtx.save();
+  if (dim && canvasCtx) canvasCtx.globalAlpha = DIM_ALPHA();
+  try {
+    paintEmbedded(layer.figure, mapOfTransform(layer.transform), drawState.final, `Container ${index + 1}`);
+  } finally {
+    if (canvasCtx) canvasCtx.restore();
+    drawState.transform = null;
+    drawState.bounds    = null;
+  }
+} // end drawContainerLayer
+
+
+/* paintEmbedded(figure, outerMap, wasFinal, label)
+   The layers of one embedded figure, bottom to top. Each layer is drawn
+   through mapTransform(outerMap, its own transform): the map of the container
+   it sits in, applied after the layer's own placement. A container inside
+   recurses with its own composed transform as the new outer map. */
+function paintEmbedded(figure, outerMap, wasFinal, label) {
+  const instances = embeddedInstances(figure);
+  const order = figure.drawOrder || [];
+  for (let k = order.length - 1; k >= 0; k--) {
+    const i = order[k];
+    const layer = figure.layers[i];
+    if (!layer || layer.deleted || layer.visible === false) continue;
+    if (layer.role === "guide") continue;                      // guides are for drawing against, never inside
+    if (wasFinal && layer.role === "template") continue;       // as in the figure draw: no template in Final
+    const where = `${label}, layer ${i + 1} (${layer.id || layer.kind})`;
+    const composed = mapTransform(outerMap, layer.transform || null);
+    if (layer.kind === "container") {
+      paintEmbedded(layer.figure, mapOfTransform(composed), wasFinal, where);
+      continue;
+    }
+    const inst = instances[i];
+    if (!inst) continue;
+    drawState.transform = composed;
+    drawState.bounds    = newBounds();
+    try {
+      inst.update(inst.params);
+      startClock(where);
+      inst.draw();
+    } catch (err) {
+      reportError(where, err, "draw:" + layer.id);
+    }
+    stopClock();
+    drawState.transform = null;
+    drawState.bounds    = null;
+  }
+} // end paintEmbedded
+
+// end figureContainers.js

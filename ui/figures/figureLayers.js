@@ -80,6 +80,7 @@ import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform } from "/draw/drawTransform.js";
+import { containerStub } from "./figureContainers.js";
 import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
@@ -330,6 +331,8 @@ export function rebuildInstances(tabId) {
   registerArtifacts();      // or template artifacts
 
   figure.layers.forEach((layer, index) => {
+    // A container holds a whole figure, not a registry object (17 December): it gets a stand-in instance.
+    if (layer.kind === "container") { tabState.instances.push(containerStub(layer)); return; }
     const entry = window.drawRegistry?.[layer.id];
     if (!entry) throw new Error("Saved figure uses \"" + layer.id + "\", which is not in the draw registry.");
 

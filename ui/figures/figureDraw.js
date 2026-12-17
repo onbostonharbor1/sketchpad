@@ -50,6 +50,7 @@ import { PointPickerPresets }     from "/ui/interactor.js";
 import { updateLayerInfo }        from "./figureLayerPanel.js";
 import { setting } from "/ui/settings.js";
 import { isTemplateLayer } from "./figureModel.js";
+import { drawContainerLayer } from "./figureContainers.js";
 
 // Alpha for layers that are not the active one.
 const DIM_ALPHA = () => setting("dimOtherLayers");  // Utilities > Settings (S11); default 0.2
@@ -116,6 +117,11 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
       if (wasFinal && figure.layers[i].role === "template") continue;
     }
     if (!figure.layers[i].visible && !showAll) continue;
+    // A container draws its embedded figure through its own transform (figureContainers.js, 17 December).
+    if (figure.layers[i].kind === "container") {
+      drawContainerLayer(tabState, i, dimming && i !== figure.activeLayer);
+      continue;
+    }
 
     const inst = instances[i];
     stepLayer(i);                      // stepping: is this layer's every line counted?
