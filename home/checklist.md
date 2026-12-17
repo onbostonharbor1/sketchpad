@@ -112,6 +112,10 @@ container can be a diverse group of objects. It is mostly just a recursive figur
 - [ ] Templates respecified (TP1 to TP13) were built 9 December; their checks are in section 6. TP9 is the one left, above
 
 
+## 15. Rectangle and containers (17 December, in progress)
+
+Built so far: the Ruler re-shows when re-inserted, like the other templates (checked by test:figures). Not yet built: the two-point rectangle, the polygon for an unticked rectangle, and the container box with welds. Each gets its hand checks here when built.
+
 ## Added Items
 
 
