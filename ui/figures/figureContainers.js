@@ -106,6 +106,15 @@ export function containerBoxPoints(layer, bounds) {
   return sides;
 } // end containerBoxPoints
 
+/* boxPointAt(layer, side, k)  (17 December, C-weld)
+   The point k of side (0 to 3) of a container's box, in figure coordinates,
+   or null when there is no extent yet. Points on the box are kept in the
+   figure's point list (kind "box", figurePoints.js), renewed at each refresh. */
+export function boxPointAt(layer, side, k) {
+  const sides = containerBoxPoints(layer, layer.extent);
+  return sides && sides[side] && sides[side][k] ? sides[side][k] : null;
+} // end boxPointAt
+
 // One cache per figure object. A WeakMap lets an old figure be dropped.
 const instanceCache = new WeakMap();
 

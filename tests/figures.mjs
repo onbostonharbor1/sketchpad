@@ -119,6 +119,36 @@ await page.waitForTimeout(400);
 const r2 = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; return { id: t.figure.layers[0].id, corners: t.instances[0].params.points.map((q) => [Math.round(q.x), Math.round(q.y)]) }; });
 check("R2: unticked Rectangular makes a quadrilateral with the same corners", r2.id === "quadrilateral" && JSON.stringify(r2.corners) === "[[250,250],[550,250],[550,430],[250,430]]", JSON.stringify(r2));
 
+// 7c. C-weld and C-move (17 December): a point on a container's box stays welded to a line's end when the
+// container moves, and the line end moves with it.
+await newFigure();
+const cm = await page.evaluate(async () => {
+  const L = await import("/ui/figures/figureLayers.js");
+  const P = await import("/ui/figures/figurePoints.js");
+  const W = await import("/ui/figures/figureWeldModel.js");
+  const M = await import("/ui/figures/figureWeldMove.js");
+  const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+  const tab = uiState.figures.activeSubtab;
+  L.insertLayer(tab, "drawLine", { params: { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 }, steps: 1 } });
+  const inner = JSON.parse(JSON.stringify(uiState.figures.tabs[tab].figure));
+  L.insertContainer(tab, inner, "inner");
+  const t = uiState.figures.tabs[tab];
+  redrawFigure(tab);
+  const ci = t.figure.layers.length - 1;
+  const bp = P.addBoxPoint(t.figure, ci, 0, 50);
+  const lp = { n: t.figure.nextPoint++, kind: "handle", layer: 0, h: 1, x: bp.x, y: bp.y, dx: 0, dy: 0 };
+  t.figure.points.push(lp);
+  W.createOrJoinWeld(t.figure, bp.n, lp.n);
+  const snap = M.snapshotWeldMembers(t.figure, ci);
+  t.figure.layers[ci].transform.tx += 40;
+  redrawFigure(tab);
+  M.propagateAfterChange(tab, ci, snap);
+  P.refreshPoints(t);
+  const end = t.instances[0].params.points[1];
+  return { weldMet: W.weldIsMet(t.figure, t.figure.welds[0]), endX: Math.round(end.x), boxX: Math.round(bp.x) };
+});
+check("C-weld/C-move: a box point stays welded when the container moves, and the line end moves with it", cm.weldMet && cm.endX === 240 && cm.boxX === 240, JSON.stringify(cm));
+
 // 8. No uncaught errors while doing all of the above.
 check("no uncaught page errors", pageErrors.length === 0, pageErrors.slice(0, 3).join(" | "));
 

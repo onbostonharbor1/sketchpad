@@ -84,6 +84,7 @@
    ============================================================ */
 
 import { applyTransform } from "/draw/drawTransform.js";
+import { boxPointAt } from "./figureContainers.js";
 import { removeFromWeld, weldOf } from "./figureWeldModel.js";
 import { setting } from "/ui/settings.js";
 
@@ -248,6 +249,16 @@ export function addAnchoredPoint(figure, c) {
    "h" in the header). x, y is where that handle is now, in canvas
    space. Returns the point.
    ============================================================ */
+/* addBoxPoint(figure, layer, side, k): a point on a container's box (C-weld). Its
+   position comes from the box (boxPointAt); refreshPoints renews it after a change. */
+export function addBoxPoint(figure, layer, side, k) {
+  const at = boxPointAt(figure.layers[layer] || {}, side, k);
+  if (!at) return null;
+  const p = { n: figure.nextPoint++, kind: "box", layer, side, k, x: at.x, y: at.y };
+  figure.points.push(p);
+  return p;
+} // end addBoxPoint
+
 export function addHandlePoint(figure, layer, h, x, y) {
 
   const p = { n: figure.nextPoint++, kind: "handle", layer, h, x, y, dx: 0, dy: 0 };
@@ -299,6 +310,15 @@ export function refreshPoints(tabState) {
 
   for (const p of figure.points) {
     const xform = layerTransform(figure, p.layer);
+
+    // A point on a container's box (C-weld, 17 December): where that side point is now.
+    if (p.kind === "box") {
+      const bp = boxPointAt(figure.layers[p.layer] || {}, p.side, p.k);
+      if (!bp) { gone.push(p.n); continue; }
+      p.x = bp.x;
+      p.y = bp.y;
+      continue;
+    }
 
     // A free point (off any line) from an older file: points mode, which
     // made them, is gone (Phase A4), so it is dropped.
