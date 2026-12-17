@@ -58,7 +58,8 @@ function dist(a, b) {
    ------------------------------------------------------------ */
 export function isFrame(figure, layerIndex) {
   const layer = figure.layers[layerIndex];
-  return !!layer && !layer.deleted && layer.role === "template";
+  // A template is a frame only while sealed. Unsealed, it is an ordinary layer and moves with its welds (17 December).
+  return !!layer && !layer.deleted && layer.role === "template" && !!layer.sealed;
 } // end isFrame
 
 

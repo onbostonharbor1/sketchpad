@@ -96,11 +96,6 @@ export function ringInit(obj) {
 export function ringUpdate(obj) {
   const p = obj.params, e = obj.elements;
   const c = p.points[0], h = p.points[1];
-  // TEMPORARY LOG (17 December): changes to a ring object's handles or size, for the weld-broken investigation.
-  if (e && (c.x !== e.c.x || c.y !== e.c.y || h.x !== e.h.x || h.y !== e.h.y || p.size !== e.size)) {
-    console.log("[ringLog]", obj.id, "centre", JSON.stringify(c), "was", JSON.stringify(e.c),
-      "rim", JSON.stringify(h), "was", JSON.stringify(e.h), "size", p.size, "was", e.size);
-  }
   if (c.x !== e.c.x || c.y !== e.c.y) {
     h.x += c.x - e.c.x;
     h.y += c.y - e.c.y;
