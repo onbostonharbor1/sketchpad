@@ -520,9 +520,6 @@ export function weldDragStep(tabId, n, dx, dy) {
 export function movesAsWhole(tabState, layerIndex) {
   const layer = tabState.figure.layers[layerIndex];
   if (!layer) return false;
-  // 17 December (fix): a sealed template's shape and place change only by its own sliders (16 and 17 December),
-  // so a weld drag never moves it whole.
-  if (layer.sealed) return false;
   const instance = tabState.instances?.[layerIndex];
   if (declaresWhole(instance)) return instance.movesWhole(instance.params);
   return layer.rigid !== false;
