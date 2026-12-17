@@ -154,6 +154,10 @@ export function drawContainerLayer(tabState, index, dim) {
   // The extent of the contents in the container's own coordinates: what the
   // centroid and box code reads (figureCentroid.js), as for a single object.
   if (stub) stub.bounds = inside && isFinite(inside.minX) ? inside : null;
+  // C-box (17 December): the extent is also kept on the layer, so the weld model can read the box
+  // without drawing. Saved with the figure, rewritten at each draw.
+  const holder = tabState.figure.layers[index];
+  if (holder) holder.extent = stub && stub.bounds ? { minX: stub.bounds.minX, minY: stub.bounds.minY, maxX: stub.bounds.maxX, maxY: stub.bounds.maxY } : null;
 } // end drawContainerLayer
 
 
