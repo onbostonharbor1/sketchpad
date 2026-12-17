@@ -23,6 +23,7 @@ Home > Help > Build Documents.
 | `superellipse` | Superellipse | curves | |
 | `archimedeanSpiral` | Archimedean Spiral | curves | **Ambiguous:** "spiral" alone could mean Fermat's or the spiral scripts in `draw/drawSpirals.js`, so the kind is in the name. |
 | `rectangle` | Rectangle | shapes | |
+| `quadrilateral` | Quadrilateral | shapes | A rectangle with Rectangular unticked (17 December, R2). Four free corners; named from the shape it draws. |
 | `polygon` | Polygon | shapes | **Ambiguous:** not `regularPolygon`, which draws a stitched polygon (a curve-stitch in each corner). `polygon` is the outline with points along its sides, to be stitched by its Stitch setting or used for nails. |
 | `ellipse` | Ellipse | shapes | **Ambiguous:** not `inEllipse`, which stitches across an ellipse of nodes. `ellipse` is the outline. |
 

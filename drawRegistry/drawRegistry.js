@@ -43,6 +43,7 @@ window.drawRegistry = Object.assign(
     superellipse:       window.drawRegistry_superellipse,
     archimedeanSpiral:  window.drawRegistry_archimedeanSpiral,
     rectangle:          window.drawRegistry_rectangle,
+    quadrilateral:      window.drawRegistry_quadrilateral,
     polygon:            window.drawRegistry_polygon,
     ellipse:            window.drawRegistry_ellipse,
   }
