@@ -78,6 +78,34 @@ export function containerStub(layer) {
 } // end containerStub
 
 
+/* containerBoxPoints(layer, bounds)  (17 December, C-box)
+   The bounding box of a container as four sides of points. bounds is the
+   contents' extent in the container's own coordinates (stub.bounds). Each
+   side has BOX_POINTS points from one corner to the next, in figure
+   coordinates (the container's transform applied). Returns the four sides,
+   or null when there is no extent yet. A weld to the box will refer to a
+   point by its side and its place along it. */
+export const BOX_POINTS = 100;
+export function containerBoxPoints(layer, bounds) {
+  if (!bounds || !isFinite(bounds.minX) || !isFinite(bounds.maxX)) return null;
+  const t = layer.transform || null;
+  const corners = [
+    { x: bounds.minX, y: bounds.minY }, { x: bounds.maxX, y: bounds.minY },
+    { x: bounds.maxX, y: bounds.maxY }, { x: bounds.minX, y: bounds.maxY }
+  ].map((p) => applyTransform(t, p));
+  const sides = [];
+  for (let i = 0; i < 4; i++) {
+    const from = corners[i], to = corners[(i + 1) % 4];
+    const side = [];
+    for (let k = 0; k < BOX_POINTS; k++) {
+      const f = k / BOX_POINTS;
+      side.push({ x: from.x + (to.x - from.x) * f, y: from.y + (to.y - from.y) * f });
+    }
+    sides.push(side);
+  }
+  return sides;
+} // end containerBoxPoints
+
 // One cache per figure object. A WeakMap lets an old figure be dropped.
 const instanceCache = new WeakMap();
 
