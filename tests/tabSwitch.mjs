@@ -1981,7 +1981,7 @@ const white = (c) => c.every((v) => v > 240);
 if (tplInfo.layers !== 2 || tplInfo.role !== "template" || tplInfo.id !== "templateRectangle" || tplInfo.inInsert || tplInfo.inDraw) {
   problems.push("[templates] rectangle: " + JSON.stringify(tplInfo));
 }
-await page.selectOption("#figureTemplateSelect", "boundingBox");
+await page.selectOption("#figureTemplateSelect", "artifact:boundingBox");
 await page.waitForTimeout(250);
 await page.selectOption("#figureTemplateSelect", "guideRuler");
 await page.waitForTimeout(250);
