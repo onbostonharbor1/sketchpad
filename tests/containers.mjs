@@ -89,6 +89,17 @@ test("a weld between two container points that sit apart is reported broken, and
   assert.ok(same(r.points.get("S"), { x: 100, y: 0 }));
 });
 
+test("a container's weldTarget must be none, translate or full", () => {
+  const outer = plainFigure();
+  outer.layers.push({ kind: "container", id: "container", lid: "L2", objectVersion: 1,
+    role: "stitch", includeInOutput: true, visible: true, color: "#000", params: {},
+    transform: { angle: 0, tx: 0, ty: 0 }, sealed: true, weldTarget: "sideways", figure: plainFigure() });
+  outer.drawOrder = [1, 0];
+  assert.ok(checkFigureFormat(outer).some((p) => /weldTarget is not one of/.test(p)));
+  outer.layers[1].weldTarget = "full";
+  assert.deepEqual(checkFigureFormat(outer), []);
+});
+
 const failures = [];
 for (const c of cases) {
   try { c.fn(); console.log("ok   " + c.name); }

@@ -260,7 +260,7 @@ export function insertContainer(tabId, source, name) {
   const layer    = {
     kind: "container", id: "container", lid: "L" + (figure.layers.length + 1),
     objectVersion: 1, role: "stitch", includeInOutput: true, visible: true, color,
-    params: {}, transform: newTransform(), sealed: true, figure: embedded
+    params: {}, transform: newTransform(), sealed: true, weldTarget: "none", figure: embedded
   };
   figure.layers.push(layer);
   const index = figure.layers.length - 1;

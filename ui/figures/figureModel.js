@@ -58,6 +58,8 @@
                       { kind: "container", id: "container", lid, role: "stitch",
                         includeInOutput, visible, color, params: {},
                         transform, sealed: true, figure: { ...a complete figure... } }
+                    weldTarget (17 December): none (the default), translate or
+                    full: what a weld from outside may move. Only none is applied.
                     The embedded figure is a copy (Barry, 17 December). It
                     has its own layers, points, welds, drawOrder, nextPoint
                     and format, and is checked by checkFigureFormat as a
@@ -269,6 +271,9 @@ export function upgradeFigureV1(figure) {
    Save refuses to write a figure with problems.
    ============================================================ */
 const ROLES = ["stitch", "guide", "template", "image"];
+// What a weld from outside may move on a container (17 December): none (the default, a rigid frame
+// from outside), translate, or full (translate, turn and size). Only "none" is applied so far.
+const WELD_TARGETS = ["none", "translate", "full"];
 const POINT_KINDS = ["anchored", "free", "handle"];
 
 /* checkFigureFormat: every problem found in a figure's data, as sentences (empty when sound); used when a
@@ -294,6 +299,7 @@ export function checkFigureFormat(figure) {
     // A container (17 December) carries a whole figure; that figure is checked as one of its own.
     if (l.kind === "container") {
       need(l.figure && typeof l.figure === "object", at + "container has no figure");
+      need(l.weldTarget === undefined || WELD_TARGETS.includes(l.weldTarget), at + "container weldTarget is not one of " + WELD_TARGETS.join(", "));
       if (l.figure && typeof l.figure === "object") {
         for (const problem of checkFigureFormat(l.figure)) problems.push(at + "container: " + problem);
       }

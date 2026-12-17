@@ -129,6 +129,26 @@ container can be a diverse group of objects. It is mostly just a recursive figur
 - [ ] Chained point counts (parked here with parametrics): link a group of counts so changing one changes all (TP9)
 - [ ] Templates respecified (TP1 to TP13) were built 9 December; their checks are in section 6. TP9 is the one left, above
 
+## 14. Containers (17 December)
+
+Built on claude/array-welds in stages 1 to 6 (commits 09e0c35 to 7f2c2f5, and the weld-target field after). Automated checks: npm run test:containers, and the stages containers and containersEdit (npm run test:stage -- containers). Hand checks, to do in the app:
+
+- [ ] C1. Insert Object > Container > a saved figure: it appears as one layer, sealed, with its contents drawn where the figure puts them.
+- [ ] C2. Insert the same saved figure twice: two containers. Changing one's contents does not change the other (each is a copy).
+- [ ] C3. With a container selected, the three sliders (rotate, move, size) move the whole container. With another layer selected they do nothing to it.
+- [ ] C4. Right-click the container's layer number > Enter container: its contents show alone. Add a line. Leave container: back in the figure, and the container holds the new line.
+- [ ] C5. Undo inside a container takes back only the change made inside. Undo outside takes back the insert of the container.
+- [ ] C6. Save while inside a container, then open the saved file: it holds the whole figure with the changes.
+- [ ] C7. Enter a container, insert a second container there, enter that one. Leave twice: back at the outer figure.
+- [ ] C8. Not built, so expect this to fail: a weld from outside to a point inside a container. Report it if it does anything other than refuse or ignore the click.
+
+Not built yet (17 December; the design is in claude/DESIGN_containers.md):
+- Template editing as a Utilities tab, the same as Figures (Barry, 17 December).
+- Magic points on rectangle and polygon lines (Barry: on his to-do list).
+- A container's centroid and bounding box (its box does not show).
+- Welds from outside into a container's contents; the solver in figureSolver.js (solveNested) is not yet used by the live weld code.
+- Weld target "translate" and "full": the field is stored and checked, but only "none" is applied.
+
 ## Added Items
 - [ ] Enhancement: I set up a system whereby a parameter type is really a control; that is, declaring line width expands. In the old days, this would have been an CPP expansion. Specifically, there is a control called "line width", and the system knows how to do dal with it.
 - [ ] Play with figure 83

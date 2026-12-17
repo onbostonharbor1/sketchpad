@@ -35,7 +35,7 @@ import { refreshInteractor }               from "/ui/interactor.js";
 
 /* isSealedTemplate(layer): true when the layer is a template and sealed. */
 export function isSealedTemplate(layer) {
-  return isTemplateLayer(layer) && !!layer.sealed;
+  return (isTemplateLayer(layer) || layer.kind === "container") && !!layer.sealed;   // a container is sealed from outside (17 December)
 } // end isSealedTemplate
 
 /* sealedControlsInfo(tabId, layerIndex): the info object that
