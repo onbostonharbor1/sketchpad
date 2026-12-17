@@ -2,6 +2,7 @@
 import { Line, Point, StringThing } from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
+import { slideWedge }      from "../../draw/wedgeSlide.js";
 import { drawAParab }      from "../../draw/drawRegular.js";
 import { drawInverseStar, createLinesFromNodesMiddle,
          createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
@@ -159,10 +160,7 @@ window.drawRegistry_inverseStar = {
                 if (change > biggest) { biggest = change; which = k; }
                 p.slide[k] = s;
             });
-            if (p.rigid && which >= 0) {
-                const s = p.slide[which];
-                p.slide = wedges.map(() => s);
-            }
+            if (which >= 0) p.slide = slideWedge(p.slide, which, p.slide[which], p.rigid);   // the shared rule (draw/wedgeSlide.js)
         }
         p.apartCentre = { x: c.x, y: c.y };
         // Changed in place: the interactor holds this array, so a new one would leave the handles behind.

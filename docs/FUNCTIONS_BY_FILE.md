@@ -265,11 +265,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `inside` (line 301): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).
 - `outside` (line 307): only the points outside the shape (a hole left in a pattern).
 
+## draw/wedgeSlide.js
+
+- `slideWedge` (line 17): rigid: every wedge takes s.
+
 ## drawRegistry/curve_stitch/inverseStar.js
 
-- `apartWedges` (line 220): and its bisector direction (from the centre through that handle, as a unit vector).
-- `drawApartWedges` (line 234): first has its corner at the node (centre to node, then node to next node); the second has its corner at the next node.
-- `wedgeParts` (line 248): bisector.
+- `apartWedges` (line 218): and its bisector direction (from the centre through that handle, as a unit vector).
+- `drawApartWedges` (line 232): first has its corner at the node (centre to node, then node to next node); the second has its corner at the next node.
+- `wedgeParts` (line 246): bisector.
 
 ## drawRegistry/drawRegistry.js
 
@@ -861,32 +865,34 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figurePointer.js
 
-- `showWeldNotice` (line 124): A note in the caption bar (a weld made or refused, a move refused, what is selected).
-- `isErrorNote` (line 149): (no comment)
-- `clearNoticeOnNextPress` (line 156): Listeners are added once per note and removed when they fire.
-- `ensureWeldNotice` (line 175): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
-- `coords` (line 194): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
-- `clientSpot` (line 203): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
-- `onTheCanvas` (line 208): True when the event is over the drawing canvas, not a panel or menu.
-- `xformOf` (line 212): (no comment)
-- `handleAt` (line 217): The handle of the layer within the interactor's grab distance of (x, y), or -1.
-- `otherLayerHandleAt` (line 232): The first layer other than the chosen one, top first, with a handle at (x, y).
-- `sameGroup` (line 244): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
-- `handleSpot` (line 250): The canvas spot of handle h of a layer.
-- `weldNames` (line 255): "layers 1, 3, a": the layers of a weld, by their strip labels.
-- `weldIsFree` (line 263): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
-- `lineChoices` (line 283): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
-- `bestStep` (line 308): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
-- `dragGroup` (line 324): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `wedgeAt` (line 344): (no comment)
-- `dragWedge` (line 363): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `moveAlong` (line 412): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 431): Delete on a selected green point or weld.
-- `stepSelected` (line 451): an arrow key on a selected green point or weld.
-- `selectPoint` (line 464): selects a green point or weld and says so in the caption.
-- `markNail` (line 477): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `activateFigureInput` (line 498): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 741): removes every listener with one abort, and the plus.
+- `showWeldNotice` (line 125): A note in the caption bar (a weld made or refused, a move refused, what is selected).
+- `isErrorNote` (line 150): (no comment)
+- `clearNoticeOnNextPress` (line 157): Listeners are added once per note and removed when they fire.
+- `ensureWeldNotice` (line 176): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 195): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 204): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 209): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 213): (no comment)
+- `handleAt` (line 218): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 233): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 245): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `handleSpot` (line 251): The canvas spot of handle h of a layer.
+- `weldNames` (line 256): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 264): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 284): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 309): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 325): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `wedgeAt` (line 345): (no comment)
+- `dragWedge` (line 364): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `wedgeFirstLayers` (line 409): (no comment)
+- `slideOfLayer` (line 416): (no comment)
+- `moveAlong` (line 429): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 448): Delete on a selected green point or weld.
+- `stepSelected` (line 468): an arrow key on a selected green point or weld.
+- `selectPoint` (line 481): selects a green point or weld and says so in the caption.
+- `markNail` (line 494): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `activateFigureInput` (line 515): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 758): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
