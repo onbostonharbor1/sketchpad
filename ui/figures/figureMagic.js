@@ -85,7 +85,12 @@ export function chosenLayerCrossings(tabState) {
   const layers    = layersTopFirst(tabState);
   if (!layers.includes(chosen)) return [];
 
-  const others = layers.filter((li) => li !== chosen && figure.layers[li].role !== "guide");
+  // Two templates are never welded (TP2), so a crossing of two templates gets no mark (17 December).
+  const chosenIsTemplate = figure.layers[chosen].role === "template";
+  const others = layers.filter((li) => {
+    if (li === chosen || figure.layers[li].role === "guide") return false;
+    return !(chosenIsTemplate && figure.layers[li].role === "template");
+  });
   const found  = [];
   for (const arm of armsOf(instances[chosen])) {
     const pts = polyline(arm, figure.layers[chosen].transform || null);

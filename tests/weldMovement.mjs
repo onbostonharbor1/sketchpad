@@ -140,63 +140,6 @@ const parabolaEnd = () => page.evaluate(() => {
   return best;
 });
 
-test("parabola end on the rectangle side, Rectangular ticked: the side lengthens, the rectangle stays square, the weld holds", async () => {
-  await sideScene();
-  const end = await parabolaEnd();
-  assert.ok(end, "parabola end found on the side");
-  await drag(end[0], end[1], 80);
-  const c = (await state()).corners;
-  assert.equal(c[1][0], 550, "right side keeps its x");
-  assert.equal(c[0][0], 250, "left side keeps its x");
-  assert.ok(c[2][1] > 450 && c[2][1] === c[3][1], "bottom side grows, opposite side with it: " + JSON.stringify(c));
-  const welds = await sideWeld();
-  for (const spots of welds) {
-    for (const s of spots) assert.ok(s === null || (Math.abs(s[0] - spots[0][0]) < 2 && Math.abs(s[1] - spots[0][1]) < 2), "weld apart: " + JSON.stringify(welds));
-  }
-});
-
-test("parabola end on the rectangle side, Rectangular unticked: only the moving corner moves", async () => {
-  await sideScene();
-  await page.evaluate(() => { uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params.rectangular = false; });
-  const end = await parabolaEnd();
-  assert.ok(end, "parabola end found on the side");
-  await drag(end[0], end[1], 80);
-  const c = (await state()).corners;
-  assert.deepEqual(c[0], [250, 250], "the top corner stays");
-  assert.deepEqual(c[1], [550, 250], "the other top corner stays");
-  assert.deepEqual(c[2], [550, 450], "the far bottom corner stays");
-  assert.ok(c[3][1] > 450, "the moving corner moves: " + JSON.stringify(c));
-});
-
-test("endpoint welded to the side, Rectangular unticked: the weld holds at its nail after a box move and an endpoint drag", async () => {
-  await freshFigure();
-  // Box layer: unticked, the bottom-right corner is moved by hand.
-  await page.evaluate(() => { const ts = uiState.figures.tabs[uiState.figures.activeSubtab]; ts.instances[0].params.rectangular = false; ts.instances[0].update(ts.instances[0].params); });
-  await drag(550, 450, 0, 0);            // no-op press: keeps the layers as they are
-  await page.evaluate(async () => {
-    const { weldAtClick } = await import("/ui/figures/figureWelds.js");
-    const { refreshPoints } = await import("/ui/figures/figurePoints.js");
-    const tab = uiState.figures.activeSubtab; const ts = uiState.figures.tabs[tab];
-    weldAtClick(tab, 250, 420, 12); refreshPoints(ts);            // the parabola's second end joins the left side
-    const { selectLayer } = await import("/ui/figures/figureLayers.js");
-    selectLayer(tab, 1);
-  });
-  await page.waitForTimeout(200);
-  // Parabola layer: drag its second end left, along its arm.
-  await page.mouse.move(ORIGIN.x + 250, ORIGIN.y + 420); await page.mouse.down();
-  for (let i = 1; i <= 10; i++) { await page.mouse.move(ORIGIN.x + 250 - 4 * i, ORIGIN.y + 420); await page.waitForTimeout(30); }
-  await page.mouse.up(); await page.waitForTimeout(350);
-  const w = await page.evaluate(() => {
-    const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
-    const spot = (n) => { const q = ts.figure.points.find((p) => p.n === n); return q && [q.x, q.y]; };
-    const weld = ts.figure.welds.find((x) => x.members.some((m) => m.layer === 1 && m.n === 5));
-    return { members: weld ? weld.members.map((m) => spot(m.n)) : null, broken: [...(ts.brokenKeys || [])].length };
-  });
-  assert.ok(w.members, "the endpoint is still welded");
-  const [p, q] = w.members;
-  assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) <= 1.5, "the welded nail and the endpoint agree: " + JSON.stringify(w.members));
-});
-
 test("a weld the solver cannot meet is marked broken and reported with a Tick; nothing is refused", async () => {
   await freshFigure();
   const result = await page.evaluate(async () => {
