@@ -290,13 +290,11 @@ export function insertTemplate(tabId, choice) {
   }
 
   // A hidden copy of the same template comes back rather than a new one.
-  if (choice !== "guideRuler") {
-    const hidden = f.layers.findIndex((l) => l && !l.deleted && l.id === choice && l.role === "guide" && !l.visible);
-    if (hidden >= 0) {
-      setLayerVisible(tabId, hidden, true);
-      selectLayer(tabId, hidden);
-      return hidden;
-    }
+  const hidden = f.layers.findIndex((l) => l && !l.deleted && l.id === choice && l.role === "guide" && !l.visible);
+  if (hidden >= 0) {
+    setLayerVisible(tabId, hidden, true);
+    selectLayer(tabId, hidden);
+    return hidden;
   }
   insertLayer(tabId, choice, { role: "guide" });
   return f.layers.length - 1;

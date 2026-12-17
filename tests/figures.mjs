@@ -84,9 +84,7 @@ check("the guide X hides the Ruler", ruler >= 0 && s.layers[ruler].visible === f
 await page.selectOption("#figureTemplateSelect", "guideRuler");
 await page.waitForTimeout(250);
 s = await state();
-// Design question for Barry: figureTemplates.js does not re-show a hidden Ruler (choice !== "guideRuler"),
-// so inserting it again adds a copy. This check follows the code as it is now.
-check("inserting the Ruler again adds a copy (the Ruler is not re-shown)", s.layers.length === 3 && s.layers[2].visible === true && s.layers[ruler].visible === false, JSON.stringify(s));
+check("inserting the Ruler again shows the hidden one and adds no layer", s.layers.length === 2 && s.layers[ruler].visible === true, JSON.stringify(s));
 
 // 5. The rectangle is a template artifact, not a guide (17 December).
 await newFigure();
