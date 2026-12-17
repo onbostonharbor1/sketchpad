@@ -112,16 +112,25 @@ container can be a diverse group of objects. It is mostly just a recursive figur
 - [ ] Templates respecified (TP1 to TP13) were built 9 December; their checks are in section 6. TP9 is the one left, above
 
 
-## 15. Rectangle and containers (17 December, in progress)
+## 15. Rectangle and containers (17 December)
 
-Built and checked:
-- Ruler re-shows when re-inserted, like the other templates (test:figures).
-- R1 (part): a saved rectangle keeps its two opposite corners and its rotation; the four corners are rebuilt on opening. Checked: a rotated rectangle rebuilt from its saved form matches its corners (browser probe). Not yet checked: save to a file and reopen in the app; drag, rotate and Square in the browser.
-- R2: an unticked Rectangular becomes a quadrilateral with the same corners (test:figures, check 7b).
+Automated checks (test:figures 16 of 16; test:containers 7 of 7; test:welds 15 of 15; test:weld-moves 4 of 4; containers and containersEdit stages PASS):
+- The Ruler re-shows when re-inserted, like the other templates.
+- The rectangle stores its two opposite corners and its rotation; the four corners are rebuilt on opening. Older saves open.
+- An unticked Rectangular makes the shape a quadrilateral (new registry object, same corners).
+- A container has a bounding box of four sides, 100 points each, that follows its contents.
+- A right-click on the box makes a box point and welds a nearby line to it.
+- Moving the container (its sliders) carries the welded line end with it.
 
-Not yet built: the container bounding box with its welds (C-box, C-weld, C-move, C-follow in the worklist).
+Hand checks for Barry in the app (not yet done):
+- H15-1: insert a rectangle, untick Rectangular: it becomes a quadrilateral with the same corners.
+- H15-2: save a figure with a rotated rectangle, close it, open it: the rectangle is the same.
+- H15-3: insert a container, right-click on its top side near a line's end: the line welds to it.
+- H15-4: move the container with a slider: the welded line end moves with it.
+- H15-5: change something inside the container: the box grows or shrinks, and the welded line stays welded.
 
-Known failures, unchanged from the commit before R1: TP2 (Line stretch with a corner drag, Size slider, frame carry), TP3 (side sliders), TP12 (weld slides along the frame). They fail on the same checks at 6e84d7d.
+Known failures, unchanged from before these changes: TP2, TP3, TP12 (templates and templatesTP stages).
+Not done: template editing in Utilities (cheaper route: open as a figure subtab); Insert Figure command; saved-figure icons.
 
 ## Added Items
 
