@@ -137,10 +137,18 @@ export function weldKey(weld) {
 export function weldIsMet(figure, weld) {
   const at = weldPlace(figure, weld);
   if (!at) return false;
-  return weld.members.every((m) => {
+  const met = weld.members.every((m) => {
     const p = pointByN(figure, m.n);
     return p && Math.hypot(p.x - at.x, p.y - at.y) <= EPS;
   });
+  // TEMPORARY LOG (17 December): each unmet weld, where it is and where its points are. Copy with copy(window.weldLog.join("\n")).
+  if (!met) {
+    window.weldLog = window.weldLog || [];
+    if (window.weldLog.length < 500) {
+      window.weldLog.push("at " + JSON.stringify(at) + " members " + JSON.stringify(weld.members.map((m) => ({ n: m.n, p: pointByN(figure, m.n) }))));
+    }
+  }
+  return met;
 } // end weldIsMet
 
 export function unmetWelds(figure) {
