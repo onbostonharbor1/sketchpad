@@ -90,5 +90,42 @@ export async function run({ page, problems, newFigure }) {
   if (result.nestedAt < 20) say("the nested container's line is not drawn at 300 across and 50 down: ink " + result.nestedAt);
   if (result.problems.length) say("format check: " + result.problems.join("; "));
 
+  /* ---- insert (stage 3): a copy of a figure as one container layer ---- */
+  await newFigure();
+  const ins = await page.evaluate(async () => {
+    const { createEmptyFigure } = await import("/ui/figures/figureModel.js");
+    const { insertContainer } = await import("/ui/figures/figureLayers.js");
+    const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+    const { newTransform } = await import("/draw/drawTransform.js");
+    const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
+    const source = createEmptyFigure("saved");
+    source.layers.push({ kind: "draw", id: "drawLine", lid: "L1", objectVersion: 1, role: "stitch",
+      includeInOutput: true, visible: true, color: "#000000",
+      params: { ...structuredClone(window.drawRegistry.drawLine.params),
+        pt1: { x: 100, y: 100 }, pt2: { x: 200, y: 100 }, midpoint: { x: 150, y: 100 }, steps: 6, points: [] },
+      transform: newTransform() });
+    source.drawOrder = [0]; source.activeLayer = 0;
+    insertContainer(tab, source, "saved");
+    // The source changes after the insert: the container's copy must not.
+    source.layers[0].params.pt2.x = 999;
+    const layer = t.figure.layers[t.figure.layers.length - 1];
+    redrawFigure(tab);
+    const c = window.drawCanvas.getContext("2d");
+    const d = c.getImageData(95, 95, 110, 10).data;
+    let ink = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) ink++;
+    return { count: t.figure.layers.length, kind: layer.kind, sealed: layer.sealed,
+             lid: layer.lid, name: layer.figure.name, copyX: layer.figure.layers[0].params.pt2.x,
+             active: t.figure.activeLayer, instances: t.instances.length, ink };
+  });
+  if (ins.count !== 1) say("insert: the figure should have one layer, has " + ins.count);
+  if (ins.kind !== "container") say("insert: the layer kind is " + ins.kind);
+  if (ins.sealed !== true) say("insert: the container is not sealed from outside");
+  if (ins.lid !== "L1") say("insert: the lid is " + ins.lid);
+  if (ins.name !== "saved") say("insert: the container's name is " + ins.name);
+  if (ins.copyX !== 200) say("insert: the container is not a copy (its line moved with the source): x2 " + ins.copyX);
+  if (ins.active !== 0) say("insert: the container is not the active layer");
+  if (ins.instances !== 1) say("insert: instances do not line up with layers: " + ins.instances);
+  if (ins.ink < 20) say("insert: the container's line is not drawn: ink " + ins.ink);
+
   return issues;
 }

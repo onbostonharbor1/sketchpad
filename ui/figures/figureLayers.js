@@ -81,7 +81,7 @@ import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform } from "/draw/drawTransform.js";
 import { containerStub } from "./figureContainers.js";
-import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf } from "./figureModel.js";
+import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFigureV1 } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { isNotInFigures } from "/ui/draw/drawNotes.js";
@@ -235,6 +235,44 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   redrawFigure(tabId);
 
 } // end insertLayer
+
+
+/* ============================================================
+   insertContainer(tabId, source, name)   (17 December, stage 3)
+   ------------------------------------------------------------
+   Puts a copy of a whole figure in as one container layer (Barry, 17
+   December: a copy, embedded in the figure file). The container is sealed
+   as seen from this figure; its contents are free once you move in. It is
+   made active and drawn; it has no points or welds of its own. The copy is
+   taken at this moment, so the saved figure is not changed by later edits
+   here, and this figure is not changed by edits to the saved one.
+   ============================================================ */
+export function insertContainer(tabId, source, name) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) throw new Error("insertContainer: no figure for " + tabId);
+  if (!source || !Array.isArray(source.layers)) throw new Error("insertContainer: the source is not a figure");
+  rememberForUndo(tabId);
+
+  const figure   = tabState.figure;
+  const embedded = upgradeFigureV1(structuredClone(source));   // the copy, its format filled in
+  embedded.name  = name || embedded.name || "Container";
+  const color    = LAYER_COLORS[figure.layers.length % LAYER_COLORS.length];
+  const layer    = {
+    kind: "container", id: "container", lid: "L" + (figure.layers.length + 1),
+    objectVersion: 1, role: "stitch", includeInOutput: true, visible: true, color,
+    params: {}, transform: newTransform(), sealed: true, figure: embedded
+  };
+  figure.layers.push(layer);
+  const index = figure.layers.length - 1;
+  if (!tabState.instances) tabState.instances = [];
+  tabState.instances.push(containerStub(layer));
+  tabState.centroidSelected = false;
+  figure.drawOrder.unshift(index);
+  figure.activeLayer = index;
+
+  renderLayerPanel(tabId);
+  redrawFigure(tabId);
+} // end insertContainer
 
 
 /* ============================================================
