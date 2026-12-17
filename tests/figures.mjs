@@ -149,6 +149,32 @@ const cm = await page.evaluate(async () => {
 });
 check("C-weld/C-move: a box point stays welded when the container moves, and the line end moves with it", cm.weldMet && cm.endX === 240 && cm.boxX === 240, JSON.stringify(cm));
 
+// 7d. C-follow (17 December): a change to a container's contents moves its box, and the box point with it.
+await newFigure();
+const cf = await page.evaluate(async () => {
+  const L = await import("/ui/figures/figureLayers.js");
+  const P = await import("/ui/figures/figurePoints.js");
+  const C = await import("/ui/figures/figureContainers.js");
+  const { redrawFigure } = await import("/ui/figures/figureDraw.js");
+  const tab = uiState.figures.activeSubtab;
+  L.insertLayer(tab, "drawLine", { params: { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 }, steps: 1 } });
+  const inner = JSON.parse(JSON.stringify(uiState.figures.tabs[tab].figure));
+  L.insertContainer(tab, inner, "inner");
+  const t = uiState.figures.tabs[tab];
+  redrawFigure(tab);
+  const ci = t.figure.layers.length - 1;
+  const bp = P.addBoxPoint(t.figure, ci, 0, 50);
+  const innerFig = t.figure.layers[ci].figure;
+  const inst = C.embeddedInstances(innerFig)[0];
+  inst.params.points[1] = { x: 400, y: 300 };
+  innerFig.layers[0].params.points[1] = { x: 400, y: 300 };
+  redrawFigure(tab);
+  P.refreshPoints(t);
+  const now = t.figure.points.find((p) => p.n === bp.n);
+  return { x: now ? Math.round(now.x) : null, y: now ? Math.round(now.y) : null };
+});
+check("C-follow: a change to the contents moves the box point with the box (side point 50 of the top side: x 250)", cf.x === 250 && cf.y === 100, JSON.stringify(cf));
+
 // 8. No uncaught errors while doing all of the above.
 check("no uncaught page errors", pageErrors.length === 0, pageErrors.slice(0, 3).join(" | "));
 

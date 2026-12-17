@@ -77,7 +77,8 @@
 
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
-import { addAnchoredPoint, addHandlePoint, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
+import { addAnchoredPoint, addHandlePoint, addBoxPoint, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
+import { containerBoxPoints } from "./figureContainers.js";
 import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, weldIsMet, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
          bendCost, heldElsewhere, bringWithinLayer, memberHandle, whyNoBend } from "./figureWeldMove.js";
@@ -132,7 +133,7 @@ export function greenAt(tabState, x, y, reach) {
   const figure = tabState.figure;
   let best = null, bestD = reach;
   for (const p of figure.points) {
-    if (p.kind !== "anchored" || weldOf(figure, p.n)) continue;
+    if ((p.kind !== "anchored" && p.kind !== "box") || weldOf(figure, p.n)) continue;   // C-weld: a box point is green too
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted || !layer.visible) continue;
     const d = Math.hypot(p.x - x, p.y - y);
@@ -326,6 +327,9 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
   const xformOf  = (li) => figure.layers[li].transform || null;
+
+  // C-weld (17 December): a right-click on a container's box makes a box point there, which then acts as a green point.
+  if (!trial && !weldAt(tabState, x, y, WELD_REACH) && !greenAt(tabState, x, y, GREEN_REACH)) makeBoxPointNear(tabState, x, y, WELD_REACH);
 
   // 1. What was right-clicked: a weld point, a green point, or bare lines.
   const weld  = weldAt(tabState, x, y, WELD_REACH);
@@ -647,3 +651,21 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
 
 // end figureWelds.js
+
+/* makeBoxPointNear(tabState, x, y, reach)  (C-weld, 17 December)
+   If (x, y) is within reach of a visible container's box, adds a box point at
+   the nearest point of the box (addBoxPoint). Returns the point, or null. */
+function makeBoxPointNear(tabState, x, y, reach) {
+  const figure = tabState.figure;
+  let best = null, bestD = reach;
+  figure.layers.forEach((layer, li) => {
+    if (layer.kind !== "container" || !layer.visible || !layer.extent) return;
+    const sides = containerBoxPoints(layer, layer.extent) || [];
+    sides.forEach((side, si) => side.forEach((q, k) => {
+      const d = Math.hypot(q.x - x, q.y - y);
+      if (d <= bestD) { bestD = d; best = { li, si, k }; }
+    }));
+  });
+  if (!best) return null;
+  return addBoxPoint(figure, best.li, best.si, best.k);
+} // end makeBoxPointNear
