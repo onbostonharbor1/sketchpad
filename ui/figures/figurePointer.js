@@ -390,6 +390,7 @@ function dragWedge(tabId, m) {
   if (which < 0) return;
   const slides = list.map((i) => slideOfLayer(figure.layers[i]));
   const next = slideWedge(slides, which, slides[which] + s, layer.rigid !== false);
+  wedgeLog("drag s=" + s.toFixed(2) + " which=" + which + " rigid=" + (layer.rigid !== false) + " slides=" + slides.map((v) => v.toFixed(2)).join(",") + " next=" + next.map((v) => v.toFixed(2)).join(",") + " before: " + wedgeSnapshot(figure));
   let stopped = "";
   list.forEach((i, k) => {
     const d = next[k] - slides[k];
@@ -400,6 +401,20 @@ function dragWedge(tabId, m) {
   if (stopped) showWeldNotice(stopped);
   redrawFigure(tabId);
 } // end dragWedge
+
+/* TEMPORARY (17 December): wedge drag log for diagnosis. Read in the browser console with:
+   copy(window.wedgeLog.join("\n"))   Remove after the wedge problem is fixed. */
+function wedgeLog(line) {
+  window.wedgeLog = window.wedgeLog || [];
+  window.wedgeLog.push(line);
+} // end wedgeLog
+
+/* wedgeSnapshot(figure): each wedge layer's translation, for the log. */
+function wedgeSnapshot(figure) {
+  return figure.layers
+    .map((l, i) => (l && l.bisector ? i + ":" + (+l.transform.tx).toFixed(1) + "," + (+l.transform.ty).toFixed(1) : null))
+    .filter(Boolean).join(" ");
+} // end wedgeSnapshot
 
 /* wedgeFirstLayers(figure): one layer index per break-apart wedge (the first piece of each group that has a bisector). */
 function wedgeFirstLayers(figure) {
@@ -425,8 +440,10 @@ function moveWedgeWelded(tabId, group, dx, dy) {
     const w = weldOf(figure, p.n);
     if (!w || moved.has(w)) continue;
     moved.add(w);
+    wedgeLog("  group=" + group + " n=" + p.n + " dx=" + dx.toFixed(2) + " dy=" + dy.toFixed(2) + " weld members=" + w.members.map((m) => m.layer).join(","));
     stopped = weldDragStep(tabId, p.n, dx, dy) || stopped;
   }
+  wedgeLog("  after group " + group + ": " + wedgeSnapshot(figure) + (stopped ? " STOPPED: " + stopped : ""));
   return stopped;
 } // end moveWedgeWelded
 
