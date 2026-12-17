@@ -2000,11 +2000,12 @@ if (hiddenGuide !== false || backAgain.layers !== 4 || !backAgain.visible || bac
 const boxAndRuler = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
   const bb = f.layers[2];
-  return { box: [bb.params.corner1, bb.params.corner2].map((p) => [Math.round(p.x), Math.round(p.y)]), boxRole: bb.role,
+  // The menu's Bounding box is a template artifact (four stored points), not a guide with corners.
+  return { box: [bb.params.points[0], bb.params.points[2]].map((p) => [Math.round(p.x), Math.round(p.y)]), boxRole: bb.role,
            ruler: f.layers[3]?.id, label: document.getElementById("figureLayerLabel")?.textContent || "" };
 });
-// The box fits L1 (100,100 to 300,300), not the guide rectangle.
-if (JSON.stringify(boxAndRuler.box) !== "[[100,100],[300,300]]" || boxAndRuler.boxRole !== "guide"
+// The box fits L1 (100,100 to 300,300), not the Ruler.
+if (JSON.stringify(boxAndRuler.box) !== "[[100,100],[300,300]]" || boxAndRuler.boxRole !== "template"
     || boxAndRuler.ruler !== "guideRuler" || !/Ruler: 300 px/.test(boxAndRuler.label)) {
   problems.push("[templates] bounding box and ruler: " + JSON.stringify(boxAndRuler));
 }
