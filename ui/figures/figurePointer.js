@@ -83,7 +83,7 @@
    ============================================================ */
 
 import { uiState }        from "/ui/uiState.js";
-import { applyTransform } from "/draw/drawTransform.js";
+import { applyTransform, translateTransform } from "/draw/drawTransform.js";
 import { slideWedge } from "/draw/wedgeSlide.js";
 import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/ui/interactor.js";
 import { addAnchoredPoint, deletePoint, armsOf, nailNumberOf } from "./figurePoints.js";
@@ -391,14 +391,12 @@ function dragWedge(tabId, m) {
   const slides = list.map((i) => slideOfLayer(figure.layers[i]));
   const next = slideWedge(slides, which, slides[which] + s, layer.rigid !== false);
   wedgeLog("drag s=" + s.toFixed(2) + " which=" + which + " rigid=" + (layer.rigid !== false) + " slides=" + slides.map((v) => v.toFixed(2)).join(",") + " next=" + next.map((v) => v.toFixed(2)).join(",") + " before: " + wedgeSnapshot(figure));
-  let stopped = "";
   list.forEach((i, k) => {
     const d = next[k] - slides[k];
     if (d === 0) return;
     const bisector = figure.layers[i].bisector;
-    stopped = moveWedgeWelded(tabId, figure.layers[i].group, d * bisector.dir.x, d * bisector.dir.y) || stopped;
+    moveWedgeWelded(tabId, figure.layers[i].group, d * bisector.dir.x, d * bisector.dir.y);
   });
-  if (stopped) showWeldNotice(stopped);
   redrawFigure(tabId);
 } // end dragWedge
 
@@ -429,22 +427,16 @@ function slideOfLayer(layer) {
   return t.tx * layer.bisector.dir.x + t.ty * layer.bisector.dir.y;
 } // end slideOfLayer
 
-/* moveWedgeWelded(tabId, group, dx, dy): moves one wedge (layer group) by dx, dy through weldDragStep, once per weld,
-   so the pieces stay welded. Returns the weld notice text, or "" when every weld held. */
+/* moveWedgeWelded(tabId, group, dx, dy): moves every layer of one wedge (layer group) by dx, dy, once each. The wedge's
+   pieces are welded to each other at several points, so following the welds moved each piece once per weld (three
+   times here, 17 December); the pieces are moved whole instead. Welds to other layers are not followed: wedges have none. */
 function moveWedgeWelded(tabId, group, dx, dy) {
   const figure = uiState.figures.tabs[tabId].figure;
-  const moved = new Set();
-  let stopped = "";
-  for (const p of [...figure.points]) {
-    if (figure.layers[p.layer]?.group !== group || p.kind !== "handle") continue;
-    const w = weldOf(figure, p.n);
-    if (!w || moved.has(w)) continue;
-    moved.add(w);
-    wedgeLog("  group=" + group + " n=" + p.n + " dx=" + dx.toFixed(2) + " dy=" + dy.toFixed(2) + " weld members=" + w.members.map((m) => m.layer).join(","));
-    stopped = weldDragStep(tabId, p.n, dx, dy) || stopped;
-  }
-  wedgeLog("  after group " + group + ": " + wedgeSnapshot(figure) + (stopped ? " STOPPED: " + stopped : ""));
-  return stopped;
+  figure.layers.forEach((l) => {
+    if (!l || l.deleted || l.group !== group) return;
+    l.transform = translateTransform(l.transform, dx, dy);
+  });
+  wedgeLog("  after group " + group + ": " + wedgeSnapshot(figure));
 } // end moveWedgeWelded
 
 

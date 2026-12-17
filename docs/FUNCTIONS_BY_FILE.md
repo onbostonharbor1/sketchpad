@@ -884,16 +884,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `dragGroup` (line 325): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
 - `wedgeAt` (line 345): (no comment)
 - `dragWedge` (line 364): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `wedgeFirstLayers` (line 405): (no comment)
-- `slideOfLayer` (line 412): (no comment)
-- `moveWedgeWelded` (line 419): so the pieces stay welded.
-- `moveAlong` (line 441): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 460): Delete on a selected green point or weld.
-- `stepSelected` (line 480): an arrow key on a selected green point or weld.
-- `selectPoint` (line 493): selects a green point or weld and says so in the caption.
-- `markNail` (line 506): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `activateFigureInput` (line 527): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 770): removes every listener with one abort, and the plus.
+- `wedgeLog` (line 405): TEMPORARY (17 December): wedge drag log for diagnosis.
+- `wedgeSnapshot` (line 411): (no comment)
+- `wedgeFirstLayers` (line 418): (no comment)
+- `slideOfLayer` (line 425): (no comment)
+- `moveWedgeWelded` (line 433): pieces are welded to each other at several points, so following the welds moved each piece once per weld (three times here, 17 December); the pieces are move...
+- `moveAlong` (line 450): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 469): Delete on a selected green point or weld.
+- `stepSelected` (line 489): an arrow key on a selected green point or weld.
+- `selectPoint` (line 502): selects a green point or weld and says so in the caption.
+- `markNail` (line 515): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `activateFigureInput` (line 536): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 779): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
