@@ -50,8 +50,15 @@ window.drawRegistry_rectangle = {
   // the last update, so a drag shows which corner moved. Both are set from the
   // saved object whenever it is made (opening, undo); never saved.
   init() {
-    this.turnedTo = Number(this.params.rotate) || 0;
-    this.seen = this.params.points.map((q) => ({ x: q.x, y: q.y }));
+    // R1 (17 December): the rectangle is stored as two opposite corners, a (corner 0) and b (corner 2).
+    // Older saves have only the four corners; their corners 0 and 2 become a and b.
+    const p = this.params;
+    if (!p.a || !p.b) {
+      p.a = { x: p.points[0].x, y: p.points[0].y };
+      p.b = { x: p.points[2].x, y: p.points[2].y };
+    }
+    this.turnedTo = Number(p.rotate) || 0;
+    this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
   },
 
   // A weld drag on a corner moves the whole rectangle when Rectangular is ticked (the object's rule).
@@ -68,6 +75,9 @@ window.drawRegistry_rectangle = {
     }
     const keepRight = p.rectangular !== false || p.square;   // unset (older saves) counts as ticked; square implies right angles
     if (keepRight && (moved >= 0 || p.square)) fitRectangle(p.points, moved >= 0 ? moved : 2, angle, p.square);
+    // The stored pair follows the corners: corner 0 and corner 2 are always opposite.
+    p.a = { x: p.points[0].x, y: p.points[0].y };
+    p.b = { x: p.points[2].x, y: p.points[2].y };
     this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
   },
 
