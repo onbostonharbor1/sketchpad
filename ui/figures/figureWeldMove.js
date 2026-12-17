@@ -416,6 +416,11 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     } else {
       const targets = planPlace(tabState, p, want.x, want.y);
       if (targets) writeTargets(tabState, targets);
+      else if (!wholeMoved.has(p.layer) && movesAsWhole(tabState, p.layer)) {
+        // The point cannot reach its spot on its own shape (an ellipse's point stays on its circle): the object moves whole.
+        wholeMoved.add(p.layer);
+        translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
+      }
     }
     refreshPoints(tabState);
     const after = pointByN(figure, n);
