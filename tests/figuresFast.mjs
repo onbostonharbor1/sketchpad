@@ -1,0 +1,113 @@
+// tests/figuresFast.mjs
+// ============================================================
+// Fast Figures tests (17 December): the figure data, the saved-file
+// format check, the weld data and the weld solver. Pure Node, no
+// browser, no servers. Runs in a few seconds.
+//   npm run test:figures-fast
+// Containers are NOT here: they have their own tests (test:containers).
+// Browser checks of Figures and templates: test:figures.
+// ============================================================
+
+import assert from "node:assert/strict";
+import { createEmptyFigure, checkFigureFormat, upgradeFigureV1 } from "../ui/figures/figureModel.js";
+import { createOrJoinWeld, weldOf, unmetWelds, removeFromWeld } from "../ui/figures/figureWeldModel.js";
+import { solveWelds } from "../ui/figures/figureSolver.js";
+
+const cases = [];
+const test = (name, fn) => cases.push({ name, fn });
+
+// A figure with two points on different layers, not yet welded.
+const twoPoints = () => {
+  const f = createEmptyFigure("t");
+  f.points = [{ n: 1, x: 10, y: 10, layer: 0 }, { n: 2, x: 10, y: 10, layer: 1 }];
+  f.nextPoint = 3;
+  return f;
+};
+
+test("a new figure has the saved-file layout and passes the format check", () => {
+  assert.deepEqual(checkFigureFormat(createEmptyFigure("new")), []);
+});
+
+test("the format check reports a wrong units value", () => {
+  const f = createEmptyFigure("bad"); f.units = "mm";
+  assert.ok(checkFigureFormat(f).some((p) => /units/.test(p)));
+});
+
+test("the format check reports a missing nail", () => {
+  const f = createEmptyFigure("bad"); f.nail = null;
+  assert.ok(checkFigureFormat(f).some((p) => /nail/.test(p)));
+});
+
+test("an old figure without format fields is upgraded and then passes", () => {
+  const f = createEmptyFigure("old");
+  delete f.format; delete f.createdBy; delete f.units;
+  const up = upgradeFigureV1(f);
+  assert.deepEqual(checkFigureFormat(up), []);
+});
+
+test("nextPoint must be a whole number of at least 1", () => {
+  const f = createEmptyFigure("bad"); f.nextPoint = 0;
+  assert.ok(checkFigureFormat(f).some((p) => /nextPoint/.test(p)));
+});
+
+test("a weld joins two points and both are found in it", () => {
+  const f = twoPoints();
+  const w = createOrJoinWeld(f, 1, 2);
+  assert.equal(f.welds.length, 1);
+  assert.equal(weldOf(f, 1), w);
+  assert.equal(weldOf(f, 2), w);
+});
+
+test("welding a point already in a weld merges the two groups", () => {
+  const f = twoPoints();
+  f.points.push({ n: 3, x: 50, y: 50, layer: 0 }, { n: 4, x: 50, y: 50, layer: 1 });
+  createOrJoinWeld(f, 1, 2);
+  createOrJoinWeld(f, 3, 4);
+  createOrJoinWeld(f, 2, 3);
+  assert.equal(f.welds.length, 1);
+  assert.equal(f.welds[0].members.length, 4);
+});
+
+test("a weld whose points are apart is reported as unmet", () => {
+  const f = twoPoints();
+  createOrJoinWeld(f, 1, 2);
+  f.points[1].x = 40;
+  assert.equal(unmetWelds(f).size, 1);
+});
+
+test("a weld whose points coincide is met", () => {
+  const f = twoPoints();
+  createOrJoinWeld(f, 1, 2);
+  assert.equal(unmetWelds(f).size, 0);
+});
+
+test("removing a point from a two-point weld dissolves the weld", () => {
+  const f = twoPoints();
+  createOrJoinWeld(f, 1, 2);
+  assert.equal(removeFromWeld(f, 1), true);
+  assert.equal(f.welds.length, 0);
+});
+
+test("the solver moves a welded point onto its fixed partner", () => {
+  // a is fixed (an anchor); the solver walks the weld and moves b onto a.
+  const model = { points: new Map([["a", { x: 0, y: 0, fixed: true }], ["b", { x: 3, y: 4 }]]), welds: [["a", "b"]] };
+  const { points, broken } = solveWelds(model);
+  const a = points.get("a"), b = points.get("b");
+  assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < 1e-6, "welded points differ");
+  assert.equal(broken.length, 0);
+});
+
+test("the solver does not change the caller's points", () => {
+  const pts = new Map([["a", { x: 0, y: 0 }], ["b", { x: 3, y: 4 }]]);
+  solveWelds({ points: pts, welds: [["a", "b"]] });
+  assert.deepEqual(pts.get("b"), { x: 3, y: 4 });
+});
+
+let failed = 0;
+const started = Date.now();
+for (const c of cases) {
+  try { c.fn(); console.log("ok   " + c.name); }
+  catch (e) { failed++; console.log("FAIL " + c.name + "\n     " + String(e.message).split("\n").slice(0, 4).join("\n     ")); }
+}
+console.log(`${cases.length - failed} of ${cases.length} passed in ${((Date.now() - started) / 1000).toFixed(2)} s`);
+process.exitCode = failed ? 1 : 0;

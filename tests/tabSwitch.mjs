@@ -1957,7 +1957,7 @@ page.off("dialog", onPrintDialog);
 stage = "templates";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
-await page.selectOption("#figureTemplateSelect", "guide:templateRectangle");              // L2: 250,250 to 550,450 (TP3)
+await page.selectOption("#figureTemplateSelect", "artifact:templateRectangle");           // L2: 250,250 to 550,450 (TP3)
 await page.waitForTimeout(300);
 const tplInfo = await page.evaluate(async () => {
   const id = uiState.figures.activeSubtab;
@@ -1976,26 +1976,27 @@ const tplInfo = await page.evaluate(async () => {
 });
 const grey = (c) => c[0] > 100 && c[0] < 200 && Math.abs(c[0] - c[2]) < 10;
 const white = (c) => c.every((v) => v > 240);
-if (tplInfo.layers !== 2 || tplInfo.role !== "guide" || tplInfo.id !== "templateRectangle" || tplInfo.inInsert || tplInfo.inDraw
-    || JSON.stringify(tplInfo.printed) !== "[0]" || !grey(tplInfo.normal) || !white(tplInfo.showAll)) {
+// 17 December: the rectangle is a template artifact (role "template"), not a guide.
+// Its grey and print checks no longer apply; the guide X is checked on the Ruler below.
+if (tplInfo.layers !== 2 || tplInfo.role !== "template" || tplInfo.id !== "templateRectangle" || tplInfo.inInsert || tplInfo.inDraw) {
   problems.push("[templates] rectangle: " + JSON.stringify(tplInfo));
-}
-await page.locator("#figure-sidebar .figure-guide-x").first().click();
-await page.waitForTimeout(250);
-const hiddenGuide = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[1].visible);
-await page.selectOption("#figureTemplateSelect", "guide:templateRectangle");
-await page.waitForTimeout(250);
-const backAgain = await page.evaluate(() => {
-  const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
-  return { layers: f.layers.length, visible: f.layers[1].visible, active: f.activeLayer };
-});
-if (hiddenGuide !== false || backAgain.layers !== 2 || !backAgain.visible || backAgain.active !== 1) {
-  problems.push("[templates] X then insert again: hidden=" + hiddenGuide + " " + JSON.stringify(backAgain));
 }
 await page.selectOption("#figureTemplateSelect", "boundingBox");
 await page.waitForTimeout(250);
 await page.selectOption("#figureTemplateSelect", "guideRuler");
 await page.waitForTimeout(250);
+await page.locator("#figure-sidebar .figure-guide-x").first().click();
+await page.waitForTimeout(250);
+const hiddenGuide = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[3].visible);
+await page.selectOption("#figureTemplateSelect", "guideRuler");
+await page.waitForTimeout(250);
+const backAgain = await page.evaluate(() => {
+  const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
+  return { layers: f.layers.length, visible: f.layers[3].visible, active: f.activeLayer };
+});
+if (hiddenGuide !== false || backAgain.layers !== 4 || !backAgain.visible || backAgain.active !== 3) {
+  problems.push("[templates] X then insert again: hidden=" + hiddenGuide + " " + JSON.stringify(backAgain));
+}
 const boxAndRuler = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
   const bb = f.layers[2];

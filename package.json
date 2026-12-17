@@ -45,7 +45,11 @@
     "time:startup": "node tests/timeStartup.mjs",
     "test:welds": "node --no-warnings tests/welds.mjs",
     "test:containers": "node --no-warnings tests/containers.mjs",
-    "test:weld-moves": "node --no-warnings tests/weldMovement.mjs"
+    "test:weld-moves": "node --no-warnings tests/weldMovement.mjs",
+    "test:new-nodes": "npm run -s test:containers && npm run -s test:welds && npm run -s test:weld-moves",
+    "test:figures": "node tests/figures.mjs",
+    "test:figures-fast": "node --no-warnings tests/figuresFast.mjs",
+    "test:figures-all": "npm run -s test:figures-fast && npm run -s test:figures"
   },
   "dependencies": {
     "jquery": "^3.7.1",
