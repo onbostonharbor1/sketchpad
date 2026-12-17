@@ -52,6 +52,17 @@
                       { kind, id, lid, objectVersion, role,
                         includeInOutput, visible, color, params,
                         transform, deleted? }
+                    kind "draw" (the default; absent in older files) is
+                    a registry object. kind "container" (17 December) is
+                    a whole figure placed as one unit:
+                      { kind: "container", id: "container", lid, role: "stitch",
+                        includeInOutput, visible, color, params: {},
+                        transform, sealed: true, figure: { ...a complete figure... } }
+                    The embedded figure is a copy (Barry, 17 December). It
+                    has its own layers, points, welds, drawOrder, nextPoint
+                    and format, and is checked by checkFigureFormat as a
+                    figure of its own. Only a container inside a parent is
+                    a child; every other object is a sibling.
                     id is the draw registry key; lid ("L1", "L2" ...)
                     the layer's permanent name; objectVersion the
                     object's version when inserted; role "stitch",
@@ -239,6 +250,7 @@ export function upgradeFigureV1(figure) {
   if (figure.nail      === undefined) figure.nail      = { diameter: 2, clearance: 3 };
   delete figure.templates;     // an early placeholder; templates are layers with a role
   figure.layers.forEach((layer, i) => {
+    if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure);   // a container is a figure of its own
     if (layer.lid             === undefined) layer.lid             = "L" + (i + 1);
     if (layer.objectVersion   === undefined) layer.objectVersion   = 1;
     if (layer.role            === undefined) layer.role            = "stitch";
@@ -279,6 +291,13 @@ export function checkFigureFormat(figure) {
   figure.layers.forEach((l, i) => {
     const at = "layer " + (i + 1) + ": ";
     need(typeof l.id === "string" && l.id, at + "no object id");
+    // A container (17 December) carries a whole figure; that figure is checked as one of its own.
+    if (l.kind === "container") {
+      need(l.figure && typeof l.figure === "object", at + "container has no figure");
+      if (l.figure && typeof l.figure === "object") {
+        for (const problem of checkFigureFormat(l.figure)) problems.push(at + "container: " + problem);
+      }
+    }
     need(l.lid === "L" + (i + 1), at + "lid should be L" + (i + 1));
     need(!lids.has(l.lid), at + "lid repeated"); lids.add(l.lid);
     need(Number.isInteger(l.objectVersion), at + "objectVersion is not a whole number");
@@ -314,7 +333,7 @@ export function checkFigureFormat(figure) {
   // Each layer's object must be in the draw registry (registry names are permanent).
   if (typeof window !== "undefined" && window.drawRegistry) {
     figure.layers.forEach((l, i) => {
-      if (!l.deleted && typeof l.id === "string" && !window.drawRegistry[l.id]) {
+      if (l.kind !== "container" && !l.deleted && typeof l.id === "string" && !window.drawRegistry[l.id]) {
         problems.push("layer " + (i + 1) + ": object \"" + l.id + "\" is not in the draw registry");
       }
     });
