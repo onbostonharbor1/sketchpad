@@ -72,14 +72,14 @@
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
-import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta, writeTargets } from "./figureWeldMove.js";
+import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta, writeTargets, movesAsWhole } from "./figureWeldMove.js";
 import { weldHandleDrop, hasWeldTargetNear } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
 import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
-import { newTransform } from "/draw/drawTransform.js";
+import { newTransform, applyTransform, translateTransform } from "/draw/drawTransform.js";
 import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
@@ -272,7 +272,21 @@ function wireInstance(tabId, instance, layer, index) {
     stepHandle   = Number.isInteger(h) && instance.params.points?.[h] ? { ...instance.params.points[h] } : null;
   };
   // A handle drag writes through the layer's one writer (writeTargets), the same as a weld move.
-  instance.placeHandle = (h, x, y) => writeTargets(uiState.figures.tabs[tabId], [{ layer: index, h, x, y }]);
+  instance.placeHandle = (h, x, y) => {
+    const ts   = uiState.figures.tabs[tabId];
+    const here = ts.figure.layers[index];
+    // 17 December (Barry): a handle dragged on a rigid break-apart wedge moves the whole wedge, its centre
+    // included. The wedge is its group (layer.group), as the wedge slide and the disc drag treat it.
+    if (here.breakApart && here.group && movesAsWhole(ts, index) && instance.params.points?.[h]) {
+      const from = applyTransform(here.transform, instance.params.points[h]);
+      const dx = x - from.x, dy = y - from.y;
+      ts.figure.layers.forEach((l) => {
+        if (l && !l.deleted && l.group === here.group) l.transform = translateTransform(l.transform, dx, dy);
+      });
+      return;
+    }
+    writeTargets(ts, [{ layer: index, h, x, y }]);
+  };
   instance.afterMove = (h) => {
     // TP12: a handle welded to a frame has slid along it (snapPoint below):
     // the frame's point goes with it first, so nothing tries to move the frame.

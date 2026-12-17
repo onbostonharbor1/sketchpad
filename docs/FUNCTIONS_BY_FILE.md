@@ -815,11 +815,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `insertableGroups` (line 136): The insertable objects in groups, for the Insert Object menu and the Insert...
 - `insertLayer` (line 170): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
 - `wireInstance` (line 246): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
-- `rebuildInstances` (line 324): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
-- `offsetParams` (line 360): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
-- `selectLayer` (line 394): Makes a layer active (a click on its number in the strip).
-- `deleteLayer` (line 428): Deletes the active layer.
-- `setLayerVisible` (line 466): The Show checkbox in the caption bar.
+- `rebuildInstances` (line 338): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 374): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 408): Makes a layer active (a click on its number in the strip).
+- `deleteLayer` (line 442): Deletes the active layer.
+- `setLayerVisible` (line 480): The Show checkbox in the caption bar.
 
 ## ui/figures/figureMagic.js
 
