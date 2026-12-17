@@ -16,24 +16,24 @@ and the sections are numbered from 1.
 ## 4. Draw
 
 ## 5. Figures
-- [ ] Figures, Break apart on an object with a centre: the centre weld is locked. Alt-drag does not slide it and Delete does not remove it (GD3)
-- [ ] Figures, Break apart an object, then select one piece and open the layer menu: Rigid move is ticked. Move the piece: every piece welded to it moves by the same amount. Untick Rigid move: moving that piece moves it alone. Tick again to restore (RM1)
-- [ ] Figures, Regular Polygon, Break apart: each radial wedge is one piece, and the pieces weld where they share a radial (RP1)
-- [ ] Figures, a template (guide or frame) chosen, with objects welded to it: move, turn or resize the template with the box; the welded objects move, turn or stretch with it. A template has no weld of its own added (TM1)
-- [ ] Figures: a template is an ordinary object with a role. An object welded to a template moves, turns and resizes with it; the template also moves when the object does, as with any weld. A frame is not held back when something welded to it cannot follow. (TM2)
-- [ ] Figures: a frame (scaffold) with a Line welded to it. Move the Line by its box: the frame moves with it, and the weld stays met. Move the frame: the Line moves with it. A welded move that would pull a weld apart is stopped and the weld shows red, as for any object (TM3)
-- [ ] Draw, Inverse Star, caption menu: Break apart. The object is drawn as five wedges over the grey bisector guide. Drag a wedge's outer handle: it slides only along its bisector. With Rigid slide ticked, all wedges slide by the same amount; unticked, only the dragged wedge slides. Put together returns the star. Greyed for objects without Break apart (DB1)
-- [ ] Draw, Curves and Draw, Shapes: every curve and shape (Archimedean Spiral, Astroid, Cardioid, Epicycloid, Hypocycloid, Limacon, Lissajous, Rose, Superellipse, Polygon, Ellipse) draws as before, and its Size, Steps, Spacing, Outline, Stitch, Skip, Factor, Color and Line width work. One check of each is enough (RG1)
-- [ ] Figures, Commands panel, Break apart: with a layer chosen that has pieces, the button is enabled; it breaks that layer apart, the same as the layer menu. Greyed when the layer cannot break apart (FB1)
-- [ ] Draw: change a Square, Rotation or Line Size control on a Rectangle: the red handles move to the new corners, not left on the old ones (DR1)
-- [ ] Figures, a saved figure, caption menu, Edit Manifest: change the title or status, press OK: the figure's card in Figures, its category shows the new title. On an unsaved figure, Edit Manifest is shown greyed out, not hidden. The open figure's tab shows the new title at once (FM1)
-- [ ] Figures, Commands: Save, Save As..., Save as template... and Archive are buttons in the panel, under the Editing settings. Save and Save As... ask for a category and name the first time. Archive is greyed for an unsaved figure. Archive moves the saved file to the archive folder and closes the figure's tab; edits since the last save are named in the question first (FP1)
-- [ ] Figures: a note that is not an error (for example "Weld: layers 3, 2. Drag to slide it along a line; Delete removes it.") has no Tick and goes at your next mouse press or key press. A refusal or stop ("Stopped: ...", "Not moved: ...", "Locked: ...") keeps its Tick (FN1)
+- [x] Figures, Break apart on an object with a centre: the centre weld is locked. Alt-drag does not slide it and Delete does not remove it (GD3)
+- [x] Figures, Break apart an object, then select one piece and open the layer menu: Rigid move is ticked. Move the piece: every piece welded to it moves by the same amount. Untick Rigid move: moving that piece moves it alone. Tick again to restore (RM1)
+- [x] Figures, Regular Polygon, Break apart: each radial wedge is one piece, and the pieces weld where they share a radial (RP1)
+- [x] Figures, a template (guide or frame) chosen, with objects welded to it: move, turn or resize the template with the box; the welded objects move, turn or stretch with it. A template has no weld of its own added (TM1)
+- [x] Figures: a template is an ordinary object with a role. An object welded to a template moves, turns and resizes with it; the template also moves when the object does, as with any weld. A frame is not held back when something welded to it cannot follow. (TM2)
+- [x] Figures: a frame (scaffold) with a Line welded to it. Move the Line by its box: the frame moves with it, and the weld stays met. Move the frame: the Line moves with it. A welded move that would pull a weld apart is stopped and the weld shows red, as for any object (TM3)
+- [x] Draw, Inverse Star, caption menu: Break apart. The object is drawn as five wedges over the grey bisector guide. Drag a wedge's outer handle: it slides only along its bisector. With Rigid slide ticked, all wedges slide by the same amount; unticked, only the dragged wedge slides. Put together returns the star. Greyed for objects without Break apart (DB1)
+- [x] Draw, Curves and Draw, Shapes: every curve and shape (Archimedean Spiral, Astroid, Cardioid, Epicycloid, Hypocycloid, Limacon, Lissajous, Rose, Superellipse, Polygon, Ellipse) draws as before, and its Size, Steps, Spacing, Outline, Stitch, Skip, Factor, Color and Line width work. One check of each is enough (RG1)
+- [x] Figures, Commands panel, Break apart: with a layer chosen that has pieces, the button is enabled; it breaks that layer apart, the same as the layer menu. Greyed when the layer cannot break apart (FB1)
+- [x] Draw: change a Square, Rotation or Line Size control on a Rectangle: the red handles move to the new corners, not left on the old ones (DR1)
+- [x] Figures, a saved figure, caption menu, Edit Manifest: change the title or status, press OK: the figure's card in Figures, its category shows the new title. On an unsaved figure, Edit Manifest is shown greyed out, not hidden. The open figure's tab shows the new title at once (FM1)
+- [x] Figures, Commands: Save, Save As..., Save as template... and Archive are buttons in the panel, under the Editing settings. Save and Save As... ask for a category and name the first time. Archive is greyed for an unsaved figure. Archive moves the saved file to the archive folder and closes the figure's tab; edits since the last save are named in the question first (FP1)
+- [x] Figures: a note that is not an error (for example "Weld: layers 3, 2. Drag to slide it along a line; Delete removes it.") has no Tick and goes at your next mouse press or key press. A refusal or stop ("Stopped: ...", "Not moved: ...", "Locked: ...") keeps its Tick (FN1)
 
-- [ ] Figures, a Rectangle with a Parabola welded to one of its lines, Rectangular ticked: drag a parabola end point along the rectangle's line. The end slides along the line, the welded line lengthens or shortens, and the opposite line changes too, so it stays a rectangle. Built 15 December (PR1); browser test: test:weld-moves, side drag, ticked.
-- [ ] Same setup, Rectangular unticked: drag the parabola end point. The welded line lengthens or shortens and the opposite line stays where it was, so the rectangle is no longer a rectangle. Built 15 December (PR2); browser test: test:weld-moves, side drag, unticked.
-- [ ] Same setup, Rectangular ticked: drag the welded corner. The whole rectangle moves with the parabola. Unticked: only that corner point moves, freely. Built 15 December (PR3); browser test: test:weld-moves, corner drags.
-- [ ] Figures, Circular Parabola or Inverse Star with a welded rectangle corner: a weld that the solver cannot satisfy shows a broken-lock mark and nothing is refused. Not built yet (SV1)
+- [x] Figures, a Rectangle with a Parabola welded to one of its lines, Rectangular ticked: drag a parabola end point along the rectangle's line. The end slides along the line, the welded line lengthens or shortens, and the opposite line changes too, so it stays a rectangle. Built 15 December (PR1); browser test: test:weld-moves, side drag, ticked.
+- [x] Same setup, Rectangular unticked: drag the parabola end point. The welded line lengthens or shortens and the opposite line stays where it was, so the rectangle is no longer a rectangle. Built 15 December (PR2); browser test: test:weld-moves, side drag, unticked.
+- [x] Same setup, Rectangular ticked: drag the welded corner. The whole rectangle moves with the parabola. Unticked: only that corner point moves, freely. Built 15 December (PR3); browser test: test:weld-moves, corner drags.
+- [x] Figures, Circular Parabola or Inverse Star with a welded rectangle corner: a weld that the solver cannot satisfy shows a broken-lock mark and nothing is refused. Not built yet (SV1)
 
 ## 6. Templates (respecified 9 December)
 A template is a guide (grey, drawn against, never welded) or a weld template (blue, a frame: what is welded to it rides it).
@@ -42,24 +42,24 @@ Both come from Template...; your own are saved with Save as template... and kept
 Stretching and sets of layers (TP1)
 
 Riding a frame (TP2)
-- [ ] Template..., Artifacts, Rectangle, then a Line across it; right-click where the Line crosses each side: two square weld marks (TP5). Drag the rectangle's diamond, turn it, resize it, or move Size %: the Line rides along, both marks stay dark (TP2a)
-- [ ] Drag a corner of that rectangle with Rectangular ticked (the default): the corners stay at right angles and the opposite corner stays put, and the Line stretches with it. Untick Rectangular and the dragged corner moves alone. Square ticked makes the sides equal (TP2b)
-- [ ] Weld a Circular Parabola (or any object) to a rectangle or a circle template at one place only, then move or stretch the template: it rides just the same (TP2c)
-- [ ] Two templates overlapping: a right-click where they cross says "Two templates cannot be welded together." (TP2d)
+- [x] Template..., Artifacts, Rectangle, then a Line across it; right-click where the Line crosses each side: two square weld marks (TP5). Drag the rectangle's diamond, turn it, resize it, or move Size %: the Line rides along, both marks stay dark (TP2a)
+- [x] Drag a corner of that rectangle with Rectangular ticked (the default): the corners stay at right angles and the opposite corner stays put, and the Line stretches with it. Untick Rectangular and the dragged corner moves alone. Square ticked makes the sides equal (TP2b)
+- [x] Weld a Circular Parabola (or any object) to a rectangle or a circle template at one place only, then move or stretch the template: it rides just the same (TP2c)
+- [x] Two templates overlapping: a right-click where they cross says "Two templates cannot be welded together." (TP2d)
 
 Template points and guides (TP3)
-- [ ] A Rectangle template's controls: one Steps slider, the same count on all four sides, with Rectangular and Square tick boxes; each side's points show as small dots. A Circle / Ellipse has one Points slider, its dots spaced evenly round it (TP3a)
-- [ ] Weld a Line's end to a side between two dots, then change that side's points: the weld stays where it was (it may then sit between dots) (TP3b)
-- [ ] Template..., Guides: Rectangle, Polygon, Circle / Ellipse, Grid, Ruler, Alignment grid, Bounding box. A guide is grey and has the same controls; a right-click on it welds nothing (TP3c)
-- [ ] Drag another layer's handle near a template (guide or weld template): it jumps to the nearest dot; with the alignment grid showing, its Snap decides (to lines: anywhere on a side; off: no jump); Shift drags freely (TP3d)
+- [x] A Rectangle template's controls: one Steps slider, the same count on all four sides, with Rectangular and Square tick boxes; each side's points show as small dots. A Circle / Ellipse has one Points slider, its dots spaced evenly round it (TP3a)
+- [x] Weld a Line's end to a side between two dots, then change that side's points: the weld stays where it was (it may then sit between dots) (TP3b)
+- [x] Template..., Guides: Rectangle, Polygon, Circle / Ellipse, Grid, Ruler, Alignment grid, Bounding box. A guide is grey and has the same controls; a right-click on it welds nothing (TP3c)
+- [x] Drag another layer's handle near a template (guide or weld template): it jumps to the nearest dot; with the alignment grid showing, its Snap decides (to lines: anywhere on a side; off: no jump); Shift drags freely (TP3d)
 
 Locked templates, marks, undo (TP4, TP5)
-- [ ] With another layer chosen, a template shows no handle rings and a press on its corner does nothing; choose the template (its letter) and its handles work (TP4a)
-- [ ] Delete a template layer: everything else stays where it is; the welds to it go (TP4b)
-- [ ] A weld to a template is a dark square; between two ordinary layers it is a dark disc. Ctrl+Z after riding, sliding or welding puts the whole figure back (TP5a)
+- [x] With another layer chosen, a template shows no handle rings and a press on its corner does nothing; choose the template (its letter) and its handles work (TP4a)
+- [x] Delete a template layer: everything else stays where it is; the welds to it go (TP4b)
+- [x] A weld to a template is a dark square; between two ordinary layers it is a dark disc. Ctrl+Z after riding, sliding or welding puts the whole figure back (TP5a)
 
 Your own templates (TP6, TP10)
-- [ ] Build a small figure (a rectangle template and a line welded across it), then caption, Save as template...: asks a category and a name; the figure itself is unchanged (TP6a)
+- [x] Build a small figure (a rectangle template and a line welded across it), then caption, Save as template...: asks a category and a name; the figure itself is unchanged (TP6a)
 - [ ] In another figure, Template..., Templates lists it as "category: name"; insert it: one letter in the strip; choose it: its box moves, turns and stretches the whole of it; weld something to it: that rides it; it is not in Final or the Snagit image (TP6b)
 - [ ] Utilities, Templates (it was Artifacts): Built-in (six pictures, click one to try it), then a card per category of your own with its picture; click one: Edit and Archive (TP10a)
 - [ ] Edit: Figures opens it as its own figure with a note that figures holding a copy keep theirs; change it and Save: a figure that already had it is unchanged; Save As makes a variant (TP10b)
@@ -99,6 +99,9 @@ Still to spec (from Q4 and S4)
 Everything still to be coded, in no particular order. A line goes when it is built.
 
 - [ ] Figures: a Circular Parabola (and Circular Parabola (Multi), each copy), Break apart: one Parabola per radial, each with two arms (the spoke and the rim arc beside it). The pieces that meet at the centre or on the rim are welded there (BA2)
+- [ ] Need to have magic points on all polygons. minimum is midpoints.
+like to generalize so i can have multiple magic points that divide a
+line segment into thirds or fourths or perhaps fifths
 - [ ] Incorporate pursuit into draw registry (S7)
 - [ ] **Delete Pursuit** (temp): the file, its import in main.js, its registry entry, its tests and approved picture, the help mention (S8)
 - [ ] Develop joined shapes algorithms (S16)
