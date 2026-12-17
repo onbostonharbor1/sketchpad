@@ -55,29 +55,24 @@ export async function run({ page, problems, newFigure }) {
   if (brk.pieces !== 10) say("Inverse Star (5 nodes) gave " + brk.pieces + " pieces, expected 10 Parabolas");
 
   // Item 4 and 21: the rigid move. A piece welded to others: ticked moves the group, unticked moves alone.
+  // Same rule as weldDragStep: the dragged piece always moves; a welded member moves whole only when movesAsWhole says so
+  // (its Rigid is ticked). This counts one step of direct weld members, as the drag does.
   const rig = await page.evaluate(async () => {
-    // The layers welded together, directly or through other welds (defined here: the stage no longer imports it).
-    const weldedGroupLayers = (f, li) => {
-      const seen = new Set([li]);
-      for (let grew = true; grew;) {
-        grew = false;
-        for (const w of f.welds || []) {
-          const ls = w.members.map((m) => m.layer);
-          if (!ls.some((l) => seen.has(l))) continue;
-          for (const l of ls) if (!seen.has(l)) { seen.add(l); grew = true; }
-        }
-      }
-      return [...seen];
-    };
-    const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
+    const { movesAsWhole } = await import("/ui/figures/figureWeldMove.js");
+    const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
+    const f = ts.figure;
     const welded = (f.welds || []).flatMap((w) => w.members.map((m) => m.layer))
       .find((li) => f.layers[li] && f.layers[li].role === "stitch" && f.layers[li].breakApart);
     if (welded === undefined) return null;
-    f.layers[welded].rigid = true;
-    const ticked = weldedGroupLayers(f, welded).length;
-    f.layers[welded].rigid = false;
-    const unticked = weldedGroupLayers(f, welded).length;
-    f.layers[welded].rigid = true;
+    const weld = (f.welds || []).find((w) => w.members.some((m) => m.layer === welded));
+    const members = [...new Set(weld.members.map((m) => m.layer))];
+    const count = () => new Set([welded, ...members.filter((l) => movesAsWhole(ts, l))]).size;
+    const saved = members.concat(welded).map((l) => [l, f.layers[l].rigid]);
+    for (const l of members.concat(welded)) f.layers[l].rigid = true;
+    const ticked = count();
+    for (const l of members.concat(welded)) f.layers[l].rigid = false;
+    const unticked = count();
+    for (const [l, r] of saved) f.layers[l].rigid = r;
     return { ticked, unticked };
   });
   if (!rig) say("no break-apart piece with a weld to test the rigid move");
