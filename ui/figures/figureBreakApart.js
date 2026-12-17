@@ -152,7 +152,11 @@ function weldUnits(figure, pieces, made) {
   for (let a = 0; a < pieces.length; a++) {
     for (let b = a + 1; b < pieces.length; b++) {
       const sameUnit = pieces[a].unit !== undefined && pieces[a].unit === pieces[b].unit;
-      const across   = pieces[a].weldAcross === true && pieces[b].weldAcross === true;
+      // 17 December (fix): the centre guide welds to any piece where its centre meets that piece's end. Wedges
+      // stay detached from one another (96d7012 removed weldAcross from their pieces), so only the guide is
+      // welded across.
+      const centreGuide = pieces[a].role === "guide" || pieces[b].role === "guide";
+      const across   = (pieces[a].weldAcross === true && pieces[b].weldAcross === true) || centreGuide;
       if (!sameUnit && !across) continue;
       for (const endA of endsOf(pieces[a])) {
         for (const endB of endsOf(pieces[b])) {
