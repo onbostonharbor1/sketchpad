@@ -141,11 +141,11 @@ Built on claude/array-welds in stages 1 to 6 (commits 09e0c35 to 7f2c2f5, and th
 - [ ] C6. Save while inside a container, then open the saved file: it holds the whole figure with the changes.
 - [ ] C7. Enter a container, insert a second container there, enter that one. Leave twice: back at the outer figure.
 - [ ] C8. Not built, so expect this to fail: a weld from outside to a point inside a container. Report it if it does anything other than refuse or ignore the click.
+- [ ] C9. Select a container: its centroid and box show around its contents, and turn with it when it is rotated.
 
 Not built yet (17 December; the design is in claude/DESIGN_containers.md):
 - Template editing as a Utilities tab, the same as Figures (Barry, 17 December).
 - Magic points on rectangle and polygon lines (Barry: on his to-do list).
-- A container's centroid and bounding box (its box does not show).
 - Welds from outside into a container's contents; the solver in figureSolver.js (solveNested) is not yet used by the live weld code.
 - Weld target "translate" and "full": the field is stored and checked, but only "none" is applied.
 
