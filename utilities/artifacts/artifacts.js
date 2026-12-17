@@ -53,14 +53,14 @@ const SECONDARIES = {
   templateEllipse:   fromPrimary("templateEllipse", ellipseFile)
 };
 
-/* secondaryTemplate: a new object that falls back on the primary for its methods, with the template's own
-   parameters and generic properties. */
+/* secondaryTemplate: a saved set of values for a primary Draw object. Its parameters are the primary's own,
+   with the file's values laid on top; its methods and draw code are the primary's. */
 function secondaryTemplate(key, primary) {
   const { file } = SECONDARIES[key];
   const t = Object.create(primary);
   // id stays the primary's: the primary's draw code reads it (curves[id + "Points"]).
   Object.assign(t, GENERIC[key], { artifact: true, template: true, category: "artifacts", interactive: true, elements: null });
-  t.params = structuredClone(file.params);
+  t.params = { ...structuredClone(primary.params), ...structuredClone(file.values) };
   return t;
 } // end secondaryTemplate
 

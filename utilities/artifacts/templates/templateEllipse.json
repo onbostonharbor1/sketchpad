@@ -1,13 +1,6 @@
 {
   "id": "ellipse",
-  "params": {
-    "center": {
-      "x": 200,
-      "y": 200
-    },
-    "rx": 150,
-    "ry": 150,
-    "circle": true,
+  "values": {
     "color": "#2f7fb5",
     "points": [
       {

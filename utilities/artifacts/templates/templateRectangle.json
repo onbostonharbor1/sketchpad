@@ -1,6 +1,6 @@
 {
   "id": "rectangle",
-  "params": {
+  "values": {
     "size": 100,
     "appliedSize": 100,
     "steps": 10,

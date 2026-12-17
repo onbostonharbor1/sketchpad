@@ -1,6 +1,6 @@
 {
   "id": "polygon",
-  "params": {
+  "values": {
     "sides": 5,
     "formedSides": 5,
     "size": 100,
