@@ -144,6 +144,15 @@ async function templateCategories() {
    than the figure's own (Save as template from a figure) writes the
    file and leaves the figure as it is: same name, same place.
    ------------------------------------------------------------ */
+// R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its
+// rotation; its four corners are rebuilt on opening. Containers hold whole figures, so this walks into them.
+function storeRectanglePairs(figure) {
+  for (const layer of figure.layers || []) {
+    if (layer.kind === "container" && layer.figure) storeRectanglePairs(layer.figure);
+    if (layer.id === "rectangle" && layer.params && layer.params.a && layer.params.b) delete layer.params.points;
+  }
+}
+
 async function sendSave(tabId, category, name, overwrite, root = "figures") {
 
   const tabState = uiState.figures.tabs[tabId];
@@ -154,6 +163,7 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
   const toSave = structuredClone(figure);
   toSave.name     = name;
   toSave.category = category;
+  storeRectanglePairs(toSave);     // R1: a rectangle is saved as its two opposite corners
 
   // A file that later versions could not read is worse than no file.
   const problems = checkFigureFormat(toSave);

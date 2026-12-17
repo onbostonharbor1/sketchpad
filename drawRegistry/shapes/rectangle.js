@@ -21,6 +21,21 @@ import { drawRectangle, fitRectangle, movedCorner, rectanglePieces } from "/draw
 import { rotated }                     from "/draw/shapers.js";
 import { midpoint }                    from "/draw/drawUtilities.js";
 
+
+// The four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).
+// The sides run at the angle; a and b are split into the two side vectors, then the corners are set out in order.
+function rectangleCornersFromPair(a, b, angle) {
+  const rad = (angle * Math.PI) / 180;
+  const u = { x: Math.cos(rad), y: Math.sin(rad) };    // along one side
+  const w = { x: -Math.sin(rad), y: Math.cos(rad) };   // along the other
+  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  const half = { x: (b.x - a.x) / 2, y: (b.y - a.y) / 2 };
+  const hu = half.x * u.x + half.y * u.y;
+  const hw = half.x * w.x + half.y * w.y;
+  const at = (su, sw) => ({ x: mid.x + su * hu * u.x + sw * hw * w.x, y: mid.y + su * hu * u.y + sw * hw * w.y });
+  return [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)];
+}
+
 window.drawRegistry_rectangle = {
   name:        "Rectangle",
   id:          "rectangle",
@@ -53,6 +68,10 @@ window.drawRegistry_rectangle = {
     // R1 (17 December): the rectangle is stored as two opposite corners, a (corner 0) and b (corner 2).
     // Older saves have only the four corners; their corners 0 and 2 become a and b.
     const p = this.params;
+    if (!p.points || p.points.length !== 4) {
+      // Saved with two corners only: rebuild the four from a, b and the rotation.
+      p.points = rectangleCornersFromPair(p.a, p.b, Number(p.rotate) || 0);
+    }
     if (!p.a || !p.b) {
       p.a = { x: p.points[0].x, y: p.points[0].y };
       p.b = { x: p.points[2].x, y: p.points[2].y };
