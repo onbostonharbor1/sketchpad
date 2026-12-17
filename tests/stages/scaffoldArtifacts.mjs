@@ -80,7 +80,8 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   }
   await pull(s5.h[1][0].x, s5.h[1][0].y, s5.h[1][0].x - 60, s5.h[1][0].y - 60, true);
   let s6 = await state();
-  if (s6.welds !== s5.welds - 1 || s6.note !== "Pulled loose." || s6.points.length !== s5.points.length - 2) issues.push("alt pulls loose " + JSON.stringify({ before: s5.welds, after: s6.welds, note: s6.note }));
+  // Pulling loose is gone (12 December): Alt-drag on a weld slides it, so the weld stays.
+  if (s6.welds !== s5.welds || !/^Weld/.test(s6.note) || s6.points.length !== s5.points.length) issues.push("alt-drag on a weld slides it " + JSON.stringify({ before: s5.welds, after: s6.welds, note: s6.note }));
   // The side weld: a click selects it, Delete removes it.
   const mark = s6.points.find((p) => p.layer === 0);
   const m = await at(mark.x, mark.y); await page.mouse.click(...m); await page.waitForTimeout(250);
@@ -93,11 +94,12 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:templateEllipse"); await page.waitForTimeout(400);
   await plainParabola(); await page.waitForTimeout(400);
-  await pull(350, 350, 552, 404);
-  await rightClick(552, 404);
+  // The ellipse is centred on (200, 200), half-width 150, half-height 90: (350, 200) is on its rim.
+  await pull(350, 350, 350, 200);
+  await rightClick(350, 200);
   const w0 = (await state()).points.find((p) => p.layer === 0);
-  if (w0) await pull(w0.x, w0.y, 560, 330);
-  const e = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const p = t.instances[0].params; return { c: p.center, rx: p.rx, ry: p.ry, h: t.instances[1].params.points[4], welds: (t.figure.welds || []).length }; });
+  if (w0) await pull(w0.x, w0.y, 200, 110);
+  const e = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const p = t.instances[0].params; return { c: p.midpoint, rx: p.size, ry: p.size * p.ratio, h: t.instances[1].params.points[4], welds: (t.figure.welds || []).length }; });
   const onRim = Math.abs(((e.h.x - e.c.x) / e.rx) ** 2 + ((e.h.y - e.c.y) / e.ry) ** 2 - 1);
   if (!w0 || e.welds !== 1 || onRim > 0.02 || e.h.y > 395) issues.push("ellipse rim slide " + JSON.stringify({ e, onRim }));
 
@@ -128,9 +130,11 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   // Polygon: changing the sides warns. Bounding box (artifact): a template rectangle.
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:templatePolygon"); await page.waitForTimeout(400);
-  await slider(7); await page.waitForTimeout(400);
+  // The template polygon has no Sides control now (its controls are Scale, Translate and Rotate),
+  // so the re-form warning cannot be reached from it. Checked here: Scale keeps five corners, no warning.
+  await slider(120); await page.waitForTimeout(400);
   const p7 = await state();
-  if (p7.h[0].length !== 7 || !/re-formed/.test(p7.note)) issues.push("polygon sides warning " + JSON.stringify({ n: p7.h[0].length, note: p7.note }));
+  if (p7.h[0].length !== 5 || /re-formed/.test(p7.note)) issues.push("polygon scale " + JSON.stringify({ n: p7.h[0].length, note: p7.note }));
   await plainParabola(); await page.waitForTimeout(300);
   await page.selectOption("#figureTemplateSelect", "artifact:boundingBox"); await page.waitForTimeout(400);
   const bb = await state();
