@@ -63,7 +63,13 @@ export async function run({ page, problems, newFigure }) {
   // there by right-click (Phase A4).
   await newFigure();
   await page.selectOption("#figureTemplateSelect", "artifact:templateCurve"); await page.waitForTimeout(400);
-  const nails = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; return t.instances[0].nailPoints(); });
+  // The nails are the "curve" arm the template notes when it draws (noteArm); collectArms draws nothing.
+  const nails = await page.evaluate(async () => {
+    const { collectArms } = await import("/draw/infrastructure.js");
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    const arms = collectArms(() => t.instances[0].draw());
+    return arms.find((a) => a.id === "curve").points;
+  });
   const gaps = nails.slice(1).map((p, k) => Math.hypot(p.x - nails[k].x, p.y - nails[k].y));
   if (nails.length !== 12 || Math.max(...gaps) - Math.min(...gaps) > 0.5) issues.push("S27 nails " + JSON.stringify({ n: nails.length, gaps }));
   await insertWith("drawLine", [{ x: 100, y: 100 }, { x: 150, y: 120 }]);
