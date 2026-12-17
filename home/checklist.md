@@ -114,7 +114,14 @@ container can be a diverse group of objects. It is mostly just a recursive figur
 
 ## 15. Rectangle and containers (17 December, in progress)
 
-Built so far: the Ruler re-shows when re-inserted, like the other templates (checked by test:figures). Not yet built: the two-point rectangle, the polygon for an unticked rectangle, and the container box with welds. Each gets its hand checks here when built.
+Built and checked:
+- Ruler re-shows when re-inserted, like the other templates (test:figures).
+- R1 (part): a saved rectangle keeps its two opposite corners and its rotation; the four corners are rebuilt on opening. Checked: a rotated rectangle rebuilt from its saved form matches its corners (browser probe). Not yet checked: save to a file and reopen in the app; drag, rotate and Square in the browser.
+- R2: an unticked Rectangular becomes a quadrilateral with the same corners (test:figures, check 7b).
+
+Not yet built: the container bounding box with its welds (C-box, C-weld, C-move, C-follow in the worklist).
+
+Known failures, unchanged from the commit before R1: TP2 (Line stretch with a corner drag, Size slider, frame carry), TP3 (side sliders), TP12 (weld slides along the frame). They fail on the same checks at 6e84d7d.
 
 ## Added Items
 
