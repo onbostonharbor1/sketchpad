@@ -83,8 +83,7 @@
    ============================================================ */
 
 import { uiState }        from "/ui/uiState.js";
-import { applyTransform, newTransform } from "/draw/drawTransform.js";
-import { slideWedge } from "/draw/wedgeSlide.js";
+import { applyTransform } from "/draw/drawTransform.js";
 import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/ui/interactor.js";
 import { addAnchoredPoint, deletePoint, armsOf, nailNumberOf } from "./figurePoints.js";
 import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, layersTopFirst } from "./figureNails.js";
@@ -385,38 +384,22 @@ function dragWedge(tabId, m) {
   if (s === 0) return;
   const mx = (sx / len) * s, my = (sy / len) * s;
 
-  // 17 December (Barry): one slide rule, shared with Draw (draw/wedgeSlide.js). Each wedge's slide is the distance
-  // its layers are moved along its own bisector. The wedge that is dragged takes the new slide; with Rigid ticked
-  // every wedge takes the same slide, as Draw's Rigid slide does.
-  const list = wedgeFirstLayers(figure);
-  const which = list.findIndex((i) => figure.layers[i].group === layer.group);
-  if (which < 0) return;
-  const slides = list.map((i) => slideOfLayer(figure.layers[i]));
-  const next = slideWedge(slides, which, slides[which] + s, layer.rigid !== false);
-  list.forEach((i, k) => {
-    const bisector = figure.layers[i].bisector;
-    const group    = figure.layers[i].group;
-    figure.layers.forEach((l) => {
-      if (!l || l.deleted || l.group !== group) return;
-      l.transform = { ...(l.transform || newTransform()), tx: next[k] * bisector.dir.x, ty: next[k] * bisector.dir.y };
-    });
-  });
+  // The wedge's layers are the group the break apart gave them (layer.group).
+  const group = layer.group;
+  const inWedge = new Set();
+  figure.layers.forEach((l, i) => { if (l.group === group) inWedge.add(i); });
+  const moved = new Set();
+  let stopped = "";
+  for (const p of [...figure.points]) {
+    if (!inWedge.has(p.layer) || p.kind !== "handle") continue;
+    const w = weldOf(figure, p.n);
+    if (!w || moved.has(w)) continue;
+    moved.add(w);
+    stopped = weldDragStep(tabId, p.n, mx, my) || stopped;
+  }
+  if (stopped) showWeldNotice(stopped);
   redrawFigure(tabId);
 } // end dragWedge
-
-
-/* wedgeFirstLayers(figure): one layer index per break-apart wedge (the first piece of each group that has a bisector). */
-function wedgeFirstLayers(figure) {
-  const seen = new Map();
-  figure.layers.forEach((l, i) => { if (l && !l.deleted && l.bisector && !seen.has(l.group)) seen.set(l.group, i); });
-  return [...seen.values()];
-} // end wedgeFirstLayers
-
-/* slideOfLayer(layer): the wedge's slide now, the distance its translation runs along its bisector. */
-function slideOfLayer(layer) {
-  const t = layer.transform || { tx: 0, ty: 0 };
-  return t.tx * layer.bisector.dir.x + t.ty * layer.bisector.dir.y;
-} // end slideOfLayer
 
 
 /* ============================================================
