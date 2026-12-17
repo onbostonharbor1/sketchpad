@@ -49,6 +49,7 @@ import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
 import { snapshotOfFigure, nextFigureTabId, upgradeFigureV1, checkFigureFormat, hasUnsavedChanges } from "./figureModel.js";
+import { rootFigureOf } from "./figureEditors.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { reportError, reportProblems } from "/ui/errorReport.js";
 import { rebuildInstances } from "./figureLayers.js";
@@ -146,7 +147,7 @@ async function templateCategories() {
 async function sendSave(tabId, category, name, overwrite, root = "figures") {
 
   const tabState = uiState.figures.tabs[tabId];
-  const figure   = tabState.figure;
+  const figure   = rootFigureOf(tabState);     // the whole figure, even when a container is open (17 December)
 
   // A copy with the new name and category, so a refused save leaves the
   // figure as it was.

@@ -1,0 +1,104 @@
+/* figureEditors.js
+   ============================================================
+   Figures Tab -- Editing inside a container (stage 5, 17 December)
+   ============================================================
+   Role:
+     To change what is inside a container, you enter it (Barry, 17 December:
+     the container's contents are not sealed once you move in). Entering
+     pushes a new editor over the old one: the figure you were on is put
+     aside, unchanged, and the container's figure becomes the figure on the
+     tab. Leaving writes what you did back into the container and brings the
+     outer figure back, as it was. Containers inside containers push again,
+     so the editors form a stack.
+
+     Undo is per editor (Barry, 17 December: "Undo is per editor"). Each
+     editor has its own undo and redo stacks; entering starts empty ones, and
+     leaving puts back the stacks of the editor you return to. Entering and
+     leaving are not undo steps themselves.
+
+     While an editor is open, the figure on the tab is the innermost one. Save
+     writes the outermost figure with every open editor's changes written into
+     it (rootFigureOf), so a save inside a container saves the whole figure.
+
+   The stack is tabState.editors: a list of { figure, index, undo, redo }, the
+   figure being the parent that was on the tab, and index the container's
+   layer in it.
+
+   Exports:
+     enterContainer(tabId, index)
+     leaveContainer(tabId)
+     editorDepth(tabState)
+     rootFigureOf(tabState)
+   ============================================================ */
+
+import { uiState } from "/ui/uiState.js";
+import { rebuildInstances } from "./figureLayers.js";
+import { redrawFigure } from "./figureDraw.js";
+import { renderLayerPanel } from "./figureLayerPanel.js";
+
+/* enterContainer(tabId, index): opens the container at layer index for
+   editing. Returns false when that layer is not a container. */
+export function enterContainer(tabId, index) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return false;
+  const figure = tabState.figure;
+  const layer  = figure.layers[index];
+  if (!layer || layer.kind !== "container" || layer.deleted || !layer.figure) return false;
+
+  if (!tabState.editors) tabState.editors = [];
+  tabState.editors.push({ figure, index, undo: tabState.undo, redo: tabState.redo });
+  tabState.undo = undefined;             // a fresh pair of stacks for this editor (undo.js makes them when needed)
+  tabState.redo = undefined;
+  tabState.figure = layer.figure;
+  tabState.selectedPoint    = null;
+  tabState.centroidSelected = false;
+  rebuildInstances(tabId);
+  renderLayerPanel(tabId);
+  redrawFigure(tabId);
+  return true;
+} // end enterContainer
+
+
+/* leaveContainer(tabId): closes the innermost editor. Its figure is written
+   back into the container it came from, and the outer figure is shown again
+   with its own undo stacks. Returns false when no editor is open. */
+export function leaveContainer(tabId) {
+  const tabState = uiState.figures.tabs[tabId];
+  const frame = tabState?.editors?.pop();
+  if (!frame) return false;
+  frame.figure.layers[frame.index].figure = tabState.figure;   // the editor's figure, back into its container
+  tabState.figure = frame.figure;
+  tabState.undo = frame.undo;
+  tabState.redo = frame.redo;
+  tabState.selectedPoint    = null;
+  tabState.centroidSelected = false;
+  rebuildInstances(tabId);
+  renderLayerPanel(tabId);
+  redrawFigure(tabId);
+  return true;
+} // end leaveContainer
+
+
+/* editorDepth(tabState): how many editors are open (0 for the outermost figure). */
+export function editorDepth(tabState) {
+  return tabState?.editors?.length || 0;
+} // end editorDepth
+
+
+/* rootFigureOf(tabState): the outermost figure, with every open editor's
+   figure written into the container it came from. With no editor open it is
+   the figure on the tab. Used by save, so a save inside a container saves the
+   whole figure. */
+export function rootFigureOf(tabState) {
+  if (!tabState?.figure) return null;
+  if (!tabState.editors?.length) return tabState.figure;
+  let current = tabState.figure;
+  for (let k = tabState.editors.length - 1; k >= 0; k--) {
+    const frame = tabState.editors[k];
+    frame.figure.layers[frame.index].figure = current;
+    current = frame.figure;
+  }
+  return current;
+} // end rootFigureOf
+
+// end figureEditors.js

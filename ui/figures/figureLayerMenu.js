@@ -34,6 +34,7 @@ import { menuManager }                    from "/ui/menuManager.js";
 import { deleteLayer }                   from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
+import { enterContainer, leaveContainer, editorDepth } from "./figureEditors.js";
 import { showWeldNotice }                 from "./figurePointer.js";
 import { weldOf }                         from "./figureWeldModel.js";
 import { redrawFigure }                   from "./figureDraw.js";
@@ -49,7 +50,8 @@ export function getLayerMenuItems(tabId) {
   const figure      = tabState && tabState.figure;
   const layerIndex  = figure ? figure.activeLayer : -1;
   const layer       = figure && layerIndex >= 0 ? figure.layers[layerIndex] : null;
-  const layerName   = layer ? (layer.params?.title || window.drawRegistry?.[layer.id]?.name || layer.id) : "";
+  const layerName   = layer ? (layer.kind === "container" ? (layer.figure?.name || "Container")
+                                                          : (layer.params?.title || window.drawRegistry?.[layer.id]?.name || layer.id)) : "";
 
   const colorItem = {
     label:    "Color...",
@@ -66,7 +68,7 @@ export function getLayerMenuItems(tabId) {
 
   const breakApartItem = {
     label:    "Break apart",
-    disabled: !(layer && canBreakApart(tabId)),
+    disabled: !(layer && layer.kind !== "container" && canBreakApart(tabId)),
     tooltip:  "Replaces this object with its pieces, each on its own layer. The original is hidden.",
     onClick:  () => breakApartLayer(tabId)
   };
@@ -144,6 +146,15 @@ export function getLayerMenuItems(tabId) {
     rigidItem
   ];
   if (isTemplateLayer(layer)) items.push(sealedItem);
+  // Containers (17 December, stage 5): enter one to change what is inside it; leave to come back out.
+  if (layer && layer.kind === "container") {
+    items.push({ label: "Enter container", tooltip: "Opens this container's contents for editing. Leave brings you back out.",
+                 onClick: () => enterContainer(tabId, layerIndex) });
+  }
+  if (editorDepth(tabState) > 0) {
+    items.push({ label: "Leave container", tooltip: "Back out of the container being edited, to the figure it sits in.",
+                 onClick: () => leaveContainer(tabId) });
+  }
   return items;
 
 } // end getLayerMenuItems
