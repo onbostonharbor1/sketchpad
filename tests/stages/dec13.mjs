@@ -5,12 +5,12 @@
    13 and 21; hand checks GD1 to GD3, RM1, RP1, TM1, TM2, MS1 to MS3 in
    Home > To Do):
      - item 2 and 7: Figures break apart of an Inverse Star makes a Bisectors
-       guide layer, welded invisibly and locked to the centre
+       guide layer (no weld to the centre: removed 16 December, see git log)
      - item 4 and 21: a piece with the rigid move unticked moves alone; ticked, its
        welded group moves together
      - item 8: Regular Polygon break apart gives one unit per piece, welded at the radials
      - item 9: Circular Parabola break apart gives one piece per radial
-     - item 6: a template chosen takes the layers welded to it
+     - item 6: not checked (it depended on the centre weld removed 16 December; deleted 17 December)
      - item 13: Edit Manifest is shown on an unsaved figure, greyed
      - item 1: the Inverse Star declares its bisector guide as a macro control
    Not checked here: the picture of a Draw break apart display, and the order
@@ -36,22 +36,15 @@ export async function run({ page, problems, newFigure }) {
     breakApartLayer(tab);
     const f = uiState.figures.tabs[tab].figure;
     const guideIdx = f.layers.findIndex((l) => l && !l.deleted && l.role === "guide");
-    const welds = (f.welds || []).filter((w) => w.members.some((m) => m.layer === guideIdx));
     const pieces = f.layers.filter((l) => l && !l.deleted && l.visible && l.role === "stitch");
     return {
       guideIdx,
       guideId: guideIdx >= 0 ? f.layers[guideIdx].id : null,
-      welds: welds.length,
-      allInvisible: welds.length > 0 && welds.every((w) => w.invisible === true),
-      allLocked:    welds.length > 0 && welds.every((w) => w.locked === true),
       pieces: pieces.length
     };
   });
   if (brk.guideIdx < 0) say("break apart of an Inverse Star made no guide layer");
   if (brk.guideIdx >= 0 && brk.guideId !== "guideBisectors") say("centre guide is " + brk.guideId + ", not guideBisectors");
-  if (brk.guideIdx >= 0 && brk.welds === 0) say("centre guide has no weld to the centre");
-  if (!brk.allInvisible) say("the centre weld is not invisible");
-  if (!brk.allLocked) say("the centre weld is not locked by default");
   if (brk.pieces !== 10) say("Inverse Star (5 nodes) gave " + brk.pieces + " pieces, expected 10 Parabolas");
 
   // Item 4 and 21: the rigid move. A piece welded to others: ticked moves the group, unticked moves alone.
@@ -81,22 +74,6 @@ export async function run({ page, problems, newFigure }) {
     if (rig.unticked !== 1) say("unticked rigid move did not move the piece alone (" + rig.unticked + ")");
   }
 
-  // Item 6: a chosen template takes the layers welded to it.
-  const tpl = await page.evaluate(async () => {
-    const { groupMembers } = await import("/ui/figures/figureCentroid.js");
-    const tab = uiState.figures.activeSubtab;
-    const ts  = uiState.figures.tabs[tab];
-    const f   = ts.figure;
-    const guideIdx = f.layers.findIndex((l) => l && !l.deleted && l.role === "guide");
-    if (guideIdx < 0) return null;
-    const saved = f.activeLayer;
-    f.activeLayer = guideIdx;
-    const members = groupMembers(ts).length;
-    f.activeLayer = saved;
-    return { members };
-  });
-  if (!tpl) say("item 6: no guide layer to test");
-  else if (tpl.members < 2) say("item 6: a chosen template did not take its welded layers (" + tpl.members + ")");
 
   // Item 8: Regular Polygon break apart, one unit per wedge, welded at the radials.
   const rp = await page.evaluate(async () => {
