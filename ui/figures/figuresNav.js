@@ -363,20 +363,25 @@ export function updateFigureButtons() {
   // group of one object is that object, on the top level.
   const insertMenu = document.getElementById("figureInsertMenu");
   if (!insertMenu) return;
-  insertMenu.onclick = async () => {
+  // The saved figures for the Container submenu are read in advance (savedFigureItems),
+  // so the menu opens at once; the list is the one read the last time the buttons updated.
+  savedFigureItems(tabId).then((list) => { savedFigureCache = list; });
+  insertMenu.onclick = () => {
     if (!live) return;
     const item = (obj) => ({ label: obj.name, key: obj.key, onClick: () => insertLayer(tabId, obj.key) });
     const items = insertableGroups().map((group) =>
       group.objects.length === 1 ? item(group.objects[0])
                                  : { label: group.title, submenu: group.objects.map(item) });
     // A container: a saved figure placed as one unit (17 December, stage 3).
-    const saved = await savedFigureItems(tabId);
-    if (saved.length) items.push({ label: "Container", submenu: saved });
+    if (savedFigureCache.length) items.push({ label: "Container", submenu: savedFigureCache });
     menuManager.open(items, insertMenu, { opensRight: true });
   };
 
 } // end updateFigureButtons
 
+
+// The last list read by savedFigureItems (menu items for each saved figure).
+let savedFigureCache = [];
 
 /* savedFigureItems(tabId)
    The saved figures of the figures library as menu items (Insert Object >
