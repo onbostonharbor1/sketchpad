@@ -45,7 +45,7 @@
    ============================================================ */
 
 import { drawState, startClock, stopClock } from "/draw/drawState.js";
-import { linearOf, mapTransform, newBounds } from "/draw/drawTransform.js";
+import { linearOf, mapTransform, newBounds, applyTransform } from "/draw/drawTransform.js";
 import { reportError } from "/ui/errorReport.js";
 import { setting } from "/ui/settings.js";
 
@@ -107,20 +107,25 @@ export function embeddedInstances(figure) {
    tabState. The container sits at the top of the canvas, so its map is its
    own transform. dim is true when the container is not the active layer: its
    contents are then drawn at the dimmed alpha, as the figure's layers are.
-   The stub's bounds stay null: a container has no centroid or box yet (a
-   later stage). */
+   The stub's bounds are the contents' extent in the container's own coordinates
+   (so the centroid and box can be found, as for one object). */
 export function drawContainerLayer(tabState, index, dim) {
   const layer = tabState.figure.layers[index];
+  const stub  = (tabState.instances || [])[index];
   const canvasCtx = window.drawCtx;
   if (canvasCtx) canvasCtx.save();
   if (dim && canvasCtx) canvasCtx.globalAlpha = DIM_ALPHA();
+  let inside = null;
   try {
-    paintEmbedded(layer.figure, mapOfTransform(layer.transform), drawState.final, `Container ${index + 1}`);
+    inside = paintEmbedded(layer.figure, mapOfTransform(layer.transform), drawState.final, `Container ${index + 1}`);
   } finally {
     if (canvasCtx) canvasCtx.restore();
     drawState.transform = null;
     drawState.bounds    = null;
   }
+  // The extent of the contents in the container's own coordinates: what the
+  // centroid and box code reads (figureCentroid.js), as for a single object.
+  if (stub) stub.bounds = inside && isFinite(inside.minX) ? inside : null;
 } // end drawContainerLayer
 
 
@@ -132,6 +137,7 @@ export function drawContainerLayer(tabState, index, dim) {
 function paintEmbedded(figure, outerMap, wasFinal, label) {
   const instances = embeddedInstances(figure);
   const order = figure.drawOrder || [];
+  const extent = newBounds();                 // in this figure's own coordinates (before outerMap)
   for (let k = order.length - 1; k >= 0; k--) {
     const i = order[k];
     const layer = figure.layers[i];
@@ -141,7 +147,8 @@ function paintEmbedded(figure, outerMap, wasFinal, label) {
     const where = `${label}, layer ${i + 1} (${layer.id || layer.kind})`;
     const composed = mapTransform(outerMap, layer.transform || null);
     if (layer.kind === "container") {
-      paintEmbedded(layer.figure, mapOfTransform(composed), wasFinal, where);
+      const sub = paintEmbedded(layer.figure, mapOfTransform(composed), wasFinal, where);
+      addCorners(extent, sub, layer.transform || null);
       continue;
     }
     const inst = instances[i];
@@ -156,9 +163,23 @@ function paintEmbedded(figure, outerMap, wasFinal, label) {
       reportError(where, err, "draw:" + layer.id);
     }
     stopClock();
+    // The object's own extent (object space), turned into this figure's coordinates by the layer's own transform.
+    addCorners(extent, drawState.bounds, layer.transform || null);
     drawState.transform = null;
     drawState.bounds    = null;
   }
+  return extent;
 } // end paintEmbedded
+
+/* addCorners(extent, box, t): grows extent to hold the four corners of box (a
+   bounds object, or null) with the transform t applied to them. */
+function addCorners(extent, box, t) {
+  if (!box || !isFinite(box.minX)) return;
+  for (const [x, y] of [[box.minX, box.minY], [box.maxX, box.minY], [box.maxX, box.maxY], [box.minX, box.maxY]]) {
+    const p = applyTransform(t, { x, y });
+    extent.minX = Math.min(extent.minX, p.x); extent.maxX = Math.max(extent.maxX, p.x);
+    extent.minY = Math.min(extent.minY, p.y); extent.maxY = Math.max(extent.maxY, p.y);
+  }
+} // end addCorners
 
 // end figureContainers.js

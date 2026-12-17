@@ -56,6 +56,7 @@ export async function run({ page, problems, newFigure }) {
       return n;
     };
     const drawnAt = ink(395, 505, 95, 105);       // where the composed transform puts it
+    const bounds  = t.instances[0].bounds;        // the contents' extent in the container's own coordinates
     const rawAt   = ink(95, 205, 95, 105);        // where the object's own coordinates would put it
 
     // The same figure inside a container inside a container: the outer one moved down by 50.
@@ -82,13 +83,15 @@ export async function run({ page, problems, newFigure }) {
     t.figure = createEmptyFigure("Untitled");
     rebuildInstances(tab);
     redrawFigure(tab);
-    return { drawnAt, rawAt, nestedAt, problems };
+    return { drawnAt, rawAt, nestedAt, problems, bounds };
   });
 
   if (result.drawnAt < 20) say("the container's line is not drawn where its transform puts it: ink " + result.drawnAt);
   if (result.rawAt > 0) say("the container's line is drawn at its object coordinates, not through the transform: ink " + result.rawAt);
   if (result.nestedAt < 20) say("the nested container's line is not drawn at 300 across and 50 down: ink " + result.nestedAt);
   if (result.problems.length) say("format check: " + result.problems.join("; "));
+  const b = result.bounds || {};
+  if (!(Math.abs(b.minX - 100) < 1 && Math.abs(b.maxX - 200) < 1 && Math.abs(b.minY - 100) < 1)) say("the container's extent is not its contents (100..200 across, 100 down): " + JSON.stringify(b));
 
   /* ---- insert (stage 3): a copy of a figure as one container layer ---- */
   await newFigure();
