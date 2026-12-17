@@ -24,7 +24,7 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
-import { armInteractor, disarmInteractor } from "/ui/interactor.js";
+import { armInteractor, disarmInteractor, refreshInteractor } from "/ui/interactor.js";
 import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./figurePointer.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
@@ -214,6 +214,7 @@ export function renderLayerPanel(tabId) {
         commitArmedUndo(tabId, "controls:" + activeIndex);   // Phase A4: the copy armed below becomes a step
         const snapshot = snapshotWeldMembers(figure, activeIndex);
         redrawFigure(tabId);
+        refreshInteractor();   // the red handles move with the shape while a slider runs
         propagateAfterChange(tabId, activeIndex, snapshot);
         if (active.justReformed) {     // a template polygon's number of sides changed
           active.justReformed = false;

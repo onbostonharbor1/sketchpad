@@ -31,6 +31,7 @@ import { isTemplateLayer }                 from "./figureModel.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { redrawFigure }                    from "./figureDraw.js";
 import { commitArmedUndo }                 from "./figureUndo.js";
+import { refreshInteractor }               from "/ui/interactor.js";
 
 /* isSealedTemplate(layer): true when the layer is a template and sealed. */
 export function isSealedTemplate(layer) {
@@ -86,6 +87,7 @@ export function sealedControlsInfo(tabId, layerIndex) {
       cur.transform.scale = parameters.scale / 100;
       delete cur.transform.m;                          // no stretch on a sealed template
       redrawFigure(tabId);
+      refreshInteractor();   // the red handles move with the shape while a slider runs
       propagateAfterChange(tabId, layerIndex, snapshot);
     },
     onParamChange: () => {}
