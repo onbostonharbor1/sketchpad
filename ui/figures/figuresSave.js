@@ -57,7 +57,7 @@ import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
-import { THUMB_FILE_SIZE }           from "/ui/thumbnailSettings.js";
+import { THUMB_FILE_SIZE, figureThumb } from "/ui/thumbnailSettings.js";
 import { archiveItem }               from "/ui/archiveItem.js";
 import { rebuildAllManifests }       from "/ui/rebuildSync.js";
 import { setting } from "/ui/settings.js";
@@ -317,9 +317,25 @@ export async function openSavedFigure(category, fileName, root = "figures") {
 
   tabs[tabId].savedSnapshot = snapshotOfFigure(figure);
   document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
+  ensureFigureThumbnail(tabId, category, title, root);   // no await: the figure is already shown
   return tabId;
 
 } // end openSavedFigure
+
+
+/* ensureFigureThumbnail(tabId, category, name, root)
+   A saved figure with no picture (made before icons existed, or copied in by hand) gets one when
+   it is opened: the same picture a save writes (writeFigureThumbnail). A picture already there is kept. */
+async function ensureFigureThumbnail(tabId, category, name, root = "figures") {
+  if (root !== "figures") return;                  // template pictures are made by the template catalog
+  try {
+    const res = await fetch(figureThumb(category, name), { cache: "no-store" });
+    if (res.ok) return;
+  } catch (err) {
+    // No answer from the server: make the picture anyway; the write reports its own failure.
+  }
+  await writeFigureThumbnail(tabId, category, name, root);
+} // end ensureFigureThumbnail
 
 
 /* ------------------------------------------------------------
