@@ -56,11 +56,9 @@ import { setFiguresCaption }   from "./figuresCommands.js";
 import {
   insertableGroups,
   insertLayer,
-  insertContainer,
   setLayerVisible
 }                             from "./figureLayers.js";
 import { menuManager }        from "/ui/menuManager.js";
-import { manifest }           from "/ui/manifest.js";
 import { reportError }        from "/ui/errorReport.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
@@ -363,64 +361,19 @@ export function updateFigureButtons() {
   // group of one object is that object, on the top level.
   const insertMenu = document.getElementById("figureInsertMenu");
   if (!insertMenu) return;
-  // The saved figures for the Container submenu are read in advance (savedFigureItems),
-  // so the menu opens at once; the list is the one read the last time the buttons updated.
-  savedFigureItems(tabId).then((list) => { savedFigureCache = list; });
   insertMenu.onclick = () => {
     if (!live) return;
     const item = (obj) => ({ label: obj.name, key: obj.key, onClick: () => insertLayer(tabId, obj.key) });
     const items = insertableGroups().map((group) =>
       group.objects.length === 1 ? item(group.objects[0])
                                  : { label: group.title, submenu: group.objects.map(item) });
-    // A container: a saved figure placed as one unit (17 December, stage 3).
-    if (savedFigureCache.length) items.push({ label: "Container", submenu: savedFigureCache });
     menuManager.open(items, insertMenu, { opensRight: true });
   };
 
 } // end updateFigureButtons
 
 
-// The last list read by savedFigureItems (menu items for each saved figure).
-let savedFigureCache = [];
 
-/* savedFigureItems(tabId)
-   The saved figures of the figures library as menu items (Insert Object >
-   Container). Picking one inserts a copy of it as a container (insertContainer,
-   figureLayers.js). Read from the manifest, as the template catalog is. */
-async function savedFigureItems(tabId) {
-  let items;
-  try { items = await manifest.get("figures"); } catch (err) { return []; }
-  const cats = manifest.getRegistry("figures") || [];
-  const out = [];
-  cats.forEach((category, i) => {
-    for (const e of (items[i] || [])) {
-      const title = e.title || e.filename || e.path;
-      out.push({
-        label: category + " / " + title,
-        onClick: () => insertSavedFigure(tabId, category, e.path, title)
-      });
-    }
-  });
-  return out;
-} // end savedFigureItems
-
-
-/* insertSavedFigure(tabId, category, path, title)
-   Fetches a saved figure file and inserts a copy of it as a container. */
-async function insertSavedFigure(tabId, category, path, title) {
-  let source;
-  try {
-    const res = await fetch("/figures/" + encodeURIComponent(category) + "/" + encodeURIComponent(path), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    source = await res.json();
-    if (!Array.isArray(source?.layers)) throw new Error("the file is not a figure");
-  } catch (err) {
-    reportError("Inserting container " + category + "/" + path, err, "file:/figures/" + category + "/" + path);
-    window.alert("Could not insert " + category + "/" + path + ".\n\n" + err.message);
-    return;
-  }
-  insertContainer(tabId, source, title);
-} // end insertSavedFigure
 
 
 /* ============================================================

@@ -63,6 +63,7 @@ import { saveAsTemplate }          from "./figureTemplateCatalog.js";
 import { undoFigure, redoFigure, canUndo, canRedo, rememberForUndo } from "./figureUndo.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { hideOffcanvas } from "/ui/offcanvas.js";
+import { openInsertFigure } from "./figureInsertFigure.js";
 
 
 /* ============================================================
@@ -110,6 +111,7 @@ function figuresPanelHtml() {
     button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
+    button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
     button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and closes the figure's tab. Edits since the last save are lost.");
 } // end figuresPanelHtml
 
@@ -122,6 +124,10 @@ function wireFiguresPanelButtons() {
   document.getElementById("figSave")?.addEventListener("click", () => saveFigureTab(tabId()));
   document.getElementById("figSaveAs")?.addEventListener("click", () => saveFigureAs(tabId()));
   document.getElementById("figSaveTemplate")?.addEventListener("click", () => saveAsTemplate(tabId()));
+  document.getElementById("figInsertFigure")?.addEventListener("click", () => {
+    hideOffcanvas();
+    openInsertFigure(tabId());
+  });
   document.getElementById("figArchive")?.addEventListener("click", () => archiveFigureTab(tabId()));
   document.getElementById("figBreakApart")?.addEventListener("click", () => {
     hideOffcanvas();
