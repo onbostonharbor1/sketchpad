@@ -251,6 +251,7 @@ export function registerUndoKeys(tabName, actions) {
     const key = e.key.toLowerCase();
     if (key === "z" && !e.shiftKey)                      actionsHere.undo();
     else if (key === "y" || (key === "z" && e.shiftKey)) actionsHere.redo();
+    else if (key === "s" && !e.shiftKey && actionsHere.save) actionsHere.save();   // Ctrl+S (17 December)
     else return;
     e.preventDefault();                 // the browser's own undo does nothing useful here
   });

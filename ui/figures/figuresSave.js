@@ -458,3 +458,10 @@ export async function archiveFigureTab(tabId) {
 } // end archiveFigureTab
 
 // end figuresSave.js
+
+// Ctrl+S (17 December): the figure on screen is saved, as the Save button does. Ctrl+S on the
+// Categories tab does nothing (no figure there). Sent by figureUndo.js through the shared key handler.
+document.addEventListener("figure-save-key", () => {
+  const id = uiState.figures.activeSubtab;
+  if (uiState.figures.tabs[id]?.figure) saveFigureTab(id);
+});

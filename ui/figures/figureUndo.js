@@ -174,7 +174,9 @@ export function redoFigure(tabId) {
 export function activateUndoKeys() {
   registerUndoKeys("figures", {
     undo: () => undoFigure(uiState.figures.activeSubtab),
-    redo: () => redoFigure(uiState.figures.activeSubtab)
+    redo: () => redoFigure(uiState.figures.activeSubtab),
+    // Ctrl+S: an event, not an import (figuresSave.js imports this file).
+    save: () => document.dispatchEvent(new CustomEvent("figure-save-key"))
   });
 } // end activateUndoKeys
 
