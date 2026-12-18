@@ -128,9 +128,10 @@ Hand checks for Barry in the app (not yet done):
 - H15-3: insert a container, right-click on its top side near a line's end: the line welds to it.
 - H15-4: move the container with a slider: the welded line end moves with it.
 - H15-5: change something inside the container: the box grows or shrinks, and the welded line stays welded.
+- H15-6: Commands > Insert Figure... (above Archive): the saved figures show by category; a click places one as a container.
 
 Known failures, unchanged from before these changes: TP2, TP3, TP12 (templates and templatesTP stages).
-Not done: template editing in Utilities (cheaper route: open as a figure subtab); Insert Figure command; saved-figure icons.
+Done 17 December: Insert Figure... in the Commands panel (above Archive), one card per category. Not done: category accordions (later revision); template editing in Utilities (cheaper route: open as a figure subtab); saved-figure icons (pictures show as names until an icon is made).
 
 ## Added Items
 
