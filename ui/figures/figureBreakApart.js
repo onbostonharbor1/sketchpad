@@ -63,7 +63,8 @@ export function breakApartLayer(tabId) {
   const pieces = instance.decompose();
   // Item 2 (13 December): an object with a centre gets its centre template (bisectors) as a guide layer, welded
   // invisibly to the centre point. The guide's only weld end is its centre handle (weldEnds).
-  if (typeof instance.center === "function") {
+  // An object with no ellipse settings (a regular polygon, 17 December) has no nodes to make, so it gets no bisector guide.
+  if (typeof instance.center === "function" && instance.elements && instance.elements.thing) {
     const c = instance.center();
     const nodes = createNodes(instance.elements.thing);
     pieces.push({
