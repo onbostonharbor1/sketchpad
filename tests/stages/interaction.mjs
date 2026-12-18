@@ -81,7 +81,7 @@ export async function run({ page, problems, newFigure }) {
   });
   await page.waitForTimeout(300);
   const strip = await page.evaluate(() => [...document.querySelectorAll("#figure-sidebar .figure-layer-number")].map((e) => e.textContent));
-  if (JSON.stringify(strip) !== JSON.stringify(["1", "2", "a"])) say("strip labels " + JSON.stringify(strip));
+  if (JSON.stringify(strip) !== JSON.stringify(["1", "2", "■ a"])) say("strip labels " + JSON.stringify(strip));
   // Delete it (no question asked: undo brings it back), and choose layer 2 again.
   await page.evaluate(async () => {
     const { deleteLayer, selectLayer } = await import("/ui/figures/figureLayers.js");

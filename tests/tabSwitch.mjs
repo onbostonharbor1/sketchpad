@@ -1321,7 +1321,7 @@ const archived = await page.evaluate(async () => {
   const ok = await m.archiveFigureTab(id);
   return { ok, saved: m.isSavedFigure(uiState.figures.tabs[id]), open: !!uiState.figures.tabs[id] };
 });
-if (!archived.ok || archived.saved || !archived.open || !sentSave || sentSave.requestName !== "archiveItem"
+if (!archived.ok || archived.saved || archived.open || !sentSave || sentSave.requestName !== "archiveItem"
     || sentSave.payload.manifestPath !== "/figures/Boxes/manifest.json" || sentSave.payload.filename !== "Demo.json") {
   problems.push("[archive] " + JSON.stringify(archived) + " sent=" + JSON.stringify(sentSave) + " dialogs=" + dialogs.join(" | "));
 }
@@ -2222,7 +2222,7 @@ const curveOptions = panelGroups[1]?.keys || [];
 const titles = panelGroups.map((g) => g.title);
 const later  = panelGroups.slice(2).flatMap((g) => g.keys);
 if (captionShapes.length || titles[0] !== "Shapes" || titles[1] !== "Curves" || titles.includes("Other objects") || titles.length < 4
-    || JSON.stringify(panelGroups[0].keys) !== '["ellipse","polygon","rectangle"]'
+    || JSON.stringify(panelGroups[0].keys) !== '["ellipse","polygon","quadrilateral","rectangle"]'
     || later.some((k) => panelGroups[0].keys.includes(k) || curveOptions.includes(k))) {
   problems.push("[insert panel groups] " + JSON.stringify({ captionShapes, panelGroups }));
 }
@@ -2404,7 +2404,7 @@ stage = "grouped caption menu";
   });
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
-      || JSON.stringify(layerMenu.items) !== '["Color...","Break apart","Delete layer"]') {
+      || JSON.stringify(layerMenu.items) !== '["Color...","Break apart","Delete layer","Lock Weld","✓ Rigid move"]') {
     problems.push("[layer menu] " + JSON.stringify({ layerMenu }));
   }
   // Caption > Layer... opens the same menu.
