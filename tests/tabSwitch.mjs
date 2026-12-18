@@ -1141,8 +1141,9 @@ await insertExact("drawLine", { pt1: { x: 300, y: 300 }, pt2: { x: 500, y: 100 }
 await page.waitForTimeout(300);
 await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
-  f.points.push({ n: 1, kind: "anchored", layer: 0, arm: "line", t: 1, x: 300, y: 300, dx: 0, dy: 0 },
-                { n: 2, kind: "anchored", layer: 1, arm: "line", t: 0, x: 300, y: 300, dx: 0, dy: 0 });
+  // Anchored points carry f (the fraction along the arm), as checkFigureFormat requires (17 December).
+  f.points.push({ n: 1, kind: "anchored", layer: 0, arm: "line", f: 1, x: 300, y: 300, dx: 0, dy: 0 },
+                { n: 2, kind: "anchored", layer: 1, arm: "line", f: 0, x: 300, y: 300, dx: 0, dy: 0 });
   f.nextPoint = 3;
   f.welds = [{ members: [{ layer: 0, n: 1 }, { layer: 1, n: 2 }] }];
 });
