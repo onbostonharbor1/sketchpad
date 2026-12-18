@@ -514,6 +514,7 @@ export function closeTab(tabId, { force = false } = {}) {
     return;
   }
 
+  const returnTab = ts && ts.returnTab;     // "utilities" for a figure opened from Utilities (17 December)
   delete uiState.figures.tabs[tabId];
   disarmInteractor();
   deactivateFigureInput();
@@ -521,7 +522,12 @@ export function closeTab(tabId, { force = false } = {}) {
   deactivateUndoKeys();
 
   if (uiState.figures.activeSubtab === tabId) {
-    switchToCategories();
+    if (returnTab === "utilities") {
+      // Loaded here, not imported: setUI.js imports the figure tab, which imports this file.
+      import("/ui/setUI.js").then(({ setUI }) => setUI("utilities"));
+    } else {
+      switchToCategories();
+    }
   } else {
     renderSubtabs();
   }

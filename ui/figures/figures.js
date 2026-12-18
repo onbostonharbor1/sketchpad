@@ -207,6 +207,10 @@ function consumeLaunchIfForFigures() {
   if (!launch.pending || launch.targetTab !== "figures") return;
 
   const parts = String(launch.figurePath || "").split("/");     // "", "figures", category, file
+  const fromUtilities = launch.sourceTab === "utilities";      // closing the figure returns there (17 December)
+  const markReturn = (tabId) => {
+    if (fromUtilities && uiState.figures.tabs[tabId]) uiState.figures.tabs[tabId].returnTab = "utilities";
+  };
   const objectKey    = launch.sourceType === "object" ? launch.registryKey : null;
   const objectParams = launch.objectParams;
   launch.pending     = false;
@@ -231,6 +235,7 @@ function consumeLaunchIfForFigures() {
     openNewFigureTab();
     const tabId = uiState.figures.activeSubtab;
     insertTemplate(tabId, decodeURIComponent(parts[2]));
+    markReturn(tabId);
     showWeldNotice("A new figure holding the artifact. Save as template keeps it in the catalog.");
     return;
   }
@@ -240,6 +245,7 @@ function consumeLaunchIfForFigures() {
 
   // Alerts by itself if it cannot open.
   openSavedFigure(parts[2], parts[3], parts[1]).then((tabId) => {
+    if (tabId) markReturn(tabId);
     if (tabId && parts[1] === "templates") {
       showWeldNotice("Editing the template " + parts[2] + "/" + parts[3].replace(/\.json$/i, "") +
                      ". Figures that already hold a copy keep their copy; Save As makes a variant.");
