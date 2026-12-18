@@ -19,40 +19,38 @@
 
 import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
 import { figureThumb }                  from "/ui/thumbnailSettings.js";
+import { renderCategories }              from "/ui/categories.js";
+import { loadFiguresCategories }         from "./figuresDisplay.js";
 import { manifest }                     from "/ui/manifest.js";
 import { reportError }                  from "/ui/errorReport.js";
 import { insertContainer }              from "./figureLayers.js";
 
-const SMALL = 96;    // pixels: each picture in the grid
-
-
-/* openInsertFigure(tabId): the Insert Figure side panel. */
+/* openInsertFigure(tabId): the Insert Figure side panel. The saved figures are drawn by the
+   Categories tab's own renderer (renderCategories, ui/categories.js), so the cards, pictures or
+   names, and the scrolling match the Categories tab. Clicking a figure inserts it and closes the panel. */
 export function openInsertFigure(tabId) {
   showOffcanvas({
     title: "Insert Figure",
+    // renderCategories moved the shared #categories list into this panel; when the panel closes, the
+    // figure categories are drawn again, which moves the list back to the Categories tab.
+    onClose: () => loadFiguresCategories(),
     buildBody: (body) => {
+      body.id = "insertFigureList";
       body.innerHTML = "<div style='color:#666'>Reading the saved figures...</div>";
       savedFigureGroups().then((groups) => {
-        body.innerHTML = "";
         if (!groups.length) {
           body.innerHTML = "<div style='color:#666'>No saved figures yet. Save a figure first.</div>";
           return;
         }
-        for (const group of groups) {
-          const heading = document.createElement("div");
-          heading.className = "insert-group-heading";
-          heading.textContent = group.category;
-          heading.style.cssText = "font-weight:bold; margin:10px 0 4px;";
-          body.appendChild(heading);
-
-          // Each category a card with its own scrolling list (as the Insert panel does).
-          const grid = document.createElement("div");
-          grid.className = "insert-group";
-          grid.style.cssText = "display:flex; flex-wrap:wrap; gap:6px; padding:6px; border:1px solid #bbb; border-radius:6px;" +
-                               " overflow-y:auto; max-height:" + (3 * (SMALL + 26) + 2 * 6 + 12) + "px;";
-          body.appendChild(grid);
-          for (const fig of group.figures) addCell(grid, fig, tabId);
-        }
+        const descriptor = groups.map((group) => ({
+          title: group.category,
+          items: group.figures.map((fig) => ({
+            name:     fig.title,
+            thumb:    figureThumb(fig.category, fig.path.replace(/\.json$/i, "")),
+            onClick:  () => { hideOffcanvas(); insertSavedFigure(tabId, fig.category, fig.path, fig.title); }
+          }))
+        }));
+        renderCategories("insertFigureList", descriptor);
       });
     }
   });
@@ -78,37 +76,7 @@ async function savedFigureGroups() {
 } // end savedFigureGroups
 
 
-/* addCell: one picture button for a saved figure. Clicking inserts it and closes the panel. */
-function addCell(grid, fig, tabId) {
-  const cell = document.createElement("button");
-  cell.type = "button";
-  cell.className = "insert-cell";
-  cell.title = fig.category + " / " + fig.title;
-  cell.style.cssText = "width:" + (SMALL + 8) + "px; height:" + (SMALL + 26) + "px; padding:2px; background:#fff; border:1px solid #999; cursor:pointer;";
 
-  const img = document.createElement("img");
-  img.src = figureThumb(fig.category, fig.path.replace(/\.json$/i, ""));
-  img.width = SMALL; img.height = SMALL;
-  img.alt = fig.title;
-  // No picture yet: the name in the picture's place.
-  img.onerror = () => {
-    const name = document.createElement("div");
-    name.textContent = fig.title;
-    name.style.cssText = "height:" + SMALL + "px; display:flex; align-items:center; justify-content:center; font-size:12px;";
-    img.replaceWith(name);
-  };
-  const label = document.createElement("div");
-  label.textContent = fig.title;
-  label.style.cssText = "font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;";
-  cell.appendChild(img);
-  cell.appendChild(label);
-
-  cell.onclick = () => {
-    hideOffcanvas();
-    insertSavedFigure(tabId, fig.category, fig.path, fig.title);
-  };
-  grid.appendChild(cell);
-} // end addCell
 
 
 /* insertSavedFigure: fetches a saved figure file and inserts a copy of it as a container. */

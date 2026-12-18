@@ -20,7 +20,8 @@
 
    Exactly one of buildBody or bodyHtml must be provided.
    ============================================================ */
-export function showOffcanvas({ title, buildBody, bodyHtml }) {
+export function showOffcanvas({ title, buildBody, bodyHtml, onClose }) {
+  closeHandler = onClose || null;   // run once when the panel is hidden (17 December)
 
   const panel = document.getElementById("offcanvasPanel");
   if (!panel) throw new Error("showOffcanvas: #offcanvasPanel not found");
@@ -55,6 +56,7 @@ export function showOffcanvas({ title, buildBody, bodyHtml }) {
 const PANEL_ID = "offcanvasPanel";
 const SLIDE_MS = 300;              // matches the CSS transition on .offcanvas
 let backdropEl = null;
+let closeHandler = null;   // onClose of the panel now shown, if any
 
 // Show #offcanvasPanel as it stands (a caller that filled it in itself uses this).
 export function showPanel() {
@@ -93,6 +95,9 @@ function onEscape(evt) {
 export function hideOffcanvas() {
   const panel = document.getElementById(PANEL_ID);
   if (!panel || !panel.classList.contains("show")) return;
+  const handler = closeHandler;      // taken first, so a handler that opens a panel is not undone
+  closeHandler = null;
+  if (handler) handler();
 
   document.removeEventListener("keydown", onEscape);
   panel.classList.add("hiding");        // stays visible while it slides out
