@@ -11,7 +11,6 @@ Standing rules (Barry):
 
 ## Items (open)
 
-15. Yes. Barry to validate that the checks moved from the nine docs/CHECKLIST_*.md files are in home/checklist.md section 9 (13 December, 22:26: nothing dropped without his validation). The files were moved and deleted (f281783); whether Barry has validated them is not recorded here.
 24. Sealed template Rotate and Scale sliders turn and size the layer about its centroid, so the layer stays in place (option 1, 19 December). Reproduced: the Rotate slider turns about the drawing origin, moving the centre. Not built.
 
 ## Not in the current build
