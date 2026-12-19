@@ -11,15 +11,19 @@ Standing rules (Barry):
 
 ## Items (open)
 
-24. Sealed template Rotate and Scale sliders turn and size the layer about its centroid, so the layer stays in place (option 1, 19 December). Reproduced: the Rotate slider turns about the drawing origin, moving the centre. Not built.
+1. Sealed template Rotate and Scale sliders turn and size the layer about its centroid, so the layer stays in place (option 1, 19 December). Reproduced: the Rotate slider turns about the drawing origin, moving the centre. Not built.
 
-26. Figures tab: delete the existing "Insert Object" menu. Change the text of "Insert..." to "Insert Object". The Insert panel changes to a display of category frames, like those on a Categories subtab (Barry, 19 December). Not built.
-27. Figures tab: move the Templates menu button to beneath the Insert Object button. When pressed, it displays an off-page panel with category frames: one for Guides, one for Artifacts, and the rest, one for each item in Utilities for saved templates (Barry, 19 December). Not built.
-28. Figures: replace the three template controls (Show All hiding guides, Final hiding templates, and Template lines) with one checkbox, Show Templates. When ticked, guides and templates appear in every display, including printing and the Snagit image; when unticked, none do. Command name changes: "Template lines" becomes "Show Templates"; "Insert..." becomes "Insert Object" (item 26) (Barry, 19 December). Open before building: whether the alignment grid is printed when Show Templates is ticked (proposed: no, unless chosen separately); hiding a frame must leave welds and positions unchanged. Replaces check TP8a. Not built.
+2. Figures tab: delete the existing "Insert Object" menu. Change the text of "Insert..." to "Insert Object". The Insert panel changes to a display of category frames, like those on a Categories subtab (Barry, 19 December). Not built.
+
+3. Figures tab: move the Templates menu button to beneath the Insert Object button. When pressed, it displays an off-page panel with category frames: one for Guides, one for Artifacts, and the rest, one for each item in Utilities for saved templates (Barry, 19 December). Not built.
+
+4. Figures: replace the three template controls (Show All hiding guides, Final hiding templates, and Template lines) with one checkbox, Show Templates. When ticked, guides and templates appear in every display, including printing and the Snagit image; when unticked, none do. Command name changes: "Template lines" becomes "Show Templates"; "Insert..." becomes "Insert Object" (item 2) (Barry, 19 December). Open before building: whether the alignment grid is printed when Show Templates is ticked (proposed: no, unless chosen separately); hiding a frame must leave welds and positions unchanged. Replaces check TP8a. Not built.
+
+5. Figures: an Alt-drag on a weld to a rectangle template moves the weld along the rectangle and moves the line's welded end with it, as two operations. Today the whole line translates. A layer whose only welded point moves should move only that point; a layer should ride its frame only when the frame itself moves as a whole, not when a weld slides along it. Add a stage test: Alt-drag a weld along a rectangle and check that only the welded end moves (Barry, 19 December). Not built.
 
 ## Open software tasks
 
-25. Circular Parabola break apart: keep the outer arc's curve in each piece (remainder of item 9). Each piece's rim is a straight line between its ends, so the pieces do not match the original stitch. Remaining work: (a) in draw/drawRegular.js (circularParabolaPieces, which draw/breakApart.js calls), build each piece's rim as the arc between its two ends; (b) make Figures' break apart and Draw's display (draw/drawVirtual.js) draw the same curved rim; (c) check Circular Parabola (Multi), which uses the same pieces; (d) a one-off app check: ten pieces for five radials, the rims follow the arc, no page errors; (e) a hand check on the checklist when built. Waits for Barry's go, and his decision on whether straight rims are acceptable.
+6. Circular Parabola break apart: keep the outer arc's curve in each piece (what is left of the Circular Parabola break apart, built 13 December). Each piece's rim is a straight line between its ends, so the pieces do not match the original stitch. Remaining work: (a) in draw/drawRegular.js (circularParabolaPieces, which draw/breakApart.js calls), build each piece's rim as the arc between its two ends; (b) make Figures' break apart and Draw's display (draw/drawVirtual.js) draw the same curved rim; (c) check Circular Parabola (Multi), which uses the same pieces; (d) a one-off app check: ten pieces for five radials, the rims follow the arc, no page errors; (e) a hand check on the checklist when built. Waits for Barry's go, and his decision on whether straight rims are acceptable.
 
 ## Not in the current build
 
