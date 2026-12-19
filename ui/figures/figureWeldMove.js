@@ -323,8 +323,8 @@ function rideDelta(figure, layerIndex, solved) {
 } // end rideDelta
 
 /* buildModel(tabState, wholeMoved): the solver's model of the figure now: every
-   welded point's spot, its weld, and whether it is fixed. Fixed: a sealed object,
-   and a layer already moved whole. A frame is not fixed: a welded point of a
+   welded point's spot, its weld, and whether it is fixed. Fixed: a sealed template,
+   and a layer already moved whole (a sealed container moves, 18 December). A frame is not fixed: a welded point of a
    frame can be moved by the welds that reach it (the rectangle lengthens). */
 function buildModel(tabState, wholeMoved) {
   const figure = tabState.figure;
@@ -335,7 +335,9 @@ function buildModel(tabState, wholeMoved) {
       const p = pointByN(figure, m.n);
       if (!p) continue;
       ids.push(m.n);
-      const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
+      // A sealed template's points are fixed; a sealed container (18 December) moves whole, so its points follow.
+      const holder = figure.layers[p.layer];
+      const fixed = (!!holder?.sealed && holder.kind !== "container") || wholeMoved.has(p.layer);
       model.points.set(m.n, { x: p.x, y: p.y, fixed });
     }
     if (ids.length > 1) model.welds.push(ids);

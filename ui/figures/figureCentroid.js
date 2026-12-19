@@ -138,6 +138,15 @@ export function anySealed(ts) {
   return groupMembers(ts).some((i) => !!ts.figure.layers[i]?.sealed);
 } // end anySealed
 
+// sealedTemplate(ts): a sealed template has no centroid at all (16 December). A sealed container (18 December) keeps
+// its contents fixed but moves whole: it has its centroid and box, and no turn, size or stretch.
+function sealedTemplate(ts) {
+  return groupMembers(ts).some((i) => {
+    const layer = ts.figure.layers[i];
+    return !!layer?.sealed && layer.kind !== "container";
+  });
+} // end sealedTemplate
+
 export function groupMembers(ts) {
 
   const figure = ts?.figure;
@@ -282,12 +291,13 @@ function cornerAt(g, x, y) {
    ============================================================ */
 export function centroidHit(ts, x, y) {
 
-  if (anySealed(ts)) return false;   // a sealed template has no centroid box (16 December)
+  if (sealedTemplate(ts)) return false;   // a sealed template has no centroid box (16 December)
   const g = geometry(ts);
   if (!g) return false;
 
   if (Math.hypot(g.center.x - x, g.center.y - y) < HIT_RADIUS()) return true;
   if (!ts.centroidSelected) return false;
+  if (anySealed(ts)) return false;   // a container: its box is shown, but only the diamond moves it (18 December)
   return Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS() || cornerAt(g, x, y) >= 0 || sideAt(g, x, y) >= 0;
 
 } // end centroidHit
@@ -307,7 +317,7 @@ export function drawCentroid(ts) {
   c.clearRect(0, 0, canvas.width, canvas.height);
 
   // A sealed template shows no centroid box (16 December): it has no handles and moves by its sliders.
-  if (anySealed(ts)) return;
+  if (sealedTemplate(ts)) return;
   const g = geometry(ts);
   if (!g) return;
 
@@ -324,13 +334,16 @@ export function drawCentroid(ts) {
     c.stroke();
     c.setLineDash([]);
 
-    c.beginPath();                       // stem
-    c.moveTo(g.stemFrom.x, g.stemFrom.y);
-    c.lineTo(g.handle.x, g.handle.y);
-    c.stroke();
+    // A container (sealed, 18 December) has no turn, size or stretch: no stem, squares or rotation handle.
+    if (!anySealed(ts)) {
+      c.beginPath();                       // stem
+      c.moveTo(g.stemFrom.x, g.stemFrom.y);
+      c.lineTo(g.handle.x, g.handle.y);
+      c.stroke();
+    }
 
     // A sealed template has no stretch squares: only the corners (uniform size) are offered (16 December).
-    const squares = anySealed(ts) ? g.corners : [...g.corners, ...g.sides];
+    const squares = sealedTemplate(ts) ? g.corners : (anySealed(ts) ? [] : [...g.corners, ...g.sides]);
     for (const p of squares) {   // resize squares (S41) and stretch squares (TP1)
       c.fillStyle = "white";
       c.fillRect(p.x - CORNER(), p.y - CORNER(), CORNER() * 2, CORNER() * 2);
@@ -339,12 +352,14 @@ export function drawCentroid(ts) {
     }
     c.lineWidth = 1;
 
-    c.beginPath();                       // rotation handle
-    c.arc(g.handle.x, g.handle.y, HANDLE_R(), 0, Math.PI * 2);
-    c.fillStyle = "white";
-    c.fill();
-    c.lineWidth = 2;
-    c.stroke();
+    if (!anySealed(ts)) {
+      c.beginPath();                       // rotation handle
+      c.arc(g.handle.x, g.handle.y, HANDLE_R(), 0, Math.PI * 2);
+      c.fillStyle = "white";
+      c.fill();
+      c.lineWidth = 2;
+      c.stroke();
+    }
     c.restore();
   }
 
@@ -458,9 +473,9 @@ export function activateCentroid(tabId, redraw) {
     const ts = tabState();
     const m  = coords(e);
     // A sealed template moves only by its sliders (16 December): no centroid drag, turn or size.
-    const g  = anySealed(ts) ? null : geometry(ts);
+    const g  = sealedTemplate(ts) ? null : geometry(ts);
 
-    if (g && ts.centroidSelected &&
+    if (g && ts.centroidSelected && !anySealed(ts) &&
         Math.hypot(g.handle.x - m.x, g.handle.y - m.y) < HIT_RADIUS()) {
       drag = {
         kind:   "turn",
@@ -473,7 +488,7 @@ export function activateCentroid(tabId, redraw) {
 
     // A corner of the box (S41): the layer is resized by the ratio of the
     // mouse's distance from the centroid now to its distance at the press.
-    if (g && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
+    if (g && ts.centroidSelected && !anySealed(ts) && cornerAt(g, m.x, m.y) >= 0) {
       drag = {
         kind:   "size",
         starts: startsOf(ts),
