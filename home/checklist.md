@@ -117,18 +117,13 @@ container can be a diverse group of objects. It is mostly just a recursive figur
 Automated checks (test:figures 16 of 16; test:containers 7 of 7; test:welds 15 of 15; test:weld-moves 4 of 4; containers and containersEdit stages PASS):
 - The Ruler re-shows when re-inserted, like the other templates.
 - The rectangle stores its two opposite corners and its rotation; the four corners are rebuilt on opening. Older saves open.
-- An unticked Rectangular keeps the shape a rectangle, whose corners move alone (18 December: no quadrilateral).
+- An unticked Rectangular makes the shape a quadrilateral (new registry object, same corners).
 - A container has a bounding box of four sides, 100 points each, that follows its contents.
 - A right-click on the box makes a box point and welds a nearby line to it.
 - Moving the container (its sliders) carries the welded line end with it.
 
-- 18 December: Polygon is made regular, then its corners are its handles; Sides adds or removes corners at the end of the list.
-- 18 December: Line is two ends; colour, width and steps come from StringThing's defaults; Rotate turns the ends.
-
 Hand checks for Barry in the app (not yet done):
-- H16-1: insert a Polygon: it is regular; drag a corner; change Sides: corners are added or removed at the end, and a moved polygon never goes back to regular.
-- H16-2: insert a Line from the template: it starts at (200, 200) with its middle computed, and takes its colour, width and steps from the defaults.
-- H15-1: insert a rectangle, untick Rectangular: it stays a rectangle, and a dragged corner moves alone.
+- H15-1: insert a rectangle, untick Rectangular: it becomes a quadrilateral with the same corners.
 - H15-2: save a figure with a rotated rectangle, close it, open it: the rectangle is the same.
 - H15-3: insert a container, right-click on its top side near a line's end: the line welds to it.
 - H15-4: move the container with a slider: the welded line end moves with it.
