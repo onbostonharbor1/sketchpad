@@ -45,7 +45,7 @@
    Figure code sets both before a layer draws and clears them after.
 
    Why object space at all:
-     A Line's handles say pt1 = (200, 200). If the layer is moved 100 px
+     A Line's handles say points[0] = (200, 200). If the layer is moved 100 px
      right, the handle should still say (200, 200), so the object's own
      sliders, steps and handle logic never need to know it was moved.
      Only the layer's transform changes, to tx = 100. Everything that

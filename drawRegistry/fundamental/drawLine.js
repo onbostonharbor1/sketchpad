@@ -29,9 +29,7 @@ window.drawRegistry_line = {
 
   interactive: true,
   params: {
-    pt1:    { x: 200, y: 200 },
-    pt2:    { x: 400, y: 400 },
-    points: []   // the handles: [0] = pt1, [1] = pt2, [2] = middle; init() fills them in
+    points: [{ x: 200, y: 200 }, { x: 400, y: 400 }]   // the two ends: [0] and [1]. The middle, [2], is computed by init
   },
 
   controls: {
@@ -49,12 +47,6 @@ window.drawRegistry_line = {
     p.rotate = 0;
     this.lastRotate = 0;
 
-    // The handles start from the ends.
-    if (p.points.length === 0) {
-      p.points.push({ x: p.pt1.x, y: p.pt1.y });
-      p.points.push({ x: p.pt2.x, y: p.pt2.y });
-    }
-
     const line = new Line(
       new Point(p.points[0].x, p.points[0].y),
       new Point(p.points[1].x, p.points[1].y)
@@ -67,9 +59,8 @@ window.drawRegistry_line = {
 
     this.elements = { line, thing };
 
-    // The middle is computed, and written to its handle and to midpoint.
+    // The middle is computed, and written to its handle (a drag point, points[2]).
     const mid = line.midpoint();
-    p.midpoint = { x: mid.x, y: mid.y };
     p.points[2] = { x: mid.x, y: mid.y };
   },
 
@@ -110,18 +101,13 @@ window.drawRegistry_line = {
         line.setEnd(new Point(p.points[1].x, p.points[1].y));
       }
 
-      // 2. Sync the geometry back to the JSON-safe params
+      // 2. Sync the geometry back to the JSON-safe params: the two ends and the computed middle
       const start = line.startPt();
       const end   = line.endPt();
       const mid   = line.midpoint();
-
-      p.pt1 = { x: start.x, y: start.y };
-      p.pt2 = { x: end.x,   y: end.y   };
-      p.midpoint = { x: mid.x, y: mid.y };
-
-      p.points[0] = { ...p.pt1 };
-      p.points[1] = { ...p.pt2 };
-      p.points[2] = { ...p.midpoint };
+      p.points[0] = { x: start.x, y: start.y };
+      p.points[1] = { x: end.x,   y: end.y   };
+      p.points[2] = { x: mid.x,   y: mid.y   };
     }
 
     // 3. Style Sync
