@@ -17,6 +17,8 @@ Standing rules (Barry):
 
 3. Figures: a figure can have only one alignment grid. Inserting a second one (Template... > Guides > Alignment grid) must not add a second grid, or must replace the first. Not built.
 
+4. Figures: a saved template that contains a container fails to insert. insertCatalogTemplate (ui/figures/figureTemplateCatalog.js) inserts each saved layer by its registry key, and a container has none, so insertLayer throws ("registry object not found: container") part way and leaves the template half-inserted (seen with templates/test/test.json, 19 December). Fix: insert a saved container layer as rebuildInstances does (containerStub, with its embedded figure and transform); check every layer before inserting any, so a bad template is refused whole. Stage check: insert the template and see the container and its welds arrive. Not built.
+
 ## Not in the current build
 
 - Version 1 items (Parabola and Mystic Rose break apart, Regular Pursuit, shapes beyond Rectangle). Built only when Barry moves one into this list.
