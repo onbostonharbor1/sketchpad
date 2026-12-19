@@ -138,7 +138,7 @@ export function ellipsePoints(c, r, n, s = {}) {
 /* alongCorners: n points spread evenly by distance round the closed
    outline through the corners given, starting at the first corner. Used by
    the rectangle and the polygon so nails fall evenly along the sides. */
-function alongCorners(corners, n) {
+export function alongCorners(corners, n) {
   const count = Math.max(corners.length, Math.round(n));
   const sides = corners.map((a, i) => [a, corners[(i + 1) % corners.length]]);
   const lengths = sides.map(([a, b]) => Math.hypot(b.x - a.x, b.y - a.y));
@@ -163,17 +163,21 @@ export function rectanglePoints(c, r, n, s = {}) {
 } // end rectanglePoints
 
 
-/* polygonPoints: a regular polygon of the given number of sides, corners
-   on a circle of radius r, the first corner at the top, n points spread
-   round its sides. */
-export function polygonPoints(c, r, n, s = {}) {
-  const sides = Math.max(3, Math.round(Number(s.sides ?? 5)));
+/* regularCorners(c, r, sides): the corners of a regular polygon, corners on a circle of radius r about c,
+   the first corner at the top. */
+export function regularCorners(c, r, sides) {
   const corners = [];
   for (let i = 0; i < sides; i++) {
     const a = -Math.PI / 2 + TAU * i / sides;
     corners.push({ x: c.x + r * Math.cos(a), y: c.y + r * Math.sin(a) });
   }
-  return alongCorners(corners, n);
+  return corners;
+} // end regularCorners
+
+/* polygonPoints: a regular polygon of the given number of sides, n points spread round its sides. */
+export function polygonPoints(c, r, n, s = {}) {
+  const sides = Math.max(3, Math.round(Number(s.sides ?? 5)));
+  return alongCorners(regularCorners(c, r, sides), n);
 } // end polygonPoints
 
 // end curves.js

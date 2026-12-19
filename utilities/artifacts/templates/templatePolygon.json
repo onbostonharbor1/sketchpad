@@ -2,9 +2,6 @@
   "id": "polygon",
   "values": {
     "sides": 5,
-    "formedSides": 5,
-    "size": 100,
-    "appliedSize": 100,
     "color": "#2f7fb5",
     "points": [
       {
