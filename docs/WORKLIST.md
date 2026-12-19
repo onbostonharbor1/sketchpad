@@ -15,6 +15,7 @@ Standing rules (Barry):
 
 26. Figures tab: delete the existing "Insert Object" menu. Change the text of "Insert..." to "Insert Object". The Insert panel changes to a display of category frames, like those on a Categories subtab (Barry, 19 December). Not built.
 27. Figures tab: move the Templates menu button to beneath the Insert Object button. When pressed, it displays an off-page panel with category frames: one for Guides, one for Artifacts, and the rest, one for each item in Utilities for saved templates (Barry, 19 December). Not built.
+28. Figures: replace the three template controls (Show All hiding guides, Final hiding templates, and Template lines) with one checkbox, Show Templates. When ticked, guides and templates appear in every display, including printing and the Snagit image; when unticked, none do. Command name changes: "Template lines" becomes "Show Templates"; "Insert..." becomes "Insert Object" (item 26) (Barry, 19 December). Open before building: whether the alignment grid is printed when Show Templates is ticked (proposed: no, unless chosen separately); hiding a frame must leave welds and positions unchanged. Replaces check TP8a. Not built.
 
 ## Open software tasks
 
