@@ -52,6 +52,27 @@ function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 } // end dist
 
+/* TEMP WELD TRACE (remove before commit): one line per event, printed to the
+   console and kept in window.weldTrace so it can be copied out. */
+function traceLine(text) {
+  console.log("WELDTRACE " + text);
+  window.weldTrace = window.weldTrace || [];
+  window.weldTrace.push(text);
+} // end traceLine
+
+function traceState(label, figure) {
+  const layers = figure.layers.map((l, i) => {
+    const t = l.transform;
+    const xf = t ? `t(${t.tx.toFixed(1)},${t.ty.toFixed(1)})` + (t.m ? `m(${t.m.a.toFixed(3)},${t.m.d.toFixed(3)})` : "") : "none";
+    return `L${i}:${xf}${l.sealed ? " sealed" : ""}${l.role ? " " + l.role : ""}`;
+  }).join(" | ");
+  const welds = (figure.welds || []).map((w) => w.members.map((m) => {
+    const p = pointByN(figure, m.n);
+    return p ? `${m.n}@L${p.layer}(${p.x.toFixed(1)},${p.y.toFixed(1)})` : `${m.n}?`;
+  }).join(" = ")).join(" ; ");
+  traceLine(`${label} :: ${layers} :: welds ${welds}`);
+} // end traceState
+
 
 /* ------------------------------------------------------------
    isFrame(figure, layerIndex): a template (weld template) is a frame.
@@ -160,6 +181,7 @@ export function writeTargets(tabState, targets) {
     const points = instance.params.points;
     const spots = weldSpotsOnLayer(tabState, layer, points);       // before the write
     const groups = points.map((q, j) => handlesMovedWith(points, spots, j));
+    traceLine(`writeTargets L${layer} groups ${JSON.stringify(groups)} targets ${list.map((t) => `h${t.h}->(${t.x.toFixed(1)},${t.y.toFixed(1)})`).join(" ")}`);
     for (const t of list) {
       const obj = inverseTransform(xform, t.x, t.y);
       for (const j of groups[t.h]) points[j] = { x: obj.x, y: obj.y };
@@ -410,6 +432,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
       }
     }
   }
+  traceLine(`settle pulls [${[...pullIds].join(",")}] whole [${[...wholeMoved].join(",")}] whole-flag ${whole}`);
   if (!pullIds.size) return true;
 
   // Each pass: solve where every welded point must be, then correct the first point
@@ -433,20 +456,25 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     if (!fix) break;
 
     const { n, p, want } = fix;
+    traceLine(`fix n${n} L${p.layer} at (${p.x.toFixed(1)},${p.y.toFixed(1)}) want (${want.x.toFixed(1)},${want.y.toFixed(1)}) whole-flag ${whole} movesAsWhole ${movesAsWhole(tabState, p.layer)} frame ${attachedToFrame(figure, p.layer)}`);
     if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
       wholeMoved.add(p.layer);
       const d = rideDelta(figure, p.layer, solved);
+      traceLine(`  branch ride L${p.layer}`);
       translateWholeLayer(figure, p.layer, d.x, d.y);
     } else if (whole && movesAsWhole(tabState, p.layer) && !wholeMoved.has(p.layer)) {
       wholeMoved.add(p.layer);
+      traceLine(`  branch whole L${p.layer}`);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
     } else {
       const targets = planPlace(tabState, p, want.x, want.y);
+      traceLine(`  branch place L${p.layer} targets ${targets ? "yes" : "none"}`);
       if (targets) writeTargets(tabState, targets);
       else if (!wholeMoved.has(p.layer) && movesAsWhole(tabState, p.layer)) {
         // The point cannot reach its spot on its own shape (an ellipse's point stays on its circle): the object moves whole.
         wholeMoved.add(p.layer);
+        traceLine(`  branch whole-fallback L${p.layer}`);
         translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
       }
     }
@@ -475,6 +503,7 @@ function settleAndRecord(tabState, before, options) {
    ------------------------------------------------------------ */
 function translateWholeLayer(figure, layerIndex, dx, dy) {
   const layer = figure.layers[layerIndex];
+  traceLine(`translateWholeLayer L${layerIndex} by (${dx.toFixed(1)},${dy.toFixed(1)})`);
   if (layer) layer.transform = translateTransform(layer.transform, dx, dy);
 } // end translateWholeLayer
 
@@ -486,8 +515,11 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
    ------------------------------------------------------------ */
 export function propagateAfterChange(tabId, layerIndex, snapshot) {
   const tabState = uiState.figures.tabs[tabId];
+  traceLine(`propagate called (layer ${layerIndex}) snapshot size ${snapshot ? snapshot.size : "none"}`);
   if (!tabState || !snapshot || !snapshot.size) return;
+  traceState(`propagate begin (layer ${layerIndex})`, tabState.figure);
   settle(tabState, snapshot);
+  traceState("propagate end", tabState.figure);
   redrawFigure(tabId);
 } // end propagateAfterChange
 
@@ -526,6 +558,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   if (!point || !weld) return "";
   // A sealed template's points are fixed (see weldedSpots): nothing is refused. The weld that cannot be met is shown broken.
   const before = weldedSpots(figure);
+  traceState(`weldDrag begin n${n} L${point.layer} d(${dx.toFixed(1)},${dy.toFixed(1)})`, figure);
 
   const moved = new Set([point.layer]);
   for (const m of weld.members) {
@@ -538,6 +571,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   if (rigid) translateWholeLayer(figure, point.layer, dx, dy);
   const to = rigid ? null : { n: point.n, x: point.x + dx, y: point.y + dy };
   const newlyBroken = settleAndRecord(ts, before, { whole: true, moved: [...moved], pulls: [point.n], to });
+  traceState("weldDrag end", figure);
   redrawFigure(tabId);
   return newlyBroken.length
     ? "Stopped: a weld cannot be met, so its lock is broken. Nothing was refused; the broken welds show a bar."
