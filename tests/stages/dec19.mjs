@@ -44,7 +44,7 @@ export async function run({ page, problems, newFigure }) {
     [...document.querySelectorAll("#offcanvasPanel .template-frame > div:first-child")].map((d) => d.textContent));
   if (!frames.includes("Guides") || !frames.includes("Artifacts"))
     say("the Template panel frames are " + JSON.stringify(frames) + ", expected Guides and Artifacts (item 3)");
-  await page.click("#offcanvasPanel .template-frame button:has-text('Ruler')");
+  await page.click("#offcanvasPanel .template-frame button[aria-label='Ruler']");
   await page.waitForTimeout(400);
   const hasRuler = await page.evaluate(async () => {
     const st = (await import("/ui/uiState.js")).uiState;

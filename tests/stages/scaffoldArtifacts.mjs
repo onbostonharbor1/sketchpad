@@ -51,7 +51,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await newFigure();
   // The Template... panel (19 December): frames Guides and Artifacts, the artifacts in the second.
   await page.click("#figureTemplateButton"); await page.waitForTimeout(400);
-  const groups = await page.evaluate(() => [...document.querySelectorAll("#offcanvasPanel .template-frame")].map((f) => f.querySelector("div").textContent + ":" + [...f.querySelectorAll("button")].map((b) => b.textContent).join(",")));
+  const groups = await page.evaluate(() => [...document.querySelectorAll("#offcanvasPanel .template-frame")].map((f) => f.querySelector("div").textContent + ":" + [...f.querySelectorAll("button")].map((b) => b.getAttribute('aria-label') || '').join(",")));
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (groups.length < 2 || !groups[0].startsWith("Guides:") || !/Rectangle.*Grid.*Bounding box/.test(groups[1])) issues.push("template groups " + JSON.stringify(groups));
 

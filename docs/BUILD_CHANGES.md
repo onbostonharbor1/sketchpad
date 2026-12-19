@@ -4,6 +4,18 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 6
+
+**Figures: welds and templates**
+- A weld of three objects moves together when one of its templates is unsealed. Before, the riding layer moved alone and the sealed template it was welded to stayed put, so the weld split on screen. The riding layer and every frame welded to it now move by the same amount (frameMates in figureWeldMove.js). (worklist item 1)
+
+**Tests**
+- New stage threeWeld (test20: one template unsealed, the line's midpoint dragged). It passes with the fix and fails without it.
+- dec19 and scaffoldArtifacts now find template panel buttons by their mouseover name (aria-label), since the text is gone (Build 5).
+- dec19, parabolaCornerWeld, parabolaArms, polygonRegular, containerTemplate, alignmentGridOne, undo, interaction and batchDec4 pass.
+- scaffoldArtifacts' utilities artifacts check still fails as before (eight catalog items, six expected).
+- The containers stage fails before and after this build: its line has points: [] and drawLine's init throws.
+
 ## 2026-12-19 · claude/array-welds · Build 5
 
 **Figures: Insert Object and Template panels**

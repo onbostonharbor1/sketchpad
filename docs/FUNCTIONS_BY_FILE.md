@@ -1031,43 +1031,46 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figureWeldMove.js
 
 - `dist` (line 51): (no comment)
-- `isFrame` (line 59): (no comment)
-- `findHandleIndex` (line 70): object-space position is pt, or -1.
-- `straightArm` (line 81): (a ring or curve, or a point that is not anchored).
-- `memberHandle` (line 93): on the point, or -1.
-- `indicesAt` (line 109): (a corner shared by two arms is two handles at one spot).
-- `weldSpotsOnLayer` (line 121): layer: each weld member on the layer, at its handle or at the end of its arm.
-- `handlesMovedWith` (line 138): j's spot moves together when a weld sits on that spot (a corner shared by two arms, welded); otherwise handle j moves alone (19 December: the parabola's arms).
-- `writeTargets` (line 150): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
-- `armHolds` (line 186): and the middle of a straight arm.
-- `bendPlan` (line 234): arm so its nail i lands on the canvas spot at.
-- `planPlace` (line 270): canvas spot (x, y).
-- `weldedSpots` (line 285): (no comment)
-- `snapshotWeldMembers` (line 301): one layer, or on each of a list of layers, taken before a change.
-- `attachedToFrame` (line 326): point.
-- `rideDelta` (line 337): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
-- `buildModel` (line 357): welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 377): tabState.brokenKeys (weldKey) for the broken-lock mark.
-- `settle` (line 388): (no comment)
-- `settleAndRecord` (line 466): that this change broke (not broken before it).
-- `translateWholeLayer` (line 476): body by a canvas amount (its transform), for Rigid.
-- `propagateAfterChange` (line 487): layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 500): figure to put back, and the welds already apart.
-- `followOrStop` (line 510): the welds follow.
-- `weldDragStep` (line 521): disc).
-- `movesAsWhole` (line 554): layer as a whole.
-- `declaresWhole` (line 570): (no comment)
-- `weldGrabMember` (line 581): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
-- `handlesAtPoint` (line 592): at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 610): its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 632): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 642): would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 652): cannot bend, or "" if it can.
-- `heldElsewhere` (line 668): in some other weld than the point's own.
-- `handleCanvasDelta` (line 683): canvas, from its object-space place before a step to after it.
-- `trialState` (line 696): a move can change.
-- `restoreTrial` (line 706): (no comment)
-- `moveDiscOnto` (line 731): onto the spot (x, y).
+- `traceLine` (line 57): TEMP WELD TRACE (remove before commit): one line per event, printed to the console and kept in window.weldTrace so it can be copied out.
+- `traceState` (line 63): (no comment)
+- `isFrame` (line 80): (no comment)
+- `findHandleIndex` (line 91): object-space position is pt, or -1.
+- `straightArm` (line 102): (a ring or curve, or a point that is not anchored).
+- `memberHandle` (line 114): on the point, or -1.
+- `indicesAt` (line 130): (a corner shared by two arms is two handles at one spot).
+- `weldSpotsOnLayer` (line 142): layer: each weld member on the layer, at its handle or at the end of its arm.
+- `handlesMovedWith` (line 159): j's spot moves together when a weld sits on that spot (a corner shared by two arms, welded); otherwise handle j moves alone (19 December: the parabola's arms).
+- `writeTargets` (line 171): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
+- `armHolds` (line 208): and the middle of a straight arm.
+- `bendPlan` (line 256): arm so its nail i lands on the canvas spot at.
+- `planPlace` (line 292): canvas spot (x, y).
+- `weldedSpots` (line 307): (no comment)
+- `snapshotWeldMembers` (line 323): one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 348): point.
+- `frameMates` (line 359): frames (sealed templates).
+- `rideDelta` (line 373): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
+- `buildModel` (line 393): welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 413): tabState.brokenKeys (weldKey) for the broken-lock mark.
+- `settle` (line 424): (no comment)
+- `settleAndRecord` (line 511): that this change broke (not broken before it).
+- `translateWholeLayer` (line 521): body by a canvas amount (its transform), for Rigid.
+- `propagateAfterChange` (line 533): layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 549): figure to put back, and the welds already apart.
+- `followOrStop` (line 559): the welds follow.
+- `weldDragStep` (line 570): disc).
+- `movesAsWhole` (line 605): layer as a whole.
+- `declaresWhole` (line 621): (no comment)
+- `weldGrabMember` (line 632): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
+- `handlesAtPoint` (line 643): at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 661): its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 683): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 693): would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 703): cannot bend, or "" if it can.
+- `heldElsewhere` (line 719): in some other weld than the point's own.
+- `handleCanvasDelta` (line 734): canvas, from its object-space place before a step to after it.
+- `trialState` (line 747): a move can change.
+- `restoreTrial` (line 757): (no comment)
+- `moveDiscOnto` (line 782): onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 

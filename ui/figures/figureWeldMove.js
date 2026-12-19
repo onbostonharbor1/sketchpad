@@ -353,6 +353,20 @@ function attachedToFrame(figure, layerIndex) {
   return false;
 } // end attachedToFrame
 
+/* frameMates(figure, layerIndex): the other layers that share a weld with this layer and are
+   frames (sealed templates). They move with it when it rides them, so a weld of three
+   objects stays together (Barry, 19 December: a template is just an organization when unsealed). */
+function frameMates(figure, layerIndex) {
+  const mates = new Set();
+  for (const weld of figure.welds || []) {
+    if (!weld.members.some((m) => m.layer === layerIndex)) continue;
+    for (const m of weld.members) {
+      if (m.layer !== layerIndex && isFrame(figure, m.layer)) mates.add(m.layer);
+    }
+  }
+  return [...mates];
+} // end frameMates
+
 /* rideDelta(figure, layerIndex, solved): the one translation every welded point of the layer
    needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
    solved: the solver's spot for each welded point. */
@@ -459,10 +473,13 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     traceLine(`fix n${n} L${p.layer} at (${p.x.toFixed(1)},${p.y.toFixed(1)}) want (${want.x.toFixed(1)},${want.y.toFixed(1)}) whole-flag ${whole} movesAsWhole ${movesAsWhole(tabState, p.layer)} frame ${attachedToFrame(figure, p.layer)}`);
     if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
-      wholeMoved.add(p.layer);
       const d = rideDelta(figure, p.layer, solved);
       traceLine(`  branch ride L${p.layer}`);
-      translateWholeLayer(figure, p.layer, d.x, d.y);
+      // The layer and every frame welded to it move together, so the whole weld moves.
+      for (const li of [p.layer, ...frameMates(figure, p.layer)]) {
+        wholeMoved.add(li);
+        translateWholeLayer(figure, li, d.x, d.y);
+      }
     } else if (whole && movesAsWhole(tabState, p.layer) && !wholeMoved.has(p.layer)) {
       wholeMoved.add(p.layer);
       traceLine(`  branch whole L${p.layer}`);
