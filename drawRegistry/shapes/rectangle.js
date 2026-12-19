@@ -40,7 +40,7 @@ window.drawRegistry_rectangle = {
   controls: {
     steps:     { widget: "range", min: 1, max: 60, step: 1, label: "Steps" },
     rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Rotation (°)" },
-    rectangular: { widget: "checkbox", label: "Rectangular" },
+    rectangular: { widget: "checkbox", label: "Rect." },
     square:    { widget: "checkbox", label: "Square" },
     color:     { widget: "color", label: "Color" },
     lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line width" }
