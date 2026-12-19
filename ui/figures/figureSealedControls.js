@@ -132,7 +132,7 @@ export function sealedControlsInfo(tabId, layerIndex) {
       delete cur.transform.m;                          // no stretch on a sealed template
       redrawFigure(tabId);
       refreshInteractor();   // the red handles move with the shape while a slider runs
-      propagateAfterChange(tabId, layerIndex, snapshot, new Set([layerIndex]));   // a sealed frame moves whole (item 5)
+      propagateAfterChange(tabId, layerIndex, snapshot);
     },
     onParamChange: () => {}
   };

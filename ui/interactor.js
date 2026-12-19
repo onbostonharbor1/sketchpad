@@ -176,7 +176,6 @@ function activatePointPicker(points, config = {}) {
     let hoverIndex    = null;
     let selectedIndex = null;   // the handle the arrow keys nudge
     let dragMoved     = false;  // the pressed handle has moved since the press
-    let dragFrom      = null;   // canvas spot of the pressed handle at the press (item 6, 19 December)
 
     // Use AbortController for clean, one-shot listener removal
     const controller = new AbortController();
@@ -288,7 +287,6 @@ function activatePointPicker(points, config = {}) {
                 draggedIndex  = i;
                 selectedIndex = i;
                 dragMoved     = false;
-                dragFrom      = { x: pt.x, y: pt.y };
                 if (settings.onGrab) settings.onGrab(i, { alt });
                 render();
                 return true;
@@ -333,12 +331,10 @@ function activatePointPicker(points, config = {}) {
     const handleMouseUp = (e) => {
         const released = draggedIndex;
         const moved    = dragMoved;
-        const from     = dragFrom;
         draggedIndex = null;
         dragMoved    = false;
-        dragFrom     = null;
         if (released !== null && moved && settings.onRelease) {
-            settings.onRelease(released, { alt: !!(e && e.altKey), from });
+            settings.onRelease(released, { alt: !!(e && e.altKey) });
         }
         render();
     };

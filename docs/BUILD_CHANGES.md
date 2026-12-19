@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 3
+
+**Backed out from Build 2**
+- Worklist item 5 (a line rides a template only when the template moved whole) is backed out: figureWeldMove.js, figureWelds.js, interactor.js and figureLayers.js are restored to their state before Build 2, and followOrStop and propagateAfterChange take their old arguments. The sealed controls keep item 1.
+- Worklist item 6 (a corner dropped on its own partner does not weld) is backed out with the same files. Its stage checks are removed from tests/stages/dec19.mjs, and the checklist lines W19-5 and W19-6 are removed.
+- The parabola joining is not fixed by these; see the open worklist item 1.
+
 ## 2026-12-19 · claude/array-welds · Build 2
 
 **Figures: sealed templates, the insert buttons and templates**
