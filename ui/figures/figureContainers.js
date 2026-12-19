@@ -163,11 +163,35 @@ export function drawContainerLayer(tabState, index, dim) {
   // The extent of the contents in the container's own coordinates: what the
   // centroid and box code reads (figureCentroid.js), as for a single object.
   if (stub) stub.bounds = inside && isFinite(inside.minX) ? inside : null;
+  // Option 3 (18 December): the container's box is always shown, dimmed. Not drawn in Final, which is the clean output.
+  if (!drawState.final && canvasCtx && inside && isFinite(inside.minX)) drawContainerBox(canvasCtx, layer, inside, dim);
   // C-box (17 December): the extent is also kept on the layer, so the weld model can read the box
   // without drawing. Saved with the figure, rewritten at each draw.
   const holder = tabState.figure.layers[index];
   if (holder) holder.extent = stub && stub.bounds ? { minX: stub.bounds.minX, minY: stub.bounds.minY, maxX: stub.bounds.maxX, maxY: stub.bounds.maxY } : null;
 } // end drawContainerLayer
+
+
+/* drawContainerBox(ctx, layer, extent, dim)  (18 December)
+   The dashed box round a container's contents, always shown, dimmed. extent is the
+   contents' extent in the container's own coordinates; the layer's transform places it. */
+function drawContainerBox(ctx, layer, extent, dim) {
+  const t = layer.transform || null;
+  const corners = [
+    { x: extent.minX, y: extent.minY }, { x: extent.maxX, y: extent.minY },
+    { x: extent.maxX, y: extent.maxY }, { x: extent.minX, y: extent.maxY }
+  ].map((p) => applyTransform(t, p));
+  ctx.save();
+  ctx.globalAlpha = dim ? DIM_ALPHA() : Math.max(DIM_ALPHA(), 0.5);
+  ctx.strokeStyle = "#777";
+  ctx.lineWidth   = 1;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath();
+  corners.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+} // end drawContainerBox
 
 
 /* paintEmbedded(figure, outerMap, wasFinal, label)
