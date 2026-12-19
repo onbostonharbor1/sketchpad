@@ -5,6 +5,12 @@ point template for pounding nails into wood. Barry is a retired technical writer
 programmer. He wants to understand every line, so favor plain, readable code over clever code.
 Phase order and status are in PHASES.md. Read it before starting work.
 
+## Start of each session
+
+- Read this file, PHASES.md and the latest home/checklist.md (`git fetch`, then pull) before doing anything else.
+- Begin the first reply by listing the working rules from this file that apply to the task. If the list is vague or wrong, read the file again before continuing.
+- If Barry gives a worklist, print it first, numbered, with every item's status. Build the items in order. When all are built, print the worklist again, with each item's status (built, not built, or stopped, with the reason).
+
 ## What Sketchpad is for (two purposes, Barry 2026-10-27)
 
 1. A printable point template for pounding nails into wood (the end goal above).
