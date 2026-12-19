@@ -3,116 +3,99 @@
 Every line says where to click and what you should see,
 using the names as they appear on screen. The **Checking guide** (Home, Help, Build Documents, Checking guide) has
 the same ids, with longer steps and pictures where a line is not enough.
+An id in parentheses at the end of a line is the key to the Checking guide.
 
 
-## 1. Starting up and the tests on the PC
+## 1. Figures: rectangles and Insert Figure (17 December)
 
-## 2. Every tab, menus and Commands
+- [ ] Insert Object > Shapes > Rectangle. Set Rotation (°) to a non-zero angle, Save the figure, close it and open it: the rectangle is the same, at the same angle. (H15-2)
+- [ ] Commands > Insert Figure... (above Archive): the saved figures show by category, one card each. A click places one as a container. (H15-6)
 
-## 3. Home and Help
+## 2. Templates (respecified 9 December)
 
-## 4. Draw
+Your own templates
+- [ ] Utilities, Templates, Built-in: click a picture, then Edit: a new Figures figure opens holding that template as its layer. Change it, then Save as template...: it appears in the catalog under its category. Flattened artifacts: Edit does the same. (TP6, TP10, TE1)
 
-## 5. Figures
+Template lines, sliding a weld
+- [ ] Tick Template lines (left, under See points): Show All and Final also draw the guides and templates; caption, Save image for Snagit... puts them in grey under the nails. Untick: as before. (TP8a)
+- [ ] A Line's end welded to a rectangle template: Alt-drag that end: it slides along the rectangle dot to dot and never leaves it; the rectangle does not move. Drag it near another template's side: it welds there instead. Delete on the mark unwelds it. (TP12a)
 
-- [ ] H15-2: save a figure with a rotated rectangle, close it, open it: the rectangle is the same.
-- [ ] H15-6: Commands > Insert Figure... (above Archive): the saved figures show by category; a click places one as a container.
+Kept from before
+- [ ] Rectangle template, then a Parabola: drop a Parabola corner on a rectangle corner: "Welded." Drag the rectangle's other corners, or move Size %: the Parabola rides. (A1b)
+- [ ] Alt-drag an attached handle: it slides along its line and stays welded. A plain drag moves the welded group. Click a weld mark, press Delete: "Weld removed." (A1d)
+- [ ] Parabola button: its corner is joined (a weld disc there). Drag the corner: both arms go together. Click the weld disc and press Delete to part them. Draw's Parabola and the Insert panel's are not joined. (A2a)
+- [ ] Template..., Guides, Alignment grid: grey lines over the whole canvas. Its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it. (A2b)
+- [ ] With the grid showing, drag another layer's handle near an intersection: it snaps there while you drag. Snap: to lines snaps to the nearer line instead. Snap: off stops snapping. (A2c)
+- [ ] Hold Shift while dragging: the handle moves freely. The arrow keys nudge without snapping. (A2d)
+- [ ] A handle dragged onto a weld template's corner lying under the grid still welds: the corner wins over the grid. (A2e)
+- [ ] Template..., Alignment grid again: the same grid is chosen, not a second one. The grid is not in Final or the Snagit image. (A2f)
+- [ ] Template..., Artifacts, Curve: two end handles. Bulge bows it either way; Skew leans the bow toward one end; Points sets the markers, evenly spaced along it. (A3a)
+- [ ] Attach a Curve's two ends to two corners of a Rectangle template, then drag the rectangle's corners: the curve rides and keeps its shape. (A3b)
 
-## 6. Templates (respecified 9 December)
+Automated, last recorded: TP2, TP3 and TP12 (the templates and templatesTP stages) were failing. Not re-run since.
 
-Your own templates (TP6, TP10)
-- [ ] Utilities, Templates, Built-in: click a picture, then Edit: a new Figures figure opens holding that template as its layer. Change it, then Save as template...: it appears in the catalog under its category. Flattened artifacts: Edit does the same (TE1)
+## 3. Open software tasks
 
-Template lines, sliding a weld (TP8, TP12)
-- [ ] Tick Template lines (left, under See points): Show All and Final also draw the guides and templates; caption, Save image for Snagit... puts them in grey under the nails. Untick: as before (TP8a)
-- [ ] A Line's end welded to a rectangle template: Alt-drag that end anywhere: it slides along the rectangle dot to dot, never leaves it, and the rectangle does not move; bring it near another template's side: it is welded there instead. Delete on the mark still unwelds (TP12a)
+- [ ] Magic points on all polygons. The minimum is midpoints. Generalize so there can be several magic points that divide a segment into thirds, fourths or fifths.
 
-Kept from before (reworded)
-- [ ] Rectangle template, then a Parabola: drop a Parabola corner on a rectangle corner: "Welded."; drag the rectangle's other corners or move Size %: the Parabola rides (A1b)
-- [ ] Alt-drag an attached handle: it slides along its line and stays welded; a plain drag moves the welded group with it; click a weld mark and press Delete: "Weld removed." (A1d)
-- [ ] Parabola button: its corner is joined (a weld disc there); drag the corner: both arms go together. Click its weld disc and press Delete to part them; Draw's Parabola and the Insert panel's are not joined (A2a)
-- [ ] Template..., Guides, Alignment grid: grey lines over the whole canvas; its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it (A2b)
-- [ ] With the grid showing, drag a handle of another layer near an intersection: it snaps there while you drag; Snap: to lines snaps to the nearer line instead; Snap: off stops snapping (A2c)
-- [ ] Hold Shift while dragging: the handle moves freely; the arrow keys nudge without snapping (A2d)
-- [ ] A handle dragged onto a weld template's corner lying under the grid still welds (the corner wins over the grid) (A2e)
-- [ ] Template..., Alignment grid again: the same grid is chosen, not a second one; the grid is not in Final or the Snagit image (A2f)
-- [ ] Template..., Artifacts, Curve: two end handles; Bulge bows it either way, Skew leans the bow toward one end, Points sets the markers, evenly spaced along it (A3a)
-- [ ] Attach a Curve's two ends to two corners of a Rectangle template, then drag the rectangle's corners: the curve rides and keeps its shape (A3b)
+## 4. Containers (17 December)
 
-## 7. Making categories (outside Figures)
+Automated, passed 17 December: test:containers 7 of 7; test:welds 15 of 15; test:weld-moves 4 of 4; the containers and containersEdit stages.
 
-## 8. Patterns, Gallery and Utilities
+- [ ] Insert Object > Container > a saved figure: it appears as one layer, sealed, with its contents drawn where the figure puts them. (CN1)
+- [ ] Insert the same saved figure twice: two containers. Changing one's contents does not change the other; each is a copy. (CN2)
+- [ ] With a container selected, the three sliders (rotate, move, size) move the whole container. With another layer selected they do nothing to it. (CN3)
+- [ ] Right-click the container's layer number > Enter container: its contents show alone. Add a line. Leave container: back in the figure, and the container holds the new line. (CN4)
+- [ ] Undo inside a container takes back only the change made inside. Undo outside takes back the insert of the container. (CN5)
+- [ ] Enter a container, insert a second container there, enter that one. Leave twice: back at the outer figure. (CN6)
+- [ ] Select a container: a dashed grey box shows round its contents and turns with it when it is rotated. (CN7)
+- [ ] Right-click the container's top side near a line's end: the line welds to it. (CN8)
+- [ ] Move the container with a slider: the welded line end moves with it. (CN9)
+- [ ] Change something inside the container: the box grows or shrinks, and the welded line stays welded. (CN10)
 
-## 9. Help and tutorials (revised 4 December)
+Not built yet:
+- Template editing as a Utilities tab, the same as Figures (Barry, 17 December).
+- Welds from outside into a container's contents. The solver in figureSolver.js (solveNested) is not yet used by the live weld code.
+- Weld target "translate" and "full": the field is stored and checked, but only "none" is applied.
+- Not built, so expect this to fail: a weld from outside to a point inside a container. Report it if it does anything other than refuse or ignore the click. (CN11)
 
-## 10. Decisions still yours
+## 5. Object Creation
 
-## 11. Open software tasks
-
-- [ ] **Magic points** on all polygons. minimum is midpoints. Also, generalize so i can have multiple magic points that divide a line segment into thirds or fourths or perhaps fifths
-
-## 12. Containers
-
-- [ ] A container has a bounding box of four sides, 100 points each, that follows its contents.
-- [ ] A right-click on the box makes a box point and welds a nearby line to it.
-- [ ] Moving the container (its sliders) carries the welded line end with it.
-- [ ] C1. Insert Object > Container > a saved figure: it appears as one layer, sealed, with its contents drawn where the figure puts them.
-- [ ] C2. Insert the same saved figure twice: two containers. Changing one's contents does not change the other (each is a copy).
-- [ ] C3. With a container selected, the three sliders (rotate, move, size) move the whole container. With another layer selected they do nothing to it.
-- [ ] C4. Right-click the container's layer number > Enter container: its contents show alone. Add a line. Leave container: back in the figure, and the container holds the new line.
-- [ ] C5. Undo inside a container takes back only the change made inside. Undo outside takes back the insert of the container.
-- [ ] C7. Enter a container, insert a second container there, enter that one. Leave twice: back at the outer figure.
-- [ ] C8. Not built, so expect this to fail: a weld from outside to a point inside a container. Report it if it does anything other than refuse or ignore the click.
-- [ ] C9. Select a container: its centroid and box show around its contents, and turn with it when it is rotated.
-- [ ] Template editing as a Utilities tab, the same as Figures (Barry, 17 December).
-- [ ] Welds from outside into a container's contents; the solver in figureSolver.js (solveNested) is not yet used by the live weld code.
-- [ ] Weld target "translate" and "full": the field is stored and checked, but only "none" is applied.
-- [ ] H15-3: insert a container, right-click on its top side near a line's end: the line welds to it.
-- [ ] H15-4: move the container with a slider: the welded line end moves with it.
-- [ ] H15-5: change something inside the container: the box grows or shrinks, and the welded line stays welded.
-
-## 13. Object Creation
 - [ ] Finish joined shapes scripts
 - [ ] Incorporate pursuit into draw registry (S7)
 - [ ] Develop joined shapes algorithms (S16)
 - [ ] Play with figure 83
-- [ ] Chords in Ellipse, part 2: if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it), with Spacing (how tight) and Width (how far it takes to return to normal), the count unchanged; it would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look (S32)
+- [ ] Chords in Ellipse, part 2: if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it). Spacing (how tight) and Width (how far it takes to return to normal) set it, with the count unchanged. It would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look. (S32)
 
-## 14. Version 1.0 Code
-- [ ] **Controls as macros**: A control may be { widget: "macro", type: "guides" }, filled from one table in ui/controls/builders/conventions.js; any field written beside it overrides the table's. The starting value comes from the class defaults (normally false), and params list only differences. Replaces the name-only form (truncate: true), which nothing uses. First use: the background guides (VB1). The macro's third member, kind, picks which background is drawn (not "style", which is the group macro's type). One param, guides, holds false or a kind name, so a saved file needs the key only when a background is on. Background guides never record arms, so they cannot collect nails. Open: the kind names, and whether a group macro is used at all in the first version (deferred). (VB2)
+## 6. Version 1.0 Code
+
+- [ ] **Controls as macros.** A control may be { widget: "macro", type: "guides" }, filled from one table in ui/controls/builders/conventions.js; any field written beside it overrides the table's. The starting value comes from the class defaults (normally false), and params list only differences. This replaces the name-only form (truncate: true), which nothing uses. First use: the background guides (VB1). The macro's third member, kind, picks which background is drawn (not "style", which is the group macro's type). One param, guides, holds false or a kind name, so a saved file needs the key only when a background is on. Background guides never record arms, so they cannot collect nails. Open: the kind names, and whether a group macro is used at all in the first version (deferred). (VB2)
 - [ ] Test frame capability
-- [ ] **Welding** where the visible curves (the stitching) cross, not only where the lines the points sit on cross
-- [ ] **Welding** a Line to a crossing point: a right-click right on a purple crossing mark welds the two lines where they cross, and nothing moves; a Line's end can then join that weld, so the image puts a nail at the crossing. Details in the note "Welding a Line to a Crossing Point" (Home, Help, Build Documents)
-- [ ] **Break apart**: 1) highlight everything in the weld group for inverse star.
-- [ ] **Break apart**: 2) study a container for subfigures; e.g., all elements in a wedge are in a container. A
-container can be a diverse group of objects. It is mostly just a recursive figure.
-- [ ] **Figures**: a Circular Parabola (and Circular Parabola (Multi), each copy), Break apart: one Parabola per radial, each with two arms (the spoke and the rim arc beside it). The pieces that meet at the centre or on the rim are welded there.
+- [ ] **Welding** where the visible curves (the stitching) cross, not only where the lines the points sit on cross.
+- [ ] **Welding a Line to a crossing point:** a right-click on a purple crossing mark welds the two lines where they cross, and nothing moves. A Line's end can then join that weld, so the image puts a nail at the crossing. Details in the note "Welding a Line to a Crossing Point" (Home, Help, Build Documents).
+- [ ] **Break apart:** 1) highlight everything in the weld group for Inverse Star.
+- [ ] **Break apart:** 2) study a container for subfigures, e.g., all elements in a wedge are in a container. A container can be a diverse group of objects. It is mostly just a recursive figure.
+- [ ] **Figures:** a Circular Parabola (and Circular Parabola (Multi), each copy), Break apart: one Parabola per radial, each with two arms (the spoke and the rim arc beside it). The pieces that meet at the centre or on the rim are welded there.
 
-## 15. Parametrics
+## 7. Parametrics
+
 - [ ] Parametrics: answer the design questions, then build (S2)
 - [ ] Simplified-curve overlay (S12)
 - [ ] Magic points for parametric curves
 - [ ] Stringify parametric curves
-- [ ] Chained point counts (parked here with parametrics): link a group of counts so changing one changes all (TP9)
+- [ ] Chained point counts: link a group of counts so changing one changes all, parked here with parametrics (TP9)
 
-## 16. Checks from 18 December
+## 8. Checks from 18 December
 
-Checked in the app by Claude (one-off checks, not the saved tests):
-- Polygon: a fresh polygon draws; a rectangle turned into a polygon keeps its outline through the four corner handles.
-- Break apart: works on a Circular Parabola, an Inverse Star and a Regular Polygon (no page errors).
-- Inverse Star and Regular Polygon: after the centre handle moves, the object's midpoint is the same point.
+Checked in the app by Claude (one-off checks, not the saved tests): a rectangle turned into a polygon keeps its outline through the four corner handles; break apart works on a Circular Parabola, an Inverse Star and a Regular Polygon; after the centre handle moves, the object's midpoint is the same point. Not checked in the app: the container's dashed box, the Line's Rotate, and break apart on Regular Pursuit and Circular Parabola (Multi). Those are the hand checks below.
 
-Not checked in the app (see the hand checks):
-- The container's dashed grey box, the Line's two ends and Rotate, and Break apart on Regular Pursuit and Circular Parabola (Multi).
-
-Hand checks for Barry in the app (not yet done):
-- H16-1: insert a Polygon: it is regular; drag a corner; change Sides: corners are added or removed at the end, and a moved polygon never goes back to regular.
-- H16-2: insert a Line from the template: it starts at (200, 200) with its middle computed; change Rotate: the line turns.
-- H16-3: insert a rectangle, untick Rectangular: it becomes a polygon with the same corners, and its outline runs through all four corners.
-- H16-4: insert a container: a dashed grey box shows round its contents, dimmed; Final output shows no box.
-- H16-5: Figures, Break apart on a Circular Parabola (Multi) and on a Regular Pursuit: each splits into pieces.
-- H16-6: Inverse Star with Bisector guide ticked: drag its centre handle: the bisectors follow the centre.
-- H16-7: Figures, Break apart on an Inverse Star: the centre guide appears at the centre handle.
+- [ ] Insert Object > Shapes > Polygon: it is regular. Drag a corner; change Sides: corners are added or removed at the end, and a moved polygon never goes back to regular. (H16-1)
+- [ ] Template..., Artifacts, Line: it starts at (200, 200) with its middle computed. Change Rotate: the line turns. (H16-2)
+- [ ] Insert Object > Shapes > Rectangle, untick Rect.: it becomes a polygon with the same corners, and its outline runs through all four corners. (H16-3)
+- [ ] Insert Object > Container: a dashed grey box shows round its contents, dimmed. Final output shows no box. (H16-4)
+- [ ] Figures, Break apart on a Circular Parabola (Multi), then on a Regular Pursuit: each splits into pieces. (H16-5)
+- [ ] Inverse Star with Bisector guide ticked: drag its centre handle: the bisectors follow the centre. (H16-6)
+- [ ] Figures, Break apart on an Inverse Star: the centre guide appears at the centre handle. (H16-7)
 
 ## Added Items
 

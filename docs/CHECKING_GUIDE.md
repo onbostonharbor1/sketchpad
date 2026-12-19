@@ -1,5 +1,10 @@
 # Checking guide
 
+Status note, 18 December 2026: the list was rewritten and renumbered. Its sections now run 1 to 8 and its container checks
+are CN1 to CN11 (they were C1 to C9, which clashed with the category checks in section 19). The checks of 17 and 18 December
+have their long form in section 21 below. The list's section numbers still do not match this guide's; search for the id.
+The branch in use for these checks is `claude/array-welds`.
+
 Barry, 5 November 2026; revised 28 November 2026, when every line was checked against the app on claude/tier-a;
 added to 4 December 2026. Status note, 14 December 2026: this is the long form of Home > To Do as it stood in early
 December. Since then the list has been reworked: a ticked line is removed, so most of the ids in this guide (135 of 203 on 14 December)
@@ -822,3 +827,47 @@ The steps for U1–U4, P1–P6, X1, R1–R5, W2–W6, T1 and T2 (To Do section 5
 any change to a figure; points mode is gone; a click on a nail puts a green point there; right-click where two layers'
 lines cross welds them; a weld disc is selected by a click, removed with Delete and slid along a line by dragging; any
 layer's handle can be grabbed; template layers show as letters.
+
+## 21. Checks of 17 and 18 December: rectangles, Insert Figure, containers, and the polygon and centre work
+
+Not run by Claude against the saved tests; the one-off checks Claude made are listed on the To Do line before each group.
+
+**H15-2.** Insert Object > Shapes > Rectangle. Set its **Rotation (°)** slider to about 30. Caption **v** > Save As..., give it a name. Close the figure, then open the saved figure. *See:* the rectangle is in the same place and at the same angle.
+
+**H15-6.** Commands > **Insert Figure...** (in the Commands panel above Archive). *See:* a card for each category, with the saved figures under it. Click a figure's card. *See:* it appears in your figure as one container.
+
+**CN1.** Insert Object > Container > choose a saved figure. *See:* one layer, sealed, with its contents drawn where the figure puts them. 
+
+**CN2.** Insert the same saved figure again. *See:* two containers. Enter one (right-click its number > Enter container) and add a line. Leave, and enter the other. *See:* the new line is only in the first.
+
+**CN3.** Choose a container's layer number. *See:* the three sliders (rotate, move, size) act on the whole container. Choose another layer: the sliders do nothing to the container.
+
+**CN4.** Right-click the container's number > Enter container. *See:* its contents alone. Add a line, then Leave container. *See:* back in the figure, and the container holds the new line.
+
+**CN5.** Make a change inside a container, then press Ctrl+Z. *See:* only the change inside is taken back. Insert a container, make a change outside, then press Ctrl+Z twice. *See:* the outside change goes, then the insert of the container.
+
+**CN6.** Enter a container, insert a second container there, and enter that one. Leave, then Leave again. *See:* back at the outer figure.
+
+**CN7.** Select a container. *See:* a dashed grey box round its contents, always shown and dimmed. Rotate it with its slider. *See:* the box turns with it. (The centroid is not shown; it was not built.)
+
+**CN8.** Insert a Line and a container so that one end of the line lies near the container's top side. Right-click on that side, near the line's end. *See:* the line's end welds to the box.
+
+**CN9.** With the weld from CN8 in place, move the container with its slider. *See:* the welded line end moves with it.
+
+**CN10.** Change something inside the container (add a line). *See:* the box grows or shrinks to take it in, and the welded line stays welded.
+
+**CN11.** Not built, so expect a refusal. Try a weld from a line outside to a point inside a container. *See:* nothing happens, or the click is refused. Report it if anything else happens.
+
+**H16-1.** Insert Object > Shapes > Polygon. *See:* a regular polygon. Drag one corner; the polygon is no longer regular. Change **Sides**: corners are added or removed at the end. A moved polygon never goes back to regular.
+
+**H16-2.** Template... > Artifacts > Line. *See:* a line from (200, 200), with its middle point computed. Change **Rotate**. *See:* the line turns about its middle.
+
+**H16-3.** Insert Object > Shapes > Rectangle. Untick **Rect.**. *See:* a polygon with the same four corners, and its outline runs through all four corner handles. (Checked once by Claude in the app.)
+
+**H16-4.** Insert Object > Container, then Caption **v** > Final. *See:* the container's contents, and no dashed box. Back in Show All: the dashed grey box is there, dimmed.
+
+**H16-5.** Figures: Insert Object > Curve stitch > Circular Parabola (Multi). Right-click its layer number > Break apart. *See:* the object splits into pieces. Repeat with Insert Object > Pursuit. (Break apart on Circular Parabola, Inverse Star and Regular Polygon was checked by Claude; these two were not.)
+
+**H16-6.** Insert Object > Shapes > Inverse Star. Tick **Bisector guide** in its controls. *See:* bisector lines through its centre. Drag its centre handle (the red dot at the middle). *See:* the bisectors move with the centre.
+
+**H16-7.** Break apart on an Inverse Star. *See:* the centre guide appears at the centre handle.
