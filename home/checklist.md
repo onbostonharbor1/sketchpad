@@ -40,7 +40,7 @@ Not built yet:
 
 Checked in the app by Claude (one-off checks, not the saved tests): a rectangle turned into a polygon keeps its outline through the four corner handles; break apart works on a Circular Parabola, an Inverse Star and a Regular Polygon; after the centre handle moves, the object's midpoint is the same point. Not checked in the app: the container's dashed box, the Line's Rotate, and break apart on Regular Pursuit and Circular Parabola (Multi). Those are the hand checks below.
 
-- [ ] Insert Object > Shapes > Polygon: it is regular. Drag a corner; change Sides: corners are added or removed at the end, and a moved polygon never goes back to regular. (H16-1)
+- [ ] Insert Object > Shapes > Polygon: Regular is ticked. Drag a corner: the whole polygon moves and stays regular. Change Sides while it is ticked: the regular polygon is rebuilt with that many corners. Untick Regular, then drag a corner: only that corner moves, and its two sides follow. Then Regular is greyed and cannot be ticked, and Sides is greyed while Regular is unticked. (H16-1, changed by Build 4)
 - [ ] Template..., Artifacts, Line: it starts at (200, 200) with its middle computed. Change Rotate: the line turns. (H16-2)
 - [ ] Insert Object > Shapes > Rectangle, untick Rect.: it becomes a polygon with the same corners, and its outline runs through all four corners. (H16-3)
 - [ ] Insert Object > Container: a dashed grey box shows round its contents, dimmed. Final output shows no box. (H16-4)
@@ -51,6 +51,10 @@ Checked in the app by Claude (one-off checks, not the saved tests): a rectangle 
 - [ ] **Figures**: Template... (beneath Insert Object) opens a panel with frames Guides and Artifacts, then one frame per saved-template category. Click Ruler: a ruler guide is inserted. (W19-2)
 - [ ] **Figures**: Insert a Rectangle template (Template..., Artifacts), then Rotate it with its sliders: its centre stays where it was. Scale it: the centre stays. (W19-3)
 - [ ] **Figures**: the Show Templates checkbox is in place of Show All's guide hiding, Final's template hiding and Template lines. Unticked, a template still shows while you edit, and is hidden in Show All, Final and printing. Ticked, it shows in all of them. (W19-4)
+- [ ] **Figures**: a Parabola from Insert Object: drag its midpoint: only its own arm moves. A Parabola from the command bar has its corner welded: dragging the midpoint moves both arms together. Delete removes that weld; the next midpoint drag then moves only one arm. (W19-7)
+- [ ] **Figures**: Insert Object opens with no large picture at its top. Its pictures are the size the Categories tab shows: change that size, then reopen the panel, and the pictures follow. (W19-8)
+- [ ] **Figures**: Template... > Guides > Alignment grid, chosen twice: one grid is in the figure, not two. (W19-9)
+- [ ] **Figures**: Template... > the test category > test: the template inserts with no error, its container arrives as a container layer, and its four welds arrive with it. (W19-10)
 
 ## 4. Object Creation
 
