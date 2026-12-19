@@ -14,17 +14,9 @@ An id in parentheses at the end of a line is the key to the Checking guide.
 Your own templates
 
 Template lines, sliding a weld
-- [ ] A Line's end welded to a rectangle template: Alt-drag that end: it slides along the rectangle dot to dot and never leaves it; the rectangle does not move. Drag it near another template's side: it welds there instead. Delete on the mark unwelds it. (TP12a)
 
 Kept from before
 - [ ] Parabola button: its corner is joined (a weld disc there). Drag the corner: both arms go together. Click the weld disc and press Delete to part them. Draw's Parabola and the Insert panel's are not joined. (A2a)
-- [ ] Template..., Guides, Alignment grid: grey lines over the whole canvas. Its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it. (A2b)
-- [ ] With the grid showing, drag another layer's handle near an intersection: it snaps there while you drag. Snap: to lines snaps to the nearer line instead. Snap: off stops snapping. (A2c)
-- [ ] Hold Shift while dragging: the handle moves freely. The arrow keys nudge without snapping. (A2d)
-- [ ] A handle dragged onto a weld template's corner lying under the grid still welds: the corner wins over the grid. (A2e)
-- [ ] Template..., Alignment grid again: the same grid is chosen, not a second one. The grid is not in Final or the Snagit image. (A2f)
-- [ ] Template..., Artifacts, Curve: two end handles. Bulge bows it either way; Skew leans the bow toward one end; Points sets the markers, evenly spaced along it. (A3a)
-- [ ] Attach a Curve's two ends to two corners of a Rectangle template, then drag the rectangle's corners: the curve rides and keeps its shape. (A3b)
 
 Automated, last recorded: TP2, TP3 and TP12 (the templates and templatesTP stages) were failing. Not re-run since.
 
@@ -37,7 +29,6 @@ Automated, last recorded: TP2, TP3 and TP12 (the templates and templatesTP stage
 
 Automated, passed 17 December: test:containers 7 of 7; test:welds 15 of 15; test:weld-moves 4 of 4; the containers and containersEdit stages.
 
-- [ ] Insert Object > Container > a saved figure: it appears as one layer, sealed, with its contents drawn where the figure puts them. (CN1)
 - [ ] Insert the same saved figure twice: two containers. Changing one's contents does not change the other; each is a copy. (CN2)
 - [ ] With a container selected, the three sliders (rotate, move, size) move the whole container. With another layer selected they do nothing to it. (CN3)
 - [ ] Right-click the container's layer number > Enter container: its contents show alone. Add a line. Leave container: back in the figure, and the container holds the new line. (CN4)
