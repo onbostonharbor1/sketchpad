@@ -16,7 +16,27 @@
    ============================================================ */
 
 import { STITCHES, upgradeOldStitch, ringDraw } from "/draw/ringShared.js";
-import { alongCorners, regularCorners }          from "/draw/curves.js";
+import { regularCorners }                       from "/draw/curves.js";
+
+/* pointsWithCorners(corners, n): about n points round the closed outline, and every corner among them (19 December:
+   alongCorners could step over a corner, so the drawn outline cut past the handles). Each side gets its corner, then
+   the points between that share its length. */
+function pointsWithCorners(corners, n) {
+  const count = Math.max(corners.length, Math.round(n));
+  const sides = corners.map((a, i) => [a, corners[(i + 1) % corners.length]]);
+  const lengths = sides.map(([a, b]) => Math.hypot(b.x - a.x, b.y - a.y));
+  const total = lengths.reduce((s, l) => s + l, 0) || 1;
+  const out = [];
+  sides.forEach(([a, b], i) => {
+    out.push({ x: a.x, y: a.y });
+    const between = Math.max(0, Math.round(count * lengths[i] / total) - 1);
+    for (let j = 1; j <= between; j++) {
+      const f = j / (between + 1);
+      out.push({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
+    }
+  });
+  return out;
+} // end pointsWithCorners
 
 window.drawRegistry_polygon = {
   name:        "Polygon",
@@ -84,7 +104,7 @@ window.drawRegistry_polygon = {
   /* draw: the points round the outline (steps of them), then the outline and stitch lines (ringDraw). */
   draw() {
     const p = this.params;
-    ringDraw(p, alongCorners(p.points, Number(p.steps) || 3), true);
+    ringDraw(p, pointsWithCorners(p.points, Number(p.steps) || 3), true);
   }
 };
 
