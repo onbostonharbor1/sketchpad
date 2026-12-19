@@ -34,6 +34,7 @@ Standing rules (Barry):
 21. Yes. Break-apart pieces move as one while the rigid-move checkbox is ticked. Built (f98a0d7).
 22. Yes. Delete the Test Error Badge. Already satisfied on punch-list.
 23. Yes. Alt-drag as described. No change needed.
+24. Sealed template Rotate and Scale sliders turn and size the layer about its centroid, so the layer stays in place (option 1, 19 December). Reproduced: the Rotate slider turns about the drawing origin, moving the centre. Not built.
 
 ## Not in the current build
 
