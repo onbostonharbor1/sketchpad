@@ -519,7 +519,7 @@ function discOnHandle(tabState, layerIndex, h) {
    of "layer:handle" strings to pass over. The alignment grid's origin is
    never a target.
 ------------------------------------------------------------ */
-function findDropTarget(tabState, layerIndex, h, at, skip = null, from = null) {
+function findDropTarget(tabState, layerIndex, h, at, skip = null) {
   const figure    = tabState.figure;
   const instances = tabState.instances || [];
 
@@ -532,9 +532,6 @@ function findDropTarget(tabState, layerIndex, h, at, skip = null, from = null) {
       if (li === layerIndex && hi === h) return;
       if (skip && skip.has(li + ":" + hi)) return;
       const c = applyTransform(layer.transform || null, pt);
-      // A handle of the same layer that sat at the drag's start is the handle's own
-      // partner (a parabola's corner): it is not a drop target (item 6).
-      if (from && li === layerIndex && Math.hypot(c.x - from.x, c.y - from.y) <= uiState.figures.snapRadius) return;
       const d = Math.hypot(c.x - at.x, c.y - at.y);
       if (d <= best) { best = d; target = { layer: li, h: hi, x: c.x, y: c.y }; }
     });
@@ -586,7 +583,7 @@ function travellingHandles(tabState, layerIndex, h) {
    template's outline or attach point welded too; templates attach by
    right-click now, like everything else.)
    ============================================================ */
-export function weldHandleDrop(tabId, layerIndex, h, { alt = false, from = null } = {}) {
+export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
@@ -600,9 +597,8 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false, from = null 
   const xform   = figure.layers[layerIndex]?.transform || null;
   const dropped = applyTransform(xform, own);
 
-  // 1. What it was dropped on: another handle. from: where the drag began, so a
-  //    corner dropped back at its own coinciding partner does not weld (item 6).
-  const target = findDropTarget(tabState, layerIndex, h, dropped, null, from);
+  // 1. What it was dropped on: another handle.
+  const target = findDropTarget(tabState, layerIndex, h, dropped);
   if (!target) return null;
   // Two templates are never welded together (TP2), and a guide never (TP3).
   const roleOf = (li) => figure.layers[li]?.role;

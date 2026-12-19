@@ -1,20 +1,18 @@
 /* tests/stages/dec19.mjs
    ------------------------------------------------------------
-   One stage of the tab-switch test (npm run test:stage -- dec19). Checks the
-   six items built on 19 December (docs/WORKLIST.md, the build of that day):
+   One stage of the tab-switch test (npm run test:stage -- dec19). Checks items 1 to 4
+   items built on 19 December (docs/WORKLIST.md, Build 2):
      1  a sealed template's Rotate and Scale keep its centroid where it is
      2  Insert Object is the one insert button; the Insert Object menu is gone
      3  Template... is a button beneath it; its panel has Guides, Artifacts and
         one frame per saved-template category
      4  one Show Templates checkbox replaces Show All's guide hiding, Final's
         template hiding and Template lines
-     5  a line welded to a rectangle template moves only its welded end when the
-        rectangle's corner moves; the line itself does not move whole
-     6  a parabola's corner dropped back at its own partner does not weld
+     (items 5 and 6 were backed out on 19 December; their checks are removed)
    Starts and ends on the Figures tab; leaves nothing behind.
    ------------------------------------------------------------ */
 
-export const title = "dec19: worklist items 1 to 6 (19 December)";
+export const title = "dec19: worklist items 1 to 4 (19 December)";
 
 /* run: t is { page, problems, newFigure } from the runner. */
 export async function run({ page, problems, newFigure }) {
@@ -97,79 +95,6 @@ export async function run({ page, problems, newFigure }) {
   if (!sealed.sealed)   say("the inserted rectangle is not sealed, so item 1 was not tested");
   if (sealed.d1 > 0.5)  say("rotating a sealed template moved its centroid by " + sealed.d1.toFixed(1) + " px (item 1)");
   if (sealed.d2 > 0.5)  say("scaling a sealed template moved its centroid by " + sealed.d2.toFixed(1) + " px (item 1)");
-
-  // Item 5: a line welded to a rectangle corner; the corner moves; only the welded end moves.
-  const frame = await page.evaluate(async () => {
-    const wm  = await import("/ui/figures/figureWeldMove.js");
-    const wl  = await import("/ui/figures/figureWelds.js");
-    const lay = await import("/ui/figures/figureLayers.js");
-    const draw = await import("/ui/figures/figureDraw.js");
-    const tr  = await import("/draw/drawTransform.js");
-    const st  = (await import("/ui/uiState.js")).uiState;
-    const tab = st.figures.activeSubtab;
-    const f   = st.figures.tabs[tab].figure;
-    const rect = f.layers.findIndex((l) => l.role === "template");
-    const corner0 = tr.applyTransform(f.layers[rect].transform, st.figures.tabs[tab].instances[rect].params.points[0]);
-    lay.insertLayer(tab, "drawLine");
-    const line = f.layers.length - 1;
-    const lineInst = st.figures.tabs[tab].instances[line];
-    lineInst.params.points[0].x = corner0.x;   // object space: the line's transform is the identity
-    lineInst.params.points[0].y = corner0.y;
-    draw.redrawFigure(tab);
-    wl.weldHandleDrop(tab, line, 0);
-    const welds0 = (f.welds || []).length;
-    const before = { tx: f.layers[line].transform?.tx || 0, ty: f.layers[line].transform?.ty || 0,
-                     angle: f.layers[line].transform?.angle || 0, end: { ...lineInst.params.points[1] } };
-    // Move the rectangle's corner 0 by 40 px across, as a handle drag does, and let the welds follow.
-    const snap = wm.snapshotWeldMembers(f, rect);
-    const rp = st.figures.tabs[tab].instances[rect].params.points[0];
-    rp.x += 40;
-    st.figures.tabs[tab].instances[rect].update(st.figures.tabs[tab].instances[rect].params);
-    wm.followOrStop(tab, rect, snap, null, 0);
-    draw.redrawFigure(tab);
-    const after = { tx: f.layers[line].transform?.tx || 0, ty: f.layers[line].transform?.ty || 0,
-                    angle: f.layers[line].transform?.angle || 0, end: { ...lineInst.params.points[1] } };
-    const welded = tr.applyTransform(f.layers[line].transform, lineInst.params.points[0]);
-    const want   = tr.applyTransform(f.layers[rect].transform, st.figures.tabs[tab].instances[rect].params.points[0]);
-    return { welds0, before, after, gap: Math.hypot(welded.x - want.x, welded.y - want.y) };
-  });
-  if (frame.welds0 !== 1) say("the line did not weld to the rectangle corner (" + frame.welds0 + " welds) (item 5 setup)");
-  else {
-    if (frame.after.tx !== frame.before.tx || frame.after.ty !== frame.before.ty || frame.after.angle !== frame.before.angle)
-      say("the whole line moved when only its welded end should (item 5)");
-    if (Math.hypot(frame.after.end.x - frame.before.end.x, frame.after.end.y - frame.before.end.y) > 0.5)
-      say("the line's free end moved (item 5)");
-    if (frame.gap > 1.5) say("the welded end is " + frame.gap.toFixed(1) + " px from the rectangle corner (item 5)");
-  }
-
-  // Item 6: a corner dragged and dropped back on its own partner welds nothing.
-  await page.evaluate(async () => {
-    const lay = await import("/ui/figures/figureLayers.js");
-    const st  = (await import("/ui/uiState.js")).uiState;
-    lay.insertLayer(st.figures.activeSubtab, "parabola");
-  });
-  await page.waitForTimeout(300);
-  const corner = await page.evaluate(async () => {
-    const st = (await import("/ui/uiState.js")).uiState;
-    const tab = st.figures.activeSubtab;
-    const p = st.figures.tabs[tab].instances[st.figures.tabs[tab].figure.layers.length - 1].params.points[1];
-    return { x: p.x, y: p.y, welds: (st.figures.tabs[tab].figure.welds || []).length };
-  });
-  const c = await page.evaluate(([x, y]) => {
-    const cv = window.drawCanvas, r = cv.getBoundingClientRect();
-    return [r.left + x * r.width / cv.width, r.top + y * r.height / cv.height];
-  }, [corner.x, corner.y]);
-  await page.mouse.move(c[0], c[1]);
-  await page.mouse.down();
-  await page.mouse.move(c[0] + 4, c[1] + 2, { steps: 4 });
-  await page.mouse.move(c[0], c[1], { steps: 4 });
-  await page.mouse.up();
-  await page.waitForTimeout(300);
-  const cornerWelds = await page.evaluate(async () => {
-    const st = (await import("/ui/uiState.js")).uiState;
-    return (st.figures.tabs[st.figures.activeSubtab].figure.welds || []).length;
-  });
-  if (cornerWelds !== corner.welds) say("dropping a parabola corner on its own partner made " + (cornerWelds - corner.welds) + " weld(s) (item 6)");
 
   for (const i of issues) problems.push("[dec19] " + i);
 }

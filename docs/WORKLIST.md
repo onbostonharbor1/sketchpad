@@ -11,7 +11,9 @@ Standing rules (Barry):
 
 ## Items (open)
 
-None. Items 1 to 6 were built on 19 December (Build 2); item 7 moved to the checklist, section 3.
+1. Figures: a parabola's two arms are joined by the handles, not by a weld. writeTargets (ui/figures/figureWeldMove.js) treats every pair of handles at one spot as one corner and copies a moved corner onto the other, so: an object-inserted parabola's arms move together when one midpoint is dragged, and a command-bar parabola's arms stay together after its weld is deleted (Delete removes the weld, then the next drag still moves both arms). Fix: tie handles only where a weld joins them on the same layer. Checks: an object-inserted parabola's midpoint drag moves only its own arm; a command-bar parabola keeps its corner joined while welded, and its arms separate after Delete. Replaces the fixes backed out on 19 December (Build 2, items 5 and 6). Not built.
+
+2. Figures: Insert Object panel. Remove the top area that shows the object you pointed at (the large preview). Show the pictures at the size they have on the Categories tab. Not built.
 
 ## Not in the current build
 

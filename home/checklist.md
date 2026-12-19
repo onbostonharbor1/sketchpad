@@ -77,8 +77,6 @@ Checked in the app by Claude (one-off checks, not the saved tests): a rectangle 
 - [ ] Figures: Template... (beneath Insert Object) opens a panel with frames Guides and Artifacts, then one frame per saved-template category. Click Ruler: a ruler guide is inserted. (W19-2)
 - [ ] Figures: Insert a Rectangle template (Template..., Artifacts), then Rotate it with its sliders: its centre stays where it was. Scale it: the centre stays. (W19-3)
 - [ ] Figures: the Show Templates checkbox is in place of Show All's guide hiding, Final's template hiding and Template lines. Unticked, a template still shows while you edit, and is hidden in Show All, Final and printing. Ticked, it shows in all of them. (W19-4)
-- [ ] Figures: a line welded to a rectangle corner. Drag the rectangle's corner: only the welded end of the line moves; the line itself does not move. (W19-5)
-- [ ] Figures: Insert Object, choose Parabola. Drag one corner handle a few pixels and back to where it started: no weld appears. Press the Parabola button instead: its corner is welded, and Delete removes that weld. (W19-6)
 
 
 ## 7. Version 1.0 Code

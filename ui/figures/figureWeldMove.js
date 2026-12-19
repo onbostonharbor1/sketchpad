@@ -293,19 +293,15 @@ export function snapshotWeldMembers(figure, layerIndex) {
    weld still out of place then is left broken; nothing is refused.
    before: each welded point's spot before the change ({ n -> {x, y} }).
    ------------------------------------------------------------ */
-/* attachedFrames(figure, layerIndex): the frames (templates) that a layer is welded to,
-   as a Set of layer numbers. A layer rides a frame only when the frame itself moved
-   whole (worklist item 5, 19 December); the frame never follows the layer (15 December). */
-function attachedFrames(figure, layerIndex) {
-  const frames = new Set();
+/* attachedToFrame(figure, layerIndex): a layer welded to a frame (a template) by any
+   point. Such a layer rides its frame: it moves whole, and the frame never follows (15 December). */
+function attachedToFrame(figure, layerIndex) {
   for (const weld of figure.welds || []) {
-    if (!weld.members.some((m) => m.layer === layerIndex)) continue;
-    for (const m of weld.members) {
-      if (m.layer !== layerIndex && isFrame(figure, m.layer)) frames.add(m.layer);
-    }
+    const onLayer = weld.members.some((m) => m.layer === layerIndex);
+    if (onLayer && weld.members.some((m) => m.layer !== layerIndex && isFrame(figure, m.layer))) return true;
   }
-  return frames;
-} // end attachedFrames
+  return false;
+} // end attachedToFrame
 
 /* rideDelta(figure, layerIndex, solved): the one translation every welded point of the layer
    needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
@@ -361,7 +357,7 @@ function recordBroken(tabState, wholeMoved) {
   return [...keys].filter((k) => !old.has(k));
 } // end recordBroken
 
-function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null, frameWhole = new Set() } = {}) {
+function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null } = {}) {
   const figure = tabState.figure;
   const wholeMoved = new Set(moved);                   // layers that move whole in this change
   refreshPoints(tabState);
@@ -409,10 +405,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     if (!fix) break;
 
     const { n, p, want } = fix;
-    // Rides only when a frame it is welded to moved whole in this change (frameWhole).
-    // A weld slid along a rectangle, or a rectangle corner dragged, does not move the line whole.
-    const ridesFrame = [...attachedFrames(figure, p.layer)].some((f) => frameWhole.has(f));
-    if (!wholeMoved.has(p.layer) && ridesFrame && rideDelta(figure, p.layer, solved)) {
+    if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
       wholeMoved.add(p.layer);
       const d = rideDelta(figure, p.layer, solved);
@@ -463,10 +456,10 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
    layer's welded points (a handle drag, a turn, a move), the welds follow.
    snapshot: snapshotWeldMembers taken before the change.
    ------------------------------------------------------------ */
-export function propagateAfterChange(tabId, layerIndex, snapshot, frameWhole = new Set()) {
+export function propagateAfterChange(tabId, layerIndex, snapshot) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !snapshot || !snapshot.size) return;
-  settle(tabState, snapshot, { frameWhole });
+  settle(tabState, snapshot);
   redrawFigure(tabId);
 } // end propagateAfterChange
 
@@ -486,11 +479,8 @@ export function startStep(figure) {
    the welds follow. Nothing is stopped or put back (the array model never
    refuses a move). Returns "" for the callers that show a note.
    ------------------------------------------------------------ */
-export function followOrStop(tabId, layerIndex, snapshot, start, h) {
-  // A whole-layer move (no handle index) moves the layers whole: a frame moved this way
-  // carries the layers attached to it (item 5).
-  const moved = Number.isInteger(h) ? new Set() : new Set([].concat(layerIndex));
-  propagateAfterChange(tabId, layerIndex, snapshot, moved);
+export function followOrStop(tabId, layerIndex, snapshot) {
+  propagateAfterChange(tabId, layerIndex, snapshot);
   return "";
 } // end followOrStop
 
