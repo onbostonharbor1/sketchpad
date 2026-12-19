@@ -1476,13 +1476,6 @@
   "stable": true,
   "picture": "draw_polygon.png"
  },
- "draw:quadrilateral": {
-  "lines": 40,
-  "fingerprint": "d3f24eb7cd0f854f",
-  "error": "",
-  "stable": true,
-  "picture": "draw_quadrilateral.png"
- },
  "draw:radiate": {
   "lines": 22,
   "fingerprint": "f6fc711613b2b80e",

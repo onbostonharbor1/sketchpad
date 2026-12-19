@@ -537,18 +537,4 @@ export function setLayerVisible(tabId, index, visible) {
 
 // end figureLayers.js
 
-/* convertRectangleToQuadrilateral(tabId, index)
-   R2 (17 December): a rectangle whose Rectangular box is unticked becomes a
-   quadrilateral. Same corners, same layer number, no rules on the corners.
-   Returns true if the layer was converted. */
-export function convertRectangleToQuadrilateral(tabId, index) {
-  const tabState = uiState.figures.tabs[tabId];
-  const layer = tabState?.figure?.layers?.[index];
-  if (!layer || layer.id !== "rectangle") return false;
-  const old = layer.params;
-  layer.id = "quadrilateral";
-  layer.params = { points: structuredClone(old.points), steps: old.steps, color: old.color, lineWidth: old.lineWidth };
-  rebuildInstances(tabId);
-  return true;
-}
 

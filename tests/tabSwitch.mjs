@@ -2222,7 +2222,7 @@ const curveOptions = panelGroups[1]?.keys || [];
 const titles = panelGroups.map((g) => g.title);
 const later  = panelGroups.slice(2).flatMap((g) => g.keys);
 if (captionShapes.length || titles[0] !== "Shapes" || titles[1] !== "Curves" || titles.includes("Other objects") || titles.length < 4
-    || JSON.stringify(panelGroups[0].keys) !== '["ellipse","polygon","quadrilateral","rectangle"]'
+    || JSON.stringify(panelGroups[0].keys) !== '["ellipse","polygon","rectangle"]'
     || later.some((k) => panelGroups[0].keys.includes(k) || curveOptions.includes(k))) {
   problems.push("[insert panel groups] " + JSON.stringify({ captionShapes, panelGroups }));
 }

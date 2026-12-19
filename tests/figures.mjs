@@ -109,15 +109,15 @@ await newFigure();
 await insertLine();
 check("a figure with a line is in the saved-file layout", (await formatProblems()).length === 0, JSON.stringify(await formatProblems()));
 
-// 7b. R2: a rectangle with Rectangular unticked becomes a quadrilateral with the same four corners.
+// 7b. R2 (18 December): a rectangle with Rectangular unticked stays a rectangle; no quadrilateral is made.
 await newFigure();
 await page.evaluate(async () => { const m = await import("/ui/figures/figureLayers.js");
   m.insertLayer(uiState.figures.activeSubtab, "rectangle", { params: { points: [{x:250,y:250},{x:550,y:250},{x:550,y:430},{x:250,y:430}], rotate: 0, rectangular: true, square: false, steps: 10, color: "#0044cc" } }); });
 await page.waitForTimeout(300);
 await page.locator("#action label", { hasText: "Rectangular" }).click().catch(() => {});
 await page.waitForTimeout(400);
-const r2 = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; return { id: t.figure.layers[0].id, corners: t.instances[0].params.points.map((q) => [Math.round(q.x), Math.round(q.y)]) }; });
-check("R2: unticked Rectangular makes a quadrilateral with the same corners", r2.id === "quadrilateral" && JSON.stringify(r2.corners) === "[[250,250],[550,250],[550,430],[250,430]]", JSON.stringify(r2));
+const r2 = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; return { id: t.figure.layers[0].id }; });
+check("R2: unticked Rectangular keeps the layer a rectangle", r2.id === "rectangle", JSON.stringify(r2));
 
 // 7c. C-weld and C-move (17 December): a point on a container's box stays welded to a line's end when the
 // container moves, and the line end moves with it.

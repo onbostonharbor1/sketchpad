@@ -539,6 +539,21 @@ function drawLine(arg1, arg2, arg3 = "blue", arg4 = 1) {
 /////////////////////////////////////////////////////////////////
 // midpoint
 /////////////////////////////////////////////////////////////////
+/* rectangleCornersFromPair(a, b, angle): the four corners of a rectangle from two opposite corners a and b and the
+   angle of its sides (degrees). The sides run at the angle; a and b are split into the two side vectors, then the
+   corners are set out in order. Moved here from drawRegistry/shapes/rectangle.js (18 December). */
+export function rectangleCornersFromPair(a, b, angle) {
+  const rad = (angle * Math.PI) / 180;
+  const u = { x: Math.cos(rad), y: Math.sin(rad) };    // along one side
+  const w = { x: -Math.sin(rad), y: Math.cos(rad) };   // along the other
+  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  const half = { x: (b.x - a.x) / 2, y: (b.y - a.y) / 2 };
+  const hu = half.x * u.x + half.y * u.y;
+  const hw = half.x * w.x + half.y * w.y;
+  const at = (su, sw) => ({ x: mid.x + su * hu * u.x + sw * hw * w.x, y: mid.y + su * hu * u.y + sw * hw * w.y });
+  return [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)];
+}
+
 /* midpoint: the point half way between a and b. */
 function midpoint(a, b) {
     return new Point((a.x + b.x)/2, (a.y + b.y)/2);

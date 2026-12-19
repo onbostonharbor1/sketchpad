@@ -17,24 +17,10 @@
    ============================================================ */
 
 import { StringThing }                 from "/classes/classes.js";
-import { drawRectangle, fitRectangle, movedCorner, rectanglePieces } from "/draw/drawRegular.js";
+import { drawRectangle, fitRectangle, movedCorner } from "/draw/drawRegular.js";
 import { rotated }                     from "/draw/shapers.js";
-import { midpoint }                    from "/draw/drawUtilities.js";
+import { midpoint, rectangleCornersFromPair } from "/draw/drawUtilities.js";
 
-
-// The four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).
-// The sides run at the angle; a and b are split into the two side vectors, then the corners are set out in order.
-function rectangleCornersFromPair(a, b, angle) {
-  const rad = (angle * Math.PI) / 180;
-  const u = { x: Math.cos(rad), y: Math.sin(rad) };    // along one side
-  const w = { x: -Math.sin(rad), y: Math.cos(rad) };   // along the other
-  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-  const half = { x: (b.x - a.x) / 2, y: (b.y - a.y) / 2 };
-  const hu = half.x * u.x + half.y * u.y;
-  const hw = half.x * w.x + half.y * w.y;
-  const at = (su, sw) => ({ x: mid.x + su * hu * u.x + sw * hw * w.x, y: mid.y + su * hu * u.y + sw * hw * w.y });
-  return [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)];
-}
 
 window.drawRegistry_rectangle = {
   name:        "Rectangle",
@@ -80,9 +66,6 @@ window.drawRegistry_rectangle = {
     this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
   },
 
-  // A weld drag on a corner moves the whole rectangle when Rectangular is ticked (the object's rule).
-  movesWhole(p) { return p.rectangular !== false; },
-
   update() {
     const p = this.params;
     const angle = Number(p.rotate) || 0;
@@ -93,8 +76,6 @@ window.drawRegistry_rectangle = {
       this.turnedTo = angle;
     }
     const keepRight = p.rectangular !== false || p.square;   // unset (older saves) counts as ticked; square implies right angles
-    // R2 (17 December): unticked, the shape is no longer a rectangle; the figure swaps it for a quadrilateral.
-    if (!keepRight) this.justBecameFree = true;
     if (keepRight && (moved >= 0 || p.square)) fitRectangle(p.points, moved >= 0 ? moved : 2, angle, p.square);
     // The stored pair follows the corners: corner 0 and corner 2 are always opposite.
     p.a = { x: p.points[0].x, y: p.points[0].y };
@@ -104,11 +85,6 @@ window.drawRegistry_rectangle = {
 
   draw() {
     drawRectangle(new StringThing(this.params));
-  },
-
-  /* decompose() (Figures, Break apart): the four sides as Lines that weld at the corners. */
-  decompose() {
-    return rectanglePieces(new StringThing(this.params));
   }
 };
 

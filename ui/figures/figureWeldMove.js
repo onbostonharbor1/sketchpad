@@ -527,14 +527,20 @@ export function movesAsWhole(tabState, layerIndex) {
   const layer = tabState.figure.layers[layerIndex];
   if (!layer) return false;
   const instance = tabState.instances?.[layerIndex];
-  if (declaresWhole(instance)) return instance.movesWhole(instance.params);
+  if (declaresWhole(instance)) return WHOLE_RULE[instance.id](instance.params);
   return layer.rigid !== false;
 } // end movesAsWhole
 
-/* declaresWhole(instance): the object has its own rule for moving whole on a weld drag
-   (its movesWhole method, e.g. a rectangle's Rectangular box). Objects without one follow the layer's Rigid flag. */
+/* WHOLE_RULE: the objects with their own rule for moving whole on a weld drag, by registry id (18 December: this
+   was a movesWhole method on each object, which the draw registry does not carry). A rectangle moves whole when
+   Rectangular is ticked (Barry, 15 December). Objects not listed follow the layer's Rigid flag. */
+const WHOLE_RULE = {
+  rectangle: (p) => p.rectangular !== false
+};
+
+/* declaresWhole(instance): the object has its own rule in WHOLE_RULE. */
 export function declaresWhole(instance) {
-  return typeof instance?.movesWhole === "function";
+  return !!instance && typeof WHOLE_RULE[instance.id] === "function";
 } // end declaresWhole
 
 

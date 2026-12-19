@@ -457,11 +457,6 @@ function sidePieces(thing, corners) {
   });
 } // end sidePieces
 
-/* rectanglePieces: Break apart for Rectangle: its four sides as Lines (sidePieces). */
-function rectanglePieces(thing) {
-  return sidePieces(thing, thing.points);
-} // end rectanglePieces
-
 
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
 /* regularPolygonSides: the arms a regular polygon stitches between: one per
@@ -613,7 +608,6 @@ export {
     drawParab,
     drawRegularPolygon,
     regularPolygonParabolas, regularPolygonPieces,
-    rectanglePieces,
     circularParabolaPieces,
   inverseStarParabolas,
     drawRegularPolygonCorner,
