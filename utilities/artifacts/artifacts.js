@@ -61,6 +61,9 @@ function secondaryTemplate(key, primary) {
   // id stays the primary's: the primary's draw code reads it (curves[id + "Points"]).
   Object.assign(t, GENERIC[key], { artifact: true, template: true, category: "artifacts", interactive: true, elements: null });
   t.params = { ...structuredClone(primary.params), ...structuredClone(file.values) };
+  // A file that gives only the ends (a Line) has no handle list. Clear the primary's, so the object's
+  // init() builds the handles from the ends and computes the middle.
+  if (file.values.pt1 && !file.values.points) t.params.points = [];
   return t;
 } // end secondaryTemplate
 
