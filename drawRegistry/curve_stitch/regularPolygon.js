@@ -62,6 +62,7 @@ window.drawRegistry_regularPolygon = {
     // Establish default midpoint — read from params if present, else use canvas centre
     const initialMid = p.midpoint || { x: 300, y: 300 };
     p.points.push({ x: initialMid.x, y: initialMid.y });
+    p.midpoint = { x: p.points[0].x, y: p.points[0].y };   // the centre handle, kept as midpoint (19 December)
 
     // The CurveStitch class expects a Point object for its midpoint
     const stitchParams = {
@@ -83,11 +84,12 @@ window.drawRegistry_regularPolygon = {
     if (incoming.points && incoming.points[0]) {
       const pt = incoming.points[0];
       e.midpoint = new Point(pt.x, pt.y);
+      p.midpoint = { x: pt.x, y: pt.y };
     }
 
     // Handle standard UI control updates
     for (const key in incoming) {
-      if (key === "points" || incoming[key] === undefined) continue;
+      if (key === "points" || key === "midpoint" || incoming[key] === undefined) continue;
       if (key === "radius") {
         e.ellipse.a = incoming[key]*2;
         e.ellipse.b = incoming[key]*2;
@@ -110,18 +112,6 @@ window.drawRegistry_regularPolygon = {
      draw/drawRegular.js; there is no separate truncate control here,
      but trimmedRange() reads it as 0 if it's ever added.
      ========================================================== */
-  /* ==========================================================
-     center()  (Phase 7d)
-     ----------------------------------------------------------
-     The polygon's true center is the handle the user drags, not an
-     average of its drawn points. For an odd-sided polygon (a pentagon,
-     say) those aren't the same point as the bounding box's center,
-     which is what the 7b centroid still uses.
-     ========================================================== */
-  center() {
-    const m = this.elements.element.midpoint;
-    return { x: m.x, y: m.y };
-  },
 
   /* ==========================================================
      3. draw()

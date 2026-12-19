@@ -9,7 +9,7 @@
    object is drawn. The object's own draw code does not draw guides.
 
    A kind names the guide's shape. "bisector": from the centre
-   (entry.center()) to the middle of the angle between each node and
+   (centreOf(entry), draw/centre.js) to the middle of the angle between each node and
    the next, drawn grey. The nodes are those of createNodes(thing).
 
    Exports:
@@ -20,6 +20,8 @@ import { createNodes }  from "./createNodes.js";
 import { drawLine }     from "./drawUtilities.js";
 
 const GUIDE_GREY = "#999999";
+
+import { hasCentre, centreOf } from "./centre.js";
 
 /* guideKinds(entry): the guide macro controls the object declares, as [{ key, kind }]. */
 function guideKinds(entry) {
@@ -40,10 +42,10 @@ export function drawGuides(entry) {
 
 /* drawBisectors(entry): one line from the centre through the middle of each wedge. */
 function drawBisectors(entry) {
-  if (typeof entry.center !== "function") return;    // no centre, no bisector
+  if (!hasCentre(entry)) return;    // no centre, no bisector
   const thing = entry.elements?.thing;
   if (!thing) return;
-  const c     = entry.center();
+  const c     = centreOf(entry);
   const nodes = createNodes(thing);
   if (!nodes.length) return;
   let total = 0;

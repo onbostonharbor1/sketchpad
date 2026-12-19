@@ -62,6 +62,7 @@ window.drawRegistry_inverseStar = {
         this.snapPoint = (i, place) => this.projectHandle(i, place);
 
         const p = this.params.points[0];
+        this.params.midpoint = { x: p.x, y: p.y };   // the centre handle, kept as midpoint (19 December)
         this.elements = {
             thing: new CurveStitch({
                 ...this.params,
@@ -81,11 +82,13 @@ window.drawRegistry_inverseStar = {
                 s.ellipse.a = incoming[key]*2;
                 s.ellipse.b = incoming[key]*2;
             }
+            if (key === "midpoint") continue;   // kept from the centre handle below, never copied
             if (key === "points") {
                 // Sync midpoint from the draggable point handle
                 const p = this.params.points[0];
                 s.midpoint.x = p.x;
                 s.midpoint.y = p.y;
+                this.params.midpoint = { x: p.x, y: p.y };
             } else if (Object.hasOwn(s, key)) {
                 s[key] = value;
             }
@@ -103,15 +106,6 @@ window.drawRegistry_inverseStar = {
     },
 
     /* ==========================================================
-       center()  (Phase 7d)
-       ----------------------------------------------------------
-       The handle the user drags; same reasoning as Regular Polygon.
-       ========================================================== */
-    center() {
-        const m = this.elements.thing.midpoint;
-        return { x: m.x, y: m.y };
-    },
-    /* ==========================================================
        setApart(on)  (Draw, Break apart; 13 December)
        ----------------------------------------------------------
        On: the object is drawn as its wedges, each sliding along its
@@ -120,7 +114,7 @@ window.drawRegistry_inverseStar = {
        ========================================================== */
     setApart(on) {
         const p = this.params;
-        const c = this.center();
+        const c = this.params.midpoint;
         p.apart = !!on;
         if (on) {
             const wedges = apartWedges(c, createNodes(this.elements.thing));
@@ -137,7 +131,7 @@ window.drawRegistry_inverseStar = {
        Handle 0, the centre, is free. */
     projectHandle(i, place) {
         if (!this.params.apart || i === 0) return place;
-        const w = apartWedges(this.center(), createNodes(this.elements.thing))[i - 1];
+        const w = apartWedges(this.params.midpoint, createNodes(this.elements.thing))[i - 1];
         if (!w) return place;
         const t = (place.x - w.rest.x) * w.dir.x + (place.y - w.rest.y) * w.dir.y;
         return { x: w.rest.x + t * w.dir.x, y: w.rest.y + t * w.dir.y };
@@ -147,7 +141,7 @@ window.drawRegistry_inverseStar = {
        from it; with Rigid slide ticked, every wedge takes that same slide. */
     slideHandles() {
         const p = this.params;
-        const c = this.center();
+        const c = this.params.midpoint;
         const wedges = apartWedges(c, createNodes(this.elements.thing));
         if (wedges.length !== p.slide.length) p.slide = wedges.map(() => 0);
         const moved = !p.apartCentre || p.apartCentre.x !== c.x || p.apartCentre.y !== c.y;
@@ -181,7 +175,7 @@ window.drawRegistry_inverseStar = {
    next node. Both use drawAParab, the same primitive as the Parabola object. */
 function drawApartWedges(entry) {
     const p = entry.params;
-    const c = entry.center();
+    const c = entry.params.midpoint;
     const thing = new StringThing({ steps: p.steps, color: p.color, lineWidth: p.lineWidth, truncate: 0, shorten: 0 });
     apartWedges(c, createNodes(entry.elements.thing)).forEach((w, k) => {
         const s = p.slide[k] || 0;

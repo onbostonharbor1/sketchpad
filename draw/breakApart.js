@@ -19,6 +19,7 @@
 
 import { Line }                              from "../classes/classes.js";
 import { createNodes }                       from "./createNodes.js";
+import { centreOf }                          from "./centre.js";
 import { circularParabolaPieces, regularPolygonPieces } from "./drawRegular.js";
 
 const KINDS = {
@@ -36,7 +37,7 @@ const KINDS = {
         // The same wedges Draw draws (the rest position), so Figures and Draw show one picture. Each wedge is two
         // Parabolas, unit k; the wedge's two pieces are welded at their shared ends (same unit).
         const t = instance.elements.thing;
-        const c = { x: t.midpoint.x, y: t.midpoint.y };   // the star's centre (its midpoint)
+        const c = centreOf(instance);   // the star's centre handle
         const pieces = [];
         apartWedges(c, createNodes(t)).forEach((w, k) => {
             for (const part of wedgeParts(w, c, 0, 0)) {
