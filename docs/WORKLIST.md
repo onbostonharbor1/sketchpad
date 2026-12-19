@@ -13,6 +13,10 @@ Standing rules (Barry):
 
 24. Sealed template Rotate and Scale sliders turn and size the layer about its centroid, so the layer stays in place (option 1, 19 December). Reproduced: the Rotate slider turns about the drawing origin, moving the centre. Not built.
 
+## Open software tasks
+
+25. Circular Parabola break apart: keep the outer arc's curve in each piece (remainder of item 9). Each piece's rim is a straight line between its ends, so the pieces do not match the original stitch. Remaining work: (a) in draw/breakApart.js (circularParabolaPieces), build each piece's rim as the arc between its two ends; (b) make Figures' break apart and Draw's display (draw/drawVirtual.js) draw the same curved rim; (c) check Circular Parabola (Multi), which uses the same pieces; (d) a one-off app check: ten pieces for five radials, the rims follow the arc, no page errors; (e) a hand check on the checklist when built. Waits for Barry's go, and his decision on whether straight rims are acceptable.
+
 ## Not in the current build
 
 - Version 1 items (Parabola and Mystic Rose break apart, Regular Pursuit, shapes beyond Rectangle). Built only when Barry moves one into this list.
