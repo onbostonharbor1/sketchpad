@@ -1,12 +1,13 @@
 /* drawRegistry/fundamental/drawLine.js
-   Line: a straight line with draggable ends and a middle handle that
-   moves it whole. S38 (Barry, 6 December: in curve stitch a line is a
-   series of points, not just two ends): Steps sets how many even pieces
-   it is cut into (15 steps: 16 points, ends included), and in Final the
-   points are what is shown. Size and Turn are one-time moves of the two
-   ends about the middle: nothing they do is kept apart from the ends
-   themselves, so a saved Line opens with them back at 1 and 0. A weld on a point between
-   the ends keeps its fraction along the line when the count changes. */
+   Line: two ends and a middle handle that moves the whole line.
+   The params hold only the two ends. Colour, line width, steps and rotate
+   come from StringThing's defaults (classes/classes.js), which the registry
+   copies in for each key the object lacks. The middle is computed from the
+   ends and stored with them, so it is never typed in.
+   Rotate is a one-time move of the two ends about the middle: nothing it does
+   is kept apart from the ends themselves, so a saved Line opens with it back at 0.
+   Steps sets how many even pieces the line is cut into (points, ends included);
+   in Final the points are what is shown. */
 import { Line, Point, StringThing } from "/classes/classes.js";
 import { drawALine, drawLine }      from "/draw/drawUtilities.js";
 import { noteArm }                  from "/draw/infrastructure.js";
@@ -14,11 +15,11 @@ import { noteArm }                  from "/draw/infrastructure.js";
 window.drawRegistry_line = {
   name:        "Line",
   id:          "drawLine",
-  version:     1,   // whole numbers; raise when params change meaning (saved figures record it)
+  version:     2,   // whole numbers; raise when params change meaning (saved figures record it)
   firstOrder:  true,
   source:      "internal",
   tags:        ["Geometry", "Primitive"],
-  description: "Draws a line with draggable endpoints and midpoint.",
+  description: "Draws a line with draggable endpoints and a middle handle that moves it whole.",
   hover:       "",
 
   background: null,
@@ -28,40 +29,30 @@ window.drawRegistry_line = {
 
   interactive: true,
   params: {
-    pt1:       { x: 200, y: 200 },
-    pt2:       { x: 400, y: 400 },
-    midpoint:  { x: 300, y: 300 },
-    color:     "#0044cc",
-    lineWidth: 2,
-    steps:     15,       // S38: pieces along the line, so 16 points, ends included (since 8 December: with only its ends a
-                         // Line has nothing to weld to where it crosses something)
-    scale:     1,        // S38: Size, a one-time move of the ends (back to 1 when opened)
-    points:    [] // [0]=pt1, [1]=pt2, [2]=midpoint for the overlay system
+    pt1:    { x: 200, y: 200 },
+    pt2:    { x: 400, y: 400 },
+    points: []   // the handles: [0] = pt1, [1] = pt2, [2] = middle; init() fills them in
   },
 
   controls: {
     color:     { widget: "color", label: "Color" },
     lineWidth: { widget: "range", min: 0.5, max: 2.5, step: 0.5, label: "Line width" },
     steps:     { widget: "range", min: 1, max: 59, step: 1, label: "Steps" },
-    scale:     { widget: "range", min: 0.25, max: 3, step: 0.05, label: "Size" },
-    rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Turn" }
+    rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Rotate" }
     // The handles are dragged on the canvas (interactor.js)
   },
 
   init() {
     const p = this.params;
 
-    // Size and Turn start from where they rest, whatever the file says.
-    p.scale  = 1;
+    // Rotate starts from where it rests, whatever the file says.
     p.rotate = 0;
-    this.lastScale  = 1;
     this.lastRotate = 0;
 
-    // Seed the points array for the interactive overlay
+    // The handles start from the ends.
     if (p.points.length === 0) {
       p.points.push({ x: p.pt1.x, y: p.pt1.y });
       p.points.push({ x: p.pt2.x, y: p.pt2.y });
-      p.points.push({ x: p.midpoint.x, y: p.midpoint.y });
     }
 
     const line = new Line(
@@ -76,34 +67,24 @@ window.drawRegistry_line = {
 
     this.elements = { line, thing };
 
-    // Initial sync of the JSON-safe midpoint
+    // The middle is computed, and written to its handle and to midpoint.
     const mid = line.midpoint();
     p.midpoint = { x: mid.x, y: mid.y };
     p.points[2] = { x: mid.x, y: mid.y };
   },
 
-  /**
-   * Infrastructure for Figures points mode: the lines that can carry
-   * numbered points. A Line is one arm with just its two end points.
-   * Each arm: { id, a, b, steps, from, to }. Candidate points sit at
-   * t = i / steps for i = from..to along a -> b.
-   */
-  /* moveEnds: Size and Turn (S38). When either slider has moved since the
-     last update, both ends are scaled by the change in Size and turned by
-     the change in Turn about the middle, as if they had been dragged. */
+  /* moveEnds: Rotate. When it has moved since the last update, both ends turn
+     by the change about the middle, as if they had been dragged. */
   moveEnds() {
     const p = this.params;
-    const scale  = Number(p.scale)  || 1;
     const rotate = Number(p.rotate) || 0;
-    if (scale === this.lastScale && rotate === this.lastRotate) return;
-    const factor = scale / (this.lastScale || 1);
-    const turn   = (rotate - this.lastRotate) * Math.PI / 180;
-    this.lastScale  = scale;
+    if (rotate === this.lastRotate) return;
+    const turn = (rotate - this.lastRotate) * Math.PI / 180;
     this.lastRotate = rotate;
     const mid = { x: (p.points[0].x + p.points[1].x) / 2, y: (p.points[0].y + p.points[1].y) / 2 };
     const cos = Math.cos(turn), sin = Math.sin(turn);
     for (const k of [0, 1]) {
-      const dx = (p.points[k].x - mid.x) * factor, dy = (p.points[k].y - mid.y) * factor;
+      const dx = p.points[k].x - mid.x, dy = p.points[k].y - mid.y;
       p.points[k] = { x: mid.x + dx * cos - dy * sin, y: mid.y + dx * sin + dy * cos };
     }
   },
@@ -112,7 +93,7 @@ window.drawRegistry_line = {
     const p = this.params;
     const { line, thing } = this.elements;
 
-    // 0. Size and Turn move the ends (S38)
+    // 0. Rotate turns the ends
     this.moveEnds();
 
     // 1. Handle Point Interaction (The definitive source)
@@ -121,15 +102,15 @@ window.drawRegistry_line = {
       const prevMid     = line.midpoint();
 
       if (!incomingMid.isSame(prevMid)) {
-        // Midpoint was dragged: move the whole line
+        // The middle was dragged: move the whole line
         line.moveMidpointTo(incomingMid);
       } else {
-        // Endpoints were dragged: update geometry directly
+        // An end was dragged: update geometry directly
         line.setStart(new Point(p.points[0].x, p.points[0].y));
         line.setEnd(new Point(p.points[1].x, p.points[1].y));
       }
 
-      // 2. Sync authoritative geometry back to JSON-safe params
+      // 2. Sync the geometry back to the JSON-safe params
       const start = line.startPt();
       const end   = line.endPt();
       const mid   = line.midpoint();
@@ -138,7 +119,6 @@ window.drawRegistry_line = {
       p.pt2 = { x: end.x,   y: end.y   };
       p.midpoint = { x: mid.x, y: mid.y };
 
-      // Update overlay array to match recalculated geometry
       p.points[0] = { ...p.pt1 };
       p.points[1] = { ...p.pt2 };
       p.points[2] = { ...p.midpoint };
@@ -157,9 +137,8 @@ window.drawRegistry_line = {
     const count = Math.max(1, Math.round(Number(this.params.steps) || 1)) + 1;   // points, ends included
     noteArm({ id: "line", a: { x: line.startPt().x, y: line.startPt().y }, b: { x: line.endPt().x, y: line.endPt().y },
               steps: count - 1, from: 0, to: count - 1 });
-    if (count === 2) { drawALine(thing.color, thing.lineWidth, line); return; }   // as before S38
-    // S38: one piece between each pair of points, so Final shows every point
-    // and the nail image has a nail at each.
+    if (count === 2) { drawALine(thing.color, thing.lineWidth, line); return; }
+    // One piece between each pair of points, so Final shows every point and the nail image has a nail at each.
     const a = line.startPt(), b = line.endPt();
     for (let k = 0; k < count - 1; k++) {
       const t0 = k / (count - 1), t1 = (k + 1) / (count - 1);
