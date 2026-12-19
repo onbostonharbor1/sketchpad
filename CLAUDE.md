@@ -36,6 +36,7 @@ path), say so and let him decide.
   were once missed and the work forked.
 - He may collect items on the To Do list first ("we are just collecting items"); build them only when he says go.
 - Docs and help wait for his explicit word, then are done together.
+- Do not update `home/checklist.md` unless told to do so. Before updating it, make sure you have the latest version (`git fetch`, then pull).
 - He works on Windows in VS Code (repo at C:\Users\barry\Desktop\sketchpad). Open-in-editor means VS Code only.
 - Do not end every reply with a question.
 
