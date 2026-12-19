@@ -15,6 +15,8 @@ Standing rules (Barry):
 
 2. Figures: Insert Object panel. Remove the top area that shows the object you pointed at (the large preview). Show the pictures at the size they have on the Categories tab. Not built.
 
+3. Figures: a figure can have only one alignment grid. Inserting a second one (Template... > Guides > Alignment grid) must not add a second grid, or must replace the first. Not built.
+
 ## Not in the current build
 
 - Version 1 items (Parabola and Mystic Rose break apart, Regular Pursuit, shapes beyond Rectangle). Built only when Barry moves one into this list.
