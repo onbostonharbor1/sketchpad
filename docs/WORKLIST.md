@@ -13,7 +13,7 @@ Standing rules (Barry):
 
 24. Sealed template Rotate and Scale sliders turn and size the layer about its centroid, so the layer stays in place (option 1, 19 December). Reproduced: the Rotate slider turns about the drawing origin, moving the centre. Not built.
 
-26. Figures tab: delete the existing "Insert Object" menu. Change the text of "Insert..." to "Insert Object". The off panel that displays changes from its current form to a display of category frames (Barry, 19 December). Not built.
+26. Figures tab: delete the existing "Insert Object" menu. Change the text of "Insert..." to "Insert Object". The Insert panel changes to a display of category frames, like those on a Categories subtab (Barry, 19 December). Not built.
 
 ## Open software tasks
 
