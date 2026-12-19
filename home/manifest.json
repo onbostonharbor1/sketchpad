@@ -18,6 +18,12 @@
     "status": "Queue"
   },
   {
+    "file": "aContainer",
+    "path": "/figures/aConstainer/aContainer.json",
+    "title": "aContainer",
+    "status": "new"
+  },
+  {
     "file": "arcsAndInner",
     "path": "/gallery/Scripts/Curve Stitch/arcsAndInner.js",
     "title": "Arcs and Inner",
@@ -52,6 +58,12 @@
     "path": "/gallery/Scripts/Unicorns/curveStitchEditor.js",
     "title": "Curve Stitch Editor",
     "status": "Many"
+  },
+  {
+    "file": "enclosedInEllipse",
+    "path": "/figures/test2/enclosedInEllipse.json",
+    "title": "enclosedInEllipse",
+    "status": "new"
   },
   {
     "file": "epitrochoid",

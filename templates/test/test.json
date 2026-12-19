@@ -1,0 +1,489 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "test",
+  "category": "test",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 9,
+  "points": [
+    {
+      "n": 1,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "arm1",
+      "f": 1,
+      "x": 44,
+      "y": 433,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 2,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "arm2",
+      "f": 0,
+      "x": 44,
+      "y": 433,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 3,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "arm1",
+      "f": 1,
+      "x": 592,
+      "y": 12.100006103515625,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 4,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "arm2",
+      "f": 0,
+      "x": 592,
+      "y": 12.100006103515625,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 5,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "arm1",
+      "f": 0,
+      "x": 115.29748743999451,
+      "y": 74.27414854391117,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 6,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "arm1",
+      "f": 0,
+      "x": 115.29748743999451,
+      "y": 74.27414854391117,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 7,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "arm2",
+      "f": 1,
+      "x": 462.5249030677695,
+      "y": 402.0361598975398,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 8,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "arm2",
+      "f": 1,
+      "x": 462.5249030677695,
+      "y": 402.0361598975398,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "parabola",
+      "lid": "L1",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "line1_pt1": {
+          "x": 121.29748743999451,
+          "y": -8.725851456088833
+        },
+        "line1_pt2": {
+          "x": 50,
+          "y": 350
+        },
+        "line2_pt1": {
+          "x": 50,
+          "y": 350
+        },
+        "line2_pt2": {
+          "x": 468.5249030677695,
+          "y": 319.0361598975398
+        },
+        "color": "#008800",
+        "points": [
+          {
+            "x": 121.29748743999451,
+            "y": -8.725851456088833
+          },
+          {
+            "x": 50,
+            "y": 350
+          },
+          {
+            "x": 85.64874371999726,
+            "y": 170.63707427195558
+          },
+          {
+            "x": 50,
+            "y": 350
+          },
+          {
+            "x": 468.5249030677695,
+            "y": 319.0361598975398
+          },
+          {
+            "x": 259.26245153388476,
+            "y": 334.5180799487699
+          }
+        ],
+        "truncate": 0,
+        "shorten": 0,
+        "steps": 20,
+        "lineWidth": 1
+      },
+      "transform": {
+        "angle": 0,
+        "tx": -6,
+        "ty": 83
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "parabola",
+      "lid": "L2",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#2471a3",
+      "params": {
+        "line1_pt1": {
+          "x": 44,
+          "y": 133
+        },
+        "line1_pt2": {
+          "x": 466.98084703009164,
+          "y": 87.96992844346757
+        },
+        "line2_pt1": {
+          "x": 466.98084703009164,
+          "y": 87.96992844346757
+        },
+        "line2_pt2": {
+          "x": 344,
+          "y": 433
+        },
+        "color": "#008800",
+        "points": [
+          {
+            "x": 44,
+            "y": 133
+          },
+          {
+            "x": 466.98084703009164,
+            "y": 87.96992844346757
+          },
+          {
+            "x": 255.49042351504582,
+            "y": 110.48496422173378
+          },
+          {
+            "x": 466.98084703009164,
+            "y": 87.96992844346757
+          },
+          {
+            "x": 344,
+            "y": 433
+          },
+          {
+            "x": 405.4904235150458,
+            "y": 260.4849642217338
+          }
+        ],
+        "truncate": 0,
+        "shorten": 0,
+        "steps": 20,
+        "lineWidth": 1
+      },
+      "transform": {
+        "angle": -0.02453452470765716,
+        "tx": 61.92412226698879,
+        "ty": -73.50146461151655,
+        "scale": 1.1302741229768953,
+        "m": {
+          "a": 1.1299339597974667,
+          "b": -0.027727956426805745,
+          "c": 0.027490758961783376,
+          "d": 1.1202679942722344
+        }
+      }
+    },
+    {
+      "kind": "container",
+      "id": "container",
+      "lid": "L3",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "visible": true,
+      "color": "#1e8449",
+      "params": {},
+      "transform": {
+        "angle": 0,
+        "tx": 17,
+        "ty": 0,
+        "scale": 0.87
+      },
+      "sealed": true,
+      "weldTarget": "none",
+      "figure": {
+        "format": 1,
+        "createdBy": "sketchpad-v1",
+        "name": "enclosedInEllipse",
+        "category": "test2",
+        "units": "px",
+        "scale": null,
+        "nail": {
+          "diameter": 2,
+          "clearance": 4.76
+        },
+        "nextPoint": 3,
+        "points": [
+          {
+            "n": 1,
+            "kind": "anchored",
+            "layer": 0,
+            "arm": "ring",
+            "f": 0.8319327731092437,
+            "x": 295.0000199687345,
+            "y": 150.28003908487065,
+            "dx": 0,
+            "dy": 0
+          },
+          {
+            "n": 2,
+            "kind": "anchored",
+            "layer": 1,
+            "arm": "ring",
+            "f": 0.75,
+            "x": 295.0000199687345,
+            "y": 150.28003908487065,
+            "dx": 0,
+            "dy": 0
+          }
+        ],
+        "layers": [
+          {
+            "kind": "draw",
+            "id": "astroid",
+            "lid": "L1",
+            "objectVersion": 1,
+            "role": "stitch",
+            "includeInOutput": true,
+            "sealed": false,
+            "designOnly": false,
+            "attachable": true,
+            "visible": true,
+            "color": "#c0392b",
+            "params": {
+              "midpoint": {
+                "x": 300,
+                "y": 300
+              },
+              "size": 155,
+              "steps": 120,
+              "outline": true,
+              "stitch": "chords",
+              "skip": 36,
+              "factor": 2,
+              "spacingStrength": 0.45,
+              "spacingCentre": 180,
+              "color": "#0044cc",
+              "points": [
+                {
+                  "x": 300,
+                  "y": 300
+                },
+                {
+                  "x": 455,
+                  "y": 300
+                }
+              ],
+              "lineWidth": 1
+            },
+            "transform": {
+              "angle": 0,
+              "tx": -5,
+              "ty": -8.502721235220385,
+              "scale": 1,
+              "m": {
+                "a": 1,
+                "b": 0,
+                "c": 0,
+                "d": 1.0950090707840678
+              }
+            }
+          },
+          {
+            "kind": "draw",
+            "id": "inEllipse",
+            "lid": "L2",
+            "objectVersion": 1,
+            "role": "stitch",
+            "includeInOutput": true,
+            "sealed": false,
+            "designOnly": false,
+            "attachable": true,
+            "visible": true,
+            "color": "#2471a3",
+            "params": {
+              "midpoint": {
+                "x": 300,
+                "y": 150
+              },
+              "color": "#00ff00",
+              "ellipse": {
+                "a": 500,
+                "b": 190
+              },
+              "numNodes": 120,
+              "chordLength": 20,
+              "startSkip": 0,
+              "endSkip": 0,
+              "withinCirc": 1,
+              "spacingStrength": 0,
+              "spacingCentre": 180,
+              "taperSmooth": 0,
+              "points": [
+                {
+                  "x": 300,
+                  "y": 150
+                }
+              ],
+              "rotate": 0,
+              "lineWidth": 1,
+              "ellipse_b": 190
+            },
+            "transform": {
+              "angle": 0,
+              "tx": -4.999980031266375,
+              "ty": 52.5615905357092,
+              "scale": 1,
+              "m": {
+                "a": 1,
+                "b": 0,
+                "c": 0,
+                "d": 1.776699064530208
+              }
+            }
+          }
+        ],
+        "drawOrder": [
+          1,
+          0
+        ],
+        "activeLayer": 1,
+        "welds": [
+          {
+            "members": [
+              {
+                "layer": 0,
+                "n": 1
+              },
+              {
+                "layer": 1,
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "extent": {
+        "minX": 45.000019968733625,
+        "minY": 150.28003908487065,
+        "maxX": 545.0000199687336,
+        "maxY": 489.71996091512926
+      }
+    }
+  ],
+  "drawOrder": [
+    2,
+    1,
+    0
+  ],
+  "activeLayer": 2,
+  "welds": [
+    {
+      "members": [
+        {
+          "layer": 0,
+          "n": 1
+        },
+        {
+          "layer": 0,
+          "n": 2
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "layer": 1,
+          "n": 3
+        },
+        {
+          "layer": 1,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "layer": 1,
+          "n": 5
+        },
+        {
+          "layer": 0,
+          "n": 6
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "layer": 1,
+          "n": 7
+        },
+        {
+          "layer": 0,
+          "n": 8
+        }
+      ]
+    }
+  ]
+}
