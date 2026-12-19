@@ -29,7 +29,7 @@ import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./fi
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
-import { selectLayer, setLayerVisible, LAYER_COLORS } from "./figureLayers.js";
+import { selectLayer, setLayerVisible, LAYER_COLORS, convertRectangleToPolygon } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { isTemplateLayer, layerLabel } from "./figureModel.js";
@@ -216,6 +216,15 @@ export function renderLayerPanel(tabId) {
         redrawFigure(tabId);
         refreshInteractor();   // the red handles move with the shape while a slider runs
         propagateAfterChange(tabId, activeIndex, snapshot);
+        if (active.justBecameFree) {   // 18 December: an unticked rectangle becomes a polygon (one-way)
+          active.justBecameFree = false;
+          if (convertRectangleToPolygon(tabId, activeIndex)) {
+            renderLayerPanel(tabId);
+            redrawFigure(tabId);
+            refreshInteractor();
+            showWeldNotice("This rectangle is now a polygon: its corners move alone.");
+          }
+        }
         if (active.justReformed) {     // a template polygon's number of sides changed
           active.justReformed = false;
           renderLayerPanel(tabId);     // TP3: one "Side k points" slider per side, made again

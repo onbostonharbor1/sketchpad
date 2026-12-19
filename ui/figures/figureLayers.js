@@ -535,6 +535,21 @@ export function setLayerVisible(tabId, index, visible) {
 
 } // end setLayerVisible
 
+/* convertRectangleToPolygon(tabId, index)
+   18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four
+   corners. Same corners, same layer number. It cannot go back to a rectangle.
+   Returns true if the layer was converted. */
+export function convertRectangleToPolygon(tabId, index) {
+  const tabState = uiState.figures.tabs[tabId];
+  const layer = tabState?.figure?.layers?.[index];
+  if (!layer || layer.id !== "rectangle") return false;
+  const old = layer.params;
+  layer.id = "polygon";
+  layer.params = { points: structuredClone(old.points), sides: 4, steps: old.steps, color: old.color, lineWidth: old.lineWidth };
+  rebuildInstances(tabId);
+  return true;
+}
+
 // end figureLayers.js
 
 

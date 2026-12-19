@@ -76,6 +76,8 @@ window.drawRegistry_rectangle = {
       this.turnedTo = angle;
     }
     const keepRight = p.rectangular !== false || p.square;   // unset (older saves) counts as ticked; square implies right angles
+    // 18 December (one-way): unticked, the rectangle becomes a polygon with its four corners (figureLayerPanel.js).
+    if (!keepRight) this.justBecameFree = true;
     if (keepRight && (moved >= 0 || p.square)) fitRectangle(p.points, moved >= 0 ? moved : 2, angle, p.square);
     // The stored pair follows the corners: corner 0 and corner 2 are always opposite.
     p.a = { x: p.points[0].x, y: p.points[0].y };
