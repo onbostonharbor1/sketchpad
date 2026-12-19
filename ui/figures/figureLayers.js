@@ -344,8 +344,8 @@ function wireInstance(tabId, instance, layer, index) {
   };
   // Phase 8 next pass: a handle dropped on another handle welds there;
   // Phase A1: or on a template, which attaches it. Alt held: no weld.
-  instance.onRelease = (h, { alt } = {}) => {
-    const result = weldHandleDrop(tabId, index, h, { alt });
+  instance.onRelease = (h, { alt, from } = {}) => {
+    const result = weldHandleDrop(tabId, index, h, { alt, from });
     if (result) showWeldNotice(result.message);
   };
 

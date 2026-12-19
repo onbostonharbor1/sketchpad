@@ -30,7 +30,6 @@
      loadTemplateCatalog()                [{ category, items: [{ title, path }] }]
      saveAsTemplate(tabId)                caption > Save as template...
      insertCatalogTemplate(tabId, category, path)
-     fillCatalogOptions()                 puts the catalog into Template...'s Templates group
    (groupOf, the layers of one template group, is in figureModel.js.)
    ============================================================ */
 
@@ -84,7 +83,6 @@ export async function saveAsTemplate(tabId) {
   const name = window.prompt("Name for this template:", figure.name);
   if (name === null || name.trim() === "") return false;
   const ok = await saveFigureTo(tabId, "templates", category.trim(), name.trim());
-  if (ok) await fillCatalogOptions();                  // Template... lists it at once
   return ok;
 } // end saveAsTemplate
 
@@ -157,29 +155,6 @@ export async function insertCatalogTemplate(tabId, category, path) {
 } // end insertCatalogTemplate
 
 
-/* fillCatalogOptions: the catalog's templates in Template...'s Templates
-   group, "tpl:<category>/<file>", each labelled "category: name". The group
-   is made when the catalog has any, and filled again after a save. */
-export async function fillCatalogOptions() {
-  const select = document.getElementById("figureTemplateSelect");
-  if (!select) return;
-  const catalog = await loadTemplateCatalog();
-  let group = select.querySelector("optgroup[label='Templates']");
-  if (!catalog.length) { if (group) group.remove(); return; }
-  if (!group) {
-    group = document.createElement("optgroup");
-    group.label = "Templates";
-    select.appendChild(group);
-  }
-  group.innerHTML = "";
-  for (const c of catalog) {
-    for (const item of c.items) {
-      const option = document.createElement("option");
-      option.value = "tpl:" + c.category + "/" + item.path;
-      option.textContent = c.category + ": " + item.title;
-      group.appendChild(option);
-    }
-  }
-} // end fillCatalogOptions
+
 
 // end figureTemplateCatalog.js

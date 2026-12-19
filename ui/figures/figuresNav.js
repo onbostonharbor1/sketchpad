@@ -32,7 +32,7 @@
      centroidSelected  true while the active layer's diamond is selected
      preview           true while Show All is ticked
      seePoints         true while See points is ticked (every layer's points drawn)
-     templateLines     true while Template lines is ticked (TP8)
+     showTemplates     true while Show Templates is ticked (worklist item 4)
      groupLayers       layers added to the chosen one with Ctrl+click, moved
                        together by the box (figureCentroid.js, TP1)
    All but figure are view state: they would not be saved with the
@@ -50,15 +50,11 @@
    ============================================================ */
 
 import { setCurrentTabId }     from "./figuresState.js";
-import { TEMPLATE_CHOICES, ARTIFACT_CHOICES, insertTemplate } from "./figureTemplates.js";
-import { fillCatalogOptions } from "./figureTemplateCatalog.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
 import {
-  insertableGroups,
   insertLayer,
   setLayerVisible
 }                             from "./figureLayers.js";
-import { menuManager }        from "/ui/menuManager.js";
 import { reportError }        from "/ui/errorReport.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
@@ -192,7 +188,7 @@ export function renderSubtabs() {
    title and the "v" menu button). Call after setFiguresCaption(),
    which rebuilds the bar.
 
-     middle : Line and Parabola shortcut buttons, and Template...
+     middle : Line and Parabola shortcut buttons
               (Rectangle, Polygon, Ellipse and the curves left the
               caption on 2026-12-02: they head the Insert... panel,
               figureInsertPanel.js)
@@ -208,7 +204,7 @@ function addCaptionTools(tabId) {
   const btnRow  = caption?.querySelector(".caption-buttons");
   if (!caption || !btnRow) return;
 
-  // ---- middle: Line, Parabola, Template... -----------------------------
+  // ---- middle: Line and Parabola -----------------------------------------
   const mid = document.createElement("div");
   mid.id = "figureCaptionTools";
   mid.style.cssText = "display:flex; gap:8px; flex-grow:1; justify-content:center;";
@@ -243,21 +239,6 @@ function addCaptionTools(tabId) {
     };
     mid.appendChild(b);
   }
-  // Templates: guide shapes to draw against (figureTemplates.js).
-  const tpl = document.createElement("select");
-  tpl.id = "figureTemplateSelect";
-  tpl.title = "Insert a guide (lines to draw against) or an artifact (a template other layers attach to by being dropped on it)";
-  const options = (list) => list.map((c) => "<option value='" + c.value + "'>" + c.label + "</option>").join("");
-  tpl.innerHTML = "<option value=''>Template...</option>" +
-    "<optgroup label='Guides'>" + options(TEMPLATE_CHOICES) + "</optgroup>" +
-    "<optgroup label='Artifacts'>" + options(ARTIFACT_CHOICES) + "</optgroup>";
-  setTimeout(fillCatalogOptions, 0); // TP6: the template catalog, its own group (once the pulldown is on the page)
-  tpl.onchange = () => {
-    const choice = tpl.value;
-    tpl.value = "";
-    if (choice) insertTemplate(tabId, choice);
-  };
-  mid.appendChild(tpl);
   caption.insertBefore(mid, btnRow);
   ensureWeldNotice();               // the notes' place, its size fixed so a note never moves the canvas
 
@@ -314,15 +295,15 @@ export function updateFigureButtons() {
   };
   show("createFigureButton", !live);
   show("figureBr1",          !live);
-  show("figureInsertMenu",   live);
   show("figureInsertPictures", live);
+  show("figureTemplateButton", live);
   show("figureBr2",          live);
   show("figurePreviewLabel",  live);
   show("figureBrPreview",     live);
   show("figureSeePointsLabel", live);
   show("figureBrSeePoints",    live);
-  show("figureTemplateLinesLabel", live);
-  show("figureBrTemplateLines",    live);
+  show("figureShowTemplatesLabel", live);
+  show("figureBrShowTemplates",    live);
 
   // Show All checkbox: tabState.preview. redrawFigure reads it.
   const prev = document.getElementById("figurePreviewCheck");
@@ -344,31 +325,18 @@ export function updateFigureButtons() {
     see.onchange = () => setSeePoints(uiState.figures.activeSubtab, see.checked);
   }
 
-  // Template lines checkbox: tabState.templateLines (TP8). redrawFigure and
-  // the nail image read it.
-  const lines = document.getElementById("figureTemplateLinesCheck");
-  if (lines) {
-    lines.checked = !!uiState.figures.tabs[tabId]?.templateLines;
-    lines.onchange = () => {
+  // Show Templates checkbox: tabState.showTemplates. redrawFigure and the
+  // nail image read it.
+  const tplShow = document.getElementById("figureShowTemplatesCheck");
+  if (tplShow) {
+    tplShow.checked = !!uiState.figures.tabs[tabId]?.showTemplates;
+    tplShow.onchange = () => {
       const t = uiState.figures.tabs[uiState.figures.activeSubtab];
       if (!t || !t.figure) return;
-      t.templateLines = lines.checked;
+      t.showTemplates = tplShow.checked;
       redrawFigure(uiState.figures.activeSubtab);
     };
   }
-
-  // Insert Object: a menu of groups that pull off to the right (S26). A
-  // group of one object is that object, on the top level.
-  const insertMenu = document.getElementById("figureInsertMenu");
-  if (!insertMenu) return;
-  insertMenu.onclick = () => {
-    if (!live) return;
-    const item = (obj) => ({ label: obj.name, key: obj.key, onClick: () => insertLayer(tabId, obj.key) });
-    const items = insertableGroups().map((group) =>
-      group.objects.length === 1 ? item(group.objects[0])
-                                 : { label: group.title, submenu: group.objects.map(item) });
-    menuManager.open(items, insertMenu, { opensRight: true });
-  };
 
 } // end updateFigureButtons
 

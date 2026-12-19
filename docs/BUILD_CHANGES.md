@@ -4,6 +4,21 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 2
+
+**Figures: sealed templates, the insert buttons and templates**
+- A sealed template's Rotate and Scale keep its centroid where it is: the layer turns and sizes about its centre, not the drawing origin. The translate sliders follow. (worklist item 1)
+- The Insert Object menu is removed. The Insert... button is now Insert Object and opens the category frames panel. (worklist item 2)
+- Template... is a button beneath Insert Object. It opens a panel of frames: Guides, Artifacts, then one frame per saved-template category. The caption select is removed. (worklist item 3)
+- Show All, Final and Template lines no longer hide guides and templates; one Show Templates checkbox replaces them. Templates show while editing so they can be welded to; Show All, Final, printing and the Snagit image show them only when it is ticked. The alignment grid is never in the final drawing (proposed; Barry to decide). (worklist item 4)
+
+**Welds**
+- A layer rides a template only when that template moved as a whole. A weld slid along a rectangle, or a rectangle corner dragged, moves only the welded end of the line. (worklist item 5)
+- A corner handle dropped back on its own coinciding partner (a parabola's corner) does not weld. The Parabola button still joins its corner. (worklist item 6)
+
+**Tests**
+- New stage: tests/stages/dec19.mjs (items 1 to 6). Stages templates, batchDec4 and scaffoldArtifacts now use the panels (tests/stages/figurePickers.mjs). The full run has not been done.
+
 ## 2026-12-18 to 2026-12-19 · claude/array-welds · Build 1
 
 **Figures and Insert Figure**

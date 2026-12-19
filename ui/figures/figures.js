@@ -81,6 +81,7 @@ import { insertLayer } from "./figureLayers.js";
 import { breakApartLayer } from "./figureBreakApart.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { openInsertPanel } from "./figureInsertPanel.js";
+import { openTemplatePanel } from "./figureTemplatePanel.js";
 import { manifest }                  from "/ui/manifest.js";
 import {
   setFiguresCaption,
@@ -320,23 +321,23 @@ function setFiguresAction() {
   seeLabel.appendChild(document.createTextNode(" See points"));
   buttonDiv.appendChild(seeLabel);
 
-  // Template lines (TP8, Barry 9 December): Show All leaves guides out and
-  // Final leaves out guides and templates; ticked, both are drawn (as lines),
-  // and the nail image carries them in grey. Wired in figuresNav.js.
+  // Show Templates (worklist item 4, 19 December): one checkbox for the guides
+  // and templates. Ticked, they show in every display, printing and the nail
+  // image included, as lines and in grey; unticked, none do. Wired in figuresNav.js.
   const brT = document.createElement("br");
-  brT.id = "figureBrTemplateLines";
+  brT.id = "figureBrShowTemplates";
   brT.className = "tab-extra";
   buttonDiv.appendChild(brT);
 
   const tplLabel = document.createElement("label");
-  tplLabel.id        = "figureTemplateLinesLabel";
+  tplLabel.id        = "figureShowTemplatesLabel";
   tplLabel.className = "tab-extra";
-  tplLabel.title     = "Draw the guides and templates in Show All and Final too, and put them in the nail image in grey";
+  tplLabel.title     = "Show the guides and templates in every display, printing and the nail image, as grey lines. Unticked, none show";
   const tplCheck = document.createElement("input");
   tplCheck.type = "checkbox";
-  tplCheck.id   = "figureTemplateLinesCheck";
+  tplCheck.id   = "figureShowTemplatesCheck";
   tplLabel.appendChild(tplCheck);
-  tplLabel.appendChild(document.createTextNode(" Template lines"));
+  tplLabel.appendChild(document.createTextNode(" Show Templates"));
   buttonDiv.appendChild(tplLabel);
 
   const br = document.createElement("br");
@@ -360,25 +361,28 @@ function setFiguresAction() {
   br2.className = "tab-extra";
   buttonDiv.appendChild(br2);
 
-  // A menu, not a list (S26, 2026-12-04): its groups pull off to the
-  // right (figuresNav.js, openInsertMenu).
-  const insertMenu = document.createElement("button");
-  insertMenu.id          = "figureInsertMenu";
-  insertMenu.className   = "cmdButton tab-extra";
-  insertMenu.type        = "button";
-  insertMenu.textContent = "Insert Object \u25BE";
-  insertMenu.title       = "Insert an object as a new layer: Shapes, Curves, then the others by their Draw category";
-  buttonDiv.appendChild(insertMenu);
-
-  // Insert by picture (Phase 12): a panel of every object's thumbnail.
+  // Insert Object (worklist item 2, 19 December): the one way to insert an
+  // object. It opens a panel of category frames, each a group of pictures
+  // (figureInsertPanel.js). The Insert Object menu was removed.
   const pics = document.createElement("button");
   pics.id          = "figureInsertPictures";
   pics.className   = "cmdButton tab-extra";
   pics.type        = "button";
-  pics.textContent = "Insert...";
-  pics.title       = "Choose an object to insert from pictures";
+  pics.textContent = "Insert Object";
+  pics.title       = "Insert an object as a new layer: a panel of category frames, each a group of pictures";
   pics.onclick     = () => openInsertPanel(uiState.figures.activeSubtab);
   buttonDiv.appendChild(pics);
+
+  // Template... (worklist item 3, 19 December): beneath Insert Object, it opens
+  // a panel of category frames (figureTemplatePanel.js).
+  const tpl = document.createElement("button");
+  tpl.id          = "figureTemplateButton";
+  tpl.className   = "cmdButton tab-extra";
+  tpl.type        = "button";
+  tpl.textContent = "Template...";
+  tpl.title       = "Insert a guide, an artifact or a saved template: a panel of category frames";
+  tpl.onclick     = () => openTemplatePanel(uiState.figures.activeSubtab);
+  buttonDiv.appendChild(tpl);
 
 } // end setFiguresAction
 

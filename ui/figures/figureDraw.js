@@ -17,7 +17,9 @@
    the chosen layer's crossings and pale rings on the other layers'
    handles (so you can see what you can grab) are drawn over the
    layers. Show All draws the green points and weld discs only; Final
-   draws none of them (they never print).
+   draws none of them (they never print). Guides and templates are drawn
+   in the editing view; Show All and Final draw them only when Show
+   Templates is ticked (worklist item 4).
 
    Controls: the active layer's controls are built with the same
    buildParameterControls() the Draw tab uses.
@@ -107,15 +109,14 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
   beginStepPass();                     // stepping (drawStep.js): count lines from zero
   for (let k = paintOrder.length - 1; k >= 0; k--) {
     const i = paintOrder[k];
-    // Guides (templates) are for drawing against: Show All and Final leave
-    // them out. Template is design, shown in Show All, but never in Final.
-    // Template lines ticked (TP8, Barry 9 December): both are drawn, as lines
-    // even in Final, so the whole of a design can be seen.
+    // Guides and templates (worklist item 4, 19 December). The editing view always
+    // draws them, since a layer welds to them there. Show All and the final drawing
+    // (printing, the Snagit image) draw them only when Show Templates is ticked. The
+    // alignment grid is left out of the final drawing (proposed default: it is not
+    // printed; Barry to decide).
     const templateLayer = figure.layers[i].role === "guide" || figure.layers[i].role === "template";
-    if (!tabState.templateLines) {
-      if (showAll && figure.layers[i].role === "guide") continue;
-      if (wasFinal && figure.layers[i].role === "template") continue;
-    }
+    if (templateLayer && showAll && !tabState.showTemplates) continue;
+    if (wasFinal && figure.layers[i].id === "alignmentGrid") continue;
     if (!figure.layers[i].visible && !showAll) continue;
     // A container draws its embedded figure through its own transform (figureContainers.js, 17 December).
     if (figure.layers[i].kind === "container") {

@@ -13,6 +13,8 @@
    places and S15's spacing by hand (Home > To Do, sections on them).
    ------------------------------------------------------------ */
 
+import { pickTemplate } from "./figurePickers.mjs";
+
 export const title = "4 December batch";
 
 /* run: t is { page, problems, newFigure, plainParabola } from the runner. */
@@ -41,12 +43,11 @@ export async function run({ page, problems, newFigure }) {
 
   // S26: the grouped menu.
   await newFigure();
-  await page.click("#figureInsertMenu"); await page.waitForTimeout(300);
-  const top = await page.evaluate(() => [...document.querySelector(".caption-menu").children]
-    .filter((e) => e.classList.contains("caption-menu-item")).map((e) => e.firstChild.textContent.trim()));
-  if (top[0] !== "Shapes  ▸" || top[1] !== "Curves  ▸" || top.length > 12) issues.push("S26 menu top level " + JSON.stringify(top));
-  await page.locator(".caption-menu > .caption-menu-item.has-submenu").nth(1).hover(); await page.waitForTimeout(200);
-  await page.locator(".caption-submenu:visible .caption-menu-item", { hasText: "Astroid" }).click(); await page.waitForTimeout(400);
+  // Insert Object opens the category frames (19 December: the menu was removed).
+  await page.click("#figureInsertPictures"); await page.waitForTimeout(500);
+  const top = await page.evaluate(() => [...document.querySelectorAll("#offcanvasPanel .insert-group-heading")].map((e) => e.textContent.trim()));
+  if (top[0] !== "Shapes" || top[1] !== "Curves") issues.push("S26 panel groups " + JSON.stringify(top));
+  await page.click("#offcanvasPanel .insert-cell[data-key='astroid']"); await page.waitForTimeout(400);
   const afterMenu = await fig();
   if (afterMenu.layers.at(-1) !== "astroid") issues.push("S26 menu inserted " + JSON.stringify(afterMenu.layers));
 
@@ -62,7 +63,7 @@ export async function run({ page, problems, newFigure }) {
   // S27: the Curve artifact; a handle dragged near one of its nails attaches
   // there by right-click (Phase A4).
   await newFigure();
-  await page.selectOption("#figureTemplateSelect", "artifact:templateCurve"); await page.waitForTimeout(400);
+  await pickTemplate(page, "artifact:templateCurve"); await page.waitForTimeout(400);
   // The nails are the "curve" arm the template notes when it draws (noteArm); collectArms draws nothing.
   const nails = await page.evaluate(async () => {
     const { collectArms } = await import("/draw/infrastructure.js");

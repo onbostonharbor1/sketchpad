@@ -5,6 +5,8 @@
    full run (npm run test:tabs). Self-contained: it starts from a new
    figure and leaves nothing behind.
    ------------------------------------------------------------ */
+
+import { pickTemplate, catalogOption } from "./figurePickers.mjs";
 /* 2026-12-04: templates. The Figures Parabola button's parabola has its
    corner joined; the alignment grid snaps a dragged handle to an
    intersection (or a line), Shift drags freely, a joined corner snaps
@@ -44,7 +46,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   if (welds0 !== 1 || !near(p1[1], p1[3]) || near(p1[1], { x: 50, y: 350 })) issues.push("joined parabola " + JSON.stringify({ welds0, p1 }));
 
   // Alignment grid (50 px, origin 400,400): intersection snap, Shift free, joined corner, one per figure.
-  await page.selectOption("#figureTemplateSelect", "alignmentGrid"); await page.waitForTimeout(400);
+  await pickTemplate(page, "alignmentGrid"); await page.waitForTimeout(400);
   await pick(0);
   await pull(350, 350, 247, 204);
   const g1 = await handles(0);
@@ -52,7 +54,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const g2 = await handles(0);
   await pull(120, 300, 104, 246);
   const g3 = await handles(0);
-  await page.selectOption("#figureTemplateSelect", "alignmentGrid"); await page.waitForTimeout(400);
+  await pickTemplate(page, "alignmentGrid"); await page.waitForTimeout(400);
   const grids = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.filter((l) => l.id === "alignmentGrid").length);
   if (!near(g1[4], { x: 250, y: 200 })) issues.push("grid snap " + JSON.stringify(g1[4]));
   if (near(g2[4], { x: 250, y: 200 }) || near(g2[4], { x: 250, y: 250 })) issues.push("shift drags freely " + JSON.stringify(g2[4]));
@@ -68,7 +70,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
 
   // Save as template: a rectangle with a line across its middle, top to bottom.
   await newFigure();
-  await page.selectOption("#figureTemplateSelect", "artifact:templateRectangle"); await page.waitForTimeout(400);
+  await pickTemplate(page, "artifact:templateRectangle"); await page.waitForTimeout(400);
   await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
   // The two-point Line this test was written for (a new Line has 16 since 8 December).
   await page.evaluate(async () => { const t = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -90,11 +92,11 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await page.click("#figSaveTemplate"); await page.waitForTimeout(2000);
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   page.off("dialog", answer);
-  const option = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect optgroup[label='Templates'] option")].map((o) => o.value).find((v) => v === "tpl:TestTemplates/Test box.json"));
+  const option = await catalogOption(page, "TestTemplates", "Test box.json");
   if (!option) issues.push("save as template: no Template... > Templates entry");
   else {
     await newFigure();
-    await page.selectOption("#figureTemplateSelect", option); await page.waitForTimeout(1200);
+    await pickTemplate(page, option); await page.waitForTimeout(1200);
     const tg = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; const f = t.figure;
       return { roles: f.layers.map((l) => l.role), groups: f.layers.map((l) => l.group), welds: (f.welds || []).length,
                strip: document.querySelectorAll("#figure-sidebar .figure-layer-row").length, chosen: [f.activeLayer, ...t.groupLayers] }; });

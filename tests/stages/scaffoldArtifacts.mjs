@@ -5,6 +5,8 @@
    full run (npm run test:tabs). Self-contained: it starts from a new
    figure and leaves nothing behind.
    ------------------------------------------------------------ */
+
+import { pickTemplate } from "./figurePickers.mjs";
 /* Phase A1 (2026-12-03), as changed by Phase A4 (2026-12-06): template
    artifacts. Template... has Guides and Artifacts; a handle dropped on a
    template's corner welds (ends are weld points); elsewhere on a template
@@ -47,13 +49,16 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   const issues = [];
 
   await newFigure();
-  const groups = await page.evaluate(() => [...document.querySelectorAll("#figureTemplateSelect optgroup")].map((g) => g.label + ":" + [...g.children].map((o) => o.value).join(",")));
-  if (groups.length !== 2 || !groups[0].startsWith("Guides:") || !/artifact:templateRectangle.*artifact:templateGrid.*artifact:boundingBox/.test(groups[1])) issues.push("template groups " + JSON.stringify(groups));
+  // The Template... panel (19 December): frames Guides and Artifacts, the artifacts in the second.
+  await page.click("#figureTemplateButton"); await page.waitForTimeout(400);
+  const groups = await page.evaluate(() => [...document.querySelectorAll("#offcanvasPanel .template-frame")].map((f) => f.querySelector("div").textContent + ":" + [...f.querySelectorAll("button")].map((b) => b.textContent).join(",")));
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+  if (groups.length < 2 || !groups[0].startsWith("Guides:") || !/Rectangle.*Grid.*Bounding box/.test(groups[1])) issues.push("template groups " + JSON.stringify(groups));
 
   // Rectangle + Parabola: weld at a corner, follow, resize, attach to a side by
   // right-click, slide along it, Alt, Delete.
   const rightClick = async (x, y) => { const p = await at(x, y); await page.mouse.click(...p, { button: "right" }); await page.waitForTimeout(300); };
-  await page.selectOption("#figureTemplateSelect", "artifact:templateRectangle"); await page.waitForTimeout(400);
+  await pickTemplate(page, "artifact:templateRectangle"); await page.waitForTimeout(400);
   await plainParabola(); await page.waitForTimeout(400);
   await pull(50, 50, 255, 247);
   let s1 = await state();
@@ -92,7 +97,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   // Circle / Ellipse: attach to the rim by right-click, then slide round it: the
   // parabola's end stays on the rim.
   await newFigure();
-  await page.selectOption("#figureTemplateSelect", "artifact:templateEllipse"); await page.waitForTimeout(400);
+  await pickTemplate(page, "artifact:templateEllipse"); await page.waitForTimeout(400);
   await plainParabola(); await page.waitForTimeout(400);
   // The ellipse is centred on (200, 200), half-width 150, half-height 90: (350, 200) is on its rim.
   await pull(350, 350, 350, 200);
@@ -114,7 +119,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   // Grid: both ends of a Line attached by right-click; dragging one along its row
   // slides it to the next grid point, the grid and the other end stay.
   await newFigure();
-  await page.selectOption("#figureTemplateSelect", "artifact:templateGrid"); await page.waitForTimeout(400);
+  await pickTemplate(page, "artifact:templateGrid"); await page.waitForTimeout(400);
   await page.click("#figureInsert_drawLine"); await page.waitForTimeout(400);
   await pull(200, 200, 352, 348); await rightClick(352, 348);
   await pull(400, 400, 451, 452); await rightClick(451, 452);
@@ -129,14 +134,14 @@ export async function run({ page, problems, newFigure, plainParabola }) {
 
   // Polygon: changing the sides warns. Bounding box (artifact): a template rectangle.
   await newFigure();
-  await page.selectOption("#figureTemplateSelect", "artifact:templatePolygon"); await page.waitForTimeout(400);
+  await pickTemplate(page, "artifact:templatePolygon"); await page.waitForTimeout(400);
   // The template polygon has no Sides control now (its controls are Scale, Translate and Rotate),
   // so the re-form warning cannot be reached from it. Checked here: Scale keeps five corners, no warning.
   await slider(120); await page.waitForTimeout(400);
   const p7 = await state();
   if (p7.h[0].length !== 5 || /re-formed/.test(p7.note)) issues.push("polygon scale " + JSON.stringify({ n: p7.h[0].length, note: p7.note }));
   await plainParabola(); await page.waitForTimeout(300);
-  await page.selectOption("#figureTemplateSelect", "artifact:boundingBox"); await page.waitForTimeout(400);
+  await pickTemplate(page, "artifact:boundingBox"); await page.waitForTimeout(400);
   const bb = await state();
   if (bb.roles[2] !== "template" || bb.h[2].length !== 4 || !near(bb.h[2][0], { x: 50, y: 50 }) || !near(bb.h[2][2], { x: 350, y: 350 })) issues.push("bounding box artifact " + JSON.stringify({ roles: bb.roles, h: bb.h[2] }));
 

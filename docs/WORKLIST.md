@@ -11,21 +11,7 @@ Standing rules (Barry):
 
 ## Items (open)
 
-1. Sealed template Rotate and Scale sliders turn and size the layer about its centroid, so the layer stays in place (option 1, 19 December). Reproduced: the Rotate slider turns about the drawing origin, moving the centre. Not built.
-
-2. Figures tab: delete the existing "Insert Object" menu. Change the text of "Insert..." to "Insert Object". The Insert panel changes to a display of category frames, like those on a Categories subtab (Barry, 19 December). Not built.
-
-3. Figures tab: move the Templates menu button to beneath the Insert Object button. When pressed, it displays an off-page panel with category frames: one for Guides, one for Artifacts, and the rest, one for each item in Utilities for saved templates (Barry, 19 December). Not built.
-
-4. Figures: replace the three template controls (Show All hiding guides, Final hiding templates, and Template lines) with one checkbox, Show Templates. When ticked, guides and templates appear in every display, including printing and the Snagit image; when unticked, none do. Command name changes: "Template lines" becomes "Show Templates"; "Insert..." becomes "Insert Object" (item 2) (Barry, 19 December). Open before building: whether the alignment grid is printed when Show Templates is ticked (proposed: no, unless chosen separately); hiding a frame must leave welds and positions unchanged. Replaces check TP8a. Not built.
-
-5. Figures: an Alt-drag on a weld to a rectangle template moves the weld along the rectangle and moves the line's welded end with it, as two operations. Today the whole line translates. A layer whose only welded point moves should move only that point; a layer should ride its frame only when the frame itself moves as a whole, not when a weld slides along it. Add a stage test: Alt-drag a weld along a rectangle and check that only the welded end moves (Barry, 19 December). Not built.
-
-6. Figures: a parabola inserted from the Insert panel is two separate lines, but dragging the midpoint of one line moves the other line's corner too, and selecting a point or dropping a corner handle back on its own corner adds a weld. Cause found: a corner handle can be dropped on its own coinciding partner (findDropTarget in figureWelds.js does not skip it), so a small drag that ends at the corner welds the two corners; once welded, the other arm moves with it. Proposed: a corner handle ignores its own partner as a drop target. Also check that Delete removes the weld made by the Parabola command-bar button (its corner weld, figuresNav.js). Barry's exact steps still to confirm. Not built.
-
-## Open software tasks
-
-7. Circular Parabola break apart: keep the outer arc's curve in each piece (what is left of the Circular Parabola break apart, built 13 December). Each piece's rim is a straight line between its ends, so the pieces do not match the original stitch. Remaining work: (a) in draw/drawRegular.js (circularParabolaPieces, which draw/breakApart.js calls), build each piece's rim as the arc between its two ends; (b) make Figures' break apart and Draw's display (draw/drawVirtual.js) draw the same curved rim; (c) check Circular Parabola (Multi), which uses the same pieces; (d) a one-off app check: ten pieces for five radials, the rims follow the arc, no page errors; (e) a hand check on the checklist when built. Waits for Barry's go, and his decision on whether straight rims are acceptable.
+None. Items 1 to 6 were built on 19 December (Build 2); item 7 moved to the checklist, section 3.
 
 ## Not in the current build
 

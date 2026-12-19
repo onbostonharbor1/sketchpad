@@ -104,7 +104,7 @@ export function nailsOf(tabState, { fresh = true } = {}) {
 export function nailImage(tabState) {
   const { nails } = nailsOf(tabState);
   if (!nails.length) return null;
-  const segments = tabState.templateLines ? templateSegments(tabState) : [];
+  const segments = tabState.showTemplates ? templateSegments(tabState) : [];
 
   const ends = segments.flatMap((s) => [s.a, s.b]);
   const xs = [...nails, ...ends].map((n) => n.x), ys = [...nails, ...ends].map((n) => n.y);

@@ -3,7 +3,7 @@
    Figures Tab -- Insert by picture (Phase 12)
    ============================================================
    Role:
-     The "Insert..." button beside the Insert Object list opens the side
+     The "Insert Object" button in the left column opens the side
      panel with a picture of every insertable object (the Draw tab's
      thumbnails, drawRegistry/<key>/images/thumb_<key>.png). Resting the
      mouse on a picture shows it large at the top of the panel; clicking
@@ -12,12 +12,13 @@
      Tools > Thumbnails > Regenerate makes the pictures).
 
    The pictures come in groups, each under a small heading, the same
-   groups as the Insert Object menu (insertableGroups, figureLayers.js):
+   groups as the Shapes, Curves and Draw categories (insertableGroups, figureLayers.js):
    Shapes and Curves first, then the other objects by their Draw
    category. Each group is a card with its own scrolling list (S26,
    2026-12-04).
 
-   The Insert Object menu stays: it is quicker when you know the name.
+   This panel is the one Insert Object (worklist item 2, 19 December); the
+   Insert Object menu that sat beside it was removed.
 
    Exports:
      openInsertPanel(tabId)
@@ -68,7 +69,7 @@ export function openInsertPanel(tabId) {
    Curves, then the rest, each group A to Z (listInsertableObjects
    already sorts by name). A group with nothing in it is left out. */
 function insertGroups() {
-  return insertableGroups();         // the same groups as the Insert Object menu (S26)
+  return insertableGroups();         // the Shapes, Curves and Draw category groups (S26)
 } // end insertGroups
 
 
