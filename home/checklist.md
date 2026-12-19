@@ -8,21 +8,15 @@ An id in parentheses at the end of a line is the key to the Checking guide.
 
 ## 1. Figures: rectangles and Insert Figure (17 December)
 
-- [ ] Insert Object > Shapes > Rectangle. Set Rotation (°) to a non-zero angle, Save the figure, close it and open it: the rectangle is the same, at the same angle. (H15-2)
-- [ ] Commands > Insert Figure... (above Archive): the saved figures show by category, one card each. A click places one as a container. (H15-6)
 
 ## 2. Templates (respecified 9 December)
 
 Your own templates
-- [ ] Utilities, Templates, Built-in: click a picture, then Edit: a new Figures figure opens holding that template as its layer. Change it, then Save as template...: it appears in the catalog under its category. Flattened artifacts: Edit does the same. (TP6, TP10, TE1)
 
 Template lines, sliding a weld
-- [ ] Tick Template lines (left, under See points): Show All and Final also draw the guides and templates; caption, Save image for Snagit... puts them in grey under the nails. Untick: as before. (TP8a)
 - [ ] A Line's end welded to a rectangle template: Alt-drag that end: it slides along the rectangle dot to dot and never leaves it; the rectangle does not move. Drag it near another template's side: it welds there instead. Delete on the mark unwelds it. (TP12a)
 
 Kept from before
-- [ ] Rectangle template, then a Parabola: drop a Parabola corner on a rectangle corner: "Welded." Drag the rectangle's other corners, or move Size %: the Parabola rides. (A1b)
-- [ ] Alt-drag an attached handle: it slides along its line and stays welded. A plain drag moves the welded group. Click a weld mark, press Delete: "Weld removed." (A1d)
 - [ ] Parabola button: its corner is joined (a weld disc there). Drag the corner: both arms go together. Click the weld disc and press Delete to part them. Draw's Parabola and the Insert panel's are not joined. (A2a)
 - [ ] Template..., Guides, Alignment grid: grey lines over the whole canvas. Its sliders change Horizontal spacing, Vertical spacing and Rotation; drag its red origin handle to move it. (A2b)
 - [ ] With the grid showing, drag another layer's handle near an intersection: it snaps there while you drag. Snap: to lines snaps to the nearer line instead. Snap: off stops snapping. (A2c)
