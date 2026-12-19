@@ -35,6 +35,7 @@ import { uiState } from "/ui/uiState.js";
 import { rebuildInstances } from "./figureLayers.js";
 import { redrawFigure } from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
+import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 
 /* enterContainer(tabId, index): opens the container at layer index for
    editing. Returns false when that layer is not a container. */
@@ -46,7 +47,8 @@ export function enterContainer(tabId, index) {
   if (!layer || layer.kind !== "container" || layer.deleted || !layer.figure) return false;
 
   if (!tabState.editors) tabState.editors = [];
-  tabState.editors.push({ figure, index, undo: tabState.undo, redo: tabState.redo });
+  // The welded points on the container's box, before the edit (worklist item 4): leaving settles the welds from these.
+  tabState.editors.push({ figure, index, undo: tabState.undo, redo: tabState.redo, snapshot: snapshotWeldMembers(figure, index) });
   tabState.undo = undefined;             // a fresh pair of stacks for this editor (undo.js makes them when needed)
   tabState.redo = undefined;
   tabState.figure = layer.figure;
@@ -74,7 +76,8 @@ export function leaveContainer(tabId) {
   tabState.centroidSelected = false;
   rebuildInstances(tabId);
   renderLayerPanel(tabId);
-  redrawFigure(tabId);
+  redrawFigure(tabId);                                        // the outer draw refreshes the container's box (extent)
+  propagateAfterChange(tabId, frame.index, frame.snapshot);   // then the welds on the box follow it (worklist item 4)
   return true;
 } // end leaveContainer
 

@@ -4,6 +4,16 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 7
+
+**Figures: containers**
+- Leaving a container settles the welds on its box. The welded points on the container's box are snapshotted when the container is entered; leaving redraws the outer figure (which refreshes the box) and then settles those welds, so a line welded to the box follows the box when the container's contents change size. (worklist item 4)
+
+**Tests**
+- New stage cn10Container: fails with the change removed (the line is 35 px from the box point) and passes with it.
+- containerTemplate, threeWeld, dec19, undo, interaction and parabolaCornerWeld pass.
+- containersEdit fails before and after this build (its line has points: [] and drawLine's init throws), as containers does.
+
 ## 2026-12-19 · claude/array-welds · Build 6
 
 **Figures: welds and templates**
