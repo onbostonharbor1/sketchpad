@@ -10,6 +10,7 @@ Phase order and status are in PHASES.md. Read it before starting work.
 - Read this file, PHASES.md and the latest home/checklist.md (`git fetch`, then pull) before doing anything else.
 - Begin the first reply by listing the working rules from this file that apply to the task. If the list is vague or wrong, read the file again before continuing.
 - If Barry gives a worklist, print it first, numbered, with every item's status. Build the items in order. When all are built, print the worklist again, with each item's status (built, not built, or stopped, with the reason).
+- When an item on a worklist is built, remove it from the worklist file in the same commit. Only open items stay on the list.
 
 ## What Sketchpad is for (two purposes, Barry 2026-10-27)
 
@@ -216,4 +217,5 @@ Small, described commits. Branch per phase. Do not push to `main`.
 After each build, add its entry to `docs/BUILD_CHANGES.md`, in the same commit as the build. The entry starts with a header
 giving the date, the branch and the build number, then one line per change. A change too small for its own line is not
 listed separately; it appears in the next code change release.
+Changes that touch only the worklist or the checklist, such as removing an item, recording a decision, or noting that an item is superseded, do not go into `docs/BUILD_CHANGES.md`.
 Building code always ends with a push to origin (Barry, 12 December). Commit everything, push, then begin the tests; the tests run in the background so Barry is not kept waiting (12 December).
