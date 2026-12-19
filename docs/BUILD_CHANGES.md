@@ -4,6 +4,15 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 5
+
+**Figures: Insert Object and Template panels**
+- The Insert Object panel shows no label beneath each picture; the object's name is its mouseover. The cell is shorter to match. (worklist item 5)
+- The Template... panel's buttons show no text; each button's name is its mouseover. The frame headings (Guides, Artifacts, category) are unchanged. (worklist item 6)
+
+**Tests**
+- insertPanel, alignmentGridOne and containerTemplate pass.
+
 ## 2026-12-19 · claude/array-welds · Build 4
 
 **Figures: welds and handles**

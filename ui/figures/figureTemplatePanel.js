@@ -64,7 +64,9 @@ function makeFrame(title, choices, tabId) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "cmdButton";
-    b.textContent = choice.label;
+    // The name shows as a mouseover, not as text on the button (worklist item 6).
+    b.title = choice.label;
+    b.setAttribute("aria-label", choice.label);
     b.onclick = () => {
       insertTemplate(tabId, choice.value);
       hideOffcanvas();

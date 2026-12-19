@@ -80,7 +80,7 @@ function addCells(grid, objects, tabId, size) {
     cell.className = "insert-cell";
     cell.dataset.key = obj.key;
     cell.title = obj.name;
-    cell.style.cssText = "width:" + (size + 8) + "px; height:" + (size + 26) + "px; padding:2px; background:#fff; border:1px solid #999; cursor:pointer;";
+    cell.style.cssText = "width:" + (size + 8) + "px; height:" + (size + 8) + "px; padding:2px; background:#fff; border:1px solid #999; cursor:pointer;";
 
     const img = document.createElement("img");
     img.src = drawThumb(obj.key);
@@ -93,11 +93,8 @@ function addCells(grid, objects, tabId, size) {
       name.style.cssText = "height:" + size + "px; display:flex; align-items:center; justify-content:center; font-size:12px;";
       img.replaceWith(name);
     };
-    const label = document.createElement("div");
-    label.textContent = obj.name;
-    label.style.cssText = "font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;";
+    // The name shows as a mouseover (cell.title), not as a label beneath the picture (worklist item 5).
     cell.appendChild(img);
-    cell.appendChild(label);
 
     cell.onclick = () => {
       insertLayer(tabId, obj.key);
