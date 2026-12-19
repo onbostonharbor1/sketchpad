@@ -545,7 +545,11 @@ export function convertRectangleToPolygon(tabId, index) {
   if (!layer || layer.id !== "rectangle") return false;
   const old = layer.params;
   layer.id = "polygon";
+  // The polygon's own outline and stitch settings come from its registry defaults: without them the converted
+  // polygon drew nothing (19 December: the lines vanished, the corners stayed).
+  const defaults = window.drawRegistry_polygon.params;
   layer.params = { points: structuredClone(old.points), sides: 4, steps: old.steps, color: old.color, lineWidth: old.lineWidth,
+                   outline: defaults.outline, stitch: defaults.stitch, skip: defaults.skip, factor: defaults.factor,
                    rectangular: false, square: old.square === true };   // the two boxes stay, greyed out
   rebuildInstances(tabId);
   return true;
