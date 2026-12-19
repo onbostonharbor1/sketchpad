@@ -15,7 +15,7 @@ Standing rules (Barry):
 
 ## Open software tasks
 
-25. Circular Parabola break apart: keep the outer arc's curve in each piece (remainder of item 9). Each piece's rim is a straight line between its ends, so the pieces do not match the original stitch. Remaining work: (a) in draw/breakApart.js (circularParabolaPieces), build each piece's rim as the arc between its two ends; (b) make Figures' break apart and Draw's display (draw/drawVirtual.js) draw the same curved rim; (c) check Circular Parabola (Multi), which uses the same pieces; (d) a one-off app check: ten pieces for five radials, the rims follow the arc, no page errors; (e) a hand check on the checklist when built. Waits for Barry's go, and his decision on whether straight rims are acceptable.
+25. Circular Parabola break apart: keep the outer arc's curve in each piece (remainder of item 9). Each piece's rim is a straight line between its ends, so the pieces do not match the original stitch. Remaining work: (a) in draw/drawRegular.js (circularParabolaPieces, which draw/breakApart.js calls), build each piece's rim as the arc between its two ends; (b) make Figures' break apart and Draw's display (draw/drawVirtual.js) draw the same curved rim; (c) check Circular Parabola (Multi), which uses the same pieces; (d) a one-off app check: ten pieces for five radials, the rims follow the arc, no page errors; (e) a hand check on the checklist when built. Waits for Barry's go, and his decision on whether straight rims are acceptable.
 
 ## Not in the current build
 
