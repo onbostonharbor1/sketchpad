@@ -86,8 +86,4 @@ window.drawRegistry_circularParabola = {
         drawCircularParabola(thing);
     },
 
-    /* decompose() (Figures, Break apart; 13 December item 9): one Parabola per radial, two arms each. */
-    decompose() {
-        return circularParabolaPieces(this.elements.thing);
-    }
 };

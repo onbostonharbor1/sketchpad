@@ -3,7 +3,7 @@
    Pursuit (temp): a stitched corner between each pair of neighboring
    sides of a regular polygon (drawRegularPolygon, as Regular Polygon).
    The one handle moves the center.
-   Break apart (Figures): decompose() gives one Parabola per side pair.
+   Break apart (Figures): breakApartPieces (draw/breakApart.js) gives one Parabola per side pair.
 */
 import { Line, Point }     from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
@@ -82,13 +82,6 @@ window.drawRegistry_regularPursuit = {
       }
     }
   }, // end update
-
-  // ==========================================================
-  // decompose() – Figures, Break apart: one Parabola per side pair
-  // ==========================================================
-  decompose() {
-    return regularPolygonPieces(this.elements.element);
-  }, // end decompose
 
   // ==========================================================
   // 3. draw() – render using existing CurveStitch

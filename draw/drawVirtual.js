@@ -3,20 +3,21 @@
    Draw break apart as a display (13 December, item 3).
    ------------------------------------------------------------
    Draw has no layers, so Break apart here does not make objects.
-   It draws the object's pieces (decompose(), the same pieces Figures
+   It draws the object's pieces (breakApartPieces, the same pieces Figures
    makes layers from) behind the object, as display only: the pieces
    are not saved and are not part of the object.
 
    Exports:
-     drawVirtualPieces(entry)   draws each piece of entry.decompose()
+     drawVirtualPieces(entry)   draws each piece of breakApartPieces(entry)
                                 with its registry object's draw
    ============================================================ */
+import { hasBreakApart, breakApartPieces } from "./breakApart.js";
 
 /* drawVirtualPieces(entry): draws each break-apart piece of a Draw object. A piece is drawn by the registry
    object it names (key), with its own params and init(); a key that is not in the registry is skipped. */
 export function drawVirtualPieces(entry) {
-  if (typeof entry.decompose !== "function") return;
-  for (const piece of entry.decompose()) {
+  if (!hasBreakApart(entry)) return;
+  for (const piece of breakApartPieces(entry)) {
     const base = window.drawRegistry?.[piece.key];
     if (!base || typeof base.draw !== "function") continue;
     const instance    = Object.create(base);

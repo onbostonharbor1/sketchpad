@@ -11,6 +11,7 @@
      breakApartLayer(tabId)
    ============================================================ */
 
+import { hasBreakApart, breakApartPieces } from "/draw/breakApart.js";
 import { insertLayer } from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
@@ -28,7 +29,7 @@ const SAME_PLACE = 1e-6;
    canBreakApart(tabId)
    ------------------------------------------------------------
    True when the active layer is visible and its object can come apart
-   (its registry entry has a decompose()).
+   (breakApartPieces has a rule for its kind).
    ============================================================ */
 export function canBreakApart(tabId) {
 
@@ -36,7 +37,7 @@ export function canBreakApart(tabId) {
   const f  = ts?.figure;
   if (!f || f.activeLayer < 0) return false;
   return !!f.layers[f.activeLayer].visible &&
-         typeof ts.instances?.[f.activeLayer]?.decompose === "function";
+         hasBreakApart(ts.instances?.[f.activeLayer]);
 
 } // end canBreakApart
 
@@ -45,7 +46,7 @@ export function canBreakApart(tabId) {
    breakApartLayer(tabId)
    ------------------------------------------------------------
    Replaces the active layer's object with its pieces (Phase 7c). The
-   object's decompose() returns [{ key, params }]; each piece becomes a
+   breakApartPieces(instance) returns [{ key, params }]; each piece becomes a
    new layer of its own, on top of the stack, with the same transform, so
    the picture does not change. The original layer is hidden, not deleted:
    layer numbers are never reused and deleting layers waits for Phase 11.
@@ -60,7 +61,7 @@ export function breakApartLayer(tabId) {
   const index  = figure.activeLayer;
   const layer  = figure.layers[index];
   const instance = ts.instances[index];
-  const pieces = instance.decompose();
+  const pieces = breakApartPieces(instance);
   // Item 2 (13 December): an object with a centre gets its centre template (bisectors) as a guide layer, welded
   // invisibly to the centre point. The guide's only weld end is its centre handle (weldEnds).
   // An object with no ellipse settings (a regular polygon, 17 December) has no nodes to make, so it gets no bisector guide.
@@ -144,7 +145,7 @@ function groupUnits(figure, pieces, made) {
 
 
 /* weldUnits(figure, pieces, made): pieces are welded where their handles meet (the same coordinates, before any
-   move). Two pieces of one unit (decompose's unit number) are welded at every shared end, so the unit moves as one
+   move). Two pieces of one unit (breakApartPieces' unit number) are welded at every shared end, so the unit moves as one
    (Barry, 12 December). Two pieces flagged weldAcross (the Parabolas of Inverse Star, 13 December, item 12) are welded where
    they meet even when their units differ: adjacent wedges share a radial. Other pieces of different units are
    never welded, as before. A piece's ends are its params.points (numbered by position) or the Parabola ends

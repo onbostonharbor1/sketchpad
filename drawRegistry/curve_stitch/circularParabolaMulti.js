@@ -108,10 +108,4 @@ window.drawRegistry_circularParabolaMulti = {
         this.elements.forEach((stitch, c) => drawCircularParabola(stitch, "copy" + c));
     },
 
-    /* decompose() (Figures, Break apart; 13 December item 9): every copy's radials, one Parabola per radial.
-       A copy's units are numbered apart from the others', so only the ends that coincide are welded. */
-    decompose() {
-        return this.elements.flatMap((stitch, c) =>
-            circularParabolaPieces(stitch).map((piece) => ({ ...piece, unit: c * 1000 + piece.unit })));
-    }
 };

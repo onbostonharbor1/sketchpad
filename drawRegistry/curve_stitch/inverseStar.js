@@ -4,6 +4,7 @@ import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { slideWedge }      from "../../draw/wedgeSlide.js";
 import { drawAParab }      from "../../draw/drawRegular.js";
+import { apartWedges, wedgeParts } from "../../draw/breakApart.js";
 import { drawInverseStar, createLinesFromNodesMiddle,
          createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
 
@@ -171,60 +172,9 @@ window.drawRegistry_inverseStar = {
             y: w.rest.y + p.slide[k] * w.dir.y
         }));
     },
-    /* ==========================================================
-       decompose()  (Figures, Break apart; v1-finish item 7)
-       ----------------------------------------------------------
-       The star as separate Parabolas, two per node (each spoke with
-       the outer edge on either side), with the same stitches, color
-       and line width. Shorten is already built into the points and
-       step count, so the pieces start with none.
-       ========================================================== */
-    decompose() {
-        // The same wedges Draw draws (drawApartWedges with slide 0, the rest position), so Figures and Draw
-        // show one picture. Each wedge is two Parabolas, unit k; the wedge's two pieces are welded at their
-        // shared ends (same unit). Wedges are not welded to one another: break apart divides the object into wedges.
-        const t = this.elements.thing;
-        const c = this.center();
-        const pieces = [];
-        apartWedges(c, createNodes(t)).forEach((w, k) => {
-            for (const part of wedgeParts(w, c, 0, 0)) {
-                pieces.push({
-                    key: "parabola",
-                    unit: k,
-                    // The wedge's bisector in object space (its centre and unit direction): a press on the wedge
-                    // slides the whole wedge along it, as Draw's slide does (figurePointer.js, wedge mode).
-                    bisector: { c: { x: c.x, y: c.y }, dir: { x: w.dir.x, y: w.dir.y }, rest: { x: w.rest.x, y: w.rest.y } },
-                    params: {
-                        line1_pt1: { x: part.line1.start.x, y: part.line1.start.y },
-                        line1_pt2: { x: part.line1.end.x,   y: part.line1.end.y },
-                        line2_pt1: { x: part.line2.start.x, y: part.line2.start.y },
-                        line2_pt2: { x: part.line2.end.x,   y: part.line2.end.y },
-                        steps:     t.steps,
-                        truncate:  0,
-                        shorten:   0,
-                        color:     t.color,
-                        lineWidth: t.lineWidth
-                    }
-                });
-            }
-        });
-        return pieces;
-    }
 };
 
 
-/* apartWedges(centre, nodes): each wedge's rest handle (the middle of its outer side between node k and node k+1)
-   and its bisector direction (from the centre through that handle, as a unit vector). */
-function apartWedges(centre, nodes) {
-    const n = nodes.length;
-    return nodes.map((a, k) => {
-        const b = nodes[(k + 1) % n];
-        const rest = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        const dx = rest.x - centre.x, dy = rest.y - centre.y;
-        const len = Math.hypot(dx, dy) || 1;
-        return { a, b, rest, dir: { x: dx / len, y: dy / len } };
-    });
-}
 
 /* drawApartWedges(entry): draws each wedge moved by its slide along its bisector. A wedge is two Parabolas: the
    first has its corner at the node (centre to node, then node to next node); the second has its corner at the
@@ -240,16 +190,4 @@ function drawApartWedges(entry) {
     });
 }
 
-/* wedgeParts(w, c, dx, dy): the two Parabolas of one wedge, as { line1, line2 } Lines, moved by (dx, dy) along the
-   bisector. The first has its corner at node a (centre to a, then a to b); the second at node b. This is the one
-   place the wedge's lines are made: Draw's drawing and Figures' break apart both use it. */
-function wedgeParts(w, c, dx, dy) {
-    const centre = { x: c.x + dx,   y: c.y + dy };
-    const a      = { x: w.a.x + dx, y: w.a.y + dy };
-    const b      = { x: w.b.x + dx, y: w.b.y + dy };
-    return [
-        { line1: new Line(centre, a), line2: new Line(a, b) },
-        { line1: new Line(centre, b), line2: new Line(b, a) }
-    ];
-}
 

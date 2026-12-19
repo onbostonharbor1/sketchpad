@@ -6,7 +6,7 @@
    with curve stitching from each node (steps stitches). rotate turns
    the polygon, Shorten trims the stitches, and Width and Height scale
    it. The one handle moves the center.
-   Break apart (Figures): decompose() gives one Parabola per side pair.
+   Break apart (Figures): breakApartPieces (draw/breakApart.js) gives one Parabola per side pair.
 */
 import { Point }                from "../../classes/classes.js";
 import { CurveStitch }           from "../../classes/curveStitchClass.js";
@@ -99,16 +99,6 @@ window.drawRegistry_regularPolygon = {
         p[key] = e[key];
       }
     }
-  },
-
-  /* ==========================================================
-     decompose()  (Figures, Break apart)
-     ----------------------------------------------------------
-     One Parabola for each pair of neighboring sides
-     (regularPolygonPieces in draw/drawRegular.js).
-     ========================================================== */
-  decompose() {
-    return regularPolygonPieces(this.elements.element, { wedges: true });
   },
 
   /* ==========================================================
