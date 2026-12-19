@@ -5,11 +5,14 @@
 
 import { CONTROL_CLASSES } from "../shared/constants.js";
 
-/* refreshGreyedCheckboxes(): every checkbox with a disabledWhen rule is greyed out or not, by its own rule, after any
-   checkbox changes. Each box checks its own object's parameters, so boxes of other layers are not affected. */
+/* refreshGreyedCheckboxes(): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule,
+   after any checkbox change and after each drag (interactor.js). Each control checks its own object's parameters, so
+   controls of other layers are not affected. A greyed control is shown faded (19 December: Regular, Sides). */
 export function refreshGreyedCheckboxes() {
-  for (const box of document.querySelectorAll("input.ctrl-check")) {
-    if (box.greyWhen) box.disabled = box.greyWhen();
+  for (const box of document.querySelectorAll("input.ctrl-check, input.ctrl-range")) {
+    if (!box.greyWhen) continue;
+    box.disabled = box.greyWhen();
+    box.style.opacity = box.disabled ? "0.4" : "";
   }
 }
 

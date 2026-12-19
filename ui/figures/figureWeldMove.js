@@ -115,11 +115,38 @@ function indicesAt(points, spot) {
   return out;
 } // end indicesAt
 
+/* weldSpotsOnLayer(tabState, layer, points): the spots (object space) where a weld sits on this
+   layer: each weld member on the layer, at its handle or at the end of its arm. Read before a
+   write, while coincident handles still share a spot. */
+function weldSpotsOnLayer(tabState, layer, points) {
+  const spots = [];
+  const figure = tabState.figure;
+  for (const weld of figure.welds || []) {
+    for (const m of weld.members) {
+      const p = pointByN(figure, m.n);
+      if (!p || p.layer !== layer) continue;
+      const h = memberHandle(tabState, p);
+      if (h >= 0) spots.push(points[h]);
+    }
+  }
+  return spots;
+} // end weldSpotsOnLayer
+
+/* handlesMovedWith(points, spots, j): the handles that move with handle j. Every handle at
+   j's spot moves together when a weld sits on that spot (a corner shared by two arms, welded);
+   otherwise handle j moves alone (19 December: the parabola's arms). */
+function handlesMovedWith(points, spots, j) {
+  const spot = points[j];
+  const welded = spots.some((s) => Math.abs(s.x - spot.x) <= 1e-6 && Math.abs(s.y - spot.y) <= 1e-6);
+  return welded ? indicesAt(points, spot) : [j];
+} // end handlesMovedWith
+
 /* writeTargets(tabState, targets): THE ONLY place a handle is written. targets is a list of
-   { layer, h, x, y } in canvas spots, produced by planPlace or the solver. A corner is one node:
-   every handle that shared the old spot moves with the target. Canvas spots map back into
-   object space through the layer's transform. Each object's update() runs once,
-   then any corner whose handles the update split is joined again on the value the update gave. */
+   { layer, h, x, y } in canvas spots, produced by planPlace or the solver. A corner is one node
+   only where a weld sits on it (handlesMovedWith): the handles at a welded spot move together,
+   and handles that merely share a spot do not. Canvas spots map back into object space through
+   the layer's transform. Each object's update() runs once, then any welded corner the update
+   split is joined again on the value the update gave. */
 export function writeTargets(tabState, targets) {
   const byLayer = new Map();
   for (const t of targets) {
@@ -131,14 +158,15 @@ export function writeTargets(tabState, targets) {
     if (!instance) continue;
     const xform = tabState.figure.layers[layer]?.transform || null;
     const points = instance.params.points;
-    const corners = points.map((q, j) => indicesAt(points, q));     // coincident groups before the write
+    const spots = weldSpotsOnLayer(tabState, layer, points);       // before the write
+    const groups = points.map((q, j) => handlesMovedWith(points, spots, j));
     for (const t of list) {
       const obj = inverseTransform(xform, t.x, t.y);
-      for (const j of indicesAt(points, points[t.h])) points[j] = { x: obj.x, y: obj.y };
+      for (const j of groups[t.h]) points[j] = { x: obj.x, y: obj.y };
     }
     const beforeUpdate = points.map((q) => ({ x: q.x, y: q.y }));
     if (typeof instance.update === "function") instance.update(instance.params);
-    for (const group of corners) {
+    for (const group of groups) {
       if (group.length < 2) continue;
       const changed = group.find((j) => points[j].x !== beforeUpdate[j].x || points[j].y !== beforeUpdate[j].y);
       if (changed === undefined) continue;

@@ -303,7 +303,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## drawRegistry/shapes/polygon.js
 
-- `pointsWithCorners` (line 27): alongCorners could step over a corner, so the drawn outline cut past the handles).
+- `pointsWithCorners` (line 31): alongCorners could step over a corner, so the drawn outline cut past the handles).
+- `movedCorner` (line 49): (no comment)
+- `regularAbout` (line 59): distance of points from that centre, the first corner where points[0] is.
 
 ## node/check_ports.mjs
 
@@ -562,8 +564,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/widgets/checkboxWidget.js
 
-- `refreshGreyedCheckboxes` (line 10): checkbox changes.
-- `setCheckboxControl` (line 18): a checkbox control; ticking it sets the parameter and redraws.
+- `refreshGreyedCheckboxes` (line 11): after any checkbox change and after each drag (interactor.js).
+- `setCheckboxControl` (line 21): a checkbox control; ticking it sets the parameter and redraws.
 
 ## ui/controls/widgets/colorWidget.js
 
@@ -589,8 +591,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `clampValue` (line 111): v kept within the slider's range.
 - `applyValue` (line 120): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
 - `setRangeControl` (line 203): a slider with its minimum, maximum and current value shown.
-- `clampValue` (line 236): v kept within the slider's range.
-- `applyValue` (line 245): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
+- `clampValue` (line 245): v kept within the slider's range.
+- `applyValue` (line 254): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
 
 ## ui/controls/widgets/selectWidget.js
 
@@ -843,9 +845,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureInsertPanel.js
 
-- `openInsertPanel` (line 37): the Insert an object side panel: a picture of every object, a larger preview on hover, click to insert.
-- `insertGroups` (line 71): the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name).
-- `addCells` (line 79): one picture button per object into grid.
+- `openInsertPanel` (line 38): the Insert an object side panel: a picture of every object, click to insert.
+- `insertGroups` (line 69): the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name).
+- `addCells` (line 76): one picture button per object into grid, each picture size pixels square.
 
 ## ui/figures/figureLayerMenu.js
 
@@ -973,9 +975,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureTemplateCatalog.js
 
-- `loadTemplateCatalog` (line 54): The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
-- `saveAsTemplate` (line 73): Asks for a category and a name and saves this figure into the catalog.
-- `insertCatalogTemplate` (line 96): Copies the template's layers, points and welds into the figure as one template group (see the header).
+- `loadTemplateCatalog` (line 56): The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
+- `saveAsTemplate` (line 75): Asks for a category and a name and saves this figure into the catalog.
+- `insertCatalogTemplate` (line 98): Copies the template's layers, points and welds into the figure as one template group (see the header).
+- `canInsertLayer` (line 184): with its figure in it, or an object the registry has (guides and artifacts are registered first).
 
 ## ui/figures/figureTemplatePanel.js
 
@@ -1033,36 +1036,38 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `straightArm` (line 81): (a ring or curve, or a point that is not anchored).
 - `memberHandle` (line 93): on the point, or -1.
 - `indicesAt` (line 109): (a corner shared by two arms is two handles at one spot).
-- `writeTargets` (line 123): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
-- `armHolds` (line 158): and the middle of a straight arm.
-- `bendPlan` (line 206): arm so its nail i lands on the canvas spot at.
-- `planPlace` (line 242): canvas spot (x, y).
-- `weldedSpots` (line 257): (no comment)
-- `snapshotWeldMembers` (line 273): one layer, or on each of a list of layers, taken before a change.
-- `attachedFrames` (line 299): as a Set of layer numbers.
-- `rideDelta` (line 313): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
-- `buildModel` (line 333): welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 353): tabState.brokenKeys (weldKey) for the broken-lock mark.
-- `settle` (line 364): (no comment)
-- `settleAndRecord` (line 445): that this change broke (not broken before it).
-- `translateWholeLayer` (line 455): body by a canvas amount (its transform), for Rigid.
-- `propagateAfterChange` (line 466): layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 479): figure to put back, and the welds already apart.
-- `followOrStop` (line 489): the welds follow.
-- `weldDragStep` (line 503): disc).
-- `movesAsWhole` (line 536): layer as a whole.
-- `declaresWhole` (line 552): (no comment)
-- `weldGrabMember` (line 563): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
-- `handlesAtPoint` (line 574): at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 592): its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 614): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 624): would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 634): cannot bend, or "" if it can.
-- `heldElsewhere` (line 650): in some other weld than the point's own.
-- `handleCanvasDelta` (line 665): canvas, from its object-space place before a step to after it.
-- `trialState` (line 678): a move can change.
-- `restoreTrial` (line 688): (no comment)
-- `moveDiscOnto` (line 713): onto the spot (x, y).
+- `weldSpotsOnLayer` (line 121): layer: each weld member on the layer, at its handle or at the end of its arm.
+- `handlesMovedWith` (line 138): j's spot moves together when a weld sits on that spot (a corner shared by two arms, welded); otherwise handle j moves alone (19 December: the parabola's arms).
+- `writeTargets` (line 150): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
+- `armHolds` (line 186): and the middle of a straight arm.
+- `bendPlan` (line 234): arm so its nail i lands on the canvas spot at.
+- `planPlace` (line 270): canvas spot (x, y).
+- `weldedSpots` (line 285): (no comment)
+- `snapshotWeldMembers` (line 301): one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 326): point.
+- `rideDelta` (line 337): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
+- `buildModel` (line 357): welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 377): tabState.brokenKeys (weldKey) for the broken-lock mark.
+- `settle` (line 388): (no comment)
+- `settleAndRecord` (line 466): that this change broke (not broken before it).
+- `translateWholeLayer` (line 476): body by a canvas amount (its transform), for Rigid.
+- `propagateAfterChange` (line 487): layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 500): figure to put back, and the welds already apart.
+- `followOrStop` (line 510): the welds follow.
+- `weldDragStep` (line 521): disc).
+- `movesAsWhole` (line 554): layer as a whole.
+- `declaresWhole` (line 570): (no comment)
+- `weldGrabMember` (line 581): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
+- `handlesAtPoint` (line 592): at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 610): its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 632): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 642): would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 652): cannot bend, or "" if it can.
+- `heldElsewhere` (line 668): in some other weld than the point's own.
+- `handleCanvasDelta` (line 683): canvas, from its object-space place before a step to after it.
+- `trialState` (line 696): a move can change.
+- `restoreTrial` (line 706): (no comment)
+- `moveDiscOnto` (line 731): onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
@@ -1077,10 +1082,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `refusalFor` (line 456): why every way of making the weld failed.
 - `discOnHandle` (line 482): A point on handle h of the layer, found or made.
 - `findDropTarget` (line 522): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
-- `hasWeldTargetNear` (line 549): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
-- `travellingHandles` (line 560): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
-- `weldHandleDrop` (line 589): Called when a drag of handle h of layer layerIndex ends (see the header).
-- `makeBoxPointNear` (line 662): If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
+- `hasWeldTargetNear` (line 546): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
+- `travellingHandles` (line 557): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
+- `weldHandleDrop` (line 586): Called when a drag of handle h of layer layerIndex ends (see the header).
+- `makeBoxPointNear` (line 658): If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
 
 ## ui/figures/figures.js
 
@@ -1336,18 +1341,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/interactor.js
 
-- `armInteractor` (line 40): DRAW SIDE: Coordination Logic
-- `refreshInteractor` (line 123): Redraws the handles of the armed object.
-- `pressInteractor` (line 129): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
-- `clearInteractorSelection` (line 134): Figures (Phase A4): forget the selected handle.
-- `disarmInteractor` (line 138): 1.
-- `activatePointPicker` (line 161): CORE PICKER LOGIC
-- `getCanvasCoords` (line 187): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
-- `toCanvas` (line 200): Handles live in object space.
-- `toObject` (line 205): canvas coordinates as the armed object's own coordinates (back through its layer transform).
-- `moveHandle` (line 215): The one place a handle is moved, by drag or by arrow key.
-- `render` (line 229): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
-- `pressAt` (line 272): A press at a canvas point: grab the handle there, or clear the selection.
+- `armInteractor` (line 41): DRAW SIDE: Coordination Logic
+- `refreshInteractor` (line 125): Redraws the handles of the armed object.
+- `pressInteractor` (line 131): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
+- `clearInteractorSelection` (line 136): Figures (Phase A4): forget the selected handle.
+- `disarmInteractor` (line 140): 1.
+- `activatePointPicker` (line 163): CORE PICKER LOGIC
+- `getCanvasCoords` (line 188): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
+- `toCanvas` (line 201): Handles live in object space.
+- `toObject` (line 206): canvas coordinates as the armed object's own coordinates (back through its layer transform).
+- `moveHandle` (line 216): The one place a handle is moved, by drag or by arrow key.
+- `render` (line 230): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
+- `pressAt` (line 273): A press at a canvas point: grab the handle there, or clear the selection.
 
 ## ui/logRetention.js
 

@@ -11,13 +11,7 @@ Standing rules (Barry):
 
 ## Items (open)
 
-1. Figures: a parabola's two arms are joined by the handles, not by a weld. writeTargets (ui/figures/figureWeldMove.js) treats every pair of handles at one spot as one corner and copies a moved corner onto the other, so: an object-inserted parabola's arms move together when one midpoint is dragged, and a command-bar parabola's arms stay together after its weld is deleted (Delete removes the weld, then the next drag still moves both arms). Fix: tie handles only where a weld joins them on the same layer. Checks: an object-inserted parabola's midpoint drag moves only its own arm; a command-bar parabola keeps its corner joined while welded, and its arms separate after Delete. Replaces the fixes backed out on 19 December (Build 2, items 5 and 6). Not built.
-
-2. Figures: Insert Object panel. Remove the top area that shows the object you pointed at (the large preview). Show the pictures at the size they have on the Categories tab. Not built.
-
-3. Figures: a figure can have only one alignment grid. Inserting a second one (Template... > Guides > Alignment grid) must not add a second grid, or must replace the first. Not built.
-
-4. Figures: a saved template that contains a container fails to insert. insertCatalogTemplate (ui/figures/figureTemplateCatalog.js) inserts each saved layer by its registry key, and a container has none, so insertLayer throws ("registry object not found: container") part way and leaves the template half-inserted (seen with templates/test/test.json, 19 December). Fix: insert a saved container layer as rebuildInstances does (containerStub, with its embedded figure and transform); check every layer before inserting any, so a bad template is refused whole. Stage check: insert the template and see the container and its welds arrive. Not built.
+None. Built on 19 December as Build 4 (docs/BUILD_CHANGES.md).
 
 ## Not in the current build
 

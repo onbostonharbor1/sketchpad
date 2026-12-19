@@ -16,6 +16,7 @@
      clearInteractorSelection()   a green point or weld was selected
                                   instead, so the arrow keys are theirs
    =========================================================== */
+import { refreshGreyedCheckboxes } from "/ui/controls/widgets/checkboxWidget.js";
 import { canvasLayerManager } from "./canvasLayerManager.js";
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
@@ -94,6 +95,7 @@ export function armInteractor(instance) {
             if (instance.update) {
                 instance.update(instance.params);
             }
+            refreshGreyedCheckboxes();      // a drag can grey a box (Regular, 19 December)
 
             // Trigger engine redraw via uiState bridge OR instance callback
             // Priority:

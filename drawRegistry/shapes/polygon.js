@@ -1,16 +1,20 @@
 /* drawRegistry/shapes/polygon.js
    ============================================================
-   Polygon (18 December: a free polygon)
+   Polygon (18 December: a free polygon; 19 December: the Regular box)
    ============================================================
    Made once as a regular polygon: sides corners on a circle of radius
    radius about midpoint, the first corner at the top (the StringThing
    names: midpoint, radius, sides, steps, outline, stitch, skip, factor). After that its corners are the
-   object: params.points, one handle per corner. Nothing turns a moved polygon
-   back into a regular one. Its other settings are StringThing's defaults
+   object: params.points, one handle per corner. Its other settings are StringThing's defaults
    (classes/classes.js); params keeps only its differences from them.
-     sides   changing it adds corners at the end of the list (a new corner is
-             midway between the last corner and the first), or removes them
-             from the end
+     regular  ticked (the default): a corner drag moves the whole polygon (a translate),
+              so it stays regular, and sides rebuilds it as a regular polygon about its
+              centre. Unticked: a corner drag moves only that corner; the two sides
+              that meet it follow. Older saves with no regular count as ticked.
+     freed    set by the first unticked drag that moves a corner. Regular is then greyed
+              and cannot be ticked again. Sides is greyed while Regular is unticked.
+     sides   while Regular is ticked: rebuilds the regular polygon with that many corners.
+             (Unticked, Sides is greyed and does nothing.)
      steps   points round the outline, corner to corner
      outline, stitch, skip, factor, colour, line width: as the other shapes
              (ringShared.js), and every side is drawn with the same settings.
@@ -41,10 +45,35 @@ function pointsWithCorners(corners, n) {
   return out;
 } // end pointsWithCorners
 
+/* movedCorner(points, seen): the index of the first corner that differs from its place in seen, or -1. */
+function movedCorner(points, seen) {
+  for (let i = 0; i < points.length && i < seen.length; i++) {
+    if (Math.abs(points[i].x - seen[i].x) > 1e-9 || Math.abs(points[i].y - seen[i].y) > 1e-9) return i;
+  }
+  return -1;
+} // end movedCorner
+
+/* regularAbout(points, sides): sides corners on a circle about the centre of points, at the mean
+   distance of points from that centre, the first corner where points[0] is. Used when Regular is
+   ticked and Sides changes. */
+function regularAbout(points, sides) {
+  const n = points.length;
+  const cx = points.reduce((sum, q) => sum + q.x, 0) / n;
+  const cy = points.reduce((sum, q) => sum + q.y, 0) / n;
+  const r = points.reduce((sum, q) => sum + Math.hypot(q.x - cx, q.y - cy), 0) / n;
+  const a0 = Math.atan2(points[0].y - cy, points[0].x - cx);
+  const out = [];
+  for (let k = 0; k < sides; k++) {
+    const a = a0 + 2 * Math.PI * k / sides;
+    out.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
+  }
+  return out;
+} // end regularAbout
+
 window.drawRegistry_polygon = {
   name:        "Polygon",
   id:          "polygon",
-  version:     3,                        // whole numbers; raise when params change meaning (2: corners are the handles; 3: size is radius, the rest from StringThing)
+  version:     4,                        // whole numbers; raise when params change meaning (2: corners are the handles; 3: size is radius, the rest from StringThing; 4: Regular, a corner drag translates when ticked)
   firstOrder:  true,
   source:      "internal",
   tags:        ["shape"],
@@ -63,11 +92,14 @@ window.drawRegistry_polygon = {
     radius:    150,                     // its radius when it is made; used only when it is made
     steps:     120,
     color:     "#0044cc",
+    regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
+    freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
     points:    []                       // the corners, each a handle; made by init, then kept
   },
 
   controls: {
-    sides:     { widget: "range", min: 3, max: 24, step: 1, label: "Sides" },
+    regular:   { widget: "checkbox", label: "Regular", disabledWhen: { key: "freed", value: true } },
+    sides:     { widget: "range", min: 3, max: 24, step: 1, label: "Sides", disabledWhen: { key: "regular", value: false } },
     rectangular: { widget: "checkbox", label: "Rect.", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Steps" },
@@ -79,26 +111,40 @@ window.drawRegistry_polygon = {
     lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line wid." }
   },
 
-  /* init: makes the corners once, from midpoint, radius and sides (StringThing's names). Saved corners are kept as they are. */
+  /* init: makes the corners once, from midpoint, radius and sides (StringThing's names). Saved corners are kept as they
+     are. An object saved before Regular has none: it counts as ticked (as Rectangular does). */
   init() {
     const p = this.params;
     upgradeOldStitch(p);
+    if (p.regular === undefined) p.regular = true;
     if (p.points.length === 0) {
       const thing = new StringThing(p);
       p.points = regularCorners(thing.midpoint, thing.radius, Math.max(3, Math.round(Number(thing.sides) || 5))).map((q) => ({ ...q }));
     }
+    this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));    // the corners as the last update left them
   },
 
-  /* update: Sides adds corners at the end of the list (midway between the last and the first) or removes them
-     from the end. */
+  /* update: runs after each change. Ticked Regular: a corner dragged since the last update moves the whole
+     polygon by its move (a translate); a change to Sides rebuilds the regular polygon about its centre.
+     Unticked: a corner dragged moves alone (its sides follow by themselves), and the first such drag
+     sets freed, which greys Regular. */
   update() {
     const p = this.params;
+    if (!this.seen) this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
     const sides = Math.max(3, Math.round(Number(new StringThing(p).sides) || 3));
-    while (p.points.length < sides) {
-      const first = p.points[0], last = p.points[p.points.length - 1];
-      p.points.push({ x: (first.x + last.x) / 2, y: (first.y + last.y) / 2 });
+    const moved = movedCorner(p.points, this.seen);      // the corner dragged since the last update, or -1
+
+    if (p.regular !== false) {
+      if (moved >= 0) {
+        const dx = p.points[moved].x - this.seen[moved].x;
+        const dy = p.points[moved].y - this.seen[moved].y;
+        p.points.forEach((q, i) => { q.x = this.seen[i].x + dx; q.y = this.seen[i].y + dy; });
+      }
+      if (p.points.length !== sides) p.points = regularAbout(p.points, sides);
+    } else if (moved >= 0) {
+      p.freed = true;
     }
-    while (p.points.length > sides) p.points.pop();
+    this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
   },
 
   /* draw: the points round the outline (steps of them), then the outline and stitch lines (ringDraw). */

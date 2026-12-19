@@ -35,7 +35,9 @@
 
 import { uiState }      from "/ui/uiState.js";
 import { manifest }     from "/ui/manifest.js";
-import { insertLayer, selectLayer } from "./figureLayers.js";
+import { insertLayer, insertContainer, selectLayer } from "./figureLayers.js";
+import { registerTemplates } from "./figureTemplates.js";
+import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { saveFigureTo } from "./figuresSave.js";
 import { nextTemplateLetter } from "./figureModel.js";
 import { refreshPoints } from "./figurePoints.js";
@@ -115,14 +117,36 @@ export async function insertCatalogTemplate(tabId, category, path) {
   const group = 1 + Math.max(0, ...figure.layers.map((l) => l.group || 0));
   const letter = nextTemplateLetter(figure);
 
+  // Check every layer before inserting any (worklist item 4, 19 December): a layer this
+  // figure cannot take refuses the whole template, so nothing is left half-inserted.
+  registerTemplates();      // the registry names the guide and artifact layers use
+  registerArtifacts();
+  const cannot = source.layers.find((layer) => layer && !layer.deleted && !canInsertLayer(layer));
+  if (cannot) {
+    const err = new Error("the template has a layer this figure cannot take: " + (cannot.id || cannot.kind || "unnamed"));
+    reportError("Inserting template " + category + "/" + path, err, "file:/templates/" + category + "/" + path);
+    window.alert("Could not insert " + category + "/" + path + ".\n\n" + err.message);
+    return -1;
+  }
+
   // Each layer, in the template's own numbering -> its number here. The
   // whole insert is one undo step (holdUndo: the inserts inside ask for none).
+  // One alignment grid per figure (worklist item 3): a grid the figure already has is not added again.
+  const hasGrid = figure.layers.some((l) => l && !l.deleted && l.id === "alignmentGrid");
   rememberForUndo(tabId);
   const mapped = new Map();
   holdUndo(tabId, () => {
     source.layers.forEach((layer, i) => {
       if (!layer || layer.deleted) return;
-      insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });
+      if (layer.id === "alignmentGrid" && hasGrid) return;
+      if (layer.kind === "container") {
+        // A container holds a whole figure, so it comes in as insertContainer makes one (17 December).
+        insertContainer(tabId, layer.figure, layer.name);
+        if (layer.transform) figure.layers[figure.layers.length - 1].transform = structuredClone(layer.transform);
+        figure.layers[figure.layers.length - 1].role = "template";
+      } else {
+        insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });
+      }
       const here = figure.layers.length - 1;
       Object.assign(figure.layers[here], { group, groupName: name, letter });
       mapped.set(i, here);
@@ -153,6 +177,14 @@ export async function insertCatalogTemplate(tabId, category, path) {
   return group;
 
 } // end insertCatalogTemplate
+
+
+/* canInsertLayer(layer): true when a saved template's layer can be inserted here: a container
+   with its figure in it, or an object the registry has (guides and artifacts are registered first). */
+function canInsertLayer(layer) {
+  if (layer.kind === "container") return !!layer.figure;
+  return !!window.drawRegistry?.[layer.id];
+} // end canInsertLayer
 
 
 

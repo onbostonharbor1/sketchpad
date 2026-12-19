@@ -232,6 +232,15 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
   input.id = tabId + "-" + key;
   input.className = "ctrl-range";
 
+  // A slider with disabledWhen: { key, value } is greyed out while the parameter named by key holds value
+  // (19 December: Sides while Regular is unticked). Same rule as a checkbox's (checkboxWidget.js).
+  if (def.disabledWhen) {
+    const rule = def.disabledWhen;
+    input.greyWhen = () => info.parameters[rule.key] === rule.value;
+    input.disabled = input.greyWhen();
+    input.style.opacity = input.disabled ? "0.4" : "";
+  }
+
   /* clampValue: v kept within the slider's range. */
   function clampValue(v) {
     const min = parseFloat(input.min);

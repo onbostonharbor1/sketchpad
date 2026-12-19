@@ -4,6 +4,25 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 4
+
+**Figures: welds and handles**
+- A Parabola's two arms are joined only where a weld sits on their corner. A midpoint drag on an object-inserted parabola moves its own arm only; a command-bar parabola's welded corner still moves both arms together, and separates after Delete. The join rule is in writeTargets (figureWeldMove.js: weldSpotsOnLayer, handlesMovedWith). (worklist item 1)
+
+**Figures: Insert Object and templates**
+- The Insert Object panel has no large preview at its top. Its pictures are the size the Categories tab uses (uiState.thumbnails.size, read when the panel opens). (worklist item 2)
+- One alignment grid per figure: the Template... panel already showed the one there; a saved template that holds a grid no longer adds a second. (worklist item 3)
+- A saved template that holds a container inserts whole, through insertContainer, with its transform. Every layer is checked before any is inserted, so a template the figure cannot take is refused whole. (worklist item 4)
+
+**Shapes: Polygon Regular**
+- Polygon has a Regular box, ticked at first (an older save with none counts as ticked). Ticked: a corner drag moves the whole polygon, and Sides rebuilds the regular polygon about its centre. Unticked: a corner drag moves only that corner, and its two sides follow. The first unticked drag that moves a corner greys Regular, which cannot be ticked again. While Regular is unticked, Sides is greyed. (worklist item 5; version 4)
+- Sliders accept disabledWhen, as ticks do. The greyed boxes refresh after each drag (ui/interactor.js). (worklist item 5)
+
+**Tests**
+- New stages: parabolaArms, insertPanel, alignmentGridOne, containerTemplate, polygonRegular (all listed in stageList.mjs). Passing with dec19, parabolaCornerWeld, batchDec4, undo, interaction and scaffoldArtifacts (ellipse rim slide).
+- Not passing before or after this build, not caused by it: templates (a TypeError in insertLayer's drawLine init on the committed code), and scaffoldArtifacts' utilities artifacts check (eight catalog items, six expected).
+- The full suite and test:regression have not been run.
+
 ## 2026-12-19 · claude/array-welds · Build 3
 
 **Backed out from Build 2**
