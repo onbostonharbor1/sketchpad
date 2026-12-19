@@ -95,6 +95,25 @@ container can be a diverse group of objects. It is mostly just a recursive figur
 - [ ] Stringify parametric curves
 - [ ] Chained point counts (parked here with parametrics): link a group of counts so changing one changes all (TP9)
 
+## 16. Checks from 18 December
+
+Checked in the app by Claude (one-off checks, not the saved tests):
+- Polygon: a fresh polygon draws; a rectangle turned into a polygon keeps its outline through the four corner handles.
+- Break apart: works on a Circular Parabola, an Inverse Star and a Regular Polygon (no page errors).
+- Inverse Star and Regular Polygon: after the centre handle moves, the object's midpoint is the same point.
+
+Not checked in the app (see the hand checks):
+- The container's dashed grey box, the Line's two ends and Rotate, and Break apart on Regular Pursuit and Circular Parabola (Multi).
+
+Hand checks for Barry in the app (not yet done):
+- H16-1: insert a Polygon: it is regular; drag a corner; change Sides: corners are added or removed at the end, and a moved polygon never goes back to regular.
+- H16-2: insert a Line from the template: it starts at (200, 200) with its middle computed; change Rotate: the line turns.
+- H16-3: insert a rectangle, untick Rectangular: it becomes a polygon with the same corners, and its outline runs through all four corners.
+- H16-4: insert a container: a dashed grey box shows round its contents, dimmed; Final output shows no box.
+- H16-5: Figures, Break apart on a Circular Parabola (Multi) and on a Regular Pursuit: each splits into pieces.
+- H16-6: Inverse Star with Bisector guide ticked: drag its centre handle: the bisectors follow the centre.
+- H16-7: Figures, Break apart on an Inverse Star: the centre guide appears at the centre handle.
+
 ## Added Items
 
 - [ ] Templates: look at the Curve template's implementation (utilities/artifacts/templates/templateCurve.js): its outline and attach points, and whether its markers belong in the object or the figure.
