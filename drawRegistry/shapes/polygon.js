@@ -2,10 +2,12 @@
    ============================================================
    Polygon (18 December: a free polygon)
    ============================================================
-   Made once as a regular polygon: Sides corners on a circle of radius size
-   about midpoint, the first corner at the top. After that its corners are the
+   Made once as a regular polygon: sides corners on a circle of radius
+   radius about midpoint, the first corner at the top (the StringThing
+   names: midpoint, radius, sides, steps, outline, stitch, skip, factor). After that its corners are the
    object: params.points, one handle per corner. Nothing turns a moved polygon
-   back into a regular one.
+   back into a regular one. Its other settings are StringThing's defaults
+   (classes/classes.js); params keeps only its differences from them.
      sides   changing it adds corners at the end of the list (a new corner is
              midway between the last corner and the first), or removes them
              from the end
@@ -15,6 +17,7 @@
    The outline and stitch lines are drawn by ringDraw in draw/ringShared.js.
    ============================================================ */
 
+import { StringThing }                          from "/classes/classes.js";
 import { STITCHES, upgradeOldStitch, ringDraw } from "/draw/ringShared.js";
 import { regularCorners }                       from "/draw/curves.js";
 
@@ -41,7 +44,7 @@ function pointsWithCorners(corners, n) {
 window.drawRegistry_polygon = {
   name:        "Polygon",
   id:          "polygon",
-  version:     2,                        // whole numbers; raise when params change meaning (2: corners are the handles)
+  version:     3,                        // whole numbers; raise when params change meaning (2: corners are the handles; 3: size is radius, the rest from StringThing)
   firstOrder:  true,
   source:      "internal",
   tags:        ["shape"],
@@ -54,15 +57,11 @@ window.drawRegistry_polygon = {
   elements:    null,
   interactive: true,
 
+  // Only the differences from StringThing's defaults (midpoint 250,250; radius 200; steps 20; color black).
   params: {
     midpoint:  { x: 300, y: 300 },      // where a new polygon is made (its centre); used only when it is made
-    size:      150,                     // its radius when it is made; used only when it is made
-    sides:     5,
+    radius:    150,                     // its radius when it is made; used only when it is made
     steps:     120,
-    outline:   true,
-    stitch:    "none",
-    skip:      10,
-    factor:    2,
     color:     "#0044cc",
     points:    []                       // the corners, each a handle; made by init, then kept
   },
@@ -80,12 +79,13 @@ window.drawRegistry_polygon = {
     lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line wid." }
   },
 
-  /* init: makes the corners once, from midpoint, size and sides. Saved corners are kept as they are. */
+  /* init: makes the corners once, from midpoint, radius and sides (StringThing's names). Saved corners are kept as they are. */
   init() {
     const p = this.params;
     upgradeOldStitch(p);
     if (p.points.length === 0) {
-      p.points = regularCorners(p.midpoint, p.size, Math.max(3, Math.round(Number(p.sides) || 5))).map((q) => ({ ...q }));
+      const thing = new StringThing(p);
+      p.points = regularCorners(thing.midpoint, thing.radius, Math.max(3, Math.round(Number(thing.sides) || 5))).map((q) => ({ ...q }));
     }
   },
 
@@ -93,7 +93,7 @@ window.drawRegistry_polygon = {
      from the end. */
   update() {
     const p = this.params;
-    const sides = Math.max(3, Math.round(Number(p.sides) || 3));
+    const sides = Math.max(3, Math.round(Number(new StringThing(p).sides) || 3));
     while (p.points.length < sides) {
       const first = p.points[0], last = p.points[p.points.length - 1];
       p.points.push({ x: (first.x + last.x) / 2, y: (first.y + last.y) / 2 });
@@ -103,8 +103,8 @@ window.drawRegistry_polygon = {
 
   /* draw: the points round the outline (steps of them), then the outline and stitch lines (ringDraw). */
   draw() {
-    const p = this.params;
-    ringDraw(p, pointsWithCorners(p.points, Number(p.steps) || 3), true);
+    const thing = new StringThing(this.params);
+    ringDraw(thing, pointsWithCorners(thing.points, Number(thing.steps) || 3), true);
   }
 };
 

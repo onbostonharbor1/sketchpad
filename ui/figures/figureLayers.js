@@ -80,6 +80,7 @@ import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform } from "/draw/drawTransform.js";
+import { withStringThingDefaults } from "/classes/classes.js";
 import { containerStub } from "./figureContainers.js";
 import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFigureV1 } from "./figureModel.js";
 import { registerTemplates } from "./figureTemplates.js";
@@ -545,12 +546,11 @@ export function convertRectangleToPolygon(tabId, index) {
   if (!layer || layer.id !== "rectangle") return false;
   const old = layer.params;
   layer.id = "polygon";
-  // The polygon's own outline and stitch settings come from its registry defaults: without them the converted
-  // polygon drew nothing (19 December: the lines vanished, the corners stayed).
-  const defaults = window.drawRegistry_polygon.params;
-  layer.params = { points: structuredClone(old.points), sides: 4, steps: old.steps * 4,   // a polygon counts steps in all, a rectangle per side color: old.color, lineWidth: old.lineWidth,
-                   outline: defaults.outline, stitch: defaults.stitch, skip: defaults.skip, factor: defaults.factor,
-                   rectangular: false, square: old.square === true };   // the two boxes stay, greyed out
+  // The polygon's other settings (outline, stitch, skip, factor) come from StringThing's defaults, as every
+  // object's do (withStringThingDefaults, classes/classes.js). Without them the converted polygon drew nothing.
+  layer.params = withStringThingDefaults({ points: structuredClone(old.points), sides: 4, steps: old.steps * 4,   // a polygon counts steps in all, a rectangle per side
+                   color: old.color, lineWidth: old.lineWidth, rectangular: false, square: old.square === true },   // the two boxes stay, greyed out
+                   window.drawRegistry_polygon.controls);
   rebuildInstances(tabId);
   return true;
 }

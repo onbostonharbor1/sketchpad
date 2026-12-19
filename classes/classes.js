@@ -4,6 +4,18 @@
 //////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////
 
+/* withStringThingDefaults(params, controls): params with StringThing's default added for each control the object
+   has that its params leave out (19 December). The same rule the draw registry applies at start-up, for params
+   made later (a converted figure layer), so they never lack a setting. Returns params. */
+export function withStringThingDefaults(params, controls = {}) {
+    const defaults = new StringThing({});
+    for (const key of Object.keys(controls)) {
+        if (key in params || !(key in defaults)) continue;
+        params[key] = structuredClone(defaults[key]);
+    }
+    return params;
+}
+
 /* ============================================================
  * CLASS StringThing
  * Central parameter object passed to all drawing functions.
@@ -40,6 +52,14 @@ class StringThing {
 
             // MEANING NEEDS TO BE FIRMER
             both:        false,
+
+            // RING OBJECTS (19 December): the polygon's members, so every object reads them from here
+            sides:       5,            // the number of corners of a polygon
+            outline:     true,         // draw the shape's outline through its points
+            stitch:      "none",       // "none", "chords", "timesTable" or "allPairs"
+            skip:        10,           // chords: how far each chord reaches
+            factor:      2,            // times table: the multiplier
+            points:      [],           // the handles, one {x, y} each; the object's meaning of each index is its own
 
             // --------------------------------------------------------
             // NEW EXPERIMENTAL PARAMETERS

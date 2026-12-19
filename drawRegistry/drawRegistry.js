@@ -12,7 +12,7 @@
 //                   (Show Script, Notes, Reset and Save as Pattern use it)
 // A file in a category folder that is not imported in main.js is listed by
 // the glob but has no entry, so nothing happens.
-import { StringThing } from "../classes/classes.js";
+import { StringThing, withStringThingDefaults } from "../classes/classes.js";
 import { collectArms } from "../draw/infrastructure.js";
 
 window.drawRegistry = Object.assign(
@@ -64,7 +64,6 @@ for (const relative of Object.keys(registryFiles)) {
 // setting an object has a control for, but does not list in its params, starts
 // at StringThing's default (classes/classes.js), so no object has to repeat a
 // default to make its slider work.
-const stringThingDefaults = new StringThing({});
 // infrastructure(): the lines Figures finds nails on. An object does not write it; the lines its draw
 // records (createArms with a name, draw/infrastructure.js) are the answer. An entry that defines its own
 // infrastructure() keeps it (until its lines are named).
@@ -80,8 +79,5 @@ for (const entry of Object.values(window.drawRegistry)) supplyInfrastructure(ent
 
 for (const entry of Object.values(window.drawRegistry)) {
   if (!entry || !entry.params) continue;
-  for (const key of Object.keys(entry.controls || {})) {
-    if (key in entry.params || !(key in stringThingDefaults)) continue;
-    entry.params[key] = structuredClone(stringThingDefaults[key]);
-  }
+  withStringThingDefaults(entry.params, entry.controls);
 }
