@@ -545,7 +545,8 @@ export function convertRectangleToPolygon(tabId, index) {
   if (!layer || layer.id !== "rectangle") return false;
   const old = layer.params;
   layer.id = "polygon";
-  layer.params = { points: structuredClone(old.points), sides: 4, steps: old.steps, color: old.color, lineWidth: old.lineWidth };
+  layer.params = { points: structuredClone(old.points), sides: 4, steps: old.steps, color: old.color, lineWidth: old.lineWidth,
+                   rectangular: false, square: old.square === true };   // the two boxes stay, greyed out
   rebuildInstances(tabId);
   return true;
 }

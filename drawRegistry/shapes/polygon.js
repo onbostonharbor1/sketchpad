@@ -49,6 +49,8 @@ window.drawRegistry_polygon = {
 
   controls: {
     sides:     { widget: "range", min: 3, max: 24, step: 1, label: "Sides" },
+    rectangular: { widget: "checkbox", label: "Rect.", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
+    square:    { widget: "checkbox", label: "Square", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Steps" },
     outline:   { widget: "checkbox", label: "Outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },

@@ -126,6 +126,10 @@ export function renderParameterControls(
     // -------------------------------------------------------
     const def = schemaSource[item.key];
 
+    // 18 December: a control with onlyWhen: "name" is shown only while the object has that parameter
+    // (the Rectangular and Square boxes of a polygon made from a rectangle).
+    if (def && def.onlyWhen && !(def.onlyWhen in (sourceInfo.parameters || {}))) return;
+
     // -------------------------------------------------------
     // BUILD ONE CONTROL FIELD
     //
