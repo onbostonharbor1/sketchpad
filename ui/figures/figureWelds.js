@@ -281,7 +281,7 @@ function joinWithinObject(tabId, near, radius) {
 
     const undoCopy    = structuredClone(figure);
     const trial       = trialState(figure);
-    const apartBefore = apartPoints(figure);
+    const apartBefore = apartPoints(figure, setting("solverTolerance"));
     const stayN = pointOnNail(figure, li, stayArm, stayNail.i, stayNail).n;
     const come  = pointOnNail(figure, li, comeArm, comeNail.i, comeNail);
     const stayPoint = pointByN(figure, stayN);
@@ -293,7 +293,7 @@ function joinWithinObject(tabId, near, radius) {
                      Math.hypot(stayNow.x - at.x, stayNow.y - at.y) <= 0.5 &&
                      Math.hypot(comeNow.x - at.x, comeNow.y - at.y) <= 0.5;
     if (together) createOrJoinWeld(figure, stayN, come.n);
-    const apart = newlyApart(figure, apartBefore);
+    const apart = newlyApart(figure, apartBefore, setting("solverTolerance"));
     if (!together || apart) {
       restoreTrial(tabState, trial);
       redrawFigure(tabId);
@@ -329,6 +329,26 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
   const xformOf  = (li) => figure.layers[li].transform || null;
+
+  // The displayed purple mark carries fractions, not rounded nail indices.
+  // Trial calls and ordinary clicks away from marks keep nearest-nail behaviour.
+  if (!trial && !tabState.preview && !weldAt(tabState,x,y,WELD_REACH)) {
+    const mark = tabState.crossingMarks?.marks.filter(m => m.pair)
+      .map(m => ({m,d:Math.hypot(m.x-x,m.y-y)}))
+      .filter(hit => hit.d <= setting("crossingMarkSize")).sort((a,b) => a.d-b.d)[0]?.m;
+    if (mark && mark.pair.every(p => {
+      const arm = armsOf(tabState.instances[p.layer]).find(a => a.id === p.arm);
+      const at = arm && armPoint(arm,p.f,xformOf(p.layer));
+      return at && Math.hypot(at.x-mark.x,at.y-mark.y) < 1e-5;
+    })) {
+      rememberCopy(tabId,structuredClone(figure));
+      const [a,b] = mark.pair.map(p => addAnchoredPoint(figure,p));
+      createOrJoinWeld(figure,a.n,b.n);
+      tabState.selectedPoint = a.n;
+      redrawFigure(tabId);
+      return {ok:true, message:"Welded at the crossing.", at:{x:mark.x,y:mark.y}};
+    }
+  }
 
   // C-weld (17 December): a right-click on a container's box makes a box point there, which then acts as a green point.
   if (!trial && !weldAt(tabState, x, y, WELD_REACH) && !greenAt(tabState, x, y, GREEN_REACH)) makeBoxPointNear(tabState, x, y, WELD_REACH);
@@ -389,7 +409,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   //    stretch); then the next way; if every one fails, refuse.
   const undoCopy    = trial ? null : structuredClone(figure);
   const start       = trialState(figure);
-  const apartBefore = apartPoints(figure);
+  const apartBefore = apartPoints(figure, setting("solverTolerance"));
 
   const tryJoin = (plan, bend) => {
     const at = plan.at;
@@ -410,7 +430,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     }
     refreshPoints(tabState);
     const together = weldIsMet(figure, weldOf(figure, anchorN), setting("solverTolerance"));
-    return together && !newlyApart(figure, apartBefore) ? anchorN : null;
+    return together && !newlyApart(figure, apartBefore, setting("solverTolerance")) ? anchorN : null;
   };
 
   let anchorN  = null;

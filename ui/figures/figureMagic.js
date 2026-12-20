@@ -47,8 +47,8 @@
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
-import { armsOf, armPoint } from "./figurePoints.js";
-import { layersTopFirst } from "./figureNails.js";
+import { armsOf, armPoint, nearestOnArm } from "./figurePoints.js";
+import { layersTopFirst, linesNear } from "./figureNails.js";
 import { findIntersections } from "/draw/intersections.js";
 import { weldAt, weldAtClick, WELD_REACH } from "./figureWelds.js";
 import { setting } from "/ui/settings.js";
@@ -148,6 +148,22 @@ export function crossingMarksStale(tabState) {
    paint while the tries move layers about and put them back; the
    try/finally only makes sure that flag is cleared.
    ------------------------------------------------------------ */
+function crossingPair(state, c) {
+  const lines = linesNear(state,c.x,c.y,1e-5);
+  if (lines.length !== 2 || !lines.some(l => l.layer === state.figure.activeLayer)) return null;
+  if (lines.every(l => state.figure.layers[l.layer].role === "template")) return null;
+  const pair = [];
+  for (const {layer,arm} of lines) {
+    const transform = state.figure.layers[layer].transform;
+    const {t} = nearestOnArm(arm,c.x,c.y,transform);
+    if (!(t > 0 && t < 1)) return null;
+    const p = armPoint(arm,t,transform);
+    if (Math.hypot(p.x-c.x,p.y-c.y) > 1e-5) return null;
+    pair.push({layer,arm:arm.id,f:t,x:c.x,y:c.y});
+  }
+  return pair;
+}
+
 function workOutMarks(tabId) {
   const tabState = uiState.figures.tabs[tabId];
   const marks = [];
@@ -157,6 +173,10 @@ function workOutMarks(tabId) {
     for (const c of chosenLayerCrossings(tabState)) {
       if (weldAt(tabState, c.x, c.y, WELD_REACH)) continue;   // already welded here
       if (performance.now() - started > TRY_BUDGET_MS()) { marks.push({ x: c.x, y: c.y, ok: null }); continue; }
+      // Exact intersections need no motion trial. Only mark a pair when both
+      // arms can reproduce the intersection with the saved fraction.
+      const pair = crossingPair(tabState, c);
+      if (pair) { marks.push({...c, ok:true, pair}); continue; }
       const result = weldAtClick(tabId, c.x, c.y, MARK_REACH, { trial: true });
       marks.push(result.ok && result.at ? { x: result.at.x, y: result.at.y, ok: true } : { x: c.x, y: c.y, ok: false });
     }

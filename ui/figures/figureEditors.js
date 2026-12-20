@@ -94,5 +94,30 @@ export function editorDepth(tabState) {
 } // end editorDepth
 
 
-export { rootFigureOf } from "./figureModel.js";
+import { rootFigureOf } from "./figureModel.js";
+export { rootFigureOf };
+
+// Refresh from the deepest edited child outward, exactly as on Leave.
+// Preserve the open editor and each undo stack. The parent box points
+// have to exist before the saved snapshot, even for a formerly empty box.
+export function prepareRootForSave(tabId) {
+  const tabs = uiState.figures.tabs;
+  const editor = tabs[tabId];
+  const root = rootFigureOf(editor);
+  if (!editor.editors?.length) return root;
+  try {
+    for (const frame of [...editor.editors].reverse()) {
+      forgetEmbedded(frame.figure.layers[frame.index].figure);
+      tabs[tabId] = {figure:frame.figure, selectedPoint:null, centroidSelected:false};
+      rebuildInstances(tabId);
+      redrawFigure(tabId,{marks:false});
+      propagateAfterChange(tabId,frame.index,frame.snapshot);
+      frame.snapshot = snapshotWeldMembers(frame.figure,frame.index);
+    }
+  } finally {
+    tabs[tabId] = editor;
+    redrawFigure(tabId);
+  }
+  return root;
+}
 // end figureEditors.js

@@ -19,7 +19,7 @@ const plainFigure = () => ({
   format: 1, createdBy: "sketchpad-v1", name: "inner", category: null, units: "px",
   scale: null, nail: { diameter: 2, clearance: 3 }, nextPoint: 1, points: [],
   layers: [{ kind: "draw", id: "drawLine", lid: "L1", objectVersion: 1, role: "stitch",
-             includeInOutput: true, visible: true, color: "#000", params: {},
+             includeInOutput: true, visible: true, color: "#000", params: {points:[at(0,0),at(10,10)]},
              transform: { angle: 0, tx: 0, ty: 0 } }],
   drawOrder: [0], activeLayer: 0,
 });

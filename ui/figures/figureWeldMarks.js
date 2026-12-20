@@ -83,6 +83,15 @@ export function drawWeldMarks(tabState) {
 
     // some(...) is true if the test holds for any member.
     if (weld.members.some((m) => m.n === tabState.selectedPoint)) {
+      // A broken hub can have several distinct member locations.
+      for (const member of weld.members) {
+        const p = figure.points.find(point => point.n === member.n);
+        if (!p || !figure.layers[member.layer]?.visible) continue;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,r + SELECT_GAP + 3,0,Math.PI*2);
+        ctx.strokeStyle = "#903ca6";
+        ctx.stroke();
+      }
       ctx.beginPath();
       ctx.arc(at.x, at.y, WELD_DISC_RADIUS() + SELECT_GAP, 0, Math.PI * 2);
       ctx.lineWidth   = 1.5;

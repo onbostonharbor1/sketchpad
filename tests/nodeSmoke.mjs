@@ -330,7 +330,10 @@ check("dispatcher table names all appear in the test's list of request names",
   "table: " + tableNames.join(",") + " | missing from test: " + tableNames.filter(n => !NAMES.includes(n)).join(",") + " | not in table: " + NAMES.filter(n => !tableNames.includes(n)).join(","));
 
 /* ---- 5c. saveFigure (Phase 10) ---- */
-const sample = { ...(await import("../ui/figures/figureModel.js")).createEmptyFigure("First try"), nextPoint: 3 };
+const {createEmptyFigure,newLayerFields} = await import("../ui/figures/figureModel.js");
+const sample = { ...createEmptyFigure("First try"), nextPoint: 3, activeLayer:0, drawOrder:[0],
+  layers:[{...newLayerFields(0),kind:"draw",id:"drawLine",visible:true,transform:{angle:0,tx:0,ty:0},
+    params:{points:[{x:10,y:10},{x:40,y:90}],steps:1}}] };
 r = await call("saveFigure", { category: "Boxes", name: "Bad", figure: {...sample, activeLayer:-2} });
 check("invalid figure refused before category creation", refused(r) && !exists("figures","Boxes"));
 const readScratchJson = (...p) => JSON.parse(fs.readFileSync(path.join(scratch, ...p), "utf8"));
@@ -352,6 +355,16 @@ r = await call("saveFigure", { category: "Boxes", name: "First try", figure: { .
 check("saveFigure: overwrite replaces the file", r.status === 200 && r.json.status === "ok" && r.json.replaced === true && readScratchJson("figures", "Boxes", "First try.json").nextPoint === 9);
 { const m = readScratchJson("figures", "Boxes", "manifest.json");
   check("saveFigure: overwrite keeps one entry and its status", m.length === 1 && m[0].status === "favorite", JSON.stringify(m)); }
+{
+  const file = path.join(scratch, "figures", "Boxes", "manifest.json");
+  const original = fs.readFileSync(file);
+  try {
+    fs.writeFileSync(file, "{}");
+    r = await call("saveFigure", { category: "Boxes", name: "First try", figure: sample, overwrite: true });
+    check("bad manifest prevents replacement", r.status === 500 &&
+      readScratchJson("figures", "Boxes", "First try.json").nextPoint === 9);
+  } finally { fs.writeFileSync(file, original); }
+}
 r = await call("saveFigure", { category: "Boxes", name: "Second", figure: sample });
 check("saveFigure: a second figure in an existing category", r.status === 200 && r.json.newCategory === false && readScratchJson("figures", "Boxes", "manifest.json").length === 2);
 check("saveFigure: the registry lists the category once", readScratchJson("figures", "directoryRegistry.json").filter((c) => c === "Boxes").length === 1);

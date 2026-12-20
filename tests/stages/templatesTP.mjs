@@ -111,9 +111,10 @@ export async function run({ page, problems, newFigure }) {
       pt1: { x: 300, y: 200 }, pt2: { x: 300, y: 500 }, midpoint: { x: 300, y: 350 }, steps: 6, points: [{ x: 300, y: 200 }, { x: 300, y: 500 }] } });
     const line = t.figure.layers.length - 1;
     selectLayer(tab, line);
+    t.mouseHeld = false;
+    redrawFigure(tab);
     const cross = chosenLayerCrossings(t);
     for (const c of cross) weldAtClick(tab, c.x, c.y, 8);
-    t.mouseHeld = false;
     const out = { welds: t.figure.welds.length, attached: [...attachedLayers(t.figure, frame)] };
     const tr = () => JSON.stringify(t.figure.layers[line].transform);
     // the frame's box: a move
@@ -132,20 +133,25 @@ export async function run({ page, problems, newFigure }) {
     out.apartAfterCorner = unmetWelds(t.figure).size;
     // the Size slider
     const t1 = tr();
-    inst.params.size = 150;
-    const { snapshotWeldMembers, propagateAfterChange } = await import("/ui/figures/figureWeldMove.js");
-    const snap = snapshotWeldMembers(t.figure, frame);
-    redrawFigure(tab);
-    propagateAfterChange(tab, frame, snap);
+    const {sealedControlsInfo} = await import("/ui/figures/figureSealedControls.js");
+    const controls = sealedControlsInfo(tab,frame);
+    controls.parameters.scale = 150;
+    controls.redrawHandler();
     out.sized = tr() !== t1; out.apartAfterSize = unmetWelds(t.figure).size;
     // item 5 (13 December): the frame follows the layer welded to it when that layer is moved
-    const frameBefore = JSON.stringify(t.figure.layers[frame].transform);
+    t.figure.layers[frame].sealed = false; // an unsealed template follows as an ordinary layer
+    // The unsealed rectangle may follow through its handles instead of
+    // changing its transform. Assert the actual attached positions.
+    const frameSpots = () => t.figure.points.filter(p => p.layer === frame &&
+      t.figure.welds.some(w => w.members.some(m => m.n === p.n))).map(p => ({x:p.x,y:p.y}));
+    const frameBefore = frameSpots();
     mapLayers(tab, new Map([[line, { ...t.figure.layers[line].transform }]]), { a: 1, b: 0, c: 0, d: 1, e: 30, f: 0 });
-    out.frameFollows = JSON.stringify(t.figure.layers[frame].transform) !== frameBefore;
+    out.frameFollows = frameBefore.length === 2 && frameSpots().length === 2 &&
+      frameSpots().every((p,i) => Math.hypot(p.x-frameBefore[i].x-30,p.y-frameBefore[i].y)<.01);
     out.apartAfterLineMove = unmetWelds(t.figure).size;
     return out;
   });
-  if (ride.welds < 1 || !ride.attached.length) say("TP2: the Line should be welded to the rectangle: " + JSON.stringify(ride));
+  if (ride.welds !== 2 || !ride.attached.length) say("TP2: the Line should be welded to the rectangle: " + JSON.stringify(ride));
   if (!ride.moved || ride.apartAfterMove) say("TP2: moving the frame should carry the Line with its welds met: " + JSON.stringify(ride));
   if (!ride.parallelogram) say("TP2: a corner drag should keep the rectangle a parallelogram");
   if (!ride.lineStretched || ride.apartAfterCorner) say("TP2: a corner drag should stretch the Line with it: " + JSON.stringify(ride));
@@ -168,8 +174,8 @@ export async function run({ page, problems, newFigure }) {
     const out = {};
     insertTemplate(tab, "artifact:templateRectangle");
     const frame = t.figure.layers.length - 1;
-    out.sliders = Object.keys(t.instances[frame].controls).filter((k) => /^span\d$/.test(k)).length;
-    t.instances[frame].params.span1 = 4;
+    out.sliders = Object.keys(t.instances[frame].controls).filter(k => k === "steps").length;
+    t.instances[frame].params.steps = 4;
     redrawFigure(tab);
     out.side1 = armsOf(t.instances[frame]).find((a) => a.id === "side1").steps;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
@@ -179,8 +185,8 @@ export async function run({ page, problems, newFigure }) {
     t.mouseHeld = true;
     const r = weldAtClick(tab, 400, 250, 8);
     const member = t.figure.welds[0]?.members.find((m) => m.layer === frame);
-    const before = member && pointByN(t.figure, member.n);
-    t.instances[frame].params.span1 = 7;
+    const before = member && structuredClone(pointByN(t.figure, member.n));
+    t.instances[frame].params.steps = 7;
     redrawFigure(tab);
     const after = member && pointByN(t.figure, member.n);
     out.weldKept = !!(before && after && Math.abs(before.x - after.x) < 1e-6 && Math.abs(before.y - after.y) < 1e-6);
@@ -206,7 +212,7 @@ export async function run({ page, problems, newFigure }) {
     out.group = t.groupLayers.length;
     return out;
   });
-  if (pts.sliders !== 4 || pts.side1 !== 4) say("TP3: a rectangle should have four side sliders and side 1 four points: " + JSON.stringify(pts));
+  if (pts.sliders !== 1 || pts.side1 !== 4) say("TP3: the primary Rectangle shares a Steps slider across its four sides and side 1 four points: " + JSON.stringify(pts));
   if (!pts.weldKept) say("TP3: a weld should keep its place when the side's number of points changes: " + JSON.stringify(pts));
   if (!pts.snap || Math.hypot(pts.snap.x - 250, pts.snap.y - 450) > 0.01) say("TP3: a handle near the corner should jump to it: " + JSON.stringify(pts.snap));
   if (pts.guideRole !== "guide") say("TP3: Template... > Guides > Circle / Ellipse should insert a guide");
@@ -234,27 +240,30 @@ export async function run({ page, problems, newFigure }) {
     t.mouseHeld = true;
     out.weld = weldAtClick(tab, 400, 450, 8).ok;
     t.mouseHeld = false;
-    // TP12: drag the welded end far below and to the right: it stays on the frame's bottom side
+    // Since 14 December the handle keeps its nail. Alt-dragging the
+    // weld disc is the explicit slide operation (figurePointer.js).
     const inst = t.instances[line];
     const frameBefore = JSON.stringify(t.instances[frame].params.points);
-    inst.beforeMove(0);
-    const at = inst.snapPoint(0, { x: 470, y: 700 });
-    const o = inverseTransform(t.figure.layers[line].transform, at.x, at.y);
-    inst.params.points[0].x = o.x; inst.params.points[0].y = o.y;
-    inst.update(inst.params);
-    redrawFigure(tab);
-    inst.afterMove(0);
+    const {slideWeldPoint} = await import("/ui/figures/figureWeldMove.js");
+    const {armsOf} = await import("/ui/figures/figurePoints.js");
+    const m = t.figure.welds[0].members.find(m => m.layer === frame);
+    const p = t.figure.points.find(p => p.n === m.n);
+    const {nearestNailOnArm} = await import("/ui/figures/figureNails.js");
+    const hit = armsOf(t.instances[frame]).map(arm => ({
+      arm, nail:nearestNailOnArm(arm,460,450,t.figure.layers[frame].transform)
+    })).sort((a,b)=>a.nail.d-b.nail.d)[0];
+    slideWeldPoint(tab,p.n,frame,hit.arm,hit.nail.i);
     const end = applyTransform(t.figure.layers[line].transform, inst.params.points[0]);
     out.end = end;
     out.onBottom = Math.abs(end.y - 450) < 0.01 && end.x > 400;
     out.frameStill = JSON.stringify(t.instances[frame].params.points) === frameBefore;
     out.apart = unmetWelds(t.figure).size;
     // TP8
-    t.templateLines = false;
+    t.showTemplates = false;
     const plain = nailImage(t);
-    t.templateLines = true;
+    t.showTemplates = true;
     const lined = nailImage(t);
-    t.templateLines = false;
+    t.showTemplates = false;
     out.lines = !!(plain && lined && (lined.canvas.width !== plain.canvas.width || lined.canvas.height !== plain.canvas.height));
     return out;
   });

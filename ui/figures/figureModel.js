@@ -130,7 +130,9 @@ export function createEmptyFigure(name) {
 // saved or opened. activeLayer is left out: choosing a layer to look at
 // is not a change to the figure.
 export function snapshotOfFigure(figure) {
-  return JSON.stringify({ ...figure, activeLayer: 0 });
+  // Child selections and derived container extents change during redraw.
+  return JSON.stringify(figure, (key,value) =>
+    key === "activeLayer" || key === "extent" ? undefined : value);
 } // end snapshotOfFigure
 
 
@@ -268,7 +270,10 @@ export function upgradeFigureV1(figure) {
   if (figure.nail      === undefined) figure.nail      = { diameter: 2, clearance: 3 };
   delete figure.templates;     // an early placeholder; templates are layers with a role
   figure.layers.forEach((layer, i) => {
-    if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure);   // a container is a figure of its own
+    if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure);
+    if (layer.id === "drawLine" && !layer.params?.points && layer.params?.pt1 && layer.params.pt2) {
+      layer.params.points = [layer.params.pt1,layer.params.pt2];
+    }   // a container is a figure of its own
     if (layer.lid             === undefined) layer.lid             = "L" + (i + 1);
     if (layer.objectVersion   === undefined) layer.objectVersion   = 1;
     if (layer.role            === undefined) layer.role            = "stitch";
@@ -326,6 +331,13 @@ export function checkFigureFormat(figure, depth = 0) {
   const lids = new Set();
   figure.layers.forEach((l, i) => {
     const at = "layer " + (i + 1) + ": ";
+    need(l.kind === undefined || l.kind === "draw" || l.kind === "container", at + "invalid kind");
+    if (l.kind === "container") need(l.id === "container" && l.role === "stitch", at + "invalid container role or id");
+    if (l.id === "drawLine" && !l.deleted) {
+      const pts = l.params?.points;
+      need(Array.isArray(pts) && [0,1].every(i => Number.isFinite(pts[i]?.x) && Number.isFinite(pts[i]?.y)),
+           at + "Line needs two finite endpoints");
+    }
     need(typeof l.id === "string" && l.id, at + "no object id");
     // A container (17 December) carries a whole figure; that figure is checked as one of its own.
     if (l.kind === "container") {
@@ -368,6 +380,7 @@ export function checkFigureFormat(figure, depth = 0) {
     if (p.kind === "box" && p.magicDiv !== undefined) need(Number.isInteger(p.magicJ) && Number.isInteger(p.magicDiv) && p.magicDiv > 1 && p.magicJ >= 1 && p.magicJ < p.magicDiv, at + "box magic point without magicJ and magicDiv");
     if (p.kind === "magic") need(Number.isInteger(p.side) && Number.isInteger(p.j) && Number.isInteger(p.div) && p.div > 1 && p.j >= 1 && p.j < p.div, at + "magic without side, j and div");
     if (p.feature !== undefined) need(typeof p.feature === "string" && p.feature, at + "feature is not a name");
+    if (p.kind === "handle" && figure.layers[p.layer]?.id === "drawLine") need(p.h < 3, at + "invalid Line handle");
     if (p.kind === "handle")   need(Number.isInteger(p.h) && p.h >= 0, at + "handle without h");
   }
   // drawOrder names each layer at most once, and only layers that exist.

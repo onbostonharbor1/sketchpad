@@ -4,6 +4,14 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 26
+
+- Refresh the enclosing boxes before saving a nested edit. Keep changes made during a save dirty.
+- Distinguish a saved file with a metadata warning from a refused write. Check corrupt manifests before replacement.
+- Keep frame followers on their transformed sides and avoid double movement of the driving frame.
+- Anchor an unambiguous pair of arms at the precise marked intersection. Keep nearby nail snaps.
+- Use the drawn arm lengths when breaking apart an Inverse Star. Cover output, geometry and service failures.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 25
 
 - Collect nested stitch ends with composed transforms. Refuse incomplete Snagit output and clipped crosshairs.

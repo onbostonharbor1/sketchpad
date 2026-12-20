@@ -435,12 +435,12 @@ function moveWedgeWelded(tabId, group, dx, dy) {
 function moveAlong(tabId, choice, i) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
-  const apartBefore = apartPoints(figure);
+  const apartBefore = apartPoints(figure, setting("solverTolerance"));
   const trial       = trialState(figure);
 
   slideWeldPoint(tabId, choice.n, choice.layer, choice.arm, i);
 
-  const pulledApart = newlyApart(figure, apartBefore);
+  const pulledApart = newlyApart(figure, apartBefore, setting("solverTolerance"));
   if (pulledApart) {
     restoreTrial(tabState, trial);
     return false;

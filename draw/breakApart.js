@@ -20,7 +20,7 @@
 import { Line }                              from "../classes/classes.js";
 import { createNodes }                       from "./createNodes.js";
 import { centreOf }                          from "./centre.js";
-import { circularParabolaPieces, regularPolygonPieces } from "./drawRegular.js";
+import { circularParabolaPieces, regularPolygonPieces, inverseStarParabolas } from "./drawRegular.js";
 
 const KINDS = {
     circularParabola(instance) {
@@ -39,19 +39,23 @@ const KINDS = {
         const t = instance.elements.thing;
         const c = centreOf(instance);   // the star's centre handle
         const pieces = [];
-        apartWedges(c, createNodes(t)).forEach((w, k) => {
-            for (const part of wedgeParts(w, c, 0, 0)) {
+        const wedges = apartWedges(c, createNodes(t));
+        // Both directions share one wedge. Use the trimmed arms the original
+        // star stitches, pairing forward k with backward k+1.
+        const parts = inverseStarParabolas(t);
+        wedges.forEach((w, k) => {
+            for (const part of [parts[k], parts[wedges.length + (k+1)%wedges.length]]) {
                 pieces.push({
                     key: "parabola",
                     unit: k,
                     // The wedge's bisector in object space: a press on the wedge slides it along this (figurePointer.js).
                     bisector: { c: { x: c.x, y: c.y }, dir: { x: w.dir.x, y: w.dir.y }, rest: { x: w.rest.x, y: w.rest.y } },
                     params: {
-                        line1_pt1: { x: part.line1.start.x, y: part.line1.start.y },
-                        line1_pt2: { x: part.line1.end.x,   y: part.line1.end.y },
-                        line2_pt1: { x: part.line2.start.x, y: part.line2.start.y },
-                        line2_pt2: { x: part.line2.end.x,   y: part.line2.end.y },
-                        steps:     t.steps,
+                        line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
+                        line1_pt2: { x: part.line1[1].x,   y: part.line1[1].y },
+                        line2_pt1: { x: part.line2[0].x, y: part.line2[0].y },
+                        line2_pt2: { x: part.line2[1].x,   y: part.line2[1].y },
+                        steps:     part.steps,
                         truncate:  0,
                         shorten:   0,
                         color:     t.color,

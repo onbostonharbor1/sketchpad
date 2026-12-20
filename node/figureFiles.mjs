@@ -100,10 +100,11 @@ export async function saveFigure(payload = {}) {
     manifest.push({ filename: name, path: fileName, title: name, status: "new" });
   }
   writeFileAtomicSync(figurePath, JSON.stringify(figure, null, 2) + "\n", "utf8");
+  let metadataWarning;
   try { writeJsonFileSync(manifestPath, manifest); }
-  catch (err) { throw new RequestError("Figure saved but manifest update failed: " + err.message, 500); }
+  catch (err) { metadataWarning = "Figure saved but manifest update failed. Run Rebuild & Validate.\n" + err.message; }
 
-  return { request: "saveFigure", status: "ok", root, category, name, path: fileName, newCategory: isNewCategory, replaced: !!entry };
+  return { request: "saveFigure", status: "ok", root, category, name, path: fileName, newCategory: isNewCategory, replaced: !!entry, metadataWarning };
 
 } // end saveFigure
 

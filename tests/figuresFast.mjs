@@ -19,7 +19,7 @@ test("invalid references, incomplete transforms and singular maps cannot be save
   const f = createEmptyFigure("bad");
   assert.ok(checkFigureFormat({...f, activeLayer:-2}).length);
   for (const key of ["points","welds","layers"]) assert.ok(checkFigureFormat({...f,[key]:[null]}).length);
-  f.layers.push({id:"drawLine",lid:"L1",params:{},visible:true,role:"stitch",includeInOutput:true,
+  f.layers.push({id:"drawLine",lid:"L1",params:{points:[{x:0,y:0},{x:1,y:2}]},visible:true,role:"stitch",includeInOutput:true,
     objectVersion:1, transform:{angle:0,tx:0,ty:0}});
   f.drawOrder = [0];
   f.nextPoint = 2;

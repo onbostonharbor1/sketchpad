@@ -118,7 +118,7 @@ export function removeFromWeld(figure, n) {
    ------------------------------------------------------------
    Phase A4. weldPlace: where the weld is drawn, its first member's
    spot ({ x, y }, or null if that point has gone). weldIsMet: true
-   when every member is on the same spot (within EPS). unmetWelds: the
+   when every member is on the same spot (within the solver tolerance). unmetWelds: the
    welds that are not, as a Set, so a move can tell whether it pulled
    apart a weld that was whole before (figurePointer.js refuses such
    a move). Positions are as the last refreshPoints left them.
@@ -141,8 +141,8 @@ export function weldIsMet(figure, weld, tolerance = 1) {
     j <= i || (q && Math.hypot(p.x-q.x, p.y-q.y) <= tolerance)));
 } // end weldIsMet
 
-export function unmetWelds(figure) {
-  return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w)));
+export function unmetWelds(figure, tolerance = 1) {
+  return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w, tolerance)));
 } // end unmetWelds
 
 
@@ -160,14 +160,14 @@ export function unmetWelds(figure) {
    counts as new only if none of its points was in a weld already
    apart, so joining a weld that was already red is not blamed for it.
    ============================================================ */
-export function apartPoints(figure) {
+export function apartPoints(figure, tolerance = 1) {
   const numbers = new Set();
-  for (const weld of unmetWelds(figure)) for (const m of weld.members) numbers.add(m.n);
+  for (const weld of unmetWelds(figure, tolerance)) for (const m of weld.members) numbers.add(m.n);
   return numbers;
 } // end apartPoints
 
-export function newlyApart(figure, apartBefore) {
-  for (const weld of unmetWelds(figure)) {
+export function newlyApart(figure, apartBefore, tolerance = 1) {
+  for (const weld of unmetWelds(figure, tolerance)) {
     if (!weld.members.some((m) => apartBefore.has(m.n))) return true;
   }
   return false;

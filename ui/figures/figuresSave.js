@@ -50,9 +50,9 @@ import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
 import { snapshotOfFigure, nextFigureTabId, upgradeFigureV1, checkFigureFormat, hasUnsavedChanges } from "./figureModel.js";
-import { rootFigureOf } from "./figureEditors.js";
+import { rootFigureOf, prepareRootForSave } from "./figureEditors.js";
 import { rememberForUndo } from "./figureUndo.js";
-import { reportError, reportProblems } from "/ui/errorReport.js";
+import { reportError } from "/ui/errorReport.js";
 import { rebuildInstances } from "./figureLayers.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
@@ -158,13 +158,15 @@ function storeRectanglePairs(figure) {
 async function sendSave(tabId, category, name, overwrite, root = "figures") {
 
   const tabState = uiState.figures.tabs[tabId];
-  const figure   = rootFigureOf(tabState);     // the whole figure, even when a container is open (17 December)
+  const figure   = prepareRootForSave(tabId);  // the whole figure, even when a container is open (17 December)
 
   // A copy with the new name and category, so a refused save leaves the
   // figure as it was.
   const toSave = structuredClone(figure);
   toSave.name     = name;
   toSave.category = category;
+  // Retain edits made while the service is writing the file as unsaved.
+  const sentSnapshot = snapshotOfFigure(toSave);
   storeRectanglePairs(toSave);     // R1: a rectangle is saved as its two opposite corners
 
   // A file that later versions could not read is worse than no file.
@@ -190,20 +192,26 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
     return false;
   }
 
+  if (reply.metadataWarning) window.alert(reply.metadataWarning);
+
   // Save as template from a figure: the file is written, the figure itself
   // keeps its own name and place.
   const ownLibrary = root === libraryOf(tabState);
   if (ownLibrary) {
     figure.name     = name;
     figure.category = category;
-    tabState.savedSnapshot = snapshotOfFigure(figure);
+    tabState.savedSnapshot = sentSnapshot;
   }
   uiState.figures.needsUpdate = true;                   // the Categories list reloads when next shown
   if (root === "templates") manifest.clearCache();      // the catalog lists afresh
 
   // The manifest changed (a new entry, or a refreshed title): rebuild everything so Home lists it too.
-  await rebuildAllManifests();
-  await writeFigureThumbnail(tabId, category, name, root);
+  try {
+    await rebuildAllManifests();
+    await writeFigureThumbnail(tabId, category, name, root);
+  } catch (err) {
+    reportError("Figure saved. Library refresh failed",err);
+  }
   if (!ownLibrary) return true;
 
   // Tell figuresNav.js to show the figure again, so the subtab and caption
@@ -227,13 +235,22 @@ async function writeFigureThumbnail(tabId, category, name, root = "figures") {
   const canvas   = document.getElementById("sharedCanvas");
   if (!tabState || !canvas) return;
 
+  // Never publish a child image for a root save. Render the root copy
+  // synchronously, then restore the active editor and its own undo stacks.
+  const original = {figure:tabState.figure, instances:tabState.instances, editors:tabState.editors};
   let pngBase64;
   const wasPreview = tabState.preview;
   try {
+    if (original.editors?.length) {
+      tabState.figure = structuredClone(rootFigureOf(tabState));
+      tabState.editors = [];
+      rebuildInstances(tabId);
+    }
     tabState.preview = true;
     redrawFigure(tabId, { marks: false });      // the figure alone: no green points or weld discs
     pngBase64 = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
   } finally {
+    Object.assign(tabState, original);
     tabState.preview = wasPreview;
     redrawFigure(tabId);
   }
@@ -263,7 +280,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   const tabs = uiState.figures.tabs;
 
   for (const id in tabs) {
-    const f = tabs[id].figure;
+    const f = rootFigureOf(tabs[id]);
     if (f && f.category === category && f.name === title && libraryOf(tabs[id]) === root) {
       document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId: id } }));
       return id;
@@ -286,9 +303,8 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     // when it is the first thing opened (6 December).
     registerTemplates();
     registerArtifacts();
-    // A file with problems still opens (it did before this check), but each
-    // problem is named in the error bar and the error log.
-    reportProblems("Figure file " + category + "/" + fileName, checkFigureFormat(figure));
+    const problems = checkFigureFormat(figure);
+    if (problems.length) throw new Error(problems.slice(0,8).join("\n"));
   } catch (err) {
     reportError("Opening figure " + category + "/" + fileName, err, "file:/figures/" + category + "/" + fileName);
     window.alert("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
@@ -359,7 +375,7 @@ export function isSavedFigure(tabState) {
 export function copyFigureTab(tabId) {
 
   const tabs = uiState.figures.tabs;
-  const from = tabs[tabId]?.figure;
+  const from = rootFigureOf(tabs[tabId]);
   if (!from) return null;
 
   const used = new Set();
@@ -402,12 +418,14 @@ export async function resetFigureTab(tabId) {
     const res = await fetch("/" + libraryOf(uiState.figures.tabs[tabId]) + "/" + encodeURIComponent(figure.category) + "/" + encodeURIComponent(figure.name + ".json"), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     saved = await res.json();
+    upgradeFigureV1(saved);
+    const problems = checkFigureFormat(saved);
+    if (problems.length) throw new Error(problems.slice(0,8).join("\n"));
   } catch (err) {
     window.alert("Could not read the saved figure.\n\n" + err.message);
     return false;
   }
 
-  upgradeFigureV1(saved);
   saved.name     = figure.name;
   saved.category = figure.category;
   rememberForUndo(tabId);               // Phase A4: Ctrl+Z goes back to the changes Reset threw away

@@ -32,7 +32,7 @@
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
-import { applyTransform, inverseTransform, translateTransform } from "/draw/drawTransform.js";
+import { applyTransform, inverseTransform, translateTransform, fitMap, mapTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
 import { weldIsMet, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
@@ -348,6 +348,10 @@ export function snapshotWeldMembers(figure, layerIndex) {
   const snap = new Map();
   if (!figure.welds || !figure.welds.length) return snap;
   const layers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];
+  if (layers.length === 1 && isFrame(figure,layers[0])) {
+    const frame = figure.layers[layers[0]];
+    snap.framePoints = (frame.params.points || []).map(p => applyTransform(frame.transform,p));
+  }
   for (const weld of figure.welds) {
     for (const m of weld.members) {
       if (!layers.includes(m.layer)) continue;
@@ -390,6 +394,20 @@ function frameMates(figure, layerIndex) {
   }
   return [...mates];
 } // end frameMates
+
+// Two distinct anchors on a following Line determine its translation,
+ // rotation and scale together. Sequential bending would move the first
+ // anchor again while placing the second.
+function followLinePair(figure, index, solved, pulls) {
+  const layer = figure.layers[index];
+  if (layer.id !== "drawLine" || layer.sealed) return false;
+  const pair = figure.points.filter(p => p.layer === index && solved.has(p.n));
+  if (pair.length !== 2 || pair.some(p => pulls.has(p.n))) return false;
+  const result = fitMap(pair,pair.map(p => solved.get(p.n)));
+  if (!result || Math.hypot(result.map.a,result.map.b) < 1e-8) return false;
+  layer.transform = mapTransform(result.map,layer.transform);
+  return true;
+}
 
 /* rideDelta(figure, layerIndex, solved): the one translation every welded point of the layer
    needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
@@ -506,12 +524,17 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
       wholeMoved.add(p.layer);
       debugLog(() => `  branch box L${p.layer}`);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
+    } else if (!whole && !wholeMoved.has(p.layer) && followLinePair(figure,p.layer,solved,pullIds)) {
+      wholeMoved.add(p.layer);
     } else if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
       const d = rideDelta(figure, p.layer, solved);
       debugLog(() => `  branch ride L${p.layer}`);
       // The layer and every frame welded to it move together, so the whole weld moves.
       for (const li of [p.layer, ...frameMates(figure, p.layer)]) {
+        // A frame already moved by this gesture is the source of the
+        // displacement. Applying the same delta again breaks the weld.
+        if (wholeMoved.has(li) || figure.points.some(q => q.layer === li && pullIds.has(q.n))) continue;
         wholeMoved.add(li);
         translateWholeLayer(figure, li, d.x, d.y);
       }
@@ -570,6 +593,28 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
   debugLog(() => `propagate called (layer ${layerIndex}) snapshot size ${snapshot ? snapshot.size : "none"}`);
   if (!tabState || !snapshot || !snapshot.size) return;
   logState(`propagate begin (layer ${layerIndex})`, tabState.figure);
+  // A sealed frame carries the attached artwork through the same map.
+  // A single weld alone cannot distinguish a rotation from translation.
+  if (snapshot.framePoints?.length && isFrame(tabState.figure,layerIndex)) {
+    const f = tabState.figure;
+    const frame = f.layers[layerIndex];
+    const after = frame.params.points.map(p => applyTransform(frame.transform,p));
+    const fit = after.length === snapshot.framePoints.length && fitMap(snapshot.framePoints,after);
+    if (fit && fit.worst < 1e-5 && Math.abs(fit.map.a*fit.map.d-fit.map.b*fit.map.c) > 1e-9) {
+      const followers = new Set();
+      for (const w of f.welds || []) {
+        if (!w.members.some(m => m.layer === layerIndex)) continue;
+        for (const m of w.members) {
+          if (m.layer !== layerIndex && !f.layers[m.layer].sealed && frameMates(f,m.layer).length === 1)
+            followers.add(m.layer);
+        }
+      }
+      for (const i of followers) {
+        for (const [n,p] of snapshotWeldMembers(f,i)) snapshot.set(n,p);
+        f.layers[i].transform = mapTransform(fit.map,f.layers[i].transform);
+      }
+    }
+  }
   settle(tabState, snapshot);
   logState("propagate end", tabState.figure);
   redrawFigure(tabId);
@@ -582,7 +627,7 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
    pass it; nothing is refused now.
    ------------------------------------------------------------ */
 export function startStep(figure) {
-  return { state: trialState(figure), apart: apartPoints(figure) };
+  return { state: trialState(figure), apart: apartPoints(figure, setting("solverTolerance")) };
 } // end startStep
 
 

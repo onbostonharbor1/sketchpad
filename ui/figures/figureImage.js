@@ -121,15 +121,21 @@ export function nailImage(tabState) {
   const segments = tabState.showTemplates ? templateSegments(tabState) : [];
 
   const ends = segments.flatMap((s) => [s.a, s.b]);
-  const xs = [...nails, ...ends].map((n) => n.x), ys = [...nails, ...ends].map((n) => n.y);
-  const minX = Math.min(...xs), minY = Math.min(...ys);
-  const spanX = Math.max(...xs) - minX, spanY = Math.max(...ys) - minY;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const list of [nails,ends]) for (const p of list) {
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) throw new Error("Invalid output coordinates");
+    minX = Math.min(minX,p.x); minY = Math.min(minY,p.y);
+    maxX = Math.max(maxX,p.x); maxY = Math.max(maxY,p.y);
+  }
+  const spanX = maxX - minX, spanY = maxY - minY;
   const room  = IMAGE_SIZE() - 2 * MARGIN_PX();
   if (room <= 0 || MARGIN_PX() < ARM_PX() + LINE_PX()/2) {
     throw new Error("In Settings, leave room for each crosshair and keep the margin below half the picture size.");
   }
   const zoom  = Math.max(spanX, spanY) > 0 ? room / Math.max(spanX, spanY) : 1;   // one nail: no zoom
 
+  const pixels = Math.round(spanX*zoom + 2*MARGIN_PX()) * Math.round(spanY*zoom + 2*MARGIN_PX());
+  if (!Number.isFinite(pixels) || pixels > 64000000) throw new Error("Choose a smaller picture size (64 megapixel limit).");
   const canvas = document.createElement("canvas");
   canvas.width  = Math.round(spanX * zoom + 2 * MARGIN_PX());
   canvas.height = Math.round(spanY * zoom + 2 * MARGIN_PX());
@@ -169,13 +175,13 @@ function templateSegments(tabState) {
   figure.layers.forEach((layer, i) => {
     if (!layer || layer.deleted || layer.designOnly || layer.id === "alignmentGrid" || (layer.role !== "guide" && layer.role !== "template")) return;
     const inst = tabState.instances?.[i];
-    if (!inst) return;
+    if (!inst) throw new Error("Missing template layer " + (i+1));
     drawState.transform = layer.transform || null;
     drawState.record = [];
     try {
       inst.update(inst.params);
       inst.draw();
-      out.push(...drawState.record);
+      for (const segment of drawState.record) out.push(segment);
     } finally {
       drawState.record = null;
       drawState.transform = null;
@@ -189,11 +195,11 @@ function templateSegments(tabState) {
 
 /* saveNailImage: downloads the picture as <figure name>.png. Returns the
    picture's { canvas, nails }, or null. */
-export function saveNailImage(tabId) {
+export function saveNailImage(tabId, preview = null) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts || !ts.figure) return null;
   let image;
-  try { image = nailImage(ts); }
+  try { image = preview || nailImage(ts); }
   catch (err) { window.alert("No image saved. " + err.message); return null; }
   if (!image) { window.alert("The figure has no nails: no stitches on layers that go into the image."); return null; }
   image.canvas.toBlob((blob) => {

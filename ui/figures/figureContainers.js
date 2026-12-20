@@ -180,6 +180,7 @@ export function drawContainerLayer(tabState, index, dim, exporting = false) {
   }
   // The extent of the contents in the container's own coordinates: what the
   // centroid and box code reads (figureCentroid.js), as for a single object.
+  if (exporting || drawState.final) return; // output filtering must not resize the editing box
   if (stub) stub.bounds = inside && isFinite(inside.minX) ? inside : null;
   // Option 3 (18 December): the container's box is always shown, dimmed. Not drawn in Final, which is the clean output.
   if (!drawState.final && canvasCtx && inside && isFinite(inside.minX)) drawContainerBox(canvasCtx, layer, inside, dim);
