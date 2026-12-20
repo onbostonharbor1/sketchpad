@@ -8,8 +8,7 @@
    { heading: "Figure" } is a small grey title that groups the items
    under it and cannot be clicked (since 2026-12-02).
    { label, submenu: [items] } is a pull-off: resting the mouse on it
-   opens its items beside it, one level deep (since 2026-12-04, for
-   Figures' Insert Object menu).
+   opens its items beside it, one level deep.
 
    open(items, anchor) opens leftward under a right-hand button (the
    caption's "v"). open(items, anchor, { opensRight: true }) opens to the

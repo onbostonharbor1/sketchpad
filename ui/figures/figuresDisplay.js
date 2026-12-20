@@ -50,6 +50,7 @@ import { figureThumb }         from "/ui/thumbnailSettings.js";
    code reads top to bottom like ordinary sequential code.
    ============================================================ */
 let generation = 0;
+// Load the requested category view and ignore superseded responses.
 export async function loadFiguresCategories(catalog = false) {
   const request = ++generation;
 

@@ -155,6 +155,7 @@ function storeRectanglePairs(figure) {
   }
 }
 
+// Write the Figure to the selected library with the requested replacement policy.
 async function sendSave(tabId, category, name, overwrite, root = "figures") {
 
   const tabState = uiState.figures.tabs[tabId];

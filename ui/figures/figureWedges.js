@@ -4,6 +4,7 @@ import {createEmptyFigure,MAX_DEPTH} from "./figureModel.js";
 import {applyTransform,newTransform,mapTransform,mapAbout} from "/draw/drawTransform.js";
 import {containerStub} from "./figureContainers.js";
 
+// Build all sealed sectors before appending any layers to the parent.
 export function makeWedges(ts, index) {
   if ((ts.editors?.length || 0) >= MAX_DEPTH) throw new Error("A wedge would exceed eight container levels.");
   const source=ts.figure.layers[index], instance=ts.instances[index];
@@ -38,6 +39,7 @@ export function appendWedges(ts, layers) {
   ts.figure.activeLayer=ts.figure.layers.length-1;
 }
 
+// Select surviving wedges from the same breakup across all its copies.
 export function siblings(figure,layer) {
   return figure.layers.flatMap((l,i)=>!l.deleted && l.wedge && l.wedge.source===layer.wedge.source ? [i]:[]);
 }

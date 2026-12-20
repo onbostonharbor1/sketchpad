@@ -8,13 +8,13 @@
      weldAtClick). Only the chosen layer's crossings are marked, so a
      dense figure is not buried in marks (Barry, 2026-12-06).
 
-   Two marks (Barry, 7 December: a cross must mean a right-click will
-   weld there):
-     - a small purple ring with a cross in it: a right-click here
-       welds. The weld is tried behind the scenes with the
-       right-click's own code and put back (weldAtClick with trial),
-       and the cross is drawn where the weld point would be, the
-       nearest nail, which may be a little off the exact crossing;
+   Adjacent stitches on one fan also supply envelope candidates. A saved
+   envelope anchor stays in local coordinates when the stitch count changes.
+
+   Marks for crossings between layers:
+     - a purple ring with a cross shows the trial weld position. Fractional
+       arm anchors can land exactly on the crossing. A nail-based fallback
+       may land slightly away from it.
      - a hollow purple ring, no cross: the lines cross but a
        right-click would be refused. Right-clicking it says why (no
        point near enough, a weld in the way, a ring that cannot bend).
@@ -186,6 +186,7 @@ export function envelopeMarks(ts) {
   return marks;
 }
 
+// Compute crossing indicators for the current layer and visible geometry.
 function workOutMarks(tabId) {
   const tabState = uiState.figures.tabs[tabId];
   const marks = [];

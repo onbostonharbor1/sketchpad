@@ -91,6 +91,7 @@ export function containerStub(layer) {
    or null when there is no extent yet. A weld to the box will refer to a
    point by its side and its place along it. */
 export const BOX_POINTS = 100;
+// Derive attachment positions from the outer bounds without exposing child handles.
 export function containerBoxPoints(layer, bounds) {
   if (!bounds || !isFinite(bounds.minX) || !isFinite(bounds.maxX)) return null;
   const t = layer.transform || null;

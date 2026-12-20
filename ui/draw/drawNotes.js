@@ -9,7 +9,7 @@
        uiState.drawNotes = { parabola: { notInFigures: true }, ... }
 
    notInFigures ("Do not use in Figures", ticked in Draw Commands) leaves
-   the object out of Figures' Insert Object and Insert... lists
+   the object out of Figures' Insert ... panel
    (figureLayers.js listInsertableObjects). A figure that already uses it
    still opens and draws.
 

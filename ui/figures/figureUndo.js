@@ -130,6 +130,7 @@ export function holdUndo(tabId, fn) {
 export function canUndo(tabState) {
   return canUndoStep(tabState);
 }
+// Check the current Figure's shared history for a redo step.
 export function canRedo(tabState) {
   return canRedoStep(tabState);
 }
@@ -160,6 +161,7 @@ export function undoFigure(tabId) {
   return undoStep(figureBook(tabId));
 } // end undoFigure
 
+// Restore the next Figure snapshot through the shared undo mechanism.
 export function redoFigure(tabId) {
   debugLog(() => `redo in ${tabId}`);
   return redoStep(figureBook(tabId));
@@ -183,6 +185,7 @@ export function activateUndoKeys() {
   });
 } // end activateUndoKeys
 
+// Retain the tab teardown hook for the shared undo keyboard handler.
 export function deactivateUndoKeys() {
 } // end deactivateUndoKeys
 

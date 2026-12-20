@@ -89,6 +89,7 @@ export function leaveContainer(tabId) {
 
 
 /* editorDepth(tabState): how many editors are open (0 for the outermost figure). */
+// Count open parent editors above the active document.
 export function editorDepth(tabState) {
   return tabState?.editors?.length || 0;
 } // end editorDepth

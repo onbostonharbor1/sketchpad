@@ -6,7 +6,8 @@ import { redrawFigure } from "./figureDraw.js";
    ============================================================
    Role:
      Replaces a layer's object with its pieces, each a layer of its
-     own. Moved here from figureLayers.js (2026-11-01), unchanged.
+     own. Circular objects keep each sector inside a sealed container
+     so its two fans use the original curved samples.
 
    Exports:
      canBreakApart(tabId)
@@ -182,6 +183,7 @@ function weldUnits(figure, pieces, made) {
 } // end weldUnits
 
 /* endsOf(piece): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends. */
+// Extract the endpoints that can be matched during piece insertion.
 function endsOf(piece) {
   if (Array.isArray(piece.params.points)) {
     const all = piece.params.points.map((q, h) => ({ h, x: q.x, y: q.y }));

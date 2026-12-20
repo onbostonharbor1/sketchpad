@@ -23,6 +23,7 @@ import { SETTINGS, setting, changeSetting, resetSetting } from "/ui/settings.js"
 /* ============================================================
    showSettingsPage()
    ============================================================ */
+// Build the Settings page from the current preferences and build metadata.
 export function showSettingsPage() {
   const text = document.getElementById("text");
   if (!text) throw new Error("showSettingsPage: #text missing");

@@ -197,6 +197,7 @@ export function runLengths(points) {
   return { upTo, total: upTo[upTo.length - 1] || 1 };
 } // end runLengths
 
+// Interpolate along the polyline by cumulative distance.
 export function pointAtLength(points, t) {
   const { upTo, total } = runLengths(points);
   const want = Math.min(1, Math.max(0, t)) * total;
@@ -225,10 +226,12 @@ function layerTransform(figure, i) {
    the first point is 1, the next 2, and so on, never repeating.
    ============================================================ */
 /* nailNumberOf(point, arm): the nail number of an anchored point on its arm (the nearest). */
+// Convert an arm fraction to the nearest stitch index.
 export function nailNumberOf(point, arm) {
   return Math.round(point.f * arm.steps);
 } // end nailNumberOf
 
+// Keep an arm fraction so the point follows changes to the arm.
 export function addAnchoredPoint(figure, c) {
 
   const p = {
@@ -259,6 +262,7 @@ export function addBoxPoint(figure, layer, side, k) {
   return p;
 } // end addBoxPoint
 
+// Tie a persistent point number to a layer handle.
 export function addHandlePoint(figure, layer, h, x, y) {
 
   const p = { n: figure.nextPoint++, kind: "handle", layer, h, x, y, dx: 0, dy: 0 };
@@ -316,6 +320,7 @@ export function deletePoint(figure, n) {
 const DIVIDED_OBJECTS = ["rectangle", "polygon"];
 
 /* magicDivisions(instance): the object's divisions setting, or 1 for none. */
+// Resolve subdivisions for supported edges, falling back to endpoints.
 export function magicDivisions(instance) {
   if (!instance || !(instance.container || DIVIDED_OBJECTS.includes(instance.id))) return 1;
   const raw = instance.params?.divisions;
@@ -374,6 +379,7 @@ function syncBoxMagic(figure, layerIndex, layer, divisions) {
 } // end syncBoxMagic
 
 /* magicSpot(instance, p, xform): where a magic point is now, in canvas space, or null if its side is gone. */
+// Reconstruct a subdivision point from the current corners and transform.
 function magicSpot(instance, p, xform) {
   const corners = instance?.params?.points;
   if (!corners || !corners[p.side] || !corners[(p.side + 1) % corners.length]) return null;
@@ -382,6 +388,7 @@ function magicSpot(instance, p, xform) {
   return { x: a.x + (b.x - a.x) * p.f, y: a.y + (b.y - a.y) * p.f };
 } // end magicSpot
 
+// Recompute anchored point positions after a layer or transform changes.
 export function refreshPoints(tabState) {
 
   const instances = tabState.instances || [];

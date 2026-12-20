@@ -79,10 +79,12 @@ const KINDS = {
     }
 };
 
+// Check for a registered piece builder without computing any pieces.
 export function hasBreakApart(instance) {
     return !!instance && Object.prototype.hasOwnProperty.call(KINDS, instance.id);
 }
 
+// Dispatch to the registered piece builder when the object supports breakup.
 export function breakApartPieces(instance) {
     return hasBreakApart(instance) ? KINDS[instance.id](instance) : [];
 }

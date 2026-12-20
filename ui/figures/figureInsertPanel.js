@@ -4,7 +4,7 @@ import { previewThumbnail } from "/ui/thumbnailPreview.js";
    Figures Tab -- Insert by picture (Phase 12)
    ============================================================
    Role:
-     The "Insert Object" button in the left column opens the side
+     The "Insert ..." button in the left column opens the side
      panel with a picture of every insertable object (the Draw tab's
      thumbnails, drawRegistry/<key>/images/thumb_<key>.png). Clicking
      a picture inserts that object as a new layer and closes the panel.
@@ -22,8 +22,7 @@ import { previewThumbnail } from "/ui/thumbnailPreview.js";
    category. Each group is a card with its own scrolling list (S26,
    2026-12-04).
 
-   This panel is the one Insert Object; the Insert Object menu that sat beside
-   it was removed on 19 December.
+   addCells also renders the Template choices, including hover previews.
 
    Exports:
      openInsertPanel(tabId)

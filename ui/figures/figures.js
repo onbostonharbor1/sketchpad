@@ -266,7 +266,7 @@ function consumeLaunchIfForFigures() {
    the Commands button, in this order:
      Show All checkbox      (figure subtabs only)
      Create Figure button   (Categories subtab only)
-     Insert Object menu     (figure subtabs only)
+     Insert ... panel     (figure subtabs only)
    They are all built here once and shown or hidden per subtab by
    updateFigureButtons() in figuresNav.js, which also wires the
    checkboxes and the menu. (The Points Mode checkbox went in Phase A4; See points, 7 December, only shows the points.) Every element carries the class
@@ -361,17 +361,13 @@ function setFiguresAction() {
   btn.onclick     = openNewFigureTab;   // the function itself, not a call: run on click
   buttonDiv.appendChild(btn);
 
-  // Insert Object: a menu of every insertable object, in groups. Enabled
-  // and wired by updateFigureButtons() in figuresNav.js. Create Figure shows only
-  // on the Categories tab; Insert Object only on a figure tab.
+  // Keep the two picture panels together below the creation controls.
   const br2 = document.createElement("br");
   br2.id = "figureBr2";
   br2.className = "tab-extra";
   buttonDiv.appendChild(br2);
 
-  // Insert Object (worklist item 2, 19 December): the one way to insert an
-  // object. It opens a panel of category frames, each a group of pictures
-  // (figureInsertPanel.js). The Insert Object menu was removed.
+  // Resolve the active document at click time because subtabs share this button.
   const pics = document.createElement("button");
   pics.id          = "figureInsertPictures";
   pics.className   = "cmdButton tab-extra";
@@ -381,8 +377,7 @@ function setFiguresAction() {
   pics.onclick     = () => openInsertPanel(uiState.figures.activeSubtab);
   buttonDiv.appendChild(pics);
 
-  // Template... (worklist item 3, 19 December): beneath Insert Object, it opens
-  // a panel of category frames (figureTemplatePanel.js).
+  // Templates share the picture layout but use the template catalog.
   const tpl = document.createElement("button");
   tpl.id          = "figureTemplateButton";
   tpl.className   = "cmdButton tab-extra";

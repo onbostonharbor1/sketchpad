@@ -100,6 +100,7 @@ function drawFrame(info, overrides, target) {
 /* ============================================================
    openAnimatePanel()
    ============================================================ */
+// Open animation controls for the active Draw object.
 export function openAnimatePanel() {
   const tabId = uiState.draw.activeSubtab;
   const info  = uiState.draw.tabs[tabId];

@@ -5,6 +5,7 @@ import {rebuildInstances} from "./figureLayers.js";
 import {upgradeFigureV1,checkFigureFormat,rootFigureOf} from "./figureModel.js";
 import {redrawFigure} from "./figureDraw.js";
 
+// Render a detached Figure in a temporary tab and release the tab even on failure.
 function capture(figure) {
   const tabs=uiState.figures.tabs;
   const id="comparison-preview";
@@ -29,6 +30,7 @@ function capture(figure) {
   } finally {delete tabs[id];}
 }
 
+// Overlay two rendered snapshots while preserving the live drawing and history.
 export function compareFigures(tabId) {
   const ts=uiState.figures.tabs[tabId];
   const dialog=document.createElement("dialog");
@@ -48,6 +50,7 @@ export function compareFigures(tabId) {
   const swap=document.createElement("button"),close=document.createElement("button"),order=document.createElement("span");
   swap.textContent="Swap top and bottom";close.textContent="Close";
   let images,swapped=false;
+  // Composite the two snapshots in the selected order and opacity.
   function paint(){
     const ctx=canvas.getContext("2d");
     ctx.globalAlpha=1;
@@ -57,6 +60,7 @@ export function compareFigures(tabId) {
     ctx.drawImage(images[swapped?1:0],0,0);
     order.textContent=swapped?" Selected on top ":" Current on top ";
   }
+  // Render the chosen comparison drawing and refresh the overlay.
   function load(){
     try {
       images=[capture(rootFigureOf(ts)),capture(options[select.selectedIndex]())];

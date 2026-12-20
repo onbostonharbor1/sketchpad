@@ -174,6 +174,7 @@ export function holdSteps(book, fn) {
 export function canUndoStep(holder) {
   return !!holder?.undo?.past.length;
 }
+// A redo is available only while the future stack has entries.
 export function canRedoStep(holder) {
   return !!holder?.undo?.future.length;
 }
@@ -198,6 +199,7 @@ export function undoStep(book) {
   return true;
 } // end undoStep
 
+// Restore the next future state and retain the current state for undo.
 export function redoStep(book) {
   if (!book || !canRedoStep(book.holder)) return false;
   const stacks = stacksOf(book.holder);

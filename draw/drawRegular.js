@@ -229,8 +229,8 @@ function wrappedArm(circleNodes, startIndex, steps) {
   return arm;
 } // end wrappedArm
 
-/* circularParabolaPieces(thing): what Break apart returns for a Circular Parabola (13 December item 9, corrected
-   14 December). The drawing makes two sets of parabolas, a clockwise set and a counter-clockwise set, so each
+/* circularParabolaPieces(thing): legacy pieces for registry callers. Figures uses
+   figureWedges.js to preserve the curved rim instead. The drawing makes two sets of parabolas, a clockwise set and a counter-clockwise set, so each
    radial has two pieces. Piece k of each set shares unit k: one wedge. Each piece has two arms: the spoke (centre
    to node k) and the rim arc beside it. Arms are taken as drawCircularParabola takes them. */
 function circularParabolaPieces(thing) {
@@ -272,6 +272,7 @@ function circularParabolaPieces(thing) {
   return [...piecesFor(arms1, arms2), ...piecesFor(arms1, backArcs)];
 } // end circularParabolaPieces
 
+// Render both fan directions for the whole circle or just the requested wedge.
 function drawCircularParabola(thing, prefix = "", sector = null) {
 
   const numSteps = thing.steps;
@@ -478,6 +479,7 @@ function regularPolygonSides(thing) {
   return createArms(thing, createLinesFromNodesOuter(createNodes(thing)), "side");
 } // end regularPolygonSides
 
+// Build the polygon arms in drawing order before rendering the stitch pattern.
 function drawRegularPolygon(thing) {
   const arms = regularPolygonSides(thing);
   const parabs = [];

@@ -2,6 +2,7 @@
 import { setting } from "./settings.js";
 
 let timer, popup;
+// Cancel any pending hover and remove the thumbnail preview.
 function dismiss() {
   clearTimeout(timer);
   popup?.remove();
@@ -14,6 +15,7 @@ document.addEventListener("scroll", () => { if (popup) dismiss(); }, true);
 window.addEventListener("resize", dismiss);
 document.addEventListener("keydown", dismiss);
 
+// Schedule a larger thumbnail while the pointer stays on the image.
 export function previewThumbnail(img) {
   img.addEventListener("pointerleave", dismiss);
   img.addEventListener("pointerenter", event => {

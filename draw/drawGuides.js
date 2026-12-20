@@ -24,6 +24,7 @@ const GUIDE_GREY = "#999999";
 import { hasCentre, centreOf } from "./centre.js";
 
 /* guideKinds(entry): the guide macro controls the object declares, as [{ key, kind }]. */
+// List the construction lines supported by this object.
 function guideKinds(entry) {
   const out = [];
   for (const [key, def] of Object.entries(entry.controls || {})) {
@@ -33,6 +34,7 @@ function guideKinds(entry) {
 } // end guideKinds
 
 /* drawGuides(entry): draws every guide the object has switched on. */
+// Stroke optional construction guides outside the stitch collection path.
 export function drawGuides(entry, transform = null) {
   const selected = new Set([entry.params.guides || []].flat());
   for(const {key,kind} of guideKinds(entry)) if(entry.params[key]) selected.add(kind);

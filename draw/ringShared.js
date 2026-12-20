@@ -75,6 +75,7 @@ export function stitchPairs(pts, p, closed) {
 
 
 /* ringInit(obj): the two handles, from the midpoint and the size, if not set yet. Called by init(). */
+// Initialise shared ring geometry from the registry parameters.
 export function ringInit(obj) {
   const p = obj.params;
   upgradeOldStitch(p);

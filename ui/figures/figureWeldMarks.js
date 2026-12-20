@@ -133,6 +133,7 @@ export function showPlus(x, y) {
   c.restore();
 } // end showPlus
 
+// Clear the temporary weld indicator from the nodes overlay.
 export function clearPlus() {
   const canvas = canvasLayerManager.get("nodes");
   if (canvas) canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);

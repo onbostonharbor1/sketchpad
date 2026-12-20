@@ -148,6 +148,7 @@ export function showWeldNotice(message) {
 /* isErrorNote(message): true for a note that reports a refusal, stop or lock (the error notes that keep their
    Tick). The notes are written in this build, so they are told apart by how they begin. */
 const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Could not|Cannot|Can't|Not )/;
+// Recognise failure messages that need attention after a pointer action.
 function isErrorNote(message) {
   return ERROR_NOTE_START.test(String(message || ""));
 } // end isErrorNote
@@ -211,6 +212,7 @@ function onTheCanvas(e) {
   return !!(e.target && e.target.closest && e.target.closest("#sketchpad-stack"));
 } // end onTheCanvas
 
+// Return the layer transform used for pointer coordinate conversion.
 function xformOf(tabState, layerIndex) {
   return tabState.figure.layers[layerIndex]?.transform || null;
 } // end xformOf
@@ -343,6 +345,7 @@ function dragGroup(tabId, m) {
 /* wedgeAt(ts, x, y, reach): the break-apart wedge whose outer side's middle (its rest point, through its layer's
    transform) is within reach of (x, y): { layer, bisector }, or null. */
 const WEDGE_REACH = 24;
+// Find the nearest draggable wedge within the pointer radius.
 function wedgeAt(tabState, x, y, reach) {
   let best = null;
   tabState.figure.layers.forEach((l, i) => {
@@ -401,6 +404,7 @@ function dragWedge(tabId, m) {
 } // end dragWedge
 
 /* wedgeFirstLayers(figure): one layer index per break-apart wedge (the first piece of each group that has a bisector). */
+// Index the first layer of each wedge for coordinated movement.
 function wedgeFirstLayers(figure) {
   const seen = new Map();
   figure.layers.forEach((l, i) => { if (l && !l.deleted && l.bisector && !seen.has(l.group)) seen.set(l.group, i); });
@@ -408,6 +412,7 @@ function wedgeFirstLayers(figure) {
 } // end wedgeFirstLayers
 
 /* slideOfLayer(layer): the wedge's slide now, the distance its translation runs along its bisector. */
+// Project a wedge's displacement onto its slide direction.
 function slideOfLayer(layer) {
   const t = layer.transform || { tx: 0, ty: 0 };
   return t.tx * layer.bisector.dir.x + t.ty * layer.bisector.dir.y;

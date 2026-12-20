@@ -265,6 +265,7 @@ function transformFromLinear(L, tx, ty, keepScale) {
 
 
 /* applyMap(map, pt): a canvas point through a map. */
+// Apply the affine map to a point, including its translation.
 export function applyMap(map, pt) {
   return { x: map.a * pt.x + map.c * pt.y + map.e, y: map.b * pt.x + map.d * pt.y + map.f };
 } // end applyMap

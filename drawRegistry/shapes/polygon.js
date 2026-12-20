@@ -47,6 +47,7 @@ function pointsWithCorners(corners, n) {
 } // end pointsWithCorners
 
 /* movedCorner(points, seen): the index of the first corner that differs from its place in seen, or -1. */
+// Find the corner whose position differs from the previous polygon.
 function movedCorner(points, seen) {
   for (let i = 0; i < points.length && i < seen.length; i++) {
     if (Math.abs(points[i].x - seen[i].x) > 1e-9 || Math.abs(points[i].y - seen[i].y) > 1e-9) return i;

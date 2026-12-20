@@ -3,9 +3,9 @@
    Figures Tab -- the Template... panel (worklist item 3, 19 December)
    ------------------------------------------------------------
    Role:
-     The Template... button sits in the left column beneath Insert Object.
+     The Template... button sits in the left column beneath Insert ....
      Pressed, it opens an off-page panel of category frames, each a box of
-     buttons:
+     picture buttons with a name fallback:
        Guides     the guides (Ruler, Alignment grid)
        Artifacts  the artifacts (Rectangle, Polygon, Circle, and so on, and
                   Bounding box)

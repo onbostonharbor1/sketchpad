@@ -49,6 +49,7 @@ const MOVED = 0.001;
 const SETTLE_LIMIT = 400;
 
 
+// Measure point separation in drawing coordinates for weld movement.
 function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 } // end dist
@@ -74,6 +75,7 @@ function logState(label, figure) {
 /* ------------------------------------------------------------
    isFrame(figure, layerIndex): a template (weld template) is a frame.
    ------------------------------------------------------------ */
+// Identify a frame layer for the movement solver.
 export function isFrame(figure, layerIndex) {
   const layer = figure.layers[layerIndex];
   // A template is a frame only while sealed. Unsealed, it is an ordinary layer and moves with its welds (17 December).
@@ -328,6 +330,7 @@ function magicTargets(tabState, point, x, y) {
 /* ------------------------------------------------------------
    weldedSpots(figure): every welded point's spot now. { n -> {x, y} }.
    ------------------------------------------------------------ */
+// Snapshot welded positions before applying movement constraints.
 function weldedSpots(figure) {
   const spots = new Map();
   for (const weld of figure.welds || []) {
@@ -464,11 +467,13 @@ function recordBroken(tabState, wholeMoved) {
 
 
 /* weldsBox(figure, n): true when point n shares a weld with a point on a container's box. */
+// Check whether this point belongs to a weld on a container box.
 function weldsBox(figure, n) {
   const weld = weldOf(figure, n);
   return !!weld && weld.members.some((m) => pointByN(figure, m.n)?.kind === "box");
 } // end weldsBox
 
+// Propagate a drag through connected layers while respecting protected geometry.
 function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null } = {}) {
   const figure = tabState.figure;
   const wholeMoved = new Set(moved);                   // layers that move whole in this change
@@ -699,6 +704,7 @@ const WHOLE_RULE = {
 };
 
 /* declaresWhole(instance): the object has its own rule in WHOLE_RULE. */
+// Check for an object-specific whole-layer movement rule.
 export function declaresWhole(instance) {
   return !!instance && typeof WHOLE_RULE[instance.id] === "function";
 } // end declaresWhole
@@ -835,6 +841,7 @@ export function trialState(figure) {
   };
 } // end trialState
 
+// Roll back a trial movement before trying another constraint solution.
 export function restoreTrial(tabState, state) {
   const figure = tabState.figure;
   figure.layers.forEach((layer, i) => {

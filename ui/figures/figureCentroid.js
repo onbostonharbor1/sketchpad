@@ -139,6 +139,7 @@ export function anySealed(ts) {
   return groupMembers(ts).some((i) => ts.figure.layers[i]?.sealed || ts.figure.layers[i]?.kind === "container");
 } // end anySealed
 
+// Collect the layers that should follow the current group transform.
 export function groupMembers(ts) {
 
   const figure = ts?.figure;
@@ -154,6 +155,7 @@ export function groupMembers(ts) {
 } // end groupMembers
 
 /* welded(figure, index): the layers joined to layer index by welds, directly or through other layers (not index). */
+// Collect weld connections involving the requested layer.
 function welded(figure, index) {
   const found = new Set();
   const todo  = [index];

@@ -113,6 +113,7 @@ function previewNails(tabId) {
   dialog.showModal();
 }
 
+// Bind the Commands button to the active Figures subtab.
 export function wireFiguresCommandsButton() {
 
   setCommandsPanel({

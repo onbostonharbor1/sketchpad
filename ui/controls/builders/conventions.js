@@ -58,6 +58,7 @@ export const CONVENTIONS = {
 export const factory = structuredClone(CONVENTIONS);
 export const macros = ["lineWidth","steps","color","opacity","rotation","size","shorten","truncate"];
 
+// Validate overrides against the factory convention before replacing the live defaults.
 export function applyMacro(name, values = {}) {
   if (!macros.includes(name)) throw new Error("Unknown macro");
   const next = {...factory[name]};

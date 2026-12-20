@@ -202,7 +202,7 @@ export function renderSubtabs() {
      right  : "Layer N . Name" and the Show checkbox (filled in by
               figureLayerPanel.js), just left of the "v" button
 
-   The full registry list is the Insert Object list in the left
+   The full registry list is the Insert ... panel in the left
    command area (see updateFigureButtons).
    ============================================================ */
 function addCaptionTools(tabId) {
@@ -282,11 +282,11 @@ function addCaptionTools(tabId) {
    updateFigureButtons()
    ------------------------------------------------------------
    The left command area. Create Figure shows only on the
-   Categories tab; the Insert Object list shows only on a figure
+   Categories tab; the Insert ... panel shows only on a figure
    tab. Both are created by figures.js (setFiguresAction).
 
    Also wires the Show All checkbox to the active figure and the
-   Insert Object menu. It runs on every subtab change, so the
+   Insert ... panel. It runs on every subtab change, so the
    wiring always points at the figure on screen.
    ============================================================ */
 export function updateFigureButtons() {

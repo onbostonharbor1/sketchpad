@@ -129,6 +129,7 @@ export function freeFileName(dir, filename) {
 /* -----------------------------------------------------------
    makeTimestampForFilename()
 ----------------------------------------------------------- */
+// Format a timestamp that can be used in a filename.
 export function makeTimestampForFilename() {
 
   const d = new Date();

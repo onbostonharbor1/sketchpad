@@ -58,7 +58,9 @@
                       { kind: "container", id: "container", lid, role: "stitch",
                         includeInOutput, visible, color, params: {},
                         transform, sealed: true, figure: { ...a complete figure... } }
-                    weldTarget (17 December): none (the default), translate or
+                    A wedge stores its source index and original centre in the parent.
+                    The catalog flag belongs to the saved Figure.
+                    weldTarget: none (the default), translate or
                     full: what a weld from outside may move. Only none is applied.
                     The embedded figure is a copy (Barry, 17 December). It
                     has its own layers, points, welds, drawOrder, nextPoint
@@ -229,10 +231,12 @@ export function groupOf(figure, layerIndex) {
 } // end groupOf
 
 
+// Recognise template roles independently of the layer's visibility.
 export function isTemplateLayer(layer) {
   return !!layer && (layer.role === "guide" || layer.role === "template");
 } // end isTemplateLayer
 
+// Convert a template index to its alphabetic layer label.
 function letterName(k) {
   const a = "a".charCodeAt(0);
   return k < 26 ? String.fromCharCode(a + k)
@@ -247,6 +251,7 @@ export function nextTemplateLetter(figure) {
   return letterName(k);
 } // end nextTemplateLetter
 
+// Choose the displayed layer number or template letter.
 export function layerLabel(figure, index) {
   const layer = figure.layers[index];
   if (isTemplateLayer(layer) && layer.letter) return layer.letter;
@@ -264,11 +269,13 @@ export function layerLabel(figure, index) {
    ============================================================ */
 // Depth counts container boundaries. Refuse the entire import before changing the destination.
 export const MAX_DEPTH = 8;
+// Count enclosing containers from zero and reject an overdeep document before editing.
 export function checkDepth(figure, depth = 0) {
   if (depth > MAX_DEPTH) throw new Error("Maximum nesting is eight containers. The original file has not been changed.");
   for (const layer of figure?.layers || []) if (layer?.kind === "container") checkDepth(layer.figure,depth+1);
 }
 
+// Upgrade legacy layer data recursively after checking the nesting limit.
 export function upgradeFigureV1(figure, depth = 0) {
   if (!depth) checkDepth(figure);
   if (figure.format    === undefined) figure.format    = 1;

@@ -23,15 +23,18 @@ import { nodeDispatch } from "/ui/nodeLayer.js";
 
 const BATCH_MS = 400;
 
+// Check whether the session is collecting diagnostics.
 export function debugLogOn() {
   return !!uiState.debugLog?.on;
 } // end debugLogOn
 
+// Enable or disable diagnostic collection for this session.
 export function setDebugLog(on) {
   uiState.debugLog.on = !!on;
   if (!on) flushDebugLog();
 } // end setDebugLog
 
+// Queue a diagnostic and evaluate lazy messages only when logging is enabled.
 export function debugLog(textOrFn) {
   const state = uiState.debugLog;
   if (!state || !state.on) return;
@@ -41,6 +44,7 @@ export function debugLog(textOrFn) {
   if (!state.timer) state.timer = setTimeout(flushDebugLog, BATCH_MS);
 } // end debugLog
 
+// Send accumulated diagnostic messages to the log writer.
 function flushDebugLog() {
   const state = uiState.debugLog;
   if (!state) return;

@@ -137,6 +137,7 @@ export function weldKey(weld) {
   return weld.members.map((m) => m.n).sort((a, b) => a - b).join(",");
 } // end weldKey
 
+// Check every pair of weld members against the same distance tolerance.
 export function weldIsMet(figure, weld, tolerance = 1) {
   if (!weld || weld.members.length < 2) return false;
   const points = weld.members.map(m => pointByN(figure, m.n));
@@ -144,6 +145,7 @@ export function weldIsMet(figure, weld, tolerance = 1) {
     j <= i || (q && Math.hypot(p.x-q.x, p.y-q.y) <= tolerance)));
 } // end weldIsMet
 
+// Collect welds whose members lie outside the allowed tolerance.
 export function unmetWelds(figure, tolerance = 1) {
   return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w, tolerance)));
 } // end unmetWelds
@@ -169,6 +171,7 @@ export function apartPoints(figure, tolerance = 1) {
   return numbers;
 } // end apartPoints
 
+// Detect a separation introduced by this move, ignoring pre-existing breaks.
 export function newlyApart(figure, apartBefore, tolerance = 1) {
   for (const weld of unmetWelds(figure, tolerance)) {
     if (!weld.members.some((m) => apartBefore.has(m.n))) return true;

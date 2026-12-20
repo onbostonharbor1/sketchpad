@@ -106,6 +106,7 @@ export function undoDraw(tabId) {
   return undoStep(drawBook(tabId));
 } // end undoDraw
 
+// Replay the next change in this Draw tab.
 export function redoDraw(tabId) {
   return redoStep(drawBook(tabId));
 } // end redoDraw

@@ -131,7 +131,7 @@ export function listInsertableObjects() {
 /* ============================================================
    insertableGroups()
    ------------------------------------------------------------
-   The insertable objects in groups, for the Insert Object menu and the
+   The insertable objects in groups, for the Insert ... panel and the
    Insert... panel (S26, 2026-12-04): Shapes, Curves, then the other
    objects by their Draw category, A to Z. Each group is
    { title, objects }; a title is the category with a capital first

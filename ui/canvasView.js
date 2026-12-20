@@ -7,6 +7,7 @@ export function installCanvasView() {
   tools.className = "canvas-view-tools";
   host.append(tools);
   let zoom = 1, x = 0, y = 0, drag;
+  // Keep the display canvas and its overlays aligned at the current zoom.
   function layout() {
     const canvas = stack.querySelector("#sharedCanvas");
     if (!canvas || !host.clientWidth) return;
@@ -16,6 +17,7 @@ export function installCanvasView() {
     stack.style.transformOrigin = "top left";
     stack.style.transform = "translate(" + x + "px," + y + "px) scale(" + fit * zoom + ")";
   }
+  // Create a view command with a tooltip and a click handler.
   function button(label, title, run) {
     const b = document.createElement("button");
     b.type = "button";

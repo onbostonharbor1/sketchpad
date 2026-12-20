@@ -130,6 +130,7 @@ export function weldAt(tabState, x, y, reach) {
   return best;
 } // end weldAt
 
+// Find an existing green point within the click tolerance.
 export function greenAt(tabState, x, y, reach) {
   const figure = tabState.figure;
   let best = null, bestD = reach;

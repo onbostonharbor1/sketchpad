@@ -293,6 +293,7 @@ function noteFan(start) {
     (ends.fans ||= []).push([start,ends.length]);
 }
 
+// Draw the line sequence and collect intersections between adjacent stitches.
 function drawLines(thing, lines, close = false) {
     const firstEnd = drawState.collect?.length;
     const { color, lineWidth } = thing;

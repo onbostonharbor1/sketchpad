@@ -205,7 +205,7 @@ function madeLine(when) {
 
     Produces a Patterns-style script file:
 
-      export function runPattern() {
+      Example: export function runPattern() {
         const s = {...}
         const thing = new <Shape>(s)
         <drawFn>(thing)

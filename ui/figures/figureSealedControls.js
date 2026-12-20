@@ -35,6 +35,7 @@ import { commitArmedUndo }                 from "./figureUndo.js";
 import { refreshInteractor }               from "/ui/interactor.js";
 
 /* isSealedTemplate(layer): true when the layer is a template and sealed. */
+// Choose whole-object controls for protected templates and containers.
 export function isSealedTemplate(layer) {
   return (isTemplateLayer(layer) || layer.kind === "container") && !!layer.sealed;   // a container is sealed from outside (17 December)
 } // end isSealedTemplate
