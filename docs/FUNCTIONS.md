@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1130 functions in ui, draw, classes, drawRegistry, node; 66 without a comment above them.
+1129 functions in ui, draw, classes, drawRegistry, node; 65 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -599,7 +599,6 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `moved` | draw/shapers.js:54 | a copy of point p at (x, y). |
 | `movedCorner` | draw/drawRegular.js:556 | the index of the first corner of points that is not where it was in seen, or -1 if none moved. |
 | `movedCorner` | drawRegistry/shapes/polygon.js:49 | (no comment) |
-| `movedCount` | drawRegistry/shapes/polygon.js:57 | (no comment) |
 | `moveDiscOnto` | ui/figures/figureWeldMove.js:819 | onto the spot (x, y). |
 | `moveHandle` | ui/interactor.js:216 | The one place a handle is moved, by drag or by arrow key. |
 | `movesAsWhole` | ui/figures/figureWeldMove.js:642 | layer as a whole. |
@@ -758,7 +757,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `registerTemplates` | ui/figures/figureTemplates.js:191 | adds the template objects to the draw registry (for Figures only). |
 | `registerUndoKeys` | ui/undo.js:237 | Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab). |
 | `registryKeyOf` | ui/draw/drawInstance.js:43 | Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key. |
-| `regularAbout` | drawRegistry/shapes/polygon.js:68 | distance of points from that centre, the first corner where points[0] is. |
+| `regularAbout` | drawRegistry/shapes/polygon.js:59 | distance of points from that centre, the first corner where points[0] is. |
 | `regularCorners` | draw/curves.js:168 | the first corner at the top. |
 | `regularPolygonParabolas` | draw/drawRegular.js:365 | The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart). |
 | `regularPolygonPieces` | draw/drawRegular.js:419 | what Break apart returns for a drawRegularPolygon object (Regular Polygon and Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, param... |

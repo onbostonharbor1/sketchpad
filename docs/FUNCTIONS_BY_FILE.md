@@ -305,8 +305,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `pointsWithCorners` (line 31): alongCorners could step over a corner, so the drawn outline cut past the handles).
 - `movedCorner` (line 49): (no comment)
-- `movedCount` (line 57): (no comment)
-- `regularAbout` (line 68): distance of points from that centre, the first corner where points[0] is.
+- `regularAbout` (line 59): distance of points from that centre, the first corner where points[0] is.
 
 ## node/check_ports.mjs
 

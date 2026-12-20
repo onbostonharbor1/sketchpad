@@ -35,7 +35,7 @@ export async function run({ page, problems, newFigure }) {
     redrawFigure(tab);
     const poly = t.instances[1];
     const polyCount = magicOf().filter((p) => p.layer === 1).length;
-    // A side dragged on a regular polygon (two corners move) frees it: Regular is unticked, freed set (19 December).
+    // A side dragged on a regular polygon, Regular ticked, translates the whole polygon and keeps it regular (Barry, 19 December).
     // The rectangle's Magic points slider shows when it is the active layer (layer 0).
     t.figure.activeLayer = 0;
     const { renderLayerPanel } = await import("/ui/figures/figureLayerPanel.js");
@@ -51,7 +51,7 @@ export async function run({ page, problems, newFigure }) {
   if (counts.rect !== 4) say("a rectangle should have 4 midpoints by default; it has " + counts.rect);
   if (counts.thirds !== 8) say("divisions 3 on a rectangle should give 8 magic points; it gives " + counts.thirds);
   if (counts.first && (Math.abs(counts.first.x - 400) > 0.5 || Math.abs(counts.first.y - 250) > 0.5)) say("the first midpoint should be at (400, 250); it is at (" + counts.first.x.toFixed(1) + ", " + counts.first.y.toFixed(1) + ")");
-  if (counts.freedAfterSide.regular !== false || counts.freedAfterSide.freed !== true) say("a side drag on a regular polygon should free it; it is " + JSON.stringify(counts.freedAfterSide));
+  if (counts.freedAfterSide.regular !== true) say("a side drag on a regular polygon should keep it regular (a translate); Regular is " + JSON.stringify(counts.freedAfterSide));
   if (counts.polyCount !== counts.polySides) say("a polygon with " + counts.polySides + " corners should have one midpoint per side; it has " + counts.polyCount);
 
   // A line starting at the rectangle's top midpoint, right-clicked there to weld it to the magic point.

@@ -4,6 +4,15 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 16
+
+**Draw objects**
+- Polygon: a drag that moves two or more corners no longer frees a regular polygon. With Regular ticked, a magic-point drag translates the whole polygon and it stays regular (Barry, 19 December). Unticked, the side's corners move and extend the lines between the endpoints, as before. Build 14 freed a regular polygon when two corners moved, which distorted a pentagon with a line welded to two of its magic points.
+
+**Tests**
+- New stage polygonMagicLine: a regular pentagon with a line welded to two magic points; dragging the line keeps Regular ticked and moves every corner by one amount. Fails with the freeing rule back, passes without it.
+- magicPoints: the side drag on a regular polygon now expects Regular to stay ticked.
+
 ## 2026-12-19 · claude/array-welds · Build 15
 
 **Figures**
