@@ -10,7 +10,9 @@
      • overlay and manifest sections preserved.
    ------------------------------------------------------------ */
 
-export const uiState = {
+// A second module URL (for example after a development-server update)
+// must reuse the live page's tabs. A full page reload creates a fresh window.
+export const uiState = window.uiState ?? {
   // 13 December: Utilities > Settings groups that are open, by group name (kept across tab switches; all start closed).
   settingsOpen: {},
 

@@ -1,3 +1,4 @@
+import { uiState } from "/ui/uiState.js";
 import { checkDepth } from "./figureModel.js";
 /* figureLayers.js
    ============================================================
@@ -369,6 +370,7 @@ function wireInstance(tabId, instance, layer, index) {
 export function rebuildInstances(tabId) {
 
   const tabState = uiState.figures.tabs[tabId];
+  if (!tabState?.figure) throw new Error("Missing Figure editor for " + tabId);
   const figure   = tabState.figure;
   tabState.instances = [];
   registerTemplates();      // a saved figure may hold guide layers

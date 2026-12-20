@@ -77,6 +77,7 @@
      "state is written through immediately").
    ============================================================ */
 
+import { uiState } from "/ui/uiState.js";
 import { insertLayer } from "./figureLayers.js";
 import { breakApartLayer } from "./figureBreakApart.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";

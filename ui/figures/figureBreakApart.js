@@ -1,3 +1,4 @@
+import { uiState } from "/ui/uiState.js";
 import { makeWedges, appendWedges } from "./figureWedges.js";
 import { redrawFigure } from "./figureDraw.js";
 /* figureBreakApart.js

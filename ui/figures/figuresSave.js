@@ -278,11 +278,9 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   // would write a second file.)
   const title = fileName.replace(/\.json$/i, "");
 
-  const tabs = uiState.figures.tabs;
-
-  for (const id in tabs) {
-    const f = rootFigureOf(tabs[id]);
-    if (f && f.category === category && f.name === title && libraryOf(tabs[id]) === root) {
+  for (const [id, tab] of Object.entries(uiState.figures.tabs)) {
+    const f = rootFigureOf(tab);
+    if (f && f.category === category && f.name === title && libraryOf(tab) === root) {
       document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId: id } }));
       return id;
     }
@@ -315,6 +313,8 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   figure.name     = title;
   figure.category = category;
 
+  // Look up live tabs after the fetch, including any opened while waiting.
+  const tabs = uiState.figures.tabs;
   const tabId = nextFigureTabId(tabs);
   tabs[tabId] = {
     type:             "figure",
@@ -330,12 +330,14 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   } catch (err) {
     reportError("Opening figure " + category + "/" + fileName, err, "file:/figures/" + category + "/" + fileName);
     delete tabs[tabId];
-    window.alert("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
+    window.alert("The file passed validation, but Sketchpad could not build the editor for " + category + "/" + fileName + ".\n\n" + err.message);
     return null;
   }
 
-  tabs[tabId].savedSnapshot = snapshotOfFigure(figure);
+  // The synchronous first draw refreshes coordinates and adds missing box
+  // midpoints to older files. Include those derived points in the clean state.
   document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
+  tabs[tabId].savedSnapshot = snapshotOfFigure(figure);
   ensureFigureThumbnail(tabId, category, title, root);   // no await: the figure is already shown
   return tabId;
 

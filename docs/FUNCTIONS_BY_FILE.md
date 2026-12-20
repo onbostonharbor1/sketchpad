@@ -790,12 +790,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureBreakApart.js
 
-- `canBreakApart` (line 38): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).
-- `breakApartLayer` (line 59): Replaces the active layer's object with its pieces (Phase 7c).
-- `groupUnits` (line 145): group (layer.group, the same set that Ctrl+click and the template groups use), so the unit moves, turns and stretches as one, and the layer strip shows it on...
-- `weldUnits` (line 167): move).
-- `endsOf` (line 187): Extract the endpoints that can be matched during piece insertion.
-- `handleNumber` (line 202): layer.
+- `canBreakApart` (line 39): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).
+- `breakApartLayer` (line 60): Replaces the active layer's object with its pieces (Phase 7c).
+- `groupUnits` (line 146): group (layer.group, the same set that Ctrl+click and the template groups use), so the unit moves, turns and stretches as one, and the layer strip shows it on...
+- `weldUnits` (line 168): move).
+- `endsOf` (line 188): Extract the endpoints that can be matched during piece insertion.
+- `handleNumber` (line 203): layer.
 
 ## ui/figures/figureCentroid.js
 
@@ -883,23 +883,23 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureLayerPanel.js
 
-- `renderLayerPanel` (line 56): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `textColorOn` (line 316): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 333): Fills the "Layer N .
+- `renderLayerPanel` (line 57): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
+- `textColorOn` (line 317): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 334): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
-- `listInsertableObjects` (line 118): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.
-- `insertableGroups` (line 140): The insertable objects in groups, for the Insert ...
-- `insertLayer` (line 174): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
-- `insertContainer` (line 254): Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).
-- `wireInstance` (line 291): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
-- `rebuildInstances` (line 369): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
-- `offsetParams` (line 407): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
-- `selectLayer` (line 441): Makes a layer active (a click on its number in the strip).
-- `deleteLayer` (line 476): Deletes the active layer.
-- `setLayerVisible` (line 515): The Show checkbox in the caption bar.
-- `convertRectangleToPolygon` (line 551): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
+- `listInsertableObjects` (line 119): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.
+- `insertableGroups` (line 141): The insertable objects in groups, for the Insert ...
+- `insertLayer` (line 175): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
+- `insertContainer` (line 255): Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).
+- `wireInstance` (line 292): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
+- `rebuildInstances` (line 370): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 409): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 443): Makes a layer active (a click on its number in the strip).
+- `deleteLayer` (line 478): Deletes the active layer.
+- `setLayerVisible` (line 517): The Show checkbox in the caption bar.
+- `convertRectangleToPolygon` (line 553): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
 
 ## ui/figures/figureMagic.js
 
@@ -1138,11 +1138,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figures.js
 
-- `initFiguresTab` (line 138): Called every time the Figures tab is shown.
-- `consumeLaunchIfForFigures` (line 205): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `setFiguresAction` (line 276): Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only)
-- `setFiguresText` (line 394): The #text region holds the category list.
-- `setFiguresSketchpad` (line 402): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `initFiguresTab` (line 139): Called every time the Figures tab is shown.
+- `consumeLaunchIfForFigures` (line 206): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `setFiguresAction` (line 277): Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only)
+- `setFiguresText` (line 395): The #text region holds the category list.
+- `setFiguresSketchpad` (line 403): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1184,11 +1184,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `sendSave` (line 159): Write the Figure to the selected library with the requested replacement policy.
 - `writeFigureThumbnail` (line 233): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
 - `openSavedFigure` (line 274): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
-- `ensureFigureThumbnail` (line 348): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
-- `isSavedFigure` (line 365): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
-- `copyFigureTab` (line 376): Opens a copy of the figure in a new subtab.
-- `resetFigureTab` (line 409): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
-- `archiveFigureTab` (line 451): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
+- `ensureFigureThumbnail` (line 350): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
+- `isSavedFigure` (line 367): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
+- `copyFigureTab` (line 378): Opens a copy of the figure in a new subtab.
+- `resetFigureTab` (line 411): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
+- `archiveFigureTab` (line 453): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
 
 ## ui/figures/figuresState.js
 

@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 504
+
+- Keep the same editor state across repeated module loads. Report reconstruction failures separately after validation.
+- Treat box midpoints and refreshed coordinates from the first redraw as part of the opened drawing.
+- Restore the original tabs and subtabs. Increase raised command key colours to 25%, 40% on hover and 60% when pressed.
+- Exercise existing saved drawings through Categories, Recent, Catalog and Home.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 503
 
 - Use tinted raised buttons, always-visible controls and matching Insert ... and Template panels.

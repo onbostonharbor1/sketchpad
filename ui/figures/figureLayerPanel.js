@@ -22,6 +22,7 @@
                                controls in the action panel)
    ============================================================ */
 
+import { uiState } from "/ui/uiState.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
 import { armInteractor, disarmInteractor, refreshInteractor } from "/ui/interactor.js";
