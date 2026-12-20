@@ -1,13 +1,14 @@
 # Which gallery scripts a combination can use
 
-Written by `npm run test:combinable` on 2026-12-03; do not edit by hand. 6 of 86 scripts can be combined.
+Written by `npm run test:combinable` on 2026-12-20; do not edit by hand. 6 of 86 scripts can be combined.
 
 ## Reasons, counted
 
 - 60: scriptInfo has no draw()
-- 17: its draw() clears the canvas
+- 16: its draw() clears the canvas
 - 2: exports no scriptInfo
 - 1: its controls have groups of their own (showsGroup)
+- 1: does not load
 - 1: a copy throws
 - 1: a copy does not answer its own settings (it may use "scriptInfo" by name)
 
@@ -53,7 +54,7 @@ Written by `npm run test:combinable` on 2026-12-03; do not edit by hand. 6 of 86
 - `/gallery/Scripts/Generative/butterfly.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Generative/lorenzAttractor.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Generative/phyllotaxisSpirals.js`: scriptInfo has no draw()
-- `/gallery/Scripts/Generative/voronoi.js`: its draw() clears the canvas
+- `/gallery/Scripts/Generative/voronoi.js`: does not load: Failed to fetch dynamically imported module: http://localhost:5173/gallery/Scripts/Generative/voronoi.js?import&t=1797735836973
 - `/gallery/Scripts/Multiple/fourParabolicLike.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Multiple/manyParametric.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Multiple/parametricSketcher.js`: scriptInfo has no draw()
