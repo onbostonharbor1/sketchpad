@@ -319,10 +319,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `editArtifact` | ui/utilities/utilitiesArtifacts.js:124 | layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones). |
 | `editCatalogTemplate` | ui/utilities/utilitiesArtifacts.js:169 | opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed. |
 | `editDrawObjectManifest` | ui/draw/drawCommands.js:120 | Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it. |
-| `editFigureManifest` | ui/figures/figuresCommands.js:141 | <figures or templates>/<category>/manifest.json, matched by file name. |
+| `editFigureManifest` | ui/figures/figuresCommands.js:133 | <figures or templates>/<category>/manifest.json, matched by file name. |
 | `editGalleryManifestItem` | ui/gallery/galleryActions.js:47 | opens Edit Manifest for the item shown (title, status). |
 | `editHomeManifestItem` | ui/home/homeActions.js:20 | opens Edit Manifest for the item shown (title, status). |
-| `editingSettingsHtml` | ui/figures/figuresCommands.js:183 | the Editing section of the Commands panel, filled with the current values. |
+| `editingSettingsHtml` | ui/figures/figuresCommands.js:175 | the Editing section of the Commands panel, filled with the current values. |
 | `editManifestEntry` | node/manifestRequests.mjs:40 | Payload: { manifestPath : "/home/manifest.json" \| "/patterns/.../manifest.json" \| "/gallery/.../manifest.json" \| "/utilities/.../manifest.json", |
 | `editManifestEntryInSingleFile` | node/manifestRequests.mjs:192 | Updates exactly one manifest file in place (array of entries). |
 | `editorDepth` | ui/figures/figureEditors.js:86 | (no comment) |
@@ -363,7 +363,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `fetchJson` | ui/thumbnailMaker.js:144 | a JSON file's contents, or null if it cannot be read. |
 | `figureBook` | ui/figures/figureUndo.js:80 | the figure subtab's book for ui/undo.js (see its header): the stacks live in the subtab's state, a copy is the whole figure, and putting one back rebuilds th... |
 | `figureKey` | ui/figures/figureMagic.js:121 | A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose... |
-| `figuresPanelHtml` | ui/figures/figuresCommands.js:100 | the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template... |
+| `figuresPanelHtml` | ui/figures/figuresCommands.js:99 | the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template... |
 | `figureThumb` | ui/thumbnailSettings.js:120 | where a figure's thumbnail picture is. |
 | `fillMenu` | ui/menuManager.js:162 | the items (headings, items, pull-offs) into a menu element. |
 | `fillPanel` | ui/scriptHistory.js:81 | reads the script's saved versions from VS Code's history and lists them, each with Run and Compare. |
@@ -403,7 +403,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getCurrentList` | ui/utilities/utilitiesState.js:42 | the list being stepped through. |
 | `getCurrentTabId` | ui/figures/figuresState.js:58 | the figure subtab now shown. |
 | `getDrawCaptionMenuItems` | ui/draw/drawCommands.js:193 | Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? } |
-| `getFiguresCaptionMenuItems` | ui/figures/figuresCommands.js:260 | Returns the menu as an array of items. |
+| `getFiguresCaptionMenuItems` | ui/figures/figuresCommands.js:252 | Returns the menu as an array of items. |
 | `getFiguresRegistry` | ui/figures/figuresState.js:53 | Getters |
 | `getGalleryCache` | ui/gallery/gallery.js:109 | the three Gallery areas' lists, each as { category: [entries] }. |
 | `getGalleryCache` | ui/gallery/galleryState.js:44 | Getters |
@@ -897,7 +897,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setDrawText` | ui/draw/drawCategories.js:39 | shows the Draw categories in #text. |
 | `setEditButton` | ui/home/homeHelp.js:64 | Edit is open for every page but a Build Document. |
 | `setFiguresAction` | ui/figures/figures.js:276 | Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only) |
-| `setFiguresCaption` | ui/figures/figuresCommands.js:234 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed |
+| `setFiguresCaption` | ui/figures/figuresCommands.js:226 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed |
 | `setFiguresRegistry` | ui/figures/figuresState.js:66 | Setters |
 | `setFiguresSketchpad` | ui/figures/figures.js:416 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
 | `setFiguresSubtabs` | ui/figures/figuresNav.js:86 | figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file. |
@@ -1098,10 +1098,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wireControls` | ui/scriptUndo.js:91 | presses on the script's controls arm a step; letting go keeps it if anything changed. |
 | `wireDrawCommandsButton` | ui/draw/drawCommands.js:67 | the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js). |
 | `wireDrawUndo` | ui/draw/drawUndo.js:128 | Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ... |
-| `wireEditingSettings` | ui/figures/figuresCommands.js:199 | writes each Editing value through as it changes. |
+| `wireEditingSettings` | ui/figures/figuresCommands.js:191 | writes each Editing value through as it changes. |
 | `wireEditManifestHandlers` | ui/editManifestDialog.js:186 | wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON) |
-| `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:80 | The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before... |
-| `wireFiguresPanelButtons` | ui/figures/figuresCommands.js:122 | the Save, Save As..., Save as template... |
+| `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:79 | The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before... |
+| `wireFiguresPanelButtons` | ui/figures/figuresCommands.js:118 | the Save, Save As..., Save as template... |
 | `wireGalleryCommandsButton` | ui/gallery/galleryCommands.js:40 | the Commands button opens the Gallery Maintenance panel (setCommandsPanel in commandsButton.js). |
 | `wireHomeCommandsButton` | ui/home/homeCommands.js:42 | the Commands button opens the Home Maintenance panel (setCommandsPanel in commandsButton.js). |
 | `wireInstance` | ui/figures/figureLayers.js:286 | Attaches the callbacks that interactor.js and the weld code use to one layer's live object. |

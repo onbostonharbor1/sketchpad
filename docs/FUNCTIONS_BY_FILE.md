@@ -1107,14 +1107,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figuresCommands.js
 
-- `wireFiguresCommandsButton` (line 80): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...
-- `figuresPanelHtml` (line 100): the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template...
-- `wireFiguresPanelButtons` (line 122): the Save, Save As..., Save as template...
-- `editFigureManifest` (line 141): <figures or templates>/<category>/manifest.json, matched by file name.
-- `editingSettingsHtml` (line 183): the Editing section of the Commands panel, filled with the current values.
-- `wireEditingSettings` (line 199): writes each Editing value through as it changes.
-- `setFiguresCaption` (line 234): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed
-- `getFiguresCaptionMenuItems` (line 260): Returns the menu as an array of items.
+- `wireFiguresCommandsButton` (line 79): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...
+- `figuresPanelHtml` (line 99): the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template...
+- `wireFiguresPanelButtons` (line 118): the Save, Save As..., Save as template...
+- `editFigureManifest` (line 133): <figures or templates>/<category>/manifest.json, matched by file name.
+- `editingSettingsHtml` (line 175): the Editing section of the Commands panel, filled with the current values.
+- `wireEditingSettings` (line 191): writes each Editing value through as it changes.
+- `setFiguresCaption` (line 226): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed
+- `getFiguresCaptionMenuItems` (line 252): Returns the menu as an array of items.
 
 ## ui/figures/figuresDisplay.js
 

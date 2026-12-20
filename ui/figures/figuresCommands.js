@@ -61,7 +61,6 @@ import { manifest } from "/ui/manifest.js";
 import { hasUnsavedChanges }       from "./figureModel.js";
 import { saveAsTemplate }          from "./figureTemplateCatalog.js";
 import { undoFigure, redoFigure, canUndo, canRedo, rememberForUndo } from "./figureUndo.js";
-import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { hideOffcanvas } from "/ui/offcanvas.js";
 import { openInsertFigure } from "./figureInsertFigure.js";
 
@@ -105,9 +104,6 @@ function figuresPanelHtml() {
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
   return editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
-    button("figBreakApart", "Break apart", !(hasFigure && canBreakApart(uiState.figures.activeSubtab)),
-      "Replaces the chosen layer with its pieces, each on its own layer. The original is hidden.") +
-    '<div class="buttonSeparator"></div>' +
     button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
@@ -129,10 +125,6 @@ function wireFiguresPanelButtons() {
     openInsertFigure(tabId());
   });
   document.getElementById("figArchive")?.addEventListener("click", () => archiveFigureTab(tabId()));
-  document.getElementById("figBreakApart")?.addEventListener("click", () => {
-    hideOffcanvas();
-    breakApartLayer(tabId());
-  });
 } // end wireFiguresPanelButtons
 
 

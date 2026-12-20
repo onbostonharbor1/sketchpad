@@ -4,6 +4,14 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 9
+
+**Figures: command panel**
+- The Figures Commands panel has no Break apart button, and the separator beneath it is removed. The layer menu's Break apart is unchanged. (worklist item 6)
+
+**Tests**
+- New stage breakApartGone: fails with the change removed, passes with it.
+
 ## 2026-12-19 · claude/array-welds · Build 8
 
 **Figures: debug logging**
