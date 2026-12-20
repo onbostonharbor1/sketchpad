@@ -56,6 +56,7 @@ import {
   setLayerVisible
 }                             from "./figureLayers.js";
 import { reportError }        from "/ui/errorReport.js";
+import { debugLogOn, setDebugLog } from "/ui/debugLog.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo, deactivateUndoKeys } from "./figureUndo.js";
@@ -304,6 +305,14 @@ export function updateFigureButtons() {
   show("figureBrSeePoints",    live);
   show("figureShowTemplatesLabel", live);
   show("figureBrShowTemplates",    live);
+  show("figureLogLabel", live);
+  show("figureBrLog",    live);
+  // Log checkbox (worklist item 2): uiState.debugLog.on. Figure tabs only.
+  const logBox = document.getElementById("figureLogCheck");
+  if (logBox) {
+    logBox.checked = debugLogOn();
+    logBox.onchange = () => setDebugLog(logBox.checked);
+  }
 
   // Show All checkbox: tabState.preview. redrawFigure reads it.
   const prev = document.getElementById("figurePreviewCheck");

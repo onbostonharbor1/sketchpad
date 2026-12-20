@@ -173,6 +173,8 @@ export const uiState = {
     saved: null
   },
 
+  // Debug logging (ui/debugLog.js): the Log checkbox in the Figures command area. Session only, off by default.
+  debugLog: { on: false, pending: [], timer: null },
   figures: {
     needsUpdate: false,
     // Tracks the currently active subtab (e.g., "tab-categories" or a figure ID)

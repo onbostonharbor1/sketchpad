@@ -14,9 +14,6 @@ Standing rules (Barry):
 
 Not built. A fix was tried in the working tree on 19 December and reverted, because Barry asked only for the worklist entry.
 
-Separate: commit 76bb0c6 on claude/array-welds still has TEMP weld trace logging in `figureWeldMove.js`. Remove it with the fix.
-
-2. Logging checkbox for investigations (Barry, 19 December). A "Log" checkbox in the Figures left command area, beside Show All. It shows only on figure tabs, is off by default, and its state lasts for the session only (not saved with figures or in `utilities/settings.json`). When on, the weld solver, drags, handle grabs, seal and unseal changes, and weld create and delete events are written to the console and to a file in `utilities/logfiles/` through the Node service, as errors are. When off, each log call does nothing but check a flag. Replaces the TEMP trace in item 1's commit 76bb0c6.
 
 3. Container line not visible outside (checklist CN4, Barry, 19 December). Right-click the container's layer number > Enter container; add a line; Leave container. The line is not drawn in the figure, though it is in the container: re-entering shows it. Likely cause: `embeddedInstances` in `figureContainers.js` caches draw objects per figure object, and `paintEmbedded` skips layers with no cached instance. Fix to try: drop the container's cache entry when a container is left, so the next draw rebuilds it. Not yet confirmed in the running app; `insertLayer`'s use of the same layers array still to be checked.
 Tried 19 December: a stage that adds a line inside a container with insertLayer and leaves it draws the line (passes with no change), so the cache is not the cause on that path. Barry's mouse path is not yet reproduced. Not built.

@@ -4,6 +4,17 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 8
+
+**Figures: debug logging**
+- A Log checkbox in the Figures left command area, beside Show Templates. Figure tabs only. Off by default; lasts for the session only (uiState.debugLog). Ticked, weld solver steps, drags, propagation, seal and unseal, and weld removal are written to the console and to utilities/logfiles/trace_<date>.txt through the new appendTraceLog request. Unticked, each log call only checks a flag. The temporary weld trace from commit 76bb0c6 is replaced by this. (worklist item 2)
+- New module ui/debugLog.js; new Node request appendTraceLog (node/logAndEditorRequests.mjs, registered in sketchpadService.mjs). Restart the Node service after pulling.
+
+**Tests**
+- New stage debugLogBox: off by default, shown on figure tabs, lines only while on. Passes.
+- threeWeld, cn10Container, dec19, parabolaArms, containerTemplate, polygonRegular, parabolaCornerWeld pass.
+- Note: stale Vite and Node processes gave false failures in these stages; restart both after switching branches or stashing.
+
 ## 2026-12-19 · claude/array-welds · Build 7
 
 **Figures: containers**

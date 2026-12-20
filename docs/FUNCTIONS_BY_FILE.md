@@ -375,7 +375,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `openInEditor` (line 181): the request (see the header above).
 - `launchDetached` (line 231): Starts a command detached from this service.
 - `appendErrorLog` (line 270): TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's
-- `appendStartupLog` (line 323): TASK: appendStartupLog DESCRIPTION Appends one start-up time to today's start-up log,
+- `appendTraceLog` (line 321): TASK: appendTraceLog DESCRIPTION Appends debug-log lines (the Log checkbox, ui/debugLog.js) to
+- `appendStartupLog` (line 369): TASK: appendStartupLog DESCRIPTION Appends one start-up time to today's start-up log,
 
 ## node/maintain_manifests.mjs
 
@@ -469,7 +470,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## node/sketchpadService.mjs
 
-- `dispatchService` (line 164): runs the request named, with its payload, through the table above.
+- `dispatchService` (line 166): runs the request named, with its payload, through the table above.
 
 ## node/thumbnailRequests.mjs
 
@@ -606,6 +607,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/controls/widgets/thumbnailWidget.js
 
 - `setThumbnailGridControl` (line 12): a grid of small pictures, one per option; clicking one chooses it.
+
+## ui/debugLog.js
+
+- `debugLogOn` (line 27): (no comment)
+- `setDebugLog` (line 31): (no comment)
+- `debugLog` (line 36): (no comment)
+- `flushDebugLog` (line 45): (no comment)
 
 ## ui/draw/draw.js
 
@@ -817,10 +825,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureEditors.js
 
-- `enterContainer` (line 41): editing.
-- `leaveContainer` (line 65): back into the container it came from, and the outer figure is shown again with its own undo stacks.
-- `editorDepth` (line 83): (no comment)
-- `rootFigureOf` (line 92): figure written into the container it came from.
+- `enterContainer` (line 42): editing.
+- `leaveContainer` (line 67): back into the container it came from, and the outer figure is shown again with its own undo stacks.
+- `editorDepth` (line 86): (no comment)
+- `rootFigureOf` (line 95): figure written into the container it came from.
 
 ## ui/figures/figureFrameSlide.js
 
@@ -851,8 +859,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureLayerMenu.js
 
-- `getLayerMenuItems` (line 47): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
-- `openLayerMenu` (line 165): opens the layer menu at anchor.
+- `getLayerMenuItems` (line 48): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
+- `openLayerMenu` (line 167): opens the layer menu at anchor.
 
 ## ui/figures/figureLayerPanel.js
 
@@ -914,35 +922,35 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figurePointer.js
 
-- `showWeldNotice` (line 125): A note in the caption bar (a weld made or refused, a move refused, what is selected).
-- `isErrorNote` (line 150): (no comment)
-- `clearNoticeOnNextPress` (line 157): Listeners are added once per note and removed when they fire.
-- `ensureWeldNotice` (line 176): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
-- `coords` (line 195): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
-- `clientSpot` (line 204): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
-- `onTheCanvas` (line 209): True when the event is over the drawing canvas, not a panel or menu.
-- `xformOf` (line 213): (no comment)
-- `handleAt` (line 218): The handle of the layer within the interactor's grab distance of (x, y), or -1.
-- `otherLayerHandleAt` (line 233): The first layer other than the chosen one, top first, with a handle at (x, y).
-- `sameGroup` (line 245): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
-- `handleSpot` (line 251): The canvas spot of handle h of a layer.
-- `weldNames` (line 256): "layers 1, 3, a": the layers of a weld, by their strip labels.
-- `weldIsFree` (line 264): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
-- `lineChoices` (line 284): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
-- `bestStep` (line 309): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
-- `dragGroup` (line 325): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `wedgeAt` (line 345): (no comment)
-- `dragWedge` (line 364): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `wedgeFirstLayers` (line 403): (no comment)
-- `slideOfLayer` (line 410): (no comment)
-- `moveWedgeWelded` (line 418): pieces are welded to each other at several points, so following the welds moved each piece once per weld (three times here, 17 December); the pieces are move...
-- `moveAlong` (line 434): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 453): Delete on a selected green point or weld.
-- `stepSelected` (line 473): an arrow key on a selected green point or weld.
-- `selectPoint` (line 486): selects a green point or weld and says so in the caption.
-- `markNail` (line 499): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `activateFigureInput` (line 520): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 763): removes every listener with one abort, and the plus.
+- `showWeldNotice` (line 126): A note in the caption bar (a weld made or refused, a move refused, what is selected).
+- `isErrorNote` (line 151): (no comment)
+- `clearNoticeOnNextPress` (line 158): Listeners are added once per note and removed when they fire.
+- `ensureWeldNotice` (line 177): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 196): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 205): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 210): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 214): (no comment)
+- `handleAt` (line 219): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 234): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 246): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `handleSpot` (line 252): The canvas spot of handle h of a layer.
+- `weldNames` (line 257): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 265): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 285): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 310): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 326): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `wedgeAt` (line 346): (no comment)
+- `dragWedge` (line 365): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `wedgeFirstLayers` (line 404): (no comment)
+- `slideOfLayer` (line 411): (no comment)
+- `moveWedgeWelded` (line 419): pieces are welded to each other at several points, so following the welds moved each piece once per weld (three times here, 17 December); the pieces are move...
+- `moveAlong` (line 435): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 454): Delete on a selected green point or weld.
+- `stepSelected` (line 475): an arrow key on a selected green point or weld.
+- `selectPoint` (line 488): selects a green point or weld and says so in the caption.
+- `markNail` (line 501): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `activateFigureInput` (line 522): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 765): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -1030,47 +1038,46 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureWeldMove.js
 
-- `dist` (line 51): (no comment)
-- `traceLine` (line 57): TEMP WELD TRACE (remove before commit): one line per event, printed to the console and kept in window.weldTrace so it can be copied out.
-- `traceState` (line 63): (no comment)
-- `isFrame` (line 80): (no comment)
-- `findHandleIndex` (line 91): object-space position is pt, or -1.
-- `straightArm` (line 102): (a ring or curve, or a point that is not anchored).
-- `memberHandle` (line 114): on the point, or -1.
-- `indicesAt` (line 130): (a corner shared by two arms is two handles at one spot).
-- `weldSpotsOnLayer` (line 142): layer: each weld member on the layer, at its handle or at the end of its arm.
-- `handlesMovedWith` (line 159): j's spot moves together when a weld sits on that spot (a corner shared by two arms, welded); otherwise handle j moves alone (19 December: the parabola's arms).
-- `writeTargets` (line 171): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
-- `armHolds` (line 208): and the middle of a straight arm.
-- `bendPlan` (line 256): arm so its nail i lands on the canvas spot at.
-- `planPlace` (line 292): canvas spot (x, y).
-- `weldedSpots` (line 307): (no comment)
-- `snapshotWeldMembers` (line 323): one layer, or on each of a list of layers, taken before a change.
-- `attachedToFrame` (line 348): point.
-- `frameMates` (line 359): frames (sealed templates).
-- `rideDelta` (line 373): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
-- `buildModel` (line 393): welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 413): tabState.brokenKeys (weldKey) for the broken-lock mark.
-- `settle` (line 424): (no comment)
-- `settleAndRecord` (line 511): that this change broke (not broken before it).
-- `translateWholeLayer` (line 521): body by a canvas amount (its transform), for Rigid.
-- `propagateAfterChange` (line 533): layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 549): figure to put back, and the welds already apart.
-- `followOrStop` (line 559): the welds follow.
-- `weldDragStep` (line 570): disc).
-- `movesAsWhole` (line 605): layer as a whole.
-- `declaresWhole` (line 621): (no comment)
-- `weldGrabMember` (line 632): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
-- `handlesAtPoint` (line 643): at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 661): its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 683): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 693): would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 703): cannot bend, or "" if it can.
-- `heldElsewhere` (line 719): in some other weld than the point's own.
-- `handleCanvasDelta` (line 734): canvas, from its object-space place before a step to after it.
-- `trialState` (line 747): a move can change.
-- `restoreTrial` (line 757): (no comment)
-- `moveDiscOnto` (line 782): onto the spot (x, y).
+- `dist` (line 52): (no comment)
+- `logState` (line 58): Its text is built only when logging is on.
+- `isFrame` (line 77): (no comment)
+- `findHandleIndex` (line 88): object-space position is pt, or -1.
+- `straightArm` (line 99): (a ring or curve, or a point that is not anchored).
+- `memberHandle` (line 111): on the point, or -1.
+- `indicesAt` (line 127): (a corner shared by two arms is two handles at one spot).
+- `weldSpotsOnLayer` (line 139): layer: each weld member on the layer, at its handle or at the end of its arm.
+- `handlesMovedWith` (line 156): j's spot moves together when a weld sits on that spot (a corner shared by two arms, welded); otherwise handle j moves alone (19 December: the parabola's arms).
+- `writeTargets` (line 168): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
+- `armHolds` (line 205): and the middle of a straight arm.
+- `bendPlan` (line 253): arm so its nail i lands on the canvas spot at.
+- `planPlace` (line 289): canvas spot (x, y).
+- `weldedSpots` (line 304): (no comment)
+- `snapshotWeldMembers` (line 320): one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 345): point.
+- `frameMates` (line 356): frames (sealed templates).
+- `rideDelta` (line 370): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
+- `buildModel` (line 390): welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 410): tabState.brokenKeys (weldKey) for the broken-lock mark.
+- `settle` (line 421): (no comment)
+- `settleAndRecord` (line 508): that this change broke (not broken before it).
+- `translateWholeLayer` (line 518): body by a canvas amount (its transform), for Rigid.
+- `propagateAfterChange` (line 530): layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 546): figure to put back, and the welds already apart.
+- `followOrStop` (line 556): the welds follow.
+- `weldDragStep` (line 567): disc).
+- `movesAsWhole` (line 602): layer as a whole.
+- `declaresWhole` (line 618): (no comment)
+- `weldGrabMember` (line 629): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
+- `handlesAtPoint` (line 640): at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 658): its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 680): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 690): would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 700): cannot bend, or "" if it can.
+- `heldElsewhere` (line 716): in some other weld than the point's own.
+- `handleCanvasDelta` (line 731): canvas, from its object-space place before a step to after it.
+- `trialState` (line 744): a move can change.
+- `restoreTrial` (line 754): (no comment)
+- `moveDiscOnto` (line 779): onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
@@ -1095,8 +1102,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `initFiguresTab` (line 138): Called every time the Figures tab is shown.
 - `consumeLaunchIfForFigures` (line 205): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
 - `setFiguresAction` (line 276): Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only)
-- `setFiguresText` (line 391): The #text region holds the category list.
-- `setFiguresSketchpad` (line 399): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `setFiguresText` (line 408): The #text region holds the category list.
+- `setFiguresSketchpad` (line 416): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1115,15 +1122,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figuresNav.js
 
-- `setFiguresSubtabs` (line 85): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
-- `renderSubtabs` (line 119): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 201): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
-- `updateFigureButtons` (line 283): The left command area.
-- `setSeePoints` (line 354): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
-- `switchToCategories` (line 370): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 409): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 447): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 475): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `setFiguresSubtabs` (line 86): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
+- `renderSubtabs` (line 120): Rebuilds the whole bar from uiState.figures.tabs.
+- `addCaptionTools` (line 202): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
+- `updateFigureButtons` (line 284): The left command area.
+- `setSeePoints` (line 363): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 379): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 418): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 456): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 484): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 

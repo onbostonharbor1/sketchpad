@@ -100,6 +100,7 @@ import { rememberForUndo } from "./figureUndo.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
 import { layerLabel, isTemplateLayer } from "./figureModel.js";
 import { setting } from "/ui/settings.js";
+import { debugLog } from "/ui/debugLog.js";
 
 const CLICK_SLOP        = () => setting("clickSlop");    // canvas pixels a press may move and still be a click  // Utilities > Settings (S11); default 4
 const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far, whatever the hit radius
@@ -461,6 +462,7 @@ function deleteSelected(tabId) {
   if (weld) {
     for (const m of [...weld.members]) deletePoint(figure, m.n);
     showWeldNotice("Weld removed.");
+    debugLog(() => `weld removed: points ${weld.members.map((m) => m.n).join(",")}`);
   } else {
     deletePoint(figure, n);
   }

@@ -301,6 +301,52 @@ export async function appendErrorLog(payload = {}) {
 
 
 /* ===========================================================
+   TASK: appendTraceLog
+
+   DESCRIPTION
+   -----------
+   Appends debug-log lines (the Log checkbox, ui/debugLog.js) to
+   ./utilities/logfiles/trace_<date>.txt. One line per entry; a newline inside an
+   entry is turned into a space. Only written while the Log checkbox is on.
+
+   PAYLOAD
+   -------
+     entries: array of strings (non-empty)
+
+   RETURNS
+   -------
+     { request: "appendTraceLog", status: "ok", name: "<filename>", added: <number> }
+   =========================================================== */
+
+export async function appendTraceLog(payload = {}) {
+
+  const entries = payload.entries;
+  if (!Array.isArray(entries) || entries.length === 0) {
+    throw new Error("appendTraceLog: entries missing or empty");
+  }
+
+  const logDir = path.resolve("./utilities/logfiles");
+  fs.mkdirSync(logDir, { recursive: true });
+
+  const now  = new Date();
+  const pad  = (n) => String(n).padStart(2, "0");
+  const day  = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  const time = day + " " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds()) + "." + String(now.getMilliseconds()).padStart(3, "0");
+  const name = "trace_" + day + ".txt";
+  const full = path.join(logDir, name);
+
+  const oneLine = (v) => String(v === undefined || v === null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, 4000);
+
+  let text = "";
+  if (!fs.existsSync(full)) text += "TRACE from the Log checkbox on " + day + " (one line each, oldest first)\n";
+  for (const e of entries) text += time + "  " + oneLine(e) + "\n";
+  fs.appendFileSync(full, text, "utf8");
+
+  return { request: "appendTraceLog", status: "ok", name, added: entries.length };
+} // end appendTraceLog
+
+
+/* ===========================================================
    TASK: appendStartupLog
 
    DESCRIPTION

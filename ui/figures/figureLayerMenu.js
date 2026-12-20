@@ -40,6 +40,7 @@ import { weldOf }                         from "./figureWeldModel.js";
 import { redrawFigure }                   from "./figureDraw.js";
 import { rememberForUndo }                from "./figureUndo.js";
 import { renderLayerPanel }               from "./figureLayerPanel.js";
+import { debugLog } from "/ui/debugLog.js";
 
 
 /* getLayerMenuItems: the layer menu's items for the active layer of a
@@ -131,6 +132,7 @@ export function getLayerMenuItems(tabId) {
       if (!l) return;
       rememberForUndo(tabId);
       l.sealed = !l.sealed;
+      debugLog(() => `seal: layer ${ts.figure.activeLayer} ${l.sealed ? "sealed" : "unsealed"} (${l.role || l.kind || l.id})`);
       redrawFigure(tabId);
       renderLayerPanel(tabId);      // swaps the sliders and the handle arming (17 December)
     }
