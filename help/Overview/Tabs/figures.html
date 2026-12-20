@@ -9,6 +9,7 @@
 <body>
 
 <h1>Figures Tab — A First Discussion</h1>
+<p><b>Build 503.</b> Catalog shares the category structure. Use Add to Catalog and save to move a drawing there. For the new workflows, see Finding and comparing Figures and Working with curved wedges in Subsystems.</p>
 
 <p class="note">Written 27 October 2026, after Phase 8 (welds) was merged into <code>claude1</code>; revised 6 December 2026 for Phase A4. This is a
 preliminary account: what the tab is for, the ideas it is built on, how it is used today, how the code is
@@ -21,9 +22,7 @@ laid out, and where the phases stand. The authority for the phases is <code>PHAS
   lines) puts a green point there; right-click where two layers' lines cross welds them; a weld is a dark disc you click
   to select, delete with Delete, and drag to slide along a line. Any layer's handle can be grabbed. Ctrl+Z and Ctrl+Y
   undo and redo every change. Template layers show as letters. Tutorial 7 has it all.</li>
-<li><b>Inserting.</b> Line and Parabola buttons in the caption; Insert Object, a menu whose groups pull off
-  (Shapes, Curves, then the other objects by their Draw category); Insert..., the same groups as pictures. The Parabola
-  button's parabola comes with its corner joined.</li>
+<li><b>Inserting.</b> Use the Line or Parabola icon for a quick insertion. Insert ... and Template show grouped pictures with hover previews.</li>
 <li><b>Templates.</b> Template... has two groups. <i>Guides</i> (Rectangle, Circle, Ruler, Alignment grid, Bounding
   box) are drawn grey to draw against. <i>Artifacts</i> (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve,
   Bounding box, and your flattened ones) are scaffolds: right-click to attach a layer to one, and moving the scaffold
@@ -89,7 +88,7 @@ settled quietly.</p>
 <h2>The screen</h2>
 <ul>
 <li><b>Left column:</b> Commands (Rebuild &amp; Validate, Help, Hit radius, Weld snap radius); Show All (every layer
-  at full strength, hidden ones too); Create Figure (on Categories) or Insert Object and Insert... (in a figure).</li>
+  at full strength, hidden ones too); Create Figure (on Categories) or Insert ... and Template (in a figure).</li>
 <li><b>Caption bar:</b> the figure's name; Line, Parabola and Template...; "Layer N · Name" and its Show checkbox; the
   "v" menu (Help, Notes, then Edit, Figure, Layer, View and Image groups); short messages about what you did.</li>
 <li><b>Layer strip,</b> left of the canvas: one chip per layer, in its color, numbers first, then template layers by
@@ -121,7 +120,7 @@ settled quietly.</p>
 <table>
 <tr><th>File</th><th>Owns</th></tr>
 <tr><td><code>figures.js</code></td><td>the TabSpec; init; the left-column controls</td></tr>
-<tr><td><code>figuresNav.js</code></td><td>subtabs: open, switch, close; wiring Show All, the Insert Object menu and Template...</td></tr>
+<tr><td><code>figuresNav.js</code></td><td>subtabs: open, switch, close; wiring Show All, the Insert ... panel and Template...</td></tr>
 <tr><td><code>figuresCommands.js</code></td><td>Commands panel; the caption menu</td></tr>
 <tr><td><code>figureLayerMenu.js</code></td><td>the layer menu (right-click a layer number, or caption &gt; Layer...)</td></tr>
 <tr><td><code>figureImage.js</code></td><td>the nails, and the image for Snagit</td></tr>

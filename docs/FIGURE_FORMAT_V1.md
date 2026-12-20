@@ -1,8 +1,12 @@
 # Figure file format, Version 1 (format 1)
 
+**Build 503**
+
+The optional Figure flag catalog is copied to the category manifest when saved. A wedge stores its source index and pivot in parent coordinates. Its embedded layer records sector and copyIndex. Envelope points use kind envelope. Optional params.guides stores a single name or an array of names. Omit it when off.
+
 ## 20 December compatibility notes
 
-The browser and save service share checkFigureFormat in ui/figures/figureModel.js. Structural checks extend into containers, with a depth limit of 64. They cover point identifiers, weld references, finite geometry and invertible transforms. Opening also upgrades legacy Line endpoints to the points array. Keep existing registry names. A structural pass cannot guarantee that every script will draw successfully.
+The browser and save service share checkFigureFormat in ui/figures/figureModel.js. Structural checks extend into containers, with a limit of eight enclosing containers (root depth zero). They cover point identifiers, weld references, finite geometry and invertible transforms. Opening also upgrades legacy Line endpoints to the points array. Keep existing registry names. A structural pass cannot guarantee that every script will draw successfully.
 
 A nested save writes the outer document with its enclosing boxes refreshed. The file and category manifest are separate atomic replacements. If the manifest is malformed the replacement stops before the file write. If metadata writing fails afterwards the Figure may already be on disk. Follow the warning and run Rebuild & Validate.
 

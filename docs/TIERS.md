@@ -1,5 +1,9 @@
 # What comes next in Sketchpad (Tier A)
 
+**Build 503**
+
+The browser owns recent references and the comparison view. The service persists Catalog membership with the Figure and writes macro overrides in Settings. Both sides enforce eight container levels. The earlier planning notes below describe their original scope.
+
 Barry, 3 November 2026. Sketchpad (V1) stays the working system. Everything Barry has agreed from the Oceania
 specification is listed here as **Tier A**: things that fit Sketchpad's model and go into V1. Oceania's own repository
 (`sketchpadNewArch`) keeps the spec, the prototype and the full ordering (its `docs/DIRECTION.md`).

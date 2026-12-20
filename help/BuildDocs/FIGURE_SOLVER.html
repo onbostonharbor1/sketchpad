@@ -8,6 +8,8 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/FIGURE_SOLVER.md by npm run help:builddocs.</em></p>
 <h1>The figure solver</h1>
+<p><strong>Build 503</strong></p>
+<p>Right-click a marked intersection of adjacent stitches on the curve to create an envelope anchor. Interior crossings are excluded. Changing Steps leaves the anchor at its original local position. An anchor alone adds no nail. If a protected layer cannot follow a drag, it stays in place and the broken lock identifies the separated weld. Container attachment points belong to the outer box. Shared wedge settings are applied outside the solver.</p>
 <p>Written 15 December 2026. Covers <code>ui/figures/figureSolver.js</code>, <code>ui/figures/figureRectangleSide.js</code> and the rectangle step in <code>ui/figures/figureWeldMove.js</code> (<code>placeOn</code>, <code>placeOnRectangleSide</code>).</p>
 <h2>What it is for</h2>
 <p>A figure is made of layers. Each layer is an array of points: its handles (<code>params.points</code>) and its nails (the evenly spaced points along its lines). A <strong>weld</strong> says that some points, from two or more layers, hold the same spot. When one point is dragged, every point welded to it has to follow, and so on along the welds. The solver is the one place that works out where every point goes.</p>

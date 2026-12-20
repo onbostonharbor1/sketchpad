@@ -1,5 +1,63 @@
 # Checking guide
 
+## Version 1.1 review on chatgpt/sketchpad-improvements
+
+Use the IDs in Home > To Do. These are manual checks for Build 503. TP13 remains deferred. Use temporary documents and record any original settings before changing them. The older sections below give historical examples.
+
+### Layout and commands
+
+**UI1, UI2 and V5.** Open a Line at normal window size and narrow the window to 1024 × 768. Verify controls remain visible without a Panel button. Zoom twice, enable Pan, drag the view and turn Pan off. Click Fit and drag an endpoint. The pointer and handle should agree. Where Draw X and Draw Y appeared, check Width and Height against the previous values, units and saved drawing.
+
+**UI3.** In a new Figure open Insert ... (formerly Insert Object). Note the group headings, spacing, picture size and hover preview. Close it and open Template. Compare the same details using a guide, a frame and a saved template. A missing picture should leave a readable choice. Pick one and confirm the correct template appears once.
+
+**UI4 and UI5.** In Figures insert a Line and a Parabola using the two left-hand drawings. Tab to each button and check the name. Trigger a weld message and resize the window. The message should remain centred without covering commands on the right. Switch through the six tabs. Compare each raised key with its tab colour. Press and hold a key, release it, then toggle Pan. Pressing should look temporary and the selected mode should stay obvious. Check disabled Redo and keyboard focus.
+
+**UI6 and UI7.** Inspect the Show row with a hidden layer, a template and a visible Line. Switch All, points and templates independently. Changing one should leave the other two checkmarks alone. Check the active layer’s own visibility separately. Inspect Commands, Insert ... and Template at normal and narrow widths. Check grouping, spacing, keyboard order and readable labels. Compare raised keys on subtabs, numbered layers and panel commands.
+
+**CAT1 and CAT2.** Save two Figures in the same category. In Figures Commands tick Add to Catalog for only one. Open Catalog, select that category and open the item. It should open as a Figure. Verify that the catalogued item is absent from both opening Categories and Insert ... while the other Figure remains available as before. Restart and check again. Clear the checkbox and verify normal listing returns without duplicating or deleting the file. Check that changing Catalog membership leaves Home status alone.
+
+### Defaults, settings and build information
+
+**MC1 and MC2.** Start with a control using `{ widget: "macro", type: "lineWidth" }`. Check “Line wid.” at 0.25, 0.50 and 3. In Utilities > Tools > Stuff > Control Macro Defaults, change the maximum to 4 and step to 0.5 with minimum 0.5. Reopen the control. Verify a second control with an explicit maximum of 2 retains it. The label should stay fixed. Try a zero step and a maximum below the minimum. Check that the previous valid defaults survive. Restore the originals. Check an older drawing with a line wider than 3 for accidental changes.
+
+**MC3, MC4 and UT3.** Compare Steps, Color, Opacity, Rotation, Size, Shorten, Truncate and lineWidth with their defaults. Change two macros, restart and open both an older saved Figure and a new one. Both should pick up the changes. Verify a control with an explicit override retains that field while other fields inherit changes. Test code overrides for label and widget even though neither is editable in the defaults panel. Reset one macro and verify the other remains customized. Check an unrelated setting also survives restart.
+
+**UT1.** Find Inches to Pixels in Settings. At 300 pixels per inch enter 2.5 and expect 750 pixels. Clear the input, then try letters. No previous result should be presented as current. Record the canvas dimensions. Set different width and height, restart and check the canvas dimensions separately from the zoomed display. Restore both values. Check Tools > Stuff for duplicate commands.
+
+**UT2.** Start the unified sequence at Build 503. Compare the automatically recorded date and branch in the Settings header with the same entry in Build Changes. Reload and restart without rebuilding. The number and date should stay the same. A static copy without Git information should still open without inventing a branch.
+
+### Welds and containers
+
+**WL1, W1, W2 and W6.** Make two one-step Lines cross halfway. Right-click the purple mark. Compare endpoints before and after. The arms should stay still and Nails should still show four distinct ends. Join a third Line at the disc and look for a single cross at the junction. Select the weld and check all participating rows. Repeat with a handle drop, then slide, lock, attempt another slide and unlock. Undo, redo, save and reopen. Check actual point separation against Figure solver > Weld tolerance. The nail grouping distance is separate.
+
+**WL2.** Attach a Line to a container box. Set up a second constraint so dragging the Line would force the container to distort. The Line must still move. Compare the container with its starting position and shape. It should be unchanged and the weld should show a broken lock or similarly clear mark. Undo and verify the original connection.
+
+**W3 and W7.** On a Parabola compare intersections that trace its apparent outside curve with a crossing deep inside the fan. Only the former qualify as stitch targets. Record an eligible crossing’s position. Welding there alone adds no nail. Joining a Line endpoint there supplies a nail. Change Steps so the original crossing disappears. The saved position should remain valid without a broken mark or a jump to a different crossing. Save, reopen and verify again.
+
+**CN11–CN13.** Keep a Line outside a container. Try to attach it to a visible interior point, then to a box edge. Only the edge should accept it. Move the container, rotate it and scale it uniformly. Compare the proportions and angle of its contents after each change. Try unequal scaling and check that the container stays undistorted. Check that no mode grants access to an inner point. Save and reopen each example.
+
+**CN12 depth boundary.** Start at the outer document, depth zero. Insert a Figure containing seven nested containers to reach eight. Save and reopen. Try adding a ninth level both from inside and by importing the whole assembly. Keep a separate copy of any older deeper file. Verify a clear explanation and no silent truncation or overwrite.
+
+### Break apart and backgrounds
+
+**BA1, BA3, BA4 and H16-5.** Save a five-radial Circular Parabola and capture its nail preview. Break apart and compare the outer arcs at their midpoints and ends. Expect five automatically created wedge containers, ten for two five-radial copies in Multi. Inspect each spoke and adjacent arc. No weld may span two wedges, including where their centres or rim ends coincide. Move one wedge away and check its neighbours stay put. Undo, save and reopen. Repeat the independent breakup check with Regular Pursuit.
+
+**BA2 and BA5.** Mark the two radial directions. Translate and rotate one wedge independently. Change point count, colour, line width and uniform scale in turn. Verify each change reaches all wedges across every Multi copy even after one has moved away. Check that no weld was created. Try skew and moving a single radial. The included angle must stay fixed. Mark the original centre before moving a wedge. Double the scale and verify that each distance from this mark doubles. A second breakup should remain unchanged. BA6 is discussion only.
+
+**VB1, VB2 and VB3.** Compare the same drawing with guides off and with each proposed background. Save and inspect a copy. The default off state should omit the guides key. Enable one guide, then deliberately combine two. Reopen the Figure and verify the selected backgrounds. Older drawings with a single kind should still open. Reopen and compare the guide, construction arms and nail image. Guides must never add attachment arms or nail crosses. If group macros are adopted, check that overriding a single member preserves the other defaults.
+
+### Browsing and follow-up
+
+**BR1.** Open 13 distinct items in one tab. Expect 12 recent references. Check a second tab has its own history. Add an item externally and confirm it defaults to New. Change another item’s status to show it on Home. Opening the Home entry should take you to its source. Browsing alone must not add independent objects to Home.
+
+**BR2.** Save a Figure, then move one Line without saving. Overlay the current drawing with the saved version. Both Line positions should be visible through the transparency. Swap the top and bottom drawings. Close comparison and verify the live Figure is still unsaved, its undo history is intact and the saved version is unchanged. Repeat with two saved variations.
+
+**TP13.** Only if a dedicated editor is built, edit a template while an unrelated Figure is open. Switch between them, undo a change and save the template. Confirm the Figure’s contents, save target and undo history stay independent. Otherwise use TP10 to check the existing Figures workflow.
+
+**QA1.** Inspect the Maurer reference, main and branch using the same browser and size. Check whether the same 78 pixels out of 57,600 differ in both comparisons. Matching counts alone do not establish matching locations. Keep the approved picture unchanged pending review.
+
+## Historical checks
+
 Status note, 18 December 2026: the list was rewritten and renumbered. Its sections now run 1 to 8 and its container checks
 are CN1 to CN11 (they were C1 to C9, which clashed with the category checks in section 19). The checks of 17 and 18 December
 have their long form in section 21 below. The list's section numbers still do not match this guide's; search for the id.
@@ -551,23 +609,9 @@ draws; its sliders change it.
 
 ---
 
-## 10. Codespace (the iPad)
+## 10. Local service check
 
-**C1.** On the iPad, in Safari: github.com > onbostonharbor1/sketchpad > branch **claude/tier-a** > green **Code**
-button > **Codespaces** > **Create codespace on claude/tier-a**. *See:* a browser VS Code; a terminal runs npm install,
-then npm run dev:all.
-
-**C1a.** In VS Code's **Ports** panel, open port **5173** (the globe icon). *See:* Sketchpad in a new tab (an address
-ending in -5173.app.github.dev).
-
-**C1b.** Draw: open an object. Figures: make a figure and **Save As**. *See:* both work (Save needs the Node service).
-
-**C1c.** *See:* the same lists as on the PC; Home > Help opens.
-
-**C1d.** In the Codespace's VS Code: commit and push anything you made there; then at github.com/codespaces stop the
-Codespace.
-
-**C2.** Back on the PC: Save a figure; Utilities > Show Logs; Regenerate thumbnails for Draw. *See:* all work, with no
+**C2.** On the PC: Save a figure; Utilities > Show Logs; Regenerate thumbnails for Draw. *See:* all work, with no
 "The Node service did not answer" while the Node service window is open.
 
 ---
@@ -856,7 +900,7 @@ Not run by Claude against the saved tests; the one-off checks Claude made are li
 
 **CN10.** Change something inside the container (add a line). *See:* the box grows or shrinks to take it in, and the welded line stays welded.
 
-**CN11.** Not built, so expect a refusal. Try a weld from a line outside to a point inside a container. *See:* nothing happens, or the click is refused. Report it if anything else happens.
+**CN11.** An outside Line must not attach to an internal point. Refusal is intentional. Check that a separate click on the container box still allows a box attachment.
 
 **H16-1.** Insert Object > Shapes > Polygon. *See:* a regular polygon. Drag one corner; the polygon is no longer regular. Change **Sides**: corners are added or removed at the end. A moved polygon never goes back to regular.
 

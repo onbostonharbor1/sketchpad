@@ -11,7 +11,7 @@
    ------------------------------------------------------------ */
 
 import { createRequire } from "node:module";
-import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -25,7 +25,7 @@ const [, , inHtml, outPdf, title = ""] = process.argv;
 
 const browser = await chromium.launch();
 const page    = await browser.newPage();
-await page.goto("file://" + path.resolve(inHtml), { waitUntil: "load" });
+await page.goto(pathToFileURL(inHtml).href, { waitUntil: "load" });
 
 await page.pdf({
   path: outPdf,

@@ -1,16 +1,25 @@
 # Sketchpad user manual
 
-Written 14 December 2026 against the `punch-list` branch (head `4aabb08`). It describes the program as the code has it on that
-branch. Where a behaviour was built in the last two days and has not been run, section 14 says so.
+Updated 20 December 2026 for Build 503 on chatgpt/sketchpad-improvements. Section 14 retains the earlier December testing notes.
 
 Sketchpad is for two things. One is a printable point template for pounding nails into wood, to make curve-stitch work. The
 other is a place to sketch: to try designs by changing how objects are drawn and how they relate to each other. The manual
 covers both. The in-app Help (Home > Help) has the Tutorials, which go deeper into how the program works inside.
 
+## Build 503
+
+In Figures Commands, check Add to Catalog and save. Open Catalog and find the drawing under its original category. Clear the check and save to return it to Categories and the insertion list. Recent keeps up to twelve references per tab in this browser. Compare Figures lets you adjust opacity and swap two drawings without editing either.
+
+Break apart a Circular Parabola or Multi to get one sealed container per sector per copy. Move or rotate a single wedge. Points, width, colour and scale affect all surviving wedges from that breakup. Scaling uses the original centre, including for wedges you have moved. The angle and curved rim stay fixed.
+
+Right-click a marked intersection of adjacent stitches on the curve to create an envelope anchor. Interior crossings are excluded. Changing Steps leaves the anchor at its original local position. An anchor alone adds no nail. If a protected layer cannot follow a drag, it stays in place and the broken lock identifies the separated weld.
+
+Open Utilities > Tools > Stuff > Control Macro Defaults. Choose a macro, edit its parameters and press Apply. Reset restores that macro alone. Explicit fields on individual controls take precedence. Reopen an older drawing to check its controls. In Settings, convert inches at 300 pixels per inch and set the canvas dimensions separately.
+
 ## Workspace changes on 20 December
 
 - Filter a category by name. Pause over a picture for about 400 ms to see its name and a larger image. Utilities > Settings > Drawing > Thumbnail preview size controls this view. Reset restores 300 px. The grid has its own size. A 200 px source can look soft when enlarged.
-- Click a slider's number for direct entry. Panel hides or restores the controls. Use + and − to zoom, Pan to drag the view and Fit to reset it. These controls leave geometry and the Snagit image unchanged.
+- Click a slider's number for direct entry. The controls stay visible. Use + and − to zoom, Pan to drag the view and Fit to reset it. These controls leave geometry and the Snagit image unchanged.
 - In Figures click » for layer names, group and visibility information. Select a layer with Enter. The document controls offer Save, Undo, Redo, Copy and Nails. An asterisk on Save means the document has changes.
 - Ctrl+S inside a container saves the enclosing document. Leave the container before resetting or archiving the document. In Utilities > Templates, Edit opens a Figures tab.
 - Follow Home > To Do for the current acceptance checks. Section 14 records earlier testing.
@@ -156,11 +165,7 @@ first.
 
 ### 6.2 What is on the screen
 
-- **Caption**: the figure's name; **Line**, **Parabola** and **Template...**; "Layer N" with its **Show** tick box for the
-  chosen layer; the **v** menu; and short messages about what you just did.
-- **Left column**: Commands; **Show All** (draw every layer at full strength, hidden ones too); **See points** (a dot on every
-  point); **Template lines** (draw the guides and templates as lines in Show All and in the nail image); **Insert Object**
-  and **Insert...**.
+- Use the Line and Parabola icons to insert directly. Read messages in the centre and find the menu at the right. Show All, See points and Show Templates share a group. Show affects the chosen layer.
 - **Layer strip**, beside the canvas: a chip for each layer in its colour, numbers first, then templates by letter (a, b ...).
   Click one to choose that layer. Right-click for the layer menu. A hidden layer's label is struck through.
 - **Controls panel**: the chosen layer's controls, the same as in Draw.
@@ -172,9 +177,7 @@ strength"). Pressing any layer's handle, green point or nail chooses that layer.
 
 - **Line** and **Parabola** in the caption insert one at once. The Parabola comes with its corner welded: dragging the corner
   moves both arms. Click its weld disc and press Delete to part them.
-- **Insert Object** is a menu in the left column. Its groups pull off to the side: Shapes (Rectangle, Polygon, Ellipse),
-  Curves, then the other objects by their Draw category.
-- **Insert...** shows the same groups as pictures with a larger preview.
+- Open **Insert ...** or **Template** for grouped pictures. Hover for a preview.
 - A second copy of an object lands a little right and down from the first (Settings > "New layer offset").
 
 An object marked Do not use in Figures is not offered.
@@ -239,13 +242,12 @@ button in the Commands panel, or the layer menu.
 
 | Object | Pieces |
 |---|---|
-| Inverse Star | One Parabola per wedge, welded where wedges share a radial and at the centre. |
+| Inverse Star | Two Parabolas per wedge with shared ends within the wedge. |
 | Regular Polygon | One piece per radial wedge, welded at the radials. |
-| Circular Parabola (and Multi) | Two Parabolas per radial, with their rim arc, welded at the radials. |
+| Circular Parabola (and Multi) | One sealed container per sector per copy, with its curved rim and no welds between wedges. |
 | Rectangle | Four Lines, one per side, welded at the corners. |
 
-The original object is deleted (its points leave their welds, as Delete layer does). A grey **Bisectors** guide layer appears
-for an object with a centre, one bisector from the centre per wedge, welded to the centre; it moves with the centre. Ctrl+Z
+The original object is deleted (its points leave their welds, as Delete layer does). For ordinary pieces with a centre, a grey **Bisectors** guide layer appears, one bisector from the centre per wedge, welded to the centre; it moves with the centre. Ctrl+Z
 puts the whole object back.
 
 ### 6.9 Seeing the work
@@ -362,7 +364,7 @@ Tools show text. Their categories are:
 |---|---|
 | ManifestFiles | Check Missing Images. |
 | Registry | Check Figure Files; Validate Draw Registry. |
-| Stuff | **Create Category** (section 9.5); Get Equation of Line; Inches To Pixels; setCanvasSize.js (it appears under its file name); **Show Logs**. |
+| Stuff | **Create Category** (section 9.5); Get Equation of Line; Control Macro Defaults; **Show Logs**. |
 | Thumbnails | Regenerate thumbnails; Thumbnail size; Thumbnails on or off. |
 
 ### 9.2 Lab
@@ -476,7 +478,7 @@ category with no list to keep; an empty folder shows nothing.
 | Handles do not match the picture | Draw redraws the red handles after a control changes; if they are left behind, tell me with Add item in Home > Checklist. |
 | Something does not match this manual | In Home > Checklist type what you saw and press Add item. |
 
-## 14. Newest behaviour that has not been run
+## 14. Historical testing notes from 14 December
 
 From the commit messages on `punch-list` for 13 and 14 December. None of this has been run; the hand checks are in Home >
 Checklist, and some lines there are older than the change.
@@ -487,7 +489,6 @@ Checklist, and some lines there are older than the change.
 - **Break apart in Figures** deletes the original object instead of hiding it (d145b53). The tooltip on the Commands panel's
   Break apart button still says "The original is hidden."
 - **Break apart in Draw** (Inverse Star only): wedges over the bisector guide, sliding along their bisectors (0e5f473).
-- **Circular Parabola break apart** gives two Parabolas per radial; the outer arc's curvature is not yet kept (each piece's rim
-  is a straight line between its ends) (4aabb08).
+- **Circular Parabola break apart** now preserves curvature. See section 6.8.
 - **Wedge** is a registered object again (fb976a0). Checklist line WG1 still says it is gone.
 - **Lock Weld** is the layer-menu item's name (8e884bb); the Checklist lines WL1 and WL2 call it "Locked weld".

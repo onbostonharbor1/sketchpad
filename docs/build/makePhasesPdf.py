@@ -506,9 +506,9 @@ def main():
         parts = [
             "<div class='cover'><div class='kicker'>Sketchpad</div>"
             "<h1>The Remaining Phases</h1>"
-            "<div class='sub'>From the rest of Phase 8 to the end of the list: what each phase will do</div>"
+            "<div class='sub'>Historical plan from Phase 8 onward</div>"
             f"<div class='meta'>Built {today} from {html.escape(branch)} at {html.escape(commit)}.<br>"
-            "The authority is <code>PHASES.md</code>.</div></div>",
+            "For Build 503 decisions and outstanding work see WORKLIST.md.</div></div>",
             f"<div class='section' id='contents'><h1>Contents</h1>{toc}</div>",
         ]
         for a, t, _, body in SECTIONS:

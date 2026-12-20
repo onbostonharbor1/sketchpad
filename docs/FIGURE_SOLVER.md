@@ -1,5 +1,9 @@
 # The figure solver
 
+**Build 503**
+
+Right-click a marked intersection of adjacent stitches on the curve to create an envelope anchor. Interior crossings are excluded. Changing Steps leaves the anchor at its original local position. An anchor alone adds no nail. If a protected layer cannot follow a drag, it stays in place and the broken lock identifies the separated weld. Container attachment points belong to the outer box. Shared wedge settings are applied outside the solver.
+
 Written 15 December 2026. Covers `ui/figures/figureSolver.js`, `ui/figures/figureRectangleSide.js`
 and the rectangle step in `ui/figures/figureWeldMove.js` (`placeOn`, `placeOnRectangleSide`).
 

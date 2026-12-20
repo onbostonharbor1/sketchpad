@@ -1,6 +1,6 @@
 # Welding a Line to a Crossing Point
 
-20 December update. A right-click at a marked intersection of two unambiguous infrastructure arms creates fractional anchors without moving either arm. A third Line can attach at the weld. Only actual stitch ends contribute nails. Crossings of individual visible strings remain an open question. The original 6 December proposal follows.
+20 December update. A right-click at a marked intersection of two unambiguous infrastructure arms creates fractional anchors without moving either arm. A third Line can attach at the weld. Only actual stitch ends contribute nails. Right-click a marked intersection of adjacent stitches on the curve to create an envelope anchor. Interior crossings are excluded. Changing Steps leaves the anchor at its original local position. An anchor alone adds no nail. If a protected layer cannot follow a drag, it stays in place and the broken lock identifies the separated weld. The original 6 December proposal follows.
 
 Status on 14 December 2026 (`punch-list`): still not built. Right-clicking a purple crossing mark does not weld at the exact
 crossing; `weldAtClick` still joins the nearest nails (`figureWelds.js`). What has changed around it since 6 December: the crossing marks were made truthful (7 December: a cross

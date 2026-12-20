@@ -4,9 +4,12 @@
   ],
   "BuildDocs": [
     "Architecture-Rethink",
+    "BUILD_CHANGES",
     "CHECKING_GUIDE",
     "FIGURE_FORMAT_V1",
+    "FIGURE_SOLVER",
     "Figures-code",
+    "FUNCTIONS_BY_FILE",
     "FUNCTIONS",
     "Help-Overview",
     "NOTE_crossing-welds",
@@ -17,7 +20,9 @@
     "Sketchpad-V2-Detailed-Specification",
     "Sketchpad-V2-Functional-Specification-RevB",
     "Sketchpad-V2-Functional-Specification",
-    "TIERS"
+    "TIERS",
+    "USER_MANUAL",
+    "WORKLIST"
   ],
   "draw": [
     "inEllipse",
@@ -47,6 +52,7 @@
     ],
     "Subsystems": [
       "caption",
+      "catalogCompare",
       "categories",
       "codespaces",
       "combinations",
@@ -58,6 +64,7 @@
       "interactor",
       "intersections",
       "libraryIndex",
+      "macroDefaults",
       "manifest",
       "menuManager",
       "nodeLayer",
@@ -75,7 +82,8 @@
       "testing",
       "timeLimit",
       "ui_utilities",
-      "uiState"
+      "uiState",
+      "wedgeControls"
     ],
     "Tabs": [
       "draw",

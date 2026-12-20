@@ -1,5 +1,9 @@
 # Registry names
 
+**Build 503**
+
+Keep registry identifiers stable when changing labels. The lineWidth macro supplies Line wid. from 0.25 to 3 in increments of 0.25. A wedge retains its original circularParabola or circularParabolaMulti entry inside its container.
+
 Registry names are permanent: saved figures refer to them.
 
 Updated 14 December 2026 against `punch-list`. Each object's file is `drawRegistry/<category>/<name>.js`: the category is the
