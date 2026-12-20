@@ -1,14 +1,14 @@
 /* tests/stages/polygonSliders.mjs
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- polygonSliders).
-   Worklist item 1 (19 December, Barry): a polygon has Rotate, Scale, Translate x and
-   Translate y sliders. Rotate and Scale act about the centre of the corners; Translate moves
+   Worklist item 1 (19 December, Barry): a polygon has Rotate, Scale, Move X and
+   Move Y sliders. Rotate and Scale act about the centre of the corners; Move X and Move Y move
    every corner. Checks: Rotate 90 turns corner 0 a quarter turn about the centre; Scale 2
-   doubles each corner's distance from the centre; Translate x 40 moves the centre 40 across;
+   doubles each corner's distance from the centre; Move X 40 moves the centre 40 across;
    Regular stays ticked. Starts and ends on Figures.
    ------------------------------------------------------------ */
 
-export const title = "A polygon's Rotate, Scale and Translate sliders act on its corners (worklist item 1)";
+export const title = "A polygon's Rotate, Scale, Move X and Move Y sliders act on its corners (worklist item 1)";
 
 /* run: t is { page, problems, newFigure } from the runner. */
 export async function run({ page, problems, newFigure }) {
@@ -42,7 +42,7 @@ export async function run({ page, problems, newFigure }) {
   if (!r.rotOk) say("Rotate 90 should turn corner 0 a quarter turn about the centre of the corners");
   if (Math.abs(r.d1 - r.d1after) > 0.5) say("Rotate should keep each corner's distance from the centre");
   if (!r.scaleOk) say("Scale 2 should double each corner's distance from the centre");
-  if (!r.shiftOk) say("Translate x 40 should move the centre 40 across, and not up or down");
+  if (!r.shiftOk) say("Move X 40 should move the centre 40 across, and not up or down");
   if (r.regular !== true) say("Regular should stay ticked under the sliders; it is " + r.regular);
   for (const i of issues) problems.push("[polygonSliders] " + i);
 }

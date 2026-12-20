@@ -16,7 +16,7 @@
 
    Units:
      Rotate is shown in degrees and stored as radians in the transform.
-     Translate across (x) and translate down (y) are in canvas pixels. Scale is a percentage; the
+     Move X and Move Y are in canvas pixels. Scale is a percentage; the
      transform's scale is scale / 100. A stretch (transform.m) is removed, because a
      sealed template takes no stretch.
 
@@ -87,8 +87,8 @@ export function sealedControlsInfo(tabId, layerIndex) {
     params: parameters,
     controls: {
       scale:      { widget: "range", min: 10,   max: 400, step: 1, label: "Scale (%):" },
-      translateX: { widget: "range", min: -600, max: 600, step: 1, label: "Translate across (x):" },
-      translateY: { widget: "range", min: -600, max: 600, step: 1, label: "Translate down (y):" },
+      translateX: { widget: "range", min: -600, max: 600, step: 1, label: "Move X" },
+      translateY: { widget: "range", min: -600, max: 600, step: 1, label: "Move Y" },
       rotate:     { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (degrees):" }
     },
     init()   {},

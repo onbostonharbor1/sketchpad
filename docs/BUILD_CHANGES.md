@@ -4,6 +4,17 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 18
+
+**Draw objects**
+- Polygon: the Move X and Move Y sliders (formerly "Translate x" and "Translate y") are labelled "Move X" and "Move Y" (worklist item 1, Barry, 19 December).
+
+**Figures**
+- Sealed template operations: the Translate across (x) and Translate down (y) sliders are labelled "Move X" and "Move Y".
+
+**Tests**
+- polygonSliders: the title and comments use Move X and Move Y.
+
 ## 2026-12-19 · claude/array-welds · Build 17
 
 **Draw objects**

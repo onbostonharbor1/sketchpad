@@ -54,8 +54,8 @@ function movedCorner(points, seen) {
   return -1;
 } // end movedCorner
 
-/* applySliders(p, state): Rotate, Scale and Translate x, y (19 December). Rotate and Scale act about the centre
-   of the corners (their mean); Translate moves every corner. Each slider moves the corners by the change since its
+/* applySliders(p, state): Rotate, Scale, Move X and Move Y (19 December). Rotate and Scale act about the centre
+   of the corners (their mean); Move X and Move Y move every corner. Each slider moves the corners by the change since its
    last value, so the corners do not drift when a slider is set again. state.slid holds those last values. */
 function applySliders(p, state) {
   if (!state.slid) return;
@@ -122,8 +122,8 @@ window.drawRegistry_polygon = {
     divisions: 2,                       // magic points per side: 2 is the midpoint (19 December, worklist item 1)
     turn:      0,                       // Rotate (degrees) about the centre of the corners (19 December)
     zoom:      1,                       // Scale about the centre of the corners (19 December)
-    shiftX:    0,                       // Translate x: moves every corner (19 December)
-    shiftY:    0,                       // Translate y: moves every corner (19 December)
+    shiftX:    0,                       // Move X: moves every corner (19 December)
+    shiftY:    0,                       // Move Y: moves every corner (19 December)
     color:     "#0044cc",
     regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
     freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
@@ -139,8 +139,8 @@ window.drawRegistry_polygon = {
     divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
     turn:      { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (°)" },
     zoom:      { widget: "range", min: 0.1, max: 3, step: 0.05, label: "Scale" },
-    shiftX:    { widget: "range", min: -300, max: 300, step: 1, label: "Translate x" },
-    shiftY:    { widget: "range", min: -300, max: 300, step: 1, label: "Translate y" },
+    shiftX:    { widget: "range", min: -300, max: 300, step: 1, label: "Move X" },
+    shiftY:    { widget: "range", min: -300, max: 300, step: 1, label: "Move Y" },
     outline:   { widget: "checkbox", label: "Outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
     skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
