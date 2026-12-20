@@ -4,6 +4,18 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 13
+
+**Figures**
+- A container's size change (worklist item 1, the box weld): a line welded to the container's box now keeps its weld at the same relative place on the box, and the attached line is translated with it, not reshaped. The solver translates the line by the move of its welded point (`weldsBox` in `figureWeldMove.js`). Before, the line's end points were reshaped.
+- Removed the handle-drag change from Builds 11 and 12 (`slideAlongBoxes`, then `keepOnBoxes`). It answered a question nobody asked.
+
+**Tests**
+- New stage boxResize: a container resized by its box corner's path (scale 1.5); the welded end must stay on the box, and the attached line must keep its points and have no scale. Fails before this build (the line's points were rewritten), passes after.
+- The boxHold stage is removed with the handle-drag change.
+- innerLineKept (Build 12, worklist item 1 part) still passes.
+- Not checked: dragging the weld disc itself.
+
 ## 2026-12-19 · claude/array-welds · Build 12
 
 **Figures**

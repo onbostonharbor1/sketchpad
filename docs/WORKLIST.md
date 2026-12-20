@@ -12,8 +12,6 @@ Standing rules (Barry):
 ## Items (open)
 
 
-1. A container with a line welded to it: dragging the line, or dragging the weld, moves the line off the container's box and the container stays where it is. Wanted (Barry, 19 December): the welded point stays on the box, and it is placed at the same relative position on the line that it had before. The box point does not move. Whether the container should move with the weld is to confirm with Barry.
-Built 19 December (Build 12) for a handle drag: the line translates so its welded point returns to the box point, which keeps its relative place on the line. An earlier version slid the box point along its side instead; Barry rejected that. Stage boxHold passes. Not yet checked: dragging the weld disc itself, which takes the weld-drag path (weldDragStep) and needs its own stage. Item stays open until that is checked.
 
 
 ## Not in the current build

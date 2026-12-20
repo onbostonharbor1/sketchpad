@@ -418,24 +418,12 @@ function recordBroken(tabState, wholeMoved) {
   return [...keys].filter((k) => !old.has(k));
 } // end recordBroken
 
-/* keepOnBoxes(tabState, pullIds): a pulled line point welded to a container's box
-   (19 December, worklist item 2) goes back onto its box point. The box point stays
-   where it is; the line translates by the move needed, so the welded point keeps its
-   relative position on the line (an anchored point keeps its fraction along its arm).
-   Box points themselves are not moved here. */
-function keepOnBoxes(tabState, pullIds) {
-  const figure = tabState.figure;
-  for (const n of pullIds) {
-    const p = pointByN(figure, n);
-    if (!p || p.kind === "box") continue;
-    const weld = weldOf(figure, n);
-    const box = weld ? weld.members.map((m) => pointByN(figure, m.n)).find((q) => q && q.kind === "box") : null;
-    if (!box) continue;
-    debugLog(() => `keep n${n} on box n${box.n}; line L${p.layer} translated`);
-    translateWholeLayer(figure, p.layer, box.x - p.x, box.y - p.y);
-    refreshPoints(tabState);
-  }
-} // end keepOnBoxes
+
+/* weldsBox(figure, n): true when point n shares a weld with a point on a container's box. */
+function weldsBox(figure, n) {
+  const weld = weldOf(figure, n);
+  return !!weld && weld.members.some((m) => pointByN(figure, m.n)?.kind === "box");
+} // end weldsBox
 
 function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null } = {}) {
   const figure = tabState.figure;
@@ -464,7 +452,6 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
   }
   debugLog(() => `settle pulls [${[...pullIds].join(",")}] whole [${[...wholeMoved].join(",")}] whole-flag ${whole}`);
   if (!pullIds.size) return true;
-  keepOnBoxes(tabState, pullIds);
 
   // Each pass: solve where every welded point must be, then correct the first point
   // that is out of place. Points that cannot be moved are skipped, so nothing loops.
@@ -488,7 +475,12 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
 
     const { n, p, want } = fix;
     debugLog(() => `fix n${n} L${p.layer} at (${p.x.toFixed(1)},${p.y.toFixed(1)}) want (${want.x.toFixed(1)},${want.y.toFixed(1)}) whole-flag ${whole} movesAsWhole ${movesAsWhole(tabState, p.layer)} frame ${attachedToFrame(figure, p.layer)}`);
-    if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
+    if (!wholeMoved.has(p.layer) && weldsBox(figure, n) && movesAsWhole(tabState, p.layer)) {
+      // Welded to a container's box (19 December, worklist item 1): the box moved, so the line is translated, not reshaped.
+      wholeMoved.add(p.layer);
+      debugLog(() => `  branch box L${p.layer}`);
+      translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
+    } else if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
       const d = rideDelta(figure, p.layer, solved);
       debugLog(() => `  branch ride L${p.layer}`);
