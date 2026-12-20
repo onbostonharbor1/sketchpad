@@ -133,7 +133,7 @@ export function greenAt(tabState, x, y, reach) {
   const figure = tabState.figure;
   let best = null, bestD = reach;
   for (const p of figure.points) {
-    if ((p.kind !== "anchored" && p.kind !== "box") || weldOf(figure, p.n)) continue;   // C-weld: a box point is green too
+    if ((p.kind !== "anchored" && p.kind !== "box" && p.kind !== "magic") || weldOf(figure, p.n)) continue;   // C-weld: a box point is green too; magic points (19 December) too
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted || !layer.visible) continue;
     const d = Math.hypot(p.x - x, p.y - y);

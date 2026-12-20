@@ -274,7 +274,7 @@ const ROLES = ["stitch", "guide", "template", "image"];
 // What a weld from outside may move on a container (17 December): none (the default, a rigid frame
 // from outside), translate, or full (translate, turn and size). Only "none" is applied so far.
 const WELD_TARGETS = ["none", "translate", "full"];
-const POINT_KINDS = ["anchored", "free", "handle"];
+const POINT_KINDS = ["anchored", "free", "handle", "magic"];
 
 /* checkFigureFormat: every problem found in a figure's data, as sentences (empty when sound); used when a
    figure file is opened. */
@@ -325,6 +325,7 @@ export function checkFigureFormat(figure) {
     need(POINT_KINDS.includes(p.kind), at + "kind is not anchored, free or handle");
     need(Number.isInteger(p.layer) && p.layer >= 0 && p.layer < figure.layers.length, at + "layer does not exist");
     if (p.kind === "anchored") need(typeof p.arm === "string" && typeof p.f === "number" && p.f >= 0 && p.f <= 1, at + "anchored without arm and f");
+    if (p.kind === "magic") need(Number.isInteger(p.side) && Number.isInteger(p.j) && Number.isInteger(p.div) && p.div > 1 && p.j >= 1 && p.j < p.div, at + "magic without side, j and div");
     if (p.feature !== undefined) need(typeof p.feature === "string" && p.feature, at + "feature is not a name");
     if (p.kind === "handle")   need(Number.isInteger(p.h), at + "handle without h");
   }

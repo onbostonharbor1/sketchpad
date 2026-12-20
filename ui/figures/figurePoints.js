@@ -302,14 +302,81 @@ export function deletePoint(figure, n) {
    the loop: removing entries from an array while walking through it
    would skip some.
    ============================================================ */
+/* ------------------------------------------------------------
+   Magic points (19 December, worklist item 1). A rectangle or polygon has a
+   "divisions" setting: each side (the segment between two corners, its handles)
+   gets divisions-1 magic points, at fractions j/divisions along it (midpoint when
+   divisions is 2, thirds at 3, and so on). A magic point is kind "magic": its
+   side index, fraction f and divisions are stored, and its place is computed from
+   the object's corners, so it follows the object when the object changes.
+   Unwelded magic points that are no longer wanted are removed; a welded one stays.
+   ------------------------------------------------------------ */
+
+// The objects that have magic points. A saved object with no divisions setting gets the midpoint.
+const DIVIDED_OBJECTS = ["rectangle", "polygon"];
+
+/* magicDivisions(instance): the object's divisions setting, or 1 for none. */
+export function magicDivisions(instance) {
+  if (!instance || !DIVIDED_OBJECTS.includes(instance.id)) return 1;
+  const raw = instance.params?.divisions;
+  const n = raw === undefined ? 2 : Math.round(Number(raw));
+  return Number.isFinite(n) && n > 1 ? n : 1;
+} // end magicDivisions
+
+/* syncMagicPoints(figure, layerIndex, instance): makes the layer's magic points match its divisions setting.
+   Guides are left alone. Points are added with no place yet; refreshPoints places them. */
+export function syncMagicPoints(figure, layerIndex, instance) {
+  const layer = figure.layers[layerIndex];
+  const corners = instance?.params?.points;
+  const divisions = layer && layer.role !== "guide" && Array.isArray(corners) && corners.length >= 3
+    ? magicDivisions(instance) : 1;
+  const wanted = new Set();
+  if (divisions > 1) {
+    for (let side = 0; side < corners.length; side++) {
+      for (let j = 1; j < divisions; j++) wanted.add(side + "/" + j + "/" + divisions);
+    }
+  }
+  const have = new Set();
+  for (const p of figure.points.filter((q) => q.kind === "magic" && q.layer === layerIndex)) {
+    const key = p.side + "/" + p.j + "/" + p.div;
+    if (wanted.has(key)) { have.add(key); continue; }
+    if (!weldOf(figure, p.n)) figure.points = figure.points.filter((q) => q.n !== p.n);
+  }
+  for (const key of wanted) {
+    if (have.has(key)) continue;
+    const [side, j, div] = key.split("/").map(Number);
+    figure.points.push({ n: figure.nextPoint++, kind: "magic", layer: layerIndex, side, j, div, f: j / div, x: 0, y: 0 });
+  }
+} // end syncMagicPoints
+
+/* magicSpot(instance, p, xform): where a magic point is now, in canvas space, or null if its side is gone. */
+function magicSpot(instance, p, xform) {
+  const corners = instance?.params?.points;
+  if (!corners || !corners[p.side] || !corners[(p.side + 1) % corners.length]) return null;
+  const a = applyTransform(xform, corners[p.side]);
+  const b = applyTransform(xform, corners[(p.side + 1) % corners.length]);
+  return { x: a.x + (b.x - a.x) * p.f, y: a.y + (b.y - a.y) * p.f };
+} // end magicSpot
+
 export function refreshPoints(tabState) {
 
   const instances = tabState.instances || [];
   const figure    = tabState.figure;
   const gone      = [];
 
+  figure.layers.forEach((layer, i) => syncMagicPoints(figure, i, instances[i]));
+
   for (const p of figure.points) {
     const xform = layerTransform(figure, p.layer);
+
+    // A magic point on a side of a rectangle or polygon (19 December, worklist item 1).
+    if (p.kind === "magic") {
+      const spot = magicSpot(instances[p.layer], p, xform);
+      if (!spot) { gone.push(p.n); continue; }
+      p.x = spot.x;
+      p.y = spot.y;
+      continue;
+    }
 
     // A point on a container's box (C-weld, 17 December): where that side point is now.
     if (p.kind === "box") {
@@ -376,7 +443,7 @@ export function drawFigurePoints(tabState, { showAll = false, dimming = false } 
   ctx.save();
 
   for (const p of figure.points) {
-    if (p.kind !== "anchored" || weldOf(figure, p.n)) continue;
+    if ((p.kind !== "anchored" && p.kind !== "magic") || weldOf(figure, p.n)) continue;
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted) continue;
     if (!layer.visible && !showAll) continue;

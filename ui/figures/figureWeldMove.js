@@ -289,6 +289,7 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
 function planPlace(tabState, point, x, y) {
   const instance = tabState.instances?.[point.layer];
   if (!instance) return null;
+  if (point.kind === "magic") return magicTargets(tabState, point, x, y);
   const h = memberHandle(tabState, point);
   if (h >= 0) return [{ layer: point.layer, h, x, y }];
   const arm = straightArm(instance, point);
@@ -297,6 +298,32 @@ function planPlace(tabState, point, x, y) {
   return [{ layer: point.layer, h: plan.h, x: plan.to.x, y: plan.to.y }];
 } // end planPlace
 
+
+/* magicTargets(tabState, point, x, y): a drag on a magic point translates its side: the side's two corners
+   move by the drag, so the side keeps its length and angle (19 December, worklist item 1). A rectangle with
+   Rectangular ticked moves the side only along its normal, so its corners keep right angles. Canvas spots. */
+function magicTargets(tabState, point, x, y) {
+  const figure = tabState.figure;
+  const instance = tabState.instances?.[point.layer];
+  const corners = instance?.params?.points;
+  if (!corners || !corners[point.side]) return null;
+  const xform = figure.layers[point.layer]?.transform || null;
+  const h1 = point.side, h2 = (point.side + 1) % corners.length;
+  const a = applyTransform(xform, corners[h1]), b = applyTransform(xform, corners[h2]);
+  let dx = x - point.x, dy = y - point.y;
+  if (instance.id === "rectangle" && instance.params.rectangular !== false) {
+    const sx = b.x - a.x, sy = b.y - a.y;
+    const len = Math.hypot(sx, sy) || 1;
+    const nx = -sy / len, ny = sx / len;             // the side's normal
+    const along = dx * nx + dy * ny;
+    dx = along * nx;
+    dy = along * ny;
+  }
+  return [
+    { layer: point.layer, h: h1, x: a.x + dx, y: a.y + dy },
+    { layer: point.layer, h: h2, x: b.x + dx, y: b.y + dy }
+  ];
+} // end magicTargets
 
 /* ------------------------------------------------------------
    weldedSpots(figure): every welded point's spot now. { n -> {x, y} }.
@@ -593,7 +620,8 @@ export function weldDragStep(tabId, n, dx, dy) {
     moved.add(m.layer);
   }
   refreshPoints(ts);
-  const rigid = movesAsWhole(ts, point.layer);
+  // A magic point moves its own side, not the whole object (19 December, worklist item 1).
+  const rigid = movesAsWhole(ts, point.layer) && point.kind !== "magic";
   if (rigid) translateWholeLayer(figure, point.layer, dx, dy);
   const to = rigid ? null : { n: point.n, x: point.x + dx, y: point.y + dy };
   const newlyBroken = settleAndRecord(ts, before, { whole: true, moved: [...moved], pulls: [point.n], to });

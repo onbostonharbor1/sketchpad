@@ -4,6 +4,22 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 14
+
+**Figures**
+- Magic points on rectangles and polygons (worklist item 1, part): each side gets divisions-1 magic points, at fractions j/divisions along it. Default 2 (midpoints). A magic point is a new point kind, "magic", placed from the object's corners, so it follows the object (figurePoints.js: syncMagicPoints, magicSpot).
+- A drag on a magic point translates its side: the side's two corners move by the drag and the other corners stay (magicTargets in figureWeldMove.js). A rectangle with Rectangular ticked moves the side only along its normal, so it keeps right angles.
+- A side drag on a regular polygon frees it (Regular unticked, freed set), as an unticked corner drag does.
+
+**Draw objects**
+- rectangle and polygon: a "Magic points" slider (1 to 5; 1 is none) in their controls, default 2.
+
+**Not built**
+- The same slider for the rectangular container of an inserted figure, whose box sides carry the magic points.
+
+**Tests**
+- New stage magicPoints: midpoint count on a rectangle, divisions 3 gives 8 magic points, a polygon gets one per side, a line welded to a magic point moves its side with the other corners fixed, and a side drag frees a polygon. Fails without the move code, passes with it.
+
 ## 2026-12-19 · claude/array-welds · Build 13
 
 **Figures**

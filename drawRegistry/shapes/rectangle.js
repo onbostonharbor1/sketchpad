@@ -34,11 +34,13 @@ window.drawRegistry_rectangle = {
     rectangular: true,
     square: false,
     steps:  10,
+    divisions: 2,
     color:  "#0044cc"
   },
 
   controls: {
     steps:     { widget: "range", min: 1, max: 60, step: 1, label: "Steps" },
+    divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
     rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Rotation (°)" },
     rectangular: { widget: "checkbox", label: "Rect.", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", disabledWhen: { key: "rectangular", value: false } },

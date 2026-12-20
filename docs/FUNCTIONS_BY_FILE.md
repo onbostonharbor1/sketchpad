@@ -305,7 +305,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `pointsWithCorners` (line 31): alongCorners could step over a corner, so the drawn outline cut past the handles).
 - `movedCorner` (line 49): (no comment)
-- `regularAbout` (line 59): distance of points from that centre, the first corner where points[0] is.
+- `movedCount` (line 57): (no comment)
+- `regularAbout` (line 68): distance of points from that centre, the first corner where points[0] is.
 
 ## node/check_ports.mjs
 
@@ -966,8 +967,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `addBoxPoint` (line 254): position comes from the box (boxPointAt); refreshPoints renews it after a change.
 - `addHandlePoint` (line 262): (no comment)
 - `deletePoint` (line 280): Removes the point.
-- `refreshPoints` (line 305): Recomputes where each anchored point is from its layer's current geometry, keeping its fraction t.
-- `drawFigurePoints` (line 372): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
+- `magicDivisions` (line 319): (no comment)
+- `syncMagicPoints` (line 328): Guides are left alone.
+- `magicSpot` (line 353): (no comment)
+- `refreshPoints` (line 361): (no comment)
+- `drawFigurePoints` (line 439): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
 
 ## ui/figures/figureSealedControls.js
 
@@ -1052,34 +1056,35 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `armHolds` (line 205): and the middle of a straight arm.
 - `bendPlan` (line 253): arm so its nail i lands on the canvas spot at.
 - `planPlace` (line 289): canvas spot (x, y).
-- `weldedSpots` (line 304): (no comment)
-- `snapshotWeldMembers` (line 320): one layer, or on each of a list of layers, taken before a change.
-- `attachedToFrame` (line 345): point.
-- `frameMates` (line 356): frames (sealed templates).
-- `rideDelta` (line 370): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
-- `buildModel` (line 390): welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 410): tabState.brokenKeys (weldKey) for the broken-lock mark.
-- `weldsBox` (line 423): (no comment)
-- `settle` (line 428): (no comment)
-- `settleAndRecord` (line 520): that this change broke (not broken before it).
-- `translateWholeLayer` (line 530): body by a canvas amount (its transform), for Rigid.
-- `propagateAfterChange` (line 542): layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 558): figure to put back, and the welds already apart.
-- `followOrStop` (line 568): the welds follow.
-- `weldDragStep` (line 579): disc).
-- `movesAsWhole` (line 614): layer as a whole.
-- `declaresWhole` (line 630): (no comment)
-- `weldGrabMember` (line 641): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
-- `handlesAtPoint` (line 652): at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 670): its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 692): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 702): would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 712): cannot bend, or "" if it can.
-- `heldElsewhere` (line 728): in some other weld than the point's own.
-- `handleCanvasDelta` (line 743): canvas, from its object-space place before a step to after it.
-- `trialState` (line 756): a move can change.
-- `restoreTrial` (line 766): (no comment)
-- `moveDiscOnto` (line 791): onto the spot (x, y).
+- `magicTargets` (line 305): move by the drag, so the side keeps its length and angle (19 December, worklist item 1).
+- `weldedSpots` (line 331): (no comment)
+- `snapshotWeldMembers` (line 347): one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 372): point.
+- `frameMates` (line 383): frames (sealed templates).
+- `rideDelta` (line 397): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
+- `buildModel` (line 417): welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 437): tabState.brokenKeys (weldKey) for the broken-lock mark.
+- `weldsBox` (line 450): (no comment)
+- `settle` (line 455): (no comment)
+- `settleAndRecord` (line 547): that this change broke (not broken before it).
+- `translateWholeLayer` (line 557): body by a canvas amount (its transform), for Rigid.
+- `propagateAfterChange` (line 569): layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 585): figure to put back, and the welds already apart.
+- `followOrStop` (line 595): the welds follow.
+- `weldDragStep` (line 606): disc).
+- `movesAsWhole` (line 642): layer as a whole.
+- `declaresWhole` (line 658): (no comment)
+- `weldGrabMember` (line 669): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
+- `handlesAtPoint` (line 680): at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 698): its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 720): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 730): would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 740): cannot bend, or "" if it can.
+- `heldElsewhere` (line 756): in some other weld than the point's own.
+- `handleCanvasDelta` (line 771): canvas, from its object-space place before a step to after it.
+- `trialState` (line 784): a move can change.
+- `restoreTrial` (line 794): (no comment)
+- `moveDiscOnto` (line 819): onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 

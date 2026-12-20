@@ -53,6 +53,15 @@ function movedCorner(points, seen) {
   return -1;
 } // end movedCorner
 
+/* movedCount(points, seen): how many corners differ from their place in seen. Two or more: a side moved. */
+function movedCount(points, seen) {
+  let n = 0;
+  for (let i = 0; i < points.length && i < seen.length; i++) {
+    if (Math.abs(points[i].x - seen[i].x) > 1e-9 || Math.abs(points[i].y - seen[i].y) > 1e-9) n++;
+  }
+  return n;
+} // end movedCount
+
 /* regularAbout(points, sides): sides corners on a circle about the centre of points, at the mean
    distance of points from that centre, the first corner where points[0] is. Used when Regular is
    ticked and Sides changes. */
@@ -91,6 +100,7 @@ window.drawRegistry_polygon = {
     midpoint:  { x: 300, y: 300 },      // where a new polygon is made (its centre); used only when it is made
     radius:    150,                     // its radius when it is made; used only when it is made
     steps:     120,
+    divisions: 2,                       // magic points per side: 2 is the midpoint (19 December, worklist item 1)
     color:     "#0044cc",
     regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
     freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
@@ -103,6 +113,7 @@ window.drawRegistry_polygon = {
     rectangular: { widget: "checkbox", label: "Rect.", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Steps" },
+    divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
     outline:   { widget: "checkbox", label: "Outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
     skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
@@ -133,6 +144,9 @@ window.drawRegistry_polygon = {
     if (!this.seen) this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
     const sides = Math.max(3, Math.round(Number(new StringThing(p).sides) || 3));
     const moved = movedCorner(p.points, this.seen);      // the corner dragged since the last update, or -1
+    // Two corners moved: a side was dragged by its magic point (19 December, worklist item 1). A side drag
+    // cannot keep the polygon regular, so it is freed, as an unticked corner drag frees it.
+    if (movedCount(p.points, this.seen) >= 2) { p.regular = false; p.freed = true; }
 
     if (p.regular !== false) {
       if (moved >= 0) {
