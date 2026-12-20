@@ -11,10 +11,9 @@ Standing rules (Barry):
 
 ## Items (open)
 
-1. Study Sketchpad for places to insert log points, and add them (Barry, 19 December).
-2. Move the Log checkbox into a new Utilities > Tools > Stuff command (Barry, 19 December).
-3. Reexamine all tests, add additional tests as needed, and modify others (Barry, 19 December).
-4. Regenerate all text files, such as help, tutorials and overviews (Barry, 19 December).
-5. Run all tests. Where a test fails, determine why, rewrite or fix, and rerun. Be as thorough as possible (Barry, 19 December).
-6. Merge claude/array-welds into main (Barry, 19 December).
-7. In main, note that this is version 1.0 of Sketchpad (Barry, 19 December).
+1. Move the Log checkbox into a new Utilities > Tools > Stuff command (Barry, 19 December).
+2. Reexamine all tests, add additional tests as needed, and modify others (Barry, 19 December).
+3. Regenerate all text files, such as help, tutorials and overviews (Barry, 19 December).
+4. Run all tests. Where a test fails, determine why, rewrite or fix, and rerun. Be as thorough as possible (Barry, 19 December).
+5. Merge claude/array-welds into main (Barry, 19 December).
+6. In main, note that this is version 1.0 of Sketchpad (Barry, 19 December).

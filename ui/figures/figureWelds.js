@@ -75,6 +75,7 @@
      WELD_REACH, GREEN_REACH
    ============================================================ */
 
+import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 import { addAnchoredPoint, addHandlePoint, addBoxPoint, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
@@ -323,6 +324,7 @@ function joinWithinObject(tabId, near, radius) {
    only come to a ring by turning about its weld, not the ring to it.
    ============================================================ */
 export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
+  debugLog(() => `weld click at (${Math.round(x)},${Math.round(y)}) trial ${trial}`);
 
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;

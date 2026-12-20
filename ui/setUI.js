@@ -20,6 +20,7 @@
    ------------------------------------------------------------
 */
 
+import { debugLog } from "/ui/debugLog.js";
 import { reportError } from "/ui/errorReport.js";
 import { HomeTabSpec }     from "/ui/home/home.js";
 import { DrawTabSpec }     from "/ui/draw/draw.js";
@@ -171,6 +172,7 @@ let latestTicket    = 0;
 
 /* setUI: switches tab; a newer click replaces one still waiting, and switches run one at a time. */
 export function setUI(tab) {
+  debugLog(() => "tab " + tab);
   const ticket = ++latestTicket;
 
   const result = activationChain.then(() => {

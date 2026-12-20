@@ -15,6 +15,14 @@ Commit messages hold the full detail: the commit hashes are given where an item 
 **Tests**
 - polygonSliders: the title and comments use Move X and Move Y.
 
+## 2026-12-19 · claude/array-welds · Build 19
+
+**Logging (ui/debugLog.js)**
+- Log points added where events happen (worklist item 2, Barry, 19 December). Each writes one line when Log is on: insert layer, insert container, select layer, delete point, delete active layer, layer visible, undo, redo, weld click, enter and leave container, tab change (setUI), press on the canvas, green point on a nail, save figure, and reported error.
+
+**Tests**
+- New stage logPoints: with logging on, the events write TRACE lines; with logging off, the same events write none.
+
 ## 2026-12-19 · claude/array-welds · Build 17
 
 **Draw objects**

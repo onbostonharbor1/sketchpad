@@ -37,6 +37,7 @@
      reportProblems(where, list)   the same for a list of problem texts (a check's findings)
    ------------------------------------------------------------ */
 
+import { debugLog } from "/ui/debugLog.js";
 import { nodeDispatch } from "/ui/nodeLayer.js";
 import { acknowledge }  from "/ui/errorChecklist.js";
 import { noteOpenError, forgetOpenError } from "/ui/openErrors.js";
@@ -60,6 +61,7 @@ const seen = [];
           Written to the log inside the "(file:line)" bracket.
    ------------------------------------------------------------ */
 export function reportError(where, err, item = null) {
+  debugLog(() => `error reported at ${where}`);
   try {
     // An error caught, reported and thrown on (setUI does this) must not be
     // reported a second time by the uncaught-error handlers below.

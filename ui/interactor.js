@@ -16,6 +16,7 @@
      clearInteractorSelection()   a green point or weld was selected
                                   instead, so the arrow keys are theirs
    =========================================================== */
+import { debugLog } from "/ui/debugLog.js";
 import { refreshGreyedCheckboxes } from "/ui/controls/widgets/checkboxWidget.js";
 import { canvasLayerManager } from "./canvasLayerManager.js";
 import { uiState } from "/ui/uiState.js";
@@ -129,6 +130,7 @@ export function refreshInteractor() {
 // Figures (Phase A4): a press at (x, y), canvas space, handed on from
 // figurePointer.js after it armed another layer. True if a handle was hit.
 export function pressInteractor(x, y, alt = false) {
+  debugLog(() => `press at (${Math.round(x)},${Math.round(y)})${alt ? " with Alt" : ""}`);
     return pressCurrent ? pressCurrent({ x, y }, alt) : false;
 }
 

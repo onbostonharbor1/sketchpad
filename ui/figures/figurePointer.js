@@ -455,6 +455,7 @@ function deleteSelected(tabId) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
   const n        = tabState.selectedPoint;
+  debugLog(() => `delete point ${n}`);
   if (!pointByN(figure, n)) return false;
   rememberForUndo(tabId);
   const weld = weldOf(figure, n);
@@ -499,6 +500,7 @@ function selectPoint(tabState, n) {
 /* markNail: a click on a nail: a green point there (or the one already
    there), selected, and its layer chosen. */
 function markNail(tabId, nail) {
+  debugLog(() => "green point on nail " + JSON.stringify(nail));
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
   let point = figure.points.find((p) => p.layer === nail.layer && p.kind === "anchored" &&

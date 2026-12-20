@@ -45,6 +45,7 @@
      saveFigureTo(tabId, root, category, name)   one save into a library
    ============================================================ */
 
+import { debugLog } from "/ui/debugLog.js";
 import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
@@ -93,6 +94,7 @@ export function libraryOf(tabState) {
    asking before a file of that name is replaced. Save as template uses it
    with root "templates" (TP10). */
 export async function saveFigureTo(tabId, root, category, name) {
+  debugLog(() => `save figure ${root}/${category}/${name}`);
   return await sendSave(tabId, category, name, false, root);
 } // end saveFigureTo
 

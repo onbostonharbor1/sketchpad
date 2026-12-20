@@ -69,6 +69,7 @@
      setLayerVisible(tabId, index, visible)
    ============================================================ */
 
+import { debugLog } from "/ui/debugLog.js";
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
@@ -170,6 +171,7 @@ export function insertableGroups() {
      5. put it on top, make it active, redraw
    ============================================================ */
 export function insertLayer(tabId, registryKey, { params = null, transform = null, role = null } = {}) {
+  debugLog(() => `insert layer ${registryKey} into ${tabId}`);
 
   registerTemplates();      // guide shapes are registry-shaped objects too (figureTemplates.js)
   registerArtifacts();      // and so are the template artifacts (utilities/artifacts/artifacts.js)
@@ -249,6 +251,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
    here, and this figure is not changed by edits to the saved one.
    ============================================================ */
 export function insertContainer(tabId, source, name) {
+  debugLog(() => `insert container ${name || ""} into ${tabId}`);
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) throw new Error("insertContainer: no figure for " + tabId);
   if (!source || !Array.isArray(source.layers)) throw new Error("insertContainer: the source is not a figure");
@@ -434,6 +437,7 @@ function offsetParams(params, d) {
    Makes a layer active (a click on its number in the strip).
    ============================================================ */
 export function selectLayer(tabId, index) {
+  debugLog(() => `select layer ${index} in ${tabId}`);
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState) return;
@@ -468,6 +472,7 @@ export function selectLayer(tabId, index) {
    Returns true when a layer was deleted.
    ============================================================ */
 export function deleteLayer(tabId) {
+  debugLog(() => `delete active layer in ${tabId}`);
 
   const ts = uiState.figures.tabs[tabId];
   const figure = ts?.figure;
@@ -506,6 +511,7 @@ export function deleteLayer(tabId) {
    Show All and the final drawing still include hidden layers.
    ============================================================ */
 export function setLayerVisible(tabId, index, visible) {
+  debugLog(() => `layer ${index} visible ${visible} in ${tabId}`);
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState) return;

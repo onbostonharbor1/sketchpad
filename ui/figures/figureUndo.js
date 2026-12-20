@@ -63,6 +63,7 @@
      activateUndoKeys(tabId), deactivateUndoKeys()
    ============================================================ */
 
+import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
 import { rememberStep, rememberCopyStep, armStep, commitArmedStep, holdSteps,
          undoStep, redoStep, canUndoStep, canRedoStep, registerUndoKeys } from "/ui/undo.js";
@@ -155,10 +156,12 @@ function putBack(tabId, figure) {
    back. Redo the other way round. True if anything happened.
    ============================================================ */
 export function undoFigure(tabId) {
+  debugLog(() => `undo in ${tabId}`);
   return undoStep(figureBook(tabId));
 } // end undoFigure
 
 export function redoFigure(tabId) {
+  debugLog(() => `redo in ${tabId}`);
   return redoStep(figureBook(tabId));
 } // end redoFigure
 

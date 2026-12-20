@@ -31,6 +31,7 @@
      rootFigureOf(tabState)
    ============================================================ */
 
+import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
 import { rebuildInstances } from "./figureLayers.js";
 import { redrawFigure } from "./figureDraw.js";
@@ -41,6 +42,7 @@ import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 /* enterContainer(tabId, index): opens the container at layer index for
    editing. Returns false when that layer is not a container. */
 export function enterContainer(tabId, index) {
+  debugLog(() => `enter container layer ${index}`);
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return false;
   const figure = tabState.figure;
@@ -67,6 +69,7 @@ export function enterContainer(tabId, index) {
    back into the container it came from, and the outer figure is shown again
    with its own undo stacks. Returns false when no editor is open. */
 export function leaveContainer(tabId) {
+  debugLog("leave container");
   const tabState = uiState.figures.tabs[tabId];
   const frame = tabState?.editors?.pop();
   if (!frame) return false;
