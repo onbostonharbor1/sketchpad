@@ -73,8 +73,8 @@ window.drawRegistry_inEllipse = {
     endSkip:   { widget: "range", min: -30, max: 30, step: 1, label: "End Skip" },
     taperSmooth: { widget: "range", min: 0, max: 1, step: 0.1, label: "Taper smooth" },
     spacing:   "group",      // Spacing and Closest at, from conventions.js (S15)
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", min: 1, max: 5, step: 1, label: "Line width" },
+    color: { widget: "macro", type: "color" },
+    lineWidth: { widget: "macro", type: "lineWidth" },
   },
 
   init() {

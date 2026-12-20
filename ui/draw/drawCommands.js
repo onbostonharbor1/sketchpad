@@ -82,7 +82,7 @@ export function wireDrawCommandsButton() {
       if (!key) return "";
       const checked = isNotInFigures(key) ? " checked" : "";
       const secondary = !!uiState.draw.tabs?.[uiState.draw.activeSubtab]?.secondary;
-      return `<label class="cmdCheckRow" title="Leave this object out of Insert Object and Insert... in Figures. Figures that already use it still open.">` +
+      return `<label class="cmdCheckRow" title="Leave this object out of the Insert ... panel in Figures. Figures that already use it still open.">` +
              `<input type="checkbox" id="drawNotInFigures"${checked}> Do not use in Figures</label>` +
              `<div class="buttonSeparator"></div>` +
              `<div class="cmdButtonRow"><button id="drawSavePng" class="cmdButton" type="button">Save as PNG</button></div>` +

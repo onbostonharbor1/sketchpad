@@ -534,7 +534,6 @@ body {
 /* Animate a setting (ui/draw/drawAnimate.js): one control per line on the left */
 #animateControls .animRow { margin-bottom: 8px; }
 
-#control.collapsed-controls { display:none !important; }
 #sketchpad-stack { flex:none; align-self:flex-start; }
 .canvas-view-tools {
   position:absolute; top:4px; right:6px; z-index:8;

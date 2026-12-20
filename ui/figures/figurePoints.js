@@ -411,6 +411,12 @@ export function refreshPoints(tabState) {
       continue;
     }
 
+    if (p.kind === "envelope") {
+      const at=applyTransform(xform,p.local);
+      p.x=at.x; p.y=at.y;
+      continue;
+    }
+
     // A free point (off any line) from an older file: points mode, which
     // made them, is gone (Phase A4), so it is dropped.
     if (p.kind !== "handle" && p.kind !== "anchored") { gone.push(p.n); continue; }
@@ -467,7 +473,7 @@ export function drawFigurePoints(tabState, { showAll = false, dimming = false } 
   ctx.save();
 
   for (const p of figure.points) {
-    if ((p.kind !== "anchored" && p.kind !== "magic" && !(p.kind === "box" && p.magicDiv)) || weldOf(figure, p.n)) continue;
+    if ((p.kind !== "anchored" && p.kind !== "envelope" && p.kind !== "magic" && !(p.kind === "box" && p.magicDiv)) || weldOf(figure, p.n)) continue;
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted) continue;
     if (!layer.visible && !showAll) continue;

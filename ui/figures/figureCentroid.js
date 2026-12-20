@@ -1,3 +1,4 @@
+import {siblings} from "./figureWedges.js";
 /* figureCentroid.js
    ============================================================
    Figures Tab -- Centroid, Bounding Box and Rotation (Phase 7b)
@@ -135,7 +136,7 @@ let controller = null;   // AbortController of the active listeners
 // anySealed(ts): true when a layer of the chosen group is sealed (16 December). A sealed layer takes
 // turn, move and uniform size only, so its stretch squares are not drawn and not hit.
 export function anySealed(ts) {
-  return groupMembers(ts).some((i) => !!ts.figure.layers[i]?.sealed);
+  return groupMembers(ts).some((i) => ts.figure.layers[i]?.sealed || ts.figure.layers[i]?.kind === "container");
 } // end anySealed
 
 export function groupMembers(ts) {
@@ -474,11 +475,14 @@ export function activateCentroid(tabId, redraw) {
     // A corner of the box (S41): the layer is resized by the ratio of the
     // mouse's distance from the centroid now to its distance at the press.
     if (g && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
+      const layer=ts.figure.layers[ts.figure.activeLayer];
+      const center=layer.wedge?.pivot || g.center;
+      const starts=startsOf(ts);
+      if (layer.wedge) for(const i of siblings(ts.figure,layer)) starts.set(i,structuredClone(ts.figure.layers[i].transform));
       drag = {
         kind:   "size",
-        starts: startsOf(ts),
-        center: g.center,
-        d0:     Math.max(1, Math.hypot(m.x - g.center.x, m.y - g.center.y))
+        starts,center,
+        d0:     Math.max(1, Math.hypot(m.x - center.x, m.y - center.y))
       };
       return;
     }

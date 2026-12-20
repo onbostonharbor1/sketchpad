@@ -65,7 +65,7 @@ async function savedFigureGroups() {
   const cats = manifest.getRegistry("figures") || [];
   const out = [];
   cats.forEach((category, i) => {
-    const figures = (items[i] || []).map((e) => ({
+    const figures = (items[i] || []).filter(e => !e.catalog).map((e) => ({
       title: e.title || e.filename || e.path,
       path:  e.path,
       category
@@ -92,5 +92,5 @@ async function insertSavedFigure(tabId, category, path, title) {
     window.alert("Could not insert " + category + "/" + path + ".\n\n" + err.message);
     return;
   }
-  insertContainer(tabId, source, title);
+  try { insertContainer(tabId, source, title); } catch (err) { window.alert(err.message); }
 } // end insertSavedFigure

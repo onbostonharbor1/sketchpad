@@ -11,12 +11,20 @@
      drawVirtualPieces(entry)   draws each piece of breakApartPieces(entry)
                                 with its registry object's draw
    ============================================================ */
+import { drawCircularParabola } from "./drawRegular.js";
 import { hasBreakApart, breakApartPieces } from "./breakApart.js";
 
 /* drawVirtualPieces(entry): draws each break-apart piece of a Draw object. A piece is drawn by the registry
    object it names (key), with its own params and init(); a key that is not in the registry is skipped. */
 export function drawVirtualPieces(entry) {
   if (!hasBreakApart(entry)) return;
+  if (entry.id==="circularParabola" || entry.id==="circularParabolaMulti") {
+    const copies = entry.id==="circularParabola" ? [entry.elements.thing] : entry.elements;
+    copies.forEach((copy,i)=>{
+      for(let sector=0;sector<copy.numNodes;sector++) drawCircularParabola(copy,"copy"+i,sector);
+    });
+    return;
+  }
   for (const piece of breakApartPieces(entry)) {
     const base = window.drawRegistry?.[piece.key];
     if (!base || typeof base.draw !== "function") continue;

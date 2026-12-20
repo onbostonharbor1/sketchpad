@@ -134,7 +134,7 @@ export function greenAt(tabState, x, y, reach) {
   const figure = tabState.figure;
   let best = null, bestD = reach;
   for (const p of figure.points) {
-    if ((p.kind !== "anchored" && p.kind !== "box" && p.kind !== "magic") || weldOf(figure, p.n)) continue;   // C-weld: a box point is green too; magic points (19 December) too
+    if ((p.kind !== "anchored" && p.kind !== "envelope" && p.kind !== "box" && p.kind !== "magic") || weldOf(figure, p.n)) continue;   // C-weld: a box point is green too; magic points (19 December) too
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted || !layer.visible) continue;
     const d = Math.hypot(p.x - x, p.y - y);
@@ -350,6 +350,22 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     }
   }
 
+  // A retained local coordinate survives changes to the fan's point count.
+  if (!trial && !tabState.preview && !greenAt(tabState,x,y,GREEN_REACH) && !weldAt(tabState,x,y,WELD_REACH)) {
+    const c=tabState.crossingMarks?.marks.filter(m=>m.envelope===figure.activeLayer)
+      .map(m=>({m,d:Math.hypot(m.x-x,m.y-y)})).filter(h=>h.d<=setting("crossingMarkSize"))
+      .sort((a,b)=>a.d-b.d)[0]?.m;
+    if (c) {
+      rememberCopy(tabId,structuredClone(figure));
+      const local=inverseTransform(xformOf(c.envelope),c.x,c.y);
+      const p={n:figure.nextPoint++,kind:"envelope",layer:c.envelope,local,x:c.x,y:c.y};
+      figure.points.push(p);
+      tabState.selectedPoint=p.n;
+      redrawFigure(tabId);
+      return {ok:true,message:"Curve point retained. Right-click it with a Line end nearby to join.",at:c};
+    }
+  }
+
   // C-weld (17 December): a right-click on a container's box makes a box point there, which then acts as a green point.
   if (!trial && !weldAt(tabState, x, y, WELD_REACH) && !greenAt(tabState, x, y, GREEN_REACH)) makeBoxPointNear(tabState, x, y, WELD_REACH);
 
@@ -419,7 +435,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
       moveDiscOnto(tabId, point, at.x, at.y, { bend });
       refreshPoints(tabState);
-      createOrJoinWeld(figure, anchorN, point.n);
+      if (!createOrJoinWeld(figure, anchorN, point.n)) return null;
     }
     // A point at a Parabola's corner takes the corner's other handle in too, or
     // the weld would pull the object's own corner apart (cornerPartners).

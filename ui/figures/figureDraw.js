@@ -1,3 +1,4 @@
+import {drawGuides} from "/draw/drawGuides.js";
 import { outputsNails } from "./figureModel.js";
 /* figureDraw.js
    ============================================================
@@ -149,6 +150,7 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
     if (wasFinal && templateLayer) drawState.final = false;   // TP8: a template as lines, not points
     try {
       inst.update(inst.params);
+      if (!showAll && !exporting) drawGuides(inst,layer.transform);
       startClock(`Figure "${figure.name || tabId}", layer ${i + 1}`);   // time limit (drawState.js)
       inst.draw();
     } catch (err) {

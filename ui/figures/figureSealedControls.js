@@ -1,3 +1,4 @@
+import {siblings,resizeWedges} from "./figureWedges.js";
 /* figureSealedControls.js
    ============================================================
    Figures Tab -- the three sliders of a sealed template (16 December)
@@ -96,6 +97,13 @@ export function sealedControlsInfo(tabId, layerIndex) {
     draw()   {}
   };
 
+  if (layer.wedge) {
+    const p=layer.figure.layers[0].params;
+    for (const key of ["steps","color","lineWidth"]) {
+      parameters[key]=p[key];
+      entry.controls[key]={widget:"macro",type:key};
+    }
+  }
   return {
     drawRegistry: entry,
     parameters,
@@ -103,7 +111,22 @@ export function sealedControlsInfo(tabId, layerIndex) {
       const cur = ts.figure.layers[layerIndex];
       if (!cur || !cur.transform) return;
       commitArmedUndo(tabId, "sealed:" + layerIndex);   // the same undo step as the other controls
-      const snapshot = snapshotWeldMembers(ts.figure, layerIndex);
+      const targets = cur.wedge ? siblings(ts.figure,cur) : layerIndex;
+      const snapshot = snapshotWeldMembers(ts.figure, targets);
+      if (cur.wedge) {
+        for(const i of targets) {
+          const p=ts.figure.layers[i].figure.layers[0].params;
+          for(const key of ["steps","color","lineWidth"]) p[key]=parameters[key];
+        }
+        const ratio=(parameters.scale/100)/(cur.transform.scale || 1);
+        if (Math.abs(ratio-1)>1e-9) {
+          resizeWedges(ts.figure,cur,ratio);
+          parameters.translateX=cur.transform.tx;
+          parameters.translateY=cur.transform.ty;
+          setSliderShown("translateX",parameters.translateX);
+          setSliderShown("translateY",parameters.translateY);
+        }
+      }
       const old    = cur.transform;
       const turn   = parameters.rotate * Math.PI / 180;
       const size   = parameters.scale / 100;
@@ -132,7 +155,7 @@ export function sealedControlsInfo(tabId, layerIndex) {
       delete cur.transform.m;                          // no stretch on a sealed template
       redrawFigure(tabId);
       refreshInteractor();   // the red handles move with the shape while a slider runs
-      propagateAfterChange(tabId, layerIndex, snapshot);
+      propagateAfterChange(tabId, targets, snapshot);
     },
     onParamChange: () => {}
   };

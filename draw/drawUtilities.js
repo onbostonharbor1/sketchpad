@@ -113,6 +113,7 @@ export function drawManyParabs(thing, parabs) {
 /* drawParabs: draws the stitch lines of each parabola, leaving out the last thing.truncate lines. */
 function drawParabs(thing, parabs) {
   for (let parab of parabs) {
+    const firstEnd = drawState.collect?.length;
    if (parab.length == 3) parab.splice(1, 0, parab[1]);
     for (let j = 0; j < parab.length-thing.truncate; j++) {
       let start = parab[j].start;
@@ -123,6 +124,7 @@ function drawParabs(thing, parabs) {
         printCircNum(end);
       }
     }
+    noteFan(firstEnd);
   }
 }
 
@@ -283,13 +285,23 @@ function drawManyLines(s) {
 
 
 /* drawLines: draws each Line of a list; with close, also joins the last line's end to the first line's start. */
+// Only successive strings in the same stitched fan bound the curve.
+// Store endpoint ranges, never compare every pair of interior strings.
+function noteFan(start) {
+  const ends = drawState.collect;
+  if (ends && start !== undefined && ends.length-start >= 4)
+    (ends.fans ||= []).push([start,ends.length]);
+}
+
 function drawLines(thing, lines, close = false) {
+    const firstEnd = drawState.collect?.length;
     const { color, lineWidth } = thing;
 
     for (let i = 0; i < lines.length; i++) {
         drawLine(lines[i].start, lines[i].end, color, lineWidth);
     }
 
+    noteFan(firstEnd);
     if (close && lines.length > 1) {
         const first = lines[0].start;
         const last  = lines[lines.length - 1].end;

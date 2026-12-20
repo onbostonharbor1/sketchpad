@@ -39,13 +39,13 @@ window.drawRegistry_rectangle = {
   },
 
   controls: {
-    steps:     { widget: "range", min: 1, max: 60, step: 1, label: "Steps" },
+    steps: { widget: "macro", type: "steps", min: 1, max: 60, step: 1 },
     divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
     rotate:    { widget: "range", min: -180, max: 180, step: 1, label: "Rotation (°)" },
     rectangular: { widget: "checkbox", label: "Rect.", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", disabledWhen: { key: "rectangular", value: false } },
-    color:     { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line width" }
+    color: { widget: "macro", type: "color" },
+    lineWidth: { widget: "macro", type: "lineWidth" }
   },
 
   // this.turnedTo: the angle the corners are drawn at, so a move of the Rotation

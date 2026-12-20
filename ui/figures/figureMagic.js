@@ -164,6 +164,28 @@ function crossingPair(state, c) {
   return pair;
 }
 
+// Strict interior intersections of adjacent strings. Exclude coincident
+// endpoints and parallel lines. Only the selected object's fan is marked.
+export function envelopeMarks(ts) {
+  const layer=ts.figure.activeLayer, source=ts.figure.layers[layer];
+  if (!source?.visible || source.role!=="stitch" || source.kind==="container") return [];
+  const ends=ts.instances[layer]?.stitchEnds;
+  const marks=[];
+  for (const [first,end] of ends?.fans || []) {
+    for(let j=first;j+3<end;j+=2) {
+      const a=ends[j], b=ends[j+1], c=ends[j+2], d=ends[j+3];
+      const x=b.x-a.x,y=b.y-a.y,u=d.x-c.x,v=d.y-c.y;
+      const det=x*v-y*u;
+      if(Math.abs(det)<1e-9) continue;
+      const t=((c.x-a.x)*v-(c.y-a.y)*u)/det;
+      const h=((c.x-a.x)*y-(c.y-a.y)*x)/det;
+      if(t>1e-7 && t<1-1e-7 && h>1e-7 && h<1-1e-7)
+        marks.push({x:a.x+t*x,y:a.y+t*y,envelope:layer,ok:true});
+    }
+  }
+  return marks;
+}
+
 function workOutMarks(tabId) {
   const tabState = uiState.figures.tabs[tabId];
   const marks = [];
@@ -182,6 +204,10 @@ function workOutMarks(tabId) {
     }
   } finally {
     tabState.tryingMarks = false;
+  }
+  for(const c of envelopeMarks(tabState)) {
+    if (!tabState.figure.points.some(p=>p.layer===c.envelope && Math.hypot(p.x-c.x,p.y-c.y)<1e-5))
+      marks.push(c);
   }
   return marks;
 } // end workOutMarks

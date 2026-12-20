@@ -99,6 +99,11 @@ export async function saveFigure(payload = {}) {
   } else {
     manifest.push({ filename: name, path: fileName, title: name, status: "new" });
   }
+  if (root === "figures") {
+    const listing = entry || manifest[manifest.length-1];
+    if (figure.catalog === true) listing.catalog = true;
+    else delete listing.catalog;
+  }
   writeFileAtomicSync(figurePath, JSON.stringify(figure, null, 2) + "\n", "utf8");
   let metadataWarning;
   try { writeJsonFileSync(manifestPath, manifest); }

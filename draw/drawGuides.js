@@ -17,7 +17,7 @@
    ============================================================ */
 
 import { createNodes }  from "./createNodes.js";
-import { drawLine }     from "./drawUtilities.js";
+import {linearOf} from "./drawTransform.js";
 
 const GUIDE_GREY = "#999999";
 
@@ -33,32 +33,63 @@ function guideKinds(entry) {
 } // end guideKinds
 
 /* drawGuides(entry): draws every guide the object has switched on. */
-export function drawGuides(entry) {
-  for (const { key, kind } of guideKinds(entry)) {
-    if (!entry.params[key]) continue;
-    if (kind === "bisector") drawBisectors(entry);
-  }
-} // end drawGuides
-
-/* drawBisectors(entry): one line from the centre through the middle of each wedge. */
-function drawBisectors(entry) {
-  if (!hasCentre(entry)) return;    // no centre, no bisector
-  const thing = entry.elements?.thing;
-  if (!thing) return;
-  const c     = centreOf(entry);
-  const nodes = createNodes(thing);
+export function drawGuides(entry, transform = null) {
+  const selected = new Set([entry.params.guides || []].flat());
+  for(const {key,kind} of guideKinds(entry)) if(entry.params[key]) selected.add(kind);
+  if (!selected.size) return;
+  const thing=entry.elements?.thing;
+  const c=entry.params.points?.[0] || entry.params.midpoint;
+  if (!c || !thing?.numNodes || !thing.ellipse) return;
+  const nodes=createNodes(thing);
   if (!nodes.length) return;
-  let total = 0;
-  for (const n of nodes) total += Math.hypot(n.x - c.x, n.y - c.y);
-  const radius = total / nodes.length;
-  for (let k = 0; k < nodes.length; k++) {
-    const a = Math.atan2(nodes[k].y - c.y, nodes[k].x - c.x);
-    const next = nodes[(k + 1) % nodes.length];
-    let b = Math.atan2(next.y - c.y, next.x - c.x);
-    if (b <= a) b += 2 * Math.PI;                    // the wedge runs anticlockwise from a to b
-    const mid = (a + b) / 2;
-    drawLine({ x: c.x, y: c.y }, { x: c.x + radius * Math.cos(mid), y: c.y + radius * Math.sin(mid) }, GUIDE_GREY);
-  }
-} // end drawBisectors
+  // Draw construction backgrounds directly. The stitch recorder and solver
+  // must never see their edges, bounds or virtual attachment points.
+  const g=window.drawCanvas.getContext("2d");
+  const m=linearOf(transform);
+  g.save();
+  try {
+    g.transform(m.a,m.b,m.c,m.d,transform?.tx || 0,transform?.ty || 0);
+    g.beginPath();
+    const edge=(a,b)=>{g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);};
+    const r=Math.max(...nodes.map(p=>Math.hypot(p.x-c.x,p.y-c.y)));
+    for (const [i,a] of nodes.entries()) {
+      const b=nodes[(i+1)%nodes.length];
+      if(selected.has("outline")) edge(a,b);
+      if(selected.has("spokes")) edge(c,a);
+      if(selected.has("bisector")) {
+        const x=(a.x+b.x)/2-c.x,y=(a.y+b.y)/2-c.y,k=r/(Math.hypot(x,y)||1);
+        edge(c,{x:c.x+x*k,y:c.y+y*k});
+      }
+    }
+    if(selected.has("circle")) {g.moveTo(c.x+r,c.y);g.arc(c.x,c.y,r,0,2*Math.PI);}
+    if(selected.has("axes")) {
+      edge({x:c.x-r,y:c.y},{x:c.x+r,y:c.y});
+      edge({x:c.x,y:c.y-r},{x:c.x,y:c.y+r});
+    }
+    g.strokeStyle=GUIDE_GREY; g.lineWidth=1; g.stroke();
+  } finally { g.restore(); }
+}
 
-// end drawGuides.js
+// A single selection saves a string. Additional deliberate choices save an array.
+export function guideControls(info,host) {
+  const entry=info.drawRegistry;
+  if (!entry?.elements?.thing?.numNodes || !entry.elements.thing.ellipse || !host) return;
+  const group=document.createElement("details");
+  group.innerHTML="<summary>Background guides</summary>";
+  const selected=new Set([entry.params.guides || []].flat());
+  for(const kind of ["spokes","outline","circle","axes","bisector"]) {
+    if(kind==="bisector" && entry.controls?.guide) continue;
+    const label=document.createElement("label"),box=document.createElement("input");
+    label.style.display="block";box.type="checkbox";box.checked=selected.has(kind);
+    box.onchange=()=>{
+      if(box.checked)selected.add(kind);else selected.delete(kind);
+      if(!selected.size)delete entry.params.guides;
+      else entry.params.guides=selected.size===1?[...selected][0]:[...selected];
+      info.onParamChange?.("guides",entry.params.guides);
+      info.redrawHandler();
+    };
+    label.append(box," "+kind);
+    group.append(label);
+  }
+  host.append(group);
+}

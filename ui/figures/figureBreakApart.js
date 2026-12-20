@@ -1,3 +1,5 @@
+import { makeWedges, appendWedges } from "./figureWedges.js";
+import { redrawFigure } from "./figureDraw.js";
 /* figureBreakApart.js
    ============================================================
    Figures Tab -- Break Apart (Phase 7c)
@@ -62,11 +64,16 @@ export function breakApartLayer(tabId) {
   const index  = figure.activeLayer;
   const layer  = figure.layers[index];
   const instance = ts.instances[index];
-  const pieces = breakApartPieces(instance);
+  let wedges;
+  if (["circularParabola","circularParabolaMulti"].includes(layer.id)) {
+    try { wedges=makeWedges(ts,index); }
+    catch (error) { window.alert(error.message); return; }
+  }
+  const pieces = wedges ? [] : breakApartPieces(instance);
   // Item 2 (13 December): an object with a centre gets its centre template (bisectors) as a guide layer, welded
   // invisibly to the centre point. The guide's only weld end is its centre handle (weldEnds).
   // An object with no ellipse settings (a regular polygon, 17 December) has no nodes to make, so it gets no bisector guide.
-  if (hasCentre(instance) && instance.elements && instance.elements.thing) {
+  if (!wedges && hasCentre(instance) && instance.elements && instance.elements.thing) {
     const c = centreOf(instance);
     const nodes = createNodes(instance.elements.thing);
     pieces.push({
@@ -94,6 +101,11 @@ export function breakApartLayer(tabId) {
 
     // insertLayer copies the transform ({ ...transform }), so the pieces
     // can later be moved without moving each other or the hidden original.
+    if (wedges) {
+      appendWedges(ts,wedges);
+      redrawFigure(tabId);
+      return;
+    }
     const made = [];
     for (const piece of pieces) {
       insertLayer(tabId, piece.key, { params: piece.params, transform: layer.transform, role: piece.role || null });

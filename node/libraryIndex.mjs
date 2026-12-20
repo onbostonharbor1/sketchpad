@@ -94,7 +94,7 @@ export function itemsOf(folderAbs, kind) {
     used.add(entry.path);
   }
   for (const name of files.filter((f) => !used.has(f)).sort((a, b) => a.localeCompare(b))) {
-    out.push({ filename: name.replace(/\.[^.]+$/, ""), path: name, title: name });
+    out.push({ filename: name.replace(/\.[^.]+$/, ""), path: name, title: name, status: "new" });
   }
   return out;
 } // end itemsOf

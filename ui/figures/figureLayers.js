@@ -1,3 +1,4 @@
+import { checkDepth } from "./figureModel.js";
 /* figureLayers.js
    ============================================================
    Figures Tab -- Layers: Insert, Rebuild, Select, Delete, Show/Hide
@@ -255,6 +256,7 @@ export function insertContainer(tabId, source, name) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) throw new Error("insertContainer: no figure for " + tabId);
   if (!source || !Array.isArray(source.layers)) throw new Error("insertContainer: the source is not a figure");
+  checkDepth(source, (tabState.editors?.length || 0) + 1);
   rememberForUndo(tabId);
 
   const figure   = tabState.figure;

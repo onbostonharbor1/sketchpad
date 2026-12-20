@@ -21,6 +21,17 @@
    ============================================================ */
 
 import path from "node:path";
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+const heading = readFileSync(path.resolve("docs/BUILD_CHANGES.md"), "utf8")
+  .match(/^## (\d{4}-\d{2}-\d{2}) · .+ · Build (\d+)/m);
+if (!heading) throw new Error("Missing build heading in docs/BUILD_CHANGES.md");
+const stamp = {
+  number: Number(heading[2]),
+  date: new Date(heading[1]).toLocaleDateString("en-GB", {dateStyle:"long", timeZone:"UTC"})
+};
+let branch = "unversioned";
+try { branch=execFileSync("git",["branch","--show-current"],{encoding:"utf8",stdio:["ignore","pipe","ignore"]}).trim() || "detached"; } catch { /* Static source archive. */ }
 
 const SERVICE = "http://127.0.0.1:" + (process.env.SKETCHPAD_PORT || 5174);
 
@@ -48,6 +59,7 @@ const keepPageOnContentChange = {
 };
 
 export default {
+  define: {__SKETCHPAD_BUILD__:JSON.stringify({...stamp, branch})},
   plugins: [keepPageOnContentChange],
   server: {
     allowedHosts: [".app.github.dev"],

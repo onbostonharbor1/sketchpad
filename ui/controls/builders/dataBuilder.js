@@ -51,7 +51,7 @@ export function buildDrawParameterData(tabState) {
 
     return {
       key: key,                         // parameter identifier
-      label: def.label || key,          // UI label text
+      label: ({"Draw X":"Width","Draw Y":"Height"})[def.label] || def.label || key,          // UI label text
       widget: widgetType,
       isInterface: isInterface,         // FLAG: Render in interface area
       min: def.min ?? null,             // numeric constraints
@@ -122,7 +122,7 @@ export function buildScriptParameterData(sourceInfo) {
 
     const item = {
       key: key,                         // parameter identifier
-      label: def.label || key,          // UI label
+      label: ({"Draw X":"Width","Draw Y":"Height"})[def.label] || def.label || key,          // UI label
       widget: widgetType,
       isInterface: isInterface,
       min: def.min ?? null,

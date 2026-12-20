@@ -1,3 +1,4 @@
+import { checkDepth } from "./figureModel.js";
 /* figureTemplateCatalog.js
    ============================================================
    Figures Tab -- The Template Catalog (TP6 and TP10, Barry 9 December)
@@ -106,6 +107,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
     const res = await fetch("/templates/" + encodeURIComponent(category) + "/" + encodeURIComponent(path), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     source = await res.json();
+    checkDepth(source, ts.editors?.length || 0);
     if (!Array.isArray(source?.layers)) throw new Error("the file is not a template");
   } catch (err) {
     reportError("Inserting template " + category + "/" + path, err, "file:/templates/" + category + "/" + path);

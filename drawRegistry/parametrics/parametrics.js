@@ -61,8 +61,8 @@ window.drawRegistry_parametrics = {
     },
 
     controls: {
-        color:     { widget: "color", label: "Color" },
-        lineWidth: { widget: "range", min: 0.5, max: 5, step: 0.5, label: "Line width" },
+        color: { widget: "macro", type: "color" },
+        lineWidth: { widget: "macro", type: "lineWidth" },
         depth:     { widget: "range", min: 0.1, max: 1.5, step: 0.1, label: "Inner Scale" },
         sharpness: { widget: "range", min: 1,   max: 31,   step: 2,   label: "Pointy-ness" }, // Odd steps only
 

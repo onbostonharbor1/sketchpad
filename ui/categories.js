@@ -130,6 +130,22 @@ export function renderCategories(targetId, descriptor) {
     return 0;
   });
 
+  // Resolve history against current descriptors so stale or archived items cannot be opened.
+  const historyKey = "sketchpad.recent." + uiState.activeTab;
+  const historyEnabled = targetId === "text" && uiState.activeTab !== "home";
+  const byId = new Map();
+  const identity = (title,item) => item.badgeKey || JSON.stringify([title,item.name]);
+  for (const frame of frames) for (const item of frame.items) byId.set(identity(frame.title,item),item);
+  const recentIds = () => {
+    try { const ids=JSON.parse(localStorage.getItem(historyKey)); return Array.isArray(ids)?ids:[]; }
+    catch { return []; }
+  };
+  const recent = { title:"Recent", sortItems:false, items:[] };
+  if (historyEnabled) {
+    recent.items=recentIds().map(id=>byId.get(id)).filter(Boolean);
+    if (recent.items.length) frames.unshift(recent);
+  }
+
   // Render each category frame
   frames.forEach((frameDesc) => {
 
@@ -214,6 +230,11 @@ export function renderCategories(targetId, descriptor) {
 
       itemEl.addEventListener("click", () => {
         setActiveItem(targetId, itemDesc.name);
+        if (historyEnabled) {
+          const id = [...byId].find(([,item])=>item===itemDesc)?.[0];
+          if (id) try { localStorage.setItem(historyKey,JSON.stringify([id,...recentIds().filter(x=>x!==id)].slice(0,12))); }
+          catch { /* Browsing still works when storage is disabled. */ }
+        }
         itemDesc.onClick();
       });
 

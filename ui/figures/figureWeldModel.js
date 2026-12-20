@@ -67,6 +67,9 @@ export function createOrJoinWeld(figure, nA, nB) {
   const pa = pointByN(figure, nA);
   const pb = pointByN(figure, nB);
   if (!pa || !pb) return null;
+  // Wedges may meet visually but never share a weld, even via a third member.
+  const members=[pa,pb,...(weldOf(figure,nA)?.members||[]),...(weldOf(figure,nB)?.members||[])];
+  if (new Set(members.filter(m=>figure.layers?.[m.layer]?.wedge).map(m=>m.layer)).size>1) return null;
 
   const wa = weldOf(figure, nA);
   const wb = weldOf(figure, nB);

@@ -30,9 +30,9 @@ window.drawRegistry_circularParabolaMulti = {
     controls: {
         radius:    { widget: "range", min: 50,  max: 300, step: 5,   label: "Parabola Size" },
         numNodes:  { widget: "range", min: 3,   max: 8,  step: 1,    label: "Petals" },
-        steps:     { widget: "range", min: 10,  max: 35,  step: 1,   label: "Steps" },
-        color:     { widget: "color",                          label: "Color" },
-        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" }
+        steps: { widget: "macro", type: "steps", min: 10,  max: 35,  step: 1 },
+        color: { widget: "macro", type: "color" },
+        lineWidth: { widget: "macro", type: "lineWidth" }
     },
 
     init() {
@@ -105,7 +105,11 @@ window.drawRegistry_circularParabolaMulti = {
     },
 
     draw() {
-        this.elements.forEach((stitch, c) => drawCircularParabola(stitch, "copy" + c));
+        if (this.params.sector != null) {
+        drawCircularParabola(this.elements[this.params.copyIndex], "", this.params.sector);
+        return;
+    }
+    this.elements.forEach((stitch, c) => drawCircularParabola(stitch, "copy" + c));
     },
 
 };

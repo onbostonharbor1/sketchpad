@@ -3,7 +3,6 @@
 export function installCanvasView() {
   const host = document.getElementById("sketchpad-container");
   const stack = document.getElementById("sketchpad-stack");
-  const panel = document.getElementById("control");
   const tools = document.createElement("div");
   tools.className = "canvas-view-tools";
   host.append(tools);
@@ -26,7 +25,6 @@ export function installCanvasView() {
     tools.append(b);
     return b;
   }
-  button("Panel","Show or hide controls",() => panel.classList.toggle("collapsed-controls"));
   button("−","Zoom out",() => zoom = Math.max(.5,zoom/1.25));
   button("+","Zoom in",() => zoom = Math.min(8,zoom*1.25));
   button("Fit","Reset zoom and pan",() => { zoom = 1; x = y = 0; });
@@ -49,7 +47,6 @@ export function installCanvasView() {
   host.addEventListener("lostpointercapture",() => { drag = null; });
   // Do not strand the controls on other tabs when the canvas is hidden.
   document.getElementById("tabs").addEventListener("click", () => {
-    panel.classList.remove("collapsed-controls");
     host.classList.remove("pan-mode");
     pan.setAttribute("aria-pressed","false");
     drag = null;

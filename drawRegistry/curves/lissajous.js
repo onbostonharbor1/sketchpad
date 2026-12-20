@@ -46,7 +46,7 @@ window.drawRegistry_lissajous = {
 
   controls: {
     size:      { widget: "range", min: 20, max: 400, step: 5, label: "Size" },
-    steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Steps" },
+    steps: { widget: "macro", type: "steps", min: 3, max: 400, step: 1 },
     spacing:   "group",                  // Spacing and Closest at (ui/controls/builders/conventions.js)
     outline:   { widget: "checkbox", label: "Outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
@@ -56,7 +56,7 @@ window.drawRegistry_lissajous = {
     b: { widget: "range", min: 1, max: 9, step: 1, label: "b" },
     phase: { widget: "range", min: 0, max: 180, step: 5, label: "Phase" },
     color:     { widget: "colorPicker", label: "Color" },
-    lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line wid." }
+    lineWidth: { widget: "macro", type: "lineWidth" }
   },
 
   /* init: the two handles, from the midpoint and the size, if not set yet. */

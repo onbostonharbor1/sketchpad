@@ -74,8 +74,12 @@ export function drawWeldMarks(tabState) {
     ctx.stroke();
     if (broken) {
       ctx.beginPath();
-      ctx.moveTo(at.x - r * 0.7, at.y);
-      ctx.lineTo(at.x + r * 0.7, at.y);
+      ctx.rect(at.x-r*.5,at.y, r, r*.55);
+      ctx.moveTo(at.x-r*.36,at.y);
+      ctx.lineTo(at.x-r*.36,at.y-r*.3);
+      ctx.arc(at.x,at.y-r*.3,r*.36,Math.PI,2*Math.PI);
+      ctx.moveTo(at.x+r*.4,at.y-r*.16);
+      ctx.lineTo(at.x+r*.7,at.y-r*.4);
       ctx.lineWidth = 2;
       ctx.strokeStyle = "white";
       ctx.stroke();

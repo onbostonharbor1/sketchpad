@@ -149,7 +149,7 @@ export function getLayerMenuItems(tabId) {
   ];
   if (isTemplateLayer(layer)) items.push(sealedItem);
   // Containers (17 December, stage 5): enter one to change what is inside it; leave to come back out.
-  if (layer && layer.kind === "container") {
+  if (layer && layer.kind === "container" && !layer.wedge) {
     items.push({ label: "Enter container", tooltip: "Opens this container's contents for editing. Leave brings you back out.",
                  onClick: () => enterContainer(tabId, layerIndex) });
   }

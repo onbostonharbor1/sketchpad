@@ -1,3 +1,4 @@
+import { guideControls } from "/draw/drawGuides.js";
 /* controls/controlsCore.js
    ============================================================
    PARAMETER CONTROLS - CORE MODULE
@@ -113,6 +114,7 @@ export function buildParameterControls(
 
   if (render) {
     renderParameterControls(sourceInfo, controlData, targetTabId);
+    if(targetTabId==="tab-draw") guideControls(sourceInfo,document.getElementById("action"));
   }
 
   return controlData;

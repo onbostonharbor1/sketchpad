@@ -74,18 +74,19 @@ function insertGroups() {
 
 /* addCells: one picture button per object into grid, each picture size pixels square.
    Clicking inserts it and closes the panel. */
-function addCells(grid, objects, tabId, size) {
+export function addCells(grid, objects, tabId, size, choose = key => insertLayer(tabId,key)) {
   for (const obj of objects) {
     const cell = document.createElement("button");
     cell.type = "button";
     cell.className = "insert-cell";
     cell.dataset.key = obj.key;
     cell.title = obj.name;
+    cell.setAttribute("aria-label",obj.name);
     cell.style.cssText = "width:" + (size + 8) + "px; height:" + (size + 8) + "px; padding:2px; background:#fff; border:1px solid #999; cursor:pointer;";
 
     const img = document.createElement("img");
     previewThumbnail(img);
-    img.src = drawThumb(obj.key);
+    const src = obj.src ?? drawThumb(obj.key);
     img.width = size; img.height = size;
     img.alt = obj.name;
     // No picture yet: show the name in the picture's place.
@@ -97,9 +98,10 @@ function addCells(grid, objects, tabId, size) {
     };
     // The name shows as a mouseover (cell.title), not as a label beneath the picture (worklist item 5).
     cell.appendChild(img);
+    if (src) img.src = src; else img.onerror();
 
     cell.onclick = () => {
-      insertLayer(tabId, obj.key);
+      choose(obj.key);
       hideOffcanvas();
     };
     grid.appendChild(cell);

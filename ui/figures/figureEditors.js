@@ -47,7 +47,7 @@ export function enterContainer(tabId, index) {
   if (!tabState || !tabState.figure) return false;
   const figure = tabState.figure;
   const layer  = figure.layers[index];
-  if (!layer || layer.kind !== "container" || layer.deleted || !layer.figure) return false;
+  if (!layer || layer.wedge || layer.kind !== "container" || layer.deleted || !layer.figure) return false;
 
   if (!tabState.editors) tabState.editors = [];
   // The welded points on the container's box, before the edit (worklist item 4): leaving settles the welds from these.

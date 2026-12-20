@@ -15,18 +15,13 @@
     "title": "Get Equation of Line"
   },
   {
-    "filename": "inchesToPixels",
-    "path": "inchesToPixels.js",
-    "title": "Inches To Pixels"
-  },
-  {
-    "filename": "setCanvasSize",
-    "path": "setCanvasSize.js",
-    "title": "setCanvasSize.js"
-  },
-  {
     "filename": "ShowLogs",
     "path": "showLogs.js",
     "title": "Show Logs"
+  },
+  {
+    "filename": "controlMacroDefaults",
+    "path": "controlMacroDefaults.js",
+    "title": "Control Macro Defaults"
   }
 ]

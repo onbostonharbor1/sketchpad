@@ -31,7 +31,11 @@ export const CONVENTIONS = {
   guide: { widget: "checkbox", label: "Bisector guide", default: false },
   rigid: { widget: "checkbox", label: "Rigid slide", default: true },
   guides: { widget: "checkbox", label: "Guides", default: false },
-  lineWidth:  { widget: "range",  label: "Line width", min: 0.5, max: 10,  step: 0.5, default: 1 },
+  lineWidth:  { widget: "range",  label: "Line wid.", min: 0.25, max: 3, step: 0.25, default: 1 },
+  opacity:    { widget:"range", label:"Opacity", min:0,max:1,step:0.05,default:1 },
+  size:       { widget:"range", label:"Size", min:0.1,max:4,step:0.1,default:1 },
+  shorten:    { widget:"range", label:"Shorten", min:0,max:30,step:1,default:0 },
+  truncate:   { widget:"range", label:"Truncate", min:0,max:100,step:1,default:0 },
   color:      { widget: "color",  label: "Color",                                    default: "#0000ff" },
   color2:     { widget: "color",  label: "Color 2",                                  default: "#ff0000" },   // a second colour
   alpha:      { widget: "range",  label: "Transparency", min: 0, max: 1,   step: 0.05, default: 1 },
@@ -49,6 +53,25 @@ export const CONVENTIONS = {
   spacingStrength: { widget: "range", label: "Spacing",        min: 0, max: 0.9, step: 0.05, default: 0 },
   spacingCentre:   { widget: "range", label: "Closest at (°)", min: 0, max: 360, step: 5,    default: 180 }
 };
+
+// Only parameter values can be persisted. Schema metadata stays under code control.
+export const factory = structuredClone(CONVENTIONS);
+export const macros = ["lineWidth","steps","color","opacity","rotation","size","shorten","truncate"];
+
+export function applyMacro(name, values = {}) {
+  if (!macros.includes(name)) throw new Error("Unknown macro");
+  const next = {...factory[name]};
+  for (const key of ["min","max","step","default"]) {
+    if (key in next && values[key] !== undefined) next[key] = values[key];
+  }
+  if (next.widget === "range") {
+    if (![next.min,next.max,next.step,next.default].every(Number.isFinite) ||
+        next.min >= next.max || next.step <= 0 || next.default < next.min || next.default > next.max ||
+        (name === "steps" && (next.min < 1 || ![next.min,next.max,next.step,next.default].every(Number.isInteger))) ||
+        (["size","lineWidth"].includes(name) && next.min <= 0)) throw new Error("Check the range, step and default for "+name);
+  } else if (!/^#[0-9a-f]{6}$/i.test(next.default)) throw new Error("Invalid colour");
+  CONVENTIONS[name] = next;
+}
 
 export const GROUPS = {
   style:   ["color", "lineWidth", "alpha"],
@@ -71,9 +94,9 @@ export function expandSchema(schema) {
   const out = {};
   for (const [key, def] of Object.entries(schema || {})) {
     if (def?.widget === "macro") {
-      const { widget, type, ...overrides } = def;
+      const { widget, type, overrides: explicit, ...overrides } = def;
       if (!Object.hasOwn(CONVENTIONS, type)) throw new Error("Unknown control macro " + type);
-      out[key] = { ...CONVENTIONS[type], ...overrides };
+      out[key] = { ...CONVENTIONS[type], ...overrides, ...explicit };
       continue;
     }
     if (def === "group" && GROUPS[key]) {

@@ -1,3 +1,4 @@
+import { uiState } from "/ui/uiState.js";
 /* figuresDisplay.js
    ============================================================
    Figures Tab -- Category Loading and Figure Display
@@ -48,7 +49,9 @@ import { figureThumb }         from "/ui/thumbnailSettings.js";
    this function (not the browser) until the answer arrives, so the
    code reads top to bottom like ordinary sequential code.
    ============================================================ */
-export async function loadFiguresCategories() {
+let generation = 0;
+export async function loadFiguresCategories(catalog = false) {
+  const request = ++generation;
 
   try {
     const res = await fetch("/figures/directoryRegistry.json");
@@ -72,6 +75,7 @@ export async function loadFiguresCategories() {
         const items    = [];
 
         for (const fig of manifest) {
+          if (!!fig.catalog !== catalog) continue;
           const { title, filename } = fig;       // copies fig.title and fig.filename into two names
           const fileName = fig.path || (filename + ".json");
           items.push({
@@ -86,14 +90,17 @@ export async function loadFiguresCategories() {
           });
         }
 
-        categories.push({ title: categoryName, items });
+        if (items.length) categories.push({ title: categoryName, items });
 
       } catch (err) {
         console.warn(`Failed to load manifest for ${categoryName}`, err);
       }
     }
 
-    if (categories.length === 0) {
+    if (request !== generation || uiState.activeTab !== "figures") return;
+    if (catalog && !categories.length) {
+      document.getElementById("text").textContent = "Select Add to Catalog in Figures Commands and save a Figure to list it here.";
+    } else if (categories.length === 0) {
       document.getElementById("text").innerHTML =
         "<p style='padding:12px'>No saved figures yet. " +
         "Use Create Figure to start one.</p>";

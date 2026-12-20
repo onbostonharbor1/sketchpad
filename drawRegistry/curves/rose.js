@@ -44,7 +44,7 @@ window.drawRegistry_rose = {
 
   controls: {
     size:      { widget: "range", min: 20, max: 400, step: 5, label: "Size" },
-    steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Steps" },
+    steps: { widget: "macro", type: "steps", min: 3, max: 400, step: 1 },
     spacing:   "group",                  // Spacing and Closest at (ui/controls/builders/conventions.js)
     outline:   { widget: "checkbox", label: "Outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
@@ -52,7 +52,7 @@ window.drawRegistry_rose = {
     factor:    { widget: "range", min: -10, max: 10, step: 0.1, label: "Factor", belongsToGroup: "timesTable" },
     k: { widget: "range", min: 0, max: 12, step: 1, label: "Petals (k)" },
     color:     { widget: "colorPicker", label: "Color" },
-    lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line wid." }
+    lineWidth: { widget: "macro", type: "lineWidth" }
   },
 
   /* init: the two handles, from the midpoint and the size, if not set yet. */

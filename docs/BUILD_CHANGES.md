@@ -4,6 +4,15 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 503
+
+- Use tinted raised buttons, always-visible controls and matching Insert ... and Template panels.
+- Add Catalog membership, recent references, Figure comparison and a grouped Show toolbar.
+- Add shared control defaults, optional background guides and 300 DPI conversion in Settings.
+- Preserve curved wedges across every copy, scale about the original centre and limit nesting to eight.
+- Retain envelope weld positions when Steps changes and show broken locks on incompatible moves.
+- Settings reads this latest build heading at startup. Add a dated heading for each new build.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 27
 
 - Fit the canvas and overlays together. Add zoom, pan, Fit and a collapsible controls panel.

@@ -1,3 +1,4 @@
+import { applyMacro, macros, factory, CONVENTIONS } from "./controls/builders/conventions.js";
 /* ui/settings.js
    ============================================================
    Settings (S11, Barry, 8 December 2026)
@@ -206,6 +207,10 @@ export async function loadSettings() {
   } catch (err) {
     values = {};
   }
+  for (const name of macros) {
+    try { applyMacro(name, JSON.parse(values.Macros?.[name] || "{}")); }
+    catch { applyMacro(name); }
+  }
   uiState.settings = {};
   for (const [key, value] of Object.entries(flatten(values))) if (BY_KEY.has(key)) uiState.settings[key] = value;
   for (const key of BY_KEY.keys()) applyOne(key);
@@ -234,9 +239,21 @@ export async function resetSetting(key) {
 } // end resetSetting
 
 
+// Revert the live table if the service rejects a save.
+export async function saveMacro(name, values) {
+  const previous = CONVENTIONS[name];
+  applyMacro(name, values);
+  try { await writeFile(); }
+  catch (err) { CONVENTIONS[name]=previous; throw err; }
+}
+
 /* writeFile: the changed settings, grouped as on the page, to utilities/settings.json. */
 async function writeFile() {
   const grouped = {};
+  for (const name of macros) {
+    const changes = Object.fromEntries(Object.entries(CONVENTIONS[name]).filter(([k,v])=>factory[name][k]!==v));
+    if (Object.keys(changes).length) (grouped.Macros ||= {})[name] = JSON.stringify(changes);
+  }
   for (const group of SETTINGS) {
     const inGroup = {};
     for (const item of group.items) if (uiState.settings[item.key] !== undefined) inGroup[item.key] = uiState.settings[item.key];

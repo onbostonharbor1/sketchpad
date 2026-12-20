@@ -227,7 +227,7 @@ export function renderLayerPanel(tabId) {
   const active = instances[figure.activeLayer];
 
   if (!active) {
-    action.textContent = "Use Insert Object, Line or Parabola to begin.";
+    action.textContent = "Use Insert ..., Line or Parabola to begin.";
   } else {
     // A slider or tick box change: the layer's welded points are noted just
     // before the redraw moves them, and anything welded to them follows

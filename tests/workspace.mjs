@@ -70,7 +70,7 @@ try {
   await page.locator('.figure-layer-row[data-layer="0"]').press("Enter");
   await page.waitForSelector('.figure-layer-row[data-layer="0"][aria-pressed="true"]');
   await page.setViewportSize({width:768,height:768});
-  await tool("Panel");
+  assert.equal(await page.locator(".canvas-view-tools").getByText("Panel").count(),0);
   await tool("Fit");
   const box = await canvas.boundingBox();
   assert.ok(box.x+box.width <= 769 && box.y+box.height <= 769);
@@ -87,7 +87,7 @@ try {
   const r = await canvas.boundingBox();
   assert.ok(Math.abs(r.width-box.width)<1 && Math.abs(r.x-box.x)<1);
   assert.deepEqual(await geometry(),start);
-  console.log("Layer keyboard selection, fit, panel, zoom and pan preserve geometry");
+  console.log("Layer keyboard selection, fit, zoom and pan preserve geometry");
 
   await page.mouse.click(r.x+r.width/4,r.y+r.height/4,{button:"right"});
   const weld = await page.evaluate(() => {
@@ -96,7 +96,6 @@ try {
   });
   assert.deepEqual(weld,[.5,.5]);
   assert.deepEqual(await geometry(),start);
-  await tool("Panel");
   await page.locator(".figure-document-tools").getByText("Nails").click();
   await page.locator("dialog canvas").waitFor();
   assert.match(await page.locator("dialog[open]").textContent(),/4 nails/);

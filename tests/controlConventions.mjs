@@ -31,12 +31,12 @@ test("explicit macros expand without mutating the shared table", () => {
 test("a name alone gets the whole control", () => {
   const s = C.expandSchema({ lineWidth: true });
   assert.equal(s.lineWidth.widget, "range");
-  assert.equal(s.lineWidth.max, 10);
+  assert.equal(s.lineWidth.max, 3);
 });
 test("a name with one change keeps the rest", () => {
   const s = C.expandSchema({ lineWidth: { max: 3 } });
   assert.equal(s.lineWidth.max, 3);
-  assert.equal(s.lineWidth.min, 0.5);
+  assert.equal(s.lineWidth.min, 0.25);
 });
 test("a control written in full is left exactly as it is", () => {
   const full = { widget: "range", label: "Width", min: 1, max: 2, step: 1 };
@@ -55,4 +55,12 @@ test("the data builder uses the table (a script declaring names only)", () => {
   assert.equal(items.find((i) => i.key === "lineWidth").value, 1);    // the table's default
 });
 
+test("macro parameters reset and explicit fields take precedence", () => {
+  C.applyMacro("lineWidth",{max:4,widget:"text",label:"bad"});
+  const out=C.expandSchema({a:{widget:"macro",type:"lineWidth"},b:{widget:"macro",type:"lineWidth",max:2,overrides:{widget:"number"}}});
+  assert.deepEqual([out.a.max,out.a.label,out.a.widget,out.b.max,out.b.widget],[4,"Line wid.","range",2,"number"]);
+  assert.throws(()=>C.applyMacro("steps",{step:0}));
+  C.applyMacro("lineWidth");
+  assert.equal(C.CONVENTIONS.lineWidth.max,3);
+});
 console.log((process.exitCode ? "FAILED. " : "") + passed + " control convention tests passed.");

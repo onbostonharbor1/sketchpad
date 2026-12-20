@@ -135,7 +135,7 @@ window.drawRegistry_polygon = {
     sides:     { widget: "range", min: 3, max: 24, step: 1, label: "Sides", disabledWhen: { key: "regular", value: false } },
     rectangular: { widget: "checkbox", label: "Rect.", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
-    steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Steps" },
+    steps: { widget: "macro", type: "steps", min: 3, max: 400, step: 1 },
     divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
     turn:      { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (°)" },
     zoom:      { widget: "range", min: 0.1, max: 3, step: 0.05, label: "Scale" },
@@ -146,7 +146,7 @@ window.drawRegistry_polygon = {
     skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
     factor:    { widget: "range", min: -10, max: 10, step: 0.1, label: "Factor", belongsToGroup: "timesTable" },
     color:     { widget: "colorPicker", label: "Color" },
-    lineWidth: { widget: "range", min: 0.25, max: 3, step: 0.25, label: "Line wid." }
+    lineWidth: { widget: "macro", type: "lineWidth" }
   },
 
   /* init: makes the corners once, from midpoint, radius and sides (StringThing's names). Saved corners are kept as they

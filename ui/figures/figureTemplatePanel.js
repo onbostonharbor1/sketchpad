@@ -19,6 +19,8 @@
      openTemplatePanel(tabId)
    ============================================================ */
 
+import { addCells } from "./figureInsertPanel.js";
+import { uiState } from "/ui/uiState.js";
 import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
 import { TEMPLATE_CHOICES, ARTIFACT_CHOICES, insertTemplate } from "./figureTemplates.js";
 import { loadTemplateCatalog }          from "./figureTemplateCatalog.js";
@@ -36,7 +38,8 @@ export function openTemplatePanel(tabId) {
         for (const category of catalog) {
           const choices = category.items.map((item) => ({
             value: "tpl:" + category.category + "/" + item.path,
-            label: item.title
+            label: item.title,
+            src: "/templates/"+encodeURIComponent(category.category)+"/images/thumb_"+encodeURIComponent(item.path.replace(/\.json$/i,""))+".png"
           }));
           body.appendChild(makeFrame(category.category, choices, tabId));
         }
@@ -60,21 +63,25 @@ function makeFrame(title, choices, tabId) {
 
   const box = document.createElement("div");
   box.style.cssText = "display:flex; flex-wrap:wrap; gap:6px; padding:6px; border:1px solid #bbb; border-radius:6px;";
-  for (const choice of choices) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "cmdButton";
-    // The name shows as a mouseover, not as text on the button (worklist item 6).
-    b.title = choice.label;
-    b.setAttribute("aria-label", choice.label);
-    b.onclick = () => {
-      insertTemplate(tabId, choice.value);
-      hideOffcanvas();
-    };
-    box.appendChild(b);
-  }
+  const size = uiState.thumbnails.size;
+  box.className = "insert-group";
+  box.style.maxHeight = (3*(size+26)+24)+"px";
+  box.style.overflowY = "auto";
+  const objects = choices.map(({value,label,src}) => ({
+    key:value, name:label, src:src || templatePicture(value)
+  }));
+  addCells(box,objects,tabId,size,key => insertTemplate(tabId,key));
+  box.querySelectorAll("button").forEach(b=>b.classList.add("cmdButton"));
   frame.appendChild(box);
   return frame;
 } // end makeFrame
 
-// end figureTemplatePanel.js
+// Simple geometric symbols also work before a saved thumbnail exists.
+function templatePicture(key) {
+  const shapes = {guideRuler:"M4 42 L44 6",alignmentGrid:"M4 16H44 M4 32H44 M16 4V44 M32 4V44",
+    templateRectangle:"M5 10H43V38H5Z",boundingBox:"M4 6H44V42H4Z M8 30L22 11 40 39Z",
+    templatePolygon:"M24 3L45 18 37 43H11L3 18Z",templateEllipse:"M4 24a20 15 0 1 0 40 0a20 15 0 1 0 -40 0"};
+  const d = shapes[key.replace("artifact:","")];
+  if (!d) return "";
+  return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path stroke="#265948" stroke-width="2" fill="none" d="'+d+'"/></svg>');
+}

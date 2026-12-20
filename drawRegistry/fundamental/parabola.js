@@ -36,11 +36,11 @@ window.drawRegistry_parabola = {
   },
 
   controls: {
-    truncate:  { widget: "range", min: 0,   max: 20, step: 1,   label: "Trim Bottom" },
-    shorten:   { widget: "range", min: 0,   max: 20, step: 1,   label: "Shorten Top" },
-    color:     { widget: "color", label: "Color" },
-    steps:     { widget: "range", min: 10,  max: 30, step: 1,   label: "Steps" },
-    lineWidth: { widget: "range", min: 0.5, max: 3,  step: 0.5, label: "Line width" }
+    truncate: { widget: "macro", type: "truncate", min: 0,   max: 20, step: 1 },
+    shorten: { widget: "macro", type: "shorten", min: 0,   max: 20, step: 1 },
+    color: { widget: "macro", type: "color" },
+    steps: { widget: "macro", type: "steps", min: 10,  max: 30, step: 1 },
+    lineWidth: { widget: "macro", type: "lineWidth" }
   },
 
   /**

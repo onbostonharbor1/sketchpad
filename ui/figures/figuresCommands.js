@@ -139,12 +139,15 @@ function figuresPanelHtml() {
   const saved = isSavedFigure(ts0);
   const button = (id, label, disabled, tip) =>
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
-  return editingSettingsHtml() +
+  const membership = hasFigure && !ts0.editors?.length && ts0.library !== "templates"
+    ? '<label><input type="checkbox" id="figCatalog" '+(ts0.figure.catalog ? "checked" : "")+'> Add to Catalog</label>' : "";
+  return editingSettingsHtml() + membership +
     '<div class="buttonSeparator"></div>' +
     button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
     button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
+    button("figCompare","Compare Figures...",!hasFigure,"Overlay another open Figure or the last saved version.") +
     button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and closes the figure's tab. Edits since the last save are lost.");
 } // end figuresPanelHtml
 
@@ -154,12 +157,26 @@ function figuresPanelHtml() {
 /* wireFiguresPanelButtons: the Save, Save As..., Save as template... and Archive buttons of the Commands panel. */
 function wireFiguresPanelButtons() {
   const tabId = () => uiState.figures.activeSubtab;
+  document.getElementById("figCatalog")?.addEventListener("change", async e => {
+    const id = tabId(), ts = uiState.figures.tabs[id];
+    rememberForUndo(id);
+    if (e.target.checked) ts.figure.catalog = true;
+    else delete ts.figure.catalog;
+    const {renderLayerPanel} = await import("./figureLayerPanel.js");
+    renderLayerPanel(id);
+  });
   document.getElementById("figSave")?.addEventListener("click", () => saveFigureTab(tabId()));
   document.getElementById("figSaveAs")?.addEventListener("click", () => saveFigureAs(tabId()));
   document.getElementById("figSaveTemplate")?.addEventListener("click", () => saveAsTemplate(tabId()));
   document.getElementById("figInsertFigure")?.addEventListener("click", () => {
     hideOffcanvas();
     openInsertFigure(tabId());
+  });
+  document.getElementById("figCompare")?.addEventListener("click", async () => {
+    const id=tabId();
+    hideOffcanvas();
+    const {compareFigures}=await import("./figureCompare.js");
+    compareFigures(id);
   });
   document.getElementById("figArchive")?.addEventListener("click", () => archiveFigureTab(tabId()));
 } // end wireFiguresPanelButtons

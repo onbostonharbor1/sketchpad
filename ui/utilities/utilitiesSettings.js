@@ -34,8 +34,16 @@ export function showSettingsPage() {
   // The build number and date (ui/build.js), at the head of the page.
   const build = document.createElement("p");
   build.className = "settingsBuild";
-  build.textContent = "Sketchpad build " + BUILD.number + ", " + BUILD.date;
+  build.textContent = "Sketchpad build " + BUILD.number + ", " + BUILD.date + " · " + BUILD.branch;
   page.appendChild(build);
+  const label=document.createElement("label");
+  const inches=document.createElement("input");
+  inches.type="number"; inches.min="0"; inches.step="any"; inches.style.width="100px";
+  const pixels=document.createElement("output");
+  inches.oninput=()=>{pixels.textContent=inches.value && inches.validity.valid ?
+    " = "+Number((inches.valueAsNumber*300).toFixed(6))+" pixels" : "";};
+  label.append("Inches to Pixels (300 DPI) ",inches,pixels);
+  page.append(label);
 
   // Each group is an accordion: a <details> whose summary is the group's name (11 December).
   for (const group of SETTINGS) {

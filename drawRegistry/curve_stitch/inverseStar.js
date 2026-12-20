@@ -42,13 +42,13 @@ window.drawRegistry_inverseStar = {
     controls: {
         radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius" },
         numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes" },
-        steps:     { widget: "range", min: 10,  max: 64,  step: 1,   label: "Steps" },
+        steps: { widget: "macro", type: "steps", min: 10,  max: 64,  step: 1 },
         rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°)" },
         xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
         yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
-        shorten:   { widget: "range", min: 0,   max: 10,  step: 1,   label: "Shorten" },
-        color:     { widget: "color",                          label: "Color" },
-        lineWidth: { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" },
+        shorten: { widget: "macro", type: "shorten", min: 0,   max: 10,  step: 1 },
+        color: { widget: "macro", type: "color" },
+        lineWidth: { widget: "macro", type: "lineWidth" },
         guide:     { widget: "macro", type: "guide", kind: "bisector", label: "Bisector guide" },
         rigid:     { widget: "macro", type: "rigid", label: "Rigid slide" }
     },

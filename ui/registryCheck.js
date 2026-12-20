@@ -1,3 +1,4 @@
+import { expandSchema } from "./controls/builders/conventions.js";
 /* ui/registryCheck.js
    ------------------------------------------------------------
    Checks that every draw registry object has the shape the app relies on.
@@ -61,7 +62,7 @@ export function checkRegistryEntry(key, entry) {
   if (!params || !controls) return problems;
 
   // Sliders: each names a number setting whose default is in range.
-  for (const [ckey, def] of Object.entries(controls)) {
+  for (const [ckey, def] of Object.entries(expandSchema(controls))) {
     if (!def || def.widget !== "range") continue;
     const v = params[ckey];
     const min = Number(def.min), max = Number(def.max);

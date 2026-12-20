@@ -48,8 +48,8 @@ window.drawRegistry_mysticRoseEllipse = {
         numNodes:      { widget: "range", min: 12,  max: 30,  step: 1,   label: "Nodes" },
         xScale:        { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
         yScale:        { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
-        color:         { widget: "color",                          label: "Color" },
-        lineWidth:     { widget: "range", min: .5,  max: 3,   step: .5,  label: "Line width" }
+        color: { widget: "macro", type: "color" },
+        lineWidth: { widget: "macro", type: "lineWidth" }
     },
 
     init() {

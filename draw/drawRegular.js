@@ -272,7 +272,7 @@ function circularParabolaPieces(thing) {
   return [...piecesFor(arms1, arms2), ...piecesFor(arms1, backArcs)];
 } // end circularParabolaPieces
 
-function drawCircularParabola(thing, prefix = "") {
+function drawCircularParabola(thing, prefix = "", sector = null) {
 
   const numSteps = thing.steps;
 
@@ -287,6 +287,18 @@ function drawCircularParabola(thing, prefix = "") {
   thing.numNodes = origNodes * numSteps;
   let nodes = lines.rim;
 
+  // A detached sector owns its arc and both facing stitch fans. Use the
+  // original samples so no chord approximation or cross-wedge weld is needed.
+  if (sector !== null) {
+    try {
+      const next = (sector + 1) % origNodes;
+      const arc = wrappedArm(nodes, sector*numSteps, numSteps);
+      for (let j=1;j<arc.length;j++) drawLine(arc[j-1],arc[j],thing.color,thing.lineWidth);
+      drawParabs(thing,createParabs(thing,[arms1[sector]],[arc]));
+      drawParabs(thing,createParabs(thing,[arms1[next]],[[...arc].reverse()]));
+    } finally { thing.numNodes=origNodes; }
+    return;
+  }
   // Confining circle
   drawNodes(thing, nodes);
 

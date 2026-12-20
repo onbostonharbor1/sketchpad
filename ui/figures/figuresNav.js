@@ -131,12 +131,19 @@ export function renderSubtabs() {
 
   const catBtn = document.createElement("button");
   catBtn.className  = "nav-link";
-  if (activeTabId === "tab-categories") catBtn.classList.add("active");
+  if (activeTabId === "tab-categories" && !uiState.figures.catalog) catBtn.classList.add("active");
   catBtn.textContent = "Categories";
   catBtn.onclick     = () => switchToCategories();
 
   catLi.appendChild(catBtn);
   bar.appendChild(catLi);
+
+  const catalog = catLi.cloneNode(true);
+  const button = catalog.querySelector("button");
+  button.textContent = "Catalog";
+  button.classList.toggle("active",activeTabId === "tab-categories" && !!uiState.figures.catalog);
+  button.onclick = () => switchToCategories(true);
+  bar.append(catalog);
 
   // Figure tabs
   for (const tabId in uiState.figures.tabs) {
@@ -220,7 +227,9 @@ function addCaptionTools(tabId) {
     const b = document.createElement("button");
     b.type = "button";
     b.id = "figureInsert_" + key;     // the tests find the buttons by these ids
-    b.textContent = label;
+    b.setAttribute("aria-label",label);
+    const path = key === "drawLine" ? "M3 16 L29 3" : "M2 2 Q16 34 30 2";
+    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 32 19"><path d="'+path+'" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
     b.title = tip;
     b.onclick = () => {
       // One undo step for the insert and, for the Parabola, its joined corner.
@@ -298,6 +307,7 @@ export function updateFigureButtons() {
   show("figureInsertPictures", live);
   show("figureTemplateButton", live);
   show("figureBr2",          live);
+  show("figureShowGroup", live);
   show("figurePreviewLabel",  live);
   show("figureBrPreview",     live);
   show("figureSeePointsLabel", live);
@@ -371,7 +381,9 @@ export function setSeePoints(tabId, on) {
    Shows the category list (#text) and hides the drawing area, the
    layer strip and the controls.
    ============================================================ */
-export function switchToCategories() {
+export function switchToCategories(catalog = false) {
+  if (!!uiState.figures.catalog !== catalog) uiState.figures.needsUpdate = true;
+  uiState.figures.catalog = catalog;
 
   setCurrentTabId("tab-categories");
   uiState.figures.activeSubtab = "tab-categories";
@@ -396,7 +408,7 @@ export function switchToCategories() {
   // import(...).then(...) loads the module and runs the function when ready.
   if (uiState.figures.needsUpdate) {
     uiState.figures.needsUpdate = false;
-    import("/ui/figures/figuresDisplay.js").then(m => m.loadFiguresCategories());
+    import("/ui/figures/figuresDisplay.js").then(m => m.loadFiguresCategories(catalog));
   }
 
 } // end switchToCategories

@@ -162,7 +162,7 @@ export function initFiguresTab(restored = false) {
   setFiguresText();
   setFiguresSketchpad();
 
-  loadFiguresCategories();
+  loadFiguresCategories(uiState.figures.catalog === true);
 
   renderSubtabs();
 
@@ -176,7 +176,7 @@ export function initFiguresTab(restored = false) {
       switchToCategories();
     }
   } else {
-    switchToCategories();
+    switchToCategories(uiState.figures.catalog === true);
   }
 
   // Home asked for a saved figure (uiState.launch, set by homeNav.js).
@@ -338,7 +338,15 @@ function setFiguresAction() {
   tplCheck.id   = "figureShowTemplatesCheck";
   tplLabel.appendChild(tplCheck);
   tplLabel.appendChild(document.createTextNode(" Show Templates"));
-  buttonDiv.appendChild(tplLabel);
+  const group = document.createElement("div");
+  group.id = "figureShowGroup";
+  group.className = "tab-extra";
+  for (const label of [prevLabel,seeLabel,tplLabel]) label.classList.remove("tab-extra");
+  prevLabel.lastChild.textContent = " All";
+  seeLabel.lastChild.textContent = " Points";
+  tplLabel.lastChild.textContent = " Templates";
+  group.append("Show",prevLabel,seeLabel,tplLabel);
+  buttonDiv.append(group);
 
   const br = document.createElement("br");
   br.id = "figureBr1";
@@ -368,7 +376,7 @@ function setFiguresAction() {
   pics.id          = "figureInsertPictures";
   pics.className   = "cmdButton tab-extra";
   pics.type        = "button";
-  pics.textContent = "Insert Object";
+  pics.textContent = "Insert ...";
   pics.title       = "Insert an object as a new layer: a panel of category frames, each a group of pictures";
   pics.onclick     = () => openInsertPanel(uiState.figures.activeSubtab);
   buttonDiv.appendChild(pics);

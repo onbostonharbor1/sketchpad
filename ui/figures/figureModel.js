@@ -262,7 +262,15 @@ export function layerLabel(figure, index) {
    Changes the figure in place and returns it. Every field added to the
    format later gets a line here.
    ============================================================ */
-export function upgradeFigureV1(figure) {
+// Depth counts container boundaries. Refuse the entire import before changing the destination.
+export const MAX_DEPTH = 8;
+export function checkDepth(figure, depth = 0) {
+  if (depth > MAX_DEPTH) throw new Error("Maximum nesting is eight containers. The original file has not been changed.");
+  for (const layer of figure?.layers || []) if (layer?.kind === "container") checkDepth(layer.figure,depth+1);
+}
+
+export function upgradeFigureV1(figure, depth = 0) {
+  if (!depth) checkDepth(figure);
   if (figure.format    === undefined) figure.format    = 1;
   if (figure.createdBy === undefined) figure.createdBy = "sketchpad-v1";
   if (figure.units     === undefined) figure.units     = "px";
@@ -270,7 +278,7 @@ export function upgradeFigureV1(figure) {
   if (figure.nail      === undefined) figure.nail      = { diameter: 2, clearance: 3 };
   delete figure.templates;     // an early placeholder; templates are layers with a role
   figure.layers.forEach((layer, i) => {
-    if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure);
+    if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure,depth+1);
     if (layer.id === "drawLine" && !layer.params?.points && layer.params?.pt1 && layer.params.pt2) {
       layer.params.points = [layer.params.pt1,layer.params.pt2];
     }   // a container is a figure of its own
@@ -301,19 +309,20 @@ const ROLES = ["stitch", "guide", "template", "image"];
 // What a weld from outside may move on a container (17 December): none (the default, a rigid frame
 // from outside), translate, or full (translate, turn and size). Only "none" is applied so far.
 const WELD_TARGETS = ["none", "translate", "full"];
-const POINT_KINDS = ["anchored", "free", "handle", "magic", "box"];
+const POINT_KINDS = ["envelope", "anchored", "free", "handle", "magic", "box"];
 
 /* checkFigureFormat: every problem found in a figure's data, as sentences (empty when sound); used when a
    figure file is opened. */
 export function checkFigureFormat(figure, depth = 0) {
   const record = v => v && typeof v === "object" && !Array.isArray(v);
   if (!record(figure)) return ["expected a figure object"];
-  if (depth > 64) return ["container nesting exceeds 64"];
+  if (depth > MAX_DEPTH) return ["container nesting exceeds eight levels"];
   const problems = [];
   const need = (cond, msg) => { if (!cond) problems.push(msg); };
   need(figure.format === 1, "format is not 1");
   need(figure.createdBy === "sketchpad-v1", "createdBy is missing");
   need(figure.units === "px", "units is not \"px\"");
+  if ("catalog" in figure) need(typeof figure.catalog === "boolean","invalid Catalog membership");
   need(figure.scale === null || (Number.isFinite(figure.scale) && figure.scale > 0), "scale is not empty or a positive number");
   need(Number.isInteger(figure.nextPoint) && figure.nextPoint >= 1, "nextPoint is not a whole number");
   need(figure.nail && Number.isFinite(figure.nail.diameter) && Number.isFinite(figure.nail.clearance) && figure.nail.diameter > 0 && figure.nail.clearance >= 0, "nail is not { diameter, clearance } in millimetres");
@@ -331,6 +340,14 @@ export function checkFigureFormat(figure, depth = 0) {
   const lids = new Set();
   figure.layers.forEach((l, i) => {
     const at = "layer " + (i + 1) + ": ";
+    if (l.wedge) {
+      const part = l.figure?.layers?.[0];
+      need(l.kind==="container" && l.sealed===true && Number.isInteger(l.wedge.source) &&
+        [l.wedge.pivot?.x,l.wedge.pivot?.y].every(Number.isFinite) &&
+        l.figure?.layers?.length===1 && ["circularParabola","circularParabolaMulti"].includes(part?.id) &&
+        Number.isInteger(part.params?.sector) && part.params.sector>=0 && part.params.sector<part.params.numNodes,
+        at+"invalid circular wedge");
+    }
     need(l.kind === undefined || l.kind === "draw" || l.kind === "container", at + "invalid kind");
     if (l.kind === "container") need(l.id === "container" && l.role === "stitch", at + "invalid container role or id");
     if (l.id === "drawLine" && !l.deleted) {
@@ -374,6 +391,7 @@ export function checkFigureFormat(figure, depth = 0) {
     need(Number.isInteger(p.n) && p.n > 0 && p.n < figure.nextPoint, at + "number not below nextPoint");
     need(!numbers.has(p.n), at + "number repeated"); numbers.add(p.n);
     need(Number.isFinite(p.x) && Number.isFinite(p.y), at + "invalid coordinates");
+    if (p.kind==="envelope") need(Number.isFinite(p.local?.x) && Number.isFinite(p.local?.y),at+"invalid curve anchor");
     need(POINT_KINDS.includes(p.kind), at + "kind is not anchored, free or handle");
     need(Number.isInteger(p.layer) && p.layer >= 0 && p.layer < figure.layers.length, at + "layer does not exist");
     if (p.kind === "anchored") need(typeof p.arm === "string" && typeof p.f === "number" && p.f >= 0 && p.f <= 1, at + "anchored without arm and f");

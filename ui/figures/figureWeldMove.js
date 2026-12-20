@@ -441,7 +441,7 @@ function buildModel(tabState, wholeMoved) {
       const p = pointByN(figure, m.n);
       if (!p) continue;
       ids.push(m.n);
-      const fixed = !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
+      const fixed = p.kind==="envelope" || !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
       model.points.set(m.n, { x: p.x, y: p.y, fixed });
     }
     if (ids.length > 1) model.welds.push(ids);
@@ -659,7 +659,7 @@ export function weldDragStep(tabId, n, dx, dy) {
 
   const moved = new Set([point.layer]);
   for (const m of weld.members) {
-    if (moved.has(m.layer) || !movesAsWhole(ts, m.layer)) continue;
+    if (moved.has(m.layer) || figure.layers[m.layer].sealed || !movesAsWhole(ts, m.layer)) continue;
     translateWholeLayer(figure, m.layer, dx, dy);
     moved.add(m.layer);
   }
