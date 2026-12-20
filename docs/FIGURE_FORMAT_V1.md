@@ -1,5 +1,11 @@
 # Figure file format, Version 1 (format 1)
 
+## 20 December compatibility notes
+
+The browser and save service share checkFigureFormat in ui/figures/figureModel.js. Structural checks extend into containers, with a depth limit of 64. They cover point identifiers, weld references, finite geometry and invertible transforms. Opening also upgrades legacy Line endpoints to the points array. Keep existing registry names. A structural pass cannot guarantee that every script will draw successfully.
+
+A nested save writes the outer document with its enclosing boxes refreshed. The file and category manifest are separate atomic replacements. If the manifest is malformed the replacement stops before the file write. If metadata writing fails afterwards the Figure may already be on disk. Follow the warning and run Rebuild & Validate.
+
 A saved figure is `figures/<category>/<name>.json`. It is the figure object from `ui/figures/figureModel.js`,
 written as JSON. This file is the reference for what each field means, and for the rules that let Version 2 import
 every Version 1 figure.

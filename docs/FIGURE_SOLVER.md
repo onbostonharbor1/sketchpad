@@ -23,7 +23,7 @@ on along the welds. The solver is the one place that works out where every point
 1. Handle movement takes precedence. The pulled point stays where it was put; the welds move the others.
 2. A sealed point is fixed. A free point welded to it moves onto it.
 3. Nothing is refused. A weld that cannot be met is shown broken (the broken-lock mark).
-4. The tolerance is 1 px. Settings grouping ("Figure solver") is not built yet.
+4. Utilities > Settings > Figure solver > Weld tolerance defaults to 1 px. After applying the solution, every pair of realised positions in a weld must be within that distance. A missing position also breaks the weld. The separate 0.5 px grouping of nail images is unchanged.
 
 ## How it works
 

@@ -7,6 +7,14 @@ Sketchpad is for two things. One is a printable point template for pounding nail
 other is a place to sketch: to try designs by changing how objects are drawn and how they relate to each other. The manual
 covers both. The in-app Help (Home > Help) has the Tutorials, which go deeper into how the program works inside.
 
+## Workspace changes on 20 December
+
+- Filter a category by name. Pause over a picture for about 400 ms to see its name and a larger image. Utilities > Settings > Drawing > Thumbnail preview size controls this view. Reset restores 300 px. The grid has its own size. A 200 px source can look soft when enlarged.
+- Click a slider's number for direct entry. Panel hides or restores the controls. Use + and − to zoom, Pan to drag the view and Fit to reset it. These controls leave geometry and the Snagit image unchanged.
+- In Figures click » for layer names, group and visibility information. Select a layer with Enter. The document controls offer Save, Undo, Redo, Copy and Nails. An asterisk on Save means the document has changes.
+- Ctrl+S inside a container saves the enclosing document. Leave the container before resetting or archiving the document. In Utilities > Templates, Edit opens a Figures tab.
+- Follow Home > To Do for the current acceptance checks. Section 14 records earlier testing.
+
 ## Contents
 
 1. Starting and stopping
@@ -193,7 +201,7 @@ mark places for you; they add nothing to the template.
 
 A weld holds points of two or more layers together.
 
-- **Make one**: right-click where lines of two layers meet. The chosen layer, or a template, stays; the other comes to it. At
+- **Make one** by right-clicking a marked intersection of two unambiguous construction arms. Both stay in place. A weld by itself adds no stitch end. Right-click near the mark for a nail snap. The chosen layer, or a template, stays; the other comes to it. At
   bare lines each layer is tried in turn as the one that stays. Or **drop a handle on another layer's handle**: the two ends
   weld ("Welded.").
 - **Add a third layer**: right-click a weld disc where another layer's line passes.
@@ -269,6 +277,8 @@ close together with the same handle or slider are one step (the pause is a setti
 figure (a setting).
 
 ### 6.12 The nail image
+
+Click **Nails** to inspect the exact image and download it from the preview. Hidden stitch layers count, including layers inside nested containers. Deleted, design-only and output-disabled layers are skipped. A failed drawing, clipped crosshair or image over 64 megapixels stops export. Check the image at its intended physical size in Snagit.
 
 Caption menu > Image > **Save image for Snagit...** downloads the nails (the stitch ends) as one PNG, named after the figure,
 about 4000 pixels on its longer side, with a thin coloured crosshair on each nail. Sizing and tiling are done in Snagit.

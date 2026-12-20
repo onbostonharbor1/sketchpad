@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/NOTE_crossing-welds.md by npm run help:builddocs.</em></p>
 <h1>Welding a Line to a Crossing Point</h1>
-<p>Barry, 6 December 2026. A note behind an After release item in Home &gt; To Do (section 12). Discussion only: nothing is built.</p>
+<p>20 December update. A right-click at a marked intersection of two unambiguous infrastructure arms creates fractional anchors without moving either arm. A third Line can attach at the weld. Only actual stitch ends contribute nails. Crossings of individual visible strings remain an open question. The original 6 December proposal follows.</p>
 <p>Status on 14 December 2026 (<code>punch-list</code>): still not built. Right-clicking a purple crossing mark does not weld at the exact crossing; <code>weldAtClick</code> still joins the nearest nails (<code>figureWelds.js</code>). What has changed around it since 6 December: the crossing marks were made truthful (7 December: a cross only where a right-click would weld, grey rings while a drag or slider is held), S37's bend is built, a Line starts with 16 points (S38, so two Lines can be welded at the nearest points), and (14 December, built but not yet run) a weld is one shared point that a plain drag moves alone. The text below is as written on 6 December; where it says "once built" or "S38 gives", read "built".</p>
 <h2>Why</h2>
 <p>R3 (To Do section 5) is right as built: a right-click where two plain Lines cross shows a message, because a Line's only points (nails) are its two ends and the stitching can't be welded. But Barry once added a Line whose end sat on a crossing point, and the Phase A4 model has no way to do that.</p>

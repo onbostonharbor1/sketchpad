@@ -8,6 +8,9 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/FIGURE_FORMAT_V1.md by npm run help:builddocs.</em></p>
 <h1>Figure file format, Version 1 (format 1)</h1>
+<h2>20 December compatibility notes</h2>
+<p>The browser and save service share checkFigureFormat in ui/figures/figureModel.js. Structural checks extend into containers, with a depth limit of 64. They cover point identifiers, weld references, finite geometry and invertible transforms. Opening also upgrades legacy Line endpoints to the points array. Keep existing registry names. A structural pass cannot guarantee that every script will draw successfully.</p>
+<p>A nested save writes the outer document with its enclosing boxes refreshed. The file and category manifest are separate atomic replacements. If the manifest is malformed the replacement stops before the file write. If metadata writing fails afterwards the Figure may already be on disk. Follow the warning and run Rebuild &amp; Validate.</p>
 <p>A saved figure is <code>figures/&lt;category&gt;/&lt;name&gt;.json</code>. It is the figure object from <code>ui/figures/figureModel.js</code>, written as JSON. This file is the reference for what each field means, and for the rules that let Version 2 import every Version 1 figure.</p>
 <p>Brought up to date on 14 December 2026 against the <code>punch-list</code> branch. Fields added since 7 December (<code>group</code>, <code>rigid</code>, <code>transform.m</code>, a weld's <code>locked</code>) are marked "since" below; <code>hname</code> and the handle names are gone (9 December).</p>
 <h2>The rule that protects old files</h2>
