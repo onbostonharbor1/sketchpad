@@ -4,6 +4,15 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 11
+
+**Figures**
+- A line welded to a container's box holds when a handle of the line is dragged (worklist item 2). The box point slides to the step nearest the move along its side, and the line translates by the same amount, so its angle to the box does not change. Welds to the box stay allowed; a perpendicular pull brings the line back to the box. Dragging the weld disc itself is not yet checked.
+
+**Tests**
+- New stage boxHold: a line welded to a container's box, its handle dragged; the welded end must stay on the box point. Fails before this build (60 px off), passes after.
+- dec13 and batchDec8 fail the same way with and without this build (inst.decompose and a missing point), so they are not caused by it.
+
 ## 2026-12-19 · claude/array-welds · Build 10
 
 **Tests**

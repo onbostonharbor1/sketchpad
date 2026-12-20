@@ -21,7 +21,8 @@ Reproduced 19 December with a probe (not kept): a container at tx 300 holding a 
 
 
 
-2. A container with a line welded to it: dragging the line, or dragging the weld, moves the line off the container's box and the container stays where it is. Wanted: the weld to the box holds (welds to the container's box are allowed; welds to objects inside it are not). Whether the container should move with the weld is to confirm with Barry. Repro: insert a container, insert a line, weld the line to the container's box (right-click), drag the line or the weld. (Barry, 19 December)
+2. A container with a line welded to it: dragging the line, or dragging the weld, moves the line off the container's box and the container stays where it is. Wanted: the weld to the box holds (welds to the container's box are allowed; welds to objects inside it are not). Whether the container should move with the weld is to confirm with Barry. (Barry, 19 December)
+Built 19 December (Build 11) for a handle drag: the line slides along the box side, the box point moves with it, and the line keeps its angle (translate only). Stage boxHold passes. Not yet checked: dragging the weld disc itself, which takes the weld-drag path (weldDragStep) and needs its own stage. Item stays open until that is checked.
 
 
 ## Not in the current build
