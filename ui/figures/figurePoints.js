@@ -84,7 +84,7 @@
    ============================================================ */
 
 import { applyTransform } from "/draw/drawTransform.js";
-import { boxPointAt } from "./figureContainers.js";
+import { boxPointAt, BOX_POINTS } from "./figureContainers.js";
 import { removeFromWeld, weldOf } from "./figureWeldModel.js";
 import { setting } from "/ui/settings.js";
 
@@ -317,7 +317,7 @@ const DIVIDED_OBJECTS = ["rectangle", "polygon"];
 
 /* magicDivisions(instance): the object's divisions setting, or 1 for none. */
 export function magicDivisions(instance) {
-  if (!instance || !DIVIDED_OBJECTS.includes(instance.id)) return 1;
+  if (!instance || !(instance.container || DIVIDED_OBJECTS.includes(instance.id))) return 1;
   const raw = instance.params?.divisions;
   const n = raw === undefined ? 2 : Math.round(Number(raw));
   return Number.isFinite(n) && n > 1 ? n : 1;
@@ -327,6 +327,7 @@ export function magicDivisions(instance) {
    Guides are left alone. Points are added with no place yet; refreshPoints places them. */
 export function syncMagicPoints(figure, layerIndex, instance) {
   const layer = figure.layers[layerIndex];
+  if (layer && layer.kind === "container") return syncBoxMagic(figure, layerIndex, layer, magicDivisions(instance));
   const corners = instance?.params?.points;
   const divisions = layer && layer.role !== "guide" && Array.isArray(corners) && corners.length >= 3
     ? magicDivisions(instance) : 1;
@@ -348,6 +349,29 @@ export function syncMagicPoints(figure, layerIndex, instance) {
     figure.points.push({ n: figure.nextPoint++, kind: "magic", layer: layerIndex, side, j, div, f: j / div, x: 0, y: 0 });
   }
 } // end syncMagicPoints
+
+/* syncBoxMagic(figure, layerIndex, layer, divisions): a container's box has magic points too, on each of its four
+   sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS). A box magic point
+   is a box point with magicDiv and magicJ. Only once the box has an extent. */
+function syncBoxMagic(figure, layerIndex, layer, divisions) {
+  const wanted = new Set();
+  if (divisions > 1 && layer.extent && layer.role !== "guide") {
+    for (let side = 0; side < 4; side++) {
+      for (let j = 1; j < divisions; j++) wanted.add(side + "/" + j + "/" + divisions);
+    }
+  }
+  const have = new Set();
+  for (const p of figure.points.filter((q) => q.kind === "box" && q.layer === layerIndex && q.magicDiv)) {
+    const key = p.side + "/" + p.magicJ + "/" + p.magicDiv;
+    if (wanted.has(key)) { have.add(key); continue; }
+    if (!weldOf(figure, p.n)) figure.points = figure.points.filter((q) => q.n !== p.n);
+  }
+  for (const key of wanted) {
+    if (have.has(key)) continue;
+    const [side, j, div] = key.split("/").map(Number);
+    figure.points.push({ n: figure.nextPoint++, kind: "box", layer: layerIndex, side, k: Math.round(BOX_POINTS * j / div), magicDiv: div, magicJ: j, x: 0, y: 0 });
+  }
+} // end syncBoxMagic
 
 /* magicSpot(instance, p, xform): where a magic point is now, in canvas space, or null if its side is gone. */
 function magicSpot(instance, p, xform) {
@@ -443,7 +467,7 @@ export function drawFigurePoints(tabState, { showAll = false, dimming = false } 
   ctx.save();
 
   for (const p of figure.points) {
-    if ((p.kind !== "anchored" && p.kind !== "magic") || weldOf(figure, p.n)) continue;
+    if ((p.kind !== "anchored" && p.kind !== "magic" && !(p.kind === "box" && p.magicDiv)) || weldOf(figure, p.n)) continue;
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted) continue;
     if (!layer.visible && !showAll) continue;

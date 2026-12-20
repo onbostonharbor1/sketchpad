@@ -66,7 +66,11 @@ export function mapOfTransform(t) {
 export function containerStub(layer) {
   return {
     container: true,
+    id: "container",
+    name: "Container",
     params: layer.params || {},
+    // The box's magic points (19 December, worklist item 1): the same slider as a rectangle's.
+    controls: { divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" } },
     bounds: null,
     stitchEnds: [],
     init() {},

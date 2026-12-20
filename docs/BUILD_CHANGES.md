@@ -4,6 +4,16 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 15
+
+**Figures**
+- A rectangular container's box has magic points (worklist item 1, part): one per box side at j/divisions along it, default 2 (midpoint). Box magic points are box points with magicDiv and magicJ, so they follow the box and a weld to them follows it too.
+- The container's "Magic points" slider (1 to 5) appears in the layer panel when the container is the active layer.
+- The box point kind is now accepted by the figure file check (it was missing from the list of point kinds).
+
+**Tests**
+- New stage containerMagic: a container has four midpoints by default, the midpoint is at the middle of the box side, divisions 3 gives eight, and the slider shows in the layer panel. Fails without the slider, passes with it.
+
 ## 2026-12-19 · claude/array-welds · Build 14
 
 **Figures**

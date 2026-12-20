@@ -810,14 +810,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `mapOfTransform` (line 56): The map of a transform: canvas point p goes to (a*x + c*y + e, b*x + d*y + f).
 - `containerStub` (line 66): The instance kept beside a container layer.
-- `containerBoxPoints` (line 89): (no comment)
-- `boxPointAt` (line 113): The point k of side (0 to 3) of a container's box, in figure coordinates, or null when there is no extent yet.
-- `forgetEmbedded` (line 125): Drops the cached draw instances of a container's figure, so the next draw builds them from its current layers.
-- `embeddedInstances` (line 134): The draw instances of an embedded figure, one per layer, in layer order.
-- `drawContainerLayer` (line 158): Draws the contents of the container at layer index of the figure in tabState.
-- `drawContainerBox` (line 187): The dashed box round a container's contents, always shown, dimmed.
-- `paintEmbedded` (line 211): The layers of one embedded figure, bottom to top.
-- `addCorners` (line 250): bounds object, or null) with the transform t applied to them.
+- `containerBoxPoints` (line 93): (no comment)
+- `boxPointAt` (line 117): The point k of side (0 to 3) of a container's box, in figure coordinates, or null when there is no extent yet.
+- `forgetEmbedded` (line 129): Drops the cached draw instances of a container's figure, so the next draw builds them from its current layers.
+- `embeddedInstances` (line 138): The draw instances of an embedded figure, one per layer, in layer order.
+- `drawContainerLayer` (line 162): Draws the contents of the container at layer index of the figure in tabState.
+- `drawContainerBox` (line 191): The dashed box round a container's contents, always shown, dimmed.
+- `paintEmbedded` (line 215): The layers of one embedded figure, bottom to top.
+- `addCorners` (line 254): bounds object, or null) with the transform t applied to them.
 
 ## ui/figures/figureDraw.js
 
@@ -969,9 +969,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `deletePoint` (line 280): Removes the point.
 - `magicDivisions` (line 319): (no comment)
 - `syncMagicPoints` (line 328): Guides are left alone.
-- `magicSpot` (line 353): (no comment)
-- `refreshPoints` (line 361): (no comment)
-- `drawFigurePoints` (line 439): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
+- `syncBoxMagic` (line 356): sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).
+- `magicSpot` (line 377): (no comment)
+- `refreshPoints` (line 385): (no comment)
+- `drawFigurePoints` (line 463): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
 
 ## ui/figures/figureSealedControls.js
 
