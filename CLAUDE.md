@@ -191,6 +191,8 @@ path), say so and let him decide.
 
 ## Running and testing
 
+- Restart Vite (`npx vite --port 5173 --strictPort`) before any test run. A dev server that has been edited while running can serve modules with `?t=` URLs, so the page holds two copies of `uiState` and Create Figure silently does nothing (found 19 December; test:errors failed until the restart).
+
 - `npx vite --port 5173 --strictPort` and `node node/sketchpadServer.mjs` (or `sketchpad.bat`).
 - `npm run test:tabs` runs the Playwright tab-switch tests (set `TEST_LOCAL_BOOTSTRAP=1` where the CDN is blocked).
   Extend it with every phase, as a stage file in `tests/stages/` listed in `stageList.mjs`; `npm run test:stage -- <name>`

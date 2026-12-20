@@ -41,7 +41,7 @@
    Logs and editor
      • listLogFiles, readLogFile      the files in ./utilities/logfiles
      • appendErrorLog                 adds errors to ./utilities/logfiles/errors_<date>.txt
-     • appendTraceLog                 adds Log-checkbox lines to ./utilities/logfiles/trace_<date>.txt
+     • appendTraceLog                 adds debug-log lines (ui/debugLog.js) to ./utilities/logfiles/trace_<date>.txt
      • appendStartupLog               adds a start-up time to ./utilities/logfiles/startup_<date>.txt
      • listScriptHistory, readScriptHistoryVersion   VS Code's saved versions of a script (read only)
      • listIdeabookScripts            the hint scripts in gallery/Ideabook/<category>/scripts/

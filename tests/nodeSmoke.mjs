@@ -121,7 +121,7 @@ check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evi
 
 /* ---- 3. every request name, empty payload: never a 500 ---- */
 const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
-  "listLogFiles", "readLogFile", "appendErrorLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "deleteLogFiles", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories", "newCategory",
+  "listLogFiles", "readLogFile", "appendErrorLog", "appendTraceLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "deleteLogFiles", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories", "newCategory",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
   "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "appendStartupLog"];
 for (const n of NAMES) {
@@ -290,6 +290,16 @@ r = await call("appendErrorLog", { entries: [{ where: "Smoke", message: "first\n
   check("appendErrorLog writes one line to errors_<date>.txt", r.status === 200 && /^errors_\d{4}-\d\d-\d\d\.txt$/.test(name) &&
         /\d\d:\d\d:\d\d  Smoke: first second  \(ui\/x\.js:1\)\n$/.test(text), "status " + r.status + " " + JSON.stringify(text));
 }
+r = await call("appendTraceLog", { entries: ["smoke trace line", "second\nline"] });
+{
+  const name = r.json && r.json.name;
+  const text = name && exists("utilities", "logfiles", name) ? fs.readFileSync(path.join(scratch, "utilities", "logfiles", name), "utf8") : "";
+  check("appendTraceLog writes its lines to trace_<date>.txt", r.status === 200 && /^trace_\d{4}-\d\d-\d\d\.txt$/.test(name) &&
+        /\d\d:\d\d:\d\d\.\d{3}  smoke trace line\n/.test(text) && /\d\d:\d\d:\d\d\.\d{3}  second line\n$/.test(text),
+        "status " + r.status + " " + JSON.stringify(text.slice(-200)));
+}
+r = await call("appendTraceLog", { entries: [] });
+check("appendTraceLog with no entries: refused", refused(r), "status " + r.status);
 r = await call("listScriptHistory", { path: "/patterns/circles/circle.js" });
 check("listScriptHistory: the saved versions, newest first, missing files left out",
   r.status === 200 && r.json.found === true && r.json.versions.map((v) => v.id).join(",") === "new.js,old.js", "status " + r.status + " " + JSON.stringify(r.json));

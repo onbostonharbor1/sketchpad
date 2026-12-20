@@ -32,6 +32,17 @@ Commit messages hold the full detail: the commit hashes are given where an item 
 **Tests**
 - debugLogBox rewritten for the Stuff command: listed under Stuff, off by default, no checkbox in Figures, lines only while ticked.
 
+## 2026-12-19 · claude/array-welds · Build 21
+
+**Tests**
+- Reexamined the test set (worklist item 3 of the 1.0 run, Barry, 19 December). Found: appendTraceLog (the debug-log handler) was in the service but in no test; the test of the error report failed because the dev server held stale modules, not because of the code (CLAUDE.md now says to restart Vite before a run).
+- nodeSmoke: appendTraceLog added to the request-name list, with a happy-path check and a refusal of an empty entries list.
+- errorReport: reverted to the plain steps; passes on a fresh dev server.
+- New testRegistry (npm run test:registry): every test file is run by an npm script, and every stage is in stageList.mjs.
+- New labelWords (npm run test:labels): no "Translate x/y" labels in source or help; Move X and Move Y are in place.
+- New npm script test:all: runs the whole suite in order.
+- Trace log header now reads "from the debug log" (it still said "from the Log checkbox").
+
 ## 2026-12-19 · claude/array-welds · Build 17
 
 **Draw objects**

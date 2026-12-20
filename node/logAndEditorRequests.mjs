@@ -338,7 +338,7 @@ export async function appendTraceLog(payload = {}) {
   const oneLine = (v) => String(v === undefined || v === null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, 4000);
 
   let text = "";
-  if (!fs.existsSync(full)) text += "TRACE from the Log checkbox on " + day + " (one line each, oldest first)\n";
+  if (!fs.existsSync(full)) text += "TRACE from the debug log on " + day + " (one line each, oldest first)\n";
   for (const e of entries) text += time + "  " + oneLine(e) + "\n";
   fs.appendFileSync(full, text, "utf8");
 
