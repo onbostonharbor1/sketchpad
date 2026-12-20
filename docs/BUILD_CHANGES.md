@@ -49,6 +49,14 @@ Commit messages hold the full detail: the commit hashes are given where an item 
 - Regenerated (worklist item 2 of the 1.0 run, Barry, 19 December): help/BuildDocs (npm run help:builddocs), help/manifest.json (node/generateHelpManifest.mjs), docs/FUNCTIONS.md and docs/FUNCTIONS_BY_FILE.md (npm run dictionary). The help PDF was made with npm run help:pdf (66 pages; not committed).
 - Tutorial 8 (Scripts, Patterns, Gallery and Utilities) names the Stuff command Debug log on or off.
 
+## 2026-12-19 · claude/array-welds · Build 23
+
+**Drawing and tests**
+- drawLine: default colour blue, set in the Line's params (Barry, 19 December). The approved copy for draw:drawLine is accepted with the Line's own default of 20 steps (StringThing's default); Barry said step and colour defaults wait for the version 1.1 macro controls.
+- figures test: the Template select is replaced by pickTemplate (the Template panel); the Guides check reads the panel's Guides frame; the R2 check expects an unticked rectangle to become a polygon (b9e190d); the container checks use the Line's points parameter and read the line end in figure coordinates (the object point with the layer transform applied). All 16 pass.
+- tabSwitch test: Insert Object is the Insert panel (insertLayer); the Template select is pickTemplate; the polygon centre is the mean of its corners; a stage that throws is recorded under its title and the run goes on; newFigure starts from the Figures tab and clears any open backdrop.
+- Still failing in test:tabs (30 problems and three stages that throw): stale checks from the Line rework (pt1, pt2, point counts), and some checks that may be real (break-apart pictures, save and reopen format, the next-drop weld). Not finished.
+
 ## 2026-12-19 · claude/array-welds · Build 17
 
 **Draw objects**

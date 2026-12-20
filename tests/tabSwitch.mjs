@@ -29,6 +29,7 @@ const { chromium } = require("playwright");
 const URL  = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 // The stages in their own files, in the order they run (tests/stages/).
 import { STAGE_FILES } from "./stages/stageList.mjs";
+import { pickTemplate } from "./stages/figurePickers.mjs";
 const TABS = ["home", "draw", "patterns", "figures", "gallery", "utilities"];
 
 const problems = [];   // fail the test
@@ -196,12 +197,12 @@ if (!/Untitled 1/.test(before.subtabs)) problems.push(`[figures create] subtabs:
 if (!/^Untitled 1 Line Parabola .*v$/.test(before.caption)) problems.push(`[figures create] caption: ${before.caption}`);
 const vis = (sel) => page.locator(sel).isVisible();
 if (await vis("#createFigureButton"))  problems.push("[figures create] Create Figure still visible on a figure tab");
-if (!(await vis("#figureInsertMenu"))) problems.push("[figures create] Insert Object not visible on a figure tab");
+if (!(await vis("#figureInsertPictures"))) problems.push("[figures create] Insert Object not visible on a figure tab");
 if ((await page.locator("#subtabs #figureInsert_parabola").count()) !== 0) problems.push("[figures create] tools still in the subtab bar");
 await page.locator("#subtabs button", { hasText: "Categories" }).click();
 await page.waitForTimeout(500);
 if (!(await vis("#createFigureButton"))) problems.push("[figures categories] Create Figure not visible on Categories");
-if (await vis("#figureInsertMenu"))    problems.push("[figures categories] Insert Object visible on Categories");
+if (await vis("#figureInsertPictures"))    problems.push("[figures categories] Insert Object visible on Categories");
 await page.locator("#subtabs button", { hasText: "Untitled 1" }).click();
 await page.waitForTimeout(500);
 stage = "figures return";
@@ -240,14 +241,12 @@ const blank = await inked();
 await page.click("#figureInsert_drawLine");
 await page.waitForTimeout(400);
 const one = await inked();
-// Insert an object through the Insert Object menu (S26, 2026-12-04: a menu
-// with pull-offs, not a list). Clicks the menu, then the object's item,
-// which may be inside a pull-off.
-const insertObject = (key) => page.evaluate((key) => {
-  document.getElementById("figureInsertMenu").click();
-  const item = document.querySelector('.caption-menu-item[data-key="' + key + '"]');
-  if (!item) throw new Error("Insert Object menu has no " + key);
-  item.click();
+// Insert an object as the Insert Object panel does (worklist item 2 of 19 December: the panel
+// replaced the Insert Object menu). insertLayer is the panel's own call.
+const insertObject = (key) => page.evaluate(async (key) => {
+  const { insertLayer } = await import("/ui/figures/figureLayers.js");
+  const { uiState } = await import("/ui/uiState.js");
+  insertLayer(uiState.figures.activeSubtab, key);
 }, key);
 // A Parabola with its corner not joined, as the Insert panel makes it. The
 // Parabola button's parabola has its corner welded (2026-12-04, tested in
@@ -420,6 +419,11 @@ const layerMenuItems = async () => {
    with Shift; a press elsewhere clears the selection. Hiding the active
    layer makes the next visible layer active. */
 const newFigure = async () => {
+  // Start from the Figures tab, with no panel or backdrop left open by an earlier stage (19 December).
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.evaluate(() => document.querySelectorAll(".offcanvas-backdrop, .modal-backdrop").forEach((b) => b.remove()));
+  await page.click("#figures-tab");
+  await page.waitForTimeout(300);
   await page.locator("#subtabs button", { hasText: "Categories" }).click();
   await page.waitForTimeout(300);
   await page.click("#createFigureButton");
@@ -666,9 +670,11 @@ const infra = () => page.evaluate(() => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   return t.instances[0].infrastructure();
 });
+// The polygon's centre: the mean of its corners (a regular polygon's corners lie on a circle about it).
 const center = () => page.evaluate(() => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  return t.instances[0].center();
+  const pts = t.instances[0].params.points;
+  return { x: pts.reduce((a, q) => a + q.x, 0) / pts.length, y: pts.reduce((a, q) => a + q.y, 0) / pts.length };
 });
 
 await newFigure();
@@ -678,7 +684,7 @@ let arms = await infra();
 if (arms.length !== 5) problems.push("[7d polygon] arm count: " + arms.length);
 if (arms.some(a => a.steps !== 20 || a.from !== 0 || a.to !== 20)) problems.push("[7d polygon] arm range: " + JSON.stringify(arms));
 // node 0 sits at (midpoint.x + radius, midpoint.y) with rotate 0; side0 starts there.
-let mid = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].elements.element.midpoint);
+let mid = await center();
 let side0 = arms.find(a => a.id === "side0");
 if (!side0 || !near(side0.a.x, mid.x + 300) || !near(side0.a.y, mid.y)) problems.push("[7d polygon] side0 start: " + JSON.stringify(side0));
 let c = await center();
@@ -748,9 +754,9 @@ if (arms.length !== 1 || arms[0].id !== "ring" || arms[0].points.length !== 20) 
 stage = "7d cycloid not in Figures";
 await newFigure();
 // Cycloid is marked "Do not use in Figures" (Barry, 13 December), so Insert Object does not offer it.
-const offered = await page.evaluate(() => {
-  document.getElementById("figureInsertMenu").click();
-  return !!document.querySelector('.caption-menu-item[data-key="cycloid"]');
+const offered = await page.evaluate(async () => {
+  const { listInsertableObjects } = await import("/ui/figures/figureLayers.js");
+  return listInsertableObjects().some((o) => o.key === "cycloid");
 });
 if (offered) problems.push("[7d cycloid] Insert Object offers Cycloid, which is marked Do not use in Figures");
 await page.keyboard.press("Escape");
@@ -1958,7 +1964,7 @@ page.off("dialog", onPrintDialog);
 stage = "templates";
 await newFigure();
 await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
-await page.selectOption("#figureTemplateSelect", "artifact:templateRectangle");           // L2: 250,250 to 550,450 (TP3)
+await pickTemplate(page, "artifact:templateRectangle");           // L2: 250,250 to 550,450 (TP3)
 await page.waitForTimeout(300);
 const tplInfo = await page.evaluate(async () => {
   const id = uiState.figures.activeSubtab;
@@ -1982,14 +1988,14 @@ const white = (c) => c.every((v) => v > 240);
 if (tplInfo.layers !== 2 || tplInfo.role !== "template" || tplInfo.id !== "templateRectangle" || tplInfo.inInsert || tplInfo.inDraw) {
   problems.push("[templates] rectangle: " + JSON.stringify(tplInfo));
 }
-await page.selectOption("#figureTemplateSelect", "artifact:boundingBox");
+await pickTemplate(page, "artifact:boundingBox");
 await page.waitForTimeout(250);
-await page.selectOption("#figureTemplateSelect", "guideRuler");
+await pickTemplate(page, "guideRuler");
 await page.waitForTimeout(250);
 await page.locator("#figure-sidebar .figure-guide-x").first().click();
 await page.waitForTimeout(250);
 const hiddenGuide = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers[3].visible);
-await page.selectOption("#figureTemplateSelect", "guideRuler");
+await pickTemplate(page, "guideRuler");
 await page.waitForTimeout(250);
 const backAgain = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
@@ -2453,7 +2459,13 @@ await page.waitForTimeout(800);
 for (const file of STAGE_FILES) {
   const stageModule = await import("./stages/" + file);
   stage = stageModule.title;
-  await stageModule.run({ page, problems, newFigure, plainParabola });
+  // A stage that throws is recorded as a problem under its title, and the next stage still runs,
+  // so one run shows every failing stage (19 December: the first throw used to stop the run).
+  try {
+    await stageModule.run({ page, problems, newFigure, plainParabola });
+  } catch (err) {
+    problems.push(`[${file}] stage threw: ${String(err && err.message || err).split("\n")[0]}`);
+  }
 }
 
 stage = "pursuit handle";

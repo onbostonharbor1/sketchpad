@@ -29,7 +29,8 @@ window.drawRegistry_line = {
 
   interactive: true,
   params: {
-    points: [{ x: 200, y: 200 }, { x: 400, y: 400 }]   // the two ends: [0] and [1]. The middle, [2], is computed by init
+    points: [{ x: 200, y: 200 }, { x: 400, y: 400 }],  // the two ends: [0] and [1]. The middle, [2], is computed by init
+    color:  "blue"                                    // the default colour (Barry, 19 December; the approved copy is blue)
   },
 
   controls: {
