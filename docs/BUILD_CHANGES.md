@@ -4,6 +4,11 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · claude/array-welds · Build 24
+
+**Tests**
+- tests/tabSwitch.mjs: Line stitches use the points array (points[0] and points[1] are the ends) in place of the old pt1 and pt2 parameters. Not run to completion: test:tabs still fails, and the run was stopped (worklist item "Run all tests" stays open).
+
 ## 2026-12-19 · claude/array-welds · Build 18
 
 **Draw objects**

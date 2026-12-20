@@ -827,8 +827,8 @@ const setActiveParams = (patch) => page.evaluate(async (patch) => {
 // removed with Delete. tests/stages/interaction.mjs covers the rest.
 stage = "8 weld creation, direct handle propagation";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });   // layer 0
-await insertExact("drawLine", { pt1: { x: 400, y: 400 }, pt2: { x: 600, y: 600 } });   // layer 1, coincides at pt1/pt2
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 400 }] });   // layer 0
+await insertExact("drawLine", { points: [{ x: 400, y: 400 }, { x: 600, y: 600 }] });   // layer 1, coincides at pt1/pt2
 await page.waitForTimeout(300);
 
 await rightClickAt(400, 400);
@@ -840,10 +840,10 @@ await dragTo(400, 400, 450, 430);                           // drag layer 0's pt
 let h1 = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[1].params);
 // A mouse-driven drag (not a computed position), so a 1 px tolerance, as
 // the 7b rotate test above already uses for the same reason.
-if (Math.abs(h1.pt1.x - 450) > 1 || Math.abs(h1.pt1.y - 430) > 1) problems.push("[8 weld] layer 1's pt1 did not follow: " + JSON.stringify(h1.pt1));
-if (!near(h1.pt2.x, 600) || !near(h1.pt2.y, 600)) problems.push("[8 weld] layer 1's pt2 moved too (should be independent): " + JSON.stringify(h1.pt2));
+if (Math.abs(h1.points[0].x - 450) > 1 || Math.abs(h1.points[0].y - 430) > 1) problems.push("[8 weld] layer 1's pt1 did not follow: " + JSON.stringify(h1.points[0]));
+if (!near(h1.points[1].x, 600) || !near(h1.points[1].y, 600)) problems.push("[8 weld] layer 1's pt2 moved too (should be independent): " + JSON.stringify(h1.points[1]));
 let h0 = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params);
-if (!near(h0.pt1.x, 200) || !near(h0.pt1.y, 200)) problems.push("[8 weld] layer 0's own other end moved: " + JSON.stringify(h0.pt1));
+if (!near(h0.points[0].x, 200) || !near(h0.points[0].y, 200)) problems.push("[8 weld] layer 0's own other end moved: " + JSON.stringify(h0.points[0]));
 
 stage = "8 unweld";
 await clickAt(450, 430);                                     // selects the weld
@@ -861,7 +861,7 @@ if ((await points()).length !== 0) problems.push("[8 nothing to weld] a point wa
 
 stage = "8 point disappears with its arm, taking its weld with it";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });   // layer 0
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 400 }] });   // layer 0
 await insertExact("parabola", {                             // layer 1, arm1 start coincides with layer 0's pt1
   line1_pt1: { x: 200, y: 200 }, line1_pt2: { x: 200, y: 500 },
   line2_pt1: { x: 200, y: 500 }, line2_pt2: { x: 500, y: 500 }
@@ -884,7 +884,7 @@ await insertExact("parabola", {
   line2_pt1: { x: 200, y: 200 }, line2_pt2: { x: 350, y: 350 }
 });
 // Layer 1: a Line starting at the same spot.
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 500 } });
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 500 }] });
 await page.waitForTimeout(300);
 
 await rightClickAt(200, 200);
@@ -904,7 +904,7 @@ stage = "8 right-click never drags a handle or makes a point";
 // Found in real use: a right-press on a handle grabbed it (hand jitter
 // dragged it to the cursor). A right-click with one line under it only says so.
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 400 }] });
 await page.waitForTimeout(300);
 {
   const r = await rect();
@@ -1101,9 +1101,9 @@ stage = "delete layer";
 await page.click("#figures-tab");
 await page.waitForTimeout(600);
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // layer 0 (A)
-await insertExact("drawLine", { pt1: { x: 300, y: 300 }, pt2: { x: 500, y: 100 } });   // layer 1 (B)
-await insertExact("drawLine", { pt1: { x: 300, y: 300 }, pt2: { x: 500, y: 500 } });   // layer 2 (C)
+await insertExact("drawLine", { points: [{ x: 100, y: 100 }, { x: 300, y: 300 }] });   // layer 0 (A)
+await insertExact("drawLine", { points: [{ x: 300, y: 300 }, { x: 500, y: 100 }] });   // layer 1 (B)
+await insertExact("drawLine", { points: [{ x: 300, y: 300 }, { x: 500, y: 500 }] });   // layer 2 (C)
 await page.waitForTimeout(300);
 const delRes = await page.evaluate(async () => {
   const m  = await import("/ui/figures/figureLayers.js");
@@ -1142,8 +1142,8 @@ stage = "save and reopen";
 await page.click("#figures-tab");
 await page.waitForTimeout(600);
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });
-await insertExact("drawLine", { pt1: { x: 300, y: 300 }, pt2: { x: 500, y: 100 } });
+await insertExact("drawLine", { points: [{ x: 100, y: 100 }, { x: 300, y: 300 }] });
+await insertExact("drawLine", { points: [{ x: 300, y: 300 }, { x: 500, y: 100 }] });
 await page.waitForTimeout(300);
 await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
@@ -1300,7 +1300,7 @@ await page.waitForTimeout(300);
 if (dialogs.length !== 1 || !/not saved/.test(dialogs[0])) problems.push("[copy] closing the copy: " + dialogs.join(" | "));
 
 // Reset: a change since the save is thrown away.
-await insertExact("drawLine", { pt1: { x: 50, y: 50 }, pt2: { x: 60, y: 90 } });
+await insertExact("drawLine", { points: [{ x: 50, y: 50 }, { x: 60, y: 90 }] });
 dialogs.length = 0; answers = ["yes"];
 const resetRes = await page.evaluate(async () => {
   const m = await import("/ui/figures/figuresSave.js");
@@ -1335,7 +1335,7 @@ if (!archived.ok || archived.saved || archived.open || !sentSave || sentSave.req
 await newFigure();
 
 // A change makes it unsaved; closing then asks, and Cancel keeps it.
-await insertExact("drawLine", { pt1: { x: 50, y: 50 }, pt2: { x: 60, y: 90 } });
+await insertExact("drawLine", { points: [{ x: 50, y: 50 }, { x: 60, y: 90 }] });
 dialogs.length = 0; answers = ["no"];
 const keptOpen = await page.evaluate(async () => {
   const nav = await import("/ui/figures/figuresNav.js");
@@ -1355,7 +1355,7 @@ if (!closedAnyway) problems.push("[close unsaved] OK did not close the figure");
 
 // A name already used: the page asks, and Cancel sends nothing more.
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 10, y: 10 }, pt2: { x: 90, y: 90 } });
+await insertExact("drawLine", { points: [{ x: 10, y: 10 }, { x: 90, y: 90 }] });
 await page.unroute("**/dispatch");
 let dispatches = 0;
 await page.route("**/dispatch", async (route) => {
@@ -1768,12 +1768,12 @@ const notice = () => page.evaluate(() => document.querySelector("#figureWeldNoti
 
 stage = "8 next: a handle dropped on another handle snaps and welds";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });   // layer 0
-await insertExact("drawLine", { pt1: { x: 500, y: 300 }, pt2: { x: 600, y: 600 } });   // layer 1, active
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 400 }] });   // layer 0
+await insertExact("drawLine", { points: [{ x: 500, y: 300 }, { x: 600, y: 600 }] });   // layer 1, active
 await page.waitForTimeout(300);
 await dragTo(500, 300, 405, 404);                          // lines mode, within 10 px of layer 0's pt2
 let q1 = await params(1);
-if (!near(q1.pt1.x, 400) || !near(q1.pt1.y, 400)) problems.push("[8 next drop] the dropped handle did not snap exactly: " + JSON.stringify(q1.pt1));
+if (!near(q1.points[0].x, 400) || !near(q1.points[0].y, 400)) problems.push("[8 next drop] the dropped handle did not snap exactly: " + JSON.stringify(q1.points[0]));
 w = await welds();
 if (w.length !== 1 || w[0].members.length !== 2 || w[0].members[0].layer === w[0].members[1].layer)
   problems.push("[8 next drop] expected one weld across the two layers: " + JSON.stringify(w));
@@ -1783,12 +1783,12 @@ if (!(await px(407, 400)).slice(0, 3).every(c => c < 80)) problems.push("[8 next
 await pickLayer(0);
 await dragTo(400, 400, 450, 430);                          // the weld now moves the other line
 q1 = await params(1);
-if (Math.abs(q1.pt1.x - 450) > 1 || Math.abs(q1.pt1.y - 430) > 1) problems.push("[8 next drop] layer 1 did not follow: " + JSON.stringify(q1.pt1));
+if (Math.abs(q1.points[0].x - 450) > 1 || Math.abs(q1.points[0].y - 430) > 1) problems.push("[8 next drop] layer 1 did not follow: " + JSON.stringify(q1.points[0]));
 
 stage = "8 next: dragging across a handle on the way does not weld";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });
-await insertExact("drawLine", { pt1: { x: 500, y: 300 }, pt2: { x: 600, y: 600 } });
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 400 }] });
+await insertExact("drawLine", { points: [{ x: 500, y: 300 }, { x: 600, y: 600 }] });
 await page.waitForTimeout(300);
 {
   const r = await rect();
@@ -1813,8 +1813,8 @@ if ((await welds()).length !== 1) problems.push("[8 next radius] no weld inside 
 
 stage = "8 next: a handle with no infrastructure point under it gets a handle disc";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });   // midpoint handle at 300,300
-await insertExact("drawLine", { pt1: { x: 500, y: 300 }, pt2: { x: 600, y: 600 } });
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 400 }] });   // midpoint handle at 300,300
+await insertExact("drawLine", { points: [{ x: 500, y: 300 }, { x: 600, y: 600 }] });
 await page.waitForTimeout(300);
 await dragTo(500, 300, 303, 298);                          // onto layer 0's midpoint handle
 let hd = (await points()).filter(p => p.kind === "handle");
@@ -1822,8 +1822,8 @@ if (hd.length !== 1 || hd[0].layer !== 0) problems.push("[8 next handle disc] ex
 if ((await welds()).length !== 1) problems.push("[8 next handle disc] no weld: " + JSON.stringify(await welds()));
 await dragTo(300, 300, 340, 320);                          // layer 1's end, still active, pulls layer 0 along
 let q0 = await params(0);
-if (Math.abs(q0.pt1.x - 240) > 1 || Math.abs(q0.pt1.y - 220) > 1 || Math.abs(q0.pt2.x - 440) > 1 || Math.abs(q0.pt2.y - 420) > 1)
-  problems.push("[8 next handle disc] layer 0 did not slide with its midpoint: " + JSON.stringify([q0.pt1, q0.pt2]));
+if (Math.abs(q0.points[0].x - 240) > 1 || Math.abs(q0.points[0].y - 220) > 1 || Math.abs(q0.points[1].x - 440) > 1 || Math.abs(q0.points[1].y - 420) > 1)
+  problems.push("[8 next handle disc] layer 0 did not slide with its midpoint: " + JSON.stringify([q0.points[0], q0.points[1]]));
 
 stage = "8 next: a Parabola's corner handle dropped on its own twin ties the corner";
 await newFigure();
@@ -1866,7 +1866,7 @@ for (const [what, from, to, steps] of [["dragged", [100, 100], [180, 60], 8], ["
 
 stage = "8 next: a right-press on the centroid does not move the layer";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 200, y: 200 }, pt2: { x: 400, y: 400 } });
+await insertExact("drawLine", { points: [{ x: 200, y: 200 }, { x: 400, y: 400 }] });
 await page.waitForTimeout(300);
 {
   const c = await centroidXY();
@@ -1903,8 +1903,8 @@ let printAnswers = [];
 const onPrintDialog = async (d) => { printDialogs.push(d.message().split("\n")[0]); const a = printAnswers.shift(); if (a === undefined) await d.dismiss(); else await d.accept(a); };
 page.on("dialog", onPrintDialog);
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
-await insertExact("drawLine", { pt1: { x: 300, y: 300 }, pt2: { x: 500, y: 100 } });   // L2
+await insertExact("drawLine", { points: [{ x: 100, y: 100 }, { x: 300, y: 300 }] });   // L1
+await insertExact("drawLine", { points: [{ x: 300, y: 300 }, { x: 500, y: 100 }] });   // L2
 // The nails are the stitch ends, the shared end counted once (Phase A4: green
 // points and welds are markers, never nails). A green point changes nothing.
 await page.evaluate(async () => {
@@ -1963,7 +1963,7 @@ page.off("dialog", onPrintDialog);
 /* v1-finish item 6: templates (guide layers). */
 stage = "templates";
 await newFigure();
-await insertExact("drawLine", { pt1: { x: 100, y: 100 }, pt2: { x: 300, y: 300 } });   // L1
+await insertExact("drawLine", { points: [{ x: 100, y: 100 }, { x: 300, y: 300 }] });   // L1
 await pickTemplate(page, "artifact:templateRectangle");           // L2: 250,250 to 550,450 (TP3)
 await page.waitForTimeout(300);
 const tplInfo = await page.evaluate(async () => {
