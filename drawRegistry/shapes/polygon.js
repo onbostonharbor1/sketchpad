@@ -24,6 +24,7 @@
 import { StringThing }                          from "/classes/classes.js";
 import { STITCHES, upgradeOldStitch, ringDraw } from "/draw/ringShared.js";
 import { regularCorners }                       from "/draw/curves.js";
+import { rotated }                              from "/draw/shapers.js";
 
 /* pointsWithCorners(corners, n): about n points round the closed outline, and every corner among them (19 December:
    alongCorners could step over a corner, so the drawn outline cut past the handles). Each side gets its corner, then
@@ -52,6 +53,33 @@ function movedCorner(points, seen) {
   }
   return -1;
 } // end movedCorner
+
+/* applySliders(p, state): Rotate, Scale and Translate x, y (19 December). Rotate and Scale act about the centre
+   of the corners (their mean); Translate moves every corner. Each slider moves the corners by the change since its
+   last value, so the corners do not drift when a slider is set again. state.slid holds those last values. */
+function applySliders(p, state) {
+  if (!state.slid) return;
+  const n = p.points.length;
+  const c = { x: p.points.reduce((s, q) => s + q.x, 0) / n, y: p.points.reduce((s, q) => s + q.y, 0) / n };
+  const turn = Number(p.turn) || 0;
+  if (turn !== state.slid.turn) {
+    rotated(p.points, c, turn - state.slid.turn).forEach((q, i) => { p.points[i].x = q.x; p.points[i].y = q.y; });
+    state.slid.turn = turn;
+  }
+  const zoom = Number(p.zoom) || 1;
+  if (zoom !== state.slid.zoom) {
+    const k = zoom / state.slid.zoom;
+    p.points.forEach((q) => { q.x = c.x + (q.x - c.x) * k; q.y = c.y + (q.y - c.y) * k; });
+    state.slid.zoom = zoom;
+  }
+  const sx = Number(p.shiftX) || 0, sy = Number(p.shiftY) || 0;
+  if (sx !== state.slid.shiftX || sy !== state.slid.shiftY) {
+    const dx = sx - state.slid.shiftX, dy = sy - state.slid.shiftY;
+    p.points.forEach((q) => { q.x += dx; q.y += dy; });
+    state.slid.shiftX = sx;
+    state.slid.shiftY = sy;
+  }
+} // end applySliders
 
 /* regularAbout(points, sides): sides corners on a circle about the centre of points, at the mean
    distance of points from that centre, the first corner where points[0] is. Used when Regular is
@@ -92,6 +120,10 @@ window.drawRegistry_polygon = {
     radius:    150,                     // its radius when it is made; used only when it is made
     steps:     120,
     divisions: 2,                       // magic points per side: 2 is the midpoint (19 December, worklist item 1)
+    turn:      0,                       // Rotate (degrees) about the centre of the corners (19 December)
+    zoom:      1,                       // Scale about the centre of the corners (19 December)
+    shiftX:    0,                       // Translate x: moves every corner (19 December)
+    shiftY:    0,                       // Translate y: moves every corner (19 December)
     color:     "#0044cc",
     regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
     freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
@@ -105,6 +137,10 @@ window.drawRegistry_polygon = {
     square:    { widget: "checkbox", label: "Square", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     steps:     { widget: "range", min: 3, max: 400, step: 1, label: "Steps" },
     divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
+    turn:      { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (°)" },
+    zoom:      { widget: "range", min: 0.1, max: 3, step: 0.05, label: "Scale" },
+    shiftX:    { widget: "range", min: -300, max: 300, step: 1, label: "Translate x" },
+    shiftY:    { widget: "range", min: -300, max: 300, step: 1, label: "Translate y" },
     outline:   { widget: "checkbox", label: "Outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
     skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
@@ -124,6 +160,8 @@ window.drawRegistry_polygon = {
       p.points = regularCorners(thing.midpoint, thing.radius, Math.max(3, Math.round(Number(thing.sides) || 5))).map((q) => ({ ...q }));
     }
     this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));    // the corners as the last update left them
+    // The sliders' last values, as the corners were last set for them (saved corners already carry them).
+    this.slid = { turn: Number(p.turn) || 0, zoom: Number(p.zoom) || 1, shiftX: Number(p.shiftX) || 0, shiftY: Number(p.shiftY) || 0 };
   },
 
   /* update: runs after each change. Ticked Regular: a corner dragged since the last update moves the whole
@@ -146,6 +184,7 @@ window.drawRegistry_polygon = {
     } else if (moved >= 0) {
       p.freed = true;
     }
+    applySliders(p, this);
     this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));
   },
 

@@ -4,6 +4,14 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 17
+
+**Draw objects**
+- Polygon: four sliders, Rotate (degrees), Scale, Translate x and Translate y (worklist item 1, Barry, 19 December). Rotate and Scale act about the centre of the corners; Translate moves every corner. The sliders change the polygon's corners (params), not the layer's transform. Each slider moves the corners by the change since its last value, so setting a slider again does not drift the shape. Regular stays ticked under them.
+
+**Tests**
+- New stage polygonSliders: Rotate 90 turns a corner a quarter turn about the centre, Scale 2 doubles each corner's distance from the centre, Translate x 40 moves the centre 40 across, and Regular stays ticked.
+
 ## 2026-12-19 · claude/array-welds · Build 16
 
 **Draw objects**

@@ -303,9 +303,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## drawRegistry/shapes/polygon.js
 
-- `pointsWithCorners` (line 31): alongCorners could step over a corner, so the drawn outline cut past the handles).
-- `movedCorner` (line 49): (no comment)
-- `regularAbout` (line 59): distance of points from that centre, the first corner where points[0] is.
+- `pointsWithCorners` (line 32): alongCorners could step over a corner, so the drawn outline cut past the handles).
+- `movedCorner` (line 50): (no comment)
+- `applySliders` (line 60): of the corners (their mean); Translate moves every corner.
+- `regularAbout` (line 87): distance of points from that centre, the first corner where points[0] is.
 
 ## node/check_ports.mjs
 

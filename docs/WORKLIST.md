@@ -11,5 +11,4 @@ Standing rules (Barry):
 
 ## Items (open)
 
-1. Polygon sliders (Barry, 19 December): a polygon needs Rotate, Translate x, Translate y and Scale sliders, like the rectangle's Rotation. Decided by Barry: the sliders act on the centre of the polygon. Not yet decided: whether they change the object's corners (params) or the layer's transform.
-
+None.

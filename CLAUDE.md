@@ -47,6 +47,15 @@ path), say so and let him decide.
 - He works on Windows in VS Code (repo at C:\Users\barry\Desktop\sketchpad). Open-in-editor means VS Code only.
 - Do not end every reply with a question.
 
+### Working on a worklist item (Barry, 19 December)
+
+- Reproduce the bug as Barry describes it first. If the code can answer which case he means, pick the reading that matches his words and state it in one line. Do not ask.
+- Do not ask questions to hold up a build. If a question is unavoidable, ask it once, before starting, and only when the answer changes the code in a way the worklist does not say.
+- Build only what the worklist item states. Before a change, quote the worklist sentence it fulfils. If none fits, say so and stop. Never add behaviour as a side fix.
+- Test the property Barry names (for example: the line is translated, not reshaped), not a proxy such as "a point lands on the box".
+- No apologies and no "you're right" openers. Report the result in one or two sentences, then the worklist.
+- When a worklist item is built, print the worklist, numbered, with statuses, as already required above. Print only the open items: the "Not in the current build" section is not part of the worklist.
+
 ## Vocabulary
 
 - Handle: one of an object's own draggable red dots (`params.points`). In Figures the chosen layer's are red; other

@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1129 functions in ui, draw, classes, drawRegistry, node; 65 without a comment above them.
+1130 functions in ui, draw, classes, drawRegistry, node; 65 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -43,6 +43,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `applyMap` | draw/drawTransform.js:268 | (no comment) |
 | `applyObjectDefaults` | ui/settings.js:168 | a new object's parameters with the "New objects" settings that are set laid over them. |
 | `applyOne` | ui/settings.js:190 | copies a setting into the object that uses it, if it has an apply. |
+| `applySliders` | drawRegistry/shapes/polygon.js:60 | of the corners (their mean); Translate moves every corner. |
 | `applyTheme` | ui/setUI.js:81 | sets the page's colour theme for the tab. |
 | `applyTransform` | draw/drawTransform.js:109 | Object space to canvas space: turn about the object-space origin (0, 0) by t.angle, then shift by (t.tx, t.ty). |
 | `applyValue` | ui/controls/widgets/rangeWidget.js:120 | sets the slider, its readout and the parameter to a new value (kept in range), then redraws. |
@@ -598,7 +599,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `moveCanvasTo` | ui/scriptRunner.js:214 | attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes). |
 | `moved` | draw/shapers.js:54 | a copy of point p at (x, y). |
 | `movedCorner` | draw/drawRegular.js:556 | the index of the first corner of points that is not where it was in seen, or -1 if none moved. |
-| `movedCorner` | drawRegistry/shapes/polygon.js:49 | (no comment) |
+| `movedCorner` | drawRegistry/shapes/polygon.js:50 | (no comment) |
 | `moveDiscOnto` | ui/figures/figureWeldMove.js:819 | onto the spot (x, y). |
 | `moveHandle` | ui/interactor.js:216 | The one place a handle is moved, by drag or by arrow key. |
 | `movesAsWhole` | ui/figures/figureWeldMove.js:642 | layer as a whole. |
@@ -689,7 +690,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `pointByN` | ui/figures/figureWeldModel.js:42 | the figure's point with number n, or null. |
 | `pointOnNail` | ui/figures/figureWelds.js:197 | the layer's point on that spot (any kind), or a new one on nail i of the arm. |
 | `pointPickerDotId` | ui/controls/shared/helpers.js:9 | Generate a unique dot ID for point picker overlays |
-| `pointsWithCorners` | drawRegistry/shapes/polygon.js:31 | alongCorners could step over a corner, so the drawn outline cut past the handles). |
+| `pointsWithCorners` | drawRegistry/shapes/polygon.js:32 | alongCorners could step over a corner, so the drawn outline cut past the handles). |
 | `polygonPoints` | draw/curves.js:178 | a regular polygon of the given number of sides, n points spread round its sides. |
 | `polyline` | draw/connectors.js:140 | each point joined to the next. |
 | `polyline` | ui/figures/figureMagic.js:65 | The arm as a list of canvas points. |
@@ -757,7 +758,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `registerTemplates` | ui/figures/figureTemplates.js:191 | adds the template objects to the draw registry (for Figures only). |
 | `registerUndoKeys` | ui/undo.js:237 | Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab). |
 | `registryKeyOf` | ui/draw/drawInstance.js:43 | Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key. |
-| `regularAbout` | drawRegistry/shapes/polygon.js:59 | distance of points from that centre, the first corner where points[0] is. |
+| `regularAbout` | drawRegistry/shapes/polygon.js:87 | distance of points from that centre, the first corner where points[0] is. |
 | `regularCorners` | draw/curves.js:168 | the first corner at the top. |
 | `regularPolygonParabolas` | draw/drawRegular.js:365 | The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart). |
 | `regularPolygonPieces` | draw/drawRegular.js:419 | what Break apart returns for a drawRegularPolygon object (Regular Polygon and Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, param... |
