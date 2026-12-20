@@ -49,9 +49,10 @@ try {
     const offStep=edit("2.1","Enter"),outside=edit("7","Enter");
     edit("3","Escape");
     edit("3.5","Enter");
+    field.querySelector('input[type="range"]').dispatchEvent(new MouseEvent("dblclick",{bubbles:true}));
     field.remove();
     return {offStep,outside,values};
   });
-  assert.deepEqual(slider,{offStep:true,outside:true,values:[3.5]});
+  assert.deepEqual(slider,{offStep:true,outside:true,values:[3.5,2]});
   assert.deepEqual(errors,[]);
 }finally{await browser.close()}

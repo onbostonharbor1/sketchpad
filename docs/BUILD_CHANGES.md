@@ -4,6 +4,14 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 506
+
+- Rebuilt Ideabook 76, IMG_9402 and 318 from their individual reference pictures.
+- Added slider double-click reset, layer names, duplication and locking. Added container double-click entry and a clickable path to parent figures.
+- Edge welds can translate a container or, in Full mode, use two points for rotation and scale. Conflicts retain the movement and show broken welds.
+- Checked Draw, containers, welded Lines and templates after zoom, pan and Fit. Verified Steps retention and saved envelope data. The visual comparison found no changes among 213 comparable drawings. Three unstable and two unapproved entries were excluded.
+- Added test:view-weld, test:layers and a slider reset check. The new test:diagnostics command limits errorReport to diagnostics. The original broader command also checked Home content and the drawing timeout in a disposable copy. The full suite, layer and reset tests are pending.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 505
 
 - Lighten raised buttons and show six recent references only in Figures Categories, Draw and Gallery Scripts.

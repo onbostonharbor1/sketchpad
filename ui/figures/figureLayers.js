@@ -1,3 +1,4 @@
+import { nextBreakupNumber } from "./figureWedges.js";
 import { uiState } from "/ui/uiState.js";
 import { checkDepth } from "./figureModel.js";
 /* figureLayers.js
@@ -82,7 +83,7 @@ import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
-import { newTransform } from "/draw/drawTransform.js";
+import { newTransform, translateTransform } from "/draw/drawTransform.js";
 import { withStringThingDefaults } from "/classes/classes.js";
 import { containerStub } from "./figureContainers.js";
 import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFigureV1 } from "./figureModel.js";
@@ -267,7 +268,7 @@ export function insertContainer(tabId, source, name) {
   const layer    = {
     kind: "container", id: "container", lid: "L" + (figure.layers.length + 1),
     objectVersion: 1, role: "stitch", includeInOutput: true, visible: true, color,
-    params: {}, transform: newTransform(), sealed: true, weldTarget: "none", figure: embedded
+    params: {}, transform: newTransform(), sealed: true, weldTarget: "translate", figure: embedded
   };
   figure.layers.push(layer);
   const index = figure.layers.length - 1;
@@ -463,6 +464,39 @@ export function selectLayer(tabId, index) {
 } // end selectLayer
 
 
+// A copy is independent of the source group, welds and layer lock.
+export function duplicateLayer(tabId) {
+  const ts = uiState.figures.tabs[tabId];
+  const figure = ts.figure;
+  const layer = figure.layers[figure.activeLayer];
+  if (!layer || layer.deleted) return;
+  rememberForUndo(tabId);
+  const copy = structuredClone(layer);
+  const index = figure.layers.length;
+  copy.lid = "L" + (index + 1);
+  copy.name = (layer.name || layer.figure?.name || layer.params?.title || layer.id) + " copy";
+  copy.color = LAYER_COLORS[index % LAYER_COLORS.length];
+  copy.locked = false;
+  copy.visible = true;
+  delete copy.group;
+  delete copy.groupName;
+  if (copy.wedge) {
+    copy.wedge.source = nextBreakupNumber(figure);
+    figure.nextBreakup = copy.wedge.source+1;
+  }
+  if (isTemplateLayer(copy)) copy.letter = nextTemplateLetter(figure);
+  copy.transform = translateTransform(copy.transform, INSERT_STEP(), INSERT_STEP());
+  figure.layers.push(copy);
+  figure.drawOrder.unshift(index);
+  // Free points belong to the copy too. Outside welds stay on the original.
+  for (const p of [...figure.points]) {
+    if (p.layer === figure.activeLayer && !p.magicDiv)
+      figure.points.push({...structuredClone(p),layer:index,n:figure.nextPoint++});
+  }
+  rebuildInstances(tabId);
+  selectLayer(tabId,index);
+}
+
 /* ============================================================
    deleteLayer(tabId)
    ------------------------------------------------------------
@@ -476,6 +510,8 @@ export function selectLayer(tabId, index) {
    Returns true when a layer was deleted.
    ============================================================ */
 export function deleteLayer(tabId) {
+  const current = uiState.figures.tabs[tabId]?.figure;
+  if (current?.layers[current.activeLayer]?.locked) return;
   debugLog(() => `delete active layer in ${tabId}`);
 
   const ts = uiState.figures.tabs[tabId];

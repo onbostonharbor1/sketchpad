@@ -115,3 +115,7 @@ changed with the code, with no compatibility shim: the three saved files that he
 
 A saved Draw variation (Draw > caption menu > Save as secondary) carries `id`, `version`, `format: 1`,
 `createdBy: "sketchpad-v1"` and `params`, so Version 2 imports it through the same mapping.
+
+## Build 506 layer fields
+
+Optional name is a display string and locked is a boolean. Neither replaces the permanent layer identifier. A container's weldTarget is translate or full. Older none and missing values use translation for external box points. No external point references an inner layer. An envelope point stores its local coordinates across Steps changes. Older readers without the envelope point kind cannot open those files. Keep an original copy for those readers.

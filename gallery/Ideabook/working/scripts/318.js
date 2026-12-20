@@ -1,22 +1,30 @@
-// Ideabook · 318. Shell with radiating ribs.
-// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+// Ideabook · Shell with radiating ribs. Thread paths and nail spacing estimated from the board.
 import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
-import {board, add, polar} from "/gallery/Ideabook/scripts/boardStitches.js";
+import {board, polar, add} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-export const scriptInfo = board("Shell with radiating ribs", ({line,n,path})=>{
-  const at=t=>add([.22,.17],polar(.66+1.11*t,.077*Math.exp(2.75*t)));
-  path(Array.from({length:n*6+1},(_,i)=>at(i/(n*6))),0,false);
-  for(let i=0;i<=n;i++){
-    const a=at(i/n);
-    line(a,at(i/n-.31));line(a,at(i/n-.48));
+export const scriptInfo = board("Shell with radiating ribs", ({line,n})=>{
+  const hub=[.18,-.03];
+  const at=t=>add(hub,polar(.565+.935*t,1.08-.8*t));
+  // Curve each rib from the shared hub out to a sampled arc of the shell.
+  for(let i=0;i<11;i++){
+    const a=at(i/11);
+    for(let j=0;j<=n;j++){
+      const t=j/n, b=at((i+t)/11);
+      const spoke=[hub[0]+t*(a[0]-hub[0]),hub[1]+t*(a[1]-hub[1])];
+      line(spoke,b,t);
+      line(hub,b,.8);
+      if(j) line(at((i+(j-1)/n)/11),b,0);
+    }
+    line(hub,a,0);
   }
+  line(hub,at(1));
 }, {
-  "background": "#fcfbf7",
-  "color": "#211f22",
-  "steps": 22,
-  "turn": 0,
-  "lineWidth": 1.15,
-  "size": 305
+  "background": "#fffefa",
+  "color": "#47444a",
+  "accent": "#aaa9a8",
+  "steps": 20,
+  "lineWidth": 1,
+  "size": 308
 });
 
 export function runPattern() {

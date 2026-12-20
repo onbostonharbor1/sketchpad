@@ -1,6 +1,6 @@
 # To Do
 
-Sections 1–4 retain earlier tasks. Section 5 is the Version 1.1 review through Build 505. Sections 6–11 are review steps for this branch. An unchecked request may still need implementation. See the Checking guide for longer steps.
+Sections 1–4 retain earlier tasks. Section 5 is the Version 1.1 review through Build 506. Sections 6–11 are review steps for this branch. An unchecked request may still need implementation. See the Checking guide for longer steps.
 
 Use temporary names for test documents. See Home > Help > Build Documents > Checking guide for the original IDs and Build changes for builds 25–27 and 503.
 
@@ -31,6 +31,10 @@ Use temporary names for test documents. See Home > Help > Build Documents > Chec
 - [ ] Test frame capability
 
 ## 5. Version 1.1 — requested changes and decisions
+
+- [ ] Low priority. Add a dedicated Utilities template editor only if it can safely reuse Figures editing, save and undo. Otherwise keep Edit opening Figures. (TP13)
+- [ ] Decide whether to include group macros and how a member override interacts with the group. Keep the guide kind separate from the group type. (VB3)
+- [ ] Discuss whether wedge reflection is useful. No reflection command is planned pending that decision. (BA6)
 
 - [ ] Remove Panel and restore always-visible controls. Retain zoom, Pan, Fit and accurate dragging. (UI1)
 - [ ] Replace Draw X and Draw Y everywhere with Width and Height. Preserve the values, units and saved field names. (UI2)
@@ -131,10 +135,7 @@ Use temporary names for test documents. See Home > Help > Build Documents > Chec
 
 ## 12. Outstanding earlier work
 
-- [ ] Low priority. Add a dedicated Utilities template editor only if it can safely reuse Figures editing, save and undo. Otherwise keep Edit opening Figures. (TP13)
-- [ ] Decide how translate and full weld targets should move a container when an outside Line moves. Keep internal objects private. (CN14)
-- [ ] Decide whether to include group macros and how a member override interacts with the group. Keep the guide kind separate from the group type. (VB3)
-- [ ] Discuss whether wedge reflection is useful. No reflection command is planned pending that decision. (BA6)
+- [ ] Move a Line welded to the box. Translate moves the box and marks any unmet weld. Full can rotate and scale to keep two welds. Internal points stay private. (CN14)
 - [ ] Review the new workspace checks and updated browser fixtures in Build changes and Worklist. Review the full suite results before approving Version 1. (V11)
 - [ ] Compare a known physical design with its Snagit PNG before approving version 1.0. Check actual nail locations and margins at fabrication size. (O6)
 
@@ -149,5 +150,12 @@ Use temporary names for test documents. See Home > Help > Build Documents > Chec
 
 - [ ] Compare Ideabook hint drawings with their source pictures. Try the shape controls and check that Close returns to the original photograph. (IB1)
 - [ ] Check the debug log names a real weld click once. Check the errors list distinguishes file, editor and thumbnail failures. (LOG1)
+
+## 14. Build 506 review
+
+- [ ] Double-click a slider after changing it. Check the restored value, drawing and readout. (UI6)
+- [ ] Name a layer, duplicate it, edit the copy and verify the original stays unchanged. Lock the copy, try moving and deleting it, then unlock it. Save and reopen. (LY1)
+- [ ] Double-click nested containers in the strip and on the canvas. Return directly to the outer figure using the path above the controls. (CN15)
+- [ ] Compare the revised spiral web, woven frames and ribbed shell with photographs 76, IMG_9402 and 318. (IB2)
 
 ## Added Items

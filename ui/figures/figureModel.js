@@ -60,8 +60,8 @@
                         transform, sealed: true, figure: { ...a complete figure... } }
                     A wedge stores its breakup number and original centre in the parent.
                     The catalog flag belongs to the saved Figure.
-                    weldTarget: none (the default), translate or
-                    full: what a weld from outside may move. Only none is applied.
+                    weldTarget: translate (also legacy none) or full for a two-point fit.
+                    Optional name and locked belong to the layer, not its contents.
                     The embedded figure is a copy (Barry, 17 December). It
                     has its own layers, points, welds, drawOrder, nextPoint
                     and format, and is checked by checkFigureFormat as a
@@ -361,6 +361,8 @@ export function checkFigureFormat(figure, depth = 0) {
         Number.isInteger(part.params?.sector) && part.params.sector>=0 && part.params.sector<part.params.numNodes,
         at+"invalid circular wedge");
     }
+    need(l.locked === undefined || typeof l.locked === "boolean", at + "invalid layer lock");
+    need(l.name === undefined || typeof l.name === "string", at + "invalid layer name");
     need(l.kind === undefined || l.kind === "draw" || l.kind === "container", at + "invalid kind");
     if (l.kind === "container") need(l.id === "container" && (l.role === "stitch" || l.role === "template"), at + "invalid container role or id");
     if (l.id === "drawLine" && !l.deleted) {
@@ -405,7 +407,7 @@ export function checkFigureFormat(figure, depth = 0) {
     need(!numbers.has(p.n), at + "number repeated"); numbers.add(p.n);
     need(Number.isFinite(p.x) && Number.isFinite(p.y), at + "invalid coordinates");
     if (p.kind==="envelope") need(Number.isFinite(p.local?.x) && Number.isFinite(p.local?.y),at+"invalid curve anchor");
-    need(POINT_KINDS.includes(p.kind), at + "kind is not anchored, free or handle");
+    need(POINT_KINDS.includes(p.kind), at + "unsupported point kind");
     need(Number.isInteger(p.layer) && p.layer >= 0 && p.layer < figure.layers.length, at + "layer does not exist");
     if (p.kind === "anchored") need(typeof p.arm === "string" && typeof p.f === "number" && p.f >= 0 && p.f <= 1, at + "anchored without arm and f");
     if (p.kind === "box" && p.magicDiv !== undefined) need(Number.isInteger(p.magicJ) && Number.isInteger(p.magicDiv) && p.magicDiv > 1 && p.magicJ >= 1 && p.magicJ < p.magicDiv, at + "box magic point without magicJ and magicDiv");

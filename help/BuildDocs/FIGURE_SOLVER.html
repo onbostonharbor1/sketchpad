@@ -32,5 +32,7 @@
 <p>The solver itself is not yet called by the live figure code. Drags, joins and handle drops still use the older <code>settle</code> and bend paths. Wiring the solver in is the next step on the branch.</p>
 <h2>Tests</h2>
 <p><code>npm run test:welds</code> (<code>tests/welds.mjs</code>): the solver cases and the rectangle-side cases. 20 pass. The browser checks for the parabola and rectangle are in <code>home/checklist.md</code>, section 5 (PR1 to PR3).</p>
+<h2>External box movement</h2>
+<p>The live editor treats a locked layer as fixed. A sealed container can follow a weld through an edge point. Translation follows the first displaced edge point. Full uses a two-point similarity transform when available and otherwise falls back to translation. The actual resulting positions determine broken marks at the configured tolerance (0.5 px by default). The inner figure is unchanged.</p>
 </body>
 </html>

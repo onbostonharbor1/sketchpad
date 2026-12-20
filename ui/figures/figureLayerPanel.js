@@ -1,3 +1,4 @@
+import { enterContainer, leaveContainer } from "./figureEditors.js";
 /* figureLayerPanel.js
    ============================================================
    Figures Tab -- Layer Panel: Number Strip, Controls, Mouse
@@ -67,8 +68,26 @@ export function renderLayerPanel(tabId) {
   // ---- layer numbers in the strip ----------------------------------
   // Object layers by number, then template layers (guides and templates)
   // by letter, a, b ... (Phase A4, 2026-12-06).
+  let path = null;
   if (strip) {
     strip.innerHTML = "";
+    document.getElementById("container-trail")?.remove();
+
+    if (tabState.editors?.length) {
+      const trail = document.createElement("nav");
+      trail.id = "container-trail";
+      trail.setAttribute("aria-label","Container path");
+      tabState.editors.forEach((frame,depth)=>{
+        const up = document.createElement("button");
+        up.textContent = frame.figure.name || "Figure";
+        up.onclick = ()=>{
+          while (tabState.editors.length > depth && leaveContainer(tabId)) { /* restore each parent */ }
+        };
+        trail.append(up," › ");
+      });
+      trail.append(figure.name || "Container");
+      path = trail;
+    }
     strip.style.width = tabState.layerDetails ? "184px" : "";
     const toggle = document.createElement("button");
     toggle.type = "button";
@@ -108,7 +127,7 @@ export function renderLayerPanel(tabId) {
       const row = document.createElement("div");
       row.className = "figure-layer-row";
       row.dataset.layer = String(i);          // the layer menu finds the row by this
-      row.title = layer.groupName || layer.params?.title || reg?.name || layer.id;      // the tooltip names the object
+      row.title = layer.name || layer.figure?.name || layer.groupName || layer.params?.title || reg?.name || layer.id;      // the tooltip names the object
       row.style.cssText =
         "display:flex; align-items:center; justify-content:center; width:100%; padding:1px 4px; cursor:pointer;" +
         (i === figure.activeLayer || (layer.group && layer.group === figure.layers[figure.activeLayer]?.group) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
@@ -121,7 +140,7 @@ export function renderLayerPanel(tabId) {
       const num = document.createElement("span");
       num.className = "figure-layer-number";
       // A sealed layer shows a square before its label (15 December).
-      num.textContent = (layer.sealed ? "■ " : "") + layerLabel(figure, i);
+      num.textContent = (layer.locked ? "🔒 " : "") + (layer.sealed ? "■ " : "") + layerLabel(figure, i);
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
@@ -172,6 +191,16 @@ export function renderLayerPanel(tabId) {
       // the box then moves, turns, sizes and stretches them together.
       row.onclick = (e) => {
         if (e.ctrlKey || e.metaKey) { toggleGroupLayer(tabId, i); renderLayerPanel(tabId); return; }
+        // Selecting replaces the row, so the second click may have a new target.
+        if (layer.kind === "container" && !layer.wedge) {
+          const last = tabState.containerClick;
+          tabState.containerClick = {layer,time:e.timeStamp};
+          if (last?.layer === layer && e.timeStamp-last.time < 430) {
+            tabState.containerClick = null;
+            enterContainer(tabId,i);
+            return;
+          }
+        } else tabState.containerClick = null;
         selectLayer(tabId, i);
       };
       // The arrow on a break-apart group's first row opens or closes the group (it does not select the layer).
@@ -227,7 +256,9 @@ export function renderLayerPanel(tabId) {
   action.innerHTML = "";
   const active = instances[figure.activeLayer];
 
-  if (!active) {
+  if (figure.layers[figure.activeLayer]?.locked) {
+    action.textContent = "Layer locked. Use the layer menu to unlock it.";
+  } else if (!active) {
     action.textContent = "Use Insert ..., Line or Parabola to begin.";
   } else {
     // A slider or tick box change: the layer's welded points are noted just
@@ -275,6 +306,7 @@ export function renderLayerPanel(tabId) {
     action.onkeydown     = () => armUndo(tabId);
   }
 
+  if (path) action.prepend(path);
   updateLayerInfo(tabId);
 
   // ---- interactor (drag handles) ------------------------------------
@@ -295,7 +327,7 @@ export function renderLayerPanel(tabId) {
   disarmInteractor();
   deactivateFigureInput();
   // A sealed template has no handles, so nothing is armed for it (16 December).
-  if (active && figure.layers[figure.activeLayer].visible && !isSealedTemplate(figure.layers[figure.activeLayer])) {
+  if (active && !figure.layers[figure.activeLayer].locked && figure.layers[figure.activeLayer].visible && !isSealedTemplate(figure.layers[figure.activeLayer])) {
     armInteractor(active);
   }
   activateFigureInput(tabId, () => redrawFigure(tabId));
@@ -360,7 +392,7 @@ export function updateLayerInfo(tabId) {
   const reg = window.drawRegistry?.[layer.id];
   // · is the middle dot character.
   const ruler = rulerText(layer);       // a ruler shows its length here
-  label.textContent = "Layer " + layerLabel(figure, figure.activeLayer) + " · " + (layer.params?.title || reg?.name || layer.id) + (ruler ? " · " + ruler : "");
+  label.textContent = "Layer " + layerLabel(figure, figure.activeLayer) + " · " + (layer.name || layer.figure?.name || layer.params?.title || reg?.name || layer.id) + (ruler ? " · " + ruler : "");
   box.checked  = layer.visible;
   box.disabled = false;
 

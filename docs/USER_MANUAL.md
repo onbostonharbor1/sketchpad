@@ -493,3 +493,13 @@ Checklist, and some lines there are older than the change.
 - **Circular Parabola break apart** now preserves curvature. See section 6.8.
 - **Wedge** is a registered object again (fb976a0). Checklist line WG1 still says it is gone.
 - **Lock Weld** is the layer-menu item's name (8e884bb); the Checklist lines WL1 and WL2 call it "Locked weld".
+
+## Layers and container navigation
+
+Right-click the layer number. Choose Rename layer, type the name and press Enter. Escape cancels. Layer details shows names. Duplicate layer creates an offset, unlocked copy with independent settings. Outside welds stay with the original. A copied container retains its internal welds. Lock layer protects the geometry and prevents deletion. Use Unlock layer to edit again.
+
+Double-click the container row or its box on the canvas to enter. Choose a parent in the path above the controls to return. Wedges remain sealed.
+
+In the layer menu, Edge welds · translate moves the box without changing its shape. Full can also rotate and scale uniformly when two edge welds determine the new position. A bar on a weld marks a conflict. Outside points never attach to the contents.
+
+Double-click the slider track to restore the control default or, if none was supplied, the value first displayed for this object. Click the number to type an exact value.

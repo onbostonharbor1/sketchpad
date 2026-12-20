@@ -170,6 +170,7 @@ function handlesMovedWith(points, spots, j) {
 export function writeTargets(tabState, targets) {
   const byLayer = new Map();
   for (const t of targets) {
+    if (tabState.figure.layers[t.layer]?.locked) continue;
     if (!byLayer.has(t.layer)) byLayer.set(t.layer, []);
     byLayer.get(t.layer).push(t);
   }
@@ -289,6 +290,7 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
    cannot. Nothing is written here: writeTargets (via settle) writes.
    ------------------------------------------------------------ */
 function planPlace(tabState, point, x, y) {
+  if (tabState.figure.layers[point.layer].locked) return null;
   const instance = tabState.instances?.[point.layer];
   if (!instance) return null;
   if (point.kind === "magic") return magicTargets(tabState, point, x, y);
@@ -401,9 +403,10 @@ function frameMates(figure, layerIndex) {
 // Two distinct anchors on a following Line determine its translation,
  // rotation and scale together. Sequential bending would move the first
  // anchor again while placing the second.
-function followLinePair(figure, index, solved, pulls) {
+function followAnchorPair(figure, index, solved, pulls) {
   const layer = figure.layers[index];
-  if (layer.id !== "drawLine" || layer.sealed) return false;
+  const fullBox = layer.kind === "container" && layer.weldTarget === "full";
+  if (layer.locked || (!fullBox && (layer.id !== "drawLine" || layer.sealed))) return false;
   const pair = figure.points.filter(p => p.layer === index && solved.has(p.n));
   if (pair.length !== 2 || pair.some(p => pulls.has(p.n))) return false;
   const result = fitMap(pair,pair.map(p => solved.get(p.n)));
@@ -444,7 +447,11 @@ function buildModel(tabState, wholeMoved) {
       const p = pointByN(figure, m.n);
       if (!p) continue;
       ids.push(m.n);
-      const fixed = p.kind==="envelope" || !!figure.layers[p.layer]?.sealed || wholeMoved.has(p.layer);
+      const layer = figure.layers[p.layer];
+      // Older files called box targets "none". Only the edge is exposed,
+      // so following it cannot change any position inside the container.
+      const fixed = layer?.locked || p.kind==="envelope" ||
+        (layer?.sealed && p.kind !== "box") || wholeMoved.has(p.layer);
       model.points.set(m.n, { x: p.x, y: p.y, fixed });
     }
     if (ids.length > 1) model.welds.push(ids);
@@ -524,11 +531,15 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
 
     const { n, p, want } = fix;
     debugLog(() => `fix n${n} L${p.layer} at (${p.x.toFixed(1)},${p.y.toFixed(1)}) want (${want.x.toFixed(1)},${want.y.toFixed(1)}) whole-flag ${whole} movesAsWhole ${movesAsWhole(tabState, p.layer)} frame ${attachedToFrame(figure, p.layer)}`);
-    if (!wholeMoved.has(p.layer) && weldsBox(figure, n) && movesAsWhole(tabState, p.layer)) {
+    if (p.kind === "box") {
+      wholeMoved.add(p.layer);
+      if (!followAnchorPair(figure,p.layer,solved,pullIds))
+        translateWholeLayer(figure,p.layer,want.x-p.x,want.y-p.y);
+    } else if (!wholeMoved.has(p.layer) && weldsBox(figure, n) && movesAsWhole(tabState, p.layer)) {
       // Welded to a container's box (19 December, worklist item 1): the box moved, so the line is translated, not reshaped.
       wholeMoved.add(p.layer);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
-    } else if (!whole && !wholeMoved.has(p.layer) && followLinePair(figure,p.layer,solved,pullIds)) {
+    } else if (!whole && !wholeMoved.has(p.layer) && followAnchorPair(figure,p.layer,solved,pullIds)) {
       wholeMoved.add(p.layer);
     } else if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
@@ -584,7 +595,7 @@ function settleAndRecord(tabState, before, options) {
 function translateWholeLayer(figure, layerIndex, dx, dy) {
   const layer = figure.layers[layerIndex];
   debugLog(() => `translateWholeLayer L${layerIndex} by (${dx.toFixed(1)},${dy.toFixed(1)})`);
-  if (layer) layer.transform = translateTransform(layer.transform, dx, dy);
+  if (layer && !layer.locked) layer.transform = translateTransform(layer.transform, dx, dy);
 } // end translateWholeLayer
 
 
@@ -609,7 +620,7 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
       for (const w of f.welds || []) {
         if (!w.members.some(m => m.layer === layerIndex)) continue;
         for (const m of w.members) {
-          if (m.layer !== layerIndex && !f.layers[m.layer].sealed && frameMates(f,m.layer).length === 1)
+          if (m.layer !== layerIndex && !f.layers[m.layer].locked && !f.layers[m.layer].sealed && frameMates(f,m.layer).length === 1)
             followers.add(m.layer);
         }
       }
@@ -656,7 +667,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   const figure = ts?.figure;
   const point  = figure ? pointByN(figure, n) : null;
   const weld   = figure ? weldOf(figure, n) : null;
-  if (!point || !weld) return "";
+  if (!point || !weld || figure.layers[point.layer].locked) return "";
   // A sealed template's points are fixed (see weldedSpots): nothing is refused. The weld that cannot be met is shown broken.
   const before = weldedSpots(figure);
   logState(`weldDrag begin n${n} L${point.layer} d(${dx.toFixed(1)},${dy.toFixed(1)})`, figure);
@@ -676,7 +687,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   logState("weldDrag end", figure);
   redrawFigure(tabId);
   return newlyBroken.length
-    ? "Stopped: a weld cannot be met, so its lock is broken. Nothing was refused; the broken welds show a bar."
+    ? "Moved. A bar marks each weld that could not be kept."
     : "";
 } // end weldDragStep
 
@@ -868,7 +879,7 @@ export function restoreTrial(tabState, state) {
    ------------------------------------------------------------ */
 export function moveDiscOnto(tabId, point, x, y, options = {}) {
   const tabState = uiState.figures.tabs[tabId];
-  if (!tabState || !point) return false;
+  if (!tabState || !point || tabState.figure.layers[point.layer]?.locked) return false;
   const before = weldedSpots(tabState.figure);
   // First try (no bend): a rigid layer shifts whole, so its nail lands on the weld point
   // (Barry: "the other shifts so its nail lands on the weld point"). A handle is moved, not the layer.

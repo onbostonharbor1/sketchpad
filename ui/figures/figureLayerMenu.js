@@ -31,7 +31,7 @@
 
 import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
-import { deleteLayer }                   from "./figureLayers.js";
+import { deleteLayer, duplicateLayer }                   from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
 import { enterContainer, leaveContainer, editorDepth } from "./figureEditors.js";
@@ -51,8 +51,8 @@ export function getLayerMenuItems(tabId) {
   const figure      = tabState && tabState.figure;
   const layerIndex  = figure ? figure.activeLayer : -1;
   const layer       = figure && layerIndex >= 0 ? figure.layers[layerIndex] : null;
-  const layerName   = layer ? (layer.kind === "container" ? (layer.figure?.name || "Container")
-                                                          : (layer.params?.title || window.drawRegistry?.[layer.id]?.name || layer.id)) : "";
+  const layerName   = layer?.name || (layer ? (layer.kind === "container" ? (layer.figure?.name || "Container")
+                                                          : (layer.params?.title || window.drawRegistry?.[layer.id]?.name || layer.id)) : "");
 
   const colorItem = {
     label:    "Color...",
@@ -148,10 +148,57 @@ export function getLayerMenuItems(tabId) {
     rigidItem
   ];
   if (isTemplateLayer(layer)) items.push(sealedItem);
+  if (layer) {
+    const change = update => {
+      rememberForUndo(tabId);
+      update();
+      renderLayerPanel(tabId);
+      redrawFigure(tabId);
+    };
+    if (layer.locked) for (const item of items) if (item.onClick) item.disabled = true;
+    items.push(
+      {label:"Duplicate layer", onClick:()=>duplicateLayer(tabId)},
+      {label:"Rename layer", disabled:!!layer.locked, onClick:()=>{
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = layer.name || layerName;
+        input.maxLength = 80;
+        input.setAttribute("aria-label","Layer name");
+        const row = document.querySelector('#figure-sidebar [data-layer="'+layerIndex+'"]');
+        if (!row) return;
+        input.style.width = "100%";
+        row.replaceChildren(input);
+        input.onclick = e=>e.stopPropagation();
+        input.onkeydown = e=>{
+          e.stopPropagation();
+          if (e.key === "Escape") input.blur();
+          if (e.key === "Enter") {
+            input.onblur = null;
+            change(()=>{ layer.name = input.value.trim(); });
+          }
+        };
+        input.onblur = ()=>renderLayerPanel(tabId);
+        input.focus();
+        input.select();
+      }},
+      {label:layer.locked ? "Unlock layer" : "Lock layer", onClick:()=>change(()=>{
+        layer.locked = !layer.locked;
+        tabState.groupLayers = [];
+        tabState.selectedPoint = null;
+      })}
+    );
+  }
   // Containers (17 December, stage 5): enter one to change what is inside it; leave to come back out.
   if (layer && layer.kind === "container" && !layer.wedge) {
-    items.push({ label: "Enter container", tooltip: "Opens this container's contents for editing. Leave brings you back out.",
+    items.push({ label: "Enter container", disabled:!!layer.locked, tooltip: "Opens this container's contents for editing. Leave brings you back out.",
                  onClick: () => enterContainer(tabId, layerIndex) });
+  }
+  if (layer?.kind === "container" && !layer.wedge) {
+    for (const mode of ["translate","full"]) items.push({
+      label:((layer.weldTarget === "full" ? "full" : "translate") === mode ? "✓ " : "") + "Edge welds · " + mode,
+      disabled:!!layer.locked,
+      onClick:()=>{ rememberForUndo(tabId); layer.weldTarget = mode; renderLayerPanel(tabId); }
+    });
   }
   if (editorDepth(tabState) > 0) {
     items.push({ label: "Leave container", tooltip: "Back out of the container being edited, to the figure it sits in.",

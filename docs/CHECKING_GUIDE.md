@@ -923,3 +923,13 @@ Not run by Claude against the saved tests; the one-off checks Claude made are li
 **H16-6.** Insert Object > Shapes > Inverse Star. Tick **Bisector guide** in its controls. *See:* bisector lines through its centre. Drag its centre handle (the red dot at the middle). *See:* the bisectors move with the centre.
 
 **H16-7.** Break apart on an Inverse Star. *See:* the centre guide appears at the centre handle.
+
+## Build 506
+
+**UI6 and LY1.** Change a slider, double-click the track, then compare the readout and drawing with the starting value. Rename a Line with Enter, duplicate it and drag the copy. Verify that the original stays put. Lock the copy and try the handle, controls and Delete. Reopen the saved figure and verify the name and lock. Unlock it and undo the change.
+
+**CN14 and CN15.** Weld two opposite box corners to separate Lines. Lock the second Line. Move the first endpoint sideways. Translate should follow the move and mark the conflicting weld with a bar. Undo and repeat with Full. Both endpoints should coincide with the box and its contents should keep their proportions. Double-click into two nested boxes and select the outermost breadcrumb. Check that edits made inside survived.
+
+**V5 and W7.** Pan after zooming, turn Pan off and drag a Draw handle, welded box corner and template corner. Repeat after Fit. Check both ends of the welded Line. Change Steps after welding an envelope point. Save and reload with a current reader. The same local position should survive. Keep files containing envelope points away from older readers that lack that point kind.
+
+**IB2.** Look for the changing triangular fans on 76, alternating strips on IMG_9402 and shell ribs converging on one hub on 318. The pictures are construction estimates.

@@ -1,3 +1,5 @@
+import { enterContainer } from "./figureEditors.js";
+import { containerBoxPoints } from "./figureContainers.js";
 /* figurePointer.js
    ============================================================
    Figures Tab -- Mouse and Keyboard (Phase A4, 2026-12-06)
@@ -221,7 +223,7 @@ function xformOf(tabState, layerIndex) {
 function handleAt(tabState, layerIndex, x, y) {
   // A sealed template has no handles (16 December): nothing can be grabbed on it.
   const layer = tabState.figure?.layers?.[layerIndex];
-  if (isTemplateLayer(layer) && layer.sealed) return -1;
+  if (layer?.locked || (isTemplateLayer(layer) && layer.sealed)) return -1;
   const pts = tabState.instances?.[layerIndex]?.params?.points || [];
   for (let h = 0; h < pts.length; h++) {
     const c = applyTransform(xformOf(tabState, layerIndex), pts[h]);
@@ -349,7 +351,7 @@ const WEDGE_REACH = 24;
 function wedgeAt(tabState, x, y, reach) {
   let best = null;
   tabState.figure.layers.forEach((l, i) => {
-    if (!l || l.deleted || !l.visible || !l.bisector) return;
+    if (!l || l.deleted || !l.visible || l.locked || !l.bisector) return;
     const at = applyTransform(l.transform || null, l.bisector.rest);
     const d = Math.hypot(at.x - x, at.y - y);
     if (d <= reach && (!best || d < best.d)) best = { d, layer: i, bisector: l.bisector };
@@ -424,7 +426,7 @@ function slideOfLayer(layer) {
 function moveWedgeWelded(tabId, group, dx, dy) {
   const figure = uiState.figures.tabs[tabId].figure;
   figure.layers.forEach((l) => {
-    if (!l || l.deleted || l.group !== group) return;
+    if (!l || l.deleted || l.locked || l.group !== group) return;
     l.transform = translateTransform(l.transform, dx, dy);
   });
 } // end moveWedgeWelded
@@ -535,6 +537,24 @@ export function activateFigureInput(tabId, redraw) {
   const tabState = () => uiState.figures.tabs[tabId];
   const live = () => uiState.activeTab === "figures" && uiState.figures.activeSubtab === tabId && !!tabState()?.figure;
   const hitRadius = () => uiState.figures.hitRadius;
+  window.addEventListener("dblclick", e=>{
+    if (!live() || !onTheCanvas(e) || e.button !== 0) return;
+    const figure = tabState().figure;
+    const p = coords(e);
+    for (const i of new Set([figure.activeLayer,...figure.drawOrder])) {
+      const layer = figure.layers[i];
+      if (!layer?.visible || layer.deleted || layer.kind !== "container") continue;
+      const corners = containerBoxPoints(layer,layer.extent)?.map(side=>side[0]);
+      if (!corners) continue;
+      const cross = corners.map((a,j)=>{
+        const b = corners[(j+1)%4];
+        return (p.x-a.x)*(b.y-a.y)-(p.y-a.y)*(b.x-a.x);
+      });
+      if (cross.some(v=>v>0) && cross.some(v=>v<0)) continue;
+      if (cross.some(v=>v!==0)) enterContainer(tabId,i);
+      return;
+    }
+  },{signal});
 
   // ---- a button held, for the crossing marks ---------------------------
   // While any mouse button is held (a drag, a slider) the crossing marks are
@@ -565,6 +585,7 @@ export function activateFigureInput(tabId, redraw) {
     pending = null;
     clearPlus();
 
+    if (ts.figure.layers[ts.figure.activeLayer]?.locked) { take(); return; }
     if (centroidHit(ts, m.x, m.y)) return;
 
     // A weld disc with Alt held slides the weld along its line (12 December: Alt-drag is the slide; a locked weld

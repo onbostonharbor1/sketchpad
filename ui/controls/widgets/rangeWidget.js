@@ -139,7 +139,7 @@ export function setRangeHeaderControl(field, _label, def, value, info, key, tabI
     }
 
   } // end applyValue
-  makeEditable(input, val, key);
+  makeEditable(input, val, key, info, def);
 
   input.addEventListener("input", () => {
     const newVal = parseFloat(input.value);
@@ -279,7 +279,7 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
     }
 
   } // end applyValue
-  makeEditable(input, readout, key);
+  makeEditable(input, readout, key, info, def);
 
   input.addEventListener("input", () => {
     const newVal = parseFloat(input.value);
@@ -342,7 +342,20 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
 
 
 // Dispatch through the slider so unit conversion, redraw and undo stay shared.
-function makeEditable(input, value, key) {
+// Keep the first displayed setting across control rebuilds for this object.
+const initialRanges = new WeakMap();
+function makeEditable(input, value, key, info, def) {
+  const owner = info.parameters || info;
+  if (!initialRanges.has(owner)) initialRanges.set(owner,new Map());
+  const starts = initialRanges.get(owner);
+  if (!starts.has(key)) starts.set(key, input.value);
+  input.title = "Double-click to reset";
+  input.addEventListener("dblclick",()=>{
+    if (input.disabled) return;
+    input.value = def.default === undefined ? starts.get(key) : shownValue(def,def.default);
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+  });
   value.title = "Enter a value (" + input.min + " to " + input.max + ")";
   value.tabIndex = 0;
   value.style.cursor = "pointer";

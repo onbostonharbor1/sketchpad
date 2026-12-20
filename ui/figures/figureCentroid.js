@@ -144,7 +144,7 @@ export function groupMembers(ts) {
 
   const figure = ts?.figure;
   if (!figure) return [];
-  const usable = (i) => figure.layers[i] && !figure.layers[i].deleted && figure.layers[i].visible;
+  const usable = (i) => figure.layers[i] && !figure.layers[i].deleted && !figure.layers[i].locked && figure.layers[i].visible;
   const list = [figure.activeLayer, ...(ts.groupLayers || [])];
   // Item 6 (13 December): a template that is chosen takes the objects welded to it with it, so resizing,
   // turning or moving the template changes them to match. Found through welds, directly or through others.

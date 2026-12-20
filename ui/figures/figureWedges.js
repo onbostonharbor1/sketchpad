@@ -52,7 +52,7 @@ export function appendWedges(ts, layers) {
 
 // Select surviving wedges from the same breakup across all its copies.
 export function siblings(figure,layer) {
-  return figure.layers.flatMap((l,i)=>!l.deleted && l.wedge && l.wedge.source===layer.wedge.source ? [i]:[]);
+  return figure.layers.flatMap((l,i)=>!l.deleted && !l.locked && l.wedge && l.wedge.source===layer.wedge.source ? [i]:[]);
 }
 
 // The pivot is the original assembly centre in parent coordinates, even

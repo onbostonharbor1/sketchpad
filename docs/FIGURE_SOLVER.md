@@ -72,3 +72,7 @@ older `settle` and bend paths. Wiring the solver in is the next step on the bran
 
 `npm run test:welds` (`tests/welds.mjs`): the solver cases and the rectangle-side cases. 20 pass.
 The browser checks for the parabola and rectangle are in `home/checklist.md`, section 5 (PR1 to PR3).
+
+## External box movement
+
+The live editor treats a locked layer as fixed. A sealed container can follow a weld through an edge point. Translation follows the first displaced edge point. Full uses a two-point similarity transform when available and otherwise falls back to translation. The actual resulting positions determine broken marks at the configured tolerance (0.5 px by default). The inner figure is unchanged.

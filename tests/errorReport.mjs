@@ -229,6 +229,7 @@ try {
   check(!(await page.evaluate(() => document.getElementById("text").textContent)).includes("regression probe one"), "Purge ticked removes it even with Show all");
   check(newLogText().includes("Purged: Uncaught error: regression probe one"), "and writes Purged to the log");
 
+  if (!process.argv.includes("--diagnostics-only")) {
   console.log("9. Home > To Do");
   const checklistFile = path.join(ROOT, "home", "checklist.md");
   const checklistBefore = fs.readFileSync(checklistFile, "utf8");
@@ -381,6 +382,7 @@ try {
         "a runaway drawing through drawLine is stopped at the limit (" + clock.viaDrawLine.ms + " ms)");
   check(clock.viaCanvas.stopped && clock.viaCanvas.ms < 2000, "a runaway script drawing on the canvas directly is stopped too (" + clock.viaCanvas.ms + " ms)");
   check(clock.afterwards === "done", "a quick drawing is not stopped");
+  }
 } finally {
   await browser.close();
   // Leave the log as it was: remove what this test wrote.
