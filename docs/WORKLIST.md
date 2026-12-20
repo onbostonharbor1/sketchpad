@@ -11,7 +11,6 @@ Standing rules (Barry):
 
 ## Items (open)
 
-1. Regenerate all text files, such as help, tutorials and overviews (Barry, 19 December).
-2. Run all tests. Where a test fails, determine why, rewrite or fix, and rerun. Be as thorough as possible (Barry, 19 December).
-3. Merge claude/array-welds into main (Barry, 19 December).
-4. In main, note that this is version 1.0 of Sketchpad (Barry, 19 December).
+1. Run all tests. Where a test fails, determine why, rewrite or fix, and rerun. Be as thorough as possible (Barry, 19 December).
+2. Merge claude/array-welds into main (Barry, 19 December).
+3. In main, note that this is version 1.0 of Sketchpad (Barry, 19 December).

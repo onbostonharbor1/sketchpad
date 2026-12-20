@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Build changes</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.md by npm run help:builddocs.</em></p>
+<h1>Build changes</h1>
+<p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-19 · claude/array-welds · Build 18</h2>
+<p><strong>Draw objects</strong></p>
+<ul><li>Polygon: the Move X and Move Y sliders (formerly "Translate x" and "Translate y") are labelled "Move X" and "Move Y" (worklist item 1, Barry, 19 December).</li></ul>
+<p><strong>Figures</strong></p>
+<ul><li>Sealed template operations: the Translate across (x) and Translate down (y) sliders are labelled "Move X" and "Move Y".</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>polygonSliders: the title and comments use Move X and Move Y.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 19</h2>
+<p><strong>Logging (ui/debugLog.js)</strong></p>
+<ul><li>Log points added where events happen (worklist item 2, Barry, 19 December). Each writes one line when Log is on: insert layer, insert container, select layer, delete point, delete active layer, layer visible, undo, redo, weld click, enter and leave container, tab change (setUI), press on the canvas, green point on a nail, save figure, and reported error.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage logPoints: with logging on, the events write TRACE lines; with logging off, the same events write none.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 20</h2>
+<p><strong>Utilities &gt; Tools &gt; Stuff</strong></p>
+<ul><li>New command "Debug log on or off" (utilities/Tools/Stuff/debugLogOnOff.js): the Log switch, moved out of the Figures command area (worklist item 3, Barry, 19 December). Off by default, session only.</li><li>The Log checkbox and its wiring are removed from Figures (ui/figures/figures.js, figuresNav.js).</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>debugLogBox rewritten for the Stuff command: listed under Stuff, off by default, no checkbox in Figures, lines only while ticked.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 21</h2>
+<p><strong>Tests</strong></p>
+<ul><li>Reexamined the test set (worklist item 3 of the 1.0 run, Barry, 19 December). Found: appendTraceLog (the debug-log handler) was in the service but in no test; the test of the error report failed because the dev server held stale modules, not because of the code (CLAUDE.md now says to restart Vite before a run).</li><li>nodeSmoke: appendTraceLog added to the request-name list, with a happy-path check and a refusal of an empty entries list.</li><li>errorReport: reverted to the plain steps; passes on a fresh dev server.</li><li>New testRegistry (npm run test:registry): every test file is run by an npm script, and every stage is in stageList.mjs.</li><li>New labelWords (npm run test:labels): no "Translate x/y" labels in source or help; Move X and Move Y are in place.</li><li>New npm script test:all: runs the whole suite in order.</li><li>Trace log header now reads "from the debug log" (it still said "from the Log checkbox").</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 17</h2>
+<p><strong>Draw objects</strong></p>
+<ul><li>Polygon: four sliders, Rotate (degrees), Scale, Translate x and Translate y (worklist item 1, Barry, 19 December). Rotate and Scale act about the centre of the corners; Translate moves every corner. The sliders change the polygon's corners (params), not the layer's transform. Each slider moves the corners by the change since its last value, so setting a slider again does not drift the shape. Regular stays ticked under them.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage polygonSliders: Rotate 90 turns a corner a quarter turn about the centre, Scale 2 doubles each corner's distance from the centre, Translate x 40 moves the centre 40 across, and Regular stays ticked.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 16</h2>
+<p><strong>Draw objects</strong></p>
+<ul><li>Polygon: a drag that moves two or more corners no longer frees a regular polygon. With Regular ticked, a magic-point drag translates the whole polygon and it stays regular (Barry, 19 December). Unticked, the side's corners move and extend the lines between the endpoints, as before. Build 14 freed a regular polygon when two corners moved, which distorted a pentagon with a line welded to two of its magic points.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage polygonMagicLine: a regular pentagon with a line welded to two magic points; dragging the line keeps Regular ticked and moves every corner by one amount. Fails with the freeing rule back, passes without it.</li><li>magicPoints: the side drag on a regular polygon now expects Regular to stay ticked.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 15</h2>
+<p><strong>Figures</strong></p>
+<ul><li>A rectangular container's box has magic points (worklist item 1, part): one per box side at j/divisions along it, default 2 (midpoint). Box magic points are box points with magicDiv and magicJ, so they follow the box and a weld to them follows it too.</li><li>The container's "Magic points" slider (1 to 5) appears in the layer panel when the container is the active layer.</li><li>The box point kind is now accepted by the figure file check (it was missing from the list of point kinds).</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage containerMagic: a container has four midpoints by default, the midpoint is at the middle of the box side, divisions 3 gives eight, and the slider shows in the layer panel. Fails without the slider, passes with it.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 14</h2>
+<p><strong>Figures</strong></p>
+<ul><li>Magic points on rectangles and polygons (worklist item 1, part): each side gets divisions-1 magic points, at fractions j/divisions along it. Default 2 (midpoints). A magic point is a new point kind, "magic", placed from the object's corners, so it follows the object (figurePoints.js: syncMagicPoints, magicSpot).</li><li>A drag on a magic point translates its side: the side's two corners move by the drag and the other corners stay (magicTargets in figureWeldMove.js). A rectangle with Rectangular ticked moves the side only along its normal, so it keeps right angles.</li><li>A side drag on a regular polygon frees it (Regular unticked, freed set), as an unticked corner drag does.</li></ul>
+<p><strong>Draw objects</strong></p>
+<ul><li>rectangle and polygon: a "Magic points" slider (1 to 5; 1 is none) in their controls, default 2.</li></ul>
+<p><strong>Not built</strong></p>
+<ul><li>The same slider for the rectangular container of an inserted figure, whose box sides carry the magic points.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage magicPoints: midpoint count on a rectangle, divisions 3 gives 8 magic points, a polygon gets one per side, a line welded to a magic point moves its side with the other corners fixed, and a side drag frees a polygon. Fails without the move code, passes with it.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 13</h2>
+<p><strong>Figures</strong></p>
+<ul><li>A container's size change (worklist item 1, the box weld): a line welded to the container's box now keeps its weld at the same relative place on the box, and the attached line is translated with it, not reshaped. The solver translates the line by the move of its welded point (<code>weldsBox</code> in <code>figureWeldMove.js</code>). Before, the line's end points were reshaped.</li><li>Removed the handle-drag change from Builds 11 and 12 (<code>slideAlongBoxes</code>, then <code>keepOnBoxes</code>). It answered a question nobody asked.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage boxResize: a container resized by its box corner's path (scale 1.5); the welded end must stay on the box, and the attached line must keep its points and have no scale. Fails before this build (the line's points were rewritten), passes after.</li><li>The boxHold stage is removed with the handle-drag change.</li><li>innerLineKept (Build 12, worklist item 1 part) still passes.</li><li>Not checked: dragging the weld disc itself.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 12</h2>
+<p><strong>Figures</strong></p>
+<ul><li>A line added inside a container is kept after Leave container (worklist item 1, checklist CN4). The container's cached draw instances are dropped when it is entered and left, so they are rebuilt from its current lines. Before, the line was missing from the drawing until the figure was reloaded.</li><li>A line welded to a container's box goes back onto its box point when a handle is dragged (worklist item 2, replaces Build 11's sliding). The box point stays where it is; the line translates so the welded point keeps its relative position on the line. Dragging the weld disc itself is not yet checked.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage innerLineKept: a line added inside a container, then Leave container; the container must draw every line. Fails before this build (1 of 2 lines), passes after.</li><li>boxHold now also checks that the box point's place on the box does not change.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 11</h2>
+<p><strong>Figures</strong></p>
+<ul><li>A line welded to a container's box holds when a handle of the line is dragged (worklist item 2). The box point slides to the step nearest the move along its side, and the line translates by the same amount, so its angle to the box does not change. Welds to the box stay allowed; a perpendicular pull brings the line back to the box. Dragging the weld disc itself is not yet checked.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage boxHold: a line welded to a container's box, its handle dragged; the welded end must stay on the box point. Fails before this build (60 px off), passes after.</li><li>dec13 and batchDec8 fail the same way with and without this build (inst.decompose and a missing point), so they are not caused by it.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 10</h2>
+<p><strong>Tests</strong></p>
+<ul><li>containers, containersEdit and templatesTP gave drawLine an empty points array; each line now has its two endpoints (drawLine's init reads points[0] and points[1]). containers and containersEdit pass. (worklist item 2)</li><li>templatesTP now runs past its setup and fails its own checks: TP2 (moving the frame, a corner drag, the Size slider and moving the Line should carry the Line and keep its welds met; the Line stays one unit apart), and TP3 (a rectangle should have four side sliders). These checks never ran before, because the empty array crashed the stage first. Not fixed here. The templates stage reports the same TP2 failures.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 9</h2>
+<p><strong>Figures: command panel</strong></p>
+<ul><li>The Figures Commands panel has no Break apart button, and the separator beneath it is removed. The layer menu's Break apart is unchanged. (worklist item 6)</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage breakApartGone: fails with the change removed, passes with it.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 8</h2>
+<p><strong>Figures: debug logging</strong></p>
+<ul><li>A Log checkbox in the Figures left command area, beside Show Templates. Figure tabs only. Off by default; lasts for the session only (uiState.debugLog). Ticked, weld solver steps, drags, propagation, seal and unseal, and weld removal are written to the console and to utilities/logfiles/trace_&lt;date&gt;.txt through the new appendTraceLog request. Unticked, each log call only checks a flag. The temporary weld trace from commit 76bb0c6 is replaced by this. (worklist item 2)</li><li>New module ui/debugLog.js; new Node request appendTraceLog (node/logAndEditorRequests.mjs, registered in sketchpadService.mjs). Restart the Node service after pulling.</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage debugLogBox: off by default, shown on figure tabs, lines only while on. Passes.</li><li>threeWeld, cn10Container, dec19, parabolaArms, containerTemplate, polygonRegular, parabolaCornerWeld pass.</li><li>Note: stale Vite and Node processes gave false failures in these stages; restart both after switching branches or stashing.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 7</h2>
+<p><strong>Figures: containers</strong></p>
+<ul><li>Leaving a container settles the welds on its box. The welded points on the container's box are snapshotted when the container is entered; leaving redraws the outer figure (which refreshes the box) and then settles those welds, so a line welded to the box follows the box when the container's contents change size. (worklist item 4)</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage cn10Container: fails with the change removed (the line is 35 px from the box point) and passes with it.</li><li>containerTemplate, threeWeld, dec19, undo, interaction and parabolaCornerWeld pass.</li><li>containersEdit fails before and after this build (its line has points: [] and drawLine's init throws), as containers does.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 6</h2>
+<p><strong>Figures: welds and templates</strong></p>
+<ul><li>A weld of three objects moves together when one of its templates is unsealed. Before, the riding layer moved alone and the sealed template it was welded to stayed put, so the weld split on screen. The riding layer and every frame welded to it now move by the same amount (frameMates in figureWeldMove.js). (worklist item 1)</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage threeWeld (test20: one template unsealed, the line's midpoint dragged). It passes with the fix and fails without it.</li><li>dec19 and scaffoldArtifacts now find template panel buttons by their mouseover name (aria-label), since the text is gone (Build 5).</li><li>dec19, parabolaCornerWeld, parabolaArms, polygonRegular, containerTemplate, alignmentGridOne, undo, interaction and batchDec4 pass.</li><li>scaffoldArtifacts' utilities artifacts check still fails as before (eight catalog items, six expected).</li><li>The containers stage fails before and after this build: its line has points: [] and drawLine's init throws.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 5</h2>
+<p><strong>Figures: Insert Object and Template panels</strong></p>
+<ul><li>The Insert Object panel shows no label beneath each picture; the object's name is its mouseover. The cell is shorter to match. (worklist item 5)</li><li>The Template... panel's buttons show no text; each button's name is its mouseover. The frame headings (Guides, Artifacts, category) are unchanged. (worklist item 6)</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>insertPanel, alignmentGridOne and containerTemplate pass.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 4</h2>
+<p><strong>Figures: welds and handles</strong></p>
+<ul><li>A Parabola's two arms are joined only where a weld sits on their corner. A midpoint drag on an object-inserted parabola moves its own arm only; a command-bar parabola's welded corner still moves both arms together, and separates after Delete. The join rule is in writeTargets (figureWeldMove.js: weldSpotsOnLayer, handlesMovedWith). (worklist item 1)</li></ul>
+<p><strong>Figures: Insert Object and templates</strong></p>
+<ul><li>The Insert Object panel has no large preview at its top. Its pictures are the size the Categories tab uses (uiState.thumbnails.size, read when the panel opens). (worklist item 2)</li><li>One alignment grid per figure: the Template... panel already showed the one there; a saved template that holds a grid no longer adds a second. (worklist item 3)</li><li>A saved template that holds a container inserts whole, through insertContainer, with its transform. Every layer is checked before any is inserted, so a template the figure cannot take is refused whole. (worklist item 4)</li></ul>
+<p><strong>Shapes: Polygon Regular</strong></p>
+<ul><li>Polygon has a Regular box, ticked at first (an older save with none counts as ticked). Ticked: a corner drag moves the whole polygon, and Sides rebuilds the regular polygon about its centre. Unticked: a corner drag moves only that corner, and its two sides follow. The first unticked drag that moves a corner greys Regular, which cannot be ticked again. While Regular is unticked, Sides is greyed. (worklist item 5; version 4)</li><li>Sliders accept disabledWhen, as ticks do. The greyed boxes refresh after each drag (ui/interactor.js). (worklist item 5)</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stages: parabolaArms, insertPanel, alignmentGridOne, containerTemplate, polygonRegular (all listed in stageList.mjs). Passing with dec19, parabolaCornerWeld, batchDec4, undo, interaction and scaffoldArtifacts (ellipse rim slide).</li><li>Not passing before or after this build, not caused by it: templates (a TypeError in insertLayer's drawLine init on the committed code), and scaffoldArtifacts' utilities artifacts check (eight catalog items, six expected).</li><li>The full suite and test:regression have not been run.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 3</h2>
+<p><strong>Backed out from Build 2</strong></p>
+<ul><li>Worklist item 5 (a line rides a template only when the template moved whole) is backed out: figureWeldMove.js, figureWelds.js, interactor.js and figureLayers.js are restored to their state before Build 2, and followOrStop and propagateAfterChange take their old arguments. The sealed controls keep item 1.</li><li>Worklist item 6 (a corner dropped on its own partner does not weld) is backed out with the same files. Its stage checks are removed from tests/stages/dec19.mjs, and the checklist lines W19-5 and W19-6 are removed.</li><li>The parabola joining is not fixed by these; see the open worklist item 1.</li></ul>
+<h2>2026-12-19 · claude/array-welds · Build 2</h2>
+<p><strong>Figures: sealed templates, the insert buttons and templates</strong></p>
+<ul><li>A sealed template's Rotate and Scale keep its centroid where it is: the layer turns and sizes about its centre, not the drawing origin. The translate sliders follow. (worklist item 1)</li><li>The Insert Object menu is removed. The Insert... button is now Insert Object and opens the category frames panel. (worklist item 2)</li><li>Template... is a button beneath Insert Object. It opens a panel of frames: Guides, Artifacts, then one frame per saved-template category. The caption select is removed. (worklist item 3)</li><li>Show All, Final and Template lines no longer hide guides and templates; one Show Templates checkbox replaces them. Templates show while editing so they can be welded to; Show All, Final, printing and the Snagit image show them only when it is ticked. The alignment grid is never in the final drawing (proposed; Barry to decide). (worklist item 4)</li></ul>
+<p><strong>Welds</strong></p>
+<ul><li>A layer rides a template only when that template moved as a whole. A weld slid along a rectangle, or a rectangle corner dragged, moves only the welded end of the line. (worklist item 5)</li><li>A corner handle dropped back on its own coinciding partner (a parabola's corner) does not weld. The Parabola button still joins its corner. (worklist item 6)</li></ul>
+<p><strong>Tests</strong></p>
+<ul><li>New stage: tests/stages/dec19.mjs (items 1 to 6). Stages templates, batchDec4 and scaffoldArtifacts now use the panels (tests/stages/figurePickers.mjs). The full run has not been done.</li></ul>
+<h2>2026-12-18 to 2026-12-19 · claude/array-welds · Build 1</h2>
+<p><strong>Figures and Insert Figure</strong></p>
+<ul><li>Insert Figure... is in the Commands panel, above Archive. It shows one card per category, drawn by the Categories tab's renderer. Saved figures are no longer in the Insert Object menu. (22c64cd, 1941a89, 60a3333)</li><li>A saved figure with no picture gets one when it is opened. (a78b982)</li><li>Ctrl+S saves the figure on screen, as the Save button does. (b33657a)</li><li>A figure opened from Utilities (edit a template or built-in artifact) remembers its tab and returns there on close. (4bc44d4)</li></ul>
+<p><strong>Rectangle and Polygon</strong></p>
+<ul><li>A rectangle stores its two opposite corners and its rotation; its decompose() is removed, and rectangleCornersFromPair moves to draw/drawUtilities.js. (d227300)</li><li>Unticking Rect. turns a rectangle into a polygon with the same four corners. Its outline runs through all four corners, and the converted polygon draws. (b9e190d, 68a1a1e, 5fd5061)</li><li>Polygon: StringThing carries its members (sides, outline, stitch, skip, factor, points) with defaults. (e6ffbc6)</li><li>Polygon: made regular once; after that its corners belong to the object, and Sides adds or removes corners at the end. (f10b289)</li><li>The Rectangular box is labelled Rect. (7916697). After a rectangle is made a polygon, its Rect. and Square boxes are greyed out and cannot be clicked. (73f57bc, cdc08c0, 0b30557) Shared control code changed for this: a checkbox may declare disabledWhen.</li></ul>
+<p><strong>Line</strong></p>
+<ul><li>A Line is defined by its two ends only (points[0] and points[1]). init() computes the middle; colour, line width, steps and rotate come from the StringThing defaults. (115bc04, d497fad, dcce4dd and its reverts)</li></ul>
+<p><strong>Container</strong></p>
+<ul><li>A container shows a dashed grey box round its contents, always, dimmed. It is not drawn in Final output. (2898e1d)</li><li>A centroid-and-diamond change to containers was made and reverted (57f4924, reverted by fbbcfd5).</li></ul>
+<p><strong>Centre and break apart</strong></p>
+<ul><li>Inverse Star and Regular Polygon: params.midpoint is the centre handle (points[0]) and is kept equal to it. center() is removed; draw/centre.js reads the centre. (5bf474a)</li><li>Break apart rules are in draw/breakApart.js. decompose() is removed from Circular Parabola, Circular Parabola (Multi), Inverse Star, Regular Polygon and Regular Pursuit. (043ee7d)</li></ul>
+<p><strong>Tests and checklist</strong></p>
+<ul><li>Test stage files brought up to the current code: scaffoldArtifacts, batchDec4, tabSwitch and stageList. (24bea99, 11dea55, 713e4dc, efcad7f, a0edce5, 2e12028). Not run.</li><li>home/checklist.md rewritten and renumbered; the Checking guide's status note and section 21 added; section 16 added for the 18 December checks. (68af5b9, 204b9e4, 13fdced)</li><li>CLAUDE.md: start-of-session rules, and the rule not to update home/checklist.md unless told to. (c7b4dff, 146efe6)</li></ul>
+<p><strong>Checked and not checked</strong></p>
+<ul><li>Checked in the app by Claude: a rectangle made a polygon keeps its outline; break apart on Circular Parabola, Inverse Star and Regular Polygon; the centre handle moves midpoint.</li><li>Not checked: the container box, the Line's Rotate, break apart on Regular Pursuit and Circular Parabola (Multi), and the saved tests.</li></ul>
+</body>
+</html>

@@ -43,6 +43,12 @@ Commit messages hold the full detail: the commit hashes are given where an item 
 - New npm script test:all: runs the whole suite in order.
 - Trace log header now reads "from the debug log" (it still said "from the Log checkbox").
 
+## 2026-12-19 · claude/array-welds · Build 22
+
+**Help**
+- Regenerated (worklist item 2 of the 1.0 run, Barry, 19 December): help/BuildDocs (npm run help:builddocs), help/manifest.json (node/generateHelpManifest.mjs), docs/FUNCTIONS.md and docs/FUNCTIONS_BY_FILE.md (npm run dictionary). The help PDF was made with npm run help:pdf (66 pages; not committed).
+- Tutorial 8 (Scripts, Patterns, Gallery and Utilities) names the Stuff command Debug log on or off.
+
 ## 2026-12-19 · claude/array-welds · Build 17
 
 **Draw objects**
