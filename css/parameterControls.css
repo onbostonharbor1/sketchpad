@@ -148,7 +148,7 @@ input.ctrl-text[type="text"] {
 }
 
 .draw-controls .ctrl-range-values span {
-  font-size: 0.8em !important;
+  font-size: 12px !important;
   line-height: 1;
 }
 
@@ -582,3 +582,5 @@ input.ctrl-text[type="text"] {
   text-align: center;
 }
 
+
+.ctrl-readout[role=button], .ctrl-rangehdr-value[role=button] { text-decoration:underline dotted; text-underline-offset:2px; }

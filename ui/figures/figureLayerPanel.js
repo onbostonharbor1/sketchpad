@@ -32,7 +32,7 @@ import { redrawFigure }           from "./figureDraw.js";
 import { selectLayer, setLayerVisible, LAYER_COLORS, convertRectangleToPolygon } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
-import { isTemplateLayer, layerLabel } from "./figureModel.js";
+import { hasUnsavedChanges, isTemplateLayer, layerLabel } from "./figureModel.js";
 import { rememberForUndo, armUndo, commitArmedUndo, activateUndoKeys } from "./figureUndo.js";
 import { isSealedTemplate, sealedControlsInfo } from "./figureSealedControls.js";
 
@@ -68,6 +68,18 @@ export function renderLayerPanel(tabId) {
   // by letter, a, b ... (Phase A4, 2026-12-06).
   if (strip) {
     strip.innerHTML = "";
+    strip.style.width = tabState.layerDetails ? "184px" : "";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.textContent = tabState.layerDetails ? "Compact layers" : "»";
+    toggle.title = "Layer details";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.setAttribute("aria-expanded", String(!!tabState.layerDetails));
+    toggle.onclick = () => {
+      tabState.layerDetails = !tabState.layerDetails;
+      renderLayerPanel(tabId);
+    };
+    strip.append(toggle);
 
     const live      = figure.layers.map((layer, i) => i).filter((i) => !figure.layers[i].deleted);
     const objects   = live.filter((i) => !isTemplateLayer(figure.layers[i]));
@@ -180,6 +192,20 @@ export function renderLayerPanel(tabId) {
         row.appendChild(arrow);
       }
       row.appendChild(num);
+      row.tabIndex = 0;
+      row.setAttribute("role","button");
+      row.setAttribute("aria-pressed", String(i === figure.activeLayer));
+      row.setAttribute("aria-label", layerLabel(figure,i) + " " + row.title);
+      row.onkeydown = e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); }
+      };
+      if (tabState.layerDetails) {
+        const detail = document.createElement("span");
+        detail.style.cssText = "flex:1;font-size:13px;margin-left:6px;overflow-wrap:anywhere";
+        detail.textContent = row.title + (layer.group ? " · group " + layer.group : "") +
+          (layer.figure ? " · " + layer.figure.layers.filter(l => !l.deleted).length + " inside" : "");
+        row.append(detail);
+      }
       row.appendChild(picker);
       // A guide has an X that hides it (shown again from its number, or by
       // inserting the same template). Decision G-4.
@@ -306,6 +332,16 @@ function textColorOn(hex) {
    ============================================================ */
 export function updateLayerInfo(tabId) {
 
+  const ts = uiState.figures.tabs[tabId];
+  const save = document.querySelector(".figure-document-tools button");
+  if (save && ts) {
+    save.textContent = hasUnsavedChanges(ts) ? "Save *" : "Save";
+    save.title = "Save the outer document. An asterisk means unsaved changes.";
+  }
+  const chosen = ts?.figure.welds?.find(w => w.members.some(m => m.n === ts.selectedPoint));
+  for (const row of document.querySelectorAll("#figure-sidebar .figure-layer-row")) {
+    row.classList.toggle("weld-member", !!chosen?.members.some(m => m.layer === Number(row.dataset.layer)));
+  }
   const label = document.getElementById("figureLayerLabel");
   const box   = document.getElementById("figureLayerShow");
   if (!label || !box) return;

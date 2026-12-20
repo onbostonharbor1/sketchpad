@@ -1,3 +1,4 @@
+import { previewThumbnail } from "/ui/thumbnailPreview.js";
 /* figureInsertPanel.js
    ============================================================
    Figures Tab -- Insert by picture (Phase 12)
@@ -83,6 +84,7 @@ function addCells(grid, objects, tabId, size) {
     cell.style.cssText = "width:" + (size + 8) + "px; height:" + (size + 8) + "px; padding:2px; background:#fff; border:1px solid #999; cursor:pointer;";
 
     const img = document.createElement("img");
+    previewThumbnail(img);
     img.src = drawThumb(obj.key);
     img.width = size; img.height = size;
     img.alt = obj.name;

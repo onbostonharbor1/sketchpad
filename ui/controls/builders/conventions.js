@@ -28,6 +28,9 @@
    ============================================================ */
 
 export const CONVENTIONS = {
+  guide: { widget: "checkbox", label: "Bisector guide", default: false },
+  rigid: { widget: "checkbox", label: "Rigid slide", default: true },
+  guides: { widget: "checkbox", label: "Guides", default: false },
   lineWidth:  { widget: "range",  label: "Line width", min: 0.5, max: 10,  step: 0.5, default: 1 },
   color:      { widget: "color",  label: "Color",                                    default: "#0000ff" },
   color2:     { widget: "color",  label: "Color 2",                                  default: "#ff0000" },   // a second colour
@@ -67,6 +70,12 @@ function saysNothing(def) {
 export function expandSchema(schema) {
   const out = {};
   for (const [key, def] of Object.entries(schema || {})) {
+    if (def?.widget === "macro") {
+      const { widget, type, ...overrides } = def;
+      if (!Object.hasOwn(CONVENTIONS, type)) throw new Error("Unknown control macro " + type);
+      out[key] = { ...CONVENTIONS[type], ...overrides };
+      continue;
+    }
     if (def === "group" && GROUPS[key]) {
       for (const member of GROUPS[key]) out[member] = { ...CONVENTIONS[member] };
       continue;

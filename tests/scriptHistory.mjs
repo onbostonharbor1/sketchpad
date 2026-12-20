@@ -31,7 +31,7 @@ const problems = [];
 const check = (ok, what) => { console.log((ok ? "  ok   " : "  FAIL ") + what); if (!ok) problems.push(what); };
 
 const current = fs.readFileSync(path.join(ROOT, SCRIPT), "utf8");
-const stepsLine = current.split("\n").find((l) => /steps\s*:\s*\d+/.test(l));
+const stepsLine = current.split(/\r?\n/).find((l) => /steps\s*:\s*\d+/.test(l));
 if (!stepsLine) { console.error("test needs a steps line in " + SCRIPT); process.exit(2); }
 const older = current.replace(stepsLine, stepsLine.replace(/steps\s*:\s*(\d+)/, (m, n) => "steps: " + (Number(n) + 7)));
 

@@ -82,7 +82,8 @@ export async function run({ page, problems, newFigure }) {
     insertLayer(tab, "regularPolygon");
     const ts = uiState.figures.tabs[tab];
     const inst = ts.instances[ts.figure.activeLayer];
-    const pieces = inst.decompose();
+    const {breakApartPieces} = await import("/draw/breakApart.js");
+    const pieces = breakApartPieces(inst);
     return {
       count: pieces.length,
       allUnits: pieces.every((p, k) => p.unit === k),
@@ -100,7 +101,8 @@ export async function run({ page, problems, newFigure }) {
     insertLayer(tab, "circularParabola");
     const ts = uiState.figures.tabs[tab];
     const inst = ts.instances[ts.figure.activeLayer];
-    const pieces = inst.decompose();
+    const {breakApartPieces} = await import("/draw/breakApart.js");
+    const pieces = breakApartPieces(inst);
     return { count: pieces.length, numNodes: inst.params.numNodes,
              twoArms: pieces.every((p) => p.params.line1_pt1 && p.params.line2_pt1) };
   });

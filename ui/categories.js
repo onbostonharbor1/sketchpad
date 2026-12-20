@@ -1,3 +1,4 @@
+import { previewThumbnail } from "/ui/thumbnailPreview.js";
 /* categories.js
    ------------------------------------------------------------
    Category Rendering System (Final Architecture)
@@ -91,6 +92,25 @@ export function renderCategories(targetId, descriptor) {
   const outer = declaredElement("categories", container);   // declared in index.html (S14)
 
   // ------------------------------------------------------------
+  const search = document.createElement("input");
+  search.type = "search";
+  search.placeholder = "Filter categories and items";
+  search.setAttribute("aria-label", search.placeholder);
+  search.style.cssText = "flex:0 0 100%;padding:5px 10px;border:1px solid #adb5bd;border-radius:5px";
+  search.oninput = () => {
+    const query = search.value.trim().toLowerCase();
+    for (const frame of outer.querySelectorAll(".category-frame")) {
+      let count = 0;
+      for (const item of frame.querySelectorAll("[data-key]")) {
+        const match = (frame.dataset.category + " " + item.dataset.key).toLowerCase().includes(query);
+        showElement(item, match, "flex");
+        if (match) count++;
+      }
+      showElement(frame, count > 0, "flex");
+    }
+  };
+  outer.append(search);
+
   // Sort categories by title (case-insensitive)
   // ------------------------------------------------------------
   const frames = descriptor.slice();
@@ -200,6 +220,7 @@ export function renderCategories(targetId, descriptor) {
       content.appendChild(itemEl);
     });
 
+    frame.dataset.category = frameDesc.title;
     outer.appendChild(frame);
     // Each card keeps its own scroll place for the session (keepScroll).
     keepScroll(content, "cards:" + where + ":" + (frameDesc.title || ""));
@@ -356,6 +377,7 @@ function buildCategoryItemElement(name, hasSubitems, secondaryAction, thumbSrc) 
     const size = uiState.thumbnails.size;
     const img = document.createElement("img");
     img.className = "cat-thumb";
+    previewThumbnail(img);
     img.src = thumbSrc;
     img.alt = name;
     img.style.width  = size + "px";

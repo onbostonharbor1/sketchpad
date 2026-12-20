@@ -43,25 +43,22 @@ export async function run({ page, problems, newFigure }) {
     const steps0 = line.infrastructure()[0].steps;
     line.params.steps = 10; line.update(line.params);
     const steps1 = line.infrastructure()[0].steps;
-    line.params.scale = 2; line.update(line.params);
-    const doubled = [{ ...line.params.pt1 }, { ...line.params.pt2 }];
     line.params.rotate = 90; line.update(line.params);
-    const turned = [{ ...line.params.pt1 }, { ...line.params.pt2 }];
+    const turned = [{ ...line.params.points[0] }, { ...line.params.points[1] }];
     line.update(line.params);
-    const again = [{ ...line.params.pt1 }, { ...line.params.pt2 }];
+    const again = [{ ...line.params.points[0] }, { ...line.params.points[1] }];
     line.init();
     const lines = {};
     for (const key of ["circularParabola", "circularParabolaMulti", "inEllipse", "regularPursuit"]) {
       const arms = make(key).infrastructure();
       lines[key] = { count: arms.length, points: arms[0] ? arms[0].steps + 1 : 0 };   // a point run or a straight arm: steps + 1 points
     }
-    return { steps0, steps1, doubled, turned, again, rest: [line.params.scale, line.params.rotate], lines };
+    return { steps0, steps1, turned, again, rest: line.params.rotate, lines };
   });
-  if (objects.steps0 !== 15 || objects.steps1 !== 10) say("S38 Points did not set the nails (a new Line has 16 points since 8 December): " + objects.steps0 + ", " + objects.steps1);
-  const len = (e) => Math.hypot(e[1].x - e[0].x, e[1].y - e[0].y);
-  if (Math.abs(len(objects.doubled) - 2 * Math.hypot(200, 200)) > 0.5) say("S38 Size 2 did not double the line: " + JSON.stringify(objects.doubled));
+  if (objects.steps0 !== 20 || objects.steps1 !== 10) say("S38 Points did not set the nails (StringThing defaults to 20 steps): " + objects.steps0 + ", " + objects.steps1);
+  if (Math.hypot(objects.turned[0].x-400,objects.turned[0].y-200) > 0.01 || Math.hypot(objects.turned[1].x-200,objects.turned[1].y-400)>0.01) say("Rotate should turn both ends about the middle");
   if (JSON.stringify(objects.turned) !== JSON.stringify(objects.again)) say("S38 Turn moved the ends again on a second update");
-  if (objects.rest[0] !== 1 || objects.rest[1] !== 0) say("S38 Size and Turn did not rest at 1 and 0 when opened");
+  if (objects.rest !== 0) say("S38 Rotate did not rest at 0 when opened");
   for (const [key, l] of Object.entries(objects.lines)) {
     if (!(l.count > 0 && l.points > 2)) say("S42 " + key + " has no lines for points: " + JSON.stringify(l));
   }

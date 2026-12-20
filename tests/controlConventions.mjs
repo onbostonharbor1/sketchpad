@@ -18,6 +18,16 @@ function test(name, fn) {
   try { fn(); passed++; } catch (err) { console.log("FAIL " + name + ": " + err.message); process.exitCode = 1; }
 }
 
+test("explicit macros expand without mutating the shared table", () => {
+  const schema = C.expandSchema({ guides:{widget:"macro",type:"guides",label:"Rays",kind:"sample"},
+    count:{widget:"macro",type:"steps",min:4} });
+  assert.deepEqual(schema.guides,{widget:"checkbox", default:false,label:"Rays",kind:"sample"});
+  assert.equal(schema.count.min,4);
+  assert.equal(C.expandSchema({rigid:{widget:"macro",type:"rigid"}}).rigid.default,true);
+  assert.equal(C.CONVENTIONS.steps.min,1);
+  assert.throws(() => C.expandSchema({x:{widget:"macro",type:"unknown"}}));
+});
+
 test("a name alone gets the whole control", () => {
   const s = C.expandSchema({ lineWidth: true });
   assert.equal(s.lineWidth.widget, "range");

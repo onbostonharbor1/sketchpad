@@ -110,7 +110,9 @@ reportProblems("Draw registry check", checkDrawRegistry(window.drawRegistry));
 // Keep logs for (12 December): old logs are deleted at start-up. Error logs wait for Show Logs, which can see
 // the open errors.
 import { pruneOldLogs } from "/ui/logRetention.js";
-pruneOldLogs(false);
+pruneOldLogs(false).catch(err => console.warn("Log cleanup failed",err));
+import { installCanvasView } from "./ui/canvasView.js";
+installCanvasView();
 
 // Every Draw category has a Patterns folder of the same name; make any
 // that are missing (ui/patterns/patternCategories.js).

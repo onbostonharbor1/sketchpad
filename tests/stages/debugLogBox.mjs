@@ -24,6 +24,8 @@ export async function run({ page, problems, newFigure }) {
   // Open the Stuff command the way Utilities shows it: its module, then its controls.
   await page.click("#utilities-tab");
   await page.waitForTimeout(800);
+  await page.locator("#subtabs button", {hasText:"Tools"}).click();
+  await page.getByText("Debug log on or off",{exact:true}).first().waitFor();
   const listed = await page.evaluate(() => document.body.innerText.includes("Debug log on or off"));
   if (!listed) say("the command is not listed under Utilities > Tools > Stuff");
 

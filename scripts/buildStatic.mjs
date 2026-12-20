@@ -40,7 +40,7 @@ if (build.status !== 0) { console.error("vite build failed"); process.exit(1); }
 
 /* 2. The folders loaded at run time */
 console.log("2/3 copying run-time folders ...");
-const FOLDERS = ["home", "patterns", "gallery", "utilities", "drawRegistry", "help", "figures", "draw", "classes", "ui"];
+const FOLDERS = ["home", "patterns", "gallery", "utilities", "drawRegistry", "help", "figures", "templates", "draw", "classes", "ui"];
 const IMAGE = /\.(png|jpe?g|gif|webp)$/i;
 let copied = 0, skipped = 0;
 for (const dir of FOLDERS) {
@@ -50,6 +50,7 @@ for (const dir of FOLDERS) {
     recursive: true,
     filter: (src) => {
       if (/[\\/]archive$/.test(src)) return false;
+      if (path.basename(src) === "logfiles") return false;
       if (!fs.statSync(src).isFile()) return true;
       if (!withImages && IMAGE.test(src) && !/[\\/]thumb_[^\\/]*$/i.test(src)) { skipped++; return false; }
       copied++;

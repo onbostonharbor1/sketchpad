@@ -30,17 +30,17 @@ export async function run({ page, problems, newFigure }) {
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     insertLayer(tab, "circularParabola");
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, steps: 6, points: [] } });
+      steps: 6, points: [{x:250,y:330},{x:470,y:250}] } });
     selectLayer(tab, 1);
     t.mouseHeld = false;
     const first = chosenLayerCrossings(t)[0];
     const firstMessage = weldAtClick(tab, first.x, first.y, 8).message;
     redrawFigure(tab);
     const marks = t.crossingMarks.marks.map((m) => m.ok);   // after one weld: the rim still welds (a cross)
-    const ends0 = [{ ...t.instances[1].params.pt1 }, { ...t.instances[1].params.pt2 }];
+    const ends0 = [{ ...t.instances[1].params.points[0] }, { ...t.instances[1].params.points[1] }];
     const rim = chosenLayerCrossings(t).reduce((a, c) => (c.x > a.x ? c : a));
     const secondMessage = weldAtClick(tab, rim.x, rim.y, 8).message;
-    const ends1 = [{ ...t.instances[1].params.pt1 }, { ...t.instances[1].params.pt2 }];
+    const ends1 = [{ ...t.instances[1].params.points[0] }, { ...t.instances[1].params.points[1] }];
     // Welded at two places along it, the Line can neither shift, bend nor turn,
     // and the ring cannot bend: a third crossing is refused, and says why.
     const third = chosenLayerCrossings(t).find((c) => Math.hypot(c.x - rim.x, c.y - rim.y) > 20 && Math.hypot(c.x - first.x, c.y - first.y) > 20);
@@ -49,10 +49,10 @@ export async function run({ page, problems, newFigure }) {
   });
   if (!/^Welded/.test(pivot.firstMessage)) say("pivot: the first weld failed: " + pivot.firstMessage);
   if (!/^Welded/.test(pivot.secondMessage)) say("pivot: the second weld (at the rim) was refused: " + pivot.secondMessage);
-  if (pivot.welds !== 2 || pivot.apart !== 0) say("pivot: expected two whole welds: " + JSON.stringify(pivot));
+  if (pivot.welds !== 3 || pivot.apart !== 0) say("crossings: expected three whole welds: " + JSON.stringify(pivot));
   const moved = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) > 0.5;
-  if (!(moved(pivot.ends0[0], pivot.ends1[0]) && moved(pivot.ends0[1], pivot.ends1[1]))) say("pivot: both ends of the Line should have moved: " + JSON.stringify(pivot));
-  if (!/layer 2 cannot move/.test(pivot.thirdMessage)) say("pivot: a third weld's refusal does not say why: " + pivot.thirdMessage);
+  if (moved(pivot.ends0[0],pivot.ends1[0]) || moved(pivot.ends0[1],pivot.ends1[1])) say("an exact crossing shifted the Line");
+  if (!/^Welded/.test(pivot.thirdMessage)) say("exact third crossing refused: " + pivot.thirdMessage);
   if (!pivot.marks.includes(true)) say("pivot: no crossing mark with a cross: " + JSON.stringify(pivot.marks));
 
   // Two plain Lines crossing far from their ends: a hollow ring and the reason;
@@ -64,7 +64,7 @@ export async function run({ page, problems, newFigure }) {
     const { redrawFigure } = await import("/ui/figures/figureDraw.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
     const line = (a, b) => insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: a, pt2: b, midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, steps: 1, points: [] } });
+      steps: 1, points: [a,b] } });
     line({ x: 100, y: 100 }, { x: 500, y: 500 });
     line({ x: 100, y: 500 }, { x: 500, y: 100 });
     selectLayer(tab, 1);
@@ -81,9 +81,9 @@ export async function run({ page, problems, newFigure }) {
     t.mouseHeld = false;
     return { before, message, after, whileHeld };
   });
-  if (lines.before.join() !== "false") say("two plain Lines: expected one hollow ring: " + JSON.stringify(lines.before));
-  if (!/Raise its Points/.test(lines.message)) say("two plain Lines: the refusal does not say what to do: " + lines.message);
-  if (lines.after.join() !== "true") say("two Lines with 3 Points: expected one ring with a cross: " + JSON.stringify(lines.after));
+  if (lines.before.join() !== "true") say("two plain Lines: expected one exact crossing: " + JSON.stringify(lines.before));
+  if (!/^Welded/.test(lines.message)) say("two plain Lines: the crossing was not welded: " + lines.message);
+  if (lines.after.length !== 0) say("two Lines with 3 Points: the existing weld should suppress the mark: " + JSON.stringify(lines.after));
 
   /* ---- a note stays until Tick ---- */
   const note = await page.evaluate(async () => {
@@ -95,7 +95,7 @@ export async function run({ page, problems, newFigure }) {
   const stillThere = await page.evaluate(() => document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "");
   await page.locator("#figureWeldNotice .alert-dismiss").click();
   const ticked = await page.evaluate(() => document.getElementById("figureWeldNotice")?.textContent || "");
-  if (note !== "A test note." || stillThere !== "A test note.") say("the note did not stay: " + JSON.stringify({ note, stillThere }));
+  if (note !== "Stopped: a test note." || stillThere !== "Stopped: a test note.") say("the note did not stay: " + JSON.stringify({ note, stillThere }));
   if (ticked !== "") say("Tick did not clear the note: " + ticked);
 
   /* ---- Parametrics marks its chosen variant (in the controls widget alone) ---- */

@@ -4,6 +4,16 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 27
+
+- Fit the canvas and overlays together. Add zoom, pan, Fit and a collapsible controls panel.
+- Filter category grids and preview an existing thumbnail with its name on hover. Save preview size separately.
+- Edit numeric slider readouts directly. Share guide and rigid control conventions with explicit overrides.
+- Add named layer rows, selection indicators and document actions alongside the compact strip.
+- Preview the actual Snagit canvas. Compose optional grey template lines through nested transforms.
+- Preserve the original Inverse Star drawing order through breakup. Include templates in the static build and omit logs.
+- Exercise keyboard selection, settings, fit, pan, crossing points and nested Ctrl+S in test:workspace.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 26
 
 - Refresh the enclosing boxes before saving a nested edit. Keep changes made during a save dirty.

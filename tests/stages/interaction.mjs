@@ -145,7 +145,8 @@ export async function run({ page, problems, newFigure }) {
   // nail at (300, 400) comes to layer 2's nail at (303, 400) by shifting layer 1.
   await page.evaluate(async () => { const { selectLayer } = await import("/ui/figures/figureLayers.js"); selectLayer(uiState.figures.activeSubtab, 1); });
   await page.waitForTimeout(200);
-  await click(303, 400, { button: "right" });
+  // Just outside the purple mark exercises the nearest-nail join, including its bend.
+  await click(297, 400, { button: "right" });
   s = await state();
   if (s.welds.length !== 1) say("right-click at (303, 400) made " + s.welds.length + " welds; note: " + s.note);
   if (!near(s.tx[0][0], 3) || !near(s.tx[0][1], 0)) say("layer 1 did not shift by (3, 0): " + JSON.stringify(s.tx[0]));
@@ -163,7 +164,7 @@ export async function run({ page, problems, newFigure }) {
     return unmetWelds(uiState.figures.tabs[uiState.figures.activeSubtab].figure).size;
   });
   const before2 = await state();
-  await click(503, 600, { button: "right" });
+  await click(497, 600, { button: "right" });
   s = await state();
   let p1 = await params(0);
   if (s.welds.length !== 2) say("the second join did not bend and weld: " + JSON.stringify(s.welds) + " note: " + s.note);

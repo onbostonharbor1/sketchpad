@@ -44,8 +44,11 @@ const KINDS = {
         // star stitches, pairing forward k with backward k+1.
         const parts = inverseStarParabolas(t);
         wedges.forEach((w, k) => {
-            for (const part of [parts[k], parts[wedges.length + (k+1)%wedges.length]]) {
-                pieces.push({
+            // Paint in the original two passes. Alternating directions changes
+            // antialiasing at shared pixels. Unit k still pairs the two directions.
+            for (const index of [k, wedges.length + (k+1)%wedges.length]) {
+                const part = parts[index];
+                pieces[index] = {
                     key: "parabola",
                     unit: k,
                     // The wedge's bisector in object space: a press on the wedge slides it along this (figurePointer.js).
@@ -61,7 +64,7 @@ const KINDS = {
                         color:     t.color,
                         lineWidth: t.lineWidth
                     }
-                });
+                };
             }
         });
         return pieces;

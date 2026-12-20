@@ -138,6 +138,7 @@ export function setRangeHeaderControl(field, _label, def, value, info, key, tabI
     }
 
   } // end applyValue
+  makeEditable(input, val, key);
 
   input.addEventListener("input", () => {
     const newVal = parseFloat(input.value);
@@ -277,6 +278,7 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
     }
 
   } // end applyValue
+  makeEditable(input, readout, key);
 
   input.addEventListener("input", () => {
     const newVal = parseFloat(input.value);
@@ -337,3 +339,22 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
    setCheckboxControl()
 ------------------------------------------------------------ */
 
+
+// Dispatch through the slider so unit conversion, redraw and undo stay shared.
+function makeEditable(input, value, key) {
+  value.title = "Enter a value (" + input.min + " to " + input.max + ")";
+  value.tabIndex = 0;
+  value.style.cursor = "pointer";
+  value.setAttribute("role","button");
+  value.onclick = () => {
+    if (input.disabled) return;
+    const raw = window.prompt(key + " (" + input.min + " to " + input.max + ")", input.value);
+    if (!raw?.trim() || !Number.isFinite(Number(raw))) return;
+    input.value = String(Number(raw));
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+  };
+  value.onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); value.click(); }
+  };
+}

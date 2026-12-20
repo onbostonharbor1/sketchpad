@@ -12,7 +12,6 @@ import assert from "node:assert/strict";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
-const ORIGIN = { x: 360, y: 150.16 };       // canvas offset on the page
 const CORNER = { x: 250, y: 250 };          // the welded corner (rectangle corner 0, parabola end)
 const CORNERS_AT_START = [[250, 250], [550, 250], [550, 450], [250, 450]];
 
@@ -22,7 +21,7 @@ const pageErrors = [];
 page.on("pageerror", (e) => pageErrors.push(e.message));
 
 async function freshFigure() {
-  await page.goto("http://localhost:5173/", { waitUntil: "networkidle" });
+  await page.goto(process.env.SKETCHPAD_URL || "http://localhost:5173/", { waitUntil: "networkidle" });
   await page.waitForTimeout(1200);
   await page.click("#figures-tab"); await page.waitForTimeout(600);
   await page.locator("#subtabs button", { hasText: "Categories" }).click(); await page.waitForTimeout(250);
@@ -54,9 +53,14 @@ const state = () => page.evaluate(() => {
 });
 
 async function drag(x0, y0, dy) {
-  await page.mouse.move(ORIGIN.x + x0, ORIGIN.y + y0); await page.mouse.down();
+  // Read the actual display transform. The backing canvas remains in logical pixels.
+  const {left,top,sx,sy} = await page.locator("#sharedCanvas").evaluate(c => {
+    const r = c.getBoundingClientRect();
+    return {left:r.left,top:r.top,sx:r.width/c.width,sy:r.height/c.height};
+  });
+  await page.mouse.move(left + x0*sx, top + y0*sy); await page.mouse.down();
   for (let i = 1; i <= 10; i++) {
-    await page.mouse.move(ORIGIN.x + x0, ORIGIN.y + y0 + dy * i / 10);
+    await page.mouse.move(left + x0*sx, top + (y0 + dy * i / 10)*sy);
     await page.waitForTimeout(30);
   }
   await page.mouse.up(); await page.waitForTimeout(350);

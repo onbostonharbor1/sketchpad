@@ -97,6 +97,12 @@ export async function run({ page, problems, newFigure }) {
     const coords = () => nailsOf(t).nails.map(p => [Math.round(p.x),Math.round(p.y)]).sort();
     const actual = coords();
     if (JSON.stringify(actual) !== "[[80,215],[80,415]]") throw Error("nested export " + JSON.stringify(actual));
+    const { templateSegments } = await import("/ui/figures/figureImage.js");
+    inner.figure.layers[0].role = "guide";
+    const segments = templateSegments(t);
+    if (coords().length || !segments.some(({a,b}) => Math.round(a.x) === 80 && Math.round(a.y) === 215 &&
+        Math.round(b.x) === 80 && Math.round(b.y) === 415)) throw Error("nested guide " + JSON.stringify(segments.slice(0,3)));
+    inner.figure.layers[0].role = "stitch";
     inner.designOnly = true;
     if (coords().length) throw Error("design-only container exported");
     inner.designOnly = false;

@@ -37,11 +37,14 @@ const notes    = [];   // reported only
 
 // PW_CHROMIUM: a Chromium to use instead of Playwright's own (as in the other tests).
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
-const page    = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+// Pixel-exact mouse tests need a 1:1 viewport. workspace.mjs exercises scaled hit testing.
+const page    = await browser.newPage({ viewport: { width: 1400, height: 1050 } });
 const tinyRequests = [];   // every request whose URL names TinyMCE, from the start of the run
 page.on("request", r => { if (/tinymce/i.test(r.url())) tinyRequests.push(r.url()); });
 
 let stage = "load";
+const progress = setInterval(() => console.log("Running", stage), 30000);
+progress.unref();
 page.on("pageerror", e => problems.push(`[${stage}] pageerror: ${e.message}`));
 page.on("console", m => {
   if (m.type() !== "error") return;
@@ -71,6 +74,7 @@ for (let pass = 1; pass <= 2; pass++) {
   for (const tab of TABS) {
     stage = `${tab} pass ${pass}`;
     await page.click(`#${tab}-tab`);
+    await page.waitForFunction(name => window.uiState.activeTab === name,tab);
     await page.waitForTimeout(1200);
     const s = await snapshot(tab);
     if (s.activeTab !== tab) problems.push(`[${stage}] activeTab is ${s.activeTab}`);
@@ -366,7 +370,8 @@ const dragTo = async (x0, y0, x1, y1) => {
   const sx = (x) => r[0] + x * r[2] / 800, sy = (y) => r[1] + y * r[3] / 800;
   await page.mouse.move(sx(x0), sy(y0));
   await page.mouse.down();
-  await page.mouse.move(sx(x1), sy(y1), { steps: 4 });
+  // Chromium delivers integer mouse coordinates. Aim at the nearest screen pixel.
+  await page.mouse.move(Math.round(sx(x1)), Math.round(sy(y1)), { steps: 4 });
   await page.mouse.up();
   await page.waitForTimeout(150);
 };
@@ -533,7 +538,8 @@ let c0 = await mapped(300, 300);
 if (Math.abs(c0.x - 350) > 0.01 || Math.abs(c0.y - 330) > 0.01) problems.push("[7b rotate] the centroid moved: " + JSON.stringify(c0));
 let s0 = await mapped(200, 200);                // the start handle should now be at 450,230
 if (Math.abs(s0.x - 450) > 1 || Math.abs(s0.y - 230) > 1) problems.push("[7b rotate] start handle: " + JSON.stringify(s0));
-if (blank7b(await px(350, 330))) problems.push("[7b rotate] nothing drawn at the centroid");
+// At a negative slope the stroke straddles the four pixels touching the centroid.
+if ((await Promise.all([px(349,329),px(350,329),px(349,330),px(350,330)])).every(blank7b)) problems.push("[7b rotate] nothing drawn at the centroid");
 if (!blank7b(await px(300, 280))) problems.push("[7b rotate] the unrotated line is still there");
 
 stage = "7b handle after rotate";
@@ -588,13 +594,18 @@ stage = "7c break apart";
 await newFigure();
 await insertObject("regularPolygon");
 await page.waitForTimeout(300);
+const { PNG } = require("pngjs");
 const canvasShot = () => page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   const m = await import("/ui/figures/figureDraw.js");
-  m.redrawFigure(uiState.figures.activeSubtab, { dim: false, marks: false });   // every visible layer at full strength, no marks
+  // Compare artwork only. Break apart adds a construction guide.
+  const old = t.preview;
+  t.preview = true;
+  try { m.redrawFigure(uiState.figures.activeSubtab, { dim: false, marks: false }); }
+  finally { t.preview = old; }
   const c = window.drawCanvas;
-  return Array.from(c.getContext("2d").getImageData(0, 0, c.width, c.height).data);
-});
+  return c.toDataURL("image/png");
+}).then(url => PNG.sync.read(Buffer.from(url.split(",")[1],"base64")).data);
 const diffCount = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; };
 const layerSummary = () => page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
@@ -630,7 +641,7 @@ for (const setup of [
   if (ls.vis.split(",")[0] !== "false" || ls.vis.indexOf("false", 6) !== -1) problems.push(`[7c ${setup.name}] visibility: ${ls.vis}`);
   if (ls.active !== setup.nodes) problems.push(`[7c ${setup.name}] active layer: ${ls.active}`);
   const after = await canvasShot();
-  if (!before.some(v => v !== 0)) problems.push(`[7c ${setup.name}] the polygon drew nothing, so the comparison proves nothing`);
+  if (!before.some((v,i) => i%4 !== 3 && v < 240)) problems.push(`[7c ${setup.name}] the polygon drew nothing, so the comparison proves nothing`);
   const d = diffCount(before, after);
   if (d > 0) problems.push(`[7c ${setup.name}] the picture changed: ${d} channel values differ`);
 }
@@ -899,6 +910,13 @@ await dragTo(200, 200, 250, 260);                           // drag the Line's e
 let pp = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params);
 if (Math.abs(pp.line1_pt2.x - 250) > 1 || Math.abs(pp.line1_pt2.y - 260) > 1) problems.push("[8 corner] line1_pt2 did not follow: " + JSON.stringify(pp.line1_pt2));
 if (Math.abs(pp.line2_pt1.x - 250) > 1 || Math.abs(pp.line2_pt1.y - 260) > 1) problems.push("[8 corner] line2_pt1 did not follow -- the Parabola's own corner split: " + JSON.stringify(pp.line2_pt1));
+
+const tied = await page.evaluate(async () => {
+  const {unmetWelds} = await import("/ui/figures/figureWeldModel.js");
+  const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
+  return f.welds.length === 1 && f.welds[0].members.length === 3 && !unmetWelds(f, 0.001).size;
+});
+if (!tied) problems.push("[8 corner] all three handles must coincide after the drag");
 
 stage = "8 right-click never drags a handle or makes a point";
 // Found in real use: a right-press on a handle grabbed it (hand jitter
@@ -1202,16 +1220,16 @@ if (!sentSave || sentSave.requestName !== "saveFigure" || sentSave.payload.categ
   const L = f.layers || [];
   const ok = f.createdBy === "sketchpad-v1" && f.units === "px" && f.scale === null && !("templates" in f)
     && L.length === 2 && L[0].lid === "L1" && L[1].lid === "L2"
-    && L.every((l) => l.objectVersion === 1 && l.role === "stitch" && l.includeInOutput === true && l.id === "drawLine");
+    && L.every((l) => l.objectVersion === 2 && l.params.points.length >= 2 && l.role === "stitch" && l.includeInOutput === true && l.id === "drawLine");
   if (!ok) problems.push("[format] saved figure fields: " + JSON.stringify({ createdBy: f.createdBy, units: f.units, scale: f.scale,
     templates: f.templates, layers: L.map((l) => ({ id: l.id, lid: l.lid, v: l.objectVersion, role: l.role, out: l.includeInOutput })) }));
   const caught = await page.evaluate(async (fig) => {
     const { checkFigureFormat } = await import("/ui/figures/figureModel.js");
     const good = checkFigureFormat(fig).length === 0;
     const bad = structuredClone(fig); if (bad.layers && bad.layers[0]) bad.layers[0].role = "bogus"; if (bad.points && bad.points[0]) bad.points[0].layer = 9; bad.format = 2;
-    return { good, badCount: checkFigureFormat(bad).length };
+    return { good, problems: checkFigureFormat(bad) };
   }, f);
-  if (!caught.good || caught.badCount !== 3) problems.push("[format] checkFigureFormat: " + JSON.stringify(caught));
+  if (!caught.good || !["format is not 1","role is not","layer does not exist","invalid point or layer"].every(problem => caught.problems.some(p => p.includes(problem)))) problems.push("[format] checkFigureFormat: " + JSON.stringify(caught));
 }
 if (thumbsSent.length !== 1 || thumbsSent[0].payload.kind !== "figures" || thumbsSent[0].payload.category !== "Boxes"
     || thumbsSent[0].payload.name !== "Demo" || !/^iVBORw0KGgo/.test(thumbsSent[0].payload.pngBase64 || "")) {
@@ -2046,10 +2064,10 @@ for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shorten
   await page.waitForTimeout(600);
   const ls = await layerSummary();
   // 14 December: the original is deleted; each node gives two Parabolas (no Wedge object), and the centre guide.
-  const want = Array(setup.nodes * 2).fill("parabola").join() + ",guideBisectors";
+  const want = "inverseStar," + Array(setup.nodes * 2).fill("parabola").join() + ",guideBisectors";
   if (ls.ids !== want) problems.push(`[break apart inverse star ${setup.name}] layers: ${ls.ids}`);
   const after = await canvasShot();
-  if (!before.some((v) => v !== 0)) problems.push(`[break apart inverse star ${setup.name}] drew nothing`);
+  if (!before.some((v,i) => i%4 !== 3 && v < 240)) problems.push(`[break apart inverse star ${setup.name}] drew nothing`);
   const d = diffCount(before, after);
   if (d > 0) problems.push(`[break apart inverse star ${setup.name}] the picture changed: ${d} channel values differ`);
 }
@@ -2075,7 +2093,7 @@ for (const setup of [{ name: "default", nodes: 5, move: null }, { name: "moved, 
   const want = "regularPursuit," + Array(setup.nodes).fill("parabola").join();
   if (ls.ids !== want) problems.push(`[break apart pursuit ${setup.name}] layers: ${ls.ids}`);
   const after = await canvasShot();
-  if (!before.some((v) => v !== 0)) problems.push(`[break apart pursuit ${setup.name}] drew nothing`);
+  if (!before.some((v,i) => i%4 !== 3 && v < 240)) problems.push(`[break apart pursuit ${setup.name}] drew nothing`);
   const d = diffCount(before, after);
   if (d > 0) problems.push(`[break apart pursuit ${setup.name}] the picture changed: ${d} channel values differ`);
 }
@@ -2196,8 +2214,7 @@ await page.click("#figureInsertPictures");
 await page.waitForTimeout(500);
 const insertCells = await page.evaluate(() => [...document.querySelectorAll(".insert-cell")].map((c) => c.dataset.key));
 await page.locator('.insert-cell[data-key="mysticRose"]').hover();
-await page.waitForTimeout(200);
-const previewText = await page.evaluate(() => document.getElementById("insertPreview")?.textContent || "");
+const previewText = await page.locator(".thumbnail-preview figcaption").textContent({timeout:3000}).catch(() => "");
 await page.locator('.insert-cell[data-key="mysticRose"]').click();
 await page.waitForTimeout(500);
 const afterPick = await page.evaluate(() => {

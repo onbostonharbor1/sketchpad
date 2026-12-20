@@ -65,6 +65,8 @@ try {
   await page.evaluate(() => { setTimeout(() => { throw new Error("regression probe one"); }, 0); });
   await page.waitForTimeout(400);
   check((await barText()).includes("[2 times]"), "a repeat is counted in the bar");
+  // The log request runs asynchronously, especially on a cold Windows checkout.
+  for (let i = 0; i < 50 && !newLogText().includes("regression probe one"); i++) await page.waitForTimeout(100);
   const logged = newLogText().split("\n").filter((l) => l.includes("regression probe one"));
   check(logged.length === 1, "written once to " + path.basename(logFile) + " (found " + logged.length + ")");
   check(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d  Uncaught error: regression probe one/.test(logged[0] || ""), "the log line has time, where and message");

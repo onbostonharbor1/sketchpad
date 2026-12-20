@@ -31,16 +31,19 @@ export async function run({ page, problems, newFigure }) {
     const { scaleTransformAbout } = await import("/draw/drawTransform.js");
     const { refreshPoints } = await import("/ui/figures/figurePoints.js");
     const tab = uiState.figures.activeSubtab, t = uiState.figures.tabs[tab];
-    t.mouseHeld = true;
+    t.mouseHeld = false;
     insertLayer(tab, "circularParabola");
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, steps: 6, points: [] } });
+      steps: 6, points: [{x:250,y:330},{x:470,y:250}] } });
     selectLayer(tab, 1);
     const first = chosenLayerCrossings(t)[0];
     weldAtClick(tab, first.x, first.y, 8);
     const rim = chosenLayerCrossings(t).reduce((a, c) => (c.x > a.x ? c : a));
     weldAtClick(tab, rim.x, rim.y, 8);
-    const ends0 = JSON.stringify([t.instances[1].params.pt1, t.instances[1].params.pt2]);
+    t.mouseHeld = true;
+    const {applyTransform} = await import("/draw/drawTransform.js");
+    const ends = () => t.instances[1].params.points.slice(0,2).map(p => applyTransform(t.figure.layers[1].transform,p));
+    const ends0 = ends();
     const snap = snapshotWeldMembers(t.figure, 0);
     Object.assign(t.figure.layers[0].transform, scaleTransformAbout(t.figure.layers[0].transform, 300, 300, 1.2));
     refreshPoints(t);
@@ -50,7 +53,7 @@ export async function run({ page, problems, newFigure }) {
     redrawFigure(tab);
     t.mouseHeld = false;
     return { welds: t.figure.welds.length, apart: unmetWelds(t.figure).size,
-             moved: ends0 !== JSON.stringify([t.instances[1].params.pt1, t.instances[1].params.pt2]) };
+             moved: ends().every((p,i) => Math.hypot(p.x-(300+1.2*(ends0[i].x-300)),p.y-(300+1.2*(ends0[i].y-300))) < .01) };
   });
   if (two.welds !== 2 || two.apart !== 0 || !two.moved) say("two-place follow: the Line should stretch and keep both welds: " + JSON.stringify(two));
 

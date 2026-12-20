@@ -45,7 +45,7 @@
 
 import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
-import { saveNailImage }          from "./figureImage.js";
+import { nailImage, saveNailImage }          from "./figureImage.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { menuManager }              from "/ui/menuManager.js";
 import { makeHelpItem, makeNotesItem, makeShowScriptItem } from "/ui/menuCmds.js";
@@ -76,6 +76,43 @@ import { openInsertFigure } from "./figureInsertFigure.js";
      Each is written to uiState.figures the moment it changes (no OK);
      a number out of range is named in red and the old value put back.
    ============================================================ */
+// Use the same handlers as Commands and the caption menu.
+export function addDocumentTools(tabId, host) {
+  const row = document.createElement("div");
+  row.className = "figure-document-tools tab-extra";
+  for (const [name, run] of Object.entries({
+    Save:saveFigureTab, Undo:undoFigure, Redo:redoFigure, Copy:copyFigureTab, Nails:previewNails
+  })) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.onclick = () => run(tabId);
+    row.append(button);
+  }
+  host.append(row);
+}
+
+// Preview and download the very same canvas, even for a nondeterministic object.
+function previewNails(tabId) {
+  let image;
+  try { image = nailImage(uiState.figures.tabs[tabId]); }
+  catch (err) { window.alert(err.message); return; }
+  if (!image) { window.alert("No nails in this figure."); return; }
+  const dialog = document.createElement("dialog");
+  dialog.style.cssText = "border:1px solid #abb8c4;border-radius:8px";
+  const close = document.createElement("button");
+  close.textContent = "Close";
+  close.onclick = () => dialog.close();
+  const save = document.createElement("button");
+  save.textContent = "Save image for Snagit";
+  save.onclick = () => saveNailImage(tabId,image);
+  image.canvas.style.cssText = "display:block;max-width:80vw;max-height:72vh;object-fit:contain";
+  dialog.append(image.nails + " nails · " + image.canvas.width + " × " + image.canvas.height + " px ", save, close, image.canvas);
+  dialog.onclose = () => dialog.remove();
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 export function wireFiguresCommandsButton() {
 
   setCommandsPanel({

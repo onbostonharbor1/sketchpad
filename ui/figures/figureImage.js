@@ -1,3 +1,5 @@
+import { embeddedInstances, mapOfTransform } from "./figureContainers.js";
+import { mapTransform } from "/draw/drawTransform.js";
 import { outputsNails } from "./figureModel.js";
 /* figureImage.js
    ============================================================
@@ -169,27 +171,37 @@ export function nailImage(tabState) {
    templates draw, in canvas space, [{ a, b }] (TP8). Each such layer draws
    once with drawState.record set, then the figure is drawn
    again so the screen is as it was. */
-function templateSegments(tabState) {
-  const figure = tabState.figure;
+export function templateSegments(tabState) {
   const out = [];
-  figure.layers.forEach((layer, i) => {
-    if (!layer || layer.deleted || layer.designOnly || layer.id === "alignmentGrid" || (layer.role !== "guide" && layer.role !== "template")) return;
-    const inst = tabState.instances?.[i];
-    if (!inst) throw new Error("Missing template layer " + (i+1));
-    drawState.transform = layer.transform || null;
-    drawState.record = [];
-    try {
+  // A nested template uses the same composed canvas coordinates as the nails.
+  function collect(figure, instances, parent) {
+    figure.layers.forEach((layer, i) => {
+      if (!layer || layer.deleted || layer.designOnly || layer.id === "alignmentGrid") return;
+      const transform = parent ? mapTransform(parent, layer.transform || null) : layer.transform || null;
+      if (layer.kind === "container") {
+        if (outputsNails(layer)) collect(layer.figure, embeddedInstances(layer.figure), mapOfTransform(transform));
+        return;
+      }
+      if (layer.role !== "guide" && layer.role !== "template") return;
+      const inst = instances?.[i];
+      if (!inst) throw new Error("Missing template layer " + (i+1));
+      drawState.transform = transform;
+      drawState.record = [];
       inst.update(inst.params);
       inst.draw();
       for (const segment of drawState.record) out.push(segment);
-    } finally {
-      drawState.record = null;
-      drawState.transform = null;
-    }
-  });
-  const tabId = Object.keys(uiState.figures.tabs).find((k) => uiState.figures.tabs[k] === tabState);
-  if (tabId) redrawFigure(tabId);
-  return out;
+    });
+  }
+  const {record, transform} = drawState;
+  try {
+    collect(tabState.figure, tabState.instances, null);
+    return out;
+  } finally {
+    drawState.record = record;
+    drawState.transform = transform;
+    const tabId = Object.keys(uiState.figures.tabs).find(k => uiState.figures.tabs[k] === tabState);
+    if (tabId) redrawFigure(tabId);
+  }
 } // end templateSegments
 
 

@@ -292,7 +292,7 @@ function setFiguresAction() {
   const prevLabel = document.createElement("label");
   prevLabel.id        = "figurePreviewLabel";
   prevLabel.className = "tab-extra";
-  prevLabel.title     = "Preview: every layer at full strength, hidden layers included, as the final drawing will look";
+  prevLabel.title     = "Show hidden layers at full strength for comparison. Nails previews the actual output.";
 
   const prevCheck = document.createElement("input");
   prevCheck.type = "checkbox";

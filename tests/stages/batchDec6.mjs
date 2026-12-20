@@ -104,10 +104,16 @@ export async function run({ page, problems, newFigure }) {
       const inst = t.instances;
       const h0 = applyTransform(t.figure.layers[0].transform, inst[0].params.points[0]);
       const message = weldAtClick(tab, h0.x, h0.y, 8).message;
+      // S42 provides arms. Undo any crossing made by the first gesture so
+      // the separate handle-drop check still starts with zero welds.
+      if (t.figure.welds?.length) {
+        const { undoFigure } = await import("/ui/figures/figureUndo.js");
+        undoFigure(tab);
+      }
       selectLayer(tab, 1);
-      const target = inst[0].params.points[0], tr = t.figure.layers[1].transform;
-      inst[1].params.points[0] = { x: target.x - (tr.tx || 0), y: target.y - (tr.ty || 0) };
-      inst[1].update(inst[1].params);
+      const target = t.instances[0].params.points[0], tr = t.figure.layers[1].transform;
+      t.instances[1].params.points[0] = { x: target.x - (tr.tx || 0), y: target.y - (tr.ty || 0) };
+      t.instances[1].update(t.instances[1].params);
       const drop = weldHandleDrop(tab, 1, 0, {});
       return { message, drop: drop && drop.message, welds: (t.figure.welds || []).length,
                bar: document.getElementById("errorBar")?.style.display === "block" };

@@ -533,3 +533,25 @@ body {
 
 /* Animate a setting (ui/draw/drawAnimate.js): one control per line on the left */
 #animateControls .animRow { margin-bottom: 8px; }
+
+#control.collapsed-controls { display:none !important; }
+#sketchpad-stack { flex:none; align-self:flex-start; }
+.canvas-view-tools {
+  position:absolute; top:4px; right:6px; z-index:8;
+  display:flex; gap:3px; background:#fff; padding:2px; border-radius:6px;
+}
+.canvas-view-tools button, #figure-sidebar > button {
+  border:1px solid #b9c4ce; background:white; color:#243641;
+  font-size:13px; border-radius:4px; min-width:26px; min-height:26px;
+}
+.canvas-view-tools button:hover, .canvas-view-tools [aria-pressed=true] {
+  background:#dcedff; border-color:#397bb2;
+}
+#sketchpad-container.pan-mode { cursor:grab; touch-action:none; }
+.pan-mode #sketchpad-stack, .pan-mode #sketchpad-stack * { pointer-events:none !important; }
+.figure-layer-row[aria-pressed=true] { box-shadow:inset 3px 0 #163e67; }
+
+.figure-document-tools { display:flex; justify-content:center; gap:4px; margin:5px auto; flex-wrap:wrap; }
+.figure-document-tools button { padding:3px 6px; font-size:13px; border:1px solid #749984; border-radius:5px; background:white; }
+.figure-document-tools button:hover { background:#e7f3eb; }
+.figure-layer-row.weld-member { outline:2px solid #903ca6; outline-offset:-2px; }

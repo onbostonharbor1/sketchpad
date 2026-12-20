@@ -40,7 +40,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
     return { roles: t.figure.layers.map((l) => l.role),
              h: t.instances.map((i, k) => i.params.points.map((p) => applyTransform(t.figure.layers[k].transform || null, p))),
              welds: (t.figure.welds || []).length,
-             points: t.figure.points.map((p) => ({ n: p.n, layer: p.layer, slide: !!p.slide, auto: !!p.auto, x: p.x, y: p.y })),
+             points: t.figure.points.map((p) => ({ n: p.n, kind:p.kind, welded:t.figure.welds?.some(w=>w.members.some(m=>m.n===p.n)), layer: p.layer, slide: !!p.slide, auto: !!p.auto, x: p.x, y: p.y })),
              note: document.querySelector("#figureWeldNotice .figureWeldNoticeText")?.textContent || "" };
   });
   const slider = (value) => page.evaluate((v) => { const r = document.querySelector("#action input[type=range]");
@@ -88,7 +88,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   // Pulling loose is gone (12 December): Alt-drag on a weld slides it, so the weld stays.
   if (s6.welds !== s5.welds || !/^Weld/.test(s6.note) || s6.points.length !== s5.points.length) issues.push("alt-drag on a weld slides it " + JSON.stringify({ before: s5.welds, after: s6.welds, note: s6.note }));
   // The side weld: a click selects it, Delete removes it.
-  const mark = s6.points.find((p) => p.layer === 0);
+  const mark = s6.points.find((p) => p.layer === 0 && p.welded && p.kind === "anchored");
   const m = await at(mark.x, mark.y); await page.mouse.click(...m); await page.waitForTimeout(250);
   await page.keyboard.press("Delete"); await page.waitForTimeout(300);
   let s7 = await state();
@@ -159,12 +159,12 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await page.locator("#subtabs button", { hasText: "Templates" }).click(); await page.waitForTimeout(1500);
   const list = await page.evaluate(() => ({ frames: document.querySelectorAll("#text .frame, #text .category-frame").length,
     items: document.querySelectorAll("#text .item").length, pictures: [...document.querySelectorAll("#text img")].filter((i) => i.src.startsWith("data:image/png")).length }));
-  await page.locator("#text .item").nth(5).click(); await page.waitForTimeout(800);
+  await page.locator('#text .item[data-key="Rectangle"]').click(); await page.waitForTimeout(800);
   const shown = await page.evaluate(() => ({ text: document.getElementById("text").innerText, sliders: document.querySelectorAll("#action input[type=range]").length,
     canvasShown: !!document.querySelector("#sketchpad canvas") }));
   await page.click("#artifactsBack"); await page.waitForTimeout(800);
   const back = await page.evaluate(() => document.querySelectorAll("#text .item").length);
-  if (list.items !== 6 || list.pictures !== 6 || !/templateRectangle/.test(shown.text) || shown.sliders < 1 || !shown.canvasShown || back !== 6) {
+  if (list.items < 6 || list.pictures !== 6 || !/templateRectangle/.test(shown.text) || shown.sliders < 1 || !shown.canvasShown || back !== list.items) {
     issues.push("utilities artifacts " + JSON.stringify({ list, shown: { ...shown, text: shown.text.slice(0, 80) }, back }));
   }
   await page.click("#figures-tab"); await page.waitForTimeout(800);

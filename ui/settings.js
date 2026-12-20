@@ -42,9 +42,11 @@ import { PointPickerPresets } from "/ui/interactor.js";
    (a number that may be left empty: then each object keeps its own). */
 export const SETTINGS = [
   { group: "Drawing", items: [
-    { key: "timeLimit", help: "A drawing that runs longer than this stops, with \"Drawing stopped\" in the error bar, so a slow drawing cannot hang the page.",
+    { key: "timeLimit", help: "A drawing that runs longer than this stops, with \"Drawing stopped\" in the error bar, when a drawing operation checks the clock. Pure calculations can still block the page.",
       label: "Drawing time limit", kind: "number", default: 2, min: 0.5, max: 30, step: 0.5, unit: "s",
       apply: (v) => { drawState.timeLimit = v * 1000; } },
+    { key: "previewSize", help: "Enlarged picture on hover. The grid size stays the same.",
+      label: "Thumbnail preview size", kind: "number", default: 300, min: 100, max: 800, step: 10, unit: "px" },
     { key: "canvasWidth", help: "The drawing canvas's width. Takes effect the next time Sketchpad starts.",
       label: "Canvas width",  kind: "number", default: 800, min: 400, max: 2000, step: 50, unit: "px" },
     { key: "canvasHeight", help: "The drawing canvas's height. Takes effect the next time Sketchpad starts.",

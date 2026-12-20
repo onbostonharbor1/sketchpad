@@ -50,7 +50,7 @@
    ============================================================ */
 
 import { setCurrentTabId }     from "./figuresState.js";
-import { setFiguresCaption }   from "./figuresCommands.js";
+import { addDocumentTools, setFiguresCaption }   from "./figuresCommands.js";
 import {
   insertLayer,
   setLayerVisible
@@ -65,7 +65,7 @@ import {
   createEmptyFigure,
   nextUntitledName,
   nextFigureTabId,
-  hasUnsavedChanges
+  hasUnsavedChanges, rootFigureOf
 }                             from "./figureModel.js";
 import { disarmInteractor } from "/ui/interactor.js";
 import { weldHandleDrop }   from "./figureWelds.js";
@@ -252,7 +252,7 @@ function addCaptionTools(tabId) {
 
   const showLabel = document.createElement("label");
   showLabel.style.cssText = "display:inline-flex; align-items:center; gap:3px; margin:0;";
-  showLabel.title = "Show or hide the active layer while editing. The final drawing always shows everything.";
+  showLabel.title = "Show or hide the active layer while editing. Hidden stitch layers still contribute nails when included in output.";
   const box = document.createElement("input");
   box.type = "checkbox";
   box.id   = "figureLayerShow";
@@ -304,6 +304,10 @@ export function updateFigureButtons() {
   show("figureBrSeePoints",    live);
   show("figureShowTemplatesLabel", live);
   show("figureBrShowTemplates",    live);
+
+  const panel = document.getElementById("button");
+  panel?.querySelector(".figure-document-tools")?.remove();
+  if (live && panel) addDocumentTools(tabId,panel);
 
   // Show All checkbox: tabState.preview. redrawFigure reads it.
   const prev = document.getElementById("figurePreviewCheck");
@@ -478,7 +482,7 @@ export function closeTab(tabId, { force = false } = {}) {
   // unless the caller has already asked (force: Archive, 13 December).
   const ts = uiState.figures.tabs[tabId];
   if (!force && ts && hasUnsavedChanges(ts) &&
-      !window.confirm("\"" + ts.figure.name + "\" has changes that are not saved. Close it anyway?")) {
+      !window.confirm("\"" + rootFigureOf(ts).name + "\" has changes that are not saved. Close it anyway?")) {
     return;
   }
 
