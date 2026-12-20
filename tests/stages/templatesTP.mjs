@@ -64,7 +64,7 @@ export async function run({ page, problems, newFigure }) {
     t.mouseHeld = true;
     insertLayer(tab, "circularParabola");
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, steps: 6, points: [] } });
+      pt1: { x: 250, y: 330 }, pt2: { x: 470, y: 250 }, midpoint: { x: 360, y: 290 }, steps: 6, points: [{ x: 250, y: 330 }, { x: 470, y: 250 }] } });
     selectLayer(tab, 1);
     const first = chosenLayerCrossings(t)[0];
     weldAtClick(tab, first.x, first.y, 8);
@@ -108,7 +108,7 @@ export async function run({ page, problems, newFigure }) {
     insertTemplate(tab, "artifact:templateRectangle");           // layer 0, corners (250,250)-(550,450)
     const frame = t.figure.layers.length - 1;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 300, y: 200 }, pt2: { x: 300, y: 500 }, midpoint: { x: 300, y: 350 }, steps: 6, points: [] } });
+      pt1: { x: 300, y: 200 }, pt2: { x: 300, y: 500 }, midpoint: { x: 300, y: 350 }, steps: 6, points: [{ x: 300, y: 200 }, { x: 300, y: 500 }] } });
     const line = t.figure.layers.length - 1;
     selectLayer(tab, line);
     const cross = chosenLayerCrossings(t);
@@ -173,7 +173,7 @@ export async function run({ page, problems, newFigure }) {
     redrawFigure(tab);
     out.side1 = armsOf(t.instances[frame]).find((a) => a.id === "side1").steps;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 400, y: 200 }, pt2: { x: 400, y: 300 }, midpoint: { x: 400, y: 250 }, steps: 4, points: [] } });
+      pt1: { x: 400, y: 200 }, pt2: { x: 400, y: 300 }, midpoint: { x: 400, y: 250 }, steps: 4, points: [{ x: 400, y: 200 }, { x: 400, y: 300 }] } });
     const line = t.figure.layers.length - 1;
     selectLayer(tab, line);
     t.mouseHeld = true;
@@ -228,7 +228,7 @@ export async function run({ page, problems, newFigure }) {
     insertTemplate(tab, "artifact:templateRectangle");                 // corners (250,250)-(550,450)
     const frame = t.figure.layers.length - 1;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 400, y: 450 }, pt2: { x: 400, y: 600 }, midpoint: { x: 400, y: 525 }, steps: 3, points: [] } });
+      pt1: { x: 400, y: 450 }, pt2: { x: 400, y: 600 }, midpoint: { x: 400, y: 525 }, steps: 3, points: [{ x: 400, y: 450 }, { x: 400, y: 600 }] } });
     const line = t.figure.layers.length - 1;
     selectLayer(tab, line);
     t.mouseHeld = true;

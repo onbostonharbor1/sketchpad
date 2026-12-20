@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 10
+
+**Tests**
+- containers, containersEdit and templatesTP gave drawLine an empty points array; each line now has its two endpoints (drawLine's init reads points[0] and points[1]). containers and containersEdit pass. (worklist item 2)
+- templatesTP now runs past its setup and fails its own checks: TP2 (moving the frame, a corner drag, the Size slider and moving the Line should carry the Line and keep its welds met; the Line stays one unit apart), and TP3 (a rectangle should have four side sliders). These checks never ran before, because the empty array crashed the stage first. Not fixed here. The templates stage reports the same TP2 failures.
+
 ## 2026-12-19 · claude/array-welds · Build 9
 
 **Figures: command panel**

@@ -31,7 +31,7 @@ export async function run({ page, problems, newFigure }) {
       kind: "draw", id: "drawLine", lid: "L1", objectVersion: 1, role: "stitch",
       includeInOutput: true, visible: true, color: "#000000",
       params: { ...structuredClone(window.drawRegistry.drawLine.params),
-        pt1: { x: x1, y: y1 }, pt2: { x: x2, y: y2 }, midpoint: { x: (x1 + x2) / 2, y: (y1 + y2) / 2 }, steps: 6, points: [] },
+        pt1: { x: x1, y: y1 }, pt2: { x: x2, y: y2 }, midpoint: { x: (x1 + x2) / 2, y: (y1 + y2) / 2 }, steps: 6, points: [{ x: x1, y: y1 }, { x: x2, y: y2 }] },
       transform: transform || newTransform()
     });
     const inner = createEmptyFigure("inner");
@@ -105,7 +105,7 @@ export async function run({ page, problems, newFigure }) {
     source.layers.push({ kind: "draw", id: "drawLine", lid: "L1", objectVersion: 1, role: "stitch",
       includeInOutput: true, visible: true, color: "#000000",
       params: { ...structuredClone(window.drawRegistry.drawLine.params),
-        pt1: { x: 100, y: 100 }, pt2: { x: 200, y: 100 }, midpoint: { x: 150, y: 100 }, steps: 6, points: [] },
+        pt1: { x: 100, y: 100 }, pt2: { x: 200, y: 100 }, midpoint: { x: 150, y: 100 }, steps: 6, points: [{ x: 100, y: 100 }, { x: 200, y: 100 }] },
       transform: newTransform() });
     source.drawOrder = [0]; source.activeLayer = 0;
     insertContainer(tab, source, "saved");

@@ -31,7 +31,7 @@ export async function run({ page, problems, newFigure }) {
     const line = (y) => ({ kind: "draw", id: "drawLine", lid: "L1", objectVersion: 1, role: "stitch",
       includeInOutput: true, visible: true, color: "#000000",
       params: { ...structuredClone(window.drawRegistry.drawLine.params),
-        pt1: { x: 100, y }, pt2: { x: 200, y }, midpoint: { x: 150, y }, steps: 6, points: [] },
+        pt1: { x: 100, y }, pt2: { x: 200, y }, midpoint: { x: 150, y }, steps: 6, points: [{ x: 100, y }, { x: 200, y }] },
       transform: newTransform() });
     const saved = createEmptyFigure("saved");
     saved.layers.push(line(100)); saved.drawOrder = [0]; saved.activeLayer = 0;
@@ -46,12 +46,12 @@ export async function run({ page, problems, newFigure }) {
     const depthIn = editorDepth(t);
     const insideCountBefore = t.figure.layers.length;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 100, y: 150 }, pt2: { x: 200, y: 150 }, midpoint: { x: 150, y: 150 }, steps: 6, points: [] } });
+      pt1: { x: 100, y: 150 }, pt2: { x: 200, y: 150 }, midpoint: { x: 150, y: 150 }, steps: 6, points: [{ x: 100, y: 150 }, { x: 200, y: 150 }] } });
     const insideCountAfter = t.figure.layers.length;
     const undoInside = undoFigure(tab);                 // undo the inside insert: inside only
     const insideAfterUndo = t.figure.layers.length;
     insertLayer(tab, "drawLine", { params: { ...structuredClone(window.drawRegistry.drawLine.params),
-      pt1: { x: 100, y: 180 }, pt2: { x: 200, y: 180 }, midpoint: { x: 150, y: 180 }, steps: 6, points: [] } });
+      pt1: { x: 100, y: 180 }, pt2: { x: 200, y: 180 }, midpoint: { x: 150, y: 180 }, steps: 6, points: [{ x: 100, y: 180 }, { x: 200, y: 180 }] } });
 
     // Save while inside: the whole figure, with the container holding both changes.
     const whole = rootFigureOf(t);

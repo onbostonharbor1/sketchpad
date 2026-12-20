@@ -20,9 +20,8 @@ Reproduced 19 December with a probe (not kept): a container at tx 300 holding a 
 
 
 
-2. Stage helpers give drawLine an empty `points` array (containers, containersEdit; probably templates too). drawLine's init reads points[0] and points[1], so every such stage fails before it starts. Fix the helpers to give two endpoints (as cn10Container does). Test-only change. (Barry, 19 December)
 
-3. A container with a line welded to it: dragging the line, or dragging the weld, moves the line off the container's box and the container stays where it is. Wanted: the weld to the box holds (welds to the container's box are allowed; welds to objects inside it are not). Whether the container should move with the weld is to confirm with Barry. Repro: insert a container, insert a line, weld the line to the container's box (right-click), drag the line or the weld. (Barry, 19 December)
+2. A container with a line welded to it: dragging the line, or dragging the weld, moves the line off the container's box and the container stays where it is. Wanted: the weld to the box holds (welds to the container's box are allowed; welds to objects inside it are not). Whether the container should move with the weld is to confirm with Barry. Repro: insert a container, insert a line, weld the line to the container's box (right-click), drag the line or the weld. (Barry, 19 December)
 
 
 ## Not in the current build
