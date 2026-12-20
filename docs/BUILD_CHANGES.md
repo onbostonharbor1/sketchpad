@@ -23,6 +23,15 @@ Commit messages hold the full detail: the commit hashes are given where an item 
 **Tests**
 - New stage logPoints: with logging on, the events write TRACE lines; with logging off, the same events write none.
 
+## 2026-12-19 · claude/array-welds · Build 20
+
+**Utilities > Tools > Stuff**
+- New command "Debug log on or off" (utilities/Tools/Stuff/debugLogOnOff.js): the Log switch, moved out of the Figures command area (worklist item 3, Barry, 19 December). Off by default, session only.
+- The Log checkbox and its wiring are removed from Figures (ui/figures/figures.js, figuresNav.js).
+
+**Tests**
+- debugLogBox rewritten for the Stuff command: listed under Stuff, off by default, no checkbox in Figures, lines only while ticked.
+
 ## 2026-12-19 · claude/array-welds · Build 17
 
 **Draw objects**

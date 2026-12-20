@@ -173,7 +173,7 @@ export const uiState = {
     saved: null
   },
 
-  // Debug logging (ui/debugLog.js): the Log checkbox in the Figures command area. Session only, off by default.
+  // Debug logging (ui/debugLog.js): the Stuff command "Debug log on or off" (utilities/Tools/Stuff). Session only, off by default.
   debugLog: { on: false, pending: [], timer: null },
   figures: {
     needsUpdate: false,

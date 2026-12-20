@@ -340,23 +340,6 @@ function setFiguresAction() {
   tplLabel.appendChild(document.createTextNode(" Show Templates"));
   buttonDiv.appendChild(tplLabel);
 
-  // Log checkbox (worklist item 2): debug logging for investigations, Figures tabs only. See ui/debugLog.js.
-  const brLog = document.createElement("br");
-  brLog.id = "figureBrLog";
-  brLog.className = "tab-extra";
-  buttonDiv.appendChild(brLog);
-
-  const logLabel = document.createElement("label");
-  logLabel.id        = "figureLogLabel";
-  logLabel.className = "tab-extra";
-  logLabel.title     = "Write weld, drag and container events to the console and to utilities/logfiles/trace_<date>.txt. Off by default; lasts for the session";
-  const logCheck = document.createElement("input");
-  logCheck.type = "checkbox";
-  logCheck.id   = "figureLogCheck";
-  logLabel.appendChild(logCheck);
-  logLabel.appendChild(document.createTextNode(" Log"));
-  buttonDiv.appendChild(logLabel);
-
   const br = document.createElement("br");
   br.id = "figureBr1";
   br.className = "tab-extra";

@@ -5,6 +5,11 @@
     "title": "Create Category"
   },
   {
+    "filename": "debugLogOnOff",
+    "path": "debugLogOnOff.js",
+    "title": "Debug log on or off"
+  },
+  {
     "filename": "getLineEquation",
     "path": "getLineEquation.js",
     "title": "Get Equation of Line"

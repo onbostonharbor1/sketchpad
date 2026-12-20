@@ -2,8 +2,7 @@
    ============================================================
    Debug logging for investigations (worklist item 2, 19 December)
    ============================================================
-   A Log checkbox in the Figures left command area (figure tabs only) turns it
-   on. It is off by default and lasts for the session only; it is not saved with
+   Utilities > Tools > Stuff > "Debug log on or off" turns it on. It is off by default and lasts for the session only; it is not saved with
    figures or in utilities/settings.json.
 
    When on, debugLog(text) writes the line to the console and sends it to the
@@ -14,7 +13,7 @@
    text is costly to build: debugLog(() => "..."), which runs only when on.
 
    Exports:
-     setDebugLog(on)     turns logging on or off (the checkbox calls it)
+     setDebugLog(on)     turns logging on or off (the Stuff command calls it)
      debugLogOn()        true while logging is on
      debugLog(textOrFn)  one line, when on
    ============================================================ */
