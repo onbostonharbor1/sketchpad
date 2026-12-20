@@ -72,7 +72,7 @@ import { manifest } from "/ui/manifest.js";
    ------------------------------------------------------------ */
 export async function saveFigureTab(tabId) {
 
-  const figure = uiState.figures.tabs[tabId]?.figure;
+  const figure = rootFigureOf(uiState.figures.tabs[tabId]);
   if (!figure) return false;
 
   if (figure.category && uiState.figures.tabs[tabId].savedSnapshot !== undefined) {
@@ -107,7 +107,7 @@ export async function saveFigureTo(tabId, root, category, name) {
 export async function saveFigureAs(tabId) {
 
   const tabState = uiState.figures.tabs[tabId];
-  const figure   = tabState?.figure;
+  const figure   = rootFigureOf(tabState);
   if (!figure) return false;
 
   const root     = libraryOf(tabState);
@@ -346,7 +346,7 @@ async function ensureFigureThumbnail(tabId, category, name, root = "figures") {
    a file for it exists (until Archive moves it away).
    ------------------------------------------------------------ */
 export function isSavedFigure(tabState) {
-  return !!tabState?.figure?.category && tabState.savedSnapshot !== undefined;
+  return !tabState?.editors?.length && !!tabState?.figure?.category && tabState.savedSnapshot !== undefined;
 } // end isSavedFigure
 
 

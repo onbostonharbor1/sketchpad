@@ -42,7 +42,7 @@ export function writeJsonFileSync(filePath, data) {
    over the real file. A crash or a full disk in the middle leaves
    the old file whole, never a half-written one. If the rename is
    refused (Windows can refuse while another program has the target
-   open), it falls back to copying over the target.
+   open), the original stays intact.
    data: a string (give encoding, e.g. "utf8") or a Buffer.
 ----------------------------------------------------------- */
 export function writeFileAtomicSync(filePath, data, encoding) {
@@ -50,12 +50,7 @@ export function writeFileAtomicSync(filePath, data, encoding) {
   const tmp  = path.join(dir, "." + path.basename(filePath) + "." + process.pid + "." + Date.now() + ".tmp");
   try {
     fs.writeFileSync(tmp, data, encoding);
-    try {
-      retryWhileBusy(() => fs.renameSync(tmp, filePath));
-    } catch {
-      fs.copyFileSync(tmp, filePath);
-      retryWhileBusy(() => fs.unlinkSync(tmp));
-    }
+    retryWhileBusy(() => fs.renameSync(tmp, filePath));
   } catch (err) {
     try { retryWhileBusy(() => fs.unlinkSync(tmp)); } catch { /* no temp file to remove */ }
     throw err;

@@ -94,20 +94,5 @@ export function editorDepth(tabState) {
 } // end editorDepth
 
 
-/* rootFigureOf(tabState): the outermost figure, with every open editor's
-   figure written into the container it came from. With no editor open it is
-   the figure on the tab. Used by save, so a save inside a container saves the
-   whole figure. */
-export function rootFigureOf(tabState) {
-  if (!tabState?.figure) return null;
-  if (!tabState.editors?.length) return tabState.figure;
-  let current = tabState.figure;
-  for (let k = tabState.editors.length - 1; k >= 0; k--) {
-    const frame = tabState.editors[k];
-    frame.figure.layers[frame.index].figure = current;
-    current = frame.figure;
-  }
-  return current;
-} // end rootFigureOf
-
+export { rootFigureOf } from "./figureModel.js";
 // end figureEditors.js

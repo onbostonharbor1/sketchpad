@@ -66,8 +66,8 @@ export function drawWeldMarks(tabState) {
     if (toTemplate) ctx.rect(at.x - r * 0.85, at.y - r * 0.85, r * 1.7, r * 1.7);   // TP5: one-way
     else ctx.arc(at.x, at.y, r, 0, Math.PI * 2);
     // Broken lock (SV1, 15 December): the solver could not meet this weld. Red, with a white bar across.
-    const broken = tabState.brokenKeys?.has(weldKey(weld)) === true;
-    ctx.fillStyle   = broken || !weldIsMet(figure, weld) ? UNMET_COLOR : WELD_COLOR;
+    const broken = !weldIsMet(figure, weld, setting("solverTolerance"));
+    ctx.fillStyle   = broken ? UNMET_COLOR : WELD_COLOR;
     ctx.fill();
     ctx.lineWidth   = 1.5;
     ctx.strokeStyle = "white";

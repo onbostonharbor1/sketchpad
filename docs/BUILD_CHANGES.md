@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 25
+
+- Collect nested stitch ends with composed transforms. Refuse incomplete Snagit output and clipped crosshairs.
+- Check structural data in both save paths, check metadata before replacement and preserve originals on rename failure.
+- Save and compare the root document inside containers. Create missing logs on first listing.
+- Measure realised weld spread against the configured tolerance. Validate solver inputs and correct Line overload width.
+
 ## 2026-12-20 · claude/array-welds · Build 24
 
 **Tests**

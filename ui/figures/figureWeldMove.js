@@ -34,7 +34,7 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
-import { EPS, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.js";
+import { weldIsMet, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
 // function body, well after every module has finished loading.
@@ -436,10 +436,9 @@ function buildModel(tabState, wholeMoved) {
    newly broken since the last record. */
 function recordBroken(tabState, wholeMoved) {
   const figure = tabState.figure;
-  const model = buildModel(tabState, wholeMoved);
-  const { broken } = solveWelds(model, { tolerance: setting("solverTolerance") });
-  const keys = new Set();
-  for (const w of broken) keys.add(weldKey(figure.welds[w]));
+  // Measure the realised geometry, including welds omitted from the motion plan.
+  const keys = new Set((figure.welds || [])
+    .filter(w => !weldIsMet(figure, w, setting("solverTolerance"))).map(w => weldKey(w)));
   const old = tabState.brokenKeys || new Set();
   tabState.brokenKeys = keys;
   return [...keys].filter((k) => !old.has(k));

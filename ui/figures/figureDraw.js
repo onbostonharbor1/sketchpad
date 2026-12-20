@@ -1,3 +1,4 @@
+import { outputsNails } from "./figureModel.js";
 /* figureDraw.js
    ============================================================
    Figures Tab -- Drawing a Figure
@@ -80,7 +81,7 @@ const OTHER_HANDLE_COLOR = "rgba(201, 26, 9, 0.45)";
    { marks: false } leaves out pass 2: a picture of the figure alone (a
    thumbnail) has no green points, weld discs or crossing marks.
    ============================================================ */
-export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
+export function redrawFigure(tabId, { dim = true, marks = true, exporting = false } = {}) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return;
@@ -115,12 +116,15 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
     // alignment grid is left out of the final drawing (proposed default: it is not
     // printed; Barry to decide).
     const templateLayer = figure.layers[i].role === "guide" || figure.layers[i].role === "template";
+    const layer = figure.layers[i];
+    if (layer.deleted || (exporting && !outputsNails(layer))) continue;
+    if (wasFinal && (layer.designOnly || (!templateLayer && !outputsNails(layer)))) continue;
     if (templateLayer && showAll && !tabState.showTemplates) continue;
     if (wasFinal && figure.layers[i].id === "alignmentGrid") continue;
     if (!figure.layers[i].visible && !showAll) continue;
     // A container draws its embedded figure through its own transform (figureContainers.js, 17 December).
     if (figure.layers[i].kind === "container") {
-      drawContainerLayer(tabState, i, dimming && i !== figure.activeLayer);
+      drawContainerLayer(tabState, i, dimming && i !== figure.activeLayer, exporting);
       continue;
     }
 
@@ -148,6 +152,14 @@ export function redrawFigure(tabId, { dim = true, marks = true } = {}) {
       startClock(`Figure "${figure.name || tabId}", layer ${i + 1}`);   // time limit (drawState.js)
       inst.draw();
     } catch (err) {
+      if (exporting || wasFinal) {
+        stopClock();
+        drawState.final = wasFinal;
+        drawState.bounds = drawState.transform = drawState.collect = null;
+        ctx.restore();
+        endStepPass();
+        throw err;
+      }
       // This layer is left out; the others still draw.
       reportError(`Figure "${figure.name || tabId}", layer ${i + 1} (${figure.layers[i].id})`, err,
                   "draw:" + figure.layers[i].id);   // the object's badge (S6)

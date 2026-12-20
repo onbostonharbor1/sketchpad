@@ -27,6 +27,7 @@
    /figures/<category>/<name>.json like any other file.
    ------------------------------------------------------------ */
 
+import { checkFigureFormat } from "../ui/figures/figureModel.js";
 import fs   from "fs";
 import path from "path";
 import { RequestError, assertSimpleName } from "./safePaths.mjs";
@@ -67,14 +68,9 @@ export async function saveFigure(payload = {}) {
   assertFileName(category, "saveFigure: category");
   assertFileName(name,     "saveFigure: name");
 
-  // The figure is plain data (ui/figures/figureModel.js). Check only the
-  // parts that reopening depends on.
-  if (!figure || typeof figure !== "object" || Array.isArray(figure)) {
-    throw new RequestError("saveFigure: figure missing/invalid");
-  }
-  if (!Array.isArray(figure.layers) || !Array.isArray(figure.points) || !Array.isArray(figure.drawOrder)) {
-    throw new RequestError("saveFigure: figure needs layers, points and drawOrder arrays");
-  }
+  const issues = checkFigureFormat(figure);
+  if (issues.length) throw new RequestError("saveFigure: " + issues.slice(0,8).join(", "));
+  if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|$)/i.test(name) || name.toLowerCase() === "manifest") throw new RequestError("Reserved filename");
 
   const figuresRoot = path.resolve("./" + root);
   if (!fs.existsSync(figuresRoot)) throw new RequestError("saveFigure: " + root + " folder missing", 500);
@@ -92,9 +88,6 @@ export async function saveFigure(payload = {}) {
   const isNewCategory = !fs.existsSync(categoryDir);
   if (isNewCategory) addCategory(figuresRoot, category, categoryDir, manifestPath, root === "figures");
 
-  // The figure file, written to a temporary file and renamed into place.
-  writeFileAtomicSync(figurePath, JSON.stringify(figure, null, 2) + "\n", "utf8");
-
   // The manifest entry: added if new; on a replace the title is refreshed
   // and the status Barry may have set is kept.
   const manifest = fs.existsSync(manifestPath) ? readJsonFileSync(manifestPath) : [];
@@ -106,7 +99,9 @@ export async function saveFigure(payload = {}) {
   } else {
     manifest.push({ filename: name, path: fileName, title: name, status: "new" });
   }
-  writeJsonFileSync(manifestPath, manifest);
+  writeFileAtomicSync(figurePath, JSON.stringify(figure, null, 2) + "\n", "utf8");
+  try { writeJsonFileSync(manifestPath, manifest); }
+  catch (err) { throw new RequestError("Figure saved but manifest update failed: " + err.message, 500); }
 
   return { request: "saveFigure", status: "ok", root, category, name, path: fileName, newCategory: isNewCategory, replaced: !!entry };
 

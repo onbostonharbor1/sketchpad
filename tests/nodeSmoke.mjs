@@ -45,6 +45,7 @@ for (const dir of COPY) {
     filter: (src) => {
       if (/[\\/]node_modules[\\/]/.test(src)) return false;
       if (/\.(png|jpe?g|gif|webp)$/i.test(src)) return false;
+      if (path.basename(src) === "logfiles") return false;
       if (/\.tmp$/i.test(src)) return false;      // a stray temp file in the real repo is not the writers' doing
       return !(fs.statSync(src).isFile() && fs.statSync(src).size > 200 * 1024);
     }
@@ -329,7 +330,9 @@ check("dispatcher table names all appear in the test's list of request names",
   "table: " + tableNames.join(",") + " | missing from test: " + tableNames.filter(n => !NAMES.includes(n)).join(",") + " | not in table: " + NAMES.filter(n => !tableNames.includes(n)).join(","));
 
 /* ---- 5c. saveFigure (Phase 10) ---- */
-const sample = { name: "Untitled 1", category: null, nextPoint: 3, points: [], layers: [{ kind: "drawLine", id: "drawLine", visible: true }], drawOrder: [0], activeLayer: 0 };
+const sample = { ...(await import("../ui/figures/figureModel.js")).createEmptyFigure("First try"), nextPoint: 3 };
+r = await call("saveFigure", { category: "Boxes", name: "Bad", figure: {...sample, activeLayer:-2} });
+check("invalid figure refused before category creation", refused(r) && !exists("figures","Boxes"));
 const readScratchJson = (...p) => JSON.parse(fs.readFileSync(path.join(scratch, ...p), "utf8"));
 r = await call("saveFigure", { category: "Boxes", name: "First try", figure: sample });
 check("saveFigure: a new category and figure are created", r.status === 200 && r.json.status === "ok" && r.json.newCategory === true, "status " + r.status + " " + JSON.stringify(r.json));
@@ -466,9 +469,9 @@ r = await call("newCategory", { library: "patterns", name: "a:b" });
 check("newCategory refuses a name Windows cannot have", r.status === 400, "status " + r.status);
 r = await call("newCategory", { library: "drawRegistry", name: "SmokeDrawCat" });
 check("newCategory for Draw makes the Patterns folder too", r.status === 200 && exists("drawRegistry", "SmokeDrawCat", "manifest.json") && exists("patterns", "SmokeDrawCat", "manifest.json"), "status " + r.status + " " + JSON.stringify(r.json));
-r = await call("saveFigure", { root: "templates", category: "SmokeTpl", name: "box", figure: { layers: [], points: [], drawOrder: [] } });
+r = await call("saveFigure", { root: "templates", category: "SmokeTpl", name: "box", figure: sample });
 check("saveFigure saves a template", r.status === 200 && exists("templates", "SmokeTpl", "box.json"), "status " + r.status + " " + JSON.stringify(r.json));
-r = await call("saveFigure", { root: "patterns", category: "SmokeTpl", name: "box", figure: { layers: [], points: [], drawOrder: [] } });
+r = await call("saveFigure", { root: "patterns", category: "SmokeTpl", name: "box", figure: sample });
 check("saveFigure refuses another root", r.status === 400, "status " + r.status);
 for (const [label, payload] of [
   ["not a PNG",            { kind: "patterns", category: patCat2, name: "x", pngBase64: Buffer.from("hello world, not a png").toString("base64") }],

@@ -435,7 +435,7 @@ function drawALine(color = "blue", lineWidth = 1, line) {
 
 /* drawLine: the one way registry objects draw a line (see the header above for the cases it accepts, Final
    mode, the layer transform and stepping). */
-function drawLine(arg1, arg2, arg3 = "blue", arg4 = 1) {
+function drawLine(arg1, arg2, arg3, arg4 = 1) {
 
     let pt1, pt2;
     let color, lineWidth;
@@ -460,7 +460,7 @@ function drawLine(arg1, arg2, arg3 = "blue", arg4 = 1) {
         pt1 = numbersToPoints(arg1);
         pt2 = numbersToPoints(arg2);
 
-        color     = arg3;
+        color     = arg3 ?? "blue";
         lineWidth = arg4;
     }
 

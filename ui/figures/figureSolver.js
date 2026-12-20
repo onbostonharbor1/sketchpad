@@ -58,6 +58,15 @@ function dist(a, b) {
 export function solveWelds(model, options = {}) {
   const tolerance = options.tolerance ?? SOLVER_DEFAULTS.tolerance;
 
+  if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error("Invalid weld tolerance");
+  const finite = p => Number.isFinite(p?.x) && Number.isFinite(p?.y);
+  for (const p of model.points.values()) if (!finite(p)) throw new Error("Invalid weld coordinates");
+  const seen = new Set();
+  for (const p of model.pulls || (model.pull ? [model.pull] : [])) {
+    if (!finite(p) || !model.points.has(p.id) || seen.has(p.id)) throw new Error("Invalid or duplicate pull");
+    seen.add(p.id);
+  }
+
   // Copies, so the caller's points change only by what it does with the result.
   const spots = new Map();
   for (const [id, p] of model.points) spots.set(id, { x: p.x, y: p.y });
@@ -100,7 +109,7 @@ export function solveWelds(model, options = {}) {
   // A weld is broken when any two of its points are further apart than the tolerance.
   const broken = [];
   model.welds.forEach((weld, w) => {
-    let met = true;
+    let met = weld.length >= 2 && new Set(weld).size === weld.length && weld.every(id => spots.has(id));
     for (let a = 0; a < weld.length && met; a++) {
       for (let b = a + 1; b < weld.length && met; b++) {
         const pa = spots.get(weld[a]), pb = spots.get(weld[b]);

@@ -10,11 +10,44 @@
 
 import assert from "node:assert/strict";
 import { createEmptyFigure, checkFigureFormat, upgradeFigureV1 } from "../ui/figures/figureModel.js";
-import { createOrJoinWeld, weldOf, unmetWelds, removeFromWeld } from "../ui/figures/figureWeldModel.js";
+import { weldIsMet, createOrJoinWeld, weldOf, unmetWelds, removeFromWeld } from "../ui/figures/figureWeldModel.js";
 import { solveWelds } from "../ui/figures/figureSolver.js";
 
 const cases = [];
 const test = (name, fn) => cases.push({ name, fn });
+test("invalid references, incomplete transforms and singular maps cannot be saved", () => {
+  const f = createEmptyFigure("bad");
+  assert.ok(checkFigureFormat({...f, activeLayer:-2}).length);
+  for (const key of ["points","welds","layers"]) assert.ok(checkFigureFormat({...f,[key]:[null]}).length);
+  f.layers.push({id:"drawLine",lid:"L1",params:{},visible:true,role:"stitch",includeInOutput:true,
+    objectVersion:1, transform:{angle:0,tx:0,ty:0}});
+  f.drawOrder = [0];
+  f.nextPoint = 2;
+  f.points = [{kind:"handle",h:0,x:1,y:2,n:1,layer:0}];
+  assert.deepEqual(checkFigureFormat(f), []);
+  for (const change of [{objectVersion:0},{transform:{angle:0}},
+      {transform:{angle:0,tx:0,ty:0,m:{a:1,b:2,c:2,d:4}}}]) {
+    assert.ok(checkFigureFormat({...f,layers:[{...f.layers[0],...change}]}).length);
+  }
+  assert.ok(checkFigureFormat({...f,drawOrder:[]}).length);
+  for (const change of [{n:-1},{h:-8},{x:Infinity}])
+    assert.ok(checkFigureFormat({...f,points:[{...f.points[0],...change}]}).length);
+  f.welds = [{members:[{n:1,layer:0},{n:1,layer:99}]}];
+  assert.equal(checkFigureFormat(f).length,2);
+});
+test("realised weld spread uses every pair", () => {
+  const points = [0,.75,-.75].map((x,n) => ({x,y:0,n}));
+  const met = () => weldIsMet({points},{members:points},1);
+  assert.equal(met(),false);
+  points.pop();
+  for (const x of [.49,.75,1.01]) { points[1].x = x; assert.equal(met(), x <= 1); }
+});
+test("missing members break a weld and invalid pulls are refused", () => {
+  const model = {points:new Map([[1,{x:0,y:0}]]), welds:[[1,2]]};
+  assert.deepEqual(solveWelds(model).broken,[0]);
+  assert.throws(() => solveWelds(model,{tolerance:-1}));
+  assert.throws(() => solveWelds({...model,pulls:[{id:1,x:1,y:0},{id:1,x:2,y:0}]}));
+});
 
 // A figure with two points on different layers, not yet welded.
 const twoPoints = () => {

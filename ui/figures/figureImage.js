@@ -1,3 +1,4 @@
+import { outputsNails } from "./figureModel.js";
 /* figureImage.js
    ============================================================
    Figures Tab -- the nail image for Snagit
@@ -55,7 +56,7 @@ const NAIL_COLOURS = ["#d00000", "#008000", "#ff8c00", "#0040ff", "#d4b000"];
 export function includedLayers(figure) {
   const out = [];
   figure.layers.forEach((l, i) => {
-    if (l && !l.deleted && (l.role || "stitch") === "stitch" && l.includeInOutput !== false) out.push(i);
+    if (outputsNails(l)) out.push(i);
   });
   return out;
 } // end includedLayers
@@ -86,10 +87,23 @@ export function nailsOf(tabState, { fresh = true } = {}) {
   const layers = new Set(includedLayers(tabState.figure));
   const tabId = fresh ? Object.keys(uiState.figures.tabs).find((k) => uiState.figures.tabs[k] === tabState) : null;
   const wasPreview = tabState.preview;
-  if (tabId) { tabState.preview = true; redrawFigure(tabId, { dim: false }); }
   const ends = [];
-  for (const i of layers) ends.push(...(tabState.instances?.[i]?.stitchEnds || []));
-  if (tabId) { tabState.preview = wasPreview; redrawFigure(tabId); }
+  try {
+    if (tabId) {
+      tabState.preview = true;
+      redrawFigure(tabId, { dim: false, marks: false, exporting: true });
+    }
+    for (const i of layers) {
+      const instance = tabState.instances?.[i];
+      if (!instance && tabId) throw new Error("Missing layer " + (i + 1));
+      for (const p of instance?.stitchEnds || []) {
+        if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) throw new Error("Invalid nail coordinates");
+        ends.push(p);
+      }
+    }
+  } finally {
+    if (tabId) { tabState.preview = wasPreview; redrawFigure(tabId); }
+  }
   return { source: "stitch ends", nails: groupBySpot(ends).map((g) => ({ x: g.x, y: g.y, label: "" })) };
 } // end nailsOf
 
@@ -111,6 +125,9 @@ export function nailImage(tabState) {
   const minX = Math.min(...xs), minY = Math.min(...ys);
   const spanX = Math.max(...xs) - minX, spanY = Math.max(...ys) - minY;
   const room  = IMAGE_SIZE() - 2 * MARGIN_PX();
+  if (room <= 0 || MARGIN_PX() < ARM_PX() + LINE_PX()/2) {
+    throw new Error("In Settings, leave room for each crosshair and keep the margin below half the picture size.");
+  }
   const zoom  = Math.max(spanX, spanY) > 0 ? room / Math.max(spanX, spanY) : 1;   // one nail: no zoom
 
   const canvas = document.createElement("canvas");
@@ -150,7 +167,7 @@ function templateSegments(tabState) {
   const figure = tabState.figure;
   const out = [];
   figure.layers.forEach((layer, i) => {
-    if (!layer || layer.deleted || (layer.role !== "guide" && layer.role !== "template")) return;
+    if (!layer || layer.deleted || layer.designOnly || layer.id === "alignmentGrid" || (layer.role !== "guide" && layer.role !== "template")) return;
     const inst = tabState.instances?.[i];
     if (!inst) return;
     drawState.transform = layer.transform || null;
@@ -175,7 +192,9 @@ function templateSegments(tabState) {
 export function saveNailImage(tabId) {
   const ts = uiState.figures.tabs[tabId];
   if (!ts || !ts.figure) return null;
-  const image = nailImage(ts);
+  let image;
+  try { image = nailImage(ts); }
+  catch (err) { window.alert("No image saved. " + err.message); return null; }
   if (!image) { window.alert("The figure has no nails: no stitches on layers that go into the image."); return null; }
   image.canvas.toBlob((blob) => {
     const link = document.createElement("a");

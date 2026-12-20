@@ -134,14 +134,11 @@ export function weldKey(weld) {
   return weld.members.map((m) => m.n).sort((a, b) => a - b).join(",");
 } // end weldKey
 
-export function weldIsMet(figure, weld) {
-  const at = weldPlace(figure, weld);
-  if (!at) return false;
-  const met = weld.members.every((m) => {
-    const p = pointByN(figure, m.n);
-    return p && Math.hypot(p.x - at.x, p.y - at.y) <= EPS;
-  });
-  return met;
+export function weldIsMet(figure, weld, tolerance = 1) {
+  if (!weld || weld.members.length < 2) return false;
+  const points = weld.members.map(m => pointByN(figure, m.n));
+  return points.every((p,i) => p && points.every((q,j) =>
+    j <= i || (q && Math.hypot(p.x-q.x, p.y-q.y) <= tolerance)));
 } // end weldIsMet
 
 export function unmetWelds(figure) {

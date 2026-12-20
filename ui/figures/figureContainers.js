@@ -1,3 +1,4 @@
+import { outputsNails } from "./figureModel.js";
 /* figureContainers.js
    ============================================================
    Figures Tab -- Containers: drawing and the stand-in instance (17 December)
@@ -159,16 +160,20 @@ export function embeddedInstances(figure) {
    contents are then drawn at the dimmed alpha, as the figure's layers are.
    The stub's bounds are the contents' extent in the container's own coordinates
    (so the centroid and box can be found, as for one object). */
-export function drawContainerLayer(tabState, index, dim) {
+export function drawContainerLayer(tabState, index, dim, exporting = false) {
   const layer = tabState.figure.layers[index];
   const stub  = (tabState.instances || [])[index];
   const canvasCtx = window.drawCtx;
   if (canvasCtx) canvasCtx.save();
   if (dim && canvasCtx) canvasCtx.globalAlpha = DIM_ALPHA();
   let inside = null;
+  const ends = [];
+  const previous = drawState.collect;
   try {
-    inside = paintEmbedded(layer.figure, mapOfTransform(layer.transform), drawState.final, `Container ${index + 1}`);
+    inside = paintEmbedded(layer.figure, mapOfTransform(layer.transform), drawState.final, `Container ${index + 1}`, ends, exporting);
+    if (stub) stub.stitchEnds = ends;
   } finally {
+    drawState.collect = previous;
     if (canvasCtx) canvasCtx.restore();
     drawState.transform = null;
     drawState.bounds    = null;
@@ -212,25 +217,31 @@ function drawContainerBox(ctx, layer, extent, dim) {
    through mapTransform(outerMap, its own transform): the map of the container
    it sits in, applied after the layer's own placement. A container inside
    recurses with its own composed transform as the new outer map. */
-function paintEmbedded(figure, outerMap, wasFinal, label) {
+function paintEmbedded(figure, outerMap, wasFinal, label, ends, exporting) {
   const instances = embeddedInstances(figure);
   const order = figure.drawOrder || [];
   const extent = newBounds();                 // in this figure's own coordinates (before outerMap)
   for (let k = order.length - 1; k >= 0; k--) {
     const i = order[k];
     const layer = figure.layers[i];
-    if (!layer || layer.deleted || layer.visible === false) continue;
+    if (!layer || layer.deleted) continue;
+    if (wasFinal || exporting) {
+      if (!outputsNails(layer)) continue;
+    } else if (layer.visible === false) continue;
+    const collector = outputsNails(layer) ? ends : null;
     if (layer.role === "guide") continue;                      // guides are for drawing against, never inside
     if (wasFinal && layer.role === "template") continue;       // as in the figure draw: no template in Final
     const where = `${label}, layer ${i + 1} (${layer.id || layer.kind})`;
     const composed = mapTransform(outerMap, layer.transform || null);
     if (layer.kind === "container") {
-      const sub = paintEmbedded(layer.figure, mapOfTransform(composed), wasFinal, where);
+      const sub = paintEmbedded(layer.figure, mapOfTransform(composed), wasFinal, where, collector, exporting);
       addCorners(extent, sub, layer.transform || null);
       continue;
     }
     const inst = instances[i];
+    if (!inst && (exporting || wasFinal)) throw new Error(where + ": missing object");
     if (!inst) continue;
+    drawState.collect = collector;
     drawState.transform = composed;
     drawState.bounds    = newBounds();
     try {
@@ -238,6 +249,7 @@ function paintEmbedded(figure, outerMap, wasFinal, label) {
       startClock(where);
       inst.draw();
     } catch (err) {
+      if (exporting || wasFinal) { stopClock(); throw err; }
       reportError(where, err, "draw:" + layer.id);
     }
     stopClock();

@@ -409,7 +409,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
       for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
     }
     refreshPoints(tabState);
-    const together = weldIsMet(figure, weldOf(figure, anchorN));
+    const together = weldIsMet(figure, weldOf(figure, anchorN), setting("solverTolerance"));
     return together && !newlyApart(figure, apartBefore) ? anchorN : null;
   };
 

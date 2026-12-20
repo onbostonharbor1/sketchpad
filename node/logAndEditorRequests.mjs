@@ -39,7 +39,7 @@ export async function listLogFiles(payload = {}) {
   const limit = (typeof limitRaw === "number" && limitRaw > 0) ? limitRaw : 10;
 
   const logDir = path.resolve("./utilities/logfiles");
-  assertDirectoryExists(logDir, "listLogFiles: log dir missing: " + logDir);
+  fs.mkdirSync(logDir, { recursive: true });
 
   const entries = fs.readdirSync(logDir, { withFileTypes: true });
 
