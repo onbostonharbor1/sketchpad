@@ -118,6 +118,15 @@ export function boxPointAt(layer, side, k) {
 // One cache per figure object. A WeakMap lets an old figure be dropped.
 const instanceCache = new WeakMap();
 
+/* forgetEmbedded(figure)  (19 December, worklist item 1)
+   Drops the cached draw instances of a container's figure, so the next draw builds
+   them from its current layers. Called when a container is entered and left, since
+   lines are added or removed inside it while it is open. */
+export function forgetEmbedded(figure) {
+  instanceCache.delete(figure);
+} // end forgetEmbedded
+
+
 /* embeddedInstances(figure)
    The draw instances of an embedded figure, one per layer, in layer order. A
    container inside gets its own stub. Built from the registry, as the parent's

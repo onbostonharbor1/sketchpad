@@ -35,6 +35,7 @@ import { uiState } from "/ui/uiState.js";
 import { rebuildInstances } from "./figureLayers.js";
 import { redrawFigure } from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
+import { forgetEmbedded } from "./figureContainers.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 
 /* enterContainer(tabId, index): opens the container at layer index for
@@ -51,6 +52,7 @@ export function enterContainer(tabId, index) {
   tabState.editors.push({ figure, index, undo: tabState.undo, redo: tabState.redo, snapshot: snapshotWeldMembers(figure, index) });
   tabState.undo = undefined;             // a fresh pair of stacks for this editor (undo.js makes them when needed)
   tabState.redo = undefined;
+  forgetEmbedded(layer.figure);
   tabState.figure = layer.figure;
   tabState.selectedPoint    = null;
   tabState.centroidSelected = false;
@@ -69,6 +71,7 @@ export function leaveContainer(tabId) {
   const frame = tabState?.editors?.pop();
   if (!frame) return false;
   frame.figure.layers[frame.index].figure = tabState.figure;   // the editor's figure, back into its container
+  forgetEmbedded(tabState.figure);                              // lines may have been added or removed inside (worklist item 1)
   tabState.figure = frame.figure;
   tabState.undo = frame.undo;
   tabState.redo = frame.redo;

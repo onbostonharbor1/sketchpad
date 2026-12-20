@@ -12,17 +12,8 @@ Standing rules (Barry):
 ## Items (open)
 
 
-1. Container line not visible outside (checklist CN4, Barry, 19 December). Right-click the container's layer number > Enter container; add a line; Leave container. The line is not drawn in the figure, though it is in the container: re-entering shows it. Likely cause: `embeddedInstances` in `figureContainers.js` caches draw objects per figure object, and `paintEmbedded` skips layers with no cached instance. Fix to try: drop the container's cache entry when a container is left, so the next draw rebuilds it. Not yet confirmed in the running app; `insertLayer`'s use of the same layers array still to be checked.
-Tried 19 December: a stage that adds a line inside a container with insertLayer and leaves it draws the line (passes with no change), so the cache is not the cause on that path. Barry's mouse path is not yet reproduced. Not built.
-
-
-Reproduced 19 December with a probe (not kept): a container at tx 300 holding a line (100,100)-(200,150); a box point (side 0, place 50) welded by right-click to an outer line's end. Shrinking the inner line to (100,100)-(150,100) and leaving: the box point moved to (425,75), the outer line's end stayed at (450,100), and the weld remained.
-
-
-
-
-2. A container with a line welded to it: dragging the line, or dragging the weld, moves the line off the container's box and the container stays where it is. Wanted: the weld to the box holds (welds to the container's box are allowed; welds to objects inside it are not). Whether the container should move with the weld is to confirm with Barry. (Barry, 19 December)
-Built 19 December (Build 11) for a handle drag: the line slides along the box side, the box point moves with it, and the line keeps its angle (translate only). Stage boxHold passes. Not yet checked: dragging the weld disc itself, which takes the weld-drag path (weldDragStep) and needs its own stage. Item stays open until that is checked.
+1. A container with a line welded to it: dragging the line, or dragging the weld, moves the line off the container's box and the container stays where it is. Wanted (Barry, 19 December): the welded point stays on the box, and it is placed at the same relative position on the line that it had before. The box point does not move. Whether the container should move with the weld is to confirm with Barry.
+Built 19 December (Build 12) for a handle drag: the line translates so its welded point returns to the box point, which keeps its relative place on the line. An earlier version slid the box point along its side instead; Barry rejected that. Stage boxHold passes. Not yet checked: dragging the weld disc itself, which takes the weld-drag path (weldDragStep) and needs its own stage. Item stays open until that is checked.
 
 
 ## Not in the current build

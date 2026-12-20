@@ -34,7 +34,6 @@
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
-import { boxPointAt, BOX_POINTS } from "./figureContainers.js";
 import { EPS, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
@@ -419,12 +418,12 @@ function recordBroken(tabState, wholeMoved) {
   return [...keys].filter((k) => !old.has(k));
 } // end recordBroken
 
-/* slideAlongBoxes(tabState, pullIds): a pulled line point welded to a container's
-   box (19 December, worklist item 2) does not leave the box. The box point slides to
-   the step nearest the move along its side, and the line translates by the same
-   amount, so the line keeps its angle to the box. A perpendicular pull therefore
-   brings the line back to the box. Box points themselves are not moved here. */
-function slideAlongBoxes(tabState, pullIds) {
+/* keepOnBoxes(tabState, pullIds): a pulled line point welded to a container's box
+   (19 December, worklist item 2) goes back onto its box point. The box point stays
+   where it is; the line translates by the move needed, so the welded point keeps its
+   relative position on the line (an anchored point keeps its fraction along its arm).
+   Box points themselves are not moved here. */
+function keepOnBoxes(tabState, pullIds) {
   const figure = tabState.figure;
   for (const n of pullIds) {
     const p = pointByN(figure, n);
@@ -432,22 +431,11 @@ function slideAlongBoxes(tabState, pullIds) {
     const weld = weldOf(figure, n);
     const box = weld ? weld.members.map((m) => pointByN(figure, m.n)).find((q) => q && q.kind === "box") : null;
     if (!box) continue;
-    const container = figure.layers[box.layer];
-    const first = boxPointAt(container, box.side, 0);
-    const second = boxPointAt(container, box.side, 1);
-    if (!first || !second) continue;
-    // Steps along the side: how many places the pulled point is ahead of the box point.
-    const stepX = second.x - first.x, stepY = second.y - first.y;
-    const along = ((p.x - box.x) * stepX + (p.y - box.y) * stepY) / (stepX * stepX + stepY * stepY);
-    const k = Math.min(BOX_POINTS - 1, Math.max(0, box.k + Math.round(along)));
-    box.k = k;
-    const at = boxPointAt(container, box.side, k);
-    refreshPoints(tabState);
-    debugLog(() => `slide box n${box.n} to k ${k}; line L${p.layer} translated`);
-    translateWholeLayer(figure, p.layer, at.x - p.x, at.y - p.y);
+    debugLog(() => `keep n${n} on box n${box.n}; line L${p.layer} translated`);
+    translateWholeLayer(figure, p.layer, box.x - p.x, box.y - p.y);
     refreshPoints(tabState);
   }
-} // end slideAlongBoxes
+} // end keepOnBoxes
 
 function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null } = {}) {
   const figure = tabState.figure;
@@ -476,7 +464,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
   }
   debugLog(() => `settle pulls [${[...pullIds].join(",")}] whole [${[...wholeMoved].join(",")}] whole-flag ${whole}`);
   if (!pullIds.size) return true;
-  slideAlongBoxes(tabState, pullIds);
+  keepOnBoxes(tabState, pullIds);
 
   // Each pass: solve where every welded point must be, then correct the first point
   // that is out of place. Points that cannot be moved are skipped, so nothing loops.

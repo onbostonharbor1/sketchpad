@@ -4,6 +4,16 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-19 · claude/array-welds · Build 12
+
+**Figures**
+- A line added inside a container is kept after Leave container (worklist item 1, checklist CN4). The container's cached draw instances are dropped when it is entered and left, so they are rebuilt from its current lines. Before, the line was missing from the drawing until the figure was reloaded.
+- A line welded to a container's box goes back onto its box point when a handle is dragged (worklist item 2, replaces Build 11's sliding). The box point stays where it is; the line translates so the welded point keeps its relative position on the line. Dragging the weld disc itself is not yet checked.
+
+**Tests**
+- New stage innerLineKept: a line added inside a container, then Leave container; the container must draw every line. Fails before this build (1 of 2 lines), passes after.
+- boxHold now also checks that the box point's place on the box does not change.
+
 ## 2026-12-19 · claude/array-welds · Build 11
 
 **Figures**

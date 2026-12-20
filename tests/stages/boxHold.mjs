@@ -40,7 +40,7 @@ export async function run({ page, problems, newFigure }) {
     redrawFigure(tab);
     const c = window.drawCanvas, r = c.getBoundingClientRect();
     const pg = (x, y) => [r.left + x * r.width / c.width, r.top + y * r.height / c.height];
-    return { box: bp, mid: L.mid, page: pg(bp.x, bp.y), midPage: pg(L.mid.x, L.mid.y) };
+    return { box: bp, boxK: 50, mid: L.mid, page: pg(bp.x, bp.y), midPage: pg(L.mid.x, L.mid.y) };
   });
   await page.waitForTimeout(200);
   await page.mouse.move(setup.page[0], setup.page[1]);
@@ -54,6 +54,7 @@ export async function run({ page, problems, newFigure }) {
   await page.mouse.move(m1, m2 + 60 / c.s, { steps: 15 }); await page.mouse.up();
   await page.waitForTimeout(400);
 
+  const boxBefore = setup.boxK;
   const gap = await page.evaluate(async () => {
     const { uiState } = await import("/ui/uiState.js");
     const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
@@ -63,6 +64,12 @@ export async function run({ page, problems, newFigure }) {
     if (spots.length < 2) return null;
     return { gap: Math.hypot(spots[0].x - spots[1].x, spots[0].y - spots[1].y), spots };
   });
+  const boxAfter = await page.evaluate(async () => {
+    const { uiState } = await import("/ui/uiState.js");
+    const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
+    return (f.points.find((q) => q.kind === "box") || {}).k;
+  });
+  if (boxAfter !== boxBefore) say("the box point moved along the box (k " + boxBefore + " to " + boxAfter + "); it should stay put");
   if (!gap) say("the weld is missing after the drag");
   else if (gap.gap > 1) say("the welded end is " + gap.gap.toFixed(1) + " px from the box point after the drag: " + JSON.stringify(gap.spots));
   for (const i of issues) problems.push("[boxHold] " + i);
