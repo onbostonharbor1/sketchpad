@@ -58,7 +58,7 @@
                       { kind: "container", id: "container", lid, role: "stitch",
                         includeInOutput, visible, color, params: {},
                         transform, sealed: true, figure: { ...a complete figure... } }
-                    A wedge stores its source index and original centre in the parent.
+                    A wedge stores its breakup number and original centre in the parent.
                     The catalog flag belongs to the saved Figure.
                     weldTarget: none (the default), translate or
                     full: what a weld from outside may move. Only none is applied.
@@ -132,9 +132,9 @@ export function createEmptyFigure(name) {
 // saved or opened. activeLayer is left out: choosing a layer to look at
 // is not a change to the figure.
 export function snapshotOfFigure(figure) {
-  // Child selections and derived container extents change during redraw.
+  // Selection, derived extents and allocation counters are not drawing edits.
   return JSON.stringify(figure, (key,value) =>
-    key === "activeLayer" || key === "extent" ? undefined : value);
+    key === "activeLayer" || key === "extent" || key === "nextBreakup" ? undefined : value);
 } // end snapshotOfFigure
 
 
@@ -285,6 +285,11 @@ export function upgradeFigureV1(figure, depth = 0) {
   if (figure.nail      === undefined) figure.nail      = { diameter: 2, clearance: 3 };
   delete figure.templates;     // an early placeholder; templates are layers with a role
   figure.layers.forEach((layer, i) => {
+    if (layer.params && "guides" in layer.params) {
+      const guides = layer.params.guides;
+      if (typeof guides === "string" && guides) layer.params.guides = [guides];
+      else if (!guides || (Array.isArray(guides) && !guides.length)) delete layer.params.guides;
+    }
     if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure,depth+1);
     if (layer.id === "drawLine" && !layer.params?.points && layer.params?.pt1 && layer.params.pt2) {
       layer.params.points = [layer.params.pt1,layer.params.pt2];
@@ -326,6 +331,7 @@ export function checkFigureFormat(figure, depth = 0) {
   if (depth > MAX_DEPTH) return ["container nesting exceeds eight levels"];
   const problems = [];
   const need = (cond, msg) => { if (!cond) problems.push(msg); };
+  need(figure.nextBreakup === undefined || (Number.isSafeInteger(figure.nextBreakup) && figure.nextBreakup > 0), "invalid next breakup number");
   need(figure.format === 1, "format is not 1");
   need(figure.createdBy === "sketchpad-v1", "createdBy is missing");
   need(figure.units === "px", "units is not \"px\"");
@@ -349,14 +355,14 @@ export function checkFigureFormat(figure, depth = 0) {
     const at = "layer " + (i + 1) + ": ";
     if (l.wedge) {
       const part = l.figure?.layers?.[0];
-      need(l.kind==="container" && l.sealed===true && Number.isInteger(l.wedge.source) &&
+      need(l.kind==="container" && l.sealed===true && Number.isSafeInteger(l.wedge.source) && l.wedge.source >= 0 &&
         [l.wedge.pivot?.x,l.wedge.pivot?.y].every(Number.isFinite) &&
         l.figure?.layers?.length===1 && ["circularParabola","circularParabolaMulti"].includes(part?.id) &&
         Number.isInteger(part.params?.sector) && part.params.sector>=0 && part.params.sector<part.params.numNodes,
         at+"invalid circular wedge");
     }
     need(l.kind === undefined || l.kind === "draw" || l.kind === "container", at + "invalid kind");
-    if (l.kind === "container") need(l.id === "container" && l.role === "stitch", at + "invalid container role or id");
+    if (l.kind === "container") need(l.id === "container" && (l.role === "stitch" || l.role === "template"), at + "invalid container role or id");
     if (l.id === "drawLine" && !l.deleted) {
       const pts = l.params?.points;
       need(Array.isArray(pts) && [0,1].every(i => Number.isFinite(pts[i]?.x) && Number.isFinite(pts[i]?.y)),

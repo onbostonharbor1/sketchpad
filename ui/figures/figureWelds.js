@@ -325,7 +325,7 @@ function joinWithinObject(tabId, near, radius) {
    only come to a ring by turning about its weld, not the ring to it.
    ============================================================ */
 export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
-  debugLog(() => `weld click at (${Math.round(x)},${Math.round(y)}) trial ${trial}`);
+  if (!trial) debugLog(() => `weld click at (${Math.round(x)},${Math.round(y)})`);
 
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
@@ -361,6 +361,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
       const local=inverseTransform(xformOf(c.envelope),c.x,c.y);
       const p={n:figure.nextPoint++,kind:"envelope",layer:c.envelope,local,x:c.x,y:c.y};
       figure.points.push(p);
+      debugLog(() => `Retained curve point ${p.n} on layer ${c.envelope}`);
       tabState.selectedPoint=p.n;
       redrawFigure(tabId);
       return {ok:true,message:"Curve point retained. Right-click it with a Line end nearby to join.",at:c};

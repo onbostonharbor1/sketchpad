@@ -63,7 +63,7 @@ const CARD_ROWS = () => setting("cardRows");  // Utilities > Settings (S11); def
                   title: string
                   items: [ { name, onClick, hasSubitems? }, ... ]
 ============================================================ */
-export function renderCategories(targetId, descriptor) {
+export function renderCategories(targetId, descriptor, recentList = null) {
 
   const showPictures = !!uiState.thumbnails.on;
 
@@ -131,8 +131,8 @@ export function renderCategories(targetId, descriptor) {
   });
 
   // Resolve history against current descriptors so stale or archived items cannot be opened.
-  const historyKey = "sketchpad.recent." + uiState.activeTab;
-  const historyEnabled = targetId === "text" && uiState.activeTab !== "home";
+  const historyKey = "sketchpad.recent." + recentList;
+  const historyEnabled = targetId === "text" && !!recentList;
   const byId = new Map();
   const identity = (title,item) => item.badgeKey || JSON.stringify([title,item.name]);
   for (const frame of frames) for (const item of frame.items) byId.set(identity(frame.title,item),item);
@@ -142,7 +142,7 @@ export function renderCategories(targetId, descriptor) {
   };
   const recent = { title:"Recent", sortItems:false, items:[] };
   if (historyEnabled) {
-    recent.items=recentIds().map(id=>byId.get(id)).filter(Boolean);
+    recent.items=[...new Set(recentIds())].filter(id=>byId.has(id)).slice(0,6).map(id=>byId.get(id));
     if (recent.items.length) frames.unshift(recent);
   }
 
@@ -232,7 +232,7 @@ export function renderCategories(targetId, descriptor) {
         setActiveItem(targetId, itemDesc.name);
         if (historyEnabled) {
           const id = [...byId].find(([,item])=>item===itemDesc)?.[0];
-          if (id) try { localStorage.setItem(historyKey,JSON.stringify([id,...recentIds().filter(x=>x!==id)].slice(0,12))); }
+          if (id) try { localStorage.setItem(historyKey,JSON.stringify([id,...new Set(recentIds().filter(x=>x!==id && byId.has(x)))].slice(0,6))); }
           catch { /* Browsing still works when storage is disabled. */ }
         }
         itemDesc.onClick();

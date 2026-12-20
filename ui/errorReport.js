@@ -61,7 +61,6 @@ const seen = [];
           Written to the log inside the "(file:line)" bracket.
    ------------------------------------------------------------ */
 export function reportError(where, err, item = null) {
-  debugLog(() => `error reported at ${where}`);
   try {
     // An error caught, reported and thrown on (setUI does this) must not be
     // reported a second time by the uncaught-error handlers below.
@@ -69,6 +68,7 @@ export function reportError(where, err, item = null) {
       if (err.sketchpadReported) return;
       try { err.sketchpadReported = true; } catch (e) { /* a frozen object: report it anyway */ }
     }
+    debugLog(() => `error reported at ${where}`);
     const message = String((err && err.message) || err || "unknown error").split("\n")[0];
     const place   = placeOf(err);
     const key     = where + "|" + message;

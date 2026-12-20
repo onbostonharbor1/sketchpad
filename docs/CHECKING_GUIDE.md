@@ -1,5 +1,13 @@
 # Checking guide
 
+## Build 505 review
+
+- **UI8–UI10.** Compare the two rows of tabs with Build 504. Check lighter command keys. Open Compare Figures, swap the drawings, press Escape and drag a handle. Click a slider number. Enter an off-step value, cancel with Escape, then enter a valid value. Undo should restore the original.
+- **WL3 and W7.** Reset Weld tolerance to 0.5 px. A separation of 0.50 passes and 0.51 breaks. Check three points at 0, 0.3 and −0.3 px. The outer pair fails even though each is close to the first. Change Steps at a retained envelope point and check it stays at the same position.
+- **BA7.** Compact layers changes the list presentation. Break apart two objects, undo and repeat the second. Save and reopen. Check the two families remain independent and new numbers keep increasing.
+- **QA2.** Restart the service and check for a clean module load. Turn tracing on, open a saved Figure and inspect crossings before clicking one. Check that the trace names only the actual click. Turn tracing off.
+- **Ideabook.** Open the source and Run script side by side. Check the outline, openings, number of repeated motifs and thread directions. Try Steps and size. Pay particular attention to photographed boards where the camera angle obscures nail placement.
+
 ## Version 1.1 review on chatgpt/sketchpad-improvements
 
 Use the IDs in Home > To Do. These are manual checks for Build 503. TP13 remains deferred. Use temporary documents and record any original settings before changing them. The older sections below give historical examples.
@@ -48,13 +56,13 @@ Use the IDs in Home > To Do. These are manual checks for Build 503. TP13 remains
 
 ### Browsing and follow-up
 
-**BR1.** Open 13 distinct items in one tab. Expect 12 recent references. Check a second tab has its own history. Add an item externally and confirm it defaults to New. Change another item’s status to show it on Home. Opening the Home entry should take you to its source. Browsing alone must not add independent objects to Home.
+**BR1.** Open seven distinct items in each of Figures Categories, Draw and Gallery Scripts. Expect six references, newest first. Reopen the third and verify it moves to the top without duplication. Check Patterns, Utilities, Catalog and other Gallery views have no Recent list. Add an item externally and confirm it defaults to New. Change another item’s status to show it on Home. Opening the Home entry should take you to its source. Browsing alone must not add independent objects to Home.
 
 **BR2.** Save a Figure, then move one Line without saving. Overlay the current drawing with the saved version. Both Line positions should be visible through the transparency. Swap the top and bottom drawings. Close comparison and verify the live Figure is still unsaved, its undo history is intact and the saved version is unchanged. Repeat with two saved variations.
 
 **TP13.** Only if a dedicated editor is built, edit a template while an unrelated Figure is open. Switch between them, undo a change and save the template. Confirm the Figure’s contents, save target and undo history stay independent. Otherwise use TP10 to check the existing Figures workflow.
 
-**QA1.** Inspect the Maurer reference, main and branch using the same browser and size. Check whether the same 78 pixels out of 57,600 differ in both comparisons. Matching counts alone do not establish matching locations. Keep the approved picture unchanged pending review.
+**QA1.** Inspect remaining visual differences. Keep all unrelated approved images unchanged.
 
 ## Historical checks
 

@@ -6,6 +6,7 @@
    degrees (its min, max and step are degrees) and kept in radians
    (shownValue and storedValue, shared/helpers.js). */
 
+import { numberInput } from "./numberWidget.js";
 import { CONTROL_CLASSES } from "../shared/constants.js";
 import { buildDrawParameterData} from   "/ui/controls/builders/dataBuilder.js";
 import { renderParameterControls } from "/ui/controls/rendering/renderer.js";
@@ -348,11 +349,28 @@ function makeEditable(input, value, key) {
   value.setAttribute("role","button");
   value.onclick = () => {
     if (input.disabled) return;
-    const raw = window.prompt(key + " (" + input.min + " to " + input.max + ")", input.value);
-    if (!raw?.trim() || !Number.isFinite(Number(raw))) return;
-    input.value = String(Number(raw));
-    input.dispatchEvent(new Event("input",{bubbles:true}));
-    input.dispatchEvent(new Event("change",{bubbles:true}));
+    const editor = numberInput(input,input.value,input.id+"-edit");
+    editor.setAttribute("aria-label", key);
+    editor.required=true;
+    let done=false;
+    const finish=apply=>{
+      if(done)return;
+      done=true;
+      editor.replaceWith(value);
+      if(!apply || !editor.validity.valid || editor.valueAsNumber===input.valueAsNumber)return;
+      input.value=editor.value;
+      input.dispatchEvent(new Event("input",{bubbles:true}));
+      input.dispatchEvent(new Event("change",{bubbles:true}));
+    };
+    editor.onkeydown=e=>{
+      e.stopPropagation();
+      if(e.key==="Escape") {e.preventDefault();finish(false);value.focus();}
+      if(e.key==="Enter" && editor.reportValidity()) {e.preventDefault();finish(true);value.focus();}
+    };
+    editor.onblur=()=>finish(true);
+    value.replaceWith(editor);
+    editor.focus();
+    editor.select();
   };
   value.onkeydown = e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); value.click(); }

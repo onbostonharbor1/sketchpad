@@ -1,7 +1,7 @@
 /* Navigation keeps its own tab colours, shape and spacing from tabs.css. */
 body :is(button,.cmdButton,.ctrl-button,.figure-layer-row):where(:not(#tabs *,#subtabs *,[role=tab],.nav-link)) {
   --ink:var(--theme-base,#607888);
-  --face:color-mix(in srgb,var(--ink) 25%,white);
+  --face:color-mix(in srgb,var(--ink) 17%,white);
   border:1px solid color-mix(in srgb,var(--ink) 32%,#afb6bc) !important;
   border-radius:6px !important;
   background:linear-gradient(color-mix(in srgb,var(--face) 72%,white),var(--face)) !important;
@@ -10,9 +10,9 @@ body :is(button,.cmdButton,.ctrl-button,.figure-layer-row):where(:not(#tabs *,#s
   cursor:pointer;
 }
 body button:where(:not(#tabs *,#subtabs *,[role=tab],.nav-link)):not(.btn-close,.insert-cell,.accordion-button,.alert-dismiss){padding:4px 9px; font-size:14px}
-body :is(button,.cmdButton,.ctrl-button,.figure-layer-row):where(:not(#tabs *,#subtabs *,[role=tab],.nav-link)):hover:not(:disabled){--face:color-mix(in srgb,var(--ink) 40%,white)}
+body :is(button,.cmdButton,.ctrl-button,.figure-layer-row):where(:not(#tabs *,#subtabs *,[role=tab],.nav-link)):hover:not(:disabled){--face:color-mix(in srgb,var(--ink) 30%,white)}
 body :is(button,.figure-layer-row):where(:not(#tabs *,#subtabs *,[role=tab],.nav-link)):is(.active,[aria-pressed=true],[aria-selected=true],:active){
-  background:color-mix(in srgb,var(--ink) 60%,white) !important;
+  background:color-mix(in srgb,var(--ink) 48%,white) !important;
   box-shadow:inset 0 2px 3px #12262e42 !important;
 }
 body button:where(:not(#tabs *,#subtabs *,[role=tab],.nav-link)):focus-visible,body .figure-layer-row:focus-visible{outline:3px solid #235aae !important;outline-offset:2px}

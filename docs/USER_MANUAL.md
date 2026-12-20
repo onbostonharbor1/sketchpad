@@ -1,14 +1,14 @@
 # Sketchpad user manual
 
-Updated 20 December 2026 for Build 503 on chatgpt/sketchpad-improvements. Section 14 retains the earlier December testing notes.
+Updated 20 December 2026 for Build 505 on chatgpt/sketchpad-improvements. Section 14 retains the earlier December testing notes.
 
 Sketchpad is for two things. One is a printable point template for pounding nails into wood, to make curve-stitch work. The
 other is a place to sketch: to try designs by changing how objects are drawn and how they relate to each other. The manual
 covers both. The in-app Help (Home > Help) has the Tutorials, which go deeper into how the program works inside.
 
-## Build 503
+## Builds 503–505
 
-In Figures Commands, check Add to Catalog and save. Open Catalog and find the drawing under its original category. Clear the check and save to return it to Categories and the insertion list. Recent keeps up to twelve references per tab in this browser. Compare Figures lets you adjust opacity and swap two drawings without editing either.
+In Figures Commands, check Add to Catalog and save. Open Catalog and find the drawing under its original category. Clear the check and save to return it to Categories and the insertion list. Recent keeps the six most recently opened distinct items in each of Figures Categories, Draw and Gallery Scripts in this browser. Compare Figures lets you adjust opacity and swap two drawings without editing either.
 
 Break apart a Circular Parabola or Multi to get one sealed container per sector per copy. Move or rotate a single wedge. Points, width, colour and scale affect all surviving wedges from that breakup. Scaling uses the original centre, including for wedges you have moved. The angle and curved rim stay fixed.
 
@@ -345,7 +345,7 @@ Every Draw category has a Patterns folder of the same name; Save as Pattern puts
 
 **Gallery** is three collections, each with its own subtab: **Ideabook** and **Patterns** (pictures) and **Scripts** (scripts
 that draw). Click an item to see it in the Results subtab, labelled Images or Drawings, with Prev and Next. In the Ideabook,
-**Run script** opens a hint script in an overlay, the drawing beside its sliders; Close returns to the picture.
+**Run script** opens a hint script in an overlay, the drawing beside its sliders; Close returns to the picture. For the revised boards, use Steps to change thread density and Rotate to align the drawing with the photo. Depending on the design, adjust the hub, petal width, rows or skip growth. The scripts approximate the construction from the image.
 
 Scripts in Gallery are a playpen. They run on the canvas, with their controls, and are never promoted as they are.
 
@@ -424,7 +424,8 @@ writes the error to a log, `utilities/logfiles/errors_<date>.txt`. The bar lists
 - Each error stays until you **Tick** it (or **Tick all**).
 - **Home > Errors** lists every error you have not ticked, with **Show all** and **Purge ticked**.
 - An item with an open error has a **badge** on its card.
-- **Show Logs** (Utilities > Tools > Stuff) shows the logs.
+- **Show Logs** (Utilities > Tools > Stuff) shows the logs. Figure errors distinguish file reading and validation from editor reconstruction. A thumbnail failure can occur after the drawing is safely saved.
+- **Debug log on or off** in the same menu records the current session's editor activity, breakup numbers and weld separations. Simulated crossing clicks are excluded from the click list. Turn it off after investigating.
 - **Keep logs for** (Settings > Housekeeping): logs older than that many days delete themselves: at start-up for the manifest
   and other logs, and when Show Logs opens for error logs. An error log that still holds an error you have not ticked is kept.
   Empty: keep every log.

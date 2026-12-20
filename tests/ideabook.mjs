@@ -10,7 +10,7 @@
      4. Close (x) shuts the overlay and puts the canvas back on the page.
      5. On an image with no hint script, Run script is greyed.
      6. Every hint script in every Ideabook folder runs without an error.
-        (Whether a hint looks right is for Barry; this is only "does it run".)
+        Check that each canvas contains visible work. Composition still needs visual review.
 
    Needs the app and the Node service running (npm run dev:all).
    Run: npm run test:ideabook     Optional: SKETCHPAD_URL, PW_CHROMIUM.
@@ -128,12 +128,24 @@ try {
           const { runScriptByPath } = await import("/ui/scriptRunner.js");
           await runScriptByPath("/gallery/Ideabook/" + encodeURIComponent(cat) + "/scripts/" + encodeURIComponent(n) + ".js",
                                 "canvas", { canvasRegionId: "sketchpad", enableControls: true });
-          return "";
+          const canvas=window.drawCanvas;
+          const ctx=canvas.getContext("2d");
+          const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+          const pixels=new Uint32Array(data.buffer);
+          let changed=0;
+          for(const pixel of pixels)if(pixel!==pixels[0] && ++changed>=20)return "";
+          return "No visible drawing";
         } catch (e) { return String(e && e.message || e); }
       }, [cat, n]);
       if (err) check(false, cat + "/" + n + ": " + err);
     }
   }
+  const missing=[];
+  for(const cat of categories){
+    const files=new Set(manifestOf(cat).map(e=>scriptName(e.filename)));
+    for(const name of scriptsOf(cat))if(!files.has(name))missing.push(cat+"/"+name);
+  }
+  check(!missing.length,"Each hint has a matching picture "+missing.join(", "));
   const bar = await page.evaluate(() => document.getElementById("errorBar").textContent);
   check(bar === "", count + " hint scripts ran with no error" + (bar ? ": " + bar : ""));
 } finally {

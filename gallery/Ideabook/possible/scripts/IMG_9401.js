@@ -1,36 +1,15 @@
-/* gallery/Ideabook/possible/scripts/IMG_9401.js
-   ============================================================
-   Hint for IMG_9401.jpg
-   ============================================================
-   What it seems to be: a twelve-sided board: pinwheel blades of corner stitches swirling to the centre, gold on dark
-   Built from:          polygonCorners, polyline, starOfCorners
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · IMG_9401. Ten curved vanes.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, petals} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, polygonCorners, polyline, starOfCorners } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Ten curved vanes", petals(10,.09,.93,1.35,false), {
+  "background": "#282217",
+  "color": "#fff185",
+  "accent": "#ffd147",
+  "steps": 48
+});
 
-export const scriptInfo = {
-  title: "Gold pinwheel",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#e6b422",
-    lineWidth: 0.5,
-    background: "#2b3040"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    polyline(polygonCorners(c, r * 1.05, 12, 0), { ...col, close: true });
-    starOfCorners(c, r, 12, n, { ...col, inner: r * 0.6, twist: 25 });
-    starOfCorners(c, r * 0.55, 12, n, { ...col, inner: r * 0.3, twist: 25 });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

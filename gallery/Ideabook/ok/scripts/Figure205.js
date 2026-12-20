@@ -1,40 +1,16 @@
-/* gallery/Ideabook/ok/scripts/Figure205.js
-   ============================================================
-   Hint for Figure205.JPG
-   ============================================================
-   What it seems to be: Figure 205: a ring of nails stitched to a second ring, offset and turned, leaving an off-centre hole
-   Built from:          circlePoints, stitchWith
-   Original:            figure205() in the first StringThing.html (line 4162), the program that
-                        drew this figure. Read it with
-                        git show 7e7bc4b:StringThingOld/StringThing.html
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · Figure205. Offset ring.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, vortex} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, stitchWith } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Offset ring", vortex(1,.51,.13,.32), {
+  "background": "#ffffff",
+  "color": "#3d4a5c",
+  "steps": 52,
+  "lineWidth": 1.65,
+  "turn": 45
+});
 
-export const scriptInfo = {
-  title: "Figure 205: offset rings",
-  params: {
-    size: 280,
-    color: "#3d4a5c",
-    lineWidth: 0.5,
-    background: "#ffffff",
-    steps: 200,
-    offset: 40
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 },
-    offset: { widget: "range", label: "Offset", min: -200, max: 200, step: 1 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
-    const a = circlePoints(c, r, p.steps), b = circlePoints(P(c.x + r * 0.15, c.y - r * 0.1), r * 0.85, p.steps, { start: -60 });
-    stitchWith(a, b, { ...col, offset: p.offset, wrap: true });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

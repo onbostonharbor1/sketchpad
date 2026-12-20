@@ -1,39 +1,16 @@
-/* gallery/Ideabook/possible/scripts/031.js
-   ============================================================
-   Hint for 031.JPG
-   ============================================================
-   What it seems to be: facing zigzags (teeth up and down) whose corner stitches cross, leaving rows of pointed ovals; in many pale colours
-   Built from:          zigzagPoints, zigzagStitch
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 031. 4-bay spine stitching.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, strip} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, zigzagPoints, zigzagStitch } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("4-bay spine stitching", strip(4, "spine", 1), {
+  "background": "#ffffff",
+  "color": "#222222",
+  "height": 1,
+  "steps": 23,
+  "lineWidth": 1
+});
 
-export const scriptInfo = {
-  title: "Facing zigzags, pale",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#222222",
-    lineWidth: 0.5,
-    background: "#ffffff",
-    teeth: 4,
-    height: 240
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    teeth: { widget: "range", label: "Teeth", min: 1, max: 16, step: 1 },
-    height: { widget: "range", label: "Tooth height", min: 20, max: 400, step: 5 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const a = zigzagPoints(c, r * 2.6, p.height, p.teeth), b = zigzagPoints(c, r * 2.6, p.height, p.teeth).map((q) => P(q.x, 2 * c.y - q.y));
-    zigzagStitch(a, n, { ...col, colors: ["#1c7ed6", "#5c940d", "#e03131", "#fab005", "#7048e8", "#0c8599", "#e8590c"] }); zigzagStitch(b, n, { ...col, colors: ["#1c7ed6", "#5c940d", "#e03131", "#fab005", "#7048e8", "#0c8599", "#e8590c"] });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

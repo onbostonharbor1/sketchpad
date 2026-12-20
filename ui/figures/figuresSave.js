@@ -259,7 +259,7 @@ async function writeFigureThumbnail(tabId, category, name, root = "figures") {
   try {
     await nodeDispatch("writeThumbnail", { kind: root, category, name, pngBase64 });
   } catch (err) {
-    console.warn("The figure was saved, but its picture was not: " + err.message);
+    reportError("Writing thumbnail " + root + "/" + category + "/" + name, err);
   }
 
 } // end writeFigureThumbnail
@@ -276,6 +276,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   // The figure's name is its file name without ".json". (The manifest title
   // can be changed with Edit Manifest; the name must stay the file's, or Save
   // would write a second file.)
+  const source = root + "/" + category + "/" + fileName;
   const title = fileName.replace(/\.json$/i, "");
 
   for (const [id, tab] of Object.entries(uiState.figures.tabs)) {
@@ -305,7 +306,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     const problems = checkFigureFormat(figure);
     if (problems.length) throw new Error(problems.slice(0,8).join("\n"));
   } catch (err) {
-    reportError("Opening figure " + category + "/" + fileName, err, "file:/figures/" + category + "/" + fileName);
+    reportError("Reading or validating " + source, err, "file:/" + source);
     window.alert("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
     return null;
   }
@@ -328,7 +329,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   try {
     rebuildInstances(tabId);
   } catch (err) {
-    reportError("Opening figure " + category + "/" + fileName, err, "file:/figures/" + category + "/" + fileName);
+    reportError("Rebuilding editor " + tabId + " for " + source, err, "file:/" + source);
     delete tabs[tabId];
     window.alert("The file passed validation, but Sketchpad could not build the editor for " + category + "/" + fileName + ".\n\n" + err.message);
     return null;
@@ -338,7 +339,8 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   // midpoints to older files. Include those derived points in the clean state.
   document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
   tabs[tabId].savedSnapshot = snapshotOfFigure(figure);
-  ensureFigureThumbnail(tabId, category, title, root);   // no await: the figure is already shown
+  debugLog(() => "Opened " + source + " in " + tabId + " with " + figure.layers.length + " layers");
+  ensureFigureThumbnail(tabId, category, title, root).catch(err => reportError("Rendering thumbnail " + source, err));   // no await: the figure is already shown
   return tabId;
 
 } // end openSavedFigure

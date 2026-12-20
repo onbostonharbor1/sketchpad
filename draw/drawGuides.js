@@ -72,7 +72,7 @@ export function drawGuides(entry, transform = null) {
   } finally { g.restore(); }
 }
 
-// A single selection saves a string. Additional deliberate choices save an array.
+// Write one array for every active selection. Older drawings may supply a single name.
 export function guideControls(info,host) {
   const entry=info.drawRegistry;
   if (!entry?.elements?.thing?.numNodes || !entry.elements.thing.ellipse || !host) return;
@@ -86,7 +86,7 @@ export function guideControls(info,host) {
     box.onchange=()=>{
       if(box.checked)selected.add(kind);else selected.delete(kind);
       if(!selected.size)delete entry.params.guides;
-      else entry.params.guides=selected.size===1?[...selected][0]:[...selected];
+      else entry.params.guides=[...selected];
       info.onParamChange?.("guides",entry.params.guides);
       info.redrawHandler();
     };

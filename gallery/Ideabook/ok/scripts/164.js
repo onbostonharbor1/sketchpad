@@ -1,38 +1,14 @@
-/* gallery/Ideabook/ok/scripts/164.js
-   ============================================================
-   Hint for 164.PNG
-   ============================================================
-   What it seems to be: a six-looped flower: a Spirograph curve (a rolling circle inside a ring) with chords along it; pink
-   Built from:          roulettePoints, polyline, chords
-   Guessed:             the gear sizes (R, r, d); the chords along the curve
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 164. Six looped petals.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, petals} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, roulettePoints, polyline, chords } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Six looped petals", petals(6,.05,1.15,.1,false), {
+  "background": "#fffafa",
+  "color": "#bc4792",
+  "accent": "#9e66b5"
+});
 
-export const scriptInfo = {
-  title: "Six-loop Spirograph flower",
-  params: {
-    size: 280,
-    color: "#e7a6c8",
-    lineWidth: 0.5,
-    background: "#ffffff",
-    steps: 400,
-    skip: 45
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 50, max: 1200, step: 10 },
-    skip: { widget: "range", label: "Skip", min: 1, max: 60, step: 1 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
-    const pts = roulettePoints(c, { R: r, r: r / 6, d: r * 0.55, turns: 5, steps: p.steps });
-    polyline(pts, col);
-    chords(pts, { ...col, skip: p.skip, wrap: false });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

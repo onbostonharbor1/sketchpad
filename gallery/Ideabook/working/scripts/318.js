@@ -1,39 +1,24 @@
-/* gallery/Ideabook/working/scripts/318.js
-   ============================================================
-   Hint for 318.jpg
-   ============================================================
-   What it seems to be: a nautilus: points along a logarithmic spiral, each stitched to the point a quarter-turn further in, so chambers appear
-   Built from:          the logarithmic spiral is written here; stitchWith
-   Guessed:             the growth and the offset
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 318. Shell with radiating ribs.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, add, polar} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, stitchWith } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
-
-export const scriptInfo = {
-  title: "Nautilus",
-  params: {
-    size: 300,
-    steps: 120,
-    growth: 0.18,
-    offset: 28,
-    lineWidth: 0.5
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 12, max: 360, step: 1 },
-    growth: { widget: "range", label: "Growth", min: 0.05, max: 0.4, step: 0.01 },
-    offset: { widget: "range", label: "Offset", min: 1, max: 80, step: 1 },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), pts = [];
-    for (let i = 0; i < p.steps; i++) {
-      const a = i * 0.1, r = p.size * Math.exp(-p.growth * (p.steps - i) * 0.1);
-      pts.push(P(c.x + r * Math.cos(a), c.y + r * Math.sin(a)));
-    }
-    stitchWith(pts, pts, { offset: p.offset, color: "#444444", lineWidth: p.lineWidth });
+export const scriptInfo = board("Shell with radiating ribs", ({line,n,path})=>{
+  const at=t=>add([.22,.17],polar(.66+1.11*t,.077*Math.exp(2.75*t)));
+  path(Array.from({length:n*6+1},(_,i)=>at(i/(n*6))),0,false);
+  for(let i=0;i<=n;i++){
+    const a=at(i/n);
+    line(a,at(i/n-.31));line(a,at(i/n-.48));
   }
-};
+}, {
+  "background": "#fcfbf7",
+  "color": "#211f22",
+  "steps": 22,
+  "turn": 0,
+  "lineWidth": 1.15,
+  "size": 305
+});
 
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

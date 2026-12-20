@@ -1,37 +1,19 @@
-/* gallery/Ideabook/possible/scripts/IMG_8731.js
-   ============================================================
-   Hint for IMG_8731.JPG
-   ============================================================
-   What it seems to be: a square: a blue ring of growing chords off-centre, with fans of red, green and gold from the square's edges
-   Built from:          polygonCorners, corner, growingChords, circlePoints
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · IMG_8731. Square pursuit and blue centre.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, polar, chase} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, polygonCorners, corner, growingChords, circlePoints } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Square pursuit and blue centre", tools=>{
+  chase(4,.039,.125)(tools);
+  const {line,n}=tools;
+  for(let i=0;i<n*3;i++)line(polar(i/(3*n),.5),polar(i/(3*n)+.39,.5),1);
+}, {
+  "background": "#101619",
+  "color": "#f5a83f",
+  "accent": "#1aa6da",
+  "steps": 75
+});
 
-export const scriptInfo = {
-  title: "Ring and fans in a square",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#222222",
-    lineWidth: 0.5,
-    background: "#151515"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const sq = polygonCorners(c, r * Math.SQRT2, 4, 45);
-    corner(sq[0], sq[1], sq[2], n, { ...col, color: "#e03131" }); corner(sq[1], sq[2], sq[3], n, { ...col, color: "#2f9e44" });
-    corner(sq[2], sq[3], sq[0], n, { ...col, color: "#e0a030" });
-    growingChords(circlePoints(P(c.x + r * 0.1, c.y), r * 0.55, 120), { ...col, skip0: 40, grow: 0.3, color: "#1c7ed6" });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

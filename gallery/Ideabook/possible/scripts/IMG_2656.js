@@ -1,35 +1,16 @@
-/* gallery/Ideabook/possible/scripts/IMG_2656.js
-   ============================================================
-   Hint for IMG_2656.jpg
-   ============================================================
-   What it seems to be: a circle of gold chords with a twelve-petalled lilac flower (as ok/237)
-   Built from:          circlePoints, chords, starOfCorners
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · IMG_2656. 8 stitched sectors.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, fans} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, chords, starOfCorners } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("8 stitched sectors", fans(8,0.66), {
+  "background": "#111111",
+  "color": "#c8a45a",
+  "steps": 24,
+  "size": 370,
+  "width": 0.79
+});
 
-export const scriptInfo = {
-  title: "Twelve petals in gold",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#c8a45a",
-    lineWidth: 0.5,
-    background: "#111111"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    chords(circlePoints(c, r, 120), { ...col, skip: 45 });
-    starOfCorners(c, r * 0.95, 12, n, { ...col, inner: r * 0.2, color: "#c5c8e8" });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

@@ -83,6 +83,20 @@ try {
   await page.mouse.up();
   assert.equal(Math.round((await canvas.boundingBox()).x-box.x),30);
   await tool("Pan");
+  // Move a real endpoint under zoom and pan. Undo must restore the original geometry.
+  for (const zoom of ["+", "Fit"]) {
+    await tool(zoom);
+    const b=await canvas.boundingBox();
+    const scale=b.width/800;
+    await page.mouse.move(b.x+100*scale,b.y+100*scale);
+    await page.mouse.down();
+    await page.mouse.move(b.x+140*scale,b.y+130*scale,{steps:8});
+    await page.mouse.up();
+    const moved=(await geometry())[0][0];
+    assert.ok(Math.hypot(moved.x-140,moved.y-130)<3/scale, JSON.stringify(moved));
+    await page.keyboard.press("Control+z");
+    assert.deepEqual(await geometry(),start);
+  }
   await tool("Fit");
   const r = await canvas.boundingBox();
   assert.ok(Math.abs(r.width-box.width)<1 && Math.abs(r.x-box.x)<1);

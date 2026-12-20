@@ -1,34 +1,14 @@
-/* gallery/Ideabook/To Build/scripts/245.js
-   ============================================================
-   Hint for 245.jpg
-   ============================================================
-   What it seems to be: a times-table figure in a circle (an infinity-like loop in brown) inside a ring of short blue chords
-   Built from:          circlePoints, timesTable, stitchWith
-   Guessed:             the factor (the loop shape depends on it); the ring
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 245. Mirrored curved openings.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, tile, orbit} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, timesTable, stitchWith } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Mirrored curved openings", tile(1,2,orbit(1,.32,.2,.11),true), {
+  "background": "#fffdf8",
+  "color": "#8a6d3b",
+  "steps": 26
+});
 
-export const scriptInfo = {
-  title: "Times table in a ring",
-  params: {
-    size: 280,
-    steps: 180,
-    factor: 3,
-    lineWidth: 0.5
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 20, max: 360, step: 1 },
-    factor: { widget: "range", label: "Factor", min: 0, max: 10, step: 0.05 },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), pts = circlePoints(c, p.size, p.steps);
-    timesTable(pts, { factor: p.factor, color: "#8a6d3b", lineWidth: p.lineWidth });
-    stitchWith(pts, circlePoints(c, p.size * 1.12, p.steps), { offset: 8, wrap: true, color: "#3d7ab8", lineWidth: p.lineWidth });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

@@ -1,38 +1,23 @@
-/* gallery/Ideabook/ok/scripts/255b.js
-   ============================================================
-   Hint for 255b.PNG
-   ============================================================
-   What it seems to be: a round board: chords between nails round the circle at a medium skip, overlapping into a fine lattice of lens shapes; gold
-   Built from:          circlePoints, chords
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 255b. Thread fan with a scalloped rim.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, polar} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, chords } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
-
-export const scriptInfo = {
-  title: "Gold lattice of chords",
-  params: {
-    size: 280,
-    color: "#e0a84a",
-    lineWidth: 0.5,
-    background: "#2f3b3b",
-    steps: 48,
-    skip: 15
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 10, max: 200, step: 1 },
-    skip: { widget: "range", label: "Skip", min: 1, max: 100, step: 1 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
-    const pts = circlePoints(c, r, p.steps);
-    chords(pts, { ...col, skip: p.skip });
-    chords(pts, { ...col, skip: p.steps - p.skip });
+export const scriptInfo = board("Thread fan with a scalloped rim", ({line,n})=>{
+  for(let i=0;i<12;i++){
+    const a=polar((i-5.5)/26,.97);
+    for(let j=0;j<n;j++){
+      const b=polar(.31+.38*(j/n+i)/12);
+      line(a,b,j/n);
+      line(a,polar(.31+.38*(j/n+(i+4)%12)/12),i/12);
+    }
   }
-};
+}, {
+  "background": "#2f3b3b",
+  "color": "#e0a84a",
+  "steps": 30
+});
 
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

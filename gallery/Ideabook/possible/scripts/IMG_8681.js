@@ -1,35 +1,13 @@
-/* gallery/Ideabook/possible/scripts/IMG_8681.js
-   ============================================================
-   Hint for IMG_8681.jpg
-   ============================================================
-   What it seems to be: a long band: two zigzags facing with corner stitches, the threads crossing in long lenses; white and teal on dark
-   Built from:          zigzagPoints, zigzagStitch
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · IMG_8681. Three overlapping diamonds.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, rosette} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, zigzagPoints, zigzagStitch } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Three overlapping diamonds", rosette(4,.22,.1,3,true), {
+  "background": "#0c0c11",
+  "color": "#f9fafc"
+});
 
-export const scriptInfo = {
-  title: "Long lenses",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#f1f3f5",
-    lineWidth: 0.5,
-    background: "#1b2733"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const a = zigzagPoints(c, r * 2.6, r * 0.6, 3);
-    zigzagStitch(a, n, col); zigzagStitch(a.map((q) => P(q.x, 2 * c.y - q.y)), n, { ...col, color: "#66d9e8" });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

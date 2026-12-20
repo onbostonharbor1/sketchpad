@@ -1,35 +1,15 @@
-/* gallery/Ideabook/possible/scripts/78.js
-   ============================================================
-   Hint for 78.jpg
-   ============================================================
-   What it seems to be: a wheel: nails round a big ring and a small inner ring, threads from each outer nail to the inner ring (spokes, bundled)
-   Built from:          circlePoints, stitchWith
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 78. Spokes around a circular opening.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, orbit} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, stitchWith } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Spokes around a circular opening", orbit(12,.34,.045,0), {
+  "background": "#231b19",
+  "color": "#f9c571",
+  "accent": "#fff5c2",
+  "steps": 38
+});
 
-export const scriptInfo = {
-  title: "Wheel of spokes",
-  params: {
-    size: 280,
-    color: "#6b6b4b",
-    lineWidth: 0.5,
-    background: "#f1f3f5",
-    steps: 96
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 10, max: 300, step: 1 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
-    const outer = circlePoints(c, r, p.steps), inner = circlePoints(c, r * 0.22, p.steps, { start: -60 });
-    stitchWith(outer, inner, { ...col, every: 1 });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

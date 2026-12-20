@@ -1,5 +1,9 @@
 // Compare detached copies. No saved data, active tab, selection or undo
 // history is replaced, even when loading or drawing a candidate fails.
+import { reportError } from "/ui/errorReport.js";
+import {overlayManager} from "/ui/overlay.js";
+import {showElement} from "/ui/visibility.js";
+import {renderLayerPanel} from "./figureLayerPanel.js";
 import {uiState} from "/ui/uiState.js";
 import {rebuildInstances} from "./figureLayers.js";
 import {upgradeFigureV1,checkFigureFormat,rootFigureOf} from "./figureModel.js";
@@ -33,8 +37,6 @@ function capture(figure) {
 // Overlay two rendered snapshots while preserving the live drawing and history.
 export function compareFigures(tabId) {
   const ts=uiState.figures.tabs[tabId];
-  const dialog=document.createElement("dialog");
-  dialog.setAttribute("aria-label","Compare Figures");
   const select=document.createElement("select");
   const options=[];
   const add=(title,source)=>{select.add(new Option(title,String(options.length)));options.push(source);};
@@ -47,8 +49,8 @@ export function compareFigures(tabId) {
   canvas.style.cssText="display:block;max-width:80vw;max-height:72vh;background:white";
   const alpha=document.createElement("input");
   alpha.type="range";alpha.value="50";alpha.setAttribute("aria-label","Top opacity");
-  const swap=document.createElement("button"),close=document.createElement("button"),order=document.createElement("span");
-  swap.textContent="Swap top and bottom";close.textContent="Close";
+  const swap=document.createElement("button"),order=document.createElement("span");
+  swap.textContent="Swap top and bottom";
   let images,swapped=false;
   // Composite the two snapshots in the selected order and opacity.
   function paint(){
@@ -66,15 +68,30 @@ export function compareFigures(tabId) {
       images=[capture(rootFigureOf(ts)),capture(options[select.selectedIndex]())];
       canvas.width=images[0].width;canvas.height=images[0].height;paint();
       return true;
-    } catch(err){window.alert(err.message);return false;}
+    } catch(err){reportError("Comparing Figures in " + tabId,err);return false;}
     finally {redrawFigure(tabId);}
   }
   if(!load())return;
-  select.onchange=()=>{if(!load())dialog.close();};
+  overlayManager.show("forms", '<div id="figureComparison"></div>');
+  document.getElementById("overlayTitle").textContent="Compare Figures";
+  const panel=document.getElementById("overlayPanel");
+  panel.style.width=panel.style.maxWidth="92vw";
+  panel.style.height=panel.style.maxHeight="86vh";
+  const view=document.getElementById("figureComparison");
+  const close=document.getElementById("overlayClose");
+  select.onchange=()=>{if(!load())close.click();};
   alpha.oninput=paint;
   swap.onclick=()=>{swapped=!swapped;paint();};
-  close.onclick=()=>dialog.close();
-  dialog.onclose=()=>dialog.remove();
-  dialog.append(select,order,alpha,swap,close,canvas);
-  document.body.append(dialog);dialog.showModal();
+  view.append(select,order,alpha,swap,canvas);
+  const container=document.getElementById("overlayContainer");
+  const onKey=e=>{
+    if(e.key==="Escape"){e.stopPropagation();close.click();}
+  };
+  container.addEventListener("keydown",onKey);
+  close.addEventListener("click",()=>{
+    container.removeEventListener("keydown",onKey);
+    if(uiState.figures.activeSubtab===tabId && uiState.activeTab==="figures")renderLayerPanel(tabId);
+  },{once:true});
+  showElement(container,true,"block");
+  select.focus();
 }

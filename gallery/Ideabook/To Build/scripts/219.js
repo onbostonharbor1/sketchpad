@@ -1,36 +1,17 @@
-/* gallery/Ideabook/To Build/scripts/219.js
-   ============================================================
-   Hint for 219.jpg
-   ============================================================
-   What it seems to be: chords round a circle whose skip grows as they go round, so the envelope spirals inward; gold and grey
-   Built from:          circlePoints, growingChords
-   Guessed:             start skip and growth
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 219. 2 interlocking sweeps.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, swirl} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, growingChords } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("2 interlocking sweeps", swirl(2, 0.21, 0.17, 0.7), {
+  "background": "#1a1a1a",
+  "color": "#e09946",
+  "steps": 52,
+  "lineWidth": 1.65,
+  "width": 0.86,
+  "accent": "#fff0a1"
+});
 
-export const scriptInfo = {
-  title: "Chords with a growing skip (spiral)",
-  params: {
-    size: 300,
-    steps: 180,
-    skip0: 30,
-    grow: 0.45,
-    lineWidth: 0.5,
-    background: "#1a1a1a"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 20, max: 360, step: 1 },
-    skip0: { widget: "range", label: "First skip", min: 1, max: 180, step: 1 },
-    grow: { widget: "range", label: "Skip growth", min: 0, max: 2, step: 0.05 },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), pts = circlePoints(c, p.size, p.steps);
-    growingChords(pts, { skip0: p.skip0, grow: p.grow, colors: ["#9a9a9a", "#d4b26a"], lineWidth: p.lineWidth });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

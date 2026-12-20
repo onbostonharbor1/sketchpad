@@ -1,16 +1,26 @@
-// Each wedge is a sealed embedded Figure. The source layer number identifies
-// one breakup in this parent. Neither shared settings nor coincident ends weld it.
+// Breakup numbers are local to a Figure and survive layer deletion and undo.
+// Legacy files used the source layer index, so include those numbers too.
 import {createEmptyFigure,MAX_DEPTH} from "./figureModel.js";
 import {applyTransform,newTransform,mapTransform,mapAbout} from "/draw/drawTransform.js";
 import {containerStub} from "./figureContainers.js";
 
-// Build all sealed sectors before appending any layers to the parent.
+// Reserve a number above every current or previously issued family.
+export function nextBreakupNumber(figure) {
+  let next = figure.nextBreakup ?? 1;
+  for (const l of figure.layers) if (l.wedge) next = Math.max(next, l.wedge.source + 1);
+  if (!Number.isSafeInteger(next) || next < 1 || next >= Number.MAX_SAFE_INTEGER)
+    throw new Error("Invalid breakup number");
+  return next;
+}
+
+// Prepare every sector before committing the allocation in appendWedges.
 export function makeWedges(ts, index) {
   if ((ts.editors?.length || 0) >= MAX_DEPTH) throw new Error("A wedge would exceed eight container levels.");
   const source=ts.figure.layers[index], instance=ts.instances[index];
   const copies=source.id==="circularParabolaMulti" ? instance.elements : [instance.elements.thing];
   const pivot=applyTransform(source.transform,source.params.points[0]);
   const result=[];
+  const family=nextBreakupNumber(ts.figure);
   copies.forEach((copy,copyIndex)=>{
     for(let sector=0;sector<copy.numNodes;sector++){
       const inner=createEmptyFigure("Wedge "+(result.length+1));
@@ -22,7 +32,7 @@ export function makeWedges(ts, index) {
       const layer={id:"container",kind:"container",objectVersion:1,role:"stitch",sealed:true,
         lid:"L"+(ts.figure.layers.length+result.length+1),figure:inner,weldTarget:"none",
         includeInOutput:source.includeInOutput!==false,visible:true,color:source.color,params:{},
-        transform:structuredClone(source.transform), wedge:{source:index,pivot:{x:pivot.x,y:pivot.y}}};
+        transform:structuredClone(source.transform), wedge:{source:family,pivot:{x:pivot.x,y:pivot.y}}};
       result.push(layer);
     }
   });
@@ -31,6 +41,7 @@ export function makeWedges(ts, index) {
 
 // Append atomically under the caller's undo step. No per-piece redraw.
 export function appendWedges(ts, layers) {
+  if (layers.length) ts.figure.nextBreakup = layers[0].wedge.source + 1;
   for(const layer of layers){
     const i=ts.figure.layers.push(layer)-1;
     ts.figure.drawOrder.unshift(i);

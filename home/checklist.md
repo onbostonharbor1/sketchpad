@@ -1,6 +1,6 @@
 # To Do
 
-Sections 1–4 retain earlier tasks. Section 5 is the Version 1.1 review for Build 503. Sections 6–11 are review steps for this branch. An unchecked request may still need implementation. See the Checking guide for longer steps.
+Sections 1–4 retain earlier tasks. Section 5 is the Version 1.1 review through Build 505. Sections 6–11 are review steps for this branch. An unchecked request may still need implementation. See the Checking guide for longer steps.
 
 Use temporary names for test documents. See Home > Help > Build Documents > Checking guide for the original IDs and Build changes for builds 25–27 and 503.
 
@@ -56,20 +56,16 @@ Use temporary names for test documents. See Home > Help > Build Documents > Chec
 - [ ] Allow welds only at outer stitch intersections that form the visible curve. Ignore interior crossings. A weld creates no nail. Only line endpoints contribute nails. (W3)
 - [ ] Change Steps until an eligible crossing disappears. Retain the weld at its original position without snapping to a replacement or marking it broken. (W7)
 - [ ] Complete the guides macro in conventions.js. Choose background kind names, keep explicit overrides, use class defaults and omit unchanged parameters. (VB1)
-- [ ] Keep background guides optional. Prefer a single guide by default but allow deliberate combinations. Omit the off state when saving and keep guides free of arms and nails. (VB2)
-- [ ] Decide whether to include group macros and how a member override interacts with the group. Keep the guide kind separate from the group type. (VB3)
+- [ ] Keep background guides optional. Save one or multiple guide names as an array. Open a legacy single-name guide. Omit the off state when saving and keep guides free of arms and nails. (VB2)
 - [ ] Break apart Circular Parabola and every copy in Multi. Keep each spoke and neighbouring curved rim together. Compare the result with Draw. (BA1)
 - [ ] Keep the angle between the two radials fixed. Move and rotate one wedge independently. Block skew, unequal scaling and independent changes to radial directions. (BA2)
 - [ ] Break apart a Circular Parabola and Multi. Never weld different wedges together, even at coincident centres or rim endpoints. Move one and verify its neighbours stay put. (BA3)
 - [ ] Make each wedge a container automatically on Break apart. Check its spoke and curved rim stay together through undo, save and reopen. (BA4)
 - [ ] Change points, colour, width and uniform scale across every surviving wedge in every copy of this breakup. Scale about the original centre. Translation and rotation stay local. (BA5)
-- [ ] Discuss whether wedge reflection is useful. No reflection command is planned pending that decision. (BA6)
 - [ ] Select a weld on a broken-apart Inverse Star. Check every participating layer highlights and the highlight clears on deselection. (W2)
 - [ ] Break apart Circular Parabola (Multi) and Regular Pursuit separately and check each produces editable pieces. (H16-5)
-- [ ] Keep 12 recent references per tab. Preserve Home as references only. Externally added items default to New. Other Home placements follow the status set by the user. (BR1)
+- [ ] Open seven distinct items in each of Figures Categories, Draw and Gallery Scripts. Expect six unique recent references per list with the latest first. Check that other views omit Recent. Preserve Home as references only. Externally added items default to New. Other Home placements follow the status set by the user. (BR1)
 - [ ] Compare saved and unsaved variations as transparent overlays, including the current Figures drawing over a previous saved version. Swap top and bottom without altering either drawing. (BR2)
-- [ ] Low priority. Add a dedicated Utilities template editor only if it can safely reuse Figures editing, save and undo. Otherwise keep Edit opening Figures. (TP13)
-- [ ] Review the Maurer reference and the 78 differing pixels also seen on main. Record the reason before changing the reference. (QA1)
 
 ## 6. Branch review — browsing and editing
 
@@ -132,7 +128,26 @@ Use temporary names for test documents. See Home > Help > Build Documents > Chec
 - [ ] Review an Inverse Star’s guide and rigid switches and the shared macro defaults and overrides. Choose the background kinds and whether group macros belong in the first version. Compare with the guide requirements in section 5. (VB1, VB2, VB3)
 - [ ] Open Utilities > Settings > Drawing and read the Drawing time limit help. Check that it explains when a drawing checks the clock and why pure calculations can still block the page. (V9)
 - [ ] Open the served static build. Check Draw, Figures and the Templates catalogue. Confirm the package excludes logs and that saving still requires the local service. (V10)
-- [ ] Review the new workspace checks and updated browser fixtures in Build changes and Worklist. Review the full suite results before approving Version 1. Compare the Maurer picture with its reference before deciding whether to accept the 78 changed pixels. (V11)
+
+## 12. Outstanding earlier work
+
+- [ ] Low priority. Add a dedicated Utilities template editor only if it can safely reuse Figures editing, save and undo. Otherwise keep Edit opening Figures. (TP13)
+- [ ] Decide how translate and full weld targets should move a container when an outside Line moves. Keep internal objects private. (CN14)
+- [ ] Decide whether to include group macros and how a member override interacts with the group. Keep the guide kind separate from the group type. (VB3)
+- [ ] Discuss whether wedge reflection is useful. No reflection command is planned pending that decision. (BA6)
+- [ ] Review the new workspace checks and updated browser fixtures in Build changes and Worklist. Review the full suite results before approving Version 1. (V11)
 - [ ] Compare a known physical design with its Snagit PNG before approving version 1.0. Check actual nail locations and margins at fabrication size. (O6)
+
+## 13. Build 505 review
+
+- [ ] Confirm raised buttons are lighter and both tab rows keep their original colours. (UI8)
+- [ ] Open Compare Figures, change opacity, swap and dismiss. Verify dragging still works. (UI9)
+- [ ] Enter a slider number, cancel an edit and undo an accepted edit. (UI10)
+- [ ] Check welds at 0.49, 0.50 and 0.51 px, including a three-member weld. (WL3)
+- [ ] Break apart two objects with Compact layers between them. Delete one family and reopen the file. Check independent edits and unique breakup numbers. (BA7)
+- [ ] Restart Sketchpad and check that the Node module warning is gone. (QA2)
+
+- [ ] Compare Ideabook hint drawings with their source pictures. Try the shape controls and check that Close returns to the original photograph. (IB1)
+- [ ] Check the debug log names a real weld click once. Check the errors list distinguishes file, editor and thumbnail failures. (LOG1)
 
 ## Added Items

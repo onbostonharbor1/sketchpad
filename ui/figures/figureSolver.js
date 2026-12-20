@@ -44,7 +44,7 @@
 // Default values. They come from the settings page (grouped there as
 // "Figure solver"); the caller passes them in, these are only fallbacks.
 export const SOLVER_DEFAULTS = {
-  tolerance: 1       // px: a weld within this distance counts as met
+  tolerance: 0.5       // px: a weld within this distance counts as met
 };
 
 

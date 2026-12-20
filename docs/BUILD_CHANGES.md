@@ -4,6 +4,16 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 505
+
+- Lighten raised buttons and show six recent references only in Figures Categories, Draw and Gallery Scripts.
+- Use the shared forms overlay for comparison and a number field for slider entry.
+- Restore the 0.5 px default weld tolerance, retain envelope anchors and allocate persistent breakup numbers.
+- Normalise guide selections to arrays and declare the Figures module type for Node.
+- Rework 199 Ideabook hint scripts using adjustable fan, petal, ring and pursuit constructions. Leave the source pictures untouched.
+- Identify validation, editor, thumbnail, comparison and Ideabook failures in the error log. Skip simulated weld clicks in the trace.
+- Retire the Maurer visual regression while keeping the Gallery drawing.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 504
 
 - Keep the same editor state across repeated module loads. Report reconstruction failures separately after validation.

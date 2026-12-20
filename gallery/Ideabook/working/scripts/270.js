@@ -1,33 +1,17 @@
-/* gallery/Ideabook/working/scripts/270.js
-   ============================================================
-   Hint for 270.JPG
-   ============================================================
-   What it seems to be: the deltoid: chords of a circle following the times table for -2, whose envelope is a three-cusped curve (with its rolling circle sketched)
-   Built from:          circlePoints, timesTable (a factor of -2)
-   Guessed:             nails
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 270. Green fan and outer rays.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, timesTable } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Green fan and outer rays", ({ring,corner})=>{
+  const v=ring(3,1.14);
+  v.forEach((a,i)=>corner(a,[0,0],v[(i+1)%3]));
+}, {
+  "background": "#f8f8ef",
+  "color": "#18471b",
+  "steps": 72
+});
 
-export const scriptInfo = {
-  title: "Deltoid (times table -2)",
-  params: {
-    size: 280,
-    steps: 150,
-    factor: -2,
-    lineWidth: 0.5
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 12, max: 360, step: 1 },
-    factor: { widget: "range", label: "Factor", min: -6, max: 6, step: 0.05 },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle();
-    timesTable(circlePoints(c, p.size, p.steps), { factor: p.factor, color: "#2b8a3e", lineWidth: p.lineWidth });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

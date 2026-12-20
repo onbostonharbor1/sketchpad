@@ -1,3 +1,4 @@
+import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
 import { makeWedges, appendWedges } from "./figureWedges.js";
 import { redrawFigure } from "./figureDraw.js";
@@ -105,6 +106,7 @@ export function breakApartLayer(tabId) {
     // can later be moved without moving each other or the hidden original.
     if (wedges) {
       appendWedges(ts,wedges);
+      debugLog(() => `Break apart ${tabId} layer ${index}: family ${wedges[0]?.wedge.source}, ${wedges.length} wedges`);
       redrawFigure(tabId);
       return;
     }

@@ -1,45 +1,27 @@
-/* gallery/Ideabook/ok/scripts/058.js
-   ============================================================
-   Hint for 058.jpg
-   ============================================================
-   What it seems to be: the square rose again (as 044), in purples and blues on black
-   Built from:          polygonCorners, polygonCornerStitch, blend
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 058. Curved nested squares.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, mix} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, polygonCorners, polygonCornerStitch, blend } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
-
-export const scriptInfo = {
-  title: "Square rose (purple)",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#7048e8",
-    lineWidth: 0.5,
-    background: "#0d0d1a",
-    levels: 8,
-    shrink: 0.75,
-    sides: 4,
-    turn: 18,
-    inner: "#4dabf7"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    levels: { widget: "range", label: "Levels", min: 1, max: 16, step: 1 },
-    shrink: { widget: "range", label: "Shrink", min: 0.4, max: 0.95, step: 0.01 },
-    sides: { widget: "range", label: "Sides", min: 3, max: 16, step: 1 },
-    turn: { widget: "range", label: "Turn per level", min: -45, max: 45, step: 1 },
-    inner: { widget: "color", label: "Inner colour" }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    for (let k = 0; k < p.levels; k++) polygonCornerStitch(polygonCorners(c, r * Math.pow(p.shrink, k), p.sides, p.turn * k), n,
-      { ...col, full: true, color: blend(p.color, p.inner, k / Math.max(1, p.levels - 1)) });
+export const scriptInfo = board("Curved nested squares", ({ring,corners,path})=>{
+  for(let j=0;j<7;j++){
+    const v=ring(4,Math.SQRT2*.76**j,.125+.063*j);
+    path(v,j/7);
+    for(let i=0;i<4;i++){
+      const a=v[i],b=v[(i+1)%4],c=v[(i+2)%4];
+      const points=[a,mix(a,b,.73),mix(b,c,.73)];
+      corners(points,j/7,.58);
+    }
   }
-};
+}, {
+  "background": "#100c2e",
+  "color": "#304bac",
+  "accent": "#be56be",
+  "steps": 13,
+  "lineWidth": 1.3,
+  "size": 385
+});
 
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

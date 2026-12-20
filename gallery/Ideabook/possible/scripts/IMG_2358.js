@@ -1,37 +1,23 @@
-/* gallery/Ideabook/possible/scripts/IMG_2358.js
-   ============================================================
-   Hint for IMG_2358.jpg
-   ============================================================
-   What it seems to be: a round board: sixteen small rings of nails (red centres) round a central ring, gold threads joining them to the centre
-   Built from:          circlePoints, chords, segmentStitch, stitchWith
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · IMG_2358. Sixteen wheels around a rosette.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, polar} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, chords, segmentStitch, stitchWith } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
-
-export const scriptInfo = {
-  title: "Ring of sixteen rings",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#e0b040",
-    lineWidth: 0.5,
-    background: "#111111"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const centres = circlePoints(c, r * 0.8, 16);
-    for (const q of centres) { chords(circlePoints(q, r * 0.1, 16), { ...col, skip: 5, color: "#e03131" }); segmentStitch(q, q, c, c, 1, col); }
-    chords(circlePoints(c, r * 0.3, 40), { ...col, skip: 15, color: "#e03131" });
-    stitchWith(circlePoints(c, r * 0.32, 32), circlePoints(c, r * 0.68, 32, { start: -84 }), col);
+export const scriptInfo = board("Sixteen wheels around a rosette", ({ring,corner,path,n,line})=>{
+  for(const [i,c] of ring(16,.82).entries()){
+    const v=ring(12,.16,0,c);
+    v.forEach((a,j)=>corner(a,c,v[(j+3)%12],1));
+    path(v);line(c,polar(i/16+.14,.34));
   }
-};
+  for(let i=0;i<n;i++)line(polar(i/n,.34),polar(i/n+.38,.34),i/n);
+}, {
+  "background": "#221514",
+  "color": "#ffc24a",
+  "accent": "#f41518",
+  "steps": 12,
+  "lineWidth": 2.5
+});
 
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

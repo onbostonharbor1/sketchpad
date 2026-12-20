@@ -413,10 +413,10 @@ function followLinePair(figure, index, solved, pulls) {
 }
 
 /* rideDelta(figure, layerIndex, solved): the one translation every welded point of the layer
-   needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
+   needs within the configured weld tolerance, or null for a stretch or resize.
    solved: the solver's spot for each welded point. */
 function rideDelta(figure, layerIndex, solved) {
-  let d = null;
+  const deltas = [];
   for (const weld of figure.welds || []) {
     for (const m of weld.members) {
       if (m.layer !== layerIndex) continue;
@@ -424,11 +424,11 @@ function rideDelta(figure, layerIndex, solved) {
       const want = solved.get(m.n);
       if (!p || !want) continue;
       const delta = { x: want.x - p.x, y: want.y - p.y };
-      if (!d) d = delta;
-      else if (Math.hypot(delta.x - d.x, delta.y - d.y) > 1) return null;
+      if (deltas.some(d => dist(delta,d) > setting("solverTolerance"))) return null;
+      deltas.push(delta);
     }
   }
-  return d;
+  return deltas[0] ?? null;
 } // end rideDelta
 
 /* buildModel(tabState, wholeMoved): the solver's model of the figure now: every
@@ -527,14 +527,13 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     if (!wholeMoved.has(p.layer) && weldsBox(figure, n) && movesAsWhole(tabState, p.layer)) {
       // Welded to a container's box (19 December, worklist item 1): the box moved, so the line is translated, not reshaped.
       wholeMoved.add(p.layer);
-      debugLog(() => `  branch box L${p.layer}`);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
     } else if (!whole && !wholeMoved.has(p.layer) && followLinePair(figure,p.layer,solved,pullIds)) {
       wholeMoved.add(p.layer);
     } else if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
       const d = rideDelta(figure, p.layer, solved);
-      debugLog(() => `  branch ride L${p.layer}`);
+
       // The layer and every frame welded to it move together, so the whole weld moves.
       for (const li of [p.layer, ...frameMates(figure, p.layer)]) {
         // A frame already moved by this gesture is the source of the
@@ -545,16 +544,15 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
       }
     } else if (whole && movesAsWhole(tabState, p.layer) && !wholeMoved.has(p.layer)) {
       wholeMoved.add(p.layer);
-      debugLog(() => `  branch whole L${p.layer}`);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
     } else {
       const targets = planPlace(tabState, p, want.x, want.y);
-      debugLog(() => `  branch place L${p.layer} targets ${targets ? "yes" : "none"}`);
+
       if (targets) writeTargets(tabState, targets);
       else if (!wholeMoved.has(p.layer) && movesAsWhole(tabState, p.layer)) {
         // The point cannot reach its spot on its own shape (an ellipse's point stays on its circle): the object moves whole.
         wholeMoved.add(p.layer);
-        debugLog(() => `  branch whole-fallback L${p.layer}`);
+
         translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
       }
     }
@@ -574,7 +572,9 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
 function settleAndRecord(tabState, before, options) {
   const old = new Set(tabState.brokenKeys || []);
   settle(tabState, before, options);
-  return [...(tabState.brokenKeys || [])].filter((k) => !old.has(k));
+  const broken = [...(tabState.brokenKeys || [])].filter(k => !old.has(k));
+  if (broken.length) debugLog(() => "Welds separated at tolerance " + setting("solverTolerance") + " px: " + broken.join(", "));
+  return broken;
 } // end settleAndRecord
 
 /* ------------------------------------------------------------
@@ -595,7 +595,6 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
    ------------------------------------------------------------ */
 export function propagateAfterChange(tabId, layerIndex, snapshot) {
   const tabState = uiState.figures.tabs[tabId];
-  debugLog(() => `propagate called (layer ${layerIndex}) snapshot size ${snapshot ? snapshot.size : "none"}`);
   if (!tabState || !snapshot || !snapshot.size) return;
   logState(`propagate begin (layer ${layerIndex})`, tabState.figure);
   // A sealed frame carries the attached artwork through the same map.

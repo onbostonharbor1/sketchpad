@@ -209,13 +209,6 @@
   "stable": true,
   "picture": "gallery_Scripts_Experimental_concentricCircles.js.png"
  },
- "/gallery/Scripts/Experimental/maurer.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Experimental_maurer.js.png"
- },
  "/gallery/Scripts/Experimental/variedEllipse.js": {
   "lines": 219,
   "fingerprint": "7bb289251246e7bb",

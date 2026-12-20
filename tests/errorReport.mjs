@@ -58,6 +58,29 @@ try {
   await load();
   check(await barText() === "", "error bar hidden at start-up (registry check clean)");
 
+  // Inspect queued messages synchronously and restore the state before
+  // the batch timer can send test traces to the user's service.
+  const trace=await page.evaluate(async()=>{
+    const {uiState}=await import("/ui/uiState.js");
+    const {debugLog}=await import("/ui/debugLog.js");
+    const before=uiState.debugLog;
+    const session={on:false,pending:[],timer:null};
+    uiState.debugLog=session;
+    try{
+      let called=false;
+      debugLog(()=>{called=true;return "disabled";});
+      session.on=true;
+      debugLog(()=>{throw new Error("format probe");});
+      debugLog("after probe");
+      return {called,lines:session.pending};
+    }finally{
+      clearTimeout(session.timer);
+      uiState.debugLog=before;
+    }
+  });
+  check(!trace.called && trace.lines.length===2 && trace.lines[0].includes("format probe") &&
+    trace.lines[1]==="after probe","tracing is lazy and a failed formatter never interrupts the drawing");
+
   console.log("2. An uncaught error");
   await page.evaluate(() => { setTimeout(() => { throw new Error("regression probe one"); }, 0); });
   await page.waitForTimeout(400);

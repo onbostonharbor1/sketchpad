@@ -138,7 +138,7 @@ export function weldKey(weld) {
 } // end weldKey
 
 // Check every pair of weld members against the same distance tolerance.
-export function weldIsMet(figure, weld, tolerance = 1) {
+export function weldIsMet(figure, weld, tolerance = EPS) {
   if (!weld || weld.members.length < 2) return false;
   const points = weld.members.map(m => pointByN(figure, m.n));
   return points.every((p,i) => p && points.every((q,j) =>
@@ -146,7 +146,7 @@ export function weldIsMet(figure, weld, tolerance = 1) {
 } // end weldIsMet
 
 // Collect welds whose members lie outside the allowed tolerance.
-export function unmetWelds(figure, tolerance = 1) {
+export function unmetWelds(figure, tolerance = EPS) {
   return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w, tolerance)));
 } // end unmetWelds
 
@@ -165,14 +165,14 @@ export function unmetWelds(figure, tolerance = 1) {
    counts as new only if none of its points was in a weld already
    apart, so joining a weld that was already red is not blamed for it.
    ============================================================ */
-export function apartPoints(figure, tolerance = 1) {
+export function apartPoints(figure, tolerance = EPS) {
   const numbers = new Set();
   for (const weld of unmetWelds(figure, tolerance)) for (const m of weld.members) numbers.add(m.n);
   return numbers;
 } // end apartPoints
 
 // Detect a separation introduced by this move, ignoring pre-existing breaks.
-export function newlyApart(figure, apartBefore, tolerance = 1) {
+export function newlyApart(figure, apartBefore, tolerance = EPS) {
   for (const weld of unmetWelds(figure, tolerance)) {
     if (!weld.members.some((m) => apartBefore.has(m.n))) return true;
   }

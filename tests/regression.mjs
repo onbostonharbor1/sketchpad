@@ -149,7 +149,8 @@ const pictureFile = (name) => name.replace(/^\//, "").replace(/[^A-Za-z0-9._-]+/
 // ------------------------------------------------------------
 const items = [
   ...drawKeys.map((k) => ({ kind: "draw", name: "draw:" + k, key: k })),
-  ...listAllScripts().map((p) => ({ kind: "script", name: p }))
+  // Keep the Gallery example available without generating a Maurer baseline.
+  ...listAllScripts().filter(p => p !== "/gallery/Scripts/Experimental/maurer.js").map((p) => ({ kind: "script", name: p }))
 ].map((it) => ({ ...it, call: it.kind === "draw" ? it.key : it.name }));
 
 const results = new Map();

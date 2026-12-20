@@ -1,3 +1,4 @@
+import { reportError } from "/ui/errorReport.js";
 import { uiState } from "/ui/uiState.js";
 /* figuresDisplay.js
    ============================================================
@@ -70,7 +71,7 @@ export async function loadFiguresCategories(catalog = false) {
       // not stop the rest from loading.
       try {
         const manRes = await fetch(`${dirPath}/manifest.json`);
-        if (!manRes.ok) continue;
+        if (!manRes.ok) throw new Error("Manifest HTTP " + manRes.status);
 
         const manifest = await manRes.json();
         const items    = [];
@@ -94,7 +95,7 @@ export async function loadFiguresCategories(catalog = false) {
         if (items.length) categories.push({ title: categoryName, items });
 
       } catch (err) {
-        console.warn(`Failed to load manifest for ${categoryName}`, err);
+        if (request === generation) reportError("Reading Figures manifest " + categoryName, err);
       }
     }
 
@@ -106,11 +107,12 @@ export async function loadFiguresCategories(catalog = false) {
         "<p style='padding:12px'>No saved figures yet. " +
         "Use Create Figure to start one.</p>";
     } else {
-      renderCategories("text", categories);
+      renderCategories("text", categories, catalog ? null : "figures");
     }
 
   } catch (e) {
-    console.error("Error loading figures categories:", e);
+    if (request !== generation || uiState.activeTab !== "figures") return;
+    reportError("Loading Figures categories", e);
     document.getElementById("text").innerHTML = "Error loading categories.";
   }
 

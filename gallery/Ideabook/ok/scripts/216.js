@@ -1,36 +1,15 @@
-/* gallery/Ideabook/ok/scripts/216.js
-   ============================================================
-   Hint for 216.jpg
-   ============================================================
-   What it seems to be: a circle of nails, a times table with two lobes (a heart-like nephroid), inside a dense band
-   Built from:          circlePoints, chords, timesTable
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 216. Oval of interlocking cells.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, lace} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, chords, timesTable } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Oval of interlocking cells", lace(8,3), {
+  "background": "#1c1c1c",
+  "color": "#d0bfff",
+  "width": 0.82,
+  "steps": 48
+});
 
-export const scriptInfo = {
-  title: "Two lobes in a band",
-  params: {
-    size: 280,
-    color: "#d0bfff",
-    lineWidth: 0.5,
-    background: "#1c1c1c",
-    steps: 180
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
-    const pts = circlePoints(c, r, p.steps);
-    chords(pts, { ...col, skip: 30 });
-    timesTable(pts, { ...col, factor: 3 });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

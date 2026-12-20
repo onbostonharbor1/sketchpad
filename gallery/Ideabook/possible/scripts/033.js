@@ -1,39 +1,17 @@
-/* gallery/Ideabook/possible/scripts/033.js
-   ============================================================
-   Hint for 033.jpg
-   ============================================================
-   What it seems to be: teeth up and down with corner stitches in several colours crossing each other in X shapes
-   Built from:          zigzagPoints, zigzagStitch
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 033. Five interlaced bays.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, sails} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, zigzagPoints, zigzagStitch } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Five interlaced bays", sails(5,.82), {
+  "background": "#ffffff",
+  "color": "#0099ba",
+  "accent": "#d53370",
+  "height": 1,
+  "steps": 23,
+  "lineWidth": 1
+});
 
-export const scriptInfo = {
-  title: "Crossing coloured teeth",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#222222",
-    lineWidth: 0.5,
-    background: "#ffffff",
-    teeth: 5,
-    height: 260
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    teeth: { widget: "range", label: "Teeth", min: 1, max: 16, step: 1 },
-    height: { widget: "range", label: "Tooth height", min: 20, max: 400, step: 5 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const a = zigzagPoints(c, r * 2.6, p.height, p.teeth);
-    zigzagStitch(a, n, { ...col, colors: ["#1c7ed6", "#5c940d", "#e03131", "#fab005", "#7048e8", "#0c8599", "#e8590c"] }); zigzagStitch(a.map((q) => P(q.x, 2 * c.y - q.y)), n, { ...col, color: "#555555" });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

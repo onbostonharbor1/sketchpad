@@ -32,6 +32,11 @@ test("a figure with a container passes the format check", () => {
   outer.drawOrder = [1, 0];
   const problems = checkFigureFormat(outer);
   assert.deepEqual(problems, [], "problems: " + problems.join("; "));
+  outer.layers[1].role = "template";
+  outer.layers[1].letter = "a";
+  assert.deepEqual(checkFigureFormat(outer), []);
+  outer.layers[1].role = "guide";
+  assert.ok(checkFigureFormat(outer).some(s=>s.includes("invalid container role")));
 });
 
 test("a container without its figure is reported", () => {

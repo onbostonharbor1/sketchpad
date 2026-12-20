@@ -1,4 +1,5 @@
-import { checkDepth } from "./figureModel.js";
+import { nextBreakupNumber } from "./figureWedges.js";
+import { checkDepth, upgradeFigureV1 } from "./figureModel.js";
 /* figureTemplateCatalog.js
    ============================================================
    Figures Tab -- The Template Catalog (TP6 and TP10, Barry 9 December)
@@ -109,6 +110,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
     source = await res.json();
     checkDepth(source, ts.editors?.length || 0);
     if (!Array.isArray(source?.layers)) throw new Error("the file is not a template");
+    upgradeFigureV1(source);
   } catch (err) {
     reportError("Inserting template " + category + "/" + path, err, "file:/templates/" + category + "/" + path);
     window.alert("Could not insert " + category + "/" + path + ".\n\n" + err.message);
@@ -137,6 +139,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
   const hasGrid = figure.layers.some((l) => l && !l.deleted && l.id === "alignmentGrid");
   rememberForUndo(tabId);
   const mapped = new Map();
+  const families = new Map();
   holdUndo(tabId, () => {
     source.layers.forEach((layer, i) => {
       if (!layer || layer.deleted) return;
@@ -145,7 +148,17 @@ export async function insertCatalogTemplate(tabId, category, path) {
         // A container holds a whole figure, so it comes in as insertContainer makes one (17 December).
         insertContainer(tabId, layer.figure, layer.name);
         if (layer.transform) figure.layers[figure.layers.length - 1].transform = structuredClone(layer.transform);
-        figure.layers[figure.layers.length - 1].role = "template";
+        const added = figure.layers[figure.layers.length - 1];
+        added.role = "template";
+        if (layer.wedge) {
+          const old = layer.wedge.source;
+          if (!families.has(old)) {
+            const number = nextBreakupNumber(figure);
+            families.set(old,number);
+            figure.nextBreakup = number + 1;
+          }
+          added.wedge = {...structuredClone(layer.wedge),source:families.get(old)};
+        }
       } else {
         insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });
       }

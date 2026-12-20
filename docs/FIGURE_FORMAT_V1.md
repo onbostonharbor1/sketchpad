@@ -2,7 +2,7 @@
 
 **Build 503**
 
-The optional Figure flag catalog is copied to the category manifest when saved. A wedge stores its source index and pivot in parent coordinates. Its embedded layer records sector and copyIndex. Envelope points use kind envelope. Optional params.guides stores a single name or an array of names. Omit it when off.
+The optional Figure flag catalog is copied to the category manifest when saved. A wedge stores its persistent breakup number in wedge.source (nextBreakup reserves the next number) and pivot in parent coordinates. Its embedded layer records sector and copyIndex. Envelope points use kind envelope. Optional params.guides stores an array of names, accepting a single name on legacy input. Omit it when off.
 
 ## 20 December compatibility notes
 

@@ -117,7 +117,7 @@ export const SETTINGS = [
   ]},
   { group: "Figure solver", items: [
     { key: "solverTolerance", help: "How far apart two welded points may be and still count as met. A weld further apart is shown broken (15 December).",
-      label: "Weld tolerance", kind: "number", default: 1, min: 0.1, max: 10, step: 0.1, unit: "px" },
+      label: "Weld tolerance", kind: "number", default: 0.5, min: 0.1, max: 10, step: 0.1, unit: "px" },
   ] },
   { group: "Undo", items: [
     { key: "undoSteps", help: "How many steps Undo keeps for each tab or figure.",

@@ -24,6 +24,8 @@
      normalizeGalleryEntryPath(category, entry)
    ============================================================ */
 
+import { reportError } from "/ui/errorReport.js";
+import { debugLog } from "/ui/debugLog.js";
 import { drawState }              from "/draw/drawState.js";
 import { runScriptByPath, moveCanvasTo } from "/ui/scriptRunner.js";
 import { overlayManager }         from "/ui/overlay.js";
@@ -356,12 +358,20 @@ export async function toggleIdeabookScript(category) {
   }, { once: true });
 
   try {
-    await runScriptByPath(ideabookScriptPath(category, entry), "canvas", {
+    const hint = ideabookScriptPath(category, entry);
+    debugLog(() => "Opening Ideabook hint " + hint);
+    await runScriptByPath(hint, "canvas", {
       canvasRegionId:   "hintScriptCanvas",
       controlsRegionId: "hintScriptControls",
       enableControls:   true
     });
-  } finally {
+  } catch (err) {
+    reportError("Ideabook hint " + category + "/" + entry.filename, err,
+      "file:/gallery/Ideabook/" + category + "/" + entry.path);
+    if (document.getElementById("hintScriptView")) closeButton.click();
+    return;
+  }
+  if (document.getElementById("hintScriptView")) {
     if (canvas) { canvas.style.maxWidth = "100%"; canvas.style.height = "74vh"; canvas.style.width = "auto"; }   // as large as the overlay allows
   }
 } // end toggleIdeabookScript

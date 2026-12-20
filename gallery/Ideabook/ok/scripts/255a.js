@@ -1,42 +1,20 @@
-/* gallery/Ideabook/ok/scripts/255a.js
-   ============================================================
-   Hint for 255a.PNG
-   ============================================================
-   What it seems to be: a ring of nails with growing chords making a U-shaped teardrop; red, orange and yellow toward a white tip
-   Built from:          circlePoints, polyline, growingChords
-   Guessed:             the first skip and how fast it grows (small changes move the curl a lot)
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 255a. Open fan with a long central eye.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board, polar} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, circlePoints, polyline, growingChords } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
-
-export const scriptInfo = {
-  title: "Red teardrop",
-  params: {
-    size: 280,
-    color: "#e03131",
-    lineWidth: 0.5,
-    background: "#111111",
-    steps: 180,
-    skip0: 70,
-    grow: 0.2,
-    color2: "#ffe066"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color 1" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 },
-    skip0: { widget: "range", label: "First skip", min: 1, max: 200, step: 1 },
-    grow: { widget: "range", label: "Skip growth", min: 0, max: 2, step: 0.01 },
-    color2: { widget: "color", label: "Color 2" }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };
-    const pts = circlePoints(c, r, p.steps);
-    polyline(pts, { ...col, close: true });
-    growingChords(pts, { ...col, skip0: p.skip0, grow: p.grow, colors: [p.color, p.color2] });
+export const scriptInfo = board("Open fan with a long central eye", ({line,n})=>{
+  for(let i=0;i<=n*4;i++){
+    const u=i/(n*4);
+    line(polar(u),polar(.5+(u-.5)*.22,.74),u);
   }
-};
+}, {
+  "background": "#111111",
+  "color": "#e03131",
+  "accent": "#ffe066",
+  "steps": 58
+});
 
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

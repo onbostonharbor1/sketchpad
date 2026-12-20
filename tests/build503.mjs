@@ -28,7 +28,15 @@ try {
     const marks=envelopeMarks(t);
     const c=marks[Math.floor(marks.length/2)];
     if(!c)throw Error("No envelope marks");
-    weldAtClick(id,c.x,c.y,5);
+    const original=uiState.debugLog;
+    const trace={on:true,timer:null,pending:[]};
+    uiState.debugLog=trace;
+    try{
+      weldAtClick(id,c.x,c.y,5,{trial:true});
+      if(trace.pending.some(line=>line.startsWith("weld click")))throw Error("Trial logged a click");
+      weldAtClick(id,c.x,c.y,5);
+      if(!trace.pending.some(line=>line.includes("Retained curve point")))throw Error("Missing anchor trace");
+    }finally{clearTimeout(trace.timer);uiState.debugLog=original;}
     const p=t.figure.points.find(p=>p.kind==="envelope");
     if(!p)throw Error("Curve anchor missing");
     t.figure.layers[0].params.steps=13;
@@ -87,5 +95,23 @@ try {
   });
   await page.getByText("Swap top and bottom",{exact:true}).click({timeout:3000});
   await page.keyboard.press("Escape");
+  await page.locator("#figureComparison").waitFor({state:"detached",timeout:2000});
+  const families=await page.evaluate(async()=>{
+    const {insertLayer}=await import("/ui/figures/figureLayers.js");
+    const {breakApartLayer}=await import("/ui/figures/figureBreakApart.js");
+    const {nextBreakupNumber,siblings}=await import("/ui/figures/figureWedges.js");
+    const id=uiState.figures.activeSubtab,t=uiState.figures.tabs[id];
+    const first=t.figure.layers.find(l=>l.wedge);
+    document.querySelector('[aria-label="Layer details"]').click();
+    document.querySelector('[aria-label="Layer details"]').click();
+    insertLayer(id,"circularParabola");
+    breakApartLayer(id);
+    const second=t.figure.layers.at(-1);
+    const restored=JSON.parse(JSON.stringify(t.figure));
+    restored.layers=[];
+    return [first.wedge.source,second.wedge.source,nextBreakupNumber(restored),
+      siblings(t.figure,first).includes(t.figure.layers.length-1)];
+  });
+  assert.ok(families[0]<families[1] && families[1]<families[2] && !families[3]);
   assert.deepEqual(errors,[]);
 } finally {await browser.close();}

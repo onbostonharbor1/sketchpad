@@ -19,18 +19,21 @@ import { CONTROL_CLASSES } from "/ui/controls/shared/constants.js";
 /* ============================================================
    setNumberControl(field, label, def, value, info, key, tabId)
    ============================================================ */
+// Share number field styling and native range constraints with slider edits.
+export function numberInput(def, value, id) {
+  const input = document.createElement("input");
+  input.type = "number";
+  input.id = id;
+  input.className = CONTROL_CLASSES.NUMBER || "ctrl-number";
+  for (const name of ["min","max","step"]) if (def[name] !== undefined) input[name] = def[name];
+  input.value = value ?? (def.min ?? 1);
+  return input;
+}
+
+// Bind a standalone numeric field to its parameter.
 export function setNumberControl(field, label, def, value, info, key, tabId) {
 
-  /* -- Build the input ---------------------------------------- */
-  const input = document.createElement("input");
-  input.type      = "number";
-  input.id        = tabId + "-" + key;
-  input.className = CONTROL_CLASSES.NUMBER || "ctrl-number";
-  input.value     = value ?? (def.min ?? 1);
-
-  if (def.min  !== undefined) input.min  = def.min;
-  if (def.max  !== undefined) input.max  = def.max;
-  if (def.step !== undefined) input.step = def.step;
+  const input = numberInput(def, value, tabId + "-" + key);
 
   /* -- Wire change handler ------------------------------------ */
   input.addEventListener("change", () => {

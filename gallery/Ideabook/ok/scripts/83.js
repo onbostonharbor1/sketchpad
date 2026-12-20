@@ -1,34 +1,13 @@
-/* gallery/Ideabook/ok/scripts/83.js
-   ============================================================
-   Hint for 83.jpg
-   ============================================================
-   What it seems to be: a curved four-pointed star with a large oval hole: corner stitches between neighbouring tips bending round an inner circle; black on pink
-   Built from:          starOfCorners
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · 83. Side fans forming a central eye.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {board} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, starOfCorners } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Side fans forming a central eye", ({corner})=>{for(const s of [-1,1]){corner([-1,s],[0,0],[1,s]);corner([s,-1],[0,0],[s,1]);}}, {
+  "background": "#fcfbf7",
+  "color": "#211f22"
+});
 
-export const scriptInfo = {
-  title: "Four-point star round an oval",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#222222",
-    lineWidth: 0.5,
-    background: "#f3e3de"
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    starOfCorners(c, r, 4, n, { ...col, inner: r * 0.45, turn: 45 });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

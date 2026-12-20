@@ -1,38 +1,18 @@
-/* gallery/Ideabook/possible/scripts/IMG_2450.js
-   ============================================================
-   Hint for IMG_2450.JPG
-   ============================================================
-   What it seems to be: a wave: short threads between two wavy rows of nails a little apart, each to the point a few along, so the wave looks twisted
-   Built from:          stitchWith
-   Guessed:             sizes, step counts and colours
-   A hint, not a copy: the construction, not the picture.
-   ============================================================ */
+// Ideabook · IMG_2450. Double wave with narrow turns.
+// The thread paths are inferred from the picture. Nail spacing and colours are estimates.
+import {startHint} from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+import {tau, board} from "/gallery/Ideabook/scripts/boardStitches.js";
 
-import { middle, P, startHint, stitchWith } from "/gallery/Ideabook/scripts/ideabookRoutines.js";
+export const scriptInfo = board("Double wave with narrow turns", ({path,n})=>{
+  for(let j=0;j<12;j++)path(Array.from({length:4*n+1},(_,i)=>{
+    const u=i/(4*n);
+    return [2*u-1,.61*Math.sin(tau*(2.5*u+.19))+.24*Math.cos(tau*5*u)+j*.009];
+  }),j/12,false);
+}, {
+  "background": "#fcfbf7",
+  "color": "#211f22"
+});
 
-export const scriptInfo = {
-  title: "Twisted wave",
-  params: {
-    size: 280,
-    steps: 16,
-    color: "#222222",
-    lineWidth: 0.5,
-    background: "#ffffff",
-    offset: 4
-  },
-  controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    offset: { widget: "range", label: "Offset", min: -20, max: 20, step: 1 }
-  },
-  draw(p) {
-    const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };
-    const a = [], b = [];
-    for (let i = 0; i <= 120; i++) { const x = c.x - r * 1.4 + i * r * 2.8 / 120, y = c.y + r * 0.5 * Math.sin(i / 120 * 5 * Math.PI); a.push(P(x, y)); b.push(P(x, y + 18)); }
-    stitchWith(a, b, { ...col, offset: p.offset });
-  }
-};
-
-export function runPattern() { startHint(scriptInfo); }
+export function runPattern() {
+  startHint(scriptInfo);
+}

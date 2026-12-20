@@ -36,11 +36,11 @@ test("invalid references, incomplete transforms and singular maps cannot be save
   assert.equal(checkFigureFormat(f).length,2);
 });
 test("realised weld spread uses every pair", () => {
-  const points = [0,.75,-.75].map((x,n) => ({x,y:0,n}));
-  const met = () => weldIsMet({points},{members:points},1);
+  const points = [0,.3,-.3].map((x,n) => ({x,y:0,n}));
+  const met = () => weldIsMet({points},{members:points});
   assert.equal(met(),false);
   points.pop();
-  for (const x of [.49,.75,1.01]) { points[1].x = x; assert.equal(met(), x <= 1); }
+  for (const x of [.49,.5,.51]) { points[1].x = x; assert.equal(met(), x <= .5); }
 });
 test("missing members break a weld and invalid pulls are refused", () => {
   const model = {points:new Map([[1,{x:0,y:0}]]), welds:[[1,2]]};
@@ -136,6 +136,12 @@ test("the solver does not change the caller's points", () => {
   assert.deepEqual(pts.get("b"), { x: 3, y: 4 });
 });
 
+test("upgrade preserves single and multiple guides as arrays and omits off",()=>{
+  const figure=createEmptyFigure("guides");
+  figure.layers=["circle",["circle","axes"],false].map(guides=>({params:{guides}}));
+  upgradeFigureV1(figure);
+  assert.deepEqual(figure.layers.map(l=>l.params.guides),[["circle"],["circle","axes"],undefined]);
+});
 let failed = 0;
 const started = Date.now();
 for (const c of cases) {

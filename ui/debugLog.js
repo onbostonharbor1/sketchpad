@@ -38,7 +38,10 @@ export function setDebugLog(on) {
 export function debugLog(textOrFn) {
   const state = uiState.debugLog;
   if (!state || !state.on) return;
-  const text = typeof textOrFn === "function" ? textOrFn() : String(textOrFn);
+  // A malformed drawing should not fail a second time while formatting its trace.
+  let text;
+  try { text = String(typeof textOrFn === "function" ? textOrFn() : textOrFn); }
+  catch (err) { text = "Could not format diagnostic: " + String(err?.message || err); }
   console.log("TRACE " + text);
   state.pending.push(text);
   if (!state.timer) state.timer = setTimeout(flushDebugLog, BATCH_MS);
