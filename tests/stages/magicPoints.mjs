@@ -36,12 +36,18 @@ export async function run({ page, problems, newFigure }) {
     const poly = t.instances[1];
     const polyCount = magicOf().filter((p) => p.layer === 1).length;
     // A side dragged on a regular polygon (two corners move) frees it: Regular is unticked, freed set (19 December).
+    // The rectangle's Magic points slider shows when it is the active layer (layer 0).
+    t.figure.activeLayer = 0;
+    const { renderLayerPanel } = await import("/ui/figures/figureLayerPanel.js");
+    renderLayerPanel(tab);
+    const rectSliderShown = /Magic points/.test(document.querySelector("#action")?.textContent || "");
     const pts = poly.params.points;
     pts[0] = { x: pts[0].x + 10, y: pts[0].y }; pts[1] = { x: pts[1].x + 10, y: pts[1].y };
     poly.update(poly.params);
     const freedAfterSide = { regular: poly.params.regular, freed: poly.params.freed };
-    return { rect, thirds, first: first ? { x: first.x, y: first.y, side: first.side } : null, polySides: poly.params.points.length, polyCount, freedAfterSide };
+    return { rectSliderShown, rect, thirds, first: first ? { x: first.x, y: first.y, side: first.side } : null, polySides: poly.params.points.length, polyCount, freedAfterSide };
   });
+  if (!counts.rectSliderShown) say("the rectangle's Magic points slider is not shown in the layer panel");
   if (counts.rect !== 4) say("a rectangle should have 4 midpoints by default; it has " + counts.rect);
   if (counts.thirds !== 8) say("divisions 3 on a rectangle should give 8 magic points; it gives " + counts.thirds);
   if (counts.first && (Math.abs(counts.first.x - 400) > 0.5 || Math.abs(counts.first.y - 250) > 0.5)) say("the first midpoint should be at (400, 250); it is at (" + counts.first.x.toFixed(1) + ", " + counts.first.y.toFixed(1) + ")");
