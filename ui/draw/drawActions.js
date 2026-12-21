@@ -25,6 +25,7 @@ import { saveSecondary, archiveSecondary, deleteSecondary } from "/ui/draw/secon
 import { uiState } from "/ui/uiState.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 
 /* ============================================================
@@ -228,7 +229,7 @@ export async function saveActiveDrawObjectAsSecondary(menuContext) {
   // the ">" button the next time the list is shown.
   const { updateSecondariesDiscovery } = await import("/ui/draw/drawNav.js");
   await updateSecondariesDiscovery();
-  alert("Secondary object created.");
+  showNotice("Secondary object created.", "news");
 
 } // end saveActiveDrawObjectAsSecondary
 
@@ -240,7 +241,7 @@ export async function saveActiveSecondaryObject(menuContext) {
   const info  = uiState.draw.tabs[tabId];
 
   if (!info || !info.secondary) {
-    alert("Not a secondary object.");
+    showNotice("Not a secondary object.");
     return;
   }
 
@@ -269,7 +270,7 @@ export async function saveActiveSecondaryObject(menuContext) {
   const { markTabClean } = await import("/ui/draw/drawNav.js");
   markTabClean(tabId);
 
-  alert("Saved.");
+  showNotice("Saved.", "news");
 
 } // end saveActiveSecondaryObject
 
@@ -289,7 +290,7 @@ export async function archiveActiveSecondaryObject(menuContext) {
   const { updateSecondariesDiscovery } = await import("/ui/draw/drawNav.js");
   await updateSecondariesDiscovery();
   await resetActiveDrawObject();
-  alert("Archived.");
+  showNotice("Archived.", "news");
 
 } // end archiveActiveSecondaryObject
 
@@ -312,7 +313,7 @@ export async function deleteActiveSecondaryObject() {
   const { updateSecondariesDiscovery } = await import("/ui/draw/drawNav.js");
   await updateSecondariesDiscovery();
   await resetActiveDrawObject();
-  alert("Deleted.");
+  showNotice("Deleted.", "news");
 
 } // end deleteActiveSecondaryObject
 

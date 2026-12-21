@@ -108,7 +108,7 @@ const CLICK_SLOP        = () => setting("clickSlop");    // canvas pixels a pres
 const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far, whatever the hit radius
 const SHIFT_STEPS       = () => setting("nailsPerShift");   // nails per arrow press with Shift  // Utilities > Settings (S11); default 10
 const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
-const LOCKED_WELD       = "Locked: this weld does not slide, and Delete does not remove it.";
+const PINNED_WELD       = "Pinned: this weld does not slide, and Delete does not remove it.";
 
 let controller = null;   // AbortController of the active listeners
 let drag       = null;   // { tabId, n, from, choices, choice, moved, layerWhenDone }
@@ -116,23 +116,24 @@ let pending    = null;   // { tabId, nail, from }: a press on a nail that may be
 
 
 /* ------------------------------------------------------------
-   showWeldNotice(message)
+   showWeldNotice(message, keepTick)
    A note in the caption bar (a weld made or refused, a move refused,
-   what is selected). 13 December (Barry: "only error messages have
+   what is selected). keepTick true: a note that reports trouble from
+   elsewhere (ui/notice.js) keeps its Tick, whatever its first words. 13 December (Barry: "only error messages have
    ticks"; "messages that are not error messages are ephemeral and
    disappear at the next mouse click (or press)"): an error note (a
    refusal, stop or lock, see isErrorNote) keeps its Tick until it is
    ticked or replaced. Any other note has no Tick and is removed by the
    next mouse press or key press.
    ------------------------------------------------------------ */
-export function showWeldNotice(message) {
+export function showWeldNotice(message, keepTick = false) {
   const notice = ensureWeldNotice();
   if (!notice) return;
   notice.textContent = "";
   const text = document.createElement("span");
   text.className   = "figureWeldNoticeText";
   text.textContent = message;
-  if (isErrorNote(message)) {
+  if (keepTick || isErrorNote(message)) {
     const tickButton = document.createElement("button");
     tickButton.type        = "button";
     tickButton.className   = "alert-dismiss";
@@ -149,7 +150,7 @@ export function showWeldNotice(message) {
 
 /* isErrorNote(message): true for a note that reports a refusal, stop or lock (the error notes that keep their
    Tick). The notes are written in this build, so they are told apart by how they begin. */
-const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Could not|Cannot|Can't|Not )/;
+const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Pinned|Could not|Cannot|Can't|Not )/;
 // Recognise failure messages that need attention after a pointer action.
 function isErrorNote(message) {
   return ERROR_NOTE_START.test(String(message || ""));
@@ -466,7 +467,7 @@ function deleteSelected(tabId) {
   if (!pointByN(figure, n)) return false;
   rememberForUndo(tabId);
   const weld = weldOf(figure, n);
-  if (weld && weld.locked) { showWeldNotice(LOCKED_WELD); return false; }
+  if (weld && weld.pinned) { showWeldNotice(PINNED_WELD); return false; }
   if (weld) {
     for (const m of [...weld.members]) deletePoint(figure, m.n);
     showWeldNotice("Weld removed.");
@@ -595,7 +596,7 @@ export function activateFigureInput(tabId, redraw) {
       if (weld) {
         take();
         selectPoint(ts, weld.members[0].n);
-        if (weld.locked) showWeldNotice(LOCKED_WELD);
+        if (weld.pinned) showWeldNotice(PINNED_WELD);
         else drag = { tabId, mode: "slide", n: weld.members[0].n, from: m, pressedAt: clientSpot(e), choices: lineChoices(ts, weld.members[0].n), choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;

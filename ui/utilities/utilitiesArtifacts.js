@@ -42,6 +42,7 @@ import { manifest }              from "/ui/manifest.js";
 
 
 import { showElement } from "/ui/visibility.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 /* showArtifactList: a card of the built-in artifacts, a picture each, and the catalog cards. */
 export async function showArtifactList() {
   registerArtifacts();
@@ -155,7 +156,7 @@ export function showCatalogTemplate(category, path, title) {
     try {
       await archiveItem({ payload: { manifestPath: "/templates/" + category + "/manifest.json", filename: path }, showAlert: true });
     } catch (err) {
-      window.alert("Not archived.\n\n" + err.message);
+      showNotice("Not archived.\n\n" + err.message);
       return;
     }
     manifest.clearCache();

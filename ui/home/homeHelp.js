@@ -41,6 +41,7 @@ import { uiState }                               from "/ui/uiState.js";
 import { keepScroll }                            from "/ui/uiUtilities.js";
 
 import { showElement } from "/ui/visibility.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 const GROUPS = [
   { id: "design",      label: "Design",          folder: "Overview" },
   { id: "reflections", label: "Reflections",     folder: "Reflections" },
@@ -193,7 +194,7 @@ export async function renderHomeHelp() {
     const file = reflectionFileName(title);
     const helpPath = "/help/Reflections/" + file;
     if (lists.reflections.some((t) => t.path === helpPath)) {
-      window.alert("A reflection already uses the file " + file + ". Choose another title.");
+      showNotice("A reflection already uses the file " + file + ". Choose another title.");
       return;
     }
     // The help editor (and TinyMCE with it) is loaded only when needed.
@@ -202,7 +203,7 @@ export async function renderHomeHelp() {
     try {
       await nodeDispatch("writeHelpFile", { helpPath, html: buildFullHelpHtmlDocument(title, file, body) });
     } catch (err) {
-      window.alert("The reflection was not created: " + err.message);
+      showNotice("The reflection was not created: " + err.message);
       return;
     }
     await renderHomeHelp();                      // the new title appears under Reflections

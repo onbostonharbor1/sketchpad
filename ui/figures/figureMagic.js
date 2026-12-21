@@ -8,8 +8,13 @@
      weldAtClick). Only the chosen layer's crossings are marked, so a
      dense figure is not buried in marks (Barry, 2026-12-06).
 
-   Adjacent stitches on one fan also supply envelope candidates. A saved
-   envelope anchor stays in local coordinates when the stitch count changes.
+   Curve points (Barry's W1, W3 and W7; shown only while Show > Curve
+   points is ticked, 20 December): where two neighbouring stitches of the
+   chosen layer's fan cross, on the curve the stitching makes. They are
+   drawn as small hollow diamonds, so a cross still means only "a
+   right-click welds here". Clicking one keeps it as a curve point
+   (figureWelds.js), stored in the layer's own coordinates, so it stays
+   put when Steps changes. Crossings inside the fan are not marked.
 
    Marks for crossings between layers:
      - a purple ring with a cross shows the trial weld position. Fractional
@@ -44,6 +49,7 @@
      chosenLayerCrossings(tabState)
      crossingMarksStale(tabState)
      drawCrossingMarks(tabId)
+     envelopeMarks(tabState)      the chosen layer's curve points
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -121,7 +127,7 @@ export function chosenLayerCrossings(tabState) {
 function figureKey(tabState) {
   const figure = tabState.figure;
   return JSON.stringify([
-    figure.activeLayer, figure.drawOrder, figure.welds, figure.points,
+    figure.activeLayer, figure.drawOrder, figure.welds, figure.points, !!tabState.showCurvePoints,
     figure.layers.map((l) => [l.params, l.transform, l.role, l.visible, l.deleted])
   ]);
 } // end figureKey
@@ -139,6 +145,70 @@ export function crossingMarksStale(tabState) {
 
 
 /* ------------------------------------------------------------
+   crossingPair(tabState, crossing)
+   The two lines that cross at this crossing, as the arm and the fraction
+   along it where each meets it: [{ layer, arm, f, x, y }, ...]. A weld
+   made from these lands exactly on the crossing, with nothing moved.
+   null when that is not so: more or fewer than two lines there, none of
+   them on the chosen layer, two templates (never welded, TP2), or a
+   fraction that does not land back on the crossing.
+   ------------------------------------------------------------ */
+function crossingPair(tabState, crossing) {
+  const figure = tabState.figure;
+  const lines  = linesNear(tabState, crossing.x, crossing.y, 1e-5);
+  if (lines.length !== 2 || !lines.some(line => line.layer === figure.activeLayer)) return null;
+  if (lines.every(line => figure.layers[line.layer].role === "template")) return null;
+
+  const pair = [];
+  for (const { layer, arm } of lines) {
+    const transform = figure.layers[layer].transform;
+    const { t } = nearestOnArm(arm, crossing.x, crossing.y, transform);
+    if (!(t > 0 && t < 1)) return null;                       // at an end: a meeting, not a crossing
+    const onArm = armPoint(arm, t, transform);
+    if (Math.hypot(onArm.x - crossing.x, onArm.y - crossing.y) > 1e-5) return null;
+    pair.push({ layer, arm: arm.id, f: t, x: crossing.x, y: crossing.y });
+  }
+  return pair;
+} // end crossingPair
+
+
+/* ============================================================
+   envelopeMarks(tabState)
+   ------------------------------------------------------------
+   The curve points of the chosen layer: where each stitch crosses the
+   next stitch of the same fan, strictly inside both (ends that only touch
+   and parallel stitches give none). [{ x, y, envelope: layer, ok: true }].
+   The stitches are the layer's stitch ends from its last draw
+   (inst.stitchEnds, two ends per stitch, grouped into fans).
+   ============================================================ */
+export function envelopeMarks(tabState) {
+  const layer  = tabState.figure.activeLayer;
+  const source = tabState.figure.layers[layer];
+  if (!source?.visible || source.role !== "stitch" || source.kind === "container") return [];
+
+  const ends  = tabState.instances[layer]?.stitchEnds;
+  const marks = [];
+  const INSIDE = 1e-7;                 // strictly inside a stitch, not at its end
+  for (const [first, last] of ends?.fans || []) {
+    // Stitch one runs from a to b, the next from c to d.
+    for (let j = first; j + 3 < last; j += 2) {
+      const a = ends[j], b = ends[j + 1], c = ends[j + 2], d = ends[j + 3];
+      const alongX = b.x - a.x, alongY = b.y - a.y;            // the first stitch
+      const nextX  = d.x - c.x, nextY  = d.y - c.y;            // the next stitch
+      const cross  = alongX * nextY - alongY * nextX;
+      if (Math.abs(cross) < 1e-9) continue;                    // parallel: no crossing
+      const onFirst = ((c.x - a.x) * nextY - (c.y - a.y) * nextX) / cross;
+      const onNext  = ((c.x - a.x) * alongY - (c.y - a.y) * alongX) / cross;
+      if (onFirst > INSIDE && onFirst < 1 - INSIDE && onNext > INSIDE && onNext < 1 - INSIDE) {
+        marks.push({ x: a.x + onFirst * alongX, y: a.y + onFirst * alongY, envelope: layer, ok: true });
+      }
+    }
+  }
+  return marks;
+} // end envelopeMarks
+
+
+/* ------------------------------------------------------------
    workOutMarks(tabId)
    One mark for each crossing of the chosen layer: { x, y, ok }. ok
    true when a right-click there would weld, and then x, y is where the
@@ -148,45 +218,6 @@ export function crossingMarksStale(tabState) {
    paint while the tries move layers about and put them back; the
    try/finally only makes sure that flag is cleared.
    ------------------------------------------------------------ */
-function crossingPair(state, c) {
-  const lines = linesNear(state,c.x,c.y,1e-5);
-  if (lines.length !== 2 || !lines.some(l => l.layer === state.figure.activeLayer)) return null;
-  if (lines.every(l => state.figure.layers[l.layer].role === "template")) return null;
-  const pair = [];
-  for (const {layer,arm} of lines) {
-    const transform = state.figure.layers[layer].transform;
-    const {t} = nearestOnArm(arm,c.x,c.y,transform);
-    if (!(t > 0 && t < 1)) return null;
-    const p = armPoint(arm,t,transform);
-    if (Math.hypot(p.x-c.x,p.y-c.y) > 1e-5) return null;
-    pair.push({layer,arm:arm.id,f:t,x:c.x,y:c.y});
-  }
-  return pair;
-}
-
-// Strict interior intersections of adjacent strings. Exclude coincident
-// endpoints and parallel lines. Only the selected object's fan is marked.
-export function envelopeMarks(ts) {
-  const layer=ts.figure.activeLayer, source=ts.figure.layers[layer];
-  if (!source?.visible || source.role!=="stitch" || source.kind==="container") return [];
-  const ends=ts.instances[layer]?.stitchEnds;
-  const marks=[];
-  for (const [first,end] of ends?.fans || []) {
-    for(let j=first;j+3<end;j+=2) {
-      const a=ends[j], b=ends[j+1], c=ends[j+2], d=ends[j+3];
-      const x=b.x-a.x,y=b.y-a.y,u=d.x-c.x,v=d.y-c.y;
-      const det=x*v-y*u;
-      if(Math.abs(det)<1e-9) continue;
-      const t=((c.x-a.x)*v-(c.y-a.y)*u)/det;
-      const h=((c.x-a.x)*y-(c.y-a.y)*x)/det;
-      if(t>1e-7 && t<1-1e-7 && h>1e-7 && h<1-1e-7)
-        marks.push({x:a.x+t*x,y:a.y+t*y,envelope:layer,ok:true});
-    }
-  }
-  return marks;
-}
-
-// Compute crossing indicators for the current layer and visible geometry.
 function workOutMarks(tabId) {
   const tabState = uiState.figures.tabs[tabId];
   const marks = [];
@@ -206,9 +237,13 @@ function workOutMarks(tabId) {
   } finally {
     tabState.tryingMarks = false;
   }
-  for(const c of envelopeMarks(tabState)) {
-    if (!tabState.figure.points.some(p=>p.layer===c.envelope && Math.hypot(p.x-c.x,p.y-c.y)<1e-5))
-      marks.push(c);
+  // Curve points (20 December): only while Show > Curve points is ticked; a place already kept is not marked again.
+  if (tabState.showCurvePoints) {
+    for (const curvePoint of envelopeMarks(tabState)) {
+      const alreadyKept = tabState.figure.points.some(point =>
+        point.layer === curvePoint.envelope && Math.hypot(point.x - curvePoint.x, point.y - curvePoint.y) < 1e-5);
+      if (!alreadyKept) marks.push(curvePoint);
+    }
   }
   return marks;
 } // end workOutMarks
@@ -248,6 +283,19 @@ export function drawCrossingMarks(tabId) {
   ctx.fillStyle   = "#ffffff";
   const d = MARK_SIZE() * 0.7;
   for (const c of marks) {
+    // A curve point: a small hollow diamond, so it is not taken for a weld mark.
+    if (c.envelope !== undefined) {
+      const half = MARK_SIZE() * 0.6;
+      ctx.beginPath();
+      ctx.strokeStyle = INTERSECTION_COLOUR;
+      ctx.moveTo(c.x, c.y - half);
+      ctx.lineTo(c.x + half, c.y);
+      ctx.lineTo(c.x, c.y + half);
+      ctx.lineTo(c.x - half, c.y);
+      ctx.closePath();
+      ctx.stroke();
+      continue;
+    }
     ctx.beginPath();
     ctx.arc(c.x, c.y, MARK_SIZE(), 0, 2 * Math.PI);
     ctx.strokeStyle = c.ok === null ? UNTRIED_COLOUR : INTERSECTION_COLOUR;

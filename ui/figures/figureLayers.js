@@ -70,6 +70,9 @@ import { checkDepth } from "./figureModel.js";
      selectLayer(tabId, index)
      deleteLayer(tabId)
      setLayerVisible(tabId, index, visible)
+     toggleLayerLocked(tabId, index)
+     toggleLayerSealed(tabId, index)
+     toggleLayerInOutput(tabId, index)
    ============================================================ */
 
 import { debugLog } from "/ui/debugLog.js";
@@ -268,7 +271,7 @@ export function insertContainer(tabId, source, name) {
   const layer    = {
     kind: "container", id: "container", lid: "L" + (figure.layers.length + 1),
     objectVersion: 1, role: "stitch", includeInOutput: true, visible: true, color,
-    params: {}, transform: newTransform(), sealed: true, weldTarget: "translate", figure: embedded
+    params: {}, transform: newTransform(), sealed: true, weldTarget: "none", figure: embedded
   };
   figure.layers.push(layer);
   const index = figure.layers.length - 1;
@@ -581,6 +584,53 @@ export function setLayerVisible(tabId, index, visible) {
   redrawFigure(tabId);
 
 } // end setLayerVisible
+
+
+/* ------------------------------------------------------------
+   Layer switches (20 December). The layer menu (figureLayerMenu.js)
+   and the marks in the layer strip (figureLayerPanel.js) both use
+   these, so each switch is written once. Each is one undo step.
+   ------------------------------------------------------------ */
+
+/* toggleLayerLocked: a locked layer cannot be edited, chosen for its handles or moved by welds. */
+export function toggleLayerLocked(tabId, index) {
+  const tabState = uiState.figures.tabs[tabId];
+  const layer = tabState?.figure?.layers[index];
+  if (!layer) return;
+  rememberForUndo(tabId);
+  layer.locked = !layer.locked;
+  tabState.groupLayers = [];
+  tabState.selectedPoint = null;
+  renderLayerPanel(tabId);
+  redrawFigure(tabId);
+} // end toggleLayerLocked
+
+
+/* toggleLayerSealed: a sealed template's shape is fixed; it moves only by its own sliders.
+   Only a template can be sealed or unsealed (16 December). */
+export function toggleLayerSealed(tabId, index) {
+  const tabState = uiState.figures.tabs[tabId];
+  const layer = tabState?.figure?.layers[index];
+  if (!layer || !isTemplateLayer(layer)) return;
+  rememberForUndo(tabId);
+  layer.sealed = !layer.sealed;
+  debugLog(() => `seal: layer ${index} ${layer.sealed ? "sealed" : "unsealed"} (${layer.role || layer.kind || layer.id})`);
+  redrawFigure(tabId);
+  renderLayerPanel(tabId);      // swaps the sliders and the handle arming (17 December)
+} // end toggleLayerSealed
+
+
+/* toggleLayerInOutput: whether a stitch layer's nails go into the nail image. Guides and
+   templates never go in, so they are not switched. */
+export function toggleLayerInOutput(tabId, index) {
+  const tabState = uiState.figures.tabs[tabId];
+  const layer = tabState?.figure?.layers[index];
+  if (!layer || isTemplateLayer(layer)) return;
+  rememberForUndo(tabId);
+  layer.includeInOutput = layer.includeInOutput === false;
+  renderLayerPanel(tabId);
+  redrawFigure(tabId);
+} // end toggleLayerInOutput
 
 /* convertRectangleToPolygon(tabId, index)
    18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four

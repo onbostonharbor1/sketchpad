@@ -11,6 +11,8 @@
    too.
 =========================================================== */
 
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
+
 const LIBRARIES = [
   { value: "patterns",          label: "Patterns" },
   { value: "gallery/Scripts",   label: "Gallery > Scripts" },
@@ -26,17 +28,17 @@ export async function runPattern() {
   const pick = window.prompt("Which library does the new category go in?\n\n" + menu + "\n\nType its number:", "");
   if (pick === null) return;
   const lib = LIBRARIES[Number(pick) - 1];
-  if (!lib) { window.alert("Not created. Type a number from the list."); return; }
+  if (!lib) { showNotice("Not created. Type a number from the list."); return; }
   const name = window.prompt("Name of the new category in " + lib.label + ":", "");
   if (name === null || name.trim() === "") return;
   try {
     const { nodeDispatch } = await import("/ui/nodeLayer.js");
     const reply = await nodeDispatch("newCategory", { library: lib.value, name: name.trim() });
-    window.alert("Created. It will appear when it has its first item." +
-                 (reply.alsoPatterns ? "\nPatterns has a folder of the same name too." : ""));
+    showNotice("Created. It will appear when it has its first item." +
+                 (reply.alsoPatterns ? "\nPatterns has a folder of the same name too." : ""), "news");
     const { manifest } = await import("/ui/manifest.js");
     manifest.clearCache();
   } catch (err) {
-    window.alert("Not created.\n\n" + err.message);
+    showNotice("Not created.\n\n" + err.message);
   }
 } // end runPattern

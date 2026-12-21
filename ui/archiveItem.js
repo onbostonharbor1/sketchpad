@@ -7,6 +7,7 @@
 
 import { nodeDispatch } from "./nodeLayer.js";
 import { rebuildAllManifests } from "./rebuildSync.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 /* ============================================================
     archiveItem(specOrPayload)
@@ -64,9 +65,9 @@ export async function archiveItem(specOrPayload) {
     // The archive may already have had a file of that name: then the Node
     // service gave this one a version number (name_v2.js, ...).
     const archivedAs = result && result.archivedAs;
-    alert(archivedAs && archivedAs !== filename
+    showNotice(archivedAs && archivedAs !== filename
       ? "Archived: " + filename + " (as " + archivedAs + ": the archive already had a file of that name)"
-      : "Archived: " + filename);
+      : "Archived: " + filename, "news");
   }
 
   if (spec.onSuccess) {

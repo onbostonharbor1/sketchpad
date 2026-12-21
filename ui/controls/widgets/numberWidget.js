@@ -16,21 +16,24 @@
 import { CONTROL_CLASSES } from "/ui/controls/shared/constants.js";
 
 
-/* ============================================================
-   setNumberControl(field, label, def, value, info, key, tabId)
-   ============================================================ */
-// Share number field styling and native range constraints with slider edits.
+/* numberInput: a number box with the control's (or a slider's) min, max and step, used by Number
+   controls and by typing a slider's value (rangeWidget.js). */
 export function numberInput(def, value, id) {
   const input = document.createElement("input");
   input.type = "number";
   input.id = id;
   input.className = CONTROL_CLASSES.NUMBER || "ctrl-number";
-  for (const name of ["min","max","step"]) if (def[name] !== undefined) input[name] = def[name];
+  for (const limit of ["min", "max", "step"]) {
+    if (def[limit] !== undefined) input[limit] = def[limit];
+  }
   input.value = value ?? (def.min ?? 1);
   return input;
 }
 
-// Bind a standalone numeric field to its parameter.
+/* ============================================================
+   setNumberControl(field, label, def, value, info, key, tabId)
+   A Number control: a number box bound to its parameter.
+   ============================================================ */
 export function setNumberControl(field, label, def, value, info, key, tabId) {
 
   const input = numberInput(def, value, tabId + "-" + key);

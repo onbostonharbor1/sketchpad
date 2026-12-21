@@ -31,7 +31,7 @@
 
 import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
-import { deleteLayer, duplicateLayer }                   from "./figureLayers.js";
+import { deleteLayer, duplicateLayer, toggleLayerLocked, toggleLayerSealed } from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
 import { enterContainer, leaveContainer, editorDepth } from "./figureEditors.js";
@@ -40,7 +40,6 @@ import { weldOf }                         from "./figureWeldModel.js";
 import { redrawFigure }                   from "./figureDraw.js";
 import { rememberForUndo }                from "./figureUndo.js";
 import { renderLayerPanel }               from "./figureLayerPanel.js";
-import { debugLog } from "/ui/debugLog.js";
 
 
 /* getLayerMenuItems: the layer menu's items for the active layer of a
@@ -87,20 +86,21 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
-  // Locked weld (12 December; moved here 13 December, item 16): a toggle for the weld that holds the
-  // selected point. A locked weld does not slide (Alt-drag) and Delete does not remove it.
+  // Pinned weld (12 December as "Lock Weld"; renamed 20 December, so "lock" means only a locked layer):
+  // a toggle for the weld that holds the selected point. A pinned weld does not slide (Alt-drag) and
+  // Delete does not remove it.
   const selPoint = tabState ? tabState.selectedPoint : null;
   const selWeld  = figure && selPoint !== null && selPoint !== undefined ? weldOf(figure, selPoint) : null;
-  const lockItem = {
-    label:    (selWeld && selWeld.locked ? "✓ " : "") + "Lock Weld",
+  const pinItem = {
+    label:    (selWeld && selWeld.pinned ? "✓ " : "") + "Pin weld",
     disabled: !selWeld,
-    tooltip:  "Locks the weld that holds the selected point: it does not slide, and Delete does not remove it.",
+    tooltip:  "Pins the weld that holds the selected point: it does not slide, and Delete does not remove it.",
     onClick:  () => {
       const ts = uiState.figures.tabs[tabId];
       const w  = ts && ts.figure && ts.selectedPoint !== null ? weldOf(ts.figure, ts.selectedPoint) : null;
       if (!w) return;
       rememberForUndo(tabId);
-      w.locked = !w.locked;
+      w.pinned = !w.pinned;
       redrawFigure(tabId);
     }
   };
@@ -128,13 +128,7 @@ export function getLayerMenuItems(tabId) {
     tooltip:  "Ticked: the template's shape is fixed. It has no handles, its own controls are replaced by its operation sliders (scale, translate across and down, rotate), and it moves only by those.",
     onClick:  () => {
       const ts = uiState.figures.tabs[tabId];
-      const l  = ts?.figure?.layers[ts.figure.activeLayer];
-      if (!l) return;
-      rememberForUndo(tabId);
-      l.sealed = !l.sealed;
-      debugLog(() => `seal: layer ${ts.figure.activeLayer} ${l.sealed ? "sealed" : "unsealed"} (${l.role || l.kind || l.id})`);
-      redrawFigure(tabId);
-      renderLayerPanel(tabId);      // swaps the sliders and the handle arming (17 December)
+      if (ts?.figure) toggleLayerSealed(tabId, ts.figure.activeLayer);
     }
   };
 
@@ -144,48 +138,18 @@ export function getLayerMenuItems(tabId) {
     colorItem,
     breakApartItem,
     deleteItem,
-    lockItem,
+    pinItem,
     rigidItem
   ];
   if (isTemplateLayer(layer)) items.push(sealedItem);
+  // A locked layer (20 December, Build 506): every item above is greyed out; it can still be
+  // duplicated or unlocked.
   if (layer) {
-    const change = update => {
-      rememberForUndo(tabId);
-      update();
-      renderLayerPanel(tabId);
-      redrawFigure(tabId);
-    };
     if (layer.locked) for (const item of items) if (item.onClick) item.disabled = true;
     items.push(
-      {label:"Duplicate layer", onClick:()=>duplicateLayer(tabId)},
-      {label:"Rename layer", disabled:!!layer.locked, onClick:()=>{
-        const input = document.createElement("input");
-        input.type = "text";
-        input.value = layer.name || layerName;
-        input.maxLength = 80;
-        input.setAttribute("aria-label","Layer name");
-        const row = document.querySelector('#figure-sidebar [data-layer="'+layerIndex+'"]');
-        if (!row) return;
-        input.style.width = "100%";
-        row.replaceChildren(input);
-        input.onclick = e=>e.stopPropagation();
-        input.onkeydown = e=>{
-          e.stopPropagation();
-          if (e.key === "Escape") input.blur();
-          if (e.key === "Enter") {
-            input.onblur = null;
-            change(()=>{ layer.name = input.value.trim(); });
-          }
-        };
-        input.onblur = ()=>renderLayerPanel(tabId);
-        input.focus();
-        input.select();
-      }},
-      {label:layer.locked ? "Unlock layer" : "Lock layer", onClick:()=>change(()=>{
-        layer.locked = !layer.locked;
-        tabState.groupLayers = [];
-        tabState.selectedPoint = null;
-      })}
+      { label: "Duplicate layer", onClick: () => duplicateLayer(tabId) },
+      { label: "Rename layer", disabled: !!layer.locked, onClick: () => renameLayerInStrip(tabId, layerIndex, layerName) },
+      { label: layer.locked ? "Unlock layer" : "Lock layer", onClick: () => toggleLayerLocked(tabId, layerIndex) }
     );
   }
   // Containers (17 December, stage 5): enter one to change what is inside it; leave to come back out.
@@ -193,12 +157,19 @@ export function getLayerMenuItems(tabId) {
     items.push({ label: "Enter container", disabled:!!layer.locked, tooltip: "Opens this container's contents for editing. Leave brings you back out.",
                  onClick: () => enterContainer(tabId, layerIndex) });
   }
+  // Edge welds (Barry, 17 December): what a weld from outside may do to the container.
+  //   none       nothing (the default): only its own sliders move it, and welded objects follow
+  //   translate  a weld may move it
+  //   full       a weld may move, turn and resize it (two welds fit it)
   if (layer?.kind === "container" && !layer.wedge) {
-    for (const mode of ["translate","full"]) items.push({
-      label:((layer.weldTarget === "full" ? "full" : "translate") === mode ? "✓ " : "") + "Edge welds · " + mode,
-      disabled:!!layer.locked,
-      onClick:()=>{ rememberForUndo(tabId); layer.weldTarget = mode; renderLayerPanel(tabId); }
-    });
+    const current = layer.weldTarget || "none";
+    for (const mode of ["none", "translate", "full"]) {
+      items.push({
+        label:    (current === mode ? "✓ " : "") + "Edge welds · " + mode,
+        disabled: !!layer.locked,
+        onClick:  () => { rememberForUndo(tabId); layer.weldTarget = mode; renderLayerPanel(tabId); }
+      });
+    }
   }
   if (editorDepth(tabState) > 0) {
     items.push({ label: "Leave container", tooltip: "Back out of the container being edited, to the figure it sits in.",
@@ -207,6 +178,41 @@ export function getLayerMenuItems(tabId) {
   return items;
 
 } // end getLayerMenuItems
+
+
+/* renameLayerInStrip: the layer's row in the strip becomes a text box holding its name. Enter keeps
+   the new name (one undo step), Escape or a click elsewhere leaves it as it was. An empty name falls
+   back to the object's own name. */
+function renameLayerInStrip(tabId, layerIndex, shownName) {
+  const tabState = uiState.figures.tabs[tabId];
+  const layer = tabState?.figure?.layers[layerIndex];
+  const row = document.querySelector('#figure-sidebar .figure-layer-row[data-layer="' + layerIndex + '"]');
+  if (!layer || !row) return;
+
+  const nameBox = document.createElement("input");
+  nameBox.type = "text";
+  nameBox.className = "figure-layer-rename";
+  nameBox.value = layer.name || shownName;
+  nameBox.maxLength = 80;
+  nameBox.setAttribute("aria-label", "Layer name");
+  row.replaceChildren(nameBox);
+
+  nameBox.addEventListener("click", (event) => event.stopPropagation());    // not a click on the row
+  nameBox.addEventListener("keydown", (event) => {
+    event.stopPropagation();                                                  // not a Figures shortcut
+    if (event.key === "Escape") nameBox.blur();
+    if (event.key === "Enter") {
+      nameBox.onblur = null;
+      rememberForUndo(tabId);
+      layer.name = nameBox.value.trim();
+      renderLayerPanel(tabId);
+      redrawFigure(tabId);
+    }
+  });
+  nameBox.onblur = () => renderLayerPanel(tabId);                           // nothing kept
+  nameBox.focus();
+  nameBox.select();
+} // end renameLayerInStrip
 
 
 /* openLayerMenu: opens the layer menu at anchor. opensRight is true for

@@ -46,6 +46,21 @@ export const uiState = window.uiState ?? {
   },
 
   /* =========================================================
+     Zoom and pan of the canvas display (ui/canvasView.js, 20 December)
+  ========================================================= */
+  // The value each slider showed when an object's controls were first built, kept by the object's
+  // params (a WeakMap: an object no longer in use is let go). Double-click resets to it when the
+  // control has no default (ui/controls/widgets/rangeWidget.js, Build 503).
+  controlStarts: new WeakMap(),
+
+  canvasView: {
+    views: {},             // { <view key>: { zoom, x, y } }: the main tab, or "figures/<figure tab id>"
+    drag: null,            // the pan in progress: { startX, startY, fromX, fromY }, or null
+    spaceHeld: false,      // true while the space bar is down over the canvas
+    pointerOver: false     // true while the pointer is over the canvas
+  }, // end canvasView
+
+  /* =========================================================
      Thumbnails in the category lists (ui/thumbnailSettings.js)
   ========================================================= */
   thumbnails: {
@@ -194,6 +209,19 @@ export const uiState = window.uiState ?? {
     // handle to snap onto it and weld (Phase 8 next pass). Set from
     // Figures Commands > Weld snap radius.
     snapRadius: 10,
+
+    // The Nails preview (figureNailPreview.js, 20 December): the figure shown, its nails and
+    // their box, the drag handle's place, the ruler's length, whether the handle is being
+    // dragged, and whether the dialog is wired. The width chosen is kept in each tab's state.
+    nailPreview: {
+      tabId: null,
+      nails: [],
+      box: null,
+      handle: null,
+      rulerInches: 24,
+      dragging: false,
+      wired: false
+    },
 
     saved: null
   },

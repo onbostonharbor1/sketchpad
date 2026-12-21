@@ -584,3 +584,23 @@ input.ctrl-text[type="text"] {
 
 
 .ctrl-readout[role=button], .ctrl-rangehdr-value[role=button] { text-decoration:underline dotted; text-underline-offset:2px; }
+
+/* ---- Guides row (ui/controls/widgets/guidesWidget.js): a closed fold of small tick boxes ---- */
+.ctrl-guides summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #000;
+}
+.ctrl-guides-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 3px;
+}
+.ctrl-guides-boxes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: normal;
+  text-align: left;
+}

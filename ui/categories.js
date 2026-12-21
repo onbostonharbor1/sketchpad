@@ -1,4 +1,3 @@
-import { previewThumbnail } from "/ui/thumbnailPreview.js";
 /* categories.js
    ------------------------------------------------------------
    Category Rendering System (Final Architecture)
@@ -41,6 +40,7 @@ import { previewThumbnail } from "/ui/thumbnailPreview.js";
    so they always show names.
 ------------------------------------------------------------ */
 
+import { previewThumbnail } from "/ui/thumbnailPreview.js";
 import { uiState } from "/ui/uiState.js";
 import { keepScroll } from "/ui/uiUtilities.js";
 import { refreshBadges } from "/ui/openErrors.js";
@@ -53,7 +53,7 @@ const CARD_ROWS = () => setting("cardRows");  // Utilities > Settings (S11); def
 
 
 /* ============================================================
-   renderCategories(targetId, descriptor)
+   renderCategories(targetId, descriptor, recentList)
    ------------------------------------------------------------
    Render an array of category frames into the specified target
    container.
@@ -61,7 +61,11 @@ const CARD_ROWS = () => setting("cardRows");  // Utilities > Settings (S11); def
    targetId   - DOM id of the container (e.g., "text")
    descriptor - array of category frames, each containing:
                   title: string
-                  items: [ { name, onClick, hasSubitems? }, ... ]
+                  items: [ { name, onClick, hasSubitems?, mark? }, ... ]
+                  (mark: a few words; the card gets a small sign, and
+                  the words in its hover text)
+   recentList - the list's name when it keeps a Recent frame
+                ("figures", "draw", "galleryScripts"), else null
 ============================================================ */
 export function renderCategories(targetId, descriptor, recentList = null) {
 
@@ -92,24 +96,20 @@ export function renderCategories(targetId, descriptor, recentList = null) {
   const outer = declaredElement("categories", container);   // declared in index.html (S14)
 
   // ------------------------------------------------------------
-  const search = document.createElement("input");
-  search.type = "search";
-  search.placeholder = "Filter categories and items";
-  search.setAttribute("aria-label", search.placeholder);
-  search.style.cssText = "flex:0 0 100%;padding:5px 10px;border:1px solid #adb5bd;border-radius:5px";
-  search.oninput = () => {
-    const query = search.value.trim().toLowerCase();
-    for (const frame of outer.querySelectorAll(".category-frame")) {
-      let count = 0;
-      for (const item of frame.querySelectorAll("[data-key]")) {
-        const match = (frame.dataset.category + " " + item.dataset.key).toLowerCase().includes(query);
-        showElement(item, match, "flex");
-        if (match) count++;
-      }
-      showElement(frame, count > 0, "flex");
-    }
-  };
-  outer.append(search);
+  // Filter box (Build 503): typing hides the items, and then the
+  // frames, whose category and name do not hold the typed words. The
+  // items and their words are noted here as the cards are built
+  // (filterEntries), so the filter never reads the page back.
+  // ------------------------------------------------------------
+  const filterEntries = [];        // one per frame: { frame, items: [{ element, words }] }
+  const filterBox = document.createElement("input");
+  filterBox.type = "search";
+  filterBox.className = "category-filter";
+  filterBox.placeholder = "Filter categories and items";
+  filterBox.setAttribute("aria-label", filterBox.placeholder);
+  filterBox.addEventListener("input", () => applyFilter(filterEntries, filterBox.value));
+  outer.append(filterBox);
+
 
   // Sort categories by title (case-insensitive)
   // ------------------------------------------------------------
@@ -130,20 +130,31 @@ export function renderCategories(targetId, descriptor, recentList = null) {
     return 0;
   });
 
-  // Resolve history against current descriptors so stale or archived items cannot be opened.
-  const historyKey = "sketchpad.recent." + recentList;
-  const historyEnabled = targetId === "text" && !!recentList;
-  const byId = new Map();
-  const identity = (title,item) => item.badgeKey || JSON.stringify([title,item.name]);
-  for (const frame of frames) for (const item of frame.items) byId.set(identity(frame.title,item),item);
-  const recentIds = () => {
-    try { const ids=JSON.parse(localStorage.getItem(historyKey)); return Array.isArray(ids)?ids:[]; }
-    catch { return []; }
-  };
-  const recent = { title:"Recent", sortItems:false, items:[] };
-  if (historyEnabled) {
-    recent.items=[...new Set(recentIds())].filter(id=>byId.has(id)).slice(0,6).map(id=>byId.get(id));
-    if (recent.items.length) frames.unshift(recent);
+  // ------------------------------------------------------------
+  // Recent (Barry's BR1): the items opened last from this list, newest
+  // first, RECENT_COUNT at most, in a frame of their own at the top. Only
+  // for the lists that ask for it (recentList names the list: "figures",
+  // "draw", "galleryScripts"). Kept in the browser's storage, so they
+  // last from one session to the next; an item no longer in the list is
+  // left out, so a removed or archived item cannot be opened from here.
+  // ------------------------------------------------------------
+  const recentKey  = "sketchpad.recent." + recentList;
+  const keepRecent = targetId === "text" && !!recentList;
+  const itemById   = new Map();      // every item of the list, by its lasting id
+  const idByItem   = new Map();      // and the other way round
+  for (const frameDesc of frames) {
+    for (const item of frameDesc.items) {
+      const id = itemId(frameDesc.title, item);
+      itemById.set(id, item);
+      idByItem.set(item, id);
+    }
+  }
+  if (keepRecent) {
+    const recentItems = readRecent(recentKey)
+      .filter(id => itemById.has(id))
+      .slice(0, RECENT_COUNT)
+      .map(id => itemById.get(id));
+    if (recentItems.length) frames.unshift({ title: "Recent", sortItems: false, items: recentItems });
   }
 
   // Render each category frame
@@ -161,6 +172,8 @@ export function renderCategories(targetId, descriptor, recentList = null) {
 
     const { frame, header, content } =
       buildCategoryFrameElement(frameDesc.title, items.length);
+    const filterItems = [];          // this frame's items, for the filter box
+    filterEntries.push({ frame, items: filterItems });
 
     // ----------------------------------------------------------
     // Sort items by name (case-insensitive)
@@ -224,24 +237,25 @@ export function renderCategories(targetId, descriptor, recentList = null) {
       }
 
       itemEl.setAttribute("data-key", itemDesc.name);
+      // A mark (Figures: a figure that is also in the Catalog, 20 December): a small sign on the card.
+      if (itemDesc.mark) {
+        itemEl.classList.add("category-item-marked");
+        itemEl.title = itemDesc.name + " (" + itemDesc.mark + ")";
+      }
+      filterItems.push({ element: itemEl, words: ((frameDesc.title || "") + " " + itemDesc.name).toLowerCase() });
       // S6: the item this card stands for; a card whose item has an open
       // error gets a badge (ui/openErrors.js refreshBadges, below).
       if (typeof itemDesc.badgeKey === "string" && itemDesc.badgeKey) itemEl.dataset.badgeKey = itemDesc.badgeKey;
 
       itemEl.addEventListener("click", () => {
         setActiveItem(targetId, itemDesc.name);
-        if (historyEnabled) {
-          const id = [...byId].find(([,item])=>item===itemDesc)?.[0];
-          if (id) try { localStorage.setItem(historyKey,JSON.stringify([id,...new Set(recentIds().filter(x=>x!==id && byId.has(x)))].slice(0,6))); }
-          catch { /* Browsing still works when storage is disabled. */ }
-        }
+        if (keepRecent) noteRecent(recentKey, idByItem.get(itemDesc), itemById);
         itemDesc.onClick();
       });
 
       content.appendChild(itemEl);
     });
 
-    frame.dataset.category = frameDesc.title;
     outer.appendChild(frame);
     // Each card keeps its own scroll place for the session (keepScroll).
     keepScroll(content, "cards:" + where + ":" + (frameDesc.title || ""));
@@ -250,6 +264,53 @@ export function renderCategories(targetId, descriptor, recentList = null) {
   // The page of cards keeps its place too.
   keepScroll(document.scrollingElement, "cardsPage:" + where);
 } // end renderCategories
+
+
+const RECENT_COUNT = 6;        // how many items a Recent frame keeps (Barry's BR1)
+
+
+/* applyFilter: shows the items whose category and name hold the typed words, and the frames that keep any. */
+function applyFilter(filterEntries, typed) {
+  const wanted = typed.trim().toLowerCase();
+  for (const entry of filterEntries) {
+    let shownItems = 0;
+    for (const item of entry.items) {
+      const match = item.words.includes(wanted);
+      showElement(item.element, match, "flex");
+      if (match) shownItems++;
+    }
+    showElement(entry.frame, shownItems > 0, "flex");
+  }
+} // end applyFilter
+
+
+/* itemId: an item's lasting id, for Recent: its badge key (its file), else its category and name. */
+function itemId(categoryTitle, item) {
+  return item.badgeKey || JSON.stringify([categoryTitle, item.name]);
+} // end itemId
+
+
+/* readRecent: the ids kept for a list, newest first; none when nothing is kept or storage is off. */
+function readRecent(recentKey) {
+  try {
+    const ids = JSON.parse(localStorage.getItem(recentKey));
+    return Array.isArray(ids) ? [...new Set(ids)] : [];
+  } catch {
+    return [];
+  }
+} // end readRecent
+
+
+/* noteRecent: puts an opened item first in its list's Recent ids, keeping RECENT_COUNT. */
+function noteRecent(recentKey, id, itemById) {
+  if (!id) return;
+  const others = readRecent(recentKey).filter(other => other !== id && itemById.has(other));
+  try {
+    localStorage.setItem(recentKey, JSON.stringify([id, ...others].slice(0, RECENT_COUNT)));
+  } catch {
+    // Storage switched off: browsing still works, without Recent.
+  }
+} // end noteRecent
 
 
 /* ============================================================

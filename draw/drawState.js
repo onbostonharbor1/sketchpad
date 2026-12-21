@@ -44,6 +44,10 @@ export let drawState = {
   // only the first `limit`, marks line number `limit`, and records each
   // line it is asked for in `lines`.
   step: null,
+  // Background guides (draw/drawGuides.js, 20 December): true while guide lines
+  // are drawn. drawLine then only draws the line: no bounds, nails, template
+  // lines or steps, and nothing at all in Final mode.
+  guide: false,
   // Time limit (6 November 2026): a drawing that runs longer than timeLimit
   // milliseconds is stopped with a message, keeping what it drew, instead of
   // freezing the page. deadline is set by startClock() at the choke points

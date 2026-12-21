@@ -8,6 +8,7 @@ import {uiState} from "/ui/uiState.js";
 import {rebuildInstances} from "./figureLayers.js";
 import {upgradeFigureV1,checkFigureFormat,rootFigureOf} from "./figureModel.js";
 import {redrawFigure} from "./figureDraw.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 // Render a detached Figure in a temporary tab and release the tab even on failure.
 function capture(figure) {
@@ -44,7 +45,7 @@ export function compareFigures(tabId) {
   for(const [id,tab] of Object.entries(uiState.figures.tabs)) {
     if(id!==tabId && tab.figure) add(rootFigureOf(tab).name,()=>rootFigureOf(tab));
   }
-  if(!options.length) {window.alert("Open another Figure or save a version to compare first.");return;}
+  if(!options.length) {showNotice("Open another Figure or save a version to compare first.");return;}
   const canvas=document.createElement("canvas");
   canvas.style.cssText="display:block;max-width:80vw;max-height:72vh;background:white";
   const alpha=document.createElement("input");

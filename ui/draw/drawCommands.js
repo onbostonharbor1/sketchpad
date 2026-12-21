@@ -48,6 +48,7 @@ import { drawUndoMenuItems } from "/ui/draw/drawUndo.js";
 import { uiState } from "/ui/uiState.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { createPngFromActiveDrawObject, createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 
 /* panelMenuContext: the id and category the save actions need (the same two
@@ -129,9 +130,9 @@ async function editDrawObjectManifest(key) {
 
   let entries;
   try { entries = await fileLayer.loadJSON(manifestPath); }
-  catch (err) { window.alert("Edit Manifest: cannot read " + manifestPath + ".\n\n" + err.message); return; }
+  catch (err) { showNotice("Edit Manifest: cannot read " + manifestPath + ".\n\n" + err.message); return; }
   const item = Array.isArray(entries) ? entries.find(e => e && e.path === fileName) : null;
-  if (!item) { window.alert("Edit Manifest: " + fileName + " has no entry in " + manifestPath + ".\nAdd one there, or rebuild the manifests."); return; }
+  if (!item) { showNotice("Edit Manifest: " + fileName + " has no entry in " + manifestPath + ".\nAdd one there, or rebuild the manifests."); return; }
 
   const ok = await openEditManifestDialog({
     dialogTitle:       "Edit Manifest",

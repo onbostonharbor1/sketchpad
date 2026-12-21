@@ -1,3 +1,4 @@
+import { updateSaveKey } from "./figuresNav.js";
 import { enterContainer, leaveContainer } from "./figureEditors.js";
 /* figureLayerPanel.js
    ============================================================
@@ -31,10 +32,11 @@ import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./fi
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
-import { selectLayer, setLayerVisible, LAYER_COLORS, convertRectangleToPolygon } from "./figureLayers.js";
+import { selectLayer, setLayerVisible, LAYER_COLORS, convertRectangleToPolygon,
+         toggleLayerLocked, toggleLayerSealed, toggleLayerInOutput } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
-import { hasUnsavedChanges, isTemplateLayer, layerLabel } from "./figureModel.js";
+import { isTemplateLayer, layerLabel } from "./figureModel.js";
 import { rememberForUndo, armUndo, commitArmedUndo, activateUndoKeys } from "./figureUndo.js";
 import { isSealedTemplate, sealedControlsInfo } from "./figureSealedControls.js";
 
@@ -73,33 +75,15 @@ export function renderLayerPanel(tabId) {
     strip.innerHTML = "";
     document.getElementById("container-trail")?.remove();
 
-    if (tabState.editors?.length) {
-      const trail = document.createElement("nav");
-      trail.id = "container-trail";
-      trail.setAttribute("aria-label","Container path");
-      tabState.editors.forEach((frame,depth)=>{
-        const up = document.createElement("button");
-        up.textContent = frame.figure.name || "Figure";
-        up.onclick = ()=>{
-          while (tabState.editors.length > depth && leaveContainer(tabId)) { /* restore each parent */ }
-        };
-        trail.append(up," › ");
-      });
-      trail.append(figure.name || "Container");
-      path = trail;
-    }
-    strip.style.width = tabState.layerDetails ? "184px" : "";
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.textContent = tabState.layerDetails ? "Compact layers" : "»";
-    toggle.title = "Layer details";
-    toggle.setAttribute("aria-label", toggle.title);
-    toggle.setAttribute("aria-expanded", String(!!tabState.layerDetails));
-    toggle.onclick = () => {
-      tabState.layerDetails = !tabState.layerDetails;
-      renderLayerPanel(tabId);
-    };
-    strip.append(toggle);
+    // Inside a container: the path back out, above the controls ("Figure › Inner"). Pressing a
+    // name leaves the containers down to that one (Build 506).
+    if (tabState.editors?.length) path = containerPath(tabId);
+
+    // Names beside the numbers (20 December: on unless switched off). The key at the top of the
+    // strip switches them; with names on, each row also has its state marks.
+    const showNames = !tabState.hideLayerNames;
+    strip.classList.toggle("with-names", showNames);
+    strip.append(namesKey(tabId, showNames));
 
     const live      = figure.layers.map((layer, i) => i).filter((i) => !figure.layers[i].deleted);
     const objects   = live.filter((i) => !isTemplateLayer(figure.layers[i]));
@@ -129,7 +113,8 @@ export function renderLayerPanel(tabId) {
       row.dataset.layer = String(i);          // the layer menu finds the row by this
       row.title = layer.name || layer.figure?.name || layer.groupName || layer.params?.title || reg?.name || layer.id;      // the tooltip names the object
       row.style.cssText =
-        "display:flex; align-items:center; justify-content:center; width:100%; padding:1px 4px; cursor:pointer;" +
+        "display:flex; align-items:center; justify-content:" + (showNames ? "flex-start" : "center") +
+        "; width:100%; padding:1px 4px; cursor:pointer;" +
         (i === figure.activeLayer || (layer.group && layer.group === figure.layers[figure.activeLayer]?.group) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
          (tabState.groupLayers || []).includes(i) ? " background:rgba(0,0,0,0.09); font-weight:bold;" : "");
 
@@ -139,8 +124,9 @@ export function renderLayerPanel(tabId) {
 
       const num = document.createElement("span");
       num.className = "figure-layer-number";
-      // A sealed layer shows a square before its label (15 December).
-      num.textContent = (layer.locked ? "🔒 " : "") + (layer.sealed ? "■ " : "") + layerLabel(figure, i);
+      // Without names, a locked layer shows a padlock and a sealed one a square before its label
+      // (15 December); with names, the marks at the row's end say so.
+      num.textContent = (showNames ? "" : (layer.locked ? "🔒 " : "") + (layer.sealed ? "■ " : "")) + layerLabel(figure, i);
       num.style.cssText =
         "display:inline-block; min-width:22px; padding:1px 0; border-radius:11px; text-align:center;" +
         " background:" + layer.color + "; color:" + textColorOn(layer.color) + ";";
@@ -191,16 +177,20 @@ export function renderLayerPanel(tabId) {
       // the box then moves, turns, sizes and stretches them together.
       row.onclick = (e) => {
         if (e.ctrlKey || e.metaKey) { toggleGroupLayer(tabId, i); renderLayerPanel(tabId); return; }
-        // Selecting replaces the row, so the second click may have a new target.
+        // A container is entered by a double click on its row (Build 506). The first click chooses
+        // the layer, which builds the strip again, so the second click lands on a new row: the two
+        // are matched by the layer and the time between them, not by the element.
         if (layer.kind === "container" && !layer.wedge) {
           const last = tabState.containerClick;
-          tabState.containerClick = {layer,time:e.timeStamp};
-          if (last?.layer === layer && e.timeStamp-last.time < 430) {
+          tabState.containerClick = { layer, time: e.timeStamp };
+          if (last?.layer === layer && e.timeStamp - last.time < DOUBLE_CLICK_MS) {
             tabState.containerClick = null;
-            enterContainer(tabId,i);
+            enterContainer(tabId, i);
             return;
           }
-        } else tabState.containerClick = null;
+        } else {
+          tabState.containerClick = null;
+        }
         selectLayer(tabId, i);
       };
       // The arrow on a break-apart group's first row opens or closes the group (it does not select the layer).
@@ -222,19 +212,21 @@ export function renderLayerPanel(tabId) {
         row.appendChild(arrow);
       }
       row.appendChild(num);
+      // Reachable by the keyboard (Build 506): Tab to a row, Enter or the space bar chooses it.
       row.tabIndex = 0;
-      row.setAttribute("role","button");
+      row.setAttribute("role", "button");
       row.setAttribute("aria-pressed", String(i === figure.activeLayer));
-      row.setAttribute("aria-label", layerLabel(figure,i) + " " + row.title);
-      row.onkeydown = e => {
+      row.setAttribute("aria-label", layerLabel(figure, i) + " " + row.title);
+      row.onkeydown = (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); }
       };
-      if (tabState.layerDetails) {
-        const detail = document.createElement("span");
-        detail.style.cssText = "flex:1;font-size:13px;margin-left:6px;overflow-wrap:anywhere";
-        detail.textContent = row.title + (layer.group ? " · group " + layer.group : "") +
-          (layer.figure ? " · " + layer.figure.layers.filter(l => !l.deleted).length + " inside" : "");
-        row.append(detail);
+      if (showNames) {
+        const name = document.createElement("span");
+        name.className = "figure-layer-name";
+        name.textContent = layer.name || layer.figure?.name || layer.groupName || layer.params?.title || reg?.name || layer.id;
+        if (layer.group)  row.title += " · group " + layer.group;
+        if (layer.figure) row.title += " · " + layer.figure.layers.filter(inner => !inner.deleted).length + " inside";
+        row.append(name, stateMarks(tabId, i));
       }
       row.appendChild(picker);
       // A guide has an X that hides it (shown again from its number, or by
@@ -337,6 +329,100 @@ export function renderLayerPanel(tabId) {
 } // end renderLayerPanel
 
 
+const DOUBLE_CLICK_MS = 430;     // two clicks on a container's row within this time enter it
+
+
+/* containerPath: the path from the figure down to the container being edited, as a row of names
+   above the controls ("Figure › Inner"). Pressing a name leaves the containers down to that one. */
+function containerPath(tabId) {
+  const tabState = uiState.figures.tabs[tabId];
+  const path = document.createElement("nav");
+  path.id = "container-trail";
+  path.setAttribute("aria-label", "Container path");
+  tabState.editors.forEach((editor, depth) => {
+    const upTo = document.createElement("button");
+    upTo.type = "button";
+    upTo.textContent = editor.figure.name || "Figure";
+    upTo.title = "Back out to " + upTo.textContent;
+    upTo.onclick = () => {
+      // Leave one container at a time until this level is showing (each leave restores its parent).
+      while (tabState.editors.length > depth && leaveContainer(tabId)) { /* one level each time */ }
+    };
+    path.append(upTo, " \u203a ");
+  });
+  path.append(tabState.figure.name || "Container");
+  return path;
+} // end containerPath
+
+
+/* namesKey: the key at the top of the layer strip that shows or hides the layers' names
+   (and, with them, each row's state marks). */
+function namesKey(tabId, showNames) {
+  const key = document.createElement("button");
+  key.type = "button";
+  key.className = "figure-names-key";
+  key.title = showNames ? "Hide the layers' names (numbers only)" : "Show the layers' names and their marks";
+  key.setAttribute("aria-label", "Names");
+  key.setAttribute("aria-pressed", String(showNames));
+  // The picture: a number chip with lines of text beside it.
+  key.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 14"><circle cx="3.5" cy="7" r="3" fill="currentColor"/>' +
+                  '<path d="M9 3h10M9 7h10M9 11h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  key.onclick = () => {
+    const tabState = uiState.figures.tabs[tabId];
+    tabState.hideLayerNames = !tabState.hideLayerNames;
+    renderLayerPanel(tabId);
+  };
+  return key;
+} // end namesKey
+
+
+/* stateMark: one small mark at the end of a layer's row. on: the state holds; onClick: switches it,
+   or null when this layer's state cannot be switched (the mark then only shows it). */
+function stateMark(sign, on, onTitle, offTitle, onClick) {
+  const mark = document.createElement("span");
+  mark.className = "figure-layer-mark" + (on ? " on" : "") + (onClick ? "" : " fixed");
+  mark.textContent = sign;
+  mark.title = on ? onTitle : offTitle;
+  mark.setAttribute("aria-label", mark.title);
+  if (onClick) {
+    mark.setAttribute("role", "switch");
+    mark.setAttribute("aria-checked", String(on));
+    mark.tabIndex = 0;
+    const run = (event) => { event.stopPropagation(); onClick(); };   // not a click on the row
+    mark.addEventListener("click", run);
+    mark.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); run(event); }
+    });
+  }
+  return mark;
+} // end stateMark
+
+
+/* stateMarks: the four marks at the end of a layer's row (20 December): shown or hidden, sealed,
+   locked, and in the nail image or not. Each is bright when it holds and faint when not; a click
+   switches it. Sealing is only for templates (16 December), and templates are never in the image,
+   so those marks are not switchable on such layers. */
+function stateMarks(tabId, index) {
+  const layer = uiState.figures.tabs[tabId].figure.layers[index];
+  const template = isTemplateLayer(layer);
+  const marks = document.createElement("span");
+  marks.className = "figure-layer-marks";
+  marks.append(
+    stateMark("\u{1F441}", layer.visible, "Shown: click to hide", "Hidden: click to show",
+              () => setLayerVisible(tabId, index, !layer.visible)),
+    stateMark("\u25A0", !!layer.sealed, "Sealed: its shape is fixed", "Not sealed",
+              template ? () => toggleLayerSealed(tabId, index) : null),
+    stateMark("\u{1F512}", !!layer.locked, "Locked: click to unlock", "Not locked: click to lock",
+              () => toggleLayerLocked(tabId, index)),
+    stateMark("\u2234", !template && layer.includeInOutput !== false,
+              "In the nail image: click to leave it out",
+              template ? "Never in the nail image (a template)" : "Not in the nail image: click to put it in",
+              template ? null : () => toggleLayerInOutput(tabId, index))
+  );
+  return marks;
+} // end stateMarks
+
+
 /* ------------------------------------------------------------
    textColorOn(hex)
    Black or white, whichever reads better on the given background.
@@ -366,11 +452,7 @@ function textColorOn(hex) {
 export function updateLayerInfo(tabId) {
 
   const ts = uiState.figures.tabs[tabId];
-  const save = document.querySelector(".figure-document-tools button");
-  if (save && ts) {
-    save.textContent = hasUnsavedChanges(ts) ? "Save *" : "Save";
-    save.title = "Save the outer document. An asterisk means unsaved changes.";
-  }
+  updateSaveKey(tabId);                 // the red dot on the Save key (figuresNav.js)
   const chosen = ts?.figure.welds?.find(w => w.members.some(m => m.n === ts.selectedPoint));
   for (const row of document.querySelectorAll("#figure-sidebar .figure-layer-row")) {
     row.classList.toggle("weld-member", !!chosen?.members.some(m => m.layer === Number(row.dataset.layer)));

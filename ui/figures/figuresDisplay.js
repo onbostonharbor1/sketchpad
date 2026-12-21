@@ -77,7 +77,9 @@ export async function loadFiguresCategories(catalog = false) {
         const items    = [];
 
         for (const fig of manifest) {
-          if (!!fig.catalog !== catalog) continue;
+          // Catalog lists only the catalogued figures. Categories lists them all, a catalogued one
+          // with a small mark (Barry, 20 December: "I may change my mind").
+          if (catalog && !fig.catalog) continue;
           const { title, filename } = fig;       // copies fig.title and fig.filename into two names
           const fileName = fig.path || (filename + ".json");
           items.push({
@@ -85,6 +87,7 @@ export async function loadFiguresCategories(catalog = false) {
             hasSubitems: false,
             thumb:       figureThumb(categoryName, fileName.replace(/\.json$/i, "")),
             badgeKey:    "file:/figures/" + categoryName + "/" + fileName,   // its badge (S6)
+            mark:        !catalog && fig.catalog ? "in the Catalog" : null,
             // An arrow function: a small function written in place. It
             // remembers filename, categoryName and title from this
             // loop pass, so each item opens its own figure.

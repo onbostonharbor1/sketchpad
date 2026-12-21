@@ -49,8 +49,9 @@
      closeTab(tabId)
    ============================================================ */
 
+import { layoutCanvasView } from "/ui/canvasView.js";
 import { setCurrentTabId }     from "./figuresState.js";
-import { addDocumentTools, setFiguresCaption }   from "./figuresCommands.js";
+import { setFiguresCaption }   from "./figuresCommands.js";
 import {
   insertLayer,
   setLayerVisible
@@ -303,21 +304,9 @@ export function updateFigureButtons() {
     if (el) showElement(el, on, "");
   };
   show("createFigureButton", !live);
-  show("figureBr1",          !live);
-  show("figureInsertPictures", live);
-  show("figureTemplateButton", live);
-  show("figureBr2",          live);
-  show("figureShowGroup", live);
-  show("figurePreviewLabel",  live);
-  show("figureBrPreview",     live);
-  show("figureSeePointsLabel", live);
-  show("figureBrSeePoints",    live);
-  show("figureShowTemplatesLabel", live);
-  show("figureBrShowTemplates",    live);
-
-  const panel = document.getElementById("button");
-  panel?.querySelector(".figure-document-tools")?.remove();
-  if (live && panel) addDocumentTools(tabId,panel);
+  show("figureToolRow",      live);
+  show("figureShowGroup",    live);
+  if (live) updateSaveKey(tabId);
 
   // Show All checkbox: tabState.preview. redrawFigure reads it.
   const prev = document.getElementById("figurePreviewCheck");
@@ -352,7 +341,31 @@ export function updateFigureButtons() {
     };
   }
 
+  // Curve points checkbox (20 December): tabState.showCurvePoints, off at first.
+  // The crossing marks (figureMagic.js) add the chosen layer's curve points while it is ticked.
+  const curvePoints = document.getElementById("figureCurvePointsCheck");
+  if (curvePoints) {
+    curvePoints.checked = !!uiState.figures.tabs[tabId]?.showCurvePoints;
+    curvePoints.onchange = () => {
+      const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+      if (!t || !t.figure) return;
+      t.showCurvePoints = curvePoints.checked;
+      redrawFigure(uiState.figures.activeSubtab);
+    };
+  }
+
 } // end updateFigureButtons
+
+
+/* updateSaveKey: the Save key of the tool row carries a red dot while the figure has unsaved changes. */
+export function updateSaveKey(tabId) {
+  const saveKey  = document.getElementById("figureSaveKey");
+  const tabState = uiState.figures.tabs[tabId];
+  if (!saveKey || !tabState || !tabState.figure) return;
+  const unsaved = hasUnsavedChanges(tabState);
+  saveKey.classList.toggle("unsaved", unsaved);
+  saveKey.setAttribute("aria-label", unsaved ? "Save (unsaved changes)" : "Save");
+} // end updateSaveKey
 
 
 
@@ -449,6 +462,7 @@ export function switchToFigureTab(tabId) {
   // Layer list, controls of the active layer, and the picture.
   renderLayerPanel(tabId);
   redrawFigure(tabId);
+  layoutCanvasView();        // this figure's own zoom and position (ui/canvasView.js)
 
 } // end switchToFigureTab
 
@@ -500,6 +514,7 @@ export function closeTab(tabId, { force = false } = {}) {
 
   const returnTab = ts && ts.returnTab;     // "utilities" for a figure opened from Utilities (17 December)
   delete uiState.figures.tabs[tabId];
+  delete uiState.canvasView.views["figures/" + tabId];   // a new figure that reuses the id starts fitted
   disarmInteractor();
   deactivateFigureInput();
   deactivateCentroid();

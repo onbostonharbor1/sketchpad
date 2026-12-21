@@ -6,6 +6,7 @@
    degrees (its min, max and step are degrees) and kept in radians
    (shownValue and storedValue, shared/helpers.js). */
 
+import { uiState } from "/ui/uiState.js";
 import { numberInput } from "./numberWidget.js";
 import { CONTROL_CLASSES } from "../shared/constants.js";
 import { buildDrawParameterData} from   "/ui/controls/builders/dataBuilder.js";
@@ -341,51 +342,82 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
 ------------------------------------------------------------ */
 
 
-// Dispatch through the slider so unit conversion, redraw and undo stay shared.
-// Keep the first displayed setting across control rebuilds for this object.
-const initialRanges = new WeakMap();
-function makeEditable(input, value, key, info, def) {
+/* ------------------------------------------------------------
+   Typing a value and resetting a slider (Build 503)
+   ------------------------------------------------------------
+   Every slider is made editable two ways:
+     - double-click the slider: it goes back to its default (the
+       control's own, or the shared one from conventions.js), or, when
+       there is none, to the value it showed when the object's controls
+       were first built;
+     - click (or Enter on) the value above it: a number box opens in its
+       place. Enter or leaving the box sets the slider; Escape leaves it
+       as it was. A value outside the slider's range is refused.
+   Both act by setting the slider and sending its input and change
+   events, so the slider's own handling (degrees and radians, redraw,
+   undo) does the rest, exactly as for a drag.
+   The first values shown are kept in uiState.controlStarts, by the
+   object's params, for as long as the object lives.
+   ------------------------------------------------------------ */
+
+/* moveSliderTo: sets the slider to a shown value and lets it report the change as a drag would. */
+function moveSliderTo(slider, shown) {
+  slider.value = shown;
+  slider.dispatchEvent(new Event("input",  { bubbles: true }));
+  slider.dispatchEvent(new Event("change", { bubbles: true }));
+} // end moveSliderTo
+
+
+/* firstShownValue: the value the slider showed when this object's controls were first built. */
+function firstShownValue(slider, key, info) {
   const owner = info.parameters || info;
-  if (!initialRanges.has(owner)) initialRanges.set(owner,new Map());
-  const starts = initialRanges.get(owner);
-  if (!starts.has(key)) starts.set(key, input.value);
-  input.title = "Double-click to reset";
-  input.addEventListener("dblclick",()=>{
-    if (input.disabled) return;
-    input.value = def.default === undefined ? starts.get(key) : shownValue(def,def.default);
-    input.dispatchEvent(new Event("input",{bubbles:true}));
-    input.dispatchEvent(new Event("change",{bubbles:true}));
+  const starts = uiState.controlStarts;
+  if (!starts.has(owner)) starts.set(owner, new Map());
+  const ownStarts = starts.get(owner);
+  if (!ownStarts.has(key)) ownStarts.set(key, slider.value);
+  return ownStarts.get(key);
+} // end firstShownValue
+
+
+/* makeEditable: double-click the slider to reset it; click the value text to type a number. */
+function makeEditable(slider, valueText, key, info, def) {
+  const startValue = firstShownValue(slider, key, info);
+
+  slider.title = "Double-click to reset";
+  slider.addEventListener("dblclick", () => {
+    if (slider.disabled) return;
+    moveSliderTo(slider, def.default === undefined ? startValue : shownValue(def, def.default));
   });
-  value.title = "Enter a value (" + input.min + " to " + input.max + ")";
-  value.tabIndex = 0;
-  value.style.cursor = "pointer";
-  value.setAttribute("role","button");
-  value.onclick = () => {
-    if (input.disabled) return;
-    const editor = numberInput(input,input.value,input.id+"-edit");
-    editor.setAttribute("aria-label", key);
-    editor.required=true;
-    let done=false;
-    const finish=apply=>{
-      if(done)return;
-      done=true;
-      editor.replaceWith(value);
-      if(!apply || !editor.validity.valid || editor.valueAsNumber===input.valueAsNumber)return;
-      input.value=editor.value;
-      input.dispatchEvent(new Event("input",{bubbles:true}));
-      input.dispatchEvent(new Event("change",{bubbles:true}));
+
+  valueText.title = "Enter a value (" + slider.min + " to " + slider.max + ")";
+  valueText.tabIndex = 0;
+  valueText.style.cursor = "pointer";
+  valueText.setAttribute("role", "button");
+  valueText.onclick = () => {
+    if (slider.disabled) return;
+    const numberBox = numberInput(slider, slider.value, slider.id + "-edit");   // the slider's min, max and step
+    numberBox.setAttribute("aria-label", key);
+    numberBox.required = true;
+
+    let finished = false;
+    const finish = (keep) => {
+      if (finished) return;
+      finished = true;
+      numberBox.replaceWith(valueText);
+      const changed = numberBox.validity.valid && numberBox.valueAsNumber !== slider.valueAsNumber;
+      if (keep && changed) moveSliderTo(slider, numberBox.value);
     };
-    editor.onkeydown=e=>{
-      e.stopPropagation();
-      if(e.key==="Escape") {e.preventDefault();finish(false);value.focus();}
-      if(e.key==="Enter" && editor.reportValidity()) {e.preventDefault();finish(true);value.focus();}
+    numberBox.onkeydown = (event) => {
+      event.stopPropagation();                         // not a Figures or Draw shortcut
+      if (event.key === "Escape") { event.preventDefault(); finish(false); valueText.focus(); }
+      if (event.key === "Enter" && numberBox.reportValidity()) { event.preventDefault(); finish(true); valueText.focus(); }
     };
-    editor.onblur=()=>finish(true);
-    value.replaceWith(editor);
-    editor.focus();
-    editor.select();
+    numberBox.onblur = () => finish(true);
+    valueText.replaceWith(numberBox);
+    numberBox.focus();
+    numberBox.select();
   };
-  value.onkeydown = e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); value.click(); }
+  valueText.onkeydown = (event) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); valueText.click(); }
   };
-}
+} // end makeEditable

@@ -30,7 +30,7 @@
 export const CONVENTIONS = {
   guide: { widget: "checkbox", label: "Bisector guide", default: false },
   rigid: { widget: "checkbox", label: "Rigid slide", default: true },
-  guides: { widget: "checkbox", label: "Guides", default: false },
+  guides: { widget: "guides", label: "Background guides" },     // tick boxes saved as a list (draw/drawGuides.js)
   lineWidth:  { widget: "range",  label: "Line wid.", min: 0.25, max: 3, step: 0.25, default: 1 },
   opacity:    { widget:"range", label:"Opacity", min:0,max:1,step:0.05,default:1 },
   size:       { widget:"range", label:"Size", min:0.1,max:4,step:0.1,default:1 },

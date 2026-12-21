@@ -400,20 +400,25 @@ function frameMates(figure, layerIndex) {
   return [...mates];
 } // end frameMates
 
-// Two distinct anchors on a following Line determine its translation,
- // rotation and scale together. Sequential bending would move the first
- // anchor again while placing the second.
+/* followAnchorPair(figure, index, solved, pulls): a layer held by exactly two of the solved weld
+   points follows them with one fitted move: shift, turn and resize together (fitMap). Moving the
+   ends one after the other would pull the first one out of place again while placing the second.
+   Only a Line that is not sealed, or a container whose weld target is full, follows this way; a
+   locked layer, or one being pulled itself, does not. Returns true when the layer was moved. */
 function followAnchorPair(figure, index, solved, pulls) {
   const layer = figure.layers[index];
-  const fullBox = layer.kind === "container" && layer.weldTarget === "full";
-  if (layer.locked || (!fullBox && (layer.id !== "drawLine" || layer.sealed))) return false;
-  const pair = figure.points.filter(p => p.layer === index && solved.has(p.n));
-  if (pair.length !== 2 || pair.some(p => pulls.has(p.n))) return false;
-  const result = fitMap(pair,pair.map(p => solved.get(p.n)));
-  if (!result || Math.hypot(result.map.a,result.map.b) < 1e-8) return false;
-  layer.transform = mapTransform(result.map,layer.transform);
+  const fullContainer = layer.kind === "container" && layer.weldTarget === "full";
+  const unsealedLine  = layer.id === "drawLine" && !layer.sealed;
+  if (layer.locked || !(fullContainer || unsealedLine)) return false;
+
+  const pair = figure.points.filter(point => point.layer === index && solved.has(point.n));
+  if (pair.length !== 2 || pair.some(point => pulls.has(point.n))) return false;
+
+  const result = fitMap(pair, pair.map(point => solved.get(point.n)));
+  if (!result || Math.hypot(result.map.a, result.map.b) < 1e-8) return false;   // no fit, or a collapse to a point
+  layer.transform = mapTransform(result.map, layer.transform);
   return true;
-}
+} // end followAnchorPair
 
 /* rideDelta(figure, layerIndex, solved): the one translation every welded point of the layer
    needs within the configured weld tolerance, or null for a stretch or resize.
@@ -434,6 +439,13 @@ function rideDelta(figure, layerIndex, solved) {
   return deltas[0] ?? null;
 } // end rideDelta
 
+/* weldMovesContainer: true when a weld from outside may move this container: its weld target is
+   translate or full. With none (the default, Barry 17 December) only the container's own sliders
+   move it, and what is welded to its box follows. */
+function weldMovesContainer(layer) {
+  return !!layer && layer.kind === "container" && (layer.weldTarget === "translate" || layer.weldTarget === "full");
+} // end weldMovesContainer
+
 /* buildModel(tabState, wholeMoved): the solver's model of the figure now: every
    welded point's spot, its weld, and whether it is fixed. Fixed: a sealed object,
    and a layer already moved whole. A frame is not fixed: a welded point of a
@@ -448,10 +460,11 @@ function buildModel(tabState, wholeMoved) {
       if (!p) continue;
       ids.push(m.n);
       const layer = figure.layers[p.layer];
-      // Older files called box targets "none". Only the edge is exposed,
-      // so following it cannot change any position inside the container.
-      const fixed = layer?.locked || p.kind==="envelope" ||
-        (layer?.sealed && p.kind !== "box") || wholeMoved.has(p.layer);
+      // A container's box point is fixed unless its weld target lets a weld from outside move it
+      // (Barry, 17 December: none, the default; translate; or full). Points inside it never move.
+      const movableBox = p.kind === "box" && weldMovesContainer(layer);
+      const fixed = layer?.locked || p.kind === "envelope" ||
+        (layer?.sealed && !movableBox) || wholeMoved.has(p.layer);
       model.points.set(m.n, { x: p.x, y: p.y, fixed });
     }
     if (ids.length > 1) model.welds.push(ids);
@@ -473,8 +486,7 @@ function recordBroken(tabState, wholeMoved) {
 } // end recordBroken
 
 
-/* weldsBox(figure, n): true when point n shares a weld with a point on a container's box. */
-// Check whether this point belongs to a weld on a container box.
+/* weldsBox: true when point n shares a weld with a point on a container's box. */
 function weldsBox(figure, n) {
   const weld = weldOf(figure, n);
   return !!weld && weld.members.some((m) => pointByN(figure, m.n)?.kind === "box");
@@ -687,7 +699,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   logState("weldDrag end", figure);
   redrawFigure(tabId);
   return newlyBroken.length
-    ? "Moved. A bar marks each weld that could not be kept."
+    ? "Moved. An open padlock marks each weld that could not be kept."
     : "";
 } // end weldDragStep
 

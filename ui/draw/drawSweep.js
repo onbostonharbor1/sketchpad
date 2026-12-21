@@ -35,6 +35,7 @@ import { storedValue } from "/ui/controls/shared/helpers.js";
 
 import { showElement } from "/ui/visibility.js";
 import { setting } from "/ui/settings.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 const PICTURE = () => setting("sweepPicture");   // pixels across each picture in the panel  // Utilities > Settings (S11); default 140
 
 
@@ -140,7 +141,7 @@ export function openSweepPanel() {
   const info = uiState.draw.tabs[uiState.draw.activeSubtab];
   if (!info || info.type !== "object") return;
   const settings = sweepableSettings(info);
-  if (!settings.length) { window.alert("This object has no slider settings to sweep."); return; }
+  if (!settings.length) { showNotice("This object has no slider settings to sweep."); return; }
 
   showOffcanvas({
     title: "Sweep settings",

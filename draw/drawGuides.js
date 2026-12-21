@@ -1,97 +1,136 @@
 /* draw/drawGuides.js
    ============================================================
-   Guides for Draw objects (13 December, item 1).
-   ------------------------------------------------------------
-   An object declares a guide as a macro control in its controls:
-       guide: { widget: "macro", type: "guide", kind: "bisector", label: "Bisector guide" }
-   and its params hold the choice (true or false). The shared draw
-   path (ui/draw/drawRunner.js) calls drawGuides(entry) after the
-   object is drawn. The object's own draw code does not draw guides.
+   Background guides for objects drawn round a ring of nodes
+   ============================================================
+   A guide is a grey construction line drawn behind an object, to draw
+   against. It is never part of the design: it gives no nail, no arm, no
+   bounds, no template line and no step, and Final mode leaves it out
+   (Barry's VB2: "keep guides free of arms and nails"). Guides still go
+   through drawLine, like every other line, with drawState.guide set, so
+   the layer transform maps them the same way (drawLine skips the rest).
 
-   A kind names the guide's shape. "bisector": from the centre
-   (centreOf(entry), draw/centre.js) to the middle of the angle between each node and
-   the next, drawn grey. The nodes are those of createNodes(thing).
+   An object can show guides when its drawing has nodes on an ellipse
+   (elements.thing.numNodes and elements.thing.ellipse). The kinds:
+     spokes    the centre to each node
+     outline   each node to the next
+     circle    a circle through the farthest node, about the centre
+     axes      a horizontal and a vertical line through the centre
+     bisector  the centre out through the middle of each pair of
+               neighbouring nodes
+   The choice is saved as params.guides, an array of kind names, left out
+   when empty (VB2). An object can also declare its own bisector guide as a
+   macro control (Inverse Star: guide: { widget: "macro", type: "guide",
+   kind: "bisector" }), whose parameter is true or false; such an object is
+   not offered "bisector" a second time.
+
+   The tick boxes are built on the UI side (ui/controls/widgets/guidesWidget.js,
+   offered by ui/controls/builders/dataBuilder.js); this file says which
+   kinds an object can have and draws them.
 
    Exports:
-     drawGuides(entry)
+     guideKindsFor(entry)   the kinds this object can be offered ([] when none)
+     drawGuides(entry)      draws every guide the object has switched on
    ============================================================ */
 
-import { createNodes }  from "./createNodes.js";
-import {linearOf} from "./drawTransform.js";
+import { createNodes } from "./createNodes.js";
+import { drawLine }    from "./drawUtilities.js";
+import { drawState }   from "./drawState.js";
 
-const GUIDE_GREY = "#999999";
+const GUIDE_GREY    = "#999999";
+const GUIDE_WIDTH   = 1;
+const CIRCLE_PIECES = 96;      // the circle guide is drawn as this many short lines
+const ALL_KINDS     = ["spokes", "outline", "circle", "axes", "bisector"];
 
-import { hasCentre, centreOf } from "./centre.js";
 
-/* guideKinds(entry): the guide macro controls the object declares, as [{ key, kind }]. */
-// List the construction lines supported by this object.
-function guideKinds(entry) {
-  const out = [];
-  for (const [key, def] of Object.entries(entry.controls || {})) {
-    if (def && def.widget === "macro" && def.type === "guide") out.push({ key, kind: def.kind });
+/* ownGuideKinds: the guides the object declares as its own macro controls, as [{ key, kind }]. */
+function ownGuideKinds(entry) {
+  const own = [];
+  for (const [key, definition] of Object.entries(entry.controls || {})) {
+    if (definition && definition.widget === "macro" && definition.type === "guide") {
+      own.push({ key, kind: definition.kind });
+    }
   }
-  return out;
-} // end guideKinds
+  return own;
+} // end ownGuideKinds
 
-/* drawGuides(entry): draws every guide the object has switched on. */
-// Stroke optional construction guides outside the stitch collection path.
-export function drawGuides(entry, transform = null) {
-  const selected = new Set([entry.params.guides || []].flat());
-  for(const {key,kind} of guideKinds(entry)) if(entry.params[key]) selected.add(kind);
-  if (!selected.size) return;
-  const thing=entry.elements?.thing;
-  const c=entry.params.points?.[0] || entry.params.midpoint;
-  if (!c || !thing?.numNodes || !thing.ellipse) return;
-  const nodes=createNodes(thing);
-  if (!nodes.length) return;
-  // Draw construction backgrounds directly. The stitch recorder and solver
-  // must never see their edges, bounds or virtual attachment points.
-  const g=window.drawCanvas.getContext("2d");
-  const m=linearOf(transform);
-  g.save();
+
+/* drawsOnARing: true when the object's drawing has nodes on an ellipse, the shape guides are made from. */
+function drawsOnARing(entry) {
+  const thing = entry && entry.elements ? entry.elements.thing : null;
+  return !!(thing && thing.numNodes && thing.ellipse);
+} // end drawsOnARing
+
+
+/* guideKindsFor: the guide kinds this object can be offered: none unless it draws on a ring;
+   a kind the object already declares as its own control is not offered again. */
+export function guideKindsFor(entry) {
+  if (!drawsOnARing(entry)) return [];
+  const ownKinds = ownGuideKinds(entry).map(own => own.kind);
+  return ALL_KINDS.filter(kind => !ownKinds.includes(kind));
+} // end guideKindsFor
+
+
+/* chosenKinds: every guide kind switched on: the saved list (an older file may hold one name, not a
+   list) and any of the object's own guide controls that are ticked. */
+function chosenKinds(entry) {
+  const chosen = new Set([entry.params.guides || []].flat());
+  for (const own of ownGuideKinds(entry)) {
+    if (entry.params[own.key]) chosen.add(own.kind);
+  }
+  return chosen;
+} // end chosenKinds
+
+
+/* guideLine: one grey guide line from a to b. */
+function guideLine(a, b) {
+  drawLine(a, b, GUIDE_GREY, GUIDE_WIDTH);
+} // end guideLine
+
+
+/* drawGuides: draws every guide the object has switched on, behind the object. */
+export function drawGuides(entry) {
+  const chosen = chosenKinds(entry);
+  if (!chosen.size || !drawsOnARing(entry)) return;
+
+  const centre = entry.params.points?.[0] || entry.params.midpoint;
+  const nodes  = createNodes(entry.elements.thing);
+  if (!centre || !nodes.length) return;
+
+  // The farthest node sets the length of the spokes, bisectors and axes.
+  let radius = 0;
+  for (const node of nodes) radius = Math.max(radius, Math.hypot(node.x - centre.x, node.y - centre.y));
+
+  const wasGuide = drawState.guide;
+  drawState.guide = true;               // drawLine: drawn only, never noted (see the header)
   try {
-    g.transform(m.a,m.b,m.c,m.d,transform?.tx || 0,transform?.ty || 0);
-    g.beginPath();
-    const edge=(a,b)=>{g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);};
-    const r=Math.max(...nodes.map(p=>Math.hypot(p.x-c.x,p.y-c.y)));
-    for (const [i,a] of nodes.entries()) {
-      const b=nodes[(i+1)%nodes.length];
-      if(selected.has("outline")) edge(a,b);
-      if(selected.has("spokes")) edge(c,a);
-      if(selected.has("bisector")) {
-        const x=(a.x+b.x)/2-c.x,y=(a.y+b.y)/2-c.y,k=r/(Math.hypot(x,y)||1);
-        edge(c,{x:c.x+x*k,y:c.y+y*k});
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      const next = nodes[(i + 1) % nodes.length];
+      if (chosen.has("outline")) guideLine(node, next);
+      if (chosen.has("spokes"))  guideLine(centre, node);
+      if (chosen.has("bisector")) {
+        // From the centre through the middle of this node and the next, out to the radius.
+        const towardX = (node.x + next.x) / 2 - centre.x;
+        const towardY = (node.y + next.y) / 2 - centre.y;
+        const stretch = radius / (Math.hypot(towardX, towardY) || 1);
+        guideLine(centre, { x: centre.x + towardX * stretch, y: centre.y + towardY * stretch });
       }
     }
-    if(selected.has("circle")) {g.moveTo(c.x+r,c.y);g.arc(c.x,c.y,r,0,2*Math.PI);}
-    if(selected.has("axes")) {
-      edge({x:c.x-r,y:c.y},{x:c.x+r,y:c.y});
-      edge({x:c.x,y:c.y-r},{x:c.x,y:c.y+r});
-    }
-    g.strokeStyle=GUIDE_GREY; g.lineWidth=1; g.stroke();
-  } finally { g.restore(); }
-}
 
-// Write one array for every active selection. Older drawings may supply a single name.
-export function guideControls(info,host) {
-  const entry=info.drawRegistry;
-  if (!entry?.elements?.thing?.numNodes || !entry.elements.thing.ellipse || !host) return;
-  const group=document.createElement("details");
-  group.innerHTML="<summary>Background guides</summary>";
-  const selected=new Set([entry.params.guides || []].flat());
-  for(const kind of ["spokes","outline","circle","axes","bisector"]) {
-    if(kind==="bisector" && entry.controls?.guide) continue;
-    const label=document.createElement("label"),box=document.createElement("input");
-    label.style.display="block";box.type="checkbox";box.checked=selected.has(kind);
-    box.onchange=()=>{
-      if(box.checked)selected.add(kind);else selected.delete(kind);
-      if(!selected.size)delete entry.params.guides;
-      else entry.params.guides=[...selected];
-      info.onParamChange?.("guides",entry.params.guides);
-      info.redrawHandler();
-    };
-    label.append(box," "+kind);
-    group.append(label);
+    if (chosen.has("circle")) {
+      for (let i = 0; i < CIRCLE_PIECES; i++) {
+        const from = (i / CIRCLE_PIECES) * 2 * Math.PI;
+        const to   = ((i + 1) / CIRCLE_PIECES) * 2 * Math.PI;
+        guideLine({ x: centre.x + radius * Math.cos(from), y: centre.y + radius * Math.sin(from) },
+                  { x: centre.x + radius * Math.cos(to),   y: centre.y + radius * Math.sin(to) });
+      }
+    }
+
+    if (chosen.has("axes")) {
+      guideLine({ x: centre.x - radius, y: centre.y }, { x: centre.x + radius, y: centre.y });
+      guideLine({ x: centre.x, y: centre.y - radius }, { x: centre.x, y: centre.y + radius });
+    }
+  } finally {
+    drawState.guide = wasGuide;
   }
-  host.append(group);
-}
+} // end drawGuides

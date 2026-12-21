@@ -47,6 +47,7 @@ import { redrawFigure } from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { reportError }  from "/ui/errorReport.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 
 /* ------------------------------------------------------------
@@ -113,7 +114,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
     upgradeFigureV1(source);
   } catch (err) {
     reportError("Inserting template " + category + "/" + path, err, "file:/templates/" + category + "/" + path);
-    window.alert("Could not insert " + category + "/" + path + ".\n\n" + err.message);
+    showNotice("Could not insert " + category + "/" + path + ".\n\n" + err.message);
     return -1;
   }
 
@@ -129,7 +130,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
   if (cannot) {
     const err = new Error("the template has a layer this figure cannot take: " + (cannot.id || cannot.kind || "unnamed"));
     reportError("Inserting template " + category + "/" + path, err, "file:/templates/" + category + "/" + path);
-    window.alert("Could not insert " + category + "/" + path + ".\n\n" + err.message);
+    showNotice("Could not insert " + category + "/" + path + ".\n\n" + err.message);
     return -1;
   }
 

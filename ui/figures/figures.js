@@ -83,6 +83,7 @@ import { breakApartLayer } from "./figureBreakApart.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { openInsertPanel } from "./figureInsertPanel.js";
 import { openTemplatePanel } from "./figureTemplatePanel.js";
+import { runDocumentTool } from "./figuresCommands.js";
 import { manifest }                  from "/ui/manifest.js";
 import {
   setFiguresCaption,
@@ -262,131 +263,125 @@ function consumeLaunchIfForFigures() {
    ============================================================ */
 
 /* ------------------------------------------------------------
-   setFiguresAction()
-   Builds the Figures controls in the permanent #button div, under
-   the Commands button, in this order:
-     Show All checkbox      (figure subtabs only)
-     Create Figure button   (Categories subtab only)
-     Insert ... panel     (figure subtabs only)
-   They are all built here once and shown or hidden per subtab by
-   updateFigureButtons() in figuresNav.js, which also wires the
-   checkboxes and the menu. (The Points Mode checkbox went in Phase A4; See points, 7 December, only shows the points.) Every element carries the class
-   "tab-extra" so clearDivs() removes them when another main tab
-   is shown (CLAUDE.md: no ad hoc divs; #button is permanent).
+   The Figures left side (20 December: two rows, Barry chose them)
+   ------------------------------------------------------------
+   Under the Commands button, in the permanent #button div:
+     the tool row    small keys with tooltips: Insert ..., Template...,
+                     then Save, Undo, Redo, Copy and Nails. Save carries
+                     a red dot while the figure has unsaved changes.
+     the Show group  a box titled Show with four tick boxes: All (every
+                     layer at full strength), Points, Templates and Curve
+                     points (the places on a fan's stitched curve where a
+                     Line can be joined, off at first)
+     Create Figure   on the Categories subtab only
+   Built once here; updateFigureButtons() (figuresNav.js) shows them per
+   subtab and keeps the tick boxes and the Save dot in step. Every element
+   carries the class "tab-extra", so clearDivs() removes them when another
+   main tab is shown (CLAUDE.md: #button is permanent).
    ------------------------------------------------------------ */
+
+// The pictures on the tool keys: SVG paths in a 20 by 20 box, drawn in the text colour.
+const TOOL_PICTURES = {
+  insert:   "M3 3h14v14H3z M10 6v8 M6 10h8",
+  template: "M3 5h14v10H3z",
+  save:     "M4 3h10l3 3v11H4z M7 3v5h6V3 M7 17v-5h7v5",
+  undo:     "M8 5L4 9l4 4 M4 9h8a4 4 0 0 1 0 8H9",
+  redo:     "M12 5l4 4-4 4 M16 9H8a4 4 0 0 0 0 8h3",
+  copy:     "M7 7h10v10H7z M3 3h10v3 M3 3v10h3",
+  nails:    "M5 5h.1 M10 5h.1 M15 5h.1 M5 10h.1 M10 10h.1 M15 10h.1 M5 15h.1 M10 15h.1 M15 15h.1"
+};
+
+
+/* toolKey: one small key of the tool row, with its picture, its tooltip and the name a screen reader says. */
+function toolKey(id, picture, name, tooltip, onClick) {
+  const key = document.createElement("button");
+  key.type = "button";
+  key.id = id;
+  key.className = "figure-tool-key";
+  key.title = tooltip;
+  key.setAttribute("aria-label", name);
+  // The template picture is drawn dashed, like a guide.
+  const dash = picture === "template" ? ' stroke-dasharray="2 2"' : "";
+  const width = picture === "nails" ? 3 : 1.6;     // the nails are fat dots
+  key.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="' + TOOL_PICTURES[picture] +
+                  '" stroke="currentColor" stroke-width="' + width + '" stroke-linecap="round"' +
+                  ' stroke-linejoin="round" fill="none"' + dash + '/></svg>';
+  key.onclick = onClick;
+  return key;
+} // end toolKey
+
+
+/* showTickBox: one labelled tick box of the Show group. */
+function showTickBox(id, text, tooltip) {
+  const label = document.createElement("label");
+  label.title = tooltip;
+  const tickBox = document.createElement("input");
+  tickBox.type = "checkbox";
+  tickBox.id = id;
+  label.appendChild(tickBox);
+  label.appendChild(document.createTextNode(" " + text));
+  return label;
+} // end showTickBox
+
+
+/* setFiguresAction: builds the tool row, the Show group and Create Figure under the Commands button. */
 function setFiguresAction() {
-  /* Append Create Figure button into #button below Commands.
-     Guard against double-adding on restore.                  */
+  // Built once: a restore finds them already there.
   if (document.getElementById("createFigureButton")) return;
 
   const buttonDiv = document.getElementById("button");
   if (!buttonDiv) return;
 
-  // Tagged "tab-extra": #button is permanent, so clearDivs() removes
-  // everything tagged this way on each tab switch.
-  // Show All (preview) toggle, figure tabs only; wired in figuresNav.js.
-  const brP = document.createElement("br");
-  brP.id = "figureBrPreview";
-  brP.className = "tab-extra";
-  buttonDiv.appendChild(brP);
+  // The tool row. Each key acts on the figure showing when it is pressed.
+  const toolRow = document.createElement("div");
+  toolRow.id = "figureToolRow";
+  toolRow.className = "tab-extra";
+  toolRow.append(
+    toolKey("figureInsertPictures", "insert", "Insert ...",
+            "Insert ...: add an object as a new layer, from a panel of pictures",
+            () => openInsertPanel(uiState.figures.activeSubtab)),
+    toolKey("figureTemplateButton", "template", "Template...",
+            "Template...: add a guide, an artifact or a saved template",
+            () => openTemplatePanel(uiState.figures.activeSubtab)),
+    toolKey("figureSaveKey",  "save",  "Save",  "Save the figure (a red dot: unsaved changes)", () => runDocumentTool("save")),
+    toolKey("figureUndoKey",  "undo",  "Undo",  "Undo (Ctrl+Z)",                                () => runDocumentTool("undo")),
+    toolKey("figureRedoKey",  "redo",  "Redo",  "Redo (Ctrl+Y)",                                () => runDocumentTool("redo")),
+    toolKey("figureCopyKey",  "copy",  "Copy",  "Open a copy of this figure in a new subtab",   () => runDocumentTool("copy")),
+    toolKey("figureNailsKey", "nails", "Nails", "See the nail image, size it against a ruler, and save it for Snagit",
+            () => runDocumentTool("nails"))
+  );
+  // A small gap between the insert keys and the document keys.
+  toolRow.children[1].classList.add("figure-tool-gap");
+  buttonDiv.appendChild(toolRow);
 
-  const prevLabel = document.createElement("label");
-  prevLabel.id        = "figurePreviewLabel";
-  prevLabel.className = "tab-extra";
-  prevLabel.title     = "Show hidden layers at full strength for comparison. Nails previews the actual output.";
+  // The Show group: a titled box of four tick boxes, wired in figuresNav.js.
+  const showGroup = document.createElement("fieldset");
+  showGroup.id = "figureShowGroup";
+  showGroup.className = "tab-extra";
+  const title = document.createElement("legend");
+  title.textContent = "Show";
+  showGroup.append(
+    title,
+    showTickBox("figurePreviewCheck", "All",
+                "Show hidden layers at full strength, for comparison. Nails previews the actual output."),
+    showTickBox("figureSeePointsCheck", "Points",
+                "Draw every visible layer's points (nails) on top of its lines, so you can see where a weld can go. " +
+                "Ctrl+right-click on the canvas ticks and unticks it"),
+    showTickBox("figureShowTemplatesCheck", "Templates",
+                "Show the guides and templates in every display, printing and the nail image, as grey lines. Unticked, none show"),
+    showTickBox("figureCurvePointsCheck", "Curve points",
+                "Mark the places on the chosen layer's stitched curve where a Line can be joined (small diamonds)")
+  );
+  buttonDiv.appendChild(showGroup);
 
-  const prevCheck = document.createElement("input");
-  prevCheck.type = "checkbox";
-  prevCheck.id   = "figurePreviewCheck";
-  prevLabel.appendChild(prevCheck);
-  prevLabel.appendChild(document.createTextNode(" Show All"));
-  buttonDiv.appendChild(prevLabel);
-
-  // See points (Barry, 7 December): every visible layer's points drawn on
-  // top of its lines. Ctrl+right-click on the canvas ticks and unticks it
-  // (figurePointer.js). Figure tabs only; wired in figuresNav.js.
-  const brS = document.createElement("br");
-  brS.id = "figureBrSeePoints";
-  brS.className = "tab-extra";
-  buttonDiv.appendChild(brS);
-
-  const seeLabel = document.createElement("label");
-  seeLabel.id        = "figureSeePointsLabel";
-  seeLabel.className = "tab-extra";
-  seeLabel.title     = "Draw every visible layer's points (nails) on top of its lines, so you can see where a weld can go. Ctrl+right-click on the canvas ticks and unticks it";
-
-  const seeCheck = document.createElement("input");
-  seeCheck.type = "checkbox";
-  seeCheck.id   = "figureSeePointsCheck";
-  seeLabel.appendChild(seeCheck);
-  seeLabel.appendChild(document.createTextNode(" See points"));
-  buttonDiv.appendChild(seeLabel);
-
-  // Show Templates (worklist item 4, 19 December): one checkbox for the guides
-  // and templates. Ticked, they show in every display, printing and the nail
-  // image included, as lines and in grey; unticked, none do. Wired in figuresNav.js.
-  const brT = document.createElement("br");
-  brT.id = "figureBrShowTemplates";
-  brT.className = "tab-extra";
-  buttonDiv.appendChild(brT);
-
-  const tplLabel = document.createElement("label");
-  tplLabel.id        = "figureShowTemplatesLabel";
-  tplLabel.className = "tab-extra";
-  tplLabel.title     = "Show the guides and templates in every display, printing and the nail image, as grey lines. Unticked, none show";
-  const tplCheck = document.createElement("input");
-  tplCheck.type = "checkbox";
-  tplCheck.id   = "figureShowTemplatesCheck";
-  tplLabel.appendChild(tplCheck);
-  tplLabel.appendChild(document.createTextNode(" Show Templates"));
-  const group = document.createElement("div");
-  group.id = "figureShowGroup";
-  group.className = "tab-extra";
-  for (const label of [prevLabel,seeLabel,tplLabel]) label.classList.remove("tab-extra");
-  prevLabel.lastChild.textContent = " All";
-  seeLabel.lastChild.textContent = " Points";
-  tplLabel.lastChild.textContent = " Templates";
-  group.append("Show",prevLabel,seeLabel,tplLabel);
-  buttonDiv.append(group);
-
-  const br = document.createElement("br");
-  br.id = "figureBr1";
-  br.className = "tab-extra";
-  buttonDiv.appendChild(br);
-
-  const btn = document.createElement("button");
-  btn.id          = "createFigureButton";
-  btn.className   = "cmdButton tab-extra";
-  btn.type        = "button";
-  btn.textContent = "Create Figure";
-  btn.onclick     = openNewFigureTab;   // the function itself, not a call: run on click
-  buttonDiv.appendChild(btn);
-
-  // Keep the two picture panels together below the creation controls.
-  const br2 = document.createElement("br");
-  br2.id = "figureBr2";
-  br2.className = "tab-extra";
-  buttonDiv.appendChild(br2);
-
-  // Resolve the active document at click time because subtabs share this button.
-  const pics = document.createElement("button");
-  pics.id          = "figureInsertPictures";
-  pics.className   = "cmdButton tab-extra";
-  pics.type        = "button";
-  pics.textContent = "Insert ...";
-  pics.title       = "Insert an object as a new layer: a panel of category frames, each a group of pictures";
-  pics.onclick     = () => openInsertPanel(uiState.figures.activeSubtab);
-  buttonDiv.appendChild(pics);
-
-  // Templates share the picture layout but use the template catalog.
-  const tpl = document.createElement("button");
-  tpl.id          = "figureTemplateButton";
-  tpl.className   = "cmdButton tab-extra";
-  tpl.type        = "button";
-  tpl.textContent = "Template...";
-  tpl.title       = "Insert a guide, an artifact or a saved template: a panel of category frames";
-  tpl.onclick     = () => openTemplatePanel(uiState.figures.activeSubtab);
-  buttonDiv.appendChild(tpl);
+  // Create Figure: the Categories subtab only.
+  const create = document.createElement("button");
+  create.id          = "createFigureButton";
+  create.className   = "cmdButton tab-extra";
+  create.type        = "button";
+  create.textContent = "Create Figure";
+  create.onclick     = openNewFigureTab;   // the function itself, not a call: run on click
+  buttonDiv.appendChild(create);
 
 } // end setFiguresAction
 

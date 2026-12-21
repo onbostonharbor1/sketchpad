@@ -120,3 +120,22 @@
 }
 .thumbnail-preview img { display:block; object-fit:contain; }
 .thumbnail-preview figcaption { overflow-wrap:anywhere; max-height: 3em; overflow:hidden; }
+
+/* Filter box above the category frames (ui/categories.js) */
+.category-filter {
+  flex: 0 0 100%;
+  padding: 5px 10px;
+  border: 1px solid #adb5bd;
+  border-radius: 5px;
+}
+
+/* A marked card (Figures: a figure that is also in the Catalog): a small diamond at its corner */
+.category-item-marked { position: relative; }
+.category-item-marked::after {
+  content: "\25C6";
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 9px;
+  color: var(--theme-base);
+}

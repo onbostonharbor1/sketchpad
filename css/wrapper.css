@@ -462,6 +462,21 @@ body {
 #errorBar .alert-foot { font-size: 0.72rem; opacity: 0.8; }
 #errorBar .alert-dismiss { font-size: 0.72rem; padding: 0 8px; }
 
+/* Notice bar (ui/notice.js): a message in place of a pop-up box, with a Tick */
+#noticeBar {
+  align-items: flex-start;
+  gap: 8px;
+  margin: 6px 8px;
+  padding: 6px 10px;
+  background: #eef4fb;
+  border: 1px solid #7aa3cc;
+  border-radius: 4px;
+  color: #1d3550;
+  font-size: 0.8rem;
+}
+#noticeBar .notice-text { white-space: pre-line; }
+#noticeBar .alert-dismiss { font-size: 0.72rem; padding: 0 8px; }
+
 /* Home alert bar: a summary of the last manifest check when it found problems */
 #alertBar {
   margin: 6px 8px;
@@ -535,22 +550,162 @@ body {
 #animateControls .animRow { margin-bottom: 8px; }
 
 #sketchpad-stack { flex:none; align-self:flex-start; }
-.canvas-view-tools {
-  position:absolute; top:4px; right:6px; z-index:8;
-  display:flex; gap:3px; background:#fff; padding:2px; border-radius:6px;
+/* Zoom of the canvas display (ui/canvasView.js): three small keys at the top right */
+#canvasViewTools {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  z-index: 8;
+  display: flex;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 6px;
+  background: #fff;
 }
-.canvas-view-tools button, #figure-sidebar > button {
-  border:1px solid #b9c4ce; background:white; color:#243641;
-  font-size:13px; border-radius:4px; min-width:26px; min-height:26px;
-}
-.canvas-view-tools button:hover, .canvas-view-tools [aria-pressed=true] {
-  background:#dcedff; border-color:#397bb2;
-}
-#sketchpad-container.pan-mode { cursor:grab; touch-action:none; }
-.pan-mode #sketchpad-stack, .pan-mode #sketchpad-stack * { pointer-events:none !important; }
-.figure-layer-row[aria-pressed=true] { box-shadow:inset 3px 0 #163e67; }
+#canvasViewTools button { min-width: 26px; min-height: 26px; font-size: 13px; }
 
-.figure-document-tools { display:flex; justify-content:center; gap:4px; margin:5px auto; flex-wrap:wrap; }
-.figure-document-tools button { padding:3px 6px; font-size:13px; border:1px solid #749984; border-radius:5px; background:white; }
-.figure-document-tools button:hover { background:#e7f3eb; }
-.figure-layer-row.weld-member { outline:2px solid #903ca6; outline-offset:-2px; }
+/* Space held over the canvas: a drag moves the view */
+#sketchpad-container.pan-ready { cursor: grab; touch-action: none; }
+/* A pressed layer row (chosen) shows a dark bar at its left edge */
+.figure-layer-row[aria-pressed=true] { box-shadow: inset 3px 0 #163e67; }
+
+/* The layers of the selected weld (figureLayerPanel.js updateLayerInfo) */
+.figure-layer-row.weld-member {
+  outline: 2px solid #903ca6;
+  outline-offset: -2px;
+}
+
+/* ---- Figures left side (ui/figures/figures.js setFiguresAction, 20 December) ----
+   Row 1: small picture keys (Insert ..., Template..., then the document keys).
+   Row 2: the Show box with its four tick boxes. */
+#figureToolRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 6px 0 4px;
+}
+#figureToolRow .figure-tool-key {
+  position: relative;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+#figureToolRow .figure-tool-key svg { width: 18px; height: 18px; }
+#figureToolRow .figure-tool-gap { margin-right: 8px; }     /* after Template...: insert keys, then document keys */
+
+/* Unsaved changes: a small red dot on the Save key */
+#figureSaveKey.unsaved::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d00000;
+}
+
+#figureShowGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 2px 0 6px;
+  padding: 1px 8px 4px;
+  border: 1px solid #b9c4ce;
+  border-radius: 6px;
+  font-size: 13px;
+}
+#figureShowGroup legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#figureShowGroup label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ---- Nails preview (ui/figures/figureNailPreview.js): the nail image under a ruler ---- */
+#nailPreviewDialog {
+  width: min(960px, 92vw);
+  border: 1px solid #abb8c4;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+#nailPreviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 14px;
+}
+#nailPreviewWidth { width: 5em; }
+#nailPreviewNote {
+  min-height: 1.2em;
+  margin: 4px 0;
+  font-size: 13px;
+  color: #7a1612;
+}
+#nailPreviewScroll {
+  max-height: 72vh;
+  overflow: auto;
+}
+#nailPreviewCanvas {
+  display: block;
+  cursor: default;
+}
+
+/* ---- Layer strip with names (ui/figures/figureLayerPanel.js, 20 December) ----
+   Names show beside the numbers unless switched off by the key at the top;
+   each row then ends in four small marks: shown, sealed, locked, in the image. */
+#figure-sidebar.with-names {
+  width: 184px;
+  align-items: stretch;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+#figure-sidebar .figure-names-key {
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+}
+#figure-sidebar .figure-names-key svg { width: 18px; height: 13px; }
+.figure-layer-name {
+  flex: 1;
+  min-width: 0;
+  margin-left: 6px;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.figure-layer-marks {
+  display: flex;
+  gap: 3px;
+  margin-left: 4px;
+}
+.figure-layer-mark {
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.25;
+}
+.figure-layer-mark.on { opacity: 1; }
+.figure-layer-mark.fixed { cursor: default; }
+.figure-layer-rename { width: 100%; }
+
+/* The path back out of a container, above the controls */
+#container-trail {
+  margin: 2px 0 6px;
+  font-size: 13px;
+}
+#container-trail button { padding: 1px 6px; font-size: 12px; }

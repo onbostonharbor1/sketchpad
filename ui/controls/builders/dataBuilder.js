@@ -3,6 +3,7 @@
    DATA BUILDER
    ============================================================ */
 
+import { guideKindsFor } from "/draw/drawGuides.js";
 import { filterControlsByActiveGroups } from "./groupFilter.js";
 import { expandSchema } from "./conventions.js";
 
@@ -51,7 +52,7 @@ export function buildDrawParameterData(tabState) {
 
     return {
       key: key,                         // parameter identifier
-      label: ({"Draw X":"Width","Draw Y":"Height"})[def.label] || def.label || key,          // UI label text
+      label: def.label || key,          // UI label text
       widget: widgetType,
       isInterface: isInterface,         // FLAG: Render in interface area
       min: def.min ?? null,             // numeric constraints
@@ -63,6 +64,32 @@ export function buildDrawParameterData(tabState) {
     };
   });
   
+  // ---------------------------------------------------------
+  // Background guides (20 December): an object drawn round a ring of
+  // nodes is offered guide tick boxes after its own controls. The kinds
+  // come from the draw side (draw/drawGuides.js guideKindsFor); the
+  // control is defined here, so the renderer gets it from this item.
+  // ---------------------------------------------------------
+  const guideKinds = guideKindsFor(registry);
+  const declared   = allControls.find(item => item.key === "guides");   // an object may declare it by name
+  if (declared) {
+    declared.options = guideKinds;
+    declared.value   = [registry.params.guides || []].flat();
+  } else if (guideKinds.length) {
+    const guidesDefinition = { widget: "guides", label: "Background guides", options: guideKinds };
+    allControls.push({
+      key: "guides",
+      label: guidesDefinition.label,
+      widget: "guides",
+      isInterface: false,
+      min: null, max: null, step: null,
+      options: guideKinds,
+      value: [registry.params.guides || []].flat(),   // an older file may hold one name, not a list
+      default: null,
+      definition: guidesDefinition
+    });
+  }
+
   // ---------------------------------------------------------
   // Apply group filtering to show only relevant controls
   // ---------------------------------------------------------
@@ -122,7 +149,7 @@ export function buildScriptParameterData(sourceInfo) {
 
     const item = {
       key: key,                         // parameter identifier
-      label: ({"Draw X":"Width","Draw Y":"Height"})[def.label] || def.label || key,          // UI label
+      label: def.label || key,          // UI label
       widget: widgetType,
       isInterface: isInterface,
       min: def.min ?? null,

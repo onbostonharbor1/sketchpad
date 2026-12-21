@@ -151,12 +151,21 @@
           <div id="caption">TBD</div>
           <div id="errorBar" style="display: none;"></div>
           <div id="alertBar" style="display: none;"></div>
+          <!-- Messages in place of pop-up boxes (ui/notice.js), with a Tick -->
+          <div id="noticeBar" style="display: none;"></div>
           <div id="text">TBD<div id="categories"></div></div>
           <div id="sketchpad-wrapper">
 
             <div id="figure-sidebar" style="display: none;"></div>
 
             <div id="sketchpad-container">
+              <!-- Zoom of the canvas display (ui/canvasView.js). The wheel zooms
+                   too, and space + drag moves the view. -->
+              <div id="canvasViewTools">
+                <button id="canvasZoomOut" type="button" title="Zoom out">&minus;</button>
+                <button id="canvasZoomIn"  type="button" title="Zoom in">+</button>
+                <button id="canvasZoomFit" type="button" title="Back to the fitted size">Fit</button>
+              </div>
               <div id="sketchpad-stack">
                 <div id="sketchpad">TBD</div>
 
@@ -186,6 +195,21 @@
 </div>
 
 
+
+<!-- Nails preview (ui/figures/figureNailPreview.js): the nail image under a ruler in inches.
+     The width is typed or set by dragging the handle at the drawing's right edge. -->
+<dialog id="nailPreviewDialog" aria-labelledby="nailPreviewTitle">
+  <div id="nailPreviewHead">
+    <strong id="nailPreviewTitle">Nails</strong>
+    <span id="nailPreviewCount"></span>
+    <label>Width <input id="nailPreviewWidth" type="number" min="0.5" step="0.25"> in</label>
+    <span id="nailPreviewHeight"></span>
+    <button id="nailPreviewSave" type="button">Save image for Snagit</button>
+    <button id="nailPreviewClose" type="button">Close</button>
+  </div>
+  <div id="nailPreviewNote"></div>
+  <div id="nailPreviewScroll"><canvas id="nailPreviewCanvas"></canvas></div>
+</dialog>
 
 <!-- Overlay Container (Help / Notes / Debug ONLY) -->
 <div id="overlayContainer" style="display:none;">

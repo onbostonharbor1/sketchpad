@@ -62,8 +62,8 @@ export function filterControlsByActiveGroups(controlItems, sourceInfo) {
   return controlItems.filter(item => {
     const def = schema[item.key];
     
-    // Controls without belongsToGroup are always visible
-    if (!def.belongsToGroup) return true;
+    // Controls without belongsToGroup are always visible (so is one the builder added, with no schema entry)
+    if (!def || !def.belongsToGroup) return true;
     
     // Controls with belongsToGroup are only visible if their group is active
     return activeGroups.has(def.belongsToGroup);

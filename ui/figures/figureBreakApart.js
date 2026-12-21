@@ -25,6 +25,7 @@ import { createOrJoinWeld } from "./figureWeldModel.js";
 import { addHandlePoint, deletePoint } from "./figurePoints.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { createNodes } from "/draw/createNodes.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 // The handle number of each end of a Parabola's arms (drawRegistry/fundamental/parabola.js, points order).
 const END_HANDLE = { line1_pt1: 0, line1_pt2: 1, line2_pt1: 3, line2_pt2: 4 };
@@ -70,7 +71,7 @@ export function breakApartLayer(tabId) {
   let wedges;
   if (["circularParabola","circularParabolaMulti"].includes(layer.id)) {
     try { wedges=makeWedges(ts,index); }
-    catch (error) { window.alert(error.message); return; }
+    catch (error) { showNotice(error.message); return; }
   }
   const pieces = wedges ? [] : breakApartPieces(instance);
   // Item 2 (13 December): an object with a centre gets its centre template (bisectors) as a guide layer, welded
@@ -130,7 +131,7 @@ export function breakApartLayer(tabId) {
       for (const w of figure.welds || []) {
         if (w.members.some((m) => m.layer === made[i])) {
           w.invisible = true;
-          w.locked    = true;      // item 7 (13 December): welds made by code are locked by default
+          w.pinned    = true;      // item 7 (13 December): welds made by code are pinned by default
         }
       }
     });

@@ -65,7 +65,8 @@ export function drawWeldMarks(tabState) {
     ctx.beginPath();
     if (toTemplate) ctx.rect(at.x - r * 0.85, at.y - r * 0.85, r * 1.7, r * 1.7);   // TP5: one-way
     else ctx.arc(at.x, at.y, r, 0, Math.PI * 2);
-    // Broken lock (SV1, 15 December): the solver could not meet this weld. Red, with a white bar across.
+    // Broken lock (SV1, 15 December; Barry's WL2): the solver could not meet this weld. Red, with an
+    // open padlock drawn on it in white.
     const broken = !weldIsMet(figure, weld, setting("solverTolerance"));
     ctx.fillStyle   = broken ? UNMET_COLOR : WELD_COLOR;
     ctx.fill();
@@ -73,13 +74,15 @@ export function drawWeldMarks(tabState) {
     ctx.strokeStyle = "white";
     ctx.stroke();
     if (broken) {
+      // The open padlock: its body, the left side of the shackle and the shackle's arch,
+      // and a short stroke at the right where the shackle has come open.
       ctx.beginPath();
-      ctx.rect(at.x-r*.5,at.y, r, r*.55);
-      ctx.moveTo(at.x-r*.36,at.y);
-      ctx.lineTo(at.x-r*.36,at.y-r*.3);
-      ctx.arc(at.x,at.y-r*.3,r*.36,Math.PI,2*Math.PI);
-      ctx.moveTo(at.x+r*.4,at.y-r*.16);
-      ctx.lineTo(at.x+r*.7,at.y-r*.4);
+      ctx.rect(at.x - r * 0.5, at.y, r, r * 0.55);                       // the body
+      ctx.moveTo(at.x - r * 0.36, at.y);
+      ctx.lineTo(at.x - r * 0.36, at.y - r * 0.3);                       // the shackle's left side
+      ctx.arc(at.x, at.y - r * 0.3, r * 0.36, Math.PI, 2 * Math.PI);      // its arch
+      ctx.moveTo(at.x + r * 0.4, at.y - r * 0.16);
+      ctx.lineTo(at.x + r * 0.7, at.y - r * 0.4);                         // sprung open
       ctx.lineWidth = 2;
       ctx.strokeStyle = "white";
       ctx.stroke();
@@ -87,12 +90,12 @@ export function drawWeldMarks(tabState) {
 
     // some(...) is true if the test holds for any member.
     if (weld.members.some((m) => m.n === tabState.selectedPoint)) {
-      // A broken hub can have several distinct member locations.
+      // A purple ring round each member's own point: a broken weld's members can be apart.
       for (const member of weld.members) {
-        const p = figure.points.find(point => point.n === member.n);
-        if (!p || !figure.layers[member.layer]?.visible) continue;
+        const memberPoint = figure.points.find(point => point.n === member.n);
+        if (!memberPoint || !figure.layers[member.layer]?.visible) continue;
         ctx.beginPath();
-        ctx.arc(p.x,p.y,r + SELECT_GAP + 3,0,Math.PI*2);
+        ctx.arc(memberPoint.x, memberPoint.y, r + SELECT_GAP + 3, 0, Math.PI * 2);
         ctx.strokeStyle = "#903ca6";
         ctx.stroke();
       }

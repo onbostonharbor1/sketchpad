@@ -63,6 +63,7 @@ import { archiveItem }               from "/ui/archiveItem.js";
 import { rebuildAllManifests }       from "/ui/rebuildSync.js";
 import { setting } from "/ui/settings.js";
 import { manifest } from "/ui/manifest.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 
 /* ------------------------------------------------------------
@@ -173,7 +174,7 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
   // A file that later versions could not read is worse than no file.
   const problems = checkFigureFormat(toSave);
   if (problems.length) {
-    window.alert("The figure was not saved: its data is not in the expected form.\n\n" + problems.slice(0, 8).join("\n"));
+    showNotice("The figure was not saved: its data is not in the expected form.\n\n" + problems.slice(0, 8).join("\n"));
     return false;
   }
 
@@ -185,15 +186,15 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
       reply = await nodeDispatch("saveFigure", { category, name, figure: toSave, overwrite: true, root });
     }
   } catch (err) {
-    window.alert("The figure was not saved.\n\n" + err.message);
+    showNotice("The figure was not saved.\n\n" + err.message);
     return false;
   }
   if (reply.status !== "ok") {
-    window.alert("The figure was not saved.\n\n" + (reply.message || reply.status));
+    showNotice("The figure was not saved.\n\n" + (reply.message || reply.status));
     return false;
   }
 
-  if (reply.metadataWarning) window.alert(reply.metadataWarning);
+  if (reply.metadataWarning) showNotice(reply.metadataWarning);
 
   // Save as template from a figure: the file is written, the figure itself
   // keeps its own name and place.
@@ -307,7 +308,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     if (problems.length) throw new Error(problems.slice(0,8).join("\n"));
   } catch (err) {
     reportError("Reading or validating " + source, err, "file:/" + source);
-    window.alert("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
+    showNotice("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
     return null;
   }
 
@@ -331,7 +332,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   } catch (err) {
     reportError("Rebuilding editor " + tabId + " for " + source, err, "file:/" + source);
     delete tabs[tabId];
-    window.alert("The file passed validation, but Sketchpad could not build the editor for " + category + "/" + fileName + ".\n\n" + err.message);
+    showNotice("The file passed validation, but Sketchpad could not build the editor for " + category + "/" + fileName + ".\n\n" + err.message);
     return null;
   }
 
@@ -427,7 +428,7 @@ export async function resetFigureTab(tabId) {
     const problems = checkFigureFormat(saved);
     if (problems.length) throw new Error(problems.slice(0,8).join("\n"));
   } catch (err) {
-    window.alert("Could not read the saved figure.\n\n" + err.message);
+    showNotice("Could not read the saved figure.\n\n" + err.message);
     return false;
   }
 
@@ -470,7 +471,7 @@ export async function archiveFigureTab(tabId) {
       showAlert: true
     });
   } catch (err) {
-    window.alert("Not archived.\n\n" + err.message);
+    showNotice("Not archived.\n\n" + err.message);
     return false;
   }
 

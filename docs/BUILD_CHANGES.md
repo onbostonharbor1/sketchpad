@@ -4,6 +4,25 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 507
+
+- Slider step keys: the raised-key style no longer pads them, so each arrow sits inside its small key. css/keys.css rewritten readably; !important kept only on the key's face.
+- Background guides: a Guides row in the object's controls (a closed fold of tick boxes, ui/controls/widgets/guidesWidget.js), no longer over the sliders. Drawn through drawLine with drawState.guide set, so they give no bounds, nails, template lines or steps, and Final mode leaves them out.
+- Crossing marks as before: a cross only where a right-click welds. Curve points show only with Show > Curve points ticked, as small hollow diamonds.
+- Lock Weld is now Pin weld (weld.pinned). The broken-weld notice names the open padlock it draws.
+- Containers: weld target none is the default again and is read as none (Barry, 17 December); the layer menu offers none, translate and full.
+- Weld tolerance default back to 1 px.
+- Catalogued figures are listed in Categories too, with a small diamond.
+- Draw X / Draw Y lookup removed from the control builder (the labels already read Width and Height).
+- Tutorials 7, 11 and 14 and the menuManager overview: Insert ... in place of Insert Object.
+- Figures left side in two rows: picture keys (Insert ..., Template..., Save with a red dot when unsaved, Undo, Redo, Copy, Nails), then a Show box (All, Points, Templates, Curve points).
+- Layer strip: names on unless the Names key at its top hides them; each row ends in four marks (shown, sealed, locked, in the nail image), each clickable. Lock, seal and output switches written once in figureLayers.js.
+- Zoom: limited to between the fitted size and 4×; the mouse wheel zooms about the pointer; space + drag pans (the Pan button is gone); each figure, and each tab, keeps its own view in uiState.canvasView.
+- No pop-up boxes: every alert is a message on the figure's notice line or in a new notice bar (ui/notice.js, #noticeBar). Trouble keeps a Tick; news goes at the next press.
+- Voronoi (Gallery > Generative): works out its own cells, so it needs no internet; Sites and Seed act at once; Evenness and Show sites added; every line through drawLine.
+- Nails preview: the nail image under a ruler in inches (24, longer when needed), its width typed or dragged; Save image for Snagit writes the picture at that width at 300 dots per inch and records 300 DPI in the file (ui/figures/figureNailPreview.js, #nailPreviewDialog).
+- House style in the files these changes touched: canvasView.js, keys.css, drawGuides.js, the category filter and Recent, slider typing and reset, the layer menu's rename and lock, crossing pairs and curve points, the two-weld follow.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 506
 
 - Rebuilt Ideabook 76, IMG_9402 and 318 from their individual reference pictures.

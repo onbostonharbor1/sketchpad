@@ -20,6 +20,7 @@
    ------------------------------------------------------------
 */
 
+import { layoutCanvasView } from "/ui/canvasView.js";
 import { debugLog } from "/ui/debugLog.js";
 import { reportError } from "/ui/errorReport.js";
 import { HomeTabSpec }     from "/ui/home/home.js";
@@ -156,6 +157,7 @@ async function activateTab(tab) {
   uiState.activeTab = tabKey;
   setActiveTab(tabKey);
   applyVisibility();      // S13: the regions as the state says, after the tab rebuilt them
+  layoutCanvasView();     // the zoom and position this tab (or this figure) had (ui/canvasView.js)
 }
 
 /* ============================================================

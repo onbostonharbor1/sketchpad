@@ -3,6 +3,7 @@
    RENDERER
    ============================================================ */
 
+import { setGuidesControl } from "../widgets/guidesWidget.js";
 import { expandSchema } from "../builders/conventions.js";
 import { WIDGET_TYPES } from "../shared/constants.js";
 import { labelText } from "../shared/helpers.js";
@@ -124,7 +125,8 @@ export function renderParameterControls(
     // -------------------------------------------------------
     // Lookup the schema definition for this specific parameter.
     // -------------------------------------------------------
-    const def = schemaSource[item.key];
+    // A control the builder added itself (the background guides) carries its own definition.
+    const def = schemaSource[item.key] || item.definition;
 
     // 18 December: a control with onlyWhen: "name" is shown only while the object has that parameter
     // (the Rectangular and Square boxes of a polygon made from a rectangle).
@@ -236,6 +238,11 @@ export function buildSingleControl(info, key, def, value, tabId) {
 
     case "select":
       setSelectControl(field, label, def, value, info, key, tabId);
+      break;
+
+    // Background guides (20 December): a list of tick boxes saved as params.guides.
+    case "guides":
+      setGuidesControl(field, label, def, value, info, key, tabId);
       break;
 
     case "button": {

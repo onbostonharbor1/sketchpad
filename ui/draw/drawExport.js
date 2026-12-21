@@ -9,6 +9,7 @@ import { nodeDispatch } from "/ui/nodeLayer.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
 import { rebuildAllManifests } from "/ui/rebuildSync.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 /*************************************************************
     createGalleryPatternPng(spec)
@@ -91,11 +92,12 @@ export async function createGalleryPatternPng(spec = {}) {
   await rebuildAllManifests();
 
   // 6. User Feedback
-  alert(
+  showNotice(
     "PNG and written: " +
     result.pngPath +
     "\nThumbnail: " +
-    result.thumbPath
+    result.thumbPath,
+    "news"
   );
 
   return result;
@@ -173,13 +175,14 @@ export async function createPatternScript(spec = {}) {
   // Rebuild the manifests so Patterns and Home pick up the new entry
   await rebuildAllManifests();
 
-  alert(
+  showNotice(
     "Pattern created:\n" +
     result.scriptPath +
     "\n\nThumbnail:\n" +
     result.thumbPath +
     "\n\nManifest:\n" +
-    result.manifestPath
+    result.manifestPath,
+    "news"
   );
 
   return result;

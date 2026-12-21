@@ -51,6 +51,7 @@ import {
   setDrawAction
 }                                                              from "./drawCommands.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 
 /* ============================================================
@@ -346,7 +347,7 @@ export async function showSecondaryOffcanvas(primaryId) {
     const list = await listSecondaries(primaryId);
 
     if (!list || list.length === 0) {
-      alert("No secondary objects found.");
+      showNotice("No secondary objects found.", "news");
       return;
     }
 
@@ -368,7 +369,7 @@ export async function showSecondaryOffcanvas(primaryId) {
 
   } catch (e) {
     console.error("showSecondaryOffcanvas error", e);
-    alert("Error loading secondaries.");
+    showNotice("Error loading secondaries.");
   }
 
 } // end showSecondaryOffcanvas
@@ -384,7 +385,7 @@ export async function loadSecondaryObjectInTab(primaryId, item, list, index) {
   const content = await loadSecondary(primaryId, item.path);
 
   if (!content) {
-    alert("Failed to load object data.");
+    showNotice("Failed to load object data.");
     return;
   }
 

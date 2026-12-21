@@ -485,6 +485,14 @@ function drawLine(arg1, arg2, arg3, arg4 = 1) {
     // space. Everything below uses the mapped points.
     // ------------------------------------------------------------
     checkClock();                       // time limit (drawState.js): throws once a drawing runs too long
+
+    // A background guide (draw/drawGuides.js) is only drawn: it adds no
+    // bounds, nail, template line or step, and Final mode leaves it out.
+    if (drawState.guide) {
+        if (drawState.final !== true) strokeLine(mapPoint(pt1), mapPoint(pt2), color, lineWidth);
+        return;
+    }
+
     noteBounds(pt1);
     noteBounds(pt2);
     pt1 = mapPoint(pt1);
@@ -535,6 +543,13 @@ function drawLine(arg1, arg2, arg3, arg4 = 1) {
     // ------------------------------------------------------------
     // Normal line drawing
     // ------------------------------------------------------------
+    strokeLine(pt1, pt2, color, lineWidth);
+
+} // end drawLine
+
+
+/* strokeLine: puts one line on the canvas, from pt1 to pt2 in canvas space. Only drawLine calls it. */
+function strokeLine(pt1, pt2, color, lineWidth) {
     ctx.save();
     ctx.beginPath();
     ctx.strokeStyle = color;
@@ -544,8 +559,7 @@ function drawLine(arg1, arg2, arg3, arg4 = 1) {
     ctx.stroke();
     ctx.closePath();
     ctx.restore();
-
-} // end drawLine
+} // end strokeLine
 
 
 

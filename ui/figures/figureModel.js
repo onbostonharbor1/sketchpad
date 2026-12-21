@@ -60,7 +60,8 @@
                         transform, sealed: true, figure: { ...a complete figure... } }
                     A wedge stores its breakup number and original centre in the parent.
                     The catalog flag belongs to the saved Figure.
-                    weldTarget: translate (also legacy none) or full for a two-point fit.
+                    weldTarget: none (the default: only its own sliders move it), translate, or
+                    full (move, turn and resize from two welds) (Barry, 17 December).
                     Optional name and locked belong to the layer, not its contents.
                     The embedded figure is a copy (Barry, 17 December). It
                     has its own layers, points, welds, drawOrder, nextPoint
@@ -445,7 +446,7 @@ export function checkFigureFormat(figure, depth = 0) {
       need(!used.has(m?.n), path + " repeated point");
       used.add(m?.n);
     });
-    need(w.locked === undefined || typeof w.locked === "boolean", "a weld's locked is not true or false");
+    need(w.pinned === undefined || typeof w.pinned === "boolean", "a weld's pinned is not true or false");
     need(w.invisible === undefined || typeof w.invisible === "boolean", "a weld's invisible is not true or false");
   }
   return problems;

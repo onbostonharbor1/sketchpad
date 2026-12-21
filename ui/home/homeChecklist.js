@@ -39,6 +39,7 @@ import { nodeDispatch }   from "/ui/nodeLayer.js";
 import { renderTickList } from "/ui/home/homeTickList.js";
 
 import { showElement } from "/ui/visibility.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 const FILE = "/home/checklist.md";
 const ITEM = /^- \[( |x|X)\] (.*)$/;
 const HEADING = /^## (.*)$/;
@@ -105,7 +106,7 @@ export async function renderHomeChecklist() {
     try {
       await nodeDispatch("writeChecklist", { text: newLines.join("\n") + "\n" });
     } catch (err) {
-      window.alert("The To Do list was not saved: " + err.message);
+      showNotice("The To Do list was not saved: " + err.message);
     }
     renderHomeChecklist();
   };

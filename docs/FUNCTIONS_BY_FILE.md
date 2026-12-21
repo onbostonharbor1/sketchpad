@@ -95,9 +95,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/drawGuides.js
 
-- `guideKinds` (line 28): List the construction lines supported by this object.
-- `drawGuides` (line 38): Stroke optional construction guides outside the stitch collection path.
-- `guideControls` (line 76): A single selection saves a string.
+- `ownGuideKinds` (line 46): the guides the object declares as its own macro controls, as [{ key, kind }].
+- `drawsOnARing` (line 58): true when the object's drawing has nodes on an ellipse, the shape guides are made from.
+- `guideKindsFor` (line 66): the guide kinds this object can be offered: none unless it draws on a ring; a kind the object already declares as its own control is not offered again.
+- `chosenKinds` (line 75): every guide kind switched on: the saved list (an older file may hold one name, not a list) and any of the object's own guide controls that are ticked.
+- `guideLine` (line 85): one grey guide line from a to b.
+- `drawGuides` (line 91): draws every guide the object has switched on, behind the object.
 
 ## draw/drawLinkedCircles.js
 
@@ -165,11 +168,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/drawState.js
 
-- `resetDrawStateForScript` (line 73): Puts drawState back to its starting values before a pattern or gallery script runs, so nothing one script leaves behind reaches the next: the point list (pts...
-- `resetCanvas` (line 89): Clears the bitmap and resets the context state.
-- `startClock` (line 175): the drawing named by what may run for drawState.timeLimit milliseconds from now.
-- `stopClock` (line 182): the drawing has finished; no limit applies until the next start.
-- `checkClock` (line 188): throws if the drawing has run past its deadline.
+- `resetDrawStateForScript` (line 77): Puts drawState back to its starting values before a pattern or gallery script runs, so nothing one script leaves behind reaches the next: the point list (pts...
+- `resetCanvas` (line 93): Clears the bitmap and resets the context state.
+- `startClock` (line 179): the drawing named by what may run for drawState.timeLimit milliseconds from now.
+- `stopClock` (line 186): the drawing has finished; no limit applies until the next start.
+- `checkClock` (line 192): throws if the drawing has run past its deadline.
 
 ## draw/drawTransform.js
 
@@ -215,22 +218,23 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `drawLinesWithin` (line 400): PURPOSE - Draw many straight line segments between points in an array.
 - `drawALine` (line 439): Defensive check: ensure line has valid structure
 - `drawLine` (line 451): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).
-- `rectangleCornersFromPair` (line 558): angle of its sides (degrees).
-- `midpoint` (line 571): the point half way between a and b.
-- `_m` (line 575): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).
-- `printCircNum` (line 581): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).
-- `printText` (line 600): text drawn at pt.
-- `printTitle` (line 622): sets the drawing's title (drawState.title).
-- `stitcher` (line 631):    returns an array of lines
-- `ptsOnLine` (line 657): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.
-- `ptsOnStraightLine` (line 666): --- base helper: straight interpolation ---
-- `deflectPoint` (line 678): the point distance away from origin in the direction angle (radians).
-- `getPreviousIndex` (line 724): the index before i in a ring of length items (0 wraps to the last).
-- `numbersToPoints` (line 771): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.
-- `comparePoints` (line 808): true when two points are the same to two decimal places.
-- `getLineEquation` (line 818): the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical).
-- `setPt` (line 833): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.
-- `drawPairs` (line 845): draw the lines a connector returned (draw/connectors.js).
+- `strokeLine` (line 552): puts one line on the canvas, from pt1 to pt2 in canvas space.
+- `rectangleCornersFromPair` (line 572): angle of its sides (degrees).
+- `midpoint` (line 585): the point half way between a and b.
+- `_m` (line 589): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).
+- `printCircNum` (line 595): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).
+- `printText` (line 614): text drawn at pt.
+- `printTitle` (line 636): sets the drawing's title (drawState.title).
+- `stitcher` (line 645):    returns an array of lines
+- `ptsOnLine` (line 671): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.
+- `ptsOnStraightLine` (line 680): --- base helper: straight interpolation ---
+- `deflectPoint` (line 692): the point distance away from origin in the direction angle (radians).
+- `getPreviousIndex` (line 738): the index before i in a ring of length items (0 wraps to the last).
+- `numbersToPoints` (line 785): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.
+- `comparePoints` (line 822): true when two points are the same to two decimal places.
+- `getLineEquation` (line 832): the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical).
+- `setPt` (line 847): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.
+- `drawPairs` (line 859): draw the lines a connector returned (draw/connectors.js).
 
 ## draw/drawVirtual.js
 
@@ -492,7 +496,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/archiveItem.js
 
-- `archiveItem` (line 29): Canonical call: await archiveItem({ payload: { manifestPath, filename },
+- `archiveItem` (line 30): Canonical call: await archiveItem({ payload: { manifestPath, filename },
 
 ## ui/canvasLayerManager.js
 
@@ -501,9 +505,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/canvasView.js
 
-- `installCanvasView` (line 3): Keep the canvas backing store and every overlay in logical pixels.
-- `layout` (line 11): Keep the display canvas and its overlays aligned at the current zoom.
-- `button` (line 21): Create a view command with a tooltip and a click handler.
+- `viewKey` (line 45): the key of the view now showing: the main tab, or the figure's own key in Figures.
+- `currentView` (line 52): the view of the tab now showing, made at the fitted size if it has none yet.
+- `fittedScale` (line 61): the scale at which the whole canvas fits in the space shown for it (never above 1).
+- `layoutCanvasView` (line 71): puts the current tab's zoom and position on the canvas stack.
+- `zoomAbout` (line 86): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
+- `zoomAboutCentre` (line 114): the − and + buttons zoom about the middle of the shown canvas.
+- `fitView` (line 121): back to the fitted size, not moved.
+- `typingInAField` (line 131): true when a key press belongs to a text field, so the space bar must type a space.
+- `installCanvasView` (line 139): wires the zoom buttons, the wheel and space-drag panning, once at start-up.
 
 ## ui/caption.js
 
@@ -511,13 +521,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/categories.js
 
-- `renderCategories` (line 66): Render an array of category frames into the specified target container.
-- `buildCategoryDescriptor` (line 293): Helper function to build a category descriptor array from a grouped data structure.
-- `setActiveItem` (line 319): Marks the clicked item as active within the rendered frame.
-- `buildCategoryFrameElement` (line 351): <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div>
-- `buildCategoryItemElement` (line 383): <div class="item">   <span>name</span>   [chevron icon if hasSubitems]
-- `clearCategoryFrame` (line 452): Utility: clear a category region entirely.
-- `buildCategoryFrame` (line 467): Utility: create outer #categories wrapper manually.
+- `renderCategories` (line 70): Render an array of category frames into the specified target container.
+- `applyFilter` (line 273): shows the items whose category and name hold the typed words, and the frames that keep any.
+- `itemId` (line 288): an item's lasting id, for Recent: its badge key (its file), else its category and name.
+- `readRecent` (line 294): the ids kept for a list, newest first; none when nothing is kept or storage is off.
+- `noteRecent` (line 305): puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.
+- `buildCategoryDescriptor` (line 354): Helper function to build a category descriptor array from a grouped data structure.
+- `setActiveItem` (line 380): Marks the clicked item as active within the rendered frame.
+- `buildCategoryFrameElement` (line 412): <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div>
+- `buildCategoryItemElement` (line 444): <div class="item">   <span>name</span>   [chevron icon if hasSubitems]
+- `clearCategoryFrame` (line 513): Utility: clear a category region entirely.
+- `buildCategoryFrame` (line 528): Utility: create outer #categories wrapper manually.
 
 ## ui/commandsButton.js
 
@@ -533,8 +547,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/builders/dataBuilder.js
 
-- `buildDrawParameterData` (line 9): Defensive guard: If the Draw tab is not initialized or no registry is active, there are no parameters to expose.
-- `buildScriptParameterData` (line 93): SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.
+- `buildDrawParameterData` (line 10): Defensive guard: If the Draw tab is not initialized or no registry is active, there are no parameters to expose.
+- `buildScriptParameterData` (line 120): SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.
 
 ## ui/controls/builders/groupFilter.js
 
@@ -542,7 +556,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/controlsCore.js
 
-- `buildParameterControls` (line 60): UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the
+- `buildParameterControls` (line 59): UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the
 
 ## ui/controls/rendering/rebuild.js
 
@@ -550,8 +564,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/rendering/renderer.js
 
-- `renderParameterControls` (line 26): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).
-- `buildSingleControl` (line 176): - Add a new case: "radio"
+- `renderParameterControls` (line 27): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).
+- `buildSingleControl` (line 178): - Add a new case: "radio"
 
 ## ui/controls/shared/helpers.js
 
@@ -582,13 +596,20 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `setColorControl` (line 18): a colour control (the browser's colour picker); a new colour sets the parameter and redraws.
 - `toHexColor` (line 51): Any CSS color text as "#rrggbb".
 
+## ui/controls/widgets/guidesWidget.js
+
+- `chosenList` (line 24): the kinds now ticked, read from the object's params.
+- `headingText` (line 30): the fold's heading: the guides that are on, or "none".
+- `setGuidesControl` (line 36): the Guides row: a closed fold of tick boxes, one per kind.
+
 ## ui/controls/widgets/hiddenWidget.js
 
 - `setHiddenControl` (line 6): controls/widgets/hiddenWidget.js HIDDEN WIDGET
 
 ## ui/controls/widgets/numberWidget.js
 
-- `setNumberControl` (line 22): -- Build the input ----------------------------------------
+- `numberInput` (line 23): Share number field styling and native range constraints with slider edits.
+- `setNumberControl` (line 34): Bind a standalone numeric field to its parameter.
 
 ## ui/controls/widgets/radioWidget.js
 
@@ -596,14 +617,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/widgets/rangeWidget.js
 
-- `setRangeControlUnified` (line 15): a slider, either with a header row (rangeHeader) or the plain kind.
-- `setRangeHeaderControl` (line 48): DESCRIPTION Alternate range control UI: - header line: "Label: <value>"
-- `clampValue` (line 111): v kept within the slider's range.
-- `applyValue` (line 120): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
-- `setRangeControl` (line 204): a slider with its minimum, maximum and current value shown.
-- `clampValue` (line 246): v kept within the slider's range.
-- `applyValue` (line 255): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
-- `makeEditable` (line 344): Dispatch through the slider so unit conversion, redraw and undo stay shared.
+- `setRangeControlUnified` (line 16): a slider, either with a header row (rangeHeader) or the plain kind.
+- `setRangeHeaderControl` (line 49): DESCRIPTION Alternate range control UI: - header line: "Label: <value>"
+- `clampValue` (line 112): v kept within the slider's range.
+- `applyValue` (line 121): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
+- `setRangeControl` (line 205): a slider with its minimum, maximum and current value shown.
+- `clampValue` (line 247): v kept within the slider's range.
+- `applyValue` (line 256): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
+- `makeEditable` (line 347): (no comment)
 
 ## ui/controls/widgets/selectWidget.js
 
@@ -623,7 +644,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `debugLogOn` (line 27): Check whether the session is collecting diagnostics.
 - `setDebugLog` (line 32): Enable or disable diagnostic collection for this session.
 - `debugLog` (line 38): Queue a diagnostic and evaluate lazy messages only when logging is enabled.
-- `flushDebugLog` (line 48): Send accumulated diagnostic messages to the log writer.
+- `flushDebugLog` (line 51): Send accumulated diagnostic messages to the log writer.
 
 ## ui/draw/draw.js
 
@@ -634,20 +655,20 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawActions.js
 
-- `createPngFromActiveDrawObject` (line 34): saves the canvas as a PNG in the Gallery (Save as PNG).
-- `createPatternFromActiveDrawObject` (line 60): writes the open Draw object, with its present settings, as a pattern script (Save as Pattern).
-- `copyActiveDrawObject` (line 94): opens a copy of the open object in a new subtab, with the same settings (Copy Object).
-- `resetActiveDrawObject` (line 141): puts the open object's settings back to its defaults (Reset Parameters).
-- `saveActiveDrawObjectAsSecondary` (line 196): Secondary Object Commands
-- `saveActiveSecondaryObject` (line 237): saves the open saved-settings object (a secondary) with its present settings.
-- `archiveActiveSecondaryObject` (line 278): moves the open saved-settings object to its archive folder, after asking.
-- `deleteActiveSecondaryObject` (line 301): deletes the open saved-settings object for good, after asking: its file, picture and list entry.
+- `createPngFromActiveDrawObject` (line 35): saves the canvas as a PNG in the Gallery (Save as PNG).
+- `createPatternFromActiveDrawObject` (line 61): writes the open Draw object, with its present settings, as a pattern script (Save as Pattern).
+- `copyActiveDrawObject` (line 95): opens a copy of the open object in a new subtab, with the same settings (Copy Object).
+- `resetActiveDrawObject` (line 142): puts the open object's settings back to its defaults (Reset Parameters).
+- `saveActiveDrawObjectAsSecondary` (line 197): Secondary Object Commands
+- `saveActiveSecondaryObject` (line 238): saves the open saved-settings object (a secondary) with its present settings.
+- `archiveActiveSecondaryObject` (line 279): moves the open saved-settings object to its archive folder, after asking.
+- `deleteActiveSecondaryObject` (line 302): deletes the open saved-settings object for good, after asking: its file, picture and list entry.
 
 ## ui/draw/drawAnimate.js
 
-- `frameValues` (line 63): count values from "from" to "to", one per frame, each on one of the slider's steps (def: { min, max, step }) and inside its range.
-- `drawFrame` (line 80): one frame (overrides { key: value }) into the overlay's canvas, then the open object drawn again on the shared canvas.
-- `openAnimatePanel` (line 104): Open animation controls for the active Draw object.
+- `frameValues` (line 64): count values from "from" to "to", one per frame, each on one of the slider's steps (def: { min, max, step }) and inside its range.
+- `drawFrame` (line 81): one frame (overrides { key: value }) into the overlay's canvas, then the open object drawn again on the shared canvas.
+- `openAnimatePanel` (line 105): Open animation controls for the active Draw object.
 
 ## ui/draw/drawCategories.js
 
@@ -659,20 +680,20 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/draw/drawCommands.js
 
 - `openRegistryKey` (line 37): the registry key of the object open in Draw, or null.
-- `panelMenuContext` (line 55): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
-- `wireDrawCommandsButton` (line 67): the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js).
-- `editDrawObjectManifest` (line 120): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
-- `setDrawCaption` (line 161): Builds the full caption bar for a draw object tab.
-- `getDrawCaptionMenuItems` (line 193): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
-- `clearDrawCaption` (line 281): empties the caption bar.
-- `setDrawAction` (line 293): No-op placeholder -- parameter controls are injected directly by the draw object's own init()/render().
+- `panelMenuContext` (line 56): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
+- `wireDrawCommandsButton` (line 68): the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js).
+- `editDrawObjectManifest` (line 121): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
+- `setDrawCaption` (line 162): Builds the full caption bar for a draw object tab.
+- `getDrawCaptionMenuItems` (line 194): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
+- `clearDrawCaption` (line 282): empties the caption bar.
+- `setDrawAction` (line 294): No-op placeholder -- parameter controls are injected directly by the draw object's own init()/render().
 
 ## ui/draw/drawExport.js
 
-- `createGalleryPatternPng` (line 52): UI worker for "Create PNG" (Draw tab).
-- `createPatternScript` (line 117): UI worker for Draw command "Create Pattern".
-- `madeLine` (line 196): "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time.
-- `createPatternScriptTextFromDrawRegistry` (line 225): Produces a Patterns-style script file: Example: export function runPattern() { const s = {...}
+- `createGalleryPatternPng` (line 53): UI worker for "Create PNG" (Draw tab).
+- `createPatternScript` (line 119): UI worker for Draw command "Create Pattern".
+- `madeLine` (line 199): "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time.
+- `createPatternScriptTextFromDrawRegistry` (line 228): Produces a Patterns-style script file: Example: export function runPattern() { const s = {...}
 
 ## ui/draw/drawInstance.js
 
@@ -682,16 +703,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawNav.js
 
-- `setDrawSubtabs` (line 66): builds the Draw subtab bar: Categories, then a subtab for each open object.
-- `addDrawSubtab` (line 99): opens an object in its own subtab (or switches to it if already open) and draws it.
-- `deleteTab` (line 179): closes an object's subtab and shows its neighbour.
-- `switchTab` (line 201): makes a subtab the active one and draws what it holds.
-- `markTabDirty` (line 242): marks a subtab as changed since it was opened (a mark on its label).
-- `markTabClean` (line 262): clears a subtab's changed mark.
-- `validateOpenSecondaryTabs` (line 280): closes any open saved-settings subtab whose file has gone (archived or deleted).
-- `updateSecondariesDiscovery` (line 327): asks the service which objects have saved settings, so their category entries can say so.
-- `showSecondaryOffcanvas` (line 343): the side panel listing an object's saved settings; choosing one opens it.
-- `loadSecondaryObjectInTab` (line 382): reads one saved setting and opens it in a subtab as a copy of its object with those settings.
+- `setDrawSubtabs` (line 67): builds the Draw subtab bar: Categories, then a subtab for each open object.
+- `addDrawSubtab` (line 100): opens an object in its own subtab (or switches to it if already open) and draws it.
+- `deleteTab` (line 180): closes an object's subtab and shows its neighbour.
+- `switchTab` (line 202): makes a subtab the active one and draws what it holds.
+- `markTabDirty` (line 243): marks a subtab as changed since it was opened (a mark on its label).
+- `markTabClean` (line 263): clears a subtab's changed mark.
+- `validateOpenSecondaryTabs` (line 281): closes any open saved-settings subtab whose file has gone (archived or deleted).
+- `updateSecondariesDiscovery` (line 328): asks the service which objects have saved settings, so their category entries can say so.
+- `showSecondaryOffcanvas` (line 344): the side panel listing an object's saved settings; choosing one opens it.
+- `loadSecondaryObjectInTab` (line 383): reads one saved setting and opens it in a subtab as a copy of its object with those settings.
 
 ## ui/draw/drawNotes.js
 
@@ -719,14 +740,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawSweep.js
 
-- `sweepableSettings` (line 47): The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.
-- `asStored` (line 61): Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
-- `sweepValues` (line 70): count values evenly across from..to, each on one of the slider's steps.
-- `sweepPictures` (line 88): One picture (a data URL) per value, of the open object with key set to it.
-- `sweepGrid` (line 97): A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across).
-- `parseValueList` (line 106): A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.
-- `pictureOf` (line 113): One picture of the open object with some settings changed (overrides is { key: value, ...
-- `openSweepPanel` (line 139): The side panel: setting, from, to, how many, Sweep.
+- `sweepableSettings` (line 48): The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.
+- `asStored` (line 62): Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
+- `sweepValues` (line 71): count values evenly across from..to, each on one of the slider's steps.
+- `sweepPictures` (line 89): One picture (a data URL) per value, of the open object with key set to it.
+- `sweepGrid` (line 98): A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across).
+- `parseValueList` (line 107): A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.
+- `pictureOf` (line 114): One picture of the open object with some settings changed (overrides is { key: value, ...
+- `openSweepPanel` (line 140): The side panel: setting, from, to, how many, Sweep.
 
 ## ui/draw/drawTabState.js
 
@@ -790,12 +811,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureBreakApart.js
 
-- `canBreakApart` (line 39): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).
-- `breakApartLayer` (line 60): Replaces the active layer's object with its pieces (Phase 7c).
-- `groupUnits` (line 146): group (layer.group, the same set that Ctrl+click and the template groups use), so the unit moves, turns and stretches as one, and the layer strip shows it on...
-- `weldUnits` (line 168): move).
-- `endsOf` (line 188): Extract the endpoints that can be matched during piece insertion.
-- `handleNumber` (line 203): layer.
+- `canBreakApart` (line 41): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).
+- `breakApartLayer` (line 62): Replaces the active layer's object with its pieces (Phase 7c).
+- `groupUnits` (line 149): group (layer.group, the same set that Ctrl+click and the template groups use), so the unit moves, turns and stretches as one, and the layer strip shows it on...
+- `weldUnits` (line 171): move).
+- `endsOf` (line 191): Extract the endpoints that can be matched during piece insertion.
+- `handleNumber` (line 206): layer.
 
 ## ui/figures/figureCentroid.js
 
@@ -816,11 +837,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureCompare.js
 
-- `capture` (line 9): Render a detached Figure in a temporary tab and release the tab even on failure.
-- `restoreSelection` (line 14): Dirty-state snapshots intentionally omit selections at every level.
-- `compareFigures` (line 34): Overlay two rendered snapshots while preserving the live drawing and history.
-- `paint` (line 54): Composite the two snapshots in the selected order and opacity.
-- `load` (line 64): Render the chosen comparison drawing and refresh the overlay.
+- `capture` (line 14): Render a detached Figure in a temporary tab and release the tab even on failure.
+- `restoreSelection` (line 19): Dirty-state snapshots intentionally omit selections at every level.
+- `compareFigures` (line 39): Overlay two rendered snapshots while preserving the live drawing and history.
+- `paint` (line 57): Composite the two snapshots in the selected order and opacity.
+- `load` (line 67): Render the chosen comparison drawing and refresh the overlay.
 
 ## ui/figures/figureContainers.js
 
@@ -844,9 +865,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figureEditors.js
 
 - `enterContainer` (line 44): editing.
-- `leaveContainer` (line 71): back into the container it came from, and the outer figure is shown again with its own undo stacks.
-- `editorDepth` (line 93): Count open parent editors above the active document.
-- `prepareRootForSave` (line 104): Refresh from the deepest edited child outward, exactly as on Leave.
+- `leaveContainer` (line 72): back into the container it came from, and the outer figure is shown again with its own undo stacks.
+- `editorDepth` (line 95): Count open parent editors above the active document.
+- `prepareRootForSave` (line 106): Refresh from the deepest edited child outward, exactly as on Leave.
 
 ## ui/figures/figureFrameSlide.js
 
@@ -856,19 +877,22 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureImage.js
 
-- `includedLayers` (line 58): The layers whose nails go into the image, by index.
-- `groupBySpot` (line 69): Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group.
-- `nailsOf` (line 88): { source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".
-- `nailImage` (line 120): The nails drawn on a new canvas (not the page's), scaled so the longer side of the nails' box fills IMAGE_SIZE() less the margins.
-- `templateSegments` (line 174): templates draw, in canvas space, [{ a, b }] (TP8).
-- `collect` (line 177): A nested template uses the same composed canvas coordinates as the nails.
-- `saveNailImage` (line 210): downloads the picture as <figure name>.png.
+- `includedLayers` (line 70): The layers whose nails go into the image, by index.
+- `groupBySpot` (line 81): Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group.
+- `nailsOf` (line 100): { source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".
+- `nailBox` (line 126): the box round a list of points, { minX, minY, maxX, maxY, spanX, spanY }.
+- `nailImage` (line 150): The nails drawn on a new canvas (not the page's).
+- `templateSegments` (line 212): templates draw, in canvas space, [{ a, b }] (TP8).
+- `collect` (line 215): A nested template uses the same composed canvas coordinates as the nails.
+- `crc32` (line 255): the checksum PNG chunks carry.
+- `withDotsPerInch` (line 266): the PNG's bytes with a pHYs chunk saying dotsPerInch.
+- `saveNailImage` (line 288): downloads the picture as <figure name>.png.
 
 ## ui/figures/figureInsertFigure.js
 
-- `openInsertFigure` (line 31): Categories tab's own renderer (renderCategories, ui/categories.js), so the cards, pictures or names, and the scrolling match the Categories tab.
-- `savedFigureGroups` (line 62): the saved figures by category, from the figures manifests: [ { category, figures: [ { title, path, category } ] }, ...
-- `insertSavedFigure` (line 83): fetches a saved figure file and inserts a copy of it as a container.
+- `openInsertFigure` (line 32): Categories tab's own renderer (renderCategories, ui/categories.js), so the cards, pictures or names, and the scrolling match the Categories tab.
+- `savedFigureGroups` (line 63): the saved figures by category, from the figures manifests: [ { category, figures: [ { title, path, category } ] }, ...
+- `insertSavedFigure` (line 84): fetches a saved figure file and inserts a copy of it as a container.
 
 ## ui/figures/figureInsertPanel.js
 
@@ -878,58 +902,83 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureLayerMenu.js
 
-- `getLayerMenuItems` (line 48): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
-- `openLayerMenu` (line 167): opens the layer menu at anchor.
+- `getLayerMenuItems` (line 47): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
+- `renameLayerInStrip` (line 186): the layer's row in the strip becomes a text box holding its name.
+- `openLayerMenu` (line 220): opens the layer menu at anchor.
 
 ## ui/figures/figureLayerPanel.js
 
-- `renderLayerPanel` (line 57): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `textColorOn` (line 317): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 334): Fills the "Layer N .
+- `renderLayerPanel` (line 60): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
+- `containerPath` (line 337): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
+- `namesKey` (line 360): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
+- `stateMark` (line 381): one small mark at the end of a layer's row.
+- `stateMarks` (line 405): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
+- `textColorOn` (line 435): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 452): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
-- `listInsertableObjects` (line 119): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.
-- `insertableGroups` (line 141): The insertable objects in groups, for the Insert ...
-- `insertLayer` (line 175): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
-- `insertContainer` (line 255): Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).
-- `wireInstance` (line 292): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
-- `rebuildInstances` (line 370): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
-- `offsetParams` (line 409): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
-- `selectLayer` (line 443): Makes a layer active (a click on its number in the strip).
-- `deleteLayer` (line 478): Deletes the active layer.
-- `setLayerVisible` (line 517): The Show checkbox in the caption bar.
-- `convertRectangleToPolygon` (line 553): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
+- `listInsertableObjects` (line 123): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.
+- `insertableGroups` (line 145): The insertable objects in groups, for the Insert ...
+- `insertLayer` (line 179): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
+- `insertContainer` (line 259): Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).
+- `wireInstance` (line 296): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
+- `rebuildInstances` (line 374): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 413): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 447): Makes a layer active (a click on its number in the strip).
+- `duplicateLayer` (line 471): A copy is independent of the source group, welds and layer lock.
+- `deleteLayer` (line 515): Deletes the active layer.
+- `setLayerVisible` (line 556): The Show checkbox in the caption bar.
+- `toggleLayerLocked` (line 596): a locked layer cannot be edited, chosen for its handles or moved by welds.
+- `toggleLayerSealed` (line 611): a sealed template's shape is fixed; it moves only by its own sliders.
+- `toggleLayerInOutput` (line 625): whether a stitch layer's nails go into the nail image.
+- `convertRectangleToPolygon` (line 639): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
 
 ## ui/figures/figureMagic.js
 
-- `polyline` (line 65): The arm as a list of canvas points.
-- `chosenLayerCrossings` (line 81): Every place where a line of the chosen layer crosses a line of another usable layer (figureNails.js layersTopFirst), guides left out: [{ x, y }].
-- `figureKey` (line 121): A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose...
-- `crossingMarksStale` (line 136): True when the marks kept for this figure no longer match it, so a redraw on the mouse's release has something to show.
-- `crossingPair` (line 151): workOutMarks(tabId) One mark for each crossing of the chosen layer: { x, y, ok }.
-- `envelopeMarks` (line 169): Strict interior intersections of adjacent strings.
-- `workOutMarks` (line 190): Compute crossing indicators for the current layer and visible geometry.
-- `drawCrossingMarks` (line 226): The crossing marks of the chosen layer, on the main canvas: a ring with a cross where a right-click welds, a hollow ring where it would not.
+- `polyline` (line 71): The arm as a list of canvas points.
+- `chosenLayerCrossings` (line 87): Every place where a line of the chosen layer crosses a line of another usable layer (figureNails.js layersTopFirst), guides left out: [{ x, y }].
+- `figureKey` (line 127): A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose...
+- `crossingMarksStale` (line 142): True when the marks kept for this figure no longer match it, so a redraw on the mouse's release has something to show.
+- `crossingPair` (line 156): The two lines that cross at this crossing, as the arm and the fraction along it where each meets it: [{ layer, arm, f, x, y }, ...].
+- `envelopeMarks` (line 184): The curve points of the chosen layer: where each stitch crosses the next stitch of the same fan, strictly inside both (ends that only touch and parallel stit...
+- `workOutMarks` (line 221): One mark for each crossing of the chosen layer: { x, y, ok }.
+- `drawCrossingMarks` (line 261): The crossing marks of the chosen layer, on the main canvas: a ring with a cross where a right-click welds, a hollow ring where it would not.
 
 ## ui/figures/figureModel.js
 
-- `createEmptyFigure` (line 113): A new, empty figure.
-- `snapshotOfFigure` (line 134): The figure as text, for telling whether it changed since it was last saved or opened.
-- `rootFigureOf` (line 145): figure written into the container it came from.
-- `hasUnsavedChanges` (line 160): True when closing this figure subtab would lose work.
-- `nextUntitledName` (line 171): Smallest "Untitled N" not used by an open figure tab.
-- `nextFigureTabId` (line 186): Smallest "tab-figure-N" id not used in the tabs object.
-- `newLayerFields` (line 199): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).
-- `groupOf` (line 227): layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it has none; deleted ones left out.
-- `isTemplateLayer` (line 235): Recognise template roles independently of the layer's visibility.
-- `letterName` (line 240): Convert a template index to its alphabetic layer label.
-- `nextTemplateLetter` (line 247): The lowest letter not held by a template layer that still exists.
-- `layerLabel` (line 255): Choose the displayed layer number or template letter.
-- `checkDepth` (line 273): Count enclosing containers from zero and reject an overdeep document before editing.
-- `upgradeFigureV1` (line 279): Upgrade legacy layer data recursively after checking the nesting limit.
-- `outputsNails` (line 310): Editing visibility is independent of fabrication, even inside a container.
-- `checkFigureFormat` (line 323): every problem found in a figure's data, as sentences (empty when sound); used when a figure file is opened.
+- `createEmptyFigure` (line 114): A new, empty figure.
+- `snapshotOfFigure` (line 135): The figure as text, for telling whether it changed since it was last saved or opened.
+- `rootFigureOf` (line 146): figure written into the container it came from.
+- `hasUnsavedChanges` (line 161): True when closing this figure subtab would lose work.
+- `nextUntitledName` (line 172): Smallest "Untitled N" not used by an open figure tab.
+- `nextFigureTabId` (line 187): Smallest "tab-figure-N" id not used in the tabs object.
+- `newLayerFields` (line 200): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).
+- `groupOf` (line 228): layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it has none; deleted ones left out.
+- `isTemplateLayer` (line 236): Recognise template roles independently of the layer's visibility.
+- `letterName` (line 241): Convert a template index to its alphabetic layer label.
+- `nextTemplateLetter` (line 248): The lowest letter not held by a template layer that still exists.
+- `layerLabel` (line 256): Choose the displayed layer number or template letter.
+- `checkDepth` (line 274): Count enclosing containers from zero and reject an overdeep document before editing.
+- `upgradeFigureV1` (line 280): Upgrade legacy layer data recursively after checking the nesting limit.
+- `outputsNails` (line 316): Editing visibility is independent of fabrication, even inside a container.
+- `checkFigureFormat` (line 329): every problem found in a figure's data, as sentences (empty when sound); used when a figure file is opened.
+
+## ui/figures/figureNailPreview.js
+
+- `preview` (line 43): the preview's working state (uiState.figures.nailPreview).
+- `marginInches` (line 49): the white margin round the nails in the saved picture, in inches.
+- `heightInches` (line 55): the drawing's height for a width, keeping its proportions.
+- `rulerLength` (line 62): the ruler's length in whole inches: 24, or longer when the drawing is set wider.
+- `pixelsPerInch` (line 69): how many preview canvas pixels make an inch.
+- `drawingLeft` (line 77): the preview x of the leftmost nail, which is also the ruler's 0: the width is measured from the leftmost nail to the rightmost.
+- `drawRuler` (line 84): the ruler band: a line with a tick every quarter inch, longer at the half and the inch, and the inch numbers (every inch, or every second inch when they woul...
+- `drawPreview` (line 113): the ruler, the outline of the saved picture, the nails as dots and the drag handle, at the width now chosen.
+- `setWidth` (line 161): a new width, from typing or dragging.
+- `canvasPoint` (line 173): where a pointer event falls on the preview canvas, in canvas pixels.
+- `saveAtWidth` (line 184): makes the picture at the chosen width at 300 dots per inch and downloads it.
+- `wireDialog` (line 204): the dialog's buttons, width field and drag handle, wired once.
+- `openNailPreview` (line 243): collects the figure's nails and shows them under the ruler.
 
 ## ui/figures/figureNails.js
 
@@ -946,35 +995,35 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figurePointer.js
 
-- `showWeldNotice` (line 126): A note in the caption bar (a weld made or refused, a move refused, what is selected).
-- `isErrorNote` (line 152): Recognise failure messages that need attention after a pointer action.
-- `clearNoticeOnNextPress` (line 159): Listeners are added once per note and removed when they fire.
-- `ensureWeldNotice` (line 178): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
-- `coords` (line 197): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
-- `clientSpot` (line 206): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
-- `onTheCanvas` (line 211): True when the event is over the drawing canvas, not a panel or menu.
-- `xformOf` (line 216): Return the layer transform used for pointer coordinate conversion.
-- `handleAt` (line 221): The handle of the layer within the interactor's grab distance of (x, y), or -1.
-- `otherLayerHandleAt` (line 236): The first layer other than the chosen one, top first, with a handle at (x, y).
-- `sameGroup` (line 248): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
-- `handleSpot` (line 254): The canvas spot of handle h of a layer.
-- `weldNames` (line 259): "layers 1, 3, a": the layers of a weld, by their strip labels.
-- `weldIsFree` (line 267): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
-- `lineChoices` (line 287): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
-- `bestStep` (line 312): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
-- `dragGroup` (line 328): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `wedgeAt` (line 349): Find the nearest draggable wedge within the pointer radius.
-- `dragWedge` (line 368): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `wedgeFirstLayers` (line 408): Index the first layer of each wedge for coordinated movement.
-- `slideOfLayer` (line 416): Project a wedge's displacement onto its slide direction.
-- `moveWedgeWelded` (line 424): pieces are welded to each other at several points, so following the welds moved each piece once per weld (three times here, 17 December); the pieces are move...
-- `moveAlong` (line 440): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 459): Delete on a selected green point or weld.
-- `stepSelected` (line 481): an arrow key on a selected green point or weld.
-- `selectPoint` (line 494): selects a green point or weld and says so in the caption.
-- `markNail` (line 507): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `activateFigureInput` (line 529): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 772): removes every listener with one abort, and the plus.
+- `showWeldNotice` (line 129): A note in the caption bar (a weld made or refused, a move refused, what is selected).
+- `isErrorNote` (line 155): Recognise failure messages that need attention after a pointer action.
+- `clearNoticeOnNextPress` (line 162): Listeners are added once per note and removed when they fire.
+- `ensureWeldNotice` (line 181): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 200): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 209): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 214): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 219): Return the layer transform used for pointer coordinate conversion.
+- `handleAt` (line 224): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 239): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 251): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `handleSpot` (line 257): The canvas spot of handle h of a layer.
+- `weldNames` (line 262): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 270): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 290): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 315): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 331): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `wedgeAt` (line 352): Find the nearest draggable wedge within the pointer radius.
+- `dragWedge` (line 371): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `wedgeFirstLayers` (line 411): Index the first layer of each wedge for coordinated movement.
+- `slideOfLayer` (line 419): Project a wedge's displacement onto its slide direction.
+- `moveWedgeWelded` (line 427): pieces are welded to each other at several points, so following the welds moved each piece once per weld (three times here, 17 December); the pieces are move...
+- `moveAlong` (line 443): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 462): Delete on a selected green point or weld.
+- `stepSelected` (line 484): an arrow key on a selected green point or weld.
+- `selectPoint` (line 497): selects a green point or weld and says so in the caption.
+- `markNail` (line 510): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `activateFigureInput` (line 532): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 794): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -1011,10 +1060,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureTemplateCatalog.js
 
-- `loadTemplateCatalog` (line 57): The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
-- `saveAsTemplate` (line 76): Asks for a category and a name and saves this figure into the catalog.
-- `insertCatalogTemplate` (line 99): Copies the template's layers, points and welds into the figure as one template group (see the header).
-- `canInsertLayer` (line 186): with its figure in it, or an object the registry has (guides and artifacts are registered first).
+- `loadTemplateCatalog` (line 59): The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
+- `saveAsTemplate` (line 78): Asks for a category and a name and saves this figure into the catalog.
+- `insertCatalogTemplate` (line 101): Copies the template's layers, points and welds into the figure as one template group (see the header).
+- `canInsertLayer` (line 200): with its figure in it, or an object the registry has (guides and artifacts are registered first).
 
 ## ui/figures/figureTemplatePanel.js
 
@@ -1024,11 +1073,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureTemplates.js
 
-- `registerTemplates` (line 191): adds the template objects to the draw registry (for Figures only).
-- `isTemplate` (line 200): true for a template object.
-- `boxOfFigure` (line 207): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.
-- `insertTemplate` (line 230): choice is a value from TEMPLATE_CHOICES.
-- `rulerText` (line 306): "Ruler: 300 px" for a ruler layer, else "".
+- `registerTemplates` (line 192): adds the template objects to the draw registry (for Figures only).
+- `isTemplate` (line 201): true for a template object.
+- `boxOfFigure` (line 208): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.
+- `insertTemplate` (line 231): choice is a value from TEMPLATE_CHOICES.
+- `rulerText` (line 307): "Ruler: 300 px" for a ruler layer, else "".
 
 ## ui/figures/figureUndo.js
 
@@ -1041,23 +1090,24 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `canUndo` (line 130): canUndo / canRedo: whether there is a step to take (the caption menu greys the items).
 - `canRedo` (line 134): Check the current Figure's shared history for a redo step.
 - `putBack` (line 140): makes `figure` the subtab's figure and shows it, keeping the current name and category.
-- `undoFigure` (line 159): Undo: the figure now goes to future, the last copy in past comes back.
-- `redoFigure` (line 165): Restore the next Figure snapshot through the shared undo mechanism.
-- `activateUndoKeys` (line 179): Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).
-- `deactivateUndoKeys` (line 189): Retain the tab teardown hook for the shared undo keyboard handler.
+- `undoFigure` (line 162): Undo: the figure now goes to future, the last copy in past comes back.
+- `redoFigure` (line 168): Restore the next Figure snapshot through the shared undo mechanism.
+- `activateUndoKeys` (line 182): Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).
+- `deactivateUndoKeys` (line 192): Retain the tab teardown hook for the shared undo keyboard handler.
 
 ## ui/figures/figureWedges.js
 
-- `makeWedges` (line 8): Build all sealed sectors before appending any layers to the parent.
-- `appendWedges` (line 33): Append atomically under the caller's undo step.
-- `siblings` (line 43): Select surviving wedges from the same breakup across all its copies.
-- `resizeWedges` (line 49): The pivot is the original assembly centre in parent coordinates, even after an individual piece has been translated or rotated.
+- `nextBreakupNumber` (line 8): Reserve a number above every current or previously issued family.
+- `makeWedges` (line 17): Prepare every sector before committing the allocation in appendWedges.
+- `appendWedges` (line 43): Append atomically under the caller's undo step.
+- `siblings` (line 54): Select surviving wedges from the same breakup across all its copies.
+- `resizeWedges` (line 60): The pivot is the original assembly centre in parent coordinates, even after an individual piece has been translated or rotated.
 
 ## ui/figures/figureWeldMarks.js
 
 - `drawWeldMarks` (line 50): One disc per weld, at its first member's spot (all of a whole weld's members are there).
-- `showPlus` (line 117): The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.
-- `clearPlus` (line 137): Clear the temporary weld indicator from the nodes overlay.
+- `showPlus` (line 120): The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.
+- `clearPlus` (line 140): Clear the temporary weld indicator from the nodes overlay.
 
 ## ui/figures/figureWeldModel.js
 
@@ -1084,39 +1134,40 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `weldSpotsOnLayer` (line 141): layer: each weld member on the layer, at its handle or at the end of its arm.
 - `handlesMovedWith` (line 158): j's spot moves together when a weld sits on that spot (a corner shared by two arms, welded); otherwise handle j moves alone (19 December: the parabola's arms).
 - `writeTargets` (line 170): { layer, h, x, y } in canvas spots, produced by planPlace or the solver.
-- `armHolds` (line 207): and the middle of a straight arm.
-- `bendPlan` (line 255): arm so its nail i lands on the canvas spot at.
-- `planPlace` (line 291): canvas spot (x, y).
-- `magicTargets` (line 307): move by the drag, so the side keeps its length and angle (19 December, worklist item 1).
-- `weldedSpots` (line 334): Snapshot welded positions before applying movement constraints.
-- `snapshotWeldMembers` (line 350): one layer, or on each of a list of layers, taken before a change.
-- `attachedToFrame` (line 379): point.
-- `frameMates` (line 390): frames (sealed templates).
-- `followLinePair` (line 404): Two distinct anchors on a following Line determine its translation, rotation and scale together.
-- `rideDelta` (line 418): needs (within a pixel), or null when they need different moves, as a stretch or a resize does.
-- `buildModel` (line 438): welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 458): tabState.brokenKeys (weldKey) for the broken-lock mark.
-- `weldsBox` (line 471): Check whether this point belongs to a weld on a container box.
-- `settle` (line 477): Propagate a drag through connected layers while respecting protected geometry.
-- `settleAndRecord` (line 574): that this change broke (not broken before it).
-- `translateWholeLayer` (line 584): body by a canvas amount (its transform), for Rigid.
-- `propagateAfterChange` (line 596): layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 634): figure to put back, and the welds already apart.
-- `followOrStop` (line 644): the welds follow.
-- `weldDragStep` (line 655): disc).
-- `movesAsWhole` (line 691): layer as a whole.
-- `declaresWhole` (line 708): Check for an object-specific whole-layer movement rule.
-- `weldGrabMember` (line 719): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
-- `handlesAtPoint` (line 730): at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 748): its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 770): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 780): would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 790): cannot bend, or "" if it can.
-- `heldElsewhere` (line 806): in some other weld than the point's own.
-- `handleCanvasDelta` (line 821): canvas, from its object-space place before a step to after it.
-- `trialState` (line 834): a move can change.
-- `restoreTrial` (line 845): Roll back a trial movement before trying another constraint solution.
-- `moveDiscOnto` (line 870): onto the spot (x, y).
+- `armHolds` (line 208): and the middle of a straight arm.
+- `bendPlan` (line 256): arm so its nail i lands on the canvas spot at.
+- `planPlace` (line 292): canvas spot (x, y).
+- `magicTargets` (line 309): move by the drag, so the side keeps its length and angle (19 December, worklist item 1).
+- `weldedSpots` (line 336): Snapshot welded positions before applying movement constraints.
+- `snapshotWeldMembers` (line 352): one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 381): point.
+- `frameMates` (line 392): frames (sealed templates).
+- `followAnchorPair` (line 408): points follows them with one fitted move: shift, turn and resize together (fitMap).
+- `rideDelta` (line 426): needs within the configured weld tolerance, or null for a stretch or resize.
+- `weldMovesContainer` (line 445): true when a weld from outside may move this container: its weld target is translate or full.
+- `buildModel` (line 453): welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 478): tabState.brokenKeys (weldKey) for the broken-lock mark.
+- `weldsBox` (line 490): (no comment)
+- `settle` (line 496): Propagate a drag through connected layers while respecting protected geometry.
+- `settleAndRecord` (line 595): that this change broke (not broken before it).
+- `translateWholeLayer` (line 607): body by a canvas amount (its transform), for Rigid.
+- `propagateAfterChange` (line 619): layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 656): figure to put back, and the welds already apart.
+- `followOrStop` (line 666): the welds follow.
+- `weldDragStep` (line 677): disc).
+- `movesAsWhole` (line 713): layer as a whole.
+- `declaresWhole` (line 730): Check for an object-specific whole-layer movement rule.
+- `weldGrabMember` (line 741): weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
+- `handlesAtPoint` (line 752): at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 770): its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 792): canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 802): would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 812): cannot bend, or "" if it can.
+- `heldElsewhere` (line 828): in some other weld than the point's own.
+- `handleCanvasDelta` (line 843): canvas, from its object-space place before a step to after it.
+- `trialState` (line 856): a move can change.
+- `restoreTrial` (line 867): Roll back a trial movement before trying another constraint solution.
+- `moveDiscOnto` (line 892): onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
@@ -1127,68 +1178,70 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `bendingNail` (line 211): for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...
 - `joinWithinObject` (line 248): S39 (Barry, 6 December: joining two points of the same object is true for all objects).
 - `weldAtClick` (line 327): The right-click action (see the header).
-- `shortOfNails` (line 481): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.
-- `refusalFor` (line 495): why every way of making the weld failed.
-- `discOnHandle` (line 521): A point on handle h of the layer, found or made.
-- `findDropTarget` (line 561): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
-- `hasWeldTargetNear` (line 585): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
-- `travellingHandles` (line 596): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
-- `weldHandleDrop` (line 625): Called when a drag of handle h of layer layerIndex ends (see the header).
-- `makeBoxPointNear` (line 697): If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
+- `shortOfNails` (line 482): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.
+- `refusalFor` (line 496): why every way of making the weld failed.
+- `discOnHandle` (line 522): A point on handle h of the layer, found or made.
+- `findDropTarget` (line 562): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
+- `hasWeldTargetNear` (line 586): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
+- `travellingHandles` (line 597): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
+- `weldHandleDrop` (line 626): Called when a drag of handle h of layer layerIndex ends (see the header).
+- `makeBoxPointNear` (line 698): If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
 
 ## ui/figures/figures.js
 
-- `initFiguresTab` (line 139): Called every time the Figures tab is shown.
-- `consumeLaunchIfForFigures` (line 206): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `setFiguresAction` (line 277): Builds the Figures controls in the permanent #button div, under the Commands button, in this order: Show All checkbox      (figure subtabs only)
-- `setFiguresText` (line 395): The #text region holds the category list.
-- `setFiguresSketchpad` (line 403): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `initFiguresTab` (line 140): Called every time the Figures tab is shown.
+- `consumeLaunchIfForFigures` (line 207): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `toolKey` (line 296): one small key of the tool row, with its picture, its tooltip and the name a screen reader says.
+- `showTickBox` (line 315): one labelled tick box of the Show group.
+- `setFiguresAction` (line 328): builds the tool row, the Show group and Create Figure under the Commands button.
+- `setFiguresText` (line 390): The #text region holds the category list.
+- `setFiguresSketchpad` (line 398): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
-- `addDocumentTools` (line 80): Use the same handlers as Commands and the caption menu.
-- `previewNails` (line 96): Preview and download the very same canvas, even for a nondeterministic object.
-- `wireFiguresCommandsButton` (line 117): Bind the Commands button to the active Figures subtab.
-- `figuresPanelHtml` (line 137): the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template...
-- `wireFiguresPanelButtons` (line 159): the Save, Save As..., Save as template...
-- `editFigureManifest` (line 188): <figures or templates>/<category>/manifest.json, matched by file name.
-- `editingSettingsHtml` (line 230): the Editing section of the Commands panel, filled with the current values.
-- `wireEditingSettings` (line 246): writes each Editing value through as it changes.
-- `setFiguresCaption` (line 281): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed
-- `getFiguresCaptionMenuItems` (line 307): Returns the menu as an array of items.
+- `runDocumentTool` (line 73): one of the document keys of the tool row (Save, Undo, Redo, Copy, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.
+- `wireFiguresCommandsButton` (line 98): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...
+- `figuresPanelHtml` (line 118): the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template...
+- `wireFiguresPanelButtons` (line 140): the Save, Save As..., Save as template...
+- `editFigureManifest` (line 169): <figures or templates>/<category>/manifest.json, matched by file name.
+- `editingSettingsHtml` (line 211): the Editing section of the Commands panel, filled with the current values.
+- `wireEditingSettings` (line 227): writes each Editing value through as it changes.
+- `setFiguresCaption` (line 262): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed
+- `getFiguresCaptionMenuItems` (line 288): Returns the menu as an array of items.
 
 ## ui/figures/figuresDisplay.js
 
-- `loadFiguresCategories` (line 54): Load the requested category view and ignore superseded responses.
+- `loadFiguresCategories` (line 55): Load the requested category view and ignore superseded responses.
 
 ## ui/figures/figuresNav.js
 
-- `setFiguresSubtabs` (line 85): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
-- `renderSubtabs` (line 119): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 208): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
-- `updateFigureButtons` (line 292): The left command area.
-- `setSeePoints` (line 368): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
-- `switchToCategories` (line 384): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 425): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 463): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 491): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `setFiguresSubtabs` (line 86): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
+- `renderSubtabs` (line 120): Rebuilds the whole bar from uiState.figures.tabs.
+- `addCaptionTools` (line 209): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
+- `updateFigureButtons` (line 293): The left command area.
+- `updateSaveKey` (line 361): the Save key of the tool row carries a red dot while the figure has unsaved changes.
+- `setSeePoints` (line 381): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 397): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 438): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 477): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 505): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
-- `saveFigureTab` (line 73): Save.
-- `libraryOf` (line 88): opened from the template catalog (TP10), else "figures".
-- `saveFigureTo` (line 96): asking before a file of that name is replaced.
-- `saveFigureAs` (line 107): Asks for a category and a name, then saves.
-- `templateCategories` (line 131): the template catalog's categories (folders), for the prompt.
-- `storeRectanglePairs` (line 151): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.
-- `sendSave` (line 159): Write the Figure to the selected library with the requested replacement policy.
-- `writeFigureThumbnail` (line 233): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
-- `openSavedFigure` (line 274): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
-- `ensureFigureThumbnail` (line 350): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
-- `isSavedFigure` (line 367): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
-- `copyFigureTab` (line 378): Opens a copy of the figure in a new subtab.
-- `resetFigureTab` (line 411): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
-- `archiveFigureTab` (line 453): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
+- `saveFigureTab` (line 74): Save.
+- `libraryOf` (line 89): opened from the template catalog (TP10), else "figures".
+- `saveFigureTo` (line 97): asking before a file of that name is replaced.
+- `saveFigureAs` (line 108): Asks for a category and a name, then saves.
+- `templateCategories` (line 132): the template catalog's categories (folders), for the prompt.
+- `storeRectanglePairs` (line 152): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.
+- `sendSave` (line 160): Write the Figure to the selected library with the requested replacement policy.
+- `writeFigureThumbnail` (line 234): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
+- `openSavedFigure` (line 275): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
+- `ensureFigureThumbnail` (line 353): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
+- `isSavedFigure` (line 370): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
+- `copyFigureTab` (line 381): Opens a copy of the figure in a new subtab.
+- `resetFigureTab` (line 414): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
+- `archiveFigureTab` (line 456): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
 
 ## ui/figures/figuresState.js
 
@@ -1231,17 +1284,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/gallery/galleryResults.js
 
-- `showGalleryResultsImages` (line 58): shows one picture of a category, from startIndex, with Prev and Next.
-- `showGalleryResultsScripts` (line 115): runs one script of a category on the canvas, with Prev and Next.
-- `showPrevGalleryItem` (line 152): shows the item before the current one (the first wraps to the last).
-- `showNextGalleryItem` (line 183): shows the item after the current one (the last wraps to the first).
-- `showGalleryImage` (line 213): puts one picture in #text.
-- `showGalleryScript` (line 241): loads and runs one gallery script, with its controls.
-- `ideabookScriptName` (line 297): The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (& , # ? % + ;) replaced by "_".
-- `ideabookScriptPath` (line 302): The app path of an image's hint script (it may not exist).
-- `ideabookHasScript` (line 310): True if the image has a hint script.
-- `toggleIdeabookScript` (line 326): Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.
-- `normalizeGalleryEntryPath` (line 374): an entry's file as a path from the project root.
+- `showGalleryResultsImages` (line 60): shows one picture of a category, from startIndex, with Prev and Next.
+- `showGalleryResultsScripts` (line 117): runs one script of a category on the canvas, with Prev and Next.
+- `showPrevGalleryItem` (line 154): shows the item before the current one (the first wraps to the last).
+- `showNextGalleryItem` (line 185): shows the item after the current one (the last wraps to the first).
+- `showGalleryImage` (line 215): puts one picture in #text.
+- `showGalleryScript` (line 243): loads and runs one gallery script, with its controls.
+- `ideabookScriptName` (line 299): The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (& , # ? % + ;) replaced by "_".
+- `ideabookScriptPath` (line 304): The app path of an image's hint script (it may not exist).
+- `ideabookHasScript` (line 312): True if the image has a hint script.
+- `toggleIdeabookScript` (line 328): Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.
+- `normalizeGalleryEntryPath` (line 384): an entry's file as a path from the project root.
 
 ## ui/gallery/galleryState.js
 
@@ -1298,9 +1351,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/homeChecklist.js
 
-- `parseChecklist` (line 51): the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...
-- `addChecklistLine` (line 68): a copy of lines with "- [ ] text" added as the last item of the "Added Items" section.
-- `renderHomeChecklist` (line 91): read the file, show the list, and wire the changes.
+- `parseChecklist` (line 52): the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...
+- `addChecklistLine` (line 69): a copy of lines with "- [ ] text" added as the last item of the "Added Items" section.
+- `renderHomeChecklist` (line 92): read the file, show the list, and wire the changes.
 
 ## ui/home/homeCommands.js
 
@@ -1316,13 +1369,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/homeHelp.js
 
-- `reflectionFileName` (line 54): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.
-- `setEditButton` (line 64): Edit is open for every page but a Build Document.
-- `topicNode` (line 75): one page in the tree.
-- `topicsOf` (line 81): the topics of one help folder, A to Z by title.
-- `treeData` (line 94): the jsTree nodes.
-- `showPage` (line 113): load one help page into the right pane (its <body> only).
-- `renderHomeHelp` (line 127): the buttons, the tree and the page pane, side by side.
+- `reflectionFileName` (line 55): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.
+- `setEditButton` (line 65): Edit is open for every page but a Build Document.
+- `topicNode` (line 76): one page in the tree.
+- `topicsOf` (line 82): the topics of one help folder, A to Z by title.
+- `treeData` (line 95): the jsTree nodes.
+- `showPage` (line 114): load one help page into the right pane (its <body> only).
+- `renderHomeHelp` (line 128): the buttons, the tree and the page pane, side by side.
 
 ## ui/home/homeManifest.js
 
@@ -1453,6 +1506,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `extractHeaderNotes` (line 20): the header comment at the top of a file's text, for the Notes popup.
 - `reflowNotes` (line 73): Header notes are hard-wrapped for the editor.
+
+## ui/notice.js
+
+- `figureShowing` (line 30): true when Figures is the tab and a figure (not Categories) is showing.
+- `clearBar` (line 37): empties and hides the notice bar.
+- `clearBarOnNextPress` (line 47): news goes at the next mouse press or key press.
+- `showNotice` (line 61): shows one message on the figure's notice line, or in the notice bar.
 
 ## ui/offcanvas.js
 
@@ -1590,17 +1650,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/setUI.js
 
-- `setActiveTab` (line 58): Helpers
-- `mapTabIdToKey` (line 69): a tab button's id as the tab's name ("draw-tab" gives "draw").
-- `applyTheme` (line 82): sets the page's colour theme for the tab.
-- `restoreTab` (line 108): Lifecycle: Restore & Init
-- `initTab` (line 118): clears the page and starts a tab (restored true after a rebuild).
-- `activateTab` (line 131): shows a tab by the decision order: needsUpdate, then init; else saved, then restore; else init.
-- `setUI` (line 174): switches tab; a newer click replaces one still waiting, and switches run one at a time.
-- `activateWithReport` (line 189): Stage names the step that was running if something throws, so a failure at startup says where, not just what.
-- `runSetUI` (line 203): the work of one tab switch, noting each stage so a failure can say where it stopped.
-- `handleTabChange` (line 240): --- Tab Handling Logic ---
-- `onDomContentLoaded` (line 256): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.
+- `setActiveTab` (line 59): Helpers
+- `mapTabIdToKey` (line 70): a tab button's id as the tab's name ("draw-tab" gives "draw").
+- `applyTheme` (line 83): sets the page's colour theme for the tab.
+- `restoreTab` (line 109): Lifecycle: Restore & Init
+- `initTab` (line 119): clears the page and starts a tab (restored true after a rebuild).
+- `activateTab` (line 132): shows a tab by the decision order: needsUpdate, then init; else saved, then restore; else init.
+- `setUI` (line 176): switches tab; a newer click replaces one still waiting, and switches run one at a time.
+- `activateWithReport` (line 191): Stage names the step that was running if something throws, so a failure at startup says where, not just what.
+- `runSetUI` (line 205): the work of one tab switch, noting each stage so a failure can say where it stopped.
+- `handleTabChange` (line 242): --- Tab Handling Logic ---
+- `onDomContentLoaded` (line 258): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.
 
 ## ui/settings.js
 
@@ -1699,11 +1759,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/utilities/utilitiesArtifacts.js
 
-- `showArtifactList` (line 46): a card of the built-in artifacts, a picture each, and the catalog cards.
-- `showArtifact` (line 75): one artifact on the canvas, with its controls and handles.
-- `editArtifact` (line 124): layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).
-- `showCatalogTemplate` (line 139): One template of the catalog: its picture, and Edit and Archive.
-- `editCatalogTemplate` (line 169): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
+- `showArtifactList` (line 47): a card of the built-in artifacts, a picture each, and the catalog cards.
+- `showArtifact` (line 76): one artifact on the canvas, with its controls and handles.
+- `editArtifact` (line 125): layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).
+- `showCatalogTemplate` (line 140): One template of the catalog: its picture, and Edit and Archive.
+- `editCatalogTemplate` (line 170): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
 
 ## ui/utilities/utilitiesCommands.js
 

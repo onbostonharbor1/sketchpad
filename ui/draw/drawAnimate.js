@@ -46,6 +46,7 @@ import { rememberDrawStep }   from "/ui/draw/drawUndo.js";
 import { overlayManager }     from "/ui/overlay.js";
 import { showElement }        from "/ui/visibility.js";
 import { setting } from "/ui/settings.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 const FRAME_PX   = 800;     // the overlay's picture, pixels across (shown as large as the overlay allows)
 const RATE_MIN   = 0.2;     // seconds per frame, fastest
@@ -106,7 +107,7 @@ export function openAnimatePanel() {
   const info  = uiState.draw.tabs[tabId];
   if (!info || info.type !== "object") return;
   const settings = sweepableSettings(info);
-  if (!settings.length) { window.alert("This object has no slider settings to animate."); return; }
+  if (!settings.length) { showNotice("This object has no slider settings to animate."); return; }
 
   const options = settings.map((x) => "<option value='" + x.key + "'>" + x.label + "</option>").join("");
   // Laid out as the Ideabook hint scripts' overlay (galleryResults.js): a large

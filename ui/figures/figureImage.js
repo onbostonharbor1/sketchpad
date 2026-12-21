@@ -1,6 +1,3 @@
-import { embeddedInstances, mapOfTransform } from "./figureContainers.js";
-import { mapTransform } from "/draw/drawTransform.js";
-import { outputsNails } from "./figureModel.js";
 /* figureImage.js
    ============================================================
    Figures Tab -- the nail image for Snagit
@@ -34,24 +31,39 @@ import { outputsNails } from "./figureModel.js";
    Figures, the guides' and templates' lines go into the picture too, thin
    and grey, under the nails (templateSegments). They are not nails.
 
+   Set size (20 December): the Nails preview (figureNailPreview.js) can
+   ask for the picture at a chosen width in inches. nailImage then scales
+   the nails so their spread is that many inches at DOTS_PER_INCH, and
+   the downloaded PNG records the same dots per inch, so Snagit prints it
+   at true size.
+
    Exports:
+     DOTS_PER_INCH            300
+     NAIL_COLOURS             the crosshair colours, in turn
      includedLayers(figure)
      nailsOf(tabState)
-     nailImage(tabState)    the picture, as a canvas
-     saveNailImage(tabId)   downloads it
+     nailBox(nails)           the box round the nails (canvas px)
+     nailImage(tabState, options)   the picture, as a canvas
+     saveNailImage(tabId, preview, dotsPerInch)   downloads it
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
 import { redrawFigure } from "./figureDraw.js";
+import { embeddedInstances, mapOfTransform } from "./figureContainers.js";
+import { mapTransform } from "/draw/drawTransform.js";
+import { outputsNails } from "./figureModel.js";
 import { setting } from "/ui/settings.js";
 import { drawState } from "/draw/drawState.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 const SAME_SPOT_PX = 0.5;     // closer than this (canvas px): the same nail
 const IMAGE_SIZE   = () => setting("imageSize");    // pixels on the picture's longer side  // Utilities > Settings (S11); default 4000
 const MARGIN_PX    = () => setting("imageMargin");     // white round the nails, in picture pixels  // Utilities > Settings (S11); default 120
 const ARM_PX       = () => setting("crosshairArm");      // half the width of a crosshair  // Utilities > Settings (S11); default 14
 const LINE_PX      = () => setting("crosshairLine");       // the crosshair's line width  // Utilities > Settings (S11); default 2
-const NAIL_COLOURS = ["#d00000", "#008000", "#ff8c00", "#0040ff", "#d4b000"];
+export const NAIL_COLOURS  = ["#d00000", "#008000", "#ff8c00", "#0040ff", "#d4b000"];
+export const DOTS_PER_INCH = 300;     // the picture at a set size, and the number written into its file
+const MAX_PIXELS = 64000000;          // larger pictures are refused (64 megapixels)
 
 
 // The layers whose nails go into the image, by index.
@@ -110,58 +122,84 @@ export function nailsOf(tabState, { fresh = true } = {}) {
 } // end nailsOf
 
 
+/* nailBox: the box round a list of points, { minX, minY, maxX, maxY, spanX, spanY }. */
+export function nailBox(points) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const point of points) {
+    if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) throw new Error("A nail has no proper position.");
+    minX = Math.min(minX, point.x);
+    minY = Math.min(minY, point.y);
+    maxX = Math.max(maxX, point.x);
+    maxY = Math.max(maxY, point.y);
+  }
+  return { minX, minY, maxX, maxY, spanX: maxX - minX, spanY: maxY - minY };
+} // end nailBox
+
+
 /* ============================================================
-   nailImage(tabState)
+   nailImage(tabState, options)
    ------------------------------------------------------------
-   The nails drawn on a new canvas (not the page's), scaled so the
-   longer side of the nails' box fills IMAGE_SIZE() less the margins.
-   Returns { canvas, nails } or null when there are no nails.
+   The nails drawn on a new canvas (not the page's). Returns
+   { canvas, nails } or null when there are no nails.
+   The scale (picture pixels per canvas pixel):
+     options.zoom given: that (the Nails preview's chosen width);
+     otherwise: the longer side of the nails' box fills IMAGE_SIZE()
+     less the margins.
+   Template lines go in, thin and grey, when Show Templates is ticked.
    ============================================================ */
-export function nailImage(tabState) {
+export function nailImage(tabState, options = {}) {
   const { nails } = nailsOf(tabState);
   if (!nails.length) return null;
   const segments = tabState.showTemplates ? templateSegments(tabState) : [];
+  const segmentEnds = segments.flatMap(segment => [segment.a, segment.b]);
+  const box = nailBox([...nails, ...segmentEnds]);
 
-  const ends = segments.flatMap((s) => [s.a, s.b]);
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const list of [nails,ends]) for (const p of list) {
-    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) throw new Error("Invalid output coordinates");
-    minX = Math.min(minX,p.x); minY = Math.min(minY,p.y);
-    maxX = Math.max(maxX,p.x); maxY = Math.max(maxY,p.y);
-  }
-  const spanX = maxX - minX, spanY = maxY - minY;
-  const room  = IMAGE_SIZE() - 2 * MARGIN_PX();
-  if (room <= 0 || MARGIN_PX() < ARM_PX() + LINE_PX()/2) {
+  const margin = MARGIN_PX();
+  const room   = IMAGE_SIZE() - 2 * margin;
+  if (room <= 0 || margin < ARM_PX() + LINE_PX() / 2) {
     throw new Error("In Settings, leave room for each crosshair and keep the margin below half the picture size.");
   }
-  const zoom  = Math.max(spanX, spanY) > 0 ? room / Math.max(spanX, spanY) : 1;   // one nail: no zoom
+  const longerSide = Math.max(box.spanX, box.spanY);
+  const zoom = options.zoom ?? (longerSide > 0 ? room / longerSide : 1);   // one nail: no zoom
 
-  const pixels = Math.round(spanX*zoom + 2*MARGIN_PX()) * Math.round(spanY*zoom + 2*MARGIN_PX());
-  if (!Number.isFinite(pixels) || pixels > 64000000) throw new Error("Choose a smaller picture size (64 megapixel limit).");
-  const canvas = document.createElement("canvas");
-  canvas.width  = Math.round(spanX * zoom + 2 * MARGIN_PX());
-  canvas.height = Math.round(spanY * zoom + 2 * MARGIN_PX());
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  // The template lines first, so the nails sit on top.
-  ctx.strokeStyle = "#b0b0b0";
-  ctx.lineWidth = 1;
-  const at = (p) => ({ x: (p.x - minX) * zoom + MARGIN_PX(), y: (p.y - minY) * zoom + MARGIN_PX() });
-  for (const s of segments) {
-    const a = at(s.a), b = at(s.b);
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  const width  = Math.round(box.spanX * zoom + 2 * margin);
+  const height = Math.round(box.spanY * zoom + 2 * margin);
+  if (!Number.isFinite(width * height) || width * height > MAX_PIXELS) {
+    throw new Error("The picture would be " + width + " × " + height + " pixels, over the 64 megapixel limit. Choose a smaller size.");
   }
-  ctx.lineWidth = LINE_PX();
 
+  const canvas = document.createElement("canvas");
+  canvas.width  = width;
+  canvas.height = height;
+  const pen = canvas.getContext("2d");
+  pen.fillStyle = "#ffffff";
+  pen.fillRect(0, 0, width, height);
+
+  // A canvas position on the picture.
+  const onPicture = (point) => ({ x: (point.x - box.minX) * zoom + margin, y: (point.y - box.minY) * zoom + margin });
+
+  // The template lines first, so the nails sit on top.
+  pen.strokeStyle = "#b0b0b0";
+  pen.lineWidth = 1;
+  for (const segment of segments) {
+    const a = onPicture(segment.a), b = onPicture(segment.b);
+    pen.beginPath();
+    pen.moveTo(a.x, a.y);
+    pen.lineTo(b.x, b.y);
+    pen.stroke();
+  }
+
+  // Each nail a crosshair, the colours in turn.
+  pen.lineWidth = LINE_PX();
   nails.forEach((nail, i) => {
-    const x = (nail.x - minX) * zoom + MARGIN_PX();
-    const y = (nail.y - minY) * zoom + MARGIN_PX();
-    ctx.strokeStyle = NAIL_COLOURS[i % NAIL_COLOURS.length];
-    ctx.beginPath();
-    ctx.moveTo(x - ARM_PX(), y); ctx.lineTo(x + ARM_PX(), y);
-    ctx.moveTo(x, y - ARM_PX()); ctx.lineTo(x, y + ARM_PX());
-    ctx.stroke();
+    const { x, y } = onPicture(nail);
+    pen.strokeStyle = NAIL_COLOURS[i % NAIL_COLOURS.length];
+    pen.beginPath();
+    pen.moveTo(x - ARM_PX(), y);
+    pen.lineTo(x + ARM_PX(), y);
+    pen.moveTo(x, y - ARM_PX());
+    pen.lineTo(x, y + ARM_PX());
+    pen.stroke();
   });
   return { canvas, nails: nails.length };
 } // end nailImage
@@ -205,19 +243,63 @@ export function templateSegments(tabState) {
 } // end templateSegments
 
 
-/* saveNailImage: downloads the picture as <figure name>.png. Returns the
-   picture's { canvas, nails }, or null. */
-export function saveNailImage(tabId, preview = null) {
-  const ts = uiState.figures.tabs[tabId];
-  if (!ts || !ts.figure) return null;
+/* ------------------------------------------------------------
+   PNG dots per inch
+   A PNG records its print resolution in a "pHYs" chunk: pixels per metre
+   across and down, then 1 (the unit is the metre). A canvas never writes
+   one, so it is put in after the IHDR chunk, which always comes first.
+   Every chunk ends with a CRC-32 checksum of its type and data.
+   ------------------------------------------------------------ */
+
+/* crc32: the checksum PNG chunks carry. */
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+} // end crc32
+
+
+/* withDotsPerInch: the PNG's bytes with a pHYs chunk saying dotsPerInch. */
+function withDotsPerInch(pngBytes, dotsPerInch) {
+  const perMetre = Math.round(dotsPerInch / 0.0254);
+  const chunk = new Uint8Array(4 + 4 + 9 + 4);              // length, type, data, checksum
+  const view  = new DataView(chunk.buffer);
+  view.setUint32(0, 9);                                      // the data is 9 bytes
+  chunk.set([0x70, 0x48, 0x59, 0x73], 4);                    // "pHYs"
+  view.setUint32(8, perMetre);                               // across
+  view.setUint32(12, perMetre);                              // down
+  chunk[16] = 1;                                             // per metre
+  view.setUint32(17, crc32(chunk.subarray(4, 17)));
+  const endOfHeader = 8 + 4 + 4 + 13 + 4;                    // signature, then the IHDR chunk
+  const out = new Uint8Array(pngBytes.length + chunk.length);
+  out.set(pngBytes.subarray(0, endOfHeader), 0);
+  out.set(chunk, endOfHeader);
+  out.set(pngBytes.subarray(endOfHeader), endOfHeader + chunk.length);
+  return out;
+} // end withDotsPerInch
+
+
+/* saveNailImage: downloads the picture as <figure name>.png. preview: a picture already made
+   (the Nails preview's), else one is made at the Settings size. dotsPerInch: written into the
+   file when given, so the picture prints at the size chosen. Returns { canvas, nails }, or null. */
+export function saveNailImage(tabId, preview = null, dotsPerInch = null) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return null;
   let image;
-  try { image = preview || nailImage(ts); }
-  catch (err) { window.alert("No image saved. " + err.message); return null; }
-  if (!image) { window.alert("The figure has no nails: no stitches on layers that go into the image."); return null; }
-  image.canvas.toBlob((blob) => {
+  try { image = preview || nailImage(tabState); }
+  catch (err) { showNotice("No image saved. " + err.message); return null; }
+  if (!image) { showNotice("No image saved: no stitches on layers that go into the image."); return null; }
+
+  const fileName = (tabState.figure.name || "figure").replace(/[^A-Za-z0-9 _-]/g, "_") + ".png";
+  image.canvas.toBlob(async (blob) => {
+    let bytes = new Uint8Array(await blob.arrayBuffer());
+    if (dotsPerInch) bytes = withDotsPerInch(bytes, dotsPerInch);
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = (ts.figure.name || "figure").replace(/[^A-Za-z0-9 _-]/g, "_") + ".png";
+    link.href = URL.createObjectURL(new Blob([bytes], { type: "image/png" }));
+    link.download = fileName;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }, "image/png");

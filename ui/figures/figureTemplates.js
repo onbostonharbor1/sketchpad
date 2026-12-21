@@ -42,6 +42,7 @@ import { insertLayer, selectLayer, setLayerVisible } from "./figureLayers.js";
 import { ARTIFACTS } from "/utilities/artifacts/artifacts.js";
 import { alignmentGrid } from "./alignmentGrid.js";
 import { insertCatalogTemplate } from "./figureTemplateCatalog.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 const GUIDE_COLOR = "#8a8a8a";
 
@@ -259,7 +260,7 @@ export function insertTemplate(tabId, choice) {
     const key = choice.slice("artifact:".length);
     if (key === "boundingBox") {
       const box = boxOfFigure(ts);
-      if (!box) { window.alert("Nothing is drawn yet, so there is no bounding box."); return -1; }
+      if (!box) { showNotice("Nothing is drawn yet, so there is no bounding box."); return -1; }
       insertLayer(tabId, "templateRectangle", { params: { points: [
         { x: box.minX, y: box.minY }, { x: box.maxX, y: box.minY }, { x: box.maxX, y: box.maxY }, { x: box.minX, y: box.maxY }] } });
       return f.layers.length - 1;
@@ -270,7 +271,7 @@ export function insertTemplate(tabId, choice) {
 
   if (choice === "boundingBox") {
     const box = boxOfFigure(ts);
-    if (!box) { window.alert("Nothing is drawn yet, so there is no bounding box."); return -1; }
+    if (!box) { showNotice("Nothing is drawn yet, so there is no bounding box."); return -1; }
     insertLayer(tabId, "guideRectangle", {
       params: { corner1: { x: box.minX, y: box.minY }, corner2: { x: box.maxX, y: box.maxY },
                 points: [{ x: box.minX, y: box.minY }, { x: box.maxX, y: box.maxY }] },

@@ -24,6 +24,7 @@ import { loadFiguresCategories }         from "./figuresDisplay.js";
 import { manifest }                     from "/ui/manifest.js";
 import { reportError }                  from "/ui/errorReport.js";
 import { insertContainer }              from "./figureLayers.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 /* openInsertFigure(tabId): the Insert Figure side panel. The saved figures are drawn by the
    Categories tab's own renderer (renderCategories, ui/categories.js), so the cards, pictures or
@@ -89,8 +90,8 @@ async function insertSavedFigure(tabId, category, path, title) {
     if (!Array.isArray(source?.layers)) throw new Error("the file is not a figure");
   } catch (err) {
     reportError("Inserting container " + category + "/" + path, err, "file:/figures/" + category + "/" + path);
-    window.alert("Could not insert " + category + "/" + path + ".\n\n" + err.message);
+    showNotice("Could not insert " + category + "/" + path + ".\n\n" + err.message);
     return;
   }
-  try { insertContainer(tabId, source, title); } catch (err) { window.alert(err.message); }
+  try { insertContainer(tabId, source, title); } catch (err) { showNotice(err.message); }
 } // end insertSavedFigure

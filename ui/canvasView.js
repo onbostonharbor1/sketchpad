@@ -1,63 +1,198 @@
-// Keep the canvas backing store and every overlay in logical pixels.
-// Existing interactors invert the displayed bounding rectangle.
+/* ui/canvasView.js
+   ============================================================
+   Zoom and pan of the canvas display
+   ============================================================
+   What it does:
+     Shows the canvas stack (the drawing canvas and its overlay canvases)
+     larger or smaller, and moved, without changing the drawing. The
+     canvases keep their own pixels; only the stack's CSS transform changes,
+     so every interactor that reads getBoundingClientRect() still maps the
+     mouse onto the right canvas pixel.
+
+   The controls:
+     − and +        zoom out and in (the buttons in #canvasViewTools, index.html)
+     Fit            the fitted size again, not moved
+     mouse wheel    zoom about the pointer, while the pointer is over the canvas
+     space + drag   hold the space bar with the pointer over the canvas and
+                    drag to move the view (20 December: replaces the Pan button)
+
+   Limits (Barry, 20 December): from the fitted size (zoom 1) up to four
+   times it. Below fitted shows nothing new; above four times the picture is
+   too blurred to help, because the canvas bitmap is only enlarged.
+
+   State (uiState.canvasView, declared in ui/uiState.js):
+     views       { <view key>: { zoom, x, y } }. The view key is the main tab,
+                 or "figures/<figure tab id>" in Figures, so each figure keeps
+                 its own view and a tab switch does not reset it.
+     drag        the pan in progress ({ startX, startY, fromX, fromY }), or null
+     spaceHeld   true while the space bar is down over the canvas
+     pointerOver true while the pointer is over the canvas
+
+   Exports:
+     installCanvasView()   wires the controls once, at start-up (main.js)
+     layoutCanvasView()    applies the current tab's view (setUI calls it
+                           after each tab switch)
+   ============================================================ */
+
+import { uiState } from "/ui/uiState.js";
+
+const MIN_ZOOM  = 1;      // the fitted size
+const MAX_ZOOM  = 4;      // four times the fitted size
+const ZOOM_STEP = 1.25;   // one press of − or +, or one notch of the wheel
+
+
+/* viewKey: the key of the view now showing: the main tab, or the figure's own key in Figures. */
+function viewKey() {
+  if (uiState.activeTab === "figures") return "figures/" + uiState.figures.activeSubtab;
+  return uiState.activeTab;
+} // end viewKey
+
+
+/* currentView: the view of the tab now showing, made at the fitted size if it has none yet. */
+function currentView() {
+  const views = uiState.canvasView.views;
+  const key = viewKey();
+  if (!views[key]) views[key] = { zoom: 1, x: 0, y: 0 };
+  return views[key];
+} // end currentView
+
+
+/* fittedScale: the scale at which the whole canvas fits in the space shown for it (never above 1). */
+function fittedScale(container, canvas) {
+  // A tall list of controls may make the page longer than the window, so the
+  // height used is what is visible below the container's top.
+  const visibleHeight = Math.max(100, Math.min(container.clientHeight,
+    window.innerHeight - container.getBoundingClientRect().top - 10));
+  return Math.min(1, container.clientWidth / canvas.width, visibleHeight / canvas.height);
+} // end fittedScale
+
+
+/* layoutCanvasView: puts the current tab's zoom and position on the canvas stack. */
+export function layoutCanvasView() {
+  const container = document.getElementById("sketchpad-container");
+  const stack     = document.getElementById("sketchpad-stack");
+  const canvas    = stack ? stack.querySelector("#sharedCanvas") : null;
+  if (!container || !canvas || !container.clientWidth) return;
+
+  const view  = currentView();
+  const scale = fittedScale(container, canvas) * view.zoom;
+  stack.style.transformOrigin = "top left";
+  stack.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + scale + ")";
+} // end layoutCanvasView
+
+
+/* zoomAbout: sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
+   pointX and pointY are in pixels from the container's top left corner. */
+function zoomAbout(newZoom, pointX, pointY) {
+  const container = document.getElementById("sketchpad-container");
+  const canvas    = document.getElementById("sharedCanvas");
+  if (!container || !canvas) return;
+
+  const view    = currentView();
+  const fitted  = fittedScale(container, canvas);
+  const oldZoom = view.zoom;
+  newZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, newZoom));
+  if (newZoom === oldZoom) return;
+
+  // The canvas point under the pointer, in canvas pixels, before the change.
+  const canvasX = (pointX - view.x) / (fitted * oldZoom);
+  const canvasY = (pointY - view.y) / (fitted * oldZoom);
+  view.zoom = newZoom;
+  if (newZoom === MIN_ZOOM) {
+    // Back at the fitted size, nothing is hidden, so the view returns home.
+    view.x = 0;
+    view.y = 0;
+  } else {
+    view.x = pointX - canvasX * fitted * newZoom;
+    view.y = pointY - canvasY * fitted * newZoom;
+  }
+  layoutCanvasView();
+} // end zoomAbout
+
+
+/* zoomAboutCentre: the − and + buttons zoom about the middle of the shown canvas. */
+function zoomAboutCentre(factor) {
+  const container = document.getElementById("sketchpad-container");
+  zoomAbout(currentView().zoom * factor, container.clientWidth / 2, container.clientHeight / 2);
+} // end zoomAboutCentre
+
+
+/* fitView: back to the fitted size, not moved. */
+function fitView() {
+  const view = currentView();
+  view.zoom = 1;
+  view.x = 0;
+  view.y = 0;
+  layoutCanvasView();
+} // end fitView
+
+
+/* typingInAField: true when a key press belongs to a text field, so the space bar must type a space. */
+function typingInAField(target) {
+  if (!target) return false;
+  const tag = target.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+} // end typingInAField
+
+
+/* installCanvasView: wires the zoom buttons, the wheel and space-drag panning, once at start-up. */
 export function installCanvasView() {
-  const host = document.getElementById("sketchpad-container");
-  const stack = document.getElementById("sketchpad-stack");
-  const tools = document.createElement("div");
-  tools.className = "canvas-view-tools";
-  host.append(tools);
-  let zoom = 1, x = 0, y = 0, drag;
-  // Keep the display canvas and its overlays aligned at the current zoom.
-  function layout() {
-    const canvas = stack.querySelector("#sharedCanvas");
-    if (!canvas || !host.clientWidth) return;
-    // A tall list of controls may extend the page below the viewport.
-    const height = Math.max(100, Math.min(host.clientHeight, innerHeight - host.getBoundingClientRect().top - 10));
-    const fit = Math.min(1, host.clientWidth / canvas.width, height / canvas.height);
-    stack.style.transformOrigin = "top left";
-    stack.style.transform = "translate(" + x + "px," + y + "px) scale(" + fit * zoom + ")";
-  }
-  // Create a view command with a tooltip and a click handler.
-  function button(label, title, run) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.title = title;
-    b.textContent = label;
-    b.onclick = () => { run(); layout(); };
-    tools.append(b);
-    return b;
-  }
-  button("−","Zoom out",() => zoom = Math.max(.5,zoom/1.25));
-  button("+","Zoom in",() => zoom = Math.min(8,zoom*1.25));
-  button("Fit","Reset zoom and pan",() => { zoom = 1; x = y = 0; });
-  const pan = button("Pan","Drag the view",() => {
-    const active = host.classList.toggle("pan-mode");
-    pan.setAttribute("aria-pressed",String(active));
+  const container = document.getElementById("sketchpad-container");
+  const stack     = document.getElementById("sketchpad-stack");
+  const state     = uiState.canvasView;
+
+  document.getElementById("canvasZoomOut").addEventListener("click", () => zoomAboutCentre(1 / ZOOM_STEP));
+  document.getElementById("canvasZoomIn").addEventListener("click",  () => zoomAboutCentre(ZOOM_STEP));
+  document.getElementById("canvasZoomFit").addEventListener("click", fitView);
+
+  container.addEventListener("pointerenter", () => { state.pointerOver = true; });
+  container.addEventListener("pointerleave", () => { state.pointerOver = false; });
+
+  // The wheel zooms about the pointer, and does not scroll the page.
+  container.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    const box = container.getBoundingClientRect();
+    const factor = event.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP;
+    zoomAbout(currentView().zoom * factor, event.clientX - box.left, event.clientY - box.top);
+  }, { passive: false });
+
+  // Space held over the canvas turns a drag into a pan. Anywhere else the
+  // space bar keeps its usual job (pressing a button, typing a space).
+  window.addEventListener("keydown", (event) => {
+    if (event.code !== "Space" || !state.pointerOver || typingInAField(event.target)) return;
+    event.preventDefault();
+    state.spaceHeld = true;
+    container.classList.add("pan-ready");
   });
-  host.addEventListener("pointerdown",e => {
-    if (!host.classList.contains("pan-mode") || tools.contains(e.target)) return;
-    e.preventDefault();
-    drag = {x:e.clientX-x,y:e.clientY-y};
-    host.setPointerCapture(e.pointerId);
-  },true);
-  host.addEventListener("pointermove",e => {
-    if (!drag) return;
-    x = e.clientX-drag.x;
-    y = e.clientY-drag.y;
-    layout();
+  window.addEventListener("keyup", (event) => {
+    if (event.code !== "Space") return;
+    state.spaceHeld = false;
+    container.classList.remove("pan-ready");
   });
-  host.addEventListener("lostpointercapture",() => { drag = null; });
-  // Do not strand the controls on other tabs when the canvas is hidden.
-  document.getElementById("tabs").addEventListener("click", () => {
-    host.classList.remove("pan-mode");
-    pan.setAttribute("aria-pressed","false");
-    drag = null;
-    zoom = 1;
-    x = y = 0;
-    layout();
-  },true);
-  new ResizeObserver(layout).observe(host);
-  new MutationObserver(layout).observe(stack,{childList:true,subtree:true,attributes:true,attributeFilter:["width","height"]});
-  window.addEventListener("resize",layout);
-  layout();
-}
+
+  // The pan takes the press before any interactor sees it (capture phase).
+  container.addEventListener("pointerdown", (event) => {
+    if (!state.spaceHeld || event.target.closest("#canvasViewTools")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const view = currentView();
+    state.drag = { startX: event.clientX, startY: event.clientY, fromX: view.x, fromY: view.y };
+    container.setPointerCapture(event.pointerId);
+  }, true);
+  container.addEventListener("pointermove", (event) => {
+    if (!state.drag) return;
+    const view = currentView();
+    view.x = state.drag.fromX + (event.clientX - state.drag.startX);
+    view.y = state.drag.fromY + (event.clientY - state.drag.startY);
+    layoutCanvasView();
+  });
+  container.addEventListener("lostpointercapture", () => { state.drag = null; });
+
+  // A new canvas size, a new window size or a new canvas puts the view on again.
+  new ResizeObserver(layoutCanvasView).observe(container);
+  new MutationObserver(layoutCanvasView).observe(stack, {
+    childList: true, subtree: true, attributes: true, attributeFilter: ["width", "height"]
+  });
+  window.addEventListener("resize", layoutCanvasView);
+  layoutCanvasView();
+} // end installCanvasView
