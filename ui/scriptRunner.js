@@ -47,6 +47,41 @@
      - export function runPattern()   returning HTML string
 
    ------------------------------------------------------------
+   ORDER OF STEPS (the rule; written down 20 December)
+   ---------------------------------------------------
+   Each step relies only on what the steps before it left. A new
+   step goes where what it needs already exists, and nowhere earlier.
+
+   runScriptByPath(path, mode, options):
+     1. Teardown: the interactor is disarmed (no handles left from the
+        last script); with controls, the last script's undo goes; the
+        last module's stop() is called, if it has one.
+     2. Load: the file at path, or options.sourceText run as that file
+        (an old saved version, Script history).
+     3. Run: to the canvas (below) or to the text region.
+     4. Canvas only, and not for an old version: a thumbnail is made
+        from the drawing if the script has none yet (thumbnailAuto.js).
+
+   executeScriptToCanvas(mod, title, options):
+     1. The drawing area is shown (for #sketchpad) and the canvas put in
+        its region.
+     2. A fresh start: drawState as at load (the canvas size kept), the
+        canvas cleared, the background painted.
+     3. runPattern(), under the time limit (startClock, stopClock).
+     4. scriptInfo is read (normalizeScriptInfo).
+     5. The interactor is armed, only for a script whose scriptInfo says
+        interactive and has points. After the run, because the points
+        exist only once runPattern has made them.
+     6. The controls are built (only with enableControls), from the
+        parameters runPattern left.
+     7. Undo for the script's parameters (only with enableControls;
+        scriptUndo.js).
+
+   executeScriptToText(mod, title, options): the region is emptied,
+   runPattern() runs, and its HTML goes into the region; a script that
+   wrote into the region itself is left alone.
+
+   ------------------------------------------------------------
    FAIL-FAST PHILOSOPHY
    -------------------
    Any ambiguity (missing file, wrong MIME type, missing export)

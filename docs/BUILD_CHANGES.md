@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 513
+
+- House-style check (tests/houseStyle.mjs; npm run check:style, and run by lint:globals, so both must pass): no window.alert, style.display only in ui/visibility.js, no innerHTML built with values pasted in, no let at the top level of a module, every file starting with its header, createElement only in the files on its list. The 75 cases already in the code and the 60 files that make elements are in tests/houseStyleKnown.json; anything new fails.
+- test:weld-moves has five more cases, each checking where every line ends up: two welds on one line, a chain of three, a closed cycle, a locked and a free layer sharing a weld, and undo after a move that spread.
+- scriptRunner.js's header gives its order of steps as a rule.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 512
 
 - Save As (and the first Save) asks in a dialog of its own (index.html #saveFigureDialog, figureSaveDialog.js) in place of two prompt boxes: the existing categories in a list, New category... to type one, and the name. An empty name or new category is not accepted. Save as template still uses the prompt boxes.
