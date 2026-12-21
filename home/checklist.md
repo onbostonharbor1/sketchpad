@@ -6,14 +6,25 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 ## Changes to check: Draw, Home and browsing
 
-- [ ] In Draw, type Line in the filter box, open the Line, go to Patterns and back: the Line subtab is still there. Clear the filter in Categories and every group comes back. (V4)
+- [ ] In Draw, type Line in the filter box, open the Line, go to Patterns and back: Draw's Categories box still says Line and only the Line group shows, and Patterns has its own empty box with every group. Clear Draw's box and every group comes back, and stays so after another trip to Patterns and back. (V4)
+- [ ] In Draw, Figures and Gallery > Scripts open a few objects or figures, then go back to Categories: under the Commands button a plain heading Recent shows up to six of them, newest first, as pictures with no frame and no count. Click one: it opens. Type in the filter box: Recent does not change. There is no Recent frame among the category frames. In Figures, Recent shows only after you have opened a saved figure. (H5)
+- [ ] Home > Help > Overview > Tabs > Keyboard and mouse: read the page against what the app does (space and drag in Draw, Ctrl+S, the mouse in Figures, the layer strip, the dialogs). Say what is missing or wrong. (H4)
 
 ## Changes to check: controls, macros and settings
 
+- [ ] Utilities > Settings: the groups look like the category frames (a coloured heading bar, a white body) and still open and close. Inches to Pixels is inside the group called Print Image, not above the groups: type 2.5 and it shows 750 pixels. (H1)
+- [ ] In Draw open Polygon and untick Regular: the whole Sides row (the label, the 3 and 24, the value and the slider) turns grey, not only the slider; hovering says why. Tick Regular again: the row is normal. (H6)
+- [ ] Utilities > Tools > Stuff > Control Macro Defaults: the rows run color, lineWidth, opacity, rotation, shorten, size, steps, truncate. (H7)
+- [ ] In Draw open Chords in Ellipse, Ellipse and a few curves (Rose, Astroid, Superellipse): none has Taper smooth, Spacing or Closest at, and each draws as before with the old default values. Open figures/aConstainer/aContainer and figures/test2/enclosedInEllipse in Figures: they open without an error. (H8)
 
 ## Changes to check: Figures layout, layers and saving
 
-- [ ] Add to Catalog (Figures Commands): a catalogued figure is listed in Catalog and also in Categories, with a small diamond. The tick survives reopening and can be taken off. (CAT2)
+- [ ] Add to Catalog (Figures Commands) is a button under Copy Figure. Click it: the panel is built again and the button reads Remove from Catalog; Save the figure and it is listed in Catalog and also in Categories, with a cat's face on its picture. Reopen it: the button still reads Remove from Catalog. Remove it, Save: the cat goes. Ctrl+Z undoes a click. With no figure, a template, or inside a container the button is grey and hovering says why. (CAT2)
+- [ ] The Figures caption is one row: the title, then the Line and Parabola keys, then any weld note, then the caption's buttons flush right, with no gap after the title. A long note takes the space between, not the keys' place. (H3)
+- [ ] Figures Commands > Copy Figure: a new subtab Untitled N opens with the same layers, unsaved, with no category; the original is not changed. The Copy key is gone from the row of small keys and Copy is gone from the caption's v menu. With no figure, Copy Figure is grey. (H9)
+- [ ] Choose a layer, Ctrl+click two more layer numbers, right-click one of them > Duplicate layers: the three are copied, each moved down and right, and the three copies are the chosen set (a box round them). One Ctrl+Z takes all back. Lock one layer and hide another before you try again: they are not copied, and a note without a Tick says "Not duplicated: layer 3 Parabola is locked; layer 5 Line is hidden." Copy two wedges of one family together: the copies are one new family, and a single wedge copied starts a family of its own. Welds are not copied, even between the copies. (H10)
+- [ ] Figures Commands > Save as template... asks in the two-line form (a Category list with New category... and a Name line, headed Save as template), not in two prompt boxes. Utilities > Tools > Stuff > Create Category asks in the same form (a Library list, a Category name line, a Create button). Ctrl+S on an unsaved figure shows the same form. (H11)
+- [ ] Right-click a layer's row anywhere (the end of the row, the name, the empty space beside the number): the layer menu opens, not the browser's. Right-click the eye or the padlock: the menu opens and the eye or lock does not change. (H12)
 - [ ] Compare Figures: lay a saved and an unsaved version over each other, see-through, including the figure on screen over its last save. Change the opacity and swap top and bottom; neither drawing changes. Close it: dragging still works afterwards. (BR2, UI9)
 
 ## Changes to check: welds
@@ -97,7 +108,7 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [ ] Finish the joined shapes scripts (Gallery > Scripts > Curve Stitch: Joined Parabs, Joined Parabs Band, Joined Parabs Band Linked, Many Joined Parabs).
 - [ ] Work out the joined shapes algorithms. (S16)
 - [ ] Finish bringing pursuit into the draw registry: Pursuit (temp) is in Draw; the pursuit engine in the Ideabook scripts (pursuitEngine.js) is still to become a draw function. (S7)
-- [ ] Chords in Ellipse, part 2, if facets remain after Taper smooth: crowd the chords locally opposite the start point (Rotation moves that place). Spacing sets how tight, Width how far it takes to return to normal, and the count does not change. It would replace today's Spacing over the whole loop, and Closest at would go. (S32)
+- [ ] Chords in Ellipse, part 2: Taper smooth, Spacing and Closest at were deleted on 21 December. If the inner curve still shows facets, crowd the chords locally opposite the start point (Rotation moves that place): one setting for how tight, one for how far it takes to return to normal, and the count does not change. (S32)
 - [ ] Go through /docs and get rid of what is obsolete (old PDFs, superseded notes, WORKLIST.md). Help > Build Documents is made from /docs, so it follows. (D1)
 
 ## Later, and the decisions it waits on

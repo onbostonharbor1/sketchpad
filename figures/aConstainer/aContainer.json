@@ -349,7 +349,7 @@
             "kind": "draw",
             "id": "astroid",
             "lid": "L1",
-            "objectVersion": 1,
+            "objectVersion": 2,
             "role": "stitch",
             "includeInOutput": true,
             "sealed": false,
@@ -368,8 +368,6 @@
               "stitch": "chords",
               "skip": 36,
               "factor": 2,
-              "spacingStrength": 0.45,
-              "spacingCentre": 180,
               "color": "#0044cc",
               "points": [
                 {
@@ -400,7 +398,7 @@
             "kind": "draw",
             "id": "inEllipse",
             "lid": "L2",
-            "objectVersion": 1,
+            "objectVersion": 2,
             "role": "stitch",
             "includeInOutput": true,
             "sealed": false,
@@ -423,9 +421,6 @@
               "startSkip": 0,
               "endSkip": 0,
               "withinCirc": 1,
-              "spacingStrength": 0,
-              "spacingCentre": 180,
-              "taperSmooth": 0,
               "points": [
                 {
                   "x": 300,

@@ -129,13 +129,32 @@
   border-radius: 5px;
 }
 
-/* A marked card (Figures: a figure that is also in the Catalog): a small diamond at its corner */
+/* A marked card (Figures: a figure that is also in the Catalog): a cat's face at its corner (21 December; it was a small diamond) */
 .category-item-marked { position: relative; }
 .category-item-marked::after {
-  content: "\25C6";
+  content: "\01F431";
   position: absolute;
-  top: 1px;
-  right: 3px;
-  font-size: 9px;
-  color: var(--theme-base);
+  top: 0;
+  right: 2px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Recent, in the left column under Commands (ui/categories.js renderRecent): a plain heading and the cards, no frame */
+#recent {
+  width: 100%;
+}
+#recent:empty {
+  display: none;
+}
+.recent-heading {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #222;
+  padding: 2px 4px 6px;
+}
+.recent-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }

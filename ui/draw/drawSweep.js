@@ -43,7 +43,7 @@ const PICTURE = () => setting("sweepPicture");   // pixels across each picture i
 // on screen now, as { key, label, min, max, step }. A slider hidden by its
 // group (belongsToGroup, e.g. Skip when Stitch is not Chords) is left out;
 // the same filter the controls use decides (groupFilter.js).
-// Controls declared by name or as a group ({ spacing: "group" }) are read
+// Controls declared by name or as a group ({ style: "group" }) are read
 // expanded, as the controls themselves are (conventions.js expandSchema).
 export function sweepableSettings(info) {
   const controls = expandSchema(info?.drawRegistry?.controls || {});

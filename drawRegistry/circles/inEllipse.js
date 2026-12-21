@@ -5,12 +5,8 @@
    Places numNodes points around an ellipse and draws chords between
    them. chordLength, startSkip and endSkip control the chord length and
    the ends that are skipped. Mode chooses how the chords are spread:
-   Start-End, Full, Taper (Both), Start Taper or End Taper. Spacing and
-   Closest at (S15, 2026-12-04) crowd the nodes toward one place round
-   the ellipse, growing smoothly apart away from it, which smooths the
-   inner envelope. Taper smooth (S32, 2026-12-06) eases the chord span
-   in and out of a taper along an S-curve instead of straight ramps, so
-   the taper hands over without a corner; 0 draws as before.
+   Start-End, Full, Taper (Both), Start Taper or End Taper. (Spacing,
+   Closest at and Taper smooth were removed on 21 December 2026.)
    Drawing is done by drawInEllipse() in draw/drawEllipse.js.
 */
 import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }
@@ -24,7 +20,7 @@ import { noteArm }                from "../../draw/infrastructure.js";
 window.drawRegistry_inEllipse = {
   name: "Chords in Ellipse",
   id: "inEllipse",
-  version: 1,   // whole numbers; raise when params change meaning (saved figures record it)
+  version: 2,   // whole numbers; raise when params change meaning (saved figures record it)
   firstOrder: true,
   source: "internal",
   tags: ["Ellipse", "Curve Stitch"],
@@ -46,9 +42,6 @@ window.drawRegistry_inEllipse = {
     startSkip: 0,
     endSkip: 0,
     withinCirc: TAPER,
-    spacingStrength: 0,      // S15: 0 lays the nodes evenly
-    spacingCentre: 180,      // degrees round from the start where they are closest
-    taperSmooth: 0,          // S32: 0 straight taper ramps (as before), 1 an S-curve
     points: []
   },
 
@@ -71,8 +64,6 @@ window.drawRegistry_inEllipse = {
     rotate: { widget: "range", min: 0, max: 360, step: 5, label: "Rotation (°)" },
     startSkip: { widget: "range", min: -30, max: 30, step: 1, label: "Start Skip" },
     endSkip:   { widget: "range", min: -30, max: 30, step: 1, label: "End Skip" },
-    taperSmooth: { widget: "range", min: 0, max: 1, step: 0.1, label: "Taper smooth" },
-    spacing:   "group",      // Spacing and Closest at, from conventions.js (S15)
     color: { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" },
   },

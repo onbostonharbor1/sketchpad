@@ -4,6 +4,23 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-21 · chatgpt/sketchpad-improvements · Build 515
+
+- Utilities > Settings: Inches to Pixels is inside the group now called Print Image (was "Nail image (Save image for Snagit)"), and every group is dressed as a category frame, still opening and closing.
+- Category lists keep their filter text for the session (uiState.categoryFilters): Draw's box is as it was left on coming back from another tab, and each list has its own.
+- Help > Overview > Tabs > Keyboard and mouse (new): every key and mouse gesture, by tab.
+- Figures caption: the title, the Line and Parabola keys and the weld note sit in one row, with the buttons flush right.
+- Taper smooth, Spacing and Closest at are deleted with all the code behind them (Chords in Ellipse, Ellipse and nine curves; shapers' spacingFractions and respaced; saved figures and templates lose the params; those objects' registry version is 2).
+- Recent moved out of the category grid into the left column under Commands: the heading "Recent" and up to six pictures, no frame and no count. The filter no longer touches it. The card builder is shared by both places (buildCard, ui/categories.js).
+- A greyed control greys its whole row: the label, the minimum, value and maximum, and the control (class ctrl-greyed).
+- Control Macro Defaults rows are alphabetical.
+- Figures Copy: the Copy key and the caption menu's Copy item are gone; Copy Figure is a button in the Figures Commands panel and opens an anonymous copy ("Untitled N", no category, unsaved).
+- Duplicate layer acts on the Ctrl+click set (the label is "Duplicate layers" while one is chosen). Welds do not come with copies. Locked and hidden layers are not duplicated, and a note names them. Wedges of one family copied together share one new family. The copies become the chosen set; one undo step.
+- Save as template and Create Category ask in the two-line Save As form (askSaveAs takes labels, a button word and a switch for New category...). The single prompts for a variation name and a reflection title stay.
+- Right-click anywhere on a layer's row opens its layer menu (the eye and the padlock toggle nothing on a right-click).
+- Add to Catalog is a button in the Figures Commands panel ("Remove from Catalog" while the figure is in it), greyed with the reason on hover; the tick box is gone.
+- A figure in the Catalog shows a cat's face on its card, in place of the small diamond.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 514
 
 - Help > Design > Subsystems > Welds (new): what a weld promises when either side moves, what it can hold, broken welds, what is refused, taking one apart.

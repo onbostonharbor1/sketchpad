@@ -84,5 +84,6 @@ export function runPattern() {
   const title = document.createElement("h2");
   title.textContent = "Control Macro Defaults";
   page.append(title);
-  for (const name of macros) page.append(macroRow(name));
+  const alphabetical = [...macros].sort((a, b) => a.localeCompare(b));      // color, lineWidth, opacity, ... (21 December)
+  for (const name of alphabetical) page.append(macroRow(name));
 } // end runPattern

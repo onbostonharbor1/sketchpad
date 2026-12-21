@@ -23,7 +23,7 @@
    a loop of imports.
 
    Also here, because they work on the saved file or on a copy of the
-   figure: Copy, Reset and Archive (Figures caption menu). Archive closes
+   figure: Copy Figure (Figures Commands panel), Reset and Archive (Figures caption menu). Archive closes
    the figure's tab (13 December) by a "figure-close" event.
 
    Templates (TP10, 9 December): the same save, open, reset and archive
@@ -50,7 +50,7 @@ import { debugLog } from "/ui/debugLog.js";
 import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
-import { snapshotOfFigure, nextFigureTabId, upgradeFigureV1, checkFigureFormat, hasUnsavedChanges } from "./figureModel.js";
+import { snapshotOfFigure, nextFigureTabId, nextUntitledName, upgradeFigureV1, checkFigureFormat, hasUnsavedChanges } from "./figureModel.js";
 import { rootFigureOf, prepareRootForSave } from "./figureEditors.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { reportError } from "/ui/errorReport.js";
@@ -382,20 +382,16 @@ export function isSavedFigure(tabState) {
 
 /* ------------------------------------------------------------
    copyFigureTab(tabId)
-   Opens a copy of the figure in a new subtab. The copy is unsaved
-   and named "<name> copy" (then "copy 2" ...); it keeps the category
-   so Save As offers it. The original is untouched.
+   Copy Figure (Figures Commands panel): opens a copy of the figure in a
+   new, anonymous subtab, as a new figure would be: named "Untitled N"
+   (nextUntitledName), no category, unsaved. The first Save asks for a
+   category and a name. The original is untouched.
    ------------------------------------------------------------ */
 export function copyFigureTab(tabId) {
 
   const tabs = uiState.figures.tabs;
   const from = rootFigureOf(tabs[tabId]);
   if (!from) return null;
-
-  const used = new Set();
-  for (const id in tabs) if (tabs[id].figure) used.add(tabs[id].figure.name);
-  let name = from.name + " copy";
-  for (let n = 2; used.has(name); n++) name = from.name + " copy " + n;
 
   const newId = nextFigureTabId(tabs);
   tabs[newId] = {
@@ -406,7 +402,8 @@ export function copyFigureTab(tabId) {
     seePoints:        setting("seePointsStart"),  // Settings (S11)
     weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
   };
-  tabs[newId].figure.name = name;       // category kept; savedSnapshot stays unset, so it counts as unsaved
+  tabs[newId].figure.name     = nextUntitledName(tabs);   // anonymous: not named for the original
+  tabs[newId].figure.category = null;                     // savedSnapshot stays unset, so it counts as unsaved
 
   rebuildInstances(newId);
   document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId: newId } }));

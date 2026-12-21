@@ -14,9 +14,7 @@
        object; [1] the size handle, whose distance from the centre is the
        size. Dragging the size handle resizes; moving the size slider
        moves the size handle (ringUpdate).
-     Settings: steps (how many points on the curve), Spacing and
-       Closest at (S28, 2026-12-06: the points crowd toward one place
-       round the curve; 0 lays them as before), outline (a tick box),
+     Settings: steps (how many points on the curve), outline (a tick box),
        stitch (none, chords, times table or all pairs), skip (shown only
        for chords), factor (shown only for the times table), colour and
        line width, plus the object's own. Skip and factor are hidden by
@@ -38,12 +36,10 @@
 
 import { polyline, chords, timesTable, allPairs } from "./connectors.js";
 import { drawPairs } from "./drawUtilities.js";
-import { spacingFractions } from "./shapers.js";
 import { noteArm } from "./infrastructure.js";
 import { drawState } from "./drawState.js";
 import * as curves from "./curves.js";
 
-const FINE = 32;   // Spacing reads its points off the curve drawn this many times finer
 
 // The stitch choices every ring object's control offers.
 export const STITCHES = [
@@ -78,9 +74,6 @@ export function stitchPairs(pts, p, closed) {
 export function ringInit(obj) {
   const p = obj.params;
   upgradeOldStitch(p);
-  // Saved before Spacing came (S28): the points lie as they did.
-  if (p.spacingStrength === undefined) p.spacingStrength = 0;
-  if (p.spacingCentre === undefined)   p.spacingCentre   = 180;
   if (p.points.length === 0) {
     p.points.push({ x: p.midpoint.x, y: p.midpoint.y });
     p.points.push({ x: p.midpoint.x + p.size, y: p.midpoint.y });
@@ -110,35 +103,13 @@ export function ringUpdate(obj) {
 } // end ringUpdate
 
 
-/* ringCurvePoints(entry, closed): the object's points now. The curve's own function is found from the
+/* ringCurvePoints(entry): the object's points now. The curve's own function is found from the
    object's id: curves[id + "Points"] in draw/curves.js (for example polygonPoints for id "polygon"), so no
-   registry file names it (13 December). With Spacing above 0 (S28)
-   the same number of points is moved along the curve so they lie
-   closest together at Closest at (degrees round from the first point)
-   and spread smoothly apart opposite it (spacingFractions,
-   draw/shapers.js). To keep them on the curve, the curve is worked
-   out FINE times finer and each point is read off that, between its
-   two nearest fine points. Spacing 0 gives the points exactly as
-   before. Called by each object's draw(). */
-export function ringCurvePoints(entry, closed) {
-  const p       = entry.params;
-  const points  = curves[entry.id + "Points"];
-  const plain   = points(p.points[0], p.size, p.steps, p);
-  const strength = Number(p.spacingStrength) || 0;
-  if (strength <= 0 || plain.length < 3) return plain;
-
-  const fineCount = closed ? plain.length * FINE : (plain.length - 1) * FINE + 1;
-  const fine      = points(p.points[0], p.size, fineCount, p);
-  const gaps      = closed ? fine.length : fine.length - 1;   // a closed curve wraps back to its first point
-  const centre    = ((Number(p.spacingCentre ?? 180) % 360) + 360) % 360 / 360;
-  return spacingFractions(plain.length, strength, centre, closed).map((f) => {
-    const at = f * gaps;
-    const i  = Math.floor(at);
-    if (!closed && i >= fine.length - 1) return { ...fine[fine.length - 1] };
-    const a = fine[i % fine.length], b = fine[(i + 1) % fine.length];
-    const part = at - i;
-    return { x: a.x + (b.x - a.x) * part, y: a.y + (b.y - a.y) * part };
-  });
+   registry file names it (13 December). Called by each object's draw(). */
+export function ringCurvePoints(entry) {
+  const p      = entry.params;
+  const points = curves[entry.id + "Points"];
+  return points(p.points[0], p.size, p.steps, p);
 } // end ringCurvePoints
 
 

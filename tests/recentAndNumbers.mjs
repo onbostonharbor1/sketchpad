@@ -1,12 +1,12 @@
 /* tests/recentAndNumbers.mjs
    ============================================================
-   Recent frames and typing a slider's value (Build 503)
+   Recent and typing a slider's value (Build 503)
    ============================================================
    In a fresh browser (its own empty storage), so nothing of Barry's is
    read or written:
 
    1. Recent (Barry's BR1), ui/categories.js: a list that asks for Recent
-      shows the six items opened last, newest first; opening one again
+      shows, in the left column (#recent, since 21 December), the six items opened last, newest first; opening one again
       moves it to the front; an item no longer in the list is left out;
       each list keeps its own (Draw's are not Gallery's), and a list that
       does not ask for Recent has none.
@@ -37,14 +37,12 @@ try {
     const { renderCategories } = await import("/ui/categories.js");
     const samples = Array.from({ length: 8 }, (_, i) => ({ name: "Example" + i, badgeKey: "case" + i, onClick() {} }));
 
-    // render: the list drawn as list "listName" (none: a list without Recent); returns the Recent frame's names.
+    // render: the list drawn as list "listName" (none: a list without Recent); returns the names in Recent (the left column).
     function render(listName, items = samples) {
       renderCategories("text", [{ title: "Samples", items }], listName);
-      const frames = [...document.querySelectorAll("#text .category-frame")];
-      const recentFrame = frames.find((frame) => frame.querySelector(".category-header").textContent.startsWith("Recent"));
-      return recentFrame ? [...recentFrame.querySelectorAll("[data-key]")].map((item) => item.dataset.key) : [];
+      return [...document.querySelectorAll("#recent [data-key]")].map((item) => item.dataset.key);
     }
-    // open: clicks Example<i> in the Samples frame (the last frame).
+    // open: clicks Example<i> in the Samples frame (the only frame).
     function open(i) {
       const frames = [...document.querySelectorAll("#text .category-frame")];
       frames[frames.length - 1].querySelector('[data-key="Example' + i + '"]').click();

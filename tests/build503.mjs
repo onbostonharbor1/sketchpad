@@ -42,8 +42,17 @@ try {
   await page.getByRole("button", { name: "Categories", exact: true }).click();
   await page.click("#createFigureButton");
   await page.click("#commandsButton");
-  await page.check("#figCatalog", { timeout: 4000 });
+  // Add to Catalog is a button (21 December): it says Add to Catalog, then, built again, Remove from Catalog.
+  assert.equal(await page.textContent("#figCatalog"), "Add to Catalog");
+  await page.click("#figCatalog", { timeout: 4000 });
   assert.equal(await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.catalog), true);
+  await page.waitForFunction(() => document.getElementById("figCatalog")?.textContent === "Remove from Catalog", null, { timeout: 4000 });
+  await page.click("#figCatalog");
+  assert.equal(await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.catalog), undefined);
+  await page.waitForFunction(() => document.getElementById("figCatalog")?.textContent === "Add to Catalog", null, { timeout: 4000 });
+  await page.click("#figCatalog");
+  assert.equal(await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.catalog), true);
+  await page.waitForFunction(() => document.getElementById("figCatalog")?.textContent === "Remove from Catalog", null, { timeout: 4000 });   // the panel is built again
   await page.keyboard.press("Escape");
   await page.waitForSelector("#figCatalog", { state: "hidden", timeout: 3000 });
   console.log("ok   Add to Catalog marks the figure");

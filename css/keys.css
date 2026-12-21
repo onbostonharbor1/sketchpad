@@ -101,36 +101,7 @@ body button.btn-close::after {
 }
 
 
-/* ---- Figures caption: insert tools at the left, the notice in the middle,
-        the standard buttons at the right (Barry's UI4) ---- */
-#caption:has(#figureCaptionTools) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 36% minmax(0, 1fr);
-  align-items: center;
-}
-#caption:has(#figureCaptionTools) > :first-child {
-  grid-column: 1;
-  grid-row: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#figureCaptionTools {
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: start;
-}
-#caption #figureWeldNotice {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  margin: 0;
-  text-align: center;
-}
-#caption:has(#figureCaptionTools) .caption-buttons {
-  grid-column: 3;
-  grid-row: 1 / 3;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
+/* ---- Figures caption: the keys' pictures (the caption is one row, set in ui/figures/figuresNav.js and css/wrapper.css) ---- */
 #figureCaptionTools svg {
   display: block;
   width: 32px;

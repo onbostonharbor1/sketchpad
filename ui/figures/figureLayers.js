@@ -89,7 +89,8 @@ import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform, translateTransform } from "/draw/drawTransform.js";
 import { withStringThingDefaults } from "/classes/classes.js";
 import { containerStub } from "./figureContainers.js";
-import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFigureV1 } from "./figureModel.js";
+import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFigureV1, layerLabel, layerName } from "./figureModel.js";
+import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { isNotInFigures } from "/ui/draw/drawNotes.js";
@@ -482,46 +483,107 @@ export function selectLayer(tabId, index) {
 
 
 /* ============================================================
-   duplicateLayer(tabId)  (Build 503)
+   duplicateLayer(tabId)  (Build 503; for a set of layers 21 December)
    ------------------------------------------------------------
-   A copy of the chosen layer, as a new layer on top, moved down and
-   right by the insert step so it can be seen. The copy is a layer of
-   its own: not in the original's group, not locked, and named "<name>
-   copy". Its own green points come with it; welds to other layers stay
-   with the original. A copied wedge starts a family of its own.
+   Copies the chosen layer, or, while a set of layers is chosen
+   (Ctrl+click on layer numbers, tabState.groupLayers), every layer of
+   the set, as new layers on top, each moved down and right by the
+   insert step so it can be seen. A copy is a layer of its own: not in
+   the original's group, not locked, and named "<name> copy". Its own
+   green points come with it. Welds do not come with a copy, not even
+   between copies. Locked and hidden layers (the chosen one too) are not
+   duplicated, and a note says which. A copied wedge starts a family of
+   its own; wedges of one family copied together share one new family.
+   A template never joins a set. The copies become the chosen set, and
+   the whole is one undo step.
    ============================================================ */
 export function duplicateLayer(tabId) {
   const ts = uiState.figures.tabs[tabId];
   const figure = ts.figure;
-  const layer = figure.layers[figure.activeLayer];
-  if (!layer || layer.deleted) return;
+  const chosen = figure.layers[figure.activeLayer];
+  if (!chosen || chosen.deleted) return;
+
+  // The layers asked for: the chosen one first, then the set in layer order.
+  const asked = [figure.activeLayer, ...layersOfSet(ts)];
+
+  // Which of them can be copied, and why the others cannot.
+  const toCopy = [];
+  const refused = [];
+  for (const index of asked) {
+    const layer = figure.layers[index];
+    const why = [];
+    if (layer.locked) why.push("locked");
+    if (!layer.visible) why.push("hidden");
+    if (why.length === 0) toCopy.push(index);
+    else refused.push("layer " + layerLabel(figure, index) + " " + layerName(figure, index) + " is " + why.join(" and "));
+  }
+
+  if (toCopy.length === 0) {
+    showNotice("Nothing was duplicated. " + refused.join("; ").replace(/^./, (letter) => letter.toUpperCase()) + ".", "news");
+    return;
+  }
+
   rememberForUndo(tabId);
+  const familyOf = new Map();       // a wedge family's number, to the new family its copies share
+  const copies = [];
+  for (const index of toCopy) {
+    copies.push(copyOneLayer(figure, index, familyOf));
+  }
+
+  rebuildInstances(tabId);
+  selectLayer(tabId, copies[0]);
+  ts.groupLayers = copies.slice(1);                   // the copies are the chosen set
+  ts.centroidSelected = ts.groupLayers.length > 0;    // a set shows its box at once
+  renderLayerPanel(tabId);
+  redrawFigure(tabId);
+  if (refused.length > 0) showNotice("Not duplicated: " + refused.join("; ") + ".", "news");     // no Tick: it goes with the next action
+} // end duplicateLayer
+
+
+/* layersOfSet(ts): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a
+   template (it never joins a set) and a deleted layer. Empty when no set is chosen. */
+export function layersOfSet(ts) {
+  const figure = ts.figure;
+  return [...new Set(ts.groupLayers || [])]
+    .filter((index) => index !== figure.activeLayer)
+    .filter((index) => figure.layers[index] && !figure.layers[index].deleted && !isTemplateLayer(figure.layers[index]))
+    .sort((a, b) => a - b);
+} // end layersOfSet
+
+
+/* copyOneLayer(figure, index, familyOf): the copy of layer index, pushed on top of the figure with its own
+   green points; returns the new layer's number. familyOf notes the new family given to each wedge family copied. */
+function copyOneLayer(figure, index, familyOf) {
+  const layer = figure.layers[index];
   const copy = structuredClone(layer);
-  const index = figure.layers.length;
-  copy.lid = "L" + (index + 1);
+  const newIndex = figure.layers.length;
+  copy.lid = "L" + (newIndex + 1);
   copy.name = (layer.name || layer.figure?.name || layer.params?.title || layer.id) + " copy";
-  copy.color = LAYER_COLORS[index % LAYER_COLORS.length];
+  copy.color = LAYER_COLORS[newIndex % LAYER_COLORS.length];
   copy.locked = false;
   copy.visible = true;
   delete copy.group;
   delete copy.groupName;
   if (copy.wedge) {
-    copy.wedge.source = nextBreakupNumber(figure);
-    figure.nextBreakup = copy.wedge.source + 1;
+    if (!familyOf.has(layer.wedge.source)) {
+      const family = nextBreakupNumber(figure);
+      familyOf.set(layer.wedge.source, family);
+      figure.nextBreakup = family + 1;
+    }
+    copy.wedge.source = familyOf.get(layer.wedge.source);
   }
   if (isTemplateLayer(copy)) copy.letter = nextTemplateLetter(figure);
   copy.transform = translateTransform(copy.transform, INSERT_STEP(), INSERT_STEP());
   figure.layers.push(copy);
-  figure.drawOrder.unshift(index);
+  figure.drawOrder.unshift(newIndex);
   // The layer's own points are copied too (not box magic points, which the copy makes for itself).
   for (const p of [...figure.points]) {
-    if (p.layer === figure.activeLayer && !p.magicDiv) {
-      figure.points.push({ ...structuredClone(p), layer: index, n: figure.nextPoint++ });
+    if (p.layer === index && !p.magicDiv) {
+      figure.points.push({ ...structuredClone(p), layer: newIndex, n: figure.nextPoint++ });
     }
   }
-  rebuildInstances(tabId);
-  selectLayer(tabId, index);
-} // end duplicateLayer
+  return newIndex;
+} // end copyOneLayer
 
 /* ============================================================
    deleteLayer(tabId)

@@ -16,7 +16,7 @@
                           there is nothing to show
      EDIT     Undo, Redo (figureUndo.js, Phase A4); grayed when there
               is nothing to undo or redo
-     FIGURE   Save, Save As... (figuresSave.js); Copy;
+     FIGURE   Save, Save As... (figuresSave.js);
               Archive, Reset
               (Archive and Reset need a saved figure); Show Script
               (S31, 6 December: the saved figure's file,
@@ -38,7 +38,7 @@
    built the bar.
 
    Exports:
-     runDocumentTool(name)        a key of the Figures tool row: save, undo, redo, copy, nails
+     runDocumentTool(name)        a key of the Figures tool row: save, undo, redo, nails
      wireFiguresCommandsButton()
      setFiguresCaption(title, withMenu)
      getFiguresCaptionMenuItems(title)
@@ -68,7 +68,7 @@ import { openInsertFigure } from "./figureInsertFigure.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 
-/* runDocumentTool: one of the document keys of the tool row (Save, Undo, Redo, Copy, Nails;
+/* runDocumentTool: one of the document keys of the tool row (Save, Undo, Redo, Nails;
    figures.js setFiguresAction), run on the figure showing when the key is pressed. */
 export function runDocumentTool(name) {
   const tabId = uiState.figures.activeSubtab;
@@ -77,7 +77,6 @@ export function runDocumentTool(name) {
     save:  saveFigureTab,
     undo:  undoFigure,
     redo:  redoFigure,
-    copy:  copyFigureTab,
     nails: openNailPreview      // the nail image under a ruler (figureNailPreview.js)
   };
   actions[name](tabId);
@@ -113,7 +112,8 @@ export function wireFiguresCommandsButton() {
 
 
 /* figuresPanelHtml: the Commands panel for Figures (11 December): the Editing
-   settings, then Save, Save As..., Save as template... and Archive, which
+   settings, then Save, Save As..., Save as template..., Copy Figure, Add to Catalog
+   (or Remove from Catalog), Insert Figure..., Compare Figures... and Archive, which
    left the figure caption. Their buttons follow the open figure. */
 function figuresPanelHtml() {
   const ts0 = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -121,17 +121,13 @@ function figuresPanelHtml() {
   const saved = isSavedFigure(ts0);
   const button = (id, label, disabled, tip) =>
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
-  // Add to Catalog (Build 503): for a figure (not a template), and not from inside a container.
-  const canJoinCatalog = hasFigure && !ts0.editors?.length && ts0.library !== "templates";
-  const checked = canJoinCatalog && ts0.figure.catalog ? " checked" : "";
-  const membership = canJoinCatalog
-    ? '<label><input type="checkbox" id="figCatalog"' + checked + '> Add to Catalog</label>'
-    : "";
-  return editingSettingsHtml() + membership +
+  return editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
     button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
+    button("figCopy", "Copy Figure", !hasFigure, hasFigure ? "Opens a copy of this figure in a new, unsaved subtab named Untitled. The original is untouched." : "No figure is open to copy.") +
+    catalogButtonHtml(ts0) +
     button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
     button("figCompare", "Compare Figures...", !hasFigure, "Shows this figure over another open figure, or over its last saved version.") +
     button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and closes the figure's tab. Edits since the last save are lost.");
@@ -140,23 +136,48 @@ function figuresPanelHtml() {
 
 
 
-/* wireFiguresPanelButtons: Add to Catalog and the Save, Save As..., Save as template..., Insert Figure...,
+/* catalogButtonHtml(ts): the Add to Catalog button (a tick box until 21 December): "Add to Catalog", or "Remove
+   from Catalog" while the figure is in it. It is greyed, with the reason on hover, for no figure, for a template
+   (it is not catalogued) and from inside a container (leave it first). */
+function catalogButtonHtml(ts) {
+  const figure = ts && ts.figure;
+  let reason = "";
+  if (!figure)                         reason = "No figure";
+  else if (ts.library === "templates") reason = "A template is not catalogued";
+  else if (ts.editors?.length)         reason = "Leave the container first";
+  const inCatalog = !!figure?.catalog;
+  const label = inCatalog ? "Remove from Catalog" : "Add to Catalog";
+  const tip = reason || (inCatalog
+    ? "Takes this figure out of the Catalog (the Catalog subtab): takes effect when saved."
+    : "Adds this figure to the Catalog (the Catalog subtab): takes effect when saved.");
+  return `<div class="cmdButtonRow"><button id="figCatalog" class="cmdButton" type="button"${reason ? " disabled" : ""} title="${tip}">${label}</button></div>`;
+} // end catalogButtonHtml
+
+
+/* wireFiguresPanelButtons: Add to Catalog and the Save, Save As..., Save as template..., Copy Figure, Insert Figure...,
    Compare Figures... and Archive buttons of the Commands panel. figureLayerPanel.js and figureCompare.js
    are loaded when first used, not when this file loads. */
 function wireFiguresPanelButtons() {
   const tabId = () => uiState.figures.activeSubtab;
-  // Add to Catalog is a change to the figure: it can be undone, and the figure is then unsaved.
-  document.getElementById("figCatalog")?.addEventListener("change", async (event) => {
+  // Add to Catalog is a change to the figure: one undo step, and the figure is then unsaved. The panel is
+  // then built again, so the button says the other thing.
+  document.getElementById("figCatalog")?.addEventListener("click", async () => {
     const id = tabId();
+    const figure = uiState.figures.tabs[id].figure;
     rememberForUndo(id);
-    if (event.target.checked) uiState.figures.tabs[id].figure.catalog = true;
-    else delete uiState.figures.tabs[id].figure.catalog;
+    if (figure.catalog) delete figure.catalog;
+    else figure.catalog = true;
     const { renderLayerPanel } = await import("./figureLayerPanel.js");
     renderLayerPanel(id);
+    document.getElementById("commandsButton").click();     // builds the panel again from the figure as it now is
   });
   document.getElementById("figSave")?.addEventListener("click", () => saveFigureTab(tabId()));
   document.getElementById("figSaveAs")?.addEventListener("click", () => saveFigureAs(tabId()));
   document.getElementById("figSaveTemplate")?.addEventListener("click", () => saveAsTemplate(tabId()));
+  document.getElementById("figCopy")?.addEventListener("click", () => {
+    hideOffcanvas();
+    copyFigureTab(tabId());
+  });
   document.getElementById("figInsertFigure")?.addEventListener("click", () => {
     hideOffcanvas();
     openInsertFigure(tabId());
@@ -337,12 +358,6 @@ export async function getFiguresCaptionMenuItems(title) {
   };
 
   const hasFigure = !!(ts0 && ts0.figure);
-  const copyItem = {
-    label:    "Copy",
-    disabled: !hasFigure,
-    tooltip:  "Opens a copy of this figure in a new subtab. The copy is unsaved.",
-    onClick:  () => copyFigureTab(uiState.figures.activeSubtab)
-  };
   const resetItem = {
     label:    "Reset",
     disabled: !(isSavedFigure(ts0) && hasUnsavedChanges(ts0)),
@@ -367,7 +382,6 @@ export async function getFiguresCaptionMenuItems(title) {
     undoItem,
     redoItem,
     { heading: "Figure" },
-    copyItem,
     resetItem,
     makeShowScriptItem({ isScript: isSavedFigure(ts0),
                          scriptPath: isSavedFigure(ts0) ? "/figures/" + ts0.figure.category + "/" + ts0.figure.name + ".json" : "",

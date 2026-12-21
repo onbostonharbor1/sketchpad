@@ -267,7 +267,7 @@ function consumeLaunchIfForFigures() {
    ------------------------------------------------------------
    Under the Commands button, in the permanent #button div:
      the tool row    small keys with tooltips: Insert ..., Template...,
-                     then Save, Undo, Redo, Copy and Nails. Save carries
+                     then Save, Undo, Redo and Nails. Save carries
                      a red dot while the figure has unsaved changes.
      the Show group  a box titled Show with four tick boxes: All (every
                      layer at full strength), Points, Templates and Curve
@@ -287,7 +287,6 @@ const TOOL_PICTURES = {
   save:     "M4 3h10l3 3v11H4z M7 3v5h6V3 M7 17v-5h7v5",
   undo:     "M8 5L4 9l4 4 M4 9h8a4 4 0 0 1 0 8H9",
   redo:     "M12 5l4 4-4 4 M16 9H8a4 4 0 0 0 0 8h3",
-  copy:     "M7 7h10v10H7z M3 3h10v3 M3 3v10h3",
   nails:    "M5 5h.1 M10 5h.1 M15 5h.1 M5 10h.1 M10 10h.1 M15 10h.1 M5 15h.1 M10 15h.1 M15 15h.1"
 };
 
@@ -346,7 +345,6 @@ function setFiguresAction() {
     toolKey("figureSaveKey",  "save",  "Save",  "Save the figure (a red dot: unsaved changes)", () => runDocumentTool("save")),
     toolKey("figureUndoKey",  "undo",  "Undo",  "Undo (Ctrl+Z)",                                () => runDocumentTool("undo")),
     toolKey("figureRedoKey",  "redo",  "Redo",  "Redo (Ctrl+Y)",                                () => runDocumentTool("redo")),
-    toolKey("figureCopyKey",  "copy",  "Copy",  "Open a copy of this figure in a new subtab",   () => runDocumentTool("copy")),
     toolKey("figureNailsKey", "nails", "Nails", "See the nail image, size it against a ruler, and save it for Snagit",
             () => runDocumentTool("nails"))
   );

@@ -84,12 +84,26 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   await pull(l0[1].x, l0[1].y, 400, 448); await rightClick(400, 448);
   // TP10: Save as template (it replaced Flatten into artifact), then the
   // template inserted into a new figure as one template group.
-  const answers = ["TestTemplates", "Test box"];
-  const answer = (d) => d.type() === "prompt" ? d.accept(answers.shift() || "") : d.accept();
+  const answer = (d) => d.accept();       // a confirm box, should one come
   page.on("dialog", answer);
   // Save as template is a button in the Figures Commands panel (12 December; it left the caption).
+  // It asks in the two-line Save As form (#saveFigureDialog; 21 December), not in prompt boxes.
   await page.click("#commandsButton"); await page.waitForTimeout(400);
-  await page.click("#figSaveTemplate"); await page.waitForTimeout(2000);
+  await page.click("#figSaveTemplate");
+  await page.waitForSelector("#saveFigureDialog[open]");
+  const heading = await page.textContent("#saveFigureTitle");
+  if (heading !== "Save as template") issues.push("save as template: the form's heading is " + heading);
+  await page.evaluate(([category, name]) => {
+    const list = document.getElementById("saveFigureCategory");
+    list.value = category;
+    if (list.value !== category) {                 // not a category yet: type it as a new one
+      list.value = "";
+      list.dispatchEvent(new Event("change"));
+      document.getElementById("saveFigureNew").value = category;
+    }
+    document.getElementById("saveFigureName").value = name;
+  }, ["TestTemplates", "Test box"]);
+  await page.click("#saveFigureSave"); await page.waitForTimeout(2000);
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   page.off("dialog", answer);
   const option = await catalogOption(page, "TestTemplates", "Test box.json");

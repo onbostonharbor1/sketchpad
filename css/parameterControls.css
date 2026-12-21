@@ -604,3 +604,9 @@ input.ctrl-text[type="text"] {
   font-weight: normal;
   text-align: left;
 }
+
+
+/* A control that is greyed out (ui/controls/shared/helpers.js showGreyed): its whole row is faded, label and readouts too */
+.ctrl-greyed {
+  opacity: 0.4;
+}

@@ -33,7 +33,7 @@
 
 import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
-import { deleteLayer, duplicateLayer, toggleLayerLocked, toggleLayerSealed } from "./figureLayers.js";
+import { deleteLayer, duplicateLayer, layersOfSet, toggleLayerLocked, toggleLayerSealed } from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
 import { enterContainer, leaveContainer, editorDepth } from "./figureEditors.js";
@@ -169,7 +169,8 @@ export function getLayerMenuItems(tabId) {
   if (layer) {
     if (layer.locked) for (const item of items) if (item.onClick) item.disabled = true;
     items.push(
-      { label: "Duplicate layer", onClick: () => duplicateLayer(tabId) },
+      { label: layersOfSet(uiState.figures.tabs[tabId]).length > 0 ? "Duplicate layers" : "Duplicate layer",     // a set is chosen
+        onClick: () => duplicateLayer(tabId) },
       { label: "Rename layer", disabled: !!layer.locked, onClick: () => renameLayerInStrip(tabId, layerIndex, layerName) },
       { label: layer.locked ? "Unlock layer" : "Lock layer", onClick: () => toggleLayerLocked(tabId, layerIndex) }
     );

@@ -508,13 +508,16 @@ body {
 /* Figures caption note (figurePointer.js showWeldNotice): stays until Tick. */
 /* Its size is fixed, empty or not, so a note never moves the canvas below. */
 #figureWeldNotice {
-  margin-left: 12px;
-  flex: 0 0 34%;
+  margin: 0 12px;
+  flex: 1 1 0;          /* takes the space between the Line and Parabola keys and the buttons at the right */
+  min-width: 0;
   line-height: 1.3;
   height: 3.9em;     /* three lines; a longer note scrolls */
   overflow-y: auto;
   align-self: center;
 }
+/* In Figures the notice takes the free space, so the title keeps to its own width, with the keys after it. */
+#caption:has(#figureCaptionTools) .caption-title { flex: 0 1 auto; margin-right: 12px; }
 #figureWeldNotice .figureWeldNoticeText { font-style: italic; opacity: 0.85; }
 #figureWeldNotice .alert-dismiss { font-size: 0.72rem; padding: 0 8px; margin-right: 8px; }
 
@@ -535,8 +538,27 @@ body {
 
 /* Utilities > Settings (S11, ui/utilities/utilitiesSettings.js) */
 .settingsPage { padding: 6px 12px; }
-.settingsSection { margin: 6px 0; }
-.settingsSection summary { cursor: pointer; font-weight: bold; margin: 10px 0 4px; }
+/* Each group looks like a category frame (css/categories.css) and still opens and closes */
+.settingsSection {
+  margin: 10px 0;
+  background-color: #ffffff;
+  border: 2px solid var(--theme-base);
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+.settingsSection summary {
+  cursor: pointer;
+  background-color: var(--theme-mid);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+}
+.settingsBody { padding: 6px 10px; }
+.settingsBody > label { display: block; margin-bottom: 6px; }
 .settingsTable td { padding: 2px 8px 2px 0; vertical-align: middle; }
 .settingsHelp {
   display: inline-block;

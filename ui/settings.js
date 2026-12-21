@@ -132,7 +132,7 @@ export const SETTINGS = [
     { key: "undoGap", help: "Changes with the same handle or slider closer together than this are one undo step.",
       label: "Pause that separates two steps", kind: "number", default: 1.5, min: 0.2, max: 10, step: 0.1, unit: "s" }
   ]},
-  { group: "Nail image (Save image for Snagit)", items: [
+  { group: "Print Image", items: [
     { key: "imageSize", help: "Save image for Snagit: the picture's longer side, in pixels.",
       label: "Picture size (longer side)", kind: "number", default: 4000, min: 500, max: 12000, step: 100, unit: "px" },
     { key: "imageMargin", help: "Save image for Snagit: the white margin round the nails.",

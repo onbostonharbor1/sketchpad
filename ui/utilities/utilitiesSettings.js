@@ -10,9 +10,14 @@
    once (canvas size: at the next start). Reset takes the setting out of
    the file, back to its default.
 
-   At the head: the build number, date and branch (ui/build.js), and an
-   inches-to-pixels box (Build 503): type inches, read the pixels at 300
-   dots per inch, the nail image's resolution.
+   At the head: the build number, date and branch (ui/build.js). The Print
+   Image group (the nail image's settings) starts with an inches-to-pixels
+   box (Build 503, moved there 21 December): type inches, read the pixels
+   at 300 dots per inch, the nail image's resolution.
+
+   Each group is dressed as a category frame (21 December): a border with
+   rounded corners and a coloured header bar that is the group's name. It
+   still opens and closes (css/wrapper.css, .settingsSection).
 
    Exports:
      showSettingsPage()
@@ -22,6 +27,8 @@ import { BUILD } from "/ui/build.js";
 import { uiState }   from "/ui/uiState.js";
 import { SETTINGS, setting, changeSetting, resetSetting } from "/ui/settings.js";
 
+// The group that holds the nail image's settings; the inches-to-pixels box goes at its head.
+const PRINT_IMAGE_GROUP = "Print Image";
 
 
 /* inchesToPixels: "Inches to Pixels (300 DPI)", a number box for inches, and the pixels beside it. */
@@ -59,7 +66,6 @@ export function showSettingsPage() {
   build.className = "settingsBuild";
   build.textContent = "Sketchpad build " + BUILD.number + ", " + BUILD.date + " · " + BUILD.branch;
   page.appendChild(build);
-  page.appendChild(inchesToPixels());
 
   // Each group is an accordion: a <details> whose summary is the group's name (11 December).
   for (const group of SETTINGS) {
@@ -74,10 +80,15 @@ export function showSettingsPage() {
     summary.textContent = group.group;
     section.appendChild(summary);
 
+    const body = document.createElement("div");
+    body.className = "settingsBody";
+    if (group.group === PRINT_IMAGE_GROUP) body.appendChild(inchesToPixels());
+
     const table = document.createElement("table");
     table.className = "settingsTable";
     for (const item of group.items) table.appendChild(settingRow(item));
-    section.appendChild(table);
+    body.appendChild(table);
+    section.appendChild(body);
     page.appendChild(section);
   }
   text.appendChild(page);

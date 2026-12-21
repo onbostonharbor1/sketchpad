@@ -48,6 +48,7 @@ import { renderLayerPanel } from "./figureLayerPanel.js";
 import { reportError }  from "/ui/errorReport.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
+import { askSaveAs } from "./figureSaveDialog.js";
 
 
 /* ------------------------------------------------------------
@@ -72,22 +73,26 @@ export async function loadTemplateCatalog() {
 
 /* ------------------------------------------------------------
    saveAsTemplate(tabId)
-   Asks for a category and a name and saves this figure into the
-   catalog. The figure stays as it was (same name, same file).
+   Asks for a category and a name, in the same two-line form as Save As
+   (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure
+   into the catalog. The categories are the catalog's own, the first
+   chosen at the start, or New category... when there are none yet. The
+   name starts as the figure's own. The figure stays as it was (same
+   name, same file).
    ------------------------------------------------------------ */
 export async function saveAsTemplate(tabId) {
   const figure = uiState.figures.tabs[tabId]?.figure;
   if (!figure) return false;
   await manifest.get("templates").catch(() => []);
   const known = manifest.getRegistry("templates") || [];
-  const category = window.prompt(
-    "Category for this template." +
-    (known.length ? "\nExisting: " + known.join(", ") : "") +
-    "\nType one of them or a new name:", known[0] || "");
-  if (category === null || category.trim() === "") return false;
-  const name = window.prompt("Name for this template:", figure.name);
-  if (name === null || name.trim() === "") return false;
-  const ok = await saveFigureTo(tabId, "templates", category.trim(), name.trim());
+  const answer = await askSaveAs({
+    heading:    "Save as template",
+    categories: known,
+    category:   known[0] || "",
+    name:       figure.name
+  });
+  if (!answer) return false;
+  const ok = await saveFigureTo(tabId, "templates", answer.category, answer.name);
   return ok;
 } // end saveAsTemplate
 

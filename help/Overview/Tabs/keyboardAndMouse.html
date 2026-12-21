@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keyboard and mouse</title>
+  <link rel="stylesheet" href="/help/help_treatise.css">
+</head>
+<body>
+<h1>Keyboard and mouse</h1>
+<p>Every key press and mouse gesture Sketchpad answers, by tab, as the code stands on 21 December 2026. Each line says what you do, where it works, and what happens. The list was gathered from the code's own handlers (canvasView.js, interactor.js, undo.js, figurePointer.js, figureCentroid.js, figureLayerPanel.js, rangeWidget.js, menuManager.js and the dialogs), not from memory. On a Mac the Command key does what Ctrl does here. Keys typed in a text box, number box or list belong to that box, and none of the shortcuts below act on them.</p>
+
+<h2>On every canvas (Draw, Figures, Patterns, Gallery, Utilities)</h2>
+<ul>
+<li><b>Mouse wheel over the canvas</b>: zooms about the pointer, from the fitted size up to four times. The page does not scroll.</li>
+<li><b>Hold the space bar over the canvas and drag</b>: pans the zoomed picture. The space bar does nothing here while you are typing in a box.</li>
+<li><b>The three zoom keys at the canvas's top right</b>: &minus; and + zoom about the middle of what you can see; Fit puts everything back.</li>
+</ul>
+
+<h2>Draw</h2>
+<ul>
+<li><b>Press on a red handle and drag</b>: moves that handle. The object redraws as you drag, and one drag is one undo step.</li>
+<li><b>Click a red handle</b> (a press that does not move): selects it; a ring shows round the selected handle.</li>
+<li><b>Arrow keys, with a handle selected</b>: nudge it 1 pixel; with Shift, 10 pixels.</li>
+<li><b>Click anywhere else on the canvas</b>: clears the selection.</li>
+<li><b>Ctrl+Z</b> undoes, <b>Ctrl+Y</b> or <b>Ctrl+Shift+Z</b> redoes: handle moves and slider changes of the object showing.</li>
+<li><b>Sliders</b>: see Controls, below.</li>
+</ul>
+
+<h2>Figures: the canvas</h2>
+<p>A layer that is locked ignores a press on the canvas.</p>
+<ul>
+<li><b>Press a handle of the chosen layer and drag</b>: moves it (the alignment grid pulls it to a line or crossing; hold <b>Shift</b> to drag freely). A handle welded to others brings them with it as the weld rules say.</li>
+<li><b>Press a handle of another layer and drag</b>: chooses that layer and drags the handle in one motion.</li>
+<li><b>Click a handle</b> (no movement): selects it; its arrow keys then nudge it (below).</li>
+<li><b>Click a nail</b> (one of the evenly spaced points along a line; a small plus shows under the pointer where a click would mark): puts a green point on it. A click that moves more than the Click slop setting is a drag, not a click.</li>
+<li><b>Press a green point and drag</b>: slides it along the nails of its line.</li>
+<li><b>Click a weld disc</b>: selects the weld; the note names its layers.</li>
+<li><b>Press a weld disc and drag</b>: moves the welded group with the mouse.</li>
+<li><b>Alt + press a weld disc and drag</b>: slides the weld along its line, the attached end only. A pinned weld does not slide.</li>
+<li><b>Press the outer side of a wedge and drag</b>: slides that wedge along its bisector.</li>
+<li><b>Right-click where lines of two or more layers meet</b>: welds them. A purple cross marks a crossing that would weld.</li>
+<li><b>Ctrl + right-click on the canvas</b>: ticks or unticks Show &gt; Points (see points). It never welds.</li>
+<li><b>Double-click inside a container's box</b>: enters the container for editing. The path above the controls takes you back out.</li>
+<li><b>Press the diamond (the centroid) and drag</b>: moves the layer, or the set of layers Ctrl+clicked together. A click on the diamond selects it and shows the box.</li>
+<li><b>With the box shown: drag a corner</b> to resize evenly; <b>drag a side's middle</b> to stretch along it; <b>drag the round handle</b> to turn about the centroid. A sealed template takes none of these; it moves by its sliders.</li>
+<li><b>Click anywhere else on the canvas</b>: clears the selected point, weld or box.</li>
+</ul>
+
+<h2>Figures: the keyboard</h2>
+<ul>
+<li><b>Arrow keys, with a handle selected</b>: nudge it by the Nudge setting (1 pixel); with Shift, by Nudge with Shift (10).</li>
+<li><b>Arrow keys, with the diamond selected</b>: move the layer (or the set) by the same amounts.</li>
+<li><b>Arrow keys, with a green point or a weld selected</b>: step it to the next nail along its line; with Shift, by the Shift steps setting.</li>
+<li><b>Delete</b> or <b>Backspace</b>, with a weld or green point selected: removes it. A pinned weld refuses.</li>
+<li><b>Escape</b>: clears the selected point or weld.</li>
+<li><b>Ctrl+Z</b>: undo. <b>Ctrl+Y</b> or <b>Ctrl+Shift+Z</b>: redo. Each is one step per action.</li>
+<li><b>Ctrl+S</b>: saves the figure on screen, as the Save button does. The first time it asks for a category and a name.</li>
+</ul>
+
+<h2>Figures: the layer strip</h2>
+<ul>
+<li><b>Click a layer's row</b>: chooses that layer.</li>
+<li><b>Ctrl + click a layer's row</b>: adds the layer to the chosen one, or takes it out. The box then moves, turns, sizes and stretches them together. Locked, hidden, deleted and template layers cannot join.</li>
+<li><b>Right-click anywhere on a layer's row</b>: opens that layer's menu (Color, Break apart, Delete layer, and the rest).</li>
+<li><b>Double-click a container's row</b>: enters the container.</li>
+<li><b>Tab</b> to a row, then <b>Enter</b> or the <b>space bar</b>: chooses it.</li>
+<li><b>Click the small triangle by a group's first layer</b>: opens or closes the group of broken-apart layers.</li>
+<li><b>Click the &times; on a guide</b>: hides that guide.</li>
+<li><b>Rename (layer menu)</b>: type the name, <b>Enter</b> keeps it, <b>Escape</b> leaves the old name.</li>
+</ul>
+
+<h2>Figures: dialogs</h2>
+<ul>
+<li><b>Nails preview</b>: drag the handle at the ruler's right edge to set the width in inches; or type the width in the box.</li>
+<li><b>Compare Figures</b>: <b>Escape</b> closes it.</li>
+<li><b>Save As and Save as template</b>: <b>Escape</b> or Cancel gives no answer and nothing is saved.</li>
+</ul>
+
+<h2>Controls (every tab that has sliders)</h2>
+<ul>
+<li><b>Drag a slider</b>, or press its small &minus; and + buttons: changes the value by one step.</li>
+<li><b>Double-click a slider</b>: puts it back to its default.</li>
+<li><b>Click the number beside a slider</b> (or Tab to it and press Enter or the space bar): turns it into a box. Type a number, <b>Enter</b> accepts, <b>Escape</b> leaves it as it was. Clicking away accepts it.</li>
+<li>A greyed control ignores all of these; hover it to read why.</li>
+</ul>
+
+<h2>Gallery, Patterns, Utilities and Home (scripts)</h2>
+<ul>
+<li><b>Ctrl+Z</b> and <b>Ctrl+Y</b> (or Ctrl+Shift+Z): undo and redo the script's slider and handle changes.</li>
+</ul>
+
+<h2>Everywhere</h2>
+<ul>
+<li><b>Category lists</b>: type in the filter box above the frames to hide the items and frames that do not match; the text stays for the session. <b>Escape</b> or the &times; in the box clears it. Click a card to open it.</li>
+<li><b>Hover a card's picture</b>: a larger preview shows beside it. Any press, key, scroll or resize hides it.</li>
+<li><b>Menus</b> (the v button, Insert Object, and the rest): click an item to run it; hover an item with an arrow to open its second level. <b>Escape</b>, or a press outside the menu, closes it.</li>
+<li><b>Side panels</b> (Commands): <b>Escape</b>, the close button or a click on the shaded part behind closes it.</li>
+<li><b>Notes in the notice bar</b> (red bar and figure notes that have no Tick): go at the next mouse press or key press. A note with a Tick stays until you press the Tick.</li>
+<li><b>Home &gt; To Do</b>: type an item in the box and press <b>Enter</b> to add it.</li>
+<li><b>Edit Manifest dialog</b>: <b>Enter</b> in the title or custom box accepts.</li>
+<li><b>Long views</b> (Help, To Do, Errors, Notes, category cards): Page Up, Page Down, Home, End and the arrow keys scroll; the place is kept for the session.</li>
+</ul>
+</body>
+</html>

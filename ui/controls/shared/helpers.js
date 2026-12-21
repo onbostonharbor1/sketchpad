@@ -72,12 +72,13 @@ export function greyedReason(def, key, info) {
 } // end greyedReason
 
 
-/* showGreyed(input): greys a control out or not by its own rule (input.greyWhen), faded when greyed.
-   While it is greyed, hovering over it or its row shows why (input.greyReason); afterwards the
-   control's own hover text (a slider's "Double-click to reset") comes back. input.greyRow is the row. */
+/* showGreyed(input): greys a control out or not by its own rule (input.greyWhen). The whole row (input.greyRow:
+   the label, a slider's minimum, value and maximum, and the control) is faded while it is greyed, by the class
+   ctrl-greyed (css/parameterControls.css), 21 December. While it is greyed, hovering over it or its row shows why
+   (input.greyReason); afterwards the control's own hover text (a slider's "Double-click to reset") comes back. */
 export function showGreyed(input) {
   input.disabled = input.greyWhen();
-  input.style.opacity = input.disabled ? "0.4" : "";
+  if (input.greyRow) input.greyRow.classList.toggle("ctrl-greyed", input.disabled);
   if (input.ownTitle === undefined) input.ownTitle = input.title;
   input.title = input.disabled ? input.greyReason : input.ownTitle;
   if (input.greyRow) input.greyRow.title = input.disabled ? input.greyReason : "";

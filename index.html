@@ -70,6 +70,7 @@
        itself is kept (ui/uiUtilities.js declaredElement) and its code
        puts it back, emptied, when it is next used:
          • #categories                inside #text; ui/categories.js fills it
+         • #recent                    inside #action; ui/categories.js fills it (the Recent items)
          • #drawControls              inside #action; ui/controls/rendering/renderer.js
                                       fills it with an object's sliders
 
@@ -149,7 +150,7 @@
 
           <div id="interface-controls"></div>
 
-          <div id="action">TBD<div id="drawControls" class="draw-controls"></div></div>
+          <div id="action">TBD<div id="recent"></div><div id="drawControls" class="draw-controls"></div></div>
         </div>
 
         <div id="main">
@@ -222,11 +223,11 @@
 <dialog id="saveFigureDialog" aria-labelledby="saveFigureTitle">
   <form id="saveFigureForm" method="dialog">
     <strong id="saveFigureTitle">Save As</strong>
-    <label for="saveFigureCategory">Category</label>
+    <label id="saveFigureCategoryLabel" for="saveFigureCategory">Category</label>
     <select id="saveFigureCategory"></select>
     <label id="saveFigureNewLabel" for="saveFigureNew">New category</label>
     <input id="saveFigureNew" type="text" autocomplete="off">
-    <label for="saveFigureName">Name</label>
+    <label id="saveFigureNameLabel" for="saveFigureName">Name</label>
     <input id="saveFigureName" type="text" autocomplete="off">
     <div id="saveFigureNote"></div>
     <div id="saveFigureButtons">

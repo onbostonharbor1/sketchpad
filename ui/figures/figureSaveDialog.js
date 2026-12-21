@@ -14,17 +14,24 @@
      is not accepted: the dialog says what is missing and stays open.
      Cancel, or the Escape key, gives no answer.
 
-   State: uiState.figures.saveDialog { wired, answer }: answer is the
-   function that hands the result to the save waiting on it.
+     The same two lines serve every place that asks for a list choice and
+     a name (21 December): Save As, Save as template, and Create Category
+     (Utilities > Tools > Stuff). The labels, the button and the New
+     category... choice can be changed for each use; the defaults are
+     Save As's.
+
+   State: uiState.figures.saveDialog { wired, answer, allowNew, nameMissing }:
+   answer is the function that hands the result to the save waiting on it;
+   allowNew and nameMissing are the current use's choices.
 
    Exports:
-     askSaveAs({ heading, categories, category, name })
+     askSaveAs({ heading, categories, category, name, categoryLabel, nameLabel, submitLabel, nameMissing, allowNew })
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
 import { showElement } from "/ui/visibility.js";
 
-// The value of the last choice in the category list: a category not yet made.
+// The value of the last choice in the category list: a category not yet made (when the use allows one).
 const NEW_CATEGORY = "";
 
 
@@ -35,20 +42,34 @@ function dialogState() {
 
 
 /* ------------------------------------------------------------
-   askSaveAs({ heading, categories, category, name })
+   askSaveAs({ heading, categories, category, name, ... })
    Shows the dialog and waits. Resolves to { category, name }, both
-   trimmed, when Save is pressed, or to null on Cancel or Escape.
-     heading     the dialog's title ("Save figure as", say)
-     categories  the existing categories, in the order to list them
-     category    the one chosen at the start (the figure's own); one not
-                 in the list starts as a new category, typed in
-     name        the name to start with
+   trimmed, when the button is pressed, or to null on Cancel or Escape.
+     heading      the dialog's title ("Save figure as", say)
+     categories   the choices of the list, in the order to list them
+     category     the one chosen at the start (the figure's own); one not
+                  in the list starts as a new category, typed in, or, when
+                  allowNew is false, the first choice
+     name         the name to start with
+   The rest are optional; leaving them out gives Save As:
+     categoryLabel  the list's label ("Category")
+     nameLabel      the name line's label ("Name")
+     submitLabel    the button's words ("Save")
+     nameMissing    what is said when the name is empty ("Type a name for the figure.")
+     allowNew       false leaves New category... out of the list
    ------------------------------------------------------------ */
-export function askSaveAs({ heading, categories, category, name }) {
+export function askSaveAs({ heading, categories, category, name,
+                            categoryLabel = "Category", nameLabel = "Name", submitLabel = "Save",
+                            nameMissing = "Type a name for the figure.", allowNew = true }) {
   const dialog = document.getElementById("saveFigureDialog");
   wireDialog(dialog);
 
   document.getElementById("saveFigureTitle").textContent = heading;
+  document.getElementById("saveFigureCategoryLabel").textContent = categoryLabel;
+  document.getElementById("saveFigureNameLabel").textContent = nameLabel;
+  document.getElementById("saveFigureSave").textContent = submitLabel;
+  dialogState().allowNew = allowNew;
+  dialogState().nameMissing = nameMissing;
   fillCategories(categories, category);
   document.getElementById("saveFigureName").value = name || "";
   document.getElementById("saveFigureNote").textContent = "";
@@ -76,21 +97,25 @@ function fillCategories(categories, category) {
     option.textContent = each;
     list.appendChild(option);
   }
-  const newOption = document.createElement("option");
-  newOption.value = NEW_CATEGORY;
-  newOption.textContent = "New category...";
-  list.appendChild(newOption);
+  if (dialogState().allowNew) {
+    const newOption = document.createElement("option");
+    newOption.value = NEW_CATEGORY;
+    newOption.textContent = "New category...";
+    list.appendChild(newOption);
+  }
 
   const known = categories.includes(category);
-  list.value = known ? category : NEW_CATEGORY;
-  document.getElementById("saveFigureNew").value = known ? "" : (category || "");
+  if (known) list.value = category;
+  else if (dialogState().allowNew) list.value = NEW_CATEGORY;
+  else list.selectedIndex = 0;                    // no New category...: the first choice
+  document.getElementById("saveFigureNew").value = known || !dialogState().allowNew ? "" : (category || "");
   showNewCategory();
 } // end fillCategories
 
 
 /* showNewCategory: the new-category field and its label show only while New category... is chosen. */
 function showNewCategory() {
-  const wanted = document.getElementById("saveFigureCategory").value === NEW_CATEGORY;
+  const wanted = dialogState().allowNew && document.getElementById("saveFigureCategory").value === NEW_CATEGORY;
   showElement(document.getElementById("saveFigureNewLabel"), wanted);
   showElement(document.getElementById("saveFigureNew"), wanted);
 } // end showNewCategory
@@ -133,7 +158,7 @@ function wireDialog(dialog) {
     const name     = document.getElementById("saveFigureName").value.trim();
     const note     = document.getElementById("saveFigureNote");
     if (!category) { note.textContent = "Type a name for the new category."; return; }
-    if (!name)     { note.textContent = "Type a name for the figure."; return; }
+    if (!name)     { note.textContent = dialogState().nameMissing; return; }
     finish({ category, name });
   });
 

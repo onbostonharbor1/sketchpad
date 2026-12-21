@@ -15,8 +15,7 @@
    in full, which is every one today, is left exactly as it is.
 
    Groups: one entry that stands for several. { style: "group" } becomes
-   color, lineWidth and alpha, each from the table; { spacing: "group" }
-   becomes spacingStrength and spacingCentre (S15).
+   color, lineWidth and alpha, each from the table.
 
    The table grows as names come up. A name that is not in it, declared
    with nothing, becomes a plain text box (as before).
@@ -59,10 +58,6 @@ export const CONVENTIONS = {
   factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2 },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5 },
   copies:     { widget: "range",  label: "Copies",     min: 1,   max: 24,  step: 1,   default: 4 },
-  // Spacing (S15, 2026-12-04): how unevenly the points lie (0 evenly), and
-  // where round the curve they are closest, in degrees from the start.
-  spacingStrength: { widget: "range", label: "Spacing",        min: 0, max: 0.9, step: 0.05, default: 0 },
-  spacingCentre:   { widget: "range", label: "Closest at (°)", min: 0, max: 360, step: 5,    default: 180 }
 };
 
 // The table as written, before any change from Settings.
@@ -103,8 +98,7 @@ export function applyMacro(name, values = {}) {
 
 
 export const GROUPS = {
-  style:   ["color", "lineWidth", "alpha"],
-  spacing: ["spacingStrength", "spacingCentre"]      // { spacing: "group" } in an object's controls
+  style: ["color", "lineWidth", "alpha"]      // { style: "group" } in an object's controls
 };
 
 

@@ -149,8 +149,9 @@ export function showWeldNotice(message, keepTick = false) {
 
 
 /* isErrorNote(message): true for a note that reports a refusal, stop or lock (the error notes that keep their
-   Tick). The notes are written in this build, so they are told apart by how they begin. */
-const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Pinned|Could not|Cannot|Can't|Not )/;
+   Tick). The notes are written in this build, so they are told apart by how they begin.
+   "Not duplicated" (a layer that was locked or hidden, 21 December) is news: it goes with the next action, without a Tick. */
+const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Pinned|Could not|Cannot|Can't|Not (?!duplicated))/;
 export function isErrorNote(message) {
   return ERROR_NOTE_START.test(String(message || ""));
 } // end isErrorNote
@@ -184,7 +185,9 @@ export function ensureWeldNotice() {
   if (!notice) {
     notice = document.createElement("span");
     notice.id = "figureWeldNotice";
-    caption.appendChild(notice);
+    // In the one row: title, Line and Parabola, the notice (taking the space left), then the buttons at the right.
+    const buttons = caption.querySelector(".caption-buttons");
+    caption.insertBefore(notice, buttons);        // with no buttons yet (null) it goes at the end
   }
   return notice;
 } // end ensureWeldNotice

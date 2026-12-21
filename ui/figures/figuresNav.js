@@ -197,7 +197,7 @@ export function renderSubtabs() {
    title and the "v" menu button). Call after setFiguresCaption(),
    which rebuilds the bar.
 
-     middle : Line and Parabola shortcut buttons
+     left   : Line and Parabola shortcut buttons, after the title
               (Rectangle, Polygon, Ellipse and the curves left the
               caption on 2026-12-02: they head the Insert... panel,
               figureInsertPanel.js)
@@ -213,10 +213,10 @@ function addCaptionTools(tabId) {
   const btnRow  = caption?.querySelector(".caption-buttons");
   if (!caption || !btnRow) return;
 
-  // ---- middle: Line and Parabola -----------------------------------------
+  // ---- left, after the title: Line and Parabola ---------------------------
   const mid = document.createElement("div");
   mid.id = "figureCaptionTools";
-  mid.style.cssText = "display:flex; gap:8px; flex-grow:1; justify-content:center;";
+  mid.style.cssText = "display:flex; gap:8px;";
 
   // [button text, registry key, tooltip]
   const tools = [

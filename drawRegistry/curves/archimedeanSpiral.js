@@ -4,8 +4,8 @@
    ============================================================
    A spiral from the centre outward, turns turns (not closed).
    The points come from archimedeanSpiralPoints() in draw/curves.js. The behaviour the
-   object shares with the other curves and shapes (handles, Spacing,
-   outline, stitch, drawing) is in draw/ringShared.js.
+   object shares with the other curves and shapes (handles, outline,
+   stitch, drawing) is in draw/ringShared.js.
    Extra settings: turns: 3.
    ============================================================ */
 
@@ -14,7 +14,7 @@ import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw
 window.drawRegistry_archimedeanSpiral = {
   name:        "Archimedean Spiral",
   id:          "archimedeanSpiral",
-  version:     1,                        // whole numbers; raise when params change meaning
+  version:     2,                        // whole numbers; raise when params change meaning
   firstOrder:  true,
   source:      "internal",
   tags:        ["spiral"],
@@ -35,8 +35,6 @@ window.drawRegistry_archimedeanSpiral = {
     stitch:    "none",
     skip:      10,
     factor:    2,
-    spacingStrength: 0,                  // S28: 0 lays the points as before
-    spacingCentre:   180,                // degrees round from the first point where they are closest
     color:     "#0044cc",
     turns: 3,
     points:    []
@@ -45,7 +43,6 @@ window.drawRegistry_archimedeanSpiral = {
   controls: {
     size:      { widget: "range", min: 20, max: 400, step: 5, label: "Size" },
     steps: { widget: "macro", type: "steps", min: 3, max: 400, step: 1 },
-    spacing:   "group",                  // Spacing and Closest at (ui/controls/builders/conventions.js)
     outline:   { widget: "checkbox", label: "Outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
     skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
@@ -67,7 +64,7 @@ window.drawRegistry_archimedeanSpiral = {
 
   /* draw: the outline if ticked, then the stitch lines (ringDraw). */
   draw() {
-    ringDraw(this.params, ringCurvePoints(this, false), false);
+    ringDraw(this.params, ringCurvePoints(this), false);
   }
 };
 

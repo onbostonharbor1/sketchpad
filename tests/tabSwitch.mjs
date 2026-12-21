@@ -1316,7 +1316,7 @@ const again = await page.evaluate(async () => {
 });
 if (!again) problems.push("[reopen] opening an open figure made a second tab");
 
-// Copy: a new, unsaved subtab named "Demo copy"; the original is untouched.
+// Copy Figure: a new, unsaved, anonymous subtab ("Untitled N", no category); the original is untouched.
 const copied = await page.evaluate(async () => {
   const m = await import("/ui/figures/figuresSave.js");
   const { hasUnsavedChanges } = await import("/ui/figures/figureModel.js");
@@ -1325,11 +1325,11 @@ const copied = await page.evaluate(async () => {
   await new Promise((r) => setTimeout(r, 400));
   const t = uiState.figures.tabs[id];
   const o = uiState.figures.tabs[orig];
-  return { distinct: id !== orig, active: uiState.figures.activeSubtab === id, name: t.figure.name, layers: t.figure.layers.length,
+  return { distinct: id !== orig, active: uiState.figures.activeSubtab === id, name: t.figure.name, category: t.figure.category, layers: t.figure.layers.length,
            instances: t.instances.length, unsaved: hasUnsavedChanges(t), isSaved: m.isSavedFigure(t),
            separateParams: t.figure.layers[0].params !== o.figure.layers[0].params, origName: o.figure.name, id, orig };
 });
-if (!copied.distinct || !copied.active || copied.name !== "Demo copy" || copied.layers !== 2 || copied.instances !== 2 || !copied.unsaved
+if (!copied.distinct || !copied.active || !/^Untitled \d+$/.test(copied.name) || copied.category !== null || copied.layers !== 2 || copied.instances !== 2 || !copied.unsaved
     || copied.isSaved || !copied.separateParams || copied.origName !== "Demo") {
   problems.push("[copy] " + JSON.stringify(copied));
 }
@@ -2598,7 +2598,7 @@ stage = "draw delete secondary";
     await clickPanel("drawSaveSecondary");
     await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
     await page.waitForTimeout(800);
-    // Linked Circles was just opened, so it is in the Recent frame too (Build 503); either > opens the same list.
+    // Linked Circles was just opened, so it is in Recent too (Build 503; now the left column, so not under #text); either > opens the same list.
     await page.locator('#text .item[data-key="Linked Circles"] .secondary-action-btn').first().click();
     await page.waitForTimeout(1200);
     await page.locator('#secondaryThumbGrid img[alt="zzDeleteMe"]').click();

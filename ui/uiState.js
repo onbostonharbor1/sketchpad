@@ -80,6 +80,11 @@ export const uiState = window.uiState ?? {
   ========================================================= */
   scroll: {},
 
+  /* Category lists' filter boxes (ui/categories.js): the text typed above the
+     frames, by list (the same key as the scroll places), so a list shown
+     again opens filtered as it was left. For the session only. */
+  categoryFilters: {},
+
   // Show and hide (S13, 7 December): whether each fixed element of the page
   // shows, by its id: { shown, how }, how being the display it takes when
   // shown ("" for its normal one). Written by ui/visibility.js only, the
@@ -231,7 +236,9 @@ export const uiState = window.uiState ?? {
     // function that hands the answer back to the save that opened it (null when it is shut).
     saveDialog: {
       wired: false,
-      answer: null
+      answer: null,
+      allowNew: true,                          // New category... offered in the list (the dialog's current use)
+      nameMissing: "Type a name for the figure."   // what the dialog says when Save is pressed with no name
     },
 
     saved: null

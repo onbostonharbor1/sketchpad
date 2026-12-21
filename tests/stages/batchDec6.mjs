@@ -7,8 +7,7 @@
        Parabola (Multi), Chords in Ellipse, Pursuit): in a figure a
        right-click explains, and a handle dropped on a handle welds
      - S31 Figures' Show Script is greyed until the figure is saved
-     - S28 a curve's Spacing moves its points along it, count unchanged
-     - S32 Chords in Ellipse has Taper smooth; above 0 it draws
+     - (S28 Spacing and S32 Taper smooth were removed on 21 December)
        differently
      - S34 Draw: a handle drag and a slider are each one undo step;
        Ctrl+Z and Ctrl+Y; the caption menu has Undo and Redo
@@ -125,27 +124,14 @@ export async function run({ page, problems, newFigure }) {
     if (r.bar)                              say("S33 " + key + ": the error bar showed");
   }
 
-  /* ---- S28: Spacing on a curve ---------------------------------- */
-  const spaced = await page.evaluate(async () => {
-    const e = window.drawRegistry.rose;
-    const inst = Object.create(e); inst.params = structuredClone(e.params); inst.init();
-    const { ringCurvePoints } = await import("/draw/ringShared.js");
-    const before = ringCurvePoints(inst, true);
-    inst.params.spacingStrength = 0.6;
-    const after = ringCurvePoints(inst, true);
-    return { controls: !!e.controls.spacing, n: [before.length, after.length],
-             moved: before.some((q, i) => Math.hypot(q.x - after[i].x, q.y - after[i].y) > 1) };
-  });
-  if (!spaced.controls || spaced.n[0] !== spaced.n[1] || !spaced.moved) say("S28: rose spacing " + JSON.stringify(spaced));
-
-  /* ---- Draw: S32 and S34 ---------------------------------------- */
+  /* ---- Draw: S34 (Taper smooth, which S32 had used, was removed on 21 December: the Chord len slider takes its place) ---- */
   await page.click("#draw-tab");
   await page.waitForTimeout(800);
   await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
   await page.waitForTimeout(600);
   await page.click('#text .item[data-key="Chords in Ellipse"]');
   await page.waitForTimeout(1500);
-  if (!(await page.locator("#tab-draw-taperSmooth").count())) say("S32: no Taper smooth slider");
+  if (!(await page.locator("#tab-draw-chordLength").count())) say("S34: no Chord len slider");
   const pixels = () => page.evaluate(() => {
     const c = window.drawCanvas, d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
     let sum = 0;
@@ -153,18 +139,18 @@ export async function run({ page, problems, newFigure }) {
     return sum;
   });
   const flat = await pixels();
-  await slide("tab-draw-taperSmooth", 1);
-  if ((await pixels()) === flat) say("S32: Taper smooth 1 drew the same as 0");
+  await slide("tab-draw-chordLength", 30);
+  if ((await pixels()) === flat) say("S34: Chord len 30 drew the same as 20");
 
   // S34 in Draw: that slider change is one step.
-  const smoothNow = () => page.evaluate(() => uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.taperSmooth);
-  if (Number(await smoothNow()) !== 1) say("S34: the slider did not set Taper smooth: " + await smoothNow());
+  const smoothNow = () => page.evaluate(() => uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.chordLength);
+  if (Number(await smoothNow()) !== 30) say("S34: the slider did not set Chord len: " + await smoothNow());
   await page.keyboard.press("Control+z"); await page.waitForTimeout(400);
-  if (Number(await smoothNow()) !== 0) say("S34: Ctrl+Z did not undo the Draw slider: " + await smoothNow());
-  const shown = await page.evaluate(() => document.getElementById("tab-draw-taperSmooth")?.value);
-  if (Number(shown) !== 0) say("S34: after undo the slider shows " + shown);
+  if (Number(await smoothNow()) !== 20) say("S34: Ctrl+Z did not undo the Draw slider: " + await smoothNow());
+  const shown = await page.evaluate(() => document.getElementById("tab-draw-chordLength")?.value);
+  if (Number(shown) !== 20) say("S34: after undo the slider shows " + shown);
   await page.keyboard.press("Control+y"); await page.waitForTimeout(400);
-  if (Number(await smoothNow()) !== 1) say("S34: Ctrl+Y did not redo the Draw slider: " + await smoothNow());
+  if (Number(await smoothNow()) !== 30) say("S34: Ctrl+Y did not redo the Draw slider: " + await smoothNow());
 
   // A handle drag in Draw (a Parabola) is one step; the caption menu has Undo and Redo.
   await page.locator("#subtabs button", { hasText: "Categories" }).first().click();

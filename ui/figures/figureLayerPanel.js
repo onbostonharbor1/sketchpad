@@ -117,7 +117,7 @@ export function renderLayerPanel(tabId) {
          (tabState.groupLayers || []).includes(i) ? " background:rgba(0,0,0,0.09); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the
-      // layer's points. Right-click it for the layer menu.
+      // layer's points. Right-click it, or anywhere on its row, for the layer menu.
       if (!layer.color) layer.color = LAYER_COLORS[i % LAYER_COLORS.length];
 
       const num = document.createElement("span");
@@ -148,7 +148,9 @@ export function renderLayerPanel(tabId) {
       };
       picker.oninput  = applyColor;
       picker.onchange = applyColor;
-      num.oncontextmenu = (e) => {
+      // Right-click anywhere on the layer's row opens the menu (21 December), the eye and the padlock included:
+      // they act on a left click only, so a right-click on them toggles nothing.
+      row.oncontextmenu = (e) => {
         e.preventDefault();       // no browser menu
         // Choosing the layer rebuilds the strip, so the menu is anchored to
         // the new number chip, found by its row's data-layer.
