@@ -4,6 +4,15 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 512
+
+- Save As (and the first Save) asks in a dialog of its own (index.html #saveFigureDialog, figureSaveDialog.js) in place of two prompt boxes: the existing categories in a list, New category... to type one, and the name. An empty name or new category is not accepted. Save as template still uses the prompt boxes.
+- A greyed control says why on hover: "Available when Regular is ticked.", "Once unticked, this cannot be ticked again.", and for a polygon's Regular, that a corner was dragged on its own.
+- A selected weld's note names each layer by number and name, and says what a drag does: "Drag moves it; Alt + drag slides it along a line".
+- While a handle is dragged, a dashed ring shows the handle it would weld to if released there (Shift drags too).
+- A welded point that an edit removes (its arm or nail gone) says so: the layer that lost it, the layers it was welded to, and whether the weld is gone. Undo brings it back.
+- Leave family (layer menu, a wedge only): the wedge gets a family number of its own, so it changes on its own. One undo step.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 511
 
 - Alt held when a handle is released no longer stops it welding (Barry: "remove this capability"); the promise is gone from the comments too.

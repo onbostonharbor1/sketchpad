@@ -54,6 +54,36 @@ export function storedValue(def, shown) {
 } // end storedValue
 
 
+/* greyedReason(def, key, info): why a control with a disabledWhen rule is greyed, for its hover text
+   (20 December, worklist item 14). The rule's own why, when it has one (for a rule on a parameter that
+   has no control, such as a polygon's freed); otherwise said from the rule and the other control's label. */
+export function greyedReason(def, key, info) {
+  const rule = def.disabledWhen;
+  if (rule.why) return rule.why;
+  if (rule.key === key) {
+    return rule.value === false ? "Once unticked, this cannot be ticked again." : "Once ticked, this cannot be unticked again.";
+  }
+  // The other control's definition, found where the renderer finds it (renderer.js: info.controls, else the object's).
+  const otherControls = info.controls || info.drawRegistry?.controls || {};
+  const otherLabel = otherControls[rule.key]?.label || rule.key;
+  if (rule.value === false) return "Available when " + otherLabel + " is ticked.";
+  if (rule.value === true)  return "Available when " + otherLabel + " is unticked.";
+  return "Not available while " + otherLabel + " is " + rule.value + ".";
+} // end greyedReason
+
+
+/* showGreyed(input): greys a control out or not by its own rule (input.greyWhen), faded when greyed.
+   While it is greyed, hovering over it or its row shows why (input.greyReason); afterwards the
+   control's own hover text (a slider's "Double-click to reset") comes back. input.greyRow is the row. */
+export function showGreyed(input) {
+  input.disabled = input.greyWhen();
+  input.style.opacity = input.disabled ? "0.4" : "";
+  if (input.ownTitle === undefined) input.ownTitle = input.title;
+  input.title = input.disabled ? input.greyReason : input.ownTitle;
+  if (input.greyRow) input.greyRow.title = input.disabled ? input.greyReason : "";
+} // end showGreyed
+
+
 /* labelText: a control's label as shown beside it, ending in one colon
    (Barry, 9 December: the source labels carry none; a label that already
    ends in a colon or a question mark is left as it is). */

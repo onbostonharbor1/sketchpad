@@ -100,7 +100,7 @@ import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
-import { layerLabel, isTemplateLayer } from "./figureModel.js";
+import { layerLabel, layerName, isTemplateLayer } from "./figureModel.js";
 import { setting } from "/ui/settings.js";
 import { debugLog } from "/ui/debugLog.js";
 
@@ -260,7 +260,8 @@ function handleSpot(tabState, layerIndex, h) {
 // "layers 1, 3, a": the layers of a weld, by their strip labels.
 function weldNames(figure, weld) {
   const layers = [...new Set(weld.members.map((m) => m.layer))];
-  return "layers " + layers.map((li) => layerLabel(figure, li)).join(", ");
+  // Each layer by its number (or letter) and the name the strip shows (20 December, worklist item 15).
+  return "layers " + layers.map((li) => layerLabel(figure, li) + " (" + layerName(figure, li) + ")").join(", ");
 } // end weldNames
 
 
@@ -497,7 +498,7 @@ function selectPoint(tabState, n) {
   tabState.centroidSelected = false;
   clearInteractorSelection();                    // the arrow keys are the point's now
   const weld = weldOf(figure, n);
-  if (weld) showWeldNotice("Weld: " + weldNames(figure, weld) + ". Drag to slide it along a line; Delete removes it.");
+  if (weld) showWeldNotice("Weld: " + weldNames(figure, weld) + ". Drag moves it; Alt + drag slides it along a line; Delete removes it.");
   else      showWeldNotice("Green point on layer " + layerLabel(figure, pointByN(figure, n).layer) + ". Drag it along its line; Delete removes it.");
 } // end selectPoint
 

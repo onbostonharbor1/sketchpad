@@ -131,7 +131,8 @@ window.drawRegistry_polygon = {
   },
 
   controls: {
-    regular:   { widget: "checkbox", label: "Regular", disabledWhen: { key: "freed", value: true } },
+    regular:   { widget: "checkbox", label: "Regular", disabledWhen: { key: "freed", value: true,
+                 why: "Greyed since a corner was dragged on its own: the polygon is no longer regular." } },
     sides:     { widget: "range", min: 3, max: 24, step: 1, label: "Sides", disabledWhen: { key: "regular", value: false } },
     rectangular: { widget: "checkbox", label: "Rect.", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },

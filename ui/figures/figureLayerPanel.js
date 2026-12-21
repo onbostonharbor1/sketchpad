@@ -36,7 +36,7 @@ import { selectLayer, setLayerVisible, LAYER_COLORS, convertRectangleToPolygon,
          toggleLayerLocked, toggleLayerSealed, toggleLayerInOutput } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
-import { isTemplateLayer, layerLabel } from "./figureModel.js";
+import { isTemplateLayer, layerLabel, layerName } from "./figureModel.js";
 import { rememberForUndo, armUndo, commitArmedUndo, activateUndoKeys } from "./figureUndo.js";
 import { isSealedTemplate, sealedControlsInfo } from "./figureSealedControls.js";
 
@@ -106,12 +106,10 @@ export function renderLayerPanel(tabId) {
 
       const layer = figure.layers[i];
 
-      const reg = window.drawRegistry?.[layer.id];
-
       const row = document.createElement("div");
       row.className = "figure-layer-row";
       row.dataset.layer = String(i);          // the layer menu finds the row by this
-      row.title = layer.name || layer.figure?.name || layer.groupName || layer.params?.title || reg?.name || layer.id;      // the tooltip names the object
+      row.title = layerName(figure, i);      // the tooltip names the object
       row.style.cssText =
         "display:flex; align-items:center; justify-content:" + (showNames ? "flex-start" : "center") +
         "; width:100%; padding:1px 4px; cursor:pointer;" +
@@ -223,7 +221,7 @@ export function renderLayerPanel(tabId) {
       if (showNames) {
         const name = document.createElement("span");
         name.className = "figure-layer-name";
-        name.textContent = layer.name || layer.figure?.name || layer.groupName || layer.params?.title || reg?.name || layer.id;
+        name.textContent = layerName(figure, i);
         if (layer.group)  row.title += " · group " + layer.group;
         if (layer.figure) row.title += " · " + layer.figure.layers.filter(inner => !inner.deleted).length + " inside";
         row.append(name, stateMarks(tabId, i));

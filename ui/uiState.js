@@ -227,6 +227,13 @@ export const uiState = window.uiState ?? {
       wired: false
     },
 
+    // The Save As dialog (figureSaveDialog.js, 20 December): whether it is wired, and the
+    // function that hands the answer back to the save that opened it (null when it is shut).
+    saveDialog: {
+      wired: false,
+      answer: null
+    },
+
     saved: null
   },
 

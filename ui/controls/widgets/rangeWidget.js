@@ -11,7 +11,7 @@ import { numberInput } from "./numberWidget.js";
 import { CONTROL_CLASSES } from "../shared/constants.js";
 import { buildDrawParameterData} from   "/ui/controls/builders/dataBuilder.js";
 import { renderParameterControls } from "/ui/controls/rendering/renderer.js";
-import { shownValue, storedValue, labelText } from "../shared/helpers.js";
+import { shownValue, storedValue, labelText, greyedReason, showGreyed } from "../shared/helpers.js";
 
 /* setRangeControlUnified: a slider, either with a header row (rangeHeader) or the plain kind. */
 export function setRangeControlUnified(field, label, def, value, info, key, tabId) {
@@ -237,11 +237,12 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
 
   // A slider with disabledWhen: { key, value } is greyed out while the parameter named by key holds value
   // (19 December: Sides while Regular is unticked). Same rule as a checkbox's (checkboxWidget.js).
+  // While greyed, hovering says why (20 December): set once the slider's own hover text is in place, below.
   if (def.disabledWhen) {
     const rule = def.disabledWhen;
-    input.greyWhen = () => info.parameters[rule.key] === rule.value;
-    input.disabled = input.greyWhen();
-    input.style.opacity = input.disabled ? "0.4" : "";
+    input.greyWhen   = () => info.parameters[rule.key] === rule.value;
+    input.greyReason = greyedReason(def, key, info);
+    input.greyRow    = field;
   }
 
   /* clampValue: v kept within the slider's range. */
@@ -281,6 +282,7 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
 
   } // end applyValue
   makeEditable(input, readout, key, info, def);
+  if (input.greyWhen) showGreyed(input);        // after makeEditable, so the slider's own hover text is kept for later
 
   input.addEventListener("input", () => {
     const newVal = parseFloat(input.value);

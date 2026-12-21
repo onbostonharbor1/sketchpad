@@ -47,7 +47,7 @@ import { newBounds }              from "/draw/drawTransform.js";
 import { refreshPoints, drawFigurePoints, armsOf } from "./figurePoints.js";
 import { layersTopFirst, nailOf } from "./figureNails.js";
 import { drawCentroid }           from "./figureCentroid.js";
-import { drawWeldMarks }          from "./figureWeldMarks.js";
+import { drawWeldMarks, drawWeldRing } from "./figureWeldMarks.js";
 import { drawCrossingMarks }      from "./figureMagic.js";
 import { applyTransform }         from "/draw/drawTransform.js";
 import { PointPickerPresets }     from "/ui/interactor.js";
@@ -190,6 +190,7 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
       drawOtherHandles(tabState);
     }
     drawWeldMarks(tabState);
+    drawWeldRing(tabState);          // during a handle drag: where it would weld if released now
   }
 
   // The active layer's centroid, and its box and rotation handle when selected.

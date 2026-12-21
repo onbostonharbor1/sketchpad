@@ -4,15 +4,16 @@
    ============================================================ */
 
 import { CONTROL_CLASSES } from "../shared/constants.js";
+import { greyedReason, showGreyed } from "../shared/helpers.js";
 
 /* refreshGreyedCheckboxes(): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule,
    after any checkbox change and after each drag (interactor.js). Each control checks its own object's parameters, so
-   controls of other layers are not affected. A greyed control is shown faded (19 December: Regular, Sides). */
+   controls of other layers are not affected. A greyed control is shown faded (19 December: Regular, Sides), and
+   hovering over it says why (20 December; showGreyed). */
 export function refreshGreyedCheckboxes() {
   for (const box of document.querySelectorAll("input.ctrl-check, input.ctrl-range")) {
     if (!box.greyWhen) continue;
-    box.disabled = box.greyWhen();
-    box.style.opacity = box.disabled ? "0.4" : "";
+    showGreyed(box);
   }
 }
 
@@ -27,8 +28,10 @@ export function setCheckboxControl(field, label, def, value, info, key, tabId) {
 
   if (def && def.disabledWhen) {
     const rule = def.disabledWhen;
-    input.greyWhen = () => info.parameters[rule.key] === rule.value;
-    input.disabled = input.greyWhen();
+    input.greyWhen   = () => info.parameters[rule.key] === rule.value;
+    input.greyReason = greyedReason(def, key, info);
+    input.greyRow    = field;
+    showGreyed(input);
   }
 
   input.addEventListener("change", () => {

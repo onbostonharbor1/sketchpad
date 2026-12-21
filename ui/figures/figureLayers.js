@@ -80,7 +80,7 @@ import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
 import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta, writeTargets } from "./figureWeldMove.js";
-import { weldHandleDrop, hasWeldTargetNear } from "./figureWelds.js";
+import { weldHandleDrop, hasWeldTargetNear, weldTargetSpot } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
 import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
@@ -341,12 +341,22 @@ function wireInstance(tabId, instance, layer, index) {
   // origin does not snap.
   // TP3: a template's points come before the grid: a handle near a guide
   // or weld template jumps to its nearest point (snapToTemplates).
-  instance.snapPoint = (h, at) => {
+  // 20 December (worklist item 16): it also notes where the handle would weld if released now,
+  // so the figure's redraw rings that spot (tabState.weldRing, drawWeldRing in figureWeldMarks.js).
+  // Shift held (free): nothing snaps, but the ring is still noted, since a release there still welds.
+  instance.snapPoint = (h, at, { free = false } = {}) => {
+    const tabState = uiState.figures.tabs[tabId];
+    tabState.weldRing = null;
     if (instance.alignmentGrid) return at;
+    if (free) {
+      tabState.weldRing = weldTargetSpot(tabId, index, h, at);
+      return at;
+    }
     // TP12: a handle welded to a frame stays on the frame (figureFrameSlide.js).
-    const slide = frameSlideAt(uiState.figures.tabs[tabId], index, h, at);
+    const slide = frameSlideAt(tabState, index, h, at);
     instance.frameSlide = slide;
     if (slide) return { x: slide.x, y: slide.y };
+    tabState.weldRing = weldTargetSpot(tabId, index, h, at);
     if (hasWeldTargetNear(tabId, index, h, at)) return at;
     const onTemplate = snapToTemplates(uiState.figures.tabs[tabId], index, at);
     if (onTemplate) return onTemplate;
@@ -355,7 +365,11 @@ function wireInstance(tabId, instance, layer, index) {
   // Phase 8 next pass: a handle dropped on another handle welds there.
   // (Holding Alt on release no longer stops the weld: removed 20 December.)
   instance.onRelease = (h) => {
+    const tabState  = uiState.figures.tabs[tabId];
+    const hadRing   = !!tabState.weldRing;
+    tabState.weldRing = null;                        // the drag is over: no ring
     const result = weldHandleDrop(tabId, index, h);
+    if (hadRing && !result) redrawFigure(tabId);     // a drop that welded nothing redraws nothing: take the ring off
     if (result) showWeldNotice(result.message);
   };
 

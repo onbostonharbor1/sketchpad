@@ -217,6 +217,25 @@
   <div id="nailPreviewScroll"><canvas id="nailPreviewCanvas"></canvas></div>
 </dialog>
 
+<!-- Save As (ui/figures/figureSaveDialog.js): a category picked from the list, or a new one
+     typed, and a name. In place of the browser's prompt boxes (20 December). -->
+<dialog id="saveFigureDialog" aria-labelledby="saveFigureTitle">
+  <form id="saveFigureForm" method="dialog">
+    <strong id="saveFigureTitle">Save As</strong>
+    <label for="saveFigureCategory">Category</label>
+    <select id="saveFigureCategory"></select>
+    <label id="saveFigureNewLabel" for="saveFigureNew">New category</label>
+    <input id="saveFigureNew" type="text" autocomplete="off">
+    <label for="saveFigureName">Name</label>
+    <input id="saveFigureName" type="text" autocomplete="off">
+    <div id="saveFigureNote"></div>
+    <div id="saveFigureButtons">
+      <button id="saveFigureSave" type="submit">Save</button>
+      <button id="saveFigureCancel" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- Hover preview of a picture (ui/thumbnailPreview.js) -->
 <figure id="thumbnailPreview" class="thumbnail-preview" style="display: none;">
   <img id="thumbnailPreviewImage" alt="">

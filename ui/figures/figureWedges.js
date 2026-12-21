@@ -19,7 +19,10 @@
        after a wedge is deleted or the breakup undone;
      - resizing one wedge resizes every wedge of its family, about the
        original assembly's centre (the pivot), wherever each wedge has
-       since been moved; moving and turning stay one wedge's own.
+       since been moved; moving and turning stay one wedge's own;
+     - a wedge can leave its family (the layer menu's Leave family, 20
+       December): it gets a family number of its own, so it can differ
+       while the rest keep changing together.
 
    Each wedge layer carries wedge: { source, pivot }: source is the
    family's breakup number, pivot the original centre in the parent
@@ -31,6 +34,8 @@
      appendWedges(tabState, layers) adds them (inside the caller's undo step)
      siblings(figure, layer)        the family's wedges that can be changed
      resizeWedges(figure, layer, factor)
+     familySize(figure, layer)      how many wedges share its family number
+     leaveFamily(figure, layer)
    ============================================================ */
 
 import { createEmptyFigure, MAX_DEPTH } from "./figureModel.js";
@@ -117,6 +122,23 @@ export function siblings(figure, layer) {
   });
   return family;
 } // end siblings
+
+
+/* familySize: how many wedges, not deleted, share this wedge's family number (locked ones count:
+   they are still in the family). */
+export function familySize(figure, layer) {
+  return figure.layers.filter((other) => !other.deleted && other.wedge && other.wedge.source === layer.wedge.source).length;
+} // end familySize
+
+
+/* leaveFamily: takes this wedge out of its family (worklist item 24): it gets a family number of its
+   own, never used before, so changing its Color, Steps, Line width or size no longer changes the
+   others, nor theirs it. Its pivot stays the original centre. The caller makes the undo step. */
+export function leaveFamily(figure, layer) {
+  const ownNumber = nextBreakupNumber(figure);
+  layer.wedge.source = ownNumber;
+  figure.nextBreakup = ownNumber + 1;
+} // end leaveFamily
 
 
 /* resizeWedges: resizes every wedge of this wedge's family by factor, about the original centre (the

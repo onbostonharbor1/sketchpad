@@ -13,8 +13,9 @@
    opened (rebuildInstances in figureLayers.js). View state (the
    selection, Show All, the undo stacks) is not saved.
 
-   Asking: Save As uses the browser's prompt and confirm boxes. A name that is already used in that
-   category is not replaced until you confirm.
+   Asking: Save As asks for the category and name in its own dialog (figureSaveDialog.js,
+   20 December). A name that is already used in that category is not replaced until you
+   confirm (still the browser's confirm box).
 
    Showing a figure after saving or opening is figuresNav.js's job. This
    file asks for it with a "figure-show" event on document (detail.tabId),
@@ -64,6 +65,7 @@ import { rebuildAllManifests }       from "/ui/rebuildSync.js";
 import { setting } from "/ui/settings.js";
 import { manifest } from "/ui/manifest.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
+import { askSaveAs } from "./figureSaveDialog.js";
 
 
 /* ------------------------------------------------------------
@@ -102,7 +104,7 @@ export async function saveFigureTo(tabId, root, category, name) {
 
 /* ------------------------------------------------------------
    saveFigureAs(tabId)
-   Asks for a category and a name, then saves. Returns true when
+   Asks for a category and a name (the Save As dialog), then saves. Returns true when
    the file was written.
    ------------------------------------------------------------ */
 export async function saveFigureAs(tabId) {
@@ -113,22 +115,22 @@ export async function saveFigureAs(tabId) {
 
   const root     = libraryOf(tabState);
   const known    = root === "templates" ? (await templateCategories()) : (getFiguresRegistry() || []);
-  const category = window.prompt(
-    (root === "templates" ? "Category for this template." : "Category for this figure.") +
-    (known.length ? "\nExisting: " + known.join(", ") : "") +
-    "\nType one of them or a new name:",
-    figure.category || known[0] || "");
-  if (category === null) return false;                 // Cancel
 
-  const name = window.prompt("Name for this figure:", figure.name);
-  if (name === null) return false;
+  // The Save As dialog (figureSaveDialog.js, 20 December), in place of two prompt boxes.
+  const answer = await askSaveAs({
+    heading:    root === "templates" ? "Save template as" : "Save figure as",
+    categories: known,
+    category:   figure.category || known[0] || "",
+    name:       figure.name
+  });
+  if (!answer) return false;                           // Cancel
 
-  return await sendSave(tabId, category.trim(), name.trim(), false, root);
+  return await sendSave(tabId, answer.category, answer.name, false, root);
 
 } // end saveFigureAs
 
 
-/* templateCategories: the template catalog's categories (folders), for the prompt. */
+/* templateCategories: the template catalog's categories (folders), for the Save As list. */
 async function templateCategories() {
   try {
     await manifest.get("templates");
@@ -328,7 +330,8 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     selectedPoint:    null,
     centroidSelected: false,
     seePoints:        setting("seePointsStart"),  // Settings (S11)
-    library:          root                        // TP10: "templates" when editing a template
+    library:          root,                       // TP10: "templates" when editing a template
+    weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
   };
 
   try {
@@ -400,7 +403,8 @@ export function copyFigureTab(tabId) {
     figure:           structuredClone(from),
     selectedPoint:    null,
     centroidSelected: false,
-    seePoints:        setting("seePointsStart")   // Settings (S11)
+    seePoints:        setting("seePointsStart"),  // Settings (S11)
+    weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
   };
   tabs[newId].figure.name = name;       // category kept; savedSnapshot stays unset, so it counts as unsaved
 

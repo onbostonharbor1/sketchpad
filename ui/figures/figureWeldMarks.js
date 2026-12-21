@@ -16,6 +16,10 @@
    is one-way -- the template never follows what is welded to it -- and
    its mark says so: a square instead of a disc, same colours, so it
    reads as "held by the frame".
+   The weld ring (20 December, worklist item 16): while a handle is
+   dragged, a dashed ring round the handle it would weld to if released
+   now (tabState.weldRing, set by the drag's snap hook in figureLayers.js,
+   cleared on release).
    The small plus (until Phase A4 it was the weld mark): it marks a
    nail -- the one under the mouse, where a click would put a green
    point, and the one a dragged point will land on. It goes on the
@@ -24,6 +28,7 @@
 
    Exports:
      drawWeldMarks(tabState)
+     drawWeldRing(tabState)
      showPlus(x, y), clearPlus()
      WELD_DISC_RADIUS()
    ============================================================ */
@@ -36,6 +41,7 @@ export const WELD_DISC_RADIUS = () => setting("weldDiscSize");  // Utilities > S
 const WELD_COLOR   = "#333333";
 const UNMET_COLOR  = "#d00000";
 const SELECT_GAP   = 4;     // the selected weld's black ring, outside the disc
+const RING_GAP     = 5;     // the weld ring during a drag, outside a disc's size
 const PLUS_HALO    = () => setting("plusSize") + 1;    // the small plus: its white backing (8 until S36, 6 December)  // Utilities > Settings (S11); default 11
 const PLUS_ARM     = () => setting("plusSize");    // and its arms (7 until S36), the size the old weld mark was  // Utilities > Settings (S11); default 10
 
@@ -109,6 +115,22 @@ export function drawWeldMarks(tabState) {
   ctx.restore();
 
 } // end drawWeldMarks
+
+
+/* drawWeldRing(tabState): the dashed ring round the handle a dragged handle would weld to if it were
+   released now (tabState.weldRing, { x, y }, or null when it would weld to nothing). */
+export function drawWeldRing(tabState) {
+  const ring = tabState.weldRing;
+  if (!ring) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(ring.x, ring.y, WELD_DISC_RADIUS() + RING_GAP, 0, Math.PI * 2);
+  ctx.setLineDash([4, 3]);
+  ctx.lineWidth   = 2;
+  ctx.strokeStyle = WELD_COLOR;
+  ctx.stroke();
+  ctx.restore();
+} // end drawWeldRing
 
 
 /* ============================================================

@@ -261,6 +261,16 @@ export function layerLabel(figure, index) {
 } // end layerLabel
 
 
+/* layerName(figure, index): the name the layer strip shows beside a layer's number: its own name, a
+   container's figure name, its group's name, its title, else its Draw object's name or key. The strip
+   and the weld note both use it (20 December). */
+export function layerName(figure, index) {
+  const layer = figure.layers[index];
+  const drawEntry = window.drawRegistry?.[layer.id];
+  return layer.name || layer.figure?.name || layer.groupName || layer.params?.title || drawEntry?.name || layer.id;
+} // end layerName
+
+
 /* ============================================================
    Nesting (Build 503)
    ------------------------------------------------------------

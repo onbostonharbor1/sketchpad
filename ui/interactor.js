@@ -82,10 +82,12 @@ export function armInteractor(instance) {
         // Figures, Phase A1: called with the handle's index and { alt } when
         // a handle is pressed. Alt-press pulls a welded handle loose.
         onGrab:     instance.onGrab,
-        // Figures (2026-12-04): called with the handle's index and the mouse's
-        // place in canvas space while a handle is dragged; returns the place
-        // to move it to (the alignment grid's snapping, alignmentGrid.js).
-        // Not called while Shift is held. Undefined (the Draw tab) means no snapping.
+        // Figures (2026-12-04): called with the handle's index, the mouse's
+        // place in canvas space and { free } while a handle is dragged; returns
+        // the place to move it to (the alignment grid's snapping, alignmentGrid.js).
+        // free is true while Shift is held: the hook then snaps nothing (it still
+        // notes where the handle would weld, 20 December). Undefined (the Draw tab)
+        // means no snapping.
         snapPoint:  instance.snapPoint,
         onUpdate: () => {
             // Safety: Only proceed if this instance is still the active one
@@ -321,7 +323,7 @@ function activatePointPicker(points, config = {}) {
             if (draggedIndex !== null) {
                 // Figures: the alignment grid may pull the place onto a line
                 // or intersection (snapPoint, in canvas space). Shift drags freely.
-                const at = settings.snapPoint && !e.shiftKey ? settings.snapPoint(draggedIndex, mouse) : mouse;
+                const at = settings.snapPoint ? settings.snapPoint(draggedIndex, mouse, { free: e.shiftKey }) : mouse;
                 moveHandle(draggedIndex, at.x, at.y);
                 dragMoved = true;
             }

@@ -73,6 +73,7 @@
      greenAt(tabState, x, y, reach)
      weldAtClick(tabId, x, y, radius)
      weldHandleDrop(tabId, layerIndex, h)
+     weldTargetSpot(tabId, layerIndex, h, at)
      hasWeldTargetNear(tabId, layerIndex, h, at)
      WELD_REACH, GREEN_REACH
    ============================================================ */
@@ -609,6 +610,24 @@ function findDropTarget(tabState, layerIndex, h, at, skip = null) {
   });
   return target;
 } // end findDropTarget
+
+
+/* weldTargetSpot(tabId, layerIndex, h, at): where handle h of layer layerIndex would weld if it were
+   released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null. The
+   same rules as weldHandleDrop: two templates never weld, nor does a guide, nor the alignment grid;
+   handles already welded to it travel with it and are not targets. For the ring shown during a drag
+   (20 December, worklist item 16). */
+export function weldTargetSpot(tabId, layerIndex, h, at) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return null;
+  if (tabState.instances?.[layerIndex]?.alignmentGrid) return null;
+  const target = findDropTarget(tabState, layerIndex, h, at, travellingHandles(tabState, layerIndex, h));
+  if (!target) return null;
+  const roleOf = (li) => tabState.figure.layers[li]?.role;
+  if (roleOf(layerIndex) === "template" && roleOf(target.layer) === "template") return null;
+  if (roleOf(layerIndex) === "guide" || roleOf(target.layer) === "guide") return null;
+  return { x: target.x, y: target.y };
+} // end weldTargetSpot
 
 
 /* hasWeldTargetNear: true when handle h of layer layerIndex, dropped at

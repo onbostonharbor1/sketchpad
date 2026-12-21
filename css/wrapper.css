@@ -660,6 +660,34 @@ body {
   cursor: default;
 }
 
+/* ---- Save As (ui/figures/figureSaveDialog.js): category and name ---- */
+#saveFigureDialog {
+  width: min(420px, 92vw);
+  border: 1px solid #abb8c4;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+#saveFigureForm {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  font-size: 14px;
+}
+#saveFigureTitle,
+#saveFigureNote,
+#saveFigureButtons { grid-column: 1 / -1; }
+#saveFigureNote {
+  min-height: 1.2em;
+  font-size: 13px;
+  color: #7a1612;
+}
+#saveFigureButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 /* ---- Layer strip with names (ui/figures/figureLayerPanel.js, 20 December) ----
    Names show beside the numbers unless switched off by the key at the top;
    each row then ends in four small marks: shown, sealed, locked, in the image. */

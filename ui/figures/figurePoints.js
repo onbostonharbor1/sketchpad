@@ -68,7 +68,9 @@
    arm is gone or its i has fallen outside from..to (the object was
    replaced, or Trim Bottom / Shorten Top trimmed its spot away). A
    point that disappears this way leaves its weld, the same as
-   deletePoint().
+   deletePoint(). A welded one says so (20 December, worklist item 23):
+   a note names the layer that lost its point and the layers it was
+   welded to. Undo of the edit brings the point and the weld back.
 
    Exports:
      armsOf(instance)
@@ -87,6 +89,9 @@ import { applyTransform } from "/draw/drawTransform.js";
 import { boxPointAt, BOX_POINTS } from "./figureContainers.js";
 import { removeFromWeld, weldOf } from "./figureWeldModel.js";
 import { setting } from "/ui/settings.js";
+import { uiState } from "/ui/uiState.js";
+import { layerLabel, layerName } from "./figureModel.js";
+import { showNotice } from "/ui/notice.js";
 
 // A green point looks like a handle (interactor.js: radius 5, white rim),
 // but green (Barry, 2026-12-05).
@@ -450,12 +455,32 @@ export function refreshPoints(tabState) {
     p.y = pt.y;
   }
 
+  const lost = [];                     // one sentence per weld that loses a point
   for (const n of gone) {
+    const weld = weldOf(figure, n);
+    if (weld) lost.push(lostWeldSentence(figure, weld, n));
     removeFromWeld(figure, n);
     figure.points = figure.points.filter((p) => p.n !== n);
   }
 
+  // Said only for the figure on screen: a thumbnail or another tab's figure is refreshed out of sight.
+  const onScreen = uiState.figures.tabs[uiState.figures.activeSubtab] === tabState && !tabState.preview;
+  if (lost.length && onScreen) showNotice(lost.join(" "), "news");
+
 } // end refreshPoints
+
+
+/* lostWeldSentence: what a weld losing point n says: the layer whose point is gone, and the
+   layers it was welded to, each by its number (or letter) and name. */
+function lostWeldSentence(figure, weld, n) {
+  const named = (li) => layerLabel(figure, li) + " (" + layerName(figure, li) + ")";
+  const lostLayer = weld.members.find((m) => m.n === n).layer;
+  const others = [...new Set(weld.members.filter((m) => m.n !== n).map((m) => m.layer))];
+  const othersText = others.length ? others.map(named).join(", ") : "itself";
+  const ending = weld.members.length > 2 ? "the weld holds the rest." : "the weld is gone.";
+  return "Layer " + named(lostLayer) + " lost its welded point (its arm or nail is gone), so it is no longer welded to layer " +
+         othersText + "; " + ending + " Undo brings it back.";
+} // end lostWeldSentence
 
 
 /* ============================================================

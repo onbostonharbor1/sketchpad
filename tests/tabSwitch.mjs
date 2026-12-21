@@ -1201,17 +1201,37 @@ const onDialog = async (d) => {
 };
 page.on("dialog", onDialog);
 
+// Save As through its dialog (figureSaveDialog.js, 20 December): starts the save, picks the
+// category (or types it as a new one), types the name, presses Save, and returns what
+// saveFigureAs returned. A confirm box asked after that ("already exists") goes to onDialog.
+const saveAsThroughDialog = async (category, name) => {
+  const saving = page.evaluate(async () => {
+    const m = await import("/ui/figures/figuresSave.js");
+    return await m.saveFigureAs(uiState.figures.activeSubtab);
+  });
+  await page.waitForSelector("#saveFigureDialog[open]");
+  await page.evaluate(([category, name]) => {
+    const list = document.getElementById("saveFigureCategory");
+    list.value = category;
+    if (list.value !== category) {
+      list.value = "";
+      list.dispatchEvent(new Event("change"));
+      document.getElementById("saveFigureNew").value = category;
+    }
+    document.getElementById("saveFigureName").value = name;
+  }, [category, name]);
+  await page.click("#saveFigureSave");
+  return await saving;
+};
+
 const unsavedBefore = await page.evaluate(async () => {
   const { hasUnsavedChanges } = await import("/ui/figures/figureModel.js");
   return hasUnsavedChanges(uiState.figures.tabs[uiState.figures.activeSubtab]);
 });
 if (!unsavedBefore) problems.push("[save] a new figure with layers should count as unsaved");
 
-answers = ["Boxes", "Demo"];
-const savedOk = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figuresSave.js");
-  return await m.saveFigureAs(uiState.figures.activeSubtab);
-});
+answers = [];
+const savedOk = await saveAsThroughDialog("Boxes", "Demo");
 await page.waitForTimeout(400);
 if (!savedOk) problems.push("[save] saveFigureAs returned false; dialogs: " + dialogs.join(" | "));
 if (!sentSave || sentSave.requestName !== "saveFigure" || sentSave.payload.category !== "Boxes" || sentSave.payload.name !== "Demo"
@@ -1385,12 +1405,9 @@ await page.route("**/dispatch", async (route) => {
   await route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" },
                         body: JSON.stringify({ request: "saveFigure", status: "exists" }) });
 });
-dialogs.length = 0; answers = ["Boxes", "Demo", "no"];
-const dupSaved = await page.evaluate(async () => {
-  const m = await import("/ui/figures/figuresSave.js");
-  return await m.saveFigureAs(uiState.figures.activeSubtab);
-});
-if (dupSaved || dispatches !== 1 || !/already exists/.test(dialogs[2] || "")) {
+dialogs.length = 0; answers = ["no"];
+const dupSaved = await saveAsThroughDialog("Boxes", "Demo");
+if (dupSaved || dispatches !== 1 || !/already exists/.test(dialogs[0] || "")) {
   problems.push("[save duplicate] saved=" + dupSaved + " dispatches=" + dispatches + " dialogs=" + dialogs.join(" | "));
 }
 // Home hands a saved figure to the Figures tab (what homeNav.js sets when you click one in Home).
