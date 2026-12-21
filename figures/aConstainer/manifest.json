@@ -2,7 +2,13 @@
   {
     "filename": "aContainer",
     "path": "aContainer.json",
-    "title": "aContainer",
-    "status": "new"
+    "title": "aContainer"
+  },
+  {
+    "filename": "a throwaway",
+    "path": "a throwaway.json",
+    "title": "a throwaway",
+    "status": "new",
+    "catalog": true
   }
 ]

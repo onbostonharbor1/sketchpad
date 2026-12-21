@@ -1,5 +1,10 @@
 [
   {
+    "filename": "controlMacroDefaults",
+    "path": "controlMacroDefaults.js",
+    "title": "Control Macro Defaults"
+  },
+  {
     "filename": "createCategory",
     "path": "createCategory.js",
     "title": "Create Category"
@@ -18,10 +23,5 @@
     "filename": "ShowLogs",
     "path": "showLogs.js",
     "title": "Show Logs"
-  },
-  {
-    "filename": "controlMacroDefaults",
-    "path": "controlMacroDefaults.js",
-    "title": "Control Macro Defaults"
   }
 ]

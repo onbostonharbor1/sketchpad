@@ -1,4 +1,7 @@
 {
+  "Drawing": {
+    "previewSize": 200
+  },
   "Housekeeping": {
     "keepLogsDays": 7
   }

@@ -6,47 +6,13 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 ## Changes to check: Draw, Home and browsing
 
-- [x] Draw > Categories with pictures on: rest the pointer on a picture for half a second. A larger picture and its name appear beside the pointer, and nothing opens. Move away: both go. (V1)
-- [ ] Rest the pointer on a picture for half a second in Home, Patterns, Figures, Gallery and Figures > Insert ...: a larger picture and its name appear beside the pointer. Switch tabs while a preview shows: none is left behind. Items with no picture still show their names. (V2)
-- [ ] Utilities > Settings > Drawing: note your Thumbnail preview size, set it to 240 and leave the box. Reload and rest the pointer on a picture in Draw > Categories: the preview is smaller and the grid has not moved. Reset gives 300 again. Put your own size back. (V3)
 - [ ] In Draw, type Line in the filter box, open the Line, go to Patterns and back: the Line subtab is still there. Clear the filter in Categories and every group comes back. (V4)
-- [ ] Open a Line with the window 1024 × 768 wide, then 768 wide. The controls stay shown. Click + twice, hold the space bar and drag to pan, then click Fit: the whole drawing fits and the handles still drag under the pointer. (V5)
-- [ ] In Draw open Line, click its Steps number and type 8: the slider and the drawing agree. Try Rotate, then switch tabs and come back: the ends and the settings are as you left them. (V6)
-- [ ] Width and Height everywhere in place of Draw X and Draw Y, with the same values, units and saved field names. (UI2)
-- [ ] Double-click a slider after changing it: the value, the drawing and the readout all go back. (UI6)
-- [ ] Type a number into a slider's box; cancel one typed number; undo one that was accepted. (UI10)
-- [ ] Draw > Chords in Ellipse: try Taper smooth (an S-curve easing in and out of a taper; 0 draws as before). Look for facets that remain at the taper's ends; if there are any, Chords in Ellipse part 2 (under To add) is wanted. (S32)
-- [ ] Draw has Pursuit (temp): a stitched corner between each pair of neighbouring sides of a regular polygon, its one handle moving the centre. Compare it with the pursuit you wanted, and note any variants it lacks. (S7)
-- [ ] Open seven different items in each of Figures Categories, Draw and Gallery Scripts. Each Recent frame holds six, newest first; no other view has one. Home is unchanged: items added from outside start as New, the rest keep the status you set. (BR1)
-- [ ] Gallery > Ideabook: compare the hint drawings with their source pictures. Try the shape controls; Close goes back to the photograph. (IB1)
-- [ ] Gallery > Ideabook: compare the spiral web, woven frames and ribbed shell hint drawings with photographs 76, IMG_9402 and 318. (IB2)
-- [ ] Background guides: an object's Guides row (a closed fold of tick boxes under its controls) draws the chosen guides behind it, grey. An object's own setting wins over the class default, and unchanged settings are left out of saves. (VB1)
-- [ ] Tick two guides, save and reopen: both come back, saved as a list. An older file with one guide name opens. With none ticked, nothing about guides is saved. Guides have no arms and give no nails. (VB2)
-- [ ] Utilities > Settings > Drawing: read the Drawing time limit help. It should say when a drawing checks the clock, and why a pure calculation can still hold up the page. (V9)
 
 ## Changes to check: controls, macros and settings
 
-- [ ] Every button is a lightly tinted raised key, subtabs and layer numbers included. Layer colours, focus, greyed, pressed and selected still show. The raised keys are light, and both rows of tabs keep their own colours. (UI5, UI8)
-- [ ] Insert a Polygon in Figures and untick Regular: rest the pointer on the greyed Sides, which says "Available when Regular is ticked." Drag a corner: Regular greys, and its hover says why. On a Rectangle, untick Rect.: Square and Rect. say why they are greyed. (GR1)
-- [ ] The lineWidth macro: Line wid. runs 0.25 to 3 in steps of 0.25, and an object's own range wins. (MC1)
-- [ ] Utilities > Tools > Stuff > Control Macro Defaults edits the parameters only; the widget type and the label stay fixed there. Each macro has its own Reset. (MC2)
-- [ ] Macros for Steps, Color, Opacity, Rotation, Size, Shorten and Truncate, each checked beside lineWidth. (MC3)
-- [ ] A changed macro default reaches every use, saved figures included. Any field named in an object's control definition overrides the default, widget and label included. (MC4)
-- [ ] Inches to Pixels and Set Canvas Size are in Settings (no longer in Tools > Stuff), at a fixed 300 DPI, using the canvas width and height settings. (UT1)
-- [ ] The last session's settings, macro defaults included, load by themselves at start-up, with no import step. (UT3)
 
 ## Changes to check: Figures layout, layers and saving
 
-- [ ] No Panel key: the controls are always shown. Zoom, Fit, space + drag to pan, and handles still dragging under the pointer. (UI1)
-- [ ] Insert ... in place of Insert Object. The Template... and Insert ... panels match: layout, picture size, grouped choices, hover previews, and the name shown when a picture is missing. (UI3)
-- [ ] The two insert keys and the Line and Parabola keys are on the left, the message line is in the middle, and the usual controls are together at the far right. (UI4)
-- [ ] Show All, Points and Templates are one Show group across the page. Each layer's own Show stays separate. (UI6)
-- [ ] Every slide-out panel: related commands together, labels and controls lined up, the same spacing and button places. (UI7)
-- [ ] Make a figure and click Line twice. Press Tab to reach layer 1's row and Enter to choose it. Click its eye mark to hide it, then show it again. Click the Names key at the top of the strip: the names go and the numbers keep their colours; click it again. (V7)
-- [ ] In a figure with two Lines, make a change, then Undo and Redo, then Copy. Change the copy and go back to the original: only the copy changed. Save the original under a new name: the red dot on Save goes, and comes back after a change. (V8)
-- [ ] Name a layer, duplicate it and change the copy: the original is unchanged. Lock the copy and try to move and delete it, then unlock it. Save and reopen. (LY1)
-- [ ] Save As (and the first Save of a new figure): a dialog lists the existing categories, and New category... gives a box to type one. An empty name, or New category... with nothing typed, is not accepted. Cancel and Escape save nothing. (SA1)
-- [ ] A Catalog subtab in Figures: category frames holding the catalogued figures under their own categories. Opening one shows it in Figures. (CAT1)
 - [ ] Add to Catalog (Figures Commands): a catalogued figure is listed in Catalog and also in Categories, with a small diamond. The tick survives reopening and can be taken off. (CAT2)
 - [ ] Compare Figures: lay a saved and an unsaved version over each other, see-through, including the figure on screen over its last save. Change the opacity and swap top and bottom; neither drawing changes. Close it: dragging still works afterwards. (BR2, UI9)
 
@@ -77,7 +43,6 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 ## Changes to check: containers
 
-- [x] An outside Line cannot weld to a point inside a container: from outside, only the box can be welded to. This is intended. (CN11)
 - [ ] Look at the dashed grey box round a sealed container and the Line's Rotate control, and decide whether they are what you wanted.
 - [ ] Save a figure with one Line, Steps 1, as TestLine. In another figure, Figures Commands > Insert Figure... and insert TestLine. Check the sealed mark and the dashed grey box. Turn, move and resize the container: both crosses in Nails follow the line, and the box is not in the image. (CN1, CN3, CN7)
 - [ ] Insert TestLine (a saved figure with one Line, Steps 1) twice in a new figure. Enter the first copy and add a Line. Leave and enter the second: only the first copy has the extra Line. (CN2)
@@ -110,7 +75,6 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [ ] Compare Nails before and after deleting a layer: hidden stitches stay, deleted ones go, ends on one spot count once. Green points and lone weld marks add no nails. (O8)
 - [ ] In Settings note the picture size and margin, then set size 500 and margin 300. Click Nails on a figure with one Line, Steps 1: a warning, and no image. Put both back. (O4)
 - [ ] In Settings try a margin smaller than a cross's arm; put it back, then try a square design with Picture size 9000. Each time: a warning, and no part-made PNG. Put the settings back. (O9)
-- [x] A drawing that fails in the export tests: the error stops the download and the editor goes back to its view. Line widths agree from both ways of calling drawLine. (O15)
 - [ ] Before approving the version, compare a design you have made with its Snagit PNG: the real nail places and margins at full size. (O6)
 
 ## Changes to check: files, logs and builds

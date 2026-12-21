@@ -18,9 +18,9 @@
     "status": "Queue"
   },
   {
-    "file": "aContainer",
-    "path": "/figures/aConstainer/aContainer.json",
-    "title": "aContainer",
+    "file": "a throwaway",
+    "path": "/figures/aConstainer/a throwaway.json",
+    "title": "a throwaway",
     "status": "new"
   },
   {
@@ -58,12 +58,6 @@
     "path": "/gallery/Scripts/Unicorns/curveStitchEditor.js",
     "title": "Curve Stitch Editor",
     "status": "Many"
-  },
-  {
-    "file": "enclosedInEllipse",
-    "path": "/figures/test2/enclosedInEllipse.json",
-    "title": "enclosedInEllipse",
-    "status": "new"
   },
   {
     "file": "epitrochoid",

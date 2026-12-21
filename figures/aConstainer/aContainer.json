@@ -9,7 +9,7 @@
     "diameter": 2,
     "clearance": 4.76
   },
-  "nextPoint": 9,
+  "nextPoint": 13,
   "points": [
     {
       "n": 1,
@@ -98,6 +98,50 @@
       "y": 402.0361598975398,
       "dx": 0,
       "dy": 0
+    },
+    {
+      "n": 9,
+      "kind": "box",
+      "layer": 2,
+      "side": 0,
+      "k": 50,
+      "magicDiv": 2,
+      "magicJ": 1,
+      "x": 273.65001737279823,
+      "y": 130.74363400383746
+    },
+    {
+      "n": 10,
+      "kind": "box",
+      "layer": 2,
+      "side": 1,
+      "k": 50,
+      "magicDiv": 2,
+      "magicJ": 1,
+      "x": 491.1500173727982,
+      "y": 278.4
+    },
+    {
+      "n": 11,
+      "kind": "box",
+      "layer": 2,
+      "side": 2,
+      "k": 50,
+      "magicDiv": 2,
+      "magicJ": 1,
+      "x": 273.6500173727982,
+      "y": 426.05636599616247
+    },
+    {
+      "n": 12,
+      "kind": "box",
+      "layer": 2,
+      "side": 3,
+      "k": 50,
+      "magicDiv": 2,
+      "magicJ": 1,
+      "x": 56.15001737279825,
+      "y": 278.4
     }
   ],
   "layers": [
@@ -227,7 +271,11 @@
         "truncate": 0,
         "shorten": 0,
         "steps": 20,
-        "lineWidth": 1
+        "lineWidth": 1,
+        "guides": [
+          "outline",
+          "axes"
+        ]
       },
       "transform": {
         "angle": -0.02453452470765716,
@@ -435,7 +483,7 @@
     1,
     0
   ],
-  "activeLayer": 2,
+  "activeLayer": 1,
   "welds": [
     {
       "members": [

@@ -33,13 +33,45 @@
     "linkedCircles",
     "parabola"
   ],
+  "figures": {
+    "aConstainer": [],
+    "test": [],
+    "test2": [],
+    "testNewCategory": []
+  },
   "gallery": {
+    "Ideabook": {
+      "3D": [],
+      "generative": [],
+      "ideas": [],
+      "ok": [],
+      "possible": [],
+      "Pursuit": [],
+      "scans": [],
+      "To Build": [],
+      "working": []
+    },
+    "Patterns": {
+      "PursuitPatterns": [],
+      "ScanPatterns": []
+    },
     "Scripts": {
+      "Curve Stitch": [],
       "Elliptical": [
         "ellipseDemo.js"
-      ]
+      ],
+      "Experimental": [],
+      "General parametric": [],
+      "Generative": [],
+      "Multiple": [],
+      "Named parametric": [],
+      "Pursuit": [],
+      "Rose": [],
+      "Spiral": [],
+      "Unicorns": []
     }
   },
+  "home": [],
   "Notes": [
     "notes"
   ],
@@ -101,7 +133,18 @@
   "patterns": {
     "builds": [
       "firstBuild"
-    ]
+    ],
+    "circles": [],
+    "curve_stitch": [],
+    "figures": [],
+    "fundamental": [],
+    "imported": [],
+    "parametric": [],
+    "polar": [],
+    "pursuit": [],
+    "spirals": [],
+    "stuff": [],
+    "unicorn": []
   },
   "Reflections": [
     "About_Reflections",
@@ -131,5 +174,15 @@
     "21_Testing",
     "22_Working_practices",
     "23_Templates_scaffolds_and_flattening"
-  ]
+  ],
+  "utilities": {
+    "Lab": {
+      "Backgrounds": [],
+      "Color": []
+    },
+    "Tools": {
+      "Backgrounds": [],
+      "Stuff": []
+    }
+  }
 }
