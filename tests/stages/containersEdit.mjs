@@ -104,8 +104,8 @@ export async function run({ page, problems, newFigure }) {
     inner.figure.layers[0].visible = false;
     inner.figure.layers[0].params.steps = 1;
     const nailPlaces = () => nailsOf(t).nails.map((p) => [Math.round(p.x), Math.round(p.y)]).sort();
-    const nested = nailPlaces();
-    if (JSON.stringify(nested) !== "[[80,215],[80,415]]") throw Error("nested export " + JSON.stringify(nested));
+    const nestedNails = nailPlaces();
+    if (JSON.stringify(nestedNails) !== "[[80,215],[80,415]]") throw Error("nested export " + JSON.stringify(nestedNails));
 
     inner.figure.layers[0].role = "guide";
     const segments = templateSegments(t);

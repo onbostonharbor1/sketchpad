@@ -24,14 +24,15 @@ export async function run({ page, problems, newFigure }) {
   // Item 2 and item 3 and item 4: the buttons.
   const buttons = await page.evaluate(() => ({
     menu:   !!document.getElementById("figureInsertMenu"),
-    insert: document.getElementById("figureInsertPictures")?.textContent,
-    tpl:    document.getElementById("figureTemplateButton")?.textContent,
+    // Picture keys since Build 507: their names are their aria-labels.
+    insert: document.getElementById("figureInsertPictures")?.getAttribute("aria-label"),
+    tpl:    document.getElementById("figureTemplateButton")?.getAttribute("aria-label"),
     select: !!document.getElementById("figureTemplateSelect"),
     lines:  !!document.getElementById("figureTemplateLinesCheck"),
     show:   !!document.getElementById("figureShowTemplatesCheck")
   }));
   if (buttons.menu)                          say("the Insert Object menu is still there (item 2)");
-  if (buttons.insert !== "Insert Object")    say("the insert button reads \"" + buttons.insert + "\", expected \"Insert Object\" (item 2)");
+  if (buttons.insert !== "Insert ...")       say("the insert button reads \"" + buttons.insert + "\", expected \"Insert ...\" (item 2; UI3)");
   if (buttons.tpl !== "Template...")         say("the Template button reads \"" + buttons.tpl + "\" (item 3)");
   if (buttons.select)                        say("the Template select is still in the caption (item 3)");
   if (buttons.lines)                         say("Template lines is still there (item 4)");

@@ -80,8 +80,12 @@ export async function run({ page, problems, newFigure }) {
     insertTemplate(uiState.figures.activeSubtab, "artifact:templateLine");
   });
   await page.waitForTimeout(300);
+  // With names shown (the default since Build 507) a sealed template's ■ is the bright mark at the end of its row.
   const strip = await page.evaluate(() => [...document.querySelectorAll("#figure-sidebar .figure-layer-number")].map((e) => e.textContent));
-  if (JSON.stringify(strip) !== JSON.stringify(["1", "2", "■ a"])) say("strip labels " + JSON.stringify(strip));
+  if (JSON.stringify(strip) !== JSON.stringify(["1", "2", "a"])) say("strip labels " + JSON.stringify(strip));
+  const sealedMark = await page.evaluate(() =>
+    !!document.querySelector('#figure-sidebar .figure-layer-row[data-layer="2"] .figure-layer-mark.on[aria-label^="Sealed"]'));
+  if (!sealedMark) say("the template row's Sealed mark is not on");
   // Delete it (no question asked: undo brings it back), and choose layer 2 again.
   await page.evaluate(async () => {
     const { deleteLayer, selectLayer } = await import("/ui/figures/figureLayers.js");

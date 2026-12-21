@@ -4,6 +4,11 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 510
+
+- test:tabs passes again (it crashed at Linked Circles since Build 503): the Linked Circles arrow is in the Recent frame too, so the first is used; layer rows are chosen by their number (a row also holds a name and four marks); the caption's Line and Parabola keys are found by id (pictures since Build 503); the layer menu lists Pin weld and the Duplicate, Rename and Lock items; the hover preview is waited for.
+- Stages updated: dec19 reads the Insert ... and Template... keys' names; threeWeld presses the Line key; interaction finds a sealed template's ■ among its row's marks; containersEdit no longer declares one name twice.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 509
 
 - Zoom keys zoom about the middle of the part of the canvas that can be seen, not the middle of the whole canvas area (which can run below the window). Space + drag notes the pointer over the canvas as it moves, not only as it enters.

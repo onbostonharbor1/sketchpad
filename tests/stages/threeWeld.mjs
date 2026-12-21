@@ -25,7 +25,7 @@ export async function run({ page, problems, newFigure }) {
     page.on("pageerror", (e) => errors.push(e.message));
     await pickTemplate(page, option);
     await page.waitForTimeout(400);
-    await page.getByText("Line", { exact: true }).first().click();
+    await page.click("#figureInsert_drawLine");          // the Line key (a picture since Build 503)
     await page.waitForTimeout(400);
 
     const toPage = (x, y) => page.evaluate(([x, y]) => {

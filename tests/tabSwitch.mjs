@@ -198,7 +198,11 @@ await page.click("#createFigureButton");
 await page.waitForTimeout(800);
 const before = await snapshot("figures");
 if (!/Untitled 1/.test(before.subtabs)) problems.push(`[figures create] subtabs: ${before.subtabs}`);
-if (!/^Untitled 1 Line Parabola .*v$/.test(before.caption)) problems.push(`[figures create] caption: ${before.caption}`);
+// The Line and Parabola keys are pictures since Build 503: found by their ids, not their text.
+if (!/^Untitled 1 .*v$/.test(before.caption)) problems.push(`[figures create] caption: ${before.caption}`);
+const captionKeys = await page.evaluate(() => ["figureInsert_drawLine", "figureInsert_parabola"]
+  .map((id) => !!document.querySelector("#caption #" + id)));
+if (captionKeys.join() !== "true,true") problems.push("[figures create] the Line and Parabola keys are not in the caption: " + captionKeys);
 const vis = (sel) => page.locator(sel).isVisible();
 if (await vis("#createFigureButton"))  problems.push("[figures create] Create Figure still visible on a figure tab");
 if (!(await vis("#figureInsertPictures"))) problems.push("[figures create] Insert Object not visible on a figure tab");
@@ -227,7 +231,7 @@ if (fig.nextPoint !== 1 || fig.layers.length !== 0 || fig.points.length !== 0) {
 stage = "figures insert";
 // Show or hide layer i (0-based): select it, then use the Show checkbox.
 const setVis = async (i, on) => {
-  await page.locator("#figure-sidebar .figure-layer-row span").nth(i).click();
+  await page.locator("#figure-sidebar .figure-layer-row .figure-layer-number").nth(i).click();
   // Click only if the state differs. Not setChecked: hiding the active layer
   // makes another layer active, so the box then shows that layer's state.
   if ((await page.locator("#figureLayerShow").isChecked()) !== on) {
@@ -287,14 +291,14 @@ if (parab.length !== 2 || JSON.stringify(parab[0].p) === JSON.stringify(parab[1]
 stage = "figures order";
 const order = () => page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.drawOrder.join(","));
 if ((await order()) !== "3,2,1,0") problems.push("[figures order] after inserts: " + await order());
-await page.locator("#figure-sidebar .figure-layer-row span").nth(0).click();
+await page.locator("#figure-sidebar .figure-layer-row .figure-layer-number").nth(0).click();
 await page.waitForTimeout(300);
 // Tier A: choosing a layer draws it on top without changing the saved order.
 // (Keep this layer on top was dropped on 2026-12-04; a saved order such as
 // 0,3,2,1, from an older figure, is set directly and must also survive clicks.)
 if ((await order()) !== "3,2,1,0") problems.push("[figures order] clicking 1 should not change the order: " + await order());
 await page.evaluate(() => { uiState.figures.tabs[uiState.figures.activeSubtab].figure.drawOrder = [0, 3, 2, 1]; });
-await page.locator("#figure-sidebar .figure-layer-row span").nth(1).click();
+await page.locator("#figure-sidebar .figure-layer-row .figure-layer-number").nth(1).click();
 await page.waitForTimeout(300);
 if ((await order()) !== "0,3,2,1") problems.push("[figures order] clicking 2 should not change the order: " + await order());
 const heading = await page.locator("#figureLayerLabel").innerText();
@@ -304,10 +308,10 @@ if ((await page.locator("#figureLayerHeading").count()) !== 0) problems.push("[f
 stage = "figures dim";
 for (let i = 0; i < 4; i++) await setVis(i, i === 0 || i === 1);
 await page.waitForTimeout(300);
-await page.locator("#figure-sidebar .figure-layer-row span").nth(0).click();   // layer 1 (line) active
+await page.locator("#figure-sidebar .figure-layer-row .figure-layer-number").nth(0).click();   // layer 1 (line) active
 await page.waitForTimeout(300);
 const lineActive = await inked();
-await page.locator("#figure-sidebar .figure-layer-row span").nth(1).click();   // layer 2 active, line dimmed
+await page.locator("#figure-sidebar .figure-layer-row .figure-layer-number").nth(1).click();   // layer 2 active, line dimmed
 await page.waitForTimeout(300);
 if (!(lineActive > 0)) problems.push("[figures dim] nothing drawn");
 await setVis(1, false);
@@ -380,7 +384,7 @@ const points = () => page.evaluate(() =>
 const selected = () => page.evaluate(() =>
   uiState.figures.tabs[uiState.figures.activeSubtab].selectedPoint);
 const pickLayer = async (i) => {
-  await page.locator("#figure-sidebar .figure-layer-row span").nth(i).click();
+  await page.locator("#figure-sidebar .figure-layer-row .figure-layer-number").nth(i).click();
   await page.waitForTimeout(250);
 };
 const px = (x, y) => page.evaluate(([x, y]) =>
@@ -2214,7 +2218,9 @@ await page.click("#figureInsertPictures");
 await page.waitForTimeout(500);
 const insertCells = await page.evaluate(() => [...document.querySelectorAll(".insert-cell")].map((c) => c.dataset.key));
 await page.locator('.insert-cell[data-key="mysticRose"]').hover();
-const previewText = await page.locator(".thumbnail-preview figcaption").textContent({timeout:3000}).catch(() => "");
+// The hover preview shows after a short rest (ui/thumbnailPreview.js); wait for it, then read its name.
+const previewShown = await page.locator("#thumbnailPreviewName").waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false);
+const previewText = previewShown ? await page.locator("#thumbnailPreviewName").textContent() : "";
 await page.locator('.insert-cell[data-key="mysticRose"]').click();
 await page.waitForTimeout(500);
 const afterPick = await page.evaluate(() => {
@@ -2427,7 +2433,7 @@ stage = "grouped caption menu";
   });
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   if (layerMenu.active !== 0 || !/Layer 1/i.test(layerMenu.heading || "") || !layerMenu.right
-      || JSON.stringify(layerMenu.items) !== '["Color...","Break apart","Delete layer","Lock Weld","✓ Rigid move"]') {
+      || JSON.stringify(layerMenu.items) !== '["Color...","Break apart","Delete layer","Pin weld","✓ Rigid move","Duplicate layer","Rename layer","Lock layer"]') {
     problems.push("[layer menu] " + JSON.stringify({ layerMenu }));
   }
   // Caption > Layer... opens the same menu.
@@ -2575,7 +2581,8 @@ stage = "draw delete secondary";
     await clickPanel("drawSaveSecondary");
     await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
     await page.waitForTimeout(800);
-    await page.locator('#text .item[data-key="Linked Circles"] .secondary-action-btn').click();
+    // Linked Circles was just opened, so it is in the Recent frame too (Build 503); either > opens the same list.
+    await page.locator('#text .item[data-key="Linked Circles"] .secondary-action-btn').first().click();
     await page.waitForTimeout(1200);
     await page.locator('#secondaryThumbGrid img[alt="zzDeleteMe"]').click();
     await page.waitForTimeout(1500);
