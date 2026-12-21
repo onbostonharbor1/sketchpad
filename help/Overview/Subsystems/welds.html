@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Welds: what they promise</title>
+  <link rel="stylesheet" href="/help/help_treatise.css">
+</head>
+<body>
+<h1>Welds: what they promise</h1>
+<p>A weld holds points of two or more layers on one spot. It is drawn as one dark disc (a square when one member is a template, which never follows). This page says what a weld does when either side moves, as the code stands on 20 December 2026. The code is in ui/figures: figureWelds.js (making welds), figureWeldModel.js (the data), figureWeldMove.js and figureSolver.js (moving), figureWeldMarks.js (the discs and rings). Tutorial 7.7 walks through the code.</p>
+
+<h2>The one rule</h2>
+<p>A weld is never refused because of where things would go. The point you drag goes where you drag it; the solver works out where every welded point must be, and moves the others. A weld that cannot be kept is shown broken (a red disc with an open padlock) rather than stopping the move. A few things are refused outright, and they are listed below.</p>
+
+<h2>Making a weld</h2>
+<ul>
+<li><b>Right-click where lines meet.</b> Where lines of two or more layers pass near the pointer, a right-click welds them. One layer stays put: a sealed template if one is there, otherwise the top layer; the others are brought onto its nail. If that would pull another weld apart, each layer is tried in turn as the one that stays.</li>
+<li><b>Right-click a purple cross.</b> The crossing marks show where a right-click would weld two lines exactly where they already cross. Nothing moves.</li>
+<li><b>Drop a handle on a handle.</b> Let go of a dragged handle within the Weld snap radius (Figures Commands, 10 px to start) of another layer's handle: it snaps there and welds. While you drag, a dashed ring shows the handle it would weld to. Shift turns off the alignment grid's snapping, but a release inside the snap radius still welds. Holding Alt when you let go no longer stops the weld (removed 20 December).</li>
+<li><b>Right-click a container's edge.</b> From outside, a container can be welded only on its box: its sides and its magic points (the midpoints, to start). Its inside points stay private.</li>
+</ul>
+
+<h2>What a weld can hold</h2>
+<ul>
+<li>A <b>handle</b>: one of an object's red dots.</li>
+<li>A <b>nail</b> on a line, by its number along the line. It keeps that number when the line moves.</li>
+<li>A <b>magic point</b> on a side of a Rectangle or Polygon, at an even fraction of the side (Magic points slider; 2 means the midpoint).</li>
+<li>A <b>box point</b> on a container's box, at its place along the side, so it keeps its place when the box changes size.</li>
+<li>A <b>curve point</b> on a fan's visible curve (Show &gt; Curve points, hollow diamonds). It keeps its place on the layer when Steps changes.</li>
+</ul>
+
+<h2>When one side moves</h2>
+<ul>
+<li><b>Dragging a welded handle.</b> The handle goes where you drag it, and its own line lengthens or turns. Each partner's welded point is brought onto it: a partner's handle moves, so the partner reshapes; a nail in the middle of a partner's line bends that line to reach the spot, and keeps its number. A weld never moves to another nail by itself. A layer that changes passes the change on to its own other welds.</li>
+<li><b>Dragging a weld disc.</b> The welded points move together, each layer whole, unless it says otherwise: a Rectangle with Rect. unticked moves only its welded corner, and a break-apart piece with Rigid move unticked moves only its welded point. The disc is grabbed by a member on a layer that can move (a locked layer's member is passed over).</li>
+<li><b>Alt + drag on a weld disc.</b> The weld slides along one of its lines, nail to nail. A pinned weld does not slide.</li>
+<li><b>Dragging a magic point.</b> Its side moves: the side's two corners move, the other corners stay. A Rectangle with Rect. ticked keeps its right angles; a regular Polygon moves whole and stays regular.</li>
+<li><b>A Rectangle's side.</b> A point on a side keeps its place on the side; the side grows or shrinks at the end that moves least. With Rect. ticked the opposite side moves with it.</li>
+<li><b>Break-apart pieces.</b> Rigid move (layer menu, ticked to start, offered only for the pieces of a break apart): moving a piece moves the pieces welded to it by the same amount. Unticked, it moves alone.</li>
+<li><b>Sealed templates (frames).</b> A sealed template never follows. What is welded to it rides it when it moves. A handle welded to a frame slides along the frame. Unsealed, a template is an ordinary layer.</li>
+<li><b>Containers.</b> The layer menu's Edge welds says what a weld from outside may do to a container. None (the default): nothing; only the container's own sliders move it, and welded objects follow it. Translate: a weld may move it. Full: a weld may move, turn and resize it (two welds fit it). When a container's contents change size, a weld on its box keeps its place along the side, and the welded object is moved, not reshaped.</li>
+<li><b>Locked layers.</b> A locked layer never moves. A weld that would need it to move breaks instead.</li>
+</ul>
+
+<h2>Broken welds</h2>
+<p>When the solver cannot bring a weld's points within the Weld tolerance (Utilities &gt; Settings &gt; Figure solver, 1 px to start), the disc turns red with an open padlock. A move that broke a weld says so on the notice line as news ("Moved. A weld could not be kept, so it is broken"), with no Tick, since a broken weld is the normal result, not an error. The weld stays in the figure; move things back and it is met again.</p>
+
+<h2>What is refused</h2>
+<ul>
+<li>Two templates are never welded to each other, and a guide never welds.</li>
+<li>Two wedges (the pieces of a broken-apart Circular Parabola) are never welded to each other. A weld that would join them says "Not welded" and why.</li>
+<li>A pinned weld (layer menu, Pin weld) cannot be slid or deleted.</li>
+<li>Nothing on a locked layer can be changed from its layer menu, except Duplicate and Unlock.</li>
+</ul>
+
+<h2>Taking a weld apart</h2>
+<ul>
+<li>Click a weld to select it (the note names its layers) and press Delete.</li>
+<li>If an edit takes away a welded point (fewer Steps or Nodes, or Shorten or Truncate trimming its nail away), the point leaves the weld and a note names the layer that lost it and the layers it was welded to. Ctrl+Z brings it back.</li>
+</ul>
+
+<h2>Undo</h2>
+<p>Every action that makes, moves, slides, pins or removes a weld is one undo step (Ctrl+Z, Ctrl+Y). A refused action leaves no step.</p>
+
+<h2>Try it</h2>
+<p>Insert two Lines. Drag one Line's end towards the other's: watch the dashed ring, let go, and click the disc to read its note. Lock one Line and drag the other's welded end: the locked Line stays, the disc shows the open padlock. Unlock it and drag again.</p>
+</body>
+</html>

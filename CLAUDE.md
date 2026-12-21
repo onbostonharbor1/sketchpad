@@ -8,6 +8,9 @@ Phase order and status are in PHASES.md. Read it before starting work.
 ## Start of each session
 
 - Read this file, PHASES.md and the latest home/checklist.md (`git fetch`, then pull) before doing anything else.
+- Before writing code, read docs/HOUSE_STYLE.md (how the code is written) and docs/DECISIONS.md (Barry's design
+  decisions, dated, and the places where written rules disagree). How a weld behaves is in
+  help/Overview/Subsystems/welds.html; parametrics so far in docs/PARAMETRICS.md.
 - Begin the first reply by listing the working rules from this file that apply to the task. If the list is vague or wrong, read the file again before continuing.
 - If Barry gives a worklist, print it first, numbered, with every item's status. Build the items in order. When all are built, print the worklist again, with each item's status (built, not built, or stopped, with the reason).
 - When an item on a worklist is built, remove it from the worklist file in the same commit. Only open items stay on the list.
@@ -37,10 +40,9 @@ path), say so and let him decide.
   Do not start anything until he says go.
 - Once the objective is clear, hand over a whole unit of work, not sentence-level back and forth.
 - Phases come from his numbered list in PHASES.md. Do one phase at a time and stop at the hold he sets.
-- Since 3 December most work goes straight onto `claude1`; a large batch, or one done while he is away, goes on a branch
-  (`claude/...`) he reviews and fast-forwards into `claude1`. A working branch is deleted afterward, so the repo has only
-  `main` and `claude1`. Merge only when asked (fast-forward). `git fetch` before pushing: another session's branches
-  were once missed and the work forked.
+- Work goes onto the last branch worked on, unless Barry says otherwise; do not ask which (since 20 December:
+  `chatgpt/sketchpad-improvements`; version 1.0 is on `main`). Merge only when asked (fast-forward). `git fetch`
+  before pushing: another session's branches were once missed and the work forked.
 - He may collect items on the To Do list first ("we are just collecting items"); build them only when he says go.
 - Docs and help wait for his explicit word, then are done together.
 - Do not update `home/checklist.md` unless told to do so. Before updating it, make sure you have the latest version (`git fetch`, then pull).
@@ -67,6 +69,9 @@ path), say so and let him decide.
 - Infrastructure line: carries nails, green points and welds. Stitch lines do not.
 
 ## Design rules (his, hard)
+
+The full set, with where each came from, is docs/HOUSE_STYLE.md; `npm run check:style` (run by `lint:globals`) catches
+the mechanical ones. The short form:
 
 - Resist globals. A global value must be declared in its state object (`uiState` or `drawState`), never implicit.
 - State is written through immediately, so tab switches need no save tracking.
@@ -128,13 +133,13 @@ path), say so and let him decide.
   `uiState.figures.tabs[tabId].figure`. Layer numbers are stable; `drawOrder` (top first) is separate. Template layers
   show as letters (`layer.letter`, `layerLabel`).
 - Figures interaction (Phase A4, PHASES.md; Tutorial 7): no points mode. A click on a nail marks a green point;
-  right-click where lines of two or more layers meet welds them (`weldAtClick`: a scaffold, else the top layer, stays;
-  the others come by the follow rule, handle or whole layer, `figureWeldMove.js`); a weld is selected by a click,
-  removed with Delete, slid along a line by dragging (`slideWeldPoint`); a move or join that would pull another weld
-  apart bends the arm about its held end instead (S37, `bendArm`: tried plain, then bending; an arm already welded
-  partway along turns and stretches about that weld, pivot-stretch), and a join or slide is refused only if that fails
-  too (`trialState`, `restoreTrial`; "newly apart" is judged by weld members, `newlyApart`). At bare lines each layer is
-  tried in turn as the one that stays. Figures notes (`showWeldNotice`) stay until their Tick. Undo is a copy of the figure per action
+  right-click where lines of two or more layers meet welds them (`weldAtClick`: a sealed template, else the top layer,
+  stays; each layer is tried in turn as the one that stays, `trialState`, `restoreTrial`); a weld is selected by a click,
+  removed with Delete, its welded points moved together by a drag (`weldDragStep`) and slid along a line by Alt + drag
+  (`slideWeldPoint`). Since 14 December nothing is refused for where it would go: the solver (`figureSolver.js`,
+  `settle` in `figureWeldMove.js`) moves the welded points, and a weld it cannot keep is shown broken (red, open
+  padlock), as news with no Tick. Only error notes (`showWeldNotice`) keep a Tick (13 December). Refused outright:
+  two templates, a guide, two wedges, a pinned weld's slide or delete. Undo is a copy of the figure per action
   (`rememberForUndo`).
 - Templates respecified (TP1 to TP13, 9 December; checks in home/checklist.md section 6): a layer transform may carry
   `m` (stretch; `mapTransform`, `stretchMap`, `fitMap` in `draw/drawTransform.js`); Ctrl+click sets of layers and side
@@ -150,8 +155,9 @@ path), say so and let him decide.
   `utilities/artifacts/` (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve; `flatArtifact` behind every flattened
   template, whose files are `utilities/artifacts/flat/*.json`): `infrastructure()` arms with `outline: true` and
   `attachPoints()`. Since Phase A4 a scaffold attaches by right-click like anything else; a handle dropped on another
-  handle (a scaffold's corner included) welds (`weldHandleDrop`, `findDropTarget`); followers cascade
-  (`propagateAfterChange`); Alt-drag pulls loose. Barry will respecify templates. The interactor's `snapPoint` hook
+  handle (a scaffold's corner included) welds (`weldHandleDrop`, `findDropTarget`; a dashed ring shows the target while
+  dragging, `weldTargetSpot`, `drawWeldRing`); followers cascade (`propagateAfterChange`). Pulling a handle loose with
+  Alt went on 12 December, and Alt on release no longer stops a weld (20 December). Barry will respecify templates. The interactor's `snapPoint` hook
   gives the alignment grid its snapping (Shift drags freely). The Parabola button inserts with its corner welded.
 - Layer transform (`draw/drawTransform.js`): each figure layer has `transform {angle, tx, ty}`, plus `scale` once resized by a box corner (S41; none means 1). Objects draw in
   object space; `drawLine` maps through `drawState.transform` (null outside a figure layer) and notes
@@ -218,7 +224,9 @@ path), say so and let him decide.
   `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (23 tutorials; revise one when the code it
   names changes). `npm run help:pdf -- <file>` prints the Overview and Tutorials as one PDF (app must be running; not committed).
 - `npm run test:ideabook` tests the Ideabook Run script button and runs every hint script.
-- `npm run lint:globals` must report zero errors. Seven warnings in gallery scripts are known and are Barry's.
+- `npm run lint:globals` must report zero errors. Seven warnings in gallery scripts are known and are Barry's. It also runs
+  the house-style check (`npm run check:style`, tests/houseStyle.mjs), which must find nothing new; the known cases are
+  in tests/houseStyleKnown.json.
 - Tests that edit manifests change repo files (`gallery/Ideabook/3D/manifest.json`, `home/manifest.json`);
   revert them with `git checkout` before committing.
 

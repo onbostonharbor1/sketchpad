@@ -1,161 +1,182 @@
 # To Do
 
-Sections 1–4 retain earlier tasks. Section 5 is the Version 1.1 review through Build 506. Sections 6–11 are review steps for this branch. An unchecked request may still need implementation. See the Checking guide for longer steps.
+Things to check by hand before chatgpt/sketchpad-improvements is merged, and work still open from earlier. Each line ends with its id, which Build changes and the Checking guide use (Home > Help > Build Documents). A ticked line has been checked.
 
-Use temporary names for test documents. See Home > Help > Build Documents > Checking guide for the original IDs and Build changes for builds 25–27 and 503.
+How the sections run: 1 to 4 are open work on the main line (not checks). 5 is the Version 1.1 list of changes asked for, through Build 506: each line says what to check, and a line that fails is still to build. 6 to 10 are checks of this branch's builds, by area. 11 is design questions waiting for you. 12 is older checks still open. 13 and 14 check Builds 505 and 506. 15 checks Builds 511 to 513 (20 December, late). 16 is docs.
 
-## 1. Mainline — Templates and Containers
+Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards.
 
-- [x] Confirm an outside Line cannot weld to a point inside a container. Only the box is available from outside. This is intentional. (CN11)
-- [ ] Review your own templates, template lines and sliding a weld using TP10, TP8 and TP12 below. Decide whether the results meet the original requirements.
-- [ ] Review the sealed container’s dashed box and the Line’s Rotate control using CN1 and V6 below.
+## 1. Main line: templates and containers
 
-## 2. Mainline — Object Creation
+- [x] An outside Line cannot weld to a point inside a container: from outside, only the box can be welded to. This is intended. (CN11)
+- [ ] Review your own templates, template lines and sliding a weld (checks TP10, TP8 and TP12 below). Decide whether they do what you first asked.
+- [ ] Review the sealed container's dashed box and the Line's Rotate control (checks CN1 and V6 below).
 
-- [ ] Finish joined shapes scripts
-- [ ] Incorporate pursuit into draw registry (S7)
-- [ ] Develop joined shapes algorithms (S16)
-- [ ] Play with figure 83
-- [ ] Chords in Ellipse, part 2: if facets remain after Taper smooth, local crowding opposite the start point (Rotation moves it). Spacing (how tight) and Width (how far it takes to return to normal) set it, with the count unchanged. It would replace today's whole-loop Spacing, and Closest at goes. Waits for Barry to look. (S32)
+## 2. Main line: making objects
 
-## 3. Mainline — Parametrics
+- [ ] Finish the joined shapes scripts.
+- [ ] Bring pursuit into the draw registry. (S7)
+- [ ] Work out the joined shapes algorithms. (S16)
+- [ ] Play with figure 83.
+- [ ] Chords in Ellipse, part 2. If facets remain after Taper smooth, crowd the chords locally opposite the start point (Rotation moves that place). Spacing sets how tight, Width how far it takes to return to normal, and the count does not change. It would replace today's Spacing over the whole loop, and Closest at would go. Waiting for you to look. (S32)
 
-- [ ] Parametrics: answer the design questions, then build (S2)
-- [ ] Simplified-curve overlay (S12)
-- [ ] Magic points for parametric curves
-- [ ] Stringify parametric curves
-- [ ] Chained point counts: link a group of counts so changing one changes all, parked here with parametrics (TP9)
+## 3. Main line: parametrics
 
-## 4. Mainline — Other Changes
+- [ ] Parametrics: answer the design questions, then build. The discussion so far is in docs/PARAMETRICS.md. (S2)
+- [ ] The simplified-curve overlay. (S12)
+- [ ] Magic points on parametric curves.
+- [ ] Stringify parametric curves.
+- [ ] Chained point counts: a group of counts where changing one changes all. Parked here with parametrics. (TP9)
 
-- [ ] Test frame capability
+## 4. Main line: other changes
 
-## 5. Version 1.1 — requested changes and decisions
+- [ ] Test what frames can do.
 
-- [ ] Low priority. Add a dedicated Utilities template editor only if it can safely reuse Figures editing, save and undo. Otherwise keep Edit opening Figures. (TP13)
-- [ ] Decide whether to include group macros and how a member override interacts with the group. Keep the guide kind separate from the group type. (VB3)
-- [ ] Discuss whether wedge reflection is useful. No reflection command is planned pending that decision. (BA6)
+## 5. Version 1.1: changes asked for, through Build 506
 
-- [ ] Remove Panel and restore always-visible controls. Retain zoom, Pan, Fit and accurate dragging. (UI1)
-- [ ] Replace Draw X and Draw Y everywhere with Width and Height. Preserve the values, units and saved field names. (UI2)
-- [ ] Rename Insert Object to “Insert ...”. Match the Template and Insert ... panels in layout, image sizing, grouped choices, hover previews and name fallback. (UI3)
-- [ ] In Figures put the two insert buttons with Line and Parabola drawings on the left, centre the message and group standard controls at the far right. (UI4)
-- [ ] Apply lightly theme-tinted raised keys to every button, including subtabs and numbered layer buttons. Preserve layer colours, focus, disabled, pressed and selected states. (UI5)
-- [ ] Group Show All, See points and Show Templates in one horizontal Show group. Keep the per-layer Show control separate. (UI6)
-- [ ] Review all slide-out panels. Group related commands, align labels and controls, and use consistent spacing and button placement. (UI7)
-- [ ] Add a Catalog subtab within Figures. Show category frames with catalogued Figures in their original categories. Opening an item displays it in Figures. (CAT1)
-- [ ] Add “Add to Catalog” to Figures Commands. While checked, exclude the Figure from opening Categories and the Insert ... panel. Verify membership survives reopening and can be reversed. (CAT2)
-- [ ] Add the lineWidth macro. Check “Line wid.” ranges from 0.25 to 3 in 0.25 steps and explicit overrides win. (MC1)
-- [ ] Add Utilities > Tools > Stuff > Control Macro Defaults. Edit parameters only. Keep widget type and label fixed in this editor. Give each macro its own Reset button. (MC2)
-- [ ] Add macros for Steps, Color, Opacity, Rotation, Size, Shorten and Truncate. Check each alongside lineWidth. (MC3)
-- [ ] Apply changed macro defaults to every use, including previously saved Figures. Any field explicitly named in the control definition overrides the corresponding default, including widget and label. (MC4)
-- [ ] Move Inches to Pixels and Set Canvas Size from Tools > Stuff to Settings. Use fixed 300 DPI and the existing canvas width and height settings. (UT1)
-- [ ] Unify build numbering starting at Build 503. Automatically record build date and branch. Check Settings and Build Changes agree and restarting does not advance the number. (UT2)
-- [ ] Load the previous session’s settings automatically at startup, including macro defaults. No manual import step should be needed. (UT3)
-- [ ] Review click, drop, slide, lock, undo and reopen for consistent weld behaviour, highlighting and broken-weld reporting. (WL1)
-- [ ] If a weld would force a forbidden change, let the dragged object move, leave the protected object unchanged and mark the weld broken. Use a recognizable broken-lock symbol where possible. (WL2)
-- [ ] Limit nesting to eight containers. Test eight levels, a ninth insertion and an older over-limit file without losing data. (CN12)
-- [ ] Allow container translation, rotation and uniform scaling. Prevent distortion. Exercise box attachments without exposing internal points. (CN13)
-- [ ] Weld a Line to a marked construction crossing without moving either arm. Add the Line end to the weld and check the junction nail. See Welding a Line to a Crossing Point in Build Documents. (W1)
-- [ ] Allow welds only at outer stitch intersections that form the visible curve. Ignore interior crossings. A weld creates no nail. Only line endpoints contribute nails. (W3)
-- [ ] Change Steps until an eligible crossing disappears. Retain the weld at its original position without snapping to a replacement or marking it broken. (W7)
-- [ ] Complete the guides macro in conventions.js. Choose background kind names, keep explicit overrides, use class defaults and omit unchanged parameters. (VB1)
-- [ ] Keep background guides optional. Save one or multiple guide names as an array. Open a legacy single-name guide. Omit the off state when saving and keep guides free of arms and nails. (VB2)
-- [ ] Break apart Circular Parabola and every copy in Multi. Keep each spoke and neighbouring curved rim together. Compare the result with Draw. (BA1)
-- [ ] Keep the angle between the two radials fixed. Move and rotate one wedge independently. Block skew, unequal scaling and independent changes to radial directions. (BA2)
-- [ ] Break apart a Circular Parabola and Multi. Never weld different wedges together, even at coincident centres or rim endpoints. Move one and verify its neighbours stay put. (BA3)
-- [ ] Make each wedge a container automatically on Break apart. Check its spoke and curved rim stay together through undo, save and reopen. (BA4)
-- [ ] Change points, colour, width and uniform scale across every surviving wedge in every copy of this breakup. Scale about the original centre. Translation and rotation stay local. (BA5)
-- [ ] Select a weld on a broken-apart Inverse Star. Check every participating layer highlights and the highlight clears on deselection. (W2)
-- [ ] Break apart Circular Parabola (Multi) and Regular Pursuit separately and check each produces editable pieces. (H16-5)
-- [ ] Open seven distinct items in each of Figures Categories, Draw and Gallery Scripts. Expect six unique recent references per list with the latest first. Check that other views omit Recent. Preserve Home as references only. Externally added items default to New. Other Home placements follow the status set by the user. (BR1)
-- [ ] Compare saved and unsaved variations as transparent overlays, including the current Figures drawing over a previous saved version. Swap top and bottom without altering either drawing. (BR2)
+Decisions still open:
 
-## 6. Branch review — browsing and editing
+- [ ] Low priority. A Utilities template editor of its own, only if it can safely reuse Figures' editing, save and undo. Otherwise Edit goes on opening the template in Figures. (TP13)
+- [ ] Decide whether to have group macros, and how a member's own setting works inside a group. Keep the guide kind separate from the group type. (VB3)
+- [ ] Discuss whether reflecting a wedge is useful. No reflect command is planned until then. (BA6)
 
-- [x] Open Draw > Categories with thumbnails on. Hold over a picture for half a second. Its larger picture and name appear beside the pointer without opening an item. Move away and check that both disappear. (V1)
-- [ ] Repeat V1 in Home, Patterns, Figures, Gallery and Figures > Insert .... Switch tabs with a preview open. No preview remains and missing pictures still have names. (V2)
-- [ ] In Utilities > Settings > Drawing note your current Thumbnail preview size, then set it to 240 and leave the box. Reload and repeat V1. The preview shrinks but the existing grid stays put. Click Reset and expect 300 again. Restore your original setting. (V3)
-- [ ] In Draw search for Line, open the Line and switch to Patterns and back. The Line subtab remains. Clear the filter in Categories to recover every group. (V4)
-- [ ] Open a Line at 1024 × 768 and again at 768 px wide. Keep controls visible. Click + twice, enable Pan, drag, turn Pan off and click Fit. The entire drawing fits and the handles still drag at the pointer. (V5)
-- [ ] In Draw open Line, click its Steps number and enter 8. Check the slider and drawing agree. Try Rotate, then switch tabs and return. The endpoints and settings stay where you left them. (V6)
-- [ ] In Figures create a figure and click Line twice. Click » above the numbers. Choose layer 1 using Enter, untick Show and check its name says hidden. Restore Show, then Compact layers. The selected chip keeps its colour. (V7)
-- [ ] In that figure click Undo and Redo after a change, then Copy. Edit the copy and return to the original. Only the copy changes. Save the original under a fresh name. The Save asterisk clears and returns after an edit. (V8)
+Changes to check:
 
-## 7. Branch review — Nail output and saved work
+- [ ] No Panel key: the controls are always shown. Zoom, Fit, space + drag to pan, and handles still dragging under the pointer. (UI1)
+- [ ] Width and Height everywhere in place of Draw X and Draw Y, with the same values, units and saved field names. (UI2)
+- [ ] Insert ... in place of Insert Object. The Template... and Insert ... panels match: layout, picture size, grouped choices, hover previews, and the name shown when a picture is missing. (UI3)
+- [ ] In Figures the two insert keys and the Line and Parabola keys are on the left, the message line is in the middle, and the usual controls are together at the far right. (UI4)
+- [ ] Every button is a lightly tinted raised key, subtabs and layer numbers included. Layer colours, focus, greyed, pressed and selected still show. (UI5)
+- [ ] Show All, Points and Templates (once See points and Show Templates) are one Show group across the page. Each layer's own Show stays separate. (UI6)
+- [ ] Every slide-out panel: related commands together, labels and controls lined up, the same spacing and button places. (UI7)
+- [ ] A Catalog subtab in Figures: category frames holding the catalogued figures under their own categories. Opening one shows it in Figures. (CAT1)
+- [ ] Add to Catalog in Figures Commands. Changed on 20 December (your answer: both places, marked): a catalogued figure is also listed in Categories, with a small diamond. Check that the tick survives reopening and can be taken off. (CAT2)
+- [ ] The lineWidth macro: Line wid. runs 0.25 to 3 in steps of 0.25, and an object's own range wins. (MC1)
+- [ ] Utilities > Tools > Stuff > Control Macro Defaults edits the parameters only; the widget type and the label stay fixed there. Each macro has its own Reset. (MC2)
+- [ ] Macros for Steps, Color, Opacity, Rotation, Size, Shorten and Truncate, each checked beside lineWidth. (MC3)
+- [ ] A changed macro default reaches every use, saved figures included. Any field named in an object's control definition overrides the default, widget and label included. (MC4)
+- [ ] Inches to Pixels and Set Canvas Size moved from Tools > Stuff to Settings, at a fixed 300 DPI, using the canvas width and height settings. (UT1)
+- [ ] Build numbering: one series from Build 503, with the date and branch recorded automatically. Settings and Build changes agree, and a restart does not advance the number. (Your answer on 20 December: a number per build, with the branch name in each heading.) (UT2)
+- [ ] The last session's settings, macro defaults included, load by themselves at start-up, with no import step. (UT3)
+- [ ] Welds behave the same way on click, drop, slide, pin, undo and reopen: the same highlight and the same report of a broken weld. (WL1)
+- [ ] When a weld would force a change that is not allowed, the dragged object moves, the protected object stays as it is, and the weld is shown broken: a red disc with an open padlock. (WL2)
+- [ ] At most eight containers inside each other: try eight levels, a ninth insert, and an older file over the limit, losing no data. (CN12)
+- [ ] A container can be moved, turned and resized evenly, never distorted. Its box can be welded to without showing its inside points. (CN13)
+- [ ] Weld a Line to a marked crossing of construction arms without moving either arm. The Line's end joins the weld; check the nail at the junction. See Welding a Line to a Crossing Point in Build Documents. (W1)
+- [ ] Welds only at the outer string crossings that make the visible curve, never at inside crossings. A weld makes no nail; only line ends give nails. (W3)
+- [ ] Change Steps until a crossing that was welded is no longer there. The weld stays where it was, does not jump to another crossing, and is not shown broken. (W7)
+- [ ] The guides macro in conventions.js is finished: background kind names chosen, an object's own setting wins, class defaults used, unchanged parameters left out of saves. (VB1)
+- [ ] Background guides are optional. One or several guide names are saved as a list; an older file with one name opens; off is not saved; guides have no arms and no nails. (VB2)
+- [ ] Break apart a Circular Parabola and every copy in a Multi. Each spoke stays with its curved rim. Compare with Draw. (BA1)
+- [ ] The angle between a wedge's two radials stays fixed. One wedge moves and turns on its own; no skew, no uneven sizing, no separate change to a radial. (BA2)
+- [ ] Break apart a Circular Parabola and a Multi. Wedges are never welded together, even where centres or rim ends meet. Move one: its neighbours stay. (BA3)
+- [ ] Break apart makes each wedge a container. Its spoke and curved rim stay together through undo, save and reopen. (BA4)
+- [ ] Points, colour, width and even size change on every wedge of the same breakup, in every copy, sized about the original centre. Moving and turning stay one wedge's own. (BA5)
+- [ ] Select a weld on a broken-apart Inverse Star: every layer in it is highlighted, and the highlight goes when the weld is deselected. (W2)
+- [ ] Break apart a Circular Parabola (Multi) and a Regular Pursuit, each in its own figure: each gives pieces you can edit. (H16-5)
+- [ ] Open seven different items in each of Figures Categories, Draw and Gallery Scripts. Each Recent frame holds six, newest first; no other view has one. Home is unchanged: items added from outside start as New, the rest keep the status you set. (BR1)
+- [ ] Compare Figures: lay a saved and an unsaved version over each other, see-through, including the figure on screen over its last save. Swap top and bottom; neither drawing changes. (BR2)
 
-- [ ] Create a figure with just one Line and set Steps to 1. Click Nails. Expect two complete crosses. Save image for Snagit and compare the PNG with the preview. Save the figure as TestLine in a new test category. (O1)
-- [ ] Create another figure and use Figures Commands > Insert Figure... to insert TestLine. Check the sealed chip and dashed grey box. Turn, move and resize the container. Both crosses in Nails follow the line and the box stays out of the image. (CN1, CN3, CN7)
-- [ ] Untick Show for the container. Click Nails and check both crosses remain. Add another one-step Line away from the first. Expect four crosses, unchanged after zoom, pan and Fit. (O2)
-- [ ] Save this figure as Outer. Insert Outer in a new figure, save as Board and enter both containers via the layer menus. Add a Line, undo and redo it. Ctrl+S saves Board. Leave twice and reopen Board. Outer and TestLine should retain their original contents. (CN4, CN5, CN6, O3)
-- [ ] Insert TestLine twice in a new figure. Enter the first and add a Line. Leave and enter the second. Only the first copy has the extra Line. (CN2)
-- [ ] Put a Line end near a container's top edge and right-click the edge. Move the container. The welded end follows. Enter, add a longer Line and leave. Check the box expands and the end follows the edge. (CN8, CN9, CN10)
-- [ ] In Settings note the current picture size and margin. Try size 500 and margin 300. Click Nails in O1. Expect a warning and no image. Restore both original values. (O4)
-- [ ] Start from a fresh checkout and open Utilities > Show Logs. Expect an empty list or startup entries without a missing-folder error. (O5)
+## 6. Branch checks: browsing and editing
 
-## 8. Branch review — Templates, frames and welds
+- [x] Draw > Categories with pictures on: rest the pointer on a picture for half a second. A larger picture and its name appear beside the pointer, and nothing opens. Move away: both go. (V1)
+- [ ] V1 again in Home, Patterns, Figures, Gallery and Figures > Insert .... Switch tabs while a preview shows: none is left behind, and items with no picture still show their names. (V2)
+- [ ] Utilities > Settings > Drawing: note your Thumbnail preview size, set it to 240 and leave the box. Reload and do V1: the preview is smaller and the grid has not moved. Reset gives 300 again. Put your own size back. (V3)
+- [ ] In Draw, type Line in the filter box, open the Line, go to Patterns and back: the Line subtab is still there. Clear the filter in Categories and every group comes back. (V4)
+- [ ] Open a Line with the window 1024 × 768 wide, then 768 wide. The controls stay shown. Click + twice, hold the space bar and drag to pan, then click Fit: the whole drawing fits and the handles still drag under the pointer. (V5)
+- [ ] In Draw open Line, click its Steps number and type 8: the slider and the drawing agree. Try Rotate, then switch tabs and come back: the ends and the settings are as you left them. (V6)
+- [ ] In Figures make a figure and click Line twice. Press Tab to reach layer 1's row and Enter to choose it. Click its eye mark to hide it, then show it again. Click the Names key at the top of the strip: the names go and the numbers keep their colours; click it again. (Until Build 507 this check used » and Compact layers, which are gone.) (V7)
+- [ ] In that figure make a change, then Undo and Redo, then Copy. Change the copy and go back to the original: only the copy changed. Save the original under a new name: the red dot on Save goes, and comes back after a change. (V8)
 
-- [ ] Save a two-Line figure via Figures Commands > Save as template... under a new name. In Utilities > Templates open it and choose Edit. It opens in Figures. Save a change and check a fresh insertion shows it while a previous insertion stays independent. (TP10)
-- [ ] In a new figure insert a frame from Template... and a Line. Weld one end to a side. Move the sealed frame and use Size. Unseal it, drag one corner, then change Steps for the frame. The Line follows the same fraction of that side. (TP1, TP2, TP3)
-- [ ] Alt-drag the weld along that side. Only the attached end slides. Check that a second template cannot weld to the first. (TP12)
-- [ ] With a frame and Line, compare Show All with Show Templates off and on. Click Nails each time. Template lines appear only when requested and add no crosses. See points shows editing targets without changing output. (TP8)
-- [ ] Cross two one-step Lines at their middles. Right-click the purple crossing. Neither Line moves. Add a third Line with an end near the disc and right-click the disc. Check the third end joins and Nails now shows a cross at the junction. (W1)
-- [ ] Break apart an Inverse Star using its layer menu. Select a weld, expand its group and check the participating rows have purple outlines. Move a member and look for a red bar only when the points separate beyond the solver tolerance. (W2)
-- [ ] In separate figures right-click the number of Circular Parabola (Multi) and Regular Pursuit and choose Break apart. Check that each yields editable pieces. For Multi compare the curved rim with the original after BA1 is built. (H16-5)
-- [ ] Insert a Rectangle, untick Rectangular and move a corner. Check the polygon keeps the original outline until that corner moves. Drag its centre and check the midpoint follows. (R2)
+## 7. Branch checks: the nail image and saved work
 
-## 9. Branch review — drawing, welds and output
+- [ ] A figure with one Line, Steps 1. Click Nails: two whole crosses. Save image for Snagit and compare the PNG with the preview. Save the figure as TestLine in a new test category. (O1)
+- [ ] In another figure, Figures Commands > Insert Figure... and insert TestLine. Check the sealed mark and the dashed grey box. Turn, move and resize the container: both crosses in Nails follow the line, and the box is not in the image. (CN1, CN3, CN7)
+- [ ] Hide the container (its eye mark) and click Nails: both crosses are still there. Add another one-step Line away from the first: four crosses, the same after zoom, pan and Fit. (O2)
+- [ ] Save this figure as Outer. Insert Outer in a new figure, save it as Board, and enter both containers from their layer menus. Add a Line, Undo and Redo it. Ctrl+S saves Board. Leave twice and reopen Board: Outer and TestLine are as they were. (CN4, CN5, CN6, O3)
+- [ ] Insert TestLine twice in a new figure. Enter the first and add a Line. Leave and enter the second: only the first copy has the extra Line. (CN2)
+- [ ] Put a Line's end near a container's top edge and right-click the edge. Move the container: the welded end follows. Enter it, add a longer Line and leave: the box grows and the end follows its edge. (CN8, CN9, CN10)
+- [ ] In Settings note the picture size and margin, then set size 500 and margin 300. Click Nails on the O1 figure: a warning, and no image. Put both back. (O4)
+- [ ] From a fresh checkout open Utilities > Show Logs: an empty list, or start-up entries, and no missing-folder error. (O5)
 
-- [ ] Open an Inverse Star in Draw as a reference. In Figures compare the same star before and after Break apart. Try five nodes with no shortening, then seven nodes with Shorten at 3. Expect two Parabolas per node and a centre guide. Hide the guide and compare the stitch pattern at the tips and overlaps. (W4)
-- [ ] Break apart a Regular Polygon. Check the original disappears from the drawing and the separate pieces can be selected. Undo and compare the outline with the original. (W5)
-- [ ] Repeat W1 with a right-click slightly away from the mark. Check the nearby nail snap still works. Then try a crossing of individual strings away from the construction arms. Only envelope crossings qualify. Check that changing Steps preserves the original anchor. (W3)
-- [ ] In Utilities > Settings > Figure solver note Weld tolerance. With a three-member weld, check whether the broken mark agrees with the greatest separation of any two points. Change the tolerance, repeat the move and restore the setting. (W6)
-- [ ] Attach a Line to two frame sides. Move the frame once and check that it moves only once and both ends follow. Move the Line and check the unsealed frame follows without a broken weld. (TP2)
-- [ ] Repeat O3 with a guide inside the inner figure. Move, turn and resize the outer container. Compare Nails with Template lines on and off. The grey guide should follow the same transformation and add no nails. (O7)
-- [ ] Compare Nails before and after deleting a layer. Hidden stitches should remain, deleted stitches should disappear and coincident ends should count once. Check that green points and isolated weld marks add no nails. (O8)
-- [ ] In Settings try a margin smaller than the crosshair arm. Restore the margin and try a square design with Picture size set to 9000. Expect a warning in each case and no partial PNG. Restore the original settings. (O9)
+## 8. Branch checks: templates, frames and welds
 
-## 10. Branch review — saving and compatibility
+- [ ] Save a two-Line figure with Figures Commands > Save as template... under a new name. In Utilities > Templates open it and choose Edit: it opens in Figures. Save a change: a new insert shows it, and one inserted before stays as it was. (TP10)
+- [ ] In a new figure insert a frame from Template... and a Line. Weld one end to a side. Move the sealed frame and use Size. Unseal it, drag one corner, then change the frame's Steps: the Line's end stays at the same fraction of that side. (TP1, TP2, TP3)
+- [ ] Alt + drag that weld along the side: only the attached end slides. A second template cannot be welded to the first. (TP12)
+- [ ] With a frame and a Line, compare Show All with Show > Templates off and on, clicking Nails each time. Template lines show only when asked for and add no crosses. Show > Points shows the places you can weld to and does not change the image. (TP8)
+- [ ] Cross two one-step Lines at their middles. Right-click the purple cross there: neither Line moves. Add a third Line with an end near the disc and right-click the disc: the third end joins, and Nails shows a cross at the junction. (W1)
+- [ ] Break apart an Inverse Star from its layer menu. Select a weld, open its group, and check the rows in the weld are outlined in purple. Move a member: the disc turns red with an open padlock only when the points come apart by more than the solver's tolerance. (W2)
+- [ ] In separate figures right-click the number of a Circular Parabola (Multi) and of a Regular Pursuit, and choose Break apart: each gives pieces you can edit. For the Multi, compare the curved rim with the original. (H16-5)
+- [ ] Insert a Rectangle, untick Rect. and move a corner. The polygon keeps the rectangle's outline until that corner moves. Drag its centre: the midpoint follows. (R2)
 
-- [ ] Repeat O3. While inside the innermost container, check that Reset and Archive are unavailable. Save and leave twice. The Save asterisk should stay off. Change a Line and expect it to return. (O10)
-- [ ] Open a saved figure from before this branch with a Line and a Rectangle. Save a copy, reopen it and compare the endpoints, corners and nail image. Keep the original file unchanged. (O11)
-- [ ] Review the tests for malformed points, duplicate identifiers, invalid weld references, nested transforms and invalid versions. Check that the editor and service both reject invalid saves. Use disposable files only. (O12)
-- [ ] Review the save failure cases in a disposable library. A bad manifest or failed replacement should preserve the original file. A metadata failure after writing should say the Figure was saved. Edits made during saving should still show as unsaved. (O13)
-- [ ] In a temporary category try saving a Figure named CON and another named manifest. Expect both names to be refused without replacing the category index. (O14)
-- [x] Review a failed drawing in the export tests. Check that an error stops the download and the editor returns to its previous view. Compare line widths from both drawLine call forms. (O15)
+## 9. Branch checks: drawing, welds and output
 
-## 11. Branch review — open software tasks and Version 1
+- [ ] Open an Inverse Star in Draw to compare against. In Figures compare the same star before and after Break apart: five nodes with no shortening, then seven nodes with Shorten 3. Expect two Parabolas per node and a centre guide. Hide the guide and compare the stitching at the tips and where it overlaps. (W4)
+- [ ] Break apart a Regular Polygon: the original goes from the drawing, and each piece can be chosen. Undo and compare the outline with the original. (W5)
+- [ ] W1 again, right-clicking a little away from the mark: it still snaps to the nail nearby. Then try a crossing of single strings away from the construction arms: only crossings on the curve count. Changing Steps keeps the first place. (W3)
+- [ ] Utilities > Settings > Figure solver: note the Weld tolerance. With a weld of three, check that the broken mark agrees with the largest gap between any two of its points. Change the tolerance, move again, and put the setting back. (W6)
+- [ ] Attach a Line to two sides of a frame. Move the frame once: it moves once, and both ends follow. Move the Line: the unsealed frame follows, and no weld breaks. (TP2)
+- [ ] O3 again with a guide in the inner figure. Move, turn and resize the outer container, and compare Nails with Template lines on and off: the grey guide moves the same way and adds no nails. (O7)
+- [ ] Compare Nails before and after deleting a layer: hidden stitches stay, deleted ones go, ends on one spot count once. Green points and lone weld marks add no nails. (O8)
+- [ ] In Settings try a margin smaller than a cross's arm; put it back, then try a square design with Picture size 9000. Each time: a warning, and no part-made PNG. Put the settings back. (O9)
 
-- [ ] Choose examples for the joined-shape scripts and algorithms, including figure 83. Record what a successful join should look like. (S16)
-- [ ] Specify the parametric inputs, overlay accuracy, magic point identities, string connections and what happens when linked counts have different ranges. Keep the five implementation tasks in section 3 open until reviewed. (S2, S12, TP9)
-- [ ] Compare the current Regular Pursuit in Draw with the pursuit you wanted for S7. Record any missing variants before closing the registry task. (S7)
-- [ ] Review an Inverse Star’s guide and rigid switches and the shared macro defaults and overrides. Choose the background kinds and whether group macros belong in the first version. Compare with the guide requirements in section 5. (VB1, VB2, VB3)
-- [ ] Open Utilities > Settings > Drawing and read the Drawing time limit help. Check that it explains when a drawing checks the clock and why pure calculations can still block the page. (V9)
-- [ ] Open the served static build. Check Draw, Figures and the Templates catalogue. Confirm the package excludes logs and that saving still requires the local service. (V10)
+## 10. Branch checks: saving and older files
 
-## 12. Outstanding earlier work
+- [ ] O3 again. Inside the innermost container, Reset and Archive are greyed. Save and leave twice: the red dot on Save stays off. Change a Line: it comes back. (O10)
+- [ ] Open a figure saved before this branch that has a Line and a Rectangle. Save a copy, reopen it and compare the ends, the corners and the nail image. The original file stays unchanged. (O11)
+- [ ] Read the tests for bad points, repeated ids, welds naming missing points, nested transforms and bad versions. Both the editor and the service refuse a bad save. Use throwaway files only. (O12)
+- [ ] Read the save-failure cases, in a throwaway library. A bad manifest or a failed replace keeps the original file. A failure in the notes after the file is written says the figure was saved. A change made while saving still shows as unsaved. (O13)
+- [ ] In a test category try to save a figure named CON and one named manifest: both names are refused, and the category's index is not replaced. (O14)
+- [x] A drawing that fails in the export tests: the error stops the download and the editor goes back to its view. Line widths agree from both ways of calling drawLine. (O15)
 
-- [ ] Move a Line welded to the box. Translate moves the box and marks any unmet weld. Full can rotate and scale to keep two welds. Internal points stay private. (CN14)
-- [ ] Review the new workspace checks and updated browser fixtures in Build changes and Worklist. Review the full suite results before approving Version 1. (V11)
-- [ ] Compare a known physical design with its Snagit PNG before approving version 1.0. Check actual nail locations and margins at fabrication size. (O6)
+## 11. Design questions waiting for you
 
-## 13. Build 505 review
+- [ ] Choose examples for the joined-shape scripts and algorithms, figure 83 included, and say what a good join looks like. (S16)
+- [ ] Parametrics: the inputs, how accurate the overlay must be, how magic points are named, string connections, and what happens when linked counts have different ranges. docs/PARAMETRICS.md has the discussion and your 20 December answers. The five tasks in section 3 stay open until then. (S2, S12, TP9)
+- [ ] Compare today's Regular Pursuit in Draw with the pursuit you wanted for S7, and note any missing variants before the registry task is closed. (S7)
+- [ ] Look at an Inverse Star's guide and rigid switches, and at the shared macro defaults and overrides. Choose the background kinds and whether group macros belong in the first version. Compare with VB1 to VB3 in section 5. (VB1, VB2, VB3)
+- [ ] Utilities > Settings > Drawing: read the Drawing time limit help. It should say when a drawing checks the clock, and why a pure calculation can still hold up the page. (V9)
+- [ ] Open the static build that is served. Check Draw, Figures and the Templates catalogue. The package has no logs, and saving still needs the local service. (V10)
 
-- [ ] Confirm raised buttons are lighter and both tab rows keep their original colours. (UI8)
-- [ ] Open Compare Figures, change opacity, swap and dismiss. Verify dragging still works. (UI9)
-- [ ] Enter a slider number, cancel an edit and undo an accepted edit. (UI10)
-- [ ] Check welds at 0.49, 0.50 and 0.51 px, including a three-member weld. (WL3)
-- [ ] Break apart two objects with Compact layers between them. Delete one family and reopen the file. Check independent edits and unique breakup numbers. (BA7)
-- [ ] Restart Sketchpad and check that the Node module warning is gone. (QA2)
+## 12. Older checks still open
 
-- [ ] Compare Ideabook hint drawings with their source pictures. Try the shape controls and check that Close returns to the original photograph. (IB1)
-- [ ] Check the debug log names a real weld click once. Check the errors list distinguishes file, editor and thumbnail failures. (LOG1)
+- [ ] Move a Line welded to a container's box. Translate moves the box and marks a weld it cannot keep. Full can turn and resize the box to keep two welds. The points inside stay private. (CN14)
+- [ ] Read the workspace checks and browser test changes in Build changes and the Worklist, and the full test results, before approving Version 1. (V11)
+- [ ] Before approving version 1.0, compare a design you have made with its Snagit PNG: the real nail places and margins at full size. (O6)
 
-## 14. Build 506 review
+## 13. Build 505 checks
 
-- [ ] Double-click a slider after changing it. Check the restored value, drawing and readout. (UI6)
-- [ ] Name a layer, duplicate it, edit the copy and verify the original stays unchanged. Lock the copy, try moving and deleting it, then unlock it. Save and reopen. (LY1)
-- [ ] Double-click nested containers in the strip and on the canvas. Return directly to the outer figure using the path above the controls. (CN15)
-- [ ] Compare the revised spiral web, woven frames and ribbed shell with photographs 76, IMG_9402 and 318. (IB2)
+- [ ] The raised buttons are lighter, and both rows of tabs keep their own colours. (UI8)
+- [ ] Open Compare Figures, change the opacity, swap, and close it. Dragging still works afterwards. (UI9)
+- [ ] Type a slider number; cancel one typed number; undo one that was accepted. (UI10)
+- [ ] Welds 0.49, 0.50 and 0.51 px apart, a weld of three included, against the tolerance. (WL3)
+- [ ] Break apart two objects. Delete one family and reopen the file: the other family still changes on its own, and each keeps its own breakup number. (Compact layers, which this check once used, is gone since Build 507.) (BA7)
+- [ ] Restart Sketchpad: the Node module warning is gone. (QA2)
+- [ ] Compare the Ideabook hint drawings with their source pictures. Try the shape controls; Close goes back to the photograph. (IB1)
+- [ ] The debug log names a real weld click once. The errors list tells file, editor and thumbnail failures apart. (LOG1)
+
+## 14. Build 506 checks
+
+- [ ] Double-click a slider after changing it: the value, the drawing and the readout all go back. (This id is also used by the Show group check in section 5.) (UI6)
+- [ ] Name a layer, duplicate it and change the copy: the original is unchanged. Lock the copy and try to move and delete it, then unlock it. Save and reopen. (LY1)
+- [ ] Double-click nested containers, in the strip and on the canvas. Go straight back to the outer figure with the path above the controls. (CN15)
+- [ ] Compare the spiral web, woven frames and ribbed shell with photographs 76, IMG_9402 and 318. (IB2)
+
+## 15. Builds 511 to 513 checks (20 December, late)
+
+- [ ] Save As (and the first Save of a new figure): a dialog lists the existing categories, and New category... gives a box to type one. An empty name, or New category... with nothing typed, is not accepted. Cancel and Escape save nothing. (SA1)
+- [ ] Insert a Polygon and untick Regular: rest the pointer on the greyed Sides, which says "Available when Regular is ticked." Drag a corner: Regular greys, and its hover says why. On a Rectangle, untick Rect.: Square and Rect. say why they are greyed. (GR1)
+- [ ] Click a weld disc: the note names each layer by number and name, and says that a drag moves it and Alt + drag slides it. (WN1)
+- [ ] Drag a Line's end towards another Line's end: a dashed ring shows round the end it will weld to, before you let go. Hold Shift: the ring still shows. Let go: the ring goes, and the two ends are welded. Holding Alt when you let go no longer stops the weld. (WR1)
+- [ ] Weld a Line across a Parabola's arm, then lower the Parabola's Steps or trim it (Shorten, Truncate) until that nail is gone: a note names the layer that lost its point and the layers it was welded to. Ctrl+Z brings the weld back. (WP1)
+- [ ] Break apart a Circular Parabola, right-click one wedge's number and choose Leave family. Change that wedge's Steps: the others do not change, and changing theirs does not change it. Ctrl+Z puts it back in the family. Leave family is greyed for a wedge already on its own. (FAM1)
+- [ ] Make a weld that cannot be kept (a locked layer welded to a free one; drag the free one's welded end). The note, if any, says "Moved. A weld could not be kept, so it is broken", with no Tick; the disc shows the open padlock. Pin a weld and press Delete: it is refused, and Ctrl+Z does not undo an empty step. (BW1)
+- [ ] npm run lint:globals now runs the house-style check too (tests/houseStyle.mjs). Read its known cases in tests/houseStyleKnown.json and the file list for elements, and trim them as the code is put right. (HS1)
+- [ ] npm run test:weld-moves has five new cases: two welds on one line, a chain of three, a closed cycle, a locked and a free layer sharing a weld, and undo after a move that spread. Read what each expects. (WT1)
+
+## 16. Docs
+
+- [ ] Go through /docs and get rid of what is obsolete (old PDFs, superseded notes, WORKLIST.md). Help > Build Documents is made from /docs, so it follows. (D1)
 
 ## Added Items

@@ -6,13 +6,16 @@
     "Architecture-Rethink",
     "BUILD_CHANGES",
     "CHECKING_GUIDE",
+    "DECISIONS",
     "FIGURE_FORMAT_V1",
     "FIGURE_SOLVER",
     "Figures-code",
     "FUNCTIONS_BY_FILE",
     "FUNCTIONS",
     "Help-Overview",
+    "HOUSE_STYLE",
     "NOTE_crossing-welds",
+    "PARAMETRICS",
     "registryNames",
     "Remaining-Phases",
     "Rethink-From-Scratch",
@@ -83,7 +86,8 @@
       "timeLimit",
       "ui_utilities",
       "uiState",
-      "wedgeControls"
+      "wedgeControls",
+      "welds"
     ],
     "Tabs": [
       "draw",

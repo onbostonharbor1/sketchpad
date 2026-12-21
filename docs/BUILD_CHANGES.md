@@ -4,6 +4,16 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 514
+
+- Help > Design > Subsystems > Welds (new): what a weld promises when either side moves, what it can hold, broken welds, what is refused, taking one apart.
+- Tutorial 7 (Figures) brought up to date (welds never refused, the solver, Pin weld, the weld ring, Save As, the Nails preview) and six new sections: containers, wedges and families, magic and curve points, the weld solver and broken welds, the layer strip and menu, the view, Compare and Catalog.
+- docs/PARAMETRICS.md (new): the parametrics discussion, with Barry's 20 December answers and the two places they differ from the proposals.
+- docs/HOUSE_STYLE.md (new): how the code is written, with sources; docs/DECISIONS.md (new): Barry's design decisions by subject, dated, and a table of the places where written rules disagree.
+- CLAUDE.md: points to those three docs; its stale lines on branches, refused moves, Ticks and Alt corrected.
+- home/checklist.md edited for plain reading (every item and id kept; stale references to Panel, Pan, », Compact layers and the red bar brought up to date), with checks for Builds 511 to 513 (section 15) and an item to clear obsolete files out of docs/ (section 16).
+- Build Documents and the help manifest regenerated.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 513
 
 - House-style check (tests/houseStyle.mjs; npm run check:style, and run by lint:globals, so both must pass): no window.alert, style.display only in ui/visibility.js, no innerHTML built with values pasted in, no let at the top level of a module, every file starting with its header, createElement only in the files on its list. The 75 cases already in the code and the 60 files that make elements are in tests/houseStyleKnown.json; anything new fails.
