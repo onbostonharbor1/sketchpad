@@ -83,7 +83,7 @@ window.drawRegistry_circularParabola = {
 
     draw() {
         const thing = this.elements.thing;
-        drawCircularParabola(thing,"",this.params.sector ?? null);
+        drawCircularParabola(thing, "", this.params.sector ?? null);   // a wedge draws only its sector (figureWedges.js)
     },
 
 };

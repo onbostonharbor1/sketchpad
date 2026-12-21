@@ -47,7 +47,7 @@ export function shownValue(def, stored) {
   return Number((Math.round(degrees / step) * step).toFixed(6));   // on one of the slider's steps
 } // end shownValue
 
-// Convert displayed degrees back to radians when the definition requires them.
+/* storedValue: convert displayed degrees back to radians when the definition requires them. */
 export function storedValue(def, shown) {
   if (!def || def.unit !== "radians") return shown;
   return Number(shown) * Math.PI / 180;

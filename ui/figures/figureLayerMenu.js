@@ -154,7 +154,8 @@ export function getLayerMenuItems(tabId) {
   }
   // Containers (17 December, stage 5): enter one to change what is inside it; leave to come back out.
   if (layer && layer.kind === "container" && !layer.wedge) {
-    items.push({ label: "Enter container", disabled:!!layer.locked, tooltip: "Opens this container's contents for editing. Leave brings you back out.",
+    items.push({ label: "Enter container", disabled: !!layer.locked,      // a locked container stays shut (Build 506)
+                 tooltip: "Opens this container's contents for editing. Leave brings you back out.",
                  onClick: () => enterContainer(tabId, layerIndex) });
   }
   // Edge welds (Barry, 17 December): what a weld from outside may do to the container.

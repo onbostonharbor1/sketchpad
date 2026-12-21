@@ -18,7 +18,13 @@
 
      While an editor is open, the figure on the tab is the innermost one. Save
      writes the outermost figure with every open editor's changes written into
-     it (rootFigureOf), so a save inside a container saves the whole figure.
+     it (rootFigureOf, figureModel.js), so a save inside a container saves the
+     whole figure. Before that, prepareRootForSave does for each open editor
+     what Leave would do to the figure around it (its box worked out again,
+     and the welds on the box following), without leaving: the open editor
+     and every undo stack stay as they were.
+
+     A locked container, and a wedge, cannot be entered (Build 506).
 
    The stack is tabState.editors: a list of { figure, index, undo, redo }, the
    figure being the parent that was on the tab, and index the container's
@@ -28,7 +34,8 @@
      enterContainer(tabId, index)
      leaveContainer(tabId)
      editorDepth(tabState)
-     rootFigureOf(tabState)
+     rootFigureOf(tabState)       passed on from figureModel.js
+     prepareRootForSave(tabId)
    ============================================================ */
 
 import { debugLog } from "/ui/debugLog.js";
@@ -38,6 +45,8 @@ import { redrawFigure } from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { forgetEmbedded } from "./figureContainers.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
+import { rootFigureOf } from "./figureModel.js";
+export { rootFigureOf };
 
 /* enterContainer(tabId, index): opens the container at layer index for
    editing. Returns false when that layer is not a container. */
@@ -91,18 +100,15 @@ export function leaveContainer(tabId) {
 
 
 /* editorDepth(tabState): how many editors are open (0 for the outermost figure). */
-// Count open parent editors above the active document.
 export function editorDepth(tabState) {
   return tabState?.editors?.length || 0;
 } // end editorDepth
 
 
-import { rootFigureOf } from "./figureModel.js";
-export { rootFigureOf };
-
-// Refresh from the deepest edited child outward, exactly as on Leave.
-// Preserve the open editor and each undo stack. The parent box points
-// have to exist before the saved snapshot, even for a formerly empty box.
+/* prepareRootForSave(tabId): the outermost figure, ready to save. From the innermost editor outward,
+   each figure around an open container is drawn once (so the container's box, and its box points, are
+   worked out from what is inside, even for a box that was empty) and the welds on the box follow, as
+   on Leave. The tab is put back to the open editor afterwards, whatever happens. */
 export function prepareRootForSave(tabId) {
   const tabs = uiState.figures.tabs;
   const editor = tabs[tabId];
@@ -111,16 +117,16 @@ export function prepareRootForSave(tabId) {
   try {
     for (const frame of [...editor.editors].reverse()) {
       forgetEmbedded(frame.figure.layers[frame.index].figure);
-      tabs[tabId] = {figure:frame.figure, selectedPoint:null, centroidSelected:false};
+      tabs[tabId] = { figure: frame.figure, selectedPoint: null, centroidSelected: false };   // for a moment, the figure around it
       rebuildInstances(tabId);
-      redrawFigure(tabId,{marks:false});
-      propagateAfterChange(tabId,frame.index,frame.snapshot);
-      frame.snapshot = snapshotWeldMembers(frame.figure,frame.index);
+      redrawFigure(tabId, { marks: false });
+      propagateAfterChange(tabId, frame.index, frame.snapshot);
+      frame.snapshot = snapshotWeldMembers(frame.figure, frame.index);       // where the box is now, for the next Leave
     }
   } finally {
     tabs[tabId] = editor;
     redrawFigure(tabId);
   }
   return root;
-}
+} // end prepareRootForSave
 // end figureEditors.js

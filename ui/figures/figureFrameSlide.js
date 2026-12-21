@@ -64,7 +64,7 @@ function frameWeld(tabState, layerIndex, h) {
 // restore the TP12 slide.
 const FRAME_SLIDE = false;
 
-// Resolve the frame slide constraint for a handle at the proposed position.
+/* frameSlideAt: resolve the frame slide constraint for a handle at the proposed position. */
 export function frameSlideAt(tabState, layerIndex, h, at) {
   if (!FRAME_SLIDE) return null;
   const fw = frameWeld(tabState, layerIndex, h);

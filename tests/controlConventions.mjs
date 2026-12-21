@@ -18,14 +18,19 @@ function test(name, fn) {
   try { fn(); passed++; } catch (err) { console.log("FAIL " + name + ": " + err.message); process.exitCode = 1; }
 }
 
+// A macro control takes the table's control named by type, with its own fields laid over it;
+// the table itself is not changed, and a type not in the table is refused.
 test("explicit macros expand without mutating the shared table", () => {
-  const schema = C.expandSchema({ guides:{widget:"macro",type:"guides",label:"Rays",kind:"sample"},
-    count:{widget:"macro",type:"steps",min:4} });
-  assert.deepEqual(schema.guides,{widget:"checkbox", default:false,label:"Rays",kind:"sample"});
-  assert.equal(schema.count.min,4);
-  assert.equal(C.expandSchema({rigid:{widget:"macro",type:"rigid"}}).rigid.default,true);
-  assert.equal(C.CONVENTIONS.steps.min,1);
-  assert.throws(() => C.expandSchema({x:{widget:"macro",type:"unknown"}}));
+  const schema = C.expandSchema({
+    rays:  { widget: "macro", type: "guide", label: "Rays", kind: "sample" },
+    count: { widget: "macro", type: "steps", min: 4 }
+  });
+  assert.deepEqual(schema.rays, { widget: "checkbox", default: false, label: "Rays", kind: "sample" });
+  assert.equal(schema.count.min, 4);
+  assert.equal(C.expandSchema({ rigid: { widget: "macro", type: "rigid" } }).rigid.default, true);
+  assert.equal(C.CONVENTIONS.steps.min, 1);
+  assert.equal(C.CONVENTIONS.guide.label, "Bisector guide");
+  assert.throws(() => C.expandSchema({ x: { widget: "macro", type: "unknown" } }));
 });
 
 test("a name alone gets the whole control", () => {
@@ -55,12 +60,19 @@ test("the data builder uses the table (a script declaring names only)", () => {
   assert.equal(items.find((i) => i.key === "lineWidth").value, 1);    // the table's default
 });
 
+// Control Macro Defaults may change only a macro's numbers (here max; the widget and label given are
+// ignored); a control's own fields still win; numbers that cannot be used are refused; applyMacro with
+// no numbers puts the macro back as written.
 test("macro parameters reset and explicit fields take precedence", () => {
-  C.applyMacro("lineWidth",{max:4,widget:"text",label:"bad"});
-  const out=C.expandSchema({a:{widget:"macro",type:"lineWidth"},b:{widget:"macro",type:"lineWidth",max:2,overrides:{widget:"number"}}});
-  assert.deepEqual([out.a.max,out.a.label,out.a.widget,out.b.max,out.b.widget],[4,"Line wid.","range",2,"number"]);
-  assert.throws(()=>C.applyMacro("steps",{step:0}));
+  C.applyMacro("lineWidth", { max: 4, widget: "text", label: "bad" });
+  const out = C.expandSchema({
+    a: { widget: "macro", type: "lineWidth" },
+    b: { widget: "macro", type: "lineWidth", max: 2, overrides: { widget: "number" } }
+  });
+  assert.deepEqual([out.a.max, out.a.label, out.a.widget], [4, "Line wid.", "range"]);
+  assert.deepEqual([out.b.max, out.b.widget], [2, "number"]);
+  assert.throws(() => C.applyMacro("steps", { step: 0 }));
   C.applyMacro("lineWidth");
-  assert.equal(C.CONVENTIONS.lineWidth.max,3);
+  assert.equal(C.CONVENTIONS.lineWidth.max, 3);
 });
 console.log((process.exitCode ? "FAILED. " : "") + passed + " control convention tests passed.");

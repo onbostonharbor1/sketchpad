@@ -48,7 +48,7 @@ export const SOLVER_DEFAULTS = {
 };
 
 
-// Measure point separation in drawing coordinates for constraint checks.
+/* dist: measure point separation in drawing coordinates for constraint checks. */
 function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 } // end dist

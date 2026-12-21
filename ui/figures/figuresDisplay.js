@@ -1,5 +1,3 @@
-import { reportError } from "/ui/errorReport.js";
-import { uiState } from "/ui/uiState.js";
 /* figuresDisplay.js
    ============================================================
    Figures Tab -- Category Loading and Figure Display
@@ -32,6 +30,8 @@ import { uiState } from "/ui/uiState.js";
      loadFiguresCategories()
    ============================================================ */
 
+import { reportError } from "/ui/errorReport.js";
+import { uiState } from "/ui/uiState.js";
 import { renderCategories }    from "/ui/categories.js";
 import { setFiguresRegistry }  from "./figuresState.js";
 import { openSavedFigure }     from "./figuresSave.js";
@@ -51,7 +51,7 @@ import { figureThumb }         from "/ui/thumbnailSettings.js";
    code reads top to bottom like ordinary sequential code.
    ============================================================ */
 let generation = 0;
-// Load the requested category view and ignore superseded responses.
+/* loadFiguresCategories: load the requested category view and ignore superseded responses. */
 export async function loadFiguresCategories(catalog = false) {
   const request = ++generation;
 

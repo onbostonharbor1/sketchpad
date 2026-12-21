@@ -129,13 +129,13 @@ export function createEmptyFigure(name) {
 } // end createEmptyFigure
 
 
-// The figure as text, for telling whether it changed since it was last
-// saved or opened. activeLayer is left out: choosing a layer to look at
-// is not a change to the figure.
+// Left out of a figure's snapshot, because none of them is a change to the drawing: activeLayer
+// (choosing a layer to look at), extent (worked out when drawn) and nextBreakup (the next wedge family's number).
+const NOT_A_CHANGE = ["activeLayer", "extent", "nextBreakup"];
+
+// The figure as text, for telling whether it changed since it was last saved or opened.
 export function snapshotOfFigure(figure) {
-  // Selection, derived extents and allocation counters are not drawing edits.
-  return JSON.stringify(figure, (key,value) =>
-    key === "activeLayer" || key === "extent" || key === "nextBreakup" ? undefined : value);
+  return JSON.stringify(figure, (key, value) => NOT_A_CHANGE.includes(key) ? undefined : value);
 } // end snapshotOfFigure
 
 
@@ -154,6 +154,7 @@ export function rootFigureOf(tabState) {
   }
   return current;
 } // end rootFigureOf
+
 
 // True when closing this figure subtab would lose work. tabState.savedSnapshot
 // is set when the figure is saved or opened; a figure never saved counts as
@@ -232,12 +233,12 @@ export function groupOf(figure, layerIndex) {
 } // end groupOf
 
 
-// Recognise template roles independently of the layer's visibility.
+/* isTemplateLayer: recognise template roles independently of the layer's visibility. */
 export function isTemplateLayer(layer) {
   return !!layer && (layer.role === "guide" || layer.role === "template");
 } // end isTemplateLayer
 
-// Convert a template index to its alphabetic layer label.
+/* letterName: convert a template index to its alphabetic layer label. */
 function letterName(k) {
   const a = "a".charCodeAt(0);
   return k < 26 ? String.fromCharCode(a + k)
@@ -252,7 +253,7 @@ export function nextTemplateLetter(figure) {
   return letterName(k);
 } // end nextTemplateLetter
 
-// Choose the displayed layer number or template letter.
+/* layerLabel: choose the displayed layer number or template letter. */
 export function layerLabel(figure, index) {
   const layer = figure.layers[index];
   if (isTemplateLayer(layer) && layer.letter) return layer.letter;
@@ -261,24 +262,38 @@ export function layerLabel(figure, index) {
 
 
 /* ============================================================
+   Nesting (Build 503)
+   ------------------------------------------------------------
+   A container may hold containers, at most eight deep. A figure that
+   goes deeper is refused whole, before anything is changed, whether it
+   is being opened, inserted or added from the Catalog.
+   ============================================================ */
+export const MAX_DEPTH = 8;
+
+/* checkDepth: throws when containers inside the figure go more than MAX_DEPTH deep; depth is the
+   number of containers already around the figure. */
+export function checkDepth(figure, depth = 0) {
+  if (depth > MAX_DEPTH) {
+    throw new Error("Containers can be nested at most eight deep. The original file has not been changed.");
+  }
+  for (const layer of figure?.layers || []) {
+    if (layer?.kind === "container") checkDepth(layer.figure, depth + 1);
+  }
+} // end checkDepth
+
+
+/* ============================================================
    upgradeFigureV1(figure)
    ------------------------------------------------------------
    Fills in any format field a figure is missing, with its default, so
    a file written before a field existed opens the same as a new one.
    Changes the figure in place and returns it. Every field added to the
-   format later gets a line here.
+   format later gets a line here. A container's figure is upgraded the
+   same way (depth counts the containers around it); the nesting is
+   checked once, first, so a figure too deep is not half upgraded.
    ============================================================ */
-// Depth counts container boundaries. Refuse the entire import before changing the destination.
-export const MAX_DEPTH = 8;
-// Count enclosing containers from zero and reject an overdeep document before editing.
-export function checkDepth(figure, depth = 0) {
-  if (depth > MAX_DEPTH) throw new Error("Maximum nesting is eight containers. The original file has not been changed.");
-  for (const layer of figure?.layers || []) if (layer?.kind === "container") checkDepth(layer.figure,depth+1);
-}
-
-// Upgrade legacy layer data recursively after checking the nesting limit.
 export function upgradeFigureV1(figure, depth = 0) {
-  if (!depth) checkDepth(figure);
+  if (depth === 0) checkDepth(figure);
   if (figure.format    === undefined) figure.format    = 1;
   if (figure.createdBy === undefined) figure.createdBy = "sketchpad-v1";
   if (figure.units     === undefined) figure.units     = "px";
@@ -286,15 +301,17 @@ export function upgradeFigureV1(figure, depth = 0) {
   if (figure.nail      === undefined) figure.nail      = { diameter: 2, clearance: 3 };
   delete figure.templates;     // an early placeholder; templates are layers with a role
   figure.layers.forEach((layer, i) => {
+    // Background guides were once one name; now a list, left out when empty.
     if (layer.params && "guides" in layer.params) {
       const guides = layer.params.guides;
       if (typeof guides === "string" && guides) layer.params.guides = [guides];
-      else if (!guides || (Array.isArray(guides) && !guides.length)) delete layer.params.guides;
+      else if (!guides || (Array.isArray(guides) && guides.length === 0)) delete layer.params.guides;
     }
-    if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure,depth+1);
+    if (layer.kind === "container" && layer.figure) upgradeFigureV1(layer.figure, depth + 1);   // a container is a figure of its own
+    // A Line saved with pt1 and pt2 keeps its ends as handles, like every other object.
     if (layer.id === "drawLine" && !layer.params?.points && layer.params?.pt1 && layer.params.pt2) {
-      layer.params.points = [layer.params.pt1,layer.params.pt2];
-    }   // a container is a figure of its own
+      layer.params.points = [layer.params.pt1, layer.params.pt2];
+    }
     if (layer.lid             === undefined) layer.lid             = "L" + (i + 1);
     if (layer.objectVersion   === undefined) layer.objectVersion   = 1;
     if (layer.role            === undefined) layer.role            = "stitch";
@@ -305,127 +322,173 @@ export function upgradeFigureV1(figure, depth = 0) {
 } // end upgradeFigureV1
 
 
+/* outputsNails: true when the layer's nails go into the nail image: a stitch layer that is not deleted,
+   not design-only and not taken out of the output. Whether it is shown while editing does not matter. */
+export function outputsNails(layer) {
+  if (!layer || layer.deleted || layer.designOnly) return false;
+  return (layer.role ?? "stitch") === "stitch" && layer.includeInOutput !== false;
+} // end outputsNails
+
+
 /* ============================================================
    checkFigureFormat(figure)
    ------------------------------------------------------------
    The problems that would make a figure file unreadable later, as a
    list of plain sentences; an empty list means the figure is fine.
-   Save refuses to write a figure with problems.
+   Save refuses to write a figure with problems, and a file with
+   problems is not opened. A container's figure is checked as a figure
+   of its own (depth counts the containers around it).
    ============================================================ */
-// Editing visibility is independent of fabrication, even inside a container.
-export function outputsNails(layer) {
-  return !!layer && !layer.deleted && !layer.designOnly &&
-    (layer.role ?? "stitch") === "stitch" && layer.includeInOutput !== false;
-}
-
 const ROLES = ["stitch", "guide", "template", "image"];
-// What a weld from outside may move on a container (17 December): none (the default, a rigid frame
-// from outside), translate, or full (translate, turn and size). Only "none" is applied so far.
+// What a weld from outside may move on a container (Barry, 17 December): none (the default: only its
+// own sliders move it), translate, or full (move, turn and resize from two welds).
 const WELD_TARGETS = ["none", "translate", "full"];
 const POINT_KINDS = ["envelope", "anchored", "free", "handle", "magic", "box"];
+const WEDGE_OBJECTS = ["circularParabola", "circularParabolaMulti"];
 
-/* checkFigureFormat: every problem found in a figure's data, as sentences (empty when sound); used when a
-   figure file is opened. */
+/* isRecord: true for a plain object (not null and not a list). */
+function isRecord(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+} // end isRecord
+
+/* isNumber: true for a finite number (not NaN, not Infinity). */
+function isNumber(value) {
+  return Number.isFinite(value);
+} // end isNumber
+
+
+/* wedgeIsSound: true when a wedge layer is a sealed container holding one Circular Parabola (or Multi)
+   that draws one of its own sectors, with a family number and a centre. */
+function wedgeIsSound(layer) {
+  const piece = layer.figure?.layers?.[0];
+  const sector = piece?.params?.sector;
+  return layer.kind === "container" && layer.sealed === true
+      && Number.isSafeInteger(layer.wedge.source) && layer.wedge.source >= 0
+      && isNumber(layer.wedge.pivot?.x) && isNumber(layer.wedge.pivot?.y)
+      && layer.figure?.layers?.length === 1 && WEDGE_OBJECTS.includes(piece?.id)
+      && Number.isInteger(sector) && sector >= 0 && sector < piece.params.numNodes;
+} // end wedgeIsSound
+
+
+/* transformProblems: what is wrong with a layer's transform: angle, tx and ty are numbers; a scale,
+   when there is one, is above 0; a stretch (m), when there is one, can be undone. */
+function transformProblems(transform, at) {
+  const problems = [];
+  for (const key of ["angle", "tx", "ty"]) {
+    if (!isNumber(transform?.[key])) problems.push(at + "transform." + key + " is not a number");
+  }
+  if (transform?.scale !== undefined && !(isNumber(transform.scale) && transform.scale > 0)) {
+    problems.push(at + "transform.scale is not a number above 0");
+  }
+  if (transform?.m != null) {
+    const { a, b, c, d } = transform.m;
+    const determinant = a * d - b * c;          // 0 would flatten the layer to a line
+    if (![a, b, c, d, determinant].every(isNumber) || determinant === 0) {
+      problems.push(at + "transform.m is not a stretch that can be undone");
+    }
+  }
+  return problems;
+} // end transformProblems
+
+
+/* checkFigureFormat: every problem found in a figure's data, as sentences (empty when sound). */
 export function checkFigureFormat(figure, depth = 0) {
-  const record = v => v && typeof v === "object" && !Array.isArray(v);
-  if (!record(figure)) return ["expected a figure object"];
-  if (depth > MAX_DEPTH) return ["container nesting exceeds eight levels"];
+  if (!isRecord(figure)) return ["the file does not hold a figure"];
+  if (depth > MAX_DEPTH) return ["containers are nested more than eight deep"];
   const problems = [];
   const need = (cond, msg) => { if (!cond) problems.push(msg); };
-  need(figure.nextBreakup === undefined || (Number.isSafeInteger(figure.nextBreakup) && figure.nextBreakup > 0), "invalid next breakup number");
+
+  // The figure's own fields.
   need(figure.format === 1, "format is not 1");
   need(figure.createdBy === "sketchpad-v1", "createdBy is missing");
   need(figure.units === "px", "units is not \"px\"");
-  if ("catalog" in figure) need(typeof figure.catalog === "boolean","invalid Catalog membership");
-  need(figure.scale === null || (Number.isFinite(figure.scale) && figure.scale > 0), "scale is not empty or a positive number");
+  need(figure.scale === null || (isNumber(figure.scale) && figure.scale > 0), "scale is not empty or a positive number");
   need(Number.isInteger(figure.nextPoint) && figure.nextPoint >= 1, "nextPoint is not a whole number");
-  need(figure.nail && Number.isFinite(figure.nail.diameter) && Number.isFinite(figure.nail.clearance) && figure.nail.diameter > 0 && figure.nail.clearance >= 0, "nail is not { diameter, clearance } in millimetres");
+  need(figure.nail && isNumber(figure.nail.diameter) && isNumber(figure.nail.clearance)
+       && figure.nail.diameter > 0 && figure.nail.clearance >= 0, "nail is not { diameter, clearance } in millimetres");
+  need(figure.nextBreakup === undefined || (Number.isSafeInteger(figure.nextBreakup) && figure.nextBreakup > 0),
+       "nextBreakup is not a whole number above 0");
+  if ("catalog" in figure) need(typeof figure.catalog === "boolean", "catalog is not true or false");
   if (!Array.isArray(figure.layers) || !Array.isArray(figure.points) || !Array.isArray(figure.drawOrder)) {
     problems.push("layers, points or drawOrder is not a list");
     return problems;                 // nothing below can be checked without them
   }
-
-  for (const key of ["layers","points","welds"]) {
+  // Every entry of layers, points and welds (welds may be missing) must be an object, or nothing below can be read.
+  for (const key of ["layers", "points", "welds"]) {
     const list = figure[key] === undefined && key === "welds" ? [] : figure[key];
-    if (!Array.isArray(list)) return [key + " must be a list"];
-    const bad = list.findIndex(v => !record(v));
-    if (bad >= 0) return [key + "[" + bad + "] must be an object"];
+    if (!Array.isArray(list)) return [key + " is not a list"];
+    const notObject = list.findIndex((entry) => !isRecord(entry));
+    if (notObject >= 0) return [key + " entry " + (notObject + 1) + " is not an object"];
   }
+
+  // The layers.
   const lids = new Set();
   figure.layers.forEach((l, i) => {
     const at = "layer " + (i + 1) + ": ";
-    if (l.wedge) {
-      const part = l.figure?.layers?.[0];
-      need(l.kind==="container" && l.sealed===true && Number.isSafeInteger(l.wedge.source) && l.wedge.source >= 0 &&
-        [l.wedge.pivot?.x,l.wedge.pivot?.y].every(Number.isFinite) &&
-        l.figure?.layers?.length===1 && ["circularParabola","circularParabolaMulti"].includes(part?.id) &&
-        Number.isInteger(part.params?.sector) && part.params.sector>=0 && part.params.sector<part.params.numNodes,
-        at+"invalid circular wedge");
-    }
-    need(l.locked === undefined || typeof l.locked === "boolean", at + "invalid layer lock");
-    need(l.name === undefined || typeof l.name === "string", at + "invalid layer name");
-    need(l.kind === undefined || l.kind === "draw" || l.kind === "container", at + "invalid kind");
-    if (l.kind === "container") need(l.id === "container" && (l.role === "stitch" || l.role === "template"), at + "invalid container role or id");
-    if (l.id === "drawLine" && !l.deleted) {
-      const pts = l.params?.points;
-      need(Array.isArray(pts) && [0,1].every(i => Number.isFinite(pts[i]?.x) && Number.isFinite(pts[i]?.y)),
-           at + "Line needs two finite endpoints");
-    }
     need(typeof l.id === "string" && l.id, at + "no object id");
+    need(l.kind === undefined || l.kind === "draw" || l.kind === "container", at + "kind is not draw or container");
     // A container (17 December) carries a whole figure; that figure is checked as one of its own.
     if (l.kind === "container") {
+      need(l.id === "container" && (l.role === "stitch" || l.role === "template"),
+           at + "invalid container role or id (a container is \"container\", stitch or template)");
       need(l.figure && typeof l.figure === "object", at + "container has no figure");
       need(l.weldTarget === undefined || WELD_TARGETS.includes(l.weldTarget), at + "container weldTarget is not one of " + WELD_TARGETS.join(", "));
       if (l.figure && typeof l.figure === "object") {
         for (const problem of checkFigureFormat(l.figure, depth + 1)) problems.push(at + "container: " + problem);
       }
     }
+    if (l.wedge) need(wedgeIsSound(l), at + "the wedge is not a sealed container holding one sector of a Circular Parabola");
+    if (l.id === "drawLine" && !l.deleted) {
+      const ends = l.params?.points;
+      need(Array.isArray(ends) && [0, 1].every((k) => isNumber(ends[k]?.x) && isNumber(ends[k]?.y)),
+           at + "a Line needs two ends with numbers for x and y");
+    }
     need(l.lid === "L" + (i + 1), at + "lid should be L" + (i + 1));
     need(!lids.has(l.lid), at + "lid repeated"); lids.add(l.lid);
     need(Number.isInteger(l.objectVersion) && l.objectVersion > 0, at + "objectVersion is not a whole number");
     need(ROLES.includes(l.role), at + "role is not one of " + ROLES.join(", "));
     need(typeof l.includeInOutput === "boolean", at + "includeInOutput is not true or false");
-    // The 15 December flags are optional in older files; when present they are true or false.
-    for (const flag of ["sealed", "designOnly", "attachable"]) {
+    // The 15 December flags, the 20 December lock, and visible and deleted are optional; when present they are true or false.
+    for (const flag of ["sealed", "designOnly", "attachable", "locked", "visible", "deleted"]) {
       if (l[flag] !== undefined) need(typeof l[flag] === "boolean", at + flag + " is not true or false");
     }
-    need(record(l.params), at + "no params");
-    const t = l.transform;
-    for (const key of ["angle","tx","ty"]) need(Number.isFinite(t?.[key]), at + "invalid transform." + key);
-    if (t?.scale !== undefined) need(Number.isFinite(t.scale) && t.scale > 0, at + "invalid transform.scale");
-    if (t?.m != null) {
-      const {a,b,c,d} = t.m;
-      const det = a*d-b*c;
-      need([a,b,c,d,det].every(Number.isFinite) && det !== 0, at + "invalid transform.m");
-    }
-    for (const key of ["visible","deleted"]) if (key in l) need(typeof l[key] === "boolean", at + key + " must be boolean");
+    need(l.name === undefined || typeof l.name === "string", at + "name is not text");
+    need(isRecord(l.params), at + "no params");
+    problems.push(...transformProblems(l.transform, at));
     if (l.letter !== undefined) need(typeof l.letter === "string" && /^[a-z]+$/.test(l.letter), at + "letter is not lower-case letters");
   });
+
+  // The points.
   const numbers = new Set();
   for (const p of figure.points) {
     const at = "point " + p.n + ": ";
     need(Number.isInteger(p.n) && p.n > 0 && p.n < figure.nextPoint, at + "number not below nextPoint");
     need(!numbers.has(p.n), at + "number repeated"); numbers.add(p.n);
-    need(Number.isFinite(p.x) && Number.isFinite(p.y), at + "invalid coordinates");
-    if (p.kind==="envelope") need(Number.isFinite(p.local?.x) && Number.isFinite(p.local?.y),at+"invalid curve anchor");
-    need(POINT_KINDS.includes(p.kind), at + "unsupported point kind");
+    need(isNumber(p.x) && isNumber(p.y), at + "x or y is not a number");
+    need(POINT_KINDS.includes(p.kind), at + "kind is not one of " + POINT_KINDS.join(", "));
     need(Number.isInteger(p.layer) && p.layer >= 0 && p.layer < figure.layers.length, at + "layer does not exist");
+    if (p.kind === "envelope") need(isNumber(p.local?.x) && isNumber(p.local?.y), at + "curve point without its place on the layer (local)");
     if (p.kind === "anchored") need(typeof p.arm === "string" && typeof p.f === "number" && p.f >= 0 && p.f <= 1, at + "anchored without arm and f");
     if (p.kind === "box" && p.magicDiv !== undefined) need(Number.isInteger(p.magicJ) && Number.isInteger(p.magicDiv) && p.magicDiv > 1 && p.magicJ >= 1 && p.magicJ < p.magicDiv, at + "box magic point without magicJ and magicDiv");
     if (p.kind === "magic") need(Number.isInteger(p.side) && Number.isInteger(p.j) && Number.isInteger(p.div) && p.div > 1 && p.j >= 1 && p.j < p.div, at + "magic without side, j and div");
     if (p.feature !== undefined) need(typeof p.feature === "string" && p.feature, at + "feature is not a name");
-    if (p.kind === "handle" && figure.layers[p.layer]?.id === "drawLine") need(p.h < 3, at + "invalid Line handle");
-    if (p.kind === "handle")   need(Number.isInteger(p.h) && p.h >= 0, at + "handle without h");
+    if (p.kind === "handle") {
+      need(Number.isInteger(p.h) && p.h >= 0, at + "handle without h");
+      if (figure.layers[p.layer]?.id === "drawLine") need(p.h < 3, at + "a Line has no handle " + p.h);
+    }
   }
-  // drawOrder names each layer at most once, and only layers that exist.
+
+  // drawOrder names each layer that is not deleted, once, and only layers that exist.
   const ordered = new Set();
   for (const i of figure.drawOrder) {
     need(Number.isInteger(i) && i >= 0 && i < figure.layers.length, "drawOrder names layer " + i + ", which does not exist");
     need(!ordered.has(i), "drawOrder names layer " + i + " twice"); ordered.add(i);
   }
-  figure.layers.forEach((l,i) => need(l.deleted || ordered.has(i), "drawOrder omits layer " + i));
-  need(figure.activeLayer === -1 || (Number.isInteger(figure.activeLayer) && figure.activeLayer >= 0 && !figure.layers[figure.activeLayer]?.deleted && figure.activeLayer < figure.layers.length),
+  figure.layers.forEach((l, i) => need(l.deleted || ordered.has(i), "drawOrder leaves out layer " + i));
+  const active = figure.activeLayer;
+  need(active === -1 || (Number.isInteger(active) && active >= 0 && active < figure.layers.length && !figure.layers[active].deleted),
        "activeLayer names a layer that does not exist");
+
   // Each layer's object must be in the draw registry (registry names are permanent).
   if (typeof window !== "undefined" && window.drawRegistry) {
     figure.layers.forEach((l, i) => {
@@ -434,21 +497,23 @@ export function checkFigureFormat(figure, depth = 0) {
       }
     });
   }
-  const byNumber = new Map(figure.points.map(p => [p.n,p]));
-  const used = new Set();
-  for (const [wi,w] of (figure.welds || []).entries()) {
+
+  // The welds: each member is a point of the layer it names, on a layer not deleted, and in one weld only.
+  const pointByNumber = new Map(figure.points.map((p) => [p.n, p]));
+  const welded = new Set();
+  (figure.welds || []).forEach((w, wi) => {
     need(Array.isArray(w.members) && w.members.length >= 2, "a weld has fewer than two members");
-    if (!Array.isArray(w.members)) continue;
-    w.members.forEach((m,mi) => {
-      const path = "welds[" + wi + "].members[" + mi + "]";
-      const point = byNumber.get(m?.n);
-      need(point && point.layer === m.layer && !figure.layers[m.layer]?.deleted, path + " invalid point or layer");
-      need(!used.has(m?.n), path + " repeated point");
-      used.add(m?.n);
+    if (!Array.isArray(w.members)) return;
+    w.members.forEach((m, mi) => {
+      const at = "weld " + (wi + 1) + ", member " + (mi + 1) + ": ";
+      const point = pointByNumber.get(m?.n);
+      need(point && point.layer === m.layer && !figure.layers[m.layer]?.deleted, at + "invalid point or layer");
+      need(!welded.has(m?.n), at + "point " + m?.n + " is in a weld already");
+      welded.add(m?.n);
     });
     need(w.pinned === undefined || typeof w.pinned === "boolean", "a weld's pinned is not true or false");
     need(w.invisible === undefined || typeof w.invisible === "boolean", "a weld's invisible is not true or false");
-  }
+  });
   return problems;
 } // end checkFigureFormat
 

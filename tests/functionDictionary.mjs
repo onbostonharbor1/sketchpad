@@ -81,9 +81,14 @@ function commentInside(lines, i) {
 } // end commentInside
 
 
-/* summaryOf: the first sentence worth reading from a comment. */
+/* summaryOf: the first sentence worth reading from a comment. A line that starts with the function's
+   name and arguments, "name(a, b): what it does", keeps what follows the colon; a line that is only the
+   name and arguments is left out. */
 function summaryOf(comment, name) {
-  const useful = comment.filter((l) => l !== "" && !/^[=\-*_#\s]+$/.test(l) && !new RegExp("^" + name + "\\s*(\\(|$)").test(l));
+  const signature = new RegExp("^" + name + "\\s*\\([^)]*\\)\\s*(->\\s*[^:]*)?:?\\s*");
+  const useful = comment
+    .map((l) => l.replace(signature, ""))
+    .filter((l) => l !== "" && !/^[=\-*_#\s]+$/.test(l) && !new RegExp("^" + name + "\\s*(\\(|$)").test(l));
   if (!useful.length) return "(no comment)";
   let text = useful.slice(0, 3).join(" ");
   const stop = text.search(/\.(\s|$)/);

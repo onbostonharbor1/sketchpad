@@ -4,12 +4,24 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 508
+
+- House style through the code ChatGPT added or changed (worklist item 14): spaced, one statement to a line, names that say what a thing is, a "name: what it does" comment above each function, imports below each file's header. Behaviour unchanged except where noted below.
+- Rewritten readably: figureCompare.js, figureWedges.js, the figure format check and nesting limit (figureModel.js), the crossing-mark and curve-point clicks (figureWelds.js), the frame followers and box follow (figureWeldMove.js), the wedge sliders (figureSealedControls.js), control macros (conventions.js, settings.js, Control Macro Defaults), the Template... pictures, slider typing and reset, duplicate layer, container double-click, the Vite build stamp.
+- Hover preview of a picture: one fixed element in index.html (#thumbnailPreview), shown through visibility.js, its timer in uiState; no element made and left on the page.
+- Compare Figures: its panel size in css/overlay.css, not set in code.
+- Slider start values kept in uiState.controlStarts, not in a module variable.
+- Guide kinds in draw/guideKinds.js (no imports), so the control builder and its Node test do not load the drawing code.
+- The function dictionary reads "name(args): description" comments; ChatGPT's one-line comments that repeated an existing comment are gone, the rest are in the house form. 0 functions without a comment.
+- The id check knows the Figures key builders (toolKey, showTickBox).
+- index.html's page map lists noticeBar, canvasViewTools, nailPreviewDialog and thumbnailPreview.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 507
 
 - Slider step keys: the raised-key style no longer pads them, so each arrow sits inside its small key. css/keys.css rewritten readably; !important kept only on the key's face.
 - Background guides: a Guides row in the object's controls (a closed fold of tick boxes, ui/controls/widgets/guidesWidget.js), no longer over the sliders. Drawn through drawLine with drawState.guide set, so they give no bounds, nails, template lines or steps, and Final mode leaves them out.
 - Crossing marks as before: a cross only where a right-click welds. Curve points show only with Show > Curve points ticked, as small hollow diamonds.
-- Lock Weld is now Pin weld (weld.pinned). The broken-weld notice names the open padlock it draws.
+- Lock Weld is now Pin weld (weld.pinned). The broken-weld notice names the open padlock it draws, in place of a bar, and keeps its Tick.
 - Containers: weld target none is the default again and is read as none (Barry, 17 December); the layer menu offers none, translate and full.
 - Weld tolerance default back to 1 px.
 - Catalogued figures are listed in Categories too, with a small diamond.

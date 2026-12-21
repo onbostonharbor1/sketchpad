@@ -1,4 +1,3 @@
-import { applyMacro, macros, factory, CONVENTIONS } from "./controls/builders/conventions.js";
 /* ui/settings.js
    ============================================================
    Settings (S11, Barry, 8 December 2026)
@@ -24,6 +23,12 @@ import { applyMacro, macros, factory, CONVENTIONS } from "./controls/builders/co
 
    The values read from the file are in uiState.settings: { key: value }.
 
+   Control macros (Build 503): the file's Macros group holds, for each
+   control macro changed in Control Macro Defaults, its changed numbers
+   (min, max, step, default) as JSON text. They are laid over the
+   conventions table (ui/controls/builders/conventions.js) at start-up;
+   one that cannot be used is dropped and the macro stays as written.
+
    Exports:
      SETTINGS                   the table: groups of { key, help, label, kind, default, min, max, step, unit, apply? }
      setting(key)               the value now (the file's, else the default)
@@ -32,21 +37,23 @@ import { applyMacro, macros, factory, CONVENTIONS } from "./controls/builders/co
      resetSetting(key)          back to the default, out of the file
      objectDefaultKeys          parameter names a "New objects" default can set
      applyObjectDefaults(params) lay the "New objects" settings over a new object's parameters
+     saveMacro(name, values)    change one control macro and write the file
    ============================================================ */
 
 import { uiState }      from "/ui/uiState.js";
 import { drawState }    from "/draw/drawState.js";
 import { nodeDispatch } from "/ui/nodeLayer.js";
 import { PointPickerPresets } from "/ui/interactor.js";
+import { applyMacro, macros, factory, CONVENTIONS } from "./controls/builders/conventions.js";
 
 /* The table. kind: "number", "boolean", "text" (a colour), or "optional"
    (a number that may be left empty: then each object keeps its own). */
 export const SETTINGS = [
   { group: "Drawing", items: [
-    { key: "timeLimit", help: "A drawing that runs longer than this stops, with \"Drawing stopped\" in the error bar, when a drawing operation checks the clock. Pure calculations can still block the page.",
+    { key: "timeLimit", help: "A drawing that runs longer than this stops, with \"Drawing stopped\" in the error bar. The clock is checked at each line, arc and stroke, so a long calculation with no drawing can still hold the page up.",
       label: "Drawing time limit", kind: "number", default: 2, min: 0.5, max: 30, step: 0.5, unit: "s",
       apply: (v) => { drawState.timeLimit = v * 1000; } },
-    { key: "previewSize", help: "Enlarged picture on hover. The grid size stays the same.",
+    { key: "previewSize", help: "How big a picture shows when the pointer rests on a small one (ui/thumbnailPreview.js). The small pictures stay their size.",
       label: "Thumbnail preview size", kind: "number", default: 300, min: 100, max: 800, step: 10, unit: "px" },
     { key: "canvasWidth", help: "The drawing canvas's width. Takes effect the next time Sketchpad starts.",
       label: "Canvas width",  kind: "number", default: 800, min: 400, max: 2000, step: 50, unit: "px" },
@@ -207,9 +214,13 @@ export async function loadSettings() {
   } catch (err) {
     values = {};
   }
+  // The changed control macros; one that cannot be read or used goes back to the table as written.
   for (const name of macros) {
-    try { applyMacro(name, JSON.parse(values.Macros?.[name] || "{}")); }
-    catch { applyMacro(name); }
+    try {
+      applyMacro(name, JSON.parse(values.Macros?.[name] || "{}"));
+    } catch {
+      applyMacro(name);
+    }
   }
   uiState.settings = {};
   for (const [key, value] of Object.entries(flatten(values))) if (BY_KEY.has(key)) uiState.settings[key] = value;
@@ -239,20 +250,32 @@ export async function resetSetting(key) {
 } // end resetSetting
 
 
-// Revert the live table if the service rejects a save.
+/* saveMacro: changes one control macro (applyMacro, which throws on numbers it cannot use) and writes
+   the file. If the file cannot be written, the macro goes back to what it was and the error is passed on. */
 export async function saveMacro(name, values) {
-  const previous = CONVENTIONS[name];
+  const before = CONVENTIONS[name];
   applyMacro(name, values);
-  try { await writeFile(); }
-  catch (err) { CONVENTIONS[name]=previous; throw err; }
-}
+  try {
+    await writeFile();
+  } catch (err) {
+    CONVENTIONS[name] = before;
+    throw err;
+  }
+} // end saveMacro
 
 /* writeFile: the changed settings, grouped as on the page, to utilities/settings.json. */
 async function writeFile() {
   const grouped = {};
+  // Each control macro's numbers that differ from the table as written.
   for (const name of macros) {
-    const changes = Object.fromEntries(Object.entries(CONVENTIONS[name]).filter(([k,v])=>factory[name][k]!==v));
-    if (Object.keys(changes).length) (grouped.Macros ||= {})[name] = JSON.stringify(changes);
+    const changes = {};
+    for (const [key, value] of Object.entries(CONVENTIONS[name])) {
+      if (factory[name][key] !== value) changes[key] = value;
+    }
+    if (Object.keys(changes).length) {
+      grouped.Macros = grouped.Macros || {};
+      grouped.Macros[name] = JSON.stringify(changes);
+    }
   }
   for (const group of SETTINGS) {
     const inGroup = {};

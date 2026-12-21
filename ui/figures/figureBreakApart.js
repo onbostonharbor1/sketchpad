@@ -1,7 +1,3 @@
-import { debugLog } from "/ui/debugLog.js";
-import { uiState } from "/ui/uiState.js";
-import { makeWedges, appendWedges } from "./figureWedges.js";
-import { redrawFigure } from "./figureDraw.js";
 /* figureBreakApart.js
    ============================================================
    Figures Tab -- Break Apart (Phase 7c)
@@ -16,6 +12,10 @@ import { redrawFigure } from "./figureDraw.js";
      breakApartLayer(tabId)
    ============================================================ */
 
+import { debugLog } from "/ui/debugLog.js";
+import { uiState } from "/ui/uiState.js";
+import { makeWedges, appendWedges } from "./figureWedges.js";
+import { redrawFigure } from "./figureDraw.js";
 import { hasBreakApart, breakApartPieces } from "/draw/breakApart.js";
 import { hasCentre, centreOf } from "/draw/centre.js";
 import { insertLayer } from "./figureLayers.js";
@@ -58,6 +58,8 @@ export function canBreakApart(tabId) {
    the picture does not change. The original layer is hidden, not deleted:
    layer numbers are never reused and deleting layers waits for Phase 11.
    Its points stay with it. The last piece becomes the active layer.
+   A Circular Parabola (or Multi) becomes wedges instead (figureWedges.js,
+   Barry's BA1 to BA5): one sealed container per node.
    ============================================================ */
 export function breakApartLayer(tabId) {
 
@@ -68,10 +70,14 @@ export function breakApartLayer(tabId) {
   const index  = figure.activeLayer;
   const layer  = figure.layers[index];
   const instance = ts.instances[index];
-  let wedges;
-  if (["circularParabola","circularParabolaMulti"].includes(layer.id)) {
-    try { wedges=makeWedges(ts,index); }
-    catch (error) { showNotice(error.message); return; }
+  let wedges = null;
+  if (layer.id === "circularParabola" || layer.id === "circularParabolaMulti") {
+    try {
+      wedges = makeWedges(ts, index);
+    } catch (err) {
+      showNotice(err.message);
+      return;
+    }
   }
   const pieces = wedges ? [] : breakApartPieces(instance);
   // Item 2 (13 December): an object with a centre gets its centre template (bisectors) as a guide layer, welded
@@ -106,7 +112,7 @@ export function breakApartLayer(tabId) {
     // insertLayer copies the transform ({ ...transform }), so the pieces
     // can later be moved without moving each other or the hidden original.
     if (wedges) {
-      appendWedges(ts,wedges);
+      appendWedges(ts, wedges);
       debugLog(() => `Break apart ${tabId} layer ${index}: family ${wedges[0]?.wedge.source}, ${wedges.length} wedges`);
       redrawFigure(tabId);
       return;
@@ -187,7 +193,6 @@ function weldUnits(figure, pieces, made) {
 } // end weldUnits
 
 /* endsOf(piece): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends. */
-// Extract the endpoints that can be matched during piece insertion.
 function endsOf(piece) {
   if (Array.isArray(piece.params.points)) {
     const all = piece.params.points.map((q, h) => ({ h, x: q.x, y: q.y }));

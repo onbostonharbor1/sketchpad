@@ -229,9 +229,10 @@ function wrappedArm(circleNodes, startIndex, steps) {
   return arm;
 } // end wrappedArm
 
-/* circularParabolaPieces(thing): legacy pieces for registry callers. Figures uses
-   figureWedges.js to preserve the curved rim instead. The drawing makes two sets of parabolas, a clockwise set and a counter-clockwise set, so each
-   radial has two pieces. Piece k of each set shares unit k: one wedge. Each piece has two arms: the spoke (centre
+/* circularParabolaPieces(thing): the pieces Break apart once made for a Circular Parabola (13 December
+   item 9, corrected 14 December), still given to anything that asks the registry for them. Figures now
+   makes wedges instead (figureWedges.js, 20 December), which keep the curved rim. The drawing makes two
+   sets of parabolas, a clockwise set and a counter-clockwise set, so each radial has two pieces. Piece k of each set shares unit k: one wedge. Each piece has two arms: the spoke (centre
    to node k) and the rim arc beside it. Arms are taken as drawCircularParabola takes them. */
 function circularParabolaPieces(thing) {
   const numSteps = thing.steps;
@@ -272,7 +273,10 @@ function circularParabolaPieces(thing) {
   return [...piecesFor(arms1, arms2), ...piecesFor(arms1, backArcs)];
 } // end circularParabolaPieces
 
-// Render both fan directions for the whole circle or just the requested wedge.
+/* drawCircularParabola(thing, prefix, sector): the whole Circular Parabola, both sets of parabolas; or,
+   given a sector (0 to numNodes - 1), only that wedge: its own rim arc and the two sets of parabolas
+   that face each other across it, from the spokes at either side. A wedge uses the same rim points as
+   the whole drawing, so wedges put back together match it exactly. */
 function drawCircularParabola(thing, prefix = "", sector = null) {
 
   const numSteps = thing.steps;
@@ -288,16 +292,17 @@ function drawCircularParabola(thing, prefix = "", sector = null) {
   thing.numNodes = origNodes * numSteps;
   let nodes = lines.rim;
 
-  // A detached sector owns its arc and both facing stitch fans. Use the
-  // original samples so no chord approximation or cross-wedge weld is needed.
+  // One wedge only: its arc of the rim, then the parabolas from the spoke at each side to that arc.
   if (sector !== null) {
     try {
-      const next = (sector + 1) % origNodes;
-      const arc = wrappedArm(nodes, sector*numSteps, numSteps);
-      for (let j=1;j<arc.length;j++) drawLine(arc[j-1],arc[j],thing.color,thing.lineWidth);
-      drawParabs(thing,createParabs(thing,[arms1[sector]],[arc]));
-      drawParabs(thing,createParabs(thing,[arms1[next]],[[...arc].reverse()]));
-    } finally { thing.numNodes=origNodes; }
+      const nextSpoke = (sector + 1) % origNodes;
+      const arc = wrappedArm(nodes, sector * numSteps, numSteps);
+      for (let j = 1; j < arc.length; j++) drawLine(arc[j - 1], arc[j], thing.color, thing.lineWidth);
+      drawParabs(thing, createParabs(thing, [arms1[sector]], [arc]));
+      drawParabs(thing, createParabs(thing, [arms1[nextSpoke]], [[...arc].reverse()]));
+    } finally {
+      thing.numNodes = origNodes;          // numNodes was changed above to sample the rim
+    }
     return;
   }
   // Confining circle
@@ -479,7 +484,7 @@ function regularPolygonSides(thing) {
   return createArms(thing, createLinesFromNodesOuter(createNodes(thing)), "side");
 } // end regularPolygonSides
 
-// Build the polygon arms in drawing order before rendering the stitch pattern.
+/* drawRegularPolygon(thing): each side of the polygon stitched to the next. */
 function drawRegularPolygon(thing) {
   const arms = regularPolygonSides(thing);
   const parabs = [];

@@ -1,4 +1,3 @@
-import { expandSchema } from "./controls/builders/conventions.js";
 /* ui/registryCheck.js
    ------------------------------------------------------------
    Checks that every draw registry object has the shape the app relies on.
@@ -29,6 +28,7 @@ import { expandSchema } from "./controls/builders/conventions.js";
      checkDrawsThroughDrawLine(entry)     draws once; the canvas calls made outside drawLine and drawCircle
    ------------------------------------------------------------ */
 
+import { expandSchema } from "./controls/builders/conventions.js";
 import { makeDrawInstance } from "/ui/draw/drawInstance.js";
 import { resetCanvas }      from "/draw/drawState.js";
 

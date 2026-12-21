@@ -1,4 +1,3 @@
-import { outputsNails } from "./figureModel.js";
 /* figureContainers.js
    ============================================================
    Figures Tab -- Containers: drawing and the stand-in instance (17 December)
@@ -45,6 +44,7 @@ import { outputsNails } from "./figureModel.js";
      mapOfTransform(t)
    ============================================================ */
 
+import { outputsNails } from "./figureModel.js";
 import { drawState, startClock, stopClock } from "/draw/drawState.js";
 import { linearOf, mapTransform, newBounds, applyTransform } from "/draw/drawTransform.js";
 import { reportError } from "/ui/errorReport.js";
@@ -91,7 +91,7 @@ export function containerStub(layer) {
    or null when there is no extent yet. A weld to the box will refer to a
    point by its side and its place along it. */
 export const BOX_POINTS = 100;
-// Derive attachment positions from the outer bounds without exposing child handles.
+/* containerBoxPoints: derive attachment positions from the outer bounds without exposing child handles. */
 export function containerBoxPoints(layer, bounds) {
   if (!bounds || !isFinite(bounds.minX) || !isFinite(bounds.maxX)) return null;
   const t = layer.transform || null;

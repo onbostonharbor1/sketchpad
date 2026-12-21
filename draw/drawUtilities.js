@@ -284,16 +284,20 @@ function drawManyLines(s) {
 } // end drawManyLines
 
 
-/* drawLines: draws each Line of a list; with close, also joins the last line's end to the first line's start. */
-// Only successive strings in the same stitched fan bound the curve.
-// Store endpoint ranges, never compare every pair of interior strings.
+/* noteFan: while line ends are being collected (drawState.collect), notes that the ends from start to now
+   came from one set of stitches (a fan). The curve points (figureMagic.js, envelopeMarks) are found
+   where each string of a fan crosses the next one, so only neighbours in the same fan are compared,
+   never every pair of strings. A fan needs at least two strings (four ends). */
 function noteFan(start) {
   const ends = drawState.collect;
-  if (ends && start !== undefined && ends.length-start >= 4)
-    (ends.fans ||= []).push([start,ends.length]);
-}
+  if (!ends || start === undefined || ends.length - start < 4) return;
+  if (!ends.fans) ends.fans = [];
+  ends.fans.push([start, ends.length]);
+} // end noteFan
 
-// Draw the line sequence and collect intersections between adjacent stitches.
+
+/* drawLines: draws each Line of a list; with close, also joins the last line's end to the first line's start.
+   The lines drawn are noted as one fan (noteFan). */
 function drawLines(thing, lines, close = false) {
     const firstEnd = drawState.collect?.length;
     const { color, lineWidth } = thing;

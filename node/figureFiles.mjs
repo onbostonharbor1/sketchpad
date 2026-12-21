@@ -27,9 +27,9 @@
    /figures/<category>/<name>.json like any other file.
    ------------------------------------------------------------ */
 
-import { checkFigureFormat } from "../ui/figures/figureModel.js";
 import fs   from "fs";
 import path from "path";
+import { checkFigureFormat } from "../ui/figures/figureModel.js";
 import { RequestError, assertSimpleName } from "./safePaths.mjs";
 import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync } from "./serviceFileHelpers.mjs";
 
@@ -68,9 +68,12 @@ export async function saveFigure(payload = {}) {
   assertFileName(category, "saveFigure: category");
   assertFileName(name,     "saveFigure: name");
 
+  // The same check the page makes (figureModel.js), so a figure that could not be opened again is never written.
   const issues = checkFigureFormat(figure);
-  if (issues.length) throw new RequestError("saveFigure: " + issues.slice(0,8).join(", "));
-  if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|$)/i.test(name) || name.toLowerCase() === "manifest") throw new RequestError("Reserved filename");
+  if (issues.length) throw new RequestError("saveFigure: " + issues.slice(0, 8).join(", "));
+  // Names Windows keeps for devices, and the category's own manifest, cannot be figure names.
+  const reserved = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|$)/i.test(name) || name.toLowerCase() === "manifest";
+  if (reserved) throw new RequestError("saveFigure: " + name + " is a name Windows keeps for itself");
 
   const figuresRoot = path.resolve("./" + root);
   if (!fs.existsSync(figuresRoot)) throw new RequestError("saveFigure: " + root + " folder missing", 500);
@@ -99,15 +102,22 @@ export async function saveFigure(payload = {}) {
   } else {
     manifest.push({ filename: name, path: fileName, title: name, status: "new" });
   }
+  // The Catalog mark goes in the manifest entry too, so the Catalog list need not open every figure.
   if (root === "figures") {
-    const listing = entry || manifest[manifest.length-1];
+    const listing = entry || manifest[manifest.length - 1];
     if (figure.catalog === true) listing.catalog = true;
     else delete listing.catalog;
   }
+
+  // The figure file first (written to a temporary file and renamed into place), then the manifest.
+  // A manifest that cannot be written does not undo the save: the reply carries a warning instead.
   writeFileAtomicSync(figurePath, JSON.stringify(figure, null, 2) + "\n", "utf8");
   let metadataWarning;
-  try { writeJsonFileSync(manifestPath, manifest); }
-  catch (err) { metadataWarning = "Figure saved but manifest update failed. Run Rebuild & Validate.\n" + err.message; }
+  try {
+    writeJsonFileSync(manifestPath, manifest);
+  } catch (err) {
+    metadataWarning = "The figure was saved, but its category list was not updated. Run Rebuild & Validate.\n" + err.message;
+  }
 
   return { request: "saveFigure", status: "ok", root, category, name, path: fileName, newCategory: isNewCategory, replaced: !!entry, metadataWarning };
 

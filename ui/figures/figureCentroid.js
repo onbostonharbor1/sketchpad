@@ -1,4 +1,3 @@
-import {siblings} from "./figureWedges.js";
 /* figureCentroid.js
    ============================================================
    Figures Tab -- Centroid, Bounding Box and Rotation (Phase 7b)
@@ -91,6 +90,7 @@ import {siblings} from "./figureWedges.js";
      mapLayers(tabId, starts, map, redraw)   one canvas map given to several layers
    ============================================================ */
 
+import { siblings } from "./figureWedges.js";
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
 import { uiState }            from "/ui/uiState.js";
 import { refreshInteractor }  from "/ui/interactor.js";
@@ -131,20 +131,16 @@ let controller = null;   // AbortController of the active listeners
 /* ------------------------------------------------------------
    groupMembers(tabState) -> [layer index, ...]
    The layers the box acts on: the chosen layer first, then any added to
-   it with Ctrl+click (TP1), leaving out deleted or hidden ones.
+   it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
    ------------------------------------------------------------ */
-// anySealed(ts): true when a layer of the chosen group is sealed (16 December). A sealed layer takes
-// turn, move and uniform size only, so its stretch squares are not drawn and not hit.
-export function anySealed(ts) {
-  return groupMembers(ts).some((i) => ts.figure.layers[i]?.sealed || ts.figure.layers[i]?.kind === "container");
-} // end anySealed
-
-// Collect the layers that should follow the current group transform.
 export function groupMembers(ts) {
 
   const figure = ts?.figure;
   if (!figure) return [];
-  const usable = (i) => figure.layers[i] && !figure.layers[i].deleted && !figure.layers[i].locked && figure.layers[i].visible;
+  const usable = (i) => {
+    const layer = figure.layers[i];
+    return layer && !layer.deleted && !layer.locked && layer.visible;
+  };
   const list = [figure.activeLayer, ...(ts.groupLayers || [])];
   // Item 6 (13 December): a template that is chosen takes the objects welded to it with it, so resizing,
   // turning or moving the template changes them to match. Found through welds, directly or through others.
@@ -154,8 +150,15 @@ export function groupMembers(ts) {
 
 } // end groupMembers
 
+
+// anySealed(ts): true when a layer of the chosen group is sealed (16 December), or is a container
+// (sealed from outside, 17 December). Such a layer takes turn, move and uniform size only, so its
+// stretch squares are not drawn and not hit.
+export function anySealed(ts) {
+  return groupMembers(ts).some((i) => ts.figure.layers[i]?.sealed || ts.figure.layers[i]?.kind === "container");
+} // end anySealed
+
 /* welded(figure, index): the layers joined to layer index by welds, directly or through other layers (not index). */
-// Collect weld connections involving the requested layer.
 function welded(figure, index) {
   const found = new Set();
   const todo  = [index];
@@ -477,13 +480,17 @@ export function activateCentroid(tabId, redraw) {
     // A corner of the box (S41): the layer is resized by the ratio of the
     // mouse's distance from the centroid now to its distance at the press.
     if (g && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
-      const layer=ts.figure.layers[ts.figure.activeLayer];
-      const center=layer.wedge?.pivot || g.center;
-      const starts=startsOf(ts);
-      if (layer.wedge) for(const i of siblings(ts.figure,layer)) starts.set(i,structuredClone(ts.figure.layers[i].transform));
+      // A wedge (BA4) resizes with its whole family, about the family's original centre.
+      const layer  = ts.figure.layers[ts.figure.activeLayer];
+      const center = layer.wedge?.pivot || g.center;
+      const starts = startsOf(ts);
+      if (layer.wedge) {
+        for (const i of siblings(ts.figure, layer)) starts.set(i, structuredClone(ts.figure.layers[i].transform));
+      }
       drag = {
         kind:   "size",
-        starts,center,
+        starts,
+        center,
         d0:     Math.max(1, Math.hypot(m.x - center.x, m.y - center.y))
       };
       return;

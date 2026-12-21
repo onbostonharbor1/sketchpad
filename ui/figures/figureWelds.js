@@ -130,12 +130,14 @@ export function weldAt(tabState, x, y, reach) {
   return best;
 } // end weldAt
 
-// Find an existing green point within the click tolerance.
+/* greenAt: the nearest green point within reach of (x, y) that is not welded yet, on a shown layer, or null.
+   Green points are anchored points, curve points, box points and magic points. */
 export function greenAt(tabState, x, y, reach) {
   const figure = tabState.figure;
   let best = null, bestD = reach;
   for (const p of figure.points) {
-    if ((p.kind !== "anchored" && p.kind !== "envelope" && p.kind !== "box" && p.kind !== "magic") || weldOf(figure, p.n)) continue;   // C-weld: a box point is green too; magic points (19 December) too
+    const green = p.kind === "anchored" || p.kind === "envelope" || p.kind === "box" || p.kind === "magic";   // C-weld: box points; magic points (19 December); curve points (20 December)
+    if (!green || weldOf(figure, p.n)) continue;
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted || !layer.visible) continue;
     const d = Math.hypot(p.x - x, p.y - y);
@@ -310,6 +312,28 @@ function joinWithinObject(tabId, near, radius) {
 } // end joinWithinObject
 
 
+/* nearestMark: the crossing mark nearest (x, y) within the mark size that passes the test, or null. */
+function nearestMark(tabState, x, y, test) {
+  let best = null;
+  let bestDistance = setting("crossingMarkSize");
+  for (const mark of tabState.crossingMarks?.marks || []) {
+    if (!test(mark)) continue;
+    const distance = Math.hypot(mark.x - x, mark.y - y);
+    if (distance <= bestDistance) { best = mark; bestDistance = distance; }
+  }
+  return best;
+} // end nearestMark
+
+
+/* placeIsAt: true when the place on a line (layer, arm, fraction f) is still where the mark is drawn. */
+function placeIsAt(tabState, place, mark) {
+  const arm = armsOf(tabState.instances[place.layer]).find((a) => a.id === place.arm);
+  if (!arm) return false;
+  const at = armPoint(arm, place.f, tabState.figure.layers[place.layer].transform || null);
+  return Math.hypot(at.x - mark.x, at.y - mark.y) < 1e-5;
+} // end placeIsAt
+
+
 /* ============================================================
    weldAtClick(tabId, x, y, radius, { trial })
    ------------------------------------------------------------
@@ -331,40 +355,35 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   const figure   = tabState.figure;
   const xformOf  = (li) => figure.layers[li].transform || null;
 
-  // The displayed purple mark carries fractions, not rounded nail indices.
-  // Trial calls and ordinary clicks away from marks keep nearest-nail behaviour.
-  if (!trial && !tabState.preview && !weldAt(tabState,x,y,WELD_REACH)) {
-    const mark = tabState.crossingMarks?.marks.filter(m => m.pair)
-      .map(m => ({m,d:Math.hypot(m.x-x,m.y-y)}))
-      .filter(hit => hit.d <= setting("crossingMarkSize")).sort((a,b) => a.d-b.d)[0]?.m;
-    if (mark && mark.pair.every(p => {
-      const arm = armsOf(tabState.instances[p.layer]).find(a => a.id === p.arm);
-      const at = arm && armPoint(arm,p.f,xformOf(p.layer));
-      return at && Math.hypot(at.x-mark.x,at.y-mark.y) < 1e-5;
-    })) {
-      rememberCopy(tabId,structuredClone(figure));
-      const [a,b] = mark.pair.map(p => addAnchoredPoint(figure,p));
-      createOrJoinWeld(figure,a.n,b.n);
-      tabState.selectedPoint = a.n;
+  // A right-click on a crossing mark (Build 506) welds exactly where the mark is drawn: the mark
+  // remembers where the crossing lies on each line (pair: layer, arm and fraction), so the weld
+  // goes there and not to the nearest nail. Only when both places still sit under the mark.
+  if (!trial && !tabState.preview && !weldAt(tabState, x, y, WELD_REACH)) {
+    const mark = nearestMark(tabState, x, y, (m) => !!m.pair);
+    if (mark && mark.pair.every((place) => placeIsAt(tabState, place, mark))) {
+      rememberCopy(tabId, structuredClone(figure));
+      const [first, second] = mark.pair.map((place) => addAnchoredPoint(figure, place));
+      createOrJoinWeld(figure, first.n, second.n);
+      tabState.selectedPoint = first.n;
       redrawFigure(tabId);
-      return {ok:true, message:"Welded at the crossing.", at:{x:mark.x,y:mark.y}};
+      return { ok: true, message: "Welded at the crossing.", at: { x: mark.x, y: mark.y } };
     }
   }
 
-  // A retained local coordinate survives changes to the fan's point count.
-  if (!trial && !tabState.preview && !greenAt(tabState,x,y,GREEN_REACH) && !weldAt(tabState,x,y,WELD_REACH)) {
-    const c=tabState.crossingMarks?.marks.filter(m=>m.envelope===figure.activeLayer)
-      .map(m=>({m,d:Math.hypot(m.x-x,m.y-y)})).filter(h=>h.d<=setting("crossingMarkSize"))
-      .sort((a,b)=>a.d-b.d)[0]?.m;
-    if (c) {
-      rememberCopy(tabId,structuredClone(figure));
-      const local=inverseTransform(xformOf(c.envelope),c.x,c.y);
-      const p={n:figure.nextPoint++,kind:"envelope",layer:c.envelope,local,x:c.x,y:c.y};
-      figure.points.push(p);
-      debugLog(() => `Retained curve point ${p.n} on layer ${c.envelope}`);
-      tabState.selectedPoint=p.n;
+  // A right-click on a curve point of the chosen layer (shown with Show > Curve points) keeps it as a
+  // point of the figure. It is kept by its place on the layer (local), so it stays on the curve when
+  // the object's Steps change.
+  if (!trial && !tabState.preview && !greenAt(tabState, x, y, GREEN_REACH) && !weldAt(tabState, x, y, WELD_REACH)) {
+    const curveMark = nearestMark(tabState, x, y, (m) => m.envelope === figure.activeLayer);
+    if (curveMark) {
+      rememberCopy(tabId, structuredClone(figure));
+      const local = inverseTransform(xformOf(curveMark.envelope), curveMark.x, curveMark.y);
+      const point = { n: figure.nextPoint++, kind: "envelope", layer: curveMark.envelope, local, x: curveMark.x, y: curveMark.y };
+      figure.points.push(point);
+      debugLog(() => `kept curve point ${point.n} on layer ${curveMark.envelope}`);
+      tabState.selectedPoint = point.n;
       redrawFigure(tabId);
-      return {ok:true,message:"Curve point retained. Right-click it with a Line end nearby to join.",at:c};
+      return { ok: true, message: "Curve point kept. Right-click it with a Line end nearby to join them.", at: curveMark };
     }
   }
 

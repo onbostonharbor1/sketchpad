@@ -1,5 +1,3 @@
-import { drawGuides } from "/draw/drawGuides.js";
-import { outputsNails } from "./figureModel.js";
 /* figureDraw.js
    ============================================================
    Figures Tab -- Drawing a Figure
@@ -39,6 +37,8 @@ import { outputsNails } from "./figureModel.js";
      redrawFigure(tabId, { dim, marks })
    ============================================================ */
 
+import { drawGuides } from "/draw/drawGuides.js";
+import { outputsNails } from "./figureModel.js";
 import { beginStepPass, endStepPass, stepLayer } from "/ui/draw/drawStep.js";
 import { reportError } from "/ui/errorReport.js";
 import { resetCanvas, drawState, startClock, stopClock } from "/draw/drawState.js";

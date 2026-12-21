@@ -154,9 +154,12 @@ function storeRectanglePairs(figure) {
     if (layer.kind === "container" && layer.figure) storeRectanglePairs(layer.figure);
     if (layer.id === "rectangle" && layer.params && layer.params.a && layer.params.b) delete layer.params.points;
   }
-}
+} // end storeRectanglePairs
 
-// Write the Figure to the selected library with the requested replacement policy.
+
+/* sendSave: writes the whole figure (the outermost one, even from inside a container) to
+   root/category/name.json through the Node service. overwrite says whether an existing file may be
+   replaced. False when it was not saved; the notice says why. */
 async function sendSave(tabId, category, name, overwrite, root = "figures") {
 
   const tabState = uiState.figures.tabs[tabId];
@@ -167,7 +170,7 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
   const toSave = structuredClone(figure);
   toSave.name     = name;
   toSave.category = category;
-  // Retain edits made while the service is writing the file as unsaved.
+  // The figure as sent, kept now: a change made while the file is being written then still counts as unsaved.
   const sentSnapshot = snapshotOfFigure(toSave);
   storeRectanglePairs(toSave);     // R1: a rectangle is saved as its two opposite corners
 
@@ -212,7 +215,7 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
     await rebuildAllManifests();
     await writeFigureThumbnail(tabId, category, name, root);
   } catch (err) {
-    reportError("Figure saved. Library refresh failed",err);
+    reportError("The figure was saved, but its category list or picture was not brought up to date", err);
   }
   if (!ownLibrary) return true;
 
@@ -229,7 +232,10 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
    writeFigureThumbnail(tabId, category, name)
    After a save, the picture for the category list: the figure as Show All
    draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
-   A failure here only warns; the figure itself is already saved.
+   The picture is always of the whole figure: when a container is open,
+   the outermost figure is drawn from a copy, then the open container,
+   its layers and its own undo are put back. A failure here is reported
+   in the error bar; the figure itself is already saved.
    ------------------------------------------------------------ */
 async function writeFigureThumbnail(tabId, category, name, root = "figures") {
 
@@ -237,9 +243,7 @@ async function writeFigureThumbnail(tabId, category, name, root = "figures") {
   const canvas   = document.getElementById("sharedCanvas");
   if (!tabState || !canvas) return;
 
-  // Never publish a child image for a root save. Render the root copy
-  // synchronously, then restore the active editor and its own undo stacks.
-  const original = {figure:tabState.figure, instances:tabState.instances, editors:tabState.editors};
+  const original = { figure: tabState.figure, instances: tabState.instances, editors: tabState.editors };
   let pngBase64;
   const wasPreview = tabState.preview;
   try {
@@ -305,7 +309,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     registerTemplates();
     registerArtifacts();
     const problems = checkFigureFormat(figure);
-    if (problems.length) throw new Error(problems.slice(0,8).join("\n"));
+    if (problems.length) throw new Error(problems.slice(0, 8).join("\n"));
   } catch (err) {
     reportError("Reading or validating " + source, err, "file:/" + source);
     showNotice("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
@@ -315,7 +319,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   figure.name     = title;
   figure.category = category;
 
-  // Look up live tabs after the fetch, including any opened while waiting.
+  // The subtabs as they are now, after the file was read (another may have opened meanwhile).
   const tabs = uiState.figures.tabs;
   const tabId = nextFigureTabId(tabs);
   tabs[tabId] = {
@@ -336,12 +340,13 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     return null;
   }
 
-  // The synchronous first draw refreshes coordinates and adds missing box
-  // midpoints to older files. Include those derived points in the clean state.
+  // The first draw (done at once) works out the points again, and gives an older file the box
+  // midpoints it lacks; the figure as drawn is what counts as saved, so opening is not a change.
   document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
   tabs[tabId].savedSnapshot = snapshotOfFigure(figure);
   debugLog(() => "Opened " + source + " in " + tabId + " with " + figure.layers.length + " layers");
-  ensureFigureThumbnail(tabId, category, title, root).catch(err => reportError("Rendering thumbnail " + source, err));   // no await: the figure is already shown
+  ensureFigureThumbnail(tabId, category, title, root)       // no await: the figure is already shown
+    .catch((err) => reportError("Rendering thumbnail " + source, err));
   return tabId;
 
 } // end openSavedFigure
@@ -426,7 +431,7 @@ export async function resetFigureTab(tabId) {
     saved = await res.json();
     upgradeFigureV1(saved);
     const problems = checkFigureFormat(saved);
-    if (problems.length) throw new Error(problems.slice(0,8).join("\n"));
+    if (problems.length) throw new Error(problems.slice(0, 8).join("\n"));
   } catch (err) {
     showNotice("Could not read the saved figure.\n\n" + err.message);
     return false;

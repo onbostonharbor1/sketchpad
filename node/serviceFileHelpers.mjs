@@ -128,8 +128,8 @@ export function freeFileName(dir, filename) {
 
 /* -----------------------------------------------------------
    makeTimestampForFilename()
+   The date and time now, written so it can be part of a file name.
 ----------------------------------------------------------- */
-// Format a timestamp that can be used in a filename.
 export function makeTimestampForFilename() {
 
   const d = new Date();

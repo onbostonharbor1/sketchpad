@@ -60,16 +60,22 @@ export function weldOf(figure, n) {
    Joins the two points into one weld group, merging their groups if
    each already had one. Does not check coincidence -- the callers
    (weldAtClick, weldHandleDrop in figureWelds.js) only call this once
-   the two points are on the same spot.
+   the two points are on the same spot. Returns the weld, or null when a
+   point is missing or the weld would join two wedges.
    ------------------------------------------------------------ */
 export function createOrJoinWeld(figure, nA, nB) {
   if (!figure.welds) figure.welds = [];
   const pa = pointByN(figure, nA);
   const pb = pointByN(figure, nB);
   if (!pa || !pb) return null;
-  // Wedges may meet visually but never share a weld, even via a third member.
-  const members=[pa,pb,...(weldOf(figure,nA)?.members||[]),...(weldOf(figure,nB)?.members||[])];
-  if (new Set(members.filter(m=>figure.layers?.[m.layer]?.wedge).map(m=>m.layer)).size>1) return null;
+  // Two wedges are never welded (Barry, BA2), even where they meet, and not through a third layer:
+  // refused when the weld would hold points of more than one wedge.
+  const members = [pa, pb, ...(weldOf(figure, nA)?.members || []), ...(weldOf(figure, nB)?.members || [])];
+  const wedgeLayers = new Set();
+  for (const m of members) {
+    if (figure.layers?.[m.layer]?.wedge) wedgeLayers.add(m.layer);
+  }
+  if (wedgeLayers.size > 1) return null;
 
   const wa = weldOf(figure, nA);
   const wb = weldOf(figure, nB);
@@ -137,15 +143,21 @@ export function weldKey(weld) {
   return weld.members.map((m) => m.n).sort((a, b) => a - b).join(",");
 } // end weldKey
 
-// Check every pair of weld members against the same distance tolerance.
+/* weldIsMet: true when every pair of the weld's points is within tolerance of each other (Build 503; it
+   used to measure each point from one place, weldPlace). A weld with a missing point is not met. */
 export function weldIsMet(figure, weld, tolerance = EPS) {
   if (!weld || weld.members.length < 2) return false;
-  const points = weld.members.map(m => pointByN(figure, m.n));
-  return points.every((p,i) => p && points.every((q,j) =>
-    j <= i || (q && Math.hypot(p.x-q.x, p.y-q.y) <= tolerance)));
+  const points = weld.members.map((m) => pointByN(figure, m.n));
+  if (points.some((p) => !p)) return false;
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      if (Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y) > tolerance) return false;
+    }
+  }
+  return true;
 } // end weldIsMet
 
-// Collect welds whose members lie outside the allowed tolerance.
+/* unmetWelds: the welds that are not met (weldIsMet), as a Set. */
 export function unmetWelds(figure, tolerance = EPS) {
   return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w, tolerance)));
 } // end unmetWelds
@@ -171,7 +183,7 @@ export function apartPoints(figure, tolerance = EPS) {
   return numbers;
 } // end apartPoints
 
-// Detect a separation introduced by this move, ignoring pre-existing breaks.
+/* newlyApart: true if a weld is apart now that was not apart before (see above). */
 export function newlyApart(figure, apartBefore, tolerance = EPS) {
   for (const weld of unmetWelds(figure, tolerance)) {
     if (!weld.members.some((m) => apartBefore.has(m.n))) return true;

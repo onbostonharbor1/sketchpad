@@ -3,7 +3,7 @@
    DATA BUILDER
    ============================================================ */
 
-import { guideKindsFor } from "/draw/drawGuides.js";
+import { guideKindsFor } from "../../../draw/guideKinds.js";   // a relative path: the Node test loads this file too
 import { filterControlsByActiveGroups } from "./groupFilter.js";
 import { expandSchema } from "./conventions.js";
 
@@ -67,7 +67,7 @@ export function buildDrawParameterData(tabState) {
   // ---------------------------------------------------------
   // Background guides (20 December): an object drawn round a ring of
   // nodes is offered guide tick boxes after its own controls. The kinds
-  // come from the draw side (draw/drawGuides.js guideKindsFor); the
+  // come from the draw side (draw/guideKinds.js guideKindsFor); the
   // control is defined here, so the renderer gets it from this item.
   // ---------------------------------------------------------
   const guideKinds = guideKindsFor(registry);

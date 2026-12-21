@@ -1,53 +1,88 @@
-// Edit one convention at a time. Every control is expanded again when its panel opens.
-import { macros, CONVENTIONS } from "/ui/controls/builders/conventions.js";
-import { saveMacro } from "/ui/settings.js";
+/* ===========================================================
+   controlMacroDefaults.js  - Utilities/Tools/Stuff script (runPattern)
+   -----------------------------------------------------------
+   PURPOSE
+   -------
+   Utilities > Tools > Stuff > Control Macro Defaults (Build 503).
+   One row per control macro (Line width, Steps, Color, Opacity,
+   Rotation, Size, Shorten, Truncate; ui/controls/builders/conventions.js):
+   its min, max, step and default in boxes (Color: its default colour).
+   Apply checks the numbers and saves them in Settings (saveMacro,
+   ui/settings.js); Reset puts the macro back as written in the code.
+   The row says "Saved", or why the numbers cannot be used.
 
-export function runPattern() {
-  const panel=document.getElementById("text");
-  panel.replaceChildren();
-  const title=document.createElement("h2");
-  title.textContent="Control Macro Defaults";
-  panel.append(title);
-  for (const name of macros) {
-    const form=document.createElement("form");
-    form.style.cssText="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #ddd";
-    const heading=document.createElement("strong");
-    heading.style.width="105px";
-    heading.textContent=name;
-    form.append(heading);
-    const fields={};
-    for (const key of ["min","max","step","default"]) {
-      if (!(key in CONVENTIONS[name])) continue;
-      const field=fields[key]=document.createElement("input");
-      field.type=name==="color"?"color":"number";
-      field.step="any";
-      field.required=true;
-      field.style.width="80px";
-      field.value=CONVENTIONS[name][key];
-      const label=document.createElement("label");
-      label.append(key+" ",field);
-      form.append(label);
-    }
-    const status=document.createElement("output");
-    for (const action of ["Apply","Reset"]) {
-      const button=document.createElement("button");
-      button.type="submit";
-      button.textContent=action;
-      button.formNoValidate=action==="Reset";
-      form.append(button);
-    }
-    form.onsubmit=async event=>{
-      event.preventDefault();
-      const values={};
-      if (!event.submitter?.formNoValidate) for (const [key,input] of Object.entries(fields))
-        values[key]=name==="color"?input.value:input.valueAsNumber;
-      try {
-        await saveMacro(name,values);
-        for (const [key,input] of Object.entries(fields)) input.value=CONVENTIONS[name][key];
-        status.textContent="Saved";
-      } catch (error) {status.textContent=error.message;}
-    };
-    form.append(status);
-    panel.append(form);
+   A control already on the page keeps its old numbers until its panel
+   is built again (a tab switch or a new object), because every control
+   is filled from the table when its panel is built.
+=========================================================== */
+
+import { macros, CONVENTIONS } from "/ui/controls/builders/conventions.js";
+import { saveMacro }           from "/ui/settings.js";
+
+const NUMBERS = ["min", "max", "step", "default"];
+
+
+/* macroRow: the form for one macro: its name, a box for each number it has, Apply, Reset and the result. */
+function macroRow(name) {
+  const row = document.createElement("form");
+  row.style.cssText = "display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:10px; border-bottom:1px solid #ddd";
+
+  const heading = document.createElement("strong");
+  heading.style.width = "105px";
+  heading.textContent = name;
+  row.append(heading);
+
+  const boxes = {};
+  for (const key of NUMBERS) {
+    if (!(key in CONVENTIONS[name])) continue;          // a colour has only a default
+    const box = document.createElement("input");
+    box.type = name === "color" ? "color" : "number";
+    box.step = "any";
+    box.required = true;
+    box.style.width = "80px";
+    box.value = CONVENTIONS[name][key];
+    boxes[key] = box;
+    const label = document.createElement("label");
+    label.append(key + " ", box);
+    row.append(label);
   }
-}
+
+  // Both buttons submit the form; Reset skips the boxes' checks and sends no numbers.
+  for (const action of ["Apply", "Reset"]) {
+    const button = document.createElement("button");
+    button.type = "submit";
+    button.textContent = action;
+    button.formNoValidate = action === "Reset";
+    row.append(button);
+  }
+  const result = document.createElement("output");
+  row.append(result);
+
+  row.onsubmit = async (event) => {
+    event.preventDefault();
+    const reset = !!event.submitter?.formNoValidate;
+    const values = {};
+    if (!reset) {
+      for (const [key, box] of Object.entries(boxes)) values[key] = name === "color" ? box.value : box.valueAsNumber;
+    }
+    try {
+      await saveMacro(name, values);
+      for (const [key, box] of Object.entries(boxes)) box.value = CONVENTIONS[name][key];
+      result.textContent = "Saved";
+    } catch (err) {
+      result.textContent = err.message;
+    }
+  };
+  return row;
+} // end macroRow
+
+
+/* runPattern: the page: a title, then a row for each control macro, in #text. */
+export function runPattern() {
+  const page = document.getElementById("text");
+  page.replaceChildren();
+  const title = document.createElement("h2");
+  title.textContent = "Control Macro Defaults";
+  page.append(title);
+  for (const name of macros) page.append(macroRow(name));
+} // end runPattern

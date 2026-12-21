@@ -49,7 +49,7 @@ const MOVED = 0.001;
 const SETTLE_LIMIT = 400;
 
 
-// Measure point separation in drawing coordinates for weld movement.
+/* dist: the distance between two points. */
 function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 } // end dist
@@ -75,7 +75,6 @@ function logState(label, figure) {
 /* ------------------------------------------------------------
    isFrame(figure, layerIndex): a template (weld template) is a frame.
    ------------------------------------------------------------ */
-// Identify a frame layer for the movement solver.
 export function isFrame(figure, layerIndex) {
   const layer = figure.layers[layerIndex];
   // A template is a frame only while sealed. Unsealed, it is an ordinary layer and moves with its welds (17 December).
@@ -332,7 +331,6 @@ function magicTargets(tabState, point, x, y) {
 /* ------------------------------------------------------------
    weldedSpots(figure): every welded point's spot now. { n -> {x, y} }.
    ------------------------------------------------------------ */
-// Snapshot welded positions before applying movement constraints.
 function weldedSpots(figure) {
   const spots = new Map();
   for (const weld of figure.welds || []) {
@@ -348,6 +346,9 @@ function weldedSpots(figure) {
 /* ------------------------------------------------------------
    snapshotWeldMembers(figure, layerIndex): the spot of every welded point on
    one layer, or on each of a list of layers, taken before a change.
+   For one sealed template (a frame) it also keeps where the frame's own
+   handles were (framePoints), so propagateAfterChange can tell a turn
+   from a move: one weld alone cannot.
    ------------------------------------------------------------ */
 export function snapshotWeldMembers(figure, layerIndex) {
   const snap = new Map();
@@ -355,7 +356,7 @@ export function snapshotWeldMembers(figure, layerIndex) {
   const layers = Array.isArray(layerIndex) ? layerIndex : [layerIndex];
   if (layers.length === 1 && isFrame(figure,layers[0])) {
     const frame = figure.layers[layers[0]];
-    snap.framePoints = (frame.params.points || []).map(p => applyTransform(frame.transform,p));
+    snap.framePoints = (frame.params.points || []).map((p) => applyTransform(frame.transform, p));
   }
   for (const weld of figure.welds) {
     for (const m of weld.members) {
@@ -432,7 +433,7 @@ function rideDelta(figure, layerIndex, solved) {
       const want = solved.get(m.n);
       if (!p || !want) continue;
       const delta = { x: want.x - p.x, y: want.y - p.y };
-      if (deltas.some(d => dist(delta,d) > setting("solverTolerance"))) return null;
+      if (deltas.some((d) => dist(delta, d) > setting("solverTolerance"))) return null;   // they need different moves
       deltas.push(delta);
     }
   }
@@ -472,14 +473,15 @@ function buildModel(tabState, wholeMoved) {
   return model;
 } // end buildModel
 
-/* recordBroken(tabState, wholeMoved): the welds the solver cannot meet now, kept as
-   tabState.brokenKeys (weldKey) for the broken-lock mark. Returns the keys that are
-   newly broken since the last record. */
-function recordBroken(tabState, wholeMoved) {
+/* recordBroken(tabState): the welds whose points are apart now (by where the points actually are,
+   so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for the open
+   padlock. Returns the keys that are newly broken since the last record. */
+function recordBroken(tabState) {
   const figure = tabState.figure;
-  // Measure the realised geometry, including welds omitted from the motion plan.
-  const keys = new Set((figure.welds || [])
-    .filter(w => !weldIsMet(figure, w, setting("solverTolerance"))).map(w => weldKey(w)));
+  const keys = new Set();
+  for (const weld of figure.welds || []) {
+    if (!weldIsMet(figure, weld, setting("solverTolerance"))) keys.add(weldKey(weld));
+  }
   const old = tabState.brokenKeys || new Set();
   tabState.brokenKeys = keys;
   return [...keys].filter((k) => !old.has(k));
@@ -492,7 +494,8 @@ function weldsBox(figure, n) {
   return !!weld && weld.members.some((m) => pointByN(figure, m.n)?.kind === "box");
 } // end weldsBox
 
-// Propagate a drag through connected layers while respecting protected geometry.
+/* settle: after a change, moves what is welded to the changed points until every weld is met or
+   cannot be (see the header). Locked, sealed and frame layers are not moved by it. */
 function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null } = {}) {
   const figure = tabState.figure;
   const wholeMoved = new Set(moved);                   // layers that move whole in this change
@@ -544,14 +547,18 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     const { n, p, want } = fix;
     debugLog(() => `fix n${n} L${p.layer} at (${p.x.toFixed(1)},${p.y.toFixed(1)}) want (${want.x.toFixed(1)},${want.y.toFixed(1)}) whole-flag ${whole} movesAsWhole ${movesAsWhole(tabState, p.layer)} frame ${attachedToFrame(figure, p.layer)}`);
     if (p.kind === "box") {
+      // A container's box point out of place (only when its weld target lets a weld move it):
+      // the container follows whole, fitted to two welds when it has them (full), else translated.
       wholeMoved.add(p.layer);
-      if (!followAnchorPair(figure,p.layer,solved,pullIds))
-        translateWholeLayer(figure,p.layer,want.x-p.x,want.y-p.y);
+      if (!followAnchorPair(figure, p.layer, solved, pullIds)) {
+        translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
+      }
     } else if (!wholeMoved.has(p.layer) && weldsBox(figure, n) && movesAsWhole(tabState, p.layer)) {
       // Welded to a container's box (19 December, worklist item 1): the box moved, so the line is translated, not reshaped.
       wholeMoved.add(p.layer);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
-    } else if (!whole && !wholeMoved.has(p.layer) && followAnchorPair(figure,p.layer,solved,pullIds)) {
+    } else if (!whole && !wholeMoved.has(p.layer) && followAnchorPair(figure, p.layer, solved, pullIds)) {
+      // A Line held by two welds: shifted, turned and resized in one move (followAnchorPair moved it).
       wholeMoved.add(p.layer);
     } else if (!wholeMoved.has(p.layer) && attachedToFrame(figure, p.layer) && rideDelta(figure, p.layer, solved)) {
       // Rides its frame: every welded point of the layer moves by the same amount, so it is translated whole.
@@ -559,9 +566,9 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
 
       // The layer and every frame welded to it move together, so the whole weld moves.
       for (const li of [p.layer, ...frameMates(figure, p.layer)]) {
-        // A frame already moved by this gesture is the source of the
-        // displacement. Applying the same delta again breaks the weld.
-        if (wholeMoved.has(li) || figure.points.some(q => q.layer === li && pullIds.has(q.n))) continue;
+        // A frame this change already moved (or is pulling) is where the move came from;
+        // moving it again by the same amount would break the weld.
+        if (wholeMoved.has(li) || figure.points.some((q) => q.layer === li && pullIds.has(q.n))) continue;
         wholeMoved.add(li);
         translateWholeLayer(figure, li, d.x, d.y);
       }
@@ -585,7 +592,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     placed++;
   }
   refreshPoints(tabState);
-  recordBroken(tabState, wholeMoved);
+  recordBroken(tabState);
   return true;
 } // end settle
 
@@ -595,8 +602,8 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
 function settleAndRecord(tabState, before, options) {
   const old = new Set(tabState.brokenKeys || []);
   settle(tabState, before, options);
-  const broken = [...(tabState.brokenKeys || [])].filter(k => !old.has(k));
-  if (broken.length) debugLog(() => "Welds separated at tolerance " + setting("solverTolerance") + " px: " + broken.join(", "));
+  const broken = [...(tabState.brokenKeys || [])].filter((k) => !old.has(k));
+  if (broken.length) debugLog(() => "welds apart by more than " + setting("solverTolerance") + " px: " + broken.join(", "));
   return broken;
 } // end settleAndRecord
 
@@ -611,6 +618,34 @@ function translateWholeLayer(figure, layerIndex, dx, dy) {
 } // end translateWholeLayer
 
 
+/* carryFrameFollowers: when a sealed template (a frame) has been moved, turned or resized, each layer
+   welded to it, and to no other frame, gets the same move, so its welds stay met without bending it.
+   The move is fitted from where the frame's handles were (snapshot.framePoints) to where they are now.
+   Locked and sealed layers are left where they are. The followers' welded points join the snapshot. */
+function carryFrameFollowers(figure, frameIndex, snapshot) {
+  const frame = figure.layers[frameIndex];
+  const handlesNow = frame.params.points.map((p) => applyTransform(frame.transform, p));
+  if (handlesNow.length !== snapshot.framePoints.length) return;
+  const fit = fitMap(snapshot.framePoints, handlesNow);
+  if (!fit || fit.worst >= 1e-5) return;                               // not one move
+  const { a, b, c, d } = fit.map;
+  if (Math.abs(a * d - b * c) <= 1e-9) return;                         // a collapse, not a move
+
+  const followers = new Set();
+  for (const weld of figure.welds || []) {
+    if (!weld.members.some((m) => m.layer === frameIndex)) continue;
+    for (const m of weld.members) {
+      const layer = figure.layers[m.layer];
+      if (m.layer !== frameIndex && !layer.locked && !layer.sealed && frameMates(figure, m.layer).length === 1) followers.add(m.layer);
+    }
+  }
+  for (const i of followers) {
+    for (const [n, spot] of snapshotWeldMembers(figure, i)) snapshot.set(n, spot);
+    figure.layers[i].transform = mapTransform(fit.map, figure.layers[i].transform);
+  }
+} // end carryFrameFollowers
+
+
 /* ------------------------------------------------------------
    propagateAfterChange(tabId, layerIndex, snapshot): after a change to the
    layer's welded points (a handle drag, a turn, a move), the welds follow.
@@ -620,28 +655,7 @@ export function propagateAfterChange(tabId, layerIndex, snapshot) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !snapshot || !snapshot.size) return;
   logState(`propagate begin (layer ${layerIndex})`, tabState.figure);
-  // A sealed frame carries the attached artwork through the same map.
-  // A single weld alone cannot distinguish a rotation from translation.
-  if (snapshot.framePoints?.length && isFrame(tabState.figure,layerIndex)) {
-    const f = tabState.figure;
-    const frame = f.layers[layerIndex];
-    const after = frame.params.points.map(p => applyTransform(frame.transform,p));
-    const fit = after.length === snapshot.framePoints.length && fitMap(snapshot.framePoints,after);
-    if (fit && fit.worst < 1e-5 && Math.abs(fit.map.a*fit.map.d-fit.map.b*fit.map.c) > 1e-9) {
-      const followers = new Set();
-      for (const w of f.welds || []) {
-        if (!w.members.some(m => m.layer === layerIndex)) continue;
-        for (const m of w.members) {
-          if (m.layer !== layerIndex && !f.layers[m.layer].locked && !f.layers[m.layer].sealed && frameMates(f,m.layer).length === 1)
-            followers.add(m.layer);
-        }
-      }
-      for (const i of followers) {
-        for (const [n,p] of snapshotWeldMembers(f,i)) snapshot.set(n,p);
-        f.layers[i].transform = mapTransform(fit.map,f.layers[i].transform);
-      }
-    }
-  }
+  if (snapshot.framePoints?.length && isFrame(tabState.figure, layerIndex)) carryFrameFollowers(tabState.figure, layerIndex, snapshot);
   settle(tabState, snapshot);
   logState("propagate end", tabState.figure);
   redrawFigure(tabId);
@@ -699,7 +713,7 @@ export function weldDragStep(tabId, n, dx, dy) {
   logState("weldDrag end", figure);
   redrawFigure(tabId);
   return newlyBroken.length
-    ? "Moved. An open padlock marks each weld that could not be kept."
+    ? "Stopped: a weld cannot be met, so it is broken. Nothing was refused; an open padlock marks each broken weld."
     : "";
 } // end weldDragStep
 
@@ -726,7 +740,6 @@ const WHOLE_RULE = {
 };
 
 /* declaresWhole(instance): the object has its own rule in WHOLE_RULE. */
-// Check for an object-specific whole-layer movement rule.
 export function declaresWhole(instance) {
   return !!instance && typeof WHOLE_RULE[instance.id] === "function";
 } // end declaresWhole
@@ -863,7 +876,7 @@ export function trialState(figure) {
   };
 } // end trialState
 
-// Roll back a trial movement before trying another constraint solution.
+/* restoreTrial: puts the figure back as trialState took it, before the next way of joining is tried. */
 export function restoreTrial(tabState, state) {
   const figure = tabState.figure;
   figure.layers.forEach((layer, i) => {

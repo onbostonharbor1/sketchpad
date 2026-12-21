@@ -8,7 +8,7 @@
 
    The kinds offered come from the definition (def.options, set by
    ui/controls/builders/dataBuilder.js), or else from the draw side
-   (guideKindsFor, draw/drawGuides.js). The choice is saved in the
+   (guideKindsFor, draw/guideKinds.js). The choice is saved in the
    object's params as guides, a list of kind names, left out when
    nothing is ticked (Barry's VB2). An older file may hold one name
    instead of a list; it is read as a list of one.
@@ -17,7 +17,7 @@
      setGuidesControl(field, label, def, value, info, key, tabId)
    ============================================================ */
 
-import { guideKindsFor } from "/draw/drawGuides.js";
+import { guideKindsFor } from "/draw/guideKinds.js";
 
 
 /* chosenList: the kinds now ticked, read from the object's params. */

@@ -99,7 +99,7 @@ function ensurePatternCategory(name) {
 export const NEW_CATEGORY_LIBRARIES = ["patterns", "gallery/Scripts", "gallery/Ideabook", "gallery/Patterns",
                                        "drawRegistry", "utilities/Tools", "utilities/Lab"];
 
-// Create a category after checking the requested library and name.
+/* newCategory: create a category after checking the requested library and name. */
 export async function newCategory(payload = {}) {
   const { library, name } = payload;
   if (!NEW_CATEGORY_LIBRARIES.includes(library)) {

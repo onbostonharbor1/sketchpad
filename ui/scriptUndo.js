@@ -129,7 +129,7 @@ export function undoScript() {
   return undoStep(scriptBook());
 } // end undoScript
 
-// Replay the next change in the script editor history.
+/* redoScript: replay the next change in the script editor history. */
 export function redoScript() {
   return redoStep(scriptBook());
 } // end redoScript

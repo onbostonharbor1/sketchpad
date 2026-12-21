@@ -139,12 +139,13 @@ export function renderSubtabs() {
   catLi.appendChild(catBtn);
   bar.appendChild(catLi);
 
-  const catalog = catLi.cloneNode(true);
-  const button = catalog.querySelector("button");
-  button.textContent = "Catalog";
-  button.classList.toggle("active",activeTabId === "tab-categories" && !!uiState.figures.catalog);
-  button.onclick = () => switchToCategories(true);
-  bar.append(catalog);
+  // Catalog (Build 503): the same list, showing only the figures marked Add to Catalog.
+  const catalogLi  = catLi.cloneNode(true);
+  const catalogBtn = catalogLi.querySelector("button");
+  catalogBtn.textContent = "Catalog";
+  catalogBtn.classList.toggle("active", activeTabId === "tab-categories" && !!uiState.figures.catalog);
+  catalogBtn.onclick = () => switchToCategories(true);
+  bar.appendChild(catalogLi);
 
   // Figure tabs
   for (const tabId in uiState.figures.tabs) {
@@ -228,9 +229,11 @@ function addCaptionTools(tabId) {
     const b = document.createElement("button");
     b.type = "button";
     b.id = "figureInsert_" + key;     // the tests find the buttons by these ids
-    b.setAttribute("aria-label",label);
+    b.setAttribute("aria-label", label);
+    // A picture in place of the name (Build 503): a slanting line, or a parabola's curve.
     const path = key === "drawLine" ? "M3 16 L29 3" : "M2 2 Q16 34 30 2";
-    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 32 19"><path d="'+path+'" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 32 19">'
+                + '<path d="' + path + '" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
     b.title = tip;
     b.onclick = () => {
       // One undo step for the insert and, for the Parabola, its joined corner.

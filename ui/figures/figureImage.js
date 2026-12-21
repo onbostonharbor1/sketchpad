@@ -211,7 +211,7 @@ export function nailImage(tabState, options = {}) {
    again so the screen is as it was. */
 export function templateSegments(tabState) {
   const out = [];
-  // A nested template uses the same composed canvas coordinates as the nails.
+  /* collect: a nested template uses the same composed canvas coordinates as the nails. */
   function collect(figure, instances, parent) {
     figure.layers.forEach((layer, i) => {
       if (!layer || layer.deleted || layer.designOnly || layer.id === "alignmentGrid") return;

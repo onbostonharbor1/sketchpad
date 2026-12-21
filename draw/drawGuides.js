@@ -24,50 +24,26 @@
    not offered "bisector" a second time.
 
    The tick boxes are built on the UI side (ui/controls/widgets/guidesWidget.js,
-   offered by ui/controls/builders/dataBuilder.js); this file says which
-   kinds an object can have and draws them.
+   offered by ui/controls/builders/dataBuilder.js); draw/guideKinds.js says
+   which kinds an object can have, and this file draws them.
 
    Exports:
-     guideKindsFor(entry)   the kinds this object can be offered ([] when none)
+     guideKindsFor(entry)   passed on from guideKinds.js
      drawGuides(entry)      draws every guide the object has switched on
    ============================================================ */
 
 import { createNodes } from "./createNodes.js";
 import { drawLine }    from "./drawUtilities.js";
 import { drawState }   from "./drawState.js";
+import { ownGuideKinds, guideKindsFor } from "./guideKinds.js";
+export { guideKindsFor };
 
 const GUIDE_GREY    = "#999999";
 const GUIDE_WIDTH   = 1;
 const CIRCLE_PIECES = 96;      // the circle guide is drawn as this many short lines
-const ALL_KINDS     = ["spokes", "outline", "circle", "axes", "bisector"];
 
 
-/* ownGuideKinds: the guides the object declares as its own macro controls, as [{ key, kind }]. */
-function ownGuideKinds(entry) {
-  const own = [];
-  for (const [key, definition] of Object.entries(entry.controls || {})) {
-    if (definition && definition.widget === "macro" && definition.type === "guide") {
-      own.push({ key, kind: definition.kind });
-    }
-  }
-  return own;
-} // end ownGuideKinds
 
-
-/* drawsOnARing: true when the object's drawing has nodes on an ellipse, the shape guides are made from. */
-function drawsOnARing(entry) {
-  const thing = entry && entry.elements ? entry.elements.thing : null;
-  return !!(thing && thing.numNodes && thing.ellipse);
-} // end drawsOnARing
-
-
-/* guideKindsFor: the guide kinds this object can be offered: none unless it draws on a ring;
-   a kind the object already declares as its own control is not offered again. */
-export function guideKindsFor(entry) {
-  if (!drawsOnARing(entry)) return [];
-  const ownKinds = ownGuideKinds(entry).map(own => own.kind);
-  return ALL_KINDS.filter(kind => !ownKinds.includes(kind));
-} // end guideKindsFor
 
 
 /* chosenKinds: every guide kind switched on: the saved list (an older file may hold one name, not a

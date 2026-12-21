@@ -21,21 +21,32 @@
    The table grows as names come up. A name that is not in it, declared
    with nothing, becomes a plain text box (as before).
 
+   Macros (Build 503): a control may say { widget: "macro", type: "steps" }
+   to take the table's Steps control, with any field it gives itself
+   (label, min, max ...) laid over it. Eight of the table's controls are
+   macros whose min, max, step and default Barry can change in
+   Utilities > Tools > Control Macro Defaults; the changed values are kept
+   in Settings (macro.<name>, ui/settings.js) and laid over the table at
+   start-up by applyMacro. Only those four numbers can be changed; the
+   widget and label stay as written here (factory keeps the table as
+   written, so a change can always be measured from it).
+
    Exports:
-     CONVENTIONS, GROUPS
+     CONVENTIONS, GROUPS, factory, macros
+     applyMacro(name, values)  lays changed numbers over one macro
      expandSchema(schema)    groups replaced by their members, and every
                              name-only control filled from the table
    ============================================================ */
 
 export const CONVENTIONS = {
-  guide: { widget: "checkbox", label: "Bisector guide", default: false },
-  rigid: { widget: "checkbox", label: "Rigid slide", default: true },
-  guides: { widget: "guides", label: "Background guides" },     // tick boxes saved as a list (draw/drawGuides.js)
-  lineWidth:  { widget: "range",  label: "Line wid.", min: 0.25, max: 3, step: 0.25, default: 1 },
-  opacity:    { widget:"range", label:"Opacity", min:0,max:1,step:0.05,default:1 },
-  size:       { widget:"range", label:"Size", min:0.1,max:4,step:0.1,default:1 },
-  shorten:    { widget:"range", label:"Shorten", min:0,max:30,step:1,default:0 },
-  truncate:   { widget:"range", label:"Truncate", min:0,max:100,step:1,default:0 },
+  guide:      { widget: "checkbox", label: "Bisector guide", default: false },
+  rigid:      { widget: "checkbox", label: "Rigid slide",    default: true },
+  guides:     { widget: "guides",   label: "Background guides" },     // tick boxes saved as a list (draw/drawGuides.js)
+  lineWidth:  { widget: "range",  label: "Line wid.",  min: 0.25, max: 3,  step: 0.25, default: 1 },
+  opacity:    { widget: "range",  label: "Opacity",    min: 0,   max: 1,   step: 0.05, default: 1 },
+  size:       { widget: "range",  label: "Size",       min: 0.1, max: 4,   step: 0.1, default: 1 },
+  shorten:    { widget: "range",  label: "Shorten",    min: 0,   max: 30,  step: 1,   default: 0 },
+  truncate:   { widget: "range",  label: "Truncate",   min: 0,   max: 100, step: 1,   default: 0 },
   color:      { widget: "color",  label: "Color",                                    default: "#0000ff" },
   color2:     { widget: "color",  label: "Color 2",                                  default: "#ff0000" },   // a second colour
   alpha:      { widget: "range",  label: "Transparency", min: 0, max: 1,   step: 0.05, default: 1 },
@@ -54,25 +65,42 @@ export const CONVENTIONS = {
   spacingCentre:   { widget: "range", label: "Closest at (°)", min: 0, max: 360, step: 5,    default: 180 }
 };
 
-// Only parameter values can be persisted. Schema metadata stays under code control.
+// The table as written, before any change from Settings.
 export const factory = structuredClone(CONVENTIONS);
-export const macros = ["lineWidth","steps","color","opacity","rotation","size","shorten","truncate"];
+// The controls whose numbers Barry may change (Control Macro Defaults).
+export const macros = ["lineWidth", "steps", "color", "opacity", "rotation", "size", "shorten", "truncate"];
 
-// Validate overrides against the factory convention before replacing the live defaults.
-export function applyMacro(name, values = {}) {
-  if (!macros.includes(name)) throw new Error("Unknown macro");
-  const next = {...factory[name]};
-  for (const key of ["min","max","step","default"]) {
-    if (key in next && values[key] !== undefined) next[key] = values[key];
+
+/* macroProblem: why the changed macro cannot be used, or "" when it can. A slider needs numbers, min
+   below max, a step above 0 and the default between min and max; Steps must be whole and at least 1;
+   Size and Line width must stay above 0. A colour must be #rrggbb. */
+function macroProblem(name, macro) {
+  if (macro.widget !== "range") {
+    return /^#[0-9a-f]{6}$/i.test(macro.default) ? "" : "The colour for " + name + " is not #rrggbb.";
   }
-  if (next.widget === "range") {
-    if (![next.min,next.max,next.step,next.default].every(Number.isFinite) ||
-        next.min >= next.max || next.step <= 0 || next.default < next.min || next.default > next.max ||
-        (name === "steps" && (next.min < 1 || ![next.min,next.max,next.step,next.default].every(Number.isInteger))) ||
-        (["size","lineWidth"].includes(name) && next.min <= 0)) throw new Error("Check the range, step and default for "+name);
-  } else if (!/^#[0-9a-f]{6}$/i.test(next.default)) throw new Error("Invalid colour");
-  CONVENTIONS[name] = next;
-}
+  const { min, max, step } = macro;
+  const numbers = [min, max, step, macro.default];
+  const sound = numbers.every(Number.isFinite) && min < max && step > 0 && macro.default >= min && macro.default <= max;
+  const wholeSteps = name !== "steps" || (min >= 1 && numbers.every(Number.isInteger));
+  const aboveZero  = !["size", "lineWidth"].includes(name) || min > 0;
+  return sound && wholeSteps && aboveZero ? "" : "Check the range, step and default for " + name + ".";
+} // end macroProblem
+
+
+/* applyMacro: lays the changed numbers (min, max, step, default) over the macro as written, and puts
+   the result in the table. Throws, changing nothing, when the name is not a macro or the result cannot
+   be used. */
+export function applyMacro(name, values = {}) {
+  if (!macros.includes(name)) throw new Error("There is no control macro called " + name + ".");
+  const changed = { ...factory[name] };
+  for (const key of ["min", "max", "step", "default"]) {
+    if (key in changed && values[key] !== undefined) changed[key] = values[key];
+  }
+  const problem = macroProblem(name, changed);
+  if (problem) throw new Error(problem);
+  CONVENTIONS[name] = changed;
+} // end applyMacro
+
 
 export const GROUPS = {
   style:   ["color", "lineWidth", "alpha"],
@@ -94,10 +122,12 @@ function saysNothing(def) {
 export function expandSchema(schema) {
   const out = {};
   for (const [key, def] of Object.entries(schema || {})) {
+    // A macro: the table's control named by type, with the fields the control gives itself laid over it
+    // (fields given inside overrides: { } too).
     if (def?.widget === "macro") {
-      const { widget, type, overrides: explicit, ...overrides } = def;
-      if (!Object.hasOwn(CONVENTIONS, type)) throw new Error("Unknown control macro " + type);
-      out[key] = { ...CONVENTIONS[type], ...overrides, ...explicit };
+      const { widget, type, overrides: overridesField, ...ownFields } = def;
+      if (!Object.hasOwn(CONVENTIONS, type)) throw new Error("There is no control macro called " + type + ".");
+      out[key] = { ...CONVENTIONS[type], ...ownFields, ...overridesField };
       continue;
     }
     if (def === "group" && GROUPS[key]) {

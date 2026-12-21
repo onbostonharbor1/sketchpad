@@ -1,4 +1,3 @@
-import { previewThumbnail } from "/ui/thumbnailPreview.js";
 /* figureInsertPanel.js
    ============================================================
    Figures Tab -- Insert by picture (Phase 12)
@@ -28,6 +27,7 @@ import { previewThumbnail } from "/ui/thumbnailPreview.js";
      openInsertPanel(tabId)
    ============================================================ */
 
+import { previewThumbnail } from "/ui/thumbnailPreview.js";
 import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
 import { drawThumb }                    from "/ui/thumbnailSettings.js";
 import { insertableGroups, insertLayer } from "./figureLayers.js";
@@ -71,16 +71,19 @@ function insertGroups() {
 } // end insertGroups
 
 
-/* addCells: one picture button per object into grid, each picture size pixels square.
-   Clicking inserts it and closes the panel. */
-export function addCells(grid, objects, tabId, size, choose = key => insertLayer(tabId,key)) {
+/* addCells: one picture button per object into grid, each picture size pixels square. Clicking one
+   calls choose(key) and closes the panel (Insert ... inserts the object; Template... passes
+   insertTemplate). An object may bring its own
+   picture (src); without one the Draw object's thumbnail is used, and with no picture at all the
+   name shows in its place. */
+export function addCells(grid, objects, tabId, size, choose = (key) => insertLayer(tabId, key)) {
   for (const obj of objects) {
     const cell = document.createElement("button");
     cell.type = "button";
     cell.className = "insert-cell";
     cell.dataset.key = obj.key;
     cell.title = obj.name;
-    cell.setAttribute("aria-label",obj.name);
+    cell.setAttribute("aria-label", obj.name);
     cell.style.cssText = "width:" + (size + 8) + "px; height:" + (size + 8) + "px; padding:2px; background:#fff; border:1px solid #999; cursor:pointer;";
 
     const img = document.createElement("img");

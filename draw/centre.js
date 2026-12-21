@@ -13,12 +13,12 @@
 
 const CENTRED_IDS = ["inverseStar", "regularPolygon"];
 
-// Identify registry objects with a known centre convention.
+/* hasCentre: identify registry objects with a known centre convention. */
 export function hasCentre(instance) {
     return !!instance && CENTRED_IDS.includes(instance.id);
 }
 
-// Find the object's centre using its registry parameter convention.
+/* centreOf: find the object's centre using its registry parameter convention. */
 export function centreOf(instance) {
     const m = instance.params.midpoint;
     return { x: m.x, y: m.y };

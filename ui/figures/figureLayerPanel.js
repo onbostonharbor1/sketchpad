@@ -1,5 +1,3 @@
-import { updateSaveKey } from "./figuresNav.js";
-import { enterContainer, leaveContainer } from "./figureEditors.js";
 /* figureLayerPanel.js
    ============================================================
    Figures Tab -- Layer Panel: Number Strip, Controls, Mouse
@@ -24,6 +22,8 @@ import { enterContainer, leaveContainer } from "./figureEditors.js";
                                controls in the action panel)
    ============================================================ */
 
+import { updateSaveKey } from "./figuresNav.js";
+import { enterContainer, leaveContainer } from "./figureEditors.js";
 import { uiState } from "/ui/uiState.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";

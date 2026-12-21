@@ -1,6 +1,3 @@
-import { nextBreakupNumber } from "./figureWedges.js";
-import { uiState } from "/ui/uiState.js";
-import { checkDepth } from "./figureModel.js";
 /* figureLayers.js
    ============================================================
    Figures Tab -- Layers: Insert, Rebuild, Select, Delete, Show/Hide
@@ -75,6 +72,9 @@ import { checkDepth } from "./figureModel.js";
      toggleLayerInOutput(tabId, index)
    ============================================================ */
 
+import { nextBreakupNumber } from "./figureWedges.js";
+import { uiState } from "/ui/uiState.js";
+import { checkDepth } from "./figureModel.js";
 import { debugLog } from "/ui/debugLog.js";
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
@@ -467,7 +467,15 @@ export function selectLayer(tabId, index) {
 } // end selectLayer
 
 
-// A copy is independent of the source group, welds and layer lock.
+/* ============================================================
+   duplicateLayer(tabId)  (Build 503)
+   ------------------------------------------------------------
+   A copy of the chosen layer, as a new layer on top, moved down and
+   right by the insert step so it can be seen. The copy is a layer of
+   its own: not in the original's group, not locked, and named "<name>
+   copy". Its own green points come with it; welds to other layers stay
+   with the original. A copied wedge starts a family of its own.
+   ============================================================ */
 export function duplicateLayer(tabId) {
   const ts = uiState.figures.tabs[tabId];
   const figure = ts.figure;
@@ -485,20 +493,21 @@ export function duplicateLayer(tabId) {
   delete copy.groupName;
   if (copy.wedge) {
     copy.wedge.source = nextBreakupNumber(figure);
-    figure.nextBreakup = copy.wedge.source+1;
+    figure.nextBreakup = copy.wedge.source + 1;
   }
   if (isTemplateLayer(copy)) copy.letter = nextTemplateLetter(figure);
   copy.transform = translateTransform(copy.transform, INSERT_STEP(), INSERT_STEP());
   figure.layers.push(copy);
   figure.drawOrder.unshift(index);
-  // Free points belong to the copy too. Outside welds stay on the original.
+  // The layer's own points are copied too (not box magic points, which the copy makes for itself).
   for (const p of [...figure.points]) {
-    if (p.layer === figure.activeLayer && !p.magicDiv)
-      figure.points.push({...structuredClone(p),layer:index,n:figure.nextPoint++});
+    if (p.layer === figure.activeLayer && !p.magicDiv) {
+      figure.points.push({ ...structuredClone(p), layer: index, n: figure.nextPoint++ });
+    }
   }
   rebuildInstances(tabId);
-  selectLayer(tabId,index);
-}
+  selectLayer(tabId, index);
+} // end duplicateLayer
 
 /* ============================================================
    deleteLayer(tabId)

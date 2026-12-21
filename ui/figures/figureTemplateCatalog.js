@@ -1,5 +1,3 @@
-import { nextBreakupNumber } from "./figureWedges.js";
-import { checkDepth, upgradeFigureV1 } from "./figureModel.js";
 /* figureTemplateCatalog.js
    ============================================================
    Figures Tab -- The Template Catalog (TP6 and TP10, Barry 9 December)
@@ -35,6 +33,8 @@ import { checkDepth, upgradeFigureV1 } from "./figureModel.js";
    (groupOf, the layers of one template group, is in figureModel.js.)
    ============================================================ */
 
+import { nextBreakupNumber } from "./figureWedges.js";
+import { checkDepth, upgradeFigureV1 } from "./figureModel.js";
 import { uiState }      from "/ui/uiState.js";
 import { manifest }     from "/ui/manifest.js";
 import { insertLayer, insertContainer, selectLayer } from "./figureLayers.js";
@@ -109,7 +109,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
     const res = await fetch("/templates/" + encodeURIComponent(category) + "/" + encodeURIComponent(path), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     source = await res.json();
-    checkDepth(source, ts.editors?.length || 0);
+    checkDepth(source, ts.editors?.length || 0);      // the containers already open around this figure count too
     if (!Array.isArray(source?.layers)) throw new Error("the file is not a template");
     upgradeFigureV1(source);
   } catch (err) {
@@ -140,7 +140,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
   const hasGrid = figure.layers.some((l) => l && !l.deleted && l.id === "alignmentGrid");
   rememberForUndo(tabId);
   const mapped = new Map();
-  const families = new Map();
+  const families = new Map();      // a wedge family's number in the template -> its new number here
   holdUndo(tabId, () => {
     source.layers.forEach((layer, i) => {
       if (!layer || layer.deleted) return;
@@ -148,17 +148,19 @@ export async function insertCatalogTemplate(tabId, category, path) {
       if (layer.kind === "container") {
         // A container holds a whole figure, so it comes in as insertContainer makes one (17 December).
         insertContainer(tabId, layer.figure, layer.name);
-        if (layer.transform) figure.layers[figure.layers.length - 1].transform = structuredClone(layer.transform);
         const added = figure.layers[figure.layers.length - 1];
+        if (layer.transform) added.transform = structuredClone(layer.transform);
         added.role = "template";
+        // A wedge keeps its family, under a number new to this figure, so it is not taken for one of
+        // this figure's own families.
         if (layer.wedge) {
-          const old = layer.wedge.source;
-          if (!families.has(old)) {
-            const number = nextBreakupNumber(figure);
-            families.set(old,number);
-            figure.nextBreakup = number + 1;
+          const oldNumber = layer.wedge.source;
+          if (!families.has(oldNumber)) {
+            const newNumber = nextBreakupNumber(figure);
+            families.set(oldNumber, newNumber);
+            figure.nextBreakup = newNumber + 1;
           }
-          added.wedge = {...structuredClone(layer.wedge),source:families.get(old)};
+          added.wedge = { ...structuredClone(layer.wedge), source: families.get(oldNumber) };
         }
       } else {
         insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });

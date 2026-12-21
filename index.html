@@ -30,10 +30,13 @@
               │     │                        tab switch; hidden when there are none
               │     ├── alertBar             Home only: a summary of the last manifest check
               │     │                        when it found problems; hidden otherwise
+              │     ├── noticeBar            messages in place of pop-up boxes (ui/notice.js);
+              │     │                        hidden when there are none
               │     ├── text
               │     └── sketchpad-wrapper    hidden until a tab shows it
               │           ├── figure-sidebar     Figures only; hidden otherwise
               │           └── sketchpad-container
+              │                 ├── canvasViewTools   zoom out, zoom in, Fit (ui/canvasView.js)
               │                 └── sketchpad-stack
               │                       ├── sketchpad              a div that
               │                       │                          hosts the canvas
@@ -46,6 +49,9 @@
                     ├── offcanvas-header
                     └── offcanvas-body
 
+       nailPreviewDialog                Nails: the nail image under a ruler
+                                        (ui/figures/figureNailPreview.js)
+       thumbnailPreview                 hover preview of a picture (ui/thumbnailPreview.js)
        overlayContainer                 Help / Notes / forms / debug popups
          ├── overlayBackground          dimmed clickable backdrop
          └── overlayPanel
@@ -210,6 +216,12 @@
   <div id="nailPreviewNote"></div>
   <div id="nailPreviewScroll"><canvas id="nailPreviewCanvas"></canvas></div>
 </dialog>
+
+<!-- Hover preview of a picture (ui/thumbnailPreview.js) -->
+<figure id="thumbnailPreview" class="thumbnail-preview" style="display: none;">
+  <img id="thumbnailPreviewImage" alt="">
+  <figcaption id="thumbnailPreviewName"></figcaption>
+</figure>
 
 <!-- Overlay Container (Help / Notes / Debug ONLY) -->
 <div id="overlayContainer" style="display:none;">

@@ -10,6 +10,10 @@
    once (canvas size: at the next start). Reset takes the setting out of
    the file, back to its default.
 
+   At the head: the build number, date and branch (ui/build.js), and an
+   inches-to-pixels box (Build 503): type inches, read the pixels at 300
+   dots per inch, the nail image's resolution.
+
    Exports:
      showSettingsPage()
    ============================================================ */
@@ -20,10 +24,28 @@ import { SETTINGS, setting, changeSetting, resetSetting } from "/ui/settings.js"
 
 
 
+/* inchesToPixels: "Inches to Pixels (300 DPI)", a number box for inches, and the pixels beside it. */
+function inchesToPixels() {
+  const row = document.createElement("label");
+  const inches = document.createElement("input");
+  inches.type = "number";
+  inches.min = "0";
+  inches.step = "any";
+  inches.style.width = "100px";
+  const pixels = document.createElement("output");
+  inches.oninput = () => {
+    const readable = inches.value && inches.validity.valid;
+    pixels.textContent = readable ? " = " + Number((inches.valueAsNumber * 300).toFixed(6)) + " pixels" : "";
+  };
+  row.append("Inches to Pixels (300 DPI) ", inches, pixels);
+  return row;
+} // end inchesToPixels
+
+
 /* ============================================================
    showSettingsPage()
+   Builds the Settings page in #text.
    ============================================================ */
-// Build the Settings page from the current preferences and build metadata.
 export function showSettingsPage() {
   const text = document.getElementById("text");
   if (!text) throw new Error("showSettingsPage: #text missing");
@@ -32,19 +54,12 @@ export function showSettingsPage() {
   const page = document.createElement("div");
   page.className = "settingsPage";
 
-  // The build number and date (ui/build.js), at the head of the page.
+  // The build number, date and branch (ui/build.js), at the head of the page.
   const build = document.createElement("p");
   build.className = "settingsBuild";
   build.textContent = "Sketchpad build " + BUILD.number + ", " + BUILD.date + " · " + BUILD.branch;
   page.appendChild(build);
-  const label=document.createElement("label");
-  const inches=document.createElement("input");
-  inches.type="number"; inches.min="0"; inches.step="any"; inches.style.width="100px";
-  const pixels=document.createElement("output");
-  inches.oninput=()=>{pixels.textContent=inches.value && inches.validity.valid ?
-    " = "+Number((inches.valueAsNumber*300).toFixed(6))+" pixels" : "";};
-  label.append("Inches to Pixels (300 DPI) ",inches,pixels);
-  page.append(label);
+  page.appendChild(inchesToPixels());
 
   // Each group is an accordion: a <details> whose summary is the group's name (11 December).
   for (const group of SETTINGS) {

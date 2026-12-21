@@ -48,6 +48,10 @@ export const uiState = window.uiState ?? {
   /* =========================================================
      Zoom and pan of the canvas display (ui/canvasView.js, 20 December)
   ========================================================= */
+  // The hover preview of a picture (ui/thumbnailPreview.js): the timer of a preview about to
+  // show, and whether the page's presses and keys that hide it are wired.
+  thumbnailPreview: { timer: null, wired: false },
+
   // The value each slider showed when an object's controls were first built, kept by the object's
   // params (a WeakMap: an object no longer in use is let go). Double-click resets to it when the
   // control has no default (ui/controls/widgets/rangeWidget.js, Build 503).

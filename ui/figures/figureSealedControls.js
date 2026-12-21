@@ -1,4 +1,3 @@
-import {siblings,resizeWedges} from "./figureWedges.js";
 /* figureSealedControls.js
    ============================================================
    Figures Tab -- the three sliders of a sealed template (16 December)
@@ -33,9 +32,12 @@ import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { redrawFigure }                    from "./figureDraw.js";
 import { commitArmedUndo }                 from "./figureUndo.js";
 import { refreshInteractor }               from "/ui/interactor.js";
+import { siblings, resizeWedges }          from "./figureWedges.js";
 
-/* isSealedTemplate(layer): true when the layer is a template and sealed. */
-// Choose whole-object controls for protected templates and containers.
+const WEDGE_SETTINGS = ["steps", "color", "lineWidth"];   // shared by every wedge of a family
+
+/* isSealedTemplate(layer): true when the layer is a sealed template or a container (a container is
+   sealed from outside, 17 December): it gets the three sliders in place of its own controls. */
 export function isSealedTemplate(layer) {
   return (isTemplateLayer(layer) || layer.kind === "container") && !!layer.sealed;   // a container is sealed from outside (17 December)
 } // end isSealedTemplate
@@ -98,11 +100,12 @@ export function sealedControlsInfo(tabId, layerIndex) {
     draw()   {}
   };
 
+  // A wedge (Barry, BA3) also shows its object's Steps, Color and Line width; they change every wedge of its family.
   if (layer.wedge) {
-    const p=layer.figure.layers[0].params;
-    for (const key of ["steps","color","lineWidth"]) {
-      parameters[key]=p[key];
-      entry.controls[key]={widget:"macro",type:key};
+    const pieceParams = layer.figure.layers[0].params;
+    for (const key of WEDGE_SETTINGS) {
+      parameters[key] = pieceParams[key];
+      entry.controls[key] = { widget: "macro", type: key };
     }
   }
   return {
@@ -112,20 +115,22 @@ export function sealedControlsInfo(tabId, layerIndex) {
       const cur = ts.figure.layers[layerIndex];
       if (!cur || !cur.transform) return;
       commitArmedUndo(tabId, "sealed:" + layerIndex);   // the same undo step as the other controls
-      const targets = cur.wedge ? siblings(ts.figure,cur) : layerIndex;
-      const snapshot = snapshotWeldMembers(ts.figure, targets);
+      // A wedge changes its whole family: the same settings, and a resize about the family's centre.
+      const changed  = cur.wedge ? siblings(ts.figure, cur) : layerIndex;
+      const snapshot = snapshotWeldMembers(ts.figure, changed);
       if (cur.wedge) {
-        for(const i of targets) {
-          const p=ts.figure.layers[i].figure.layers[0].params;
-          for(const key of ["steps","color","lineWidth"]) p[key]=parameters[key];
+        for (const i of changed) {
+          const pieceParams = ts.figure.layers[i].figure.layers[0].params;
+          for (const key of WEDGE_SETTINGS) pieceParams[key] = parameters[key];
         }
-        const ratio=(parameters.scale/100)/(cur.transform.scale || 1);
-        if (Math.abs(ratio-1)>1e-9) {
-          resizeWedges(ts.figure,cur,ratio);
-          parameters.translateX=cur.transform.tx;
-          parameters.translateY=cur.transform.ty;
-          setSliderShown("translateX",parameters.translateX);
-          setSliderShown("translateY",parameters.translateY);
+        const resizeBy = (parameters.scale / 100) / (cur.transform.scale || 1);
+        if (Math.abs(resizeBy - 1) > 1e-9) {
+          resizeWedges(ts.figure, cur, resizeBy);
+          // Resizing about the family's centre moves this wedge too; the Move sliders follow.
+          parameters.translateX = cur.transform.tx;
+          parameters.translateY = cur.transform.ty;
+          setSliderShown("translateX", parameters.translateX);
+          setSliderShown("translateY", parameters.translateY);
         }
       }
       const old    = cur.transform;
@@ -156,7 +161,7 @@ export function sealedControlsInfo(tabId, layerIndex) {
       delete cur.transform.m;                          // no stretch on a sealed template
       redrawFigure(tabId);
       refreshInteractor();   // the red handles move with the shape while a slider runs
-      propagateAfterChange(tabId, targets, snapshot);
+      propagateAfterChange(tabId, changed, snapshot);
     },
     onParamChange: () => {}
   };

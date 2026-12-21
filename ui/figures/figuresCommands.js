@@ -121,30 +121,37 @@ function figuresPanelHtml() {
   const saved = isSavedFigure(ts0);
   const button = (id, label, disabled, tip) =>
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
-  const membership = hasFigure && !ts0.editors?.length && ts0.library !== "templates"
-    ? '<label><input type="checkbox" id="figCatalog" '+(ts0.figure.catalog ? "checked" : "")+'> Add to Catalog</label>' : "";
+  // Add to Catalog (Build 503): for a figure (not a template), and not from inside a container.
+  const canJoinCatalog = hasFigure && !ts0.editors?.length && ts0.library !== "templates";
+  const checked = canJoinCatalog && ts0.figure.catalog ? " checked" : "";
+  const membership = canJoinCatalog
+    ? '<label><input type="checkbox" id="figCatalog"' + checked + '> Add to Catalog</label>'
+    : "";
   return editingSettingsHtml() + membership +
     '<div class="buttonSeparator"></div>' +
     button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
     button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
-    button("figCompare","Compare Figures...",!hasFigure,"Overlay another open Figure or the last saved version.") +
+    button("figCompare", "Compare Figures...", !hasFigure, "Shows this figure over another open figure, or over its last saved version.") +
     button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and closes the figure's tab. Edits since the last save are lost.");
 } // end figuresPanelHtml
 
 
 
 
-/* wireFiguresPanelButtons: the Save, Save As..., Save as template... and Archive buttons of the Commands panel. */
+/* wireFiguresPanelButtons: Add to Catalog and the Save, Save As..., Save as template..., Insert Figure...,
+   Compare Figures... and Archive buttons of the Commands panel. figureLayerPanel.js and figureCompare.js
+   are loaded when first used, not when this file loads. */
 function wireFiguresPanelButtons() {
   const tabId = () => uiState.figures.activeSubtab;
-  document.getElementById("figCatalog")?.addEventListener("change", async e => {
-    const id = tabId(), ts = uiState.figures.tabs[id];
+  // Add to Catalog is a change to the figure: it can be undone, and the figure is then unsaved.
+  document.getElementById("figCatalog")?.addEventListener("change", async (event) => {
+    const id = tabId();
     rememberForUndo(id);
-    if (e.target.checked) ts.figure.catalog = true;
-    else delete ts.figure.catalog;
-    const {renderLayerPanel} = await import("./figureLayerPanel.js");
+    if (event.target.checked) uiState.figures.tabs[id].figure.catalog = true;
+    else delete uiState.figures.tabs[id].figure.catalog;
+    const { renderLayerPanel } = await import("./figureLayerPanel.js");
     renderLayerPanel(id);
   });
   document.getElementById("figSave")?.addEventListener("click", () => saveFigureTab(tabId()));
@@ -155,9 +162,9 @@ function wireFiguresPanelButtons() {
     openInsertFigure(tabId());
   });
   document.getElementById("figCompare")?.addEventListener("click", async () => {
-    const id=tabId();
+    const id = tabId();
     hideOffcanvas();
-    const {compareFigures}=await import("./figureCompare.js");
+    const { compareFigures } = await import("./figureCompare.js");
     compareFigures(id);
   });
   document.getElementById("figArchive")?.addEventListener("click", () => archiveFigureTab(tabId()));

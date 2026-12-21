@@ -227,10 +227,13 @@ function workOutMarks(tabId) {
     for (const c of chosenLayerCrossings(tabState)) {
       if (weldAt(tabState, c.x, c.y, WELD_REACH)) continue;   // already welded here
       if (performance.now() - started > TRY_BUDGET_MS()) { marks.push({ x: c.x, y: c.y, ok: null }); continue; }
-      // Exact intersections need no motion trial. Only mark a pair when both
-      // arms can reproduce the intersection with the saved fraction.
+      // Where both lines can name the crossing exactly (each a fraction along it), the mark carries
+      // them (pair) and needs no trial: a right-click welds exactly there (weldAtClick).
       const pair = crossingPair(tabState, c);
-      if (pair) { marks.push({...c, ok:true, pair}); continue; }
+      if (pair) {
+        marks.push({ ...c, ok: true, pair });
+        continue;
+      }
       const result = weldAtClick(tabId, c.x, c.y, MARK_REACH, { trial: true });
       marks.push(result.ok && result.at ? { x: result.at.x, y: result.at.y, ok: true } : { x: c.x, y: c.y, ok: false });
     }
