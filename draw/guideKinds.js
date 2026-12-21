@@ -16,6 +16,7 @@
    Exports:
      ALL_KINDS              spokes, outline, circle, axes, bisector
      ownGuideKinds(entry)   the object's own guide controls, as [{ key, kind }]
+     drawsOnARing(entry)    true when its drawing has nodes on an ellipse
      guideKindsFor(entry)   the kinds this object can be offered ([] when none)
    ============================================================ */
 
@@ -35,7 +36,7 @@ export function ownGuideKinds(entry) {
 
 
 /* drawsOnARing: true when the object's drawing has nodes on an ellipse, the shape guides are made from. */
-function drawsOnARing(entry) {
+export function drawsOnARing(entry) {
   const thing = entry && entry.elements ? entry.elements.thing : null;
   return !!(thing && thing.numNodes && thing.ellipse);
 } // end drawsOnARing

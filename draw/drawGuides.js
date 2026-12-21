@@ -35,7 +35,7 @@
 import { createNodes } from "./createNodes.js";
 import { drawLine }    from "./drawUtilities.js";
 import { drawState }   from "./drawState.js";
-import { ownGuideKinds, guideKindsFor } from "./guideKinds.js";
+import { ownGuideKinds, guideKindsFor, drawsOnARing } from "./guideKinds.js";
 export { guideKindsFor };
 
 const GUIDE_GREY    = "#999999";
