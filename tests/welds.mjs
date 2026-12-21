@@ -98,13 +98,16 @@ test("a weld already met within tolerance is not broken", () => {
   assert.deepEqual(r.broken, []);
 });
 
+// The solver's own default tolerance (when the caller gives none) is half a pixel, and half a pixel
+// counts as met. (Figures passes Settings' weld tolerance, 1 px by default.)
 test("default tolerance includes exactly half a pixel", () => {
-  for (const distance of [.49,.5,.51]) {
+  for (const distance of [0.49, 0.5, 0.51]) {
     const model = {
-      points: new Map([["a",at(0,0,{fixed:true})],["b",at(distance,0,{fixed:true})]]),
-      welds: [["a","b"]], pull: null
+      points: new Map([["a", at(0, 0, { fixed: true })], ["b", at(distance, 0, { fixed: true })]]),
+      welds: [["a", "b"]],
+      pull: null
     };
-    assert.deepEqual(solveWelds(model).broken,distance>.5?[0]:[]);
+    assert.deepEqual(solveWelds(model).broken, distance > 0.5 ? [0] : [], "distance " + distance);
   }
 });
 

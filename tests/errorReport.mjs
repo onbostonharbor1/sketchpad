@@ -176,23 +176,22 @@ try {
     "welds not a list":   '{"layers": [], "points": [], "drawOrder": [], "welds": 5}',
     "an unknown object":  '{"layers": [{"id": "noSuchObject", "params": {}}], "points": [], "drawOrder": [0]}'
   };
-  const alerts = [];
-  const readAlert = (d) => { alerts.push(d.message()); d.dismiss(); };
-  page.on("dialog", readAlert);
+  // The message is on the page (Build 507: no pop-up boxes): the notice bar, or a figure's note in Figures.
+  const noticeText = () => page.evaluate(() =>
+    (document.getElementById("noticeBar")?.textContent || "") + " " +
+    [...document.querySelectorAll(".figureWeldNoticeText")].map((note) => note.textContent).join(" "));
   let fileNumber = 0;
   for (const [what, body] of Object.entries(damaged)) {
     const file = "damagedProbe" + (fileNumber++) + ".json";
     await page.route("**/figures/Boxes/" + file, (r) => r.fulfill({ body, contentType: "application/json" }));
-    alerts.length = 0;
     const opened = await page.evaluate(async (file) => {
       const m = await import("/ui/figures/figuresSave.js");
       try { return await m.openSavedFigure("Boxes", file); } catch (err) { return "threw: " + err.message; }
     }, file);
     await page.waitForTimeout(200);
-    check(opened === null && alerts.some((a) => a.includes(file)) && (await barText()).includes(file),
+    check(opened === null && (await noticeText()).includes(file) && (await barText()).includes(file),
           "damaged file (" + what + ") is refused, named in a message and on the error bar");
   }
-  page.off("dialog", readAlert);
 
   console.log("8. The error checklist (Tier A step 3)");
   const pure = await page.evaluate(async () => {

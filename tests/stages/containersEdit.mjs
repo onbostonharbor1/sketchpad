@@ -83,31 +83,42 @@ export async function run({ page, problems, newFigure }) {
     redrawFigure(tab);
     const c = window.drawCanvas.getContext("2d");
     const d = c.getImageData(95, 295, 110, 10).data;
-    let ink = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 245 || d[i+1] < 245 || d[i+2] < 245) ink++;
+    // Ink: pixels darker than near-white (the canvas is painted white since Build 503, so every pixel is opaque).
+    let ink = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) ink++;
+    }
     leaveContainer(tab); leaveContainer(tab);
     const depthBack = editorDepth(t);
-    const { nailsOf } = await import("/ui/figures/figureImage.js");
+    // Build 503: nails come out of containers inside containers, through both transforms. The outer
+    // container is turned a quarter and moved; the inner one moved and doubled; inside it, one hidden
+    // single-step Line (hidden lines still give nails; excluded ones do not). Then: as a guide it gives
+    // a template line, not nails; a design-only container, or an outer one left out of the output,
+    // gives none.
+    const { nailsOf, templateSegments } = await import("/ui/figures/figureImage.js");
     const outer = t.figure.layers[0];
     const inner = outer.figure.layers[1];
     outer.figure.layers[0].includeInOutput = false;
-    outer.transform = {angle:Math.PI/2,tx:700,ty:5};
-    inner.transform = {angle:0,tx:10,ty:20,scale:2};
+    outer.transform = { angle: Math.PI / 2, tx: 700, ty: 5 };
+    inner.transform = { angle: 0, tx: 10, ty: 20, scale: 2 };
     inner.figure.layers[0].visible = false;
     inner.figure.layers[0].params.steps = 1;
-    const coords = () => nailsOf(t).nails.map(p => [Math.round(p.x),Math.round(p.y)]).sort();
-    const actual = coords();
-    if (JSON.stringify(actual) !== "[[80,215],[80,415]]") throw Error("nested export " + JSON.stringify(actual));
-    const { templateSegments } = await import("/ui/figures/figureImage.js");
+    const nailPlaces = () => nailsOf(t).nails.map((p) => [Math.round(p.x), Math.round(p.y)]).sort();
+    const nested = nailPlaces();
+    if (JSON.stringify(nested) !== "[[80,215],[80,415]]") throw Error("nested export " + JSON.stringify(nested));
+
     inner.figure.layers[0].role = "guide";
     const segments = templateSegments(t);
-    if (coords().length || !segments.some(({a,b}) => Math.round(a.x) === 80 && Math.round(a.y) === 215 &&
-        Math.round(b.x) === 80 && Math.round(b.y) === 415)) throw Error("nested guide " + JSON.stringify(segments.slice(0,3)));
+    const guideLine = segments.some(({ a, b }) =>
+      Math.round(a.x) === 80 && Math.round(a.y) === 215 && Math.round(b.x) === 80 && Math.round(b.y) === 415);
+    if (nailPlaces().length || !guideLine) throw Error("nested guide " + JSON.stringify(segments.slice(0, 3)));
     inner.figure.layers[0].role = "stitch";
+
     inner.designOnly = true;
-    if (coords().length) throw Error("design-only container exported");
+    if (nailPlaces().length) throw Error("design-only container exported");
     inner.designOnly = false;
     outer.includeInOutput = false;
-    if (coords().length) throw Error("excluded outer container exported");
+    if (nailPlaces().length) throw Error("excluded outer container exported");
 
     return { outerCount, depth0, depthIn, insideCountBefore, insideCountAfter, undoInside, insideAfterUndo,
              wholeOuter, wholeInner, depthStillIn, depthOut, outerAfterLeave, containerInner, undoOuter,

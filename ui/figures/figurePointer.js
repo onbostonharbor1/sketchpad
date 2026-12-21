@@ -151,7 +151,6 @@ export function showWeldNotice(message, keepTick = false) {
 /* isErrorNote(message): true for a note that reports a refusal, stop or lock (the error notes that keep their
    Tick). The notes are written in this build, so they are told apart by how they begin. */
 const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Pinned|Could not|Cannot|Can't|Not )/;
-/* isErrorNote: recognise failure messages that need attention after a pointer action. */
 function isErrorNote(message) {
   return ERROR_NOTE_START.test(String(message || ""));
 } // end isErrorNote

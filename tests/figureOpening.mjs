@@ -1,76 +1,123 @@
-// Exercise the real thumbnail handlers. Catalog membership is mocked in the
-// browser so this test never moves an existing drawing between lists on disk.
-import {chromium} from "playwright";
+/* tests/figureOpening.mjs
+   ============================================================
+   Opening figures from their pictures (Builds 503 and 506)
+   ============================================================
+   Uses the real figures aConstainer/aContainer and enclosedInEllipse. The
+   Catalog mark is added by the test to the manifest as it is read
+   (page.route), so no drawing is moved between lists on disk.
+
+   1. The raised-key style (css/keys.css) does not change the tabs or
+      subtabs.
+   2. Loading uiState.js a second time (as a Vite refresh can) gives the
+      same uiState, not a second one.
+   3. A figure opens from its picture, with every layer built; a second
+      figure opens in a second subtab; closing unchanged figures asks
+      nothing.
+   4. After a reload, the figure opens from the Recent frame.
+   5. A figure marked for the Catalog opens from Catalog, and from
+      Categories after the mark is gone.
+   6. Closing a figure with a change asks first ("changes that are not
+      saved"), the one pop-up box left, as it needs an answer.
+
+   Run: npm run test:opening (Vite must be running)
+   ============================================================ */
+
+import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const browser=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{});
+
+const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
+const CONTAINER = '[data-badge-key="file:/figures/aConstainer/aContainer.json"]';
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+
 try {
-  const page=await browser.newPage();
+  const page = await browser.newPage();
   page.setDefaultTimeout(8000);
-  const errors=[];
-  page.on("dialog",async d=>{errors.push(d.message());await d.dismiss();});
-  page.on("pageerror",e=>errors.push(e.message));
-  const url=process.env.SKETCHPAD_URL||"http://localhost:5173/";
-  const container='[data-badge-key="file:/figures/aConstainer/aContainer.json"]';
-  const categories=()=>page.getByRole("button",{name:"Categories",exact:true}).click();
-  async function open(selector,name,count){
+  const messages = [];                // page errors and pop-up boxes, in order
+  page.on("dialog", async (dialog) => { messages.push(dialog.message()); await dialog.dismiss(); });
+  page.on("pageerror", (err) => messages.push(err.message));
+
+  const showCategories = () => page.getByRole("button", { name: "Categories", exact: true }).click();
+  const closeSubtab    = () => page.locator("#subtabs button.active span:last-child").click();
+
+  // openFigure: clicks the picture, then waits until the figure is shown with all its layers built
+  // and openCount figures are open.
+  async function openFigure(selector, name, openCount) {
     await page.locator(selector).first().click();
-    await page.waitForFunction(({name,count})=>{
-      const {tabs,activeSubtab}=window.uiState.figures;
-      const t=tabs[activeSubtab];
-      return t?.figure?.name===name && t.instances.length===t.figure.layers.length &&
-        Object.values(tabs).filter(x=>x.figure).length===count;
-    },{name,count});
-    console.log("Opened",name,"via",selector);
+    await page.waitForFunction(({ name, openCount }) => {
+      const { tabs, activeSubtab } = window.uiState.figures;
+      const tabState = tabs[activeSubtab];
+      const open = Object.values(tabs).filter((t) => t.figure).length;
+      return tabState?.figure?.name === name && tabState.instances.length === tabState.figure.layers.length && open === openCount;
+    }, { name, openCount });
+    console.log("ok   opened " + name + " via " + selector);
   }
-  const close=()=>page.locator("#subtabs button.active span:last-child").click();
-  await page.goto(url,{waitUntil:"networkidle",timeout:60000});
-  // Raised command styles must leave both navigation rows unchanged.
-  assert.ok(await page.evaluate(()=>{
-    const tabs=[...document.querySelectorAll("#mainTabs button,#subtabs button")];
-    const before=tabs.map(b=>getComputedStyle(b).background);
-    const keys=[...document.styleSheets].find(s=>s.href?.includes("keys.css") ||
-      s.ownerNode?.dataset?.viteDevId?.endsWith("keys.css"));
-    if(!keys || tabs.length<=6)return false;
-    keys.disabled=true;
-    try {return tabs.every((b,i)=>getComputedStyle(b).background===before[i]);}
-    finally {keys.disabled=false;}
-  }));
-  await page.click("#figures-tab");
-  await page.locator(container).first().waitFor();
-  // Re-evaluate the module via a second URL, as can happen on a Vite refresh.
-  assert.ok(await page.evaluate(async()=>{
-    const original=window.uiState;
-    const duplicate=await import("/ui/uiState.js?second-load");
-    return original===duplicate.uiState && original===window.uiState;
-  }));
-  await open(container,"aContainer",1);
-  await categories();
-  await open('[data-key="enclosedInEllipse"]',"enclosedInEllipse",2);
-  await close();
-  await page.locator("#subtabs button").filter({hasText:"aContainer"}).click();
-  await close();
-  assert.deepEqual(errors,[]);
-  assert.equal(await page.locator("#subtabs button").count(),2);
-  await page.reload({waitUntil:"networkidle"});
-  await page.click("#figures-tab");
-  await open('.category-frame:has(.category-header:text-matches("Recent","i")) '+container,"aContainer",1);
-  await page.route("**/figures/aConstainer/manifest.json",async route=>{
-    const response=await route.fetch();
-    const json=await response.json();
-    for(const entry of json) if(entry.filename==="aContainer")entry.catalog=true;
-    await route.fulfill({response,json});
+
+  await page.goto(URL, { waitUntil: "networkidle", timeout: 60000 });
+
+  // 1. The key style leaves the tabs and subtabs alone.
+  const tabsUnchanged = await page.evaluate(() => {
+    const tabButtons = [...document.querySelectorAll("#mainTabs button, #subtabs button")];
+    const withKeys = tabButtons.map((b) => getComputedStyle(b).background);
+    const keySheet = [...document.styleSheets].find((sheet) =>
+      sheet.href?.includes("keys.css") || sheet.ownerNode?.dataset?.viteDevId?.endsWith("keys.css"));
+    if (!keySheet || tabButtons.length <= 6) return false;
+    keySheet.disabled = true;
+    try {
+      return tabButtons.every((b, i) => getComputedStyle(b).background === withKeys[i]);
+    } finally {
+      keySheet.disabled = false;
+    }
   });
-  await page.reload({waitUntil:"networkidle"});
+  assert.ok(tabsUnchanged, "keys.css does not change the tabs or subtabs");
+
+  // 2. One uiState, however often it is loaded.
   await page.click("#figures-tab");
-  await page.getByRole("button",{name:"Catalog",exact:true}).click();
-  await open(container,"aContainer",1);
+  await page.locator(CONTAINER).first().waitFor();
+  const oneState = await page.evaluate(async () => {
+    const first = window.uiState;
+    const again = await import("/ui/uiState.js?second-load");
+    return first === again.uiState && first === window.uiState;
+  });
+  assert.ok(oneState, "a second load of uiState.js gives the same uiState");
+
+  // 3. Open two, close both unchanged.
+  await openFigure(CONTAINER, "aContainer", 1);
+  await showCategories();
+  await openFigure('[data-key="enclosedInEllipse"]', "enclosedInEllipse", 2);
+  await closeSubtab();
+  await page.locator("#subtabs button").filter({ hasText: "aContainer" }).click();
+  await closeSubtab();
+  assert.deepEqual(messages, [], "closing unchanged figures asks nothing");
+  assert.equal(await page.locator("#subtabs button").count(), 2);
+
+  // 4. Recent, after a reload.
+  await page.reload({ waitUntil: "networkidle" });
+  await page.click("#figures-tab");
+  await openFigure('.category-frame:has(.category-header:text-matches("Recent","i")) ' + CONTAINER, "aContainer", 1);
+
+  // 5. Catalog: the manifest as read says aContainer is in the Catalog.
+  await page.route("**/figures/aConstainer/manifest.json", async (route) => {
+    const response = await route.fetch();
+    const entries = await response.json();
+    for (const entry of entries) if (entry.filename === "aContainer") entry.catalog = true;
+    await route.fulfill({ response, json: entries });
+  });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.click("#figures-tab");
+  await page.getByRole("button", { name: "Catalog", exact: true }).click();
+  await openFigure(CONTAINER, "aContainer", 1);
   await page.unrouteAll();
-  await page.reload({waitUntil:"networkidle"});
-  await open(container,"aContainer",1);
-  assert.deepEqual(errors,[]);
+  await page.reload({ waitUntil: "networkidle" });
+  await openFigure(CONTAINER, "aContainer", 1);
+  assert.deepEqual(messages, []);
+
+  // 6. A change, then close: asked first.
   await page.click("#figureInsert_parabola");
-  await close();
-  assert.equal(errors.length,1);
-  assert.match(errors[0],/changes that are not saved/);
-  console.log("Unchanged files closed cleanly and an edit prompted for confirmation");
-} finally {await browser.close()}
+  await closeSubtab();
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /changes that are not saved/);
+  console.log("ok   unchanged figures close without a question; a changed one asks first");
+  console.log("all passed");
+} finally {
+  await browser.close();
+}

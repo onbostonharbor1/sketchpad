@@ -15,38 +15,54 @@ import { solveWelds } from "../ui/figures/figureSolver.js";
 
 const cases = [];
 const test = (name, fn) => cases.push({ name, fn });
+// Build 503: the format check refuses what could not be read again: a bad activeLayer, a null entry,
+// objectVersion 0, a transform without tx and ty, a stretch that flattens (determinant 0), a drawOrder
+// that leaves out a layer, a bad point number, handle or coordinate, and a weld member that names a
+// layer that does not exist (counted once) or a point twice (counted once).
 test("invalid references, incomplete transforms and singular maps cannot be saved", () => {
   const f = createEmptyFigure("bad");
-  assert.ok(checkFigureFormat({...f, activeLayer:-2}).length);
-  for (const key of ["points","welds","layers"]) assert.ok(checkFigureFormat({...f,[key]:[null]}).length);
-  f.layers.push({id:"drawLine",lid:"L1",params:{points:[{x:0,y:0},{x:1,y:2}]},visible:true,role:"stitch",includeInOutput:true,
-    objectVersion:1, transform:{angle:0,tx:0,ty:0}});
+  assert.ok(checkFigureFormat({ ...f, activeLayer: -2 }).length);
+  for (const key of ["points", "welds", "layers"]) assert.ok(checkFigureFormat({ ...f, [key]: [null] }).length);
+  f.layers.push({
+    id: "drawLine", lid: "L1", objectVersion: 1, role: "stitch", includeInOutput: true, visible: true,
+    params: { points: [{ x: 0, y: 0 }, { x: 1, y: 2 }] },
+    transform: { angle: 0, tx: 0, ty: 0 }
+  });
   f.drawOrder = [0];
   f.nextPoint = 2;
-  f.points = [{kind:"handle",h:0,x:1,y:2,n:1,layer:0}];
+  f.points = [{ kind: "handle", h: 0, x: 1, y: 2, n: 1, layer: 0 }];
   assert.deepEqual(checkFigureFormat(f), []);
-  for (const change of [{objectVersion:0},{transform:{angle:0}},
-      {transform:{angle:0,tx:0,ty:0,m:{a:1,b:2,c:2,d:4}}}]) {
-    assert.ok(checkFigureFormat({...f,layers:[{...f.layers[0],...change}]}).length);
+  const flattening = { a: 1, b: 2, c: 2, d: 4 };                       // a*d - b*c = 0
+  for (const change of [{ objectVersion: 0 }, { transform: { angle: 0 } }, { transform: { angle: 0, tx: 0, ty: 0, m: flattening } }]) {
+    assert.ok(checkFigureFormat({ ...f, layers: [{ ...f.layers[0], ...change }] }).length, JSON.stringify(change));
   }
-  assert.ok(checkFigureFormat({...f,drawOrder:[]}).length);
-  for (const change of [{n:-1},{h:-8},{x:Infinity}])
-    assert.ok(checkFigureFormat({...f,points:[{...f.points[0],...change}]}).length);
-  f.welds = [{members:[{n:1,layer:0},{n:1,layer:99}]}];
-  assert.equal(checkFigureFormat(f).length,2);
+  assert.ok(checkFigureFormat({ ...f, drawOrder: [] }).length);
+  for (const change of [{ n: -1 }, { h: -8 }, { x: Infinity }]) {
+    assert.ok(checkFigureFormat({ ...f, points: [{ ...f.points[0], ...change }] }).length, JSON.stringify(change));
+  }
+  f.welds = [{ members: [{ n: 1, layer: 0 }, { n: 1, layer: 99 }] }];
+  assert.equal(checkFigureFormat(f).length, 2);
 });
+
+// A weld is met only when every pair of its points is within the tolerance (0.5 px here).
 test("realised weld spread uses every pair", () => {
-  const points = [0,.3,-.3].map((x,n) => ({x,y:0,n}));
-  const met = () => weldIsMet({points},{members:points});
-  assert.equal(met(),false);
+  const points = [0, 0.3, -0.3].map((x, n) => ({ x, y: 0, n }));
+  const met = () => weldIsMet({ points }, { members: points });
+  assert.equal(met(), false, "0.3 and -0.3 are 0.6 apart");
   points.pop();
-  for (const x of [.49,.5,.51]) { points[1].x = x; assert.equal(met(), x <= .5); }
+  for (const x of [0.49, 0.5, 0.51]) {
+    points[1].x = x;
+    assert.equal(met(), x <= 0.5, "x " + x);
+  }
 });
+
+// The solver: a weld naming a point that is not there is broken; a negative tolerance, or two pulls on
+// one point, are mistakes in the caller and throw.
 test("missing members break a weld and invalid pulls are refused", () => {
-  const model = {points:new Map([[1,{x:0,y:0}]]), welds:[[1,2]]};
-  assert.deepEqual(solveWelds(model).broken,[0]);
-  assert.throws(() => solveWelds(model,{tolerance:-1}));
-  assert.throws(() => solveWelds({...model,pulls:[{id:1,x:1,y:0},{id:1,x:2,y:0}]}));
+  const model = { points: new Map([[1, { x: 0, y: 0 }]]), welds: [[1, 2]] };
+  assert.deepEqual(solveWelds(model).broken, [0]);
+  assert.throws(() => solveWelds(model, { tolerance: -1 }));
+  assert.throws(() => solveWelds({ ...model, pulls: [{ id: 1, x: 1, y: 0 }, { id: 1, x: 2, y: 0 }] }));
 });
 
 // A figure with two points on different layers, not yet welded.
@@ -136,12 +152,14 @@ test("the solver does not change the caller's points", () => {
   assert.deepEqual(pts.get("b"), { x: 3, y: 4 });
 });
 
-test("upgrade preserves single and multiple guides as arrays and omits off",()=>{
-  const figure=createEmptyFigure("guides");
-  figure.layers=["circle",["circle","axes"],false].map(guides=>({params:{guides}}));
+// Background guides were once one name; upgrading makes a list, and leaves out none.
+test("upgrade preserves single and multiple guides as arrays and omits off", () => {
+  const figure = createEmptyFigure("guides");
+  figure.layers = ["circle", ["circle", "axes"], false].map((guides) => ({ params: { guides } }));
   upgradeFigureV1(figure);
-  assert.deepEqual(figure.layers.map(l=>l.params.guides),[["circle"],["circle","axes"],undefined]);
+  assert.deepEqual(figure.layers.map((l) => l.params.guides), [["circle"], ["circle", "axes"], undefined]);
 });
+
 let failed = 0;
 const started = Date.now();
 for (const c of cases) {

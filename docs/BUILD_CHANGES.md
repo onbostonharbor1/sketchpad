@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 509
+
+- Zoom keys zoom about the middle of the part of the canvas that can be seen, not the middle of the whole canvas area (which can run below the window). Space + drag notes the pointer over the canvas as it moves, not only as it enters.
+- The broken-weld notice starts "Stopped:" again, so it keeps its Tick (test:weld-moves).
+- Tests updated for Builds 507 and 508 and rewritten in house style (worklist item 18): test:recent, test:opening, test:503, test:workspace, test:view-weld, test:layers, and ChatGPT's parts of test:errors, test:figures-fast, test:welds, test:controls, test:ideabook, test:node and the containers stage. They now use the zoom keys and space + drag, the Names key, the nails preview, Show > Curve points, and messages on the page in place of pop-up boxes. test:view-weld checks both container weld targets on a corner drag: none (the container stays, the weld breaks, nothing refused) and translate (the container moves whole).
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 508
 
 - House style through the code ChatGPT added or changed (worklist item 14): spaced, one statement to a line, names that say what a thing is, a "name: what it does" comment above each function, imports below each file's header. Behaviour unchanged except where noted below.

@@ -128,24 +128,30 @@ try {
           const { runScriptByPath } = await import("/ui/scriptRunner.js");
           await runScriptByPath("/gallery/Ideabook/" + encodeURIComponent(cat) + "/scripts/" + encodeURIComponent(n) + ".js",
                                 "canvas", { canvasRegionId: "sketchpad", enableControls: true });
-          const canvas=window.drawCanvas;
-          const ctx=canvas.getContext("2d");
-          const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-          const pixels=new Uint32Array(data.buffer);
-          let changed=0;
-          for(const pixel of pixels)if(pixel!==pixels[0] && ++changed>=20)return "";
+          // Something was drawn: at least 20 pixels differ from the first (the background).
+          const canvas = window.drawCanvas;
+          const bytes = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+          const pixels = new Uint32Array(bytes.buffer);       // one number per pixel
+          let drawn = 0;
+          for (const pixel of pixels) {
+            if (pixel !== pixels[0]) drawn++;
+            if (drawn >= 20) return "";
+          }
           return "No visible drawing";
         } catch (e) { return String(e && e.message || e); }
       }, [cat, n]);
       if (err) check(false, cat + "/" + n + ": " + err);
     }
   }
-  const missing=[];
-  for(const cat of categories){
-    const files=new Set(manifestOf(cat).map(e=>scriptName(e.filename)));
-    for(const name of scriptsOf(cat))if(!files.has(name))missing.push(cat+"/"+name);
+  // Every hint script has its picture in the folder's manifest.
+  const noPicture = [];
+  for (const cat of categories) {
+    const pictures = new Set(manifestOf(cat).map((entry) => scriptName(entry.filename)));
+    for (const name of scriptsOf(cat)) {
+      if (!pictures.has(name)) noPicture.push(cat + "/" + name);
+    }
   }
-  check(!missing.length,"Each hint has a matching picture "+missing.join(", "));
+  check(!noPicture.length, "Each hint has a matching picture " + noPicture.join(", "));
   const bar = await page.evaluate(() => document.getElementById("errorBar").textContent);
   check(bar === "", count + " hint scripts ran with no error" + (bar ? ": " + bar : ""));
 } finally {

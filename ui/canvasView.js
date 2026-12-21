@@ -59,12 +59,15 @@ function currentView() {
 
 /* fittedScale: the scale at which the whole canvas fits in the space shown for it (never above 1). */
 function fittedScale(container, canvas) {
-  // A tall list of controls may make the page longer than the window, so the
-  // height used is what is visible below the container's top.
-  const visibleHeight = Math.max(100, Math.min(container.clientHeight,
-    window.innerHeight - container.getBoundingClientRect().top - 10));
-  return Math.min(1, container.clientWidth / canvas.width, visibleHeight / canvas.height);
+  return Math.min(1, container.clientWidth / canvas.width, visibleHeight(container) / canvas.height);
 } // end fittedScale
+
+
+/* visibleHeight: the height of the canvas area that is in the window. A tall list of controls may make
+   the page longer than the window, so the area can run on below it. */
+function visibleHeight(container) {
+  return Math.max(100, Math.min(container.clientHeight, window.innerHeight - container.getBoundingClientRect().top - 10));
+} // end visibleHeight
 
 
 /* layoutCanvasView: puts the current tab's zoom and position on the canvas stack. */
@@ -110,10 +113,22 @@ function zoomAbout(newZoom, pointX, pointY) {
 } // end zoomAbout
 
 
-/* zoomAboutCentre: the − and + buttons zoom about the middle of the shown canvas. */
+/* zoomAboutCentre: zooms the keys' way: about the middle of the part of the canvas that can be seen
+   (the canvas as shown, cut to the canvas area and the window), so what is in the middle stays there. */
 function zoomAboutCentre(factor) {
   const container = document.getElementById("sketchpad-container");
-  zoomAbout(currentView().zoom * factor, container.clientWidth / 2, container.clientHeight / 2);
+  const canvas    = document.getElementById("sharedCanvas");
+  if (!container || !canvas) return;
+  const view  = currentView();
+  const scale = fittedScale(container, canvas) * view.zoom;
+  const left   = Math.max(0, view.x);
+  const top    = Math.max(0, view.y);
+  const right  = Math.min(container.clientWidth, view.x + canvas.width * scale);
+  const bottom = Math.min(visibleHeight(container), view.y + canvas.height * scale);
+  const seen = right > left && bottom > top;
+  const middleX = seen ? (left + right) / 2 : container.clientWidth / 2;
+  const middleY = seen ? (top + bottom) / 2 : visibleHeight(container) / 2;
+  zoomAbout(view.zoom * factor, middleX, middleY);
 } // end zoomAboutCentre
 
 
@@ -145,6 +160,9 @@ export function installCanvasView() {
   document.getElementById("canvasZoomIn").addEventListener("click",  () => zoomAboutCentre(ZOOM_STEP));
   document.getElementById("canvasZoomFit").addEventListener("click", fitView);
 
+  // Whether the pointer is over the canvas area: noted as it moves there (an entry alone is not
+  // always reported, for instance when the page under a resting pointer changes), cleared as it leaves.
+  container.addEventListener("pointermove",  () => { state.pointerOver = true; });
   container.addEventListener("pointerenter", () => { state.pointerOver = true; });
   container.addEventListener("pointerleave", () => { state.pointerOver = false; });
 
