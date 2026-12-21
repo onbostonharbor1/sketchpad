@@ -4,6 +4,20 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-20 · chatgpt/sketchpad-improvements · Build 511
+
+- Alt held when a handle is released no longer stops it welding (Barry: "remove this capability"); the promise is gone from the comments too.
+- Grabbing a weld disc takes a member on a layer that can move, so a weld shared with a locked layer can still be dragged.
+- Delete on a pinned weld leaves no empty undo step.
+- A weld that is refused (two wedges) says "Not welded" with the reason, after a handle drop and after a right-click on a crossing mark; no undo step is left for a refused crossing weld.
+- A tab whose rebuild fails is rebuilt again on the next visit (setUI.js clears needsUpdate only afterwards).
+- A pattern's error message is shown as text, not put into the page as HTML.
+- The manifest timer is gone from the console.
+- Ellipse defaults: each axis left out is filled on its own.
+- The broken-weld note is news, without a Tick: "Moved. A weld could not be kept, so it is broken: an open padlock marks it." test:weld-moves expects that.
+- solveNested moved to a new top-level folder, common/ (kept, tested, not used by the app); tests/containers.mjs, the function dictionary and lint:globals look there.
+- Voronoi's picture approved as stable in the regression check.
+
 ## 2026-12-20 · chatgpt/sketchpad-improvements · Build 510
 
 - test:tabs passes again (it crashed at Linked Circles since Build 503): the Linked Circles arrow is in the Recent frame too, so the first is used; layer rows are chosen by their number (a row also holds a name and four marks); the caption's Line and Parabola keys are found by id (pictures since Build 503); the layer menu lists Pin weld and the Duplicate, Rename and Lock items; the hover preview is waited for.

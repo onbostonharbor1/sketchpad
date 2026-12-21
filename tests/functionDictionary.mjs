@@ -26,7 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./scriptList.mjs";
 
-const FOLDERS = ["ui", "draw", "classes", "drawRegistry", "node"];
+const FOLDERS = ["ui", "draw", "classes", "drawRegistry", "node", "common"];
 const DECL = /^\s*(?:export\s+)?(?:async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(/;
 
 

@@ -712,8 +712,10 @@ export function weldDragStep(tabId, n, dx, dy) {
   const newlyBroken = settleAndRecord(ts, before, { whole: true, moved: [...moved], pulls: [point.n], to });
   logState("weldDrag end", figure);
   redrawFigure(tabId);
+  // The move is the normal outcome; the broken weld is news, so the note needs no Tick
+  // (Barry, 20 December: "do the movement but break the lock").
   return newlyBroken.length
-    ? "Stopped: a weld cannot be met, so it is broken. Nothing was refused; an open padlock marks each broken weld."
+    ? "Moved. A weld could not be kept, so it is broken: an open padlock marks it."
     : "";
 } // end weldDragStep
 
@@ -747,16 +749,22 @@ export function declaresWhole(instance) {
 
 /* ------------------------------------------------------------
    weldGrabMember(tabState, weld): the member of a weld that a press on the
-   weld disc should grab: the first one with a handle at its spot (a parabola
-   end point, say), else the first member. A rectangle's side point has no
-   handle, so grabbing it would move nothing.
+   weld disc should grab: among the members on layers that are not locked, the
+   first one with a handle at its spot (a parabola end point, say), else the
+   first of them. A rectangle's side point has no handle, and a locked layer
+   does not move, so grabbing either would move nothing.
    ------------------------------------------------------------ */
 export function weldGrabMember(tabState, weld) {
-  for (const m of weld.members) {
+  // A member on a locked layer cannot move, so a drag by it would do nothing: free layers come first,
+  // then, among them, a member with a handle under it (20 December, worklist item 3).
+  const layers = tabState.figure.layers;
+  const free = weld.members.filter((m) => !layers[m.layer]?.locked);
+  const choices = free.length ? free : weld.members;
+  for (const m of choices) {
     const p = pointByN(tabState.figure, m.n);
     if (p && handlesAtPoint(tabState, p).length) return m;
   }
-  return weld.members[0];
+  return choices[0];
 } // end weldGrabMember
 
 

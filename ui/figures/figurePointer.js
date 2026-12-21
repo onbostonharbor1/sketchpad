@@ -151,7 +151,7 @@ export function showWeldNotice(message, keepTick = false) {
 /* isErrorNote(message): true for a note that reports a refusal, stop or lock (the error notes that keep their
    Tick). The notes are written in this build, so they are told apart by how they begin. */
 const ERROR_NOTE_START = /^(Stopped|Not moved|Not archived|Locked|Pinned|Could not|Cannot|Can't|Not )/;
-function isErrorNote(message) {
+export function isErrorNote(message) {
   return ERROR_NOTE_START.test(String(message || ""));
 } // end isErrorNote
 
@@ -462,9 +462,9 @@ function deleteSelected(tabId) {
   const n        = tabState.selectedPoint;
   debugLog(() => `delete point ${n}`);
   if (!pointByN(figure, n)) return false;
-  rememberForUndo(tabId);
   const weld = weldOf(figure, n);
-  if (weld && weld.pinned) { showWeldNotice(PINNED_WELD); return false; }
+  if (weld && weld.pinned) { showWeldNotice(PINNED_WELD); return false; }   // refused: no undo step
+  rememberForUndo(tabId);
   if (weld) {
     for (const m of [...weld.members]) deletePoint(figure, m.n);
     showWeldNotice("Weld removed.");

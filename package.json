@@ -21,7 +21,7 @@
     "start:draw": "concurrently -n VITE,OPEN \"npm run dev:draw\" \"npm run open:draw\"",
     "build": "vite build",
     "preview": "vite preview",
-    "lint:globals": "eslint --no-error-on-unmatched-pattern ui draw classes drawRegistry utilities home gallery patterns help main.js drawMain.js",
+    "lint:globals": "eslint --no-error-on-unmatched-pattern ui draw classes drawRegistry utilities home gallery patterns help common main.js drawMain.js",
     "test:recent": "node tests/recentAndNumbers.mjs",
     "test:opening": "node tests/figureOpening.mjs",
     "test:503": "node tests/build503.mjs",

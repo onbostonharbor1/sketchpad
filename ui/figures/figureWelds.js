@@ -49,7 +49,9 @@
      Commands > Weld snap radius) of another handle -- any handle of
      any visible layer, the same layer included -- the dropped handle
      snaps exactly onto that one and the two weld: ends are weld points.
-     Shift drops without welding (alignment grid off), and so does Alt.
+     Shift turns off snapping during the drag, but a handle released
+     within the snap radius of another still welds. (Alt on release
+     once dropped without welding; Barry removed that on 20 December.)
      A weld is made of points, so each side gets one if it has none: an
      anchored point where a nail sits under the handle, otherwise a
      handle point (figurePoints.js, kind "handle") that rides on the
@@ -70,7 +72,7 @@
      weldAt(tabState, x, y, reach)
      greenAt(tabState, x, y, reach)
      weldAtClick(tabId, x, y, radius)
-     weldHandleDrop(tabId, layerIndex, h, { alt })
+     weldHandleDrop(tabId, layerIndex, h)
      hasWeldTargetNear(tabId, layerIndex, h, at)
      WELD_REACH, GREEN_REACH
    ============================================================ */
@@ -90,6 +92,10 @@ import { rememberCopy } from "./figureUndo.js";
 // not a circular import.
 import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
+
+// What a refused weld says (createOrJoinWeld refuses one that would join two wedges, Barry's BA2).
+// It starts "Not", so the note keeps its Tick (figurePointer.js, showWeldNotice).
+const NOT_WELDED = "Not welded: two wedges are never welded to each other.";
 
 export const WELD_REACH  = 11;   // a weld disc (radius 9) and a little more
 export const GREEN_REACH = 8;    // a green point (radius 5) and a little more
@@ -361,9 +367,15 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   if (!trial && !tabState.preview && !weldAt(tabState, x, y, WELD_REACH)) {
     const mark = nearestMark(tabState, x, y, (m) => !!m.pair);
     if (mark && mark.pair.every((place) => placeIsAt(tabState, place, mark))) {
-      rememberCopy(tabId, structuredClone(figure));
+      const before = structuredClone(figure);
       const [first, second] = mark.pair.map((place) => addAnchoredPoint(figure, place));
-      createOrJoinWeld(figure, first.n, second.n);
+      // The weld can be refused (two wedges are never welded): then the two points go again, and no undo step is left.
+      if (!createOrJoinWeld(figure, first.n, second.n)) {
+        deletePoint(figure, first.n);
+        deletePoint(figure, second.n);
+        return { ok: false, message: NOT_WELDED, at: { x: mark.x, y: mark.y } };
+      }
+      rememberCopy(tabId, before);
       tabState.selectedPoint = first.n;
       redrawFigure(tabId);
       return { ok: true, message: "Welded at the crossing.", at: { x: mark.x, y: mark.y } };
@@ -631,18 +643,17 @@ function travellingHandles(tabState, layerIndex, h) {
 
 
 /* ============================================================
-   weldHandleDrop(tabId, layerIndex, h, { alt })
+   weldHandleDrop(tabId, layerIndex, h)
    ------------------------------------------------------------
    Called when a drag of handle h of layer layerIndex ends (see the
    header). Returns null for an ordinary drag that ended nowhere near
-   another handle (nothing to say), otherwise { message }. alt (the
-   Alt key held on release) drops the handle where it is, welding
-   nothing. A handle dropped back next to the partner it is already
-   welded to says nothing. (Until Phase A4 a handle dropped on a
+   another handle (nothing to say), otherwise { message }. A handle
+   dropped back next to the partner it is already welded to says
+   nothing. (Until Phase A4 a handle dropped on a
    template's outline or attach point welded too; templates attach by
    right-click now, like everything else.)
    ============================================================ */
-export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
+export function weldHandleDrop(tabId, layerIndex, h) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
@@ -702,8 +713,14 @@ export function weldHandleDrop(tabId, layerIndex, h, { alt = false } = {}) {
     return null;                         // already welded: nothing new to say
   }
 
-  for (const d of discs.slice(1)) createOrJoinWeld(figure, discs[0].n, d.n);
+  // Each join can be refused (two wedges are never welded); the note says so rather than "Welded."
+  let refused = 0;
+  for (const d of discs.slice(1)) {
+    if (!createOrJoinWeld(figure, discs[0].n, d.n)) refused++;
+  }
   redrawFigure(tabId);
+  if (refused === discs.length - 1) return { message: NOT_WELDED + " The handle was snapped into place." };
+  if (refused) return { message: "Welded, but not to every point there: two wedges are never welded to each other." };
   return { message: corner ? "Welded (corner tied)." : "Welded." };
 
 } // end weldHandleDrop

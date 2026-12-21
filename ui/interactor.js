@@ -75,10 +75,9 @@ export function armInteractor(instance) {
         afterMove:  instance.afterMove,
         placeHandle: instance.placeHandle,
         // Figures, Phase 8 next pass: called with the handle's index when a
-        // drag ends (the mouse comes up after the handle actually moved),
-        // and { alt } saying whether the Alt key was held (Phase A1: Alt
-        // drops without welding). A handle dropped on another handle welds
-        // there. Undefined (the Draw tab) means nothing happens on release.
+        // drag ends (the mouse comes up after the handle actually moved).
+        // A handle dropped on another handle welds there. Undefined (the
+        // Draw tab) means nothing happens on release.
         onRelease:  instance.onRelease,
         // Figures, Phase A1: called with the handle's index and { alt } when
         // a handle is pressed. Alt-press pulls a welded handle loose.
@@ -338,7 +337,7 @@ function activatePointPicker(points, config = {}) {
         draggedIndex = null;
         dragMoved    = false;
         if (released !== null && moved && settings.onRelease) {
-            settings.onRelease(released, { alt: !!(e && e.altKey) });
+            settings.onRelease(released);
         }
         render();
     };

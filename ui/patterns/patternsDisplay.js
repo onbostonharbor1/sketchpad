@@ -119,7 +119,11 @@ export async function showSelectedPattern(category, index) {
       enableControls: true
     });
   } catch (err) {
-    padDiv.innerHTML = `<p style='color:red'>Pattern execute error: ${err.message}</p>`;
+    // The message is put in as text, not HTML, so a message holding < or & shows as written.
+    const message = document.createElement("p");
+    message.style.color = "red";
+    message.textContent = "Pattern execute error: " + err.message;
+    padDiv.appendChild(message);
     return;
   }
 

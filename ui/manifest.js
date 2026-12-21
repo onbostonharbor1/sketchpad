@@ -96,11 +96,8 @@ export class ManifestManager {
 
   // The work of get(): the cache check, then reading from disk.
   async loadOrCache(basedir) {
-    console.time(`ManifestManager.get(${basedir})`);
-
     // 1) Check cache first
     if (Object.prototype.hasOwnProperty.call(this.cache, basedir)) {
-      console.timeEnd(`ManifestManager.get(${basedir})`);
       console.log(`-> Cache HIT for '${basedir}'`);
       return this.cache[basedir];
     }
@@ -176,7 +173,6 @@ export class ManifestManager {
     }
 
     // 4) Nothing exists --  empty
-    console.timeEnd(`ManifestManager.get(${basedir})`);
     this.cache[basedir] = [];
     return [];
   } // end get

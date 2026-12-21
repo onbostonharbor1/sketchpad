@@ -18,6 +18,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `clonePoints` (line 156): Creates a deep-ish clone of an array of Points.
 - `validateLinkMode` (line 173): Ensures mode is one of the three supported strings.
 
+## common/solveNested.js
+
+- `solveNested` (line 42): (17 December) A container is a rigid frame from outside (Barry, 17 December).
+
 ## draw/background.js
 
 - `background` (line 5): fills the shared canvas with a colour and, if grid is true, draws a light grid over it.
@@ -95,12 +99,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/drawGuides.js
 
-- `ownGuideKinds` (line 46): the guides the object declares as its own macro controls, as [{ key, kind }].
-- `drawsOnARing` (line 58): true when the object's drawing has nodes on an ellipse, the shape guides are made from.
-- `guideKindsFor` (line 66): the guide kinds this object can be offered: none unless it draws on a ring; a kind the object already declares as its own control is not offered again.
-- `chosenKinds` (line 75): every guide kind switched on: the saved list (an older file may hold one name, not a list) and any of the object's own guide controls that are ticked.
-- `guideLine` (line 85): one grey guide line from a to b.
-- `drawGuides` (line 91): draws every guide the object has switched on, behind the object.
+- `chosenKinds` (line 51): every guide kind switched on: the saved list (an older file may hold one name, not a list) and any of the object's own guide controls that are ticked.
+- `guideLine` (line 61): one grey guide line from a to b.
+- `drawGuides` (line 67): draws every guide the object has switched on, behind the object.
 
 ## draw/drawLinkedCircles.js
 
@@ -239,6 +240,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## draw/drawVirtual.js
 
 - `drawVirtualPieces` (line 24): draws each break-apart piece of a Draw object.
+
+## draw/guideKinds.js
+
+- `ownGuideKinds` (line 27): the guides the object declares as its own macro controls, as [{ key, kind }].
+- `drawsOnARing` (line 39): true when the object's drawing has nodes on an ellipse, the shape guides are made from.
+- `guideKindsFor` (line 47): the guide kinds this object can be offered: none unless it draws on a ring; a kind the object already declares as its own control is not offered again.
 
 ## draw/infrastructure.js
 
@@ -508,12 +515,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `viewKey` (line 45): the key of the view now showing: the main tab, or the figure's own key in Figures.
 - `currentView` (line 52): the view of the tab now showing, made at the fitted size if it has none yet.
 - `fittedScale` (line 61): the scale at which the whole canvas fits in the space shown for it (never above 1).
-- `layoutCanvasView` (line 71): puts the current tab's zoom and position on the canvas stack.
-- `zoomAbout` (line 86): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
-- `zoomAboutCentre` (line 114): the − and + buttons zoom about the middle of the shown canvas.
-- `fitView` (line 121): back to the fitted size, not moved.
-- `typingInAField` (line 131): true when a key press belongs to a text field, so the space bar must type a space.
-- `installCanvasView` (line 139): wires the zoom buttons, the wheel and space-drag panning, once at start-up.
+- `visibleHeight` (line 68): the height of the canvas area that is in the window.
+- `layoutCanvasView` (line 74): puts the current tab's zoom and position on the canvas stack.
+- `zoomAbout` (line 89): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
+- `zoomAboutCentre` (line 118): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...
+- `fitView` (line 136): back to the fitted size, not moved.
+- `typingInAField` (line 146): true when a key press belongs to a text field, so the space bar must type a space.
+- `installCanvasView` (line 154): wires the zoom buttons, the wheel and space-drag panning, once at start-up.
 
 ## ui/caption.js
 
@@ -1004,35 +1012,35 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figurePointer.js
 
 - `showWeldNotice` (line 129): A note in the caption bar (a weld made or refused, a move refused, what is selected).
-- `isErrorNote` (line 155): recognise failure messages that need attention after a pointer action.
-- `clearNoticeOnNextPress` (line 162): an ephemeral note goes at the next mouse press or key press (13 December).
-- `ensureWeldNotice` (line 181): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
-- `coords` (line 200): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
-- `clientSpot` (line 209): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
-- `onTheCanvas` (line 214): True when the event is over the drawing canvas, not a panel or menu.
-- `xformOf` (line 219): return the layer transform used for pointer coordinate conversion.
-- `handleAt` (line 224): The handle of the layer within the interactor's grab distance of (x, y), or -1.
-- `otherLayerHandleAt` (line 239): The first layer other than the chosen one, top first, with a handle at (x, y).
-- `sameGroup` (line 251): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
-- `handleSpot` (line 257): The canvas spot of handle h of a layer.
-- `weldNames` (line 262): "layers 1, 3, a": the layers of a weld, by their strip labels.
-- `weldIsFree` (line 270): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
-- `lineChoices` (line 290): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
-- `bestStep` (line 315): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
-- `dragGroup` (line 331): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `wedgeAt` (line 352): find the nearest draggable wedge within the pointer radius.
-- `dragWedge` (line 371): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `wedgeFirstLayers` (line 410): one layer index per break-apart wedge (the first piece of each group that has a bisector).
-- `slideOfLayer` (line 417): the wedge's slide now, the distance its translation runs along its bisector.
-- `moveWedgeWelded` (line 425): moves every layer of one wedge (layer group) by dx, dy, once each.
-- `moveAlong` (line 441): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 460): Delete on a selected green point or weld.
-- `stepSelected` (line 482): an arrow key on a selected green point or weld.
-- `selectPoint` (line 495): selects a green point or weld and says so in the caption.
-- `markNail` (line 508): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `insideBox` (line 525): true when point p is inside the four-cornered box (corners in order round it).
-- `activateFigureInput` (line 542): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 804): removes every listener with one abort, and the plus.
+- `isErrorNote` (line 154): (no comment)
+- `clearNoticeOnNextPress` (line 161): an ephemeral note goes at the next mouse press or key press (13 December).
+- `ensureWeldNotice` (line 180): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 199): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 208): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 213): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 218): return the layer transform used for pointer coordinate conversion.
+- `handleAt` (line 223): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 238): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 250): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `handleSpot` (line 256): The canvas spot of handle h of a layer.
+- `weldNames` (line 261): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 269): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 289): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 314): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 330): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `wedgeAt` (line 351): find the nearest draggable wedge within the pointer radius.
+- `dragWedge` (line 370): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `wedgeFirstLayers` (line 409): one layer index per break-apart wedge (the first piece of each group that has a bisector).
+- `slideOfLayer` (line 416): the wedge's slide now, the distance its translation runs along its bisector.
+- `moveWedgeWelded` (line 424): moves every layer of one wedge (layer group) by dx, dy, once each.
+- `moveAlong` (line 440): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 459): Delete on a selected green point or weld.
+- `stepSelected` (line 481): an arrow key on a selected green point or weld.
+- `selectPoint` (line 494): selects a green point or weld and says so in the caption.
+- `markNail` (line 507): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `insideBox` (line 524): true when point p is inside the four-cornered box (corners in order round it).
+- `activateFigureInput` (line 541): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 803): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -1065,7 +1073,6 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `dist` (line 52): measure point separation in drawing coordinates for constraint checks.
 - `solveWelds` (line 59): see the header.
-- `solveNested` (line 147): (17 December) A container is a rigid frame from outside (Barry, 17 December).
 
 ## ui/figures/figureTemplateCatalog.js
 
@@ -1165,39 +1172,39 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `startStep` (line 670): taken before a drag step moves anything.
 - `followOrStop` (line 680): the change has been made; the welds follow.
 - `weldDragStep` (line 691): one step of a drag on the weld n (the weld disc).
-- `movesAsWhole` (line 727): when a drag on a weld moves this welded layer as a whole.
-- `declaresWhole` (line 743): the object has its own rule in WHOLE_RULE.
-- `weldGrabMember` (line 754): the member of a weld that a press on the weld disc should grab: the first one with a handle at its spot (a parabola end point, say), else the first member.
-- `handlesAtPoint` (line 765): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 783): puts the point n on nail i of its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 805): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 815): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 825): in words, why nail i of the arm cannot bend, or "" if it can.
-- `heldElsewhere` (line 841): true if the point's layer has a welded point in some other weld than the point's own.
-- `handleCanvasDelta` (line 856): how far a handle moved on the canvas, from its object-space place before a step to after it.
-- `trialState` (line 869): / restoreTrial(tabState, state): copy and put back what a move can change.
-- `restoreTrial` (line 880): puts the figure back as trialState took it, before the next way of joining is tried.
-- `moveDiscOnto` (line 905): a right-click join moves the joining point onto the spot (x, y).
+- `movesAsWhole` (line 729): when a drag on a weld moves this welded layer as a whole.
+- `declaresWhole` (line 745): the object has its own rule in WHOLE_RULE.
+- `weldGrabMember` (line 757): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
+- `handlesAtPoint` (line 773): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 791): puts the point n on nail i of its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 813): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 823): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 833): in words, why nail i of the arm cannot bend, or "" if it can.
+- `heldElsewhere` (line 849): true if the point's layer has a welded point in some other weld than the point's own.
+- `handleCanvasDelta` (line 864): how far a handle moved on the canvas, from its object-space place before a step to after it.
+- `trialState` (line 877): / restoreTrial(tabState, state): copy and put back what a move can change.
+- `restoreTrial` (line 888): puts the figure back as trialState took it, before the next way of joining is tried.
+- `moveDiscOnto` (line 913): a right-click join moves the joining point onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
-- `weldAt` (line 120): / greenAt(tabState, x, y, reach) The weld whose disc is nearest (x, y) within reach (a weld with a member on a visible layer), or null.
-- `greenAt` (line 135): the nearest green point within reach of (x, y) that is not welded yet, on a shown layer, or null.
-- `cornerPartners` (line 167): A Parabola's two corner handles (line1_pt2 and line2_pt1, say) are two separate fields, independent by default (Phase 7's "fan/bowtie" finding): they only st...
-- `pointOnNail` (line 201): the layer's point on that spot (any kind), or a new one on nail i of the arm.
-- `bendingNail` (line 213): for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...
-- `joinWithinObject` (line 250): S39 (Barry, 6 December: joining two points of the same object is true for all objects).
-- `nearestMark` (line 316): the crossing mark nearest (x, y) within the mark size that passes the test, or null.
-- `placeIsAt` (line 329): true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.
-- `weldAtClick` (line 351): The right-click action (see the header).
-- `shortOfNails` (line 501): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.
-- `refusalFor` (line 515): why every way of making the weld failed.
-- `discOnHandle` (line 541): A point on handle h of the layer, found or made.
-- `findDropTarget` (line 581): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
-- `hasWeldTargetNear` (line 605): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
-- `travellingHandles` (line 616): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
-- `weldHandleDrop` (line 645): Called when a drag of handle h of layer layerIndex ends (see the header).
-- `makeBoxPointNear` (line 717): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
+- `weldAt` (line 126): / greenAt(tabState, x, y, reach) The weld whose disc is nearest (x, y) within reach (a weld with a member on a visible layer), or null.
+- `greenAt` (line 141): the nearest green point within reach of (x, y) that is not welded yet, on a shown layer, or null.
+- `cornerPartners` (line 173): A Parabola's two corner handles (line1_pt2 and line2_pt1, say) are two separate fields, independent by default (Phase 7's "fan/bowtie" finding): they only st...
+- `pointOnNail` (line 207): the layer's point on that spot (any kind), or a new one on nail i of the arm.
+- `bendingNail` (line 219): for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...
+- `joinWithinObject` (line 256): S39 (Barry, 6 December: joining two points of the same object is true for all objects).
+- `nearestMark` (line 322): the crossing mark nearest (x, y) within the mark size that passes the test, or null.
+- `placeIsAt` (line 335): true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.
+- `weldAtClick` (line 357): The right-click action (see the header).
+- `shortOfNails` (line 513): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.
+- `refusalFor` (line 527): why every way of making the weld failed.
+- `discOnHandle` (line 553): A point on handle h of the layer, found or made.
+- `findDropTarget` (line 593): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
+- `hasWeldTargetNear` (line 617): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
+- `travellingHandles` (line 628): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
+- `weldHandleDrop` (line 656): Called when a drag of handle h of layer layerIndex ends (see the header).
+- `makeBoxPointNear` (line 734): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
 
 ## ui/figures/figures.js
 
@@ -1458,17 +1465,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/interactor.js
 
 - `armInteractor` (line 42): DRAW SIDE: Coordination Logic
-- `refreshInteractor` (line 126): Redraws the handles of the armed object.
-- `pressInteractor` (line 132): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
-- `clearInteractorSelection` (line 138): Figures (Phase A4): forget the selected handle.
-- `disarmInteractor` (line 142): 1.
-- `activatePointPicker` (line 165): CORE PICKER LOGIC
-- `getCanvasCoords` (line 190): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
-- `toCanvas` (line 203): Handles live in object space.
-- `toObject` (line 208): canvas coordinates as the armed object's own coordinates (back through its layer transform).
-- `moveHandle` (line 218): The one place a handle is moved, by drag or by arrow key.
-- `render` (line 232): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
-- `pressAt` (line 275): A press at a canvas point: grab the handle there, or clear the selection.
+- `refreshInteractor` (line 125): Redraws the handles of the armed object.
+- `pressInteractor` (line 131): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
+- `clearInteractorSelection` (line 137): Figures (Phase A4): forget the selected handle.
+- `disarmInteractor` (line 141): 1.
+- `activatePointPicker` (line 164): CORE PICKER LOGIC
+- `getCanvasCoords` (line 189): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
+- `toCanvas` (line 202): Handles live in object space.
+- `toObject` (line 207): canvas coordinates as the armed object's own coordinates (back through its layer transform).
+- `moveHandle` (line 217): The one place a handle is moved, by drag or by arrow key.
+- `render` (line 231): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
+- `pressAt` (line 274): A press at a canvas point: grab the handle there, or clear the selection.
 
 ## ui/logRetention.js
 
@@ -1584,8 +1591,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `renderPatternThumbGrid` (line 36): the pictures of one Patterns category.
 - `showSelectedPattern` (line 75): runs one pattern of a category on the canvas and sets the caption.
-- `onPrev` (line 137): shows the pattern before the current one (the first wraps to the last).
-- `onNext` (line 165): shows the pattern after the current one (the last wraps to the first).
+- `onPrev` (line 141): shows the pattern before the current one (the first wraps to the last).
+- `onNext` (line 169): shows the pattern after the current one (the last wraps to the first).
 
 ## ui/patterns/patternsNav.js
 

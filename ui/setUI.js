@@ -135,15 +135,15 @@ async function activateTab(tab) {
   if (tab === START) {
     tabKey = "home";
     if (uiState.home && uiState.home.needsUpdate) {
-      uiState.home.needsUpdate = false;
       await initTab(tabKey, true);
+      uiState.home.needsUpdate = false;     // only once the rebuild worked: a failed one is tried again next time
     } else {
       await initTab(tabKey, false);
     }
   } else {
     if (uiState[tabKey] && uiState[tabKey].needsUpdate) {
-      uiState[tabKey].needsUpdate = false;
       await initTab(tabKey, true);
+      uiState[tabKey].needsUpdate = false;  // only once the rebuild worked: a failed one is tried again next time
     } else {
       const saved = uiState[tabKey] && uiState[tabKey].saved;
       if (saved) {

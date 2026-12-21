@@ -144,7 +144,7 @@ const parabolaEnd = () => page.evaluate(() => {
   return best;
 });
 
-test("a weld the solver cannot meet is marked broken and reported with a Tick; nothing is refused", async () => {
+test("a weld the solver cannot meet is marked broken and reported as news (no Tick); nothing is refused", async () => {
   await freshFigure();
   const result = await page.evaluate(async () => {
     const { weldDragStep } = await import("/ui/figures/figureWeldMove.js");
@@ -158,7 +158,12 @@ test("a weld the solver cannot meet is marked broken and reported with a Tick; n
     const note = weldDragStep(tab, weld.members[0].n, 0, 0);
     return { note, keys: [...(ts.brokenKeys || [])], expected: weldKey(weld), welds: ts.figure.welds.length };
   });
-  assert.ok(result.note.startsWith("Stopped:"), "a note that keeps its Tick: " + result.note);
+  assert.ok(result.note.startsWith("Moved."), "the note says the move happened: " + result.note);
+  const ticked = await page.evaluate(async (note) => {
+    const { isErrorNote } = await import("/ui/figures/figurePointer.js");
+    return isErrorNote(note);
+  }, result.note);
+  assert.equal(ticked, false, "news, so no Tick");
   assert.deepEqual(result.keys, [result.expected], "the weld is recorded as broken");
   assert.equal(result.welds, 1, "nothing is refused: the weld is still there");
 });

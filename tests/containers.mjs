@@ -7,7 +7,7 @@
 // ============================================================
 
 import assert from "node:assert/strict";
-import { solveNested } from "../ui/figures/figureSolver.js";
+import { solveNested } from "../common/solveNested.js";   // kept, not used by the app (20 December)
 import { checkFigureFormat } from "../ui/figures/figureModel.js";
 
 const at = (x, y, extra = {}) => ({ x, y, ...extra });

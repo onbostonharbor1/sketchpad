@@ -352,10 +352,10 @@ function wireInstance(tabId, instance, layer, index) {
     if (onTemplate) return onTemplate;
     return snapToAlignmentGrid(uiState.figures.tabs[tabId], at);
   };
-  // Phase 8 next pass: a handle dropped on another handle welds there;
-  // Phase A1: or on a template, which attaches it. Alt held: no weld.
-  instance.onRelease = (h, { alt } = {}) => {
-    const result = weldHandleDrop(tabId, index, h, { alt });
+  // Phase 8 next pass: a handle dropped on another handle welds there.
+  // (Holding Alt on release no longer stops the weld: removed 20 December.)
+  instance.onRelease = (h) => {
+    const result = weldHandleDrop(tabId, index, h);
     if (result) showWeldNotice(result.message);
   };
 

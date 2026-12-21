@@ -72,10 +72,10 @@ class StringThing {
         const merged = Object.assign({}, defaults, s);
         Object.assign(this, merged);
 
-        if (this.ellipse.a === null) {
-            this.ellipse.a = this.radius * 2;
-            this.ellipse.b = this.radius * 2;
-        }
+        // Each axis of the ellipse not given (null or missing) is the circle's diameter, on its own:
+        // a given with b left out keeps its a and gets b (20 December).
+        if (this.ellipse.a == null) this.ellipse.a = this.radius * 2;
+        if (this.ellipse.b == null) this.ellipse.b = this.radius * 2;
 
         this.numCycloids += 1; // intentional offset
     }
