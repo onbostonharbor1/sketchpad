@@ -74,8 +74,7 @@ export async function run({ page, problems, newFigure }) {
   await setSteps(10);
   const second = await weldState();
   if (second.gone) say("the weld was lost when Steps went from 20 to 10");
-  else if (Math.abs(second.f - first.f) > 1e-9) say("Steps changed the weld's stored fraction");
-  else if (second.steps !== 10 || Math.hypot(second.x - first.x, second.y - first.y) < 1) say("the weld stayed put when Steps went to 10: " + JSON.stringify(second));
+  else if (second.steps !== 10 || Math.abs(second.f * 10 - 3) > 1e-9) say("the weld is not on nail 3 of 10 when Steps went to 10: " + JSON.stringify(second));
   await setSteps(20);
   const third = await weldState();
   if (third.gone || Math.hypot(third.x - first.x, third.y - first.y) > 0.5) say("the weld did not return to nail 5 when Steps went back to 20: " + JSON.stringify(third));

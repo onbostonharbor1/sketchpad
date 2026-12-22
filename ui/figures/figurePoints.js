@@ -235,31 +235,42 @@ export function nailNumberOf(point, arm) {
   return Math.round(point.f * arm.steps);
 } // end nailNumberOf
 
-/* isNailPoint(point, arm): true when an anchored point was made on a nail of its arm (a click on a nail, a weld
-   at a nail, a slide to a nail), false when it is at some other place on the line (a crossing, a slide on a
-   template frame). Said by point.nail when it was made; a point from an older file has none, and is judged once,
-   by whether its fraction falls exactly on a nail of the arm as it is now (worklist 22). */
-export function isNailPoint(point, arm) {
-  if (point.nail === undefined) {
-    const nail = point.f * arm.steps;
-    point.nail = Math.abs(nail - Math.round(nail)) < 1e-9;
+const NAIL_REACH = 2;   // pixels: an anchored point this near a nail of its arm counts as being on that nail
+
+
+/* fractionAfterStepsChange(tabState, p, arm, oldSteps, xform): where an anchored point goes when its arm's Steps
+   change (worklist 27), as a fraction of the arm, or null when it stays where it is.
+   A point that was on a nail of the old Steps (within NAIL_REACH pixels of it, however it was made: a click on a
+   nail, a weld there, a crossing that happens to fall there) goes to the nearest nail of the new Steps. Any other
+   point keeps its place. oldSteps is what the arm's Steps were at the last refresh (tabState.armSteps).
+   While the figure is open the point's first nail is kept (tabState.nailHomes: its home fraction, and the fraction
+   it was last set to). Each new Steps picks the nail nearest the home, so dragging the Steps slider down one step
+   at a time does not walk the point along the line, and Steps back to what they were returns it. A point
+   moved by anything else (a slide, an undo) no longer matches what was set, and starts again from where it is. */
+function fractionAfterStepsChange(tabState, p, arm, oldSteps, xform) {
+  if (!(arm.steps > 0)) return null;
+  const homes  = tabState.nailHomes || (tabState.nailHomes = {});
+  const kept   = homes[p.n];
+  const judged = !!kept && Math.abs(kept.set - p.f) < 1e-12;    // still where the last change left it
+  let home     = judged ? kept.home : null;
+  if (!judged) {
+    if (!(oldSteps > 0) || oldSteps === arm.steps) return null;  // Steps did not change: nothing to judge yet
+    const oldNail = Math.round(p.f * oldSteps);
+    const there   = armPoint(arm, oldNail / oldSteps, xform);
+    const here    = armPoint(arm, p.f, xform);
+    home = Math.hypot(there.x - here.x, there.y - here.y) <= NAIL_REACH ? oldNail / oldSteps : null;
   }
-  return point.nail;
-} // end isNailPoint
+  if (home === null) {
+    homes[p.n] = { home: null, set: p.f };                       // judged once: a place that is not a nail stays
+    return null;
+  }
+  const to = Math.round(home * arm.steps) / arm.steps;
+  homes[p.n] = { home, set: to };
+  return to;
+} // end fractionAfterStepsChange
 
 
-/* drawnFraction(point, arm): the fraction of the arm at which an anchored point is drawn and welded. A point on a
-   nail sits on the nail nearest its stored fraction f times the arm's Steps now, so changing Steps moves it to
-   another nail and changing Steps back returns it, because f itself is never changed by a Steps change
-   (worklist 22). Any other anchored point sits at its fraction. */
-export function drawnFraction(point, arm) {
-  if (!(arm.steps > 0) || !isNailPoint(point, arm)) return point.f;
-  return Math.round(point.f * arm.steps) / arm.steps;
-} // end drawnFraction
-
-
-/* addAnchoredPoint: keep an arm fraction so the point follows changes to the arm. c.nail says whether the point
-   is on a nail (true) or at another place on the line (false); left out, it is judged when first needed. */
+/* addAnchoredPoint: keep an arm fraction so the point follows changes to the arm. */
 export function addAnchoredPoint(figure, c) {
 
   const p = {
@@ -267,7 +278,6 @@ export function addAnchoredPoint(figure, c) {
     layer: c.layer, arm: c.arm, f: c.f,
     x: c.x, y: c.y, dx: 0, dy: 0
   };
-  if (c.nail !== undefined) p.nail = c.nail;
   figure.points.push(p);
   return p;
 
@@ -422,6 +432,10 @@ export function refreshPoints(tabState) {
   const figure    = tabState.figure;
   const gone      = [];
 
+  // The Steps of every arm at the last refresh, kept while the figure is open (not saved), so a change of Steps
+  // can be told from a change of shape (fractionAfterStepsChange).
+  const previousSteps = tabState.armSteps || {};
+
   figure.layers.forEach((layer, i) => syncMagicPoints(figure, i, instances[i]));
 
   for (const p of figure.points) {
@@ -471,16 +485,24 @@ export function refreshPoints(tabState) {
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
 
-    // The point sits at the nail nearest fraction p.f of its arm (a point made on a nail; any other place sits at p.f
-    // itself); it is gone when that nail no longer exists. p.f is not changed here: Steps back returns the point.
-    const where = drawnFraction(p, arm);
-    const nail  = where * arm.steps;
+    // A point on a nail follows a change of Steps to the nearest nail; any other keeps its place (worklist 27).
+    const movedTo = fractionAfterStepsChange(tabState, p, arm, previousSteps[p.layer + ":" + p.arm], xform);
+    if (movedTo !== null) p.f = movedTo;
+
+    // The point sits at fraction p.f of its arm; it is gone when its nail no longer exists.
+    const nail = p.f * arm.steps;
     if (nail < arm.from - 1e-9 || nail > arm.to + 1e-9) { gone.push(p.n); continue; }
 
-    const pt = armPoint(arm, where, xform);
+    const pt = armPoint(arm, p.f, xform);
     p.x = pt.x;
     p.y = pt.y;
   }
+
+  const currentSteps = {};
+  instances.forEach((instance, i) => {
+    for (const arm of armsOf(instance)) currentSteps[i + ":" + arm.id] = arm.steps;
+  });
+  tabState.armSteps = currentSteps;
 
   const lost = [];                     // one sentence per weld that loses a point
   for (const n of gone) {

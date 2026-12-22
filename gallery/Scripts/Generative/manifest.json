@@ -49,5 +49,10 @@
     "filename": "superformula",
     "path": "superformula.js",
     "title": "Superformula"
+  },
+  {
+    "filename": "voronoiStitch",
+    "path": "voronoiStitch.js",
+    "title": "Voronoi Stitch"
   }
 ]

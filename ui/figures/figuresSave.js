@@ -66,6 +66,7 @@ import { setting } from "/ui/settings.js";
 import { manifest } from "/ui/manifest.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 import { askSaveAs } from "./figureSaveDialog.js";
+import { updateSaveKey } from "./figuresNav.js";
 
 
 /* ------------------------------------------------------------
@@ -347,6 +348,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
   // midpoints it lacks; the figure as drawn is what counts as saved, so opening is not a change.
   document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
   tabs[tabId].savedSnapshot = snapshotOfFigure(figure);
+  updateSaveKey(tabId);          // the first draw marked the subtab " *" before there was a snapshot to compare with
   debugLog(() => "Opened " + source + " in " + tabId + " with " + figure.layers.length + " layers");
   ensureFigureThumbnail(tabId, category, title, root)       // no await: the figure is already shown
     .catch((err) => reportError("Rendering thumbnail " + source, err));

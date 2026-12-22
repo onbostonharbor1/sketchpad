@@ -17,18 +17,11 @@
 
    HOW THE CELLS ARE MADE
    ----------------------
-   A cell starts as the whole canvas. For every other site, the cell
-   is cut by the straight line halfway between the two sites, keeping
-   the side nearer its own site (clipToNearSide). What is left is the
-   cell. For 200 sites that is 200 × 199 cuts, quick enough to redo
-   on every slider move.
-
-   Evenness (Lloyd's method): each site is moved to the centre of its
-   cell and the cells are made again, as many times as the slider
-   says. More passes give cells of more even size and shape.
-
-   The sites come from a small seeded random-number routine
-   (seededRandom), so a seed always gives the same picture.
+   draw/voronoiCells.js works out the cells (each cell is the whole canvas
+   cut by the line halfway to every other site), moves the sites to their
+   cells' centres Evenness times (Lloyd's method), and scatters the sites
+   from a seeded random-number routine, so a seed always gives the same
+   picture. The script Voronoi Stitch shares that file.
 
    CONTROLS
    --------
@@ -48,96 +41,7 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, displayPoint } from "/draw/drawUtilities.js";
-
-
-/* ------------------------------------------------------------
-   seededRandom(seed)
-   A function giving a new number from 0 up to 1 on each call, the same
-   run of numbers for the same seed (the "mulberry32" routine).
------------------------------------------------------------- */
-function seededRandom(seed) {
-  let state = seed >>> 0;
-  return function next() {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let mixed = state;
-    mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
-    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
-  };
-} // end seededRandom
-
-
-/* ------------------------------------------------------------
-   clipToNearSide(cell, site, other)
-   The part of the polygon cell nearer to site than to other: the cell
-   cut by the line halfway between them. A corner is kept when it is on
-   site's side; where an edge crosses the halfway line, the crossing
-   point is added.
------------------------------------------------------------- */
-function clipToNearSide(cell, site, other) {
-  // A point p is on site's side when (p - middle) · (other - site) <= 0.
-  const towardX = other.x - site.x;
-  const towardY = other.y - site.y;
-  const middleX = (site.x + other.x) / 2;
-  const middleY = (site.y + other.y) / 2;
-  const sideOf = (p) => (p.x - middleX) * towardX + (p.y - middleY) * towardY;
-
-  const kept = [];
-  for (let i = 0; i < cell.length; i++) {
-    const from = cell[i];
-    const to   = cell[(i + 1) % cell.length];
-    const fromSide = sideOf(from);
-    const toSide   = sideOf(to);
-    if (fromSide <= 0) kept.push(from);
-    if ((fromSide < 0 && toSide > 0) || (fromSide > 0 && toSide < 0)) {
-      const along = fromSide / (fromSide - toSide);          // where the edge meets the line
-      kept.push({ x: from.x + (to.x - from.x) * along, y: from.y + (to.y - from.y) * along });
-    }
-  }
-  return kept;
-} // end clipToNearSide
-
-
-/* ------------------------------------------------------------
-   voronoiCells(sites, width, height)
-   One polygon (a list of corners) per site: its Voronoi cell within the
-   canvas.
------------------------------------------------------------- */
-function voronoiCells(sites, width, height) {
-  const canvasCorners = [{ x: 0, y: 0 }, { x: width, y: 0 }, { x: width, y: height }, { x: 0, y: height }];
-  return sites.map((site, i) => {
-    let cell = canvasCorners;
-    for (let j = 0; j < sites.length && cell.length; j++) {
-      if (j !== i) cell = clipToNearSide(cell, site, sites[j]);
-    }
-    return cell;
-  });
-} // end voronoiCells
-
-
-/* ------------------------------------------------------------
-   cellCentre(cell)
-   The centre of a polygon's area (its centroid), from the shoelace sums.
-   A cell too thin to have an area gives the average of its corners.
------------------------------------------------------------- */
-function cellCentre(cell) {
-  let twiceArea = 0, sumX = 0, sumY = 0;
-  for (let i = 0; i < cell.length; i++) {
-    const a = cell[i];
-    const b = cell[(i + 1) % cell.length];
-    const cross = a.x * b.y - b.x * a.y;
-    twiceArea += cross;
-    sumX += (a.x + b.x) * cross;
-    sumY += (a.y + b.y) * cross;
-  }
-  if (Math.abs(twiceArea) < 1e-9) {
-    return {
-      x: cell.reduce((total, p) => total + p.x, 0) / cell.length,
-      y: cell.reduce((total, p) => total + p.y, 0) / cell.length
-    };
-  }
-  return { x: sumX / (3 * twiceArea), y: sumY / (3 * twiceArea) };
-} // end cellCentre
+import { cellCentre, evenCells } from "/draw/voronoiCells.js";
 
 
 /* ------------------------------------------------------------
@@ -146,19 +50,7 @@ function cellCentre(cell) {
    to their cells' centres Evenness times (Lloyd's method).
 ------------------------------------------------------------ */
 function makeCells(settings) {
-  const width  = ctx.canvas.width;
-  const height = ctx.canvas.height;
-  const random = seededRandom(settings.seed);
-
-  let sites = [];
-  for (let i = 0; i < settings.numSites; i++) sites.push({ x: random() * width, y: random() * height });
-
-  let cells = voronoiCells(sites, width, height);
-  for (let pass = 0; pass < settings.evenness; pass++) {
-    sites = cells.map((cell, i) => (cell.length ? cellCentre(cell) : sites[i]));
-    cells = voronoiCells(sites, width, height);
-  }
-  return { sites, cells };
+  return evenCells(settings.numSites, settings.seed, settings.evenness, ctx.canvas.width, ctx.canvas.height);
 } // end makeCells
 
 

@@ -33,7 +33,7 @@
 
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, fitMap, mapTransform } from "/draw/drawTransform.js";
-import { refreshPoints, drawnFraction } from "./figurePoints.js";
+import { refreshPoints } from "./figurePoints.js";
 import { weldIsMet, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
@@ -115,9 +115,8 @@ export function memberHandle(tabState, point) {
   if (point.kind === "handle") return instance.params?.points?.[point.h] ? point.h : -1;
   const arm = straightArm(instance, point);
   if (!arm) return -1;
-  const where = drawnFraction(point, arm);
-  if (where <= 1e-9)          return findHandleIndex(instance, arm.a);
-  if (where >= 1 - 1e-9)      return findHandleIndex(instance, arm.b);
+  if (point.f <= 1e-9)        return findHandleIndex(instance, arm.a);
+  if (point.f >= 1 - 1e-9)    return findHandleIndex(instance, arm.b);
   return -1;
 } // end memberHandle
 
@@ -233,9 +232,8 @@ function armHolds(tabState, layerIndex, arm, skipN) {
       }
       continue;
     }
-    const where = drawnFraction(p, arm);
-    if (where <= 1e-9)           holds.heldA = true;
-    else if (where >= 1 - 1e-9)  holds.heldB = true;
+    if (p.f <= 1e-9)             holds.heldA = true;
+    else if (p.f >= 1 - 1e-9)    holds.heldB = true;
     else                         holds.middle = true;
   }
   return holds;
@@ -298,7 +296,7 @@ function planPlace(tabState, point, x, y) {
   const h = memberHandle(tabState, point);
   if (h >= 0) return [{ layer: point.layer, h, x, y }];
   const arm = straightArm(instance, point);
-  const plan = bendPlan(tabState, point.layer, arm, drawnFraction(point, arm), { x, y }, point.n);
+  const plan = bendPlan(tabState, point.layer, arm, point.f, { x, y }, point.n);
   if (!plan) return null;
   return [{ layer: point.layer, h: plan.h, x: plan.to.x, y: plan.to.y }];
 } // end planPlace
@@ -800,7 +798,6 @@ export function slideWeldPoint(tabId, n, layerIndex, arm, i) {
   delete point.h;
   point.arm = arm.id;
   point.f   = i / arm.steps;
-  point.nail = true;                     // a slide ends on a nail
   refreshPoints(tabState);
   settle(tabState, before);
   redrawFigure(tabId);
