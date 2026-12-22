@@ -29,5 +29,25 @@
     "filename": "phyllotaxisSpirals",
     "path": "phyllotaxisSpirals.js",
     "title": "phyllotaxisSpirals.js"
+  },
+  {
+    "filename": "strangeMaps",
+    "path": "strangeMaps.js",
+    "title": "Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)"
+  },
+  {
+    "filename": "fourierSmooth",
+    "path": "fourierSmooth.js",
+    "title": "Fourier Smooth"
+  },
+  {
+    "filename": "epicycles",
+    "path": "epicycles.js",
+    "title": "Epicycles (Fourier synthesis)"
+  },
+  {
+    "filename": "superformula",
+    "path": "superformula.js",
+    "title": "Superformula"
   }
 ]

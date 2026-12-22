@@ -22,6 +22,8 @@
    FUNCTIONS (alphabetical)
      arcPoints(c, r, fromDeg, toDeg, n)  n+1 points along an arc
      everyNth(pts, n, start)    every nth point, beginning at start
+     fourierSmoothed(pts, keep) a closed loop with only its lowest `keep` harmonics (rounds off corners)
+     fourierTerms(pts, keep)    the loop's lowest harmonics as { freq, re, im } (the circles of the epicycle picture)
      inside(pts, shape)         the points inside a closed shape (an array of corners)
      isInside(p, shape)         is point p inside the closed shape?
      linePoints(a, b, steps)    steps+1 points evenly from a to b
@@ -140,6 +142,58 @@ export function mirrored(pts, a, b) {
     return moved(p, 2 * fx - p.x, 2 * fy - p.y);
   });
 } // end mirrored
+
+
+/* fourierTerms: the lowest harmonics of a closed loop of points, by the discrete Fourier transform. The loop is
+   read as complex numbers (x + iy), n of them, taken as one turn of a repeating curve. Harmonic f is a circle
+   turning f times per loop, with size and start angle in (re, im): the loop's point k is the sum, over every f
+   from -keep to +keep, of (re + i im) times e^(i 2 pi f k / n), divided by n. Frequency 0 is the centre of the
+   loop. Positive f turn one way and negative f the other. Added 22 December (Barry: Fourier transforms, perhaps
+   as post-processing for Parametrics). */
+export function fourierTerms(pts, keep = 8) {
+  const n = pts.length;
+  if (n === 0) return [];
+  const most = Math.min(Math.max(0, Math.round(keep)), Math.floor((n - 1) / 2));
+  const terms = [];
+  for (let f = -most; f <= most; f++) {
+    let re = 0;
+    let im = 0;
+    for (let k = 0; k < n; k++) {
+      const angle = -2 * Math.PI * f * k / n;
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      re += pts[k].x * c - pts[k].y * s;
+      im += pts[k].x * s + pts[k].y * c;
+    }
+    terms.push({ freq: f, re: re / n, im: im / n });
+  }
+  return terms;
+} // end fourierTerms
+
+
+/* fourierSmoothed: the same loop of points with only its lowest `keep` harmonics, so sharp corners and small
+   wiggles go and the broad shape stays. keep 1 is a circle or ellipse about the loop's centre; a large keep gives
+   the loop back. The loop is closed: the last point joins the first. A shaper like the others: a new array, each
+   point a moved copy of the old one, nothing drawn. Works on any array of points, a Parametric curve's included. */
+export function fourierSmoothed(pts, keep = 8) {
+  const n = pts.length;
+  if (n < 3) return [...pts];
+  const terms = fourierTerms(pts, keep);
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    let x = 0;
+    let y = 0;
+    for (const t of terms) {
+      const angle = 2 * Math.PI * t.freq * k / n;
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      x += t.re * c - t.im * s;
+      y += t.re * s + t.im * c;
+    }
+    out.push(moved(pts[k], x, y));
+  }
+  return out;
+} // end fourierSmoothed
 
 
 /* resampled: n points spaced evenly by distance along the path the points

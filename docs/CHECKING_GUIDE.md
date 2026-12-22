@@ -1,6 +1,6 @@
 # Checking guide
 
-Up to date through Build 516 (sections "Build 507" to "Build 516" at the end). From now on each build adds its section in the same commit (CLAUDE.md, Commit hygiene).
+Up to date through Build 517 (sections "Build 507" to "Build 517" at the end). From now on each build adds its section in the same commit (CLAUDE.md, Commit hygiene).
 
 ## Build 505 review
 
@@ -1070,3 +1070,13 @@ Checked by Claude in the running app, one probe per change (no test suite was ru
 **H18.** Home > Help. *See:* no Worklist or Remaining Phases page; Build Documents lists 21; the Checking guide has "Build 516".
 
 **T23.** Tutorial 7, section 7.20. Do the ten tasks. *See:* each behaves as written; say which does not.
+
+## Build 517
+
+Checked by Claude in the running app: each script runs from its card's path, draws, and its sliders redraw; the pictures were looked at. Not run by hand: a Parametric curve through `fourierSmoothed` (not wired in), and the Final mode of each script.
+
+**G1.** Gallery > Scripts > Generative > Strange Maps. *See:* a blue cloud with lace in it (Peter de Jong, Spacing 1). Choose Clifford, Popcorn (Orbits 30) and Gingerbread man (Orbits 30). *See:* each draws a different shape. Spacing 10. *See:* far fewer, evenly spread points. Draw as Connected. *See:* a web of lines.
+
+**G2.** Fourier Smooth. *See:* a star with nine spikes, drawn smoothed in colour over a thin grey original. Harmonics 1. *See:* a circle. Harmonics 3. *See:* a rounded blob. Change Source. *See:* the same with a wobbly ring and a random polygon.
+
+**G3.** Epicycles and Superformula. *See:* a looping curve (Epicycles) and a five-pointed star (Superformula). Move Seed, Circles, Falloff and m, n1, n2, n3. *See:* the shape changes at once. Raise Skip. *See:* the outline turns into chords.

@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 517
+
+- Gallery > Scripts > Generative: new script Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread man; orbits, start spread, thinning to one point per square so the cloud can become a nail count; Points or Connected).
+- Gallery > Scripts > Generative: new script Fourier Smooth (a star, a wobbly ring or a random polygon with only its lowest Harmonics kept).
+- Gallery > Scripts > Generative: new scripts Epicycles (a closed curve from turning circles, with Skip for chords) and Superformula (with Skip).
+- draw/shapers.js: new shapers `fourierTerms` and `fourierSmoothed` (the discrete Fourier transform of a closed loop of points; keeping the lowest harmonics rounds off the loop), for use on any array of points, Parametrics included (not yet wired into Parametrics).
+
 ## 2026-12-21 · chatgpt/sketchpad-improvements · Build 516
 
 - Category filter boxes: the × that clears the text is visible and clickable whenever the box has text (css/categories.css).
