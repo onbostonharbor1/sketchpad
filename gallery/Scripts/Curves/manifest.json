@@ -16,5 +16,59 @@
     "path": "nicodemus.js",
     "title": "nicodemus.js",
     "status": "favorite"
+  },
+  {
+    "filename": "densityHypocycloid",
+    "path": "densityHypocycloid.js",
+    "title": "densityHypocycloid.js",
+    "status": ""
+  },
+  {
+    "filename": "densityLemniscate",
+    "path": "densityLemniscate.js",
+    "title": "densityLemniscate.js",
+    "status": ""
+  },
+  {
+    "filename": "densityRose",
+    "path": "densityRose.js",
+    "title": "densityRose.js",
+    "status": ""
+  },
+  {
+    "filename": "densityCircleRadii",
+    "path": "densityCircleRadii.js",
+    "title": "densityCircleRadii.js",
+    "status": ""
+  },
+  {
+    "filename": "densityCircleCentres",
+    "path": "densityCircleCentres.js",
+    "title": "densityCircleCentres.js",
+    "status": ""
+  },
+  {
+    "filename": "densityCircleRadiiCentres",
+    "path": "densityCircleRadiiCentres.js",
+    "title": "densityCircleRadiiCentres.js",
+    "status": ""
+  },
+  {
+    "filename": "densityRoseCircle",
+    "path": "densityRoseCircle.js",
+    "title": "densityRoseCircle.js",
+    "status": ""
+  },
+  {
+    "filename": "densitySquareLemniscate",
+    "path": "densitySquareLemniscate.js",
+    "title": "densitySquareLemniscate.js",
+    "status": ""
+  },
+  {
+    "filename": "densityHypocycloidCircle",
+    "path": "densityHypocycloidCircle.js",
+    "title": "densityHypocycloidCircle.js",
+    "status": ""
   }
 ]

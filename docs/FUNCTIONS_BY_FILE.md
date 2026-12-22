@@ -80,6 +80,22 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `regularCorners` (line 168): the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.
 - `polygonPoints` (line 178): a regular polygon of the given number of sides, n points spread round its sides.
 
+## draw/densityPlot.js
+
+- `circlePoint` (line 74): the circle of radius 1.
+- `hypocycloidPoint` (line 82): a function for the hypocycloid with that many cusps (a circle of radius 1 rolling inside a circle of radius cusps), shrunk to fit in the unit circle.
+- `lemniscatePoint` (line 95): the lemniscate of Bernoulli (a figure eight lying on its side), reaching 1 on the x axis.
+- `rosePoint` (line 105): a function for the rose r = cos(petalFactor * t).
+- `squarePoint` (line 117): the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.
+- `curveTable` (line 137): The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen.
+- `densityCounts` (line 155): The density plot: a count for each pixel (a Uint32Array, row by row, width * height long).
+- `paletteTable` (line 221): 256 colours blended from the palette's stops, each packed as one number in the order the canvas wants (red lowest).
+- `paintDensity` (line 248): Counts to colours, put on the canvas as one image.
+- `densityControls` (line 285): The controls every density script has: k, size, how many samples, how the counts become colours, and whether to show the curve itself.
+- `densityParams` (line 302): The starting values for those controls, with k as the script wants it.
+- `densitySettings` (line 312): The shared settings as numbers, from the script's params (the sliders may hand over text).
+- `drawCurveOutline` (line 330): The curve as 256 short lines, through drawLine, so Final mode and stepping see them.
+
 ## draw/drawEllipse.js
 
 - `renderPattern` (line 19): INTERNAL EXECUTION ENGINE Consolidated logic for drawing patterns within a set of nodes.
@@ -1089,8 +1105,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `syncBoxMagic` (line 399): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).
 - `magicSpot` (line 420): where a magic point is now, in canvas space, or null if its side is gone.
 - `refreshPoints` (line 429): recompute anchored point positions after a layer or transform changes.
-- `lostWeldSentence` (line 524): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.
-- `drawFigurePoints` (line 549): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
+- `lostWeldSentence` (line 522): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.
+- `drawFigurePoints` (line 547): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
 
 ## ui/figures/figureSaveDialog.js
 

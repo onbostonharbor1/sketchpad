@@ -4,6 +4,11 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 521
+
+- Gallery > Scripts > Curves: nine density-plot scripts after Nicholson, "Curve Stitching Density Plots" (Bridges 2019), three each for Figures 6, 7 and 8: `densityHypocycloid`, `densityLemniscate`, `densityRose`; `densityCircleRadii`, `densityCircleCentres`, `densityCircleRadiiCentres` (Figure 7(a), the single circle, is the first with two equal radii); `densityRoseCircle`, `densitySquareLemniscate`, `densityHypocycloidCircle`. The paper gives no settings for Figures 6 and 8, so the starting values were chosen by eye; k = 17/13 is the paper's for Figure 7.
+- New `draw/densityPlot.js`: the curves (circle, hypocycloid, lemniscate, rose, square), the sampling and counting, and the counts-to-colour step with five palettes. Samples come from a fixed low-discrepancy sequence, not random numbers as in the paper.
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 520
 
 - Figures: with a figure open, going to another tab and back and then to Categories showed "Loading categories..." for good (the guard added in Build 516 dropped the load and never asked again; `figuresDisplay.js` now sets `needsUpdate`).

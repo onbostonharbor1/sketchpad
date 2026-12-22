@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1259 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1272 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -160,6 +160,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `chosenKinds` | draw/drawGuides.js:51 | every guide kind switched on: the saved list (an older file may hold one name, not a list) and any of the object's own guide controls that are ticked. |
 | `chosenLayerCrossings` | ui/figures/figureMagic.js:87 | Every place where a line of the chosen layer crosses a line of another usable layer (figureNails.js layersTopFirst), guides left out: [{ x, y }]. |
 | `chosenList` | ui/controls/widgets/guidesWidget.js:24 | the kinds now ticked, read from the object's params. |
+| `circlePoint` | draw/densityPlot.js:74 | the circle of radius 1. |
 | `circlePoints` | draw/drawLinkedCircles.js:22 | The numPoints points evenly spaced around one circle, in the same order and starting angle drawLinkedCircles() stitches from. |
 | `circularParabolaLines` | draw/drawRegular.js:201 | The lines a Circular Parabola stitches between: { spokes, rim }. |
 | `circularParabolaPieces` | draw/drawRegular.js:237 | the pieces Break apart once made for a Circular Parabola (13 December item 9, corrected 14 December), still given to anything that asks the registry for them. |
@@ -244,6 +245,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `crossingPair` | ui/figures/figureMagic.js:156 | The two lines that cross at this crossing, as the arm and the fraction along it where each meets it: [{ layer, arm, f, x, y }, ...]. |
 | `currentView` | ui/canvasView.js:52 | the view of the tab now showing, made at the fitted size if it has none yet. |
 | `curveLoop` | draw/fourierCurves.js:49 | n points of the chosen curve, centred on 0, 0 and about 1 across. |
+| `curveTable` | draw/densityPlot.js:137 | The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen. |
 | `deactivateCentroid` | ui/figures/figureCentroid.js:601 | Removes all four listeners with one abort. |
 | `deactivateFigureInput` | ui/figures/figurePointer.js:807 | removes every listener with one abort, and the plus. |
 | `deactivateUndoKeys` | ui/figures/figureUndo.js:192 | retain the tab teardown hook for the shared undo keyboard handler. |
@@ -261,6 +263,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `deleteSecondaryObject` | node/secondaryRequests.mjs:176 | TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_<name>.png) and its manifest e... |
 | `deleteSelected` | ui/figures/figurePointer.js:463 | Delete on a selected green point or weld. |
 | `deleteTab` | ui/draw/drawNav.js:180 | closes an object's subtab and shows its neighbour. |
+| `densityControls` | draw/densityPlot.js:285 | The controls every density script has: k, size, how many samples, how the counts become colours, and whether to show the curve itself. |
+| `densityCounts` | draw/densityPlot.js:155 | The density plot: a count for each pixel (a Uint32Array, row by row, width * height long). |
+| `densityParams` | draw/densityPlot.js:302 | The starting values for those controls, with k as the script wants it. |
+| `densitySettings` | draw/densityPlot.js:312 | The shared settings as numbers, from the script's params (the sliders may hand over text). |
 | `deriveHomeOriginFromPath` | ui/home/homeResults.js:189 | which tab an item belongs to, from its path (Patterns, Gallery, Utilities, Figures). |
 | `destroyHelpJsTree` | ui/helpTree.js:47 | Destroys any existing jsTree instance and unhooks events. |
 | `dialogState` | ui/figures/figureSaveDialog.js:39 | the dialog's entry in uiState. |
@@ -290,11 +296,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawContainerBox` | ui/figures/figureContainers.js:198 | (18 December) The dashed box round a container's contents, always shown, dimmed. |
 | `drawContainerLayer` | ui/figures/figureContainers.js:164 | Draws the contents of the container at layer index of the figure in tabState. |
 | `drawCrossingMarks` | ui/figures/figureMagic.js:264 | The crossing marks of the chosen layer, on the main canvas: a ring with a cross where a right-click welds, a hollow ring where it would not. |
+| `drawCurveOutline` | draw/densityPlot.js:330 | The curve as 256 short lines, through drawLine, so Final mode and stepping see them. |
 | `drawCycloid` | draw/drawUnicorns.js:25 | Cycloid: the ring of nodes joined by the times-table rule, numCycloids loops. |
 | `drawEnd` | draw/drawEllipse.js:70 | Draws the taper-down phase at the end of the pattern. |
 | `drawEulerSpiral` | draw/drawSpirals.js:25 | Example usage: const myCanvas = document.getElementById("myCanvas"); ; |
 | `drawFermatSpiral` | draw/drawSpirals.js:56 | a Fermat spiral (radius grows with the square root of the angle), from scale, turns and gap. |
-| `drawFigurePoints` | ui/figures/figurePoints.js:549 | Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js). |
+| `drawFigurePoints` | ui/figures/figurePoints.js:547 | Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js). |
 | `drawFrame` | ui/draw/drawAnimate.js:81 | one frame (overrides { key: value }) into the overlay's canvas, then the open object drawn again on the shared canvas. |
 | `drawGuides` | draw/drawGuides.js:67 | draws every guide the object has switched on, behind the object. |
 | `drawInCircle` | draw/drawEllipse.js:179 | In Circle, which is In Ellipse with both axes set from the radius. |
@@ -510,6 +517,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `historyRoot` | node/scriptHistoryRequests.mjs:41 | The folder VS Code keeps its local history in, on this computer. |
 | `holdSteps` | ui/undo.js:168 | runs fn with steps switched off, so a compound action is one step. |
 | `holdUndo` | ui/figures/figureUndo.js:124 | runs fn with steps switched off, so a compound action is one step. |
+| `hypocycloidPoint` | draw/densityPlot.js:82 | a function for the hypocycloid with that many cusps (a circle of radius 1 rolling inside a circle of radius cusps), shrunk to fit in the unit circle. |
 | `hypocycloidPoints` | draw/curves.js:79 | a small circle rolling round the inside of a big one; cusps is how many points the star has (3 a deltoid, 4 an astroid). |
 | `ideabookHasScript` | ui/gallery/galleryResults.js:312 | True if the image has a hint script. |
 | `ideabookScriptName` | ui/gallery/galleryResults.js:299 | The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (& , # ? % + ;) replaced by "_". |
@@ -579,6 +587,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `layoutCanvasView` | ui/canvasView.js:74 | puts the current tab's zoom and position on the canvas stack. |
 | `leaveContainer` | ui/figures/figureEditors.js:81 | closes the innermost editor. |
 | `leaveFamily` | ui/figures/figureWedges.js:137 | takes this wedge out of its family (worklist item 24): it gets a family number of its own, never used before, so changing its Color, Steps, Line width or siz... |
+| `lemniscatePoint` | draw/densityPlot.js:95 | the lemniscate of Bernoulli (a figure eight lying on its side), reaching 1 on the x axis. |
 | `letterName` | ui/figures/figureModel.js:243 | convert a template index to its alphabetic layer label. |
 | `libraryOf` | ui/figures/figuresSave.js:92 | where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures". |
 | `limaconPoints` | draw/curves.js:102 | r = (1 + loop cos t) / (1 + loop). |
@@ -618,7 +627,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `loadTemplateCatalog` | ui/figures/figureTemplateCatalog.js:60 | [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs). |
 | `loadThumbnailSettings` | ui/thumbnailSettings.js:45 | Called once when this file loads (below). |
 | `logState` | ui/figures/figureWeldMove.js:59 | the layers and the weld points, for the Log checkbox (ui/debugLog.js). |
-| `lostWeldSentence` | ui/figures/figurePoints.js:524 | what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name. |
+| `lostWeldSentence` | ui/figures/figurePoints.js:522 | what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name. |
 | `macroProblem` | ui/controls/builders/conventions.js:72 | why the changed macro cannot be used, or "" when it can. |
 | `madeLine` | ui/draw/drawExport.js:199 | "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time. |
 | `magicDivisions` | ui/figures/figurePoints.js:362 | the object's divisions setting, or 1 for none. |
@@ -751,8 +760,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `page` | node/copyBuildDocs.mjs:144 | a complete help page around a body. |
 | `pagesIn` | node/makeHelpPdf.mjs:30 | the .html files of a help folder, each { file, title }, A to Z by title. |
 | `paint` | ui/figures/figureCompare.js:120 | the two pictures, the bottom one solid and the top one at the slider's strength. |
+| `paintDensity` | draw/densityPlot.js:248 | Counts to colours, put on the canvas as one image. |
 | `paintEmbedded` | ui/figures/figureContainers.js:222 | The layers of one embedded figure, bottom to top. |
 | `pairwise` | draw/connectors.js:49 | point i of A joined to point i+offset of B. |
+| `paletteTable` | draw/densityPlot.js:221 | 256 colours blended from the palette's stops, each packed as one number in the order the canvas wants (red lowest). |
 | `panelMenuContext` | ui/draw/drawCommands.js:56 | the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw. |
 | `para` | ui/scriptHistory.js:215 | a paragraph holding text. |
 | `parametricRingArm` | drawRegistry/parametrics/parametrics.js:12 | the curve's points as one ring for Figures, at most 720 of the samples evenly spaced. |
@@ -921,6 +932,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `ringUpdate` | draw/ringShared.js:89 | keeps the handles and the size in step. |
 | `rippled` | draw/fourierCurves.js:77 | the loop with a ripple added, so there is fine detail for a filter to take out or keep. |
 | `rootFigureOf` | ui/figures/figureModel.js:147 | the outermost figure, with every open editor's figure written into the container it came from. |
+| `rosePoint` | draw/densityPlot.js:105 | a function for the rose r = cos(petalFactor * t). |
 | `rosePoints` | draw/curves.js:52 | the rose curve r = cos(k t). |
 | `rotated` | draw/shapers.js:121 | every point turned about centre c by deg degrees. |
 | `rotateStart` | draw/shapers.js:106 | treat the points as a closed loop and start it at index k. |
@@ -1107,6 +1119,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `solveWelds` | ui/figures/figureSolver.js:59 | see the header. |
 | `sortCaseInsensitive` | node/generateHelpManifest.mjs:62 | compares two names ignoring upper and lower case, for sorting. |
 | `squareCorner` | draw/drawRegular.js:581 | where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on... |
+| `squarePoint` | draw/densityPlot.js:117 | the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi. |
 | `stacksOf` | ui/undo.js:81 | the holder's undo record, made on first use. |
 | `startClock` | draw/drawState.js:179 | the drawing named by what may run for drawState.timeLimit milliseconds from now. |
 | `startServer` | node/sketchpadServer.mjs:126 | DESCRIPTION Creates and starts the HTTP server. |
