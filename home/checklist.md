@@ -6,14 +6,6 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 ## Changes to check: Draw, Home and browsing
 
-- [ ] Help > Build Documents lists 13 documents: the six PDFs and two Markdown files named in D1 are gone, and Tutorials 1, 7 and 22 no longer send you to them. The Checking guide holds only the ids on this list (npm run check:guide says so). (H21)
-- [ ] Gallery > Scripts > Generative > Strange Maps: pick Peter de Jong, Clifford, Popcorn and Gingerbread man and move a, b, c and d slowly (Popcorn and Gingerbread man want Orbits 20 or more). Spacing 1 shows the lace; Spacing 10 or more thins it to a count a template could use. Points and Connected both draw. Say what you would change. (G1)
-- [ ] Gallery > Scripts > Generative > Fourier Smooth: Harmonics 1 gives a circle, more bring the corners back, 12 and up gives the star again. Try the three Sources. Then say whether you want the same smoothing on a Parametric curve's points (the shaper `fourierSmoothed` in draw/shapers.js is ready for it). (G2)
-- [ ] Gallery > Scripts > Generative > Epicycles and Superformula: change the Seed, Circles, Largest speed and Falloff, and m, n1, n2, n3; raise Skip to see the curve as chords. Say which you would keep. (G3)
-- [ ] Gallery > Scripts > Named parametric > Fourier Spectrum: with Curve Lissajous, A 3 and B 2, the bars show exactly four harmonics, two red at plus and minus 3 and two at plus and minus 2. Change Curve to Rose, Epicycloid and Limacon and watch which harmonics appear. Raise Ripple size and Noise: small bars appear and the curve roughens. Say what you would add. (G4)
-- [ ] Gallery > Scripts > Named parametric > Fourier Filter: with a Lissajous (A 3, B 2), Ripple size 0.08 and Ripple frequency 20, Low-pass with To harmonic 5 leaves the clean Lissajous, High-pass from harmonic 15 shows only the ripple, Band-pass 18 to 22 picks out one band. Raise Skip to stitch the filtered curve with chords. Try a Rose and a Superellipse. Say whether this should be a button in Parametrics (the shaper `fourierFiltered` is ready). (G5)
-- [ ] Gallery > Scripts > Named parametric > Fourier Epicycles and Fourier Hybrid: in Epicycles a Lissajous is drawn exactly by 4 Circles, a Rose by 2 or more, and Position walks the arm round the circles; in Hybrid the broad shape of Curve 1 takes the fine detail of Curve 2 above the Cutoff harmonic (try a Superellipse as Curve 1 with a Rose as Curve 2). Say which of the four Fourier scripts you would keep. (G6)
-- [ ] Gallery > Scripts > Generative: Voronoi (Spiralize) still draws as before, and the new Voronoi Stitch appears in the same frame. In Voronoi Stitch try Style Corner stitch, Fan to centre and Both; Evenness 0 and 6; Reach 0.4; Cell gap 0 and 0.3; Colour by By cell and By size; Show sites. Say what you would change, and whether Voronoi (Spiralize) is the one you wanted to lose. (G7)
 
 
 ## Changes to check: controls, macros and settings
@@ -21,14 +13,12 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 ## Changes to check: Figures layout, layers and saving
 
-- [ ] Open a saved figure from its card, in Figures: its subtab has no " *". Change something: " *" appears; save it: it goes. (H19)
-- [ ] Open a saved figure, then click the Categories subtab: the left column holds only Figures Commands, Create Figure and Recent, none of the figure's sliders or Show boxes. Close the figure's tab the same way. (H20)
 
 - [ ] Compare Figures: lay a saved and an unsaved version over each other, see-through, including the figure on screen over its last save. Change the opacity and swap top and bottom; neither drawing changes. Close it: dragging still works afterwards. (BR2, UI9)
 
 ## Changes to check: welds
 
-- [ ] Insert a Parabola and a Line. Drag the Line's end onto nail 5 of the Parabola (Steps 20) with the mouse and right-click there to weld it. Select the Parabola and take Steps down to 10, by keyboard arrows one step at a time or by dragging: the weld and the Line's end are on the nearest nail, nail 3 of 10, however you got there, and Nails shows the cross there. Steps back to 20: nail 5. Click that nail: no second point. Ctrl+Z undoes the Steps change. A weld at a crossing that is not on a nail keeps its place when Steps changes. (W8)
+- [x] Insert a Parabola and a Line. Drag the Line's end onto nail 5 of the Parabola (Steps 20) with the mouse and right-click there to weld it. Select the Parabola and take Steps down to 10, by keyboard arrows one step at a time or by dragging: the weld and the Line's end are on the nearest nail, nail 3 of 10, however you got there, and Nails shows the cross there. Steps back to 20: nail 5. Click that nail: no second point. Ctrl+Z undoes the Steps change. A weld at a crossing that is not on a nail keeps its place when Steps changes. (W8)
 
 ## Changes to check: templates and frames
 
@@ -83,7 +73,6 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [ ] Work out the joined shapes algorithms. (S16)
 - [ ] Finish bringing pursuit into the draw registry: Pursuit (temp) is in Draw; the pursuit engine in the Ideabook scripts (pursuitEngine.js) is still to become a draw function. (S7)
 - [ ] Chords in Ellipse, part 2: Taper smooth, Spacing and Closest at were deleted on 21 December. If the inner curve still shows facets, crowd the chords locally opposite the start point (Rotation moves that place): one setting for how tight, one for how far it takes to return to normal, and the count does not change. (S32)
-- [ ] Go through /docs and get rid of what is obsolete. On 22 December the Then-and-Next, V2, Architecture-Rethink and Rethink-From-Scratch PDFs, TIERS.md and FIGURE_FORMAT_V1.md went (the figure file format is now described only in ui/figures/figureModel.js); look at the 13 that are left in Help > Build Documents and say which more can go. (D1)
 
 ## Later, and the decisions it waits on
 

@@ -10,5 +10,11 @@
     "path": "test20.json",
     "title": "test20",
     "status": "new"
+  },
+  {
+    "filename": "twoLines",
+    "path": "twoLines.json",
+    "title": "twoLines",
+    "status": "new"
   }
 ]

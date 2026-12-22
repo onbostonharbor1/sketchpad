@@ -265,13 +265,6 @@
   "stable": true,
   "picture": "gallery_Scripts_Generative_phyllotaxisSpirals.js.png"
  },
- "/gallery/Scripts/Generative/voronoi.js": {
-  "lines": 11234,
-  "fingerprint": "27198e708e94e35a",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Generative_voronoi.js.png"
- },
  "/gallery/Scripts/Multiple/fourParabolicLike.js": {
   "lines": 0,
   "fingerprint": "da39a3ee5e6b4b0d",

@@ -3,7 +3,7 @@
    ============================================================
    The Voronoi cells of a set of points, worked out with no outside
    library, shared by the Voronoi scripts in Gallery > Scripts > Generative
-   (voronoi.js, voronoiStitch.js).
+   (voronoiV2.js, voronoiStitch.js).
 
    A Voronoi cell is the part of the canvas nearer to one site than to any
    other site. A cell starts as the whole canvas. For every other site it

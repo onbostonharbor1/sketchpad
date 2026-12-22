@@ -16,6 +16,16 @@
     "title": "boat.js"
   },
   {
+    "filename": "epicycles",
+    "path": "epicycles.js",
+    "title": "Epicycles (Fourier synthesis)"
+  },
+  {
+    "filename": "fourierSmooth",
+    "path": "fourierSmooth.js",
+    "title": "Fourier Smooth"
+  },
+  {
     "filename": "voronoi",
     "path": "voronoi.js",
     "title": "Generative Voronoi"
@@ -36,16 +46,6 @@
     "title": "Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)"
   },
   {
-    "filename": "fourierSmooth",
-    "path": "fourierSmooth.js",
-    "title": "Fourier Smooth"
-  },
-  {
-    "filename": "epicycles",
-    "path": "epicycles.js",
-    "title": "Epicycles (Fourier synthesis)"
-  },
-  {
     "filename": "superformula",
     "path": "superformula.js",
     "title": "Superformula"
@@ -54,5 +54,11 @@
     "filename": "voronoiStitch",
     "path": "voronoiStitch.js",
     "title": "Voronoi Stitch"
+  },
+  {
+    "filename": "voronoiV2",
+    "path": "voronoiV2.js",
+    "title": "voronoiV2.js",
+    "status": "new"
   }
 ]

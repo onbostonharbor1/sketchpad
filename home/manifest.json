@@ -18,9 +18,9 @@
     "status": "Queue"
   },
   {
-    "file": "a throwaway",
-    "path": "/figures/aConstainer/a throwaway.json",
-    "title": "a throwaway",
+    "file": "6a45f23e-2aaa-454f-e534-c4153c93cc23",
+    "path": "/gallery/Ideabook/3D/6a45f23e-2aaa-454f-e534-c4153c93cc23.jpg",
+    "title": "6a45f23e-2aaa-454f-e534-c4153c93cc23.jpg",
     "status": "new"
   },
   {
@@ -243,6 +243,12 @@
     "file": "v1-drag-then-wider",
     "path": "/gallery/Ideabook/possible/v1-drag-then-wider.PNG",
     "title": "v1-drag-then-wider.PNG",
+    "status": "new"
+  },
+  {
+    "file": "voronoiV2",
+    "path": "/gallery/Scripts/Generative/voronoiV2.js",
+    "title": "voronoiV2.js",
     "status": "new"
   },
   {
