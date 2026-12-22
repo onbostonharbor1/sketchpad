@@ -308,14 +308,14 @@ try {
     check(groups.length === 4 && /^Design \(\d+\)/.test(groups[0]) && /^Reflections \(\d+\)/.test(groups[1]) && /^Build Documents \(\d+\)/.test(groups[2])
           && /^Tutorials \(23\)/.test(groups[3]),
           "four groups: Design, Reflections, Build Documents, Tutorials (" + groups.join(" | ") + ")");
-    await page.locator("#homeHelpTree a", { hasText: "Tier A" }).first().click();
+    await page.locator("#homeHelpTree a", { hasText: "Registry names" }).first().click();
     await page.waitForTimeout(800);
     const shown = await page.evaluate(() => document.getElementById("homeHelpPane").innerHTML);
-    check(shown.includes("<table>") && shown.includes("Tier A"), "a build document (TIERS.md) shows formatted, with its tables");
+    check(shown.includes("<table>") && shown.includes("Registry names"), "a build document (registryNames.md) shows formatted, with its tables");
     const editState = () => page.evaluate(() => { const b = document.getElementById("homeHelpEdit"); return { disabled: b.disabled, title: b.title }; });
     let es = await editState();
-    check(es.disabled && es.title.includes("docs/TIERS.md") && es.title.includes("help:builddocs"),
-      "Edit is greyed for a build document, and its tooltip names docs/TIERS.md (" + JSON.stringify(es) + ")");
+    check(es.disabled && es.title.includes("docs/registryNames.md") && es.title.includes("help:builddocs"),
+      "Edit is greyed for a build document, and its tooltip names docs/registryNames.md (" + JSON.stringify(es) + ")");
     await page.locator("#homeHelpTree a", { hasText: "About Reflections" }).first().click();
     await page.waitForTimeout(500);
     check(!(await editState()).disabled, "Edit is open for a reflection");

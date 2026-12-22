@@ -29,10 +29,10 @@ Do one phase at a time. After each, stop and wait for him to review, play with i
 | 14 | Filesystem boundary refactor (C3) | Eliminated (Barry, 3 Dec) |
 | 15 | Investigate redoing the older tabs' command and caption code with `ui/figures/figuresCommands.js` as the pattern (Barry, 2026-10-27: it reads cleaner than the others). Investigate and report first; rebuild only after he decides | Built on `claude/phase-15-menus` (Barry, 3 Dec: he prefers consistency) |
 
-| T1 | Tier A step 1 (docs/TIERS.md): shapers (point-array operations) and connectors (ways of stitching) as pure functions; `drawPairs`; tests | Built on `claude/tier-a` |
+| T1 | Tier A step 1: shapers (point-array operations) and connectors (ways of stitching) as pure functions; `drawPairs`; tests | Built on `claude/tier-a` |
 | T2 | Tier A step 2: stepping view on the Draw tab (Step through the drawing) | Built on `claude/tier-a` |
 | T3 | Tier A step 3: error checklist (Tick in the bar, Home > Errors), Home > Notes | Built on `claude/tier-a` |
-| T4 | Tier A, 4 Nov: Codespaces, Home > Checklist, Show all and Purge, inches and one-sheet SVG, clipping, Sweep over two settings, regression views, function dictionary, intersections mark, controls by name, layer on top. Deferred items: docs/TIERS.md section 5 | Built on `claude/tier-a` |
+| T4 | Tier A, 4 Nov: Codespaces, Home > Checklist, Show all and Purge, inches and one-sheet SVG, clipping, Sweep over two settings, regression views, function dictionary, intersections mark, controls by name, layer on top. Deferred items were in the Tier A document, since deleted. | Built on `claude/tier-a` |
 | T7 | Stepping in Figures; fast tunable intersections; time limit on drawings | Built on `claude/tier-a` |
 | T6 | Curve library (9 curves) and shape palette (rectangle, polygon, ellipse) | Built on `claude/tier-a` |
 | T5 | Home > Help (Design, Reflections, Build Documents), lists from the folders (manifests are notes only), comment sweep | Built on `claude/tier-a` |
@@ -225,8 +225,7 @@ it. Two kinds are still made:
 - `anchored`: a green point, or a weld member on a line;
 - `handle`: a weld member at a handle.
 
-`free` points are no longer made. `figure.welds` is unchanged. FIGURE_FORMAT_V1.md gets a line saying so when the
-docs are done.
+`free` points are no longer made. `figure.welds` is unchanged. The file-format note (FIGURE_FORMAT_V1.md, since deleted) is not to be updated: figureModel.js lists every field.
 
 ### 13. Code, roughly
 
@@ -264,7 +263,6 @@ docs are done.
 - Tutorials 3, 7, 14 and 23.
 - The Overview's Figures page, and its pointDragging, intersections, curvesShapes and ui_utilities pages.
 - The Undo design note, which becomes "as built".
-- FIGURE_FORMAT_V1.md.
 - CLAUDE.md's Figures and Templates paragraphs.
 
 ### 16. Calls made in this note (Barry has not ruled on these; each is easy to change)

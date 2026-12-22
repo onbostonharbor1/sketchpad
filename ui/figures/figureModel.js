@@ -15,8 +15,9 @@
    beside it in tabState.instances, never inside it.
 
    A figure, field by field. The saved file is exactly this object,
-   so this list is also the file format; docs/FIGURE_FORMAT_V1.md has
-   the same list with the rules Version 2 relies on to import it.
+   so this list is also the file format. (docs/FIGURE_FORMAT_V1.md, which
+   had the same list, was deleted on 22 December 2026: this is the only
+   description of the file.)
      format      -- 1. The layout of the saved file. From 1 November 2026
                     the layout may only GAIN fields; nothing is renamed
                     or removed, so every file stays importable.

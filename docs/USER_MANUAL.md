@@ -462,7 +462,7 @@ writes the error to a log, `utilities/logfiles/errors_<date>.txt`. The bar lists
 | The To Do list | `home/checklist.md`. |
 | Documents shown in Help > Build Documents | `docs/`. |
 
-A figure's file format is in `docs/FIGURE_FORMAT_V1.md`. A category is a folder: a folder with an item in it appears as a
+A figure's file format is the field list in the header of `ui/figures/figureModel.js`. A category is a folder: a folder with an item in it appears as a
 category with no list to keep; an empty folder shows nothing.
 
 ## 13. When something goes wrong

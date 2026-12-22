@@ -70,7 +70,7 @@ ends) puts a nail exactly at the crossing. That is what a nail board needs.
   points that moves nothing. `findDropTarget` for the small extra.
 - `figureNails.js` and `figurePointer.js`: `stepAlong` starts from a nail number; a weld point between nails needs its
   first step to land on a neighbouring nail.
-- Figure format: no new fields. Anchored points already carry their fraction `t` (`FIGURE_FORMAT_V1.md`).
+- Figure format: no new fields. Anchored points already carry their fraction `t` (the field list in `figureModel.js`).
 - Tests: the interaction stage gains a weld at the crossing of two Lines, then a third Line's end joined to it.
 - Help: Tutorial 7 and the Overview figures page, when built.
 

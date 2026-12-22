@@ -4,12 +4,22 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 519
+
+- Figures: a saved figure opens with no " *" on its subtab (the first draw marked it before the saved copy was taken; `openSavedFigure` now updates the mark afterwards). (worklist 25, H19)
+- Figures: going back to Categories empties the figure's controls from the left column, so Recent no longer shows beside them. (worklist 26, H20)
+- Figures: a weld on a nail follows Steps to the nearest nail, whatever way the weld was made. The Build 516 version only moved points marked as made on a nail, so a weld made with the mouse and a right-click a little off the nail never moved; it is backed out (no `nail` field, no `drawnFraction`), and `refreshPoints` judges an anchored point on a change of the arm's Steps: on a nail of the old Steps (within 2 pixels) it goes to the nearest nail of the new Steps, kept from its first nail while the figure is open so dragging Steps does not walk it, and back at the old Steps it returns; any other place keeps its place. What is welded to it follows. (worklist 27, W8)
+- Gallery > Scripts > Generative: Voronoi Stitch, a second Voronoi script (corner stitch, fan to centre, colour by cell or size, gap between cells). The cell code moved to `draw/voronoiCells.js`, and Generative Voronoi uses it (same picture, checked pixel for pixel). Generative Voronoi already shows in its frame and runs. (worklist 29, G7)
+- docs/: Sketchpad-Then-and-Next, the three Sketchpad-V2 PDFs, Architecture-Rethink, Rethink-From-Scratch, TIERS.md and FIGURE_FORMAT_V1.md deleted, with their Build Documents pages and manifest entries; the places that named them changed (PHASES.md, figureModel.js and figureLayers.js comments, Tutorials 1, 7 and 22, USER_MANUAL.md, docs/old/README.md, tests/errorReport.mjs, which now uses registryNames.md as its sample build document). The figure file format is now described only in the header of `ui/figures/figureModel.js`. (worklist 28, D1, H21)
+- docs/CHECKING_GUIDE.md rewritten to cover only the items on home/checklist.md, in its order, by id; `npm run check:guide` (node/checkGuide.mjs) compares the two. CLAUDE.md says so. (worklist 28)
+- tests/stages/build519.mjs (new) and build516.mjs (weld expectation changed to match).
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 518
 
 - Gallery > Scripts > Named parametric: four new Fourier scripts on selected parametric curves (Lissajous first; also Rose, Epicycloid, Hypocycloid, Limacon, Superellipse, Cardioid): Fourier Spectrum (the size of every harmonic as a bar, with Ripple and Noise), Fourier Filter (low-pass, high-pass and band-pass, with Skip chords), Fourier Epicycles (the circles that make the curve, and the chain at a Position) and Fourier Hybrid (the broad shape of one curve with the fine detail of another).
 - draw/shapers.js: new `fourierFiltered(pts, from, to)`; `fourierTerms` takes a `from`; `fourierSmoothed` is `fourierFiltered` from 0.
 - draw/fourierCurves.js (new): the curve choice and the ripple, centre and fit helpers the Fourier scripts share.
-- The checklist and the Checking guide are not changed for Builds 517 and 518 (Barry, 23:50): the Build 517 section and checklist lines G1 to G3 are taken out.
+- Checklist lines G1 to G6 (Builds 517 and 518) were left out at Barry's request on 21 December and added on 22 December, with Build 519.
 
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 517
 

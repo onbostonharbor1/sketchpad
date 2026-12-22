@@ -300,6 +300,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `inside` (line 297): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).
 - `outside` (line 303): only the points outside the shape (a hole left in a pattern).
 
+## draw/voronoiCells.js
+
+- `seededRandom` (line 37): A function giving a new number from 0 up to 1 on each call, the same run of numbers for the same seed (the "mulberry32" routine).
+- `clipToNearSide` (line 56): The part of the polygon cell nearer to site than to other: the cell cut by the line halfway between them.
+- `voronoiCells` (line 85): One polygon (a list of corners) per site: its Voronoi cell within the canvas.
+- `cellCentre` (line 102): The centre of a polygon's area (its centroid), from the shoelace sums.
+- `polygonArea` (line 126): The area of a polygon (the shoelace sum), always positive.
+- `evenCells` (line 143): The sites and their cells: count sites scattered by the seed, then moved to their cells' centres evenness times (Lloyd's method).
+
 ## draw/wedgeSlide.js
 
 - `slideWedge` (line 17): the slides after wedge `which` is set to s.
@@ -325,6 +334,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `movedCorner` (line 50): the index of the first corner that differs from its place in seen, or -1.
 - `applySliders` (line 60): Rotate, Scale, Move X and Move Y (19 December).
 - `regularAbout` (line 87): sides corners on a circle about the centre of points, at the mean distance of points from that centre, the first corner where points[0] is.
+
+## node/checkGuide.mjs
+
+- `checklistChecks` (line 25): the lines of the "Changes to check" sections, as { text, ids }.
+- `guideEntries` (line 40): the "### ids.
+- `check` (line 57): the differences, one sentence each.
 
 ## node/check_ports.mjs
 
@@ -971,27 +986,27 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureModel.js
 
-- `createEmptyFigure` (line 114): A new, empty figure.
-- `snapshotOfFigure` (line 137): The figure as text, for telling whether it changed since it was last saved or opened.
-- `rootFigureOf` (line 146): the outermost figure, with every open editor's figure written into the container it came from.
-- `hasUnsavedChanges` (line 162): True when closing this figure subtab would lose work.
-- `nextUntitledName` (line 173): Smallest "Untitled N" not used by an open figure tab.
-- `nextFigureTabId` (line 188): Smallest "tab-figure-N" id not used in the tabs object.
-- `newLayerFields` (line 201): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).
-- `groupOf` (line 229): the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ...
-- `isTemplateLayer` (line 237): recognise template roles independently of the layer's visibility.
-- `letterName` (line 242): convert a template index to its alphabetic layer label.
-- `nextTemplateLetter` (line 249): The lowest letter not held by a template layer that still exists.
-- `layerLabel` (line 257): choose the displayed layer number or template letter.
-- `layerName` (line 267): the name the layer strip shows beside a layer's number: its own name, a container's figure name, its group's name, its title, else its Draw object's name or ...
-- `checkDepth` (line 285): throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure.
-- `upgradeFigureV1` (line 305): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.
-- `outputsNails` (line 337): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.
-- `isRecord` (line 360): true for a plain object (not null and not a list).
-- `isNumber` (line 365): true for a finite number (not NaN, not Infinity).
-- `wedgeIsSound` (line 372): true when a wedge layer is a sealed container holding one Circular Parabola (or Multi) that draws one of its own sectors, with a family number and a centre.
-- `transformProblems` (line 385): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.
-- `checkFigureFormat` (line 405): every problem found in a figure's data, as sentences (empty when sound).
+- `createEmptyFigure` (line 115): A new, empty figure.
+- `snapshotOfFigure` (line 138): The figure as text, for telling whether it changed since it was last saved or opened.
+- `rootFigureOf` (line 147): the outermost figure, with every open editor's figure written into the container it came from.
+- `hasUnsavedChanges` (line 163): True when closing this figure subtab would lose work.
+- `nextUntitledName` (line 174): Smallest "Untitled N" not used by an open figure tab.
+- `nextFigureTabId` (line 189): Smallest "tab-figure-N" id not used in the tabs object.
+- `newLayerFields` (line 202): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).
+- `groupOf` (line 230): the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ...
+- `isTemplateLayer` (line 238): recognise template roles independently of the layer's visibility.
+- `letterName` (line 243): convert a template index to its alphabetic layer label.
+- `nextTemplateLetter` (line 250): The lowest letter not held by a template layer that still exists.
+- `layerLabel` (line 258): choose the displayed layer number or template letter.
+- `layerName` (line 268): the name the layer strip shows beside a layer's number: its own name, a container's figure name, its group's name, its title, else its Draw object's name or ...
+- `checkDepth` (line 286): throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure.
+- `upgradeFigureV1` (line 306): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.
+- `outputsNails` (line 338): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.
+- `isRecord` (line 361): true for a plain object (not null and not a list).
+- `isNumber` (line 366): true for a finite number (not NaN, not Infinity).
+- `wedgeIsSound` (line 373): true when a wedge layer is a sealed container holding one Circular Parabola (or Multi) that draws one of its own sectors, with a family number and a centre.
+- `transformProblems` (line 386): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.
+- `checkFigureFormat` (line 406): every problem found in a figure's data, as sentences (empty when sound).
 
 ## ui/figures/figureNailPreview.js
 
@@ -1064,19 +1079,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pointAtLength` (line 206): interpolate along the polyline by cumulative distance.
 - `layerTransform` (line 219): The transform of layer number i of the figure, or null.
 - `nailNumberOf` (line 234): the nail number of an anchored point on its arm (the nearest).
-- `isNailPoint` (line 242): true when an anchored point was made on a nail of its arm (a click on a nail, a weld at a nail, a slide to a nail), false when it is at some other place on t...
-- `drawnFraction` (line 255): the fraction of the arm at which an anchored point is drawn and welded.
-- `addAnchoredPoint` (line 263): keep an arm fraction so the point follows changes to the arm.
-- `addBoxPoint` (line 286): a point on a container's box (C-weld).
-- `addHandlePoint` (line 295): tie a persistent point number to a layer handle.
-- `deletePoint` (line 313): Removes the point.
-- `magicDivisions` (line 352): the object's divisions setting, or 1 for none.
-- `syncMagicPoints` (line 361): makes the layer's magic points match its divisions setting.
-- `syncBoxMagic` (line 389): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).
-- `magicSpot` (line 410): where a magic point is now, in canvas space, or null if its side is gone.
-- `refreshPoints` (line 419): recompute anchored point positions after a layer or transform changes.
-- `lostWeldSentence` (line 502): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.
-- `drawFigurePoints` (line 527): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
+- `fractionAfterStepsChange` (line 250): where an anchored point goes when its arm's Steps change (worklist 27), as a fraction of the arm, or null when it stays where it is.
+- `addAnchoredPoint` (line 274): keep an arm fraction so the point follows changes to the arm.
+- `addBoxPoint` (line 296): a point on a container's box (C-weld).
+- `addHandlePoint` (line 305): tie a persistent point number to a layer handle.
+- `deletePoint` (line 323): Removes the point.
+- `magicDivisions` (line 362): the object's divisions setting, or 1 for none.
+- `syncMagicPoints` (line 371): makes the layer's magic points match its divisions setting.
+- `syncBoxMagic` (line 399): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).
+- `magicSpot` (line 420): where a magic point is now, in canvas space, or null if its side is gone.
+- `refreshPoints` (line 429): recompute anchored point positions after a layer or transform changes.
+- `lostWeldSentence` (line 524): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.
+- `drawFigurePoints` (line 549): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
 
 ## ui/figures/figureSaveDialog.js
 
@@ -1175,45 +1189,45 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `findHandleIndex` (line 89): the index in params.points whose object-space position is pt, or -1.
 - `straightArm` (line 100): the straight arm an anchored point sits on, or null (a ring or curve, or a point that is not anchored).
 - `memberHandle` (line 112): the handle of the point's object that sits on the point, or -1.
-- `indicesAt` (line 129): the indices of every handle sitting at a spot (a corner shared by two arms is two handles at one spot).
-- `weldSpotsOnLayer` (line 141): the spots (object space) where a weld sits on this layer: each weld member on the layer, at its handle or at the end of its arm.
-- `handlesMovedWith` (line 158): the handles that move with handle j.
-- `writeTargets` (line 170): THE ONLY place a handle is written.
-- `armHolds` (line 208): what already holds the ends and the middle of a straight arm.
-- `bendPlan` (line 257): how to bend a straight arm so its nail i lands on the canvas spot at.
-- `planPlace` (line 293): the handle targets that put a point on the canvas spot (x, y).
-- `magicTargets` (line 310): a drag on a magic point translates its side: the side's two corners move by the drag, so the side keeps its length and angle (19 December, worklist item 1).
-- `weldedSpots` (line 336): every welded point's spot now.
-- `snapshotWeldMembers` (line 355): the spot of every welded point on one layer, or on each of a list of layers, taken before a change.
-- `attachedToFrame` (line 384): a layer welded to a frame (a template) by any point.
-- `frameMates` (line 395): the other layers that share a weld with this layer and are frames (sealed templates).
-- `followAnchorPair` (line 411): a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap).
-- `rideDelta` (line 429): the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize.
-- `weldMovesContainer` (line 448): true when a weld from outside may move this container: its weld target is translate or full.
-- `buildModel` (line 456): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 481): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...
-- `weldsBox` (line 494): true when point n shares a weld with a point on a container's box.
-- `settle` (line 501): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).
-- `settleAndRecord` (line 604): settle, and return the weld keys that this change broke (not broken before it).
-- `translateWholeLayer` (line 616): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.
-- `carryFrameFollowers` (line 627): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...
-- `propagateAfterChange` (line 656): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 672): taken before a drag step moves anything.
-- `followOrStop` (line 682): the change has been made; the welds follow.
-- `weldDragStep` (line 693): one step of a drag on the weld n (the weld disc).
-- `movesAsWhole` (line 731): when a drag on a weld moves this welded layer as a whole.
-- `declaresWhole` (line 747): the object has its own rule in WHOLE_RULE.
-- `weldGrabMember` (line 759): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
-- `handlesAtPoint` (line 775): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 793): puts the point n on nail i of its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 816): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 826): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 836): in words, why nail i of the arm cannot bend, or "" if it can.
-- `heldElsewhere` (line 852): true if the point's layer has a welded point in some other weld than the point's own.
-- `handleCanvasDelta` (line 867): how far a handle moved on the canvas, from its object-space place before a step to after it.
-- `trialState` (line 880): / restoreTrial(tabState, state): copy and put back what a move can change.
-- `restoreTrial` (line 891): puts the figure back as trialState took it, before the next way of joining is tried.
-- `moveDiscOnto` (line 916): a right-click join moves the joining point onto the spot (x, y).
+- `indicesAt` (line 128): the indices of every handle sitting at a spot (a corner shared by two arms is two handles at one spot).
+- `weldSpotsOnLayer` (line 140): the spots (object space) where a weld sits on this layer: each weld member on the layer, at its handle or at the end of its arm.
+- `handlesMovedWith` (line 157): the handles that move with handle j.
+- `writeTargets` (line 169): THE ONLY place a handle is written.
+- `armHolds` (line 207): what already holds the ends and the middle of a straight arm.
+- `bendPlan` (line 255): how to bend a straight arm so its nail i lands on the canvas spot at.
+- `planPlace` (line 291): the handle targets that put a point on the canvas spot (x, y).
+- `magicTargets` (line 308): a drag on a magic point translates its side: the side's two corners move by the drag, so the side keeps its length and angle (19 December, worklist item 1).
+- `weldedSpots` (line 334): every welded point's spot now.
+- `snapshotWeldMembers` (line 353): the spot of every welded point on one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 382): a layer welded to a frame (a template) by any point.
+- `frameMates` (line 393): the other layers that share a weld with this layer and are frames (sealed templates).
+- `followAnchorPair` (line 409): a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap).
+- `rideDelta` (line 427): the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize.
+- `weldMovesContainer` (line 446): true when a weld from outside may move this container: its weld target is translate or full.
+- `buildModel` (line 454): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 479): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...
+- `weldsBox` (line 492): true when point n shares a weld with a point on a container's box.
+- `settle` (line 499): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).
+- `settleAndRecord` (line 602): settle, and return the weld keys that this change broke (not broken before it).
+- `translateWholeLayer` (line 614): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.
+- `carryFrameFollowers` (line 625): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...
+- `propagateAfterChange` (line 654): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 670): taken before a drag step moves anything.
+- `followOrStop` (line 680): the change has been made; the welds follow.
+- `weldDragStep` (line 691): one step of a drag on the weld n (the weld disc).
+- `movesAsWhole` (line 729): when a drag on a weld moves this welded layer as a whole.
+- `declaresWhole` (line 745): the object has its own rule in WHOLE_RULE.
+- `weldGrabMember` (line 757): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
+- `handlesAtPoint` (line 773): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 791): puts the point n on nail i of its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 813): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 823): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 833): in words, why nail i of the arm cannot bend, or "" if it can.
+- `heldElsewhere` (line 849): true if the point's layer has a welded point in some other weld than the point's own.
+- `handleCanvasDelta` (line 864): how far a handle moved on the canvas, from its object-space place before a step to after it.
+- `trialState` (line 877): / restoreTrial(tabState, state): copy and put back what a move can change.
+- `restoreTrial` (line 888): puts the figure back as trialState took it, before the next way of joining is tried.
+- `moveDiscOnto` (line 913): a right-click join moves the joining point onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
@@ -1274,26 +1288,26 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `updateSaveKey` (line 386): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
 - `setSeePoints` (line 407): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
 - `switchToCategories` (line 423): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 464): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 503): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 532): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `switchToFigureTab` (line 468): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 507): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 536): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
-- `saveFigureTab` (line 76): Save.
-- `libraryOf` (line 91): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".
-- `saveFigureTo` (line 99): one save into a library, asking before a file of that name is replaced.
-- `saveFigureAs` (line 110): Asks for a category and a name (the Save As dialog), then saves.
-- `templateCategories` (line 134): the template catalog's categories (folders), for the Save As list.
-- `storeRectanglePairs` (line 154): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.
-- `sendSave` (line 165): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.
-- `writeFigureThumbnail` (line 242): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
-- `openSavedFigure` (line 281): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
-- `ensureFigureThumbnail` (line 361): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
-- `isSavedFigure` (line 378): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
-- `copyFigureTab` (line 390): Copy Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledName),...
-- `resetFigureTab` (line 420): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
-- `archiveFigureTab` (line 462): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
+- `saveFigureTab` (line 77): Save.
+- `libraryOf` (line 92): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".
+- `saveFigureTo` (line 100): one save into a library, asking before a file of that name is replaced.
+- `saveFigureAs` (line 111): Asks for a category and a name (the Save As dialog), then saves.
+- `templateCategories` (line 135): the template catalog's categories (folders), for the Save As list.
+- `storeRectanglePairs` (line 155): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.
+- `sendSave` (line 166): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.
+- `writeFigureThumbnail` (line 243): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
+- `openSavedFigure` (line 282): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
+- `ensureFigureThumbnail` (line 363): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
+- `isSavedFigure` (line 380): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
+- `copyFigureTab` (line 392): Copy Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledName),...
+- `resetFigureTab` (line 422): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
+- `archiveFigureTab` (line 464): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
 
 ## ui/figures/figuresState.js
 

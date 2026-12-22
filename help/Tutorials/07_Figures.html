@@ -41,7 +41,7 @@ order: each builds on the one before.</p><p>Help &gt; Design &gt; Tabs &gt; Figu
 </ul>
 
 <h2>7.1 The figure data model</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureModel.js (<code>createEmptyFigure</code>, <code>newLayerFields</code>, <code>upgradeFigureV1</code>, <code>snapshotOfFigure</code>, <code>hasUnsavedChanges</code>, <code>checkFigureFormat</code>); docs/FIGURE_FORMAT_V1.md.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureModel.js (<code>createEmptyFigure</code>, <code>newLayerFields</code>, <code>upgradeFigureV1</code>, <code>snapshotOfFigure</code>, <code>hasUnsavedChanges</code>, <code>checkFigureFormat</code>), whose header lists every field of the file.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A figure is plain data in <code>uiState.figures.tabs[tabId].figure</code>: name and category; <code>layers</code> (each with its registry id,
 a permanent lid such as L1, objectVersion, role, includeInOutput, visible, params and transform, and for a template layer the
 letter it shows in the strip, a, b ...); <code>points</code> (green points and the members of welds, each
@@ -51,7 +51,7 @@ a deleted layer stays as a marked entry. The working objects that draw each laye
 data. <code>snapshotOfFigure</code> and <code>hasUnsavedChanges</code> compare against the last save; <code>checkFigureFormat</code> lists any problems when a
 file is opened.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console on a figure: <code>uiState.figures.tabs[uiState.figures.activeSubtab].figure</code>.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Save a small figure and read its .json beside docs/FIGURE_FORMAT_V1.md, field by field.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Save a small figure and read its .json beside the field list in the header of ui/figures/figureModel.js, field by field.</p></div>
 
 <h2>7.2 Inserting layers</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figureLayers.js (<code>insertLayer</code>, <code>offsetParams</code>, <code>listInsertableObjects</code>, <code>insertableGroups</code>, <code>wireInstance</code>, <code>rebuildInstances</code>); ui/figures/figuresNav.js (<code>addCaptionTools</code>, <code>updateFigureButtons</code>); ui/figures/figureInsertPanel.js (<code>openInsertPanel</code>); ui/menuManager.js (pull-offs).</p></div>

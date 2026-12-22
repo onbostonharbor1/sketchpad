@@ -11,7 +11,7 @@
      { kind: "draw", id: "<registry key>", lid: "L1", objectVersion: 1,
        role: "stitch", includeInOutput: true, visible: true,
        color: "#rrggbb", params: {...}, transform: { angle, tx, ty } }
-   (figureModel.js lists every field; docs/FIGURE_FORMAT_V1.md the rules.)
+   (figureModel.js lists every field and the rules.)
 
    transform moves and turns the whole layer (Phase 7b, figureCentroid.js).
    The object keeps drawing in its own coordinates; drawLine maps them to the

@@ -3,11 +3,9 @@
     "Index"
   ],
   "BuildDocs": [
-    "Architecture-Rethink",
     "BUILD_CHANGES",
     "CHECKING_GUIDE",
     "DECISIONS",
-    "FIGURE_FORMAT_V1",
     "FIGURE_SOLVER",
     "Figures-code",
     "FUNCTIONS_BY_FILE",
@@ -17,12 +15,6 @@
     "NOTE_crossing-welds",
     "PARAMETRICS",
     "registryNames",
-    "Rethink-From-Scratch",
-    "Sketchpad-Then-and-Next",
-    "Sketchpad-V2-Detailed-Specification",
-    "Sketchpad-V2-Functional-Specification-RevB",
-    "Sketchpad-V2-Functional-Specification",
-    "TIERS",
     "USER_MANUAL"
   ],
   "draw": [
