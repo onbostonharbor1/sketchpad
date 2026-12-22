@@ -12,8 +12,9 @@
        rectangle a parallelogram; the frame follows the layer when the
        layer is moved (13 December, item 5: a template is an ordinary
        object, with no frame exception)
-     - TP3: each side has its own number of points; a weld keeps its
-       fraction when the number changes; the template shapes as guides
+     - TP3: each side has its own number of points; when the number changes a
+       weld on a nail goes to the nearest new nail (worklist 27, 22 December)
+       and a point between nails keeps its place; the template shapes as guides
        are never welded to; a dragged handle jumps to a template point;
        two templates are not welded together
      - TP4: a template never joins a set of layers
@@ -184,12 +185,15 @@ export async function run({ page, problems, newFigure }) {
     selectLayer(tab, line);
     t.mouseHeld = true;
     const r = weldAtClick(tab, 400, 250, 8);
-    const member = t.figure.welds[0]?.members.find((m) => m.layer === frame);
-    const before = member && structuredClone(pointByN(t.figure, member.n));
+    // a second point of side 1, at x = 445, between its nails (nails at 400 and 475)
+    const { addAnchoredPoint } = await import("/ui/figures/figurePoints.js");
+    const loose = addAnchoredPoint(t.figure, { layer: frame, arm: "side1", f: 0.65, x: 445, y: 250 });
+    const member = t.figure.welds[0].members.find((m) => m.layer === frame);
+    const frameSpot = () => ({ ...pointByN(t.figure, member.n) });
     t.instances[frame].params.steps = 7;
     redrawFigure(tab);
-    const after = member && pointByN(t.figure, member.n);
-    out.weldKept = !!(before && after && Math.abs(before.x - after.x) < 1e-6 && Math.abs(before.y - after.y) < 1e-6);
+    out.onNail  = frameSpot();       // was at x = 400, nail 2 of 4: nearest of 7 is nail 4, x = 250 + 300 * 4 / 7
+    out.between = { x: loose.x, y: loose.y };
     out.r = r;
     // snapping near a corner of the frame
     const s = snapToTemplates(t, line, { x: 253, y: 452 });
@@ -213,7 +217,8 @@ export async function run({ page, problems, newFigure }) {
     return out;
   });
   if (pts.sliders !== 1 || pts.side1 !== 4) say("TP3: the primary Rectangle shares a Steps slider across its four sides and side 1 four points: " + JSON.stringify(pts));
-  if (!pts.weldKept) say("TP3: a weld should keep its place when the side's number of points changes: " + JSON.stringify(pts));
+  if (!pts.onNail || Math.hypot(pts.onNail.x - (250 + 300 * 4 / 7), pts.onNail.y - 250) > 0.01) say("TP3: a weld on a nail should go to the nearest new nail: " + JSON.stringify(pts.onNail));
+  if (!pts.between || Math.hypot(pts.between.x - 445, pts.between.y - 250) > 0.01) say("TP3: a point between nails should keep its place: " + JSON.stringify(pts.between));
   if (!pts.snap || Math.hypot(pts.snap.x - 250, pts.snap.y - 450) > 0.01) say("TP3: a handle near the corner should jump to it: " + JSON.stringify(pts.snap));
   if (pts.guideRole !== "guide") say("TP3: Template... > Guides > Circle / Ellipse should insert a guide");
   if (pts.twoTemplates.some((m) => m === "ok")) say("TP3: two templates should not weld: " + JSON.stringify(pts.twoTemplates));

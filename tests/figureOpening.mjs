@@ -108,6 +108,7 @@ try {
   await openFigure(CONTAINER, "aContainer", 1);
   await page.unrouteAll();
   await page.reload({ waitUntil: "networkidle" });
+  await page.click("#figures-tab");                  // a reload starts on Home
   await openFigure(CONTAINER, "aContainer", 1);
   assert.deepEqual(messages, []);
 

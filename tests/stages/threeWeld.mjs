@@ -1,16 +1,23 @@
 /* tests/stages/threeWeld.mjs
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- threeWeld).
-   Worklist item 1 (19 December): a weld of three objects (two templates from
-   test20 and a line) stays together when only one template is unsealed and the
+   Worklist item 1 (19 December): a weld of three objects (two templates and
+   a line) stays together when only one template is unsealed and the
    line's midpoint is dragged. A template is just an organization when unsealed.
    Checks: no error, the weld's members stay on one spot, both templates move by
    the same amount. Starts and ends on the Figures tab.
+   The two templates come from the stage's own file, fixtures/threeWeldTemplate.json,
+   not from templates/: a saved template of Barry's changes when he saves it, or
+   when its objects change (Build 515 took Spacing out of the Astroid, and the old
+   test20.json then had its weld apart).
    ------------------------------------------------------------ */
 
 export const title = "Three-object weld stays together after one template is unsealed (worklist item 1)";
 
-import { pickTemplate, catalogOption } from "./figurePickers.mjs";
+import fs from "node:fs";
+import { pickTemplate } from "./figurePickers.mjs";
+
+const FIXTURE = new URL("./fixtures/threeWeldTemplate.json", import.meta.url);
 
 /* run: t is { page, problems, newFigure } from the runner. */
 export async function run({ page, problems, newFigure }) {
@@ -18,12 +25,13 @@ export async function run({ page, problems, newFigure }) {
   const say = (msg) => issues.push("threeWeld " + msg);
 
   await newFigure();
-  const option = await catalogOption(page, "test", "test20.json");
-  if (!option) { say("templates/test/test20.json is not in the catalog"); }
-  else {
+  // The page asks for templates/test/threeWeld.json, which is not on disk: the fixture answers.
+  const asked = "**/templates/test/threeWeld.json";
+  await page.route(asked, (route) => route.fulfill({ contentType: "application/json", body: fs.readFileSync(FIXTURE, "utf8") }));
+  {
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await pickTemplate(page, option);
+    await pickTemplate(page, "tpl:test/threeWeld.json");
     await page.waitForTimeout(400);
     await page.click("#figureInsert_drawLine");          // the Line key (a picture since Build 503)
     await page.waitForTimeout(400);
@@ -94,6 +102,7 @@ export async function run({ page, problems, newFigure }) {
     }
   }
 
+  await page.unroute(asked);
   for (const i of issues) problems.push("[threeWeld] " + i);
 }
 

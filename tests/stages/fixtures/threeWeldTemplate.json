@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "threeWeld",
+  "category": "test",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 3,
+  "points": [
+    {
+      "n": 1,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "ring",
+      "f": 0.75638,
+      "x": 295.00020486280283,
+      "y": 150.2800190456857,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 2,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "ring",
+      "f": 0.75,
+      "x": 295.0000199687345,
+      "y": 150.28003908487065,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "astroid",
+      "lid": "L1",
+      "objectVersion": 2,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "midpoint": {
+          "x": 300,
+          "y": 300
+        },
+        "size": 155,
+        "steps": 120,
+        "outline": true,
+        "stitch": "chords",
+        "skip": 36,
+        "factor": 2,
+        "color": "#0044cc",
+        "points": [
+          {
+            "x": 300,
+            "y": 300
+          },
+          {
+            "x": 455,
+            "y": 300
+          }
+        ],
+        "lineWidth": 1
+      },
+      "transform": {
+        "angle": 0,
+        "tx": -5,
+        "ty": -8.502721235220385,
+        "scale": 1,
+        "m": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1.0950090707840678
+        }
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "inEllipse",
+      "lid": "L2",
+      "objectVersion": 2,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#2471a3",
+      "params": {
+        "midpoint": {
+          "x": 300,
+          "y": 150
+        },
+        "color": "#00ff00",
+        "ellipse": {
+          "a": 500,
+          "b": 190
+        },
+        "numNodes": 120,
+        "chordLength": 20,
+        "startSkip": 0,
+        "endSkip": 0,
+        "withinCirc": 1,
+        "points": [
+          {
+            "x": 300,
+            "y": 150
+          }
+        ],
+        "rotate": 0,
+        "lineWidth": 1,
+        "ellipse_b": 190
+      },
+      "transform": {
+        "angle": 0,
+        "tx": -4.999980031266375,
+        "ty": 52.5615905357092,
+        "scale": 1,
+        "m": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1.776699064530208
+        }
+      }
+    }
+  ],
+  "drawOrder": [
+    1,
+    0
+  ],
+  "activeLayer": 1,
+  "welds": [
+    {
+      "members": [
+        {
+          "layer": 0,
+          "n": 1
+        },
+        {
+          "layer": 1,
+          "n": 2
+        }
+      ]
+    }
+  ]
+}

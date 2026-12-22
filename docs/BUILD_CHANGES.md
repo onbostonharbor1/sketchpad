@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 520
+
+- Figures: with a figure open, going to another tab and back and then to Categories showed "Loading categories..." for good (the guard added in Build 516 dropped the load and never asked again; `figuresDisplay.js` now sets `needsUpdate`).
+- Figures: a layer that throws in its draw is again left out while the others draw; Build 519 had made every redraw ask every layer for its lines, outside the catch (`figurePoints.js`).
+- Tests: threeWeld uses its own template (tests/stages/fixtures/) instead of templates/test/test20.json; TP3 expects a weld on a nail to follow Steps (W8) and a point between nails to stay; test:opening goes back to Figures after its last reload; test:workspace compares the To Do list with home/checklist.md; build519 covers the Categories case.
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 519
 
 - Figures: a saved figure opens with no " *" on its subtab (the first draw marked it before the saved copy was taken; `openSavedFigure` now updates the mark afterwards). (worklist 25, H19)

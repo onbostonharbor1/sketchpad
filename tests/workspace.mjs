@@ -25,6 +25,7 @@
    ============================================================ */
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { chromium } from "playwright";
 
 const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
@@ -66,8 +67,12 @@ try {
 
   // 1. Home > To Do
   await subtab("To Do");
-  await page.locator("#homeChecklistList").getByText(/Thumbnail preview size/).first().waitFor({ state: "attached" });
-  assert.ok(await page.locator("#homeChecklistList input[type=checkbox]").count() >= 20);
+  // Compared with the file itself: Barry adds and removes checklist lines.
+  const lines = fs.readFileSync(import.meta.dirname + "/../home/checklist.md", "utf8").split("\n")
+    .filter((line) => /^\s*- \[[ xX]\] /.test(line));
+  const boxes = page.locator("#homeChecklistList input[type=checkbox]");
+  await boxes.first().waitFor({ state: "attached" });
+  assert.equal(await boxes.count(), lines.length);
   console.log("ok   Home shows the acceptance list");
 
   // 2. Settings and the hover preview

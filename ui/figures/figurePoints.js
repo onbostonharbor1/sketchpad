@@ -435,6 +435,7 @@ export function refreshPoints(tabState) {
   // The Steps of every arm at the last refresh, kept while the figure is open (not saved), so a change of Steps
   // can be told from a change of shape (fractionAfterStepsChange).
   const previousSteps = tabState.armSteps || {};
+  const currentSteps  = {};     // filled below, only from the arms that carry a point
 
   figure.layers.forEach((layer, i) => syncMagicPoints(figure, i, instances[i]));
 
@@ -484,6 +485,7 @@ export function refreshPoints(tabState) {
     // An anchored point: its arm, as the object is shaped right now.
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
+    currentSteps[p.layer + ":" + p.arm] = arm.steps;
 
     // A point on a nail follows a change of Steps to the nearest nail; any other keeps its place (worklist 27).
     const movedTo = fractionAfterStepsChange(tabState, p, arm, previousSteps[p.layer + ":" + p.arm], xform);
@@ -498,10 +500,6 @@ export function refreshPoints(tabState) {
     p.y = pt.y;
   }
 
-  const currentSteps = {};
-  instances.forEach((instance, i) => {
-    for (const arm of armsOf(instance)) currentSteps[i + ":" + arm.id] = arm.steps;
-  });
   tabState.armSteps = currentSteps;
 
   const lost = [];                     // one sentence per weld that loses a point

@@ -7,6 +7,7 @@
      27  a weld on a nail goes to the nearest nail when Steps change (made with the
          mouse, so it is a crossing weld a little off the nail); a weld at a crossing
          keeps its place; Steps back returns it; Ctrl+Z undoes the change
+   And: Figures with a figure open, another tab, back, Categories shows the list (22 December).
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
@@ -98,6 +99,15 @@ export async function run({ page, problems, newFigure }) {
   await page.waitForTimeout(400);
   const undone = await members();
   if (undone.some((m) => Math.hypot(m.x - wanted.x, m.y - wanted.y) > 1)) say("Ctrl+Z did not put the weld back on nail 5: " + JSON.stringify(undone));
+
+  // Leave Figures with a figure open, come back, then Categories: the list, not "Loading categories...".
+  await page.click("#home-tab");
+  await page.waitForTimeout(500);
+  await page.click("#figures-tab");
+  await page.waitForTimeout(1200);
+  await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+  await page.waitForTimeout(1200);
+  if (!await page.locator("#text #categories").count()) say("Categories after a tab round trip does not show the list");
 
   if (issues.length) issues.forEach((m) => problems.push(m));
   console.log(issues.length ? issues.join("\n") : "build519 OK");
