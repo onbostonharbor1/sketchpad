@@ -874,22 +874,22 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureCentroid.js
 
-- `groupMembers` (line 141): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
-- `anySealed` (line 164): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
-- `welded` (line 169): the layers joined to layer index by welds, directly or through other layers (not index).
-- `toggleGroupLayer` (line 188): Ctrl+click on layer i's number (figureLayerPanel.js).
-- `geometry` (line 211): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `canvasBoundsOf` (line 256): the box, square to the canvas, around the turned bounds of every layer in members.
-- `centreOfLayers` (line 277): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
-- `newBoundsBox` (line 294): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 299): the geometry object, with the middles of the four sides added.
-- `sideAt` (line 308): the index of the side square within reach of (x, y), or -1 (TP1).
-- `cornerAt` (line 314): the index of the box corner within reach of (x, y), or -1.
-- `centroidHit` (line 325): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 345): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 420): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 450): Starts listening.
-- `deactivateCentroid` (line 636): Removes all four listeners with one abort.
+- `groupMembers` (line 140): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
+- `anySealed` (line 163): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
+- `welded` (line 168): the layers joined to layer index by welds, directly or through other layers (not index).
+- `toggleGroupLayer` (line 187): Ctrl+click on layer i's number (figureLayerPanel.js).
+- `geometry` (line 210): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `canvasBoundsOf` (line 255): the box, square to the canvas, around the turned bounds of every layer in members.
+- `centreOfLayers` (line 276): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
+- `newBoundsBox` (line 293): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 298): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 307): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 313): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 324): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 344): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 419): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 449): Starts listening.
+- `deactivateCentroid` (line 630): Removes all four listeners with one abort.
 
 ## ui/figures/figureCompare.js
 
@@ -959,9 +959,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureLayerMenu.js
 
-- `getLayerMenuItems` (line 50): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
-- `renameLayerInStrip` (line 210): the layer's row in the strip becomes a text box holding its name.
-- `openLayerMenu` (line 244): opens the layer menu at anchor.
+- `getLayerMenuItems` (line 49): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
+- `renameLayerInStrip` (line 190): the layer's row in the strip becomes a text box holding its name.
+- `openLayerMenu` (line 224): opens the layer menu at anchor.
 
 ## ui/figures/figureLayerPanel.js
 
@@ -983,15 +983,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `rebuildInstances` (line 401): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
 - `offsetParams` (line 440): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
 - `selectLayer` (line 474): Makes a layer active (a click on its number in the strip).
-- `duplicateLayer` (line 512): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
-- `layersOfSet` (line 557): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
-- `copyOneLayer` (line 568): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
-- `deleteLayer` (line 612): Deletes the active layer.
-- `setLayerVisible` (line 653): The Show checkbox in the caption bar.
-- `toggleLayerLocked` (line 693): a locked layer cannot be edited, chosen for its handles or moved by welds.
-- `toggleLayerSealed` (line 708): a sealed template's shape is fixed; it moves only by its own sliders.
-- `toggleLayerInOutput` (line 722): whether a stitch layer's nails go into the nail image.
-- `convertRectangleToPolygon` (line 738): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
+- `duplicateLayer` (line 515): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
+- `layersOfSet` (line 559): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
+- `copyOneLayer` (line 570): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
+- `deleteLayer` (line 606): Deletes the active layer.
+- `setLayerVisible` (line 648): The Show checkbox in the caption bar.
+- `toggleLayerLocked` (line 688): a locked layer cannot be edited, chosen for its handles or moved by welds.
+- `toggleLayerSealed` (line 703): a sealed template's shape is fixed; it moves only by its own sliders.
+- `toggleLayerInOutput` (line 717): whether a stitch layer's nails go into the nail image.
+- `convertRectangleToPolygon` (line 733): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
 
 ## ui/figures/figureMagic.js
 
@@ -1024,7 +1024,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `outputsNails` (line 338): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.
 - `isRecord` (line 361): true for a plain object (not null and not a list).
 - `isNumber` (line 366): true for a finite number (not NaN, not Infinity).
-- `wedgeIsSound` (line 373): true when a wedge layer is a sealed container holding one Circular Parabola (or Multi) that draws one of its own sectors, with a family number and a centre.
+- `wedgeIsSound` (line 373): true when a wedge layer is a sealed container holding one Circular Parabola (or Multi) that draws one of its own sectors, in a group and with a centre.
 - `transformProblems` (line 386): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.
 - `checkFigureFormat` (line 406): every problem found in a figure's data, as sentences (empty when sound).
 
@@ -1127,8 +1127,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `isSealedTemplate` (line 47): true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...
 - `objectCentre` (line 54): the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).
 - `setSliderShown` (line 64): shows a translate value on its slider and readout after a turn or size has moved the layer.
-- `moveGroup` (line 78): a slider of a template group has changed.
-- `sealedControlsInfo` (line 109): the info object that buildParameterControls takes for a sealed template's three sliders.
+- `moveGroup` (line 79): a slider of a template group has changed.
+- `sealedControlsInfo` (line 110): the info object that buildParameterControls takes for a sealed template's three sliders.
 
 ## ui/figures/figureSolver.js
 
@@ -1137,10 +1137,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureTemplateCatalog.js
 
-- `loadTemplateCatalog` (line 60): [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
-- `saveAsTemplate` (line 83): Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.
-- `insertCatalogTemplate` (line 106): Copies the template's layers, points and welds into the figure as one template group (see the header).
-- `canInsertLayer` (line 207): true when a saved template's layer can be inserted here: a container with its figure in it, or an object the registry has (guides and artifacts are registere...
+- `loadTemplateCatalog` (line 59): [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
+- `saveAsTemplate` (line 82): Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.
+- `insertCatalogTemplate` (line 105): Copies the template's layers, points and welds into the figure as one template group (see the header).
+- `canInsertLayer` (line 196): true when a saved template's layer can be inserted here: a container with its figure in it, or an object the registry has (guides and artifacts are registere...
 
 ## ui/figures/figureTemplatePanel.js
 
@@ -1167,20 +1167,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `canUndo` (line 130): canUndo / canRedo: whether there is a step to take (the caption menu greys the items).
 - `canRedo` (line 134): check the current Figure's shared history for a redo step.
 - `putBack` (line 140): makes `figure` the subtab's figure and shows it, keeping the current name and category.
-- `undoFigure` (line 162): / redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.
-- `redoFigure` (line 168): restore the next Figure snapshot through the shared undo mechanism.
-- `activateUndoKeys` (line 182): / deactivateUndoKeys() Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).
-- `deactivateUndoKeys` (line 192): retain the tab teardown hook for the shared undo keyboard handler.
+- `undoFigure` (line 159): / redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.
+- `redoFigure` (line 165): restore the next Figure snapshot through the shared undo mechanism.
+- `activateUndoKeys` (line 179): / deactivateUndoKeys() Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).
+- `deactivateUndoKeys` (line 189): retain the tab teardown hook for the shared undo keyboard handler.
 
 ## ui/figures/figureWedges.js
 
-- `nextBreakupNumber` (line 49): the number for a new family of wedges: above every number the figure has given before (figure.nextBreakup) and above every family it still holds.
-- `makeWedges` (line 64): the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed container per node of each copy.
-- `appendWedges` (line 105): adds the wedge layers on top of the drawing order, all within the caller's one undo step, and notes the family number as used.
-- `siblings` (line 118): the layer indexes of the wedges of this wedge's family that can be changed (not deleted, not locked), from every copy.
-- `familySize` (line 129): how many wedges, not deleted, share this wedge's family number (locked ones count: they are still in the family).
-- `leaveFamily` (line 137): takes this wedge out of its family (worklist item 24): it gets a family number of its own, never used before, so changing its Color, Steps, Line width or siz...
-- `resizeWedges` (line 146): resizes every wedge of this wedge's family by factor, about the original centre (the pivot, in the parent's coordinates), wherever each wedge has been moved ...
+- `makeWedges` (line 41): the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed container per node of each copy.
+- `appendWedges` (line 83): adds the wedge layers on top of the drawing order, all within the caller's one undo step.
+- `wedgeSet` (line 95): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.
 
 ## ui/figures/figureWeldMarks.js
 

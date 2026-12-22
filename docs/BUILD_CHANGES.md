@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 525
+
+- Figures: the wedges of a Circular Parabola (or Multi) break apart form one group (`layer.group`), replacing the family number. Closed in the layer strip, the group row chooses every wedge and Color, Steps, Line width, Move, Scale and Rotate reach all of them, about the original centre; with the group open a wedge is chosen and changed alone. Delete layer on the group row deletes every wedge; on a lone wedge, that wedge (`wedgeSet`, `figureWedges.js`; `selectLayer`, `figureLayers.js`) (worklist item 38).
+- Figures: removed `wedge.source`, `nextBreakup`, `siblings`, `resizeWedges`, `familySize`, `leaveFamily` and the layer menu's Leave family. Saved figures that hold wedges need `group` and `wedge.pivot`; no compatibility is kept.
+- Not done in item 38: Inverse Star wedges stay as they were (each wedge is a group of two Parabolas, and a layer has one group number, so a second level needs a different design); wedge ends are not yet reachable by welds.
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 524
 
 - Figures: an inserted figure (container) now has Edge welds set to Translate by default (`insertContainer`, `figureLayers.js`).

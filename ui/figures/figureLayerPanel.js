@@ -99,7 +99,7 @@ export function renderLayerPanel(tabId) {
     // the group's layers are left out of the strip (they are still on the canvas and in the figure).
     // tabState.openGroups: the group numbers the user has opened (a view setting, kept for the session).
     tabState.openGroups = tabState.openGroups || [];
-    const isBreakGroup = (i) => !!figure.layers[i].breakApart && !!figure.layers[i].group;
+    const isBreakGroup = (i) => (!!figure.layers[i].breakApart || !!figure.layers[i].wedge) && !!figure.layers[i].group;
     const isGroupOpen  = (i) => tabState.openGroups.includes(figure.layers[i].group);
     const hiddenInGroup = (i) => isBreakGroup(i) && !isGroupOpen(i) && !firstOfGroup(i);
 
@@ -114,7 +114,7 @@ export function renderLayerPanel(tabId) {
       row.style.cssText =
         "display:flex; align-items:center; justify-content:" + (showNames ? "flex-start" : "center") +
         "; width:100%; padding:1px 4px; cursor:pointer;" +
-        (i === figure.activeLayer || (layer.group && layer.group === figure.layers[figure.activeLayer]?.group) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
+        (i === figure.activeLayer || (layer.group && !layer.wedge && layer.group === figure.layers[figure.activeLayer]?.group) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
          (tabState.groupLayers || []).includes(i) ? " background:rgba(0,0,0,0.09); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the

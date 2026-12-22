@@ -177,31 +177,22 @@ try {
   await page.locator("#figureComparison").waitFor({ state: "detached", timeout: 2000 });
   console.log("ok   Compare Figures opens, swaps and closes");
 
-  // 6. Family numbers
-  const families = await page.evaluate(async () => {
+  // 6. Groups (item 38, 22 December): each breakup is its own group of wedges.
+  const groups = await page.evaluate(async () => {
     const { insertLayer }     = await import("/ui/figures/figureLayers.js");
     const { breakApartLayer } = await import("/ui/figures/figureBreakApart.js");
-    const { nextBreakupNumber, siblings } = await import("/ui/figures/figureWedges.js");
     const tabId = uiState.figures.activeSubtab;
     const tabState = uiState.figures.tabs[tabId];
     const firstWedge = tabState.figure.layers.find((l) => l.wedge);
-    // The layer strip's Names key, twice: the strip is built again with wedges in it.
     document.querySelector('[aria-label="Names"]').click();
     document.querySelector('[aria-label="Names"]').click();
     insertLayer(tabId, "circularParabola");
     breakApartLayer(tabId);
     const secondWedge = tabState.figure.layers.at(-1);
-    const emptied = JSON.parse(JSON.stringify(tabState.figure));
-    emptied.layers = [];                                  // every wedge deleted: the counter still remembers
-    return {
-      first: firstWedge.wedge.source,
-      second: secondWedge.wedge.source,
-      next: nextBreakupNumber(emptied),
-      mixed: siblings(tabState.figure, firstWedge).includes(tabState.figure.layers.length - 1)
-    };
+    return { first: firstWedge.group, second: secondWedge.group };
   });
-  assert.ok(families.first < families.second && families.second < families.next && !families.mixed, JSON.stringify(families));
-  console.log("ok   each breakup is a new family, numbered above every number used before");
+  assert.ok(groups.first > 0 && groups.first < groups.second, JSON.stringify(groups));
+  console.log("ok   each breakup is a new group");
 
   assert.deepEqual(pageErrors, [], "page errors: " + pageErrors.join("; "));
   console.log("all passed");

@@ -72,7 +72,7 @@
      toggleLayerInOutput(tabId, index)
    ============================================================ */
 
-import { nextBreakupNumber } from "./figureWedges.js";
+import { wedgeSet } from "./figureWedges.js";
 import { uiState } from "/ui/uiState.js";
 import { checkDepth } from "./figureModel.js";
 import { debugLog } from "/ui/debugLog.js";
@@ -483,7 +483,11 @@ export function selectLayer(tabId, index) {
   tabState.centroidSelected = false;
   // A plain choice ends a set of layers (TP1, Ctrl+click); a catalog
   // template's layers are chosen together (TP6), so its box acts on all.
-  tabState.groupLayers = groupOf(figure, index).filter((i) => i !== index);
+  // The wedges of a break apart are chosen one at a time while their group is open in the strip; with it closed,
+  // the group's row chooses all of them (item 38, 22 December).
+  const layer = figure.layers[index];
+  const alone = layer && layer.wedge && (tabState.openGroups || []).includes(layer.group);
+  tabState.groupLayers = alone ? [] : groupOf(figure, index).filter((i) => i !== index);
 
   // drawOrder is not changed: redrawFigure() draws the active layer on top
   // (a view change).
@@ -504,8 +508,7 @@ export function selectLayer(tabId, index) {
    the original's group, not locked, and named "<name> copy". Its own
    green points come with it. Welds do not come with a copy, not even
    between copies. Locked and hidden layers (the chosen one too) are not
-   duplicated, and a note says which. A copied wedge starts a family of
-   its own; wedges of one family copied together share one new family.
+   duplicated, and a note says which. A copied wedge is a layer of its own, in no group.
    A template never joins a set. The copies become the chosen set, and
    the whole is one undo step.
    ============================================================ */
@@ -536,10 +539,9 @@ export function duplicateLayer(tabId) {
   }
 
   rememberForUndo(tabId);
-  const familyOf = new Map();       // a wedge family's number, to the new family its copies share
   const copies = [];
   for (const index of toCopy) {
-    copies.push(copyOneLayer(figure, index, familyOf));
+    copies.push(copyOneLayer(figure, index));
   }
 
   rebuildInstances(tabId);
@@ -563,9 +565,9 @@ export function layersOfSet(ts) {
 } // end layersOfSet
 
 
-/* copyOneLayer(figure, index, familyOf): the copy of layer index, pushed on top of the figure with its own
-   green points; returns the new layer's number. familyOf notes the new family given to each wedge family copied. */
-function copyOneLayer(figure, index, familyOf) {
+/* copyOneLayer(figure, index): the copy of layer index, pushed on top of the figure with its own
+   green points; returns the new layer's number. */
+function copyOneLayer(figure, index) {
   const layer = figure.layers[index];
   const copy = structuredClone(layer);
   const newIndex = figure.layers.length;
@@ -576,14 +578,6 @@ function copyOneLayer(figure, index, familyOf) {
   copy.visible = true;
   delete copy.group;
   delete copy.groupName;
-  if (copy.wedge) {
-    if (!familyOf.has(layer.wedge.source)) {
-      const family = nextBreakupNumber(figure);
-      familyOf.set(layer.wedge.source, family);
-      figure.nextBreakup = family + 1;
-    }
-    copy.wedge.source = familyOf.get(layer.wedge.source);
-  }
   if (isTemplateLayer(copy)) copy.letter = nextTemplateLetter(figure);
   copy.transform = translateTransform(copy.transform, INSERT_STEP(), INSERT_STEP());
   figure.layers.push(copy);
@@ -622,7 +616,8 @@ export function deleteLayer(tabId) {
   rememberForUndo(tabId);
 
   // A catalog template goes as a whole: all of its layers (TP6).
-  for (const li of groupOf(figure, index)) {
+  const doomed = figure.layers[index].wedge ? wedgeSet(ts, index) : groupOf(figure, index);   // a wedge goes alone unless its group is chosen
+  for (const li of doomed) {
     // Collect the numbers first: deletePoint changes figure.points.
     const numbers = figure.points.filter((p) => p.layer === li).map((p) => p.n);
     for (const n of numbers) deletePoint(figure, n);

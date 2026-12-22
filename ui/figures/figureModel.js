@@ -59,7 +59,7 @@
                       { kind: "container", id: "container", lid, role: "stitch",
                         includeInOutput, visible, color, params: {},
                         transform, sealed: true, figure: { ...a complete figure... } }
-                    A wedge stores its breakup number and original centre in the parent.
+                    A wedge stores its original centre in the parent (wedge.pivot); the wedges of one breakup share layer.group.
                     The catalog flag belongs to the saved Figure.
                     weldTarget: none (the default: only its own sliders move it), translate, or
                     full (move, turn and resize from two welds) (Barry, 17 December).
@@ -131,8 +131,8 @@ export function createEmptyFigure(name) {
 
 
 // Left out of a figure's snapshot, because none of them is a change to the drawing: activeLayer
-// (choosing a layer to look at), extent (worked out when drawn) and nextBreakup (the next wedge family's number).
-const NOT_A_CHANGE = ["activeLayer", "extent", "nextBreakup"];
+// (choosing a layer to look at) and extent (worked out when drawn).
+const NOT_A_CHANGE = ["activeLayer", "extent"];
 
 // The figure as text, for telling whether it changed since it was last saved or opened.
 export function snapshotOfFigure(figure) {
@@ -369,12 +369,12 @@ function isNumber(value) {
 
 
 /* wedgeIsSound: true when a wedge layer is a sealed container holding one Circular Parabola (or Multi)
-   that draws one of its own sectors, with a family number and a centre. */
+   that draws one of its own sectors, in a group and with a centre. */
 function wedgeIsSound(layer) {
   const piece = layer.figure?.layers?.[0];
   const sector = piece?.params?.sector;
   return layer.kind === "container" && layer.sealed === true
-      && Number.isSafeInteger(layer.wedge.source) && layer.wedge.source >= 0
+      && Number.isSafeInteger(layer.group) && layer.group > 0
       && isNumber(layer.wedge.pivot?.x) && isNumber(layer.wedge.pivot?.y)
       && layer.figure?.layers?.length === 1 && WEDGE_OBJECTS.includes(piece?.id)
       && Number.isInteger(sector) && sector >= 0 && sector < piece.params.numNodes;
@@ -417,8 +417,6 @@ export function checkFigureFormat(figure, depth = 0) {
   need(Number.isInteger(figure.nextPoint) && figure.nextPoint >= 1, "nextPoint is not a whole number");
   need(figure.nail && isNumber(figure.nail.diameter) && isNumber(figure.nail.clearance)
        && figure.nail.diameter > 0 && figure.nail.clearance >= 0, "nail is not { diameter, clearance } in millimetres");
-  need(figure.nextBreakup === undefined || (Number.isSafeInteger(figure.nextBreakup) && figure.nextBreakup > 0),
-       "nextBreakup is not a whole number above 0");
   if ("catalog" in figure) need(typeof figure.catalog === "boolean", "catalog is not true or false");
   if (!Array.isArray(figure.layers) || !Array.isArray(figure.points) || !Array.isArray(figure.drawOrder)) {
     problems.push("layers, points or drawOrder is not a list");

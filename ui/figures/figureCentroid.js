@@ -95,7 +95,6 @@
      mapLayers(tabId, starts, map, redraw)   one canvas map given to several layers
    ============================================================ */
 
-import { siblings } from "./figureWedges.js";
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
 import { uiState }            from "/ui/uiState.js";
 import { refreshInteractor }  from "/ui/interactor.js";
@@ -515,13 +514,8 @@ export function activateCentroid(tabId, redraw) {
     // A corner of the box (S41): the layer is resized by the ratio of the
     // mouse's distance from the centroid now to its distance at the press.
     if (g && !sealed && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
-      // A wedge (BA4) resizes with its whole family, about the family's original centre.
-      const layer  = ts.figure.layers[ts.figure.activeLayer];
-      const center = layer.wedge?.pivot || g.center;
+      const center = g.center;
       const starts = startsOf(ts);
-      if (layer.wedge) {
-        for (const i of siblings(ts.figure, layer)) starts.set(i, structuredClone(ts.figure.layers[i].transform));
-      }
       drag = {
         kind:   "size",
         starts,

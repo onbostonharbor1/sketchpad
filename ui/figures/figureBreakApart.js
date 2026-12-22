@@ -18,7 +18,7 @@ import { makeWedges, appendWedges } from "./figureWedges.js";
 import { redrawFigure } from "./figureDraw.js";
 import { hasBreakApart, breakApartPieces } from "/draw/breakApart.js";
 import { hasCentre, centreOf } from "/draw/centre.js";
-import { insertLayer } from "./figureLayers.js";
+import { insertLayer, selectLayer } from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { createOrJoinWeld } from "./figureWeldModel.js";
@@ -114,8 +114,8 @@ export function breakApartLayer(tabId) {
     if (wedges) {
       appendWedges(ts, wedges);
       addRadialGuide(tabId, ts, instance, layer);
-      debugLog(() => `Break apart ${tabId} layer ${index}: family ${wedges[0]?.wedge.source}, ${wedges.length} wedges`);
-      redrawFigure(tabId);
+      debugLog(() => `Break apart ${tabId} layer ${index}: group ${wedges[0]?.group}, ${wedges.length} wedges`);
+      selectLayer(tabId, ts.figure.layers.findIndex((l) => l.group === wedges[0].group));   // the group row: every wedge is chosen
       return;
     }
     const made = [];

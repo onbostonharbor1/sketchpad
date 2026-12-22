@@ -38,9 +38,9 @@ import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { redrawFigure }                    from "./figureDraw.js";
 import { commitArmedUndo, holdUndo }       from "./figureUndo.js";
 import { refreshInteractor }               from "/ui/interactor.js";
-import { siblings, resizeWedges }          from "./figureWedges.js";
+import { wedgeSet }                       from "./figureWedges.js";
 
-const WEDGE_SETTINGS = ["steps", "color", "lineWidth"];   // shared by every wedge of a family
+const WEDGE_SETTINGS = ["steps", "color", "lineWidth"];   // a wedge shows its object's settings; a chosen group changes them all
 
 /* isSealedTemplate(layer): true when the layer is a sealed template or a container (a container is
    sealed from outside, 17 December): it gets the three sliders in place of its own controls. */
@@ -74,8 +74,9 @@ function setSliderShown(key, value) {
 /* moveGroup(tabId, members, cur, parameters): a slider of a template group has changed. The change is worked out as
    one canvas map from the chosen layer's transform (cur.transform, as it was) to the slider values, and every layer
    of the group is given that map (mapLayers): a Move slider is a shift; Scale and Rotate keep the centre of the
-   whole group where it is. The Move sliders then show the chosen layer's new place. */
-function moveGroup(tabId, members, cur, parameters) {
+   whole group where it is (or about `centre`, when one is given: a wedge group turns and sizes about its pivot).
+   The Move sliders then show the chosen layer's new place. */
+function moveGroup(tabId, members, cur, parameters, centre = null) {
   const ts   = uiState.figures.tabs[tabId];
   const old  = cur.transform;
   const turn = parameters.rotate * Math.PI / 180;
@@ -86,10 +87,10 @@ function moveGroup(tabId, members, cur, parameters) {
   if (moved) {
     map = { a: 1, b: 0, c: 0, d: 1, e: parameters.translateX - (old.tx || 0), f: parameters.translateY - (old.ty || 0) };
   } else {
-    const centre = centreOfLayers(ts, members);
-    if (!centre) return;
+    const about = centre || centreOfLayers(ts, members);
+    if (!about) return;
     const L = linearOf({ angle: turn - (old.angle || 0), tx: 0, ty: 0, scale: size / (old.scale === undefined ? 1 : old.scale) });
-    map = mapAbout(centre.x, centre.y, L);
+    map = mapAbout(about.x, about.y, L);
   }
 
   const starts = new Map(members.map((i) => [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
@@ -137,7 +138,7 @@ export function sealedControlsInfo(tabId, layerIndex) {
     draw()   {}
   };
 
-  // A wedge (Barry, BA3) also shows its object's Steps, Color and Line width; they change every wedge of its family.
+  // A wedge (Barry, BA3) also shows its object's Steps, Color and Line width; they change this wedge, or every wedge when the group is chosen.
   if (layer.wedge) {
     const pieceParams = layer.figure.layers[0].params;
     for (const key of WEDGE_SETTINGS) {
@@ -157,24 +158,22 @@ export function sealedControlsInfo(tabId, layerIndex) {
         moveGroup(tabId, group, cur, parameters);
         return;
       }
-      // A wedge changes its whole family: the same settings, and a resize about the family's centre.
-      const changed  = cur.wedge ? siblings(ts.figure, cur) : layerIndex;
-      const snapshot = snapshotWeldMembers(ts.figure, changed);
+      // A wedge changes alone, or with every wedge of its group when the group row has chosen them (item 38).
       if (cur.wedge) {
-        for (const i of changed) {
+        const set = wedgeSet(ts, layerIndex);
+        for (const i of set) {
           const pieceParams = ts.figure.layers[i].figure.layers[0].params;
           for (const key of WEDGE_SETTINGS) pieceParams[key] = parameters[key];
         }
-        const resizeBy = (parameters.scale / 100) / (cur.transform.scale || 1);
-        if (Math.abs(resizeBy - 1) > 1e-9) {
-          resizeWedges(ts.figure, cur, resizeBy);
-          // Resizing about the family's centre moves this wedge too; the Move sliders follow.
-          parameters.translateX = cur.transform.tx;
-          parameters.translateY = cur.transform.ty;
-          setSliderShown("translateX", parameters.translateX);
-          setSliderShown("translateY", parameters.translateY);
+        if (set.length > 1) {
+          moveGroup(tabId, set, cur, parameters, cur.wedge.pivot);
+          redrawFigure(tabId);
+          refreshInteractor();
+          return;
         }
       }
+      const changed  = layerIndex;
+      const snapshot = snapshotWeldMembers(ts.figure, changed);
       const old    = cur.transform;
       const turn   = parameters.rotate * Math.PI / 180;
       const size   = parameters.scale / 100;

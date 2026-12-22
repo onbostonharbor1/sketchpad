@@ -42,7 +42,6 @@ import { weldOf }                         from "./figureWeldModel.js";
 import { redrawFigure }                   from "./figureDraw.js";
 import { rememberForUndo }                from "./figureUndo.js";
 import { renderLayerPanel }               from "./figureLayerPanel.js";
-import { familySize, leaveFamily }        from "./figureWedges.js";
 
 
 /* getLayerMenuItems: the layer menu's items for the active layer of a
@@ -123,24 +122,6 @@ export function getLayerMenuItems(tabId) {
     }
   };
 
-  // Leave family (20 December, worklist item 24): a wedge out of its family, so it can differ
-  // while the rest keep changing together. One undo step.
-  const leaveFamilyItem = {
-    label:    "Leave family",
-    disabled: !(layer && layer.wedge && familySize(figure, layer) > 1),
-    tooltip:  "Takes this wedge out of its family: its Color, Steps, Line width and size then change on their own, and the others no longer change it.",
-    onClick:  () => {
-      const ts = uiState.figures.tabs[tabId];
-      const l  = ts?.figure?.layers[ts.figure.activeLayer];
-      if (!l || !l.wedge || familySize(ts.figure, l) < 2) return;
-      rememberForUndo(tabId);
-      leaveFamily(ts.figure, l);
-      renderLayerPanel(tabId);
-      redrawFigure(tabId);
-      showWeldNotice("Layer " + layerLabel(ts.figure, ts.figure.activeLayer) + " left its family: it now changes on its own. Ctrl+Z puts it back.");
-    }
-  };
-
   // Sealed (15 December): the layer's shape cannot change; only its own
   // transform moves it. Shown in the strip as a square. Undoable.
   const sealedItem = {
@@ -162,7 +143,6 @@ export function getLayerMenuItems(tabId) {
     pinItem,
     rigidItem
   ];
-  if (layer && layer.wedge) items.push(leaveFamilyItem);
   if (isTemplateLayer(layer)) items.push(sealedItem);
   // A locked layer (20 December, Build 506): every item above is greyed out; it can still be
   // duplicated or unlocked.

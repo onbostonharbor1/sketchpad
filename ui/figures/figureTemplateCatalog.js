@@ -33,7 +33,6 @@
    (groupOf, the layers of one template group, is in figureModel.js.)
    ============================================================ */
 
-import { nextBreakupNumber } from "./figureWedges.js";
 import { checkDepth, upgradeFigureV1 } from "./figureModel.js";
 import { uiState }      from "/ui/uiState.js";
 import { manifest }     from "/ui/manifest.js";
@@ -145,7 +144,6 @@ export async function insertCatalogTemplate(tabId, category, path) {
   const hasGrid = figure.layers.some((l) => l && !l.deleted && l.id === "alignmentGrid");
   rememberForUndo(tabId);
   const mapped = new Map();
-  const families = new Map();      // a wedge family's number in the template -> its new number here
   holdUndo(tabId, () => {
     source.layers.forEach((layer, i) => {
       if (!layer || layer.deleted) return;
@@ -156,17 +154,8 @@ export async function insertCatalogTemplate(tabId, category, path) {
         const added = figure.layers[figure.layers.length - 1];
         if (layer.transform) added.transform = structuredClone(layer.transform);
         added.role = "template";
-        // A wedge keeps its family, under a number new to this figure, so it is not taken for one of
-        // this figure's own families.
-        if (layer.wedge) {
-          const oldNumber = layer.wedge.source;
-          if (!families.has(oldNumber)) {
-            const newNumber = nextBreakupNumber(figure);
-            families.set(oldNumber, newNumber);
-            figure.nextBreakup = newNumber + 1;
-          }
-          added.wedge = { ...structuredClone(layer.wedge), source: families.get(oldNumber) };
-        }
+        // A wedge keeps its pivot; the template's group number is given below, as for every layer.
+        if (layer.wedge) added.wedge = structuredClone(layer.wedge);
       } else {
         insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });
       }

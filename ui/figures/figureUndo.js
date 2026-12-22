@@ -141,9 +141,6 @@ function putBack(tabId, figure) {
   const tabState = uiState.figures.tabs[tabId];
   figure.name     = tabState.figure.name;
   figure.category = tabState.figure.category;
-  // Undo restores geometry without recycling an allocated breakup number.
-  if (tabState.figure.nextBreakup)
-    figure.nextBreakup = Math.max(figure.nextBreakup || 1, tabState.figure.nextBreakup);
   tabState.figure           = figure;
   tabState.selectedPoint    = null;     // what was selected may be gone
   tabState.centroidSelected = false;
