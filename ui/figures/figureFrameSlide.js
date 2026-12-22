@@ -104,8 +104,9 @@ export function applyFrameSlide(tabState, layerIndex, h, slide) {
   if (slide.frame === fw.frameMember.layer) {
     fw.frameMember.arm = slide.arm;
     fw.frameMember.f   = slide.f;
+    fw.frameMember.nail = false;      // a place on the frame, not a nail
   } else {
-    const fresh = addAnchoredPoint(figure, { layer: slide.frame, arm: slide.arm, f: slide.f, x: slide.x, y: slide.y });
+    const fresh = addAnchoredPoint(figure, { layer: slide.frame, arm: slide.arm, f: slide.f, x: slide.x, y: slide.y, nail: false });   // a place on the frame, not a nail
     createOrJoinWeld(figure, fw.mine.n, fresh.n);
     deletePoint(figure, fw.frameMember.n);        // takes it out of the weld too
   }

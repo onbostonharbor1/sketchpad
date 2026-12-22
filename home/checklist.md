@@ -9,6 +9,11 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [x] In Draw, type Line in the filter box, open the Line, go to Patterns and back: Draw's Categories box still says Line and only the Line group shows, and Patterns has its own empty box with every group. Clear Draw's box and every group comes back, and stays so after another trip to Patterns and back. (V4)
 - [x] In Draw, Figures and Gallery > Scripts open a few objects or figures, then go back to Categories: under the Commands button a plain heading Recent shows up to six of them, newest first, as pictures with no frame and no count. Click one: it opens. Type in the filter box: Recent does not change. There is no Recent frame among the category frames. In Figures, Recent shows only after you have opened a saved figure. (H5)
 - [x] Home > Help > Overview > Tabs > Keyboard and mouse: read the page against what the app does (space and drag in Draw, Ctrl+S, the mouse in Figures, the layer strip, the dialogs). Say what is missing or wrong. (H4)
+- [ ] In Draw, Figures and Gallery > Scripts type in a category list's filter box without hovering it: the × is visible and clickable; click it and the list returns to every item. (H13)
+- [ ] In Draw open a Polygon and an Ellipse. Drag a handle, then press an arrow key on a pressed handle: the tab label gets " *" each time, and loses it when saved. (H14)
+- [ ] In Figures make a new figure: its subtab has no " *". Insert a layer: " *" appears, with the dot. Save it: the mark goes. Ctrl+Z: it comes back. (H15)
+- [ ] Open a figure, go to another main tab and back to Figures: Recent is not in the figure's left column. Categories still shows Recent; so do Draw's and Gallery > Scripts' lists, and they show none inside an open object or script. (H16)
+- [ ] Home > Help > Design lists no Worklist and no Remaining Phases page, Help > Build Documents shows 21 documents, and the Checking guide is there with a Build 516 section. (H18)
 
 ## Changes to check: controls, macros and settings
 
@@ -26,6 +31,7 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [x] Figures Commands > Save as template... asks in the two-line form (a Category list with New category... and a Name line, headed Save as template), not in two prompt boxes. Utilities > Tools > Stuff > Create Category asks in the same form (a Library list, a Category name line, a Create button). Ctrl+S on an unsaved figure shows the same form. (H11)
 - [x] Right-click a layer's row anywhere (the end of the row, the name, the empty space beside the number): the layer menu opens, not the browser's. Right-click the eye or the padlock: the menu opens and the eye or lock does not change. (H12)
 - [ ] Compare Figures: lay a saved and an unsaved version over each other, see-through, including the figure on screen over its last save. Change the opacity and swap top and bottom; neither drawing changes. Close it: dragging still works afterwards. (BR2, UI9)
+- [ ] Insert a Rectangle and untick Rectangle (Rect.): it becomes a Polygon with Regular unticked. Drag one corner: only that corner moves. (H17)
 
 ## Changes to check: welds
 
@@ -42,6 +48,8 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [x] Drag a Line's end towards another Line's end: a dashed ring shows round the end it will weld to, before you let go. Hold Shift: the ring still shows. Let go: the ring goes, and the two ends are welded. Holding Alt when you let go does not stop the weld. (WR1)
 - [x] Weld a Line across a Parabola's arm, then lower the Parabola's Steps or trim it (Shorten, Truncate) until that nail is gone: a note names the layer that lost its point and the layers it was welded to. Ctrl+Z brings the weld back. (WP1)
 - [ ] Insert a Rectangle, untick Rect. and move a corner. The polygon keeps the rectangle's outline until that corner moves. Drag its centre: the midpoint follows. (R2)
+- [ ] Insert two Parabolas, right-click to weld a Line end or a handle on nail 5 of a Parabola with Steps 20. Select the Parabola and set Steps to 10: the weld and what is welded to it move to the nearest nail (nail 3 of 10) and Nails shows the cross there. Steps back to 20: it returns to nail 5. Click that nail: no second point. Ctrl+Z undoes the Steps change. A weld at a crossing keeps its place when Steps changes. (W8)
+- [ ] Tutorial 7, section 7.20 Practice: making welds: do its ten tasks in the app. Say which is unclear or does not behave as written. (T23)
 
 ## Changes to check: templates and frames
 
@@ -109,7 +117,7 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [ ] Work out the joined shapes algorithms. (S16)
 - [ ] Finish bringing pursuit into the draw registry: Pursuit (temp) is in Draw; the pursuit engine in the Ideabook scripts (pursuitEngine.js) is still to become a draw function. (S7)
 - [ ] Chords in Ellipse, part 2: Taper smooth, Spacing and Closest at were deleted on 21 December. If the inner curve still shows facets, crowd the chords locally opposite the start point (Rotation moves that place): one setting for how tight, one for how far it takes to return to normal, and the count does not change. (S32)
-- [ ] Go through /docs and get rid of what is obsolete (old PDFs, superseded notes, WORKLIST.md). Help > Build Documents is made from /docs, so it follows. (D1)
+- [ ] Go through /docs and get rid of what is obsolete (old PDFs, superseded notes). Help > Build Documents is made from /docs, so it follows. (D1)
 
 ## Later, and the decisions it waits on
 

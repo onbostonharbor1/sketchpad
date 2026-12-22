@@ -103,6 +103,9 @@ export async function loadFiguresCategories(catalog = false) {
     }
 
     if (request !== generation || uiState.activeTab !== "figures") return;
+    // A figure is showing (coming back to Figures from another tab restarts this load): the list is drawn
+    // when Categories is next shown. Drawing it now would put Recent into the figure's controls (worklist 19).
+    if (uiState.figures.activeSubtab !== "tab-categories") return;
     if (catalog && !categories.length) {
       document.getElementById("text").textContent = "Select Add to Catalog in Figures Commands and save a Figure to list it here.";
     } else if (categories.length === 0) {

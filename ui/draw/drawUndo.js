@@ -17,6 +17,8 @@
                        controls, kept when the redraw that follows
                        finds the params changed (drawRunner.js)
      Reset Parameters  one step (drawActions.js)
+   Every one of these also marks the subtab's label " *" (the book's
+   changed hook, ui/undo.js), so a handle drag marks a Polygon as a slider does.
 
    Putting a copy back: the params are refilled in place (the object
    and its arrays are kept, because the handle dragger holds the points
@@ -53,7 +55,8 @@ function drawBook(tabId) {
   return {
     holder:  info,
     copy:    () => structuredClone(info.drawRegistry.params),
-    putBack: (params) => putBack(tabId, params)
+    putBack: (params) => putBack(tabId, params),
+    changed: () => markTabDirty(tabId)     // any change to the object marks the subtab's label (worklist 17)
   };
 } // end drawBook
 

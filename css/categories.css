@@ -129,6 +129,19 @@
   border-radius: 5px;
 }
 
+/* The filter box's clear button (21 December): Chrome and Edge draw their own small x only while the pointer is
+   over the box or it has focus. Always shown while the box has text, and larger: a drawn x in the page's grey. */
+.category-filter::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4L16 16M16 4L4 16' stroke='%23495057' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 /* A marked card (Figures: a figure that is also in the Catalog): a cat's face at its corner (21 December; it was a small diamond) */
 .category-item-marked { position: relative; }
 .category-item-marked::after {

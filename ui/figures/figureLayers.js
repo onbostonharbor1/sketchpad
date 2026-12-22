@@ -720,6 +720,8 @@ export function toggleLayerInOutput(tabId, index) {
 /* convertRectangleToPolygon(tabId, index)
    18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four
    corners. Same corners, same layer number. It cannot go back to a rectangle.
+   21 December: its Regular box starts unticked, since the point of unticking Rect. is to drag one corner on
+   its own (a ticked Regular would move the whole polygon by a corner drag).
    Returns true if the layer was converted. */
 export function convertRectangleToPolygon(tabId, index) {
   const tabState = uiState.figures.tabs[tabId];
@@ -730,7 +732,8 @@ export function convertRectangleToPolygon(tabId, index) {
   // The polygon's other settings (outline, stitch, skip, factor) come from StringThing's defaults, as every
   // object's do (withStringThingDefaults, classes/classes.js). Without them the converted polygon drew nothing.
   layer.params = withStringThingDefaults({ points: structuredClone(old.points), sides: 4, steps: old.steps * 4,   // a polygon counts steps in all, a rectangle per side
-                   color: old.color, lineWidth: old.lineWidth, rectangular: false, square: old.square === true },   // the two boxes stay, greyed out
+                   color: old.color, lineWidth: old.lineWidth, rectangular: false, square: old.square === true,   // the two boxes stay, greyed out
+                   regular: false },
                    window.drawRegistry_polygon.controls);
   rebuildInstances(tabId);
   return true;

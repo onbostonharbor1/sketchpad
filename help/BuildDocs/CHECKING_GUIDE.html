@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 515 (sections "Build 507" to "Build 515" at the end). From now on each build adds its section in the same commit (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 516 (sections "Build 507" to "Build 516" at the end). From now on each build adds its section in the same commit (CLAUDE.md, Commit hygiene).</p>
 <h2>Build 505 review</h2>
 <ul><li><strong>UI8–UI10.</strong> Compare the two rows of tabs with Build 504. Check lighter command keys. Open Compare Figures, swap the drawings, press Escape and drag a handle. Click a slider number. Enter an off-step value, cancel with Escape, then enter a valid value. Undo should restore the original.</li><li><strong>WL3 and W7.</strong> Reset Weld tolerance to 0.5 px. A separation of 0.50 passes and 0.51 breaks. Check three points at 0, 0.3 and −0.3 px. The outer pair fails even though each is close to the first. Change Steps at a retained envelope point and check it stays at the same position.</li><li><strong>BA7.</strong> Compact layers changes the list presentation. Break apart two objects, undo and repeat the second. Save and reopen. Check the two families remain independent and new numbers keep increasing.</li><li><strong>QA2.</strong> Restart the service and check for a clean module load. Turn tracing on, open a saved Figure and inspect crossings before clicking one. Check that the trace names only the actual click. Turn tracing off.</li><li><strong>Ideabook.</strong> Open the source and Run script side by side. Check the outline, openings, number of repeated motifs and thread directions. Try Steps and size. Pay particular attention to photographed boards where the camera angle obscures nail placement.</li></ul>
 <h2>Version 1.1 review on chatgpt/sketchpad-improvements</h2>
@@ -408,5 +408,15 @@
 <p><strong>CAT2.</strong> Figures Commands &gt; Add to Catalog. <em>See:</em> the panel is built again and the button reads Remove from Catalog. Save: the figure is in Catalog and in Categories with a cat's face on its picture. Reopen: the button still reads Remove from Catalog. Remove and Save: the cat goes. Ctrl+Z undoes a click. With no figure, a template, or inside a container, the button is grey and hovering says why.</p>
 <p><strong>S32.</strong> The Taper smooth, Spacing and Closest at controls are gone (see H8). Chords in Ellipse part 2 is in To Do under To add.</p>
 <p>Known fault in Build 515, not yet fixed (worklist 21 December, item 19): in Figures, Recent stays in the left column after a figure is opened.</p>
+<h2>Build 516</h2>
+<p>Checked by Claude in the running app, one probe per change (no test suite was run); the steps are what to repeat by hand. Not run: a handle drag in Figures for the subtab mark, and the Rectangle to Polygon drag by hand beyond one corner.</p>
+<p><strong>H13.</strong> In Draw type in the filter box and leave the pointer off it. <em>See:</em> a × at the right end, visible. Click it. <em>See:</em> the text goes and the list returns to every item.</p>
+<p><strong>H14.</strong> Draw &gt; Polygon, drag a handle; then Ellipse, press a handle and an arrow key. <em>See:</em> the tab label shows " *" after each.</p>
+<p><strong>H15.</strong> Figures, new figure. <em>See:</em> the subtab has no " <em>". Insert a layer. </em>See:* "Untitled 1 <em>" and the dot. Save As. </em>See:* both go. Ctrl+Z. <em>See:</em> both come back.</p>
+<p><strong>H16.</strong> Figures, open a figure, go to Draw and back. <em>See:</em> no Recent in the figure's left column; Categories still shows Recent. Draw and Gallery &gt; Scripts: none inside an open object or script.</p>
+<p><strong>H17.</strong> Figures, insert a Rectangle, untick Rect. <em>See:</em> a Polygon with Regular unticked. Drag a corner. <em>See:</em> only that corner moves.</p>
+<p><strong>W8.</strong> Weld a Line end on nail 5 of a Parabola (Steps 20), select the Parabola, set Steps 10. <em>See:</em> the weld and the Line's end on the nail nearest (nail 3 of 10). Steps 20. <em>See:</em> nail 5 again. Not run by hand: Ctrl+Z after a Steps change on a weld made with the mouse.</p>
+<p><strong>H18.</strong> Home &gt; Help. <em>See:</em> no Worklist or Remaining Phases page; Build Documents lists 21; the Checking guide has "Build 516".</p>
+<p><strong>T23.</strong> Tutorial 7, section 7.20. Do the ten tasks. <em>See:</em> each behaves as written; say which does not.</p>
 </body>
 </html>

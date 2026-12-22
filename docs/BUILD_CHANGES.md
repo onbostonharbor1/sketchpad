@@ -4,6 +4,18 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-21 · chatgpt/sketchpad-improvements · Build 516
+
+- Category filter boxes: the × that clears the text is visible and clickable whenever the box has text (css/categories.css).
+- Draw: dragging a handle or nudging it with the arrow keys marks the tab label with " *", as sliders already did (ui/undo.js `book.changed`, ui/draw/drawUndo.js).
+- Figures: a subtab label carries " *" while its figure has unsaved changes, the same test as the dot (figuresNav.js `figureTabLabel`, `updateFigureTabMark`).
+- Figures: Recent is no longer left in the left column of an open figure after a tab round trip (figuresDisplay.js, figureLayerPanel.js).
+- Help: the Worklist and Remaining Phases pages are deleted, with docs/WORKLIST.md, docs/Remaining-Phases.pdf and its generator; Help > Build Documents has 21 documents. The Checking guide is kept and gains a section for each build.
+- Welds on a nail: changing a layer's Steps moves the weld (and what is welded to it) to the nail nearest its old relative place; its exact fraction is kept, so Steps back returns it (figurePoints.js `drawnFraction`, `isNailPoint`; anchored points carry `nail`). Crossing and frame-slide welds keep their place.
+- Rectangle unticked becomes a Polygon with Regular unticked, so a corner drag moves one corner (figureLayers.js `convertRectangleToPolygon`).
+- Tutorial 7: new section 7.20, a practice task on making welds.
+- tests/stages/build516.mjs covers the Figures mark, Recent, the weld on Steps and Rectangle to Polygon.
+
 ## 2026-12-21 · chatgpt/sketchpad-improvements · Build 515
 
 - Utilities > Settings: Inches to Pixels is inside the group now called Print Image (was "Nail image (Save image for Snagit)"), and every group is dressed as a category frame, still opening and closing.

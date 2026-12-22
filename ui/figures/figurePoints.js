@@ -235,7 +235,31 @@ export function nailNumberOf(point, arm) {
   return Math.round(point.f * arm.steps);
 } // end nailNumberOf
 
-/* addAnchoredPoint: keep an arm fraction so the point follows changes to the arm. */
+/* isNailPoint(point, arm): true when an anchored point was made on a nail of its arm (a click on a nail, a weld
+   at a nail, a slide to a nail), false when it is at some other place on the line (a crossing, a slide on a
+   template frame). Said by point.nail when it was made; a point from an older file has none, and is judged once,
+   by whether its fraction falls exactly on a nail of the arm as it is now (worklist 22). */
+export function isNailPoint(point, arm) {
+  if (point.nail === undefined) {
+    const nail = point.f * arm.steps;
+    point.nail = Math.abs(nail - Math.round(nail)) < 1e-9;
+  }
+  return point.nail;
+} // end isNailPoint
+
+
+/* drawnFraction(point, arm): the fraction of the arm at which an anchored point is drawn and welded. A point on a
+   nail sits on the nail nearest its stored fraction f times the arm's Steps now, so changing Steps moves it to
+   another nail and changing Steps back returns it, because f itself is never changed by a Steps change
+   (worklist 22). Any other anchored point sits at its fraction. */
+export function drawnFraction(point, arm) {
+  if (!(arm.steps > 0) || !isNailPoint(point, arm)) return point.f;
+  return Math.round(point.f * arm.steps) / arm.steps;
+} // end drawnFraction
+
+
+/* addAnchoredPoint: keep an arm fraction so the point follows changes to the arm. c.nail says whether the point
+   is on a nail (true) or at another place on the line (false); left out, it is judged when first needed. */
 export function addAnchoredPoint(figure, c) {
 
   const p = {
@@ -243,6 +267,7 @@ export function addAnchoredPoint(figure, c) {
     layer: c.layer, arm: c.arm, f: c.f,
     x: c.x, y: c.y, dx: 0, dy: 0
   };
+  if (c.nail !== undefined) p.nail = c.nail;
   figure.points.push(p);
   return p;
 
@@ -446,11 +471,13 @@ export function refreshPoints(tabState) {
     const arm = armsOf(instances[p.layer]).find((a) => a.id === p.arm);
     if (!arm) { gone.push(p.n); continue; }
 
-    // The point sits at fraction p.f of its arm; it is gone when its nail no longer exists.
-    const nail = p.f * arm.steps;
+    // The point sits at the nail nearest fraction p.f of its arm (a point made on a nail; any other place sits at p.f
+    // itself); it is gone when that nail no longer exists. p.f is not changed here: Steps back returns the point.
+    const where = drawnFraction(p, arm);
+    const nail  = where * arm.steps;
     if (nail < arm.from - 1e-9 || nail > arm.to + 1e-9) { gone.push(p.n); continue; }
 
-    const pt = armPoint(arm, p.f, xform);
+    const pt = armPoint(arm, where, xform);
     p.x = pt.x;
     p.y = pt.y;
   }

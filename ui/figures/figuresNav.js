@@ -164,7 +164,9 @@ export function renderSubtabs() {
     // of an error); "x || y" gives y when x is empty. So: the figure's
     // name, else a title, else the tab id without its "tab-" prefix.
     const label = document.createElement("span");
-    label.textContent = tab.manifestTitle || tab.figure?.name || tab.title || tabId.replace("tab-", "");
+    label.className = "tab-label";
+    label.textContent = figureTabLabel(tabId);
+    btn.dataset.tabId = tabId;
     btn.appendChild(label);
 
     const close = document.createElement("span");
@@ -360,8 +362,29 @@ export function updateFigureButtons() {
 } // end updateFigureButtons
 
 
-/* updateSaveKey: the Save key of the tool row carries a red dot while the figure has unsaved changes. */
+/* figureTabLabel(tabId): the text of a figure subtab: its name, then " *" while the figure has unsaved changes
+   (21 December, as a Draw subtab's label has). Built from the name each time, so the mark is never part of the
+   name or of the saved file. */
+export function figureTabLabel(tabId) {
+  const tab  = uiState.figures.tabs[tabId];
+  const name = tab.manifestTitle || tab.figure?.name || tab.title || tabId.replace("tab-", "");
+  return tab.figure && hasUnsavedChanges(tab) ? name + " *" : name;
+} // end figureTabLabel
+
+
+/* updateFigureTabMark(tabId): sets the figure subtab's label to match whether the figure has unsaved changes. */
+export function updateFigureTabMark(tabId) {
+  const tab = uiState.figures.tabs[tabId];
+  if (!tab || !tab.figure) return;
+  const label = document.querySelector(`#subtabs [data-tab-id="${tabId}"] .tab-label`);
+  if (label) label.textContent = figureTabLabel(tabId);
+} // end updateFigureTabMark
+
+
+/* updateSaveKey: the Save key of the tool row carries a red dot while the figure has unsaved changes, and the
+   figure's subtab label carries " *" (updateFigureTabMark, both from hasUnsavedChanges). */
 export function updateSaveKey(tabId) {
+  updateFigureTabMark(tabId);
   const saveKey  = document.getElementById("figureSaveKey");
   const tabState = uiState.figures.tabs[tabId];
   if (!saveKey || !tabState || !tabState.figure) return;

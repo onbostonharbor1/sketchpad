@@ -1,6 +1,6 @@
 # Checking guide
 
-Up to date through Build 515 (sections "Build 507" to "Build 515" at the end). From now on each build adds its section in the same commit (CLAUDE.md, Commit hygiene).
+Up to date through Build 516 (sections "Build 507" to "Build 516" at the end). From now on each build adds its section in the same commit (CLAUDE.md, Commit hygiene).
 
 ## Build 505 review
 
@@ -1050,3 +1050,23 @@ Checked by Claude in the running app, one probe per change; the steps are what t
 **S32.** The Taper smooth, Spacing and Closest at controls are gone (see H8). Chords in Ellipse part 2 is in To Do under To add.
 
 Known fault in Build 515, not yet fixed (worklist 21 December, item 19): in Figures, Recent stays in the left column after a figure is opened.
+
+## Build 516
+
+Checked by Claude in the running app, one probe per change (no test suite was run); the steps are what to repeat by hand. Not run: a handle drag in Figures for the subtab mark, and the Rectangle to Polygon drag by hand beyond one corner.
+
+**H13.** In Draw type in the filter box and leave the pointer off it. *See:* a × at the right end, visible. Click it. *See:* the text goes and the list returns to every item.
+
+**H14.** Draw > Polygon, drag a handle; then Ellipse, press a handle and an arrow key. *See:* the tab label shows " *" after each.
+
+**H15.** Figures, new figure. *See:* the subtab has no " *". Insert a layer. *See:* "Untitled 1 *" and the dot. Save As. *See:* both go. Ctrl+Z. *See:* both come back.
+
+**H16.** Figures, open a figure, go to Draw and back. *See:* no Recent in the figure's left column; Categories still shows Recent. Draw and Gallery > Scripts: none inside an open object or script.
+
+**H17.** Figures, insert a Rectangle, untick Rect. *See:* a Polygon with Regular unticked. Drag a corner. *See:* only that corner moves.
+
+**W8.** Weld a Line end on nail 5 of a Parabola (Steps 20), select the Parabola, set Steps 10. *See:* the weld and the Line's end on the nail nearest (nail 3 of 10). Steps 20. *See:* nail 5 again. Not run by hand: Ctrl+Z after a Steps change on a weld made with the mouse.
+
+**H18.** Home > Help. *See:* no Worklist or Remaining Phases page; Build Documents lists 21; the Checking guide has "Build 516".
+
+**T23.** Tutorial 7, section 7.20. Do the ten tasks. *See:* each behaves as written; say which does not.

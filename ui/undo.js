@@ -16,6 +16,12 @@
      book.copy()     a deep copy of what an undo restores: the figure,
                      an object's params, a script's params
      book.putBack(c) makes copy c the current state and shows it
+     book.changed()  optional: called whenever an action that changes the
+                     state is about to start or has just changed it (a
+                     remembered step, or an armed step that found a
+                     change). Draw uses it for the changed mark on the
+                     subtab's label (21 December), so every kind of change
+                     marks it through this one path.
    The book is made fresh when needed; only the stacks are kept.
 
    One step per action. A step is "the state as it was before the
@@ -115,6 +121,7 @@ function pushStep(stacks, copy, key) {
    ============================================================ */
 export function rememberStep(book, key = null) {
   if (!book || !book.holder) return;
+  if (book.changed) book.changed();
   const stacks = stacksOf(book.holder);
   if (stacks.held) return;
   if (sameRun(stacks, key)) { stacks.lastTime = Date.now(); return; }   // the run's first copy stands
@@ -153,6 +160,7 @@ export function commitArmedStep(book, key = null) {
   const copy = stacks.armed;
   stacks.armed = null;
   pushStep(stacks, copy, key);
+  if (book.changed) book.changed();
 } // end commitArmedStep
 
 

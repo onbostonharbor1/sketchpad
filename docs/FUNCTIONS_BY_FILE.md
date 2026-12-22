@@ -766,16 +766,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawUndo.js
 
-- `drawBook` (line 50): the subtab's book for ui/undo.js, or null if the subtab does not hold an object (the Categories subtab).
-- `refill` (line 62): puts saved's contents into params, keeping params and its arrays.
-- `putBack` (line 73): makes the saved params the object's own and shows them.
-- `rememberDrawStep` (line 87): call before a change; key as in ui/undo.js.
-- `armDrawStep` (line 93): the mouse or a key went down on the controls.
-- `commitArmedDrawStep` (line 99): a redraw; if a control changed the params, a step.
-- `undoDraw` (line 105): undoDraw / redoDraw: one step back or forward.
-- `redoDraw` (line 110): replay the next change in this Draw tab.
-- `drawUndoMenuItems` (line 116): the caption menu's Edit group for the subtab.
-- `wireDrawUndo` (line 129): Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ...
+- `drawBook` (line 52): the subtab's book for ui/undo.js, or null if the subtab does not hold an object (the Categories subtab).
+- `refill` (line 65): puts saved's contents into params, keeping params and its arrays.
+- `putBack` (line 76): makes the saved params the object's own and shows them.
+- `rememberDrawStep` (line 90): call before a change; key as in ui/undo.js.
+- `armDrawStep` (line 96): the mouse or a key went down on the controls.
+- `commitArmedDrawStep` (line 102): a redraw; if a control changed the params, a step.
+- `undoDraw` (line 108): undoDraw / redoDraw: one step back or forward.
+- `redoDraw` (line 113): replay the next change in this Draw tab.
+- `drawUndoMenuItems` (line 119): the caption menu's Edit group for the subtab.
+- `wireDrawUndo` (line 132): Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ...
 
 ## ui/draw/secondaryObjects.js
 
@@ -919,13 +919,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureLayerPanel.js
 
-- `renderLayerPanel` (line 60): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `containerPath` (line 337): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
-- `namesKey` (line 360): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
-- `stateMark` (line 381): one small mark at the end of a layer's row.
-- `stateMarks` (line 405): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
-- `textColorOn` (line 435): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 452): Fills the "Layer N .
+- `renderLayerPanel` (line 61): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
+- `containerPath` (line 339): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
+- `namesKey` (line 362): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
+- `stateMark` (line 383): one small mark at the end of a layer's row.
+- `stateMarks` (line 407): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
+- `textColorOn` (line 437): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 454): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
@@ -945,7 +945,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `toggleLayerLocked` (line 681): a locked layer cannot be edited, chosen for its handles or moved by welds.
 - `toggleLayerSealed` (line 696): a sealed template's shape is fixed; it moves only by its own sliders.
 - `toggleLayerInOutput` (line 710): whether a stitch layer's nails go into the nail image.
-- `convertRectangleToPolygon` (line 724): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
+- `convertRectangleToPolygon` (line 726): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
 
 ## ui/figures/figureMagic.js
 
@@ -1053,17 +1053,19 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pointAtLength` (line 206): interpolate along the polyline by cumulative distance.
 - `layerTransform` (line 219): The transform of layer number i of the figure, or null.
 - `nailNumberOf` (line 234): the nail number of an anchored point on its arm (the nearest).
-- `addAnchoredPoint` (line 239): keep an arm fraction so the point follows changes to the arm.
-- `addBoxPoint` (line 261): a point on a container's box (C-weld).
-- `addHandlePoint` (line 270): tie a persistent point number to a layer handle.
-- `deletePoint` (line 288): Removes the point.
-- `magicDivisions` (line 327): the object's divisions setting, or 1 for none.
-- `syncMagicPoints` (line 336): makes the layer's magic points match its divisions setting.
-- `syncBoxMagic` (line 364): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).
-- `magicSpot` (line 385): where a magic point is now, in canvas space, or null if its side is gone.
-- `refreshPoints` (line 394): recompute anchored point positions after a layer or transform changes.
-- `lostWeldSentence` (line 475): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.
-- `drawFigurePoints` (line 500): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
+- `isNailPoint` (line 242): true when an anchored point was made on a nail of its arm (a click on a nail, a weld at a nail, a slide to a nail), false when it is at some other place on t...
+- `drawnFraction` (line 255): the fraction of the arm at which an anchored point is drawn and welded.
+- `addAnchoredPoint` (line 263): keep an arm fraction so the point follows changes to the arm.
+- `addBoxPoint` (line 286): a point on a container's box (C-weld).
+- `addHandlePoint` (line 295): tie a persistent point number to a layer handle.
+- `deletePoint` (line 313): Removes the point.
+- `magicDivisions` (line 352): the object's divisions setting, or 1 for none.
+- `syncMagicPoints` (line 361): makes the layer's magic points match its divisions setting.
+- `syncBoxMagic` (line 389): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).
+- `magicSpot` (line 410): where a magic point is now, in canvas space, or null if its side is gone.
+- `refreshPoints` (line 419): recompute anchored point positions after a layer or transform changes.
+- `lostWeldSentence` (line 502): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.
+- `drawFigurePoints` (line 527): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
 
 ## ui/figures/figureSaveDialog.js
 
@@ -1162,45 +1164,45 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `findHandleIndex` (line 89): the index in params.points whose object-space position is pt, or -1.
 - `straightArm` (line 100): the straight arm an anchored point sits on, or null (a ring or curve, or a point that is not anchored).
 - `memberHandle` (line 112): the handle of the point's object that sits on the point, or -1.
-- `indicesAt` (line 128): the indices of every handle sitting at a spot (a corner shared by two arms is two handles at one spot).
-- `weldSpotsOnLayer` (line 140): the spots (object space) where a weld sits on this layer: each weld member on the layer, at its handle or at the end of its arm.
-- `handlesMovedWith` (line 157): the handles that move with handle j.
-- `writeTargets` (line 169): THE ONLY place a handle is written.
-- `armHolds` (line 207): what already holds the ends and the middle of a straight arm.
-- `bendPlan` (line 255): how to bend a straight arm so its nail i lands on the canvas spot at.
-- `planPlace` (line 291): the handle targets that put a point on the canvas spot (x, y).
-- `magicTargets` (line 308): a drag on a magic point translates its side: the side's two corners move by the drag, so the side keeps its length and angle (19 December, worklist item 1).
-- `weldedSpots` (line 334): every welded point's spot now.
-- `snapshotWeldMembers` (line 353): the spot of every welded point on one layer, or on each of a list of layers, taken before a change.
-- `attachedToFrame` (line 382): a layer welded to a frame (a template) by any point.
-- `frameMates` (line 393): the other layers that share a weld with this layer and are frames (sealed templates).
-- `followAnchorPair` (line 409): a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap).
-- `rideDelta` (line 427): the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize.
-- `weldMovesContainer` (line 446): true when a weld from outside may move this container: its weld target is translate or full.
-- `buildModel` (line 454): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 479): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...
-- `weldsBox` (line 492): true when point n shares a weld with a point on a container's box.
-- `settle` (line 499): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).
-- `settleAndRecord` (line 602): settle, and return the weld keys that this change broke (not broken before it).
-- `translateWholeLayer` (line 614): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.
-- `carryFrameFollowers` (line 625): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...
-- `propagateAfterChange` (line 654): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 670): taken before a drag step moves anything.
-- `followOrStop` (line 680): the change has been made; the welds follow.
-- `weldDragStep` (line 691): one step of a drag on the weld n (the weld disc).
-- `movesAsWhole` (line 729): when a drag on a weld moves this welded layer as a whole.
-- `declaresWhole` (line 745): the object has its own rule in WHOLE_RULE.
-- `weldGrabMember` (line 757): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
-- `handlesAtPoint` (line 773): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 791): puts the point n on nail i of its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 813): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 823): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 833): in words, why nail i of the arm cannot bend, or "" if it can.
-- `heldElsewhere` (line 849): true if the point's layer has a welded point in some other weld than the point's own.
-- `handleCanvasDelta` (line 864): how far a handle moved on the canvas, from its object-space place before a step to after it.
-- `trialState` (line 877): / restoreTrial(tabState, state): copy and put back what a move can change.
-- `restoreTrial` (line 888): puts the figure back as trialState took it, before the next way of joining is tried.
-- `moveDiscOnto` (line 913): a right-click join moves the joining point onto the spot (x, y).
+- `indicesAt` (line 129): the indices of every handle sitting at a spot (a corner shared by two arms is two handles at one spot).
+- `weldSpotsOnLayer` (line 141): the spots (object space) where a weld sits on this layer: each weld member on the layer, at its handle or at the end of its arm.
+- `handlesMovedWith` (line 158): the handles that move with handle j.
+- `writeTargets` (line 170): THE ONLY place a handle is written.
+- `armHolds` (line 208): what already holds the ends and the middle of a straight arm.
+- `bendPlan` (line 257): how to bend a straight arm so its nail i lands on the canvas spot at.
+- `planPlace` (line 293): the handle targets that put a point on the canvas spot (x, y).
+- `magicTargets` (line 310): a drag on a magic point translates its side: the side's two corners move by the drag, so the side keeps its length and angle (19 December, worklist item 1).
+- `weldedSpots` (line 336): every welded point's spot now.
+- `snapshotWeldMembers` (line 355): the spot of every welded point on one layer, or on each of a list of layers, taken before a change.
+- `attachedToFrame` (line 384): a layer welded to a frame (a template) by any point.
+- `frameMates` (line 395): the other layers that share a weld with this layer and are frames (sealed templates).
+- `followAnchorPair` (line 411): a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap).
+- `rideDelta` (line 429): the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize.
+- `weldMovesContainer` (line 448): true when a weld from outside may move this container: its weld target is translate or full.
+- `buildModel` (line 456): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 481): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...
+- `weldsBox` (line 494): true when point n shares a weld with a point on a container's box.
+- `settle` (line 501): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).
+- `settleAndRecord` (line 604): settle, and return the weld keys that this change broke (not broken before it).
+- `translateWholeLayer` (line 616): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.
+- `carryFrameFollowers` (line 627): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...
+- `propagateAfterChange` (line 656): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 672): taken before a drag step moves anything.
+- `followOrStop` (line 682): the change has been made; the welds follow.
+- `weldDragStep` (line 693): one step of a drag on the weld n (the weld disc).
+- `movesAsWhole` (line 731): when a drag on a weld moves this welded layer as a whole.
+- `declaresWhole` (line 747): the object has its own rule in WHOLE_RULE.
+- `weldGrabMember` (line 759): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
+- `handlesAtPoint` (line 775): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 793): puts the point n on nail i of its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 816): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 826): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 836): in words, why nail i of the arm cannot bend, or "" if it can.
+- `heldElsewhere` (line 852): true if the point's layer has a welded point in some other weld than the point's own.
+- `handleCanvasDelta` (line 867): how far a handle moved on the canvas, from its object-space place before a step to after it.
+- `trialState` (line 880): / restoreTrial(tabState, state): copy and put back what a move can change.
+- `restoreTrial` (line 891): puts the figure back as trialState took it, before the next way of joining is tried.
+- `moveDiscOnto` (line 916): a right-click join moves the joining point onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
@@ -1254,14 +1256,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `setFiguresSubtabs` (line 86): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
 - `renderSubtabs` (line 120): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 210): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
-- `updateFigureButtons` (line 296): The left command area.
-- `updateSaveKey` (line 364): the Save key of the tool row carries a red dot while the figure has unsaved changes.
-- `setSeePoints` (line 384): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
-- `switchToCategories` (line 400): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 441): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 480): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 509): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `addCaptionTools` (line 212): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
+- `updateFigureButtons` (line 298): The left command area.
+- `figureTabLabel` (line 368): the text of a figure subtab: its name, then " *" while the figure has unsaved changes (21 December, as a Draw subtab's label has).
+- `updateFigureTabMark` (line 376): sets the figure subtab's label to match whether the figure has unsaved changes.
+- `updateSaveKey` (line 386): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
+- `setSeePoints` (line 407): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 423): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 464): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 503): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 532): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
@@ -1765,21 +1769,21 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/undo.js
 
-- `stacksOf` (line 75): the holder's undo record, made on first use.
-- `copyFrom` (line 82): the book's copy, or null (reported) if it cannot be made.
-- `sameRun` (line 93): true if a call with this key continues the run in progress.
-- `pushStep` (line 99): adds one copy to past, unless it continues the run in progress.
-- `rememberStep` (line 116): Call at the start of an action, before anything changes.
-- `rememberCopyStep` (line 130): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.
-- `armStep` (line 138): a copy taken as the mouse or a key goes down on the controls.
-- `commitArmedStep` (line 147): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.
-- `holdSteps` (line 160): runs fn with steps switched off, so a compound action is one step.
-- `canUndoStep` (line 174): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).
-- `canRedoStep` (line 178): a redo is available only while the future stack has entries.
-- `undoStep` (line 190): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.
-- `redoStep` (line 203): restore the next future state and retain the current state for undo.
-- `undoMenuItems` (line 223): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.
-- `registerUndoKeys` (line 239): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).
+- `stacksOf` (line 81): the holder's undo record, made on first use.
+- `copyFrom` (line 88): the book's copy, or null (reported) if it cannot be made.
+- `sameRun` (line 99): true if a call with this key continues the run in progress.
+- `pushStep` (line 105): adds one copy to past, unless it continues the run in progress.
+- `rememberStep` (line 122): Call at the start of an action, before anything changes.
+- `rememberCopyStep` (line 137): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.
+- `armStep` (line 145): a copy taken as the mouse or a key goes down on the controls.
+- `commitArmedStep` (line 154): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.
+- `holdSteps` (line 168): runs fn with steps switched off, so a compound action is one step.
+- `canUndoStep` (line 182): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).
+- `canRedoStep` (line 186): a redo is available only while the future stack has entries.
+- `undoStep` (line 198): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.
+- `redoStep` (line 211): restore the next future state and retain the current state for undo.
+- `undoMenuItems` (line 231): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.
+- `registerUndoKeys` (line 247): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).
 
 ## ui/utilities/utilities.js
 

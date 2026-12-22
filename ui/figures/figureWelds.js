@@ -81,7 +81,7 @@
 import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
-import { addAnchoredPoint, addHandlePoint, addBoxPoint, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
+import { addAnchoredPoint, addHandlePoint, addBoxPoint, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm, drawnFraction } from "./figurePoints.js";
 import { containerBoxPoints } from "./figureContainers.js";
 import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, weldIsMet, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
@@ -192,8 +192,8 @@ function cornerPartners(tabState, point) {
       if (Math.hypot(pt.x - point.x, pt.y - point.y) > EPS) continue;
 
       let disc = figure.points.find((p) =>
-        p.layer === point.layer && p.arm === arm.id && Math.abs(p.f - i / arm.steps) < 1e-9);
-      if (!disc) disc = addAnchoredPoint(figure, { layer: point.layer, arm: arm.id, f: i / arm.steps, x: pt.x, y: pt.y });
+        p.layer === point.layer && p.arm === arm.id && Math.abs(drawnFraction(p, arm) - i / arm.steps) < 1e-9);
+      if (!disc) disc = addAnchoredPoint(figure, { layer: point.layer, arm: arm.id, f: i / arm.steps, x: pt.x, y: pt.y, nail: true });
       found.push(disc);
       break;   // one candidate on this arm is enough
     }
@@ -208,7 +208,7 @@ function cornerPartners(tabState, point) {
 function pointOnNail(figure, layerIndex, arm, i, at) {
   const there = figure.points.find((p) => p.layer === layerIndex && Math.hypot(p.x - at.x, p.y - at.y) <= EPS);
   if (there) return there;
-  return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, f: i / arm.steps, x: at.x, y: at.y });
+  return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, f: i / arm.steps, x: at.x, y: at.y, nail: true });
 } // end pointOnNail
 
 
@@ -369,7 +369,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     const mark = nearestMark(tabState, x, y, (m) => !!m.pair);
     if (mark && mark.pair.every((place) => placeIsAt(tabState, place, mark))) {
       const before = structuredClone(figure);
-      const [first, second] = mark.pair.map((place) => addAnchoredPoint(figure, place));
+      const [first, second] = mark.pair.map((place) => addAnchoredPoint(figure, { ...place, nail: false }));   // a crossing: at its place, not at a nail
       // The weld can be refused (two wedges are never welded): then the two points go again, and no undo step is left.
       if (!createOrJoinWeld(figure, first.n, second.n)) {
         deletePoint(figure, first.n);
@@ -572,7 +572,7 @@ function discOnHandle(tabState, layerIndex, h) {
     for (let i = arm.from; i <= arm.to; i++) {
       const pt = armPoint(arm, i / arm.steps, xform);
       if (Math.hypot(pt.x - at.x, pt.y - at.y) <= EPS) {
-        return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, f: i / arm.steps, x: pt.x, y: pt.y });
+        return addAnchoredPoint(figure, { layer: layerIndex, arm: arm.id, f: i / arm.steps, x: pt.x, y: pt.y, nail: true });
       }
     }
   }
