@@ -620,11 +620,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pointPickerDotId` (line 9): Generate a unique dot ID for point picker overlays
 - `removePointPickerDots` (line 16): Remove all point picker dots from a container
 - `validateNumeric` (line 24): Validate and clamp numeric input
-- `shownValue` (line 43): Angles kept in radians, shown in degrees (Barry, 9 December) A slider whose control says unit: "radians" shows degrees: its min, max and step are written in ...
-- `storedValue` (line 51): convert displayed degrees back to radians when the definition requires them.
-- `greyedReason` (line 60): why a control with a disabledWhen rule is greyed, for its hover text (20 December, worklist item 14).
-- `showGreyed` (line 79): greys a control out or not by its own rule (input.greyWhen).
-- `labelText` (line 91): a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio...
+- `shownValue` (line 44): Angles kept in radians, shown in degrees (Barry, 9 December) A slider whose control says unit: "radians" shows degrees: its min, max and step are written in ...
+- `storedValue` (line 56): convert displayed degrees back to radians when the definition requires them.
+- `greyedReason` (line 65): why a control with a disabledWhen rule is greyed, for its hover text (20 December, worklist item 14).
+- `showGreyed` (line 84): greys a control out or not by its own rule (input.greyWhen).
+- `labelText` (line 96): a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio...
 
 ## ui/controls/widgets/accordionWidget.js
 

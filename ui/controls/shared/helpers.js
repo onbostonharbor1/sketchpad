@@ -39,8 +39,13 @@ export function validateNumeric(value, min, max) {
    arithmetic and every saved value are unchanged.
      shownValue(def, stored)   what the slider shows for a parameter value
      storedValue(def, shown)   what the parameter keeps for a slider value
-   For any other control both return the value as it is. */
+   For any other control both return the value as it is, except that a control with roundShown: true shows
+   its value on one of the slider's steps (22 December; the parameter itself is not rounded). */
 export function shownValue(def, stored) {
+  if (def?.roundShown && def.unit !== "radians") {
+    const step = Number(def.step) || 1;
+    return Number((Math.round(Number(stored) / step) * step).toFixed(6));
+  }
   if (!def || def.unit !== "radians") return stored;
   const step    = Number(def.step) || 1;
   const degrees = Number(stored) * 180 / Math.PI;

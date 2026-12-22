@@ -127,10 +127,10 @@ export function sealedControlsInfo(tabId, layerIndex) {
     name:   "Sealed template operations",
     params: parameters,
     controls: {
-      scale:      { widget: "range", min: 10,   max: 400, step: 1, label: "Scale (%):" },
-      translateX: { widget: "range", min: -600, max: 600, step: 1, label: "Move X" },
-      translateY: { widget: "range", min: -600, max: 600, step: 1, label: "Move Y" },
-      rotate:     { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (degrees):" }
+      scale:      { widget: "range", roundShown: true, min: 10,   max: 400, step: 1, label: "Scale (%):" },
+      translateX: { widget: "range", roundShown: true, min: -600, max: 600, step: 1, label: "Move X" },
+      translateY: { widget: "range", roundShown: true, min: -600, max: 600, step: 1, label: "Move Y" },
+      rotate:     { widget: "range", roundShown: true, min: -180, max: 180, step: 1, label: "Rotate (degrees):" }
     },
     init()   {},
     update() {},

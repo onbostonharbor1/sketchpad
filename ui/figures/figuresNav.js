@@ -489,7 +489,7 @@ export function switchToFigureTab(tabId) {
   showElement(action, true, "block");
 
   const editingTemplate = libraryOf(tabState) === "templates";
-  setFiguresCaption(tabState.figure.name, true,
+  setFiguresCaption(rootFigureOf(tabState).name, true,       // the figure the tab holds, not a container open inside it (22 December)
     editingTemplate ? "(template)" : "",
     editingTemplate ? "A template is open for editing. Figures holding a copy of it are not changed." : "");
   addCaptionTools(tabId);

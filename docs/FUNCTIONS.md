@@ -486,7 +486,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getUtilitiesCache` | ui/utilities/utilities.js:69 | the Tools and Lab lists, each as { category: [entries] }. |
 | `getUtilitiesCaptionMenuItems` | ui/utilities/utilitiesCommands.js:124 | the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...). |
 | `greenAt` | ui/figures/figureWelds.js:142 | the nearest green point within reach of (x, y) that is not welded yet, on a shown layer, or null. |
-| `greyedReason` | ui/controls/shared/helpers.js:60 | why a control with a disabledWhen rule is greyed, for its hover text (20 December, worklist item 14). |
+| `greyedReason` | ui/controls/shared/helpers.js:65 | why a control with a disabledWhen rule is greyed, for its hover text (20 December, worklist item 14). |
 | `groupBySpot` | ui/figures/figureImage.js:81 | Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group. |
 | `groupEntriesByCategory` | ui/draw/drawCategories.js:64 | the entries grouped by category, categories and entries in alphabetical order. |
 | `groupHomeEntriesByStatus` | ui/home/homeManifest.js:111 | the Home list grouped by status ({ Queue: [...], fix: [...] }). |
@@ -578,7 +578,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `itemsOf` | node/libraryIndex.mjs:84 | the items of one category folder, as list entries. |
 | `joinWithinObject` | ui/figures/figureWelds.js:257 | S39 (Barry, 6 December: joining two points of the same object is true for all objects). |
 | `keepScroll` | ui/uiUtilities.js:107 | Keeps a long view's reading place (2026-12-04). |
-| `labelText` | ui/controls/shared/helpers.js:91 | a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio... |
+| `labelText` | ui/controls/shared/helpers.js:96 | a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio... |
 | `launchDetached` | node/logAndEditorRequests.mjs:231 | Starts a command detached from this service. |
 | `launchTabViaSetUI` | ui/home/homeNav.js:348 | switches to another main tab (used to open an item there). |
 | `layerLabel` | ui/figures/figureModel.js:258 | choose the displayed layer number or template letter. |
@@ -1077,7 +1077,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showGalleryResultsScripts` | ui/gallery/galleryResults.js:117 | runs one script of a category on the canvas, with Prev and Next. |
 | `showGalleryScript` | ui/gallery/galleryResults.js:243 | loads and runs one gallery script, with its controls. |
 | `showGalleryScriptSource` | ui/gallery/galleryActions.js:28 | shows a gallery script's source text. |
-| `showGreyed` | ui/controls/shared/helpers.js:79 | greys a control out or not by its own rule (input.greyWhen). |
+| `showGreyed` | ui/controls/shared/helpers.js:84 | greys a control out or not by its own rule (input.greyWhen). |
 | `showHelp` | ui/overlay.js:103 | Help Overlay |
 | `showHelpOverlay` | ui/overlay.js:137 | overlay.js  (REPLACE showHelpOverlay with this version) |
 | `showHomeAlert` | ui/homeAlert.js:76 | Two parts, each shown only when it has something to say and has not been dismissed: - the newest manifest check, when it found problems; |
@@ -1088,7 +1088,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showNextGalleryItem` | ui/gallery/galleryResults.js:185 | shows the item after the current one (the last wraps to the first). |
 | `showNotesOverlay` | ui/overlay.js:226 | Shows a file's header notes in the same "help" overlay layer and with the same toolbar and body classes as showHelpOverlay. |
 | `showNotice` | ui/notice.js:61 | shows one message on the figure's notice line, or in the notice bar. |
-| `shownValue` | ui/controls/shared/helpers.js:43 | Angles kept in radians, shown in degrees (Barry, 9 December) A slider whose control says unit: "radians" shows degrees: its min, max and step are written in ... |
+| `shownValue` | ui/controls/shared/helpers.js:44 | Angles kept in radians, shown in degrees (Barry, 9 December) A slider whose control says unit: "radians" shows degrees: its min, max and step are written in ... |
 | `showOffcanvas` | ui/offcanvas.js:23 | Unified offcanvas display function. |
 | `showPage` | ui/home/homeHelp.js:114 | load one help page into the right pane (its <body> only). |
 | `showPanel` | ui/offcanvas.js:62 | Show #offcanvasPanel as it stands (a caller that filled it in itself uses this). |
@@ -1138,7 +1138,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `stitchPairs` | draw/ringShared.js:65 | the stitch lines for a list of points, by the stitch setting; none for "none". |
 | `stopClock` | draw/drawState.js:186 | the drawing has finished; no limit applies until the next start. |
 | `stopStepping` | ui/draw/drawStep.js:62 | remove the controls and draw the whole picture again. |
-| `storedValue` | ui/controls/shared/helpers.js:51 | convert displayed degrees back to radians when the definition requires them. |
+| `storedValue` | ui/controls/shared/helpers.js:56 | convert displayed degrees back to radians when the definition requires them. |
 | `storeRectanglePairs` | ui/figures/figuresSave.js:155 | R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening. |
 | `straightArm` | ui/figures/figureWeldMove.js:100 | the straight arm an anchored point sits on, or null (a ring or curve, or a point that is not anchored). |
 | `stretchMap` | draw/drawTransform.js:292 | A stretch by f along the direction (ux, uy) (a unit vector), through (cx, cy): distances along that direction are multiplied by f, distances across it stay. |

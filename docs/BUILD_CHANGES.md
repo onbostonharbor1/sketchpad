@@ -4,6 +4,11 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 523
+
+- Figures: the command-bar caption names the figure the tab holds, not a container open inside it, when the tab is shown again (`figuresNav.js`).
+- Figures: the Scale, Move X, Move Y and Rotate sliders of a sealed template or container show whole numbers; a control may set `roundShown: true` to show its value on one of its steps (`shownValue`, `ui/controls/shared/helpers.js`). The parameter itself is not rounded.
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 522
 
 - Gallery > Scripts > Generative > Strange Maps: choosing a map shows only the controls that map uses (a to d for Peter de Jong and Clifford, Step for Popcorn) and sets them to values that draw it well (`MAP_SETTINGS`). `belongsToGroup` in `ui/controls/builders/groupFilter.js` may now be a list of group names (worklist item 30).
