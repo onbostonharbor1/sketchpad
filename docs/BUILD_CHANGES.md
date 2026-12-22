@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 518
+
+- Gallery > Scripts > Named parametric: four new Fourier scripts on selected parametric curves (Lissajous first; also Rose, Epicycloid, Hypocycloid, Limacon, Superellipse, Cardioid): Fourier Spectrum (the size of every harmonic as a bar, with Ripple and Noise), Fourier Filter (low-pass, high-pass and band-pass, with Skip chords), Fourier Epicycles (the circles that make the curve, and the chain at a Position) and Fourier Hybrid (the broad shape of one curve with the fine detail of another).
+- draw/shapers.js: new `fourierFiltered(pts, from, to)`; `fourierTerms` takes a `from`; `fourierSmoothed` is `fourierFiltered` from 0.
+- draw/fourierCurves.js (new): the curve choice and the ripple, centre and fit helpers the Fourier scripts share.
+- The checklist and the Checking guide are not changed for Builds 517 and 518 (Barry, 23:50): the Build 517 section and checklist lines G1 to G3 are taken out.
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 517
 
 - Gallery > Scripts > Generative: new script Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread man; orbits, start spread, thinning to one point per square so the cloud can become a nail count; Points or Connected).

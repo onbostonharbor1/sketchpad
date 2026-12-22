@@ -14,9 +14,6 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 - [ ] In Figures make a new figure: its subtab has no " *". Insert a layer: " *" appears, with the dot. Save it: the mark goes. Ctrl+Z: it comes back. (H15)
 - [ ] Open a figure, go to another main tab and back to Figures: Recent is not in the figure's left column. Categories still shows Recent; so do Draw's and Gallery > Scripts' lists, and they show none inside an open object or script. (H16)
 - [ ] Home > Help > Design lists no Worklist and no Remaining Phases page, Help > Build Documents shows 21 documents, and the Checking guide is there with a Build 516 section. (H18)
-- [ ] Gallery > Scripts > Generative > Strange Maps: pick Peter de Jong, Clifford, Popcorn and Gingerbread man and move a, b, c and d slowly (Popcorn and Gingerbread man want Orbits 20 or more). Spacing 1 shows the lace; Spacing 10 or more thins it to a count a template could use. Points and Connected both draw. Say what you would change. (G1)
-- [ ] Gallery > Scripts > Generative > Fourier Smooth: Harmonics 1 gives a circle, more bring the corners back, 12 and up gives the star again. Try the three Sources. Then say whether you want the same smoothing on a Parametric curve's points (the shaper `fourierSmoothed` in draw/shapers.js is ready for it). (G2)
-- [ ] Gallery > Scripts > Generative > Epicycles and Superformula: change the Seed, Circles, Largest speed and Falloff, and m, n1, n2, n3; raise Skip to see the curve as chords. Say which you would keep. (G3)
 
 ## Changes to check: controls, macros and settings
 

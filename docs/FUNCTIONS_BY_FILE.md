@@ -238,6 +238,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `drawVirtualPieces` (line 24): draws each break-apart piece of a Draw object.
 
+## draw/fourierCurves.js
+
+- `curveLoop` (line 49): n points of the chosen curve, centred on 0, 0 and about 1 across.
+- `centreOf` (line 62): the mean of the points.
+- `rippled` (line 77): the loop with a ripple added, so there is fine detail for a filter to take out or keep.
+- `fitFor` (line 104): the scale, offsetX and offsetY that fit the points in a w by h canvas inside a margin, keeping their proportions, with their bounding box centred.
+- `fittedToCanvas` (line 121): the points scaled and moved by fitFor.
+
 ## draw/guideKinds.js
 
 - `ownGuideKinds` (line 27): the guides the object declares as its own macro controls, as [{ key, kind }].
@@ -270,26 +278,27 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/shapers.js
 
-- `moved` (line 49): a copy of point p at (x, y).
-- `linePoints` (line 56): steps+1 points evenly spaced from a to b, both ends included.
-- `arcPoints` (line 69): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).
-- `reversed` (line 81): the same points in the opposite order.
-- `part` (line 89): the points from index `from` up to, but not including, index `to`.
-- `everyNth` (line 95): every nth point, beginning at index `start`.
-- `rotateStart` (line 105): treat the points as a closed loop and start it at index k.
-- `translated` (line 114): every point moved by dx, dy.
-- `rotated` (line 120): every point turned about centre c by deg degrees.
-- `scaled` (line 129): every point moved toward or away from centre c by factor k.
-- `mirrored` (line 136): every point reflected across the line through a and b.
-- `fourierTerms` (line 153): the lowest harmonics of a closed loop of points, by the discrete Fourier transform.
-- `fourierSmoothed` (line 178): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.
-- `resampled` (line 202): n points spaced evenly by distance along the path the points make (corner to corner, not closed).
-- `simplified` (line 232): drop points that change nothing.
-- `markFarthest` (line 244): the working part of simplified.
-- `distanceToLine` (line 260): how far p is from the line through a and b (from a itself if a and b are the same point).
-- `isInside` (line 270): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...
-- `inside` (line 284): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).
-- `outside` (line 290): only the points outside the shape (a hole left in a pattern).
+- `moved` (line 50): a copy of point p at (x, y).
+- `linePoints` (line 57): steps+1 points evenly spaced from a to b, both ends included.
+- `arcPoints` (line 70): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).
+- `reversed` (line 82): the same points in the opposite order.
+- `part` (line 90): the points from index `from` up to, but not including, index `to`.
+- `everyNth` (line 96): every nth point, beginning at index `start`.
+- `rotateStart` (line 106): treat the points as a closed loop and start it at index k.
+- `translated` (line 115): every point moved by dx, dy.
+- `rotated` (line 121): every point turned about centre c by deg degrees.
+- `scaled` (line 130): every point moved toward or away from centre c by factor k.
+- `mirrored` (line 137): every point reflected across the line through a and b.
+- `fourierTerms` (line 155): the harmonics of a closed loop of points, by the discrete Fourier transform.
+- `fourierFiltered` (line 182): the loop rebuilt from only the harmonics with from <= |f| <= to.
+- `fourierSmoothed` (line 207): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.
+- `resampled` (line 215): n points spaced evenly by distance along the path the points make (corner to corner, not closed).
+- `simplified` (line 245): drop points that change nothing.
+- `markFarthest` (line 257): the working part of simplified.
+- `distanceToLine` (line 273): how far p is from the line through a and b (from a itself if a and b are the same point).
+- `isInside` (line 283): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...
+- `inside` (line 297): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).
+- `outside` (line 303): only the points outside the shape (a hole left in a pattern).
 
 ## draw/wedgeSlide.js
 

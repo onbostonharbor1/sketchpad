@@ -118,5 +118,25 @@
     "filename": "roseRhodena",
     "path": "roseRhodena.js",
     "title": "roseRhodena.js"
+  },
+  {
+    "filename": "fourierSpectrum",
+    "path": "fourierSpectrum.js",
+    "title": "Fourier Spectrum"
+  },
+  {
+    "filename": "fourierFilter",
+    "path": "fourierFilter.js",
+    "title": "Fourier Filter"
+  },
+  {
+    "filename": "fourierEpicycles",
+    "path": "fourierEpicycles.js",
+    "title": "Fourier Epicycles"
+  },
+  {
+    "filename": "fourierHybrid",
+    "path": "fourierHybrid.js",
+    "title": "Fourier Hybrid"
   }
 ]
