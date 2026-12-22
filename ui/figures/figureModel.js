@@ -354,7 +354,7 @@ const ROLES = ["stitch", "guide", "template", "image"];
 // What a weld from outside may move on a container (Barry, 17 December): none (the default: only its
 // own sliders move it), translate, or full (move, turn and resize from two welds).
 const WELD_TARGETS = ["none", "translate", "full"];
-const POINT_KINDS = ["envelope", "anchored", "free", "handle", "magic", "box"];
+const POINT_KINDS = ["envelope", "anchored", "free", "handle", "magic", "box", "end"];
 const WEDGE_OBJECTS = ["circularParabola", "circularParabolaMulti"];
 
 /* isRecord: true for a plain object (not null and not a list). */
@@ -376,6 +376,7 @@ function wedgeIsSound(layer) {
   return layer.kind === "container" && layer.sealed === true
       && Number.isSafeInteger(layer.group) && layer.group > 0
       && isNumber(layer.wedge.pivot?.x) && isNumber(layer.wedge.pivot?.y)
+      && Array.isArray(layer.wedge.ends) && layer.wedge.ends.length === 3 && layer.wedge.ends.every((e) => isNumber(e.x) && isNumber(e.y))
       && layer.figure?.layers?.length === 1 && WEDGE_OBJECTS.includes(piece?.id)
       && Number.isInteger(sector) && sector >= 0 && sector < piece.params.numNodes;
 } // end wedgeIsSound
@@ -479,6 +480,7 @@ export function checkFigureFormat(figure, depth = 0) {
     if (p.kind === "envelope") need(isNumber(p.local?.x) && isNumber(p.local?.y), at + "curve point without its place on the layer (local)");
     if (p.kind === "anchored") need(typeof p.arm === "string" && typeof p.f === "number" && p.f >= 0 && p.f <= 1, at + "anchored without arm and f");
     if (p.kind === "box" && p.magicDiv !== undefined) need(Number.isInteger(p.magicJ) && Number.isInteger(p.magicDiv) && p.magicDiv > 1 && p.magicJ >= 1 && p.magicJ < p.magicDiv, at + "box magic point without magicJ and magicDiv");
+    if (p.kind === "end") need(Number.isInteger(p.e) && p.e >= 0 && p.e < (figure.layers[p.layer]?.wedge?.ends?.length || 0), at + "wedge end without a wedge end number (e)");
     if (p.kind === "magic") need(Number.isInteger(p.side) && Number.isInteger(p.j) && Number.isInteger(p.div) && p.div > 1 && p.j >= 1 && p.j < p.div, at + "magic without side, j and div");
     if (p.feature !== undefined) need(typeof p.feature === "string" && p.feature, at + "feature is not a name");
     if (p.kind === "handle") {

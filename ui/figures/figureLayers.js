@@ -488,6 +488,11 @@ export function selectLayer(tabId, index) {
   const layer = figure.layers[index];
   const alone = layer && layer.wedge && (tabState.openGroups || []).includes(layer.group);
   tabState.groupLayers = alone ? [] : groupOf(figure, index).filter((i) => i !== index);
+  // A break apart's pieces (Inverse Star, polygons): with the breakup closed in the strip its row chooses every piece;
+  // opened, a piece chooses its own wedge (its group), as above.
+  if (layer && layer.breakup && !layer.wedge && !(tabState.openBreakups || []).includes(layer.breakup)) {
+    tabState.groupLayers = figure.layers.map((l, i) => i).filter((i) => i !== index && figure.layers[i].breakup === layer.breakup && !figure.layers[i].deleted);
+  }
 
   // drawOrder is not changed: redrawFigure() draws the active layer on top
   // (a view change).
@@ -577,6 +582,7 @@ function copyOneLayer(figure, index) {
   copy.locked = false;
   copy.visible = true;
   delete copy.group;
+  delete copy.breakup;
   delete copy.groupName;
   if (isTemplateLayer(copy)) copy.letter = nextTemplateLetter(figure);
   copy.transform = translateTransform(copy.transform, INSERT_STEP(), INSERT_STEP());
@@ -616,7 +622,9 @@ export function deleteLayer(tabId) {
   rememberForUndo(tabId);
 
   // A catalog template goes as a whole: all of its layers (TP6).
-  const doomed = figure.layers[index].wedge ? wedgeSet(ts, index) : groupOf(figure, index);   // a wedge goes alone unless its group is chosen
+  const doomed = figure.layers[index].wedge ? wedgeSet(ts, index)
+    : figure.layers[index].breakup ? [...new Set([...groupOf(figure, index), index, ...(ts.groupLayers || []).filter((i) => figure.layers[i]?.breakup === figure.layers[index].breakup)])]
+    : groupOf(figure, index);   // a wedge goes alone unless its group is chosen
   for (const li of doomed) {
     // Collect the numbers first: deletePoint changes figure.points.
     const numbers = figure.points.filter((p) => p.layer === li).map((p) => p.n);

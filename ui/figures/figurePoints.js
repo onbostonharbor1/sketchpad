@@ -301,6 +301,22 @@ export function addBoxPoint(figure, layer, side, k) {
   return p;
 } // end addBoxPoint
 
+/* addEndPoint(figure, layer, e): a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38). Its place comes
+   from the wedge (wedgeEndAt); refreshPoints renews it after a change. */
+export function addEndPoint(figure, layer, e) {
+  const at = wedgeEndAt(figure.layers[layer] || {}, e);
+  if (!at) return null;
+  const p = { n: figure.nextPoint++, kind: "end", layer, e, x: at.x, y: at.y };
+  figure.points.push(p);
+  return p;
+} // end addEndPoint
+
+/* wedgeEndAt(layer, e): end e of a wedge in figure coordinates (its transform applied), or null. */
+export function wedgeEndAt(layer, e) {
+  const end = layer.wedge?.ends?.[e];
+  return end ? applyTransform(layer.transform || null, end) : null;
+} // end wedgeEndAt
+
 /* addHandlePoint: tie a persistent point number to a layer handle. */
 export function addHandlePoint(figure, layer, h, x, y) {
 
@@ -457,6 +473,15 @@ export function refreshPoints(tabState) {
       if (!bp) { gone.push(p.n); continue; }
       p.x = bp.x;
       p.y = bp.y;
+      continue;
+    }
+
+    // An end of a wedge (item 38): where that end is now.
+    if (p.kind === "end") {
+      const at = wedgeEndAt(figure.layers[p.layer] || {}, p.e);
+      if (!at) { gone.push(p.n); continue; }
+      p.x = at.x;
+      p.y = at.y;
       continue;
     }
 

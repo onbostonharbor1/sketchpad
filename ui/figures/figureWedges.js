@@ -21,8 +21,11 @@
        every wedge together, and then each change goes to all of them,
        moving, turning and sizing about the original centre (the pivot).
 
-   Each wedge layer carries wedge: { pivot }: the original centre in the
-   parent figure's coordinates.
+   Each wedge layer carries wedge: { pivot, ends }: the original centre in the parent
+   figure's coordinates, and the wedge's three ends (the centre and the two rim ends) in
+   its own coordinates. A right-click on an end makes a point of kind "end" there
+   (figureWelds.js), which welds like a box point, so a line can hold a wedge by its end
+   (item 38, 22 December).
 
    Exports:
      makeWedges(tabState, index)    the wedge layers, not yet added
@@ -33,6 +36,7 @@
 import { createEmptyFigure, MAX_DEPTH } from "./figureModel.js";
 import { applyTransform, newTransform } from "/draw/drawTransform.js";
 import { containerStub } from "./figureContainers.js";
+import { createNodes } from "/draw/createNodes.js";
 
 
 /* makeWedges: the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed
@@ -51,7 +55,11 @@ export function makeWedges(tabState, index) {
 
   const wedges = [];
   copies.forEach((copy, copyIndex) => {
+    const nodes = createNodes(copy);
     for (let sector = 0; sector < copy.numNodes; sector++) {
+      // The wedge's own ends, a weld can reach them: the centre and the two rim ends (in the wedge's own coordinates).
+      const next = nodes[(sector + 1) % copy.numNodes];
+      const ends = [{ x: copy.midpoint.x, y: copy.midpoint.y }, { x: nodes[sector].x, y: nodes[sector].y }, { x: next.x, y: next.y }];
       // Inside: the object itself, drawing only this sector.
       const inner = createEmptyFigure("Wedge " + (wedges.length + 1));
       const piece = structuredClone(source);
@@ -66,11 +74,11 @@ export function makeWedges(tabState, index) {
       wedges.push({
         id: "container", kind: "container", objectVersion: 1, role: "stitch",
         lid: "L" + (tabState.figure.layers.length + wedges.length + 1),
-        figure: inner, sealed: true, weldTarget: "none",
+        figure: inner, sealed: true, weldTarget: "translate",   // a weld to an end carries the wedge
         includeInOutput: source.includeInOutput !== false, visible: true, color: source.color, params: {},
         transform: structuredClone(source.transform),
         group,
-        wedge: { pivot: { x: pivot.x, y: pivot.y } }
+        wedge: { pivot: { x: pivot.x, y: pivot.y }, ends }
       });
     }
   });

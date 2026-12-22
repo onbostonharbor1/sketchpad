@@ -81,7 +81,7 @@
 import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
-import { addAnchoredPoint, addHandlePoint, addBoxPoint, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
+import { addAnchoredPoint, addHandlePoint, addBoxPoint, addEndPoint, wedgeEndAt, armsOf, armPoint, refreshPoints, deletePoint, nearestOnArm } from "./figurePoints.js";
 import { containerBoxPoints } from "./figureContainers.js";
 import { EPS, weldOf, pointByN, createOrJoinWeld, weldPlace, weldIsMet, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { snapshotWeldMembers, propagateAfterChange, moveDiscOnto, trialState, restoreTrial,
@@ -143,7 +143,7 @@ export function greenAt(tabState, x, y, reach) {
   const figure = tabState.figure;
   let best = null, bestD = reach;
   for (const p of figure.points) {
-    const green = p.kind === "anchored" || p.kind === "envelope" || p.kind === "box" || p.kind === "magic";   // C-weld: box points; magic points (19 December); curve points (20 December)
+    const green = p.kind === "anchored" || p.kind === "envelope" || p.kind === "box" || p.kind === "end" || p.kind === "magic";   // C-weld: box points; magic points (19 December); curve points (20 December)
     if (!green || weldOf(figure, p.n)) continue;
     const layer = figure.layers[p.layer];
     if (!layer || layer.deleted || !layer.visible) continue;
@@ -752,6 +752,14 @@ export function weldHandleDrop(tabId, layerIndex, h) {
    the nearest point of the box (addBoxPoint). Returns the point, or null. */
 function makeBoxPointNear(tabState, x, y, reach) {
   const figure = tabState.figure;
+  // A wedge's own ends come first (item 38): near one, the point is made on it, not on the box.
+  for (const [li, layer] of figure.layers.entries()) {
+    if (!layer.wedge || layer.deleted || !layer.visible) continue;
+    for (let e = 0; e < layer.wedge.ends.length; e++) {
+      const at = wedgeEndAt(layer, e);
+      if (Math.hypot(at.x - x, at.y - y) <= reach) return addEndPoint(figure, li, e);
+    }
+  }
   let best = null, bestD = reach;
   figure.layers.forEach((layer, li) => {
     if (layer.kind !== "container" || !layer.visible || !layer.extent) return;

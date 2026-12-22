@@ -101,7 +101,13 @@ export function renderLayerPanel(tabId) {
     tabState.openGroups = tabState.openGroups || [];
     const isBreakGroup = (i) => (!!figure.layers[i].breakApart || !!figure.layers[i].wedge) && !!figure.layers[i].group;
     const isGroupOpen  = (i) => tabState.openGroups.includes(figure.layers[i].group);
-    const hiddenInGroup = (i) => isBreakGroup(i) && !isGroupOpen(i) && !firstOfGroup(i);
+    // A break apart's pieces also share a breakup number (item 38): closed, the strip shows the breakup as one row.
+    tabState.openBreakups = tabState.openBreakups || [];
+    const isBreakup     = (i) => !!figure.layers[i].breakup && !figure.layers[i].wedge;
+    const isBreakupOpen = (i) => tabState.openBreakups.includes(figure.layers[i].breakup);
+    const firstOfBreakup = (i) => live.find((k) => figure.layers[k].breakup === figure.layers[i].breakup) === i;
+    const hiddenInBreakup = (i) => isBreakup(i) && !isBreakupOpen(i) && !firstOfBreakup(i);
+    const hiddenInGroup = (i) => hiddenInBreakup(i) || (isBreakGroup(i) && !isGroupOpen(i) && !firstOfGroup(i));
 
     [...objects, ...templates].filter((i) => !hiddenInGroup(i)).forEach((i) => {
 
@@ -114,7 +120,7 @@ export function renderLayerPanel(tabId) {
       row.style.cssText =
         "display:flex; align-items:center; justify-content:" + (showNames ? "flex-start" : "center") +
         "; width:100%; padding:1px 4px; cursor:pointer;" +
-        (i === figure.activeLayer || (layer.group && !layer.wedge && layer.group === figure.layers[figure.activeLayer]?.group) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
+        (i === figure.activeLayer || (layer.group && !layer.wedge && layer.group === figure.layers[figure.activeLayer]?.group && !isBreakup(i)) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
          (tabState.groupLayers || []).includes(i) ? " background:rgba(0,0,0,0.09); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the
@@ -194,6 +200,24 @@ export function renderLayerPanel(tabId) {
         }
         selectLayer(tabId, i);
       };
+      // The arrow on a breakup's first row opens or closes the whole breakup, and chooses its wedges one by one when open.
+      if (isBreakup(i) && firstOfBreakup(i)) {
+        const breakupNo = layer.breakup;
+        const pieces = live.filter((k) => figure.layers[k].breakup === breakupNo).length;
+        const arrow = document.createElement("span");
+        arrow.className = "figure-breakup-toggle";
+        arrow.textContent = (isBreakupOpen(i) ? "▾ " : "▸ ") + pieces;
+        arrow.title = isBreakupOpen(i) ? "Close this break apart" : "Open this break apart to choose its wedges one by one";
+        arrow.style.cssText = "margin-right:4px; font-size:11px; cursor:pointer; font-weight:bold;";
+        arrow.onclick = (e) => {
+          e.stopPropagation();
+          const at = tabState.openBreakups.indexOf(breakupNo);
+          if (at >= 0) tabState.openBreakups.splice(at, 1);
+          else tabState.openBreakups.push(breakupNo);
+          selectLayer(tabId, i);
+        };
+        row.appendChild(arrow);
+      }
       // The arrow on a break-apart group's first row opens or closes the group (it does not select the layer).
       if (isBreakGroup(i) && firstOfGroup(i)) {
         const groupNo = layer.group;
@@ -264,6 +288,12 @@ export function renderLayerPanel(tabId) {
       parameters:    active.params,
       redrawHandler: () => {
         commitArmedUndo(tabId, "controls:" + activeIndex);   // Phase A4: the copy armed below becomes a step
+        // A chosen set of break-apart pieces shares Steps, Color and Line width (item 38).
+        for (const i of tabState.groupLayers || []) {
+          const other = figure.layers[i];
+          if (!other || other.deleted || !other.breakup || other.id !== figure.layers[activeIndex].id) continue;
+          for (const key of ["steps", "color", "lineWidth"]) if (key in active.params) other.params[key] = active.params[key];
+        }
         const snapshot = snapshotWeldMembers(figure, activeIndex);
         redrawFigure(tabId);
         refreshInteractor();   // the red handles move with the shape while a slider runs

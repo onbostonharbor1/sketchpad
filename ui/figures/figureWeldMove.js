@@ -447,6 +447,11 @@ function weldMovesContainer(layer) {
   return !!layer && layer.kind === "container" && (layer.weldTarget === "translate" || layer.weldTarget === "full");
 } // end weldMovesContainer
 
+/* isBoxLike(p): a point a container holds on its outside, for welds: a box point, or an end of a wedge (item 38). */
+function isBoxLike(p) {
+  return !!p && (p.kind === "box" || p.kind === "end");
+} // end isBoxLike
+
 /* boxWeldCount(figure, layerIndex): how many welds join the layer to the box of a container that a weld may
    move (Edge welds translate or full). A layer held at two or more such welds cannot reshape without
    pulling them apart, so dragging a handle of it moves it whole, with the container (22 December). */
@@ -454,7 +459,7 @@ export function boxWeldCount(figure, layerIndex) {
   let count = 0;
   for (const weld of figure.welds || []) {
     if (!weld.members.some((m) => m.layer === layerIndex)) continue;
-    const onBox = weld.members.some((m) => m.layer !== layerIndex && pointByN(figure, m.n)?.kind === "box" &&
+    const onBox = weld.members.some((m) => m.layer !== layerIndex && isBoxLike(pointByN(figure, m.n)) &&
                                            weldMovesContainer(figure.layers[m.layer]));
     if (onBox) count++;
   }
@@ -478,7 +483,7 @@ function buildModel(tabState, wholeMoved) {
       const layer = figure.layers[p.layer];
       // A container's box point is fixed unless its weld target lets a weld from outside move it
       // (Barry, 17 December: none, the default; translate; or full). Points inside it never move.
-      const movableBox = p.kind === "box" && weldMovesContainer(layer);
+      const movableBox = isBoxLike(p) && weldMovesContainer(layer);
       const fixed = layer?.locked || p.kind === "envelope" ||
         (layer?.sealed && !movableBox) || wholeMoved.has(p.layer);
       model.points.set(m.n, { x: p.x, y: p.y, fixed });
@@ -506,7 +511,7 @@ function recordBroken(tabState) {
 /* weldsBox: true when point n shares a weld with a point on a container's box. */
 function weldsBox(figure, n) {
   const weld = weldOf(figure, n);
-  return !!weld && weld.members.some((m) => pointByN(figure, m.n)?.kind === "box");
+  return !!weld && weld.members.some((m) => isBoxLike(pointByN(figure, m.n)));
 } // end weldsBox
 
 /* settle: after a change, moves what is welded to the changed points until every weld is met or
@@ -561,8 +566,8 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
 
     const { n, p, want } = fix;
     debugLog(() => `fix n${n} L${p.layer} at (${p.x.toFixed(1)},${p.y.toFixed(1)}) want (${want.x.toFixed(1)},${want.y.toFixed(1)}) whole-flag ${whole} movesAsWhole ${movesAsWhole(tabState, p.layer)} frame ${attachedToFrame(figure, p.layer)}`);
-    if (p.kind === "box") {
-      // A container's box point out of place (only when its weld target lets a weld move it):
+    if (isBoxLike(p)) {
+      // A container's box point (or a wedge's end) out of place (only when its weld target lets a weld move it):
       // the container follows whole, fitted to two welds when it has them (full), else translated.
       wholeMoved.add(p.layer);
       if (!followAnchorPair(figure, p.layer, solved, pullIds)) {

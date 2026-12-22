@@ -127,6 +127,10 @@ export function breakApartLayer(tabId) {
     }
     weldUnits(figure, pieces, made);
     groupUnits(figure, pieces, made);
+    // One breakup number for every piece but the guide (item 38): the strip shows the breakup as one row, and
+    // choosing it chooses every piece, while a wedge (a unit's group) opened from it is chosen alone.
+    const breakup = 1 + Math.max(0, ...figure.layers.map((l) => l.breakup || 0));
+    pieces.forEach((piece, i) => { if (!piece.role) figure.layers[made[i]].breakup = breakup; });
     // Item 4 (13 December): the rigid-move tick box, checked by default, for the pieces of a break apart.
     for (const i of made) {
       figure.layers[i].breakApart = true;
@@ -144,7 +148,10 @@ export function breakApartLayer(tabId) {
     });
   });
   // The strip was drawn while the pieces were being inserted, before their groups and break-apart flags were set.
-  renderLayerPanel(tabId);
+  // The breakup's row is chosen (every piece with it), as for wedges.
+  const firstPiece = figure.layers.findIndex((l) => l.breakup && !l.deleted);
+  if (firstPiece >= 0) selectLayer(tabId, firstPiece);
+  else renderLayerPanel(tabId);
 
 } // end breakApartLayer
 
