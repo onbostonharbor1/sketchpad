@@ -23,16 +23,16 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 ## Changes to check: templates and frames
 
 - [ ] Save a two-Line figure with Figures Commands > Save as template... under a new name. In Utilities > Templates open it and choose Edit: it opens in Figures. Save a change: a new insert shows it, and one inserted before stays as it was. (TP10)
-- [ ] In a new figure insert a frame from Template... and a Line. Weld one end to a side. Move the sealed frame and use Size. Unseal it, drag one corner, then change the frame's Steps: the Line's end stays at the same fraction of that side. (TP1, TP2, TP3)
+- [x] In a new figure insert a frame from Template... and a Line. Weld one end to a side. Move the sealed frame and use Size. Unseal it, drag one corner, then change the frame's Steps: the Line's end stays at the same fraction of that side. (TP1, TP2, TP3)
 - [ ] Insert a frame from Template... and a Line, and weld the Line's end to a side of the frame. Alt + drag that weld along the side: only the attached end slides. A second template cannot be welded to the first. (TP12)
 - [ ] Insert a frame and a Line. Compare Show All with Show > Templates off and on, clicking Nails each time. Template lines show only when asked for and add no crosses. Show > Points shows the places you can weld to and does not change the image. (TP8)
 - [ ] Weld a Line to two sides of a frame. Move the frame once: it moves once, and both ends follow. Move the Line: the unsealed frame follows, and no weld breaks. (TP2)
 
 ## Changes to check: containers
 
-- [ ] Look at the dashed grey box round a sealed container and the Line's Rotate control, and decide whether they are what you wanted.
-- [ ] Save a figure with one Line, Steps 1, as TestLine. In another figure, Figures Commands > Insert Figure... and insert TestLine. Check the sealed mark and the dashed grey box. Turn, move and resize the container: both crosses in Nails follow the line, and the box is not in the image. (CN1, CN3, CN7)
-- [ ] Insert TestLine (a saved figure with one Line, Steps 1) twice in a new figure. Enter the first copy and add a Line. Leave and enter the second: only the first copy has the extra Line. (CN2)
+- [x] Look at the dashed grey box round a sealed container and the Line's Rotate control, and decide whether they are what you wanted.
+- [x] Save a figure with one Line, Steps 1, as TestLine. In another figure, Figures Commands > Insert Figure... and insert TestLine. Check the sealed mark and the dashed grey box. Turn, move and resize the container: both crosses in Nails follow the line, and the box is not in the image. (CN1, CN3, CN7)
+- [x] Insert TestLine (a saved figure with one Line, Steps 1) twice in a new figure. Enter the first copy and add a Line. Leave and enter the second: only the first copy has the extra Line. (CN2)
 - [ ] Nest containers two deep: insert TestLine (one Line, Steps 1) in a figure and save it as Outer; insert Outer in a new figure and save it as Board. Enter both containers from their layer menus. Add a Line, Undo and Redo it. Ctrl+S saves Board. Leave twice and reopen Board: Outer and TestLine are as they were. (CN4, CN5, CN6, O3)
 - [ ] In Board (TestLine inside Outer inside Board), enter both containers. Inside the innermost one, Reset and Archive are greyed. Save and leave twice: the red dot on Save stays off. Change a Line: it comes back. (O10)
 - [ ] Insert a saved figure as a container, put a Line's end near the container's top edge and right-click the edge. Move the container: the welded end follows. Enter it, add a longer Line and leave: the box grows and the end follows its edge. (CN8, CN9, CN10)

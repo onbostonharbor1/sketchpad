@@ -9,7 +9,7 @@
     "diameter": 2,
     "clearance": 4.76
   },
-  "nextPoint": 5,
+  "nextPoint": 7,
   "points": [
     {
       "n": 1,
@@ -58,6 +58,28 @@
       "dx": 0,
       "dy": 0,
       "nail": false
+    },
+    {
+      "n": 5,
+      "kind": "anchored",
+      "layer": 2,
+      "arm": "line",
+      "f": 0.4968378639109804,
+      "x": 441.69995891331774,
+      "y": 323.40050858871655,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 6,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "line",
+      "f": 0.49706420898437503,
+      "x": 441.69995891331774,
+      "y": 323.4005085887166,
+      "dx": 0,
+      "dy": 0
     }
   ],
   "layers": [
@@ -166,13 +188,52 @@
         "tx": 0,
         "ty": 0
       }
+    },
+    {
+      "kind": "draw",
+      "id": "drawLine",
+      "lid": "L3",
+      "objectVersion": 2,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#1e8449",
+      "params": {
+        "points": [
+          {
+            "x": 220,
+            "y": 220
+          },
+          {
+            "x": 420,
+            "y": 420
+          },
+          {
+            "x": 320,
+            "y": 320
+          }
+        ],
+        "color": "blue",
+        "lineWidth": 1,
+        "steps": 20,
+        "rotate": 0
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 122.33238613112167,
+        "ty": 4.03293580652047
+      }
     }
   ],
   "drawOrder": [
+    2,
     1,
     0
   ],
-  "activeLayer": 0,
+  "activeLayer": 2,
   "welds": [
     {
       "members": [
@@ -195,6 +256,18 @@
         {
           "layer": 0,
           "n": 4
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "layer": 2,
+          "n": 5
+        },
+        {
+          "layer": 1,
+          "n": 6
         }
       ]
     }
