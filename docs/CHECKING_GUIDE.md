@@ -1,5 +1,7 @@
 # Checking guide
 
+Up to date through Build 515 (sections "Build 507" to "Build 515" at the end). From now on each build adds its section in the same commit (CLAUDE.md, Commit hygiene).
+
 ## Build 505 review
 
 - **UI8–UI10.** Compare the two rows of tabs with Build 504. Check lighter command keys. Open Compare Figures, swap the drawings, press Escape and drag a handle. Click a slider number. Enter an off-step value, cancel with Escape, then enter a valid value. Undo should restore the original.
@@ -933,3 +935,118 @@ Not run by Claude against the saved tests; the one-off checks Claude made are li
 **V5 and W7.** Pan after zooming, turn Pan off and drag a Draw handle, welded box corner and template corner. Repeat after Fit. Check both ends of the welded Line. Change Steps after welding an envelope point. Save and reload with a current reader. The same local position should survive. Keep files containing envelope points away from older readers that lack that point kind.
 
 **IB2.** Look for the changing triangular fans on 76, alternating strips on IMG_9402 and shell ribs converging on one hub on 318. The pictures are construction estimates.
+
+Builds 507 to 515 follow, one section per build, newest last. Each section names the changes you have to look at, with the
+id used in Home > To Do where there is one. The steps for Builds 507 to 514 were written from docs/BUILD_CHANGES.md and the
+code, and were not run in the app unless a line says so. A build with nothing to look at (508, 510) is listed with a line
+saying so.
+
+## Build 507
+
+**Step keys.** Draw: open any object. *See:* each slider's two small arrow keys have the arrow inside the key, not pushed off its edge.
+
+**Guides row.** Draw > Shapes > Inverse Star. *See:* a Guides row below the sliders, a closed fold of tick boxes. Open it and tick a guide. *See:* the guide lines draw. Click Nails in Figures with the same object inserted. *See:* the guides are left out and add no nails.
+
+**Crossing marks and curve points.** Figures: cross two Lines and right-click at the crossing. *See:* a cross appears only where the right-click welds. Insert a Parabola and tick Show > Curve points. *See:* small hollow diamonds on the curve; untick and they go. (W1 and W7 in To Do check the weld itself.)
+
+**Pin weld.** Select a weld. *See:* the Lock Weld item is now called Pin weld, and a broken weld shows an open padlock, which the note names. (BW1 has the steps.)
+
+**Container weld target.** Insert a saved figure as a container, right-click its layer number. *See:* Edge welds offers none, translate and full, and none is the setting a new container starts with.
+
+**Weld tolerance.** Utilities > Settings > Figure solver. *See:* Weld tolerance reads 1 px on a fresh checkout.
+
+**Figures left side.** *See:* two rows of keys (Insert ..., Template..., Save, Undo, Redo, Copy, Nails), then a Show box with All, Points, Templates and Curve points. Save carries a red dot while the figure has unsaved changes.
+
+**Layer strip.** *See:* each row shows its name unless the Names key at the top of the strip hides names. Each row ends in four marks (shown, sealed, locked, in the nail image) and each is clickable.
+
+**Zoom and pan.** In Figures, turn the mouse wheel over the canvas. *See:* it zooms about the pointer and never goes below the fitted size or above 4×. Hold the space bar and drag. *See:* the view pans; there is no Pan button. Switch to another figure tab and back. *See:* each figure keeps its own view.
+
+**No pop-up boxes.** Cause a message (for example, try to weld two wedges). *See:* the message is on the figure's notice line or in the notice bar, never in a browser pop-up. Trouble keeps its Tick; news goes at your next press.
+
+**Voronoi.** Gallery > Generative > Voronoi, with the network off if you can. *See:* it draws; Sites and Seed change it at once; Evenness and Show sites are there; Final leaves nothing but the lines.
+
+**Nails preview.** Figures > Nails. *See:* the nail image over a ruler in inches (24, longer when the picture needs it) and a width you can type or drag. Save image for Snagit. *See:* the PNG has the width you chose at 300 dots per inch.
+
+## Build 508
+
+Nothing to look at: house style through code ChatGPT had added, behaviour unchanged. Two places you can see it: hover over a picture in a category list (the larger preview appears and goes away, leaving nothing on the page), and open Compare Figures (its panel keeps its size).
+
+## Build 509
+
+**Zoom about the visible middle.** In Figures, zoom with the keys. *See:* the drawing grows about the middle of the part of the canvas you can see, not the middle of the whole canvas area, which can run below the window. Space + drag keeps working after the pointer has left and re-entered the canvas.
+
+## Build 510
+
+Nothing to look at: the tab-switch test and some stages were brought up to date. Run `npm run test:tabs` to see it pass.
+
+## Build 511
+
+**WR1 and Alt.** Drag a Line's end onto another end holding Alt, then let go. *See:* the two are welded; Alt no longer stops the weld.
+
+**Weld shared with a locked layer.** Weld a locked Line to a free one and drag the disc. *See:* it moves, taking the member that can move.
+
+**BW1.** Pin a weld and press Delete. *See:* nothing is deleted, and Ctrl+Z does not undo an empty step. Break a weld by moving a layer that cannot keep it. *See:* the note says "Moved. A weld could not be kept, so it is broken", with no Tick, and the disc shows an open padlock.
+
+**Refused weld.** Break apart a Circular Parabola, then drag one wedge's handle onto another wedge's. *See:* a note "Not welded" with the reason, after a handle drop and after a right-click on a crossing mark; Ctrl+Z has no extra step.
+
+**Pattern error text.** *See:* a pattern's error appears as plain text in the bar, never as formatted page content.
+
+**Ellipse defaults.** Open a saved Ellipse that leaves one axis out. *See:* the missing axis takes its own default and the other is kept.
+
+## Build 512
+
+**Save As dialog.** Figures > Save As (or the first Save). *See:* one dialog with the categories in a list, New category... to type one, and the name; an empty name or empty new category is not accepted.
+
+**Greyed controls say why.** In Draw open Polygon and untick Regular. Hover over a greyed control. *See:* "Available when Regular is ticked." On a polygon whose corner was dragged, Regular says that a corner was dragged on its own.
+
+**WN1.** Click a weld disc. *See:* the note names each layer by number and name and says "Drag moves it; Alt + drag slides it along a line".
+
+**WR1.** Drag a Line's end toward another end. *See:* a dashed ring on the end it will weld to, before you let go; it shows with Shift held, and goes when you let go.
+
+**WP1.** Weld a Line across a Parabola's arm, then lower Steps until that nail is gone. *See:* a note names the layer that lost its point and the layers it was welded to; Ctrl+Z brings it back.
+
+**FAM1.** Break apart a Circular Parabola, right-click one wedge's number > Leave family. *See:* the wedge takes a family number of its own; changing its Steps changes no other wedge; Ctrl+Z puts it back. The item is greyed for a wedge already on its own.
+
+## Build 513
+
+**HS1.** Run `npm run lint:globals`. *See:* it also runs the house-style check (`npm run check:style`) and both pass. Read tests/houseStyleKnown.json: the cases already in the code and the files allowed to make elements.
+
+**WT1.** Run `npm run test:weld-moves`. *See:* cases for two welds on one line, a chain of three, a closed cycle, a locked and a free layer sharing a weld, and undo after a move that spread.
+
+## Build 514
+
+Documentation only. Read Help > Design > Subsystems > Welds (new), Tutorial 7 and its six new sections (containers, wedges and families, magic and curve points, the weld solver, the layer strip and menu, the view and Catalog), and docs/PARAMETRICS.md, docs/HOUSE_STYLE.md and docs/DECISIONS.md. Say what is wrong or missing.
+
+## Build 515
+
+Checked by Claude in the running app, one probe per change; the steps are what to repeat by hand.
+
+**H1.** Utilities > Settings. *See:* each group looks like a category frame (a coloured heading bar, a white body) and still opens and closes. Inches to Pixels is inside the group called Print Image. Type 2.5. *See:* 750 pixels.
+
+**V4.** Draw, filter box: type Line, open the Line, go to Patterns and back. *See:* Draw's box still says Line and only the Line group shows; Patterns has its own empty box. Clear Draw's box. *See:* every group comes back, and stays so after another trip.
+
+**H3.** Figures. *See:* the caption is one row: title, then the Line and Parabola keys, then any weld note, then the caption's buttons flush right.
+
+**H4.** Home > Help > Overview > Tabs > Keyboard and mouse. Read it against what the app does. Say what is missing or wrong.
+
+**H5.** In Draw, Figures and Gallery > Scripts open a few objects or figures, then go back to Categories. *See:* under the Commands button the heading Recent and up to six pictures, newest first, no frame and no count. Click one: it opens. Type in the filter box: Recent does not change. In Figures, Recent shows only after you have opened a saved figure.
+
+**H6.** Draw > Polygon, untick Regular. *See:* the whole Sides row (label, 3 and 24, value, slider) turns grey, and hovering says why. Tick Regular: the row is normal.
+
+**H7.** Utilities > Tools > Stuff > Control Macro Defaults. *See:* rows in the order color, lineWidth, opacity, rotation, shorten, size, steps, truncate.
+
+**H8.** Draw > Chords in Ellipse, Ellipse, Rose, Astroid, Superellipse. *See:* none has Taper smooth, Spacing or Closest at, and each draws as before. Open figures/aConstainer/aContainer and figures/test2/enclosedInEllipse. *See:* they open without an error.
+
+**H9.** Figures Commands > Copy Figure. *See:* a new subtab Untitled N with the same layers, unsaved, no category; the original unchanged. The Copy key is gone from the small keys and from the caption's menu. With no figure the button is grey.
+
+**H10.** Choose a layer, Ctrl+click two more, right-click one > Duplicate layers. *See:* three copies, each moved down and right, and the copies are the chosen set. One Ctrl+Z takes all back. Lock one layer and hide another and repeat. *See:* they are not copied, and a note without a Tick says "Not duplicated: layer 3 Parabola is locked; layer 5 Line is hidden." Copy two wedges of one family together: one new family. Welds are not copied.
+
+**H11.** Figures Commands > Save as template..., Utilities > Tools > Stuff > Create Category, and Ctrl+S on an unsaved figure. *See:* each asks in the same two-line form (Save as template: Category list with New category... and a Name line; Create Category: a Library list, a Category name line, a Create button).
+
+**H12.** Right-click a layer's row anywhere (end of the row, the name, the space beside the number). *See:* the layer menu opens, not the browser's. Right-click the eye or the padlock. *See:* the menu opens and nothing toggles.
+
+**CAT2.** Figures Commands > Add to Catalog. *See:* the panel is built again and the button reads Remove from Catalog. Save: the figure is in Catalog and in Categories with a cat's face on its picture. Reopen: the button still reads Remove from Catalog. Remove and Save: the cat goes. Ctrl+Z undoes a click. With no figure, a template, or inside a container, the button is grey and hovering says why.
+
+**S32.** The Taper smooth, Spacing and Closest at controls are gone (see H8). Chords in Ellipse part 2 is in To Do under To add.
+
+Known fault in Build 515, not yet fixed (worklist 21 December, item 19): in Figures, Recent stays in the left column after a figure is opened.
