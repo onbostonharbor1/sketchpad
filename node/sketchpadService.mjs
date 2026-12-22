@@ -20,6 +20,7 @@
 
    Manifests
      • manifestMaintenance            rebuild every manifest (maintain_manifests.mjs)
+     • removeMissingManifestEntries   drop manifest entries whose file is missing, then rebuild
      • editManifestEntry              change one entry's title and status
      • archiveItem                    move a file to archive/ and drop its entry
 
@@ -79,7 +80,7 @@
 
    =========================================================== */
 
-import { runManifestMaintenance } from "./maintain_manifests.mjs";
+import { runManifestMaintenance, removeMissingManifestEntries } from "./maintain_manifests.mjs";
 import { createFigure }           from "./createFigureService.mjs";
 import { saveFigure }             from "./figureFiles.mjs";
 import { writeThumbnail }         from "./thumbnailRequests.mjs";
@@ -122,6 +123,7 @@ import { readSettings, writeSettings } from "./settingsRequests.mjs";
 
 const HANDLERS = {
   manifestMaintenance:              () => runManifestMaintenance({ mode: "ui" }),
+  removeMissingManifestEntries:     () => removeMissingManifestEntries(),
   createFigure:                     createFigure,
   saveFigure:                       saveFigure,
   writeThumbnail:                   writeThumbnail,

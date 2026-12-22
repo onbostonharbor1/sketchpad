@@ -123,3 +123,9 @@ export async function nodeReadScriptHistoryVersion(path, id) {
 export async function nodeRebuildAndValidateManifests() {
   return await nodeDispatch("manifestMaintenance", {});
 } // end nodeRebuildAndValidateManifests
+
+
+/* nodeRemoveMissingManifestEntries: asks the service to drop manifest entries whose file is missing, then rebuild. */
+export async function nodeRemoveMissingManifestEntries() {
+  return await nodeDispatch("removeMissingManifestEntries", {});
+} // end nodeRemoveMissingManifestEntries

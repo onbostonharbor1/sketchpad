@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 524
+
+- Figures: an inserted figure (container) now has Edge welds set to Translate by default (`insertContainer`, `figureLayers.js`).
+- Figures: with a line welded to a container's box, dragging the line's centre, a welded handle or the weld disc moves the box and the line together, and both welds stay met. A handle drag with two box welds translates the whole line (`placeHandle` in `figureLayers.js`, `boxWeldCount` in `figureWeldMove.js`) (worklist item 36).
+- Figures: Break apart of a Circular Parabola adds the radial guide layer again (`addRadialGuide`, `figureBreakApart.js`) (item 37).
+- Utilities > Commands: "Remove missing manifest entries" drops each manifest entry whose file is missing and runs the check again, so the Home notice clears (`removeMissingManifestEntries`, `node/maintain_manifests.mjs`) (item 34).
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 523
 
 - Figures: the command-bar caption names the figure the tab holds, not a container open inside it, when the tab is shown again (`figuresNav.js`).

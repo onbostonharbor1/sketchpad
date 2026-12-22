@@ -113,6 +113,7 @@ export function breakApartLayer(tabId) {
     // can later be moved without moving each other or the hidden original.
     if (wedges) {
       appendWedges(ts, wedges);
+      addRadialGuide(tabId, ts, instance, layer);
       debugLog(() => `Break apart ${tabId} layer ${index}: family ${wedges[0]?.wedge.source}, ${wedges.length} wedges`);
       redrawFigure(tabId);
       return;
@@ -146,6 +147,25 @@ export function breakApartLayer(tabId) {
   renderLayerPanel(tabId);
 
 } // end breakApartLayer
+
+
+/* addRadialGuide(tabId, ts, instance, layer): a Circular Parabola's radials as a guide layer, so the wedges can be seen against
+   them (item 37, 22 December). Same guide as an Inverse Star's centre template: the centre, then each node, drawn grey.
+   It is not welded to the wedges (wedges are never welded to each other, and the guide stays where the original was).
+   Only a single Circular Parabola has the one centre it needs; a Multi has none to give. The last wedge stays active. */
+function addRadialGuide(tabId, ts, instance, layer) {
+  if (layer.id !== "circularParabola") return;
+  if (!instance.elements || !instance.elements.thing) return;
+  const centre = instance.params.points[0];
+  const nodes  = createNodes(instance.elements.thing);
+  const active = ts.figure.activeLayer;
+  insertLayer(tabId, "guideBisectors", {
+    params:    { points: [{ x: centre.x, y: centre.y }, ...nodes.map((n) => ({ x: n.x, y: n.y }))] },
+    transform: layer.transform,
+    role:      "guide"
+  });
+  ts.figure.activeLayer = active;
+} // end addRadialGuide
 
 
 /* groupUnits(figure, pieces, made): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one

@@ -27,7 +27,7 @@
      snapshotWeldMembers, isFrame, startStep, followOrStop, handleCanvasDelta,
      propagateAfterChange, memberHandle, bendCost, heldElsewhere,
      bringWithinLayer, whyNoBend, slideWeldPoint, trialState, restoreTrial,
-     weldDragStep, weldGrabMember, moveDiscOnto
+     weldDragStep, weldGrabMember, moveDiscOnto, boxWeldCount
    Settled 15 December: settle uses figureSolver.js, not the chain walk.
    ============================================================ */
 
@@ -447,6 +447,21 @@ function weldMovesContainer(layer) {
   return !!layer && layer.kind === "container" && (layer.weldTarget === "translate" || layer.weldTarget === "full");
 } // end weldMovesContainer
 
+/* boxWeldCount(figure, layerIndex): how many welds join the layer to the box of a container that a weld may
+   move (Edge welds translate or full). A layer held at two or more such welds cannot reshape without
+   pulling them apart, so dragging a handle of it moves it whole, with the container (22 December). */
+export function boxWeldCount(figure, layerIndex) {
+  let count = 0;
+  for (const weld of figure.welds || []) {
+    if (!weld.members.some((m) => m.layer === layerIndex)) continue;
+    const onBox = weld.members.some((m) => m.layer !== layerIndex && pointByN(figure, m.n)?.kind === "box" &&
+                                           weldMovesContainer(figure.layers[m.layer]));
+    if (onBox) count++;
+  }
+  return count;
+} // end boxWeldCount
+
+
 /* buildModel(tabState, wholeMoved): the solver's model of the figure now: every
    welded point's spot, its weld, and whether it is fixed. Fixed: a sealed object,
    and a layer already moved whole. A frame is not fixed: a welded point of a
@@ -611,7 +626,7 @@ function settleAndRecord(tabState, before, options) {
    translateWholeLayer(figure, layerIndex, dx, dy): moves a layer as a rigid
    body by a canvas amount (its transform), for Rigid.
    ------------------------------------------------------------ */
-function translateWholeLayer(figure, layerIndex, dx, dy) {
+export function translateWholeLayer(figure, layerIndex, dx, dy) {
   const layer = figure.layers[layerIndex];
   debugLog(() => `translateWholeLayer L${layerIndex} by (${dx.toFixed(1)},${dy.toFixed(1)})`);
   if (layer && !layer.locked) layer.transform = translateTransform(layer.transform, dx, dy);

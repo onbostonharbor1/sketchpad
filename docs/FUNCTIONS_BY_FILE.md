@@ -436,18 +436,19 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `processGalleryImages` (line 147): Scans Ideabook and Patterns domains in the gallery for image files.
 - `processUtilities` (line 180): Scans Utilities/Tools and Utilities/Lab directories for script files.
 - `checkManifestEntries` (line 215): Looks for manifest entries that point at nothing, and categories that are listed but not there.
-- `summaryLines` (line 266): The lines that go at the top of the log: the problems, then the files added to manifests.
-- `processDrawRegistry` (line 280): The Draw objects that have a status.
-- `buildHomeListFromReport` (line 305): Aggregates all entries with a 'status' from local manifests into a single Home list.
-- `walkFindManifestJson` (line 333): Recursively searches a directory for manifest.json files.
-- `makeRootedPathFromManifest` (line 344): Converts a filesystem path from a manifest entry into a browser-rooted web path.
-- `writeJsonIfChanged` (line 357): Alphabetizes and stringifies JSON data.
-- `ensurePatternDummyThumb` (line 387): Ensures a thumbnail image exists for a pattern by copying a dummy file.
-- `readJson` (line 397): Synchronously reads and parses a JSON file.
-- `listFilesByExt` (line 402): Lists files in a directory that match a specific extension, with exclusion support.
-- `listImageFiles` (line 410): Lists image files in a directory based on standard web extensions.
-- `stripExt` (line 417): Removes the specified extension from a string.
-- `countStatusItems` (line 422): Counts entries in an array that have a defined status property.
+- `removeMissingManifestEntries` (line 268): the repair that goes with checkManifestEntries.
+- `summaryLines` (line 312): The lines that go at the top of the log: the problems, then the files added to manifests.
+- `processDrawRegistry` (line 326): The Draw objects that have a status.
+- `buildHomeListFromReport` (line 351): Aggregates all entries with a 'status' from local manifests into a single Home list.
+- `walkFindManifestJson` (line 379): Recursively searches a directory for manifest.json files.
+- `makeRootedPathFromManifest` (line 390): Converts a filesystem path from a manifest entry into a browser-rooted web path.
+- `writeJsonIfChanged` (line 403): Alphabetizes and stringifies JSON data.
+- `ensurePatternDummyThumb` (line 433): Ensures a thumbnail image exists for a pattern by copying a dummy file.
+- `readJson` (line 443): Synchronously reads and parses a JSON file.
+- `listFilesByExt` (line 448): Lists files in a directory that match a specific extension, with exclusion support.
+- `listImageFiles` (line 456): Lists image files in a directory based on standard web extensions.
+- `stripExt` (line 463): Removes the specified extension from a string.
+- `countStatusItems` (line 468): Counts entries in an array that have a defined status property.
 
 ## node/makeHelpPdf.mjs
 
@@ -520,7 +521,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## node/sketchpadService.mjs
 
-- `dispatchService` (line 166): runs the request named, with its payload, through the table above.
+- `dispatchService` (line 168): runs the request named, with its payload, through the table above.
 
 ## node/thumbnailRequests.mjs
 
@@ -865,10 +866,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `canBreakApart` (line 41): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).
 - `breakApartLayer` (line 64): Replaces the active layer's object with its pieces (Phase 7c).
-- `groupUnits` (line 155): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ...
-- `weldUnits` (line 177): pieces are welded where their handles meet (the same coordinates, before any move).
-- `endsOf` (line 196): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends.
-- `handleNumber` (line 211): the point number of the handle end ({ h, x, y }, object space) of a layer.
+- `addRadialGuide` (line 156): a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December).
+- `groupUnits` (line 175): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ...
+- `weldUnits` (line 197): pieces are welded where their handles meet (the same coordinates, before any move).
+- `endsOf` (line 216): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends.
+- `handleNumber` (line 231): the point number of the handle end ({ h, x, y }, object space) of a layer.
 
 ## ui/figures/figureCentroid.js
 
@@ -978,18 +980,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `insertLayer` (line 180): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
 - `insertContainer` (line 260): (17 December, stage 3) Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).
 - `wireInstance` (line 297): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
-- `rebuildInstances` (line 389): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
-- `offsetParams` (line 428): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
-- `selectLayer` (line 462): Makes a layer active (a click on its number in the strip).
-- `duplicateLayer` (line 500): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
-- `layersOfSet` (line 545): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
-- `copyOneLayer` (line 556): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
-- `deleteLayer` (line 600): Deletes the active layer.
-- `setLayerVisible` (line 641): The Show checkbox in the caption bar.
-- `toggleLayerLocked` (line 681): a locked layer cannot be edited, chosen for its handles or moved by welds.
-- `toggleLayerSealed` (line 696): a sealed template's shape is fixed; it moves only by its own sliders.
-- `toggleLayerInOutput` (line 710): whether a stitch layer's nails go into the nail image.
-- `convertRectangleToPolygon` (line 726): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
+- `rebuildInstances` (line 401): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 440): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 474): Makes a layer active (a click on its number in the strip).
+- `duplicateLayer` (line 512): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
+- `layersOfSet` (line 557): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
+- `copyOneLayer` (line 568): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
+- `deleteLayer` (line 612): Deletes the active layer.
+- `setLayerVisible` (line 653): The Show checkbox in the caption bar.
+- `toggleLayerLocked` (line 693): a locked layer cannot be edited, chosen for its handles or moved by welds.
+- `toggleLayerSealed` (line 708): a sealed template's shape is fixed; it moves only by its own sliders.
+- `toggleLayerInOutput` (line 722): whether a stitch layer's nails go into the nail image.
+- `convertRectangleToPolygon` (line 738): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
 
 ## ui/figures/figureMagic.js
 
@@ -1223,30 +1225,31 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `followAnchorPair` (line 409): a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap).
 - `rideDelta` (line 427): the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize.
 - `weldMovesContainer` (line 446): true when a weld from outside may move this container: its weld target is translate or full.
-- `buildModel` (line 454): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.
-- `recordBroken` (line 479): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...
-- `weldsBox` (line 492): true when point n shares a weld with a point on a container's box.
-- `settle` (line 499): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).
-- `settleAndRecord` (line 602): settle, and return the weld keys that this change broke (not broken before it).
-- `translateWholeLayer` (line 614): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.
-- `carryFrameFollowers` (line 625): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...
-- `propagateAfterChange` (line 654): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.
-- `startStep` (line 670): taken before a drag step moves anything.
-- `followOrStop` (line 680): the change has been made; the welds follow.
-- `weldDragStep` (line 691): one step of a drag on the weld n (the weld disc).
-- `movesAsWhole` (line 729): when a drag on a weld moves this welded layer as a whole.
-- `declaresWhole` (line 745): the object has its own rule in WHOLE_RULE.
-- `weldGrabMember` (line 757): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
-- `handlesAtPoint` (line 773): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 791): puts the point n on nail i of its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 813): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 823): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 833): in words, why nail i of the arm cannot bend, or "" if it can.
-- `heldElsewhere` (line 849): true if the point's layer has a welded point in some other weld than the point's own.
-- `handleCanvasDelta` (line 864): how far a handle moved on the canvas, from its object-space place before a step to after it.
-- `trialState` (line 877): / restoreTrial(tabState, state): copy and put back what a move can change.
-- `restoreTrial` (line 888): puts the figure back as trialState took it, before the next way of joining is tried.
-- `moveDiscOnto` (line 913): a right-click join moves the joining point onto the spot (x, y).
+- `boxWeldCount` (line 453): how many welds join the layer to the box of a container that a weld may move (Edge welds translate or full).
+- `buildModel` (line 469): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.
+- `recordBroken` (line 494): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...
+- `weldsBox` (line 507): true when point n shares a weld with a point on a container's box.
+- `settle` (line 514): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).
+- `settleAndRecord` (line 617): settle, and return the weld keys that this change broke (not broken before it).
+- `translateWholeLayer` (line 629): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.
+- `carryFrameFollowers` (line 640): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...
+- `propagateAfterChange` (line 669): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.
+- `startStep` (line 685): taken before a drag step moves anything.
+- `followOrStop` (line 695): the change has been made; the welds follow.
+- `weldDragStep` (line 706): one step of a drag on the weld n (the weld disc).
+- `movesAsWhole` (line 744): when a drag on a weld moves this welded layer as a whole.
+- `declaresWhole` (line 760): the object has its own rule in WHOLE_RULE.
+- `weldGrabMember` (line 772): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
+- `handlesAtPoint` (line 788): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
+- `slideWeldPoint` (line 806): puts the point n on nail i of its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 828): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 838): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 848): in words, why nail i of the arm cannot bend, or "" if it can.
+- `heldElsewhere` (line 864): true if the point's layer has a welded point in some other weld than the point's own.
+- `handleCanvasDelta` (line 879): how far a handle moved on the canvas, from its object-space place before a step to after it.
+- `trialState` (line 892): / restoreTrial(tabState, state): copy and put back what a move can change.
+- `restoreTrial` (line 903): puts the figure back as trialState took it, before the next way of joining is tried.
+- `moveDiscOnto` (line 928): a right-click join moves the joining point onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
@@ -1586,6 +1589,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `nodeListIdeabookScripts` (line 111): The Ideabook hint scripts of one category (names without .js).
 - `nodeReadScriptHistoryVersion` (line 117): one saved version of a script, from VS Code's history.
 - `nodeRebuildAndValidateManifests` (line 123): asks the service for a complete rebuild of the manifests (Rebuild & Validate).
+- `nodeRemoveMissingManifestEntries` (line 129): asks the service to drop manifest entries whose file is missing, then rebuild.
 
 ## ui/notes.js
 
@@ -1854,10 +1858,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/utilities/utilitiesCommands.js
 
-- `wireUtilitiesCommandsButton` (line 38): the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js).
-- `wireTimings` (line 61): the Record timings box and its two buttons.
-- `setUtilitiesCaption` (line 78): the caption for the utility shown: its category and title, and the menu.
-- `getUtilitiesCaptionMenuItems` (line 124): the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...).
+- `wireUtilitiesCommandsButton` (line 40): the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js).
+- `wireRemoveMissing` (line 68): the Remove missing manifest entries button.
+- `wireTimings` (line 85): the Record timings box and its two buttons.
+- `setUtilitiesCaption` (line 102): the caption for the utility shown: its category and title, and the menu.
+- `getUtilitiesCaptionMenuItems` (line 148): the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...).
 
 ## ui/utilities/utilitiesDisplay.js
 

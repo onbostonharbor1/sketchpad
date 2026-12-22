@@ -26,6 +26,8 @@ import { makeHelpItem, makeShowScriptItem, makeNotesItem, makeEditManifestItem, 
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
+import { nodeRemoveMissingManifestEntries } from "/ui/nodeLayer.js";
+import { syncSystemStateAfterRebuild } from "/ui/rebuildSync.js";
 import { setInstrumenting, clearTimings, formatTimings } from "/ui/instrument.js";
 import { editUtilitiesManifestItem, archiveUtilitiesItem } from "./utilitiesActions.js";
 
@@ -45,16 +47,38 @@ export function wireUtilitiesCommandsButton() {
       await initUtilityTab(false);
     },
     extraHtml: `
+      <div class="cmdButtonRow">
+        <button id="utilitiesRemoveMissingButton" class="cmdButton" type="button">Remove missing manifest entries</button>
+      </div>
+      <pre id="utilitiesRemoveMissingReport" class="utilitiesRebuildReport"></pre>
       <label><input type="checkbox" id="utilitiesTimingsOn"> Record timings</label>
       <div class="cmdButtonRow">
         <button id="utilitiesTimingsShow" class="cmdButton" type="button">Show timings</button>
         <button id="utilitiesTimingsClear" class="cmdButton" type="button">Clear timings</button>
       </div>
       <pre id="utilitiesTimingsReport" class="utilitiesRebuildReport"></pre>`,
-    wireExtra: () => { wireTimings(); }
+    wireExtra: () => { wireTimings(); wireRemoveMissing(); }
   });
 
 } // end wireUtilitiesCommandsButton
+
+
+/* wireRemoveMissing: the Remove missing manifest entries button. It drops each manifest entry whose
+   file is gone, runs the check again, and lists what it dropped. */
+function wireRemoveMissing() {
+  const reportEl = document.getElementById("utilitiesRemoveMissingReport");
+
+  document.getElementById("utilitiesRemoveMissingButton").addEventListener("click", async () => {
+    reportEl.textContent = "Removing...";
+    const result = await nodeRemoveMissingManifestEntries();
+    await syncSystemStateAfterRebuild();
+    const lines = result.removedEntries.length
+      ? ["Removed " + result.removedEntries.length + ":", ...result.removedEntries.map((e) => "- " + e)]
+      : ["Nothing to remove."];
+    lines.push("Problems now: " + result.brokenFiles.length);
+    reportEl.textContent = lines.join("\n");
+  });
+} // end wireRemoveMissing
 
 
 /* wireTimings: the Record timings box and its two buttons. */

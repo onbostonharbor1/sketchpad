@@ -182,8 +182,8 @@ export function getLayerMenuItems(tabId) {
                  onClick: () => enterContainer(tabId, layerIndex) });
   }
   // Edge welds (Barry, 17 December): what a weld from outside may do to the container.
-  //   none       nothing (the default): only its own sliders move it, and welded objects follow
-  //   translate  a weld may move it
+  //   none       nothing: only its own sliders move it, and welded objects follow
+  //   translate  a weld may move it (the default for an inserted figure since 22 December)
   //   full       a weld may move, turn and resize it (two welds fit it)
   if (layer?.kind === "container" && !layer.wedge) {
     const current = layer.weldTarget || "none";

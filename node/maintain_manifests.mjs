@@ -260,6 +260,52 @@ function checkManifestEntries(report) {
 } // end checkManifestEntries
 
 /**
+ * removeMissingManifestEntries: the repair that goes with checkManifestEntries. For every
+ * manifest.json in the same trees, it drops each entry whose file is missing, writes the manifest
+ * back only if something was dropped, then runs the whole check again so the Home notice clears.
+ * Returns the new report with removedEntries (one line per entry dropped) added.
+ */
+export async function removeMissingManifestEntries() {
+
+  const trees = [
+    ["patterns"],
+    ["gallery", "Scripts"], ["gallery", "Ideabook"], ["gallery", "Patterns"],
+    ["utilities", "Tools"], ["utilities", "Lab"],
+    ["figures"]
+  ];
+  const removedEntries = [];
+
+  for (const parts of trees) {
+    const treeDir = path.join(PROJECT_ROOT, ...parts);
+    const regPath = path.join(treeDir, "directoryRegistry.json");
+    if (!fs.existsSync(regPath)) continue;
+    const categories = readJson(regPath);
+    if (!Array.isArray(categories)) continue;
+
+    for (const category of categories) {
+      const catDir       = path.join(treeDir, category);
+      const manifestPath = path.join(catDir, "manifest.json");
+      if (!fs.existsSync(manifestPath)) continue;
+      const list = readJson(manifestPath);
+      if (!Array.isArray(list)) continue;
+
+      const kept = list.filter((entry) => {
+        const named   = entry && typeof entry.path === "string" && entry.path !== "";
+        const missing = named && !fs.existsSync(path.join(catDir, entry.path));
+        if (missing) removedEntries.push(parts.join("/") + "/" + category + ": " + entry.path);
+        return !missing;
+      });
+      if (kept.length !== list.length) writeJsonIfChanged(manifestPath, kept);
+    }
+  }
+
+  const report = await runManifestMaintenance();
+  report.removedEntries = removedEntries;
+  return report;
+
+} // end removeMissingManifestEntries
+
+/**
  * The lines that go at the top of the log: the problems, then the files added to manifests.
  * The Home tab reads the "PROBLEMS: n" line and the indented lines under it.
  */

@@ -79,14 +79,14 @@ import { debugLog } from "/ui/debugLog.js";
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
 import { centroidHit }      from "./figureCentroid.js";
-import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta, writeTargets } from "./figureWeldMove.js";
+import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta, writeTargets, boxWeldCount, translateWholeLayer } from "./figureWeldMove.js";
 import { weldHandleDrop, hasWeldTargetNear, weldTargetSpot } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
 import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
-import { newTransform, translateTransform } from "/draw/drawTransform.js";
+import { newTransform, translateTransform, applyTransform } from "/draw/drawTransform.js";
 import { withStringThingDefaults } from "/classes/classes.js";
 import { containerStub } from "./figureContainers.js";
 import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFigureV1, layerLabel, layerName } from "./figureModel.js";
@@ -272,7 +272,7 @@ export function insertContainer(tabId, source, name) {
   const layer    = {
     kind: "container", id: "container", lid: "L" + (figure.layers.length + 1),
     objectVersion: 1, role: "stitch", includeInOutput: true, visible: true, color,
-    params: {}, transform: newTransform(), sealed: true, weldTarget: "none", figure: embedded
+    params: {}, transform: newTransform(), sealed: true, weldTarget: "translate", figure: embedded
   };
   figure.layers.push(layer);
   const index = figure.layers.length - 1;
@@ -323,7 +323,19 @@ function wireInstance(tabId, instance, layer, index) {
     stepHandle   = Number.isInteger(h) && instance.params.points?.[h] ? { ...instance.params.points[h] } : null;
   };
   // A handle drag writes through the layer's one writer (writeTargets), the same as a weld move.
-  instance.placeHandle = (h, x, y) => writeTargets(uiState.figures.tabs[tabId], [{ layer: index, h, x, y }]);
+  // 22 December: a layer welded at two or more points to the box of a container that a weld may move cannot
+  // change shape without pulling those welds apart, so the handle carries the whole layer by the drag, and the
+  // welds carry the container (Barry: dragging a welded point drags the frame).
+  instance.placeHandle = (h, x, y) => {
+    const tabState = uiState.figures.tabs[tabId];
+    const handle   = Number.isInteger(h) ? instance.params.points?.[h] : null;
+    if (handle && boxWeldCount(tabState.figure, index) >= 2) {
+      const now = applyTransform(layer.transform, handle);
+      translateWholeLayer(tabState.figure, index, x - now.x, y - now.y);
+      return;
+    }
+    writeTargets(tabState, [{ layer: index, h, x, y }]);
+  };
   instance.afterMove = (h) => {
     // TP12: a handle welded to a frame has slid along it (snapPoint below):
     // the frame's point goes with it first, so nothing tries to move the frame.
