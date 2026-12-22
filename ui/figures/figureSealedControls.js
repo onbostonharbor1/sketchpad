@@ -3,10 +3,10 @@
    Figures Tab -- the three sliders of a sealed template (16 December)
    ------------------------------------------------------------
    Role:
-     A sealed template keeps its shape and has no handles. It moves only
-     by its three sliders: scale, translate and rotate (Barry, 16
-     December). The centroid box is not shown on it, and its handles are
-     not drawn or grabbed.
+     A sealed template keeps its shape and has no handles: they are not
+     drawn or grabbed. It moves by its sliders: scale, translate and rotate
+     (Barry, 16 December). Since 22 December it also has the centroid
+     diamond and box, for a move and a turn only (figureCentroid.js).
      This module builds the three sliders for the active layer and
      writes them into the layer's transform.
 
@@ -15,6 +15,11 @@
      controls. Only sealed template layers get them.
 
    Units:
+     A template group (a template from the catalog with several layers, layer.group) moves, turns and
+     sizes as one unit (22 December): a slider change is given to every layer of the group as one canvas
+     map, so the welds inside the group stay met. The sliders show the chosen layer's transform; Scale
+     and Rotate work about the centre of the whole group.
+
      Rotate is shown in degrees and stored as radians in the transform.
      Move X and Move Y are in canvas pixels. Scale is a percentage; the
      transform's scale is scale / 100. A stretch (transform.m) is removed, because a
@@ -26,11 +31,12 @@
    ============================================================ */
 
 import { uiState }                         from "/ui/uiState.js";
-import { newTransform, applyTransform, linearOf } from "/draw/drawTransform.js";
-import { isTemplateLayer }                 from "./figureModel.js";
+import { newTransform, applyTransform, linearOf, mapAbout } from "/draw/drawTransform.js";
+import { isTemplateLayer, groupOf }        from "./figureModel.js";
+import { mapLayers, centreOfLayers }       from "./figureCentroid.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { redrawFigure }                    from "./figureDraw.js";
-import { commitArmedUndo }                 from "./figureUndo.js";
+import { commitArmedUndo, holdUndo }       from "./figureUndo.js";
 import { refreshInteractor }               from "/ui/interactor.js";
 import { siblings, resizeWedges }          from "./figureWedges.js";
 
@@ -64,6 +70,37 @@ function setSliderShown(key, value) {
   const readout = wrap ? wrap.querySelector(".ctrl-rangehdr-value") : null;
   if (readout) readout.textContent = shown;
 } // end setSliderShown
+
+/* moveGroup(tabId, members, cur, parameters): a slider of a template group has changed. The change is worked out as
+   one canvas map from the chosen layer's transform (cur.transform, as it was) to the slider values, and every layer
+   of the group is given that map (mapLayers): a Move slider is a shift; Scale and Rotate keep the centre of the
+   whole group where it is. The Move sliders then show the chosen layer's new place. */
+function moveGroup(tabId, members, cur, parameters) {
+  const ts   = uiState.figures.tabs[tabId];
+  const old  = cur.transform;
+  const turn = parameters.rotate * Math.PI / 180;
+  const size = parameters.scale / 100;
+  const moved = parameters.translateX !== (old.tx || 0) || parameters.translateY !== (old.ty || 0);
+
+  let map = null;
+  if (moved) {
+    map = { a: 1, b: 0, c: 0, d: 1, e: parameters.translateX - (old.tx || 0), f: parameters.translateY - (old.ty || 0) };
+  } else {
+    const centre = centreOfLayers(ts, members);
+    if (!centre) return;
+    const L = linearOf({ angle: turn - (old.angle || 0), tx: 0, ty: 0, scale: size / (old.scale === undefined ? 1 : old.scale) });
+    map = mapAbout(centre.x, centre.y, L);
+  }
+
+  const starts = new Map(members.map((i) => [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
+  holdUndo(tabId, () => mapLayers(tabId, starts, map));   // the slider's own undo step was taken by the caller
+
+  parameters.translateX = cur.transform.tx;
+  parameters.translateY = cur.transform.ty;
+  setSliderShown("translateX", parameters.translateX);
+  setSliderShown("translateY", parameters.translateY);
+} // end moveGroup
+
 
 /* sealedControlsInfo(tabId, layerIndex): the info object that
    buildParameterControls takes for a sealed template's three sliders.
@@ -115,6 +152,11 @@ export function sealedControlsInfo(tabId, layerIndex) {
       const cur = ts.figure.layers[layerIndex];
       if (!cur || !cur.transform) return;
       commitArmedUndo(tabId, "sealed:" + layerIndex);   // the same undo step as the other controls
+      const group = groupOf(ts.figure, layerIndex);
+      if (group.length > 1 && isTemplateLayer(cur)) {     // a template group moves as one unit (22 December)
+        moveGroup(tabId, group, cur, parameters);
+        return;
+      }
       // A wedge changes its whole family: the same settings, and a resize about the family's centre.
       const changed  = cur.wedge ? siblings(ts.figure, cur) : layerIndex;
       const snapshot = snapshotWeldMembers(ts.figure, changed);

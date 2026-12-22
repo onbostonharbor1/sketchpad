@@ -56,6 +56,10 @@
        resize or stretch is one map of the canvas given to every layer of
        the set (mapTransform), so welds among them stay met. Welds to
        layers outside the set follow as usual.
+     * A sealed template (a single layer or a group of layers) and an inserted figure (a container) show the
+       diamond and the box too (22 December), but take only a move (the diamond, the arrow keys) and a turn (the
+       handle on the stem): no corner squares and no side squares are drawn or grabbed. Size stays with the Scale
+       slider. A sealed template group is moved and turned whole, every layer of it by one map, so its welds stay met.
      * Not built: snapping the angle with Shift.
 
    The drawing goes on the "bbox" overlay canvas, which is otherwise
@@ -86,6 +90,7 @@
      centroidHit(tabState, x, y)
      drawCentroid(tabState)
      groupMembers(tabState)       the chosen layer and any added with Ctrl+click
+     centreOfLayers(tabState, members)   the centre of the box around those layers, canvas pixels
      toggleGroupLayer(tabId, i)   adds layer i to the set, or takes it out
      mapLayers(tabId, starts, map, redraw)   one canvas map given to several layers
    ============================================================ */
@@ -110,7 +115,7 @@ import { midpoint } from "/draw/drawUtilities.js";
 // function body, after every module has loaded, so the loop is harmless.
 import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
-import { isTemplateLayer } from "./figureModel.js";
+import { isTemplateLayer, groupOf } from "./figureModel.js";
 
 const BOX_PAD     = () => setting("boxPad");     // box margin around the bounds, canvas pixels  // Utilities > Settings (S11); default 6
 const STEM        = () => setting("rotationStem");    // from the box's top edge up to the rotation handle  // Utilities > Settings (S11); default 26
@@ -146,14 +151,16 @@ export function groupMembers(ts) {
   // turning or moving the template changes them to match. Found through welds, directly or through others.
   const chosen = figure.layers[figure.activeLayer];
   if (chosen && isTemplateLayer(chosen)) list.push(...welded(figure, figure.activeLayer));
+  // A sealed template moves and turns as one unit with the other layers of its group (22 December).
+  if (chosen && isTemplateLayer(chosen) && chosen.sealed) list.push(...groupOf(figure, figure.activeLayer));
   return [...new Set(list)].filter(usable);
 
 } // end groupMembers
 
 
 // anySealed(ts): true when a layer of the chosen group is sealed (16 December), or is a container
-// (sealed from outside, 17 December). Such a layer takes turn, move and uniform size only, so its
-// stretch squares are not drawn and not hit.
+// (sealed from outside, 17 December). Such a layer takes a move and a turn only (22 December), so its
+// corner and side squares are not drawn and not hit; its size is the Scale slider's.
 export function anySealed(ts) {
   return groupMembers(ts).some((i) => ts.figure.layers[i]?.sealed || ts.figure.layers[i]?.kind === "container");
 } // end anySealed
@@ -233,10 +240,24 @@ function geometry(ts) {
 
   // A set of layers: a box square to the canvas around every member's
   // turned box.
+  const all = canvasBoundsOf(ts, members);
+  const x0 = all.minX - BOX_PAD(), x1 = all.maxX + BOX_PAD();
+  const y0 = all.minY - BOX_PAD(), y1 = all.maxY + BOX_PAD();
+  const cx = (x0 + x1) / 2;
+  const sealed = members.some((i) => figure.layers[i].sealed || figure.layers[i].kind === "container");
+  return finish(sealed ? centreOfLayers(ts, members) : { x: cx, y: (y0 + y1) / 2 },   // a sealed group turns about the sliders' centre
+                [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }],
+                { x: cx, y: y0 }, { x: cx, y: y0 - STEM() });
+
+} // end geometry
+
+
+/* canvasBoundsOf(ts, members): the box, square to the canvas, around the turned bounds of every layer in members. */
+function canvasBoundsOf(ts, members) {
   const all = newBoundsBox();
   for (const i of members) {
     const b = ts.instances[i].bounds;
-    const t = figure.layers[i].transform || null;
+    const t = ts.figure.layers[i].transform || null;
     for (const p of [{ x: b.minX, y: b.minY }, { x: b.maxX, y: b.minY },
                      { x: b.maxX, y: b.maxY }, { x: b.minX, y: b.maxY }]) {
       const q = applyTransform(t, p);
@@ -244,14 +265,29 @@ function geometry(ts) {
       all.minY = Math.min(all.minY, q.y); all.maxY = Math.max(all.maxY, q.y);
     }
   }
-  const x0 = all.minX - BOX_PAD(), x1 = all.maxX + BOX_PAD();
-  const y0 = all.minY - BOX_PAD(), y1 = all.maxY + BOX_PAD();
-  const cx = (x0 + x1) / 2;
-  return finish({ x: cx, y: (y0 + y1) / 2 },
-                [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }],
-                { x: cx, y: y0 }, { x: cx, y: y0 - STEM() });
+  return all;
+} // end canvasBoundsOf
 
-} // end geometry
+
+/* centreOfLayers(ts, members): the centre of a set of layers in canvas pixels: the average of the layers' own
+   centroids (each as the diamond of a single layer shows it). A move, a turn or a resize of the whole set leaves
+   this point where the map puts it, so turning a group about it does not make the group wander (the centre of
+   the box around it would, as the box changes shape while it turns). The diamond of a sealed group and the
+   sliders of a template group use it. Null when none of the layers has been drawn yet. */
+export function centreOfLayers(ts, members) {
+  let sumX = 0;
+  let sumY = 0;
+  let count = 0;
+  for (const i of members) {
+    const b = ts.instances?.[i]?.bounds;
+    if (!b || !isFinite(b.minX)) continue;
+    const c = applyTransform(ts.figure.layers[i].transform || null, { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 });
+    sumX += c.x;
+    sumY += c.y;
+    count++;
+  }
+  return count ? { x: sumX / count, y: sumY / count } : null;
+} // end centreOfLayers
 
 
 // An empty box for growing (as newBounds in drawTransform.js).
@@ -288,13 +324,14 @@ function cornerAt(g, x, y) {
    ============================================================ */
 export function centroidHit(ts, x, y) {
 
-  if (anySealed(ts)) return false;   // a sealed template has no centroid box (16 December)
   const g = geometry(ts);
   if (!g) return false;
 
   if (Math.hypot(g.center.x - x, g.center.y - y) < HIT_RADIUS()) return true;
   if (!ts.centroidSelected) return false;
-  return Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS() || cornerAt(g, x, y) >= 0 || sideAt(g, x, y) >= 0;
+  if (Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS()) return true;
+  if (anySealed(ts)) return false;       // a sealed template or a container has no squares: no resize, no stretch (22 December)
+  return cornerAt(g, x, y) >= 0 || sideAt(g, x, y) >= 0;
 
 } // end centroidHit
 
@@ -312,8 +349,6 @@ export function drawCentroid(ts) {
   const c = canvas.getContext("2d");
   c.clearRect(0, 0, canvas.width, canvas.height);
 
-  // A sealed template shows no centroid box (16 December): it has no handles and moves by its sliders.
-  if (anySealed(ts)) return;
   const g = geometry(ts);
   if (!g) return;
 
@@ -335,8 +370,8 @@ export function drawCentroid(ts) {
     c.lineTo(g.handle.x, g.handle.y);
     c.stroke();
 
-    // A sealed template has no stretch squares: only the corners (uniform size) are offered (16 December).
-    const squares = anySealed(ts) ? g.corners : [...g.corners, ...g.sides];
+    // A sealed template or a container has no squares at all (22 December): its size is the Scale slider's.
+    const squares = anySealed(ts) ? [] : [...g.corners, ...g.sides];
     for (const p of squares) {   // resize squares (S41) and stretch squares (TP1)
       c.fillStyle = "white";
       c.fillRect(p.x - CORNER(), p.y - CORNER(), CORNER() * 2, CORNER() * 2);
@@ -463,8 +498,8 @@ export function activateCentroid(tabId, redraw) {
     if (!live()) return;
     const ts = tabState();
     const m  = coords(e);
-    // A sealed template moves only by its sliders (16 December): no centroid drag, turn or size.
-    const g  = anySealed(ts) ? null : geometry(ts);
+    const g  = geometry(ts);
+    const sealed = anySealed(ts);   // a sealed template or a container moves and turns, and takes no size or stretch (22 December)
 
     if (g && ts.centroidSelected &&
         Math.hypot(g.handle.x - m.x, g.handle.y - m.y) < HIT_RADIUS()) {
@@ -479,7 +514,7 @@ export function activateCentroid(tabId, redraw) {
 
     // A corner of the box (S41): the layer is resized by the ratio of the
     // mouse's distance from the centroid now to its distance at the press.
-    if (g && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
+    if (g && !sealed && ts.centroidSelected && cornerAt(g, m.x, m.y) >= 0) {
       // A wedge (BA4) resizes with its whole family, about the family's original centre.
       const layer  = ts.figure.layers[ts.figure.activeLayer];
       const center = layer.wedge?.pivot || g.center;
@@ -500,7 +535,7 @@ export function activateCentroid(tabId, redraw) {
     // centroid to that side's middle, by the ratio of how far the mouse is
     // along that direction now to how far it was at the press.
     // A sealed template takes no stretch (16 December): its sides are not offered.
-    const k = g && ts.centroidSelected && !anySealed(ts) ? sideAt(g, m.x, m.y) : -1;
+    const k = g && ts.centroidSelected && !sealed ? sideAt(g, m.x, m.y) : -1;
     if (k >= 0) {
       const sx = g.sides[k].x - g.center.x, sy = g.sides[k].y - g.center.y;
       const len = Math.max(1e-9, Math.hypot(sx, sy));

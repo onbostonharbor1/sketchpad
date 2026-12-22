@@ -23,7 +23,7 @@
    a loop of imports.
 
    Also here, because they work on the saved file or on a copy of the
-   figure: Copy Figure (Figures Commands panel), Reset and Archive (Figures caption menu). Archive closes
+   figure: Duplicate Figure (Figures Commands panel), Reset and Archive (Figures caption menu). Archive closes
    the figure's tab (13 December) by a "figure-close" event.
 
    Templates (TP10, 9 December): the same save, open, reset and archive
@@ -384,7 +384,7 @@ export function isSavedFigure(tabState) {
 
 /* ------------------------------------------------------------
    copyFigureTab(tabId)
-   Copy Figure (Figures Commands panel): opens a copy of the figure in a
+   Duplicate Figure (Figures Commands panel): opens a copy of the figure in a
    new, anonymous subtab, as a new figure would be: named "Untitled N"
    (nextUntitledName), no category, unsaved. The first Save asks for a
    category and a name. The original is untouched.

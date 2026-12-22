@@ -17,6 +17,8 @@
                      (h is the Step slider; a to d are not used)
      Gingerbread man nx = 1 - y + |x|               ny = x   (a to d are not used; it depends
                      on the start point, the Start x and Start y sliders)
+   Choosing a map in Map shows only the controls that map uses and sets them to values that draw it well
+   (MAP_SETTINGS).
    Peter de Jong and Clifford take a, b, c and d between -3 and 3; most
    values give a dull spiral or a dot, and some give a lace. Move one
    slider slowly.
@@ -69,6 +71,16 @@ function nextPoint(map, s, x, y) {
   }
   return [Math.sin(s.a * y) - Math.cos(s.b * x), Math.sin(s.c * x) - Math.cos(s.d * y)];
 } // end nextPoint
+
+
+/* MAP_SETTINGS: the settings each map starts with when it is chosen in Map (a to d for Peter de Jong and
+   Clifford, Step for Popcorn; Popcorn and Gingerbread man need many orbits to show anything). */
+const MAP_SETTINGS = {
+  [DE_JONG]:     { a: 1.4,  b: -2.3, c: 2.4, d: -2.1, startX: 0.1, startY: 0.1, orbits: 1,  spread: 3 },
+  [CLIFFORD]:    { a: -1.4, b: 1.6,  c: 1.0, d: 0.7,  startX: 0.1, startY: 0.1, orbits: 1,  spread: 3 },
+  [POPCORN]:     { h: 0.05, startX: 0.1, startY: 0.1, orbits: 40, spread: 3 },
+  [GINGERBREAD]: { startX: 0.1, startY: 0.1, orbits: 30, spread: 3 }
+}; // end MAP_SETTINGS
 
 
 /* seededRandom(seed): a function giving a new number from 0 up to 1 on each call, the same run for the same seed. */
@@ -140,12 +152,18 @@ function makeKept(s) {
    init(), update(params), draw()
 ------------------------------------------------------------ */
 function init() {
-  scriptInfo.elements = { settings: null, kept: [], madeFor: "" };
+  scriptInfo.elements = { settings: null, kept: [], madeFor: "", settingsFor: scriptInfo.params.map };
 } // end init
 
 
 function update(params) {
   const elements = scriptInfo.elements;
+
+  // A different map was chosen: its own settings replace the sliders'. (The controls are rebuilt after this, so they show them.)
+  if (params.map !== elements.settingsFor) {
+    Object.assign(params, MAP_SETTINGS[params.map]);
+    elements.settingsFor = params.map;
+  }
   const settings = {
     map:        params.map,
     a:          parseFloat(params.a),
@@ -208,17 +226,17 @@ export const scriptInfo = {
   title: "Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)",
 
   controls: {
-    map: { label: "Map", widget: "select", options: [
+    map: { label: "Map", widget: "select", showsGroup: true, options: [
       { value: DE_JONG,     label: "Peter de Jong" },
       { value: CLIFFORD,    label: "Clifford" },
       { value: POPCORN,     label: "Popcorn" },
       { value: GINGERBREAD, label: "Gingerbread man" }
     ] },
-    a: { label: "a", widget: "range", min: -3, max: 3, step: 0.01, default: 1.4 },
-    b: { label: "b", widget: "range", min: -3, max: 3, step: 0.01, default: -2.3 },
-    c: { label: "c", widget: "range", min: -3, max: 3, step: 0.01, default: 2.4 },
-    d: { label: "d", widget: "range", min: -3, max: 3, step: 0.01, default: -2.1 },
-    h: { label: "Step (Popcorn)", widget: "range", min: 0.01, max: 0.2, step: 0.005, default: 0.05 },
+    a: { label: "a", belongsToGroup: [DE_JONG, CLIFFORD], widget: "range", min: -3, max: 3, step: 0.01, default: 1.4 },
+    b: { label: "b", belongsToGroup: [DE_JONG, CLIFFORD], widget: "range", min: -3, max: 3, step: 0.01, default: -2.3 },
+    c: { label: "c", belongsToGroup: [DE_JONG, CLIFFORD], widget: "range", min: -3, max: 3, step: 0.01, default: 2.4 },
+    d: { label: "d", belongsToGroup: [DE_JONG, CLIFFORD], widget: "range", min: -3, max: 3, step: 0.01, default: -2.1 },
+    h: { label: "Step", belongsToGroup: POPCORN, widget: "range", min: 0.01, max: 0.2, step: 0.005, default: 0.05 },
     startX: { label: "Start x", widget: "range", min: -3, max: 3, step: 0.05, default: 0.1 },
     startY: { label: "Start y", widget: "range", min: -3, max: 3, step: 0.05, default: 0.1 },
     orbits: { label: "Orbits", widget: "range", min: 1, max: 60, step: 1, default: 1 },

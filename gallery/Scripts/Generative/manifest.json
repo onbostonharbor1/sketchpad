@@ -26,11 +26,6 @@
     "title": "Fourier Smooth"
   },
   {
-    "filename": "voronoi",
-    "path": "voronoi.js",
-    "title": "Generative Voronoi"
-  },
-  {
     "filename": "lorenzAttractor",
     "path": "lorenzAttractor.js",
     "title": "lorenzAttractor.js"

@@ -18,7 +18,8 @@
  * 
  * GROUPING MECHANISM:
  * ------------------
- * 1. Controls can declare: belongsToGroup: "groupName"
+ * 1. Controls can declare: belongsToGroup: "groupName", or a list of
+ *    names when several groups use the control: belongsToGroup: ["a", "b"]
  * 2. Select/radio controls can declare: showsGroup: true
  * 3. When a showsGroup control has value "foo", only controls with
  *    belongsToGroup: "foo" are visible (plus ungrouped controls)
@@ -65,7 +66,8 @@ export function filterControlsByActiveGroups(controlItems, sourceInfo) {
     // Controls without belongsToGroup are always visible (so is one the builder added, with no schema entry)
     if (!def || !def.belongsToGroup) return true;
     
-    // Controls with belongsToGroup are only visible if their group is active
-    return activeGroups.has(def.belongsToGroup);
+    // Controls with belongsToGroup are only visible if one of their groups is active
+    const groupNames = [].concat(def.belongsToGroup);
+    return groupNames.some((groupName) => activeGroups.has(groupName));
   });
 } // end filterControlsByActiveGroups

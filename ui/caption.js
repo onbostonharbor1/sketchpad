@@ -36,6 +36,8 @@ import { showElement } from "/ui/visibility.js";
      config = {
        targetId:  "caption"      (DOM ID)
        title:     <string>       (title to display)
+       titleNote: <string>       (optional: a note shown after the title, e.g. "(template)")
+       titleNoteTip: <string>    (optional: the note's tooltip)
        onPrev:    <function>     (optional)
        onNext:    <function>     (optional)
        onMenu:    <function>     (optional)
@@ -57,6 +59,8 @@ export function setCaptionBar(config) {
   const {
     targetId,
     title,
+    titleNote = "",
+    titleNoteTip = "",
     onPrev,
     onNext,
     onPrimary,
@@ -105,6 +109,13 @@ export function setCaptionBar(config) {
   const titleSpan = document.createElement("span");
   titleSpan.className = "caption-title";
   titleSpan.textContent = title || "";
+  if (titleNote) {
+    const noteSpan = document.createElement("span");
+    noteSpan.className = "caption-title-note";
+    noteSpan.textContent = " " + titleNote;
+    if (titleNoteTip) noteSpan.title = titleNoteTip;
+    titleSpan.appendChild(noteSpan);
+  }
   el.appendChild(titleSpan);
 
   // ----------------------------------------------------------

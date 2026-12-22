@@ -562,7 +562,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/caption.js
 
-- `setCaptionBar` (line 55): Builds the caption bar.
+- `setCaptionBar` (line 57): Builds the caption bar.
 
 ## ui/categories.js
 
@@ -600,7 +600,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/builders/groupFilter.js
 
-- `filterControlsByActiveGroups` (line 38): Get the schema (controls definitions)
+- `filterControlsByActiveGroups` (line 39): Get the schema (controls definitions)
 
 ## ui/controls/controlsCore.js
 
@@ -872,20 +872,22 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureCentroid.js
 
-- `groupMembers` (line 136): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
-- `anySealed` (line 157): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
-- `welded` (line 162): the layers joined to layer index by welds, directly or through other layers (not index).
-- `toggleGroupLayer` (line 181): Ctrl+click on layer i's number (figureLayerPanel.js).
-- `geometry` (line 204): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `newBoundsBox` (line 258): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 263): the geometry object, with the middles of the four sides added.
-- `sideAt` (line 272): the index of the side square within reach of (x, y), or -1 (TP1).
-- `cornerAt` (line 278): the index of the box corner within reach of (x, y), or -1.
-- `centroidHit` (line 289): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 308): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 385): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 415): Starts listening.
-- `deactivateCentroid` (line 601): Removes all four listeners with one abort.
+- `groupMembers` (line 141): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
+- `anySealed` (line 164): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
+- `welded` (line 169): the layers joined to layer index by welds, directly or through other layers (not index).
+- `toggleGroupLayer` (line 188): Ctrl+click on layer i's number (figureLayerPanel.js).
+- `geometry` (line 211): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `canvasBoundsOf` (line 256): the box, square to the canvas, around the turned bounds of every layer in members.
+- `centreOfLayers` (line 277): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
+- `newBoundsBox` (line 294): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 299): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 308): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 314): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 325): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 345): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 420): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 450): Starts listening.
+- `deactivateCentroid` (line 636): Removes all four listeners with one abort.
 
 ## ui/figures/figureCompare.js
 
@@ -1120,10 +1122,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureSealedControls.js
 
-- `isSealedTemplate` (line 41): true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...
-- `objectCentre` (line 48): the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).
-- `setSliderShown` (line 58): shows a translate value on its slider and readout after a turn or size has moved the layer.
-- `sealedControlsInfo` (line 72): the info object that buildParameterControls takes for a sealed template's three sliders.
+- `isSealedTemplate` (line 47): true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...
+- `objectCentre` (line 54): the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).
+- `setSliderShown` (line 64): shows a translate value on its slider and readout after a turn or size has moved the layer.
+- `moveGroup` (line 78): a slider of a template group has changed.
+- `sealedControlsInfo` (line 109): the info object that buildParameterControls takes for a sealed template's three sliders.
 
 ## ui/figures/figureSolver.js
 
@@ -1280,14 +1283,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `runDocumentTool` (line 73): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.
 - `wireFiguresCommandsButton` (line 97): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...
-- `figuresPanelHtml` (line 118): the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template..., Copy Figure, Add to Catalog (or Remove from C...
-- `catalogButtonHtml` (line 142): the Add to Catalog button (a tick box until 21 December): "Add to Catalog", or "Remove from Catalog" while the figure is in it.
-- `wireFiguresPanelButtons` (line 160): Add to Catalog and the Save, Save As..., Save as template..., Copy Figure, Insert Figure..., Compare Figures...
-- `editFigureManifest` (line 197): Edit Manifest for a saved figure.
-- `editingSettingsHtml` (line 239): the Editing section of the Commands panel, filled with the current values.
-- `wireEditingSettings` (line 255): writes each Editing value through as it changes.
-- `setFiguresCaption` (line 290): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu The menu items are built fresh each time the "v" is pressed
-- `getFiguresCaptionMenuItems` (line 316): Returns the menu as an array of items.
+- `figuresPanelHtml` (line 118): the Commands panel for Figures (11 December): the Editing settings, then Save, Save As..., Save as template..., Duplicate Figure, Add to Catalog (or Remove f...
+- `catalogButtonHtml` (line 143): the Add to Catalog button (a tick box until 21 December): "Add to Catalog", or "Remove from Catalog" while the figure is in it.
+- `wireFiguresPanelButtons` (line 161): Add to Catalog and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure..., Compare Figures...
+- `editFigureManifest` (line 198): Edit Manifest for a saved figure.
+- `editingSettingsHtml` (line 240): the Editing section of the Commands panel, filled with the current values.
+- `wireEditingSettings` (line 256): writes each Editing value through as it changes.
+- `setFiguresCaption` (line 293): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu titleNote, titleNoteTip - a note shown after the title wit...
+- `getFiguresCaptionMenuItems` (line 321): Returns the menu as an array of items.
 
 ## ui/figures/figuresDisplay.js
 
@@ -1295,18 +1298,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figuresNav.js
 
-- `setFiguresSubtabs` (line 86): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
-- `renderSubtabs` (line 120): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 212): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
-- `updateFigureButtons` (line 298): The left command area.
-- `figureTabLabel` (line 368): the text of a figure subtab: its name, then " *" while the figure has unsaved changes (21 December, as a Draw subtab's label has).
-- `updateFigureTabMark` (line 376): sets the figure subtab's label to match whether the figure has unsaved changes.
-- `updateSaveKey` (line 386): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
-- `setSeePoints` (line 407): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
-- `switchToCategories` (line 423): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 468): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 507): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 536): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `setFiguresSubtabs` (line 87): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
+- `renderSubtabs` (line 121): Rebuilds the whole bar from uiState.figures.tabs.
+- `addCaptionTools` (line 213): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
+- `updateFigureButtons` (line 299): The left command area.
+- `figureTabLabel` (line 370): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
+- `updateFigureTabMark` (line 379): sets the figure subtab's label to match whether the figure has unsaved changes.
+- `updateSaveKey` (line 389): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
+- `setSeePoints` (line 410): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 426): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 471): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 513): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 542): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
@@ -1321,7 +1324,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `openSavedFigure` (line 282): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
 - `ensureFigureThumbnail` (line 363): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
 - `isSavedFigure` (line 380): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
-- `copyFigureTab` (line 392): Copy Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledName),...
+- `copyFigureTab` (line 392): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...
 - `resetFigureTab` (line 422): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
 - `archiveFigureTab` (line 464): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
 

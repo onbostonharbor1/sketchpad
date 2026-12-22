@@ -1316,7 +1316,7 @@ const again = await page.evaluate(async () => {
 });
 if (!again) problems.push("[reopen] opening an open figure made a second tab");
 
-// Copy Figure: a new, unsaved, anonymous subtab ("Untitled N", no category); the original is untouched.
+// Duplicate Figure: a new, unsaved, anonymous subtab ("Untitled N", no category); the original is untouched.
 const copied = await page.evaluate(async () => {
   const m = await import("/ui/figures/figuresSave.js");
   const { hasUnsavedChanges } = await import("/ui/figures/figureModel.js");

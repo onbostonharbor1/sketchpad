@@ -112,21 +112,22 @@ export function wireFiguresCommandsButton() {
 
 
 /* figuresPanelHtml: the Commands panel for Figures (11 December): the Editing
-   settings, then Save, Save As..., Save as template..., Copy Figure, Add to Catalog
+   settings, then Save, Save As..., Save as template..., Duplicate Figure, Add to Catalog
    (or Remove from Catalog), Insert Figure..., Compare Figures... and Archive, which
    left the figure caption. Their buttons follow the open figure. */
 function figuresPanelHtml() {
   const ts0 = uiState.figures.tabs[uiState.figures.activeSubtab];
   const hasFigure = !!(ts0 && ts0.figure);
   const saved = isSavedFigure(ts0);
+  const editingTemplate = libraryOf(ts0) === "templates";   // 22 December: Save and Save As say so while a template is open
   const button = (id, label, disabled, tip) =>
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
   return editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
-    button("figSave", "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
-    button("figSaveAs", "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
+    button("figSave", editingTemplate ? "Save template" : "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
+    button("figSaveAs", editingTemplate ? "Save template as" : "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
-    button("figCopy", "Copy Figure", !hasFigure, hasFigure ? "Opens a copy of this figure in a new, unsaved subtab named Untitled. The original is untouched." : "No figure is open to copy.") +
+    button("figCopy", "Duplicate Figure", !hasFigure, hasFigure ? "Opens a copy of this figure in a new, unsaved subtab named Untitled. The original is untouched." : "No figure is open to copy.") +
     catalogButtonHtml(ts0) +
     button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
     button("figCompare", "Compare Figures...", !hasFigure, "Shows this figure over another open figure, or over its last saved version.") +
@@ -154,7 +155,7 @@ function catalogButtonHtml(ts) {
 } // end catalogButtonHtml
 
 
-/* wireFiguresPanelButtons: Add to Catalog and the Save, Save As..., Save as template..., Copy Figure, Insert Figure...,
+/* wireFiguresPanelButtons: Add to Catalog and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...,
    Compare Figures... and Archive buttons of the Commands panel. figureLayerPanel.js and figureCompare.js
    are loaded when first used, not when this file loads. */
 function wireFiguresPanelButtons() {
@@ -281,19 +282,23 @@ function wireEditingSettings() {
    ------------------------------------------------------------
    title    - caption text (default "Figures")
    withMenu - true on a figure subtab: shows the "v" menu
+   titleNote, titleNoteTip - a note shown after the title with its tooltip (a template being edited: "(template)");
+              display only, the title and the figure's name are unchanged
 
    The menu items are built fresh each time the "v" is pressed
    (getFiguresCaptionMenuItems below), so a grayed or enabled item
    always reflects the moment it is opened -- for instance, "Delete
    selected point" is live only if a disc is selected right then.
    ============================================================ */
-export function setFiguresCaption(title = "Figures", withMenu = false) {
+export function setFiguresCaption(title = "Figures", withMenu = false, titleNote = "", titleNoteTip = "") {
 
   setCommandsButtonLabel("Figures Commands");
 
   setCaptionBar({
     targetId: "caption",
     title,
+    titleNote,
+    titleNoteTip,
     // "a ? b : c" is if-else as an expression: a function on a figure
     // subtab, null (no menu button) on the Categories subtab.
     onMenu: withMenu ? async (anchor) => {

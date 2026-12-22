@@ -4,6 +4,16 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 522
+
+- Gallery > Scripts > Generative > Strange Maps: choosing a map shows only the controls that map uses (a to d for Peter de Jong and Clifford, Step for Popcorn) and sets them to values that draw it well (`MAP_SETTINGS`). `belongsToGroup` in `ui/controls/builders/groupFilter.js` may now be a list of group names (worklist item 30).
+- Figures Commands panel: "Copy Figure" reads "Duplicate Figure" (item 31).
+- Figures, a template opened for editing (Utilities > Templates > Edit): its subtab carries a "T", the command bar shows "(template)" after its name with a tooltip that figures holding a copy are not changed, and Save and Save As read "Save template" and "Save template as". The figure's name is unchanged (item 32; `setCaptionBar` takes `titleNote` and `titleNoteTip`).
+- Figures: a template group (several layers, for example twoLines) moves, scales and turns as one unit with its welds met when the Scale, Move X, Move Y and Rotate sliders are used; before, only its first layer changed and welds came apart (`figureSealedControls.js`, `moveGroup`). A sealed template (one layer or a group) and an inserted figure (container) now show the centroid diamond and box with a move (drag the diamond, arrow keys) and a turn (handle on the stem); no corner squares and no side squares, so no scaling (item 33; `figureCentroid.js`, `centreOfLayers`).
+- Gallery > Scripts > Generative: the stale `voronoi.js` entry is taken out of `manifest.json`, so the manifest check on Home finds no problem (item 34).
+- Figures: the subtab of a figure keeps the figure's own name (for example "Untitled 1") while a container is open inside it (`figureTabLabel` reads the root figure; item 35).
+- New test stage `tests/stages/build522.mjs`.
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 521
 
 - Gallery > Scripts > Curves: nine density-plot scripts after Nicholson, "Curve Stitching Density Plots" (Bridges 2019), three each for Figures 6, 7 and 8: `densityHypocycloid`, `densityLemniscate`, `densityRose`; `densityCircleRadii`, `densityCircleCentres`, `densityCircleRadiiCentres` (Figure 7(a), the single circle, is the first with two equal radii); `densityRoseCircle`, `densitySquareLemniscate`, `densityHypocycloidCircle`. The paper gives no settings for Figures 6 and 8, so the starting values were chosen by eye; k = 17/13 is the paper's for Figure 7.

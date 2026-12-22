@@ -52,6 +52,7 @@
 import { layoutCanvasView } from "/ui/canvasView.js";
 import { setCurrentTabId }     from "./figuresState.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
+import { libraryOf }           from "./figuresSave.js";
 import {
   insertLayer,
   setLayerVisible
@@ -362,13 +363,15 @@ export function updateFigureButtons() {
 } // end updateFigureButtons
 
 
-/* figureTabLabel(tabId): the text of a figure subtab: its name, then " *" while the figure has unsaved changes
+/* figureTabLabel(tabId): the text of a figure subtab: the name of the figure the tab holds (the root figure, not
+   the container being edited inside it), then " *" while the figure has unsaved changes
    (21 December, as a Draw subtab's label has). Built from the name each time, so the mark is never part of the
    name or of the saved file. */
 export function figureTabLabel(tabId) {
   const tab  = uiState.figures.tabs[tabId];
-  const name = tab.manifestTitle || tab.figure?.name || tab.title || tabId.replace("tab-", "");
-  return tab.figure && hasUnsavedChanges(tab) ? name + " *" : name;
+  const name = tab.manifestTitle || rootFigureOf(tab)?.name || tab.title || tabId.replace("tab-", "");
+  const marked = tab.figure && hasUnsavedChanges(tab) ? name + " *" : name;
+  return libraryOf(tab) === "templates" ? "T " + marked : marked;       // a template being edited carries a T (22 December)
 } // end figureTabLabel
 
 
@@ -485,7 +488,10 @@ export function switchToFigureTab(tabId) {
   const action = document.getElementById("action");
   showElement(action, true, "block");
 
-  setFiguresCaption(tabState.figure.name, true);
+  const editingTemplate = libraryOf(tabState) === "templates";
+  setFiguresCaption(tabState.figure.name, true,
+    editingTemplate ? "(template)" : "",
+    editingTemplate ? "A template is open for editing. Figures holding a copy of it are not changed." : "");
   addCaptionTools(tabId);
   updateFigureButtons();     // again: the caption tools exist only now
 
