@@ -252,6 +252,12 @@
     "status": "favorite"
   },
   {
+    "file": "weldNotAtPoint",
+    "path": "/figures/aConstainer/weldNotAtPoint.json",
+    "title": "weldNotAtPoint",
+    "status": "new"
+  },
+  {
     "file": "whirlsInCircle",
     "path": "/patterns/circles/whirlsInCircle.js",
     "title": "Whirls In Circle",
