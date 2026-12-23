@@ -18,23 +18,11 @@ PIPELINE:
 */
 import { toRadians } from "/draw/drawUtilities.js";
 import { pointAtArcLength } from "/draw/drawEllipse.js";
+import { makeRandom } from "/draw/shapers.js";
 
 // The seed used when an object has no jitterSeed (an older saved figure).
 const DEFAULT_JITTER_SEED = 1;
 
-
-/* makeRandom: a small seeded random number generator (mulberry32). Each call of it gives the next number from 0 up to
-   but not including 1; the same seed gives the same numbers in the same order. */
-function makeRandom(seed) {
-    let state = seed >>> 0;
-    return function nextRandom() {
-        state = (state + 0x6D2B79F5) >>> 0;
-        let t = state;
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-} // end makeRandom
 
 
 /* createNodes: the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation,

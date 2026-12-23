@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 536
+
+- `draw/shapers.js` gains pure variation shapers: `wavedRadial`, `wavedAlong`, `smoothNoised` and `shaken` (all seeded, none called yet) and the nail-spacing pair `spacedAtLeast` and `closePairs`; 11 new tests in `npm run test:shapers`.
+- The seeded random generator `makeRandom` now lives in `draw/shapers.js`; `draw/createNodes.js` imports it (same numbers, Jitter draws as before).
+- Help: new subsystem topic "Variation filters, spacing and recipes", new Tutorial 24 "Variation and spacing", Tutorial 17 gains 17.9 on the three logs and which call to use, and the shapers topic and Tutorial 21 list the new functions and test count.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 535
 
 - Help tutorials: a `code` name that is a function or file shows its place and comment in a popup on hover, focus or tap; each "Read" part folds behind a `?` button (`help/helpTips.js`, `help/tips.json` made by `node/makeHelpTips.mjs` inside `npm run help:builddocs`).

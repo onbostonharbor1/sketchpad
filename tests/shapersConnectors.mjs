@@ -178,4 +178,74 @@ test("odd settings are not refused (rose k = 0, superellipse power 0.2)", () => 
   assert.equal(K.superellipsePoints({ x: 0, y: 0 }, 10, 20, { power: 0.2 }).length, 20);
 });
 
+// ---------- variation and spacing ----------
+const ring = (n, r) => Array.from({ length: n }, (_, i) => P(r * Math.cos(2 * Math.PI * i / n), r * Math.sin(2 * Math.PI * i / n)));
+test("wavedRadial moves points only along the line from the centre, by at most amp", () => {
+  const out = S.wavedRadial(ring(40, 100), P(0, 0), 5, 3);
+  out.forEach((p, i) => {
+    const d = Math.hypot(p.x, p.y);
+    assert.ok(Math.abs(d - 100) <= 5 + 1e-9);
+    const a = Math.atan2(ring(40, 100)[i].y, ring(40, 100)[i].x);
+    assert.ok(near(Math.atan2(p.y, p.x), a));
+  });
+});
+test("wavedRadial with amp 0 changes nothing, and the input is not changed", () => {
+  const A = ring(10, 50);
+  const before = JSON.stringify(A);
+  assert.equal(JSON.stringify(S.wavedRadial(A, P(0, 0), 0, 2)), before);
+  S.wavedRadial(A, P(0, 0), 9, 2);
+  assert.equal(JSON.stringify(A), before);
+});
+test("wavedAlong keeps a straight line straight", () => {
+  const out = S.wavedAlong(S.linePoints(P(0, 0), P(100, 0), 20), 3, 2);
+  for (const p of out) assert.ok(near(p.y, 0));
+  assert.ok(out.some((p, i) => Math.abs(p.x - i * 5) > 0.5));
+});
+test("smoothNoised: same seed same result, different seed different, sideways only, within amp", () => {
+  const line = S.linePoints(P(0, 0), P(100, 0), 50);
+  const a = S.smoothNoised(line, 4, 7, 5);
+  const b = S.smoothNoised(line, 4, 7, 5);
+  const c = S.smoothNoised(line, 4, 8, 5);
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a, c);
+  a.forEach((p, i) => { assert.ok(near(p.x, line[i].x)); assert.ok(Math.abs(p.y) <= 4 + 1e-9); });
+});
+test("smoothNoised neighbours move together (smooth, not jitter)", () => {
+  const line = S.linePoints(P(0, 0), P(100, 0), 100);
+  const out = S.smoothNoised(line, 6, 3, 10);
+  for (let i = 1; i < out.length; i++) assert.ok(Math.abs(out[i].y - out[i - 1].y) < 2.5);
+});
+test("shaken: seeded, and about sigma in size", () => {
+  const A = ring(2000, 100);
+  const out = S.shaken(A, 2, 5);
+  assert.deepEqual(out, S.shaken(A, 2, 5));
+  const mean = out.reduce((sum, p, i) => sum + Math.hypot(p.x - A[i].x, p.y - A[i].y), 0) / A.length;
+  assert.ok(mean > 1.8 && mean < 3.2, "mean move " + mean);
+});
+test("makeRandom: same seed same numbers, all from 0 up to 1", () => {
+  const r1 = S.makeRandom(4), r2 = S.makeRandom(4);
+  for (let i = 0; i < 50; i++) { const v = r1(); assert.equal(v, r2()); assert.ok(v >= 0 && v < 1); }
+});
+test("spacedAtLeast: no two kept points closer than the minimum, the first kept, order kept", () => {
+  const out = S.spacedAtLeast(ring(200, 100), 10);
+  assert.deepEqual(out[0], ring(200, 100)[0]);
+  assert.equal(S.closePairs(out, 10).length, 0);
+  assert.ok(out.length < 200 && out.length > 30);
+});
+test("spacedAtLeast also thins two parts of a curve that pass close together", () => {
+  const A = [P(0, 0), P(50, 0), P(100, 0), P(2, 1), P(50, 50)];
+  const out = S.spacedAtLeast(A, 5);
+  assert.deepEqual(out.map((p) => [p.x, p.y]), [[0, 0], [50, 0], [100, 0], [50, 50]]);
+});
+test("closePairs lists the pairs and nothing else", () => {
+  assert.deepEqual(S.closePairs([P(0, 0), P(1, 0), P(50, 0), P(50.5, 0)], 2), [[0, 1], [2, 3]]);
+  assert.deepEqual(S.closePairs([], 2), []);
+});
+test("odd settings are not refused (empty array, minDist 0)", () => {
+  assert.deepEqual(S.spacedAtLeast([], 5), []);
+  assert.equal(S.spacedAtLeast([P(0, 0), P(0, 0)], 0).length, 2);
+  assert.deepEqual(S.smoothNoised([], 3, 1, 4), []);
+  assert.deepEqual(S.wavedAlong([P(1, 1)], 3, 1), [P(1, 1)]);
+});
+
 console.log((process.exitCode ? "FAILED. " : "") + passed + " shaper, connector and curve tests passed.");

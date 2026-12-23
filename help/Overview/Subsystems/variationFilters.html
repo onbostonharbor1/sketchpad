@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Variation filters, spacing and recipes</title>
+  <link rel="stylesheet" href="/help/help_treatise.css" />
+</head>
+<body>
+
+<h1>Variation filters, spacing and recipes</h1>
+
+<p class="note">Written 23 December 2026. Code: <code>draw/shapers.js</code> (built). Tests: <code>npm run test:shapers</code>. The
+recipe, the settings entry, the report, the ruler and the layer filter list are designed and agreed with Barry but <b>not yet built</b>; each part below says which it is.</p>
+
+<p>Some figures are too complicated to nail. Others are plain and could use a little life. These parts are the answer to both: a short chain of
+steps that takes the nails a figure wants and turns them into the nails a board can have.</p>
+
+<h2>The chain</h2>
+<p>source nails, then <b>variation filters</b>, then <b>build filters</b>. Variation changes how the figure looks. Build changes whether it can be
+made. Build comes last because variation can push two nails closer together than the minimum, so the build step has the last word on what is
+nailed. Randomness is built into the arrays of points before anything is shown, so what is drawn, exported and welded is the same array.</p>
+
+<h2>Variation filters (built, as functions)</h2>
+<p><code>wavedRadial</code> pushes points toward or away from a centre by a sine wave. <code>wavedAlong</code> slides them along the path, which
+bunches and spreads the stitching. <code>smoothNoised</code> pushes them sideways by a smooth wander that neighbours share (a random value at
+every few points, a smooth curve between). <code>shaken</code> moves each by a bell-curve amount. The last two take a seed, so the same seed gives
+the same figure every time. All of them return new points and leave the old array alone.</p>
+
+<h2>Build filters (spacing built; the rest designed)</h2>
+<p><code>spacedAtLeast(pts, minDist)</code> keeps a point only if it is at least minDist from every point already kept, so it also thins two
+parts of a curve that pass close together. <code>closePairs(pts, minDist)</code> lists the pairs that are too close without changing anything:
+the check behind a buildability report. Designed, not built: a count limit, thinning of chords, and snapping to a regular ring (with a true
+nearest-point search, not index arithmetic).</p>
+
+<h2>The recipe (designed)</h2>
+<p>A recipe records the source (a figure and layer, with a hash so a stale recipe is noticed), the scale in <b>pixels per inch</b>, and the filters
+in order. Figures stay in canvas pixels; the scale belongs to the recipe, so two recipes on one figure can have two scales. The minimum nail
+distance is a setting in Utilities &gt; Settings, in inches, default 1/8. At build time it is turned into pixels with the recipe's pixels per
+inch. A board-size field may fill in the pixels per inch from a chosen rectangle, but the stored number is always pixels per inch.</p>
+
+<h2>The ruler (designed)</h2>
+<p>A ruler drawn on the figure canvas along the top edge, in the same pixels as the nails, so one inch on it is one inch of the figure.
+Ticks every 1/8 inch with longer ones at 1/4 and 1/2, a number at each inch, and the minimum distance marked. It is drawn through the canvas
+like the other overlays, not as a page element, and shows only when a recipe is in use. It is true only while the canvas is shown at its own
+size, so the print test square is the check.</p>
+
+<h2>Where it will live (designed)</h2>
+<p>Filters are data on a figure layer, <code>layer.filters</code>, applied where the layer's nail points are made, not a member added to every
+registry object. Jitter, now a setting of the ellipse-based objects, moves there in one coordinated change that also converts saved figures
+and patterns: no compatibility shims. That change waits until version 1.1 is frozen.</p>
+
+<h2>Not decided</h2>
+<p>Whether the reduction is shown as a layer on top of the source (the figure's nails as one layer and the reduction above it, to see how well
+they match), and how fidelity is judged: by the chords, since a stitched picture is the envelope of its chords, not by the nails alone.</p>
+</body>
+</html>

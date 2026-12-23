@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>24 Variation and spacing</title>
+  <link rel="stylesheet" href="/help/help_treatise.css" />
+  <style>.tut-label{margin-bottom:0} .tut-part p{margin-top:2px} h2{margin-top:28px}</style>
+</head>
+<body>
+
+<h1>Tutorial 24: Variation and spacing</h1>
+<p class="note">Written 23 December 2026 for Sketchpad on branch chatgpt/sketchpad-improvements. Files and functions are named rather than
+given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
+function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use Node in a terminal, because these functions are not yet called by
+any drawing.</p>
+<p>This tutorial follows the functions that change where nails sit, and the one pair that decides whether nails can be built. It covers only what
+exists. The recipe, ruler and layer filters are described in Help &gt; Design &gt; Subsystems &gt; Variation filters, spacing and recipes.</p>
+<ul>
+<li>24.1 A shaper in this family</li>
+<li>24.2 Waves</li>
+<li>24.3 Seeded wander and shake</li>
+<li>24.4 The seed</li>
+<li>24.5 Minimum spacing</li>
+<li>24.6 How they are tested</li>
+</ul>
+
+<h2>24.1 A shaper in this family</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: the header, <code>moved</code>, <code>pathTangent</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Every function takes an array of points and returns a new one. A moved point is a copy made by <code>moved</code>, so it keeps its class and
+any z value; the input array is never changed. <code>pathTangent</code> finds the direction the path is heading at a point from the two points either side of it (the ends use their one neighbour), and the
+sideways and along-the-path moves use it.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>None.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Explain why a point at the very start of a line gets a tangent of its direction to the next point, not zero.</p></div>
+
+<h2>24.2 Waves</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>wavedRadial</code>, <code>wavedAlong</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Both use the point's place in the array, <code>i / pts.length</code>, as its place in the wave, so <code>cycles</code> is how many full waves fit along the whole array.
+<code>wavedRadial</code> moves a point along the line from the centre by up to <code>amp</code> pixels. <code>wavedAlong</code> slides it along the path, so points bunch where the wave slows and spread where it speeds up.
+With <code>amp</code> 0 nothing moves.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>In a terminal: <code>node --input-type=module -e "import('./draw/shapers.js').then(S =&gt; console.log(S.wavedAlong(S.linePoints({x:0,y:0},{x:100,y:0},10), 3, 1).map(p =&gt; p.x.toFixed(1))))"</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Change <code>cycles</code> to 2 and say what happens to the spacing.</p></div>
+
+<h2>24.3 Seeded wander and shake</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>smoothNoised</code>, <code>shaken</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>smoothNoised</code> picks a random value from -amp to +amp at every <code>every</code>th point and blends between them with a cosine curve, so neighbours move together and the line wanders. The push is at right angles to the path.
+<code>shaken</code> gives each point its own random move: a distance from a bell curve with <code>sigma</code> typical size, in a random direction. Most points move little and a few move a lot.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Run <code>smoothNoised</code> on a straight line with two different seeds and compare the y values.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make <code>every</code> 1 and see why the wander turns into a jitter.</p></div>
+
+<h2>24.4 The seed</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>makeRandom</code>; draw/createNodes.js where it is imported for Jitter.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>makeRandom(seed)</code> returns a function that gives the next number from 0 up to 1 each time it is called. The same seed gives the same
+numbers in the same order. That is what lets a figure drawn tomorrow match the one drawn today, and why a seed will be saved with whatever uses these functions. Until 23 December this lived inside
+createNodes.js; it moved here so every filter shares one generator, and Jitter draws exactly as before.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Call <code>makeRandom(4)</code> twice and read the first five numbers from each.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find every place that should keep a seed with the data if its result must be repeatable.</p></div>
+
+<h2>24.5 Minimum spacing</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>spacedAtLeast</code>, <code>closePairs</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Two nails closer than the minimum cannot be built. <code>closePairs</code> only reports them, as pairs of positions. <code>spacedAtLeast</code> goes through the points in order and keeps one only if it is at least that far from every
+point already kept, so the first point always stays and two parts of a curve that pass close together are thinned too. Both measure in pixels; turning 1/8 inch into pixels needs the pixels-per-inch scale of the recipe, which is not built yet.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Run <code>closePairs</code> on a ring of 200 points with a minimum of 10 and see how many pairs it lists, then run <code>spacedAtLeast</code> and ask <code>closePairs</code> again.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Say why variation has to run before spacing, using a jittered ring.</p></div>
+
+<h2>24.6 How they are tested</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>tests/shapersConnectors.mjs: the "variation and spacing" tests.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The tests check the property that matters, not a proxy: the waves keep each point on its line from the centre and within <code>amp</code>; a straight line stays straight under <code>wavedAlong</code>;
+the same seed repeats and a different seed differs; neighbours of <code>smoothNoised</code> move together; after <code>spacedAtLeast</code> no pair is closer than the minimum; odd settings (empty array, minimum 0) are not refused.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run test:shapers</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Break <code>spacedAtLeast</code> so it compares only with the last kept point and see which test fails.</p></div>
+
+<script src="/help/helpTips.js" defer></script>
+</body>
+</html>

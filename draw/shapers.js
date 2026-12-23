@@ -27,7 +27,9 @@
      fourierTerms(pts, keep, from)  the loop's harmonics as { freq, re, im } (the circles of the epicycle picture)
      inside(pts, shape)         the points inside a closed shape (an array of corners)
      isInside(p, shape)         is point p inside the closed shape?
+     closePairs(pts, minDist)   the index pairs [i, j] of points closer together than minDist
      linePoints(a, b, steps)    steps+1 points evenly from a to b
+     makeRandom(seed)           a seeded random number generator: each call gives the next number from 0 up to 1
      outside(pts, shape)        the points outside a closed shape
      mirrored(pts, a, b)        the points reflected across the line a-b
      moved(p, x, y)             a copy of p at x, y (keeps z and the class)
@@ -38,8 +40,13 @@
      rotated(pts, c, deg)       turned about c by deg degrees
      rotateStart(pts, k)        the same closed loop, starting at index k
      scaled(pts, c, k)          scaled about c by k
+     shaken(pts, sigma, seed)   every point moved by a bell-curve (Gaussian) random amount, the same every time for one seed
      simplified(pts, tol)       points that change nothing (within tol) dropped
+     smoothNoised(pts, amp, seed, every)  points pushed sideways by a smooth, seeded wander along the path
+     spacedAtLeast(pts, minDist)  points dropped so that no two kept points are closer than minDist
      translated(pts, dx, dy)    moved by dx, dy
+     wavedAlong(pts, amp, cycles, deg)  points slid along the path by a sine wave
+     wavedRadial(pts, c, amp, cycles, deg)  points pushed toward or away from c by a sine wave
    ============================================================ */
 
 const RAD = Math.PI / 180;
@@ -303,5 +310,120 @@ export function inside(pts, shape) {
 export function outside(pts, shape) {
   return pts.filter((p) => !isInside(p, shape));
 } // end outside
+
+
+/* makeRandom: a small seeded random number generator (mulberry32). Each call of it gives the next number from 0 up to
+   but not including 1; the same seed gives the same numbers in the same order. */
+export function makeRandom(seed = 1) {
+  let state = seed >>> 0;
+  return function nextRandom() {
+    state = (state + 0x6D2B79F5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+} // end makeRandom
+
+
+/* pathTangent: the unit direction the path is heading at point i, found from the points either side of it (the
+   first and last use their one neighbour). Two identical neighbours give (1, 0). */
+function pathTangent(pts, i) {
+  const before = pts[Math.max(i - 1, 0)];
+  const after = pts[Math.min(i + 1, pts.length - 1)];
+  const dx = after.x - before.x;
+  const dy = after.y - before.y;
+  const length = Math.hypot(dx, dy);
+  if (length === 0) return { x: 1, y: 0 };
+  return { x: dx / length, y: dy / length };
+} // end pathTangent
+
+
+/* wavedRadial: push each point toward or away from the centre c by a sine wave of its place in the array. amp is the
+   most a point moves (pixels); cycles is how many full waves fit along the whole array; deg shifts the wave. A
+   point at c itself does not move (it has no outward direction). */
+export function wavedRadial(pts, c, amp = 1, cycles = 1, deg = 0) {
+  return pts.map((p, i) => {
+    const push = amp * Math.sin(2 * Math.PI * cycles * (i / pts.length) + deg * RAD);
+    const dx = p.x - c.x;
+    const dy = p.y - c.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance === 0) return moved(p, p.x, p.y);
+    return moved(p, p.x + push * dx / distance, p.y + push * dy / distance);
+  });
+} // end wavedRadial
+
+
+/* wavedAlong: slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at
+   most, cycles waves along the array, deg shifts the wave). Points bunch where the wave slows and spread where it
+   speeds up, so the stitching gets denser and sparser. */
+export function wavedAlong(pts, amp = 1, cycles = 1, deg = 0) {
+  return pts.map((p, i) => {
+    const slide = amp * Math.sin(2 * Math.PI * cycles * (i / pts.length) + deg * RAD);
+    const direction = pathTangent(pts, i);
+    return moved(p, p.x + slide * direction.x, p.y + slide * direction.y);
+  });
+} // end wavedAlong
+
+
+/* smoothNoised: push each point sideways (at right angles to the path) by a smooth wander. A random value from
+   -amp to +amp is chosen at every `every`th point and the points between follow a smooth curve through them, so
+   neighbours move together and the line wanders instead of jittering. The same seed gives the same wander. */
+export function smoothNoised(pts, amp = 1, seed = 1, every = 8) {
+  const spacing = Math.max(1, Math.round(every));
+  const random = makeRandom(seed);
+  const knotCount = Math.ceil(pts.length / spacing) + 2;
+  const knots = [];
+  for (let k = 0; k < knotCount; k++) knots.push((random() * 2 - 1) * amp);
+  return pts.map((p, i) => {
+    const where = i / spacing;
+    const k = Math.floor(where);
+    const t = where - k;
+    const ease = (1 - Math.cos(Math.PI * t)) / 2;
+    const offset = knots[k] * (1 - ease) + knots[k + 1] * ease;
+    const direction = pathTangent(pts, i);
+    return moved(p, p.x - offset * direction.y, p.y + offset * direction.x);
+  });
+} // end smoothNoised
+
+
+/* shaken: move every point in a random direction by a bell-curve (Gaussian) amount, sigma pixels typical. Most
+   points move a little and a few move a lot, which looks more natural than an even jitter. The same seed gives the
+   same result. */
+export function shaken(pts, sigma = 1, seed = 1) {
+  const random = makeRandom(seed);
+  return pts.map((p) => {
+    const radius = sigma * Math.sqrt(-2 * Math.log(1 - random()));
+    const angle = 2 * Math.PI * random();
+    return moved(p, p.x + radius * Math.cos(angle), p.y + radius * Math.sin(angle));
+  });
+} // end shaken
+
+
+/* spacedAtLeast: keep a point only if it is at least minDist from every point already kept, going through the array
+   in order. The first point is always kept. This is the nail rule: two nails closer than minDist cannot be built.
+   It looks at all kept points, not just the last one, so two parts of a curve that pass close together are also
+   thinned. */
+export function spacedAtLeast(pts, minDist = 1) {
+  const kept = [];
+  for (const p of pts) {
+    const clear = kept.every((q) => Math.hypot(p.x - q.x, p.y - q.y) >= minDist);
+    if (clear) kept.push(p);
+  }
+  return kept;
+} // end spacedAtLeast
+
+
+/* closePairs: every pair of points closer together than minDist, as [i, j] with i less than j. Nothing is changed;
+   this is the check that says which nails cannot be built. */
+export function closePairs(pts, minDist = 1) {
+  const pairs = [];
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      if (Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) < minDist) pairs.push([i, j]);
+    }
+  }
+  return pairs;
+} // end closePairs
 
 // end shapers.js

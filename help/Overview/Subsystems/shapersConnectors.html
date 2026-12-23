@@ -44,5 +44,11 @@ decision (the promotion rule).</p>
 
 <h2>Since 4 December 2026</h2>
 <p><code>spacingFractions(n, strength, centre, closed)</code> and <code>respaced(pts, strength, centre, closed)</code>: the same number of points laid along a path, closest together at a centre and growing smoothly (a cosine) to widest opposite it. <code>createNodes</code> uses the fractions, so Chords in Ellipse's Spacing slider smooths its inner curve. The controls are the <code>spacing</code> group in conventions.js.</p>
+<h2>Since 23 December 2026</h2>
+<p>Variation and spacing shapers, written but not yet used by any object: <code>wavedRadial</code>, <code>wavedAlong</code>,
+<code>smoothNoised</code> and <code>shaken</code> (each of the last two takes a seed) change where points sit;
+<code>spacedAtLeast</code> and <code>closePairs</code> apply and check a minimum distance between points.
+<code>makeRandom(seed)</code>, the seeded random generator, now lives here and Jitter in <code>draw/createNodes.js</code> imports it.
+See <i>Variation filters, spacing and recipes</i>.</p>
 </body>
 </html>

@@ -25,6 +25,7 @@ Alongside them sit the start-up and file checks, the time limit and the timing t
 <li>17.6 The figure-file check</li>
 <li>17.7 The time limit</li>
 <li>17.8 Instrumentation</li>
+<li>17.9 The logs, and which call to use</li>
 </ul>
 
 <h2>17.1 Choke points</h2>
@@ -87,6 +88,20 @@ passed. The message lands in the bar; what was drawn stays.</p></div>
 wrapped. Record timings, then Show timings, lists them: the first place to look when something feels slow.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Record timings, switch tabs, open a pattern, Show timings.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Wrap a slow function of your own in <code>timed</code> and see it listed.</p></div>
+
+<h2>17.9 The logs, and which call to use</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/errorReport.js (<code>reportError</code>), ui/debugLog.js (<code>debugLog</code>), ui/logRetention.js (<code>pruneOldLogs</code>), node/logAndEditorRequests.mjs; main.js (the start-up lines).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Three files collect in utilities/logfiles/ (kept out of source control). <b>errors_&lt;date&gt;.txt</b> holds what
+<code>reportError</code> records: something failed, and Home shows it until you Tick it. <b>trace_&lt;date&gt;.txt</b> holds what
+<code>debugLog</code> writes, only while Utilities &gt; Tools &gt; Stuff &gt; "Debug log on or off" is on: a record of what happened (a reset, an
+archive, a template inserted, a weld solved), for following a problem. <b>startup_&lt;date&gt;.txt</b> holds the start-up timing lines. The rule for a new
+log point is one question: <i>did something fail?</i> Then <code>reportError</code>. Did something merely happen that you may want to see later? Then
+<code>debugLog</code>. A bare <code>console.log</code> is for neither: it is lost when the page closes and never reaches the error bar. When the
+Node service answers a request with a 5xx status it also prints one line in its own window, so a failure there is not silent. Old files are
+deleted at start-up by <code>pruneOldLogs</code> after the number of days set in Utilities &gt; Settings (<code>keepLogsDays</code>). Under test
+automation the start-up line is not written, so test runs do not fill the log.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Turn the debug log on, reset a figure, then open utilities/logfiles/trace_&lt;today&gt;.txt in VS Code.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find a <code>catch</code> in the code that only calls <code>console.warn</code> and decide which of the two calls it should use.</p></div>
 
 <script src="/help/helpTips.js" defer></script>
 </body>
