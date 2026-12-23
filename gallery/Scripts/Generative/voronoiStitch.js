@@ -10,7 +10,7 @@
    equal steps and joined with straight lines.
 
    This is a second Voronoi script beside Spiralize Voronoi
-   (voronoi.js), which nests turned copies of each cell. Both take
+   (voronoiV2.js), which nests turned copies of each cell. Both take
    their cells from draw/voronoiCells.js.
 
    STYLES (the Style control)

@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "Outer",
+  "category": "aConstainer",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 1,
+  "points": [],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "drawLine",
+      "lid": "L1",
+      "objectVersion": 2,
+      "role": "template",
+      "includeInOutput": true,
+      "sealed": true,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "points": [
+          {
+            "x": 200,
+            "y": 200
+          },
+          {
+            "x": 400,
+            "y": 400
+          },
+          {
+            "x": 300,
+            "y": 300
+          }
+        ],
+        "color": "blue",
+        "lineWidth": 1,
+        "steps": 20,
+        "rotate": 0
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      },
+      "letter": "a",
+      "group": 1,
+      "groupName": "TestLine"
+    }
+  ],
+  "drawOrder": [
+    0
+  ],
+  "activeLayer": 0,
+  "welds": []
+}
