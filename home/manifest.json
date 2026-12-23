@@ -120,6 +120,18 @@
     "status": "Examine"
   },
   {
+    "file": "line",
+    "path": "/figures/aConstainer/line.json",
+    "title": "line",
+    "status": "new"
+  },
+  {
+    "file": "lineParabola",
+    "path": "/figures/aConstainer/lineParabola.json",
+    "title": "lineParabola",
+    "status": "new"
+  },
+  {
     "file": "LISSAJOUS100",
     "path": "/gallery/Scripts/Named parametric/LISSAJOUS100.js",
     "title": "LISSAJOUS100.js",

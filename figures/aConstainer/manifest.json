@@ -9,5 +9,17 @@
     "path": "weldNotAtPoint.json",
     "title": "weldNotAtPoint",
     "status": "new"
+  },
+  {
+    "filename": "lineParabola",
+    "path": "lineParabola.json",
+    "title": "lineParabola",
+    "status": "new"
+  },
+  {
+    "filename": "line",
+    "path": "line.json",
+    "title": "line",
+    "status": "new"
   }
 ]

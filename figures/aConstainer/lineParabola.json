@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "lineParabola",
+  "category": "aConstainer",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 3,
+  "points": [
+    {
+      "n": 1,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "arm1",
+      "f": 1,
+      "x": 50,
+      "y": 350,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 2,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "arm2",
+      "f": 0,
+      "x": 50,
+      "y": 350,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "parabola",
+      "lid": "L1",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "line1_pt1": {
+          "x": 50,
+          "y": 50
+        },
+        "line1_pt2": {
+          "x": 50,
+          "y": 350
+        },
+        "line2_pt1": {
+          "x": 50,
+          "y": 350
+        },
+        "line2_pt2": {
+          "x": 350,
+          "y": 350
+        },
+        "color": "#008800",
+        "points": [
+          {
+            "x": 50,
+            "y": 50
+          },
+          {
+            "x": 50,
+            "y": 350
+          },
+          {
+            "x": 50,
+            "y": 200
+          },
+          {
+            "x": 50,
+            "y": 350
+          },
+          {
+            "x": 350,
+            "y": 350
+          },
+          {
+            "x": 200,
+            "y": 350
+          }
+        ],
+        "truncate": 0,
+        "shorten": 0,
+        "steps": 20,
+        "lineWidth": 1
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "drawLine",
+      "lid": "L2",
+      "objectVersion": 2,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#2471a3",
+      "params": {
+        "points": [
+          {
+            "x": 225.81179224800854,
+            "y": 104.14604635268182
+          },
+          {
+            "x": 425.81179224800854,
+            "y": 304.14604635268176
+          },
+          {
+            "x": 325.81179224800854,
+            "y": 204.1460463526818
+          }
+        ],
+        "color": "blue",
+        "lineWidth": 1,
+        "steps": 20,
+        "rotate": 0
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      }
+    }
+  ],
+  "drawOrder": [
+    1,
+    0
+  ],
+  "activeLayer": 1,
+  "welds": [
+    {
+      "members": [
+        {
+          "layer": 0,
+          "n": 1
+        },
+        {
+          "layer": 0,
+          "n": 2
+        }
+      ]
+    }
+  ]
+}
