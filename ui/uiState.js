@@ -112,6 +112,8 @@ export const uiState = window.uiState ?? {
     // Home > Errors and Home > To Do: also show the items already ticked.
     showAllErrors: false,
     showAllChecks: false,
+    // Home > To Do: the lines whose ? is open (keys are the ids at the end of the line), kept for the session.
+    openChecks: [],
     // Home > Help: the page last chosen (its /help/... path), shown again
     // when Help is opened, so leaving the subtab does not lose the place.
     helpPage: null,

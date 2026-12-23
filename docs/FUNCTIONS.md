@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1298 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1302 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -23,11 +23,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `addCaptionTools` | ui/figures/figuresNav.js:202 | Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button). |
 | `addCategory` | node/figureFiles.mjs:132 | The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it. |
 | `addCells` | ui/figures/figureInsertPanel.js:79 | one picture button per object into grid, each picture size pixels square. |
-| `addChecklistLine` | ui/home/homeChecklist.js:69 | a copy of lines with "- [ ] text" added as the last item of the "Added Items" section. |
+| `addChecklistLine` | ui/home/homeChecklist.js:75 | a copy of lines with "- [ ] text" added as the last item of the "Added Items" section. |
 | `addCorners` | ui/figures/figureContainers.js:268 | grows extent to hold the four corners of box (a bounds object, or null) with the transform t applied to them. |
 | `addDrawSubtab` | ui/draw/drawNav.js:100 | opens an object in its own subtab (or switches to it if already open) and draws it. |
 | `addEndPoint` | ui/figures/figurePoints.js:306 | a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38). |
 | `addHandlePoint` | ui/figures/figurePoints.js:321 | tie a persistent point number to a layer handle. |
+| `addHelpMark` | ui/home/homeTickList.js:95 | puts the ? at the end of an item's line. |
 | `addPatternSubtab` | ui/patterns/patternsNav.js:101 | adds (or relabels) the subtab for the pattern being shown. |
 | `addRadialGuide` | ui/figures/figureBreakApart.js:163 | a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December). |
 | `adjustStartEnd` | draw/drawEllipse.js:108 | where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length. |
@@ -522,6 +523,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `headingText` | ui/controls/widgets/guidesWidget.js:30 | the fold's heading: the guides that are on, or "none". |
 | `heightInches` | ui/figures/figureNailPreview.js:55 | the drawing's height for a width, keeping its proportions. |
 | `heldElsewhere` | ui/figures/figureWeldMove.js:911 | true if the point's layer has a welded point in some other weld than the point's own. |
+| `helpPanel` | ui/home/homeTickList.js:69 | the longer explanation of one item, as a block under its line. |
 | `hideHelp` | ui/overlay.js:109 | hides the help overlay. |
 | `hideOffcanvas` | ui/offcanvas.js:95 | slides the side panel out and removes its backdrop. |
 | `hidePreview` | ui/thumbnailPreview.js:35 | cancels a preview about to show, and hides the one showing. |
@@ -534,6 +536,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `ideabookHasScript` | ui/gallery/galleryResults.js:312 | True if the image has a hint script. |
 | `ideabookScriptName` | ui/gallery/galleryResults.js:299 | The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (& , # ? % + ;) replaced by "_". |
 | `ideabookScriptPath` | ui/gallery/galleryResults.js:304 | The app path of an image's hint script (it may not exist). |
+| `idsOfLine` | ui/home/homeChecklist.js:120 | the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses. |
 | `inchesToPixels` | ui/utilities/utilitiesSettings.js:35 | "Inches to Pixels (300 DPI)", a number box for inches, and the pixels beside it. |
 | `includedLayers` | ui/figures/figureImage.js:70 | The layers whose nails go into the image, by index. |
 | `incrementHomeResultsRenderToken` | ui/home/homeState.js:40 | counts one more render, so a slow earlier one can tell it is out of date. |
@@ -784,8 +787,9 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `panelMenuContext` | ui/draw/drawCommands.js:56 | the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw. |
 | `para` | ui/scriptHistory.js:215 | a paragraph holding text. |
 | `parametricRingArm` | drawRegistry/parametrics/parametrics.js:12 | the curve's points as one ring for Figures, at most 720 of the samples evenly spaced. |
-| `parseChecklist` | ui/home/homeChecklist.js:52 | the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov... |
+| `parseChecklist` | ui/home/homeChecklist.js:58 | the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov... |
 | `parseErrorLog` | ui/homeAlert.js:61 | The error log (errors_<date>.txt, written by appendErrorLog in node/logAndEditorRequests.mjs): every line that starts with a date is one error. |
+| `parseGuide` | ui/home/homeChecklist.js:100 | the Checking guide's text as { id: { title, sections } }, one entry for each "### ID. |
 | `parseMaintenanceSummary` | ui/homeAlert.js:41 | the problems listed at the top of a manifest check log. |
 | `parseValueList` | ui/draw/drawSweep.js:107 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
 | `part` | draw/shapers.js:90 | the points from index `from` up to, but not including, index `to`. |
@@ -897,7 +901,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderDrawCategories` | ui/draw/drawCategories.js:86 | the Draw categories view: a frame per category with each object's picture or name. |
 | `renderHomeCategories` | ui/home/homeNav.js:235 | the Home categories view: a frame per status. |
 | `renderHomeCategoriesIfReady` | ui/home/homeNav.js:215 | shows the Home categories if the list has been read, otherwise says it is loading. |
-| `renderHomeChecklist` | ui/home/homeChecklist.js:92 | read the file, show the list, and wire the changes. |
+| `renderHomeChecklist` | ui/home/homeChecklist.js:128 | read the file, show the list, and wire the changes. |
 | `renderHomeErrors` | ui/home/homeErrors.js:27 | read the logs, then show the list. |
 | `renderHomeHelp` | ui/home/homeHelp.js:128 | the buttons, the tree and the page pane, side by side. |
 | `renderHomeImageEntryToText` | ui/home/homeResults.js:119 | shows a picture item in #text. |
@@ -913,7 +917,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderTarget` | ui/thumbnailMaker.js:218 | Draws the target on the shared canvas and returns the canvas, or null when the target is skipped. |
 | `renderTemplateGuides` | ui/draw/drawRunner.js:110 | Renders the dashed templateing for the active drawing's primary arm. |
 | `renderThumbnailGrid` | ui/thumbnails.js:22 | a grid of pictures in a region, each running onClick when clicked. |
-| `renderTickList` | ui/home/homeTickList.js:62 | fill container with the controls and the list. |
+| `renderTickList` | ui/home/homeTickList.js:119 | fill container with the controls and the list. |
 | `reportError` | ui/errorReport.js:63 | where: a few words naming what was running ("Figure layer 3 (parabola)"). |
 | `reportProblems` | ui/errorReport.js:99 | For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error. |
 | `reportServerError` | node/sketchpadServer.mjs:104 | says in plain words that the service cannot start because the port is taken (a second Sketchpad is probably running), then exits so the launcher stops too in... |
@@ -1283,7 +1287,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wireUtilitiesCommandsButton` | ui/utilities/utilitiesCommands.js:40 | the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js). |
 | `withDotsPerInch` | ui/figures/figureImage.js:266 | the PNG's bytes with a pHYs chunk saying dotsPerInch. |
 | `withErrorsFrame` | ui/home/homeNav.js:245 | the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December). |
-| `withMarks` | ui/home/homeTickList.js:45 | an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December). |
+| `withMarks` | ui/home/homeTickList.js:51 | an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December). |
 | `withStringThingDefaults` | classes/classes.js:10 | params with StringThing's default added for each control the object has that its params leave out (19 December). |
 | `workOutMarks` | ui/figures/figureMagic.js:221 | One mark for each crossing of the chosen layer: { x, y, ok }. |
 | `wrappedArm` | draw/drawRegular.js:224 | steps+1 nodes of a ring from startIndex, wrapping past the last node to the first. |

@@ -24,12 +24,17 @@
      the file if there is none yet, so his own items are never filed
      under someone else's heading.
      Longer steps for each check are in the Checking guide
-     (docs/CHECKING_GUIDE.md), under the same id.
+     (docs/CHECKING_GUIDE.md), under the same id. A line whose id has an
+     entry there ends with a ? that opens the entry (Do, See, Code) under
+     the line, and opens again when you come back (uiState.home.openChecks,
+     23 December). A line with no entry has no ?.
 
    Exports:
      parseChecklist(text)    pure: the file's text in, { lines, items } out
      addChecklistLine(lines, text)  pure: lines with a new item in the
                              "Added Items" section
+     parseGuide(text)        pure: the guide's text in, { id: { title, sections } } out
+     idsOfLine(text)         pure: the ids in the last parentheses of a line
      renderHomeChecklist()   fills #text with the list
    ============================================================ */
 
@@ -41,6 +46,7 @@ import { renderTickList } from "/ui/home/homeTickList.js";
 import { showElement } from "/ui/visibility.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 const FILE = "/home/checklist.md";
+const GUIDE_FILE = "/docs/CHECKING_GUIDE.md";
 const ITEM = /^- \[( |x|X)\] (.*)$/;
 const HEADING = /^## (.*)$/;
 const ADDED_HEADING = "## Added Items";
@@ -88,6 +94,36 @@ export function addChecklistLine(lines, text) {
 } // end addChecklistLine
 
 
+/* parseGuide: the Checking guide's text as { id: { title, sections } }, one
+   entry for each "### ID. Title" heading (the ID may be several ids, "BR2, UI9"). Sections are the **Do:**, **See:**
+   and **Code:** paragraphs, as { label, text }, with the backticks taken off. */
+export function parseGuide(text) {
+  const entries = {};
+  const blocks = String(text).replace(/\r\n/g, "\n").split(/^### /m).slice(1);
+  for (const block of blocks) {
+    const lines = block.split("\n");
+    const head = /^(.+?)\. (.*)$/.exec(lines[0]);
+    if (!head) continue;
+    const sections = [];
+    for (const piece of lines.slice(1).join("\n").split(/\n(?=\*\*[A-Za-z ]+:\*\* )/)) {
+      const found = /^\*\*([A-Za-z ]+):\*\* ([\s\S]*)$/.exec(piece.trim());
+      if (found) sections.push({ label: found[1] + ":", text: found[2].replace(/`/g, "").replace(/\s+/g, " ").trim() });
+    }
+    entries[head[1]] = { title: head[2].trim(), sections };
+  }
+  return entries;
+} // end parseGuide
+
+
+/* idsOfLine: the ids in the last parentheses of a line, "(BR2, UI9)" giving
+   ["BR2", "UI9"]; none if the line does not end in parentheses. */
+export function idsOfLine(text) {
+  const found = /\(([^()]*)\)\s*$/.exec(text);
+  if (!found) return [];
+  return found[1].split(",").map((part) => part.trim()).filter((part) => part !== "");
+} // end idsOfLine
+
+
 /* renderHomeChecklist: read the file, show the list, and wire the changes. */
 export async function renderHomeChecklist() {
   const div = document.getElementById("text");
@@ -100,6 +136,22 @@ export async function renderHomeChecklist() {
     if (resp.ok) text = await resp.text();
   } catch (err) { text = ""; }
   const { lines, items } = parseChecklist(text);
+
+  let guideText = "";
+  try {
+    const resp = await fetch(GUIDE_FILE + "?t=" + Date.now());
+    if (resp.ok) guideText = await resp.text();
+  } catch (err) { guideText = ""; }
+  const guide = parseGuide(guideText);
+
+  // The entries of the guide that a line's ids name; null when there are none.
+  const detailsOf = (item) => {
+    const group = idsOfLine(item.text).join(", ");      // the guide heads a line with several ids by all of them
+    const ids = guide[group] ? [group] : idsOfLine(item.text).filter((id) => guide[id]);
+    if (ids.length === 0) return null;
+    const entries = ids.map((id) => ({ id, title: guide[id].title, sections: guide[id].sections }));
+    return { key: ids.join(", "), entries };
+  };
 
   // Every change rewrites the whole file, then shows it again.
   const save = async (newLines) => {
@@ -118,6 +170,14 @@ export async function renderHomeChecklist() {
     showAll: uiState.home.showAllChecks,
     canUntick: true,
     marks:     true,                  // **bold** and *italic* in a line show so (homeTickList.js)
+    details:   detailsOf,
+    openKeys:  uiState.home.openChecks,
+    onOpenChange: (key, open) => {
+      const keys = uiState.home.openChecks;
+      const at = keys.indexOf(key);
+      if (at >= 0) keys.splice(at, 1);
+      if (open) keys.push(key);
+    },
     onShowAll: (on) => { uiState.home.showAllChecks = on; renderHomeChecklist(); },
     onTick: (item, done) => {
       const copy = [...lines];

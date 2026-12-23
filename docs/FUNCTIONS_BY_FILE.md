@@ -1459,9 +1459,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/homeChecklist.js
 
-- `parseChecklist` (line 52): the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...
-- `addChecklistLine` (line 69): a copy of lines with "- [ ] text" added as the last item of the "Added Items" section.
-- `renderHomeChecklist` (line 92): read the file, show the list, and wire the changes.
+- `parseChecklist` (line 58): the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...
+- `addChecklistLine` (line 75): a copy of lines with "- [ ] text" added as the last item of the "Added Items" section.
+- `parseGuide` (line 100): the Checking guide's text as { id: { title, sections } }, one entry for each "### ID.
+- `idsOfLine` (line 120): the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses.
+- `renderHomeChecklist` (line 128): read the file, show the list, and wire the changes.
 
 ## ui/home/homeCommands.js
 
@@ -1530,8 +1532,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/homeTickList.js
 
-- `withMarks` (line 45): an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December).
-- `renderTickList` (line 62): fill container with the controls and the list.
+- `withMarks` (line 51): an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December).
+- `helpPanel` (line 69): the longer explanation of one item, as a block under its line.
+- `addHelpMark` (line 95): puts the ? at the end of an item's line.
+- `renderTickList` (line 119): fill container with the controls and the list.
 
 ## ui/homeAlert.js
 

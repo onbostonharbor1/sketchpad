@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 530
+
+- Home > To Do: a line whose id has an entry in the Checking guide ends with a ? that opens the entry (Do, See, Code) under the line, and closes again. Open lines stay open for the session (`uiState.home.openChecks`). A line with no entry has no ? (`parseGuide`, `idsOfLine`, `homeChecklist.js`; `helpPanel`, `addHelpMark`, `homeTickList.js`).
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 529
 
 - Gallery: new script Generative > As Above, So Below (`gallery/Scripts/Generative/asAboveSoBelow.js`), converted from a p5.js sketch. Nodes drift in the upper half and are mirrored below a horizon, with a thread to each reflection and lines between nearby nodes; sliders for Nodes, Reach, Speed and Trail fade; Animate checkbox; a click on the canvas adds a node. It draws straight on the canvas, so it makes no nails.

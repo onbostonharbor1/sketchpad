@@ -30,6 +30,12 @@
          marks:     boolean       show **bold** and *italic* in item text
                                   (To Do, 6 December; Errors leaves its
                                   messages exactly as written)
+         details(item)   optional: null, or { key, entries } for an item that
+                    has a longer explanation; entries are [{ id, title,
+                    sections: [{ label, text }] }]. Such an item ends with a
+                    ? that opens the explanation under the line (an accordion).
+         openKeys:  array of the keys now open
+         onOpenChange(key, open)  a ? was clicked
        }
    ============================================================ */
 
@@ -56,6 +62,57 @@ function withMarks(text) {
   if (last < text.length) pieces.push(document.createTextNode(text.slice(last)));
   return pieces;
 } // end withMarks
+
+
+/* helpPanel: the longer explanation of one item, as a block under its line.
+   Everything is plain text. */
+function helpPanel(details) {
+  const panel = document.createElement("div");
+  panel.className = "tick-help-panel";
+  panel.style.margin = "4px 0 8px 24px";
+  panel.style.padding = "6px 10px";
+  panel.style.borderLeft = "3px solid #999";
+  for (const entry of details.entries) {
+    const heading = document.createElement("div");
+    heading.style.fontWeight = "bold";
+    heading.textContent = entry.id + ". " + entry.title;
+    panel.appendChild(heading);
+    for (const section of entry.sections) {
+      const paragraph = document.createElement("p");
+      paragraph.style.margin = "2px 0";
+      const label = document.createElement("strong");
+      label.textContent = section.label + " ";
+      paragraph.append(label, section.text);
+      panel.appendChild(paragraph);
+    }
+  }
+  return panel;
+} // end helpPanel
+
+
+/* addHelpMark: puts the ? at the end of an item's line. Clicking it adds or
+   removes the explanation panel under the line, and tells the caller. */
+function addHelpMark(li, label, details, spec) {
+  const mark = document.createElement("button");
+  mark.type = "button";
+  mark.className = "tick-help";
+  mark.textContent = "?";
+  mark.title = "Show the longer steps";
+  const isOpen = () => (spec.openKeys || []).includes(details.key);
+  const show = (open) => {
+    mark.setAttribute("aria-expanded", open ? "true" : "false");
+    const existing = li.querySelector(".tick-help-panel");
+    if (existing) existing.remove();
+    if (open) li.appendChild(helpPanel(details));
+  };
+  mark.onclick = () => {
+    const open = !isOpen();
+    spec.onOpenChange(details.key, open);
+    show(open);
+  };
+  label.after(" ", mark);
+  show(isOpen());
+} // end addHelpMark
 
 
 /* renderTickList: fill container with the controls and the list. */
@@ -137,6 +194,8 @@ export function renderTickList(container, spec) {
     label.append(box, " ", ...(spec.marks ? withMarks(item.text) : [item.text]));
     if (item.done) label.style.color = "#888";
     li.appendChild(label);
+    const details = spec.details ? spec.details(item) : null;
+    if (details) addHelpMark(li, label, details, spec);
     ul.appendChild(li);
   }
   container.appendChild(ul);
