@@ -21,7 +21,7 @@
 
 import { addCells }                     from "./figureInsertPanel.js";
 import { uiState }                      from "/ui/uiState.js";
-import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
+import { showOffcanvas } from "/ui/offcanvas.js";
 import { TEMPLATE_CHOICES, ARTIFACT_CHOICES, insertTemplate } from "./figureTemplates.js";
 import { loadTemplateCatalog }          from "./figureTemplateCatalog.js";
 

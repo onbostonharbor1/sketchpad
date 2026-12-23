@@ -3,7 +3,6 @@
    RADIO WIDGET
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 import { rebuildControls } from "../rendering/rebuild.js";
 
 /* setRadioControl: a group of radio buttons, one per option; choosing one sets the parameter and redraws. */

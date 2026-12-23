@@ -1,12 +1,11 @@
 /* drawRegistry/curve_stitch/inverseStar.js */
-import { Line, Point, StringThing } from "../../classes/classes.js";
+import { Point, StringThing } from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
 import { createNodes }     from "../../draw/createNodes.js";
 import { slideWedge }      from "../../draw/wedgeSlide.js";
 import { drawAParab }      from "../../draw/drawRegular.js";
 import { apartWedges, wedgeParts } from "../../draw/breakApart.js";
-import { drawInverseStar, createLinesFromNodesMiddle,
-         createLinesFromNodesOuter, trimmedRange } from "../../draw/drawRegular.js";
+import { drawInverseStar } from "../../draw/drawRegular.js";
 
 window.drawRegistry_inverseStar = {
     name:         "Inverse Star",
@@ -182,6 +181,6 @@ function drawApartWedges(entry) {
         const dx = w.dir.x * s, dy = w.dir.y * s;
         for (const part of wedgeParts(w, c, dx, dy)) drawAParab(thing, part.line1, part.line2);
     });
-}
+} // end drawApartWedges
 
 

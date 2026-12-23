@@ -79,7 +79,7 @@ export function drawFermatSpiral(thing) {
 	    }
 	}
 	ctx.stroke();
-}
+} // end drawFermatSpiral
 
 //////////////////////////////////////////////////////////////////
 //  drawLogarithmicSpiral
@@ -126,7 +126,7 @@ export function drawLogarithmicSpiral(thing) {
          }
     }
     ctx.stroke();
-}
+} // end drawLogarithmicSpiral
 
 //////////////////////////////////////////////////////////////////
 // drawPureSpiral
@@ -156,7 +156,7 @@ export function drawPureSpiral(thing) {
 //	    counter++;
 	}
 	ctx.stroke();
-}
+} // end drawPureSpiral
 
 //////////////////////////////////////////////////////////////////
 // drawPureSpiralA
@@ -184,7 +184,7 @@ export function drawPureSpiralA(thing) {
 	ctx.fillStyle = "green";
 	ctx.fill();
     ctx.stroke(); // draw the spiral
-}
+} // end drawPureSpiralA
 
 //////////////////////////////////////////////////////////////////
 // drawPureSpiralB
@@ -207,7 +207,7 @@ export function drawPureSpiralB(thing) {
 	    ctx.arc(x,y,1,0,2*Math.PI,false);
 	    ctx.fill();
 	}
-}
+} // end drawPureSpiralB
 
 //////////////////////////////////////////////////////////////////
 // drawSpiral
@@ -216,7 +216,6 @@ export function drawPureSpiralB(thing) {
    general spiral routine used by spiral scripts. */
 export function drawSpiral(s) {
 	let interval, j, k;
-    let intrvalStep = [];
 	let points = [];
 	if (!Array.isArray(s.interval)) {
 	    interval = Array(s.container.length).fill(s.interval);
@@ -229,7 +228,7 @@ export function drawSpiral(s) {
 	}
 	// draw outer shape
 	for (let i=0;i < s.container.length;i++){
-	    if (i == (s.container.length-1))
+	    if (i === (s.container.length-1))
             j=0;
 	    else
             j=i+1;
@@ -241,7 +240,7 @@ export function drawSpiral(s) {
 	// NOW WE REALLY BEGIN
 	for (let i=0; i < s.steps; i++) {
 	    for (let j=0;j < s.container.length;j++) {
-		    if (j == (s.container.length-1))
+		    if (j === (s.container.length-1))
 		        k = 0;
 		    else
 		        k = j+1;
@@ -254,7 +253,7 @@ export function drawSpiral(s) {
 					        points[j][i].y + distanceY));
 	    }
 	    for (j=0;j < s.container.length; j++) {
-		    if (j == (s.container.length-1))
+		    if (j === (s.container.length-1))
 		        k = 0;
 		    else
 		        k = j+1;
@@ -308,4 +307,4 @@ export function drawTheodorusSpiral(thing) {
 	                    // Update hypotenuse for the next iteration
 	    currentHypotenuse = Math.sqrt(currentHypotenuse * currentHypotenuse + 1);
 	}
-}
+} // end drawTheodorusSpiral

@@ -26,7 +26,6 @@ let overlayEl     = null;
 let leftZoneEl    = null;
 let rightZoneEl   = null;
 
-let currentTarget = null;
 let currentOnPrev = null;
 let currentOnNext = null;
 
@@ -114,7 +113,6 @@ export function enableNextPrevOverlay(spec) {
   // still points there.
   if (overlayEl.parentElement !== spec.targetEl) {
     spec.targetEl.appendChild(overlayEl);
-    currentTarget = spec.targetEl;
   }
 
   currentOnPrev = spec.onPrev;
@@ -138,7 +136,6 @@ export function disableNextPrevOverlay() {
 
   currentOnPrev = null;
   currentOnNext = null;
-  currentTarget = null;
 
 } // end disableNextPrevOverlay
 

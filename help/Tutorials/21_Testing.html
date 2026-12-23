@@ -45,8 +45,7 @@ named by <code>stage = "..."</code>, so a failure says where. <b>Since 4 Decembe
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>tests/regression.mjs; tests/regression/approved.json and approved/.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Every Draw object, pattern and gallery script is drawn and compared with its approved copy: the lines' geometry exactly
 (a fingerprint of every line's ends), or the picture within an allowance. Changes are listed with a report (approved, now,
-overlay, flicker, difference). An intended change is approved with <code>-- accept &lt;name&gt;</code>; an item may get its own allowance in
-tolerance.json.</p></div>
+overlay, flicker, difference). An intended change is approved with <code>-- accept &lt;name&gt;</code>; an item may get its own allowance in an optional tests/regression/tolerance.json.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run test:regression</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Change one line colour in a copy of an object, run it, and read the report.</p></div>
 
@@ -78,5 +77,6 @@ module.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>None.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>None.</p></div>
 
+<script src="/help/helpTips.js" defer></script>
 </body>
 </html>

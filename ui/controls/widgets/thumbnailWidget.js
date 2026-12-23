@@ -3,7 +3,6 @@
    THUMBNAIL WIDGET
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 import { buildDrawParameterData } from "/ui/controls/builders/dataBuilder.js";
 import { renderParameterControls } from "/ui/controls/rendering/renderer.js";
 

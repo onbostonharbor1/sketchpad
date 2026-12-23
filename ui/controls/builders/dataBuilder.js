@@ -7,6 +7,7 @@ import { guideKindsFor } from "../../../draw/guideKinds.js";   // a relative pat
 import { filterControlsByActiveGroups } from "./groupFilter.js";
 import { expandSchema } from "./conventions.js";
 
+/* buildDrawParameterData: builds the list of control items for the active Draw registry object from its parameter schema; an empty list when no object is active. */
 export function buildDrawParameterData(tabState) {
 
   // ---------------------------------------------------------

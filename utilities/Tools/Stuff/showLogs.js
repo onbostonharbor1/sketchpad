@@ -25,6 +25,7 @@ import { nodeListLogFiles, nodeReadLogFile } from "/ui/nodeLayer.js";
 import { pruneOldLogs } from "/ui/logRetention.js";
 import { escapeHtml } from "/ui/htmlText.js";
 
+/* runPattern: the tool's entry: lists the log files in Action and shows the chosen one in #text. */
 export async function runPattern() {
 
   const action = document.getElementById("action");
@@ -66,6 +67,7 @@ export async function runPattern() {
 } // end runPattern
 
 
+/* renderRadioList: builds the radio list of log files, in groups, newest first, and calls onSelect with the chosen file name. */
 function renderRadioList(actionDiv, files, onSelect) {
 
   const wrap = document.createElement("div");
@@ -130,6 +132,7 @@ function renderRadioList(actionDiv, files, onSelect) {
 } // end renderRadioList
 
 
+/* selectRadioAndLoad: ticks the radio for fileName and fires its change, so that file shows. */
 function selectRadioAndLoad(actionDiv, fileName) {
 
   const radios = actionDiv.querySelectorAll("input[type='radio']");
@@ -146,6 +149,7 @@ function selectRadioAndLoad(actionDiv, fileName) {
 
 } // end selectRadioAndLoad
 
+/* formatLogLabel: a log file's name without its kind prefix and its .txt, for the list. */
 function formatLogLabel(filename) {
   return String(filename)
     .replace(/^newGalleryImages_/, "")
@@ -155,6 +159,7 @@ function formatLogLabel(filename) {
     .replace(/\.txt$/i, "");
 } // end formatLogLabel
 
+/* renderLogText: shows one log's text in #text under its name, whitespace kept and HTML escaped. */
 function renderLogText(textDiv, text, name) {
 
   // Newest at top is already handled by the list ordering.

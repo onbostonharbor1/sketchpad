@@ -25,20 +25,10 @@
 
 import { uiState }                    from "/ui/uiState.js";
 import { clearDivs } from "/ui/uiUtilities.js";
+import { reportError } from "/ui/errorReport.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { drawActiveTab, setDrawSketchpad }   from "/ui/draw/drawRunner.js";
-import {
-  setDrawSubtabs,
-  addDrawSubtab,
-  deleteTab,
-  switchTab,
-  markTabDirty,
-  markTabClean,
-  updateSecondariesDiscovery,
-  validateOpenSecondaryTabs,
-  showSecondaryOffcanvas,
-  loadSecondaryObjectInTab
-}                                           from "/ui/draw/drawNav.js";
+import { setDrawSubtabs, addDrawSubtab, deleteTab, switchTab, markTabDirty, markTabClean, updateSecondariesDiscovery, validateOpenSecondaryTabs } from "/ui/draw/drawNav.js";
 import {
   setDrawText,
   collectRegistryEntries,
@@ -121,7 +111,7 @@ export function initDrawTab(restored = false) {
       renderDrawCategories();
     }
     if (restored) {
-      validateOpenSecondaryTabs();
+      validateOpenSecondaryTabs().catch((err) => reportError("draw: check open saved-settings tabs", err));
     }
   });
 

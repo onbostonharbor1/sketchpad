@@ -119,27 +119,28 @@ export function armInteractor(instance) {
             }
         }
     });
-}
+} // end armInteractor
 
 // Redraws the handles of the armed object. For code that changes where they
 // are without going through the interactor (the Figures centroid moving or
 // turning a whole layer).
 export function refreshInteractor() {
     if (renderCurrent) renderCurrent();
-}
+} // end refreshInteractor
 
 // Figures (Phase A4): a press at (x, y), canvas space, handed on from
 // figurePointer.js after it armed another layer. True if a handle was hit.
 export function pressInteractor(x, y, alt = false) {
   debugLog(() => `press at (${Math.round(x)},${Math.round(y)})${alt ? " with Alt" : ""}`);
     return pressCurrent ? pressCurrent({ x, y }, alt) : false;
-}
+} // end pressInteractor
 
 // Figures (Phase A4): forget the selected handle.
 export function clearInteractorSelection() {
     if (clearSelCurrent) clearSelCurrent();
-}
+} // end clearInteractorSelection
 
+/* disarmInteractor: stops the armed interactor: removes its listeners and clears and hides the interaction canvas, so no ghost dots stay. */
 export function disarmInteractor() {
     // 1. Shut down the listeners and clear the cleanup reference
     if (deactivateCurrent) {
@@ -157,7 +158,7 @@ export function disarmInteractor() {
         showElement(canvas, false);
         canvas.style.pointerEvents = "none";
     }
-}
+} // end disarmInteractor
 
 /* ===========================================================
    CORE PICKER LOGIC
@@ -394,7 +395,7 @@ function activatePointPicker(points, config = {}) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         showElement(canvas, false);
     };
-}
+} // end activatePointPicker
 
 // Gallery scripts call armInteractor / disarmInteractor as bare names, so these two
 // stay on window. Code in ui/ imports them from this file instead.

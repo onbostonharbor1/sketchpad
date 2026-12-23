@@ -10,7 +10,6 @@ import { nodeDispatch } from "./nodeLayer.js";
 import { rebuildAllManifests } from "/ui/rebuildSync.js";
 import { overlayManager } from "./overlay.js";
 import { escapeHtml } from "/ui/htmlText.js";
-import { manifest } from "./manifest.js";
 
 import { showElement } from "/ui/visibility.js";
 /* ============================================================

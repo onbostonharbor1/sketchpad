@@ -49,6 +49,7 @@ import { reportError }  from "/ui/errorReport.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 import { askSaveAs } from "./figureSaveDialog.js";
+import { debugLog } from "/ui/debugLog.js";
 
 
 /* ------------------------------------------------------------
@@ -107,6 +108,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
 
   const ts = uiState.figures.tabs[tabId];
   if (!ts?.figure) return -1;
+  debugLog(() => "insert template " + category + "/" + path + " into " + tabId);
   const figure = ts.figure;
 
   let source;

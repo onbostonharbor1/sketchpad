@@ -83,6 +83,11 @@
      refreshPoints(tabState)
      drawFigurePoints(tabState, { showAll, dimming })
      GREEN_RADIUS
+     addBoxPoint(figure, layer, side, k)
+     addEndPoint(figure, layer, e)
+     wedgeEndAt(layer, e)
+     magicDivisions(instance)
+     syncMagicPoints(figure, layerIndex, instance)
    ============================================================ */
 
 import { applyTransform } from "/draw/drawTransform.js";

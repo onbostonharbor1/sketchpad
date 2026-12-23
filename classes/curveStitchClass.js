@@ -1,3 +1,14 @@
+/* classes/curveStitchClass.js
+
+   CurveStitch: the plain object a curve-stitch pattern passes to the draw functions. The constructor
+   takes any of its settings (colour, line width, midpoint, steps, number of nodes, radius, ellipse
+   axes, rotate, scales, truncate, shorten, and the experimental spacingBias and jitter) and fills
+   the rest from defaults. A missing ellipse gets axes of twice the radius, so createNodes
+   (draw/createNodes.js) can rely on them whichever class built the object.
+
+   Exports: CurveStitch.
+*/
+
 import { Point } from "./classes.js";
 
 export class CurveStitch {
@@ -26,7 +37,8 @@ export class CurveStitch {
             // --------------------------------------------------------
             spacingBias: 0.0,     // -1 → +1 (non-uniform spacing)
             jitter:      0.0,     // pixel jitter amount
-            jitterMode:  "xy" // "radial", "tangent", "xy"
+            jitterMode:  "xy", // "radial", "tangent", "xy"
+            jitterSeed:  1     // the random jitter is seeded: the same seed gives the same nodes
 
 	};
     const merged = Object.assign({}, defaults, s);

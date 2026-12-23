@@ -3,7 +3,6 @@
    TEXT WIDGET
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 
 import { showElement } from "/ui/visibility.js";
 /* setDefaultControl: a text box (or the input type the control names), the control used when no other fits. */
@@ -31,6 +30,7 @@ export function setDefaultControl(field, label, def, value, info, key, tabId) {
 ------------------------------------------------------------ */
 
 
+/* setStaticTextControl: a display-only block of text in the Action panel: no label, no stored parameter, no redraw. */
 export function setStaticTextControl(field, label, def, value, info, key, tabId) {
 
   // ----------------------------------------------------------

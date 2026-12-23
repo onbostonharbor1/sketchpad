@@ -20,7 +20,6 @@
      getGalleryCaptionMenuItems()
    ============================================================ */
 
-import { manifest } from "/ui/manifest.js";
 import { setCaptionBar } from "/ui/caption.js";
 import { menuManager } from "/ui/menuManager.js";
 import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeEditManifestItem, makeNotesItem, makeArchiveItem } from "/ui/menuCmds.js";
@@ -29,6 +28,7 @@ import { getCurrentCategory } from "./galleryState.js";
 import { showPrevGalleryItem, showNextGalleryItem, normalizeGalleryEntryPath, ideabookHasScript, toggleIdeabookScript } from "./galleryResults.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { showGalleryScriptSource, editGalleryManifestItem, archiveGalleryItem } from "./galleryActions.js";
+import { uiState } from "/ui/uiState.js";
 
 const DOMAIN_SCRIPTS = "Scripts";
 

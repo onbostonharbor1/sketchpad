@@ -13,9 +13,9 @@ createLinesFromNodesOuter(nodes)
 - Generates a set of boundary Lines by connecting consecutive nodes
   in a loop (0 to 1, 1 to 2, ... last to 0).
 
-createParab(arm1, arm2) / createParabs(thing, arms1, arms2)
-- High-level wrappers for the stitcher; createParabs iterates
-  through two sets of arms to build a collection of parabolas.
+createParabs(thing, arms1, arms2)
+- High-level wrapper for the stitcher; iterates through two sets of
+  arms to build a collection of parabolas.
 
 drawManyParabs(thing, parabs)
 - Iterates through an array of pre-stitched parabolas and renders
@@ -55,10 +55,9 @@ drawRegularPolygonTouch(thing)
 */
 
 
-import { drawState } from "/draw/drawState.js";
 import { noteArm, lineArm } from "/draw/infrastructure.js";
 import { createNodes } from "/draw/createNodes.js";
-import { Line, Point, StringThing }       from "../classes/classes.js";
+import { Line, Point } from "../classes/classes.js";
 import {  drawLines, drawParabs, drawNodes,
 	 ptsOnLine, stitcher, getPreviousIndex,
 	 drawLine, toRadians, midpoint }                    from "./drawUtilities.js";
@@ -73,7 +72,7 @@ function createArms(thing, lines, name = null, first = 0) {
     arms.push(changeLine(pts, thing.truncate, thing.shorten));
   }
   return arms;
-}
+} // end createArms
 
 /* createLinesFromNodesMiddle: a line from the middle to each node: the spokes of a star. */
 function createLinesFromNodesMiddle(nodes, midpoint) {
@@ -82,7 +81,7 @@ function createLinesFromNodesMiddle(nodes, midpoint) {
     lines.push(new Line(midpoint, nodes[i]));
   }
   return lines;
-}
+} // end createLinesFromNodesMiddle
 
 /* createLinesFromNodesOuter: a line from each node to the next, round the ring: the sides of a polygon. */
 function createLinesFromNodesOuter(nodes) {
@@ -92,16 +91,7 @@ function createLinesFromNodesOuter(nodes) {
     lines.push(new Line(nodes[i], nodes[j]));
   }
   return lines;
-}
-
-/* createParab: two arms stitched point for point (stitcher), the shorter arm first. */
-function createParab(arm1, arm2) {
-  if (arm1.length > arm2.length) {
-    [arm1, arm2] = [arm2, arm1];
-  }
-  let parab = stitcher(arm1, arm2);
-  return parab;
-}
+} // end createLinesFromNodesOuter
 
 /**
  * Creates an array of parabolas by stitching together corresponding arms from two arrays.
@@ -120,18 +110,18 @@ function createParabs(thing, arms1, arms2) {
     parabs.push(stitcher(arms1[i], arms2[i]));
   }
   return parabs;
-}
+} // end createParabs
 
 /* drawManyParabs: draws each stitched parabola of a list. */
 function drawManyParabs(thing, parabs) {
   parabs.forEach((parab) => drawParab(thing, parab));
-}
+} // end drawManyParabs
 
 /* drawAParab: stitches the corner made by two lines (line1 start to end, then line2) and draws it. */
 function drawAParab(thing, line1, line2) {
   const pts = [line1.start, line1.end, line2.start, line2.end];
   return drawParab(thing, pts);  // thread return value up
-}
+} // end drawAParab
 
 /* changeLine: an arm with points removed: truncate drops points from the start, shorten from the end, always
    leaving at least two. */
@@ -158,7 +148,7 @@ function changeLine(arm, truncate = 0, shorten = 0) {
     arm.reverse();
   }
   return arm;
-}
+} // end changeLine
 
 /* ============================================================
    drawParab(thing, pts)
@@ -345,7 +335,7 @@ function drawInnerStar(thing) {
   }
   drawParabs(thing, parabs);
   //  displayPoint(thing.midpoint);
-}
+} // end drawInnerStar
 
 /* drawInverseStar: Inverse Star: each spoke stitched to a side of the polygon, so the curves bow outward. */
 function drawInverseStar(thing) {
@@ -367,7 +357,7 @@ function drawInverseStar(thing) {
   parabs = createParabs(thing, arms1, arms2);
   drawParabs(thing, parabs);
   // displayPoint(thing.midpoint);
-}
+} // end drawInverseStar
 
 /* ============================================================
    regularPolygonParabolas(thing)
@@ -453,29 +443,6 @@ function regularPolygonPieces(thing, { wedges = false } = {}) {
   }));
 } // end regularPolygonPieces
 
-/* sidePieces: Break apart for a polygon with straight sides: one Line per side, from each corner to the next,
-   with the original's Steps, color and line width. Each Line gets its own middle; Break apart welds the Lines
-   where their ends meet (figureBreakApart.js). */
-function sidePieces(thing, corners) {
-  return corners.map((c, i) => {
-    const d = corners[(i + 1) % corners.length];
-    return {
-      key: "drawLine",
-      weldAcross: true,      // welded where neighbouring sides meet at a corner (item 20; weldUnits)
-      params: {
-        pt1: { x: c.x, y: c.y },
-        pt2: { x: d.x, y: d.y },
-        midpoint: midpoint(c, d),
-        steps: thing.steps,
-        color: thing.color,
-        lineWidth: thing.lineWidth,
-        points: []
-      }
-    };
-  });
-} // end sidePieces
-
-
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
 /* regularPolygonSides: the arms a regular polygon stitches between: one per
    side, an array of points each (createArms). The drawing and the points
@@ -493,7 +460,7 @@ function drawRegularPolygon(thing) {
     parabs.push(stitcher(arms[i], arms[j]));
   }
   drawParabs(thing, parabs);
-}
+} // end drawRegularPolygon
 
 /*****************************************************
  * drawRegularPolygonCorner
@@ -521,7 +488,7 @@ function drawRegularPolygonCorner(thing) {
     parabs.push(stitcher(armA, armB));
   }
   drawParabs(thing, parabs);
-}
+} // end drawRegularPolygonCorner
 
 /* drawRegularPolygonTouch: a regular polygon whose stitched curves touch across the middle (an even number of
    sides is used). */
@@ -531,12 +498,12 @@ function drawRegularPolygonTouch(thing) {
   const arms = createArms(thing, lines);
   const parabs = [];
   let length = thing.numNodes;
-  if (length % 2 == 1) length--;
+  if (length % 2 === 1) length--;
   for (let i = 0; i < length; i += 2) {
     parabs.push(stitcher(arms[i], arms[i + 1]));
   }
   drawParabs(thing, parabs);
-}
+} // end drawRegularPolygonTouch
 
 /* ============================================================
    Rectangle (12 December). The object file (drawRegistry/shapes/rectangle.js)
@@ -656,4 +623,4 @@ function trimmedRange(steps, truncate, shorten) {
     shorten  = Math.floor(shorten * ratio);
   }
   return { from: shorten, to: steps - truncate };
-}
+} // end trimmedRange

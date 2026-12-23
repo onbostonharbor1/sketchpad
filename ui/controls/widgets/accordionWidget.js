@@ -10,7 +10,6 @@
    list is built and again after every click.
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 import { buildSingleControl } from "../rendering/renderer.js";
 
 /* setAccordionControl: an accordion (sections that open and close) holding buttons or items, for one control. */

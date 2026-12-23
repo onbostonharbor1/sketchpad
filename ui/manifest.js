@@ -47,6 +47,7 @@ import { nodeDispatch } from "./nodeLayer.js";
 const INDEXED = new Set(["patterns", "gallery/Scripts", "gallery/Ideabook", "gallery/Patterns",
                          "utilities/Lab", "utilities/Tools", "figures", "templates", "drawRegistry"]);
 import { timed }     from "/ui/instrument.js";
+import { debugLog }  from "/ui/debugLog.js";
 export class ManifestManager {
 
   constructor() {
@@ -98,11 +99,11 @@ export class ManifestManager {
   async loadOrCache(basedir) {
     // 1) Check cache first
     if (Object.prototype.hasOwnProperty.call(this.cache, basedir)) {
-      console.log(`-> Cache HIT for '${basedir}'`);
+      debugLog(() => `manifest cache hit: '${basedir}'`);
       return this.cache[basedir];
     }
 
-    console.log(`-> Cache MISS for '${basedir}' - loading from disk...`);
+    debugLog(() => `manifest cache miss: '${basedir}', loading from disk`);
 
     // 2) A library the service lists from its folders.
     if (INDEXED.has(basedir)) {
@@ -113,7 +114,7 @@ export class ManifestManager {
         this.registryCache[basedir] = r.categories;
         return r.items;
       } catch (err) {
-        console.warn("ManifestManager: no listLibrary for '" + basedir + "', reading manifest files", err);
+        debugLog(() => "manifest: no listLibrary for '" + basedir + "', reading the manifest files instead: " + (err?.message || err));
       }
     }
 
@@ -268,7 +269,7 @@ export class ManifestManager {
     delete this.registryCache[key];
     delete this.shapedCache[key];
 
-    console.log(`ManifestManager: invalidated '${key}'`);
+    debugLog(() => `manifest cache invalidated: '${key}'`);
 
     const callbacks = this.listeners[key] || [];
     callbacks.forEach(cb => cb());
@@ -304,8 +305,7 @@ export class ManifestManager {
     this.registryCache = {};
     this.shapedCache = {};
 
-    // Optional: Log to console so you know the "Global Reset" happened
-    console.log("ManifestManager: Global cache cleared.");
+    debugLog("manifest cache cleared");
   } // end clearCache
 
 } // end class ManifestManager

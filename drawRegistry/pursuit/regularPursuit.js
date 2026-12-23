@@ -5,9 +5,9 @@
    The one handle moves the center.
    Break apart (Figures): breakApartPieces (draw/breakApart.js) gives one Parabola per side pair.
 */
-import { Line, Point }     from "../../classes/classes.js";
+import { Point } from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
-import { drawRegularPolygon, regularPolygonPieces, regularPolygonSides, armOfPoints } from "../../draw/drawRegular.js";
+import { drawRegularPolygon } from "../../draw/drawRegular.js";
 
 window.drawRegistry_regularPursuit = {
     name:         "Pursuit (temp)",

@@ -4,6 +4,38 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 535
+
+- Help tutorials: a `code` name that is a function or file shows its place and comment in a popup on hover, focus or tap; each "Read" part folds behind a `?` button (`help/helpTips.js`, `help/tips.json` made by `node/makeHelpTips.mjs` inside `npm run help:builddocs`).
+- Tutorial 5 rewritten in full: arming, the hooks and their order, one drag step by step, the three coordinate spaces, the Figures hand-over, and the surprises.
+- Failures that only went to the console now reach the error bar: start-up steps, pattern thumbnails, Draw tab close, rebuild of the lists. Cache and tab-close chatter moved to the debug trace.
+- The Node service prints a line in its own window when a request fails with a 5xx status.
+- Start-up time is not logged under test automation; the debug trace records reset, archive, template insert and saved-figure insert in Figures.
+- `npm run test:node` lists every request name again (`removeMissingManifestEntries` was missing).
+
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 534
+
+- Spread no longer snaps back after a Spread handle is dragged: the layer panel is rebuilt when the drag ends, so the slider starts from where the wedges are (`figurePointer.js`).
+- A duplicated or ungrouped wedge now saves: `wedgeIsSound` treats the group as optional and no longer throws on a null end (`figureModel.js`).
+- A request address such as `GET //` no longer crashes the Node service; it answers 400 (`node/sketchpadServer.mjs`; test `npm run test:service-bad-requests`).
+- Jitter is seeded (`jitterSeed`, default 1), so a jittered figure draws the same every time (`draw/createNodes.js`, the three curve-stitch classes).
+- `inverseTransform` returns the point unchanged when the transform cannot be reversed; `drawLinesAround` with a skip below 1 draws nothing instead of looping forever.
+- Draw object folder names are checked as simple names (`node/drawRegistryPaths.mjs`); the empty catch in `secondaryRequests.mjs` reports its error; Tick in the error bar no longer splices a missing entry; three fire-and-forget calls now report failures (`main.js`, `home.js`, `draw.js`).
+- Removed unused exports and code: `pointPickerDotId`, `removePointPickerDots`, `validateNumeric`, `getCurrentTabId`, `setCurrentTabId`, `resetFiguresState`, `setGalleryCache`, `loadCategory`, `runUtilityItem`, `utilityDivs`, `GalleryController`, `PatternsController`, `createParab`, `sidePieces`, `handleSpot`, `clearCanvasBackground`; `MANIFEST_FOLDERS_ALL` and `SOLVER_DEFAULTS` are no longer exported.
+- Removed about 80 unused imports and variables; 14 loose `==` in `draw/` are now `===`; 18 files that used the global `uiState` now import it; the undeclared `gl` read in `draw/drawState.js` is gone.
+
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 533
+
+- Tests only, no app code changed: `tests/solverFuzz.mjs` (5,000 random figures against the weld solver, `npm run test:solver-fuzz`) and `tests/figureFuzz.mjs` (random drags, weld drops, undo and redo in Figures, `npm run test:figure-fuzz`).
+- Coverage: `npm run test:coverage` runs the suite with coverage recording and writes a list of the functions and files no test runs (`tests/coverageRun.mjs`, `tests/coverageReport.mjs`, `tests/coverage/playwrightCoverage.cjs`).
+- The pre-freeze review, part 2, is the project doc `claude/code-review-2026-12-23-part2.md` (worklist item 55 continued).
+
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 532
+
+- Comments only, no code changed (checked by comparing the code of every changed file with the last commit, comments left out): `// end name` added to 106 functions that lacked it; a "name: description" comment written for 32 functions that had none; headers written for `classes/curveStitchClass.js`, `draw/drawEllipse.js`, `node/maintain_manifests.mjs` and `ui/overlay.js`; the export lists in the headers of 10 Figures files brought up to date (`figureLayers.js`, `figurePoints.js`, `figureModel.js`, `figureWeldMove.js`, `figureContainers.js`, `figuresNav.js` and others); stale comments corrected in `ui/resultsViewController.js` (the adapter contract), `ui/gallery/gallery.js`, `ui/help.js`, `ui/nodeLayer.js`, `ui/overlay.js`, `ui/utilities/utilitiesArtifacts.js` and `draw/drawUtilities.js` (worklist item 52).
+- Docs and help brought up to date (item 53): USER_MANUAL (Edit on templates, Show Templates on open, Curve points and the pivot, the wedge group row and Spread, the To Do `?`, Flattened gone); FIGURE_SOLVER (rectangle side gone, where the solver is used); registryNames (`template*` names, `flatArtifact` gone); Tutorial 3, 5, 7, 14, 16, 19, 23 and the Overview pages for Figures, Utilities, uiState, curves and shapes, wedge controls and testing; drawRegistry paths now name the category folder.
+- Code review before the freeze: findings are in the project doc `claude/code-review-2026-12-23.md`; nothing in the code was changed for it (item 55).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 531
 
 - Figures: Show Templates is ticked when a figure opens (a new figure, a saved one, a copy); Show All stays unticked (`figuresNav.js`, `figuresSave.js`) (worklist item 46).

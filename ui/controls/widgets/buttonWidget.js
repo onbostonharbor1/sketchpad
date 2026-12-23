@@ -3,7 +3,6 @@
    BUTTON WIDGET
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 
 export function setButtonControl(field, label, def, value, info, key, tabId) {
 

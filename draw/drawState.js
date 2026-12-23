@@ -83,7 +83,7 @@ export function resetDrawStateForScript() {
   Object.assign(drawState, JSON.parse(JSON.stringify(DRAW_STATE_START)));
   drawState.canvasWidth  = keepW;
   drawState.canvasHeight = keepH;
-}
+} // end resetDrawStateForScript
 
 /**
  * resetCanvas()
@@ -110,7 +110,7 @@ export function resetCanvas() {
   // Known background
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, w, h);
-}
+} // end resetCanvas
 
 /**
  * setupCanvas() - IIFE
@@ -155,7 +155,6 @@ Object.defineProperty(window, "ctx", {
     const layer = window.CanvasManager?.getLayer?.();
     if (layer?.ctx) return layer.ctx;
     if (window.drawCtx) return window.drawCtx;
-    if (typeof gl === "object" && gl.ctx) return gl.ctx;
     return null;
   },
   configurable: true

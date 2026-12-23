@@ -19,6 +19,8 @@ import { archiveItem } from "/ui/archiveItem.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
+import { uiState } from "/ui/uiState.js";
+import { reportError } from "/ui/errorReport.js";
 
 
 /* ============================================================
@@ -29,7 +31,7 @@ export async function createPatternThumbnail(info) {
 
   const canvas = document.querySelector("#sketchpad canvas");
   if (!canvas) {
-    console.error("createPatternThumbnail: No canvas found");
+    reportError("Pattern thumbnail for " + info.filename, new Error("There is no canvas to take the picture from."));
     return;
   }
 
@@ -49,7 +51,7 @@ export async function createPatternThumbnail(info) {
       setTimeout(() => renderPatternThumbGrid(info.category), 100);
     }
   } catch (err) {
-    console.error("createPatternThumbnail failed:", err);
+    reportError("Pattern thumbnail for " + info.filename, err);
   }
 
 } // end createPatternThumbnail

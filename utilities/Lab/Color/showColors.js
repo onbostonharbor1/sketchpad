@@ -60,7 +60,7 @@ export function runPattern() {
   );
 
   scriptInfo.draw();
-}
+} // end runPattern
 
 /**
  * resolveColor(params)
@@ -70,7 +70,7 @@ function resolveColor(params) {
   const t = params.colorText.trim();
   if (t !== "") return t;
   return params.colorPicker;
-}
+} // end resolveColor
 
 /* ===========================================================
    drawColors(baseColor)
@@ -143,7 +143,7 @@ function drawColors(col = "", xPos = 0, yPos = 0) {
   }
 
   ctx.restore();
-}
+} // end drawColors
 
 /* ===========================================================
    calculateTintAndShade(hexColor, percentage)
@@ -173,7 +173,7 @@ function calculateTintAndShade(hexColor, percentage) {
       hex: "#" + toHex(shadeR) + toHex(shadeG) + toHex(shadeB)
     }
   };
-}
+} // end calculateTintAndShade
 
 /* ===========================================================
    colourNameToHex(color)
@@ -215,4 +215,4 @@ function colourNameToHex(color) {
   };
 
   return colours[color] || null;
-}
+} // end colourNameToHex

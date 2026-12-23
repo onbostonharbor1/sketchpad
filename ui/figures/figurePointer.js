@@ -80,6 +80,7 @@
      deactivateFigureInput()
      showWeldNotice(message)
      ensureWeldNotice()
+     isErrorNote(message)
    ============================================================ */
 
 import { enterContainer } from "./figureEditors.js";
@@ -101,6 +102,7 @@ import { centroidHit }     from "./figureCentroid.js";
 import { pivotWeldedLayers } from "./figureCurvePivot.js";
 import { spreadHandles, familyOfChosen, outwardOf, spreadOf, setFamilySpread, showSpreadOnSlider } from "./figureSpread.js";
 import { selectLayer }     from "./figureLayers.js";
+import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
 import { layerLabel, layerName, isTemplateLayer } from "./figureModel.js";
@@ -257,11 +259,6 @@ function sameGroup(figure, li) {
   const g = figure.layers[li]?.group;
   return !!g && g === figure.layers[figure.activeLayer]?.group;
 } // end sameGroup
-
-// The canvas spot of handle h of a layer.
-function handleSpot(tabState, layerIndex, h) {
-  return applyTransform(xformOf(tabState, layerIndex), tabState.instances[layerIndex].params.points[h]);
-} // end handleSpot
 
 // "layers 1, 3, a": the layers of a weld, by their strip labels.
 function weldNames(figure, weld) {
@@ -704,7 +701,6 @@ export function activateFigureInput(tabId, redraw) {
     const heldWeld = e.altKey ? null : weldAt(ts, m.x, m.y, WELD_REACH);
     const grabLayer = heldWeld ? weldGrabMember(ts, heldWeld).layer : -1;
     const wholeWeld = grabLayer >= 0 && declaresWhole(ts.instances?.[grabLayer]) && movesAsWhole(ts, grabLayer);
-    const activeLayer = ts.figure.layers[ts.figure.activeLayer];
     if (!e.altKey && !wholeWeld && handleAt(ts, ts.figure.activeLayer, m.x, m.y) >= 0 && ts.figure.layers[ts.figure.activeLayer]?.visible) {
       // A welded handle is selected as its weld (the press is still a drag for the interactor, which moves the handle).
       if (heldWeld) selectPoint(ts, weldGrabMember(ts, heldWeld).n);
@@ -835,6 +831,8 @@ export function activateFigureInput(tabId, redraw) {
         selectLayer(tabId, done.layerWhenDone);
         selectPoint(ts, done.n);
       }
+      // A spread handle moved the wedges without the Spread slider: the panel is built again, so its controls start from where the wedges are now (23 December, review).
+      if (ts && done.mode === "spread" && done.moved) renderLayerPanel(tabId);
       redraw();
       return;
     }

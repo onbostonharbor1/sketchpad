@@ -1,3 +1,18 @@
+/* node/maintain_manifests.mjs
+
+   Manifest maintenance for the Node service (run by Utilities > Rebuild & Validate, or with
+   npm run build:home). Scans the Patterns, Gallery, Utilities, Figures and Draw registry trees,
+   checks that each manifest.json entry still has its file, adds entries for new files, rewrites the
+   Home list, and writes a manifestMaintenance_<date>.txt log in utilities/logfiles. The
+   manifests are notes only (the lists come from the folders, node/libraryIndex.mjs), so a problem
+   found is reported and nothing is changed because of it.
+
+   SKETCHPAD_ROOT in the environment points a whole run at a scratch copy (used by tests).
+
+   Exports: runManifestMaintenance, removeMissingManifestEntries (drops each entry whose file is
+   missing, then checks again).
+*/
+
 console.log(">>> Script Loaded");
 
 import fs from "node:fs";

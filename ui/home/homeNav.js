@@ -29,6 +29,7 @@ import { renderCategories }              from "/ui/categories.js";
 import { drawThumb, thumbFromEntryPath } from "/ui/thumbnailSettings.js";
 import { buildSubtabBar, activateSubtab } from "/ui/resultsViewController.js";
 import { getHomeManifestGrouped }        from "./homeState.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

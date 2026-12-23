@@ -13,6 +13,7 @@ import { buildScriptParameterData, renderParameterControls } from "/ui/parameter
 import { debugLogOn, setDebugLog } from "/ui/debugLog.js";
 
 
+/* runPattern: the tool's entry: a checkbox that turns the debug trace log on or off for this session. */
 export function runPattern() {
 
   const sourceInfo = {
@@ -35,6 +36,7 @@ export function runPattern() {
 } // end runPattern
 
 
+/* showStatus: shows in #text whether the debug log is on, and where its lines go. */
 function showStatus() {
 
   const textDiv = document.getElementById("text");

@@ -4,6 +4,7 @@
 // === Core classes ===
 // First, so an error anywhere after this is shown and logged (not only on the console).
 import "/ui/errorReport.js";
+import { reportError } from "/ui/errorReport.js";
 
 import "./classes/classes.js";
 import "./classes/curveStitchClass.js";
@@ -119,28 +120,29 @@ installCanvasView();
 // Every Draw category has a Patterns folder of the same name; make any
 // that are missing (ui/patterns/patternCategories.js).
 import { ensurePatternCategoriesForDraw } from "/ui/patterns/patternCategories.js";
-ensurePatternCategoriesForDraw();
+ensurePatternCategoriesForDraw().catch((err) => reportError("start-up: check the Patterns categories", err));
 
 // Notes on Draw objects from their category manifests: "Do not use in
 // Figures" (ui/draw/drawNotes.js).
 import { loadDrawNotes } from "/ui/draw/drawNotes.js";
-loadDrawNotes().catch((err) => console.warn("Draw notes not read:", err));
+loadDrawNotes().catch((err) => reportError("start-up: read the Draw notes", err));
 
 // Settings (S11, ui/settings.js): utilities/settings.json, read first.
 import { loadSettings } from "/ui/settings.js";
-loadSettings().catch((err) => console.warn("Settings not read:", err));
+loadSettings().catch((err) => reportError("start-up: read the settings (defaults are used)", err));
 
 // The open errors, for badges on cards (S6, ui/openErrors.js).
 import { loadOpenErrors } from "/ui/openErrors.js";
-loadOpenErrors().catch((err) => console.warn("Open errors not read:", err));
+loadOpenErrors().catch((err) => reportError("start-up: read the open errors", err));
 
 // Start-up time (14 December): from the start of the page load to the first painted frame, written to the start-up log
 // (utilities/logfiles/startup_<date>.txt) as one line, not the error log. performance.now() counts from the start of the page load.
 import { nodeDispatch } from "/ui/nodeLayer.js";
+// A page driven by the test runner (navigator.webdriver) does not write a line: the tests start the page hundreds of times and would bury the real start-up times.
 requestAnimationFrame(() => requestAnimationFrame(() => {
+  if (navigator.webdriver) return;
   const ms = Math.round(performance.now());
   nodeDispatch("appendStartupLog", { ms: ms })
-    .catch((err) => console.warn("Start-up time not logged:", err));
+    .catch((err) => reportError("start-up: the start-up time was not logged", err));
 }));
 
-console.log("Sketchpad loaded under Vite.");

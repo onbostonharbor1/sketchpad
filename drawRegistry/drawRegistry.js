@@ -12,7 +12,7 @@
 //                   (Show Script, Notes, Reset and Save as Pattern use it)
 // A file in a category folder that is not imported in main.js is listed by
 // the glob but has no entry, so nothing happens.
-import { StringThing, withStringThingDefaults } from "../classes/classes.js";
+import { withStringThingDefaults } from "../classes/classes.js";
 import { collectArms } from "../draw/infrastructure.js";
 
 window.drawRegistry = Object.assign(
@@ -69,12 +69,12 @@ for (const relative of Object.keys(registryFiles)) {
 // infrastructure() keeps it (until its lines are named).
 function drawnInfrastructure() {
   return collectArms(() => this.draw());
-}
+} // end drawnInfrastructure
 // supplyInfrastructure(entry): gives an entry the drawn lines. Used for every entry at start-up, and by
 // utilities/artifacts/artifacts.js for the templates it registers later.
 export function supplyInfrastructure(entry) {
   if (entry && typeof entry.draw === "function" && !entry.infrastructure) entry.infrastructure = drawnInfrastructure;
-}
+} // end supplyInfrastructure
 for (const entry of Object.values(window.drawRegistry)) supplyInfrastructure(entry);
 
 for (const entry of Object.values(window.drawRegistry)) {

@@ -160,13 +160,21 @@ export function startServer() {
 
    =========================================================== */
 async function handleRequest(req, res) {
-  const url = new URL(req.url, "http://localhost"); // base is required
-  const pathname = url.pathname; // strips query string
-
+  // The origin check comes first, so a page that is not allowed learns nothing (23 December, review).
   if (!isRequestAllowed(req)) {
     sendJson(res, 403, { error: "Origin or Host not allowed" });
     return;
   }
+
+  // A request line such as "//" cannot be parsed as an address. It is a bad request, not a reason to stop the service.
+  let url = null;
+  try {
+    url = new URL(req.url, "http://localhost"); // base is required
+  } catch (error) {
+    sendJson(res, 400, { error: "Bad request address" });
+    return;
+  }
+  const pathname = url.pathname; // strips query string
 
   // Accept both /dispatch and /dispatch/
   const isDispatch =
@@ -198,6 +206,7 @@ async function handleRequest(req, res) {
    =========================================================== */
 
 async function handleDispatch(req, res) {
+  let requestName = "";                // kept outside the try so a failure can name it
   try {
     const body = await readJsonBody(req);
 
@@ -207,7 +216,7 @@ async function handleDispatch(req, res) {
       return;
     }
 
-    const requestName = body.requestName;
+    requestName = body.requestName;
     const payload = body.payload;
 
     if (typeof requestName !== "string" || requestName.trim() === "") {
@@ -232,8 +241,12 @@ async function handleDispatch(req, res) {
     // Unknown requestName and validation errors thrown inside the dispatcher
     // are treated as 400 if they look like a usage error; otherwise 500.
     const message = (err && err.message) ? err.message : String(err);
+    const status  = statusForError(err);
 
-    sendJson(res, statusForError(err), { error: message });
+    // A fault in the service itself (500) is written in this window too, with the request's name, so it is seen even when the page does not report it.
+    if (status >= 500) console.error("Sketchpad service: " + (requestName || "unknown request") + " failed: " + message);
+
+    sendJson(res, status, { error: message });
   }
 } // end handleDispatch
 

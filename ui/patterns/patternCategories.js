@@ -22,6 +22,7 @@
 
 import { nodeDispatch } from "/ui/nodeLayer.js";
 import { reportError }  from "/ui/errorReport.js";
+import { debugLog }     from "/ui/debugLog.js";
 
 
 /* drawCategories: the distinct, non-empty category names of the draw
@@ -44,7 +45,7 @@ export async function ensurePatternCategoriesForDraw() {
     const answer = await nodeDispatch("ensurePatternCategories",
                                       { categories: drawCategories(window.drawRegistry) });
     if (answer.created && answer.created.length) {
-      console.log("Patterns categories made for Draw:", answer.created.join(", "));
+      debugLog(() => "Patterns categories made for Draw: " + answer.created.join(", "));
     }
     return answer.created || [];
   } catch (err) {

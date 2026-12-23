@@ -18,12 +18,9 @@
      figuresRegistry -- Registry data shaped as plain array of
                         category name strings.
                         Null when not yet loaded or cleared.
-     currentTabId    -- Currently active tab ID (e.g., "tab-categories"
-                        or "tab-figureId").
-                        Null when not initialized.
 
    Where this sits next to uiState:
-     These two values are navigation bookkeeping for this module
+     This value is navigation bookkeeping for this module
      only. Everything that describes a figure (its layers, discs,
      welds, mode, selection) lives in uiState.figures, where every
      tab can see it and where it survives a tab switch. If a value
@@ -33,10 +30,6 @@
    Who reads and writes:
      setFiguresRegistry   figuresDisplay.js, after loading the list
                           of saved-figure categories
-     setCurrentTabId      figuresNav.js, on every subtab switch
-     resetFiguresState    initialization (not called by Figures
-                          code at present; kept for the pattern
-                          the other tabs follow)
    ============================================================ */
 
 // "let" at the top of a module: one copy for the whole program,
@@ -44,7 +37,6 @@
 // the exported functions below. This is how the file keeps its
 // "all mutation goes through setters" rule.
 let figuresRegistry = null;
-let currentTabId    = null;
 
 
 /* ============================================================
@@ -54,10 +46,6 @@ export function getFiguresRegistry() {
   return figuresRegistry;
 }
 
-/* getCurrentTabId: the figure subtab now shown. */
-export function getCurrentTabId() {
-  return currentTabId;
-}
 
 
 /* ============================================================
@@ -65,22 +53,4 @@ export function getCurrentTabId() {
    ============================================================ */
 export function setFiguresRegistry(registry) {
   figuresRegistry = registry;
-}
-
-/* setCurrentTabId: records the figure subtab now shown. */
-export function setCurrentTabId(tabId) {
-  currentTabId = tabId;
-}
-
-
-/* ============================================================
-   Reset (used by init)
-   ============================================================
-   NOTE: Does NOT clear figuresRegistry -- that cache persists
-   across navigation and is only cleared by explicit cache
-   invalidation (e.g. after rebuild). This function only
-   resets the navigation pointer.
-   ============================================================ */
-export function resetFiguresState() {
-  currentTabId = null;
 }

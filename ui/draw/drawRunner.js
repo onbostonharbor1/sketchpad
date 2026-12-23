@@ -17,7 +17,7 @@ import { beginStepPass, endStepPass } from "/ui/draw/drawStep.js";
 import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { reportError } from "/ui/errorReport.js";
 import { uiState }               from "/ui/uiState.js";
-import { resetCanvas, startClock, stopClock } from "/draw/drawState.js";
+import { startClock, stopClock } from "/draw/drawState.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { markTabDirty }           from "/ui/draw/drawNav.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
@@ -113,7 +113,6 @@ function renderTemplateGuides(entry) {
 
   try {
     const guideCanvas = canvasLayerManager.get("guides");
-    const mainCanvas = window.drawCanvas;
 
     const gCtx = guideCanvas.getContext("2d");
     const l1 = entry.elements.l1;

@@ -24,16 +24,14 @@
 import { manifest }                          from "/ui/manifest.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { clearDivs } from "/ui/uiUtilities.js";
-import {
-  resetUtilitiesState,
-  setHasRunUtility
-}                                            from "/ui/utilities/utilitiesState.js";
+import { setHasRunUtility } from "/ui/utilities/utilitiesState.js";
 import {
   setUtilitySubtabs,
   switchUtilityTab
 }                                            from "/ui/utilities/utilitiesNav.js";
 import { wireUtilitiesCommandsButton }       from "/ui/utilities/utilitiesCommands.js";
 import { displayUtilityResult }              from "/ui/utilities/utilitiesDisplay.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================
@@ -225,29 +223,3 @@ export async function refreshUtilitiesFromManifestEdit() {
 } // end refreshUtilitiesFromManifestEdit
 
 
-/* ============================================================
-   Legacy Exports (Compatibility)
-   ============================================================ */
-export async function loadCategory(categoryName) {
-  if (!categoryName) { await switchUtilityTab("tab-tools"); return; }
-  const key = categoryName.toLowerCase();
-  if (key === "tools")  return await switchUtilityTab("tab-tools");
-  if (key === "lab")    return await switchUtilityTab("tab-lab");
-  if (key === "result") return await switchUtilityTab("tab-result");
-  await switchUtilityTab("tab-tools");
-} // end loadCategory
-
-/* runUtilityItem: not used: utilities run through onUtilityItemClick (throws if called). */
-export async function runUtilityItem(name) {
-  throw new Error("runUtilityItem is not wired; items run via onUtilityItemClick.");
-} // end runUtilityItem
-
-export const utilityDivs = {
-  activeDivs: ["subtabs"],
-  theme:      "theme-utilities",
-  action:     () => { const el = document.getElementById("action");    if (el) el.innerHTML = ""; },
-  caption:    () => {},
-  sketchpad:  () => { const el = document.getElementById("sketchpad"); if (el) el.innerHTML = ""; },
-  subtabs:    setUtilitySubtabs,
-  text:       () => { const el = document.getElementById("text");      if (el) el.innerHTML = ""; }
-};

@@ -246,7 +246,7 @@ function launchDetached(cmd, args) {
     child.on("exit", (code) => finish(code === 0 || code === null ? "ok" : "exit code " + code));
     setTimeout(() => { child.unref(); finish("ok"); }, 1200);
   });
-}
+} // end launchDetached
 
 
 /* ===========================================================

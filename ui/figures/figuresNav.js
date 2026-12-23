@@ -47,18 +47,18 @@
      switchToFigureTab(tabId)
      openNewFigureTab()
      closeTab(tabId)
+     figureTabLabel(tabId)
+     updateFigureTabMark(tabId)
+     updateSaveKey(tabId)   -- the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's...
    ============================================================ */
 
 import { layoutCanvasView } from "/ui/canvasView.js";
-import { setCurrentTabId }     from "./figuresState.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
-import { libraryOf }           from "./figuresSave.js";
 import { hostOf, kindOf, leaveUtilitiesEditor } from "./figureHost.js";
 import {
   insertLayer,
   setLayerVisible
 }                             from "./figureLayers.js";
-import { reportError }        from "/ui/errorReport.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo, deactivateUndoKeys } from "./figureUndo.js";
@@ -416,7 +416,6 @@ export function switchToCategories(catalog = false) {
   if (!!uiState.figures.catalog !== catalog) uiState.figures.needsUpdate = true;
   uiState.figures.catalog = catalog;
 
-  setCurrentTabId("tab-categories");
   uiState.figures.activeSubtab = "tab-categories";
   renderSubtabs();
 
@@ -462,7 +461,6 @@ export function switchToFigureTab(tabId) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState) return;
 
-  setCurrentTabId(tabId);
   uiState.figures.activeSubtab = tabId;
   if (hostOf(tabState) === "figures") renderSubtabs();    // a Utilities session's subtab is built by utilitiesNav.js
 

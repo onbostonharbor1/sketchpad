@@ -51,7 +51,7 @@ export function assertFileName(value, label) {
     throw new RequestError(label + " cannot start with a dot or start or end with a space or dot");
   }
   return value;
-}
+} // end assertFileName
 
 
 /* ============================================================

@@ -252,21 +252,6 @@ export function moveCanvasTo(regionId) {
 
 
 /* ===========================================================
-   clearCanvasBackground(color = "#ffffff")
-=========================================================== */
-/* clearCanvasBackground: fills the canvas with one colour (white unless given). */
-function clearCanvasBackground(color = "#ffffff") {
-
-  const canvas = window.drawCanvas;
-  if (!canvas) throw new Error("clearCanvasBackground: window.drawCanvas missing");
-
-  ctx.fillStyle = color;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-} // end clearCanvasBackground
-
-
-/* ===========================================================
    buildControlsIfPresent(mod, options)
    -----------------------------------------------------------
    Builds parameter controls ONLY if scriptInfo exists AND
@@ -282,6 +267,7 @@ function clearCanvasBackground(color = "#ffffff") {
 =========================================================== */
 
 
+/* buildControlsIfPresent: builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none. */
 function buildControlsIfPresent(mod, options) {
 
   if (!mod) throw new Error("buildControlsIfPresent: mod missing");
@@ -448,6 +434,7 @@ export async function executeScriptToText(mod, title, options = {}) {
 =========================================================== */
 let activeModule = null;
 
+/* runScriptByPath: runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it. */
 export async function runScriptByPath(path, mode, options = {}) {
 
   // 1. TEARDOWN: Clear the interaction layer before starting a new script.

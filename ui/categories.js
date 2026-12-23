@@ -185,7 +185,7 @@ export function renderCategories(targetId, descriptor, recentList = null) {
     /* Skip empty frames — no items means nothing to show. */
     if (items.length === 0) return;
 
-    const { frame, header, content } =
+    const { frame, content } =
       buildCategoryFrameElement(frameDesc.title, items.length);
     const filterItems = [];          // this frame's items, for the filter box
     filterEntries.push({ frame, items: filterItems });

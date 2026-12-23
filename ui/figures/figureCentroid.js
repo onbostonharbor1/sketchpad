@@ -94,6 +94,7 @@
      toggleGroupLayer(tabId, i)   adds layer i to the set, or takes it out
      markFreshTemplate(tabState, group)   notes a just-inserted template group, which shows a faint dashed box (item 41)
      mapLayers(tabId, starts, map, redraw)   one canvas map given to several layers
+     anySealed(ts)
    ============================================================ */
 
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";

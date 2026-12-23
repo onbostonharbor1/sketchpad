@@ -52,6 +52,9 @@ import {
 }                                                              from "./drawCommands.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
+import { uiState } from "/ui/uiState.js";
+import { reportError } from "/ui/errorReport.js";
+import { debugLog } from "/ui/debugLog.js";
 
 
 /* ============================================================
@@ -290,7 +293,7 @@ export async function validateOpenSecondaryTabs() {
     const { primaryId, filename } = info.secondary;
 
     if (!getIdsWithSecondaries().has(primaryId)) {
-      console.log(`Closing tab ${tabId}: primary ${primaryId} has no secondaries.`);
+      debugLog(() => `Closing tab ${tabId}: primary ${primaryId} has no secondaries.`);
       deleteTab(tabId);
       continue;
     }
@@ -300,14 +303,14 @@ export async function validateOpenSecondaryTabs() {
       const exists = list.some((item) => item.path === filename);
 
       if (!exists) {
-        console.log(`Closing tab ${tabId}: secondary ${filename} not found.`);
+        debugLog(() => `Closing tab ${tabId}: secondary ${filename} not found.`);
         deleteTab(tabId);
       } else {
         info.secondary.list  = list;
         info.secondary.index = list.findIndex((item) => item.path === filename);
       }
     } catch (e) {
-      console.warn(`Error verifying secondary tab ${tabId}`, e);
+      reportError("Draw: check the saved-settings tab " + tabId, e);
     }
   }
 
@@ -331,7 +334,7 @@ export async function updateSecondariesDiscovery() {
     const list = await getIDsWithSecondaries();
     setIdsWithSecondaries(new Set(list));
   } catch (e) {
-    console.warn("updateSecondariesDiscovery failed", e);
+    reportError("Draw: find the objects that have saved settings", e);
   }
 
 } // end updateSecondariesDiscovery
@@ -368,7 +371,7 @@ export async function showSecondaryOffcanvas(primaryId) {
     renderThumbnailGrid("secondaryThumbGrid", list, buildSrc, onClick);
 
   } catch (e) {
-    console.error("showSecondaryOffcanvas error", e);
+    reportError("Draw: list the saved settings", e);
     showNotice("Error loading secondaries.");
   }
 

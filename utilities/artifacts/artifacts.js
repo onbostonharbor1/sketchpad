@@ -44,7 +44,7 @@ const GENERIC = {
    is looked up when the template is registered, because the primary may not be registered yet. */
 function fromPrimary(key, file) {
   return { key, file, primaryId: file.id };
-}
+} // end fromPrimary
 
 const SECONDARIES = {
   templateLine:      fromPrimary("templateLine", lineFile),

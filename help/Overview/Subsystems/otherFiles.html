@@ -18,7 +18,7 @@ header or function comments of its own, and the function dictionary (<code>docs/
 <tr><th>File</th><th>What it is</th></tr>
 <tr><td><code>curveStitchClass.js</code></td><td><code>CurveStitch</code>, the data container for the most common curve-stitch drawing: midpoint, radius, number of nodes and steps, colour, width, scales, rotation. Draw registry objects build one in <code>init()</code> and hand it to a draw function.</td></tr>
 <tr><td><code>ellipseClass.js</code></td><td><code>Ellipse</code> and its mode constants (<code>START_END</code>, <code>FULL</code>, <code>TAPER</code>, <code>START_TAPER</code>, <code>END_TAPER</code>): the parameters for drawings made around an ellipse, read by <code>draw/drawEllipse.js</code>. (Its header still says <code>drawEllipse.js</code>.)</td></tr>
-<tr><td><code>radiate.js</code></td><td><code>Radiate</code>, the container for the Radiate object (<code>drawRegistry/radiate.js</code>): start, end and radial point, steps, colour.</td></tr>
+<tr><td><code>radiate.js</code></td><td><code>Radiate</code>, the container for the Radiate object (<code>drawRegistry/fundamental/radiate.js</code>): start, end and radial point, steps, colour.</td></tr>
 <tr><td><code>overlayClass.js</code></td><td>Not an overlay class yet. It is a byte-for-byte copy of <code>linkedCircles.js</code>, imported by <code>main.js</code> and <code>drawMain.js</code> only for its side effect. Its own header says so. Worth deciding: make it real or drop the import.</td></tr>
 </table>
 

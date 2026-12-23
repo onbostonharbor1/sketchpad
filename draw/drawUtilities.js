@@ -59,7 +59,9 @@ import { drawParab }   from "/draw/drawRegular.js";
 import { createNodes } from "/draw/createNodes.js";
 import { mapPoint, noteBounds, linearOf } from "./drawTransform.js";
 
+/* toRadians: degrees to radians. */
 const toRadians = (deg) => deg * (Math.PI / 180);
+/* toDegrees: radians to degrees. */
 const toDegrees = (rad) => rad * (180 / Math.PI);
 
 //////////////////////////////////////////////////////////////////
@@ -84,37 +86,37 @@ function createPrintNodes(thing) {
   }
 
   return nodes;
-}
+} // end createPrintNodes
 
 /* convertParabPtsToLines: each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has
    its middle point doubled). */
 function convertParabPtsToLines(parabs) {
   let converted = [];
   for (let parab of parabs) {
-    if (parab.length == 3)
+    if (parab.length === 3)
       parab.splice(1, 0, parab[1]);
     let line1 = new Line(parab[0],parab[1]);
     let line2 = new Line(parab[2],parab[3]);
     converted.push([line1,line2]);
   }
   return converted;
-}
+} // end convertParabPtsToLines
 
 /* drawManyParabs: draws each parabola of a list (3-point corners have their middle point doubled first). */
 export function drawManyParabs(thing, parabs) {
   for (let parab of parabs) {
-    if (parab.length == 3)
+    if (parab.length === 3)
       parab.splice(1, 0, parab[1]);
     drawParab(thing,parab);
   }
-}
+} // end drawManyParabs
 
 
 /* drawParabs: draws the stitch lines of each parabola, leaving out the last thing.truncate lines. */
 function drawParabs(thing, parabs) {
   for (let parab of parabs) {
     const firstEnd = drawState.collect?.length;
-   if (parab.length == 3) parab.splice(1, 0, parab[1]);
+   if (parab.length === 3) parab.splice(1, 0, parab[1]);
     for (let j = 0; j < parab.length-thing.truncate; j++) {
       let start = parab[j].start;
       let end = parab[j].end;
@@ -126,8 +128,9 @@ function drawParabs(thing, parabs) {
     }
     noteFan(firstEnd);
   }
-}
+} // end drawParabs
 
+/* displayPoint: marks a point with a filled circle on the canvas (radius 4, red unless a colour is given); a debugging aid. */
 function displayPoint(pt, color = "red") {
   /**
    * Draws a circle on the canvas with a default radius of 2 and a default color of yellow.
@@ -142,7 +145,7 @@ function displayPoint(pt, color = "red") {
   ctx.arc(pt.x, pt.y, radius, 0, 2 * Math.PI);
   ctx.fillStyle = color;
   ctx.fill();
-}
+} // end displayPoint
 
 /* drawCircle: a stroked circle (not filled). For registry objects it is drawLine's partner: it notes the
    circle's extent for the layer's bounds, maps it through the layer transform, keeps the time limit and
@@ -209,7 +212,7 @@ function drawNodes(thing,nodes) {
 	j = j % len;
         drawLine(nodes[i], nodes[j], color, lineWidth);
     }
-}
+} // end drawNodes
 
 /* ==========================================================
    drawManyLines(s)
@@ -345,7 +348,8 @@ BEHAVIOR
 ASSUMPTIONS
 - ptArray.length > skip
 - drawLine() handles the current drawing mode (full line vs endpoints).
-- Fail-fast philosophy: no defensive bounds or type checks beyond this.
+- A skip below 1 draws nothing (it would draw a point to itself, or reach back past the start).
+- Fail-fast philosophy: no other defensive bounds or type checks.
 
 RETURN
 - None (side effect: drawing to canvas)
@@ -354,20 +358,12 @@ RETURN
 
 function drawLinesAround(ptArray, skip = 1, color = "blue") {
 
-    let i = 0;
+    // A skip below 1 would draw a line from a point to itself, or reach back past the start: nothing is drawn (23 December, review).
+    if (!(skip >= 1)) return;
 
-    while (true) {
-
-        let j = i + skip;
-
-        // Stop once we would run past the array
-        if (j >= ptArray.length) {
-            return;
-        }
-
-        drawLine(ptArray[i], ptArray[j], color);
-
-        i++;
+    // The last line starts at the point skip places from the end.
+    for (let i = 0; i + skip < ptArray.length; i++) {
+        drawLine(ptArray[i], ptArray[i + skip], color);
     }
 
 } // end drawLinesAround
@@ -440,6 +436,7 @@ function drawLinesWithin(
 } // end drawLinesWithin
 
 
+/* drawALine: draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped. */
 function drawALine(color = "blue", lineWidth = 1, line) {
   // Defensive check: ensure line has valid structure
   if (!line || !line.start || !line.end) {
@@ -583,16 +580,16 @@ export function rectangleCornersFromPair(a, b, angle) {
   const hw = half.x * w.x + half.y * w.y;
   const at = (su, sw) => ({ x: mid.x + su * hu * u.x + sw * hw * w.x, y: mid.y + su * hu * u.y + sw * hw * w.y });
   return [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)];
-}
+} // end rectangleCornersFromPair
 
 /* midpoint: the point half way between a and b. */
 function midpoint(a, b) {
     return new Point((a.x + b.x)/2, (a.y + b.y)/2);
-}
+} // end midpoint
 /* _m: the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it). */
 function _m(a, b) {
     return midpoint(a, b);
-}
+} // end _m
 
 
 /* printCircNum: a number in a small circle at pt (in Final mode it only counts, drawState.ctr). */
@@ -606,13 +603,13 @@ function printCircNum(pt, num = 9999) {
   ctx.fillStyle = "black";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  if (num == 9999) {
+  if (num === 9999) {
     ctx.fillText(drawState.ctr, pt.x, pt.y);
     drawState.ctr++;
   } else
     ctx.fillText(num, pt.x, pt.y);
   ctx.restore();
-}
+} // end printCircNum
 
 /* printText: text drawn at pt. */
 function printText(text, pt) {
@@ -639,8 +636,7 @@ function printText(text, pt) {
 /* printTitle: sets the drawing's title (drawState.title). */
 function printTitle(text = "No Title") {
   drawState.title = text;
-  //   updateOverlayTitle(); // Sync overlay if present
-}
+} // end printTitle
 
 /////////////////////////////////////////////////////////////////////////
 // stitcher
@@ -655,7 +651,7 @@ function stitcher(arm1, arm2) {
     lines.push(new Line(arm1[i], arm2[i]));
   }
   return lines;
-}
+} // end stitcher
 
 /**
  * PTSONLINE
@@ -736,12 +732,12 @@ function ptsOnLine(thing, line) {
 
   // fallback → straight
   return ptsOnStraightLine(start, end, numSteps);
-}
+} // end ptsOnLine
 
 /* getPreviousIndex: the index before i in a ring of length items (0 wraps to the last). */
 function getPreviousIndex(i, length) {
   return i === 0 ? length - 1 : i - 1;
-}
+} // end getPreviousIndex
 
 //////////////////////////////////////////////////////////////////
 /*
@@ -824,13 +820,13 @@ function numbersToPoints(coords) {
 
 /* comparePoints: true when two points are the same to two decimal places. */
 function comparePoints(pt1,pt2) {
-  if (pt1.x.toFixed(2) == pt2.x.toFixed(2)) {
-	  if (pt1.y.toFixed(2) == pt2.y.toFixed(2)) {
+  if (pt1.x.toFixed(2) === pt2.x.toFixed(2)) {
+	  if (pt1.y.toFixed(2) === pt2.y.toFixed(2)) {
 	    return true;
 	  }
   }
   return false;
-}
+} // end comparePoints
 
 /* getLineEquation: the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical). */
 function getLineEquation(pt1, pt2) {
@@ -853,7 +849,7 @@ function setPt(pt,draw=true) {
 	  if (draw)
 	    printCircNum(pt);
 	  return drawState.pts.length - 1;
-}
+} // end setPt
 
 /////////////////////////////////////////////////////////////////
 // drawPairs: draw the lines a connector returned (draw/connectors.js).

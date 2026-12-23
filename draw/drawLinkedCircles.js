@@ -27,7 +27,7 @@ export function circlePoints(center, radius, numPoints) {
     pts.push(new Point(center.x + radius * Math.sin(a), center.y - radius * Math.cos(a)));
   }
   return pts;
-}
+} // end circlePoints
 
 /* buildAllToAllPairs: every pair of circle numbers once, for the all-to-all link style. */
 function buildAllToAllPairs(n) {
@@ -64,6 +64,7 @@ function buildCirclePairs(n, mode) {
   return pairs;
 } // end buildCirclePairs
 
+/* drawLinkedCircles: draws a Linked Circles object: validates it (it throws at once on a missing part, so the fault shows in the console), then stitches the circle pairs its link style asks for. */
 export function drawLinkedCircles(thing) {
   // ------------------------------------------------------------
   // Fail-fast validation

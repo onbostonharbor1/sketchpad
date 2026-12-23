@@ -22,6 +22,7 @@ import { regenerateThumbnails, THUMB_SETS } from "/ui/thumbnailMaker.js";
 let running = false;
 
 
+/* runPattern: the tool's entry: a choice of picture set and a Regenerate button. */
 export function runPattern() {
 
   const sourceInfo = {
@@ -47,6 +48,7 @@ export function runPattern() {
 } // end runPattern
 
 
+/* start: after confirming, makes the pictures again for the chosen set (or all) with regenerateThumbnails (ui/thumbnailMaker.js), showing progress, and reports the result. */
 async function start(which) {
 
   if (running) return;
@@ -68,6 +70,7 @@ async function start(which) {
 } // end start
 
 
+/* report: shows how many pictures were made, skipped (animated) or failed. */
 function report(r) {
 
   let html = "<p><b>Made " + r.made + " pictures.</b> Skipped " + r.skipped.length + ". Failed " + r.failed.length + ".</p>";
@@ -84,6 +87,7 @@ function report(r) {
 } // end report
 
 
+/* show: puts html into #text. */
 function show(html) {
   const textDiv = document.getElementById("text");
   if (!textDiv) throw new Error("regenerateThumbnails: #text not found");
@@ -91,6 +95,7 @@ function show(html) {
 } // end show
 
 
+/* esc: escapes text for HTML. */
 function esc(text) {
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 } // end esc

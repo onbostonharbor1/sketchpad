@@ -54,7 +54,6 @@ export function getCurrentIndex()    { return currentIndex;    }
 /* ============================================================
    Setters
    ============================================================ */
-export function setGalleryCache(value)    { galleryCache    = value; }
 // setCurrentDomain: records the Gallery area shown.
 export function setCurrentDomain(value)   { currentDomain   = value; }
 // setCurrentCategory: records the category shown.

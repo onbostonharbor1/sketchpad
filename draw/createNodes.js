@@ -5,7 +5,8 @@ createNodes(thing)
 PURPOSE:
 - The universal generator for Ellipse and Circle nodes.
 - Uses arc-length sampling to ensure perfectly even spacing.
-- Optionally applies Spacing Bias (remapping) and Jitter (noise).
+- Optionally applies Spacing Bias (remapping) and Jitter (noise). The jitter is seeded (jitterSeed), so the same
+  settings always give the same nodes: a redraw does not move them, and a template can be made again.
 - If jitter and bias are 0 (class defaults), output is standard.
 
 PIPELINE:
@@ -18,6 +19,24 @@ PIPELINE:
 import { toRadians } from "/draw/drawUtilities.js";
 import { pointAtArcLength } from "/draw/drawEllipse.js";
 
+// The seed used when an object has no jitterSeed (an older saved figure).
+const DEFAULT_JITTER_SEED = 1;
+
+
+/* makeRandom: a small seeded random number generator (mulberry32). Each call of it gives the next number from 0 up to
+   but not including 1; the same seed gives the same numbers in the same order. */
+function makeRandom(seed) {
+    let state = seed >>> 0;
+    return function nextRandom() {
+        state = (state + 0x6D2B79F5) >>> 0;
+        let t = state;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+} // end makeRandom
+
+
 /* createNodes: the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation,
    x and y scale, spacing bias and jitter. */
 export function createNodes(thing) {
@@ -25,6 +44,7 @@ export function createNodes(thing) {
         numNodes, rotate, xScale, yScale,
         spacingBias, jitter, jitterMode, midpoint
     } = thing;
+    const random = makeRandom(thing.jitterSeed ?? DEFAULT_JITTER_SEED);
     const width  = thing.ellipse.a * xScale;
     const height = thing.ellipse.b * yScale;
     const radiusX = width / 2;
@@ -67,7 +87,6 @@ export function createNodes(thing) {
     }
 
     const totalArcLength = cumulativeLengths[samples];
-    const segmentLength = totalArcLength / numNodes;
     const points = new Array(numNodes);
 
     // --- STEP 2: Distribution & Modification ---
@@ -84,11 +103,11 @@ export function createNodes(thing) {
         // --- STEP 3: Apply Jitter ---
         if (jitter > 0) {
             const theta = t * Math.PI * 2; // Approximate angle for directional jitter
-            const noise = (Math.random() * 2 - 1) * jitter;
+            const noise = (random() * 2 - 1) * jitter;
 
             if (jitterMode === "xy") {
                 pt.x += noise;
-                pt.y += (Math.random() * 2 - 1) * jitter;
+                pt.y += (random() * 2 - 1) * jitter;
             } else if (jitterMode === "tangent") {
                 // Perpendicular to normal
                 pt.x += noise * -Math.sin(theta);

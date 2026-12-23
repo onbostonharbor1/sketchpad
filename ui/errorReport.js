@@ -156,7 +156,13 @@ function showBar() {
     tickBtn.className = "alert-dismiss";
     tickBtn.textContent = "Tick";
     tickBtn.title = "Acknowledge this error; it is noted in the error log";
-    tickBtn.addEventListener("click", () => { seen.splice(seen.indexOf(e), 1); tick(e); showBar(); });
+    tickBtn.addEventListener("click", () => {
+      // An error already gone from the list (a Tick pressed twice) is not looked for again: indexOf would say -1 and remove the last one.
+      const position = seen.indexOf(e);
+      if (position >= 0) seen.splice(position, 1);
+      tick(e);
+      showBar();
+    });
     li.appendChild(tickBtn);
     ul.appendChild(li);
   }

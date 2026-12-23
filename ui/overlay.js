@@ -1,9 +1,17 @@
+/* ui/overlay.js
+
+   The popup panels over the page and their open and close calls: the help, forms and debug panels
+   of overlayManager (showing one disarms the interactor), the Help
+   overlay (showHelp, openOverlay; showHelpOverlay loads a help page and opens the editor on
+   request), and the Notes popup (showNotesOverlay, with toolbar buttons and a status line).
+   The canvas layers are made elsewhere (canvasLayerManager.js).
+
+   Exports: overlayManager, initOverlay (call once at start-up), showHelp, hideHelp, openOverlay,
+   closeOverlay, showHelpOverlay, showNotesOverlay, closeNotesOverlay.
+*/
+
 import { disarmInteractor } from "/ui/interactor.js";
 import { showElement } from "/ui/visibility.js";
-////////////////////////////////////////////////////////////////
-// overlay.js --  CLEAN FINAL VERSION
-////////////////////////////////////////////////////////////////
-
 export const overlayManager = {
   // Panel overlays (help / forms / debug)
   layers: {},
@@ -111,7 +119,7 @@ export function hideHelp() {
 } // end hideHelp
 
 ////////////////////////////////////////////////////////////////
-// Panel-style overlay open/close (rarely used)
+// Panel-style overlay open/close: the same help panel, given html as it is
 ////////////////////////////////////////////////////////////////
 export function openOverlay(html) {
   overlayManager.show("help", html);  // panel overlay
@@ -122,18 +130,15 @@ export function closeOverlay() {
   overlayManager.hide("help");
 } // end closeOverlay
 
-// overlay.js  (UPDATE showHelpOverlay)
-
 // Open the help editor. TinyMCE is large, so helpEditor.js is loaded the first
 // time a help page is edited, not at start-up.
 function openHelpEditor(helpPath, titleText, options) {
   import("./helpEditor.js").then(editor => {
     editor.openHelpEditorTinyMCE(helpPath, titleText, options);
   });
-}
+} // end openHelpEditor
 
-// overlay.js  (REPLACE showHelpOverlay with this version)
-
+/* showHelpOverlay: opens the help page at helpPath in the help overlay with its toolbar; with createIfMissing it opens an empty editor for a new page, and allowEdit false leaves out the edit button. */
 export function showHelpOverlay(helpPath, titleText, options = {}) {
 
   if (!helpPath) throw new Error("showHelpOverlay: helpPath missing");

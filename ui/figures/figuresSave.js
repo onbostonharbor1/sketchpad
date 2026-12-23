@@ -428,6 +428,7 @@ export async function resetFigureTab(tabId) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!isSavedFigure(tabState)) return false;
+  debugLog(() => "reset figure " + tabId + " to " + libraryOf(tabState) + "/" + tabState.figure.category + "/" + tabState.figure.name);
   const figure = tabState.figure;
 
   if (!window.confirm("Discard the changes to \"" + figure.name + "\" since it was saved?")) return false;
@@ -470,6 +471,7 @@ export async function archiveFigureTab(tabId) {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!isSavedFigure(tabState)) return false;
+  debugLog(() => "archive figure " + libraryOf(tabState) + "/" + tabState.figure.category + "/" + tabState.figure.name);
   const figure = tabState.figure;
 
   // 13 December (Barry: "the tab for the archived function is removed"): the tab closes with the archive.

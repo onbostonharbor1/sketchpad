@@ -20,7 +20,6 @@
      • nextPrevOverlay.js
 ============================================================ */
 
-import { menuManager } from "./menuManager.js";
 import {
   enableNextPrevOverlay,
   disableNextPrevOverlay

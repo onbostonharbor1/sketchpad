@@ -1,7 +1,7 @@
 // classes/radiate.js
 // Class Radiate
 
-import {Point, Line } from "/classes/classes.js";
+import { Point } from "/classes/classes.js";
 
 export class Radiate {
   constructor (r = {}) {

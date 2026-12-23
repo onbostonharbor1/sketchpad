@@ -190,6 +190,7 @@ export class Ellipse {
       spacingBias: 0.0,     // -1 → +1 (non-uniform spacing)
       jitter:      0.0,     // pixel jitter amount
       jitterMode:  "xy", // "radial", "tangent", "xy"
+      jitterSeed:  1,    // the random jitter is seeded: the same seed gives the same nodes
     };
 
     // Shallow merge

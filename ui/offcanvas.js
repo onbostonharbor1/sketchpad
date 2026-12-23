@@ -84,12 +84,12 @@ export function showPanel() {
   const closeBtn = panel.querySelector(".btn-close");
   if (closeBtn) closeBtn.onclick = hideOffcanvas;
   document.addEventListener("keydown", onEscape);
-}
+} // end showPanel
 
 /* onEscape: Escape closes the side panel. */
 function onEscape(evt) {
   if (evt.key === "Escape") hideOffcanvas();
-}
+} // end onEscape
 
 /* hideOffcanvas: slides the side panel out and removes its backdrop. */
 export function hideOffcanvas() {

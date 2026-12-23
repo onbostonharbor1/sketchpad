@@ -13,7 +13,6 @@
 */
 import { LinkedCircles }     from "/classes/linkedCircles.js";
 import { drawLinkedCircles, circlePoints } from "/draw/drawLinkedCircles.js";
-import { Point }             from "../../classes/classes.js";
 import { noteArm } from "../../draw/infrastructure.js";
 import { drawState } from "../../draw/drawState.js";
 import { armOfPoints } from "../../draw/drawRegular.js";

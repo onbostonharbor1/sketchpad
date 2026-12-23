@@ -8,23 +8,22 @@
      copy-pasted across patternsNav.js, galleryNav.js,
      homeNav.js, and utilitiesNav.js.
 
-     Each tab provides a thin RVCAdapter object that supplies
+     Each tab provides a thin adapter object that supplies
      the tab-specific details (CSS class, state accessors,
      subtab definitions). This controller owns all the shared
      DOM mechanics.
 
-   Adapter contract (see RVCAdapter below):
+   Adapter contract (the object a tab's nav file builds, e.g. buildHomeAdapter in home/homeNav.js):
      {
-       cssClass:       string   — e.g. "patterns-subtabs"
-       getView():      string   — current view key from uiState
-       setView(v):     void     — write view key to uiState
-       hasSecondary(): bool     — whether to show the secondary subtab
+       cssClass:    string   -- e.g. "patterns-subtabs"
+       getActiveId(): string -- the id of the tab to highlight now
        tabs: [
          {
-           id:      string   — data-tab-id value
-           label:   string   — button text
-           view:    string   — view key this tab represents
-           onClick: async fn — what to do when clicked
+           id:        string    -- data-tab-id value
+           label:     string    -- button text
+           onClick:   async fn  -- what to do when clicked
+           condition: fn        -- optional: the tab is left out when it returns false
+           onClose:   fn        -- optional: the tab can be closed (a close mark follows its label)
          },
          ...
        ]
@@ -55,11 +54,11 @@
      • A tab with condition: () => bool is included only when
        condition() returns true.
 
-   After building, activates the tab whose view matches
-   adapter.getView().
+   After building, activates the tab named by
+   adapter.getActiveId().
 
    Arguments:
-     adapter — RVCAdapter object (see module header)
+     adapter — the adapter object (see module header)
    ============================================================ */
 export function buildSubtabBar(adapter) {
 
