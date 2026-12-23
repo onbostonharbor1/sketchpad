@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 533
+
+- Tests only, no app code changed: `tests/solverFuzz.mjs` (5,000 random figures against the weld solver, `npm run test:solver-fuzz`) and `tests/figureFuzz.mjs` (random drags, weld drops, undo and redo in Figures, `npm run test:figure-fuzz`).
+- Coverage: `npm run test:coverage` runs the suite with coverage recording and writes a list of the functions and files no test runs (`tests/coverageRun.mjs`, `tests/coverageReport.mjs`, `tests/coverage/playwrightCoverage.cjs`).
+- The pre-freeze review, part 2, is the project doc `claude/code-review-2026-12-23-part2.md` (worklist item 55 continued).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 532
 
 - Comments only, no code changed (checked by comparing the code of every changed file with the last commit, comments left out): `// end name` added to 106 functions that lacked it; a "name: description" comment written for 32 functions that had none; headers written for `classes/curveStitchClass.js`, `draw/drawEllipse.js`, `node/maintain_manifests.mjs` and `ui/overlay.js`; the export lists in the headers of 10 Figures files brought up to date (`figureLayers.js`, `figurePoints.js`, `figureModel.js`, `figureWeldMove.js`, `figureContainers.js`, `figuresNav.js` and others); stale comments corrected in `ui/resultsViewController.js` (the adapter contract), `ui/gallery/gallery.js`, `ui/help.js`, `ui/nodeLayer.js`, `ui/overlay.js`, `ui/utilities/utilitiesArtifacts.js` and `draw/drawUtilities.js` (worklist item 52).
