@@ -1092,6 +1092,7 @@ await page.click(".accordion-button");
 await page.waitForTimeout(400);
 acc = await accState();
 if (!acc || !acc.open) problems.push("[accordion] second click should open: " + JSON.stringify(acc));
+await page.click("#action .ctrl-tab[data-tab=standard]");   // the chosen tab is kept: put it back for the later stages
 
 stage = "edit manifest dialog and show script";
 const dlg = await page.evaluate(async () => {
@@ -2348,6 +2349,7 @@ stage = "outline and stitch groups";
     return { stitch: old.params.stitch, outline: old.params.outline };
   });
   await page.check("#tab-draw-outline"); await page.waitForTimeout(300);   // leave Rose as it opens
+  await page.click("#action .ctrl-tab[data-tab=standard]");   // the chosen tab is kept: put it back for the later stages
   const has = (list, k) => list.includes(k);
   if (has(atNone.keys, "skip") || has(atNone.keys, "factor") || !has(atNone.keys, "outline") || has(atNone.sweep, "skip") || !atNone.outline || atNone.ink < 300
       || !has(atChords.keys, "skip") || has(atChords.keys, "factor") || !has(atChords.sweep, "skip")
@@ -2401,6 +2403,7 @@ stage = "stitch groups in a figure layer";
   if (before.includes("skip") || !before.includes("outline") || !after.includes("skip") || after.includes("factor") || stitch !== "chords") {
     problems.push("[stitch groups in a figure layer] " + JSON.stringify({ before, after, stitch }));
   }
+  await page.click("#action .ctrl-tab[data-tab=standard]");   // the chosen tab is kept: put it back for the later stages
 }
 
 /* Stepping in Figures: the whole figure in drawing order, then the active layer only. */

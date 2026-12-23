@@ -1,12 +1,23 @@
 # To Do
 
+## Changes to check: controls
+
+- [ ] **Controls tabs**: Draw, Figures and Gallery scripts show Standard, Shape and Vary. Standard keeps the same order, greyed where there is no such setting. (CT1)
+- [ ] **Control macros**: Move X, Move Y, Scale and Rotate are now in Control Macro Defaults. (CT2)
+
+## Changes to check: break apart and wedges
+
+- [ ] **Break apart** of a Circular Parabola leaves the whole wedge family chosen. (BA8)
+- [ ] **Bisectors** move, turn and size with the whole wedge family. (BA9)
+- [ ] **Spread all** shows for one wedge or the family, and is greyed for a wedge taken out of its group. (BA10)
+
 ## Version 1.2
 
 - [ ] **Joined shapes** scripts finish (Gallery > Scripts > Curve Stitch: Joined Parabs, Joined Parabs Band, Joined Parabs Band Linked, Many Joined Parabs). Figure out a joined shaped algorithm. joined shapes can have multiple objects.
 - [ ] **Pursuit**: Finish bringing into the draw registry: Pursuit (temp) is in Draw; the pursuit engine in the Ideabook scripts (pursuitEngine.js) is still to become a draw function. (S7)
 - [ ] **Chords in Ellipse**: Taper smooth, Spacing and Closest at were deleted on 21 December. If the inner curve still shows facets, crowd the chords locally opposite the start point (Rotation moves that place): one setting for how tight, one for how far it takes to return to normal, and the count does not change. (S32)
 - [ ] **Picture frames**: test out and create system for creating them. This is probably a new tab within utility.
-- [ ] **Bug Circular Parabola**: did not see slider for separating wedges. when i moved the wedges, the bisector lines did not move with it.
+- [ ] **Bug wedges**: after a wedge family has been moved, Rotate and Scale still work about the original centre, not the family's new one. (BA11)
 - [ ] **Bug Circular Parabola**: Break apart a Circular Parabola, right-click one wedge's number and choose Leave family. Change that wedge's Steps: the others do not change, and changing theirs does not change it. Ctrl+Z puts it back in the family. Leave family is greyed for a wedge already on its own. (FAM1)
 
 ## Parametrics

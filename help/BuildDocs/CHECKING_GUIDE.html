@@ -8,190 +8,29 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 520. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 540. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
-<h2>Changes to check: Draw, Home and browsing</h2>
-<h3>H21. Obsolete documents gone</h3>
-<p><strong>Do:</strong> Home &gt; Help &gt; Build Documents. Open Tutorials 1, 7 and 22 (Read / Try lines).</p>
-<p><strong>See:</strong> 13 documents. No Sketchpad-Then-and-Next, Sketchpad-V2-*, Architecture-Rethink, Rethink-From-Scratch, TIERS or FIGURE_FORMAT_V1. The tutorials name docs/BUILD_CHANGES.md, docs/DECISIONS.md and the header of ui/figures/figureModel.js instead. In a terminal, <code>npm run check:guide</code> says OK.</p>
-<p><strong>Code:</strong> docs/ and help/BuildDocs (made by <code>npm run help:builddocs</code>); <code>node/checkGuide.mjs</code>.</p>
-<h3>G1. Strange Maps</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative &gt; Strange Maps. Pick Peter de Jong, Clifford, Popcorn and Gingerbread man. Move a, b, c and d slowly. Popcorn and Gingerbread man want Orbits 20 or more. Try Spacing 1 and Spacing 10 or more. Try Draw as Points and Connected.</p>
-<p><strong>See:</strong> Spacing 1 shows the lace. Spacing 10 or more thins it to a count of points a template could use. Both Draw as choices draw. Say what you would change.</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/strangeMaps.js</code>.</p>
-<h3>G2. Fourier Smooth</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative &gt; Fourier Smooth. Harmonics 1, then more, then 12 and up. Try the three Sources.</p>
-<p><strong>See:</strong> Harmonics 1 is a circle; more bring the corners back; 12 and up gives the star again. Say whether you want the same smoothing on a Parametric curve's points (the shaper <code>fourierSmoothed</code> in draw/shapers.js is ready).</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/fourierSmooth.js</code>, <code>draw/shapers.js</code>.</p>
-<h3>G3. Epicycles and Superformula</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative &gt; Epicycles: change Seed, Circles, Largest speed and Falloff; raise Skip. Then Superformula: change m, n1, n2 and n3; raise Skip.</p>
-<p><strong>See:</strong> Epicycles draws one closed curve from a chain of turning circles; Skip shows it as chords. Superformula gives stars, flowers and rounded shapes. Say which you would keep.</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/epicycles.js</code>, <code>gallery/Scripts/Generative/superformula.js</code>.</p>
-<h3>G4. Fourier Spectrum</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Named parametric &gt; Fourier Spectrum. Curve Lissajous, A 3, B 2. Then Curve Rose, Epicycloid and Limacon. Then raise Ripple size and Noise.</p>
-<p><strong>See:</strong> The bars under the curve show exactly four harmonics for the Lissajous: two red at plus and minus 3, two at plus and minus 2. Other curves show other bars (a Rose two). Ripple size adds small bars near the Ripple frequency; Noise adds many small ones. Say what you would add.</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Named parametric/fourierSpectrum.js</code>, <code>draw/fourierCurves.js</code>, <code>fourierTerms</code> in <code>draw/shapers.js</code>.</p>
-<h3>G5. Fourier Filter</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Named parametric &gt; Fourier Filter. Curve Lissajous, A 3, B 2, Ripple size 0.08, Ripple frequency 20. Filter Low-pass with To harmonic 5; High-pass with From harmonic 15; Band-pass 18 to 22. Raise Skip (chords). Try a Rose and a Superellipse.</p>
-<p><strong>See:</strong> Low-pass leaves the clean pretzel with the ripple gone. High-pass shows only the ripple, as a wavy ring filling the canvas. Band-pass shows the ripple with a little more shape. Skip stitches the filtered curve. Say whether this should be a button in Parametrics (the shaper <code>fourierFiltered</code> is ready).</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Named parametric/fourierFilter.js</code>, <code>fourierFiltered</code> in <code>draw/shapers.js</code>.</p>
-<h3>G6. Fourier Epicycles and Fourier Hybrid</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Named parametric &gt; Fourier Epicycles. Curve Lissajous, A 3, B 2, Circles 4, then 2, then 12; move Position; untick Show circles. Then Fourier Hybrid: Curve 1 Superellipse, Curve 2 Rose, change Cutoff harmonic and Detail; tick Show the two curves; raise Skip.</p>
-<p><strong>See:</strong> Four circles draw the Lissajous exactly; fewer give a rounder curve. Position shows the arm at one moment. In Hybrid the broad shape is Curve 1 and the fine detail above the Cutoff harmonic is Curve 2's. Say which of the four Fourier scripts you would keep.</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Named parametric/fourierEpicycles.js</code>, <code>gallery/Scripts/Named parametric/fourierHybrid.js</code>.</p>
-<h3>G7. Voronoi and Voronoi Stitch</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative. Open Generative Voronoi (the spiral one): move Sites, Seed, Evenness, Depth. Then open Voronoi Stitch: Style Corner stitch, Fan to centre and Both; Evenness 0 and 6; Reach 0.4; Cell gap 0 and 0.3; Colour by By cell and By size; Show sites and Show cell outlines.</p>
-<p><strong>See:</strong> Both are in the Generative frame and draw. Voronoi is the same picture as before this build. In Voronoi Stitch every cell is stitched: corners give small parabolas, Fan gives rays to the cell's centre; Colour by size runs blue to red. Say what you would change, and whether the spiral Voronoi is the one you wanted to lose.</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/voronoi.js</code>, <code>gallery/Scripts/Generative/voronoiStitch.js</code>, <code>draw/voronoiCells.js</code> (the cells, shared by both).</p>
-<h2>Changes to check: Figures layout, layers and saving</h2>
-<h3>H19. No mark on a figure just opened</h3>
-<p><strong>Do:</strong> Figures, click a saved figure's card (for example aConstainer &gt; aContainer). Then change something, then Save.</p>
-<p><strong>See:</strong> The subtab reads "aContainer" with no " <em>" and the Save key has no red dot. After a change: " </em>" and the dot. After Save: both go.</p>
-<p><strong>Code:</strong> <code>openSavedFigure</code> in <code>ui/figures/figuresSave.js</code> (calls <code>updateSaveKey</code> once the snapshot is taken), <code>ui/figures/figuresNav.js</code>.</p>
-<h3>H20. Categories after a figure</h3>
-<p><strong>Do:</strong> Open a saved figure, then click the Categories subtab. Then reopen it, close its tab with the x, and look again.</p>
-<p><strong>See:</strong> The left column shows Figures Commands, Create Figure and (once you have opened a figure) Recent. None of the figure's Truncate, Shorten, Color, Steps or Show boxes.</p>
-<p><strong>Code:</strong> <code>switchToCategories</code> in <code>ui/figures/figuresNav.js</code>; Recent is drawn by <code>renderRecent</code> in <code>ui/categories.js</code>.</p>
-<h3>BR2, UI9. Compare Figures</h3>
-<p><strong>Do:</strong> Save a figure, then move one Line without saving. Figures Commands &gt; Compare Figures: lay the saved and the unsaved versions over each other, including the figure on screen over its last save. Change the opacity and swap top and bottom. Close it and drag a handle.</p>
-<p><strong>See:</strong> Both Line positions are visible through the transparency. Neither drawing changes while you compare. After closing, dragging works as before.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureCompare.js</code>.</p>
-<h2>Changes to check: welds</h2>
-<h3>W8. A weld on a nail follows Steps</h3>
-<p><strong>Do:</strong> Insert a Parabola and a Line. Drag the Line's end onto nail 5 of the Parabola (Steps 20) with the mouse, and right-click there to weld. Select the Parabola. Take Steps down to 10, once by keyboard arrows one step at a time, and once by dragging the slider. Put Steps back to 20. Click Nails. Click the nail. Ctrl+Z after a change of Steps. Then make a second weld where the Line crosses the Parabola's arm between two nails, and change Steps again.</p>
-<p><strong>See:</strong> At Steps 10 the weld and the Line's end are on nail 3 of 10 (the nearest nail to nail 5 of 20), by either route. Back at 20 they are on nail 5. Nails shows the cross at the weld. Clicking that nail adds no second point. Ctrl+Z puts the weld back on nail 5 of 20. The weld between nails stays where it is.</p>
-<p><strong>Code:</strong> <code>refreshPoints</code> and <code>fractionAfterStepsChange</code> in <code>ui/figures/figurePoints.js</code>; the weld partner follows through <code>propagateAfterChange</code> in <code>ui/figures/figureWeldMove.js</code>. Tutorial 7.20, task 10.</p>
-<h2>Changes to check: templates and frames</h2>
-<h3>TP10. Save as template and Edit</h3>
-<p><strong>Do:</strong> Save a two-Line figure with Figures Commands &gt; Save as template... under a new name. Utilities &gt; Templates, open it, Edit. Save a change in Figures. Insert the template into a new figure; look at one inserted before the change.</p>
-<p><strong>See:</strong> Edit opens it in Figures. A new insert shows the change; one inserted before is as it was.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureTemplateCatalog.js</code>, <code>ui/utilities/utilitiesArtifacts.js</code>.</p>
-<h3>TP1, TP2, TP3. A frame and a Line</h3>
-<p><strong>Do:</strong> New figure: insert a frame from Template..., and a Line. Weld one end of the Line to a side. Move the sealed frame, and use Size. Unseal it, drag one corner, then change the frame's Steps.</p>
-<p><strong>See:</strong> The Line's end rides the frame when it is moved and resized, and stays at the same fraction of that side when the frame's Steps change.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureTemplates.js</code>, <code>ui/figures/figureCentroid.js</code>, <code>rideFrame</code> in <code>ui/figures/figureWeldMove.js</code>.</p>
-<h3>TP12. Sliding a weld along a frame</h3>
-<p><strong>Do:</strong> Insert a frame from Template... and a Line, and weld the Line's end to a side of the frame. Alt + drag that weld along the side. Try to weld a second template to the first.</p>
-<p><strong>See:</strong> Only the attached end slides along the side. A second template cannot be welded to the first.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureFrameSlide.js</code>.</p>
-<h3>TP8. Template lines and Nails</h3>
-<p><strong>Do:</strong> Insert a frame and a Line. Show All, with Show &gt; Templates off and then on; click Nails each time. Turn Show &gt; Points on.</p>
-<p><strong>See:</strong> Template lines show only when asked for and add no crosses to the Nails image. Show &gt; Points shows the places you can weld to and does not change the image.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureNails.js</code>, <code>tabState.templateLines</code>.</p>
-<h3>TP2. Two ends on a frame</h3>
-<p><strong>Do:</strong> Weld a Line to two sides of a frame. Move the frame once. Then move the Line.</p>
-<p><strong>See:</strong> The frame moves once and both ends follow. The Line moves the unsealed frame with it and no weld breaks.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureWeldMove.js</code> (<code>isFrame</code>, <code>attachedLayers</code>).</p>
-<h2>Changes to check: containers</h2>
-<h3>(no id). Container box and Rotate</h3>
-<p><strong>Do:</strong> Insert a saved figure as a container. Look at the dashed grey box round it, and at the Line's Rotate control.</p>
-<p><strong>See:</strong> Decide whether they are what you wanted. This is a decision, not a pass or fail.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureContainers.js</code>.</p>
-<h3>CN1, CN3, CN7. Insert a container</h3>
-<p><strong>Do:</strong> Save a figure with one Line, Steps 1, as TestLine. In another figure: Figures Commands &gt; Insert Figure... &gt; TestLine. Look at the layer. Turn, move and resize the container. Click Nails.</p>
-<p><strong>See:</strong> One sealed layer with a dashed grey box. The three sliders act on the whole container. Both crosses in Nails follow the line and the box is not in the image.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureInsertFigure.js</code>, <code>ui/figures/figureContainers.js</code>.</p>
-<h3>CN2. Two copies of a container</h3>
-<p><strong>Do:</strong> Insert TestLine twice in a new figure. Enter the first copy (right-click its number &gt; Enter container) and add a Line. Leave. Enter the second.</p>
-<p><strong>See:</strong> Only the first copy has the extra Line.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureEditors.js</code>.</p>
-<h3>CN4, CN5, CN6, O3. Nested containers</h3>
-<p><strong>Do:</strong> Insert TestLine in a figure, save it as Outer. Insert Outer in a new figure, save it as Board. Enter both containers from their layer menus. Add a Line, Undo, Redo. Ctrl+S. Leave twice. Reopen Board.</p>
-<p><strong>See:</strong> Ctrl+S saves Board. Undo and Redo act only inside the container you are in. After reopening, Outer and TestLine are as they were.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureEditors.js</code>, <code>ui/figures/figureUndo.js</code>, <code>ui/figures/figuresSave.js</code>.</p>
-<h3>O10. Innermost container</h3>
-<p><strong>Do:</strong> In Board, enter both containers. Inside the innermost, look at Reset and Archive. Save, leave twice. Change a Line.</p>
-<p><strong>See:</strong> Reset and Archive are greyed inside the innermost container. After save and leaving twice the red dot on Save stays off. A change to a Line brings it back.</p>
-<p><strong>Code:</strong> <code>ui/figures/figuresNav.js</code> (<code>updateSaveKey</code>), <code>ui/figures/figureEditors.js</code>.</p>
-<h3>CN8, CN9, CN10. Welding to a container's box</h3>
-<p><strong>Do:</strong> Insert a saved figure as a container. Put a Line's end near the container's top edge and right-click the edge. Move the container. Enter it, add a longer Line and leave.</p>
-<p><strong>See:</strong> The Line's end welds to the box, and follows when the container moves. After you add a longer Line the box grows and the end follows its edge.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureContainers.js</code>, <code>ui/figures/figureWelds.js</code>.</p>
-<h3>CN13. Container moves evenly</h3>
-<p><strong>Do:</strong> Move, turn and resize a container. Try to weld a Line to a point inside it, then to its box.</p>
-<p><strong>See:</strong> It is never distorted. Its box can be welded to without showing its inside points.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureContainers.js</code>.</p>
-<h3>CN14. Edge welds</h3>
-<p><strong>Do:</strong> Weld a Line to a container's box and set the container's Edge welds (layer menu) to Translate. Move the Line. Then set Full, with two welds on opposite corners.</p>
-<p><strong>See:</strong> Translate: moving the Line moves the box, and a weld it cannot keep is shown broken. Full: two welds can turn and resize the box. The points inside stay private.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureContainers.js</code>, <code>ui/figures/figureWeldMove.js</code>.</p>
-<h3>CN12. Eight levels of containers</h3>
-<p><strong>Do:</strong> Build containers inside each other to eight levels. Try a ninth insert. Open an older file that is over the limit.</p>
-<p><strong>See:</strong> Eight are allowed; a ninth is refused with a note; an older file over the limit opens and loses no data.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureContainers.js</code>.</p>
-<h3>CN15. Entering nested containers</h3>
-<p><strong>Do:</strong> Double-click nested containers, in the strip and on the canvas. Use the path above the controls to go back.</p>
-<p><strong>See:</strong> Each double-click enters one level; the path takes you straight back to the outer figure.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureEditors.js</code>, <code>ui/figures/figureLayerPanel.js</code>.</p>
+<h2>Changes to check: controls</h2>
+<h3>CT1. Controls tabs</h3>
+<p><strong>Do:</strong> Draw &gt; Chords in Ellipse, then Draw &gt; a Line. In Figures, insert a Line, then a Polygon. Open a Gallery script. Click Shape, then choose another layer. In Utilities &gt; Tools open a tool with a setting.</p>
+<p><strong>See:</strong> Standard, Shape and Vary over the controls. Standard reads Steps, Move X, Move Y, Scale, Rotate, Color, Line wid., with the missing ones greyed. Vary is greyed. The tab you chose stays chosen. The Utilities tool has no tabs. (Gallery scripts: not tried in the app beyond the test.)</p>
+<p><strong>Code:</strong> <code>ui/controls/builders/tabs.js</code>, <code>ui/controls/rendering/renderer.js</code>.</p>
+<h3>CT2. Control macros</h3>
+<p><strong>Do:</strong> Utilities &gt; Tools &gt; Stuff &gt; Control Macro Defaults. Look at translateX, translateY, scale and rotate. Change one range, then put it back.</p>
+<p><strong>See:</strong> Each has min, max, step and default like Steps. An object with its own range keeps it. (Not run in the app.)</p>
+<p><strong>Code:</strong> <code>ui/controls/builders/conventions.js</code>, <code>utilities/Tools/Stuff/controlMacroDefaults.js</code>.</p>
 <h2>Changes to check: break apart and wedges</h2>
-<h3>BA1. Break apart a Circular Parabola</h3>
-<p><strong>Do:</strong> Break apart a Circular Parabola and every copy in a Multi (right-click the layer number &gt; Break apart). Compare with Draw.</p>
-<p><strong>See:</strong> Each spoke stays with its curved rim, in every copy.</p>
+<h3>BA8. Family chosen after break apart</h3>
+<p><strong>Do:</strong> Figures: insert a Circular Parabola and Break apart. Without clicking anything, move Move X.</p>
+<p><strong>See:</strong> The group row is chosen and every wedge moves.</p>
 <p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>.</p>
-<h3>BA2. Wedge angle</h3>
-<p><strong>Do:</strong> Move and turn one wedge on its own. Change nothing else.</p>
-<p><strong>See:</strong> The angle between a wedge's two radials stays fixed. No skew, no uneven sizing, no separate change to a radial.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>, <code>draw/wedgeSlide.js</code>.</p>
-<h3>BA3. Wedges not welded</h3>
-<p><strong>Do:</strong> Break apart a Circular Parabola and a Multi. Move one wedge.</p>
-<p><strong>See:</strong> Wedges are never welded together, even where centres or rim ends meet. Its neighbours stay.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>.</p>
-<h3>BA4. Wedges are containers</h3>
-<p><strong>Do:</strong> Break apart. Undo, redo, save and reopen.</p>
-<p><strong>See:</strong> Each wedge is a container. Its spoke and curved rim stay together through undo, save and reopen.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>.</p>
-<h3>BA5. Changes reach every wedge</h3>
-<p><strong>Do:</strong> After a break apart, change points, colour, line width and even size on one wedge. Then move and turn one.</p>
-<p><strong>See:</strong> The change reaches every wedge of the same breakup, in every copy, sized about the original centre. Moving and turning stay one wedge's own.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>.</p>
-<h3>BA7. Families stay apart</h3>
-<p><strong>Do:</strong> Break apart two objects. Delete one family and reopen the file. Change a wedge of the other.</p>
-<p><strong>See:</strong> The other family still changes on its own and each keeps its own breakup number.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>.</p>
-<h3>FAM1. Leave family</h3>
-<p><strong>Do:</strong> Break apart a Circular Parabola. Right-click one wedge's number &gt; Leave family. Change that wedge's Steps, then another's. Ctrl+Z. Look at Leave family on a wedge already on its own.</p>
-<p><strong>See:</strong> The others do not change, and changing theirs does not change it. Ctrl+Z puts it back in the family. Leave family is greyed for a wedge already on its own.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureLayerMenu.js</code>, <code>ui/figures/figureBreakApart.js</code>.</p>
-<h3>H16-5. Break apart a Multi and a Regular Pursuit</h3>
-<p><strong>Do:</strong> In separate figures right-click the layer number of a Circular Parabola (Multi) and of a Regular Pursuit, and choose Break apart. For the Multi, compare the curved rim with the original.</p>
-<p><strong>See:</strong> Each gives pieces you can edit.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>.</p>
-<h3>W4. Inverse Star</h3>
-<p><strong>Do:</strong> Open an Inverse Star in Draw to compare against. In Figures compare the same star before and after Break apart: five nodes with no shortening, then seven nodes with Shorten 3. Hide the guide.</p>
-<p><strong>See:</strong> Two Parabolas per node and a centre guide. Compare the stitching at the tips and where it overlaps.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>, <code>drawRegistry/curve_stitch/inverseStar.js</code>.</p>
-<h3>W5. Regular Polygon</h3>
-<p><strong>Do:</strong> Break apart a Regular Polygon. Choose each piece. Undo and compare the outline with the original.</p>
-<p><strong>See:</strong> The original goes from the drawing, and each piece can be chosen. After undo the outline matches the original.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>, <code>drawRegistry/curve_stitch/regularPolygon.js</code>.</p>
-<h2>Changes to check: the nail image</h2>
-<h3>O1. One Line, two crosses</h3>
-<p><strong>Do:</strong> A figure with one Line, Steps 1. Click Nails. Save image for Snagit.</p>
-<p><strong>See:</strong> Two whole crosses. The PNG matches the preview.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>.</p>
-<h3>O2. Hidden container</h3>
-<p><strong>Do:</strong> Insert a saved one-Line figure (Steps 1) as a container and hide it (its eye mark). Click Nails. Add another one-step Line away from the first. Zoom, pan and Fit.</p>
-<p><strong>See:</strong> Both crosses are still there when hidden. With the second Line, four crosses, the same after zoom, pan and Fit.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureNails.js</code>.</p>
-<h3>O7. Guide in a container</h3>
-<p><strong>Do:</strong> Make a container holding a Line and a grey guide. Move, turn and resize the container. Compare Nails with Template lines on and off.</p>
-<p><strong>See:</strong> The guide moves the same way as the Line and adds no nails.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureTemplates.js</code>.</p>
-<h3>O8. Nails and deleted layers</h3>
-<p><strong>Do:</strong> Compare Nails before and after deleting a layer. Add a green point and a lone weld mark.</p>
-<p><strong>See:</strong> Hidden stitches stay; deleted ones go; ends on one spot count once. Green points and lone weld marks add no nails.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureNails.js</code>.</p>
-<h3>O4. Margin too big</h3>
-<p><strong>Do:</strong> Settings: note the picture size and margin, then set size 500 and margin 300. Click Nails on a figure with one Line, Steps 1. Put both back.</p>
-<p><strong>See:</strong> A warning, and no image.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>, <code>ui/settings.js</code>.</p>
-<h3>O9. Margin too small, size too big</h3>
-<p><strong>Do:</strong> Settings: try a margin smaller than a cross's arm; put it back. Then try a square design with Picture size 9000. Put the settings back.</p>
-<p><strong>See:</strong> Each time a warning, and no part-made PNG.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>, <code>ui/settings.js</code>.</p>
-<h3>O6. Compare with the Snagit PNG</h3>
-<p><strong>Do:</strong> Before approving the version, compare a design you have made with its Snagit PNG.</p>
-<p><strong>See:</strong> The real nail places and margins at full size are right.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureImage.js</code>.</p>
+<h3>BA9. Bisectors follow</h3>
+<p><strong>Do:</strong> With the family chosen, move Move X, Rotate and Scale, and drag the diamond. Then choose one wedge and move it.</p>
+<p><strong>See:</strong> The grey bisectors go with the family, and stay put for one wedge or for Spread all. A figure broken apart before Build 539 does not follow: break apart again. (Diamond drag and Scale: not tried in the app.)</p>
+<p><strong>Code:</strong> <code>ui/figures/figureWedges.js</code>, <code>ui/figures/figureCentroid.js</code>, <code>ui/figures/figureSealedControls.js</code>.</p>
+<h3>BA10. Spread all</h3>
+<p><strong>Do:</strong> After a break apart, Shape tab: move Spread all. Choose one wedge and move it again. Then drag a wedge out of the group in the layer strip and choose it.</p>
+<p><strong>See:</strong> Every wedge spreads, whether the family or one wedge is chosen. For the wedge you took out, Spread all is greyed.</p>
+<p><strong>Code:</strong> <code>ui/figures/figureSealedControls.js</code>, <code>ui/figures/figureSpread.js</code>.</p>
 </body>
 </html>
