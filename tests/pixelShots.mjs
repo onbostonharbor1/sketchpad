@@ -55,7 +55,7 @@ await cmds("02-home-commands");
 await tab("draw"); await shot("03-draw-list");
 await cmds("04-draw-commands");
 await item("Cycloid"); await shot("05-draw-cycloid");
-await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click().catch(() => {});
+await page.locator("#caption .caption-menu-button").click().catch(() => {});
 await page.waitForTimeout(500); await shot("06-draw-caption-menu");
 await page.keyboard.press("Escape"); await page.mouse.click(700, 850); await page.waitForTimeout(300);
 await tab("draw", 800); await sub("Categories"); await item("Parametrics"); await shot("06b-draw-parametrics");

@@ -41,7 +41,7 @@ export async function run({ page, problems, newFigure }) {
     await page.waitForTimeout(300);
   };
   const captionItems = async () => {
-    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+    await page.locator("#caption .caption-menu-button").click();
     await page.waitForTimeout(400);
     const items = await page.evaluate(() => [...document.querySelectorAll(".caption-menu-item")]
       .map((e) => (e.classList.contains("disabled") ? "(grey) " : "") + e.innerText.trim()));
@@ -169,7 +169,7 @@ export async function run({ page, problems, newFigure }) {
   if (Math.abs(h1.x - h0.x - 40) > 2) say("S34: the Draw handle did not drag: " + JSON.stringify([h0, h1]));
   drawItems = await captionItems();
   if (!drawItems.includes("Undo")) say("S34: Draw caption Undo not offered after a drag: " + JSON.stringify(drawItems));
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+  await page.locator("#caption .caption-menu-button").click();
   await page.waitForTimeout(400);
   await page.locator(".caption-menu-item", { hasText: /^Undo$/ }).click();
   await page.waitForTimeout(400);

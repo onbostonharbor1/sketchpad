@@ -127,7 +127,7 @@ async function drawMenuItems(key) {
   await page.waitForTimeout(600);
   await page.click(`#text .item[data-key="${key}"]`);
   await page.waitForTimeout(1500);
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+  await page.locator("#caption .caption-menu-button").click();
   await page.waitForTimeout(700);
   return page.evaluate(() =>
     [...document.querySelectorAll(".caption-menu-item")].map(e => [e.innerText, e.classList.contains("disabled")]));
@@ -182,7 +182,7 @@ await page.locator("#subtabs button", { hasText: "Categories" }).first().click()
 await page.waitForTimeout(600);
 await page.click('#text .item[data-key="First Build"]');
 await page.waitForTimeout(1500);
-await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+await page.locator("#caption .caption-menu-button").click();
 await page.waitForTimeout(700);
 const pmenu = await page.evaluate(() =>
   [...document.querySelectorAll(".caption-menu-item")].map(e => e.innerText));
@@ -391,7 +391,7 @@ const px = (x, y) => page.evaluate(([x, y]) =>
   Array.from(window.drawCanvas.getContext("2d").getImageData(x, y, 1, 1).data), [x, y]);
 const isRed = (c) => c[0] > 150 && c[1] < 70 && c[2] < 70;
 const menuItems = async () => {
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+  await page.locator("#caption .caption-menu-button").click();
   await page.waitForTimeout(500);
   const items = await page.evaluate(() =>
     [...document.querySelectorAll(".caption-menu-item")].map(e => [e.innerText, e.classList.contains("disabled")]));
@@ -1995,7 +1995,7 @@ const imageInfo = await page.evaluate(async () => {
 });
 printDialogs.length = 0;                                   // no question is asked any more
 const downloadPromise = page.waitForEvent("download", { timeout: 5000 }).catch(() => null);
-await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+await page.locator("#caption .caption-menu-button").click(); await page.waitForTimeout(300);
 await page.locator(".caption-menu-item", { hasText: "Save image for Snagit..." }).click();
 const download = await downloadPromise;
 const downloadName = download ? download.suggestedFilename() : null;
@@ -2222,7 +2222,7 @@ if (sweep2.rows !== 2 || sweep2.cols !== 2 || sweep2.distinct < 3 || JSON.string
   problems.push("[sweep two settings] " + JSON.stringify(sweep2));
 }
 // The panel: Sweep, then click the third picture.
-await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+await page.locator("#caption .caption-menu-button").click();
 await page.waitForTimeout(400);
 await page.locator(".caption-menu-item", { hasText: "Sweep settings" }).click();
 await page.waitForTimeout(400);
@@ -2411,7 +2411,7 @@ stage = "stepping in figures";
 await newFigure();
 await page.click("#figureInsert_drawLine"); await page.waitForTimeout(300);
 await plainParabola(); await page.waitForTimeout(300);
-await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(400);
+await page.locator("#caption .caption-menu-button").click(); await page.waitForTimeout(400);
 await page.locator(".caption-menu-item", { hasText: "Step" }).click(); await page.waitForTimeout(800);
 const stepInfo = () => page.evaluate(async () => {
   const { drawState } = await import("/draw/drawState.js");
@@ -2443,7 +2443,7 @@ stage = "grouped caption menu";
   await newFigure();
   await insertByPicture("polygon");
   await insertByPicture("ellipse");
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(400);
+  await page.locator("#caption .caption-menu-button").click(); await page.waitForTimeout(400);
   const caption = await page.evaluate(() => ({
     headings: [...document.querySelectorAll(".caption-menu-heading")].map((e) => e.innerText.trim().toUpperCase()),
     items:    [...document.querySelectorAll(".caption-menu-item")].map((e) => e.innerText.trim())
@@ -2473,7 +2473,7 @@ stage = "grouped caption menu";
     problems.push("[layer menu] " + JSON.stringify({ layerMenu }));
   }
   // Caption > Layer... opens the same menu.
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click(); await page.waitForTimeout(300);
+  await page.locator("#caption .caption-menu-button").click(); await page.waitForTimeout(300);
   await page.locator(".caption-menu-item", { hasText: "Layer..." }).click(); await page.waitForTimeout(300);
   const viaCaption = await page.evaluate(() => [...document.querySelectorAll(".caption-menu-item")].map((e) => e.innerText.trim()));
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
@@ -2572,7 +2572,7 @@ stage = "stepping view";
     problems.push("[stepping] " + JSON.stringify({ total, lastText, firstText, secondText, limit, after }));
   }
   // A tab switch while stepping ends it.
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+  await page.locator("#caption .caption-menu-button").click();
   await page.waitForTimeout(400);
   await page.locator(".caption-menu-item", { hasText: "Step" }).click();
   await page.waitForTimeout(600);
@@ -2662,7 +2662,7 @@ for (const key of ["Linked Circles", "Line"]) {
   const defaults = await points();
   const last = defaults[defaults.length - 1];
   await dragFrom(last, 120, 40);
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+  await page.locator("#caption .caption-menu-button").click();
   await page.waitForTimeout(400);
   await page.locator(".caption-menu-item", { hasText: "Reset Parameters" }).first().click();
   await page.waitForTimeout(1200);
@@ -2689,7 +2689,7 @@ stage = "draw copy object";
   });
   await page.waitForTimeout(300);
   const setting = await page.locator("#action input[type=range]").first().inputValue();
-  await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+  await page.locator("#caption .caption-menu-button").click();
   await page.waitForTimeout(400);
   await page.locator(".caption-menu-item", { hasText: "Duplicate" }).first().click();
   await page.waitForTimeout(1500);
@@ -2718,7 +2718,7 @@ stage = "edit manifest keeps the item";
     await page.waitForTimeout(1000);
     await page.click('#text .item[data-key="Charlie"]');
     await page.waitForTimeout(1500);
-    await page.locator("#caption .caption-buttons button", { hasText: /^v$/ }).click();
+    await page.locator("#caption .caption-menu-button").click();
     await page.waitForTimeout(400);
     await page.locator(".caption-menu-item", { hasText: "Edit Manifest" }).first().click();
     await page.waitForTimeout(800);
