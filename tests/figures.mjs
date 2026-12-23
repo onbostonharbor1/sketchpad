@@ -127,6 +127,7 @@ await newFigure();
 await page.evaluate(async () => { const m = await import("/ui/figures/figureLayers.js");
   m.insertLayer(uiState.figures.activeSubtab, "rectangle", { params: { points: [{x:250,y:250},{x:550,y:250},{x:550,y:430},{x:250,y:430}], rotate: 0, rectangular: true, square: false, steps: 10, color: "#0044cc" } }); });
 await page.waitForTimeout(300);
+await page.click("#action .ctrl-tab[data-tab=shape]");   // Rect. is the object's own control (Build 539)
 await page.locator("#action label", { hasText: "Rect." }).click().catch(() => {});
 await page.waitForTimeout(400);
 const r2 = await page.evaluate(() => { const t = uiState.figures.tabs[uiState.figures.activeSubtab]; return { id: t.figure.layers[0].id }; });

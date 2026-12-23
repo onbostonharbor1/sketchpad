@@ -151,7 +151,12 @@ export function renderParameterControls(
     }
   });
 
-  placeInTabs(controlsDiv, fields);
+  // A Utilities tool's few settings stay a plain list; objects, layers and scripts get the tabs.
+  if (uiState.activeTab === "utilities" && !sourceInfo.drawRegistry) {
+    for (const entry of fields) controlsDiv.appendChild(entry.field);
+  } else {
+    placeInTabs(controlsDiv, fields);
+  }
 
   // Hide interface div if empty (handled by CSS :empty but explicit doesn't hurt)
   // if (interfaceDiv && interfaceDiv.children.length === 0) {
@@ -166,7 +171,7 @@ export function renderParameterControls(
 /* placeInTabs: the tab buttons and a panel for each tab (Barry, 23 December). All three tabs are always there; one
    with nothing is greyed. Standard keeps its fixed order, with a greyed slot for each control the object lacks, so a
    control is always in the same place; controls forced onto it follow. The tab chosen is kept (uiState.controlsTab)
-   while the object on screen changes; when it is empty for this object, Standard shows. */
+   while the object on screen changes; when it is empty for this object, the first tab with a control shows. */
 function placeInTabs(controlsDiv, fields) {
   const strip = document.createElement("div");
   strip.className = "ctrl-tabs";
@@ -205,7 +210,8 @@ function placeInTabs(controlsDiv, fields) {
     panels[entry.tab].appendChild(entry.field);
   }
 
-  const wanted = buttons[uiState.controlsTab]?.disabled === false ? uiState.controlsTab : "standard";
+  const holds  = (tab) => fields.some((entry) => entry.tab === tab);
+  const wanted = holds(uiState.controlsTab) ? uiState.controlsTab : CONTROL_TABS.map(([tab]) => tab).find(holds) || "standard";
   showTab(panels, buttons, wanted);
 } // end placeInTabs
 

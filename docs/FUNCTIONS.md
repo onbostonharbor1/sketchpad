@@ -126,7 +126,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `buildModel` | ui/figures/figureWeldMove.js:475 | the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed. |
 | `buildParameterControls` | ui/controls/controlsCore.js:59 | UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the |
 | `buildScriptParameterData` | ui/controls/builders/dataBuilder.js:121 | SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only. |
-| `buildSingleControl` | ui/controls/rendering/renderer.js:250 | - UPDATE - Add a new case: "radio" |
+| `buildSingleControl` | ui/controls/rendering/renderer.js:256 | - UPDATE - Add a new case: "radio" |
 | `buildSubtabBar` | ui/resultsViewController.js:63 | Builds the subtab bar inside #subtabs from the adapter's tab definitions. |
 | `buildSubtabButton` | ui/gallery/galleryNav.js:103 | one subtab button. |
 | `buildSubtabButton` | ui/resultsViewController.js:142 | Creates a single <li><button> subtab element. |
@@ -384,7 +384,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `editUtilitiesManifestItem` | ui/utilities/utilitiesActions.js:21 | opens Edit Manifest for the utility shown (title, status). |
 | `ellipsePoints` | draw/curves.js:132 | an ellipse of half-width r and half-height r * ratio. |
 | `embeddedInstances` | ui/figures/figureContainers.js:143 | The draw instances of an embedded figure, one per layer, in layer order. |
-| `emptySlot` | ui/controls/rendering/renderer.js:224 | the greyed row that keeps a Standard control's place when the object does not have it. |
+| `emptySlot` | ui/controls/rendering/renderer.js:230 | the greyed row that keeps a Standard control's place when the object does not have it. |
 | `enableNextPrevOverlay` | ui/nextPrevOverlay.js:101 | Args: spec = { targetEl: <HTMLElement>, |
 | `endsOf` | ui/figures/figureBreakApart.js:224 | the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends. |
 | `endStepPass` | ui/draw/drawStep.js:92 | a redraw has finished; bring the slider and the readout up to date (the number of lines can change when a setting changes). |
@@ -808,7 +808,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `pivotAboutCurvePoint` | ui/figures/figureCurvePivot.js:54 | the handle h of the layer has just been put at the mouse. |
 | `pivotWeldedLayers` | ui/figures/figureCurvePivot.js:112 | a drag of the weld disc n, the mouse now at (mouse). |
 | `pixelsPerInch` | ui/figures/figureNailPreview.js:69 | how many preview canvas pixels make an inch. |
-| `placeInTabs` | ui/controls/rendering/renderer.js:170 | the tab buttons and a panel for each tab (Barry, 23 December). |
+| `placeInTabs` | ui/controls/rendering/renderer.js:175 | the tab buttons and a panel for each tab (Barry, 23 December). |
 | `placeIsAt` | ui/figures/figureWelds.js:336 | true when the place on a line (layer, arm, fraction f) is still where the mark is drawn. |
 | `placeOf` | ui/errorReport.js:106 | The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104"). |
 | `plain` | draw/infrastructure.js:42 | a point as a plain { x, y }, so a recorded arm shares nothing with the drawing. |
@@ -1132,7 +1132,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showSelectedPattern` | ui/patterns/patternsDisplay.js:76 | runs one pattern of a category on the canvas and sets the caption. |
 | `showSettingsPage` | ui/utilities/utilitiesSettings.js:56 | Builds the Settings page in #text. |
 | `showSpreadOnSlider` | ui/figures/figureSpread.js:99 | the Spread slider and its readout show value, after a drag of a handle changed it. |
-| `showTab` | ui/controls/rendering/renderer.js:214 | the panel of one tab is shown and its button marked; the others are hidden. |
+| `showTab` | ui/controls/rendering/renderer.js:220 | the panel of one tab is shown and its button marked; the others are hidden. |
 | `showTickBox` | ui/figures/figures.js:321 | one labelled tick box of the Show group. |
 | `showWeldNotice` | ui/figures/figurePointer.js:134 | A note in the caption bar (a weld made or refused, a move refused, what is selected). |
 | `sideAt` | ui/figures/figureCentroid.js:383 | the index of the side square within reach of (x, y), or -1 (TP1). |

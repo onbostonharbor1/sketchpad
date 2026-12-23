@@ -1083,6 +1083,7 @@ const accState = () => page.evaluate(() => {
 });
 let acc = await accState();
 if (!acc || !acc.open || acc.collapsed || acc.expanded !== "true") problems.push("[accordion] starts open: " + JSON.stringify(acc));
+await page.click("#action .ctrl-tab[data-tab=shape]");   // the pattern list is the object's own control (Build 539)
 await page.click(".accordion-button");
 await page.waitForTimeout(400);
 acc = await accState();
@@ -2326,6 +2327,7 @@ stage = "outline and stitch groups";
     return sweepableSettings(uiState.draw.tabs[uiState.draw.activeSubtab]).map((s) => s.key);
   });
   const atNone = { keys: await shownKeys(), sweep: await sweepKeys(), outline: await page.isChecked("#tab-draw-outline"), ink: await ink() };
+  await page.click("#action .ctrl-tab[data-tab=shape]");   // Rose's own controls (Build 539)
   await page.selectOption("#tab-draw-stitch", "chords"); await page.waitForTimeout(500);
   const atChords = { keys: await shownKeys(), sweep: await sweepKeys() };
   await page.evaluate(() => { const r = document.getElementById("tab-draw-skip"); r.value = 7; r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); });
@@ -2389,6 +2391,7 @@ stage = "stitch groups in a figure layer";
   await insertByPicture("polygon");
   const keys = () => page.evaluate(() => [...document.querySelectorAll("#action [id^='tab-draw-']")].map((e) => e.id.replace("tab-draw-", "")));
   const before = await keys();
+  await page.click("#action .ctrl-tab[data-tab=shape]");
   await page.selectOption("#tab-draw-stitch", "chords"); await page.waitForTimeout(500);
   const after = await keys();
   const stitch = await page.evaluate(() => {
