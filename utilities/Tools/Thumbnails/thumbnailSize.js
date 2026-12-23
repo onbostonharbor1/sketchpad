@@ -13,6 +13,7 @@ import { uiState } from "/ui/uiState.js";
 import { setThumbnailSize, THUMB_MIN_SIZE, THUMB_MAX_SIZE } from "/ui/thumbnailSettings.js";
 
 
+/* runPattern: the tool's entry: a slider for the size pictures are drawn at. */
 export function runPattern() {
 
   const sourceInfo = {
@@ -35,6 +36,7 @@ export function runPattern() {
 } // end runPattern
 
 
+/* showStatus: shows in #text the size pictures are drawn at. */
 function showStatus() {
 
   const textDiv = document.getElementById("text");

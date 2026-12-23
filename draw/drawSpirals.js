@@ -79,7 +79,7 @@ export function drawFermatSpiral(thing) {
 	    }
 	}
 	ctx.stroke();
-}
+} // end drawFermatSpiral
 
 //////////////////////////////////////////////////////////////////
 //  drawLogarithmicSpiral
@@ -126,7 +126,7 @@ export function drawLogarithmicSpiral(thing) {
          }
     }
     ctx.stroke();
-}
+} // end drawLogarithmicSpiral
 
 //////////////////////////////////////////////////////////////////
 // drawPureSpiral
@@ -156,7 +156,7 @@ export function drawPureSpiral(thing) {
 //	    counter++;
 	}
 	ctx.stroke();
-}
+} // end drawPureSpiral
 
 //////////////////////////////////////////////////////////////////
 // drawPureSpiralA
@@ -184,7 +184,7 @@ export function drawPureSpiralA(thing) {
 	ctx.fillStyle = "green";
 	ctx.fill();
     ctx.stroke(); // draw the spiral
-}
+} // end drawPureSpiralA
 
 //////////////////////////////////////////////////////////////////
 // drawPureSpiralB
@@ -207,7 +207,7 @@ export function drawPureSpiralB(thing) {
 	    ctx.arc(x,y,1,0,2*Math.PI,false);
 	    ctx.fill();
 	}
-}
+} // end drawPureSpiralB
 
 //////////////////////////////////////////////////////////////////
 // drawSpiral
@@ -308,4 +308,4 @@ export function drawTheodorusSpiral(thing) {
 	                    // Update hypotenuse for the next iteration
 	    currentHypotenuse = Math.sqrt(currentHypotenuse * currentHypotenuse + 1);
 	}
-}
+} // end drawTheodorusSpiral

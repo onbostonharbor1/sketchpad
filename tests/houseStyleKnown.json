@@ -1,8 +1,6 @@
 {
   "cases": [
-    "classes/curveStitchClass.js | header | import { Point } from \"./classes.js\";",
     "classes/parametric.js | header | import { Point } from \"/classes/classes.js\";",
-    "draw/drawEllipse.js | header | import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }",
     "draw/drawPursuit.js | header | import { Point } from '/classes/classes.js';",
     "draw/drawState.js | moduleLet | export let drawState = {",
     "draw/drawUnicorns.js | header | import { drawLine, ptsOnLine, drawNodes }  from \"./drawUtilities.js\";",
@@ -50,7 +48,6 @@
     "ui/nextPrevOverlay.js | moduleLet | let rightZoneEl   = null;",
     "ui/offcanvas.js | moduleLet | let backdropEl = null;",
     "ui/offcanvas.js | moduleLet | let closeHandler = null;   // onClose of the panel now shown, if any",
-    "ui/overlay.js | header | import { disarmInteractor } from \"/ui/interactor.js\";",
     "ui/patterns/patternsState.js | moduleLet | let currentCategory = null;",
     "ui/patterns/patternsState.js | moduleLet | let currentIndex    = null;",
     "ui/scriptRunner.js | moduleLet | let activeModule = null;",

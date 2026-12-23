@@ -21,7 +21,7 @@ Open Utilities > Tools > Stuff > Control Macro Defaults. Choose a macro, edit it
 - Filter a category by name. Pause over a picture for about 400 ms to see its name and a larger image. Utilities > Settings > Drawing > Thumbnail preview size controls this view. Reset restores 300 px. The grid has its own size. A 200 px source can look soft when enlarged.
 - Click a slider's number for direct entry. The controls stay visible. Use + and − to zoom, Pan to drag the view and Fit to reset it. These controls leave geometry and the Snagit image unchanged.
 - In Figures click » for layer names, group and visibility information. Select a layer with Enter. The document controls offer Save, Undo, Redo, Copy and Nails. An asterisk on Save means the document has changes.
-- Ctrl+S inside a container saves the enclosing document. Leave the container before resetting or archiving the document. In Utilities > Templates, Edit opens a Figures tab.
+- Ctrl+S inside a container saves the enclosing document. Leave the container before resetting or archiving the document. In Utilities > Templates, Edit on one of your saved templates opens it in a subtab of Utilities ("T name ×"), with the editing of Figures; Edit on a built-in template opens a new figure in Figures.
 - Follow Home > To Do for the current acceptance checks. Section 14 records earlier testing.
 
 ## Contents
@@ -96,7 +96,7 @@ Home opens first. Its subtabs:
   here, or, for a built-in Draw object, to open it in Draw.
 - **Results**: appears once you have chosen something; shows it.
 - **Errors**: every error from the logs that you have not ticked (section 10).
-- **Checklist**: Home > To Do, the list of things to check by hand. Each line has a box. Show all, Purge ticked, and Add item
+- **Checklist**: Home > To Do, the list of things to check by hand. Each line has a box; a line with a **?** at its end opens its entry in the Checking guide below it (kept open until you close it). Show all, Purge ticked, and Add item
   are at the top: type what you saw in the box and press Add item.
 - **Help**: Design (the Overview), Reflections (your own topics; New reflection and Edit), Build Documents (the files in
   `docs/`), and the Tutorials.
@@ -165,7 +165,7 @@ first.
 
 ### 6.2 What is on the screen
 
-- Use the Line and Parabola icons to insert directly. Read messages in the centre and find the menu at the right. Show All, See points and Show Templates share a group. Show affects the chosen layer.
+- Use the Line and Parabola icons to insert directly. Read messages in the centre and find the menu at the right. Show All, See points and Show Templates share a group. Show affects the chosen layer. A new figure opens with Show Templates ticked and Show All not. **Curve points** (off to start) shows hollow diamonds where neighbouring strings of a curve cross; right-click one to keep it, and right-click it again with a Line end near to weld them. A Line welded to a kept curve point keeps the weld when you drag it: dragging either end turns and stretches the Line about the point.
 - **Layer strip**, beside the canvas: a chip for each layer in its colour, numbers first, then templates by letter (a, b ...).
   Click one to choose that layer. Right-click for the layer menu. A hidden layer's label is struck through.
 - **Controls panel**: the chosen layer's controls, the same as in Draw.
@@ -247,6 +247,8 @@ button in the Commands panel, or the layer menu.
 | Circular Parabola (and Multi) | One sealed container per sector per copy, with its curved rim and no welds between wedges. |
 | Rectangle | Four Lines, one per side, welded at the corners. |
 
+A Circular Parabola's wedges show as a group row above them in the layer strip. Click the row to choose the whole family (the row is the highlighted one; its wedges show as members of the set). With the family chosen, the controls include **Spread**, and each wedge shows an orange ring at its tip: drag a ring, or move the slider, to pull every wedge outward along its own direction by the same distance; zero closes them. A drag or a slider change is one undo step, and the wedges stay independent layers.
+
 The original object is deleted (its points leave their welds, as Delete layer does). For ordinary pieces with a centre, a grey **Bisectors** guide layer appears, one bisector from the centre per wedge, welded to the centre; it moves with the centre. Ctrl+Z
 puts the whole object back.
 
@@ -302,7 +304,7 @@ Templates show in the layer strip by letter (a, b ...).
 The **Template...** pull-down in the Figures caption has:
 
 - **Guides**: Rectangle, Polygon, Circle / Ellipse, Grid, Ruler, Alignment grid, Bounding box.
-- **Artifacts**: the built-in frames (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve, Bounding box) and your Flattened ones.
+- **Artifacts**: the built-in frames (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve, Bounding box).
 - **Templates**: your own, from the catalog, as "category: name".
 
 A template's controls set its points: a Rectangle has one **Steps** slider (the same on all four sides) with **Rectangular** and
@@ -378,11 +380,11 @@ The built-in templates and your saved ones, as cards:
 
 - **Built-in**: the built-in templates (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve). Click one to try it with its
   controls. **Edit** opens it in Figures as a new figure holding that template as its layer; change it, then Save as template....
-- **One card per category** of your own, with its picture. Click one: **Edit** opens it in Figures as its own figure, with a
+- **One card per category** of your own, with its picture. Click one: **Edit** opens it in a subtab of Utilities beside the
+  others, named "T name ×", with the editing of Figures (layer strip, tool row, caption, canvas, mouse and keys), and a
   note that figures already holding a copy keep theirs; change it and **Save** (overwrites it) or **Save As** (a variant).
+  The × closes the subtab and returns to the template list.
   **Archive** takes it off the list, into that category's archive folder.
-- **Flattened**: templates flattened from figures in earlier versions. They still insert from Template... > Artifacts, and
-  Edit works on them too.
 
 ### 9.4 Settings
 

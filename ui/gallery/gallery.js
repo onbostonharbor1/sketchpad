@@ -9,7 +9,7 @@
        1. GalleryTabSpec -- the object consumed by setUI.js to
           drive tab activation (init / restore / save).
 
-       2. Lifecycle functions -- initGalleryTab(), restoreGalleryTab(), rehydrateGalleryState().
+       2. Lifecycle functions -- initGalleryTab(), restoreGalleryTab().
 
        3. Cache loading -- ensureGalleryCacheLoaded().
 

@@ -31,6 +31,7 @@ export function setDefaultControl(field, label, def, value, info, key, tabId) {
 ------------------------------------------------------------ */
 
 
+/* setStaticTextControl: a display-only block of text in the Action panel: no label, no stored parameter, no redraw. */
 export function setStaticTextControl(field, label, def, value, info, key, tabId) {
 
   // ----------------------------------------------------------

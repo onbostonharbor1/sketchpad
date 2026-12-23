@@ -8,7 +8,7 @@
  */
 export function pointPickerDotId(tabId, key, index) {
   return tabId + "-" + key + "-dot" + index;
-}
+} // end pointPickerDotId
 
 /**
  * Remove all point picker dots from a container
@@ -16,7 +16,7 @@ export function pointPickerDotId(tabId, key, index) {
 export function removePointPickerDots(container, tabId, key) {
   const existing = container.querySelectorAll(`[id^="${tabId}-${key}-dot"]`);
   existing.forEach(el => el.remove());
-}
+} // end removePointPickerDots
 
 /**
  * Validate and clamp numeric input
@@ -27,7 +27,7 @@ export function validateNumeric(value, min, max) {
   if (min !== null && num < min) return min;
   if (max !== null && num > max) return max;
   return num;
-}
+} // end validateNumeric
 
 
 /* ------------------------------------------------------------

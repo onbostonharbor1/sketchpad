@@ -106,6 +106,10 @@
      hasUnsavedChanges(tabState)
      nextUntitledName(tabs)
      nextFigureTabId(tabs)
+     rootFigureOf(tabState)
+     layerName(figure, index)
+     checkDepth(figure, depth = 0)   -- throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers...
+     outputsNails(layer)   -- true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only...
    ============================================================ */
 
 // A new, empty figure. Called by openNewFigureTab() in figuresNav.js.

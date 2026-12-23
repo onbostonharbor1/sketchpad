@@ -42,6 +42,9 @@
      drawContainerLayer(tabState, index, dim)
      embeddedInstances(figure)
      mapOfTransform(t)
+     containerBoxPoints(layer, bounds)   -- derive attachment positions from the outer bounds without exposing child handles
+     boxPointAt(layer, side, k)
+     forgetEmbedded(figure)
    ============================================================ */
 
 import { outputsNails } from "./figureModel.js";

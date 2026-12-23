@@ -16,6 +16,7 @@ import { uiState } from "/ui/uiState.js";
 import { setThumbnailsOn } from "/ui/thumbnailSettings.js";
 
 
+/* runPattern: the tool's entry: a checkbox that turns the pictures in category lists on or off. */
 export function runPattern() {
 
   const sourceInfo = {
@@ -38,6 +39,7 @@ export function runPattern() {
 } // end runPattern
 
 
+/* showStatus: shows in #text whether pictures in category lists are on. */
 function showStatus() {
 
   const textDiv = document.getElementById("text");

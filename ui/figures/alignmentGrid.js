@@ -41,6 +41,7 @@ import { uiState } from "/ui/uiState.js";
 
 const GRID_COLOR = "#a0a0a0";      // a light grey: it covers everything, and is dimmed further when another layer is chosen
 
+/* pt: a plain copy of a point, so a handle never shares an object with a parameter. */
 const pt = (p) => ({ x: p.x, y: p.y });
 
 

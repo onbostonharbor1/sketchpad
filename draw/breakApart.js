@@ -82,12 +82,12 @@ const KINDS = {
 /* hasBreakApart: check for a registered piece builder without computing any pieces. */
 export function hasBreakApart(instance) {
     return !!instance && Object.prototype.hasOwnProperty.call(KINDS, instance.id);
-}
+} // end hasBreakApart
 
 /* breakApartPieces: dispatch to the registered piece builder when the object supports breakup. */
 export function breakApartPieces(instance) {
     return hasBreakApart(instance) ? KINDS[instance.id](instance) : [];
-}
+} // end breakApartPieces
 
 /* apartWedges(centre, nodes): each wedge's rest handle (the middle of its outer side between node k and node k+1)
    and its bisector direction (from the centre through that handle, as a unit vector). */
@@ -100,7 +100,7 @@ export function apartWedges(centre, nodes) {
         const len = Math.hypot(dx, dy) || 1;
         return { a, b, rest, dir: { x: dx / len, y: dy / len } };
     });
-}
+} // end apartWedges
 
 /* wedgeParts(w, c, dx, dy): the two Parabolas of one wedge, as { line1, line2 } Lines, moved by (dx, dy) along the
    bisector. The first has its corner at node a (centre to a, then a to b); the second at node b. This is the one
@@ -113,7 +113,7 @@ export function wedgeParts(w, c, dx, dy) {
         { line1: new Line(centre, a), line2: new Line(a, b) },
         { line1: new Line(centre, b), line2: new Line(b, a) }
     ];
-}
+} // end wedgeParts
 
 
 // end breakApart.js

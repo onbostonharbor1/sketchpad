@@ -20,6 +20,7 @@
    Exports:
      renderLayerPanel(tabId)  (layer numbers in the sidebar, heading and
                                controls in the action panel)
+     updateLayerInfo(tabId)
    ============================================================ */
 
 import { updateSaveKey } from "./figuresNav.js";

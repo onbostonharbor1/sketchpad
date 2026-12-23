@@ -83,7 +83,7 @@ export function resetDrawStateForScript() {
   Object.assign(drawState, JSON.parse(JSON.stringify(DRAW_STATE_START)));
   drawState.canvasWidth  = keepW;
   drawState.canvasHeight = keepH;
-}
+} // end resetDrawStateForScript
 
 /**
  * resetCanvas()
@@ -110,7 +110,7 @@ export function resetCanvas() {
   // Known background
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, w, h);
-}
+} // end resetCanvas
 
 /**
  * setupCanvas() - IIFE

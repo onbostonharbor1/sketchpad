@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 532
+
+- Comments only, no code changed (checked by comparing the code of every changed file with the last commit, comments left out): `// end name` added to 106 functions that lacked it; a "name: description" comment written for 32 functions that had none; headers written for `classes/curveStitchClass.js`, `draw/drawEllipse.js`, `node/maintain_manifests.mjs` and `ui/overlay.js`; the export lists in the headers of 10 Figures files brought up to date (`figureLayers.js`, `figurePoints.js`, `figureModel.js`, `figureWeldMove.js`, `figureContainers.js`, `figuresNav.js` and others); stale comments corrected in `ui/resultsViewController.js` (the adapter contract), `ui/gallery/gallery.js`, `ui/help.js`, `ui/nodeLayer.js`, `ui/overlay.js`, `ui/utilities/utilitiesArtifacts.js` and `draw/drawUtilities.js` (worklist item 52).
+- Docs and help brought up to date (item 53): USER_MANUAL (Edit on templates, Show Templates on open, Curve points and the pivot, the wedge group row and Spread, the To Do `?`, Flattened gone); FIGURE_SOLVER (rectangle side gone, where the solver is used); registryNames (`template*` names, `flatArtifact` gone); Tutorial 3, 5, 7, 14, 16, 19, 23 and the Overview pages for Figures, Utilities, uiState, curves and shapes, wedge controls and testing; drawRegistry paths now name the category folder.
+- Code review before the freeze: findings are in the project doc `claude/code-review-2026-12-23.md`; nothing in the code was changed for it (item 55).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 531
 
 - Figures: Show Templates is ticked when a figure opens (a new figure, a saved one, a copy); Show All stays unticked (`figuresNav.js`, `figuresSave.js`) (worklist item 46).

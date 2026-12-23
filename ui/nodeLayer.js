@@ -10,9 +10,9 @@
    It only transports a request to the Node service.
 
    Expected UI call pattern:
-     import { nodeAddPatternScripts } from "./nodeLayer.js";
+     import { nodeListLogFiles } from "./nodeLayer.js";
 
-     const report = await nodeAddPatternScripts();
+     const report = await nodeListLogFiles(10);
      render report into #text
 
    =========================================================== */

@@ -44,6 +44,7 @@ export function declaredElement(id, host) {
 } // end declaredElement
 
 
+/* clearDivs: the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller names it), removes the permanent #button div's tab-extra additions, clears the canvas overlay layers and the main canvas, and disarms the interactor. */
 function clearDivs(args = "") {
     // 0. The whole page's reading place belongs to the view being torn
     //    down; stop recording it before the page shrinks (keepScroll).

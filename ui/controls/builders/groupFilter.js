@@ -36,6 +36,7 @@
  */
 import { expandSchema } from "./conventions.js";
 
+/* filterControlsByActiveGroups: keeps only the control items whose group is switched on: a control with showsGroup decides, by its current value, whether its group's controls show. */
 export function filterControlsByActiveGroups(controlItems, sourceInfo) {
   // Get the schema (controls definitions)
   const schema = expandSchema(sourceInfo.controls || sourceInfo.drawRegistry?.controls || {});

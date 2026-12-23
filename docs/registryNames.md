@@ -44,13 +44,12 @@ Kept out of Draw, the Insert menu and Patterns. Saved figures name them, so they
 |---|---|---|---|
 | `guideRectangle`, `guideCircle`, `guideRuler` | Rectangle, Circle, Ruler | guide | Template... > Guides. **Ambiguous:** not the shapes `rectangle` or `ellipse`, nor the artifacts below. |
 | `alignmentGrid` | Alignment grid | guide | Snaps dragged handles; one per figure. |
-| `scaffoldRectangle` | Rectangle | artifact | Template... > Artifacts. **Ambiguous:** not `rectangle` (a shape) or `guideRectangle` (a guide). Also what Bounding box (Artifacts) inserts. |
-| `scaffoldPolygon` | Polygon | artifact | **Ambiguous:** not `polygon` or `regularPolygon`. |
-| `scaffoldEllipse` | Circle / Ellipse | artifact | **Ambiguous:** not `ellipse` or `inEllipse`. |
-| `scaffoldLine` | Line | artifact | **Ambiguous:** not `drawLine`, whose menu name is also Line. |
-| `scaffoldGrid` | Grid | artifact | **Ambiguous:** not `alignmentGrid`, which only snaps and holds nothing. |
-| `scaffoldCurve` | Curve | artifact | A curve fitted between two ends (a Bezier worked out from Bulge and Skew). |
-| `flatArtifact` | (its own name) | artifact | One object behind every template flattened from a figure; the shape is data in the layer, copied from utilities/artifacts/flat/<name>.json. Utilities > Templates lists these under Flattened, and Edit opens one in Figures (12 December). |
+| `templateRectangle` | Rectangle | artifact | Template... > Templates. **Ambiguous:** not `rectangle` (a shape) or `guideRectangle` (a guide). Also what Bounding box (Templates) inserts. |
+| `templatePolygon` | Polygon | artifact | **Ambiguous:** not `polygon` or `regularPolygon`. |
+| `templateEllipse` | Circle / Ellipse | artifact | **Ambiguous:** not `ellipse` or `inEllipse`. |
+| `templateLine` | Line | artifact | **Ambiguous:** not `drawLine`, whose menu name is also Line. |
+| `templateGrid` | Grid | artifact | **Ambiguous:** not `alignmentGrid`, which only snaps and holds nothing. |
+| `templateCurve` | Curve | artifact | A curve fitted between two ends (a Bezier worked out from Bulge and Skew). |
 
 A template saved with Save as template... (the catalog in `templates/<category>/`) is not a registry object: it is a saved figure, and inserting it adds its layers, which carry the registry names above.
 

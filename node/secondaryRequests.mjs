@@ -122,7 +122,7 @@ export async function saveSecondaryObject(payload = {}) {
     name,
     isNewPrimaryId // Include this info in response for debugging
   };
-}
+} // end saveSecondaryObject
 
 
 /* ===========================================================
@@ -159,7 +159,7 @@ export async function archiveSecondaryObject(payload = {}) {
   }
 
   return { request: "archiveSecondaryObject", status: "ok", archivedAs };
-}
+} // end archiveSecondaryObject
 
 
 /* ===========================================================
@@ -203,7 +203,7 @@ export async function deleteSecondaryObject(payload = {}) {
   }
 
   return { request: "deleteSecondaryObject", status: "ok", remaining };
-}
+} // end deleteSecondaryObject
 
 
 /* ===========================================================
@@ -230,7 +230,7 @@ export async function getSecondaryManifest(payload = {}) {
     primaryId,
     manifest
   };
-}
+} // end getSecondaryManifest
 
 
 /* ===========================================================
@@ -265,7 +265,7 @@ export async function getPrimaryObjectsWithSecondaries() {
     status: "ok",
     ids: withSecondaries
   };
-}
+} // end getPrimaryObjectsWithSecondaries
 
 
 /* ===========================================================
@@ -296,4 +296,4 @@ export async function readSecondaryObject(payload = {}) {
       status: "ok",
       content
   };
-}
+} // end readSecondaryObject

@@ -11,7 +11,8 @@
                    Rectangle, Polygon, Circle / Ellipse, Line, Grid,
                    Curve), a picture of each drawn on the spot. Clicking
                    one shows it on the canvas with its controls and live
-                   handles, to try it out. No Edit or Archive: they are code.
+                   handles, to try it out. Edit opens it in Figures as a new
+                   figure holding it as its layer (Save as template keeps it); no Archive: they are code.
        one card per catalog category (templates/<category>/, its
                    folders), the templates saved with caption > Save as
                    template... in Figures, with their pictures. Clicking

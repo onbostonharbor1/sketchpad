@@ -1,3 +1,16 @@
+/* draw/drawEllipse.js
+
+   Stitching inside an ellipse or a circle, and arcs.
+
+   createNodes (draw/createNodes.js) puts the ring of nodes; renderPattern stitches them, with the
+   taper and arm-extension rules of the older In Ellipse and In Varied Ellipse. arcPoints and
+   arcCurvature give the points of a circular arc between two points, the first from a fraction of
+   the radius and the second from a bend number; pointAtArcLength finds the point at a given
+   distance along a table of cumulative lengths.
+
+   Exports: drawInCircle, drawInEllipse, pointAtArcLength, arcPoints, arcCurvature.
+*/
+
 import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }
                                from "/classes/ellipseClass.js";
 import { Line, Point }         from "/classes/classes.js";
@@ -170,7 +183,7 @@ function renderPattern(thing, nodes) {
         start = drawWithin(nodes, chordLength, thing, start, endIdx);          // steady section
         drawEnd(nodes, chordLength, thing, start, length);                     // fade out
     }
-}
+} // end renderPattern
 
 /////////////////////////////////////////////////////////////////
 // drawInCircle
@@ -179,7 +192,7 @@ function renderPattern(thing, nodes) {
 export function drawInCircle(thing) {
     thing.ellipse = { a: thing.radius*2, b: thing.radius*2 };
     drawInEllipse(thing);
-}
+} // end drawInCircle
 
 /////////////////////////////////////////////////////////////////
 // drawInEllipse
@@ -188,7 +201,7 @@ export function drawInCircle(thing) {
 export function drawInEllipse(thing) {
     let nodes = createNodes(thing);
     renderPattern(thing, nodes);
-}
+} // end drawInEllipse
 
 /* ------------------------------------------------------------
    pointAtArcLength()
@@ -214,7 +227,7 @@ export function pointAtArcLength(targetLength, maxSamples, cumulativeLengths, po
         x: prevPoint.x + t * (nextPoint.x - prevPoint.x),
         y: prevPoint.y + t * (nextPoint.y - prevPoint.y)
     };
-}
+} // end pointAtArcLength
 
 
 
@@ -282,8 +295,9 @@ export function arcPoints(a, b, r_frac, n) {
     }
 
     return sampledPoints;
-}
+} // end arcPoints
 
+/* arcCurvature: the points of a circular arc from pt1 to pt2 whose bend is set by curve (a thousandth-scale number, 0 for a straight line); numPoints samples it. Returns undefined when the two points coincide. */
 export function arcCurvature(pt1, pt2, curve, numPoints = 32) {
     // Lets me specify using a real looking number
     let curvature = curve/1000;
@@ -331,5 +345,5 @@ export function arcCurvature(pt1, pt2, curve, numPoints = 32) {
 	pts.push(new Point(x,y));
     }
     return pts;
-}
+} // end arcCurvature
 

@@ -51,7 +51,7 @@ handle stays under the mouse even on a rotated layer. Green points and welds use
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Explain why there is no ctx.rotate anywhere: what would break in hit testing if there were?</p></div>
 
 <h2>5.4 How objects react to a moved handle</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Each registry object's <code>update()</code>: Line, Parabola, and the ring maker (draw/ringObject.js).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Each registry object's <code>update()</code>: Line, Parabola, and the ring behaviour shared by the curves and shapes (<code>ringUpdate</code> in draw/ringShared.js).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>An object's update decides what a moved handle means. Line moves as a whole when its midpoint moves; Parabola's corner
 handles reshape its arms; ring objects move when the centre moves and resize when the size handle moves. In Figures, a welded
 handle also moves its partners (tutorial 7).</p></div>

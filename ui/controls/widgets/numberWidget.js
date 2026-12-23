@@ -28,7 +28,7 @@ export function numberInput(def, value, id) {
   }
   input.value = value ?? (def.min ?? 1);
   return input;
-}
+} // end numberInput
 
 /* ============================================================
    setNumberControl(field, label, def, value, info, key, tabId)

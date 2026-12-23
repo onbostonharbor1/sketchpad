@@ -70,6 +70,13 @@
      toggleLayerLocked(tabId, index)
      toggleLayerSealed(tabId, index)
      toggleLayerInOutput(tabId, index)
+     insertableGroups()
+     insertContainer(tabId, source, name)
+     chooseWedgeGroup(tabId, group)
+     setWedgeGroup(tabId, index, group)
+     duplicateLayer(tabId)
+     layersOfSet(ts)
+     convertRectangleToPolygon(tabId, index)
    ============================================================ */
 
 import { wedgeSet } from "./figureWedges.js";
@@ -796,7 +803,7 @@ export function convertRectangleToPolygon(tabId, index) {
                    window.drawRegistry_polygon.controls);
   rebuildInstances(tabId);
   return true;
-}
+} // end convertRectangleToPolygon
 
 // end figureLayers.js
 

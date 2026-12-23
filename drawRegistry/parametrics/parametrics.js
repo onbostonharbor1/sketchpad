@@ -20,7 +20,7 @@ function parametricRingArm(curve) {
         points.push({ x: curve.scale * curve.funcX(t) + curve.mid.x, y: curve.scale * curve.funcY(t) + curve.mid.y });
     }
     return { id: "curve", points, steps: points.length - 1, from: 0, to: points.length - 1 };
-}
+} // end parametricRingArm
 
 window.drawRegistry_parametrics = {
 
@@ -162,4 +162,4 @@ function buildCurveFromParams(p) {
         funcX: (t) => 150 * (Math.cos(p.complexity * t) - Math.pow(Math.cos(t + p.phase), p.sharpness)),
         funcY: (t) => 150 * (Math.sin(p.complexity * t) - Math.pow(Math.sin(t), p.sharpness))
     });
-}
+} // end buildCurveFromParams

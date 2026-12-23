@@ -63,6 +63,7 @@ export const ARTIFACT_CHOICES = [
   { value: "artifact:boundingBox", label: "Bounding box" }
 ];
 
+/* pt: a plain copy of a point, so a handle never shares an object with a parameter. */
 const pt = (p) => ({ x: p.x, y: p.y });
 
 // A rectangle from two opposite corners. Handles: the two corners.

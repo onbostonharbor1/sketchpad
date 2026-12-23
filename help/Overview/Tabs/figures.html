@@ -24,13 +24,11 @@ laid out, and where the phases stand. The authority for the phases is <code>PHAS
   undo and redo every change. Template layers show as letters. Tutorial 7 has it all.</li>
 <li><b>Inserting.</b> Use the Line or Parabola icon for a quick insertion. Insert ... and Template show grouped pictures with hover previews.</li>
 <li><b>Templates.</b> Template... has two groups. <i>Guides</i> (Rectangle, Circle, Ruler, Alignment grid, Bounding
-  box) are drawn grey to draw against. <i>Artifacts</i> (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve,
-  Bounding box, and your flattened ones) are scaffolds: right-click to attach a layer to one, and moving the scaffold
+  box) are drawn grey to draw against. <i>Templates</i> (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve,
+  Bounding box, and the ones you saved) are frames: right-click to attach a layer to one, and moving the frame
   carries what is attached. Barry will respecify templates. See Tutorial 23.</li>
 <li><b>Alignment grid.</b> Lines over the whole canvas; a dragged handle snaps to a line or intersection near it.
   Hold Shift to drag freely. A handle to weld to under the grid still wins.</li>
-<li><b>Flatten into artifact...</b> (caption menu, Figure group): what the figure draws becomes one artifact,
-  offered in Template... and shown in Utilities &gt; Artifacts. Its four corners reshape the whole of it.</li>
 <li><b>Layer menu.</b> Right-click a layer's number, or caption menu &gt; Layer...: Color..., Break apart, Delete layer
   (no question asked: Ctrl+Z brings it back).</li>
 <li><b>Choosing a layer</b> draws it on top while it is chosen, without changing the figure. Pressing any layer's
@@ -143,9 +141,8 @@ settled quietly.</p>
 <tr><td><code>figureMagic.js</code></td><td>the crossing marks</td></tr>
 <tr><td><code>figureTemplates.js</code></td><td>Template...: guides and artifacts</td></tr>
 <tr><td><code>alignmentGrid.js</code></td><td>the alignment grid and its snapping</td></tr>
-<tr><td><code>figureFlatten.js</code></td><td>Flatten into artifact..., and the list of flattened artifacts</td></tr>
 <tr><td><code>figureInsertPanel.js</code></td><td>Insert..., the picture panel</td></tr>
-<tr><td><code>utilities/artifacts/</code></td><td>the scaffold artifacts, one file each, and the flattened-template object</td></tr>
+<tr><td><code>utilities/artifacts/</code></td><td>the built-in templates, one file each</td></tr>
 <tr><td><code>draw/drawTransform.js</code></td><td>the transform math</td></tr>
 </table>
 <p>A separate document, <em>The Figures code, commented</em> (<code>docs/Figures-code.pdf</code>), has the files as they
@@ -156,8 +153,8 @@ transform reaches every object), <code>buildParameterControls()</code>, and each
 <code>infrastructure()</code> and, for Break apart, <code>decompose()</code>.</p>
 
 <h2>Where the phases stand</h2>
-<p>Every phase through 15, Phase A1 (scaffold artifacts), the 4 December templates work (joined parabola, alignment
-grid, flattening, the Curve) and Phase A4 (undo, the new interaction model) are built. PHASES.md has the full table and
+<p>Every phase through 15, Phase A1 (template artifacts), the 4 December templates work (joined parabola, alignment
+grid, the Curve; flattening was removed on 15 December) and Phase A4 (undo, the new interaction model) are built. PHASES.md has the full table and
 what remains; Home &gt; To Do has the hand checks.</p>
 
 <h2>Known gaps (6 December 2026)</h2>
@@ -170,7 +167,6 @@ what remains; Home &gt; To Do has the hand checks.</p>
 <li>A weld moves its partners by shifting them or moving one handle. Turning a welded layer turns that layer; its
   partners are pulled along, not turned.</li>
 <li>Changing a Polygon artifact's number of sides re-forms it and warns; what was attached is not re-placed.</li>
-<li>A flattened artifact cannot be edited piece by piece: change the figure it came from and flatten again.</li>
 </ul>
 
 </body>

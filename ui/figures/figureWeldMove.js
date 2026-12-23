@@ -27,7 +27,8 @@
      snapshotWeldMembers, isFrame, startStep, followOrStop, handleCanvasDelta,
      propagateAfterChange, memberHandle, bendCost, heldElsewhere,
      bringWithinLayer, whyNoBend, slideWeldPoint, slideBoxPoint, trialState, restoreTrial,
-     weldDragStep, weldGrabMember, moveDiscOnto, boxWeldCount
+     weldDragStep, weldGrabMember, moveDiscOnto, boxWeldCount,
+     writeTargets, translateWholeLayer, movesAsWhole, declaresWhole
    Settled 15 December: settle uses figureSolver.js, not the chain walk.
    ============================================================ */
 

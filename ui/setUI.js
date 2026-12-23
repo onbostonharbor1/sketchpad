@@ -64,7 +64,7 @@ function setActiveTab(tabKey) {
     if (key === tabKey) btn.classList.add("active");
     else btn.classList.remove("active");
   });
-}
+} // end setActiveTab
 
 /* mapTabIdToKey: a tab button's id as the tab's name ("draw-tab" gives "draw"). */
 function mapTabIdToKey(tabId) {
@@ -77,7 +77,7 @@ function mapTabIdToKey(tabId) {
     "utilities-tab": "utilities"
   };
   return map[tabId] || null;
-}
+} // end mapTabIdToKey
 
 /* applyTheme: sets the page's colour theme for the tab. */
 function applyTheme(tabKey) {
@@ -101,7 +101,7 @@ function applyTheme(tabKey) {
 
   const themeClass = themeMap[tabKey];
   if (themeClass) wrapper.classList.add(themeClass);
-}
+} // end applyTheme
 
 /* ============================================================
    Lifecycle: Restore & Init
@@ -113,7 +113,7 @@ async function restoreTab(tabKey) {
   }
   clearDivs();
   await spec.restore();
-}
+} // end restoreTab
 
 /* initTab: clears the page and starts a tab (restored true after a rebuild). */
 async function initTab(tabKey, restored = false) {
@@ -123,7 +123,7 @@ async function initTab(tabKey, restored = false) {
   }
   clearDivs();
   await spec.init(restored);
-}
+} // end initTab
 
 /* ============================================================
    activateTab(tabKey)
@@ -158,7 +158,7 @@ async function activateTab(tab) {
   setActiveTab(tabKey);
   applyVisibility();      // S13: the regions as the state says, after the tab rebuilt them
   layoutCanvasView();     // the zoom and position this tab (or this figure) had (ui/canvasView.js)
-}
+} // end activateTab
 
 /* ============================================================
    setUI(tabName)
@@ -188,6 +188,7 @@ export function setUI(tab) {
   return result;
 } // end setUI
 
+/* activateWithReport: switches to a tab through runSetUI, timed; a failure is reported with the stage that was running and thrown on. */
 async function activateWithReport(tab) {
   // Stage names the step that was running if something throws, so a
   // failure at startup says where, not just what.
@@ -250,7 +251,7 @@ function handleTabChange(eventOrId) {
   if (!tabKey) return;
 
   setUI(tabKey);
-}
+} // end handleTabChange
 /* --------------------------- */
 
 /* onDomContentLoaded: start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the
@@ -285,7 +286,7 @@ async function onDomContentLoaded() {
       box.textContent = "Sketchpad failed to start. See the console for the stage that failed: " + e.message;
     }
   }
-}
+} // end onDomContentLoaded
 
 
 window.addEventListener("DOMContentLoaded", onDomContentLoaded);

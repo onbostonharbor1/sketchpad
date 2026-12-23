@@ -47,6 +47,9 @@
      switchToFigureTab(tabId)
      openNewFigureTab()
      closeTab(tabId)
+     figureTabLabel(tabId)
+     updateFigureTabMark(tabId)
+     updateSaveKey(tabId)   -- the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's...
    ============================================================ */
 
 import { layoutCanvasView } from "/ui/canvasView.js";

@@ -4,8 +4,9 @@
 
 Right-click a marked intersection of adjacent stitches on the curve to create an envelope anchor. Interior crossings are excluded. Changing Steps leaves the anchor at its original local position. An anchor alone adds no nail. If a protected layer cannot follow a drag, it stays in place and the broken lock identifies the separated weld. Container attachment points belong to the outer box. Shared wedge settings are applied outside the solver.
 
-Written 15 December 2026. Covers `ui/figures/figureSolver.js`, `ui/figures/figureRectangleSide.js`
-and the rectangle step in `ui/figures/figureWeldMove.js` (`placeOn`, `placeOnRectangleSide`).
+Written 15 December 2026; revised 23 December 2026. Covers `ui/figures/figureSolver.js` and its use in
+`ui/figures/figureWeldMove.js` (`settle`, `buildModel`). `figureRectangleSide.js` was removed on 15 December: no code names
+rectangles any more (see "Rectangles" below).
 
 ## What it is for
 
@@ -44,33 +45,26 @@ The walk is exact: there is no iteration and no averaging, so a pull reaches the
 
 The result is `{ points, broken }`. `points` is a new Map of spots; the input is not changed.
 
-## The rectangle side
+## Rectangles
 
-A rectangle has four corners in order: `points[0]` to `points[3]`. Side `k` runs from corner `k` to
-corner `k + 1`. A point welded to a side (the end of a parabola, say) is moved by lengthening that side.
-
-`lengthenRectangleSide(points, k, target, rectangular)` in `figureRectangleSide.js`:
-
-- **Ticked (`rectangular`)**: pure geometry. The corners at the moving end move together along the
-  side's line, so the side and its opposite side change by the same amount and the shape stays a rectangle.
-- **Unticked**: only the corner at the moving end moves. The opposite side does not follow, so the
-  shape is no longer a rectangle.
-- A target inside the side changes nothing.
-
-`placeOnRectangleSide` in `figureWeldMove.js` applies that result to the rectangle's handles. It runs
-before the bend rule, and only for a point on a layer whose registry id is `rectangle`.
+A rectangle has four corners in order: `points[0]` to `points[3]`. A point welded to a side (the end of a parabola,
+say) is moved like a point on any straight arm, by the general bend rule (`bendPlan`). The figure code no longer
+names rectangles: an object declares whether a weld drag moves it whole (`movesAsWhole`, `declaresWhole` in
+`figureWeldMove.js`), and the rectangle objects answer `rectangular !== false`. The right angles are kept by each
+object's own `update` (`fitRectangle`). The earlier `lengthenRectangleSide` and `figureRectangleSide.js` are gone.
 
 ## Where it is used
 
-- `figureWeldMove.js`: `placeOn` (every weld move), `settle` (spreads a moved spot through the welds).
-- `figureRectangleSide.js`: the rectangle step only. It does not call the solver.
-
-The solver itself is not yet called by the live figure code. Drags, joins and handle drops still use the
-older `settle` and bend paths. Wiring the solver in is the next step on the branch.
+- `figureWeldMove.js`: `settle` builds the solver's model of the figure (`buildModel`: the points, the welds, the
+  pulls; points of a sealed container and curve (envelope) points are fixed), asks `solveWelds` where every welded
+  point must be, and corrects the first point that is out of place, repeating until the welds agree. `placeOn`
+  moves a single point (every weld move) and the bend rules decide how an arm gives way.
+- `figureCurvePivot.js` (23 December): a Line welded to a curve point cannot move the point, so a drag of the Line turns
+  and stretches it about the point before the weld is settled.
 
 ## Tests
 
-`npm run test:welds` (`tests/welds.mjs`): the solver cases and the rectangle-side cases. 20 pass.
+`npm run test:welds` (`tests/welds.mjs`): the solver cases. The five rectangle-side cases went with `lengthenRectangleSide`.
 The browser checks for the parabola and rectangle are in `home/checklist.md`, section 5 (PR1 to PR3).
 
 ## External box movement

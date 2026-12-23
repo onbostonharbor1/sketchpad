@@ -31,7 +31,7 @@ new one, naming it, and the checks it must pass.</p>
 </ul>
 
 <h2>3.1 Anatomy of a registry object</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/drawLine.js (short and complete). Then ui/registryCheck.js (<code>checkRegistryEntry</code>) for the fields every object must have.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/fundamental/drawLine.js (short and complete). Then ui/registryCheck.js (<code>checkRegistryEntry</code>) for the fields every object must have.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>An object is a plain JavaScript object put on <code>window</code> as drawRegistry_&lt;name&gt;. Its parts: <code>name</code> (shown in menus), <code>id</code>
 (its registry key, permanent), <code>version</code>, <code>category</code>, <code>handleNames</code> (what each handle is), <code>params</code> (its settings, including
 <code>points</code>, the handle positions), <code>controls</code> (the sliders and pickers for its params), and four functions. <code>init()</code> builds its
@@ -42,7 +42,7 @@ drawLine; <code>infrastructure()</code>, optional, lists the lines whose nails (
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>For drawLine.js, write down the order init, update and draw run in when you drag the midpoint handle, then check with breakpoints.</p></div>
 
 <h2>3.2 A simple one: Line</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/drawLine.js, all of it.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/fundamental/drawLine.js, all of it.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Line has three handles: the two ends and the midpoint. <code>init()</code> fills params.points if empty and builds a Line and a
 StringThing. <code>update()</code> looks at whether the midpoint handle moved: if it did, the whole line moves (<code>moveMidpointTo</code>);
 otherwise the ends were dragged and the line takes them. Then the params and handles are written back from the Line so they
@@ -51,7 +51,7 @@ agree. <code>infrastructure()</code> says the line is one arm with its two end p
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Change <code>infrastructure()</code> in a copy so the line offers 10 points along its length (steps: 10, to: 10) and click along it in Figures: each new point takes a green point.</p></div>
 
 <h2>3.3 A stitched one: Parabola, then Inverse Star</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/parabola.js; drawRegistry/inverseStar.js with draw/drawRegular.js (<code>drawInverseStar</code>, <code>createArms</code>, <code>createParabs</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/fundamental/parabola.js; drawRegistry/curve_stitch/inverseStar.js with draw/drawRegular.js (<code>drawInverseStar</code>, <code>createArms</code>, <code>createParabs</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Parabola has four handles (two arms, each with a start and an end) and a step count; it stitches arm 1 to arm 2 point for
 point. Inverse Star builds a ring of nodes, makes spokes from the centre and sides between nodes, turns each into an arm of
 points, and stitches each spoke to a side, so the curves bow outward. Both show the older pattern: params feed a StringThing,
@@ -60,25 +60,21 @@ and a draw function in draw/ does the work.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find Truncate and Shorten in Inverse Star's controls and work out from <code>changeLine</code> what each removes.</p></div>
 
 <h2>3.4 Node-ring objects: Mystic Rose and Cycloid</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/mysticRose.js, drawRegistry/cycloid.js; draw/drawUnicorns.js (<code>drawMysticRose</code>, <code>drawCycloid</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/unicorns/mysticRose.js, drawRegistry/circles/cycloid.js; draw/drawUnicorns.js (<code>drawMysticRose</code>, <code>drawCycloid</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>These start from one ring of nodes. Mystic Rose joins every node to every other; Cycloid joins node i to node
 (i x loops) mod n, the times-table rule. Their only handle is the centre. Their <code>infrastructure()</code> returns the node ring as one
 arm, so in Figures every node is a nail that can take a green point or a weld.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>window.drawRegistry.cycloid.infrastructure</code> and read it; then in Figures insert a Cycloid and rest the mouse on its ring: the small plus marks each node.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Predict how many lines Mystic Rose draws with 20 nodes (n(n-1)/2), then count them with stepping.</p></div>
 
-<h2>3.5 The ring-object maker: how Rose is built</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/rose.js (about twenty lines), draw/ringObject.js (<code>makeRingObject</code>), draw/curves.js (<code>rosePoints</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The twelve curve and shape objects are all the same kind of object, so one maker builds them. rose.js says only what is
-Rose's own: name, id, category, the points function, and its extra setting (Petals). <code>makeRingObject</code> adds everything else:
-the centre and size handles, Points, Stitch, Skip, Factor, colour and line width; <code>update()</code> keeps the size handle and the Size
-slider in step (whichever changed last wins); <code>draw()</code> gets the points and joins them by the stitch setting with a connector;
-<code>infrastructure()</code> offers its points as nails.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint in the maker's <code>update</code>; drag Rose's size handle, then move the Size slider.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make a thirteenth curve in a copy: a points function in curves.js and a file like rose.js, then register it (3.8).</p></div>
+<h2>3.5 The shared ring behaviour: how Rose is built</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/curves/rose.js, draw/ringShared.js (<code>ringInit</code>, <code>ringUpdate</code>, <code>ringCurvePoints</code>, <code>ringDraw</code>), draw/curves.js (<code>rosePoints</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The twelve curve and shape objects are all the same kind of object, and each is written out in full in its own file: rose.js holds Rose's name, id, params, controls and its init, update and draw (since 12 December there is no maker function that builds them). What they share is plain functions in draw/ringShared.js, which each method hands itself or its params to: <code>ringInit</code> sets up the centre and size handles, Points, Stitch, Skip, Factor, colour and line width; <code>ringUpdate</code> keeps the size handle and the Size slider in step (whichever changed last wins); <code>ringDraw</code> joins the points by the stitch setting with a connector; and <code>ringCurvePoints</code> offers the points as the infrastructure line, the nails.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint in <code>ringUpdate</code>; drag Rose's size handle, then move the Size slider.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make a thirteenth curve in a copy: a points function in curves.js and a file like rose.js in drawRegistry/curves/, which is found from the folder (3.8).</p></div>
 
 <h2>3.6 Interesting ones: Circular Parabola (Multi) and Linked Circles</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/circularParabolaMulti.js; drawRegistry/linkedCircles.js with draw/drawLinkedCircles.js (<code>buildCirclePairs</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/curve_stitch/circularParabolaMulti.js; drawRegistry/unicorns/linkedCircles.js with draw/drawLinkedCircles.js (<code>buildCirclePairs</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>These exist because they are good to play with. Circular Parabola (Multi)'s second handle separates and joins four
 copies. Linked Circles draws several circles and links them by a style: pairwise (each to the next), ring (and the last back
 to the first) or all to all; that is what makes tubes and rings from a few circles. Linked Circles is the one object the
@@ -87,7 +83,7 @@ registry check flags: it strokes its circles itself rather than through drawLine
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read <code>buildCirclePairs</code> and predict the pairs for 5 circles in each style.</p></div>
 
 <h2>3.7 Parametrics as a registry object</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/parametrics.js (<code>buildCurveFromParams</code>, <code>setVariantAndRedraw</code>, its handles), draw/drawParametrics.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/parametrics/parametrics.js (<code>buildCurveFromParams</code>, <code>setVariantAndRedraw</code>, its handles), draw/drawParametrics.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Parametrics chooses among curve variants from a menu, then hands <code>buildCurveFromParams</code> the settings the drawing code
 needs. Its centre handle moves the curve and its size handle zooms it. Show Intersection Dots turns on the crossing search
 (2.9).</p></div>

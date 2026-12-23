@@ -80,6 +80,7 @@
      deactivateFigureInput()
      showWeldNotice(message)
      ensureWeldNotice()
+     isErrorNote(message)
    ============================================================ */
 
 import { enterContainer } from "./figureEditors.js";

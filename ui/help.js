@@ -35,29 +35,18 @@ export async function loadHelpManifest() {
   return helpManifest;
 } // end loadHelpManifest
 
-// export function openHelpHomeOverlay() {
-//   showHelpOverlay("/help/index.html", "", { allowEdit: false });
-// } // end openHelpHomeOverlay
-
 /* ============================================================
    openHelpHomeOverlay()
    ------------------------------------------------------------
-   UPDATED:
-   - This becomes the ONE entry point for opening Help.
+   The one entry point for opening Help:
    - It opens the existing Help overlay layer.
    - It immediately shows /help/index.html in the right pane.
    - It also initializes the Help Browser UI (jsTree on the left)
      using /help/manifest.json.
-
-   NOTE:
-   - This function now contains the code that would have been
-     placed into a separate openHelpBrowserOverlay().
-
-   - Adds <link rel="stylesheet" href="/help/help.css"> to the
+   - It adds <link rel="stylesheet" href="/help/help.css"> to the
      overlay content so the split-pane layout works.
-
-   - Adds a wrapper class "helpBrowserOverlay" so you can size
-     ONLY the Help Browser overlay panel via CSS without
+   - It adds a wrapper class "helpBrowserOverlay" so the Help
+     Browser overlay panel alone can be sized by CSS without
      affecting other overlays.
 ============================================================ */
 

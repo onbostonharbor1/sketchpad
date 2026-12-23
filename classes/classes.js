@@ -14,7 +14,7 @@ export function withStringThingDefaults(params, controls = {}) {
         params[key] = structuredClone(defaults[key]);
     }
     return params;
-}
+} // end withStringThingDefaults
 
 /* ============================================================
  * CLASS StringThing

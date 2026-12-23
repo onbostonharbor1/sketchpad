@@ -181,11 +181,11 @@ export function holdSteps(book, fn) {
 /* canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items). */
 export function canUndoStep(holder) {
   return !!holder?.undo?.past.length;
-}
+} // end canUndoStep
 /* canRedoStep: a redo is available only while the future stack has entries. */
 export function canRedoStep(holder) {
   return !!holder?.undo?.future.length;
-}
+} // end canRedoStep
 
 
 /* ============================================================

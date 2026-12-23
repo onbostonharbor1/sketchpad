@@ -182,6 +182,6 @@ function drawApartWedges(entry) {
         const dx = w.dir.x * s, dy = w.dir.y * s;
         for (const part of wedgeParts(w, c, dx, dy)) drawAParab(thing, part.line1, part.line2);
     });
-}
+} // end drawApartWedges
 
 

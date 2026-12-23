@@ -109,17 +109,17 @@ const enc = (s) => encodeURIComponent(s).replace(/%26/g, "&").replace(/%2C/gi, "
 /* patternsThumb: where a pattern's thumbnail picture is. */
 export function patternsThumb(category, name) {
   return "/patterns/" + enc(category) + "/images/thumb_" + enc(name) + ".png";
-}
+} // end patternsThumb
 
 /* galleryThumb: where a gallery item's thumbnail picture is. */
 export function galleryThumb(domain, category, name) {
   return "/gallery/" + enc(domain) + "/" + enc(category) + "/images/thumb_" + enc(name) + ".png";
-}
+} // end galleryThumb
 
 /* figureThumb: where a figure's thumbnail picture is. */
 export function figureThumb(category, name) {
   return "/figures/" + enc(category) + "/images/thumb_" + enc(name) + ".png";
-}
+} // end figureThumb
 
 /* drawThumb: where a Draw object's thumbnail picture is. */
 export function drawThumb(key) {
@@ -127,7 +127,7 @@ export function drawThumb(key) {
   // the folder the object's file is in; drawRegistry.js notes it on the entry).
   const category = window.drawRegistry?.[key]?.category || "";
   return "/drawRegistry/" + enc(category) + "/" + enc(key) + "/images/thumb_" + enc(key) + ".png";
-}
+} // end drawThumb
 
 
 /* ------------------------------------------------------------

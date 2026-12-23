@@ -29,6 +29,7 @@
      unmetWelds(figure)
      apartPoints(figure)
      newlyApart(figure, apartBefore)
+     weldKey(weld)
    ============================================================ */
 
 // Canvas pixels: "the same spot" and "didn't move". Shared by every weld file.

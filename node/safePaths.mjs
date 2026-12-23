@@ -32,7 +32,7 @@ export const MANIFEST_FOLDERS_ORIGINALS = ["patterns", "gallery", "utilities", "
 /* manifestRoots: the absolute paths of the folders that may hold manifests. */
 export function manifestRoots(folders = MANIFEST_FOLDERS_ALL) {
   return folders.map(name => path.resolve("./" + name));
-}
+} // end manifestRoots
 
 export class RequestError extends Error {
   constructor(message, status = 400) {
@@ -61,7 +61,7 @@ export function assertSimpleName(value, label) {
     throw new RequestError(label + " must be a real name: " + value);
   }
   return value;
-}
+} // end assertSimpleName
 
 /* ------------------------------------------------------------
    isInside(rootAbs, targetAbs)
@@ -75,7 +75,7 @@ export function isInside(rootAbs, targetAbs) {
   if (rel === "") return true;
   if (path.isAbsolute(rel)) return false;
   return rel !== ".." && !rel.startsWith(".." + path.sep);
-}
+} // end isInside
 
 /* ------------------------------------------------------------
    resolveInside(rootAbs, relInput, label)
@@ -98,4 +98,4 @@ export function resolveInside(rootAbs, relInput, label) {
     throw new RequestError(label + " escapes " + path.basename(rootAbs) + ": " + relInput);
   }
   return abs;
-}
+} // end resolveInside

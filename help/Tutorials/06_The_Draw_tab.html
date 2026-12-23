@@ -26,7 +26,7 @@ tab's state and subtabs, the redraw, the caption menu, saved settings, Sweep and
 </ul>
 
 <h2>6.1 Tab state and subtabs</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/draw/draw.js (<code>initDrawTab</code>, <code>restoreDrawTab</code>, <code>saveDrawState</code>), ui/draw/drawNav.js (<code>setDrawSubtabs</code>, <code>addDrawSubtab</code>, <code>switchTab</code>, <code>deleteTab</code>, <code>markTabDirty</code>, <code>markTabClean</code>), ui/draw/drawTabState.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/draw/draw.js (<code>initDrawTab</code>, <code>restoreDrawTab</code>; state is written through as it changes), ui/draw/drawNav.js (<code>setDrawSubtabs</code>, <code>addDrawSubtab</code>, <code>switchTab</code>, <code>deleteTab</code>, <code>markTabDirty</code>, <code>markTabClean</code>), ui/draw/drawTabState.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each open object has an entry in <code>uiState.draw.tabs</code>, keyed by subtab id ("tab-cycloid"), holding its registry object,
 its parameters and flags. The subtab bar has Categories, then one subtab per open object with an x to close it. Opening an
 object that is already open switches to it. A subtab is marked changed when a setting moves (<code>markTabDirty</code>).</p></div>

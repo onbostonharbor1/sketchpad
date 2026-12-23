@@ -129,11 +129,11 @@ export function holdUndo(tabId, fn) {
 /* canUndo / canRedo: whether there is a step to take (the caption menu greys the items). */
 export function canUndo(tabState) {
   return canUndoStep(tabState);
-}
+} // end canUndo
 /* canRedo: check the current Figure's shared history for a redo step. */
 export function canRedo(tabState) {
   return canRedoStep(tabState);
-}
+} // end canRedo
 
 
 /* putBack: makes `figure` the subtab's figure and shows it, keeping the current name and category. */
