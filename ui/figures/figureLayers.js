@@ -83,6 +83,7 @@ import { snapshotWeldMembers, startStep, followOrStop, handleCanvasDelta, writeT
 import { weldHandleDrop, hasWeldTargetNear, weldTargetSpot } from "./figureWelds.js";
 import { snapToTemplates } from "./figureNails.js";
 import { frameSlideAt, applyFrameSlide } from "./figureFrameSlide.js";
+import { pivotAboutCurvePoint } from "./figureCurvePivot.js";
 import { snapToAlignmentGrid } from "./alignmentGrid.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
@@ -315,12 +316,16 @@ function wireInstance(tabId, instance, layer, index) {
   let weldSnapshot = null;
   let stepStart    = null;
   let stepHandle   = null;     // the handle's object-space place before the step (10 December: the group's delta)
+  let stepPoints   = null;     // every handle's object-space place before the step (23 December: a pivot about a curve point)
+  let stepTarget   = null;     // the canvas spot the step put the handle on
   instance.beforeMove = (h) => {
     // Phase A4: a drag, or a run of arrow presses, on one handle is one undo step.
     rememberForUndo(tabId, "handle:" + index + ":" + h);
     weldSnapshot = snapshotWeldMembers(figure, index);
     stepStart    = startStep(figure);
     stepHandle   = Number.isInteger(h) && instance.params.points?.[h] ? { ...instance.params.points[h] } : null;
+    stepPoints   = instance.params.points ? instance.params.points.map((p) => ({ x: p.x, y: p.y })) : null;
+    stepTarget   = null;
   };
   // A handle drag writes through the layer's one writer (writeTargets), the same as a weld move.
   // 22 December: a layer welded at two or more points to the box of a container that a weld may move cannot
@@ -329,6 +334,7 @@ function wireInstance(tabId, instance, layer, index) {
   instance.placeHandle = (h, x, y) => {
     const tabState = uiState.figures.tabs[tabId];
     const handle   = Number.isInteger(h) ? instance.params.points?.[h] : null;
+    stepTarget = { x, y };
     if (handle && boxWeldCount(tabState.figure, index) >= 2) {
       const now = applyTransform(layer.transform, handle);
       translateWholeLayer(tabState.figure, index, x - now.x, y - now.y);
@@ -343,6 +349,8 @@ function wireInstance(tabId, instance, layer, index) {
       applyFrameSlide(uiState.figures.tabs[tabId], index, h, instance.frameSlide);
       instance.frameSlide = null;
     }
+    // Item 48: a layer welded to a curve point turns and stretches about it, so the weld is kept.
+    if (Number.isInteger(h) && stepTarget) pivotAboutCurvePoint(uiState.figures.tabs[tabId], index, h, stepPoints, stepTarget);
     const delta   = stepHandle && instance.params.points?.[h]
       ? handleCanvasDelta(figure.layers[index], stepHandle, instance.params.points[h]) : null;
     const stopped = followOrStop(tabId, index, weldSnapshot, stepStart, Number.isInteger(h) ? h : null, delta);

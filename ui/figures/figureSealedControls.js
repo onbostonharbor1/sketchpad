@@ -25,6 +25,8 @@
      transform's scale is scale / 100. A stretch (transform.m) is removed, because a
      sealed template takes no stretch.
 
+     A chosen wedge family also has a Spread slider (figureSpread.js, item 51).
+
    Exports:
      isSealedTemplate(layer)
      sealedControlsInfo(tabId, layerIndex)
@@ -39,6 +41,7 @@ import { redrawFigure }                    from "./figureDraw.js";
 import { commitArmedUndo, holdUndo }       from "./figureUndo.js";
 import { refreshInteractor }               from "/ui/interactor.js";
 import { wedgeSet }                       from "./figureWedges.js";
+import { spreadOf, familyOfChosen, setFamilySpread } from "./figureSpread.js";
 
 const WEDGE_SETTINGS = ["steps", "color", "lineWidth"];   // a wedge shows its object's settings; a chosen group changes them all
 
@@ -138,6 +141,12 @@ export function sealedControlsInfo(tabId, layerIndex) {
     draw()   {}
   };
 
+  // Item 51: a chosen wedge family can be pulled apart: each wedge moves outward by the Spread.
+  if (layer.wedge && familyOfChosen(ts).length > 1) {
+    parameters.spread = spreadOf(layer);
+    entry.controls.spread = { widget: "range", roundShown: true, min: 0, max: 300, step: 1, label: "Spread" };
+  }
+
   // A wedge (Barry, BA3) also shows its object's Steps, Color and Line width; they change this wedge, or every wedge when the group is chosen.
   if (layer.wedge) {
     const pieceParams = layer.figure.layers[0].params;
@@ -156,6 +165,17 @@ export function sealedControlsInfo(tabId, layerIndex) {
       const group = groupOf(ts.figure, layerIndex);
       if (group.length > 1 && isTemplateLayer(cur)) {     // a template group moves as one unit (22 December)
         moveGroup(tabId, group, cur, parameters);
+        return;
+      }
+      // Item 51: Spread moves each wedge of the chosen family outward by the same distance.
+      if (cur.wedge && "spread" in parameters && parameters.spread !== spreadOf(cur)) {
+        setFamilySpread(tabId, wedgeSet(ts, layerIndex), parameters.spread);
+        parameters.translateX = cur.transform.tx;
+        parameters.translateY = cur.transform.ty;
+        setSliderShown("translateX", parameters.translateX);
+        setSliderShown("translateY", parameters.translateY);
+        redrawFigure(tabId);
+        refreshInteractor();
         return;
       }
       // A wedge changes alone, or with every wedge of its group when the group row has chosen them (item 38).

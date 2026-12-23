@@ -98,6 +98,8 @@ import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWe
 import { redrawFigure } from "./figureDraw.js";
 import { memberHandle, slideWeldPoint, slideBoxPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, declaresWhole } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
+import { pivotWeldedLayers } from "./figureCurvePivot.js";
+import { spreadHandles, familyOfChosen, outwardOf, spreadOf, setFamilySpread, showSpreadOnSlider } from "./figureSpread.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
@@ -343,6 +345,11 @@ function dragGroup(tabId, m) {
   const dx = m.x - drag.last.x;
   const dy = m.y - drag.last.y;
   drag.last = m;
+  // Item 48: a weld that holds a curve point cannot move; the layer welded to it turns about it to face the mouse.
+  if (pivotWeldedLayers(uiState.figures.tabs[tabId], drag.n, m)) {
+    redrawFigure(tabId);
+    return;
+  }
   const stopped = weldDragStep(tabId, drag.n, dx, dy);
   if (stopped) showWeldNotice(stopped);
   redrawFigure(tabId);
@@ -386,6 +393,39 @@ function dragAlongBox(tabId, m) {
   }
   redrawFigure(tabId);
 } // end dragAlongBox
+
+
+/* dragSpread(tabId, m): a drag of a spread handle (figureSpread.js, item 51). The mouse's movement along the grabbed
+   wedge's outward direction, from where the press was, is added to the spread it had; every wedge of the chosen
+   family takes that spread. Spread does not go below zero. */
+function dragSpread(tabId, m) {
+  const ts = uiState.figures.tabs[tabId];
+  if (!drag.moved) {
+    drag.from = coords(drag.pressedAt);
+    if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP()) return;
+    drag.moved = true;
+    rememberForUndo(tabId);
+  }
+  const direction = outwardOf(ts.figure.layers[drag.layer]);
+  const along = (m.x - drag.from.x) * direction.x + (m.y - drag.from.y) * direction.y;
+  setFamilySpread(tabId, familyOfChosen(ts), Math.max(0, drag.startSpread + along));
+  redrawFigure(tabId);
+  showSpreadOnSlider(spreadOf(ts.figure.layers[drag.layer]));
+} // end dragSpread
+
+
+/* spreadHandleAt: the chosen family's spread handle within reach of (x, y): { layer }, or null. */
+function spreadHandleAt(ts, x, y) {
+  let best = null;
+  for (const handle of spreadHandles(ts)) {
+    const d = Math.hypot(handle.x - x, handle.y - y);
+    if (d <= SPREAD_REACH && (!best || d < best.d)) best = { d, layer: handle.layer };
+  }
+  return best;
+} // end spreadHandleAt
+
+
+const SPREAD_REACH = 10;     // px: a press this near a spread handle grabs it
 
 
 /* wedgeAt(ts, x, y, reach): the break-apart wedge whose outer side's middle (its rest point, through its layer's
@@ -673,6 +713,15 @@ export function activateFigureInput(tabId, redraw) {
     }
 
     if (!e.altKey) {
+      // A press on a spread handle (item 51) pulls the chosen wedge family apart.
+      const spreadHandle = spreadHandleAt(ts, m.x, m.y);
+      if (spreadHandle) {
+        take();
+        drag = { tabId, mode: "spread", n: -1, layer: spreadHandle.layer, startSpread: spreadOf(ts.figure.layers[spreadHandle.layer]), from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        redraw();
+        return;
+      }
+
       // A press on a wedge's outer side (its rest point, as Draw's slide handle) slides that wedge along its bisector.
       const wedge = wedgeAt(ts, m.x, m.y, WEDGE_REACH);
       if (wedge) {
@@ -735,6 +784,7 @@ export function activateFigureInput(tabId, redraw) {
 
     if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "wedge") { dragWedge(tabId, m); return; }
+    if (drag && drag.tabId === tabId && drag.mode === "spread") { dragSpread(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "slideBox") { dragAlongBox(tabId, m); return; }
     if (drag && drag.tabId === tabId) {
       if (!drag.moved) {

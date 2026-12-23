@@ -759,3 +759,6 @@ body {
   font-size: 13px;
 }
 #container-trail button { padding: 1px 6px; font-size: 12px; }
+
+/* Home > To Do: an item with a ? keeps the ? at the end of its text, on the same line (item 49). */
+.tick-list label.tick-help-label { display: inline; }

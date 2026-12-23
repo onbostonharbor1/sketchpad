@@ -135,10 +135,13 @@ export function renderLayerPanel(tabId) {
         row.ondragstart = (e) => { e.dataTransfer.setData("text/plain", String(i)); e.dataTransfer.effectAllowed = "move"; };
       }
       row.title = layerName(figure, i);      // the tooltip names the object
+      // Item 50: with the whole wedge family chosen, the group row is the chosen row; its wedges show as members of the set.
+      const inFamilyChosen = isWedgeGroup(i) && wedgeFamilyChosen(tabState, layer.group);
       row.style.cssText =
         "display:flex; align-items:center; justify-content:" + (showNames ? "flex-start" : "center") +
         "; width:100%; padding:1px 4px; cursor:pointer;" +
-        (i === figure.activeLayer || (layer.group && !layer.wedge && layer.group === figure.layers[figure.activeLayer]?.group && !isBreakup(i)) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
+        (inFamilyChosen ? " background:rgba(0,0,0,0.09); font-weight:bold;" :
+         i === figure.activeLayer || (layer.group && !layer.wedge && layer.group === figure.layers[figure.activeLayer]?.group && !isBreakup(i)) ? " background:rgba(0,0,0,0.18); font-weight:bold;" :
          (tabState.groupLayers || []).includes(i) ? " background:rgba(0,0,0,0.09); font-weight:bold;" : "");
 
       // The number sits on a chip in the layer's color, the same color as the
@@ -258,7 +261,7 @@ export function renderLayerPanel(tabId) {
       // Reachable by the keyboard (Build 506): Tab to a row, Enter or the space bar chooses it.
       row.tabIndex = 0;
       row.setAttribute("role", "button");
-      row.setAttribute("aria-pressed", String(i === figure.activeLayer));
+      row.setAttribute("aria-pressed", String(i === figure.activeLayer && !inFamilyChosen));
       row.setAttribute("aria-label", layerLabel(figure, i) + " " + row.title);
       row.onkeydown = (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); }
@@ -448,6 +451,16 @@ function stateMark(sign, on, onTitle, offTitle, onClick) {
 } // end stateMark
 
 
+/* wedgeFamilyChosen: every wedge of the family `group` is chosen together (the group row was pressed): one is the
+   chosen layer and the rest are in the chosen set. Then the group row, not a wedge, shows as the chosen row (item 50). */
+function wedgeFamilyChosen(tabState, group) {
+  const figure  = tabState.figure;
+  const members = figure.layers.map((l, i) => i).filter((i) => figure.layers[i].wedge && figure.layers[i].group === group && !figure.layers[i].deleted);
+  return members.length > 1 && members.includes(figure.activeLayer) &&
+    members.every((i) => i === figure.activeLayer || (tabState.groupLayers || []).includes(i));
+} // end wedgeFamilyChosen
+
+
 /* wedgeGroupRow: the row for a whole family of wedges (item 42, 22 December). Its arrow opens the family to show the
    wedges one by one; a click on the row chooses every wedge, so the box, the sliders and the keys reach them all; its
    eye and padlock act on all of them. A wedge row dragged out of the family (dropped anywhere else in the strip) takes
@@ -457,7 +470,7 @@ function wedgeGroupRow(tabId, firstIndex, showNames, open) {
   const figure   = tabState.figure;
   const group    = figure.layers[firstIndex].group;
   const members  = figure.layers.map((l, i) => i).filter((i) => figure.layers[i].wedge && figure.layers[i].group === group && !figure.layers[i].deleted);
-  const chosenAll = members.includes(figure.activeLayer) && members.every((i) => i === figure.activeLayer || (tabState.groupLayers || []).includes(i));
+  const chosenAll = wedgeFamilyChosen(tabState, group);
   const innerLayer = figure.layers[firstIndex].figure?.layers[0];
   const familyName = (innerLayer && layerName(figure.layers[firstIndex].figure, 0)) || "Wedges";
 
@@ -467,6 +480,7 @@ function wedgeGroupRow(tabId, firstIndex, showNames, open) {
   row.title = "All " + members.length + " wedges: click to choose them together";
   row.style.cssText = "display:flex; align-items:center; width:100%; padding:1px 4px; cursor:pointer;" +
     (chosenAll ? " background:rgba(0,0,0,0.18); font-weight:bold;" : "");
+  row.setAttribute("aria-pressed", String(chosenAll));       // the stylesheet shows a pressed row as the chosen one (item 50)
 
   const arrow = document.createElement("span");
   arrow.className = "figure-group-toggle";

@@ -332,6 +332,7 @@ export async function openSavedFigure(category, fileName, root = "figures", host
     selectedPoint:    null,
     centroidSelected: false,
     seePoints:        setting("seePointsStart"),  // Settings (S11)
+    showTemplates:    true,                       // Show Templates is ticked when a figure opens; Show All is not (worklist item 46)
     library:          root,                       // TP10: "templates" when editing a template
     ...(host === "utilities" ? { host } : {}),    // shown by a Utilities subtab (figureHost.js, Build 528)
     weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
@@ -404,6 +405,7 @@ export function copyFigureTab(tabId) {
     selectedPoint:    null,
     centroidSelected: false,
     seePoints:        setting("seePointsStart"),  // Settings (S11)
+    showTemplates:    true,                       // Show Templates is ticked when a figure opens; Show All is not (worklist item 46)
     ...(hostOf(tabs[tabId]) === "utilities" ? { host: "utilities" } : {}),   // a copy is shown where its original is
     weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
   };

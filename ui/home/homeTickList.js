@@ -110,6 +110,7 @@ function addHelpMark(li, label, details, spec) {
     spec.onOpenChange(details.key, open);
     show(open);
   };
+  label.classList.add("tick-help-label");      // shown inline (css/wrapper.css): as a block it is as wide as the line, and the ? falls below its text (item 49)
   label.after(" ", mark);
   show(isOpen());
 } // end addHelpMark

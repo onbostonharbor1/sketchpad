@@ -4,6 +4,14 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 531
+
+- Figures: Show Templates is ticked when a figure opens (a new figure, a saved one, a copy); Show All stays unticked (`figuresNav.js`, `figuresSave.js`) (worklist item 46).
+- Figures: a layer welded to a curve point (Show > Curve points) keeps the weld when it is dragged. Dragging one of its handles turns and stretches the whole layer about the curve point, so the handle lands at the mouse and the point stays on the layer; dragging the weld disc, or a handle that is on the point, turns the layer about the point to face the mouse (`figureCurvePivot.js`; `afterMove`, `figureLayers.js`; `dragGroup`, `figurePointer.js`) (item 48). Item 47 (the Line's end not at the point) was not reproduced: the weld brings the Line onto the point whenever its end or its body is within reach; the Line leaves the point only when it is dragged afterwards, which item 48 now handles.
+- Home > To Do: the ? sits at the end of its line's text, on the same line (`addHelpMark`, `homeTickList.js`) (item 49).
+- Figures: with a wedge family chosen by its group row, the group row is the chosen row and the wedges show as members of the set (`wedgeFamilyChosen`, `figureLayerPanel.js`) (item 50).
+- Figures: Spread for a chosen wedge family. A Spread slider and a ring handle at each wedge's tip pull every wedge outward along its own direction by the same distance, and close again at zero; one undo step (`figureSpread.js`; `sealedControlsInfo`, `figureSealedControls.js`; `dragSpread`, `figurePointer.js`; `drawSpreadHandles`, `figureDraw.js`) (item 51).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 530
 
 - Home > To Do: a line whose id has an entry in the Checking guide ends with a ? that opens the entry (Do, See, Code) under the line, and closes again. Open lines stay open for the session (`uiState.home.openChecks`). A line with no entry has no ? (`parseGuide`, `idsOfLine`, `homeChecklist.js`; `helpPanel`, `addHelpMark`, `homeTickList.js`).

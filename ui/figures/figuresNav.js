@@ -513,6 +513,7 @@ export function openNewFigureTab() {
     selectedPoint: null,
     centroidSelected: false,   // the active layer's centroid is selected (view state)
     seePoints:        setting("seePointsStart"),  // Settings (S11)
+    showTemplates:    true,                       // Show Templates is ticked when a figure opens; Show All is not (worklist item 46)
     groupLayers:      [],                         // Ctrl+click set of layers (TP1)
     weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
   };
