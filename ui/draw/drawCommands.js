@@ -4,7 +4,7 @@
    ============================================================
    Role:
      Owns the "Draw Maintenance" side panel and the caption bar
-     (title plus the "v" menu) for a Draw subtab. What the menu items
+     (title plus the "⋯" menu) for a Draw subtab. What the menu items
      do is in drawActions.js.
 
    Architectural rules:

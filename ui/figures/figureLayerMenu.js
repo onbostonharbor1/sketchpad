@@ -16,7 +16,7 @@
      * right-click a layer's number in the strip by the canvas. That
        layer is chosen first, so the menu acts on the layer clicked.
      * caption menu > Layer... opens it for the active layer, under the
-       caption's "v" button.
+       caption's "⋯" button.
 
    Every item acts on the active layer, read when the item is clicked.
    The menu is rebuilt each time it opens, so the greyed items are always
@@ -224,7 +224,7 @@ function renameLayerInStrip(tabId, layerIndex, shownName) {
 
 
 /* openLayerMenu: opens the layer menu at anchor. opensRight is true for
-   the strip at the left of the canvas, false under the caption's "v". */
+   the strip at the left of the canvas, false under the caption's "⋯". */
 export function openLayerMenu(tabId, anchor, opensRight) {
   menuManager.open(getLayerMenuItems(tabId), anchor, { opensRight });
 } // end openLayerMenu

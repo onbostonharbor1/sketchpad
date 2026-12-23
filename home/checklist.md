@@ -11,6 +11,15 @@
 - [ ] **Bisectors** move, turn and size with the whole wedge family. (BA9)
 - [ ] **Spread all** shows for one wedge or the family, and is greyed for a wedge taken out of its group. (BA10)
 
+## Changes to check: the look
+
+- [ ] **Quiet colours** (Utilities > Settings > Look): white and grey, tab colour as the accent; untick to go back. (LK1)
+- [ ] **Flat tabs** (Utilities > Settings > Look): words with a line under the chosen one; untick for the folder tabs. (LK2)
+- [ ] **One-line sliders**: arrows and limits show when the pointer is on the row. (LK3)
+- [ ] **Flat buttons**: the "v" is now "⋯", and the layer marks are drawn pictures. (LK4)
+- [ ] **Cards without frames**: bigger pictures, category names without underscores. (LK5)
+- [ ] **Canvas**: white round it, and −, +, Fit are faint until the pointer is on them. (LK6)
+
 ## Version 1.2
 
 - [ ] **Joined shapes** scripts finish (Gallery > Scripts > Curve Stitch: Joined Parabs, Joined Parabs Band, Joined Parabs Band Linked, Many Joined Parabs). Figure out a joined shaped algorithm. joined shapes can have multiple objects.

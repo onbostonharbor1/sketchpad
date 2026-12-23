@@ -186,7 +186,7 @@ export function renderSubtabs() {
    addCaptionTools(tabId)
    ------------------------------------------------------------
    Puts the figure's tools in the gray caption bar (same row as the
-   title and the "v" menu button). Call after setFiguresCaption(),
+   title and the "⋯" menu button). Call after setFiguresCaption(),
    which rebuilds the bar.
 
      left   : Line and Parabola shortcut buttons, after the title
@@ -194,7 +194,7 @@ export function renderSubtabs() {
               caption on 2026-12-02: they head the Insert... panel,
               figureInsertPanel.js)
      right  : "Layer N . Name" and the Show checkbox (filled in by
-              figureLayerPanel.js), just left of the "v" button
+              figureLayerPanel.js), just left of the "⋯" button
 
    The full registry list is the Insert ... panel in the left
    command area (see updateFigureButtons).

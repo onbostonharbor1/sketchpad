@@ -4,7 +4,7 @@
    ============================================================
    Role:
      Owns the "Home Maintenance" side panel and the caption bar (title,
-     file path and the "v" menu) for an item opened from Home. What
+     file path and the "⋯" menu) for an item opened from Home. What
      Edit Manifest does is in homeActions.js.
 
    Architectural rules:

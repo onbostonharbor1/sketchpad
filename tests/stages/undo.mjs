@@ -43,7 +43,7 @@ export async function run({ page, problems, newFigure }) {
              past: t.undo?.past.length || 0, future: t.undo?.future.length || 0 };
   });
   const menuState = async () => {
-    await page.click("#caption .caption-buttons button:text-is('v')");
+    await page.click("#caption .caption-menu-button");
     await page.waitForTimeout(250);
     const items = await page.evaluate(() => [...document.querySelectorAll(".caption-menu-item")]
       .filter((e) => /^(Undo|Redo)/.test(e.textContent.trim()))

@@ -4,7 +4,7 @@
    ============================================================
    Role:
      Owns the "Gallery Maintenance" side panel and the caption bar
-     (title, Prev, Next, Run script and the "v" menu) for a Gallery item.
+     (title, Prev, Next, Run script and the "⋯" menu) for a Gallery item.
      What the menu items do is in galleryActions.js.
 
    Architectural rules:

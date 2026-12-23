@@ -93,7 +93,7 @@ body {
 /* ---- Right main column ---- */
 #main {
   flex: 1;
-  background: #fafafa;
+  background: #ffffff;
   padding: 10px;
   box-sizing: border-box;
   display: flex;
@@ -162,8 +162,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 4px 10px;
-  border-top: 2px solid var(--blue-base);
-  background-color: #f8f8f8;
+  border-bottom: 1px solid #eceef0;
+  background-color: #ffffff;
   font-weight: 600;
   font-size: 0.9rem;
   color: #222;
@@ -585,6 +585,10 @@ body {
   background: #fff;
 }
 #canvasViewTools button { min-width: 26px; min-height: 26px; font-size: 13px; }
+/* Quiet until the pointer is on them (23 December); a touch screen shows them in full */
+#canvasViewTools { opacity: 0.45; }
+#canvasViewTools:is(:hover, :focus-within) { opacity: 1; }
+@media (hover: none) { #canvasViewTools { opacity: 1; } }
 
 /* Space held over the canvas: a drag moves the view */
 #sketchpad-container.pan-ready { cursor: grab; touch-action: none; }
@@ -635,8 +639,7 @@ body {
   gap: 2px 10px;
   margin: 2px 0 6px;
   padding: 1px 8px 4px;
-  border: 1px solid #b9c4ce;
-  border-radius: 6px;
+  border: none;
   font-size: 13px;
 }
 #figureShowGroup legend {
@@ -744,10 +747,14 @@ body {
   margin-left: 4px;
 }
 .figure-layer-mark {
-  font-size: 11px;
   line-height: 1;
   cursor: pointer;
-  opacity: 0.25;
+  opacity: 0.3;
+}
+.figure-layer-mark svg {
+  display: block;
+  width: 14px;
+  height: 14px;
 }
 .figure-layer-mark.on { opacity: 1; }
 .figure-layer-mark.fixed { cursor: default; }

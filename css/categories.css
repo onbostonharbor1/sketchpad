@@ -13,10 +13,7 @@
 /* Individual category frame */
 .category-frame {
   background-color: #ffffff;
-  border: 2px solid var(--theme-base);
-  border-radius: 10px;
-  width: 220px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+  width: 250px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -27,15 +24,14 @@
   background-color: var(--theme-mid);
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   padding: 4px 8px;
 
   /* KEY FIX: header does NOT round itself; frame clips it */
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 } /* end .category-header */
 
 /* Category content area (scrollable list if long) */
@@ -58,8 +54,12 @@
 .item.has-thumb {
   padding: 2px;
   border-bottom: none;
-  border: 1px solid #e4e4e4;
+  border: 1px solid transparent;    /* a picture has no frame until the pointer is on it */
 } /* end .item.has-thumb */
+
+.item.has-thumb:hover {
+  border-color: #cfd5da;
+}
 
 .item.has-thumb.active {
   border-color: #0d6efd;

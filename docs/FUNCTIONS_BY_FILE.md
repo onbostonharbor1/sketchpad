@@ -600,10 +600,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/builders/conventions.js
 
-- `macroProblem` (line 72): why the changed macro cannot be used, or "" when it can.
-- `applyMacro` (line 88): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
-- `saysNothing` (line 108): true when a control gives no widget of its own, so the table may fill it.
-- `expandSchema` (line 116): a new schema object (the one given is not changed).
+- `macroProblem` (line 78): why the changed macro cannot be used, or "" when it can.
+- `applyMacro` (line 94): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
+- `saysNothing` (line 114): true when a control gives no widget of its own, so the table may fill it.
+- `expandSchema` (line 122): a new schema object (the one given is not changed).
 
 ## ui/controls/builders/dataBuilder.js
 
@@ -1003,12 +1003,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `renderLayerPanel` (line 62): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
 - `containerPath` (line 391): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
 - `namesKey` (line 414): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
-- `stateMark` (line 435): one small mark at the end of a layer's row.
-- `wedgeFamilyChosen` (line 457): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.
-- `wedgeGroupRow` (line 469): the row for a whole family of wedges (item 42, 22 December).
-- `stateMarks` (line 537): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
-- `textColorOn` (line 567): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 584): Fills the "Layer N .
+- `stateMark` (line 448): one small mark at the end of a layer's row.
+- `wedgeFamilyChosen` (line 470): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.
+- `wedgeGroupRow` (line 482): the row for a whole family of wedges (item 42, 22 December).
+- `stateMarks` (line 550): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
+- `textColorOn` (line 580): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 597): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
@@ -1348,7 +1348,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `editFigureManifest` (line 198): Edit Manifest for a saved figure.
 - `editingSettingsHtml` (line 240): the Editing section of the Commands panel, filled with the current values.
 - `wireEditingSettings` (line 256): writes each Editing value through as it changes.
-- `setFiguresCaption` (line 293): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "v" menu titleNote, titleNoteTip - a note shown after the title wit...
+- `setFiguresCaption` (line 293): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...
 - `getFiguresCaptionMenuItems` (line 321): Returns the menu as an array of items.
 
 ## ui/figures/figuresDisplay.js
@@ -1359,7 +1359,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `setFiguresSubtabs` (line 86): Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.
 - `renderSubtabs` (line 109): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 202): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
+- `addCaptionTools` (line 202): Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).
 - `updateFigureButtons` (line 288): The left command area.
 - `figureTabLabel` (line 359): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
 - `updateFigureTabMark` (line 368): sets the figure subtab's label to match whether the figure has unsaved changes.
@@ -1808,15 +1808,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/settings.js
 
-- `applyObjectDefaults` (line 178): a new object's parameters with the "New objects" settings that are set laid over them.
-- `setting` (line 191): the value now: the file's if it has one, else the default.
-- `applyOne` (line 200): copies a setting into the object that uses it, if it has an apply.
-- `loadSettings` (line 209): reads utilities/settings.json (Node service) into uiState.settings and applies them.
-- `changeSetting` (line 237): one setting set, the file written, applied at once.
-- `resetSetting` (line 246): back to the default; the setting leaves the file.
-- `saveMacro` (line 255): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
-- `writeFile` (line 267): the changed settings, grouped as on the page, to utilities/settings.json.
-- `flatten` (line 290): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
+- `setLook` (line 184): puts one of the look classes (css/look.css) on the page's body, or takes it off.
+- `applyObjectDefaults` (line 193): a new object's parameters with the "New objects" settings that are set laid over them.
+- `setting` (line 206): the value now: the file's if it has one, else the default.
+- `applyOne` (line 215): copies a setting into the object that uses it, if it has an apply.
+- `loadSettings` (line 224): reads utilities/settings.json (Node service) into uiState.settings and applies them.
+- `changeSetting` (line 252): one setting set, the file written, applied at once.
+- `resetSetting` (line 261): back to the default; the setting leaves the file.
+- `saveMacro` (line 270): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
+- `writeFile` (line 282): the changed settings, grouped as on the page, to utilities/settings.json.
+- `flatten` (line 305): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
 
 ## ui/thumbnailAuto.js
 

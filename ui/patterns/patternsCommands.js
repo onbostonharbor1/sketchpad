@@ -4,7 +4,7 @@
    ============================================================
    Role:
      Owns the "Patterns Maintenance" side panel and the caption bar
-     (title, Prev, Next and the "v" menu) for a pattern. What the menu
+     (title, Prev, Next and the "⋯" menu) for a pattern. What the menu
      items do is in patternsActions.js.
 
    Architectural rules:

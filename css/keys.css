@@ -1,9 +1,9 @@
 /* css/keys.css
    ============================================================
-   Raised keys: one look for every button (Barry's UI5, Version 1.1)
+   Keys: one look for every button (Barry's UI5, Version 1.1; flat since 23 December)
    ============================================================
-   Every button, command button and layer row is drawn as a lightly
-   raised key, tinted with the tab's own colour (--theme-base, from
+   Every button, command button and layer row is drawn flat, with a
+   thin edge tinted with the tab's own colour (--theme-base, from
    themes.css). The tab bars (#tabs, #subtabs) keep their own look from
    tabs.css and are left out.
 
@@ -21,12 +21,12 @@
 /* ---- The key: every button except the tab bars ---- */
 body :is(button, .cmdButton, .ctrl-button, .figure-layer-row):where(:not(#tabs *, #subtabs *, [role=tab], .nav-link)) {
   --ink: var(--theme-base, #607888);                         /* the tab's colour */
-  --face: color-mix(in srgb, var(--ink) 17%, white);         /* a light tint of it */
-  border: 1px solid color-mix(in srgb, var(--ink) 32%, #afb6bc) !important;
+  --face: white;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, #dde1e5) !important;
   border-radius: 6px !important;
-  background: linear-gradient(color-mix(in srgb, var(--face) 72%, white), var(--face)) !important;
+  background: var(--face) !important;
   color: #172126 !important;
-  box-shadow: 0 2px 1px #12262e25, inset 0 1px white !important;
+  box-shadow: none !important;
   cursor: pointer;
 }
 
@@ -40,13 +40,13 @@ body button:where(:not(#tabs *, #subtabs *, [role=tab], .nav-link)):not(.btn-clo
 
 /* Under the pointer: a deeper tint */
 body :is(button, .cmdButton, .ctrl-button, .figure-layer-row):where(:not(#tabs *, #subtabs *, [role=tab], .nav-link)):hover:not(:disabled) {
-  --face: color-mix(in srgb, var(--ink) 30%, white);
+  --face: color-mix(in srgb, var(--ink) 12%, white);
 }
 
-/* Pressed, chosen or held down: pushed in */
+/* Pressed, chosen or held down: filled with the tint */
 body :is(button, .figure-layer-row):where(:not(#tabs *, #subtabs *, [role=tab], .nav-link)):is(.active, [aria-pressed=true], [aria-selected=true], :active) {
-  background: color-mix(in srgb, var(--ink) 48%, white) !important;
-  box-shadow: inset 0 2px 3px #12262e42 !important;
+  background: color-mix(in srgb, var(--ink) 28%, white) !important;
+  border-color: color-mix(in srgb, var(--ink) 60%, white) !important;
 }
 
 /* Keyboard focus: a clear blue ring */

@@ -99,14 +99,56 @@
   width: 100%;
 }
 
-/* Align label with slider (not value row) */
-.ctrl-field:has(.ctrl-range-wrapper) {
-  align-items: end;
+/* ---- One line to a slider (Barry, 23 December): label, track, value. The step keys and the two limits are always
+   there but clear until the pointer is on the row, so nothing moves; a touch screen shows them all the time.
+   (opacity, not visibility: a clear key can still be pressed.) ---- */
+.ctrl-field .ctrl-range-wrapper {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+.ctrl-field .ctrl-range-slider-row {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+}
+.ctrl-field .ctrl-range-values {
+  order: 2;
+  flex: none;
+  width: 34px;
+  margin: 0;
+  justify-content: center;
+}
+.ctrl-range-values span:not(.ctrl-readout) {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 16px;
+  font-weight: normal;
+  color: #6b7680;
+  opacity: 0;
+  pointer-events: none;
+}
+.ctrl-field .ctrl-range-values span:not(.ctrl-readout) { font-size: 10px !important; }
+.ctrl-range-values span:not(.ctrl-readout):last-child {
+  left: auto;
+  right: 54px;
+}
+.ctrl-range-wrapper .ctrl-range-step-btn { opacity: 0; }
+
+.ctrl-field:is(:hover, :focus-within) .ctrl-range-step-btn,
+.ctrl-field:is(:hover, :focus-within) .ctrl-range-values span { opacity: 1; }
+
+@media (hover: none) {
+  .ctrl-range-wrapper .ctrl-range-step-btn,
+  .ctrl-range-values span:not(.ctrl-readout) { opacity: 1; }
 }
 
+.ctrl-field:has(.ctrl-range-wrapper),
+.ctrl-field.ctrl-empty { align-items: center; }
 .ctrl-field:has(.ctrl-range-wrapper) label {
   align-self: center;
-  padding-top: 14px;
+  padding-top: 0;
 }
 
 /* ---- Text controls ---- */

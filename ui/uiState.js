@@ -72,7 +72,7 @@ export const uiState = window.uiState ?? {
   ========================================================= */
   thumbnails: {
     on:   true,            // boolean; false shows names, as before
-    size: 50               // how big a thumbnail is drawn on screen, in pixels (Barry's default)
+    size: 64               // how big a thumbnail is drawn on screen, in pixels (50 until 23 December)
   },
 
   /* =========================================================

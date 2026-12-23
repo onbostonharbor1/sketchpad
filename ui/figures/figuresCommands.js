@@ -4,7 +4,7 @@
    ============================================================
    Role:
      Owns the "Figures Commands" side panel and the caption bar
-     (title plus the "v" menu) for a figure subtab.
+     (title plus the "⋯" menu) for a figure subtab.
 
    Architectural rules:
      * Does NOT own lifecycle (init/restore/save). That is figures.js.
@@ -281,11 +281,11 @@ function wireEditingSettings() {
    setFiguresCaption(title, withMenu)
    ------------------------------------------------------------
    title    - caption text (default "Figures")
-   withMenu - true on a figure subtab: shows the "v" menu
+   withMenu - true on a figure subtab: shows the "⋯" menu
    titleNote, titleNoteTip - a note shown after the title with its tooltip (a template being edited: "(template)");
               display only, the title and the figure's name are unchanged
 
-   The menu items are built fresh each time the "v" is pressed
+   The menu items are built fresh each time the "⋯" is pressed
    (getFiguresCaptionMenuItems below), so a grayed or enabled item
    always reflects the moment it is opened -- for instance, "Delete
    selected point" is live only if a disc is selected right then.
@@ -335,15 +335,14 @@ export async function getFiguresCaptionMenuItems(title) {
                       activeLayer: () => uiState.figures.tabs[id]?.figure?.activeLayer });
     }
   };
-  // The layer menu for the active layer, opened under the "v" button.
+  // The layer menu for the active layer, opened under the "⋯" button.
   const layerItem = {
     label:    "Layer...",
     disabled: !(ts0 && ts0.figure && ts0.figure.activeLayer >= 0),
     tooltip:  "Color, break apart, delete. Right-clicking a layer number opens the same menu.",
     onClick:  () => {
-      // The caption's "v" button, so the layer menu opens where this one was.
-      const anchor = [...document.querySelectorAll("#caption .caption-buttons button")]
-        .find((button) => button.textContent.trim() === "v");
+      // The caption's "⋯" button, so the layer menu opens where this one was.
+      const anchor = document.querySelector("#caption .caption-menu-button");
       if (anchor) openLayerMenu(uiState.figures.activeSubtab, anchor, false);
     }
   };

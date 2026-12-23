@@ -430,12 +430,25 @@ function namesKey(tabId, showNames) {
 } // end namesKey
 
 
+// The four row marks, drawn (23 December; they were text signs): each a whole fixed picture, 16 by 16.
+const MARK_PICTURES = {
+  shown: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">'
+    + '<path d="M1.5 8s2.4-4 6.5-4 6.5 4 6.5 4-2.4 4-6.5 4-6.5-4-6.5-4z"/><circle cx="8" cy="8" r="2"/></svg>',
+  sealed: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">'
+    + '<rect x="3" y="3" width="10" height="10" rx="1.5"/><path d="M3 3l10 10M13 3L3 13"/></svg>',
+  locked: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">'
+    + '<rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>',
+  image: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">'
+    + '<circle cx="8" cy="4" r="1.6"/><circle cx="4" cy="11.5" r="1.6"/><circle cx="12" cy="11.5" r="1.6"/></svg>'
+};
+
+
 /* stateMark: one small mark at the end of a layer's row. on: the state holds; onClick: switches it,
    or null when this layer's state cannot be switched (the mark then only shows it). */
-function stateMark(sign, on, onTitle, offTitle, onClick) {
+function stateMark(picture, on, onTitle, offTitle, onClick) {
   const mark = document.createElement("span");
   mark.className = "figure-layer-mark" + (on ? " on" : "") + (onClick ? "" : " fixed");
-  mark.textContent = sign;
+  mark.innerHTML = MARK_PICTURES[picture];
   mark.title = on ? onTitle : offTitle;
   mark.setAttribute("aria-label", mark.title);
   if (onClick) {
@@ -507,9 +520,9 @@ function wedgeGroupRow(tabId, firstIndex, showNames, open) {
     const anyShown  = members.some((i) => figure.layers[i].visible);
     const allLocked = members.every((i) => figure.layers[i].locked);
     marks.append(
-      stateMark("\u{1F441}", anyShown, "Shown: click to hide every wedge", "Hidden: click to show every wedge",
+      stateMark("shown", anyShown, "Shown: click to hide every wedge", "Hidden: click to show every wedge",
                 () => { for (const i of members) setLayerVisible(tabId, i, !anyShown); }),
-      stateMark("\u{1F512}", allLocked, "Locked: click to unlock every wedge", "Not locked: click to lock every wedge",
+      stateMark("locked", allLocked, "Locked: click to unlock every wedge", "Not locked: click to lock every wedge",
                 () => { for (const i of members) if (!!figure.layers[i].locked === allLocked) toggleLayerLocked(tabId, i); })
     );
     row.appendChild(marks);
@@ -540,13 +553,13 @@ function stateMarks(tabId, index) {
   const marks = document.createElement("span");
   marks.className = "figure-layer-marks";
   marks.append(
-    stateMark("\u{1F441}", layer.visible, "Shown: click to hide", "Hidden: click to show",
+    stateMark("shown", layer.visible, "Shown: click to hide", "Hidden: click to show",
               () => setLayerVisible(tabId, index, !layer.visible)),
-    stateMark("\u25A0", !!layer.sealed, "Sealed: its shape is fixed", "Not sealed",
+    stateMark("sealed", !!layer.sealed, "Sealed: its shape is fixed", "Not sealed",
               template ? () => toggleLayerSealed(tabId, index) : null),
-    stateMark("\u{1F512}", !!layer.locked, "Locked: click to unlock", "Not locked: click to lock",
+    stateMark("locked", !!layer.locked, "Locked: click to unlock", "Not locked: click to lock",
               () => toggleLayerLocked(tabId, index)),
-    stateMark("\u2234", !template && layer.includeInOutput !== false,
+    stateMark("image", !template && layer.includeInOutput !== false,
               "In the nail image: click to leave it out",
               template ? "Never in the nail image (a template)" : "Not in the nail image: click to put it in",
               template ? null : () => toggleLayerInOutput(tabId, index))

@@ -4,6 +4,14 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 541
+
+- Utilities > Settings has a Look group: Quiet colours and Flat tabs, both on. Unticking either gives back the earlier look (`css/look.css`, `ui/settings.js`).
+- A slider is one line: label, track, value. The step keys and limits show when the pointer is on the row, and always on a touch screen.
+- Buttons are flat. The caption's "v" is "⋯". The layer row marks are drawn pictures.
+- Category cards have no frame, their names show without underscores, and thumbnails are 64 pixels (were 50).
+- The area round the canvas is white, and −, +, Fit are faint until the pointer is on them.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 540
 
 - Move X, Move Y, Scale and Rotate are control macros, like Steps, Color and Line width, so all of the Standard tab is; their range, step and default are in Utilities > Tools > Control Macro Defaults. The objects with a Rotate and the sealed-layer sliders use them; an object with its own range or label keeps it.

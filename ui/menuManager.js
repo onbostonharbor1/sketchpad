@@ -11,7 +11,7 @@
    opens its items beside it, one level deep.
 
    open(items, anchor) opens leftward under a right-hand button (the
-   caption's "v"). open(items, anchor, { opensRight: true }) opens to the
+   caption's "⋯"). open(items, anchor, { opensRight: true }) opens to the
    right of the anchor instead, for something at the left of the screen
    (the Figures layer strip).
 */

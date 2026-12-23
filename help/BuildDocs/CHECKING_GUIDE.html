@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 540. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 541. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: controls</h2>
 <h3>CT1. Controls tabs</h3>
@@ -32,5 +32,18 @@
 <p><strong>Do:</strong> After a break apart, Shape tab: move Spread all. Choose one wedge and move it again. Then drag a wedge out of the group in the layer strip and choose it.</p>
 <p><strong>See:</strong> Every wedge spreads, whether the family or one wedge is chosen. For the wedge you took out, Spread all is greyed.</p>
 <p><strong>Code:</strong> <code>ui/figures/figureSealedControls.js</code>, <code>ui/figures/figureSpread.js</code>.</p>
+<h2>Changes to check: the look</h2>
+<h3>LK1. Quiet colours</h3>
+<p><strong>Do:</strong> Open Utilities &gt; Settings &gt; Look and untick Quiet colours; go to Draw, then tick it again. <strong>See:</strong> Ticked, the left column, buttons and card headings are white and grey, with the tab's colour as the accent. Unticked, they are tinted as before. The change is at once. <strong>Code:</strong> <code>css/look.css</code>, <code>ui/settings.js</code></p>
+<h3>LK2. Flat tabs</h3>
+<p><strong>Do:</strong> In Utilities &gt; Settings &gt; Look, untick Flat tabs, then tick it again. <strong>See:</strong> Ticked, the tabs and subtabs are words with a line under the chosen one. Unticked, they are folder shaped. <strong>Code:</strong> <code>css/look.css</code>, <code>ui/settings.js</code></p>
+<h3>LK3. One-line sliders</h3>
+<p><strong>Do:</strong> In Draw open a Circular Parabola. Rest the pointer on a slider's row, press <code>&gt;</code>, and click the value to type one. <strong>See:</strong> Label, track and value are on one line. The step keys and limits appear without anything moving. <strong>Code:</strong> <code>css/parameterControls.css</code></p>
+<h3>LK4. Flat buttons</h3>
+<p><strong>Do:</strong> In Figures insert two layers, then press ⋯ at the right of the caption and click the eye on a layer's row. <strong>See:</strong> Buttons have no shadow. The menu opens, and the eye hides the layer and turns faint. <strong>Code:</strong> <code>css/keys.css</code>, <code>ui/caption.js</code>, <code>ui/figures/figureLayerPanel.js</code></p>
+<h3>LK5. Cards without frames</h3>
+<p><strong>Do:</strong> Open Patterns &gt; Categories. <strong>See:</strong> Each category is a heading over a coloured line, with larger pictures and no frame. Curve Stitch has no underscore. <strong>Code:</strong> <code>css/categories.css</code>, <code>ui/categories.js</code>, <code>ui/uiState.js</code></p>
+<h3>LK6. Canvas</h3>
+<p><strong>Do:</strong> Open any Draw object and point at −, +, Fit. <strong>See:</strong> The surround is white; the three keys are faint until pointed at. <strong>Code:</strong> <code>css/wrapper.css</code></p>
 </body>
 </html>

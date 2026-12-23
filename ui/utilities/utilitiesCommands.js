@@ -4,7 +4,7 @@
    ============================================================
    Role:
      Owns the "Utilities Maintenance" side panel and the caption bar
-     (title plus the "v" menu) for a utility. What the menu items do is
+     (title plus the "⋯" menu) for a utility. What the menu items do is
      in utilitiesActions.js.
 
    Architectural rules:

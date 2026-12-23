@@ -8,7 +8,7 @@
        RIGHT:  Prev | Next | (extra buttons) | v(menu)
 
    Behavior:
-     • "v" ALWAYS exists
+     • "⋯" ALWAYS exists
      • If menuManager reports zero actions → v-button disabled
      • Title remains left-aligned, flexible width
      • Button cluster right-aligned
@@ -161,7 +161,9 @@ export function setCaptionBar(config) {
   // Menu button (always exists)
   // ----------------------------------------------------------
   const bMenu = document.createElement("button");
-  bMenu.textContent = "v";
+  bMenu.textContent = "\u22EF";                    // ⋯ (Barry, 23 December; it was the letter v)
+  bMenu.className = "caption-menu-button";
+  bMenu.title = "Menu";
   btnRow.appendChild(bMenu);
 
   if (typeof onMenu === "function") {
