@@ -4,6 +4,11 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 542
+
+- The Look settings (Quiet colours, Flat tabs) and `css/look.css` are removed: colours and tabs are as before Build 541.
+- Category cards are as before Build 541: framed, coloured header, 50 pixel thumbnails.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 541
 
 - Utilities > Settings has a Look group: Quiet colours and Flat tabs, both on. Unticking either gives back the earlier look (`css/look.css`, `ui/settings.js`).

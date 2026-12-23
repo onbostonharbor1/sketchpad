@@ -1468,7 +1468,7 @@ await page.waitForTimeout(900);
 await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
 await page.waitForTimeout(700);
 let ti = await catInfo();
-if (ti.pictures < 3 || ti.firstWidth !== "64px" || !ti.firstTitle) problems.push("[thumbnails] Patterns list with pictures on: " + JSON.stringify(ti));
+if (ti.pictures < 3 || ti.firstWidth !== "50px" || !ti.firstTitle) problems.push("[thumbnails] Patterns list with pictures on: " + JSON.stringify(ti));
 
 await page.click("#utilities-tab");
 await page.waitForTimeout(900);

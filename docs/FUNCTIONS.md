@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1320 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1319 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -47,8 +47,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `applyFrameSlide` | ui/figures/figureFrameSlide.js:100 | After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t... |
 | `applyMacro` | ui/controls/builders/conventions.js:94 | lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table. |
 | `applyMap` | draw/drawTransform.js:271 | a canvas point through a map. |
-| `applyObjectDefaults` | ui/settings.js:193 | a new object's parameters with the "New objects" settings that are set laid over them. |
-| `applyOne` | ui/settings.js:215 | copies a setting into the object that uses it, if it has an apply. |
+| `applyObjectDefaults` | ui/settings.js:178 | a new object's parameters with the "New objects" settings that are set laid over them. |
+| `applyOne` | ui/settings.js:200 | copies a setting into the object that uses it, if it has an apply. |
 | `applySliders` | drawRegistry/shapes/polygon.js:60 | Rotate, Scale, Move X and Move Y (19 December). |
 | `applyTheme` | ui/setUI.js:83 | sets the page's colour theme for the tab. |
 | `applyTransform` | draw/drawTransform.js:109 | Object space to canvas space: turn about the object-space origin (0, 0) by t.angle, then shift by (t.tx, t.ty). |
@@ -152,7 +152,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `centreOfLayers` | ui/figures/figureCentroid.js:352 | the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it). |
 | `centroidHit` | ui/figures/figureCentroid.js:400 | True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected. |
 | `changeLine` | draw/drawRegular.js:128 | an arm with points removed: truncate drops points from the start, shorten from the end, always leaving at least two. |
-| `changeSetting` | ui/settings.js:252 | one setting set, the file written, applied at once. |
+| `changeSetting` | ui/settings.js:237 | one setting set, the file written, applied at once. |
 | `check` | node/checkGuide.mjs:57 | the differences, one sentence each. |
 | `checkClock` | draw/drawState.js:191 | throws if the drawing has run past its deadline. |
 | `checkDepth` | ui/figures/figureModel.js:290 | throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure. |
@@ -444,7 +444,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `fittedScale` | ui/canvasView.js:64 | the scale at which the whole canvas fits in the space shown for it (never above 1). |
 | `fittedToCanvas` | draw/fourierCurves.js:121 | the points scaled and moved by fitFor. |
 | `fitView` | ui/canvasView.js:139 | back to the fitted size, not moved. |
-| `flatten` | ui/settings.js:305 | the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }. |
+| `flatten` | ui/settings.js:290 | the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }. |
 | `flushDebugLog` | ui/debugLog.js:51 | send accumulated diagnostic messages to the log writer. |
 | `followAnchorPair` | ui/figures/figureWeldMove.js:410 | a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap). |
 | `followOrStop` | ui/figures/figureWeldMove.js:701 | the change has been made; the welds follow. |
@@ -643,7 +643,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `loadScriptModuleFromText` | ui/scriptRunner.js:180 | Loads script text as a module, as if it were the file at path. |
 | `loadSecondary` | ui/draw/secondaryObjects.js:96 | Fetches the JSON content of a secondary object. |
 | `loadSecondaryObjectInTab` | ui/draw/drawNav.js:386 | reads one saved setting and opens it in a subtab as a copy of its object with those settings. |
-| `loadSettings` | ui/settings.js:224 | reads utilities/settings.json (Node service) into uiState.settings and applies them. |
+| `loadSettings` | ui/settings.js:209 | reads utilities/settings.json (Node service) into uiState.settings and applies them. |
 | `loadTemplateCatalog` | ui/figures/figureTemplateCatalog.js:61 | [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs). |
 | `loadThumbnailSettings` | ui/thumbnailSettings.js:45 | Called once when this file loads (below). |
 | `logState` | ui/figures/figureWeldMove.js:60 | the layers and the weld points, for the Log checkbox (ui/debugLog.js). |
@@ -939,7 +939,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `resetGalleryState` | ui/gallery/galleryState.js:70 | forgets the area, category, list and position. |
 | `resetHomeState` | ui/home/homeState.js:53 | NOTE: homeResultsRenderToken is intentionally NOT reset to 0 here -- resetting it could cause a stale in-flight render from the previous session to match the... |
 | `resetPatternsState` | ui/patterns/patternsState.js:59 | Reset (used by init) |
-| `resetSetting` | ui/settings.js:261 | back to the default; the setting leaves the file. |
+| `resetSetting` | ui/settings.js:246 | back to the default; the setting leaves the file. |
 | `resetUtilitiesState` | ui/utilities/utilitiesState.js:67 | NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible. |
 | `resolveInside` | node/safePaths.mjs:88 | Joins rootAbs and a relative path from the caller. |
 | `resolveManifestPathAllowed` | node/manifestRequests.mjs:344 | DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots. |
@@ -988,7 +988,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `saveFigureTab` | ui/figures/figuresSave.js:78 | Save. |
 | `saveFigureTo` | ui/figures/figuresSave.js:101 | one save into a library, asking before a file of that name is replaced. |
 | `saveHelpFile` | ui/helpEditor.js:264 | Writes Help HTML via Node dispatch: request: "writeHelpFile" payload: { helpPath, html } |
-| `saveMacro` | ui/settings.js:270 | changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file. |
+| `saveMacro` | ui/settings.js:255 | changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file. |
 | `saveNailImage` | ui/figures/figureImage.js:288 | downloads the picture as <figure name>.png. |
 | `saveSecondary` | ui/draw/secondaryObjects.js:20 | Persists a secondary object configuration + thumbnail. |
 | `saveSecondaryObject` | node/secondaryRequests.mjs:26 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject... |
@@ -1060,7 +1060,6 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setIdsWithSecondaries` | ui/draw/drawTabState.js:43 | Setter |
 | `setInstrumenting` | ui/instrument.js:64 | turns timing on or off. |
 | `setLayerVisible` | ui/figures/figureLayers.js:707 | The Show checkbox in the caption bar. |
-| `setLook` | ui/settings.js:184 | puts one of the look classes (css/look.css) on the page's body, or takes it off. |
 | `setNotInFigures` | ui/draw/drawNotes.js:49 | ticks or unticks "Do not use in Figures" for one object. |
 | `setNumberControl` | ui/controls/widgets/numberWidget.js:37 | A Number control: a number box bound to its parameter. |
 | `setPatternsCaption` | ui/patterns/patternsCommands.js:57 | Title rule: "{category}: {title}" |
@@ -1078,7 +1077,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setThumbnailGridControl` | ui/controls/widgets/thumbnailWidget.js:11 | a grid of small pictures, one per option; clicking one chooses it. |
 | `setThumbnailSize` | ui/thumbnailSettings.js:78 | Returns the size actually set (clamped and rounded). |
 | `setThumbnailsOn` | ui/thumbnailSettings.js:70 | turns pictures in the category lists on or off. |
-| `setting` | ui/settings.js:206 | the value now: the file's if it has one, else the default. |
+| `setting` | ui/settings.js:191 | the value now: the file's if it has one, else the default. |
 | `settingRow` | ui/utilities/utilitiesSettings.js:99 | one table row: name, value box, unit and default, Reset, note. |
 | `settle` | ui/figures/figureWeldMove.js:520 | after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header). |
 | `settleAndRecord` | ui/figures/figureWeldMove.js:623 | settle, and return the weld keys that this change broke (not broken before it). |
@@ -1311,7 +1310,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wrappedArm` | draw/drawRegular.js:214 | steps+1 nodes of a ring from startIndex, wrapping past the last node to the first. |
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |
 | `writeFigureThumbnail` | ui/figures/figuresSave.js:244 | After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE. |
-| `writeFile` | ui/settings.js:282 | the changed settings, grouped as on the page, to utilities/settings.json. |
+| `writeFile` | ui/settings.js:267 | the changed settings, grouped as on the page, to utilities/settings.json. |
 | `writeFileAtomicSync` | node/serviceFileHelpers.mjs:48 | Writes to a temporary file in the same folder, then renames it over the real file. |
 | `writeGalleryPatternPng` | node/writerRequests.mjs:361 | TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into: |
 | `writeHelpFile` | node/writerRequests.mjs:279 | TASK: writeHelpFile  (CREATE OR OVERWRITE) DESCRIPTION Writes Help HTML back to disk. |

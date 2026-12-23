@@ -1808,16 +1808,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/settings.js
 
-- `setLook` (line 184): puts one of the look classes (css/look.css) on the page's body, or takes it off.
-- `applyObjectDefaults` (line 193): a new object's parameters with the "New objects" settings that are set laid over them.
-- `setting` (line 206): the value now: the file's if it has one, else the default.
-- `applyOne` (line 215): copies a setting into the object that uses it, if it has an apply.
-- `loadSettings` (line 224): reads utilities/settings.json (Node service) into uiState.settings and applies them.
-- `changeSetting` (line 252): one setting set, the file written, applied at once.
-- `resetSetting` (line 261): back to the default; the setting leaves the file.
-- `saveMacro` (line 270): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
-- `writeFile` (line 282): the changed settings, grouped as on the page, to utilities/settings.json.
-- `flatten` (line 305): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
+- `applyObjectDefaults` (line 178): a new object's parameters with the "New objects" settings that are set laid over them.
+- `setting` (line 191): the value now: the file's if it has one, else the default.
+- `applyOne` (line 200): copies a setting into the object that uses it, if it has an apply.
+- `loadSettings` (line 209): reads utilities/settings.json (Node service) into uiState.settings and applies them.
+- `changeSetting` (line 237): one setting set, the file written, applied at once.
+- `resetSetting` (line 246): back to the default; the setting leaves the file.
+- `saveMacro` (line 255): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
+- `writeFile` (line 267): the changed settings, grouped as on the page, to utilities/settings.json.
+- `flatten` (line 290): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
 
 ## ui/thumbnailAuto.js
 

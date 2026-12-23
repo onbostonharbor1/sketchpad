@@ -459,7 +459,7 @@ function buildCategoryFrameElement(title, count) {
   const header = document.createElement("div");
   header.className = "category-header";
 
-  const safeTitle = (title || "").replaceAll("_", " ");   // a folder name, shown as words
+  const safeTitle = title || "";
   const safeCount =
     typeof count === "number" ? ` (${count})` : "";
 
