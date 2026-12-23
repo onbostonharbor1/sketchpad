@@ -1,0 +1,102 @@
+/* css/look.css
+   ============================================================
+   The two looks that can be switched (Barry, 23 December)
+   ============================================================
+   Utilities > Settings > Look. Each setting puts a class on the
+   page's body (ui/settings.js setLook); everything here is under
+   one of those classes, so unticking a setting gives back the
+   look the other sheets draw.
+
+     body.look-quiet       Quiet colours
+     body.look-flat-tabs   Flat tabs
+
+   Loaded after keys.css (index.html).
+   ============================================================ */
+
+
+/* ============================================================
+   Quiet colours: white and light grey chrome; the tab's colour
+   (--theme-base) stays as the accent.
+   ============================================================ */
+
+body.look-quiet #control,
+body.look-quiet #action { background: #f6f7f8; }
+body.look-quiet #control { border-right: 1px solid #e2e5e8; }
+
+body.look-quiet #figure-sidebar { background: #fafbfc; }
+
+/* Buttons: grey ink; a pressed or chosen one takes a tint of the tab's colour */
+body.look-quiet :is(button, .cmdButton, .ctrl-button, .figure-layer-row):where(:not(#tabs *, #subtabs *, [role=tab], .nav-link)) {
+  --ink: #6b7680;
+}
+body.look-quiet :is(button, .figure-layer-row):where(:not(#tabs *, #subtabs *, [role=tab], .nav-link)):is(.active, [aria-pressed=true], [aria-selected=true]) {
+  --ink: var(--theme-base, #607888);
+}
+
+body.look-quiet #action input[type="range"],
+body.look-quiet #action input[type="checkbox"],
+body.look-quiet #figureShowGroup input { accent-color: var(--theme-base); }
+
+body.look-quiet #action .draw-controls .ctrl-tab { border-color: #d5dade; }
+
+/* Category cards and Settings groups: a dark heading over a thin coloured line, no coloured fill */
+body.look-quiet .category-header,
+body.look-quiet .settingsSection summary {
+  background: none;
+  color: #222;
+  border-bottom: 2px solid var(--theme-base);
+}
+body.look-quiet .settingsSection { border: 1px solid #e2e5e8; box-shadow: none; }
+
+
+/* ============================================================
+   Flat tabs: words with a line under the chosen one.
+   !important is needed where themes.css colours a tab by its id
+   and tabs.css shades the subtabs by their position.
+   ============================================================ */
+
+body.look-flat-tabs ul#mainTabs.nav-tabs {
+  margin-top: 0;
+  border-bottom: 1px solid #e2e5e8;
+}
+body.look-flat-tabs ul#mainTabs.nav-tabs::after { display: none; }
+
+body.look-flat-tabs ul#mainTabs.nav-tabs .nav-link,
+body.look-flat-tabs #subtabs .nav-link {
+  height: 32px;
+  margin: 0 2px 0 0;
+  padding: 4px 16px;
+  background: none !important;
+  color: #4a5258 !important;
+  font-weight: 500;
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+body.look-flat-tabs ul#mainTabs.nav-tabs .nav-link::after { display: none; }
+
+body.look-flat-tabs ul#mainTabs.nav-tabs .nav-link:hover,
+body.look-flat-tabs #subtabs .nav-link:hover { color: #000 !important; }
+
+/* Each main tab keeps its own colour under it when chosen; a subtab takes its tab's */
+body.look-flat-tabs ul#mainTabs.nav-tabs .nav-link.active {
+  color: #000 !important;
+  font-weight: 700;
+  border-bottom-color: var(--tab-base) !important;
+}
+body.look-flat-tabs #subtabs .nav-link.active {
+  color: #000 !important;
+  font-weight: 700;
+  border-bottom-color: var(--theme-base) !important;
+}
+body.look-flat-tabs :is(.draw-subtabs, .gallery-subtabs, .home-subtabs, .utilities-subtabs, .patterns-subtabs, .figure-subtabs)::after {
+  height: 1px;
+  background: #e2e5e8;
+}
+
+body.look-flat-tabs #subtabs .tab-close { color: #6b7680; }
+body.look-flat-tabs #subtabs .tab-close:hover { color: #c00; }

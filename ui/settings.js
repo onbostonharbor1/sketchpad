@@ -49,6 +49,15 @@ import { applyMacro, macros, factory, CONVENTIONS } from "./controls/builders/co
 /* The table. kind: "number", "boolean", "text" (a colour), or "optional"
    (a number that may be left empty: then each object keeps its own). */
 export const SETTINGS = [
+  // The look (Barry, 23 December): each is a class on the page's body, styled in css/look.css. Untick to go back.
+  { group: "Look", items: [
+    { key: "quietColors", help: "On: the left column, buttons and frames are white and light grey, and each tab's colour is only an accent. Off: the tinted look.",
+      label: "Quiet colours", kind: "boolean", default: true,
+      apply: (on) => { setLook("look-quiet", on); } },
+    { key: "flatTabs", help: "On: the tabs and subtabs are plain words with a line under the chosen one. Off: the folder-shaped tabs.",
+      label: "Flat tabs", kind: "boolean", default: true,
+      apply: (on) => { setLook("look-flat-tabs", on); } }
+  ]},
   { group: "Drawing", items: [
     { key: "timeLimit", help: "A drawing that runs longer than this stops, with \"Drawing stopped\" in the error bar. The clock is checked at each line, arc and stroke, so a long calculation with no drawing can still hold the page up.",
       label: "Drawing time limit", kind: "number", default: 2, min: 0.5, max: 30, step: 0.5, unit: "s",
@@ -169,6 +178,12 @@ const BY_KEY = new Map(SETTINGS.flatMap((g) => g.items).map((s) => [s.key, s]));
 
 /* The parameter names a "New objects" setting can set, with its key. */
 export const objectDefaultKeys = SETTINGS.flatMap((g) => g.items).filter((s) => s.param).map((s) => ({ key: s.key, param: s.param }));
+
+
+/* setLook: puts one of the look classes (css/look.css) on the page's body, or takes it off. */
+function setLook(className, on) {
+  document.body.classList.toggle(className, !!on);
+} // end setLook
 
 
 /* applyObjectDefaults: a new object's parameters with the "New objects"
