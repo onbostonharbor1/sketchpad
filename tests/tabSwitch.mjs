@@ -199,7 +199,7 @@ await page.waitForTimeout(800);
 const before = await snapshot("figures");
 if (!/Untitled 1/.test(before.subtabs)) problems.push(`[figures create] subtabs: ${before.subtabs}`);
 // The Line and Parabola keys are pictures since Build 503: found by their ids, not their text.
-if (!/^Untitled 1 .*v$/.test(before.caption)) problems.push(`[figures create] caption: ${before.caption}`);
+if (!/^Untitled 1 .*⋯$/.test(before.caption)) problems.push(`[figures create] caption: ${before.caption}`);
 const captionKeys = await page.evaluate(() => ["figureInsert_drawLine", "figureInsert_parabola"]
   .map((id) => !!document.querySelector("#caption #" + id)));
 if (captionKeys.join() !== "true,true") problems.push("[figures create] the Line and Parabola keys are not in the caption: " + captionKeys);
@@ -1468,7 +1468,7 @@ await page.waitForTimeout(900);
 await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
 await page.waitForTimeout(700);
 let ti = await catInfo();
-if (ti.pictures < 3 || ti.firstWidth !== "50px" || !ti.firstTitle) problems.push("[thumbnails] Patterns list with pictures on: " + JSON.stringify(ti));
+if (ti.pictures < 3 || ti.firstWidth !== "64px" || !ti.firstTitle) problems.push("[thumbnails] Patterns list with pictures on: " + JSON.stringify(ti));
 
 await page.click("#utilities-tab");
 await page.waitForTimeout(900);
