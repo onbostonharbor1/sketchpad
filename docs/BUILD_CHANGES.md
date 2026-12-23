@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 537
+
+- Tests brought up to date (tests only): `test:503` counts only wedge layers (the radial guide of Build 524 is not a wedge), chooses the group row before changing a wedge family (Builds 525 and 531), and `test:errors` expects 24 tutorials.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 536
 
 - `draw/shapers.js` gains pure variation shapers: `wavedRadial`, `wavedAlong`, `smoothNoised` and `shaken` (all seeded, none called yet) and the nail-spacing pair `spacedAtLeast` and `closePairs`; 11 new tests in `npm run test:shapers`.

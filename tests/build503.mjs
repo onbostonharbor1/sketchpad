@@ -124,9 +124,10 @@ try {
       breakApartLayer(tabId);
       const after = nailPlaces();
 
-      const wedges = tabState.figure.layers.slice(1);
+      const wedges = tabState.figure.layers.slice(1).filter((layer) => layer.wedge);     // not the radial guide (Build 524)
       if (!wedges.length) return { problem: "no wedges" };
       wedges[0].transform.tx += 30;                     // one wedge moved on its own
+      tabState.groupLayers = wedges.map((layer) => tabState.figure.layers.indexOf(layer));     // the group row has chosen every wedge (Build 525)
       const controls = sealedControlsInfo(tabId, 1);
       Object.assign(controls.parameters, { color: "#123456", steps: 14, lineWidth: 1.25, scale: 150 });
       controls.redrawHandler();
@@ -188,7 +189,7 @@ try {
     document.querySelector('[aria-label="Names"]').click();
     insertLayer(tabId, "circularParabola");
     breakApartLayer(tabId);
-    const secondWedge = tabState.figure.layers.at(-1);
+    const secondWedge = tabState.figure.layers.filter((l) => l.wedge).at(-1);     // the last layer is now the radial guide
     return { first: firstWedge.group, second: secondWedge.group };
   });
   assert.ok(groups.first > 0 && groups.first < groups.second, JSON.stringify(groups));

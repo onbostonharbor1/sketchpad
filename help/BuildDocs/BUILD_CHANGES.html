@@ -9,6 +9,8 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.md by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-23 · chatgpt/sketchpad-improvements · Build 537</h2>
+<ul><li>Tests brought up to date (tests only): <code>test:503</code> counts only wedge layers (the radial guide of Build 524 is not a wedge), chooses the group row before changing a wedge family (Builds 525 and 531), and <code>test:errors</code> expects 24 tutorials.</li></ul>
 <h2>2026-12-23 · chatgpt/sketchpad-improvements · Build 536</h2>
 <ul><li><code>draw/shapers.js</code> gains pure variation shapers: <code>wavedRadial</code>, <code>wavedAlong</code>, <code>smoothNoised</code> and <code>shaken</code> (all seeded, none called yet) and the nail-spacing pair <code>spacedAtLeast</code> and <code>closePairs</code>; 11 new tests in <code>npm run test:shapers</code>.</li><li>The seeded random generator <code>makeRandom</code> now lives in <code>draw/shapers.js</code>; <code>draw/createNodes.js</code> imports it (same numbers, Jitter draws as before).</li><li>Help: new subsystem topic "Variation filters, spacing and recipes", new Tutorial 24 "Variation and spacing", Tutorial 17 gains 17.9 on the three logs and which call to use, and the shapers topic and Tutorial 21 list the new functions and test count.</li></ul>
 <h2>2026-12-23 · chatgpt/sketchpad-improvements · Build 535</h2>
