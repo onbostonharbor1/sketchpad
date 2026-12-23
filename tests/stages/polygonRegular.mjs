@@ -72,6 +72,7 @@ export async function run({ page, problems, newFigure }) {
     say("a ticked Regular drag did not translate every corner the same way: dx " + JSON.stringify(dxs) + " dy " + JSON.stringify(dys) + " (a)");
 
   // b: untick Regular, then drag a corner: that corner alone moves.
+  await page.click("#action .ctrl-tab[data-tab=shape]");   // Regular is the object's own control (Build 539)
   await page.uncheck("input[id$='-regular']");
   await page.waitForTimeout(300);
   const beforeB = await corners();
@@ -86,6 +87,8 @@ export async function run({ page, problems, newFigure }) {
   }));
   if (greyed.sides !== true) say("Sides is not greyed while Regular is unticked (b)");
   if (greyed.regular !== true) say("Regular is not greyed after an unticked drag moved a corner (b)");
+
+  await page.click("#action .ctrl-tab[data-tab=standard]");   // the chosen tab is kept: put it back
 
   for (const i of issues) problems.push("[polygonRegular] " + i);
 }

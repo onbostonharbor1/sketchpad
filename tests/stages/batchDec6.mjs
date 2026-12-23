@@ -138,6 +138,7 @@ export async function run({ page, problems, newFigure }) {
     for (let i = 0; i < d.length; i += 97) sum += d[i];
     return sum;
   });
+  await page.click("#action .ctrl-tab[data-tab=shape]");   // Chord len is the object's own control (Build 539)
   const flat = await pixels();
   await slide("tab-draw-chordLength", 30);
   if ((await pixels()) === flat) say("S34: Chord len 30 drew the same as 20");
@@ -151,6 +152,8 @@ export async function run({ page, problems, newFigure }) {
   if (Number(shown) !== 20) say("S34: after undo the slider shows " + shown);
   await page.keyboard.press("Control+y"); await page.waitForTimeout(400);
   if (Number(await smoothNow()) !== 30) say("S34: Ctrl+Y did not redo the Draw slider: " + await smoothNow());
+
+  await page.click("#action .ctrl-tab[data-tab=standard]");   // the chosen tab is kept: put it back
 
   // A handle drag in Draw (a Parabola) is one step; the caption menu has Undo and Redo.
   await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
