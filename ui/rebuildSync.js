@@ -8,6 +8,7 @@
 import { manifest } from "./manifest.js";
 import { nodeRebuildAndValidateManifests } from "./nodeLayer.js";
 import { uiState } from "/ui/uiState.js";
+import { reportError } from "/ui/errorReport.js";
 
 /**
  * Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs.
@@ -47,7 +48,7 @@ export async function rebuildAllManifests() {
   try {
     report = await nodeRebuildAndValidateManifests();
   } catch (err) {
-    console.error("rebuildAllManifests: the rebuild did not run:", err);
+    reportError("The lists of saved items were not rebuilt", err);
   }
 
   await syncSystemStateAfterRebuild();

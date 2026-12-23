@@ -4,6 +4,15 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 535
+
+- Help tutorials: a `code` name that is a function or file shows its place and comment in a popup on hover, focus or tap; each "Read" part folds behind a `?` button (`help/helpTips.js`, `help/tips.json` made by `node/makeHelpTips.mjs` inside `npm run help:builddocs`).
+- Tutorial 5 rewritten in full: arming, the hooks and their order, one drag step by step, the three coordinate spaces, the Figures hand-over, and the surprises.
+- Failures that only went to the console now reach the error bar: start-up steps, pattern thumbnails, Draw tab close, rebuild of the lists. Cache and tab-close chatter moved to the debug trace.
+- The Node service prints a line in its own window when a request fails with a 5xx status.
+- Start-up time is not logged under test automation; the debug trace records reset, archive, template insert and saved-figure insert in Figures.
+- `npm run test:node` lists every request name again (`removeMissingManifestEntries` was missing).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 534
 
 - Spread no longer snaps back after a Spread handle is dragged: the layer panel is rebuilt when the drag ends, so the slider starts from where the wedges are (`figurePointer.js`).

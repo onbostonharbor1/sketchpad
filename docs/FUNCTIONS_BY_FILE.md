@@ -454,6 +454,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pagesIn` (line 30): the .html files of a help folder, each { file, title }, A to Z by title.
 - `bodyOf` (line 41): the inside of a page's body element.
 
+## node/makeHelpTips.mjs
+
+- `readRows` (line 20): the table rows of docs/FUNCTIONS.md as { name, where, what }.
+- `buildTips` (line 31): one entry per name; { places: [{ where, what }] }.
+
 ## node/manifestRequests.mjs
 
 - `editManifestEntry` (line 40): Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",
@@ -514,9 +519,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `startServer` (line 126): DESCRIPTION Creates and starts the HTTP server.
 - `handleRequest` (line 162): DESCRIPTION Main HTTP router.
 - `handleDispatch` (line 208): DESCRIPTION Reads JSON request body, calls dispatchService(), and returns the result as JSON.
-- `readJsonBody` (line 263): DESCRIPTION Reads the entire request body and parses it as JSON.
-- `sendJson` (line 308): DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.
-- `sendCorsPreflight` (line 331): DESCRIPTION Responds to browser CORS preflight for POST /dispatch.
+- `readJsonBody` (line 268): DESCRIPTION Reads the entire request body and parses it as JSON.
+- `sendJson` (line 313): DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.
+- `sendCorsPreflight` (line 336): DESCRIPTION Responds to browser CORS preflight for POST /dispatch.
 
 ## node/sketchpadService.mjs
 
@@ -752,16 +757,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawNav.js
 
-- `setDrawSubtabs` (line 68): builds the Draw subtab bar: Categories, then a subtab for each open object.
-- `addDrawSubtab` (line 101): opens an object in its own subtab (or switches to it if already open) and draws it.
-- `deleteTab` (line 181): closes an object's subtab and shows its neighbour.
-- `switchTab` (line 203): makes a subtab the active one and draws what it holds.
-- `markTabDirty` (line 244): marks a subtab as changed since it was opened (a mark on its label).
-- `markTabClean` (line 264): clears a subtab's changed mark.
-- `validateOpenSecondaryTabs` (line 282): closes any open saved-settings subtab whose file has gone (archived or deleted).
-- `updateSecondariesDiscovery` (line 329): asks the service which objects have saved settings, so their category entries can say so.
-- `showSecondaryOffcanvas` (line 345): the side panel listing an object's saved settings; choosing one opens it.
-- `loadSecondaryObjectInTab` (line 384): reads one saved setting and opens it in a subtab as a copy of its object with those settings.
+- `setDrawSubtabs` (line 70): builds the Draw subtab bar: Categories, then a subtab for each open object.
+- `addDrawSubtab` (line 103): opens an object in its own subtab (or switches to it if already open) and draws it.
+- `deleteTab` (line 183): closes an object's subtab and shows its neighbour.
+- `switchTab` (line 205): makes a subtab the active one and draws what it holds.
+- `markTabDirty` (line 246): marks a subtab as changed since it was opened (a mark on its label).
+- `markTabClean` (line 266): clears a subtab's changed mark.
+- `validateOpenSecondaryTabs` (line 284): closes any open saved-settings subtab whose file has gone (archived or deleted).
+- `updateSecondariesDiscovery` (line 331): asks the service which objects have saved settings, so their category entries can say so.
+- `showSecondaryOffcanvas` (line 347): the side panel listing an object's saved settings; choosing one opens it.
+- `loadSecondaryObjectInTab` (line 386): reads one saved setting and opens it in a subtab as a copy of its object with those settings.
 
 ## ui/draw/drawNotes.js
 
@@ -963,9 +968,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureInsertFigure.js
 
-- `openInsertFigure` (line 32): the Insert Figure side panel.
-- `savedFigureGroups` (line 63): the saved figures by category, from the figures manifests: [ { category, figures: [ { title, path, category } ] }, ...
-- `insertSavedFigure` (line 84): fetches a saved figure file and inserts a copy of it as a container.
+- `openInsertFigure` (line 33): the Insert Figure side panel.
+- `savedFigureGroups` (line 64): the saved figures by category, from the figures manifests: [ { category, figures: [ { title, path, category } ] }, ...
+- `insertSavedFigure` (line 85): fetches a saved figure file and inserts a copy of it as a container.
 
 ## ui/figures/figureInsertPanel.js
 
@@ -1173,10 +1178,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureTemplateCatalog.js
 
-- `loadTemplateCatalog` (line 60): [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
-- `saveAsTemplate` (line 83): Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.
-- `insertCatalogTemplate` (line 106): Copies the template's layers, points and welds into the figure as one template group (see the header).
-- `canInsertLayer` (line 198): true when a saved template's layer can be inserted here: a container with its figure in it, or an object the registry has (guides and artifacts are registere...
+- `loadTemplateCatalog` (line 61): [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
+- `saveAsTemplate` (line 84): Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.
+- `insertCatalogTemplate` (line 107): Copies the template's layers, points and welds into the figure as one template group (see the header).
+- `canInsertLayer` (line 200): true when a saved template's layer can be inserted here: a container with its figure in it, or an object the registry has (guides and artifacts are registere...
 
 ## ui/figures/figureTemplatePanel.js
 
@@ -1365,7 +1370,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `isSavedFigure` (line 383): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
 - `copyFigureTab` (line 395): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...
 - `resetFigureTab` (line 427): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
-- `archiveFigureTab` (line 469): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
+- `archiveFigureTab` (line 470): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
 
 ## ui/figures/figuresState.js
 
@@ -1670,8 +1675,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/patterns/patternCategories.js
 
-- `drawCategories` (line 29): the distinct, non-empty category names of the draw registry's objects, in the order they first appear.
-- `ensurePatternCategoriesForDraw` (line 42): asks the Node service to make the Patterns folders Draw's categories need.
+- `drawCategories` (line 30): the distinct, non-empty category names of the draw registry's objects, in the order they first appear.
+- `ensurePatternCategoriesForDraw` (line 43): asks the Node service to make the Patterns folders Draw's categories need.
 
 ## ui/patterns/patterns.js
 
@@ -1682,10 +1687,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/patterns/patternsActions.js
 
-- `createPatternThumbnail` (line 29): saves the canvas as the pattern's thumbnail picture.
-- `archivePatternsItem` (line 63): moves the pattern shown to its archive folder, after asking, and shows the next one.
-- `showPatternScript` (line 124): shows the pattern script's source text.
-- `editPatternsManifestItem` (line 135): opens Edit Manifest for the pattern shown (title, status).
+- `createPatternThumbnail` (line 30): saves the canvas as the pattern's thumbnail picture.
+- `archivePatternsItem` (line 64): moves the pattern shown to its archive folder, after asking, and shows the next one.
+- `showPatternScript` (line 125): shows the pattern script's source text.
+- `editPatternsManifestItem` (line 136): opens Edit Manifest for the pattern shown (title, status).
 
 ## ui/patterns/patternsCommands.js
 
@@ -1717,9 +1722,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/rebuildSync.js
 
-- `syncSystemStateAfterRebuild` (line 16): Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs.
-- `rebuildAllManifests` (line 44): The complete rebuild (Barry's rule): after anything changes a manifest -- Edit Manifest, Archive, saving a figure, Create Pattern, Create Gallery PNG -- the ...
-- `formatRebuildReportShared` (line 59): a rebuild's report as text for the panel: problems first, then what was added.
+- `syncSystemStateAfterRebuild` (line 17): Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs.
+- `rebuildAllManifests` (line 45): The complete rebuild (Barry's rule): after anything changes a manifest -- Edit Manifest, Archive, saving a figure, Create Pattern, Create Gallery PNG -- the ...
+- `formatRebuildReportShared` (line 60): a rebuild's report as text for the panel: problems first, then what was added.
 
 ## ui/registryCheck.js
 

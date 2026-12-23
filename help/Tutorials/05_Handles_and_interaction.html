@@ -10,53 +10,167 @@
 <body>
 
 <h1>Tutorial 5: Handles and interaction</h1>
-<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; revised 4 December 2026. Files and functions are named rather than
+<p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a; rewritten in full 23 December 2026 on chatgpt/sketchpad-improvements. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
 function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
-<p>Handles are the red dots you drag. One controller, the interactor, owns the mouse on the canvas for one armed object at a
-time. This tutorial follows a drag from the mouse to the redraw, the arrow-key nudge, handles under a figure layer's
-transform, and how objects react.</p>
+<p>Handles are the red dots you drag. One file, ui/interactor.js (about 400 lines), owns the mouse and the arrow keys for the handles of
+<b>one object at a time</b>. It knows nothing about figures, welds or undo. Everything special that Figures does (welding, snapping,
+undo steps, the layer transform) is handed to it as small functions, called <b>hooks</b>, which the object carries. This tutorial first shows
+the whole picture, then follows one drag from the press to the redraw, then lists every hook and who supplies it.</p>
 <ul>
-<li>5.1 The interactor: arming, hit testing, dragging</li>
-<li>5.2 Nudging with the arrow keys</li>
-<li>5.3 Handles under a layer transform</li>
-<li>5.4 How objects react to a moved handle</li>
+<li>5.1 The big picture: who arms it, who feeds it, who draws what</li>
+<li>5.2 Arming and disarming: one object at a time</li>
+<li>5.3 The hooks an object can carry (the full list)</li>
+<li>5.4 A drag from press to redraw, step by step</li>
+<li>5.5 Hovering, selecting and the arrow keys</li>
+<li>5.6 Three coordinate spaces: mouse, canvas, object</li>
+<li>5.7 Figures: handing a press from one layer to another</li>
+<li>5.8 Redrawing the handles without moving them</li>
+<li>5.9 How objects react to a moved handle</li>
+<li>5.10 Things that surprise people (and where to look)</li>
 </ul>
 
-<h2>5.1 The interactor: arming, hit testing, dragging</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/interactor.js: <code>armInteractor</code>, <code>disarmInteractor</code>, <code>getCanvasCoords</code>, <code>moveHandle</code>, <code>render</code>, <code>refreshInteractor</code>.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Only one object's handles are live at a time; arming hands the interactor that object's params.points and a redraw
-function. A mouse press is turned into canvas coordinates (<code>getCanvasCoords</code>, allowing for the canvas being shown larger or
-smaller than its pixels); if it falls within the hit radius of a handle, that handle is pressed and selected. Moving the mouse
-calls <code>moveHandle(i, x, y)</code>, the single place every handle move goes through, which writes the point and asks the object to
-update and redraw. <code>render</code> draws the handles on the interaction layer. <b>Since 4 December:</b> while a handle is dragged the interactor asks the armed object's <code>snapPoint(i, place)</code> hook, if it has one, where to put it, unless Shift is held. Figures layers use it for the alignment grid (Tutorial 23). The hook's canvas, the handle layer, now sits just above its neighbouring canvases (z-index 5), so side panels and popups are above it.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoint in <code>moveHandle</code>; drag a handle on Draw &gt; Parabola.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find what disarms the interactor when a tab changes or an overlay opens.</p></div>
+<h2>5.1 The big picture: who arms it, who feeds it, who draws what</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>The header comment of ui/interactor.js; then <code>armInteractor</code> from top to bottom.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>There are three parties.</p>
+<p><b>1. The tab that owns the object</b> decides when the handles are live. It calls <code>armInteractor(object)</code> when an object that has
+<code>params.points</code> becomes the one being worked on, and <code>disarmInteractor()</code> when it stops being so. The callers are:
+Draw (drawNav.js, drawActions.js, drawCommands.js: the object of the shown subtab, only if it is <code>interactive</code>); the script runner
+(scriptRunner.js, scriptUndo.js: a gallery or utility script that sets <code>interactive: true</code> and has points); Utilities artifacts
+(utilitiesArtifacts.js: an artifact being tried out); and Figures (figureLayerPanel.js, <code>renderLayerPanel</code>: the <i>chosen</i> layer only,
+and only if it is visible, not locked and not a sealed template).</p>
+<p><b>2. The interactor</b> (this file) listens to the mouse and keyboard, finds the handle under the mouse, moves it, and draws the red dots on its
+own canvas layer, <code>"interaction"</code>, from canvasLayerManager.js. It never draws the picture itself.</p>
+<p><b>3. The object</b> supplies the points (<code>params.points</code>, plain {x, y} objects), an <code>update()</code> that turns a moved point into the object's
+other fields, and a way to redraw. In Figures each layer's object also carries the hooks of 5.3, attached once by <code>wireInstance</code> in
+ui/figures/figureLayers.js.</p>
+<p>So the dots and the drawing are on <b>different canvases</b>: the picture is drawn by the tab's redraw (drawLine and friends); the dots by the interactor.
+That is why a slider that redraws the picture must ask the interactor to redraw the dots too (5.8).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>document.querySelectorAll("canvas")</code> and look at the ids; the interaction layer is the one on top that takes the mouse.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>On the Draw tab, open Parabola, then Line. Which tab code calls <code>armInteractor</code> each time? (Find it with Ctrl+Shift+F for "armInteractor".)</p></div>
 
-<h2>5.2 Nudging with the arrow keys</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/interactor.js, the key handling around the selected handle.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A pressed handle stays selected. Arrow keys move it 1 pixel, 10 with Shift, through the same <code>moveHandle</code>, so a nudge
-behaves exactly like a tiny drag.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Click a handle and press the arrow keys; watch the readout of a slider that depends on it, if any.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where Shift changes the step to 10.</p></div>
+<h2>5.2 Arming and disarming: one object at a time</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/interactor.js: <code>armInteractor</code>, <code>disarmInteractor</code>, <code>activatePointPicker</code> (its first thirty lines and its last twenty), and the module variables <code>deactivateCurrent</code>, <code>renderCurrent</code>, <code>pressCurrent</code>, <code>clearSelCurrent</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>armInteractor(instance)</code> first calls <code>disarmInteractor()</code>, so there is never more than one armed object. If the object has no
+<code>params.points</code> it stops there (not every object has handles). Otherwise it calls <code>activatePointPicker(points, config)</code>, where config is the object's
+hooks plus an <code>onUpdate</code> function that the interactor itself builds (5.4).</p>
+<p><code>activatePointPicker</code> does four things. (a) It sizes the "interaction" canvas to the main drawing canvas, shows it and lets it take mouse events.
+(b) It creates four local variables that hold all the state of the drag: <code>draggedIndex</code> (the handle being dragged, or null), <code>hoverIndex</code> (the handle under the
+mouse), <code>selectedIndex</code> (the handle the arrow keys move) and <code>dragMoved</code> (has the pressed handle actually moved yet). (c) It attaches four listeners
+to <b>window</b>, not to the canvas: keydown, mousedown, mousemove, mouseup, all tied to one AbortController's signal. Window listeners mean a drag is not lost when the
+mouse leaves the canvas. (d) It stores four "current" functions at module level, so code outside can reach the armed picker: <code>render</code> (redraw the dots), <code>pressAt</code> (press at a
+point), and a function to clear the selection. It returns a cleanup function.</p>
+<p><code>disarmInteractor()</code> runs that cleanup: the AbortController is aborted (which removes all four listeners at once, with no bookkeeping), the dots are wiped, the canvas is hidden and
+its pointer events turned off so it cannot catch clicks or leave ghost dots. <code>render</code> also checks <code>signal.aborted</code> first, so a late call
+(a slider redraw after a tab switch) draws nothing.</p>
+<p>Who disarms: every tab switch (<code>clearDivs</code> in uiUtilities.js), overlays opening (overlay.js), leaving Draw (draw.js), Gallery and Utilities navigation, the thumbnail maker (a script
+may have armed handles), the script runner before the next script, and Figures each time the layer panel is rebuilt (the first thing <code>renderLayerPanel</code> does is
+disarm, then it re-arms the chosen layer if it qualifies).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>disarmInteractor</code>; switch tabs and read the call stack to see who called it.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Why does the interactor use one AbortController instead of calling removeEventListener four times? What would go wrong if one removal were forgotten?</p></div>
 
-<h2>5.3 Handles under a layer transform</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/drawTransform.js (<code>mapPoint</code>, <code>inverseTransform</code>, <code>applyTransform</code>); ui/interactor.js (<code>toObject</code>, <code>toCanvas</code>, settings.getTransform); ui/figures/figurePoints.js (<code>layerTransform</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>In Figures a layer can be moved and rotated, but its object still draws in its own coordinates; drawLine maps every line
-through the layer's transform. Handles must be mapped the same way: drawn at the mapped position (<code>toCanvas</code>) and, when the
-mouse moves, the canvas position mapped back into the object's coordinates (<code>toObject</code>, using <code>inverseTransform</code>). That is why a
-handle stays under the mouse even on a rotated layer. Green points and welds use the same transform (figurePoints.js).</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Figures: rotate a layer (centroid, then the box handle), then drag one of its handles.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Explain why there is no ctx.rotate anywhere: what would break in hit testing if there were?</p></div>
+<h2>5.3 The hooks an object can carry (the full list)</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>The long comment inside <code>armInteractor</code> (each hook has its own paragraph); ui/figures/figureLayers.js <code>wireInstance</code>, which supplies them in Figures; ui/draw/drawUndo.js <code>wireDrawUndo</code> and ui/scriptUndo.js, which supply <code>beforeMove</code> only.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Every hook is optional. If an object has none, the interactor simply moves points and redraws; that is all Draw and gallery scripts need. The table says what each hook is called with, when it runs, what it returns, and who supplies it.</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Hook</th><th>Called with / when</th><th>What it does or returns</th><th>Supplied by</th></tr>
+<tr><td><code>getTransform()</code></td><td>every time a handle is drawn, hit-tested or moved</td><td>returns the layer's transform {angle, tx, ty, scale?}, or nothing for the identity. Handles are stored in object space; this maps them to the canvas (5.6).</td><td>Figures (<code>wireInstance</code>)</td></tr>
+<tr><td><code>yieldTo(x, y)</code></td><td>at a press, canvas coordinates</td><td>returns true when the press belongs to the centroid (the move-and-turn diamond), which outranks a handle under it. The interactor then grabs nothing.</td><td>Figures</td></tr>
+<tr><td><code>beforeMove(i)</code></td><td>just before every move of handle i (a drag step or an arrow press)</td><td>Figures: records an undo step keyed "handle:layer:i" (so a whole drag is one step) and takes the weld snapshot and the pre-move positions. Draw and scripts: records an undo step.</td><td>Figures, Draw (<code>wireDrawUndo</code>), scripts (<code>scriptUndo</code>)</td></tr>
+<tr><td><code>placeHandle(i, x, y)</code></td><td>instead of the interactor writing the point itself</td><td>Figures: puts the handle at canvas (x, y) through the layer's one writer (<code>writeTargets</code>), or carries the whole layer if it is welded at two or more points to a frame that can move. Absent: the interactor converts (x, y) to object space and writes points[i].</td><td>Figures</td></tr>
+<tr><td><code>onUpdate()</code></td><td>after the point is written</td><td>built by the interactor itself, not by the object: calls the object's <code>update(params)</code>, refreshes greyed checkboxes, then redraws (5.4).</td><td>interactor</td></tr>
+<tr><td><code>afterMove(i)</code></td><td>after <code>onUpdate</code> has redrawn</td><td>Figures: finishes a frame slide, pivots a layer welded to a curve point, then lets welded partners follow (<code>followOrStop</code>), or puts the step back and shows a note if it cannot.</td><td>Figures</td></tr>
+<tr><td><code>snapPoint(i, mouse, {free})</code></td><td>on every mouse move while dragging, before <code>moveHandle</code></td><td>returns the canvas place to use instead of the mouse: a frame it is welded to, a template point, or the alignment grid. <code>free</code> is true while Shift is held: nothing snaps, but the weld ring is still noted. Absent: the mouse place is used.</td><td>Figures</td></tr>
+<tr><td><code>onGrab(i, {alt})</code></td><td>when a handle is pressed</td><td>Alt-press pulls a welded handle loose from its weld.</td><td>Figures</td></tr>
+<tr><td><code>onRelease(i)</code></td><td>at mouse-up, only if the handle actually moved</td><td>a handle dropped on another handle welds there (<code>weldHandleDrop</code>); clears the weld ring.</td><td>Figures</td></tr>
+<tr><td><code>redrawHandler()</code></td><td>at the end of <code>onUpdate</code></td><td>the object's own redraw (Figures: <code>redrawFigure</code>). Absent: the Draw tab's redraw, then <code>instance.draw()</code> as a last resort.</td><td>Figures; Draw tab via uiState</td></tr>
+<tr><td><code>update(params)</code>, <code>draw()</code></td><td>the object's normal methods</td><td>turn the moved points into the object's other parameters, and draw it.</td><td>the registry object</td></tr>
+</table>
+<p>Read the order of the moving ones as one line: <b>snapPoint, then beforeMove, placeHandle (or the plain write), onUpdate, afterMove</b>. On release: <b>onRelease</b>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console in Figures: <code>Object.keys(uiState.figures.tabs[uiState.figures.activeSubtab].instances[0])</code>. The hook names appear next to params and elements.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Which hooks does a gallery script get? (Hint: none, unless scriptUndo.js adds <code>beforeMove</code>.) What then happens on a drag?</p></div>
 
-<h2>5.4 How objects react to a moved handle</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Each registry object's <code>update()</code>: Line, Parabola, and the ring behaviour shared by the curves and shapes (<code>ringUpdate</code> in draw/ringShared.js).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>An object's update decides what a moved handle means. Line moves as a whole when its midpoint moves; Parabola's corner
-handles reshape its arms; ring objects move when the centre moves and resize when the size handle moves. In Figures, a welded
-handle also moves its partners (tutorial 7).</p></div>
+<h2>5.4 A drag from press to redraw, step by step</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/interactor.js: <code>handleMouseDown</code>, <code>pressAt</code>, <code>handleMouseMove</code>, <code>moveHandle</code>, <code>handleMouseUp</code>, <code>render</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p>
+<ol>
+<li><b>Mouse down.</b> <code>handleMouseDown</code> ignores any button but the left (a right-click is Figures' weld command and must never grab a handle). It converts the mouse to canvas pixels
+(<code>getCanvasCoords</code>, 5.6) and calls <code>pressAt(mouse, altKey)</code>.</li>
+<li><b>Does the centroid want it?</b> <code>pressAt</code> first asks <code>yieldTo(x, y)</code>. If true, nothing is grabbed, and any selected handle is deselected.</li>
+<li><b>Hit test.</b> For each point, in order, <code>toCanvas(points[i])</code> maps it to the canvas, and if the distance to the mouse is under <code>hitTolerance</code> (10 px; the dot is drawn 5 px) that handle wins.
+The <b>first</b> one in the list wins when two overlap. The winner becomes <code>draggedIndex</code> and <code>selectedIndex</code>, <code>dragMoved</code> is false, <code>onGrab(i, {alt})</code> runs, and the dots are drawn.
+No hit: the selection is cleared.</li>
+<li><b>Mouse move.</b> <code>handleMouseMove</code> converts the mouse again and finds the hovered handle (it also drives the orange highlight). If a handle is being dragged: <code>snapPoint</code> (if any) turns the mouse place into the place to use; then
+<code>moveHandle(draggedIndex, x, y)</code> runs; <code>dragMoved</code> becomes true.</li>
+<li><b><code>moveHandle(i, x, y)</code>, the one place a handle is ever moved</b> (by drag or by arrow key): <code>beforeMove(i)</code>; then either <code>placeHandle(i, x, y)</code> or, with no such hook,
+<code>toObject(x, y)</code> and a write to <code>points[i].x</code> and <code>.y</code>; then <code>onUpdate()</code>; then <code>afterMove(i)</code>.</li>
+<li><b><code>onUpdate()</code>:</b> only if the object is still the armed one; calls the object's <code>update(params)</code> so its fields follow the point; calls <code>refreshGreyedCheckboxes()</code> (a drag can grey a checkbox);
+then redraws by the first of: the object's <code>redrawHandler()</code>, the Draw tab's <code>redrawHandler</code> found through <code>uiState.draw</code>, or the object's own <code>draw()</code>.</li>
+<li><b>Mouse up.</b> <code>handleMouseUp</code> clears the drag state. If the handle moved, <code>onRelease(i)</code> runs; a press that never moved is a click (it only selects), so no release hook runs.</li>
+</ol></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Sources: breakpoints in <code>pressAt</code>, <code>moveHandle</code> and <code>handleMouseUp</code>; drag a handle on Draw &gt; Parabola, then on a Figures layer, and compare which hooks fire (Figures steps into <code>beforeMove</code>, <code>placeHandle</code>, <code>afterMove</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Why does <code>onUpdate</code> begin with "if (!deactivateCurrent) return"? Name a sequence of events in which a stale call would arrive after disarming.</p></div>
+
+<h2>5.5 Hovering, selecting and the arrow keys</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/interactor.js: <code>handleKeyDown</code>, <code>render</code>, <code>clearInteractorSelection</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Colours: red (idle), orange (hovered, being dragged or selected). The selected handle also has a black outer ring. A handle stays selected after the mouse is released, until a press elsewhere
+clears it. <code>handleKeyDown</code> acts only when a handle is selected, ignores keys typed into an input, select or textarea, and maps ArrowLeft/Right/Up/Down to a step of 1 pixel (10 with Shift). It does not use the
+snap hook: it finds where the handle is on the canvas (<code>toCanvas</code>), adds the step, and calls <code>moveHandle</code>. So a nudge goes through <code>beforeMove</code>, <code>placeHandle</code>, <code>onUpdate</code> and <code>afterMove</code> exactly like a tiny drag. In Figures a
+run of arrow presses on one handle shares one undo key, so one Ctrl+Z takes back the whole run.</p>
+<p>In Figures the arrow keys belong to whichever thing is selected: when a green point or a weld is selected instead of a handle, figurePointer.js calls <code>clearInteractorSelection()</code> so the keys do not move both.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Click a handle, press an arrow key, then click a slider and press the arrow key again: the key now belongs to the slider.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where Shift changes the step to 10, and what happens if you press Shift+Arrow with nothing selected.</p></div>
+
+<h2>5.6 Three coordinate spaces: mouse, canvas, object</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/interactor.js: <code>getCanvasCoords</code>, <code>toCanvas</code>, <code>toObject</code>; draw/drawTransform.js: <code>applyTransform</code>, <code>inverseTransform</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><b>Mouse space</b> is the browser's clientX/clientY. <code>getCanvasCoords</code> turns it into <b>canvas space</b> (canvas pixels): it subtracts the canvas's on-screen corner and multiplies by canvas width over displayed width (the canvas may be shown larger or smaller than its pixel size).
+<b>Object space</b> is where <code>params.points</code> are stored. On the Draw tab, object space and canvas space are the same. In Figures a layer can be moved, turned and resized (<code>layer.transform</code>); the object still draws in its own space and <code>drawLine</code>
+maps each line through the transform. So the handles must be mapped the same way: <code>toCanvas</code> (<code>applyTransform</code>) to show and hit them; <code>toObject</code> (<code>inverseTransform</code>) to store a move. Result: a handle stays under the mouse on a rotated layer.
+The code never uses ctx.rotate or ctx.translate; if it did, hit testing would have to undo the canvas's own transform, which is invisible to the interactor.</p>
+<p>If a transform cannot be reversed (a zero scale), <code>inverseTransform</code> hands the point back unchanged instead of dividing by zero (since Build 534).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Figures: rotate a layer with its centroid box, then drag one of its handles; in the Console compare <code>layer.transform</code> with <code>instance.params.points[0]</code> (object space) and the dot's place (canvas space).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Resize the browser window so the canvas is shown smaller than its pixels. Which line of <code>getCanvasCoords</code> keeps the handle under the mouse?</p></div>
+
+<h2>5.7 Figures: handing a press from one layer to another</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/figures/figurePointer.js: the mousedown listener near "A handle of another layer"; ui/interactor.js: <code>pressInteractor</code>; ui/figures/figureLayerPanel.js: <code>renderLayerPanel</code>, <code>selectLayer</code> (figureLayers.js).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Only the chosen layer is armed, but you can grab any layer's handle. figurePointer.js (a capture-phase listener, so it sees the press first) checks, in order: a weld, a green point, then <b>a handle of the chosen layer</b>
+(it does nothing; the interactor's own listener takes it), then <b>a handle of another layer</b>. In that last case it calls <code>selectLayer(tabId, other.layer)</code>, which rebuilds the layer panel, which disarms the old layer and arms the new one; then it calls
+<code>pressInteractor(x, y, alt)</code>, which calls the new armed picker's <code>pressAt</code> as if the mouse had gone down there. The mousedown event does not reach the new picker's own listener (a listener added while an event is being delivered is not called for that event, and the old picker's listeners were removed), which is why the hand-over call is needed; one motion then both
+switches the layer and starts the drag. Pale rings (other layers' handles) are drawn by figureDraw.js, not by the interactor.</p>
+<p>Hidden, locked and sealed-template layers are never armed: they have no red dots and cannot be dragged. A press near a centroid goes to the centroid first (<code>yieldTo</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>pressInteractor</code>; press a pale ring in Figures and read the stack.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Why does the hand-over call <code>pressInteractor</code> instead of letting the original mousedown do the work?</p></div>
+
+<h2>5.8 Redrawing the handles without moving them</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p><code>refreshInteractor</code> in ui/interactor.js; its callers: ui/draw/drawRunner.js, drawUndo.js, ui/figures/figureLayerPanel.js, figureSealedControls.js, figureCentroid.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>When something other than a handle drag changes where the handles are (a slider, an undo, the centroid moving a whole layer), the picture is redrawn by the tab but the dots would stay where they were. Those callers call <code>refreshInteractor()</code>, which runs the armed picker's <code>render</code>: it re-reads <code>points</code> and the transform and
+draws the dots again. If nothing is armed it does nothing.</p>
+<p>One gap to know about: <code>points</code> is the array captured when the object was armed. If code replaces <code>params.points</code> with a new array instead of changing it in place, the picker keeps drawing the old array until the object is armed again (Figures re-arms after a polygon is reformed).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Draw &gt; Parabola: drag a size slider; the handles follow. Comment out the <code>refreshInteractor</code> call in drawRunner.js to see them stay behind.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Which of the callers refreshes after an <i>undo</i>, and why must it?</p></div>
+
+<h2>5.9 How objects react to a moved handle</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Each registry object's <code>update()</code>: Line, Parabola, and the ring behaviour shared by the curves and shapes (<code>ringUpdate</code> in draw/ringShared.js); in Figures, <code>writeTargets</code> and <code>followOrStop</code> (Tutorial 7).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The interactor only moves a point. An object's <code>update()</code> decides what that means. Line moves as a whole when its midpoint moves; Parabola's corner handles reshape its arms; ring objects move when the centre moves and resize when the size handle moves; a Rectangle keeps two opposite
+corners (a and b) and rebuilds the others. In Figures a welded handle also moves its partners (<code>afterMove</code>, Tutorial 7), and a step that would pull a weld apart is put back or bent about its held end, with a note.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoints in two objects' update functions; drag each handle.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Design (on paper) what a third handle on Rose could do, and which lines of update() would change.</p></div>
 
+<h2>5.10 Things that surprise people (and where to look)</h2>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p>
+<ul>
+<li><b>No dots on a layer:</b> it is hidden, locked, a sealed template, or has no <code>params.points</code>. Check the conditions in <code>renderLayerPanel</code>.</li>
+<li><b>Dots in the wrong place after a slider:</b> a missing <code>refreshInteractor()</code> (5.8).</li>
+<li><b>A handle will not grab:</b> another layer's centroid is over it (<code>yieldTo</code>), or the click was a right-click (only the left button grabs).</li>
+<li><b>A handle jumps while dragging:</b> <code>snapPoint</code> is pulling it to a frame, a template point or the grid. Hold Shift to drag freely.</li>
+<li><b>A drag is undone in one step, but arrow presses are too:</b> both use the same undo key, "handle:layer:index" (<code>beforeMove</code>).</li>
+<li><b>Listeners are on window:</b> a click on a menu or strip that lies over the canvas rectangle can reach the interactor as well; a mouse-up lost over a native dialog leaves the drag open until the next mouse-up.</li>
+<li><b>Gallery scripts call <code>armInteractor</code> and <code>disarmInteractor</code> as bare names;</b> the file puts both on window for that reason. Code in ui/ imports them.</li>
+<li><b>The pointer-events setting:</b> the Prev/Next overlay is forced to pointer-events none when arming, so it cannot swallow a drag.</li>
+</ul></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Draw a layer, lock it, and drag its handle. Which condition stopped it, and in which function is that condition?</p></div>
+
+<script src="/help/helpTips.js" defer></script>
 </body>
 </html>

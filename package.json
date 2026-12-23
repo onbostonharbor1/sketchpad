@@ -42,7 +42,7 @@
     "test:ideabook": "node tests/ideabook.mjs",
     "test:shapers": "node --no-warnings tests/shapersConnectors.mjs",
     "dictionary": "node tests/functionDictionary.mjs",
-    "help:builddocs": "node node/copyBuildDocs.mjs",
+    "help:builddocs": "node node/copyBuildDocs.mjs && node node/makeHelpTips.mjs",
     "check:guide": "node node/checkGuide.mjs",
     "help:pdf": "node node/makeHelpPdf.mjs",
     "test:controls": "node --no-warnings tests/controlConventions.mjs",
@@ -66,7 +66,8 @@
     "test:figures-all": "npm run -s test:figures-fast && npm run -s test:figures",
     "test:registry": "node tests/testRegistry.mjs",
     "test:labels": "node tests/labelWords.mjs",
-    "test:all": "npm run -s check:imports && npm run -s check:ids && npm run -s lint:globals && npm run -s test:registry && npm run -s test:labels && npm run -s test:node && npm run -s test:scripts && npm run -s test:shapers && npm run -s test:controls && npm run -s test:intersections && npm run -s test:combinable && npm run -s test:history && npm run -s test:welds && npm run -s test:containers && npm run -s test:weld-moves && npm run -s test:figures-fast && npm run -s test:figures && npm run -s test:errors && npm run -s test:ideabook && npm run -s test:workspace && npm run -s test:503 && npm run -s test:opening && npm run -s test:recent && npm run -s test:view-weld && npm run -s test:layers && npm run -s test:tabs && npm run -s test:regression"
+    "test:all": "npm run -s check:imports && npm run -s check:ids && npm run -s lint:globals && npm run -s test:registry && npm run -s test:labels && npm run -s test:node && npm run -s test:scripts && npm run -s test:shapers && npm run -s test:controls && npm run -s test:intersections && npm run -s test:combinable && npm run -s test:history && npm run -s test:welds && npm run -s test:containers && npm run -s test:weld-moves && npm run -s test:figures-fast && npm run -s test:figures && npm run -s test:errors && npm run -s test:ideabook && npm run -s test:workspace && npm run -s test:503 && npm run -s test:opening && npm run -s test:recent && npm run -s test:view-weld && npm run -s test:layers && npm run -s test:tabs && npm run -s test:regression",
+    "help:tips": "node node/makeHelpTips.mjs"
   },
   "dependencies": {
     "jquery": "^3.7.1",

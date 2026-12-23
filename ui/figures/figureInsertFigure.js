@@ -25,6 +25,7 @@ import { manifest }                     from "/ui/manifest.js";
 import { reportError }                  from "/ui/errorReport.js";
 import { insertContainer }              from "./figureLayers.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
+import { debugLog } from "/ui/debugLog.js";
 
 /* openInsertFigure(tabId): the Insert Figure side panel. The saved figures are drawn by the
    Categories tab's own renderer (renderCategories, ui/categories.js), so the cards, pictures or
@@ -82,6 +83,7 @@ async function savedFigureGroups() {
 
 /* insertSavedFigure: fetches a saved figure file and inserts a copy of it as a container. */
 async function insertSavedFigure(tabId, category, path, title) {
+  debugLog(() => "insert saved figure " + category + "/" + path + " into " + tabId);
   let source;
   try {
     const res = await fetch("/figures/" + encodeURIComponent(category) + "/" + encodeURIComponent(path), { cache: "no-store" });
