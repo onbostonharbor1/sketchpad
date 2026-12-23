@@ -22,7 +22,7 @@
 
    Macros (Build 503): a control may say { widget: "macro", type: "steps" }
    to take the table's Steps control, with any field it gives itself
-   (label, min, max ...) laid over it. Eight of the table's controls are
+   (label, min, max ...) laid over it. Twelve of the table's controls are
    macros whose min, max, step and default Barry can change in
    Utilities > Tools > Control Macro Defaults; the changed values are kept
    in Settings (macro.<name>, ui/settings.js) and laid over the table at
@@ -58,17 +58,23 @@ export const CONVENTIONS = {
   factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2 },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5 },
   copies:     { widget: "range",  label: "Copies",     min: 1,   max: 24,  step: 1,   default: 4 },
+  // The Standard tab's move, size and turn (Barry, 23 December); an object with another range gives its own.
+  translateX: { widget: "range",  label: "Move X",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true },
+  translateY: { widget: "range",  label: "Move Y",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true },
+  scale:      { widget: "range",  label: "Scale (%)", min: 10,   max: 400, step: 1,   default: 100, roundShown: true },
+  rotate:     { widget: "range",  label: "Rotate",    min: -180, max: 180, step: 1,   default: 0 },
 };
 
 // The table as written, before any change from Settings.
 export const factory = structuredClone(CONVENTIONS);
 // The controls whose numbers Barry may change (Control Macro Defaults).
-export const macros = ["lineWidth", "steps", "color", "opacity", "rotation", "size", "shorten", "truncate"];
+export const macros = ["lineWidth", "steps", "color", "opacity", "rotation", "size", "shorten", "truncate",
+                       "translateX", "translateY", "scale", "rotate"];
 
 
 /* macroProblem: why the changed macro cannot be used, or "" when it can. A slider needs numbers, min
    below max, a step above 0 and the default between min and max; Steps must be whole and at least 1;
-   Size and Line width must stay above 0. A colour must be #rrggbb. */
+   Size, Scale and Line width must stay above 0. A colour must be #rrggbb. */
 function macroProblem(name, macro) {
   if (macro.widget !== "range") {
     return /^#[0-9a-f]{6}$/i.test(macro.default) ? "" : "The colour for " + name + " is not #rrggbb.";
@@ -77,7 +83,7 @@ function macroProblem(name, macro) {
   const numbers = [min, max, step, macro.default];
   const sound = numbers.every(Number.isFinite) && min < max && step > 0 && macro.default >= min && macro.default <= max;
   const wholeSteps = name !== "steps" || (min >= 1 && numbers.every(Number.isInteger));
-  const aboveZero  = !["size", "lineWidth"].includes(name) || min > 0;
+  const aboveZero  = !["size", "lineWidth", "scale"].includes(name) || min > 0;
   return sound && wholeSteps && aboveZero ? "" : "Check the range, step and default for " + name + ".";
 } // end macroProblem
 

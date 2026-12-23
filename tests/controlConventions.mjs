@@ -75,4 +75,15 @@ test("macro parameters reset and explicit fields take precedence", () => {
   C.applyMacro("lineWidth");
   assert.equal(C.CONVENTIONS.lineWidth.max, 3);
 });
+test("Move X, Move Y, Scale and Rotate are macros, and an object's own range wins", () => {
+  const out = C.expandSchema({
+    translateX: { widget: "macro", type: "translateX" },
+    translateY: { widget: "macro", type: "translateY" },
+    scale:      { widget: "macro", type: "scale" },
+    rotate:     { widget: "macro", type: "rotate", min: 0, max: 360, step: 5 }
+  });
+  assert.deepEqual([out.translateX.min, out.translateY.max, out.scale.default], [-600, 600, 100]);
+  assert.deepEqual([out.rotate.min, out.rotate.max, out.rotate.step, out.rotate.label], [0, 360, 5, "Rotate"]);
+  for (const name of ["translateX", "translateY", "scale", "rotate"]) assert.ok(C.macros.includes(name), name);
+});
 console.log((process.exitCode ? "FAILED. " : "") + passed + " control convention tests passed.");

@@ -61,7 +61,7 @@ window.drawRegistry_inEllipse = {
     ellipse_b: { widget: "range", min: 50, max: 600, step: 10, label: "Height" },
     chordLength: { widget: "range", min: 10, max: 50, step: 1, label: "Chord len" },
     numNodes: { widget: "range", min: 50, max: 400, step: 5, label: "Nodes" },
-    rotate: { widget: "range", min: 0, max: 360, step: 5, label: "Rotation (°)" },
+    rotate: { widget: "macro", type: "rotate", min: 0, max: 360, step: 5, label: "Rotation (°)" },
     startSkip: { widget: "range", min: -30, max: 30, step: 1, label: "Start Skip" },
     endSkip:   { widget: "range", min: -30, max: 30, step: 1, label: "End Skip" },
     color: { widget: "macro", type: "color" },

@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 540
+
+- Move X, Move Y, Scale and Rotate are control macros, like Steps, Color and Line width, so all of the Standard tab is; their range, step and default are in Utilities > Tools > Control Macro Defaults. The objects with a Rotate and the sealed-layer sliders use them; an object with its own range or label keeps it.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 539
 
 - Controls in Draw, Figures and Gallery scripts are on three tabs, Standard, Shape and Vary. Standard holds Steps, Move X, Move Y, Scale, Rotate, Color and Line width in that order, greyed where there is no such setting; `tab:` in a control's definition forces it onto a tab (`ui/controls/builders/tabs.js`, `placeInTabs` in `renderer.js`). A panel with nothing on Standard opens on Shape. Utilities tools keep a plain list.

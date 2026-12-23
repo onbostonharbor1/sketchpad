@@ -41,7 +41,7 @@ window.drawRegistry_regularPursuit = {
     lineWidth: { widget: "macro", type: "lineWidth" },
     numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes" },
     steps: { widget: "macro", type: "steps", min: 10,  max: 64,  step: 1 },
-    rotate:    { widget: "range", min: 0,   max: 360, step: 5,   label: "Rotation (°)" },
+    rotate:    { widget: "macro", type: "rotate", min: 0, max: 360, step: 5, label: "Rotation (°)" },
     xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
     yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
     color: { widget: "macro", type: "color" }
