@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 529
+
+- Gallery: new script Generative > As Above, So Below (`gallery/Scripts/Generative/asAboveSoBelow.js`), converted from a p5.js sketch. Nodes drift in the upper half and are mirrored below a horizon, with a thread to each reflection and lines between nearby nodes; sliders for Nodes, Reach, Speed and Trail fade; Animate checkbox; a click on the canvas adds a node. It draws straight on the canvas, so it makes no nails.
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 528
 
 - Utilities: a template is edited in a subtab of Utilities, with the editing of a Figures tab (layer strip, tool row, Figures Commands, caption, canvas, mouse and keys). Utilities > Templates > Edit opens "T <name> ×" beside the other subtabs; the × closes it and returns to the template list. Figures does not list it, and has its own subtab back when you leave (`figureHost.js`; `editorTabs`, `switchUtilityTab`, `utilitiesNav.js`; `buildSubtabBar`, `resultsViewController.js`) (worklist item 43).

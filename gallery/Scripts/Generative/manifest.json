@@ -55,5 +55,10 @@
     "path": "voronoiV2.js",
     "title": "voronoiV2.js",
     "status": "new"
+  },
+  {
+    "filename": "asAboveSoBelow",
+    "path": "asAboveSoBelow.js",
+    "title": "As Above, So Below (animated)"
   }
 ]
