@@ -43,6 +43,7 @@ import { saveFigureTo } from "./figuresSave.js";
 import { nextTemplateLetter } from "./figureModel.js";
 import { refreshPoints } from "./figurePoints.js";
 import { redrawFigure } from "./figureDraw.js";
+import { markFreshTemplate } from "./figureCentroid.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { reportError }  from "/ui/errorReport.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
@@ -186,6 +187,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
   if (first !== undefined) selectLayer(tabId, first);
   renderLayerPanel(tabId);
   redrawFigure(tabId);
+  markFreshTemplate(ts, group);      // its faint box shows until something inside changes (item 41)
   return group;
 
 } // end insertCatalogTemplate

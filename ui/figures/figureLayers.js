@@ -486,7 +486,7 @@ export function selectLayer(tabId, index) {
   // The wedges of a break apart are chosen one at a time while their group is open in the strip; with it closed,
   // the group's row chooses all of them (item 38, 22 December).
   const layer = figure.layers[index];
-  const alone = layer && layer.wedge && (tabState.openGroups || []).includes(layer.group);
+  const alone = layer && layer.wedge;      // item 42: a wedge's own row chooses it alone; the group row chooses all
   tabState.groupLayers = alone ? [] : groupOf(figure, index).filter((i) => i !== index);
   // A break apart's pieces (Inverse Star, polygons): with the breakup closed in the strip its row chooses every piece;
   // opened, a piece chooses its own wedge (its group), as above.
@@ -501,6 +501,42 @@ export function selectLayer(tabId, index) {
   redrawFigure(tabId);
 
 } // end selectLayer
+
+
+/* ============================================================
+   chooseWedgeGroup(tabId, group)   (item 42, 22 December)
+   ------------------------------------------------------------
+   The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other
+   wedge joins the chosen set, so the box, the sliders and the keys reach all of them together.
+   ============================================================ */
+export function chooseWedgeGroup(tabId, group) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState.figure;
+  const members  = figure.layers.map((l, i) => i).filter((i) => figure.layers[i].wedge && figure.layers[i].group === group && !figure.layers[i].deleted);
+  if (!members.length) return;
+  selectLayer(tabId, members[0]);
+  tabState.groupLayers = members.slice(1);
+  renderLayerPanel(tabId);
+  redrawFigure(tabId);
+} // end chooseWedgeGroup
+
+
+/* ============================================================
+   setWedgeGroup(tabId, index, group)   (item 42, 22 December)
+   ------------------------------------------------------------
+   Takes wedge index out of its group (group null: it becomes a loose wedge, still its own container, keeping its
+   settings and place, and no longer reached by changes to the family) or puts it into another group. One undo step.
+   ============================================================ */
+export function setWedgeGroup(tabId, index, group) {
+  const tabState = uiState.figures.tabs[tabId];
+  const layer    = tabState?.figure?.layers[index];
+  if (!layer || !layer.wedge || (layer.group || null) === group) return;
+  rememberForUndo(tabId);
+  if (group === null) delete layer.group;
+  else layer.group = group;
+  tabState.groupLayers = [];
+  selectLayer(tabId, index);
+} // end setWedgeGroup
 
 
 /* ============================================================

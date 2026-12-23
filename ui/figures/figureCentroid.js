@@ -92,6 +92,7 @@
      groupMembers(tabState)       the chosen layer and any added with Ctrl+click
      centreOfLayers(tabState, members)   the centre of the box around those layers, canvas pixels
      toggleGroupLayer(tabId, i)   adds layer i to the set, or takes it out
+     markFreshTemplate(tabState, group)   notes a just-inserted template group, which shows a faint dashed box (item 41)
      mapLayers(tabId, starts, map, redraw)   one canvas map given to several layers
    ============================================================ */
 
@@ -115,6 +116,7 @@ import { midpoint } from "/draw/drawUtilities.js";
 import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
 import { isTemplateLayer, groupOf } from "./figureModel.js";
+import { selectLayer } from "./figureLayers.js";
 
 const BOX_PAD     = () => setting("boxPad");     // box margin around the bounds, canvas pixels  // Utilities > Settings (S11); default 6
 const STEM        = () => setting("rotationStem");    // from the box's top edge up to the rotation handle  // Utilities > Settings (S11); default 26
@@ -197,6 +199,77 @@ export function toggleGroupLayer(tabId, i) {
   drawCentroid(ts);
 
 } // end toggleGroupLayer
+
+
+/* ============================================================
+   Fresh templates (item 41, Barry 22 December)
+   ------------------------------------------------------------
+   A template just inserted shows a faint dashed box around it, like a container's. It is manipulated like one:
+   a press on the box chooses the template, then the diamond, box and handle move and turn it. The box goes once a
+   change occurs to any object in it (a handle dragged, a slider, a weld, a green point, a deletion): the template's
+   signature, kept in tabState.freshTemplates when it was inserted, no longer matches. Moving, turning or sizing the
+   whole template is not a change (the transform is left out of the signature). Undo brings the box back, since the
+   signature matches again. The notes are view state and are not saved.
+   ============================================================ */
+export function markFreshTemplate(ts, group) {
+  ts.freshTemplates = ts.freshTemplates || {};
+  ts.freshTemplates[group] = templateSignature(ts.figure, group);
+  drawCentroid(ts);
+} // end markFreshTemplate
+
+
+/* templateSignature: the template group's layers (without their transforms), the points on them and the welds that
+   touch them, as one string. */
+function templateSignature(figure, group) {
+  const members = figure.layers.map((l, i) => i).filter((i) => figure.layers[i].group === group);
+  const layers  = members.map((i) => {
+    const { transform, ...rest } = figure.layers[i];
+    return rest;
+  });
+  // A point's x and y (and dx, dy) are where it is on the canvas: they follow a move or a turn, so they are left out.
+  const points = (figure.points || []).filter((p) => members.includes(p.layer)).map((p) => {
+    const { x, y, dx, dy, ...rest } = p;
+    return rest;
+  });
+  const welds  = (figure.welds || []).filter((w) => w.members.some((m) => members.includes(m.layer)));
+  return JSON.stringify({ layers, points, welds });
+} // end templateSignature
+
+
+/* freshBoxes: the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels. */
+function freshBoxes(ts) {
+  const figure = ts.figure;
+  const found  = [];
+  if (!figure || ts.preview || drawState.final) return found;
+  for (const [key, signature] of Object.entries(ts.freshTemplates || {})) {
+    const group   = Number(key);
+    const members = figure.layers.map((l, i) => i).filter((i) => figure.layers[i].group === group && !figure.layers[i].deleted && figure.layers[i].visible);
+    if (!members.length || templateSignature(figure, group) !== signature) continue;
+    const drawn = members.filter((i) => ts.instances?.[i]?.bounds && isFinite(ts.instances[i].bounds.minX));
+    if (!drawn.length) continue;
+    const all = canvasBoundsOf(ts, drawn);
+    const x0 = all.minX - BOX_PAD(), x1 = all.maxX + BOX_PAD();
+    const y0 = all.minY - BOX_PAD(), y1 = all.maxY + BOX_PAD();
+    found.push({ group, first: members[0], corners: [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }] });
+  }
+  return found;
+} // end freshBoxes
+
+
+/* freshBoxAt: the fresh template whose box outline is within reach of (x, y), or null. */
+function freshBoxAt(ts, x, y) {
+  for (const box of freshBoxes(ts)) {
+    const near = box.corners.some((p, k) => {
+      const q  = box.corners[(k + 1) % 4];
+      const dx = q.x - p.x, dy = q.y - p.y;
+      const len2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((x - p.x) * dx + (y - p.y) * dy) / len2));
+      return Math.hypot(p.x + t * dx - x, p.y + t * dy - y) < CORNER_REACH();
+    });
+    if (near) return box;
+  }
+  return null;
+} // end freshBoxAt
 
 
 /* ------------------------------------------------------------
@@ -348,6 +421,19 @@ export function drawCentroid(ts) {
   const c = canvas.getContext("2d");
   c.clearRect(0, 0, canvas.width, canvas.height);
 
+  c.save();                              // faint dashed boxes of untouched templates (item 41)
+  c.strokeStyle = COLOR;
+  c.globalAlpha = 0.35;
+  c.lineWidth   = 1;
+  c.setLineDash([3, 5]);
+  for (const box of freshBoxes(ts)) {
+    c.beginPath();
+    box.corners.forEach((p, i) => (i === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y)));
+    c.closePath();
+    c.stroke();
+  }
+  c.restore();
+
   const g = geometry(ts);
   if (!g) return;
 
@@ -498,6 +584,16 @@ export function activateCentroid(tabId, redraw) {
     const ts = tabState();
     const m  = coords(e);
     const g  = geometry(ts);
+    // A press on an untouched template's faint box chooses the template (item 41); its diamond and box then work.
+    if (!(g && Math.hypot(g.center.x - m.x, g.center.y - m.y) < HIT_RADIUS())) {
+      const fresh = freshBoxAt(ts, m.x, m.y);
+      if (fresh) {
+        selectLayer(tabId, fresh.first);
+        ts.centroidSelected = true;
+        drawCentroid(ts);
+        return;
+      }
+    }
     const sealed = anySealed(ts);   // a sealed template or a container moves and turns, and takes no size or stretch (22 December)
 
     if (g && ts.centroidSelected &&

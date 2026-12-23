@@ -33,7 +33,7 @@ import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./fi
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
-import { selectLayer, setLayerVisible, LAYER_COLORS, convertRectangleToPolygon,
+import { selectLayer, setLayerVisible, chooseWedgeGroup, setWedgeGroup, LAYER_COLORS, convertRectangleToPolygon,
          toggleLayerLocked, toggleLayerSealed, toggleLayerInOutput } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
@@ -85,6 +85,13 @@ export function renderLayerPanel(tabId) {
     const showNames = !tabState.hideLayerNames;
     strip.classList.toggle("with-names", showNames);
     strip.append(namesKey(tabId, showNames));
+    // A wedge row dropped anywhere in the strip but on a group row leaves its group (item 42).
+    strip.ondragover = (e) => e.preventDefault();
+    strip.ondrop = (e) => {
+      e.preventDefault();
+      const dropped = Number(e.dataTransfer.getData("text/plain"));
+      if (Number.isInteger(dropped) && figure.layers[dropped]?.wedge) setWedgeGroup(tabId, dropped, null);
+    };
 
     const live      = figure.layers.map((layer, i) => i).filter((i) => !figure.layers[i].deleted);
     const objects   = live.filter((i) => !isTemplateLayer(figure.layers[i]));
@@ -107,15 +114,26 @@ export function renderLayerPanel(tabId) {
     const isBreakupOpen = (i) => tabState.openBreakups.includes(figure.layers[i].breakup);
     const firstOfBreakup = (i) => live.find((k) => figure.layers[k].breakup === figure.layers[i].breakup) === i;
     const hiddenInBreakup = (i) => isBreakup(i) && !isBreakupOpen(i) && !firstOfBreakup(i);
-    const hiddenInGroup = (i) => hiddenInBreakup(i) || (isBreakGroup(i) && !isGroupOpen(i) && !firstOfGroup(i));
+    // A wedge family (item 42): its own row above the wedges stands for the whole family; closed, only that row shows.
+    const isWedgeGroup = (i) => !!figure.layers[i].wedge && !!figure.layers[i].group;
+    const hiddenInGroup = (i) => hiddenInBreakup(i) || (isWedgeGroup(i) && !isGroupOpen(i)) ||
+      (isBreakGroup(i) && !isWedgeGroup(i) && !isGroupOpen(i) && !firstOfGroup(i));
 
-    [...objects, ...templates].filter((i) => !hiddenInGroup(i)).forEach((i) => {
+    [...objects, ...templates].forEach((i) => {
+
+      if (isWedgeGroup(i) && firstOfGroup(i)) strip.appendChild(wedgeGroupRow(tabId, i, showNames, isGroupOpen(i)));
+      if (hiddenInGroup(i)) return;
 
       const layer = figure.layers[i];
 
       const row = document.createElement("div");
       row.className = "figure-layer-row";
       row.dataset.layer = String(i);          // the layer menu finds the row by this
+      if (isWedgeGroup(i)) {                  // item 42: drag the row out from under its group row to take the wedge out
+        row.draggable = true;
+        row.style.paddingLeft = "16px";
+        row.ondragstart = (e) => { e.dataTransfer.setData("text/plain", String(i)); e.dataTransfer.effectAllowed = "move"; };
+      }
       row.title = layerName(figure, i);      // the tooltip names the object
       row.style.cssText =
         "display:flex; align-items:center; justify-content:" + (showNames ? "flex-start" : "center") +
@@ -219,7 +237,7 @@ export function renderLayerPanel(tabId) {
         row.appendChild(arrow);
       }
       // The arrow on a break-apart group's first row opens or closes the group (it does not select the layer).
-      if (isBreakGroup(i) && firstOfGroup(i)) {
+      if (isBreakGroup(i) && !layer.wedge && firstOfGroup(i)) {
         const groupNo = layer.group;
         const members = live.filter((k) => figure.layers[k].group === groupNo).length;
         const arrow = document.createElement("span");
@@ -428,6 +446,73 @@ function stateMark(sign, on, onTitle, offTitle, onClick) {
   }
   return mark;
 } // end stateMark
+
+
+/* wedgeGroupRow: the row for a whole family of wedges (item 42, 22 December). Its arrow opens the family to show the
+   wedges one by one; a click on the row chooses every wedge, so the box, the sliders and the keys reach them all; its
+   eye and padlock act on all of them. A wedge row dragged out of the family (dropped anywhere else in the strip) takes
+   the wedge out of the group; dropped on this row, it joins. */
+function wedgeGroupRow(tabId, firstIndex, showNames, open) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState.figure;
+  const group    = figure.layers[firstIndex].group;
+  const members  = figure.layers.map((l, i) => i).filter((i) => figure.layers[i].wedge && figure.layers[i].group === group && !figure.layers[i].deleted);
+  const chosenAll = members.includes(figure.activeLayer) && members.every((i) => i === figure.activeLayer || (tabState.groupLayers || []).includes(i));
+  const innerLayer = figure.layers[firstIndex].figure?.layers[0];
+  const familyName = (innerLayer && layerName(figure.layers[firstIndex].figure, 0)) || "Wedges";
+
+  const row = document.createElement("div");
+  row.className = "figure-layer-row figure-group-row";
+  row.dataset.group = String(group);
+  row.title = "All " + members.length + " wedges: click to choose them together";
+  row.style.cssText = "display:flex; align-items:center; width:100%; padding:1px 4px; cursor:pointer;" +
+    (chosenAll ? " background:rgba(0,0,0,0.18); font-weight:bold;" : "");
+
+  const arrow = document.createElement("span");
+  arrow.className = "figure-group-toggle";
+  arrow.textContent = (open ? "\u25BE " : "\u25B8 ") + members.length;
+  arrow.title = open ? "Close this group" : "Open this group to choose its wedges one by one";
+  arrow.style.cssText = "margin-right:4px; font-size:11px; cursor:pointer;";
+  arrow.onclick = (e) => {
+    e.stopPropagation();
+    const at = tabState.openGroups.indexOf(group);
+    if (at >= 0) tabState.openGroups.splice(at, 1);
+    else tabState.openGroups.push(group);
+    renderLayerPanel(tabId);
+  };
+  row.appendChild(arrow);
+
+  if (showNames) {
+    const name = document.createElement("span");
+    name.className = "figure-layer-name";
+    name.textContent = familyName;
+    row.appendChild(name);
+    const marks = document.createElement("span");
+    marks.className = "figure-layer-marks";
+    const anyShown  = members.some((i) => figure.layers[i].visible);
+    const allLocked = members.every((i) => figure.layers[i].locked);
+    marks.append(
+      stateMark("\u{1F441}", anyShown, "Shown: click to hide every wedge", "Hidden: click to show every wedge",
+                () => { for (const i of members) setLayerVisible(tabId, i, !anyShown); }),
+      stateMark("\u{1F512}", allLocked, "Locked: click to unlock every wedge", "Not locked: click to lock every wedge",
+                () => { for (const i of members) if (!!figure.layers[i].locked === allLocked) toggleLayerLocked(tabId, i); })
+    );
+    row.appendChild(marks);
+  }
+
+  row.onclick = () => chooseWedgeGroup(tabId, group);
+  row.tabIndex = 0;
+  row.setAttribute("role", "button");
+  row.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); } };
+  row.ondragover = (e) => e.preventDefault();
+  row.ondrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const dropped = Number(e.dataTransfer.getData("text/plain"));
+    if (Number.isInteger(dropped) && figure.layers[dropped]?.wedge) setWedgeGroup(tabId, dropped, group);
+  };
+  return row;
+} // end wedgeGroupRow
 
 
 /* stateMarks: the four marks at the end of a layer's row (20 December): shown or hidden, sealed,

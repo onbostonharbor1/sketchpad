@@ -26,7 +26,7 @@
    Exports used elsewhere:
      snapshotWeldMembers, isFrame, startStep, followOrStop, handleCanvasDelta,
      propagateAfterChange, memberHandle, bendCost, heldElsewhere,
-     bringWithinLayer, whyNoBend, slideWeldPoint, trialState, restoreTrial,
+     bringWithinLayer, whyNoBend, slideWeldPoint, slideBoxPoint, trialState, restoreTrial,
      weldDragStep, weldGrabMember, moveDiscOnto, boxWeldCount
    Settled 15 December: settle uses figureSolver.js, not the chain walk.
    ============================================================ */
@@ -516,7 +516,7 @@ function weldsBox(figure, n) {
 
 /* settle: after a change, moves what is welded to the changed points until every weld is met or
    cannot be (see the header). Locked, sealed and frame layers are not moved by it. */
-function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null } = {}) {
+function settle(tabState, before, { whole = false, moved = [], pulls = null, to = null, slide = false } = {}) {
   const figure = tabState.figure;
   const wholeMoved = new Set(moved);                   // layers that move whole in this change
   refreshPoints(tabState);
@@ -573,7 +573,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
       if (!followAnchorPair(figure, p.layer, solved, pullIds)) {
         translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
       }
-    } else if (!wholeMoved.has(p.layer) && weldsBox(figure, n) && movesAsWhole(tabState, p.layer)) {
+    } else if (!slide && !wholeMoved.has(p.layer) && weldsBox(figure, n) && movesAsWhole(tabState, p.layer)) {
       // Welded to a container's box (19 December, worklist item 1): the box moved, so the line is translated, not reshaped.
       wholeMoved.add(p.layer);
       translateWholeLayer(figure, p.layer, want.x - p.x, want.y - p.y);
@@ -703,6 +703,28 @@ export function followOrStop(tabId, layerIndex, snapshot) {
 } // end followOrStop
 
 
+/* weldOnLoop(figure, weld): true when the weld lies on a closed loop of welded layers: its members' layers are still
+   joined to one another through the other welds, so the layers form a ring (a quadrilateral of four lines, say).
+   Items 40: such a weld is dragged by its corner alone. */
+function weldOnLoop(figure, weld) {
+  const layers = [...new Set(weld.members.map((m) => m.layer))];
+  if (layers.length < 2) return false;
+  const reached = new Set([layers[0]]);
+  const queue = [layers[0]];
+  for (let k = 0; k < queue.length; k++) {
+    for (const other of figure.welds || []) {
+      if (other === weld || !other.members.some((m) => m.layer === queue[k])) continue;
+      for (const m of other.members) {
+        if (reached.has(m.layer)) continue;
+        reached.add(m.layer);
+        queue.push(m.layer);
+      }
+    }
+  }
+  return layers.slice(1).some((li) => reached.has(li));
+} // end weldOnLoop
+
+
 /* ------------------------------------------------------------
    weldDragStep(tabId, n, dx, dy): one step of a drag on the weld n (the weld
    disc). Rigid: each other welded layer whose Rigid box is ticked moves whole
@@ -718,18 +740,21 @@ export function weldDragStep(tabId, n, dx, dy) {
   const before = weldedSpots(figure);
   logState(`weldDrag begin n${n} L${point.layer} d(${dx.toFixed(1)},${dy.toFixed(1)})`, figure);
 
+  // A weld on a closed loop of welded layers moves its corner alone (item 40, Barry 22 December): translating the
+  // layers whole would carry the whole loop. The layers meeting there pivot and stretch about their far ends instead.
+  const onLoop = weldOnLoop(figure, weld);
   const moved = new Set([point.layer]);
   for (const m of weld.members) {
-    if (moved.has(m.layer) || figure.layers[m.layer].sealed || !movesAsWhole(ts, m.layer)) continue;
+    if (onLoop || moved.has(m.layer) || figure.layers[m.layer].sealed || !movesAsWhole(ts, m.layer)) continue;
     translateWholeLayer(figure, m.layer, dx, dy);
     moved.add(m.layer);
   }
   refreshPoints(ts);
   // A magic point moves its own side, not the whole object (19 December, worklist item 1).
-  const rigid = movesAsWhole(ts, point.layer) && point.kind !== "magic";
+  const rigid = !onLoop && movesAsWhole(ts, point.layer) && point.kind !== "magic";
   if (rigid) translateWholeLayer(figure, point.layer, dx, dy);
   const to = rigid ? null : { n: point.n, x: point.x + dx, y: point.y + dy };
-  const newlyBroken = settleAndRecord(ts, before, { whole: true, moved: [...moved], pulls: [point.n], to });
+  const newlyBroken = settleAndRecord(ts, before, { whole: !onLoop, moved: [...moved], pulls: [point.n], to });
   logState("weldDrag end", figure);
   redrawFigure(tabId);
   // The move is the normal outcome; the broken weld is news, so the note needs no Tick
@@ -801,6 +826,23 @@ function handlesAtPoint(tabState, point) {
   }
   return found;
 } // end handlesAtPoint
+
+
+/* ------------------------------------------------------------
+   slideBoxPoint(tabId, n, k): puts the box point n of a container on place k of its side (item 39), then the welds
+   follow: the line end welded there comes with it. The container does not move: the point is the one pulled.
+   ------------------------------------------------------------ */
+export function slideBoxPoint(tabId, n, k) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState.figure;
+  const point    = pointByN(figure, n);
+  if (!point || point.kind !== "box") return;
+  const before = weldedSpots(figure);
+  point.k = k;
+  refreshPoints(tabState);
+  settle(tabState, before, { slide: true });   // the line pivots and stretches; it is not carried whole
+  redrawFigure(tabId);
+} // end slideBoxPoint
 
 
 /* ------------------------------------------------------------

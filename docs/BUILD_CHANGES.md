@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 527
+
+- Figures: Alt + drag on a weld that holds a point of a frame's (container's) box slides the weld along the side it is on. The frame stays, the line's welded end follows and its other end stays, and the weld stops at the corner (`dragAlongBox`, `figurePointer.js`; `slideBoxPoint`, `figureWeldMove.js`) (worklist item 39).
+- Figures: in a closed loop of welded lines a corner dragged alone moves alone, whatever order the welds were made in (`weldOnLoop`, `weldDragStep`, `figureWeldMove.js`) (item 40).
+- Figures: a template just inserted shows a faint dashed box; a press on it chooses the template, and the diamond, box and handle then move and turn it. The box goes once an object in the template changes and returns with Undo (`markFreshTemplate`, `freshBoxes`, `figureCentroid.js`) (item 41).
+- Figures: a family of wedges has a row of its own in the layer strip: arrow, count, name, eye and padlock for all of them. Choosing the row chooses every wedge; a wedge row chooses that wedge alone. A wedge dragged out of the group in the strip, or "Take out of group" in the layer menu, becomes a loose wedge; dropped on the group row it rejoins (`wedgeGroupRow`, `figureLayerPanel.js`; `chooseWedgeGroup`, `setWedgeGroup`, `figureLayers.js`) (item 42).
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 526
 
 - Figures: the pieces of any other break apart (Inverse Star, polygons) share a breakup number (`layer.breakup`). Closed in the strip, the breakup is one row with an arrow and chooses every piece; opened, each wedge (a group) is chosen alone. Steps, Color and Line width of the chosen set are shared (`renderLayerPanel`, `selectLayer`, `breakApartLayer`) (item 38).

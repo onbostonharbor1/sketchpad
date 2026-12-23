@@ -95,7 +95,7 @@ import { crossingMarksStale } from "./figureMagic.js";
 import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
-import { memberHandle, slideWeldPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, declaresWhole } from "./figureWeldMove.js";
+import { memberHandle, slideWeldPoint, slideBoxPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, declaresWhole } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { selectLayer }     from "./figureLayers.js";
 import { rememberForUndo } from "./figureUndo.js";
@@ -346,6 +346,45 @@ function dragGroup(tabId, m) {
   if (stopped) showWeldNotice(stopped);
   redrawFigure(tabId);
 } // end dragGroup
+
+
+/* ============================================================
+   dragAlongBox(tabId, m)
+   ------------------------------------------------------------
+   Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld
+   slides along the side it is on, to the place nearest the mouse. It cannot leave the side, so it stops at the
+   corner. The frame stays; the line welded there follows. A slide that would pull another weld apart is put back.
+   ============================================================ */
+function dragAlongBox(tabId, m) {
+  const ts     = uiState.figures.tabs[tabId];
+  const figure = ts.figure;
+  const point  = pointByN(figure, drag.n);
+  const layer  = point && figure.layers[point.layer];
+  if (!layer) return;
+  if (!drag.moved) {
+    drag.from = coords(drag.pressedAt);
+    if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP()) return;
+    drag.moved = true;
+    rememberForUndo(tabId);
+  }
+  const side = (containerBoxPoints(layer, layer.extent) || [])[point.side];
+  if (!side) return;
+  let nearest = point.k, nearestDist = Infinity;
+  side.forEach((q, k) => {
+    const d = Math.hypot(q.x - m.x, q.y - m.y);
+    if (d < nearestDist) { nearestDist = d; nearest = k; }
+  });
+  if (nearest === point.k) return;
+
+  const apartBefore = apartPoints(figure, setting("solverTolerance"));
+  const trial       = trialState(figure);
+  slideBoxPoint(tabId, drag.n, nearest);
+  if (newlyApart(figure, apartBefore, setting("solverTolerance"))) {
+    restoreTrial(ts, trial);
+    showWeldNotice(REFUSED_MOVE);
+  }
+  redrawFigure(tabId);
+} // end dragAlongBox
 
 
 /* wedgeAt(ts, x, y, reach): the break-apart wedge whose outer side's middle (its rest point, through its layer's
@@ -609,7 +648,9 @@ export function activateFigureInput(tabId, redraw) {
       if (weld) {
         take();
         selectPoint(ts, weld.members[0].n);
+        const boxMember = weld.members.map((mm) => pointByN(ts.figure, mm.n)).find((q) => q && q.kind === "box");
         if (weld.pinned) showWeldNotice(PINNED_WELD);
+        else if (boxMember) drag = { tabId, mode: "slideBox", n: boxMember.n, from: m, pressedAt: clientSpot(e), moved: false };   // along the frame (item 39)
         else drag = { tabId, mode: "slide", n: weld.members[0].n, from: m, pressedAt: clientSpot(e), choices: lineChoices(ts, weld.members[0].n), choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
@@ -693,6 +734,7 @@ export function activateFigureInput(tabId, redraw) {
 
     if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "wedge") { dragWedge(tabId, m); return; }
+    if (drag && drag.tabId === tabId && drag.mode === "slideBox") { dragAlongBox(tabId, m); return; }
     if (drag && drag.tabId === tabId) {
       if (!drag.moved) {
         // Where the press was, on the canvas as it is laid out now: a note in

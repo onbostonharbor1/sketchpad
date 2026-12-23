@@ -45,6 +45,9 @@ export async function run({ page, problems, newFigure }) {
   let s = await state();
   if (!s.guide) say("no radial guide layer after Break apart of a Circular Parabola");
   if (s.groups.length !== 1 || !(s.groups[0] > 0)) say("the wedges are not one group: " + JSON.stringify(s.groups));
+  await page.locator(".figure-group-row").click();
+  await page.waitForTimeout(300);
+  s = await state();
   if (s.chosen !== s.scales.length) say("the group row does not choose every wedge: " + s.chosen + " of " + s.scales.length);
 
   await setScale("150");

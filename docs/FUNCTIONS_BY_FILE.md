@@ -874,22 +874,26 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureCentroid.js
 
-- `groupMembers` (line 140): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
-- `anySealed` (line 163): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
-- `welded` (line 168): the layers joined to layer index by welds, directly or through other layers (not index).
-- `toggleGroupLayer` (line 187): Ctrl+click on layer i's number (figureLayerPanel.js).
-- `geometry` (line 210): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `canvasBoundsOf` (line 255): the box, square to the canvas, around the turned bounds of every layer in members.
-- `centreOfLayers` (line 276): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
-- `newBoundsBox` (line 293): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 298): the geometry object, with the middles of the four sides added.
-- `sideAt` (line 307): the index of the side square within reach of (x, y), or -1 (TP1).
-- `cornerAt` (line 313): the index of the box corner within reach of (x, y), or -1.
-- `centroidHit` (line 324): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 344): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 419): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 449): Starts listening.
-- `deactivateCentroid` (line 630): Removes all four listeners with one abort.
+- `groupMembers` (line 142): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
+- `anySealed` (line 165): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
+- `welded` (line 170): the layers joined to layer index by welds, directly or through other layers (not index).
+- `toggleGroupLayer` (line 189): Ctrl+click on layer i's number (figureLayerPanel.js).
+- `markFreshTemplate` (line 214): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.
+- `templateSignature` (line 223): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.
+- `freshBoxes` (line 240): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.
+- `freshBoxAt` (line 260): the fresh template whose box outline is within reach of (x, y), or null.
+- `geometry` (line 283): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `canvasBoundsOf` (line 328): the box, square to the canvas, around the turned bounds of every layer in members.
+- `centreOfLayers` (line 349): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
+- `newBoundsBox` (line 366): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 371): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 380): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 386): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 397): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 417): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 505): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 535): Starts listening.
+- `deactivateCentroid` (line 726): Removes all four listeners with one abort.
 
 ## ui/figures/figureCompare.js
 
@@ -960,18 +964,19 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figureLayerMenu.js
 
 - `getLayerMenuItems` (line 49): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).
-- `renameLayerInStrip` (line 190): the layer's row in the strip becomes a text box holding its name.
-- `openLayerMenu` (line 224): opens the layer menu at anchor.
+- `renameLayerInStrip` (line 194): the layer's row in the strip becomes a text box holding its name.
+- `openLayerMenu` (line 228): opens the layer menu at anchor.
 
 ## ui/figures/figureLayerPanel.js
 
 - `renderLayerPanel` (line 61): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `containerPath` (line 369): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
-- `namesKey` (line 392): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
-- `stateMark` (line 413): one small mark at the end of a layer's row.
-- `stateMarks` (line 437): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
-- `textColorOn` (line 467): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 484): Fills the "Layer N .
+- `containerPath` (line 387): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
+- `namesKey` (line 410): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
+- `stateMark` (line 431): one small mark at the end of a layer's row.
+- `wedgeGroupRow` (line 455): the row for a whole family of wedges (item 42, 22 December).
+- `stateMarks` (line 522): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
+- `textColorOn` (line 552): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 569): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
@@ -983,15 +988,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `rebuildInstances` (line 401): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
 - `offsetParams` (line 440): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
 - `selectLayer` (line 474): Makes a layer active (a click on its number in the strip).
-- `duplicateLayer` (line 520): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
-- `layersOfSet` (line 564): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
-- `copyOneLayer` (line 575): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
-- `deleteLayer` (line 612): Deletes the active layer.
-- `setLayerVisible` (line 656): The Show checkbox in the caption bar.
-- `toggleLayerLocked` (line 696): a locked layer cannot be edited, chosen for its handles or moved by welds.
-- `toggleLayerSealed` (line 711): a sealed template's shape is fixed; it moves only by its own sliders.
-- `toggleLayerInOutput` (line 725): whether a stitch layer's nails go into the nail image.
-- `convertRectangleToPolygon` (line 741): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
+- `chooseWedgeGroup` (line 512): (item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ...
+- `setWedgeGroup` (line 530): (item 42, 22 December) Takes wedge index out of its group (group null: it becomes a loose wedge, still its own container, keeping its settings and place, and...
+- `duplicateLayer` (line 556): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
+- `layersOfSet` (line 600): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
+- `copyOneLayer` (line 611): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
+- `deleteLayer` (line 648): Deletes the active layer.
+- `setLayerVisible` (line 692): The Show checkbox in the caption bar.
+- `toggleLayerLocked` (line 732): a locked layer cannot be edited, chosen for its handles or moved by welds.
+- `toggleLayerSealed` (line 747): a sealed template's shape is fixed; it moves only by its own sliders.
+- `toggleLayerInOutput` (line 761): whether a stitch layer's nails go into the nail image.
+- `convertRectangleToPolygon` (line 777): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
 
 ## ui/figures/figureMagic.js
 
@@ -1076,19 +1083,20 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `lineChoices` (line 293): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
 - `bestStep` (line 318): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
 - `dragGroup` (line 334): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `wedgeAt` (line 355): find the nearest draggable wedge within the pointer radius.
-- `dragWedge` (line 374): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `wedgeFirstLayers` (line 413): one layer index per break-apart wedge (the first piece of each group that has a bisector).
-- `slideOfLayer` (line 420): the wedge's slide now, the distance its translation runs along its bisector.
-- `moveWedgeWelded` (line 428): moves every layer of one wedge (layer group) by dx, dy, once each.
-- `moveAlong` (line 444): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 463): Delete on a selected green point or weld.
-- `stepSelected` (line 485): an arrow key on a selected green point or weld.
-- `selectPoint` (line 498): selects a green point or weld and says so in the caption.
-- `markNail` (line 511): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `insideBox` (line 528): true when point p is inside the four-cornered box (corners in order round it).
-- `activateFigureInput` (line 545): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 807): removes every listener with one abort, and the plus.
+- `dragAlongBox` (line 358): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...
+- `wedgeAt` (line 394): find the nearest draggable wedge within the pointer radius.
+- `dragWedge` (line 413): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `wedgeFirstLayers` (line 452): one layer index per break-apart wedge (the first piece of each group that has a bisector).
+- `slideOfLayer` (line 459): the wedge's slide now, the distance its translation runs along its bisector.
+- `moveWedgeWelded` (line 467): moves every layer of one wedge (layer group) by dx, dy, once each.
+- `moveAlong` (line 483): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 502): Delete on a selected green point or weld.
+- `stepSelected` (line 524): an arrow key on a selected green point or weld.
+- `selectPoint` (line 537): selects a green point or weld and says so in the caption.
+- `markNail` (line 550): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `insideBox` (line 567): true when point p is inside the four-cornered box (corners in order round it).
+- `activateFigureInput` (line 584): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 849): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -1139,10 +1147,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureTemplateCatalog.js
 
-- `loadTemplateCatalog` (line 59): [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
-- `saveAsTemplate` (line 82): Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.
-- `insertCatalogTemplate` (line 105): Copies the template's layers, points and welds into the figure as one template group (see the header).
-- `canInsertLayer` (line 196): true when a saved template's layer can be inserted here: a container with its figure in it, or an object the registry has (guides and artifacts are registere...
+- `loadTemplateCatalog` (line 60): [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
+- `saveAsTemplate` (line 83): Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.
+- `insertCatalogTemplate` (line 106): Copies the template's layers, points and welds into the figure as one template group (see the header).
+- `canInsertLayer` (line 198): true when a saved template's layer can be inserted here: a container with its figure in it, or an object the registry has (guides and artifacts are registere...
 
 ## ui/figures/figureTemplatePanel.js
 
@@ -1235,20 +1243,22 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `propagateAfterChange` (line 674): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.
 - `startStep` (line 690): taken before a drag step moves anything.
 - `followOrStop` (line 700): the change has been made; the welds follow.
-- `weldDragStep` (line 711): one step of a drag on the weld n (the weld disc).
-- `movesAsWhole` (line 749): when a drag on a weld moves this welded layer as a whole.
-- `declaresWhole` (line 765): the object has its own rule in WHOLE_RULE.
-- `weldGrabMember` (line 777): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
-- `handlesAtPoint` (line 793): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
-- `slideWeldPoint` (line 811): puts the point n on nail i of its arm (the point's line), then the welds follow.
-- `bringWithinLayer` (line 833): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
-- `bendCost` (line 843): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
-- `whyNoBend` (line 853): in words, why nail i of the arm cannot bend, or "" if it can.
-- `heldElsewhere` (line 869): true if the point's layer has a welded point in some other weld than the point's own.
-- `handleCanvasDelta` (line 884): how far a handle moved on the canvas, from its object-space place before a step to after it.
-- `trialState` (line 897): / restoreTrial(tabState, state): copy and put back what a move can change.
-- `restoreTrial` (line 908): puts the figure back as trialState took it, before the next way of joining is tried.
-- `moveDiscOnto` (line 933): a right-click join moves the joining point onto the spot (x, y).
+- `weldOnLoop` (line 709): true when the weld lies on a closed loop of welded layers: its members' layers are still joined to one another through the other welds, so the layers form a ...
+- `weldDragStep` (line 733): one step of a drag on the weld n (the weld disc).
+- `movesAsWhole` (line 774): when a drag on a weld moves this welded layer as a whole.
+- `declaresWhole` (line 790): the object has its own rule in WHOLE_RULE.
+- `weldGrabMember` (line 802): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...
+- `handlesAtPoint` (line 818): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).
+- `slideBoxPoint` (line 835): puts the box point n of a container on place k of its side (item 39), then the welds follow: the line end welded there comes with it.
+- `slideWeldPoint` (line 853): puts the point n on nail i of its arm (the point's line), then the welds follow.
+- `bringWithinLayer` (line 875): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).
+- `bendCost` (line 885): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.
+- `whyNoBend` (line 895): in words, why nail i of the arm cannot bend, or "" if it can.
+- `heldElsewhere` (line 911): true if the point's layer has a welded point in some other weld than the point's own.
+- `handleCanvasDelta` (line 926): how far a handle moved on the canvas, from its object-space place before a step to after it.
+- `trialState` (line 939): / restoreTrial(tabState, state): copy and put back what a move can change.
+- `restoreTrial` (line 950): puts the figure back as trialState took it, before the next way of joining is tried.
+- `moveDiscOnto` (line 975): a right-click join moves the joining point onto the spot (x, y).
 
 ## ui/figures/figureWelds.js
 
