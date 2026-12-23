@@ -1,0 +1,243 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "twoLines",
+  "category": "test",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 7,
+  "points": [
+    {
+      "n": 1,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "line",
+      "f": 0.5038903411467305,
+      "x": 307.740671402571,
+      "y": 290.2646162409823,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 2,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "line",
+      "f": 0.5050955586251856,
+      "x": 307.74067140257097,
+      "y": 290.2646162409825,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 3,
+      "kind": "anchored",
+      "layer": 2,
+      "arm": "line",
+      "f": 0,
+      "x": 510.838535492596,
+      "y": 235.38902811227518,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 4,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "line",
+      "f": 1,
+      "x": 510.838535492596,
+      "y": 235.38902811227518,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 5,
+      "kind": "anchored",
+      "layer": 2,
+      "arm": "line",
+      "f": 1,
+      "x": 403.2935806520495,
+      "y": 410.14957972816325,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 6,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "line",
+      "f": 1,
+      "x": 403.2935806520495,
+      "y": 410.1495797281633,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "drawLine",
+      "lid": "L1",
+      "objectVersion": 2,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "points": [
+          {
+            "x": 200,
+            "y": 200
+          },
+          {
+            "x": 400,
+            "y": 400
+          },
+          {
+            "x": 300,
+            "y": 300
+          }
+        ],
+        "color": "blue",
+        "lineWidth": 1,
+        "steps": 20,
+        "rotate": 0
+      },
+      "transform": {
+        "angle": 0.11246573771562847,
+        "tx": 17.1466752654728,
+        "ty": -74.32763835518088,
+        "scale": 1.09519919332827
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "drawLine",
+      "lid": "L2",
+      "objectVersion": 2,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#2471a3",
+      "params": {
+        "points": [
+          {
+            "x": 220,
+            "y": 220
+          },
+          {
+            "x": 489.08376062378824,
+            "y": 117.94109361081694
+          },
+          {
+            "x": 354.54188031189415,
+            "y": 168.97054680540847
+          }
+        ],
+        "color": "blue",
+        "lineWidth": 1,
+        "steps": 20,
+        "rotate": 0
+      },
+      "transform": {
+        "angle": 0.09862880516476445,
+        "tx": -189.21978305501835,
+        "ty": -8.518620957621977,
+        "scale": 1.4735174521696464
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "drawLine",
+      "lid": "L3",
+      "objectVersion": 2,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#1e8449",
+      "params": {
+        "points": [
+          {
+            "x": 319.94624065062595,
+            "y": 232.70040424126148
+          },
+          {
+            "x": 212.40128581007946,
+            "y": 407.46095585714954
+          },
+          {
+            "x": 266.17376323035273,
+            "y": 320.0806800492055
+          }
+        ],
+        "color": "blue",
+        "lineWidth": 1,
+        "steps": 20,
+        "rotate": 0
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 190.89229484197006,
+        "ty": 2.6886238710137036
+      }
+    }
+  ],
+  "drawOrder": [
+    2,
+    1,
+    0
+  ],
+  "activeLayer": 2,
+  "welds": [
+    {
+      "members": [
+        {
+          "layer": 1,
+          "n": 1
+        },
+        {
+          "layer": 0,
+          "n": 2
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "layer": 2,
+          "n": 3
+        },
+        {
+          "layer": 1,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "layer": 2,
+          "n": 5
+        },
+        {
+          "layer": 0,
+          "n": 6
+        }
+      ]
+    }
+  ]
+}

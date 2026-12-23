@@ -13,6 +13,8 @@
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
+import { fileURLToPath } from "node:url";
+
 export const title = "Build 522: Strange Maps controls, Duplicate Figure, template marks, sealed group move, subtab name";
 
 /* run: t is { page, problems, newFigure } from the runner. */
@@ -53,6 +55,9 @@ export async function run({ page, problems, newFigure }) {
   await page.waitForTimeout(300);
 
   // 33: a template group (twoLines: three lines, three welds) is moved by its sliders.
+  // The stage has its own copy of the template: Barry's templates are his to change or archive.
+  const template = "**/templates/test/twoLines.json*";
+  await page.route(template, (route) => route.fulfill({ path: fileURLToPath(new URL("./fixtures/twoLines.json", import.meta.url)), contentType: "application/json" }));
   await newFigure();
   await page.evaluate(async () => {
     const T = await import("/ui/figures/figureTemplateCatalog.js");
@@ -182,6 +187,7 @@ export async function run({ page, problems, newFigure }) {
     await page.waitForTimeout(300);
   }
   await page.evaluate(async (id) => { (await import("/ui/figures/figuresNav.js")).closeTab(id, { force: true }); }, marks.id);
+  await page.unroute(template);
 
   // 34: no manifest of the Generative scripts lists a file that is not there.
   const manifestProblems = await page.evaluate(async () => {

@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 538
+
+- Tests only: `test:tabs` compares break apart pictures with guides left out and in the saved drawing order, expects the breakup row to be chosen (Build 526), waits for an archived figure's tab to close, and the Build 522 stage uses its own copy of the `twoLines` template (`tests/stages/fixtures/`).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 537
 
 - Tests brought up to date (tests only): `test:503` counts only wedge layers (the radial guide of Build 524 is not a wedge), chooses the group row before changing a wedge family (Builds 525 and 531), and `test:errors` expects 24 tutorials.

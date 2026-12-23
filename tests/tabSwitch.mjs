@@ -602,18 +602,28 @@ const { PNG } = require("pngjs");
 const canvasShot = () => page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   const m = await import("/ui/figures/figureDraw.js");
-  // Compare artwork only. Break apart adds a construction guide.
-  const old = t.preview;
+  // Compare artwork only. Break apart adds a construction guide, so guides are left out (Show Templates off).
+  // The chosen layer is painted on top, which changes the anti-aliasing where lines cross, so the shot is taken
+  // with the top layer of the stack chosen: the saved drawing order.
+  const f = t.figure;
+  const old = { preview: t.preview, showTemplates: t.showTemplates, active: f.activeLayer };
   t.preview = true;
+  t.showTemplates = false;
+  f.activeLayer = f.drawOrder[0];
   try { m.redrawFigure(uiState.figures.activeSubtab, { dim: false, marks: false }); }
-  finally { t.preview = old; }
+  finally {
+    t.preview = old.preview;
+    t.showTemplates = old.showTemplates;
+    f.activeLayer = old.active;
+  }
   const c = window.drawCanvas;
   return c.toDataURL("image/png");
 }).then(url => PNG.sync.read(Buffer.from(url.split(",")[1],"base64")).data);
 const diffCount = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; };
 const layerSummary = () => page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
-  return { ids: f.layers.map(l => l.id).join(), vis: f.layers.map(l => l.visible).join(), active: f.activeLayer };
+  const chosen = uiState.figures.tabs[uiState.figures.activeSubtab].groupLayers || [];
+  return { ids: f.layers.map(l => l.id).join(), vis: f.layers.map(l => l.visible).join(), active: f.activeLayer, others: chosen.length };
 });
 
 for (const setup of [
@@ -643,7 +653,8 @@ for (const setup of [
   const want = "regularPolygon," + Array(setup.nodes).fill("parabola").join();
   if (ls.ids !== want) problems.push(`[7c ${setup.name}] layers: ${ls.ids}`);
   if (ls.vis.split(",")[0] !== "false" || ls.vis.indexOf("false", 6) !== -1) problems.push(`[7c ${setup.name}] visibility: ${ls.vis}`);
-  if (ls.active !== setup.nodes) problems.push(`[7c ${setup.name}] active layer: ${ls.active}`);
+  // Build 526: the breakup is one row, chosen: its first piece is active and every other piece is chosen with it.
+  if (ls.active !== 1 || ls.others !== setup.nodes - 1) problems.push(`[7c ${setup.name}] active layer: ${ls.active}, others chosen: ${ls.others}`);
   const after = await canvasShot();
   if (!before.some((v,i) => i%4 !== 3 && v < 240)) problems.push(`[7c ${setup.name}] the polygon drew nothing, so the comparison proves nothing`);
   const d = diffCount(before, after);
@@ -1367,6 +1378,8 @@ const archived = await page.evaluate(async () => {
   const m = await import("/ui/figures/figuresSave.js");
   const id = uiState.figures.activeSubtab;
   const ok = await m.archiveFigureTab(id);
+  // The tab closes on a "figure-close" event, which is handled a moment after the call returns (Build 528).
+  for (let i = 0; i < 50 && uiState.figures.tabs[id]; i++) await new Promise((r) => setTimeout(r, 20));
   return { ok, saved: m.isSavedFigure(uiState.figures.tabs[id]), open: !!uiState.figures.tabs[id] };
 });
 if (!archived.ok || archived.saved || archived.open || !sentSave || sentSave.requestName !== "archiveItem"
