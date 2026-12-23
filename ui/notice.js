@@ -24,12 +24,12 @@
 
 import { uiState }     from "/ui/uiState.js";
 import { showElement } from "/ui/visibility.js";
+import { onScreenEditorId } from "/ui/figures/figureHost.js";
 
 
 /* figureShowing: true when Figures is the tab and a figure (not Categories) is showing. */
 function figureShowing() {
-  if (uiState.activeTab !== "figures") return false;
-  return !!uiState.figures.tabs[uiState.figures.activeSubtab]?.figure;
+  return onScreenEditorId() !== null;      // a figure shows, in Figures or in a Utilities editor subtab
 } // end figureShowing
 
 

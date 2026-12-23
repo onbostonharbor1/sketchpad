@@ -54,6 +54,7 @@ import { snapshotOfFigure, nextFigureTabId, nextUntitledName, upgradeFigureV1, c
 import { rootFigureOf, prepareRootForSave } from "./figureEditors.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { reportError } from "/ui/errorReport.js";
+import { hostOf, showEditor } from "./figureHost.js";
 import { rebuildInstances } from "./figureLayers.js";
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
@@ -279,7 +280,7 @@ async function writeFigureThumbnail(tabId, category, name, root = "figures") {
    the live objects. A figure that is already open is just shown.
    root "templates" opens a template of the catalog for editing (TP10).
    ------------------------------------------------------------ */
-export async function openSavedFigure(category, fileName, root = "figures") {
+export async function openSavedFigure(category, fileName, root = "figures", host = "figures") {
 
   // The figure's name is its file name without ".json". (The manifest title
   // can be changed with Edit Manifest; the name must stay the file's, or Save
@@ -289,8 +290,8 @@ export async function openSavedFigure(category, fileName, root = "figures") {
 
   for (const [id, tab] of Object.entries(uiState.figures.tabs)) {
     const f = rootFigureOf(tab);
-    if (f && f.category === category && f.name === title && libraryOf(tab) === root) {
-      document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId: id } }));
+    if (f && f.category === category && f.name === title && libraryOf(tab) === root && hostOf(tab) === host) {
+      await showEditor(id);
       return id;
     }
   }
@@ -332,6 +333,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
     centroidSelected: false,
     seePoints:        setting("seePointsStart"),  // Settings (S11)
     library:          root,                       // TP10: "templates" when editing a template
+    ...(host === "utilities" ? { host } : {}),    // shown by a Utilities subtab (figureHost.js, Build 528)
     weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
   };
 
@@ -346,7 +348,7 @@ export async function openSavedFigure(category, fileName, root = "figures") {
 
   // The first draw (done at once) works out the points again, and gives an older file the box
   // midpoints it lacks; the figure as drawn is what counts as saved, so opening is not a change.
-  document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
+  await showEditor(tabId);
   tabs[tabId].savedSnapshot = snapshotOfFigure(figure);
   updateSaveKey(tabId);          // the first draw marked the subtab " *" before there was a snapshot to compare with
   debugLog(() => "Opened " + source + " in " + tabId + " with " + figure.layers.length + " layers");
@@ -402,6 +404,7 @@ export function copyFigureTab(tabId) {
     selectedPoint:    null,
     centroidSelected: false,
     seePoints:        setting("seePointsStart"),  // Settings (S11)
+    ...(hostOf(tabs[tabId]) === "utilities" ? { host: "utilities" } : {}),   // a copy is shown where its original is
     weldRing:         null                        // during a handle drag, where it would weld (figureWeldMarks.js)
   };
   tabs[newId].figure.name     = nextUntitledName(tabs);   // anonymous: not named for the original

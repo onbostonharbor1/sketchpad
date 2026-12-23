@@ -117,6 +117,7 @@ import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
 import { isTemplateLayer, groupOf } from "./figureModel.js";
 import { selectLayer } from "./figureLayers.js";
+import { editorOnScreen } from "./figureHost.js";
 
 const BOX_PAD     = () => setting("boxPad");     // box margin around the bounds, canvas pixels  // Utilities > Settings (S11); default 6
 const STEM        = () => setting("rotationStem");    // from the box's top edge up to the rotation handle  // Utilities > Settings (S11); default 26
@@ -543,8 +544,7 @@ export function activateCentroid(tabId, redraw) {
 
   // Only while this figure is the one on screen.
   const live = () =>
-    uiState.activeTab === "figures" &&
-    uiState.figures.activeSubtab === tabId &&
+    editorOnScreen(tabId) &&
     !!tabState()?.figure;
 
   const coords = (e) => {

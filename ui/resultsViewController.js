@@ -76,7 +76,23 @@ export function buildSubtabBar(adapter) {
     /* Skip conditional tabs whose condition is not met. */
     if (tab.condition && !tab.condition()) continue;
 
-    bar.appendChild(buildSubtabButton(tab.id, tab.label, tab.onClick));
+    const item = buildSubtabButton(tab.id, tab.label, tab.onClick);
+    // A tab that can be closed (an editor session in Utilities, Build 528): its label in a span of its own, so the
+    // label can be changed alone (figureTabLabel), then a close mark.
+    if (tab.onClose) {
+      const button = item.querySelector("button");
+      const label  = document.createElement("span");
+      label.className   = "tab-label";
+      label.textContent = tab.label;
+      const close = document.createElement("span");
+      close.textContent      = " \u00d7";
+      close.style.cursor     = "pointer";
+      close.style.marginLeft = "5px";
+      close.onclick = (e) => { e.stopPropagation(); tab.onClose(); };    // not also a click on the tab itself
+      button.textContent = "";
+      button.append(label, close);
+    }
+    bar.appendChild(item);
   }
 
   /* Activate whichever view is currently active. */

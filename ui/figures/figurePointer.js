@@ -84,6 +84,7 @@
 
 import { enterContainer } from "./figureEditors.js";
 import { containerBoxPoints } from "./figureContainers.js";
+import { editorOnScreen } from "./figureHost.js";
 import { uiState }        from "/ui/uiState.js";
 import { applyTransform, translateTransform } from "/draw/drawTransform.js";
 import { slideWedge } from "/draw/wedgeSlide.js";
@@ -588,7 +589,7 @@ export function activateFigureInput(tabId, redraw) {
   const { signal } = controller;
 
   const tabState = () => uiState.figures.tabs[tabId];
-  const live = () => uiState.activeTab === "figures" && uiState.figures.activeSubtab === tabId && !!tabState()?.figure;
+  const live = () => editorOnScreen(tabId) && !!tabState()?.figure;
   const hitRadius = () => uiState.figures.hitRadius;
 
   // A double-click inside a container's box opens it for editing (Build 506). The chosen layer is

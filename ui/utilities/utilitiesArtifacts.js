@@ -15,8 +15,8 @@
        one card per catalog category (templates/<category>/, its
                    folders), the templates saved with caption > Save as
                    template... in Figures, with their pictures. Clicking
-                   one offers Edit (opens it in Figures as a figure of its
-                   own; figures that already hold a copy keep their copy)
+                   one offers Edit (opens it in a subtab of Utilities, with the
+                   editing of Figures; figures that already hold a copy keep their copy)
                    and Archive (moves it to the category's archive folder).
      In a figure, caption Template... inserts any of them.
 
@@ -146,8 +146,8 @@ export function showCatalogTemplate(category, path, title) {
     "<p><img src='/templates/" + category + "/images/thumb_" + name + ".png' style='max-width:200px;border:1px solid #ccc' alt=''></p>" +
     "<p><button type='button' class='cmdButton' id='templateEdit'>Edit</button> " +
     "<button type='button' class='cmdButton' id='templateArchive'>Archive</button></p>" +
-    "<p style='color:#666'>Edit opens the template in Figures as a figure of its own. Figures that already hold a " +
-    "copy keep their copy; Save As there makes a variant. In a figure, Template... &gt; Templates inserts it. " +
+    "<p style='color:#666'>Edit opens the template here, in a subtab of Utilities, with the editing of Figures. Figures that already hold a " +
+    "copy keep their copy; Save As makes a variant. In a figure, Template... &gt; Templates inserts it. " +
     "<a href='#' id='artifactsBack'>Back to the templates</a></p>";
   document.getElementById("artifactsBack").onclick = (e) => { e.preventDefault(); showArtifactList(); };
   document.getElementById("templateEdit").onclick = () => editCatalogTemplate(category, path);
@@ -165,18 +165,16 @@ export function showCatalogTemplate(category, path, title) {
 } // end showCatalogTemplate
 
 
-/* editCatalogTemplate: opens the template in Figures (as Home opens a
-   figure), with a note that figures holding a copy are not changed. */
+/* editCatalogTemplate: opens the template for editing in a subtab of Utilities, with the editing of a Figures tab
+   (Build 528, item 43; the editor host is figureHost.js), and a note that figures holding a copy are not changed. */
 async function editCatalogTemplate(category, path) {
-  // The same launch request Home uses for a saved figure (homeNav.js); Figures
-  // reads it when it opens (consumeLaunchIfForFigures in figures.js).
-  uiState.launch.pending    = true;
-  uiState.launch.sourceTab  = "utilities";
-  uiState.launch.targetTab  = "figures";
-  uiState.launch.sourceType = "template";
-  uiState.launch.figurePath = "/templates/" + category + "/" + path;
-  const { setUI } = await import("/ui/setUI.js");
-  setUI("figures");
+  const { openSavedFigure } = await import("/ui/figures/figuresSave.js");
+  const { showWeldNotice }  = await import("/ui/figures/figurePointer.js");
+  const tabId = await openSavedFigure(category, path, "templates", "utilities");
+  if (tabId) {
+    showWeldNotice("Editing the template " + category + "/" + path.replace(/\.json$/i, "") +
+                   ". Figures that already hold a copy keep their copy; Save As makes a variant.");
+  }
 } // end editCatalogTemplate
 
 // end utilitiesArtifacts.js

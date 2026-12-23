@@ -550,16 +550,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/canvasView.js
 
-- `viewKey` (line 45): the key of the view now showing: the main tab, or the figure's own key in Figures.
-- `currentView` (line 52): the view of the tab now showing, made at the fitted size if it has none yet.
-- `fittedScale` (line 61): the scale at which the whole canvas fits in the space shown for it (never above 1).
-- `visibleHeight` (line 68): the height of the canvas area that is in the window.
-- `layoutCanvasView` (line 74): puts the current tab's zoom and position on the canvas stack.
-- `zoomAbout` (line 89): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
-- `zoomAboutCentre` (line 118): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...
-- `fitView` (line 136): back to the fitted size, not moved.
-- `typingInAField` (line 146): true when a key press belongs to a text field, so the space bar must type a space.
-- `installCanvasView` (line 154): wires the zoom buttons, the wheel and space-drag panning, once at start-up.
+- `viewKey` (line 46): the key of the view now showing: the main tab, or the figure's own key in Figures.
+- `currentView` (line 55): the view of the tab now showing, made at the fitted size if it has none yet.
+- `fittedScale` (line 64): the scale at which the whole canvas fits in the space shown for it (never above 1).
+- `visibleHeight` (line 71): the height of the canvas area that is in the window.
+- `layoutCanvasView` (line 77): puts the current tab's zoom and position on the canvas stack.
+- `zoomAbout` (line 92): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
+- `zoomAboutCentre` (line 121): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...
+- `fitView` (line 139): back to the fitted size, not moved.
+- `typingInAField` (line 149): true when a key press belongs to a text field, so the space bar must type a space.
+- `installCanvasView` (line 157): wires the zoom buttons, the wheel and space-drag panning, once at start-up.
 
 ## ui/caption.js
 
@@ -874,35 +874,35 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureCentroid.js
 
-- `groupMembers` (line 142): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
-- `anySealed` (line 165): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
-- `welded` (line 170): the layers joined to layer index by welds, directly or through other layers (not index).
-- `toggleGroupLayer` (line 189): Ctrl+click on layer i's number (figureLayerPanel.js).
-- `markFreshTemplate` (line 214): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.
-- `templateSignature` (line 223): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.
-- `freshBoxes` (line 240): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.
-- `freshBoxAt` (line 260): the fresh template whose box outline is within reach of (x, y), or null.
-- `geometry` (line 283): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `canvasBoundsOf` (line 328): the box, square to the canvas, around the turned bounds of every layer in members.
-- `centreOfLayers` (line 349): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
-- `newBoundsBox` (line 366): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 371): the geometry object, with the middles of the four sides added.
-- `sideAt` (line 380): the index of the side square within reach of (x, y), or -1 (TP1).
-- `cornerAt` (line 386): the index of the box corner within reach of (x, y), or -1.
-- `centroidHit` (line 397): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 417): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 505): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 535): Starts listening.
+- `groupMembers` (line 143): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
+- `anySealed` (line 166): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
+- `welded` (line 171): the layers joined to layer index by welds, directly or through other layers (not index).
+- `toggleGroupLayer` (line 190): Ctrl+click on layer i's number (figureLayerPanel.js).
+- `markFreshTemplate` (line 215): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.
+- `templateSignature` (line 224): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.
+- `freshBoxes` (line 241): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.
+- `freshBoxAt` (line 261): the fresh template whose box outline is within reach of (x, y), or null.
+- `geometry` (line 284): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `canvasBoundsOf` (line 329): the box, square to the canvas, around the turned bounds of every layer in members.
+- `centreOfLayers` (line 350): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
+- `newBoundsBox` (line 367): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 372): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 381): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 387): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 398): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 418): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 506): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 536): Starts listening.
 - `deactivateCentroid` (line 726): Removes all four listeners with one abort.
 
 ## ui/figures/figureCompare.js
 
-- `chooseFirstLayers` (line 40): a figure saved for comparison carries no chosen layer (the unsaved-changes copy leaves selections out), so each level gets its top layer chosen.
-- `pictureOf` (line 50): a copy of the figure drawn in the temporary tab, returned as a picture (a canvas of its own).
-- `otherDrawings` (line 74): what the open figure can be compared with: its last saved version, then every other open figure.
-- `compareFigures` (line 89): opens the comparison of the figure in tabId with another drawing.
-- `paint` (line 120): the two pictures, the bottom one solid and the top one at the slider's strength.
-- `drawBoth` (line 135): the pictures of the open figure and of the drawing chosen.
+- `chooseFirstLayers` (line 41): a figure saved for comparison carries no chosen layer (the unsaved-changes copy leaves selections out), so each level gets its top layer chosen.
+- `pictureOf` (line 51): a copy of the figure drawn in the temporary tab, returned as a picture (a canvas of its own).
+- `otherDrawings` (line 75): what the open figure can be compared with: its last saved version, then every other open figure.
+- `compareFigures` (line 90): opens the comparison of the figure in tabId with another drawing.
+- `paint` (line 121): the two pictures, the bottom one solid and the top one at the slider's strength.
+- `drawBoth` (line 136): the pictures of the open figure and of the drawing chosen.
 
 ## ui/figures/figureContainers.js
 
@@ -935,6 +935,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `frameWeld` (line 41): The point on handle h of the layer, and the member of its weld that sits on a frame, when there is one.
 - `frameSlideAt` (line 68): resolve the frame slide constraint for a handle at the proposed position.
 - `applyFrameSlide` (line 100): After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t...
+
+## ui/figures/figureHost.js
+
+- `kindOf` (line 41): the kind entry for this session's library, or null when it is an ordinary figure.
+- `hostOf` (line 47): which tab shows this session.
+- `onScreenEditorId` (line 54): the id of the editor session showing now, or null.
+- `editorOnScreen` (line 70): true when session tabId is the one showing.
+- `showEditor` (line 76): shows the session in its host.
+- `showEditorInUtilities` (line 92): the Figures screen for a session, built inside the Utilities tab: the tool row, the Show group, the Figures Commands panel and the canvas, then the figure it...
+- `leaveUtilitiesEditor` (line 108): while a Utilities session is the active subtab of uiState.figures, Figures' own code reads it there.
 
 ## ui/figures/figureImage.js
 
@@ -1066,37 +1076,37 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figurePointer.js
 
-- `showWeldNotice` (line 129): A note in the caption bar (a weld made or refused, a move refused, what is selected).
-- `isErrorNote` (line 155): (no comment)
-- `clearNoticeOnNextPress` (line 162): an ephemeral note goes at the next mouse press or key press (13 December).
-- `ensureWeldNotice` (line 181): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
-- `coords` (line 202): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
-- `clientSpot` (line 211): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
-- `onTheCanvas` (line 216): True when the event is over the drawing canvas, not a panel or menu.
-- `xformOf` (line 221): return the layer transform used for pointer coordinate conversion.
-- `handleAt` (line 226): The handle of the layer within the interactor's grab distance of (x, y), or -1.
-- `otherLayerHandleAt` (line 241): The first layer other than the chosen one, top first, with a handle at (x, y).
-- `sameGroup` (line 253): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
-- `handleSpot` (line 259): The canvas spot of handle h of a layer.
-- `weldNames` (line 264): "layers 1, 3, a": the layers of a weld, by their strip labels.
-- `weldIsFree` (line 273): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
-- `lineChoices` (line 293): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
-- `bestStep` (line 318): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
-- `dragGroup` (line 334): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `dragAlongBox` (line 358): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...
-- `wedgeAt` (line 394): find the nearest draggable wedge within the pointer radius.
-- `dragWedge` (line 413): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `wedgeFirstLayers` (line 452): one layer index per break-apart wedge (the first piece of each group that has a bisector).
-- `slideOfLayer` (line 459): the wedge's slide now, the distance its translation runs along its bisector.
-- `moveWedgeWelded` (line 467): moves every layer of one wedge (layer group) by dx, dy, once each.
-- `moveAlong` (line 483): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 502): Delete on a selected green point or weld.
-- `stepSelected` (line 524): an arrow key on a selected green point or weld.
-- `selectPoint` (line 537): selects a green point or weld and says so in the caption.
-- `markNail` (line 550): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `insideBox` (line 567): true when point p is inside the four-cornered box (corners in order round it).
-- `activateFigureInput` (line 584): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 849): removes every listener with one abort, and the plus.
+- `showWeldNotice` (line 130): A note in the caption bar (a weld made or refused, a move refused, what is selected).
+- `isErrorNote` (line 156): (no comment)
+- `clearNoticeOnNextPress` (line 163): an ephemeral note goes at the next mouse press or key press (13 December).
+- `ensureWeldNotice` (line 182): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 203): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 212): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 217): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 222): return the layer transform used for pointer coordinate conversion.
+- `handleAt` (line 227): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 242): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 254): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `handleSpot` (line 260): The canvas spot of handle h of a layer.
+- `weldNames` (line 265): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 274): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 294): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 319): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 335): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `dragAlongBox` (line 359): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...
+- `wedgeAt` (line 395): find the nearest draggable wedge within the pointer radius.
+- `dragWedge` (line 414): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `wedgeFirstLayers` (line 453): one layer index per break-apart wedge (the first piece of each group that has a bisector).
+- `slideOfLayer` (line 460): the wedge's slide now, the distance its translation runs along its bisector.
+- `moveWedgeWelded` (line 468): moves every layer of one wedge (layer group) by dx, dy, once each.
+- `moveAlong` (line 484): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 503): Delete on a selected green point or weld.
+- `stepSelected` (line 525): an arrow key on a selected green point or weld.
+- `selectPoint` (line 538): selects a green point or weld and says so in the caption.
+- `markNail` (line 551): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `insideBox` (line 568): true when point p is inside the four-cornered box (corners in order round it).
+- `activateFigureInput` (line 585): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 850): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -1283,13 +1293,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figures.js
 
-- `initFiguresTab` (line 140): Called every time the Figures tab is shown.
-- `consumeLaunchIfForFigures` (line 207): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `toolKey` (line 295): one small key of the tool row, with its picture, its tooltip and the name a screen reader says.
-- `showTickBox` (line 314): one labelled tick box of the Show group.
-- `setFiguresAction` (line 327): builds the tool row, the Show group and Create Figure under the Commands button.
-- `setFiguresText` (line 388): The #text region holds the category list.
-- `setFiguresSketchpad` (line 396): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `initFiguresTab` (line 141): Called every time the Figures tab is shown.
+- `buildEditorRegions` (line 203): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
+- `consumeLaunchIfForFigures` (line 218): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `toolKey` (line 306): one small key of the tool row, with its picture, its tooltip and the name a screen reader says.
+- `showTickBox` (line 325): one labelled tick box of the Show group.
+- `setFiguresAction` (line 338): builds the tool row, the Show group and Create Figure under the Commands button.
+- `setFiguresText` (line 399): The #text region holds the category list.
+- `setFiguresSketchpad` (line 407): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1310,35 +1321,35 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figuresNav.js
 
-- `setFiguresSubtabs` (line 87): figuresSave.js asks for a figure to be shown (after Save, or opening a saved one) with this event, because it cannot import this file.
-- `renderSubtabs` (line 121): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 213): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
-- `updateFigureButtons` (line 299): The left command area.
-- `figureTabLabel` (line 370): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
-- `updateFigureTabMark` (line 379): sets the figure subtab's label to match whether the figure has unsaved changes.
-- `updateSaveKey` (line 389): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
-- `setSeePoints` (line 410): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
-- `switchToCategories` (line 426): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 471): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 513): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 542): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `setFiguresSubtabs` (line 86): Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.
+- `renderSubtabs` (line 109): Rebuilds the whole bar from uiState.figures.tabs.
+- `addCaptionTools` (line 202): Puts the figure's tools in the gray caption bar (same row as the title and the "v" menu button).
+- `updateFigureButtons` (line 288): The left command area.
+- `figureTabLabel` (line 359): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
+- `updateFigureTabMark` (line 368): sets the figure subtab's label to match whether the figure has unsaved changes.
+- `updateSaveKey` (line 378): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
+- `setSeePoints` (line 399): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 415): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 460): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 503): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 532): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
-- `saveFigureTab` (line 77): Save.
-- `libraryOf` (line 92): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".
-- `saveFigureTo` (line 100): one save into a library, asking before a file of that name is replaced.
-- `saveFigureAs` (line 111): Asks for a category and a name (the Save As dialog), then saves.
-- `templateCategories` (line 135): the template catalog's categories (folders), for the Save As list.
-- `storeRectanglePairs` (line 155): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.
-- `sendSave` (line 166): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.
-- `writeFigureThumbnail` (line 243): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
-- `openSavedFigure` (line 282): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
-- `ensureFigureThumbnail` (line 363): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
-- `isSavedFigure` (line 380): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
-- `copyFigureTab` (line 392): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...
-- `resetFigureTab` (line 422): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
-- `archiveFigureTab` (line 464): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
+- `saveFigureTab` (line 78): Save.
+- `libraryOf` (line 93): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".
+- `saveFigureTo` (line 101): one save into a library, asking before a file of that name is replaced.
+- `saveFigureAs` (line 112): Asks for a category and a name (the Save As dialog), then saves.
+- `templateCategories` (line 136): the template catalog's categories (folders), for the Save As list.
+- `storeRectanglePairs` (line 156): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.
+- `sendSave` (line 167): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.
+- `writeFigureThumbnail` (line 244): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
+- `openSavedFigure` (line 283): Reads the file, makes a new figure subtab for it and rebuilds the live objects.
+- `ensureFigureThumbnail` (line 365): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...
+- `isSavedFigure` (line 382): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).
+- `copyFigureTab` (line 394): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...
+- `resetFigureTab` (line 425): Throws away the changes since the last save: reads the saved file again and rebuilds the figure from it.
+- `archiveFigureTab` (line 467): Moves the saved file to figures/<category>/archive/ and drops its manifest entry (the same service call the other tabs use).
 
 ## ui/figures/figuresState.js
 
@@ -1607,7 +1618,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/notice.js
 
-- `figureShowing` (line 30): true when Figures is the tab and a figure (not Categories) is showing.
+- `figureShowing` (line 31): true when Figures is the tab and a figure (not Categories) is showing.
 - `clearBar` (line 37): empties and hides the notice bar.
 - `clearBarOnNextPress` (line 47): news goes at the next mouse press or key press.
 - `showNotice` (line 61): shows one message on the figure's notice line, or in the notice bar.
@@ -1703,8 +1714,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/resultsViewController.js
 
 - `buildSubtabBar` (line 64): Builds the subtab bar inside #subtabs from the adapter's tab definitions.
-- `activateSubtab` (line 98): Applies "active" CSS class to the button matching activeId and removes it from all others within the subtab bar.
-- `buildSubtabButton` (line 127): Creates a single <li><button> subtab element.
+- `activateSubtab` (line 114): Applies "active" CSS class to the button matching activeId and removes it from all others within the subtab bar.
+- `buildSubtabButton` (line 143): Creates a single <li><button> subtab element.
 
 ## ui/scriptHistory.js
 
@@ -1863,7 +1874,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `showArtifact` (line 76): one artifact on the canvas, with its controls and handles.
 - `editArtifact` (line 125): opens a built-in artifact in Figures as a new figure holding it as its layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).
 - `showCatalogTemplate` (line 140): One template of the catalog: its picture, and Edit and Archive.
-- `editCatalogTemplate` (line 170): opens the template in Figures (as Home opens a figure), with a note that figures holding a copy are not changed.
+- `editCatalogTemplate` (line 170): opens the template for editing in a subtab of Utilities, with the editing of a Figures tab (Build 528, item 43; the editor host is figureHost.js), and a note...
 
 ## ui/utilities/utilitiesCommands.js
 
@@ -1882,10 +1893,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/utilities/utilitiesNav.js
 
-- `buildUtilitiesAdapter` (line 48): the description of the Utilities subtabs (Tools, Lab, Artifacts, Settings, Result) for the shared subtab builder.
-- `setUtilitySubtabs` (line 107): builds the Utilities subtab bar.
-- `activateUtilitySubtab` (line 116): marks one Utilities subtab as active.
-- `switchUtilityTab` (line 125): shows one Utilities subtab and remembers it.
+- `editorTabs` (line 48): one subtab for each editor session that Utilities shows (Build 528, item 43): the template being edited, with a close mark.
+- `buildUtilitiesAdapter` (line 69): the description of the Utilities subtabs (Tools, Lab, Artifacts, Settings, Result) for the shared subtab builder.
+- `setUtilitySubtabs` (line 129): builds the Utilities subtab bar.
+- `activateUtilitySubtab` (line 138): marks one Utilities subtab as active.
+- `switchUtilityTab` (line 147): shows one Utilities subtab and remembers it.
 
 ## ui/utilities/utilitiesSettings.js
 

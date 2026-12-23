@@ -53,6 +53,7 @@ import { layoutCanvasView } from "/ui/canvasView.js";
 import { setCurrentTabId }     from "./figuresState.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
 import { libraryOf }           from "./figuresSave.js";
+import { hostOf, kindOf, leaveUtilitiesEditor } from "./figureHost.js";
 import {
   insertLayer,
   setLayerVisible
@@ -82,22 +83,9 @@ import { setting } from "/ui/settings.js";
    Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.
    renderSubtabs() fills it.
    ============================================================ */
-let figureShowWired = false;     // the listener below is added once
-
 export function setFiguresSubtabs() {
 
-  // figuresSave.js asks for a figure to be shown (after Save, or opening a
-  // saved one) with this event, because it cannot import this file.
-  if (!figureShowWired) {
-    figureShowWired = true;
-    document.addEventListener("figure-show", (e) => {
-      if (uiState.figures.tabs[e.detail.tabId]) switchToFigureTab(e.detail.tabId);
-    });
-    // 13 December: Archive closes the figure's tab (figuresSave.js asks, then sends this).
-    document.addEventListener("figure-close", (e) => {
-      closeTab(e.detail.tabId, { force: e.detail.force === true });
-    });
-  }
+  // The "figure-show" and "figure-close" events (figuresSave.js cannot import this file) are heard in figureHost.js.
 
   const el = document.getElementById("subtabs");
   if (!el) throw new Error("setFiguresSubtabs: #subtabs not found");
@@ -153,6 +141,7 @@ export function renderSubtabs() {
     if (tabId === "tab-categories") continue;
 
     const tab = uiState.figures.tabs[tabId];
+    if (hostOf(tab) !== "figures") continue;      // an editor session of Utilities has its subtab there (figureHost.js)
 
     const li  = document.createElement("li");
     li.className = "nav-item";
@@ -371,7 +360,7 @@ export function figureTabLabel(tabId) {
   const tab  = uiState.figures.tabs[tabId];
   const name = tab.manifestTitle || rootFigureOf(tab)?.name || tab.title || tabId.replace("tab-", "");
   const marked = tab.figure && hasUnsavedChanges(tab) ? name + " *" : name;
-  return libraryOf(tab) === "templates" ? "T " + marked : marked;       // a template being edited carries a T (22 December)
+  return (kindOf(tab)?.tabMark || "") + marked;       // a template being edited carries a T (22 December); the kinds are in figureHost.js
 } // end figureTabLabel
 
 
@@ -475,7 +464,7 @@ export function switchToFigureTab(tabId) {
 
   setCurrentTabId(tabId);
   uiState.figures.activeSubtab = tabId;
-  renderSubtabs();
+  if (hostOf(tabState) === "figures") renderSubtabs();    // a Utilities session's subtab is built by utilitiesNav.js
 
   showElement(document.getElementById("text"), false);
 
@@ -488,10 +477,11 @@ export function switchToFigureTab(tabId) {
   const action = document.getElementById("action");
   showElement(action, true, "block");
 
-  const editingTemplate = libraryOf(tabState) === "templates";
+  const kind = kindOf(tabState);
+  const editingTemplate = !!kind;
   setFiguresCaption(rootFigureOf(tabState).name, true,       // the figure the tab holds, not a container open inside it (22 December)
-    editingTemplate ? "(template)" : "",
-    editingTemplate ? "A template is open for editing. Figures holding a copy of it are not changed." : "");
+    editingTemplate ? "(" + kind.label.toLowerCase() + ")" : "",
+    editingTemplate ? "A " + kind.label.toLowerCase() + " is open for editing. Figures holding a copy of it are not changed." : "");
   addCaptionTools(tabId);
   updateFigureButtons();     // again: the caption tools exist only now
 
@@ -550,12 +540,20 @@ export function closeTab(tabId, { force = false } = {}) {
   }
 
   const returnTab = ts && ts.returnTab;     // "utilities" for a figure opened from Utilities (17 December)
+  const inUtilities = hostOf(ts) === "utilities";     // an editor session shown by a Utilities subtab (Build 528)
   delete uiState.figures.tabs[tabId];
   delete uiState.canvasView.views["figures/" + tabId];   // a new figure that reuses the id starts fitted
   disarmInteractor();
   deactivateFigureInput();
   deactivateCentroid();
   deactivateUndoKeys();
+
+  if (inUtilities) {
+    leaveUtilitiesEditor();
+    // Back to the template list; the bar is rebuilt without the session's subtab.
+    import("/ui/utilities/utilitiesNav.js").then((nav) => nav.switchUtilityTab("tab-artifacts"));
+    return;
+  }
 
   if (uiState.figures.activeSubtab === tabId) {
     if (returnTab === "utilities") {

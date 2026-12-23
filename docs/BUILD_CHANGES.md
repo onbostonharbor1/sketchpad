@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-22 · chatgpt/sketchpad-improvements · Build 528
+
+- Utilities: a template is edited in a subtab of Utilities, with the editing of a Figures tab (layer strip, tool row, Figures Commands, caption, canvas, mouse and keys). Utilities > Templates > Edit opens "T <name> ×" beside the other subtabs; the × closes it and returns to the template list. Figures does not list it, and has its own subtab back when you leave (`figureHost.js`; `editorTabs`, `switchUtilityTab`, `utilitiesNav.js`; `buildSubtabBar`, `resultsViewController.js`) (worklist item 43).
+- Figures: an editor session says which tab shows it (`tabState.host`, "figures" or "utilities"). The seven checks of "is the Figures tab showing this figure" (mouse, centroid, notes, canvas view, comparison) ask `editorOnScreen` instead; the show and close events are heard in `figureHost.js`; `openSavedFigure` takes a host; `uiState.figures.subtabBeforeUtilities` is new.
+- Figures: the kinds of artifact are in one table, `ARTIFACT_KINDS` (`figureHost.js`): library folder, label, tab mark and whether it opens in the editor. Only templates are in it; a new kind is one more entry, its catalog folder and its list card. The subtab mark and caption note read it (`kindOf`).
+
 ## 2026-12-22 · chatgpt/sketchpad-improvements · Build 527
 
 - Figures: Alt + drag on a weld that holds a point of a frame's (container's) box slides the weld along the side it is on. The frame stays, the line's welded end follows and its other end stays, and the weld stops at the corner (`dragAlongBox`, `figurePointer.js`; `slideBoxPoint`, `figureWeldMove.js`) (worklist item 39).

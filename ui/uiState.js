@@ -206,6 +206,9 @@ export const uiState = window.uiState ?? {
     // Tracks the currently active subtab (e.g., "tab-categories" or a figure ID)
     activeSubtab: "tab-categories", // added
 
+    // The Figures subtab that was active when an editor session took over a Utilities subtab (figureHost.js).
+    subtabBeforeUtilities: null,
+
     // Stores state for each open subtab (categories or figure instances)
     tabs: {
         "tab-categories": { type: "categories" }

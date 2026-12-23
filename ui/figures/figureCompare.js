@@ -27,6 +27,7 @@ import { overlayManager }   from "/ui/overlay.js";
 import { showElement }      from "/ui/visibility.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { uiState }          from "/ui/uiState.js";
+import { editorOnScreen }   from "./figureHost.js";
 import { rebuildInstances } from "./figureLayers.js";
 import { upgradeFigureV1, checkFigureFormat, rootFigureOf } from "./figureModel.js";
 import { redrawFigure }     from "./figureDraw.js";
@@ -168,7 +169,7 @@ export function compareFigures(tabId) {
   closeButton.addEventListener("click", () => {
     overlay.removeEventListener("keydown", closeOnEscape);
     document.getElementById("overlayPanel").classList.remove("figure-compare-panel");
-    if (uiState.activeTab === "figures" && uiState.figures.activeSubtab === tabId) renderLayerPanel(tabId);
+    if (editorOnScreen(tabId)) renderLayerPanel(tabId);
   }, { once: true });
 
   showElement(overlay, true, "block");

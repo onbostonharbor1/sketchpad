@@ -20,7 +20,6 @@
     "ui/figures/figuresDisplay.js | innerHTML | document.getElementById(\"text\").innerHTML =",
     "ui/figures/figuresDisplay.js | moduleLet | let generation = 0;",
     "ui/figures/figuresNav.js | innerHTML | b.innerHTML = '<svg aria-hidden=\"true\" viewBox=\"0 0 32 19\">'",
-    "ui/figures/figuresNav.js | moduleLet | let figureShowWired = false;     // the listener below is added once",
     "ui/figures/figuresState.js | moduleLet | let currentTabId    = null;",
     "ui/figures/figuresState.js | moduleLet | let figuresRegistry = null;",
     "ui/gallery/galleryState.js | moduleLet | let currentCategory = null;",

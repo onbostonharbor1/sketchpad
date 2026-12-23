@@ -102,6 +102,7 @@ import {
 }                                    from "/ui/figures/figuresNav.js";
 import { loadFiguresCategories }     from "/ui/figures/figuresDisplay.js";
 import { openSavedFigure }           from "/ui/figures/figuresSave.js";
+import { leaveUtilitiesEditor }      from "/ui/figures/figureHost.js";
 import { showWeldNotice }            from "/ui/figures/figurePointer.js";
 import { insertTemplate }             from "/ui/figures/figureTemplates.js";
 
@@ -155,6 +156,8 @@ export function initFiguresTab(restored = false) {
     };
   }
 
+  leaveUtilitiesEditor();    // an editor session shown by a Utilities subtab is not a Figures subtab (Build 528)
+
   setCommandsButtonLabel("Figures Commands");
   wireFiguresCommandsButton();
 
@@ -193,6 +196,14 @@ export function initFiguresTab(restored = false) {
   }
 
 } // end initFiguresTab
+
+
+/* buildEditorRegions: the left-side tools and the canvas an editor session needs, for a host other than the
+   Figures tab (a Utilities subtab, figureHost.js). The caption, strip and controls are built by switchToFigureTab. */
+export function buildEditorRegions() {
+  setFiguresAction();
+  setFiguresSketchpad();
+} // end buildEditorRegions
 
 
 /* ============================================================

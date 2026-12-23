@@ -20,7 +20,7 @@ export async function run({ page, problems, newFigure }) {
   await newFigure();
   await page.evaluate(async () => {
     const m = await import("/ui/figures/figureTemplateCatalog.js");
-    await m.insertCatalogTemplate(uiState.figures.activeSubtab, "test", "twoLines.json");
+    await m.insertCatalogTemplate(uiState.figures.activeSubtab, "test", "test.json");
   });
   await page.waitForTimeout(600);
   const overlay = () => page.evaluate(async () => {

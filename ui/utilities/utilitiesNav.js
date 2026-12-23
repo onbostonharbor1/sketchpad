@@ -27,6 +27,9 @@
 import { buildSubtabBar, activateSubtab } from "/ui/resultsViewController.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { getHasRunUtility }               from "./utilitiesState.js";
+import { uiState }                       from "/ui/uiState.js";
+import { hostOf, leaveUtilitiesEditor, showEditorInUtilities } from "/ui/figures/figureHost.js";
+import { figureTabLabel, closeTab }      from "/ui/figures/figuresNav.js";
 
 
 /* ============================================================
@@ -38,6 +41,24 @@ const TAB_RESULT    = "tab-result";
 const TAB_ARTIFACTS = "tab-artifacts";
 const TAB_SETTINGS  = "tab-settings";   // S11, 8 December
 const CSS_CLASS  = "utilities-subtabs";
+
+
+/* editorTabs: one subtab for each editor session that Utilities shows (Build 528, item 43): the template being
+   edited, with a close mark. The session lives in uiState.figures.tabs with host "utilities" (figureHost.js). */
+function editorTabs() {
+  const found = [];
+  for (const tabId of Object.keys(uiState.figures.tabs)) {
+    const session = uiState.figures.tabs[tabId];
+    if (!session.figure || hostOf(session) !== "utilities") continue;
+    found.push({
+      id:      tabId,
+      label:   figureTabLabel(tabId),
+      onClick: () => switchUtilityTab(tabId),
+      onClose: () => closeTab(tabId)
+    });
+  }
+  return found;
+} // end editorTabs
 
 
 /* ============================================================
@@ -86,6 +107,7 @@ function buildUtilitiesAdapter() {
           await switchUtilityTab(TAB_SETTINGS);
         }
       },
+      ...editorTabs(),
       {
         id:        TAB_RESULT,
         label:     "Result",
@@ -132,6 +154,21 @@ export async function switchUtilityTab(tabId) {
   const { disarmInteractor } = await import("/ui/interactor.js");
   disarmInteractor();                  // an artifact being tried out has live handles
   clearDivs();
+
+  // An editor session (Build 528): the Figures screen, built here. Every other subtab gives Figures its own
+  // subtab back and puts the Utilities Commands panel back.
+  const isEditor = uiState.figures.tabs[tabId] && hostOf(uiState.figures.tabs[tabId]) === "utilities";
+  if (isEditor) {
+    await setUtilitySubtabs();          // the bar, with this session's subtab
+    await showEditorInUtilities(tabId);
+    activateUtilitySubtab(tabId);
+    return;
+  }
+  leaveUtilitiesEditor();
+  const { wireUtilitiesCommandsButton } = await import("/ui/utilities/utilitiesCommands.js");
+  wireUtilitiesCommandsButton();
+  setCommandsButtonLabel("Utilities Commands");
+  await setUtilitySubtabs();            // the bar follows the sessions that are open
 
   if (tabId === TAB_SETTINGS) {
     const { showSettingsPage } = await import("/ui/utilities/utilitiesSettings.js");

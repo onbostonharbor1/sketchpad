@@ -35,6 +35,7 @@
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
+import { onScreenEditorId } from "/ui/figures/figureHost.js";
 
 const MIN_ZOOM  = 1;      // the fitted size
 const MAX_ZOOM  = 4;      // four times the fitted size
@@ -43,6 +44,8 @@ const ZOOM_STEP = 1.25;   // one press of − or +, or one notch of the wheel
 
 /* viewKey: the key of the view now showing: the main tab, or the figure's own key in Figures. */
 function viewKey() {
+  const editorId = onScreenEditorId();
+  if (editorId) return "figures/" + editorId;          // a figure of Figures or of a Utilities editor subtab
   if (uiState.activeTab === "figures") return "figures/" + uiState.figures.activeSubtab;
   return uiState.activeTab;
 } // end viewKey
