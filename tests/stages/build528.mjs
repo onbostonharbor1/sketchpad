@@ -14,6 +14,9 @@ export async function run({ page, problems }) {
   const issues = [];
   const say = (msg) => issues.push("build528 " + msg);
 
+  // The subtab Figures is on now: Categories when run alone, a figure an earlier stage left open in the full run.
+  const figuresSubtab = await page.evaluate(() => document.querySelector("#subtabs .active")?.textContent.trim());
+
   await page.click("#utilities-tab");
   await page.waitForTimeout(600);
   const tabId = await page.evaluate(async () => {
@@ -63,7 +66,7 @@ export async function run({ page, problems }) {
   await page.waitForTimeout(600);
   s = await look();
   if (s.labels.some((l) => l.startsWith("T test"))) say("Figures lists the Utilities editor session");
-  if (s.active !== "Categories") say("Figures did not show Categories: " + s.active);
+  if (s.active !== figuresSubtab) say("Figures did not come back to its own subtab " + JSON.stringify(figuresSubtab) + ": " + s.active);
 
   // Close from Utilities: back to the Templates list.
   await page.click("#utilities-tab");
