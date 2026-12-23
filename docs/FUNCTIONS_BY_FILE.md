@@ -614,6 +614,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `filterControlsByActiveGroups` (line 40): keeps only the control items whose group is switched on: a control with showsGroup decides, by its current value, whether its group's controls show.
 
+## ui/controls/builders/tabs.js
+
+- `tabOf` (line 36): the tab of the control `key` with definition def (which may be missing).
+
 ## ui/controls/controlsCore.js
 
 - `buildParameterControls` (line 59): UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the
@@ -624,8 +628,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/rendering/renderer.js
 
-- `renderParameterControls` (line 26): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).
-- `buildSingleControl` (line 177): - UPDATE - Add a new case: "radio"
+- `renderParameterControls` (line 28): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).
+- `placeInTabs` (line 170): the tab buttons and a panel for each tab (Barry, 23 December).
+- `showTab` (line 214): the panel of one tab is shown and its button marked; the others are hidden.
+- `emptySlot` (line 224): the greyed row that keeps a Standard control's place when the object does not have it.
+- `buildSingleControl` (line 250): - UPDATE - Add a new case: "radio"
 
 ## ui/controls/shared/helpers.js
 
@@ -874,34 +881,34 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `canBreakApart` (line 40): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).
 - `breakApartLayer` (line 63): Replaces the active layer's object with its pieces (Phase 7c).
-- `addRadialGuide` (line 162): a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December).
-- `groupUnits` (line 181): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ...
-- `weldUnits` (line 203): pieces are welded where their handles meet (the same coordinates, before any move).
-- `endsOf` (line 222): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends.
-- `handleNumber` (line 237): the point number of the handle end ({ h, x, y }, object space) of a layer.
+- `addRadialGuide` (line 163): a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December).
+- `groupUnits` (line 183): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ...
+- `weldUnits` (line 205): pieces are welded where their handles meet (the same coordinates, before any move).
+- `endsOf` (line 224): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends.
+- `handleNumber` (line 239): the point number of the handle end ({ h, x, y }, object space) of a layer.
 
 ## ui/figures/figureCentroid.js
 
-- `groupMembers` (line 144): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
-- `anySealed` (line 167): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
-- `welded` (line 172): the layers joined to layer index by welds, directly or through other layers (not index).
-- `toggleGroupLayer` (line 191): Ctrl+click on layer i's number (figureLayerPanel.js).
-- `markFreshTemplate` (line 216): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.
-- `templateSignature` (line 225): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.
-- `freshBoxes` (line 242): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.
-- `freshBoxAt` (line 262): the fresh template whose box outline is within reach of (x, y), or null.
-- `geometry` (line 285): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `canvasBoundsOf` (line 330): the box, square to the canvas, around the turned bounds of every layer in members.
-- `centreOfLayers` (line 351): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
-- `newBoundsBox` (line 368): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 373): the geometry object, with the middles of the four sides added.
-- `sideAt` (line 382): the index of the side square within reach of (x, y), or -1 (TP1).
-- `cornerAt` (line 388): the index of the box corner within reach of (x, y), or -1.
-- `centroidHit` (line 399): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 419): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 507): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 537): Starts listening.
-- `deactivateCentroid` (line 727): Removes all four listeners with one abort.
+- `groupMembers` (line 145): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.
+- `anySealed` (line 168): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).
+- `welded` (line 173): the layers joined to layer index by welds, directly or through other layers (not index).
+- `toggleGroupLayer` (line 192): Ctrl+click on layer i's number (figureLayerPanel.js).
+- `markFreshTemplate` (line 217): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.
+- `templateSignature` (line 226): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.
+- `freshBoxes` (line 243): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.
+- `freshBoxAt` (line 263): the fresh template whose box outline is within reach of (x, y), or null.
+- `geometry` (line 286): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
+- `canvasBoundsOf` (line 331): the box, square to the canvas, around the turned bounds of every layer in members.
+- `centreOfLayers` (line 352): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
+- `newBoundsBox` (line 369): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 374): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 383): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 389): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 400): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 420): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 508): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 538): Starts listening.
+- `deactivateCentroid` (line 732): Removes all four listeners with one abort.
 
 ## ui/figures/figureCompare.js
 
@@ -1160,11 +1167,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureSealedControls.js
 
-- `isSealedTemplate` (line 50): true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...
-- `objectCentre` (line 57): the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).
-- `setSliderShown` (line 67): shows a translate value on its slider and readout after a turn or size has moved the layer.
-- `moveGroup` (line 82): a slider of a template group has changed.
-- `sealedControlsInfo` (line 113): the info object that buildParameterControls takes for a sealed template's three sliders.
+- `isSealedTemplate` (line 51): true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...
+- `objectCentre` (line 58): the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).
+- `setSliderShown` (line 68): shows a translate value on its slider and readout after a turn or size has moved the layer.
+- `moveGroup` (line 83): a slider of a template group has changed.
+- `sealedControlsInfo` (line 116): the info object that buildParameterControls takes for a sealed template's three sliders.
 
 ## ui/figures/figureSolver.js
 
@@ -1173,15 +1180,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureSpread.js
 
-- `spreadOf` (line 36): the wedge's spread, 0 when it has never been spread.
-- `mapVector` (line 42): a vector in a layer's own coordinates as a vector on the canvas (its transform without the move).
-- `tipOf` (line 49): the middle of the wedge's two rim ends, in its own coordinates.
-- `outwardOf` (line 56): the wedge's outward direction on the canvas, a unit vector.
-- `familyOfChosen` (line 67): the wedges a Spread change reaches: the chosen wedge and the others chosen with it (the group row).
-- `setFamilySpread` (line 78): every wedge of set takes the spread value.
-- `showSpreadOnSlider` (line 96): the Spread slider and its readout show value, after a drag of a handle changed it.
-- `spreadHandles` (line 108): where each wedge's handle is on the canvas: the middle of its rim ends, through its transform.
-- `drawSpreadHandles` (line 119): a ring at each wedge's tip, on the main canvas.
+- `spreadOf` (line 35): the wedge's spread, 0 when it has never been spread.
+- `mapVector` (line 41): a vector in a layer's own coordinates as a vector on the canvas (its transform without the move).
+- `tipOf` (line 48): the middle of the wedge's two rim ends, in its own coordinates.
+- `outwardOf` (line 55): the wedge's outward direction on the canvas, a unit vector.
+- `familyOfChosen` (line 67): the wedges a Spread change reaches: every wedge of the chosen wedge's family, whether the family or one of its wedges is chosen (Barry, 23 December).
+- `setFamilySpread` (line 81): every wedge of set takes the spread value.
+- `showSpreadOnSlider` (line 99): the Spread slider and its readout show value, after a drag of a handle changed it.
+- `spreadHandles` (line 111): where each wedge's handle is on the canvas: the middle of its rim ends, through its transform.
+- `drawSpreadHandles` (line 122): a ring at each wedge's tip, on the main canvas.
 
 ## ui/figures/figureTemplateCatalog.js
 
@@ -1222,9 +1229,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureWedges.js
 
-- `makeWedges` (line 45): the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed container per node of each copy.
-- `appendWedges` (line 91): adds the wedge layers on top of the drawing order, all within the caller's one undo step.
-- `wedgeSet` (line 103): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.
+- `makeWedges` (line 46): the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed container per node of each copy.
+- `appendWedges` (line 92): adds the wedge layers on top of the drawing order, all within the caller's one undo step.
+- `wedgeSet` (line 104): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.
+- `guidesFollowing` (line 118): the guide layers that move, turn and size with the layers `members` (Barry, 23 December): a bisector guide follows its wedge family (layer.follows, the famil...
 
 ## ui/figures/figureWeldMarks.js
 

@@ -10,21 +10,20 @@
      centre end to the middle of its two rim ends (wedge.ends), turned by the wedge's own transform. Each wedge keeps
      its spread in layer.wedge.spread, so a slider shows where it stands and a change moves each wedge by the difference.
 
-     Only a chosen family shows Spread: the group row has chosen every wedge (wedgeSet gives more than one wedge).
+     Spread reaches the whole family of the chosen wedge, and so do the handles.
 
    Exports:
      spreadOf(layer)                     the wedge's spread now (0 when it has none)
      outwardOf(layer)                    the wedge's direction on the canvas, a unit vector
-     familyOfChosen(tabState)            the wedges a Spread change reaches, or [] when no family is chosen
+     familyOfChosen(tabState)            the wedges a Spread change reaches, or [] when there is no family
      setFamilySpread(tabId, set, value)  every wedge of set takes the spread value
      showSpreadOnSlider(value)           the slider shows value
-     spreadHandles(tabState)             [{ layer, x, y }]: where the handles are on the canvas, none when no family is chosen
+     spreadHandles(tabState)             [{ layer, x, y }]: where the handles are on the canvas, none when there is no family
      drawSpreadHandles(tabState)         the handles, on the canvas
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
 import { newTransform, linearOf, applyTransform } from "/draw/drawTransform.js";
-import { wedgeSet } from "./figureWedges.js";
 import { mapLayers } from "./figureCentroid.js";
 import { holdUndo } from "./figureUndo.js";
 
@@ -62,13 +61,17 @@ export function outwardOf(layer) {
 } // end outwardOf
 
 
-/* familyOfChosen: the wedges a Spread change reaches: the chosen wedge and the others chosen with it (the group row).
-   [] when the chosen layer is not a wedge or is chosen alone. */
+/* familyOfChosen: the wedges a Spread change reaches: every wedge of the chosen wedge's family, whether the family or
+   one of its wedges is chosen (Barry, 23 December). [] when the chosen layer is not a wedge, has left its family, or
+   has no other wedge left in it. */
 export function familyOfChosen(tabState) {
   const figure = tabState.figure;
   const active = figure.layers[figure.activeLayer];
-  if (!active || !active.wedge) return [];
-  const set = wedgeSet(tabState, figure.activeLayer);
+  if (!active || !active.wedge || !active.group) return [];
+  const set = figure.layers.map((layer, i) => i).filter((i) => {
+    const layer = figure.layers[i];
+    return layer.wedge && layer.group === active.group && !layer.deleted && !layer.locked;
+  });
   return set.length > 1 ? set : [];
 } // end familyOfChosen
 

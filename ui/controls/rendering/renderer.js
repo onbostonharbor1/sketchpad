@@ -5,6 +5,8 @@
 
 import { setGuidesControl } from "../widgets/guidesWidget.js";
 import { expandSchema } from "../builders/conventions.js";
+import { CONTROL_TABS, STANDARD_CONTROLS, tabOf } from "../builders/tabs.js";
+import { uiState } from "/ui/uiState.js";
 import { labelText } from "../shared/helpers.js";
 import { setHiddenControl } from "../widgets/hiddenWidget.js";
 import { setRangeControlUnified } from "../widgets/rangeWidget.js";
@@ -69,17 +71,7 @@ export function renderParameterControls(
   controlsDiv.innerHTML = "";
   if (interfaceDiv) interfaceDiv.innerHTML = "";
 
-  // ---------------------------------------------------------
-  // EMPTY STATE
-  //
-  // If no controls exist, we render a friendly placeholder.
-  //
-  // ENVIRONMENT:
-  // ---------------------------------------------------------
-  if (!controlData || controlData.length === 0) {
-    controlsDiv.textContent = "(no parameters)";
-    return;
-  }
+  const fields = [];       // what is built, by tab: { key, tab, field } (placed by placeInTabs)
 
   // ---------------------------------------------------------
   // RENDER EACH CONTROL
@@ -96,7 +88,7 @@ export function renderParameterControls(
   // ENVIRONMENT:
   //   Each field becomes a child element of:
   // ---------------------------------------------------------
-  controlData.forEach((item) => {
+  (controlData || []).forEach((item) => {
 
     // -------------------------------------------------------
     // SCHEMA SOURCE RESOLUTION
@@ -154,10 +146,12 @@ export function renderParameterControls(
             interfaceDiv.appendChild(field);
             showElement(interfaceDiv, true, "block"); // Ensure visible if it has content
         } else {
-            controlsDiv.appendChild(field);
+            fields.push({ key: item.key, tab: tabOf(item.key, def), field });
         }
     }
   });
+
+  placeInTabs(controlsDiv, fields);
 
   // Hide interface div if empty (handled by CSS :empty but explicit doesn't hurt)
   // if (interfaceDiv && interfaceDiv.children.length === 0) {
@@ -167,6 +161,85 @@ export function renderParameterControls(
 } // end renderParameterControls
 
 
+
+
+/* placeInTabs: the tab buttons and a panel for each tab (Barry, 23 December). All three tabs are always there; one
+   with nothing is greyed. Standard keeps its fixed order, with a greyed slot for each control the object lacks, so a
+   control is always in the same place; controls forced onto it follow. The tab chosen is kept (uiState.controlsTab)
+   while the object on screen changes; when it is empty for this object, Standard shows. */
+function placeInTabs(controlsDiv, fields) {
+  const strip = document.createElement("div");
+  strip.className = "ctrl-tabs";
+  controlsDiv.appendChild(strip);
+
+  const panels = {};
+  const buttons = {};
+  for (const [tab, label] of CONTROL_TABS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ctrl-tab";
+    button.dataset.tab = tab;
+    button.textContent = label;
+    button.disabled = tab !== "standard" && !fields.some((entry) => entry.tab === tab);
+    button.onclick = () => {
+      uiState.controlsTab = tab;
+      showTab(panels, buttons, tab);
+    };
+    buttons[tab] = button;
+    strip.appendChild(button);
+
+    const panel = document.createElement("div");
+    panel.className = "ctrl-panel";
+    panel.dataset.tab = tab;
+    panels[tab] = panel;
+    controlsDiv.appendChild(panel);
+  }
+
+  for (const [key, label] of STANDARD_CONTROLS) {
+    const found = fields.find((entry) => entry.tab === "standard" && entry.key === key);
+    panels.standard.appendChild(found ? found.field : emptySlot(key, label));
+  }
+  const slotKeys = STANDARD_CONTROLS.map(([key]) => key);
+  for (const entry of fields) {
+    if (entry.tab === "standard" && slotKeys.includes(entry.key)) continue;   // already in its slot
+    panels[entry.tab].appendChild(entry.field);
+  }
+
+  const wanted = buttons[uiState.controlsTab]?.disabled === false ? uiState.controlsTab : "standard";
+  showTab(panels, buttons, wanted);
+} // end placeInTabs
+
+
+/* showTab: the panel of one tab is shown and its button marked; the others are hidden. */
+function showTab(panels, buttons, wanted) {
+  for (const [tab] of CONTROL_TABS) {
+    showElement(panels[tab], tab === wanted, "block");
+    buttons[tab].classList.toggle("is-chosen", tab === wanted);
+  }
+} // end showTab
+
+
+/* emptySlot: the greyed row that keeps a Standard control's place when the object does not have it. It has no id:
+   it is not a control. */
+function emptySlot(key, label) {
+  const field = document.createElement("div");
+  field.className = "ctrl-field ctrl-greyed ctrl-empty";
+  field.dataset.slot = key;
+  field.title = "This has no " + label + " setting.";
+
+  const name = document.createElement("label");
+  name.className = "ctrl-label";
+  name.textContent = labelText(label);
+
+  const input = document.createElement("input");
+  input.type = key === "color" ? "color" : "range";
+  if (key === "color") input.value = "#bbbbbb";
+  input.disabled = true;
+
+  field.appendChild(name);
+  field.appendChild(input);
+  return field;
+} // end emptySlot
 
 
 /* ------------------------------------------------------------

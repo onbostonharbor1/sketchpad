@@ -31,6 +31,7 @@
      makeWedges(tabState, index)    the wedge layers, not yet added
      appendWedges(tabState, layers) adds them (inside the caller's undo step)
      wedgeSet(ts, layerIndex)       the wedges a change to this one reaches
+     guidesFollowing(figure, members)  the guides that move with these layers
    ============================================================ */
 
 import { createEmptyFigure, MAX_DEPTH } from "./figureModel.js";
@@ -109,3 +110,18 @@ export function wedgeSet(ts, layerIndex) {
   });
   return [layerIndex, ...new Set(others)];
 } // end wedgeSet
+
+
+/* guidesFollowing: the guide layers that move, turn and size with the layers `members` (Barry, 23 December): a
+   bisector guide follows its wedge family (layer.follows, the family's group) when every wedge of the family is among
+   them. A wedge moved alone leaves the guide where it is. */
+export function guidesFollowing(figure, members) {
+  const moving = new Set(members);
+  return figure.layers.map((layer, i) => i).filter((i) => {
+    const guide = figure.layers[i];
+    if (!guide.follows || guide.deleted || guide.locked) return false;
+    const family = figure.layers.map((l, k) => k).filter((k) =>
+      figure.layers[k].wedge && figure.layers[k].group === guide.follows && !figure.layers[k].deleted);
+    return family.length > 0 && family.every((k) => moving.has(k));
+  });
+} // end guidesFollowing

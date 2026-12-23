@@ -117,6 +117,7 @@ import { midpoint } from "/draw/drawUtilities.js";
 import { redrawFigure } from "./figureDraw.js";
 import { setting } from "/ui/settings.js";
 import { isTemplateLayer, groupOf } from "./figureModel.js";
+import { guidesFollowing } from "./figureWedges.js";
 import { selectLayer } from "./figureLayers.js";
 import { editorOnScreen } from "./figureHost.js";
 
@@ -561,8 +562,12 @@ export function activateCentroid(tabId, redraw) {
 
   // The layers being moved, turned, resized or stretched: the chosen one,
   // and any added to it (TP1).
-  const startsOf = (ts) => new Map(groupMembers(ts).map((i) =>
-    [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
+  // A guide that follows a wedge family moves with it, without counting toward the box or the centroid.
+  const startsOf = (ts) => {
+    const members = groupMembers(ts);
+    return new Map([...members, ...guidesFollowing(ts.figure, members)].map((i) =>
+      [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
+  };
 
   const applyMap = (ts, starts, map) => mapLayers(tabId, starts, map, redraw);
 

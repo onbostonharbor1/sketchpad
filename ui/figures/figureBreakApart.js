@@ -17,7 +17,7 @@ import { uiState } from "/ui/uiState.js";
 import { makeWedges, appendWedges } from "./figureWedges.js";
 import { hasBreakApart, breakApartPieces } from "/draw/breakApart.js";
 import { hasCentre, centreOf } from "/draw/centre.js";
-import { insertLayer, selectLayer } from "./figureLayers.js";
+import { insertLayer, selectLayer, chooseWedgeGroup } from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
 import { createOrJoinWeld } from "./figureWeldModel.js";
@@ -112,9 +112,9 @@ export function breakApartLayer(tabId) {
     // can later be moved without moving each other or the hidden original.
     if (wedges) {
       appendWedges(ts, wedges);
-      addRadialGuide(tabId, ts, instance, layer);
+      addRadialGuide(tabId, ts, instance, layer, wedges[0].group);
       debugLog(() => `Break apart ${tabId} layer ${index}: group ${wedges[0]?.group}, ${wedges.length} wedges`);
-      selectLayer(tabId, ts.figure.layers.findIndex((l) => l.group === wedges[0].group));   // the group row: every wedge is chosen
+      chooseWedgeGroup(tabId, wedges[0].group);   // the group row: every wedge is chosen
       return;
     }
     const made = [];
@@ -155,11 +155,12 @@ export function breakApartLayer(tabId) {
 } // end breakApartLayer
 
 
-/* addRadialGuide(tabId, ts, instance, layer): a Circular Parabola's radials as a guide layer, so the wedges can be seen against
+/* addRadialGuide(tabId, ts, instance, layer, group): a Circular Parabola's radials as a guide layer, so the wedges can be seen against
    them (item 37, 22 December). Same guide as an Inverse Star's centre template: the centre, then each node, drawn grey.
-   It is not welded to the wedges (wedges are never welded to each other, and the guide stays where the original was).
+   It is not welded to the wedges (wedges are never welded to each other); it follows their family (layer.follows) when
+   the whole family is moved, turned or sized, and stays put for Spread or a wedge moved alone.
    Only a single Circular Parabola has the one centre it needs; a Multi has none to give. The last wedge stays active. */
-function addRadialGuide(tabId, ts, instance, layer) {
+function addRadialGuide(tabId, ts, instance, layer, group) {
   if (layer.id !== "circularParabola") return;
   if (!instance.elements || !instance.elements.thing) return;
   const centre = instance.params.points[0];
@@ -170,6 +171,7 @@ function addRadialGuide(tabId, ts, instance, layer) {
     transform: layer.transform,
     role:      "guide"
   });
+  ts.figure.layers[ts.figure.layers.length - 1].follows = group;
   ts.figure.activeLayer = active;
 } // end addRadialGuide
 

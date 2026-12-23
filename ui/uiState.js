@@ -57,6 +57,9 @@ export const uiState = window.uiState ?? {
   // control has no default (ui/controls/widgets/rangeWidget.js, Build 503).
   controlStarts: new WeakMap(),
 
+  // The controls tab last chosen, "standard", "shape" or "vary" (ui/controls/rendering/renderer.js).
+  controlsTab: "standard",
+
   canvasView: {
     views: {},             // { <view key>: { zoom, x, y } }: the main tab, or "figures/<figure tab id>"
     drag: null,            // the pan in progress: { startX, startY, fromX, fromY }, or null

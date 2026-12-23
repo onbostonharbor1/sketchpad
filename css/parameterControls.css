@@ -610,3 +610,29 @@ input.ctrl-text[type="text"] {
 .ctrl-greyed {
   opacity: 0.4;
 }
+
+/* ---- Controls tabs: Standard, Shape, Vary (23 December) ---- */
+.ctrl-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+#action .draw-controls .ctrl-tab {
+  flex: 1;
+  padding: 2px 0;
+  font-size: 0.8rem;
+  color: #111;
+  background: #e8e8e8;
+  border: 1px solid var(--theme-divider);
+  border-radius: 4px 4px 0 0;
+}
+
+#action .draw-controls .ctrl-tab.is-chosen {
+  font-weight: 700;
+  background: #ffffff;
+}
+
+#action .draw-controls .ctrl-tab:disabled {
+  opacity: 0.4;
+}

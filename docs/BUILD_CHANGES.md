@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 539
+
+- Controls in Draw, Figures and Gallery scripts are on three tabs, Standard, Shape and Vary. Standard holds Steps, Move X, Move Y, Scale, Rotate, Color and Line width in that order, greyed where there is no such setting; `tab:` in a control's definition forces it onto a tab (`ui/controls/builders/tabs.js`, `placeInTabs` in `renderer.js`).
+- Break apart of a Circular Parabola leaves the whole wedge family chosen.
+- The bisector guide moves, turns and sizes with its wedge family when the whole family does (`guidesFollowing`, `figureWedges.js`). Guides made before this build do not follow.
+- "Spread all" shows for one wedge as well as for the family, and is greyed for a wedge that has left its family; the spread rings follow the same rule.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 538
 
 - Tests only: `test:tabs` compares break apart pictures with guides left out and in the saved drawing order, expects the breakup row to be chosen (Build 526), waits for an archived figure's tab to close, and the Build 522 stage uses its own copy of the `twoLines` template (`tests/stages/fixtures/`).

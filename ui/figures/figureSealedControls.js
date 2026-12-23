@@ -25,7 +25,7 @@
      transform's scale is scale / 100. A stretch (transform.m) is removed, because a
      sealed template takes no stretch.
 
-     A chosen wedge family also has a Spread slider (figureSpread.js, item 51).
+     A wedge also has a Spread all slider (figureSpread.js, item 51), greyed when the wedge has left its family.
 
    Exports:
      isSealedTemplate(layer)
@@ -35,6 +35,7 @@
 import { uiState }                         from "/ui/uiState.js";
 import { newTransform, applyTransform, linearOf, mapAbout } from "/draw/drawTransform.js";
 import { isTemplateLayer, groupOf }        from "./figureModel.js";
+import { guidesFollowing }                 from "./figureWedges.js";
 import { mapLayers, centreOfLayers }       from "./figureCentroid.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { redrawFigure }                    from "./figureDraw.js";
@@ -96,7 +97,9 @@ function moveGroup(tabId, members, cur, parameters, centre = null) {
     map = mapAbout(about.x, about.y, L);
   }
 
-  const starts = new Map(members.map((i) => [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
+  // A whole wedge family takes its bisector guide with it.
+  const moving = [...members, ...guidesFollowing(ts.figure, members)];
+  const starts = new Map(moving.map((i) => [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
   holdUndo(tabId, () => mapLayers(tabId, starts, map));   // the slider's own undo step was taken by the caller
 
   parameters.translateX = cur.transform.tx;
@@ -141,10 +144,13 @@ export function sealedControlsInfo(tabId, layerIndex) {
     draw()   {}
   };
 
-  // Item 51: a chosen wedge family can be pulled apart: each wedge moves outward by the Spread.
-  if (layer.wedge && familyOfChosen(ts).length > 1) {
+  // Item 51: a wedge family can be pulled apart: each wedge moves outward by the Spread. Every wedge shows the
+  // slider, chosen alone or with its family; it is greyed for a wedge that has left its family (Barry, 23 December).
+  if (layer.wedge) {
     parameters.spread = spreadOf(layer);
-    entry.controls.spread = { widget: "range", roundShown: true, min: 0, max: 300, step: 1, label: "Spread" };
+    parameters.loose  = familyOfChosen(ts).length === 0;
+    entry.controls.spread = { widget: "range", roundShown: true, min: 0, max: 300, step: 1, label: "Spread all",
+                              disabledWhen: { key: "loose", value: true, why: "This wedge has left its family." } };
   }
 
   // A wedge (Barry, BA3) also shows its object's Steps, Color and Line width; they change this wedge, or every wedge when the group is chosen.
@@ -167,9 +173,9 @@ export function sealedControlsInfo(tabId, layerIndex) {
         moveGroup(tabId, group, cur, parameters);
         return;
       }
-      // Item 51: Spread moves each wedge of the chosen family outward by the same distance.
-      if (cur.wedge && "spread" in parameters && parameters.spread !== spreadOf(cur)) {
-        setFamilySpread(tabId, wedgeSet(ts, layerIndex), parameters.spread);
+      // Item 51: Spread moves each wedge of the family outward by the same distance.
+      if (cur.wedge && !parameters.loose && parameters.spread !== spreadOf(cur)) {
+        setFamilySpread(tabId, familyOfChosen(ts), parameters.spread);
         parameters.translateX = cur.transform.tx;
         parameters.translateY = cur.transform.ty;
         setSliderShown("translateX", parameters.translateX);
