@@ -12,7 +12,7 @@
 //                   (Show Script, Notes, Reset and Save as Pattern use it)
 // A file in a category folder that is not imported in main.js is listed by
 // the glob but has no entry, so nothing happens.
-import { StringThing, withStringThingDefaults } from "../classes/classes.js";
+import { withStringThingDefaults } from "../classes/classes.js";
 import { collectArms } from "../draw/infrastructure.js";
 
 window.drawRegistry = Object.assign(

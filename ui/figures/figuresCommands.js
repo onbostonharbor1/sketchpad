@@ -362,7 +362,6 @@ export async function getFiguresCaptionMenuItems(title) {
     onClick:  () => redoFigure(uiState.figures.activeSubtab)
   };
 
-  const hasFigure = !!(ts0 && ts0.figure);
   const resetItem = {
     label:    "Reset",
     disabled: !(isSavedFigure(ts0) && hasUnsavedChanges(ts0)),

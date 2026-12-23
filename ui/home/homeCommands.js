@@ -33,6 +33,7 @@ import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { isJsPath } from "./homeResults.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { editHomeManifestItem } from "./homeActions.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

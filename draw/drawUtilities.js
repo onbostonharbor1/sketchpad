@@ -93,7 +93,7 @@ function createPrintNodes(thing) {
 function convertParabPtsToLines(parabs) {
   let converted = [];
   for (let parab of parabs) {
-    if (parab.length == 3)
+    if (parab.length === 3)
       parab.splice(1, 0, parab[1]);
     let line1 = new Line(parab[0],parab[1]);
     let line2 = new Line(parab[2],parab[3]);
@@ -105,7 +105,7 @@ function convertParabPtsToLines(parabs) {
 /* drawManyParabs: draws each parabola of a list (3-point corners have their middle point doubled first). */
 export function drawManyParabs(thing, parabs) {
   for (let parab of parabs) {
-    if (parab.length == 3)
+    if (parab.length === 3)
       parab.splice(1, 0, parab[1]);
     drawParab(thing,parab);
   }
@@ -116,7 +116,7 @@ export function drawManyParabs(thing, parabs) {
 function drawParabs(thing, parabs) {
   for (let parab of parabs) {
     const firstEnd = drawState.collect?.length;
-   if (parab.length == 3) parab.splice(1, 0, parab[1]);
+   if (parab.length === 3) parab.splice(1, 0, parab[1]);
     for (let j = 0; j < parab.length-thing.truncate; j++) {
       let start = parab[j].start;
       let end = parab[j].end;
@@ -348,7 +348,8 @@ BEHAVIOR
 ASSUMPTIONS
 - ptArray.length > skip
 - drawLine() handles the current drawing mode (full line vs endpoints).
-- Fail-fast philosophy: no defensive bounds or type checks beyond this.
+- A skip below 1 draws nothing (it would draw a point to itself, or reach back past the start).
+- Fail-fast philosophy: no other defensive bounds or type checks.
 
 RETURN
 - None (side effect: drawing to canvas)
@@ -357,20 +358,12 @@ RETURN
 
 function drawLinesAround(ptArray, skip = 1, color = "blue") {
 
-    let i = 0;
+    // A skip below 1 would draw a line from a point to itself, or reach back past the start: nothing is drawn (23 December, review).
+    if (!(skip >= 1)) return;
 
-    while (true) {
-
-        let j = i + skip;
-
-        // Stop once we would run past the array
-        if (j >= ptArray.length) {
-            return;
-        }
-
-        drawLine(ptArray[i], ptArray[j], color);
-
-        i++;
+    // The last line starts at the point skip places from the end.
+    for (let i = 0; i + skip < ptArray.length; i++) {
+        drawLine(ptArray[i], ptArray[i + skip], color);
     }
 
 } // end drawLinesAround
@@ -610,7 +603,7 @@ function printCircNum(pt, num = 9999) {
   ctx.fillStyle = "black";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  if (num == 9999) {
+  if (num === 9999) {
     ctx.fillText(drawState.ctr, pt.x, pt.y);
     drawState.ctr++;
   } else
@@ -827,8 +820,8 @@ function numbersToPoints(coords) {
 
 /* comparePoints: true when two points are the same to two decimal places. */
 function comparePoints(pt1,pt2) {
-  if (pt1.x.toFixed(2) == pt2.x.toFixed(2)) {
-	  if (pt1.y.toFixed(2) == pt2.y.toFixed(2)) {
+  if (pt1.x.toFixed(2) === pt2.x.toFixed(2)) {
+	  if (pt1.y.toFixed(2) === pt2.y.toFixed(2)) {
 	    return true;
 	  }
   }

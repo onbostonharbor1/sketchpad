@@ -28,6 +28,7 @@ import { manifest }                                  from "/ui/manifest.js";
 import { patternsThumb }                             from "/ui/thumbnailSettings.js";
 import { setCurrentCategory, setCurrentIndex }       from "./patternsState.js";
 import { showSelectedPattern }                       from "./patternsDisplay.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

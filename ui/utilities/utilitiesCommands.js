@@ -30,6 +30,7 @@ import { nodeRemoveMissingManifestEntries } from "/ui/nodeLayer.js";
 import { syncSystemStateAfterRebuild } from "/ui/rebuildSync.js";
 import { setInstrumenting, clearTimings, formatTimings } from "/ui/instrument.js";
 import { editUtilitiesManifestItem, archiveUtilitiesItem } from "./utilitiesActions.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

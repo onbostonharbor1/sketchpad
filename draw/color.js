@@ -129,7 +129,7 @@ export function colourNameToHex(color) {
 		   "white":"#ffffff","whitesmoke":"#f5f5f5","yellow":"#ffff00",
 		   "yellowgreen":"#9acd32"};
 
-    if (typeof colours[color] != 'undefined')
+    if (typeof colours[color] !== 'undefined')
         return colours[color];
     return false;
 }

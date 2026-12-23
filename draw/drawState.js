@@ -155,7 +155,6 @@ Object.defineProperty(window, "ctx", {
     const layer = window.CanvasManager?.getLayer?.();
     if (layer?.ctx) return layer.ctx;
     if (window.drawCtx) return window.drawCtx;
-    if (typeof gl === "object" && gl.ctx) return gl.ctx;
     return null;
   },
   configurable: true

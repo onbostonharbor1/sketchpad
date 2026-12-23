@@ -3,7 +3,6 @@
    TEXT WIDGET
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 
 import { showElement } from "/ui/visibility.js";
 /* setDefaultControl: a text box (or the input type the control names), the control used when no other fits. */

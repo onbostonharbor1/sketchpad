@@ -373,14 +373,18 @@ function isNumber(value) {
 
 
 /* wedgeIsSound: true when a wedge layer is a sealed container holding one Circular Parabola (or Multi)
-   that draws one of its own sectors, in a group and with a centre. */
+   that draws one of its own sectors, with a centre. A wedge may be in a group (a whole number above 0) or loose
+   (no group): a copy of a wedge and a wedge taken out of its group are loose (23 December, review). */
 function wedgeIsSound(layer) {
   const piece = layer.figure?.layers?.[0];
   const sector = piece?.params?.sector;
+  const wedge = layer.wedge;
+  const groupOk = layer.group === undefined || (Number.isSafeInteger(layer.group) && layer.group > 0);
   return layer.kind === "container" && layer.sealed === true
-      && Number.isSafeInteger(layer.group) && layer.group > 0
-      && isNumber(layer.wedge.pivot?.x) && isNumber(layer.wedge.pivot?.y)
-      && Array.isArray(layer.wedge.ends) && layer.wedge.ends.length === 3 && layer.wedge.ends.every((e) => isNumber(e.x) && isNumber(e.y))
+      && groupOk
+      && isRecord(wedge)
+      && isNumber(wedge.pivot?.x) && isNumber(wedge.pivot?.y)
+      && Array.isArray(wedge.ends) && wedge.ends.length === 3 && wedge.ends.every((e) => isNumber(e?.x) && isNumber(e?.y))
       && layer.figure?.layers?.length === 1 && WEDGE_OBJECTS.includes(piece?.id)
       && Number.isInteger(sector) && sector >= 0 && sector < piece.params.numNodes;
 } // end wedgeIsSound

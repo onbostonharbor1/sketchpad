@@ -5,7 +5,7 @@
    points, the plus and right-click welds work on them. */
 import { Point }                from "/classes/classes.js";
 import { CurveStitch }          from "/classes/curveStitchClass.js";
-import { drawCircularParabola, circularParabolaPieces } from "/draw/drawRegular.js";
+import { drawCircularParabola } from "/draw/drawRegular.js";
 
 window.drawRegistry_circularParabola = {
     name:         "Circular Parabola",

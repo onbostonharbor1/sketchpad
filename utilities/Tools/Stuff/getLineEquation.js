@@ -5,7 +5,7 @@
    so that Utilities does not overwrite that text with its own result.
 */
 
-import { getLineEquation, printText } from "/draw/drawUtilities.js";
+import { getLineEquation } from "/draw/drawUtilities.js";
 import { Point } from "/classes/classes.js";
 
 

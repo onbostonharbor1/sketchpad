@@ -57,6 +57,7 @@
     "test:weld-moves": "node --no-warnings tests/weldMovement.mjs",
     "test:new-nodes": "npm run -s test:containers && npm run -s test:welds && npm run -s test:weld-moves",
     "test:figures": "node tests/figures.mjs",
+    "test:service-bad-requests": "node tests/serviceBadRequests.mjs",
     "test:solver-fuzz": "node --no-warnings tests/solverFuzz.mjs",
     "test:figure-fuzz": "node tests/figureFuzz.mjs",
     "test:coverage": "node tests/coverageRun.mjs",

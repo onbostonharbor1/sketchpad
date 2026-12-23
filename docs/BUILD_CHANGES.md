@@ -4,6 +4,17 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 534
+
+- Spread no longer snaps back after a Spread handle is dragged: the layer panel is rebuilt when the drag ends, so the slider starts from where the wedges are (`figurePointer.js`).
+- A duplicated or ungrouped wedge now saves: `wedgeIsSound` treats the group as optional and no longer throws on a null end (`figureModel.js`).
+- A request address such as `GET //` no longer crashes the Node service; it answers 400 (`node/sketchpadServer.mjs`; test `npm run test:service-bad-requests`).
+- Jitter is seeded (`jitterSeed`, default 1), so a jittered figure draws the same every time (`draw/createNodes.js`, the three curve-stitch classes).
+- `inverseTransform` returns the point unchanged when the transform cannot be reversed; `drawLinesAround` with a skip below 1 draws nothing instead of looping forever.
+- Draw object folder names are checked as simple names (`node/drawRegistryPaths.mjs`); the empty catch in `secondaryRequests.mjs` reports its error; Tick in the error bar no longer splices a missing entry; three fire-and-forget calls now report failures (`main.js`, `home.js`, `draw.js`).
+- Removed unused exports and code: `pointPickerDotId`, `removePointPickerDots`, `validateNumeric`, `getCurrentTabId`, `setCurrentTabId`, `resetFiguresState`, `setGalleryCache`, `loadCategory`, `runUtilityItem`, `utilityDivs`, `GalleryController`, `PatternsController`, `createParab`, `sidePieces`, `handleSpot`, `clearCanvasBackground`; `MANIFEST_FOLDERS_ALL` and `SOLVER_DEFAULTS` are no longer exported.
+- Removed about 80 unused imports and variables; 14 loose `==` in `draw/` are now `===`; 18 files that used the global `uiState` now import it; the undeclared `gl` read in `draw/drawState.js` is gone.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 533
 
 - Tests only, no app code changed: `tests/solverFuzz.mjs` (5,000 random figures against the weld solver, `npm run test:solver-fuzz`) and `tests/figureFuzz.mjs` (random drags, weld drops, undo and redo in Figures, `npm run test:figure-fuzz`).

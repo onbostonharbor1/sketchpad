@@ -15,7 +15,6 @@
 import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
 import { makeWedges, appendWedges } from "./figureWedges.js";
-import { redrawFigure } from "./figureDraw.js";
 import { hasBreakApart, breakApartPieces } from "/draw/breakApart.js";
 import { hasCentre, centreOf } from "/draw/centre.js";
 import { insertLayer, selectLayer } from "./figureLayers.js";

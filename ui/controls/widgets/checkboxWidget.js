@@ -3,7 +3,6 @@
    CHECKBOX WIDGET
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 import { greyedReason, showGreyed } from "../shared/helpers.js";
 
 /* refreshGreyedCheckboxes(): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule,

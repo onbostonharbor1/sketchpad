@@ -11,13 +11,10 @@
    Exports: drawInCircle, drawInEllipse, pointAtArcLength, arcPoints, arcCurvature.
 */
 
-import { Ellipse, START_END, FULL, TAPER, START_TAPER, END_TAPER }
-                               from "/classes/ellipseClass.js";
-import { Line, Point }         from "/classes/classes.js";
-import { drawLine, drawNodes, toRadians, midpoint } from "./drawUtilities.js";
+import { START_END, FULL, START_TAPER, END_TAPER } from "/classes/ellipseClass.js";
+import { Point } from "/classes/classes.js";
+import { drawLine, drawNodes, midpoint } from "./drawUtilities.js";
 import { createNodes }         from "./createNodes.js";
-const CLOSE     = true;
-const DONT_DRAW = true;
 
 /**
  * ====================================================================
@@ -167,12 +164,12 @@ function renderPattern(thing, nodes) {
 
     const sSkip = thing.startSkip || 0;
 
-    if (thing.withinCirc == START_END) {
+    if (thing.withinCirc === START_END) {
         drawWithin(nodes, chordLength, thing, start, length);
-    } else if (thing.withinCirc == START_TAPER) {
+    } else if (thing.withinCirc === START_TAPER) {
         start = drawStart(nodes, chordLength, thing, start, DISTANCE);
         drawWithin(nodes, chordLength, thing, start, length - start + sSkip);
-    } else if (thing.withinCirc == END_TAPER) {
+    } else if (thing.withinCirc === END_TAPER) {
         let endIdx = length - chordLength + DISTANCE;
         start = drawWithin(nodes, chordLength, thing, start, endIdx);
         drawEnd(nodes, chordLength, thing, start, length - sSkip);

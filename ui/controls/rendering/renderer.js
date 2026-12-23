@@ -5,7 +5,6 @@
 
 import { setGuidesControl } from "../widgets/guidesWidget.js";
 import { expandSchema } from "../builders/conventions.js";
-import { WIDGET_TYPES } from "../shared/constants.js";
 import { labelText } from "../shared/helpers.js";
 import { setHiddenControl } from "../widgets/hiddenWidget.js";
 import { setRangeControlUnified } from "../widgets/rangeWidget.js";

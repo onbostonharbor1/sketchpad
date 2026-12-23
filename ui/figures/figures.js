@@ -90,10 +90,6 @@ import {
   wireFiguresCommandsButton
 }                                    from "/ui/figures/figuresCommands.js";
 import {
-  resetFiguresState,
-  setCurrentTabId
-}                                    from "/ui/figures/figuresState.js";
-import {
   setFiguresSubtabs,
   renderSubtabs,
   switchToCategories,

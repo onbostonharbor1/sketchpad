@@ -23,7 +23,7 @@
 
 import { Point } from "/classes/classes.js";
 import { Parametric } from "/classes/parametric.js";
-import { drawLine, printText, displayPoint } from "/draw/drawUtilities.js";
+import { drawLine, displayPoint } from "/draw/drawUtilities.js";
 import { findIntersections } from "/draw/intersections.js";
 
 /**

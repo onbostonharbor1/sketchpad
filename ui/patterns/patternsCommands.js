@@ -20,7 +20,6 @@
      getPatternsCaptionMenuItems()
    ============================================================ */
 
-import { manifest } from "/ui/manifest.js";
 import { menuManager } from "/ui/menuManager.js";
 import { setCaptionBar } from "/ui/caption.js";
 import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeNotesItem, makeThumbnailItem, makeEditManifestItem, makeArchiveItem } from "/ui/menuCmds.js";

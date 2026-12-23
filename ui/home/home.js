@@ -26,16 +26,12 @@
 
 import { clearDivs } from "/ui/uiUtilities.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
-import { setCaptionBar }                     from "/ui/caption.js";
 import { manifest }                          from "/ui/manifest.js";
 import { showHomeAlert } from "/ui/homeAlert.js";
+import { reportError } from "/ui/errorReport.js";
 import { resetHomeState }                    from "/ui/home/homeState.js";
 import { loadHomeManifest, loadHomeManifest_async } from "/ui/home/homeManifest.js";
-import {
-  setHomeSubtabs,
-  switchHomeView,
-  renderHomeCategoriesIfReady
-}                                            from "/ui/home/homeNav.js";
+import { setHomeSubtabs, switchHomeView } from "/ui/home/homeNav.js";
 import {
   clearHomeCaption,
   setHomeCaption,
@@ -44,11 +40,11 @@ import {
 
 
 import { showElement } from "/ui/visibility.js";
+import { uiState } from "/ui/uiState.js";
 /* ============================================================
    Constants
    ============================================================ */
 const HOME_VIEW_CATEGORIES = "categories";
-const HOME_VIEW_RESULTS    = "results";
 
 
 /* ============================================================
@@ -111,7 +107,7 @@ export function initHomeTab(restored = false) {
   setHomeSketchpad();
 
   ensureHomeSavedState();
-  switchHomeView(uiState.home.saved.view);
+  switchHomeView(uiState.home.saved.view).catch((err) => reportError("home: switch view", err));
 
   loadHomeManifest();
   showHomeAlert();

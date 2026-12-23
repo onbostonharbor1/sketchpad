@@ -24,10 +24,8 @@
 import { nodeDispatch } from "/ui/nodeLayer.js";
 import { manifest }   from "/ui/manifest.js";
 import { fileLayer }  from "/ui/fileLayer.js";
-import {
-  getHomeManifestGrouped,
-  setHomeManifestGrouped
-}                     from "./homeState.js";
+import { setHomeManifestGrouped } from "./homeState.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

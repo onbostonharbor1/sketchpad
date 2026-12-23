@@ -30,17 +30,12 @@ import { renderCategories }        from "/ui/categories.js";
 import { manifest }                from "/ui/manifest.js";
 import { galleryThumb } from "/ui/thumbnailSettings.js";
 import { clearDivs } from "/ui/uiUtilities.js";
-import {
-  setCurrentDomain,
-  setCurrentCategory,
-  setCurrentList,
-  setCurrentIndex
-}                                  from "./galleryState.js";
 import { getGalleryCache }         from "/ui/gallery/gallery.js";
 import {
   showGalleryResultsImages,
   showGalleryResultsScripts
 }                                  from "./galleryResults.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

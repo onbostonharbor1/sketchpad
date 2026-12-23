@@ -26,6 +26,7 @@
 
 import fs   from "fs";
 import path from "path";
+import { assertSimpleName } from "./safePaths.mjs";
 
 /* drawRegistryRoot: the drawRegistry folder. */
 export function drawRegistryRoot() {
@@ -43,6 +44,7 @@ export function drawCategories() {
 
 /* drawObjectCategory: the category folder holding <key>.js, or null. */
 export function drawObjectCategory(key) {
+  assertSimpleName(key, "drawObjectCategory: key");   // a key comes from the browser: no folders in it (23 December, review)
   const root = drawRegistryRoot();
   for (const category of drawCategories()) {
     if (fs.existsSync(path.join(root, category, key + ".js"))) return category;

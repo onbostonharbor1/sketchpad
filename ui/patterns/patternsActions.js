@@ -19,6 +19,7 @@ import { archiveItem } from "/ui/archiveItem.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

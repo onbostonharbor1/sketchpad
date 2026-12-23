@@ -21,14 +21,8 @@
    ============================================================ */
 
 import { manifest }              from "/ui/manifest.js";
-import { clearDivs } from "/ui/uiUtilities.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
-import {
-  resetGalleryState,
-  setCurrentDomain,
-  setCurrentCategory,
-  setCurrentIndex
-}                                from "/ui/gallery/galleryState.js";
+import { resetGalleryState } from "/ui/gallery/galleryState.js";
 import {
   buildGallerySubtabs,
   activateGallerySubtab,
@@ -43,6 +37,7 @@ import {
   showGalleryResultsScripts
 }                                from "/ui/gallery/galleryResults.js";
 import { wireGalleryCommandsButton } from "/ui/gallery/galleryCommands.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================
@@ -73,18 +68,6 @@ export const GalleryTabSpec = {
   buildText:      () => {},
   buildSketchpad: () => {},
   buildAction:    () => {}
-};
-
-
-/* ============================================================
-   GalleryController
-   ============================================================ */
-export const GalleryController = {
-  initGalleryTab,
-  showPrev: (domain) => import("/ui/gallery/galleryResults.js")
-    .then(m => m.showPrevGalleryItem(domain)),
-  showNext: (domain) => import("/ui/gallery/galleryResults.js")
-    .then(m => m.showNextGalleryItem(domain))
 };
 
 

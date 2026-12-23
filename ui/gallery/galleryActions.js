@@ -17,6 +17,7 @@ import { manifest } from "/ui/manifest.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { normalizeGalleryEntryPath } from "./galleryResults.js";
+import { uiState } from "/ui/uiState.js";
 
 const DOMAIN_SCRIPTS = "Scripts";
 

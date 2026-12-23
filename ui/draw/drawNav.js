@@ -52,6 +52,7 @@ import {
 }                                                              from "./drawCommands.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

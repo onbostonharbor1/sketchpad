@@ -3,7 +3,6 @@
    SELECT WIDGET
    ============================================================ */
 
-import { CONTROL_CLASSES } from "../shared/constants.js";
 import { rebuildControls } from "../rendering/rebuild.js";
 
 /* setSelectControl: a drop-down list of the options; choosing one sets the parameter and redraws. */

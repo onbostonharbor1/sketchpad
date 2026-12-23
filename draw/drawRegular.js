@@ -13,9 +13,9 @@ createLinesFromNodesOuter(nodes)
 - Generates a set of boundary Lines by connecting consecutive nodes
   in a loop (0 to 1, 1 to 2, ... last to 0).
 
-createParab(arm1, arm2) / createParabs(thing, arms1, arms2)
-- High-level wrappers for the stitcher; createParabs iterates
-  through two sets of arms to build a collection of parabolas.
+createParabs(thing, arms1, arms2)
+- High-level wrapper for the stitcher; iterates through two sets of
+  arms to build a collection of parabolas.
 
 drawManyParabs(thing, parabs)
 - Iterates through an array of pre-stitched parabolas and renders
@@ -55,10 +55,9 @@ drawRegularPolygonTouch(thing)
 */
 
 
-import { drawState } from "/draw/drawState.js";
 import { noteArm, lineArm } from "/draw/infrastructure.js";
 import { createNodes } from "/draw/createNodes.js";
-import { Line, Point, StringThing }       from "../classes/classes.js";
+import { Line, Point } from "../classes/classes.js";
 import {  drawLines, drawParabs, drawNodes,
 	 ptsOnLine, stitcher, getPreviousIndex,
 	 drawLine, toRadians, midpoint }                    from "./drawUtilities.js";
@@ -93,15 +92,6 @@ function createLinesFromNodesOuter(nodes) {
   }
   return lines;
 } // end createLinesFromNodesOuter
-
-/* createParab: two arms stitched point for point (stitcher), the shorter arm first. */
-function createParab(arm1, arm2) {
-  if (arm1.length > arm2.length) {
-    [arm1, arm2] = [arm2, arm1];
-  }
-  let parab = stitcher(arm1, arm2);
-  return parab;
-} // end createParab
 
 /**
  * Creates an array of parabolas by stitching together corresponding arms from two arrays.
@@ -453,29 +443,6 @@ function regularPolygonPieces(thing, { wedges = false } = {}) {
   }));
 } // end regularPolygonPieces
 
-/* sidePieces: Break apart for a polygon with straight sides: one Line per side, from each corner to the next,
-   with the original's Steps, color and line width. Each Line gets its own middle; Break apart welds the Lines
-   where their ends meet (figureBreakApart.js). */
-function sidePieces(thing, corners) {
-  return corners.map((c, i) => {
-    const d = corners[(i + 1) % corners.length];
-    return {
-      key: "drawLine",
-      weldAcross: true,      // welded where neighbouring sides meet at a corner (item 20; weldUnits)
-      params: {
-        pt1: { x: c.x, y: c.y },
-        pt2: { x: d.x, y: d.y },
-        midpoint: midpoint(c, d),
-        steps: thing.steps,
-        color: thing.color,
-        lineWidth: thing.lineWidth,
-        points: []
-      }
-    };
-  });
-} // end sidePieces
-
-
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
 /* regularPolygonSides: the arms a regular polygon stitches between: one per
    side, an array of points each (createArms). The drawing and the points
@@ -531,7 +498,7 @@ function drawRegularPolygonTouch(thing) {
   const arms = createArms(thing, lines);
   const parabs = [];
   let length = thing.numNodes;
-  if (length % 2 == 1) length--;
+  if (length % 2 === 1) length--;
   for (let i = 0; i < length; i += 2) {
     parabs.push(stitcher(arms[i], arms[i + 1]));
   }

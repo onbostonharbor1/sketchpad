@@ -134,11 +134,14 @@ export function inverseTransform(t, x, y) {
 
   // The four numbers undone: for a turn this is turning back by -angle;
   // in general it is the 2 x 2 inverse, which divides by the determinant
-  // (det, never 0 for a layer that still has some size).
+  // (det, never 0 for a layer that still has some size; if it is 0 the answer is guarded below).
   const L   = linearOf(t);
   const det = L.a * L.d - L.b * L.c;
   const ux  = x - t.tx;         // shift taken off
   const uy  = y - t.ty;
+  // A layer squeezed flat (a map fitted to a collapsed frame) has no inverse. The point comes back with only the shift
+  // taken off, so what follows has finite numbers to work with, not NaN or Infinity (23 December, review).
+  if (!Number.isFinite(det) || Math.abs(det) < 1e-12) return { x: ux, y: uy };
   return {
     x: ( L.d * ux - L.c * uy) / det,
     y: (-L.b * ux + L.a * uy) / det

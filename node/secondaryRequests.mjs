@@ -255,7 +255,10 @@ export async function getPrimaryObjectsWithSecondaries() {
       try {
         const m = readJsonFileSync(manifestPath);
         if (Array.isArray(m) && m.length > 0) withSecondaries.push(dirent.name);
-      } catch {}
+      } catch (error) {
+        // The object is left out of the list, and the service's console says why, so a broken manifest is not hidden (23 December, review).
+        console.error("getPrimaryObjectsWithSecondaries: cannot read " + manifestPath + ": " + error.message);
+      }
     }
   }
   withSecondaries.sort();

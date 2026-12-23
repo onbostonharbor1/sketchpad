@@ -27,6 +27,7 @@ import { getCurrentCategory, getCurrentIndex,
          setCurrentCategory, setCurrentIndex }  from "./patternsState.js";
 import { setPatternsCaption }                from "./patternsCommands.js";
 import { addPatternSubtab }                     from "./patternsNav.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================

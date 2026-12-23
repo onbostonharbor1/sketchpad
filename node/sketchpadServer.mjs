@@ -160,13 +160,21 @@ export function startServer() {
 
    =========================================================== */
 async function handleRequest(req, res) {
-  const url = new URL(req.url, "http://localhost"); // base is required
-  const pathname = url.pathname; // strips query string
-
+  // The origin check comes first, so a page that is not allowed learns nothing (23 December, review).
   if (!isRequestAllowed(req)) {
     sendJson(res, 403, { error: "Origin or Host not allowed" });
     return;
   }
+
+  // A request line such as "//" cannot be parsed as an address. It is a bad request, not a reason to stop the service.
+  let url = null;
+  try {
+    url = new URL(req.url, "http://localhost"); // base is required
+  } catch (error) {
+    sendJson(res, 400, { error: "Bad request address" });
+    return;
+  }
+  const pathname = url.pathname; // strips query string
 
   // Accept both /dispatch and /dispatch/
   const isDispatch =

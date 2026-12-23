@@ -119,7 +119,7 @@ installCanvasView();
 // Every Draw category has a Patterns folder of the same name; make any
 // that are missing (ui/patterns/patternCategories.js).
 import { ensurePatternCategoriesForDraw } from "/ui/patterns/patternCategories.js";
-ensurePatternCategoriesForDraw();
+ensurePatternCategoriesForDraw().catch((err) => console.warn("Pattern categories not checked:", err));
 
 // Notes on Draw objects from their category manifests: "Do not use in
 // Figures" (ui/draw/drawNotes.js).

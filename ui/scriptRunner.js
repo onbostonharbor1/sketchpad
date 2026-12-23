@@ -252,21 +252,6 @@ export function moveCanvasTo(regionId) {
 
 
 /* ===========================================================
-   clearCanvasBackground(color = "#ffffff")
-=========================================================== */
-/* clearCanvasBackground: fills the canvas with one colour (white unless given). */
-function clearCanvasBackground(color = "#ffffff") {
-
-  const canvas = window.drawCanvas;
-  if (!canvas) throw new Error("clearCanvasBackground: window.drawCanvas missing");
-
-  ctx.fillStyle = color;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-} // end clearCanvasBackground
-
-
-/* ===========================================================
    buildControlsIfPresent(mod, options)
    -----------------------------------------------------------
    Builds parameter controls ONLY if scriptInfo exists AND

@@ -34,7 +34,7 @@
    ============================================================ */
 
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
-import { weldPlace, weldIsMet, weldKey } from "./figureWeldModel.js";
+import { weldPlace, weldIsMet } from "./figureWeldModel.js";
 import { setting } from "/ui/settings.js";
 
 export const WELD_DISC_RADIUS = () => setting("weldDiscSize");  // Utilities > Settings (S11); default 9

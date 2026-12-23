@@ -27,20 +27,15 @@ import {
   setCurrentCategory,
   setCurrentIndex
 }                                  from "/ui/patterns/patternsState.js";
-import {
-  setPatternsSubtabs,
-  addPatternSubtab,
-  showCategoryList,
-  clearPatternsCaption
-}                                  from "/ui/patterns/patternsNav.js";
+import { setPatternsSubtabs, addPatternSubtab, showCategoryList } from "/ui/patterns/patternsNav.js";
 import { showSelectedPattern }     from "/ui/patterns/patternsDisplay.js";
 import { wirePatternsCommandsButton } from "/ui/patterns/patternsCommands.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================
    Constants
    ============================================================ */
-const CATEGORIES_ID = "patterns-categories";
 const PATTERN_ID    = "patterns-pattern";
 
 
@@ -59,18 +54,6 @@ export const PatternsTabSpec = {
   buildText:     () => {},
   buildSketchpad: () => {},
   buildAction:   () => {}
-};
-
-
-/* ============================================================
-   PatternsController
-   ============================================================ */
-export const PatternsController = {
-  initPatternsTab,
-  showCategoryList,
-  showSelectedPattern,
-  onPrev: () => import("/ui/patterns/patternsDisplay.js").then(m => m.onPrev()),
-  onNext: () => import("/ui/patterns/patternsDisplay.js").then(m => m.onNext())
 };
 
 

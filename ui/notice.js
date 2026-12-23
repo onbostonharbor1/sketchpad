@@ -22,7 +22,6 @@
      showNotice(message, kind)
    ============================================================ */
 
-import { uiState }     from "/ui/uiState.js";
 import { showElement } from "/ui/visibility.js";
 import { onScreenEditorId } from "/ui/figures/figureHost.js";
 
