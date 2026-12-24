@@ -1545,11 +1545,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/homeCommands.js
 
-- `wireHomeCommandsButton` (line 43): the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js).
-- `clearHomeCaption` (line 61): empties the caption bar.
-- `setHomeCaption` (line 72): the caption bar with just a title.
-- `setHomeCaptionForResult` (line 88): the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu.
-- `getHomeCaptionMenuItems` (line 152): the caption menu for an item opened from Home (Help, Show Script, Edit Manifest ...).
+- `wireHomeCommandsButton` (line 45): the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js).
+- `clearHomeCaption` (line 63): empties the caption bar.
+- `setHomeCaption` (line 74): the caption bar with just a title.
+- `setHomeCaptionForResult` (line 90): the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu.
+- `getHomeCaptionMenuItems` (line 154): the caption menu for an item opened from Home (Help, Show Script, Edit Manifest ...).
 
 ## ui/home/homeErrors.js
 

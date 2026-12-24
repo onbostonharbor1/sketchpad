@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-24 · main · Build 581
+
+- Home: a gallery script's ⋯ menu has Notes, and offers Help or Create Help as Gallery does. (95)
+
 ## 2026-12-24 · main · Build 580
 
 - Control labels that wrapped now take one line: a checkbox row has a wider label column ("Show intersections"), and Lissajous's two settings read "Across (a)" and "Up (b)". (78)

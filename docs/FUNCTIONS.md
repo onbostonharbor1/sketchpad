@@ -189,7 +189,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `clearDivs` | ui/uiUtilities.js:48 | the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller... |
 | `clearDrawCaption` | ui/draw/drawCommands.js:283 | empties the caption bar. |
 | `clearGalleryCaption` | ui/gallery/galleryNav.js:186 | empties the caption bar. |
-| `clearHomeCaption` | ui/home/homeCommands.js:61 | empties the caption bar. |
+| `clearHomeCaption` | ui/home/homeCommands.js:63 | empties the caption bar. |
 | `clearHomeLocalState` | ui/home/home.js:150 | forgets Home's working values (the grouped list and the render count). |
 | `clearInteractorSelection` | ui/interactor.js:139 | Figures (Phase A4): forget the selected handle. |
 | `clearLaunch` | ui/draw/draw.js:207 | empties the launch request. |
@@ -495,7 +495,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getGalleryCache` | ui/gallery/galleryState.js:44 | Getters |
 | `getGalleryCaptionMenuItems` | ui/gallery/galleryCommands.js:144 | the caption menu for a Gallery item (Help, Show Script, Edit Manifest, Archive ...). |
 | `getHasRunUtility` | ui/utilities/utilitiesState.js:45 | Setters |
-| `getHomeCaptionMenuItems` | ui/home/homeCommands.js:152 | the caption menu for an item opened from Home (Help, Show Script, Edit Manifest ...). |
+| `getHomeCaptionMenuItems` | ui/home/homeCommands.js:154 | the caption menu for an item opened from Home (Help, Show Script, Edit Manifest ...). |
 | `getHomeManifestGrouped` | ui/home/homeState.js:30 | Getters |
 | `getHomeResultsRenderToken` | ui/home/homeState.js:31 | Setters |
 | `getIdsWithSecondaries` | ui/draw/drawTabState.js:35 | Getter |
@@ -1073,8 +1073,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setHelpBrowserDefaultPage` | ui/helpTree.js:374 | Forces the right pane to show /help/index.html every time the Help Browser overlay opens. |
 | `setHiddenControl` | ui/controls/widgets/hiddenWidget.js:6 | controls/widgets/hiddenWidget.js HIDDEN WIDGET |
 | `setHomeAction` | ui/home/home.js:168 | empties #action (Home has no controls). |
-| `setHomeCaption` | ui/home/homeCommands.js:72 | the caption bar with just a title. |
-| `setHomeCaptionForResult` | ui/home/homeCommands.js:88 | the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu. |
+| `setHomeCaption` | ui/home/homeCommands.js:74 | the caption bar with just a title. |
+| `setHomeCaptionForResult` | ui/home/homeCommands.js:90 | the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu. |
 | `setHomeManifestGrouped` | ui/home/homeState.js:37 | Setters |
 | `setHomeSketchpad` | ui/home/home.js:175 | empties the canvas area and hides it. |
 | `setHomeSubtabs` | ui/home/homeNav.js:126 | builds Home's subtab bar. |
@@ -1324,7 +1324,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:97 | The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before... |
 | `wireFiguresPanelButtons` | ui/figures/figuresCommands.js:162 | Add to Catalog and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure..., Compare Figures... |
 | `wireGalleryCommandsButton` | ui/gallery/galleryCommands.js:40 | the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js). |
-| `wireHomeCommandsButton` | ui/home/homeCommands.js:43 | the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js). |
+| `wireHomeCommandsButton` | ui/home/homeCommands.js:45 | the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js). |
 | `wireInstance` | ui/figures/figureLayers.js:308 | Attaches the callbacks that interactor.js and the weld code use to one layer's live object. |
 | `wirePage` | ui/thumbnailPreview.js:43 | once, the presses, keys, scrolls and resizes that hide the preview. |
 | `wirePatternsCommandsButton` | ui/patterns/patternsCommands.js:37 | the Commands button opens the Patterns Commands panel (setCommandsPanel in commandsButton.js). |

@@ -1,6 +1,6 @@
 # Checking guide
 
-Up to date through Build 580. This guide covers exactly the items in `home/checklist.md` under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. `npm run check:guide` compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).
+Up to date through Build 581. This guide covers exactly the items in `home/checklist.md` under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. `npm run check:guide` compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).
 
 Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.
 
@@ -23,13 +23,5 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 **Code:** `drawRegistry/fundamental/radiate.js`.
 
 ## Changes to check: break apart and wedges
-
-### BA9. Bisectors follow
-
-**Do:** With the family chosen, move Move X, Rotate and Scale, and drag the diamond. Then choose one wedge and move it.
-
-**See:** The grey bisectors go with the family, and stay put for one wedge or for Spread all. A figure broken apart before Build 539 does not follow: break apart again. (Diamond drag and Scale: not tried in the app.)
-
-**Code:** `ui/figures/figureWedges.js`, `ui/figures/figureCentroid.js`, `ui/figures/figureSealedControls.js`.
 
 ## Changes to check: the look

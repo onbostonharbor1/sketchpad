@@ -15,7 +15,8 @@
    closure, never a stale one.
 
    Caption menu, top to bottom: Help, Show Script, Script history,
-   Edit Manifest.
+   Notes, Edit Manifest. A gallery script gets the same Help and Notes here
+   as in Gallery.
 
    Exports:
      wireHomeCommandsButton()
@@ -27,7 +28,8 @@
 
 import { menuManager } from "/ui/menuManager.js";
 import { setCaptionBar } from "/ui/caption.js";
-import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeEditManifestItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeNotesItem,
+         makeEditManifestItem } from "/ui/menuCmds.js";
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { isJsPath } from "./homeResults.js";
@@ -153,10 +155,18 @@ export async function getHomeCaptionMenuItems(info) {
 
   if (!info) throw new Error("getHomeCaptionMenuItems: info missing");
 
+  // A gallery script's help page is filed by its Gallery address, /gallery/<domain>/<category>/<file>, so
+  // Home asks for the same page (or offers to create it). Anything else has none here.
+  const parts  = String(info.scriptPath || "").split("/").filter(Boolean);
+  const inGallery = parts.length === 4 && parts[0] === "gallery";
+
   return [
-    await makeHelpItem("home", info.helpKey),
+    inGallery
+      ? await makeHelpItem("gallery", parts[3], { subdirs: [parts[1], parts[2]] })
+      : await makeHelpItem("home", info.helpKey),
     makeShowScriptItem(info, showScriptOffcanvas),
     makeScriptHistoryItem(info),
+    await makeNotesItem(info.scriptPath, info.file || info.title),
     makeEditManifestItem(() => editHomeManifestItem(info)),
     ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];
