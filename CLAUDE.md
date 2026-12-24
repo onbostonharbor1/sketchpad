@@ -230,7 +230,7 @@ the mechanical ones. The short form:
 - Home > To Do shows `home/checklist.md` (things for Barry to check). Add a line there for every hand check a phase
   needs, with its details in home/checklist.md (section 9 holds the older phases' checks).
 - Home > Help: `help/Reflections` (Barry's topics, made with New reflection), `help/BuildDocs` (made by
-  `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (23 tutorials; revise one when the code it
+  `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (26 tutorials; revise one when the code it
   names changes). `npm run help:pdf -- <file>` prints the Overview and Tutorials as one PDF (app must be running; not committed).
 - `npm run test:ideabook` tests the Ideabook Run script button and runs every hint script.
 - `npm run lint:globals` must report zero errors. Seven warnings in gallery scripts are known and are Barry's. It also runs

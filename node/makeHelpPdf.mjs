@@ -11,7 +11,7 @@
           (default output: ./Sketchpad-Help.pdf, which git ignores)
 
    The order: Overview > Tabs, Subsystems, Design Notes (each A to Z by
-   title), then Tutorials 1 to 22.
+   title), then all the Tutorials, in number order.
    =========================================================== */
 
 import fs from "fs";
