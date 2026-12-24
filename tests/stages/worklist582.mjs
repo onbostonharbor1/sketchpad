@@ -47,6 +47,23 @@ export async function run({ page, problems }) {
     });
     if (!same) say("96: Reset did not draw the first picture again (drawn over, or not cleared)");
 
+    // Undo across a change of Rows brings the dragged points back with it (24 December).
+    const kept = await page.evaluate(async () => {
+      const { scriptShowing, undoScript } = await import("/ui/scriptUndo.js");
+      const script = scriptShowing();
+      script.params.points[0].x += 30;                       // as a drag would
+      const dragged = script.params.points[0].x;
+      const rows = [...document.querySelectorAll("#action input[type=range]")].find((i) => /-numRows$/.test(i.id));
+      rows.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      rows.value = "3";
+      rows.dispatchEvent(new Event("input", { bubbles: true }));
+      rows.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+      await new Promise((done) => setTimeout(done, 100));    // the step is kept after the release
+      undoScript();
+      return script.params.numRows === 2 && script.params.points[0].x === dragged;
+    });
+    if (!kept) say("Undo after a change of Rows lost the dragged points");
+
     // 98
     await page.evaluate(async () => {
       const { nodeDispatch } = await import("/ui/nodeLayer.js");

@@ -55,6 +55,15 @@
    and after a slider move or a drag it wipes the canvas and calls
    redrawHandler. That is why nothing here clears the canvas.
 
+   UNDO (Ctrl+Z, Ctrl+Y)
+
+   The app gives a script Undo for free by keeping copies of params, and
+   only of params. So everything that must come back has to be in there,
+   including the note of which counts the points were made for (madeFor).
+   Kept anywhere else, Undo would bring back the old counts and points,
+   the script would think the counts had just changed, and it would make
+   the points again, losing the drags.
+
    READING NOTES FOR THE LANGUAGE
 
      this           inside a function written as  name() { ... }  in an
@@ -93,7 +102,10 @@ export const scriptInfo = {
     steps:     19,                       // stitches in each parabola
     color:     "blue",
     lineWidth: 1,
-    points:    []                        // filled by seedPoints
+    points:    [],                       // filled by seedPoints
+    // The counts the present points were made for, such as
+    // { numParabs: 3, numRows: 2 }. null means "make them".
+    madeFor:   null
   },
 
   // The controls, in the order shown. "macro" means a ready-made control:
@@ -111,20 +123,11 @@ export const scriptInfo = {
       fullRow: true,                     // the button gets a line to itself
       action() {
         // Forget the counts the points were made for, so that update
-        // thinks they are new and makes the points again. Drags are lost.
-        this._state.numParabs = null;
-        this._state.numRows = null;
+        // makes the points again. Drags are lost (Undo brings them back).
+        this.params.madeFor = null;
         redraw(this);
       }
     }
-  },
-
-  // What the script remembers between draws: the counts the present points
-  // were made for. null means "no points made yet". (The leading _ is a
-  // habit marking something private to the script.)
-  _state: {
-    numParabs: null,
-    numRows:   null
   },
 
   /* init: make the points if there are none. A combination script calls
@@ -137,14 +140,14 @@ export const scriptInfo = {
      A change of steps, colour or width keeps the points, so drags survive.
      "||" means "or". */
   update(params) {
+    // "?." reads from madeFor only if there is one; "||" means "or".
     const countsChanged =
-      params.numParabs !== this._state.numParabs ||
-      params.numRows   !== this._state.numRows;
+      params.numParabs !== params.madeFor?.numParabs ||
+      params.numRows   !== params.madeFor?.numRows;
     if (!countsChanged) return;          // "!" means "not"; return leaves the function here
 
     this.seedPoints(params);
-    this._state.numParabs = params.numParabs;
-    this._state.numRows   = params.numRows;
+    params.madeFor = { numParabs: params.numParabs, numRows: params.numRows };
     armInteractor(this);                 // new points, so new handles
   },
 

@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-24 · main · Build 586
+
+- manyRowsColumns.js (Joined Parabolas): Undo and Redo now bring your dragged points back after Rows or Parabolas/Row has been changed.
+
 ## 2026-12-24 · main · Build 585
 
 - Help: Tutorial 25 "Shapers and connectors" (all of `draw/shapers.js` and `draw/connectors.js`, and how the ring objects use them) and Tutorial 26 "Parametrics" (the curve library, the ring objects, the Parametrics object, fitting, intersections, and what is designed but not built).
