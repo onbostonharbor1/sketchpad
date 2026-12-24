@@ -106,7 +106,7 @@
           "a": 500,
           "b": 190
         },
-        "numNodes": 120,
+        "steps": 120,
         "chordLength": 20,
         "startSkip": 0,
         "endSkip": 0,

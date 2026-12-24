@@ -2,7 +2,7 @@
 
    Chord patterns around an ellipse.
 
-   Places numNodes points around an ellipse and draws chords between
+   Places Steps points around an ellipse and draws chords between
    them. chordLength, startSkip and endSkip control the chord length and
    the ends that are skipped. Mode chooses how the chords are spread:
    Start-End, Full, Taper (Both), Start Taper or End Taper. (Spacing,
@@ -37,7 +37,7 @@ window.drawRegistry_inEllipse = {
     midpoint: { x: 300, y: 150 },
     color: "blue",
     ellipse: { a: 500, b: 250 },
-    numNodes: 120,
+    steps: 120,
     chordLength: 20,
     startSkip: 0,
     endSkip: 0,
@@ -60,7 +60,7 @@ window.drawRegistry_inEllipse = {
     ellipse_a: { widget: "range", min: 50, max: 600, step: 10, label: "Width" },
     ellipse_b: { widget: "range", min: 50, max: 600, step: 10, label: "Height" },
     chordLength: { widget: "range", min: 10, max: 50, step: 1, label: "Chord len" },
-    numNodes: { widget: "range", min: 50, max: 400, step: 5, label: "Nodes" },
+    steps: { widget: "range", min: 50, max: 400, step: 5, label: "Steps" },
     rotate: { widget: "macro", type: "rotate", min: 0, max: 360, step: 5, label: "Rotation (°)" },
     startSkip: { widget: "range", min: -30, max: 30, step: 1, label: "Start Skip" },
     endSkip:   { widget: "range", min: -30, max: 30, step: 1, label: "End Skip" },
@@ -77,6 +77,7 @@ window.drawRegistry_inEllipse = {
     this.elements = {
         ellipse: new Ellipse({
             ...this.params,
+            numNodes: this.params.steps,   // the Ellipse class calls its count of points numNodes
             midpoint: new Point(p.x, p.y)
         })
     };
@@ -96,6 +97,8 @@ window.drawRegistry_inEllipse = {
         e.ellipse.a = val;
       } else if (key === "ellipse_b") {
         e.ellipse.b = val;
+      } else if (key === "steps") {
+        e.numNodes = val;
       } else if (Object.hasOwn(e, key)) {
         e[key] = val;
       }

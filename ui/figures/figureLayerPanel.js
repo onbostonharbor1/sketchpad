@@ -40,7 +40,7 @@ import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { isTemplateLayer, layerLabel, layerName } from "./figureModel.js";
 import { rememberForUndo, armUndo, commitArmedUndo, activateUndoKeys } from "./figureUndo.js";
-import { isSealedTemplate, sealedControlsInfo } from "./figureSealedControls.js";
+import { isSealedTemplate, sealedControlsInfo, withPlaceControls } from "./figureSealedControls.js";
 
 
 /* ============================================================
@@ -343,7 +343,7 @@ export function renderLayerPanel(tabId) {
     if (isSealedTemplate(figure.layers[activeIndex])) {
       buildParameterControls(sealedControlsInfo(tabId, activeIndex), "tab-draw", true);
     } else {
-      buildParameterControls(info, "tab-draw", true);
+      buildParameterControls(withPlaceControls(tabId, activeIndex, info), "tab-draw", true);
     }
     // Phase A4: a slider reports after it has changed the figure, so the copy
     // for undo is taken as the mouse or a key goes down on the controls, and

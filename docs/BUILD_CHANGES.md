@@ -4,6 +4,11 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 545
+
+- In Figures, Move X, Move Y and Scale work on any layer that is not locked (they were greyed for anything but a sealed template or wedge). Scale keeps the middle where it is, so Move X and Y show new numbers after it.
+- Chords in Ellipse's "Nodes" and Cycloid's "Points" are now Steps, in the saved figures, templates, settings and pattern too. A file saved with the old name outside the repository opens with the default count.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 544
 
 - After Break apart, moving, turning or sizing the Bisectors guide on its own takes its wedges with it (it had left them behind).

@@ -21,7 +21,7 @@
       "a": 440,
       "b": 250
     },
-    "numNodes": 120,
+    "steps": 120,
     "chordLength": 37,
     "startSkip": 0,
     "endSkip": 0,

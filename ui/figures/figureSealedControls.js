@@ -30,13 +30,14 @@
    Exports:
      isSealedTemplate(layer)
      sealedControlsInfo(tabId, layerIndex)
+     withPlaceControls(tabId, layerIndex, info)   Move X, Move Y and Scale for any other layer (item 73)
    ============================================================ */
 
 import { uiState }                         from "/ui/uiState.js";
 import { newTransform, applyTransform, linearOf, mapAbout } from "/draw/drawTransform.js";
 import { isTemplateLayer, groupOf }        from "./figureModel.js";
 import { guidesFollowing, withFamilyOfGuide } from "./figureWedges.js";
-import { mapLayers, centreOfLayers }       from "./figureCentroid.js";
+import { mapLayers, centreOfLayers, groupMembers } from "./figureCentroid.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { redrawFigure }                    from "./figureDraw.js";
 import { commitArmedUndo, holdUndo }       from "./figureUndo.js";
@@ -242,3 +243,50 @@ export function sealedControlsInfo(tabId, layerIndex) {
     onParamChange: () => {}
   };
 } // end sealedControlsInfo
+
+
+/* withPlaceControls: the info of an unsealed layer's own controls, with Move X, Move Y and Scale added (item 73,
+   Barry, 23 December). The three are not parameters of the object: they read the layer's transform as it is now,
+   and a change to one moves or sizes the chosen layer (and any layers chosen with it) through moveGroup. An object
+   with a setting of one of these names keeps its own. */
+export function withPlaceControls(tabId, layerIndex, info) {
+  const ts    = uiState.figures.tabs[tabId];
+  const layer = ts.figure.layers[layerIndex];
+  if (!layer.transform) layer.transform = newTransform();
+  const object = info.drawRegistry;
+  const now = {
+    translateX: () => layer.transform.tx || 0,
+    translateY: () => layer.transform.ty || 0,
+    scale:      () => (layer.transform.scale === undefined ? 1 : layer.transform.scale) * 100
+  };
+  const added = Object.keys(now).filter((key) => !(key in object.params));
+  let changed = null;   // {key, value}: the Move or Scale slider just used
+
+  // The object's own parameters, read and written where they are, with the three beside them.
+  const parameters = {};
+  for (const key of Object.keys(object.params)) {
+    Object.defineProperty(parameters, key, { enumerable: true, get: () => object.params[key], set: (v) => { object.params[key] = v; } });
+  }
+  const controls = { ...(object.controls || object.params) };
+  for (const key of added) {
+    Object.defineProperty(parameters, key, { enumerable: true, get: now[key], set: (value) => { changed = { key, value }; } });
+    controls[key] = { widget: "macro", type: key };
+  }
+
+  return {
+    drawRegistry: { name: object.name, params: parameters, controls },
+    parameters,
+    redrawHandler: () => {
+      if (!changed) { info.redrawHandler(); return; }
+      const values = { translateX: now.translateX(), translateY: now.translateY(), scale: now.scale(),
+                       rotate: (layer.transform.angle || 0) * 180 / Math.PI, [changed.key]: changed.value };
+      changed = null;
+      commitArmedUndo(tabId, "place:" + layerIndex);
+      const members = withFamilyOfGuide(ts.figure, groupMembers(ts));
+      moveGroup(tabId, members, ts.figure.layers[layerIndex], values);
+      redrawFigure(tabId);
+      refreshInteractor();
+    },
+    onParamChange: info.onParamChange
+  };
+} // end withPlaceControls

@@ -7,6 +7,7 @@
      - Break apart leaves the whole wedge family chosen
      - the bisector guide moves and turns with the family, and stays for Spread
      - (Build 544) the guide moved by itself takes the family with it
+     - (Build 545) Move X, Move Y and Scale work on any figure layer; the ellipse's points are Steps
      - Spread shows for one wedge too, and is greyed once the wedge has left its family
      - a Gallery script has the same tabs
    Starts and ends on the Figures tab.
@@ -99,7 +100,33 @@ export async function run({ page, problems, newFigure }) {
   s = await look();
   if (s.slots !== "steps,translateX,translateY,scale,rotate,color,lineWidth") say("a Line's Standard is " + s.slots);
   const greyed = await page.evaluate(() => [...document.querySelectorAll("#action .ctrl-empty")].map((c) => c.dataset.slot).join());
-  if (greyed !== "translateX,translateY,scale") say("a Line's greyed slots are " + greyed);
+  if (greyed !== "") say("a Line's greyed slots are " + greyed);
+
+  // Item 73: Move X and Scale work on any figure layer; Item 91: the point count is Steps.
+  await page.click("#figureInsert_drawLine");
+  await page.evaluate(async () => {
+    const L = await import("/ui/figures/figureLayers.js");
+    L.insertLayer(uiState.figures.activeSubtab, "inEllipse");
+  });
+  await page.waitForTimeout(500);
+  const placed = () => page.evaluate(() => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    const l = t.figure.layers[t.figure.activeLayer];
+    const b = t.instances[t.figure.activeLayer].bounds;
+    return { x: l.transform.tx || 0, scale: l.transform.scale ?? 1, width: Math.round(b.maxX - b.minX), mid: Math.round((b.minX + b.maxX) / 2), steps: l.params.steps };
+  });
+  const set = (id, value) => page.locator("#tab-draw-" + id).evaluate((input, v) => { input.value = v; input.dispatchEvent(new Event("input", { bubbles: true })); }, value);
+  const first = await placed();
+  await set("translateX", "40");
+  await page.waitForTimeout(300);
+  await set("scale", "50");
+  await page.waitForTimeout(300);
+  await set("steps", "200");
+  await page.waitForTimeout(300);
+  const after = await placed();
+  if (after.scale !== 0.5) say("Scale on a layer: " + JSON.stringify(after));
+  if (Math.abs(after.mid * after.scale + after.x - first.mid - 40) > 2) say("Move X and Scale did not leave the middle 40 to the right: " + first.mid + " / " + after.mid);
+  if (after.steps !== 200) say("Chords in Ellipse's Steps did not change: " + after.steps);
 
   // A control's own tab: wins over the list.
   const forced = await page.evaluate(async () => {

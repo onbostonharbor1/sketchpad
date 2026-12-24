@@ -2,8 +2,8 @@
 
    Cycloid (cardioid family) on a circle or ellipse.
 
-   Places numNodes points around the ellipse, then draws a chord from
-   each node i to node (i * numCycloids) mod numNodes. numCycloids = 2
+   Places Steps points around the ellipse, then draws a chord from
+   each node i to node (i * numCycloids) mod Steps. numCycloids = 2
    gives a cardioid; larger values give more loops. The one handle moves
    the center. Radius sets the size; Width and Height stretch it.
    Drawing is done by drawCycloid() in draw/drawUnicorns.js.
@@ -36,7 +36,7 @@ window.drawRegistry_cycloid = {
     params: {
       midpoint:    { x: 300, y: 300 },
       radius:      250,
-      numNodes:    240,
+      steps:       240,
       color:       "blue",
       points:      [] // Integrated for canvas overlay interaction
     },
@@ -44,7 +44,7 @@ window.drawRegistry_cycloid = {
     controls: {
         numCycloids: { widget: "range", min: 1,   max: 12,  step: 1,   label: "Loops" },
         radius:      { widget: "range", min: 80,  max: 350, step: 5,   label: "Radius" },
-        numNodes:    { widget: "range", min: 64,  max: 300, step: 10,  label: "Points" },
+        steps:       { widget: "range", min: 64,  max: 300, step: 10,  label: "Steps" },
         xScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
         yScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
         color: { widget: "macro", type: "color" },
@@ -61,6 +61,7 @@ window.drawRegistry_cycloid = {
         this.elements = {
             thing: new StringThing({
                 ...this.params,
+                numNodes: this.params.steps,   // drawCycloid calls its count of points numNodes
                 midpoint: new Point(p.x, p.y)
             })
         };
@@ -80,6 +81,8 @@ window.drawRegistry_cycloid = {
                 // createNodes() reads ellipse.a and ellipse.b, not radius
                 s.ellipse.a = value*2;
                 s.ellipse.b = value*2;
+            } else if (key === "steps") {
+                s.numNodes = value;
             } else if (Object.hasOwn(s, key)) {
                 s[key] = value;
             }

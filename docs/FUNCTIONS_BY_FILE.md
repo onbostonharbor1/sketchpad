@@ -1167,11 +1167,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureSealedControls.js
 
-- `isSealedTemplate` (line 51): true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...
-- `objectCentre` (line 58): the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).
-- `setSliderShown` (line 68): shows a translate value on its slider and readout after a turn or size has moved the layer.
-- `moveGroup` (line 83): a slider of a template group has changed.
-- `sealedControlsInfo` (line 116): the info object that buildParameterControls takes for a sealed template's three sliders.
+- `isSealedTemplate` (line 52): true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...
+- `objectCentre` (line 59): the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).
+- `setSliderShown` (line 69): shows a translate value on its slider and readout after a turn or size has moved the layer.
+- `moveGroup` (line 84): a slider of a template group has changed.
+- `sealedControlsInfo` (line 117): the info object that buildParameterControls takes for a sealed template's three sliders.
+- `withPlaceControls` (line 252): the info of an unsealed layer's own controls, with Move X, Move Y and Scale added (item 73, Barry, 23 December).
 
 ## ui/figures/figureSolver.js
 

@@ -22,7 +22,7 @@ export function runPattern() {
       "y": 300
     },
     "radius": 250,
-    "numNodes": 240,
+    "steps": 240,
     "numCycloids": 2,
     "xScale": 1,
     "yScale": 1,
