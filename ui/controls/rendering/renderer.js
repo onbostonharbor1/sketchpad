@@ -155,7 +155,7 @@ export function renderParameterControls(
   if (uiState.activeTab === "utilities" && !sourceInfo.drawRegistry) {
     for (const entry of fields) controlsDiv.appendChild(entry.field);
   } else {
-    placeInTabs(controlsDiv, fields, info.drawRegistry?.name);
+    placeInTabs(controlsDiv, fields);
   }
 
   // Hide interface div if empty (handled by CSS :empty but explicit doesn't hurt)
@@ -172,7 +172,7 @@ export function renderParameterControls(
    with nothing is greyed. Standard keeps its fixed order, with a greyed slot for each control the object lacks, so a
    control is always in the same place; controls forced onto it follow. The tab chosen is kept (uiState.controlsTab)
    while the object on screen changes; when it is empty for this object, the first tab with a control shows. */
-function placeInTabs(controlsDiv, fields, objectName) {
+function placeInTabs(controlsDiv, fields) {
   const strip = document.createElement("div");
   strip.className = "ctrl-tabs";
   controlsDiv.appendChild(strip);
@@ -188,7 +188,6 @@ function placeInTabs(controlsDiv, fields, objectName) {
     button.disabled = tab !== "standard" && !fields.some((entry) => entry.tab === tab);
     button.onclick = () => {
       uiState.controlsTab = tab;
-      uiState.controlsTabObject = objectName;
       showTab(panels, buttons, tab);
     };
     buttons[tab] = button;
@@ -212,11 +211,7 @@ function placeInTabs(controlsDiv, fields, objectName) {
   }
 
   const holds  = (tab) => fields.some((entry) => entry.tab === tab);
-  // A remembered tab that here holds only the background guides (a Line's Shape) is not worth opening to, unless it
-  // was chosen on this same object (a tick there rebuilds the controls, and the tab must stay).
-  const remembered = fields.some((entry) => entry.tab === uiState.controlsTab && entry.key !== "guides")
-    || (holds(uiState.controlsTab) && uiState.controlsTabObject === objectName);
-  const wanted = remembered ? uiState.controlsTab : CONTROL_TABS.map(([tab]) => tab).find(holds) || "standard";
+  const wanted = holds(uiState.controlsTab) ? uiState.controlsTab : CONTROL_TABS.map(([tab]) => tab).find(holds) || "standard";
   showTab(panels, buttons, wanted);
 } // end placeInTabs
 
