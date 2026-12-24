@@ -675,7 +675,9 @@ input.ctrl-text[type="text"] {
 
 #action .draw-controls .ctrl-tab.is-chosen {
   font-weight: 700;
-  background: #ffffff;
+  color: #ffffff;
+  background: var(--theme-base);
+  border-color: var(--theme-base);
 }
 
 #action .draw-controls .ctrl-tab:disabled {

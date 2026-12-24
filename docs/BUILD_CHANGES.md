@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 566
+
+- The chosen controls tab (Standard, Shape, Vary) is filled in the tab's colour.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 565
 
 - Move X, Move Y and Scale work in Draw for objects that have no such setting of their own: they move the handles and size the object. Scale stays greyed on Pursuit (temp), whose Radius setting does nothing either.
