@@ -30,7 +30,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `addHandlePoint` | ui/figures/figurePoints.js:326 | tie a persistent point number to a layer handle. |
 | `addHelpMark` | ui/home/homeTickList.js:95 | puts the ? at the end of an item's line. |
 | `addPatternSubtab` | ui/patterns/patternsNav.js:102 | adds (or relabels) the subtab for the pattern being shown. |
-| `addRadialGuide` | ui/figures/figureBreakApart.js:163 | a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December). |
+| `addRadialGuide` | ui/figures/figureBreakApart.js:162 | a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December). |
 | `adjustStartEnd` | draw/drawEllipse.js:118 | where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length. |
 | `allPairs` | draw/connectors.js:132 | every point joined to every other, each pair once. |
 | `alongCorners` | draw/curves.js:141 | n points spread evenly by distance round the closed outline through the corners given, starting at the first corner. |
@@ -100,7 +100,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `boxOfFigure` | ui/figures/figureTemplates.js:209 | The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet. |
 | `boxPointAt` | ui/figures/figureContainers.js:122 | (17 December, C-weld) The point k of side (0 to 3) of a container's box, in figure coordinates, or null when there is no extent yet. |
 | `boxWeldCount` | ui/figures/figureWeldMove.js:459 | how many welds join the layer to the box of a container that a weld may move (Edge welds translate or full). |
-| `breakApartLayer` | ui/figures/figureBreakApart.js:63 | Replaces the active layer's object with its pieces (Phase 7c). |
+| `breakApartLayer` | ui/figures/figureBreakApart.js:62 | Replaces the active layer's object with its pieces (Phase 7c). |
 | `breakApartPieces` | draw/breakApart.js:88 | dispatch to the registered piece builder when the object supports breakup. |
 | `bringWithinLayer` | ui/figures/figureWeldMove.js:876 | puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object). |
 | `buildAllToAllPairs` | draw/drawLinkedCircles.js:33 | every pair of circle numbers once, for the all-to-all link style. |
@@ -396,7 +396,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `embeddedInstances` | ui/figures/figureContainers.js:143 | The draw instances of an embedded figure, one per layer, in layer order. |
 | `emptySlot` | ui/controls/rendering/renderer.js:235 | the greyed row that keeps a Standard control's place when the object does not have it. |
 | `enableNextPrevOverlay` | ui/nextPrevOverlay.js:101 | Args: spec = { targetEl: <HTMLElement>, |
-| `endsOf` | ui/figures/figureBreakApart.js:224 | the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends. |
+| `endsOf` | ui/figures/figureBreakApart.js:223 | the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends. |
 | `endStepPass` | ui/draw/drawStep.js:92 | a redraw has finished; bring the slider and the readout up to date (the number of lines can change when a setting changes). |
 | `ensureArray` | ui/menuManager.js:44 | value if it is an array; throws otherwise. |
 | `ensureFigureThumbnail` | ui/figures/figuresSave.js:366 | A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb... |
@@ -518,7 +518,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `groupHomeEntriesByStatus` | ui/home/homeManifest.js:109 | the Home list grouped by status ({ Queue: [...], fix: [...] }). |
 | `groupMembers` | ui/figures/figureCentroid.js:145 | The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones. |
 | `groupOf` | ui/figures/figureModel.js:234 | the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ... |
-| `groupUnits` | ui/figures/figureBreakApart.js:183 | the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ... |
+| `groupUnits` | ui/figures/figureBreakApart.js:182 | the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ... |
 | `growingChords` | draw/connectors.js:103 | round a loop (wrap false: along an open line), point i joined to point i + skip0 + i*grow. |
 | `guideEntries` | node/checkGuide.mjs:40 | the "### ids. |
 | `guideKindsFor` | draw/guideKinds.js:47 | the guide kinds this object can be offered: none unless it draws on a ring; a kind the object already declares as its own control is not offered again. |
@@ -527,7 +527,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `handleAt` | ui/figures/figurePointer.js:232 | The handle of the layer within the interactor's grab distance of (x, y), or -1. |
 | `handleCanvasDelta` | ui/figures/figureWeldMove.js:927 | how far a handle moved on the canvas, from its object-space place before a step to after it. |
 | `handleDispatch` | node/sketchpadServer.mjs:208 | DESCRIPTION Reads JSON request body, calls dispatchService(), and returns the result as JSON. |
-| `handleNumber` | ui/figures/figureBreakApart.js:239 | the point number of the handle end ({ h, x, y }, object space) of a layer. |
+| `handleNumber` | ui/figures/figureBreakApart.js:238 | the point number of the handle end ({ h, x, y }, object space) of a layer. |
 | `handleRequest` | node/sketchpadServer.mjs:162 | DESCRIPTION Main HTTP router. |
 | `handlesAtPoint` | ui/figures/figureWeldMove.js:819 | the handles of the point's object that sit at the point's spot (a Parabola's corner has two). |
 | `handlesMovedWith` | ui/figures/figureWeldMove.js:158 | the handles that move with handle j. |
@@ -1312,7 +1312,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `weldsBox` | ui/figures/figureWeldMove.js:513 | true when point n shares a weld with a point on a container's box. |
 | `weldSpotsOnLayer` | ui/figures/figureWeldMove.js:141 | the spots (object space) where a weld sits on this layer: each weld member on the layer, at its handle or at the end of its arm. |
 | `weldTargetSpot` | ui/figures/figureWelds.js:633 | where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null. |
-| `weldUnits` | ui/figures/figureBreakApart.js:205 | pieces are welded where their handles meet (the same coordinates, before any move). |
+| `weldUnits` | ui/figures/figureBreakApart.js:204 | pieces are welded where their handles meet (the same coordinates, before any move). |
 | `whyNoBend` | ui/figures/figureWeldMove.js:896 | in words, why nail i of the arm cannot bend, or "" if it can. |
 | `wireControls` | ui/scriptUndo.js:91 | presses on the script's controls arm a step; letting go keeps it if anything changed. |
 | `wireDialog` | ui/figures/figureNailPreview.js:215 | the dialog's buttons, width field and drag handle, wired once. |

@@ -54,9 +54,8 @@ export function canBreakApart(tabId) {
    Replaces the active layer's object with its pieces (Phase 7c). The
    breakApartPieces(instance) returns [{ key, params }]; each piece becomes a
    new layer of its own, on top of the stack, with the same transform, so
-   the picture does not change. The original layer is hidden, not deleted:
-   layer numbers are never reused and deleting layers waits for Phase 11.
-   Its points stay with it. The last piece becomes the active layer.
+   the picture does not change. The original layer is deleted, as Delete
+   layer does: its points go, and its number is not used again. The last piece becomes the active layer.
    A Circular Parabola (or Multi) becomes wedges instead (figureWedges.js,
    Barry's BA1 to BA5): one sealed container per node.
    ============================================================ */

@@ -905,12 +905,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figureBreakApart.js
 
 - `canBreakApart` (line 40): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).
-- `breakApartLayer` (line 63): Replaces the active layer's object with its pieces (Phase 7c).
-- `addRadialGuide` (line 163): a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December).
-- `groupUnits` (line 183): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ...
-- `weldUnits` (line 205): pieces are welded where their handles meet (the same coordinates, before any move).
-- `endsOf` (line 224): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends.
-- `handleNumber` (line 239): the point number of the handle end ({ h, x, y }, object space) of a layer.
+- `breakApartLayer` (line 62): Replaces the active layer's object with its pieces (Phase 7c).
+- `addRadialGuide` (line 162): a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December).
+- `groupUnits` (line 182): the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ...
+- `weldUnits` (line 204): pieces are welded where their handles meet (the same coordinates, before any move).
+- `endsOf` (line 223): the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends.
+- `handleNumber` (line 238): the point number of the handle end ({ h, x, y }, object space) of a layer.
 
 ## ui/figures/figureCentroid.js
 

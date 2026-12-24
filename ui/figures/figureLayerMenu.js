@@ -71,7 +71,7 @@ export function getLayerMenuItems(tabId) {
   const breakApartItem = {
     label:    "Break apart",
     disabled: !(layer && layer.kind !== "container" && canBreakApart(tabId)),
-    tooltip:  "Replaces this object with its pieces, each on its own layer. The original is hidden.",
+    tooltip:  "Replaces this object with its pieces, each on its own layer. The original is deleted (Undo brings it back).",
     onClick:  () => breakApartLayer(tabId)
   };
 
