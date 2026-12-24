@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 560
+
+- Gallery > Scripts > Curve Stitch > String Two Curves: two curves you drag into shape, strung nail to nail, with Shift and Reverse. The trial for stitching one layer to another.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 559
 
 - Curves and shapes have Wave, Waves and Shake on the Vary tab: the points are pushed in and out in waves, or moved a random amount that is the same at every redraw. Stitches and nails follow.

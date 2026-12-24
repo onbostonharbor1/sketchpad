@@ -97,6 +97,13 @@
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_polygonCorner.js.png"
  },
+ "/gallery/Scripts/Curve Stitch/stringTwoCurves.js": {
+  "lines": 121,
+  "fingerprint": "b74b060256296051",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curve_Stitch_stringTwoCurves.js.png"
+ },
  "/gallery/Scripts/Curve Stitch/tractrix.js": {
   "lines": 0,
   "fingerprint": "da39a3ee5e6b4b0d",
