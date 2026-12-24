@@ -10,6 +10,7 @@
    Exports:
      toolKey(id, picture, name, tooltip, onClick)
      toolRow(id, keys)
+     wordKey(id, text, tooltip, onClick)
    =========================================================== */
 
 // The pictures on the tool keys: SVG paths in a 20 by 20 box, drawn in the text colour.
@@ -63,3 +64,16 @@ export function toolRow(id, keys) {
   row.append(...keys);
   return row;
 } // end toolRow
+
+
+/* wordKey: a key with words on it, under the row. */
+export function wordKey(id, text, tooltip, onClick) {
+  const key = document.createElement("button");
+  key.type = "button";
+  key.id = id;
+  key.className = "cmdButton tab-extra";
+  key.textContent = text;
+  key.title = tooltip;
+  key.onclick = onClick;
+  return key;
+} // end wordKey

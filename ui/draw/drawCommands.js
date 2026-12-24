@@ -45,7 +45,7 @@ import { fileLayer } from "/ui/fileLayer.js";
 import { manifest } from "/ui/manifest.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { drawUndoMenuItems, undoDraw, redoDraw } from "/ui/draw/drawUndo.js";
-import { toolKey, toolRow } from "/ui/toolKeys.js";
+import { toolKey, toolRow, wordKey } from "/ui/toolKeys.js";
 import { uiState } from "/ui/uiState.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { createPngFromActiveDrawObject, createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
@@ -306,14 +306,8 @@ export function setDrawAction() {
     toolKey("drawRedoKey", "redo", "Redo", "Redo (Ctrl+Y)", () => redoDraw(uiState.draw.activeSubtab))
   ]));
 
-  const use = document.createElement("button");
-  use.type        = "button";
-  use.id          = "drawUseInFigureButton";
-  use.className   = "cmdButton tab-extra";
-  use.textContent = "Use in figure";
-  use.title       = "Starts a new figure holding this object with its settings";
-  use.onclick     = useInFigure;
-  buttonDiv.appendChild(use);
+  buttonDiv.appendChild(wordKey("drawUseInFigureButton", "Use in figure",
+                                "Starts a new figure holding this object with its settings", useInFigure));
 } // end setDrawAction
 
 

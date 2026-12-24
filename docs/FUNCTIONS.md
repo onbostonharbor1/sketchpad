@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1324 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1325 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -1217,8 +1217,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `toggleLayerSealed` | ui/figures/figureLayers.js:762 | a sealed template's shape is fixed; it moves only by its own sliders. |
 | `toHexColor` | ui/controls/widgets/colorWidget.js:50 | Any CSS color text as "#rrggbb". |
 | `toObject` | ui/interactor.js:210 | canvas coordinates as the armed object's own coordinates (back through its layer transform). |
-| `toolKey` | ui/toolKeys.js:29 | one small key of the row, with its picture, its tooltip and the name a screen reader says. |
-| `toolRow` | ui/toolKeys.js:59 | a row holding the keys. |
+| `toolKey` | ui/toolKeys.js:30 | one small key of the row, with its picture, its tooltip and the name a screen reader says. |
+| `toolRow` | ui/toolKeys.js:60 | a row holding the keys. |
 | `topicNode` | ui/home/homeHelp.js:76 | one page in the tree. |
 | `topicsOf` | ui/home/homeHelp.js:82 | the topics of one help folder, A to Z by title. |
 | `toSafeName` | node/createFigureService.mjs:250 | Helpers |
@@ -1247,7 +1247,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `updateSecondariesDiscovery` | ui/draw/drawNav.js:331 | asks the service which objects have saved settings, so their category entries can say so. |
 | `upgradeFigureV1` | ui/figures/figureModel.js:310 | Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one. |
 | `upgradeOldStitch` | draw/ringShared.js:55 | an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked. |
-| `useInFigure` | ui/draw/drawCommands.js:321 | opens Figures with a new figure holding a copy of the open object and its settings. |
+| `useInFigure` | ui/draw/drawCommands.js:315 | opens Figures with a new figure holding a copy of the open object and its settings. |
 | `validateEditManifestSpec` | ui/editManifestDialog.js:71 | checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not. |
 | `validateItems` | ui/menuManager.js:53 | checks that each menu item has a label and an onClick, and throws if not. |
 | `validateLinkMode` | classes/linkedCircles.js:164 | Ensures mode is one of the three supported strings. |
@@ -1311,6 +1311,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `withMarks` | ui/home/homeTickList.js:51 | an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December). |
 | `withPlaceControls` | ui/figures/figureSealedControls.js:252 | the info of an unsealed layer's own controls, with Move X, Move Y and Scale added (item 73, Barry, 23 December). |
 | `withStringThingDefaults` | classes/classes.js:10 | params with StringThing's default added for each control the object has that its params leave out (19 December). |
+| `wordKey` | ui/toolKeys.js:70 | a key with words on it, under the row. |
 | `workOutMarks` | ui/figures/figureMagic.js:221 | One mark for each crossing of the chosen layer: { x, y, ok }. |
 | `wrappedArm` | draw/drawRegular.js:214 | steps+1 nodes of a ring from startIndex, wrapping past the last node to the first. |
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |

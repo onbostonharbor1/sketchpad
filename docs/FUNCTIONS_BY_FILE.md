@@ -756,7 +756,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `getDrawCaptionMenuItems` (line 195): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
 - `clearDrawCaption` (line 283): empties the caption bar.
 - `setDrawAction` (line 297): the Undo and Redo keys and Use in figure for the open object; none on Categories.
-- `useInFigure` (line 321): opens Figures with a new figure holding a copy of the open object and its settings.
+- `useInFigure` (line 315): opens Figures with a new figure holding a copy of the open object and its settings.
 
 ## ui/draw/drawExport.js
 
@@ -1869,8 +1869,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/toolKeys.js
 
-- `toolKey` (line 29): one small key of the row, with its picture, its tooltip and the name a screen reader says.
-- `toolRow` (line 59): a row holding the keys.
+- `toolKey` (line 30): one small key of the row, with its picture, its tooltip and the name a screen reader says.
+- `toolRow` (line 60): a row holding the keys.
+- `wordKey` (line 70): a key with words on it, under the row.
 
 ## ui/uiUtilities.js
 
