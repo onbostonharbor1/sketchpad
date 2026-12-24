@@ -111,10 +111,9 @@ export function wireFiguresCommandsButton() {
 } // end wireFiguresCommandsButton
 
 
-/* figuresPanelHtml: the Commands panel for Figures (11 December): the Editing
-   settings, then Save, Save As..., Save as template..., Duplicate Figure, Add to Catalog
-   (or Remove from Catalog), Insert Figure..., Compare Figures... and Archive, which
-   left the figure caption. Their buttons follow the open figure. */
+/* figuresPanelHtml: the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure... and
+   Compare Figures...; then Save as template... and Add to Catalog (or Remove from Catalog); then the Editing
+   settings; Archive last. The buttons follow the open figure. */
 function figuresPanelHtml() {
   const ts0 = uiState.figures.tabs[uiState.figures.activeSubtab];
   const hasFigure = !!(ts0 && ts0.figure);
@@ -122,15 +121,17 @@ function figuresPanelHtml() {
   const editingTemplate = libraryOf(ts0) === "templates";   // 22 December: Save and Save As say so while a template is open
   const button = (id, label, disabled, tip) =>
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
-  return editingSettingsHtml() +
-    '<div class="buttonSeparator"></div>' +
-    button("figSave", editingTemplate ? "Save template" : "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
+  return button("figSave", editingTemplate ? "Save template" : "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", editingTemplate ? "Save template as" : "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
-    button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
     button("figCopy", "Duplicate Figure", !hasFigure, hasFigure ? "Opens a copy of this figure in a new, unsaved subtab named Untitled. The original is untouched." : "No figure is open to copy.") +
-    catalogButtonHtml(ts0) +
     button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
     button("figCompare", "Compare Figures...", !hasFigure, "Shows this figure over another open figure, or over its last saved version.") +
+    '<div class="buttonSeparator"></div>' +
+    button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
+    catalogButtonHtml(ts0) +
+    '<div class="buttonSeparator"></div>' +
+    editingSettingsHtml() +
+    '<div class="buttonSeparator"></div>' +
     button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and closes the figure's tab. Edits since the last save are lost.");
 } // end figuresPanelHtml
 

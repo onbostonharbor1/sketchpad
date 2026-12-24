@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 574
+
+- Figures Commands: the save and figure buttons first, Editing below them, Archive last.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 573
 
 - Break apart's menu title says the original is deleted.
