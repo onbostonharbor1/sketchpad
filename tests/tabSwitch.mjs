@@ -1700,7 +1700,7 @@ await page.waitForFunction(async () => {
   const { uiState } = await import("/ui/uiState.js");
   return !!(uiState.draw.tabs["tab-cycloid"] && uiState.draw.tabs["tab-cycloid"].drawRegistry) &&
          uiState.draw.activeSubtab === "tab-cycloid" &&
-         [...document.querySelectorAll("#action input[type=range]")].some((r) => r.min === "80" && r.max === "350");
+         !!document.getElementById("tab-draw-radius");
 }, null, { timeout: 8000 });
 await page.waitForTimeout(800);
 const handle = await page.evaluate(async () => {
@@ -1727,7 +1727,7 @@ if (Math.abs(moved.x - (handle.x + 30 / handle.sx)) > 3 || Math.abs(moved.y - (h
 /* Cycloid radius slider (work-list item 3): a bigger radius draws more pixels. */
 stage = "cycloid radius";
 const inkAt = async (v) => page.evaluate((v) => {
-  const e = [...document.querySelectorAll("#action input[type=range]")].find(r => r.min === "80" && r.max === "350");
+  const e = document.getElementById("tab-draw-radius");
   e.value = v;
   e.dispatchEvent(new Event("input", { bubbles: true }));
   e.dispatchEvent(new Event("change", { bubbles: true }));

@@ -70,6 +70,13 @@ async function drag(x0, y0, dy) {
   await page.mouse.up(); await page.waitForTimeout(350);
 }
 
+// nearly: the corners within a pixel of where they are wanted. The canvas is shown at less than its own size, so a
+// mouse drag lands a pixel short or long depending on where the canvas sits on the page.
+function nearly(corners, wanted) {
+  const off = corners.length !== wanted.length || corners.some(([x, y], i) => Math.abs(x - wanted[i][0]) > 1 || Math.abs(y - wanted[i][1]) > 1);
+  assert.ok(!off, "corners " + JSON.stringify(corners) + ", wanted " + JSON.stringify(wanted));
+}
+
 const cases = [];
 const test = (name, run) => cases.push({ name, run });
 
@@ -80,7 +87,7 @@ test("corner drag, Rectangular ticked: the whole rectangle moves and the weld ho
   assert.equal(before.welds, 1);
   await drag(CORNER.x, CORNER.y, 40);
   const after = await state();
-  assert.deepEqual(after.corners, CORNERS_AT_START.map(([x, y]) => [x, y + 40]));
+  nearly(after.corners, CORNERS_AT_START.map(([x, y]) => [x, y + 40]));
   assert.equal(after.welds, 1);
 });
 
@@ -89,7 +96,7 @@ test("corner drag, Rectangular unticked: only the welded corner moves", async ()
   await page.evaluate(() => { uiState.figures.tabs[uiState.figures.activeSubtab].instances[0].params.rectangular = false; });
   await drag(CORNER.x, CORNER.y, 40);
   const after = await state();
-  assert.deepEqual(after.corners, [[250, 290], [550, 250], [550, 450], [250, 450]]);
+  nearly(after.corners, [[250, 290], [550, 250], [550, 450], [250, 450]]);
 });
 
 test("join: a right-click weld on the corner keeps the weld", async () => {
