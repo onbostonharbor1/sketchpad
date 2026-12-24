@@ -55,7 +55,7 @@ window.drawRegistry_lissajous = {
   },
 
   help: {
-    a: "How many times the curve swings across. With Up waves it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
+    a: "How many times the curve swings across. With Up it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
     b: "How many times the curve swings up and down. Large numbers give a tight weave.",
     phase: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",
   },
@@ -67,8 +67,8 @@ window.drawRegistry_lissajous = {
     skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
     grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
-    a: { widget: "range", min: 1, max: 9, step: 1, label: "Across waves (a)" },
-    b: { widget: "range", min: 1, max: 9, step: 1, label: "Up waves (b)" },
+    a: { widget: "range", min: 1, max: 9, step: 1, label: "Across (a)" },
+    b: { widget: "range", min: 1, max: 9, step: 1, label: "Up (b)" },
     phase: { widget: "range", min: 0, max: 180, step: 5, label: "Phase" },
     wave:      { widget: "macro", type: "wave" },
     waveCount: { widget: "macro", type: "waveCount" },

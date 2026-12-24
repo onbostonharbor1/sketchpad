@@ -65,6 +65,9 @@
   padding-left: 4px;
 }
 
+/* A checkbox row has no slider to make room for, so its label takes a wider column and stays on one line. */
+.ctrl-field:has(> input[type="checkbox"]) { grid-template-columns: 128px 1fr; }
+
 .ctrl-field label {
   text-align: right;
   font-size: 0.8rem;
