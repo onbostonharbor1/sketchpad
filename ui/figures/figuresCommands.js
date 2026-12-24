@@ -89,7 +89,7 @@ export function runDocumentTool(name) {
    The Commands panel (setCommandsPanel in commandsButton.js:
    Rebuild & Validate, Help) with a section of its own:
      Editing, for every figure (2026-12-02; before, caption menu items):
-       Hit radius        how close a points-mode click must be (px)
+       Hit radius        how close a click must be to a point (px)
        Weld snap radius  how close a dropped handle must land to weld (px)
      Each is written to uiState.figures the moment it changes (no OK);
      a number out of range is named in red and the old value put back.
@@ -243,7 +243,7 @@ function editingSettingsHtml() {
       <div><b>Editing</b> <span style="color:#777">(every figure)</span></div>
       <div style="margin-top:10px">Hit radius
         <input id="figuresHitRadius" type="text" value="${uiState.figures.hitRadius}" style="width:4em" /> px</div>
-      <div style="color:#777; font-size:0.9em">how close a points-mode click must be (1 to 50)</div>
+      <div style="color:#777; font-size:0.9em">how close a click must be to a point (1 to 50)</div>
       <div style="margin-top:10px">Weld snap radius
         <input id="figuresSnapRadius" type="text" value="${uiState.figures.snapRadius}" style="width:4em" /> px</div>
       <div style="color:#777; font-size:0.9em">how close a dropped handle must land to weld (1 to 50)</div>

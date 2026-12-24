@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 571
+
+- Commands > Editing no longer speaks of a points-mode click.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 570
 
 - Fit enlarges the drawing to the space, up to the zoom limit, instead of showing the whole canvas.
