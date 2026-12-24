@@ -4,6 +4,7 @@
    The worklist builds of 23 December (548 on):
      - Draw has Undo and Redo keys under Commands; none on Categories
      - (59) the pencil key: press and drag draws a Line; an end on a handle is welded
+     - (62) Sweep in Figures leaves the figure as it was until a picture is clicked; a click is one undo step
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -91,4 +92,26 @@ export async function run({ page, problems }) {
   await page.waitForTimeout(500);
   g = await figure();
   if (g.layers !== f.layers || g.welds !== 0) say("one Undo did not take the drawn Line and its weld out: " + JSON.stringify(g));
+
+  // Sweep the polygon's Sides in Figures.
+  const state = () => page.evaluate(() => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    const l = t.figure.layers[0];
+    return JSON.stringify([l.params.sides, l.params.points.map((p) => [p.x.toFixed(2), p.y.toFixed(2)]), l.transform]);
+  });
+  const was = await state();
+  await page.locator("#figureSweepKey").click();
+  await page.locator("#sweepSetting").selectOption("sides");
+  await page.locator("#sweepGo").click();
+  await page.waitForTimeout(800);
+  if (await page.locator(".sweep-cell").count() < 2) say("Sweep in Figures made no pictures");
+  if (await state() !== was) say("Sweep's pictures changed the figure: " + was + " -> " + await state());
+  await page.locator(".sweep-cell").last().click();
+  await page.waitForTimeout(500);
+  if (await state() === was) say("a click on a Sweep picture did not change the layer");
+  await page.locator(".offcanvas.show .btn-close").click();
+  await page.waitForTimeout(500);
+  await page.locator("#figureUndoKey").click();
+  await page.waitForTimeout(500);
+  if (await state() !== was) say("one Undo did not put the swept layer back: " + was + " -> " + await state());
 } // end run

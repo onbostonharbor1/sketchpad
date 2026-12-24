@@ -20,8 +20,9 @@
      sweepValues(def, from, to, count)
      sweepPictures(info, key, values, size)
      sweepGrid(info, keyA, valuesA, keyB, valuesB, size)   two settings (Tier A)
+     smallCopy(size)
      parseValueList(text)                                   "3, 5, 8" as numbers
-     openSweepPanel()
+     openSweepPanel(target)
    ============================================================ */
 
 import { uiState }                from "/ui/uiState.js";
@@ -86,18 +87,18 @@ export function sweepValues(def, from, to, count) {
 
 
 // One picture (a data URL) per value, of the open object with key set to it.
-export function sweepPictures(info, key, values, size = PICTURE()) {
-  const pics = values.map((v) => ({ value: v, src: pictureOf(info, { [key]: v }, size) }));
-  drawActiveTab();                 // the open object, as it was
+export function sweepPictures(info, key, values, size = PICTURE(), target = drawTarget(info)) {
+  const pics = values.map((v) => ({ value: v, src: target.picture({ [key]: v }, size) }));
+  target.done();                   // what was on the canvas, as it was
   return pics;
 } // end sweepPictures
 
 
 // A grid over two settings: one row per value of keyB (down), one picture
 // per value of keyA (across). Returns rows of { a, b, src }.
-export function sweepGrid(info, keyA, valuesA, keyB, valuesB, size = PICTURE()) {
-  const rows = valuesB.map((b) => valuesA.map((a) => ({ a, b, src: pictureOf(info, { [keyA]: a, [keyB]: b }, size) })));
-  drawActiveTab();                 // the open object, as it was
+export function sweepGrid(info, keyA, valuesA, keyB, valuesB, size = PICTURE(), target = drawTarget(info)) {
+  const rows = valuesB.map((b) => valuesA.map((a) => ({ a, b, src: target.picture({ [keyA]: a, [keyB]: b }, size) })));
+  target.done();                   // what was on the canvas, as it was
   return rows;
 } // end sweepGrid
 
@@ -109,10 +110,25 @@ export function parseValueList(text) {
 } // end parseValueList
 
 
+/* drawTarget: how the open Draw object is pictured and given a picture's values. A target is
+   { info, picture(overrides, size), done(), apply(set) }; Figures has its own (figureSweep.js). */
+function drawTarget(info) {
+  return {
+    info,
+    picture: (overrides, size) => pictureOf(info, overrides, size),
+    done:    () => drawActiveTab(),
+    apply:   (set) => {
+      Object.assign(info.parameters, asStored(info, set));
+      info.onParamChange?.();       // marks the tab changed
+      drawActiveTab();              // redraws and rebuilds the sliders at the new values
+    }
+  };
+} // end drawTarget
+
+
 // One picture of the open object with some settings changed (overrides is
 // { key: value, ... }). Draws on the shared canvas and copies it down.
 function pictureOf(info, overrides, size) {
-  const canvas = window.drawCanvas;
   const params = Object.assign(structuredClone(info.parameters), asStored(info, overrides));
   const inst = makeDrawInstance(Object.getPrototypeOf(info.drawRegistry) || info.drawRegistry, params);
   resetCanvas();
@@ -123,13 +139,20 @@ function pictureOf(info, overrides, size) {
   } catch (err) {
     console.warn("Sweep: " + JSON.stringify(overrides) + " failed to draw:", err);
   }
+  return smallCopy(size);
+} // end pictureOf
+
+
+/* smallCopy: the shared canvas as a picture size pixels square, on white (a data URL). */
+export function smallCopy(size) {
+  const canvas = window.drawCanvas;
   const small = document.createElement("canvas");
   small.width = size; small.height = size;
   const c = small.getContext("2d");
   c.fillStyle = "#fff"; c.fillRect(0, 0, size, size);
   c.drawImage(canvas, 0, 0, canvas.width, canvas.height, 0, 0, size, size);
   return small.toDataURL("image/png");
-} // end pictureOf
+} // end smallCopy
 
 
 /* ============================================================
@@ -137,9 +160,13 @@ function pictureOf(info, overrides, size) {
    ------------------------------------------------------------
    The side panel: setting, from, to, how many, Sweep. Then the grid.
    ============================================================ */
-export function openSweepPanel() {
-  const info = uiState.draw.tabs[uiState.draw.activeSubtab];
-  if (!info || info.type !== "object") return;
+export function openSweepPanel(target = null) {
+  if (!target) {
+    const open = uiState.draw.tabs[uiState.draw.activeSubtab];
+    if (!open || open.type !== "object") return;
+    target = drawTarget(open);
+  }
+  const info = target.info;
   const settings = sweepableSettings(info);
   if (!settings.length) { showNotice("This object has no slider settings to sweep."); return; }
 
@@ -188,12 +215,12 @@ export function openSweepPanel() {
         grid.innerHTML = "";
         const cells = [];
         if (!b || b.key === a.key) {
-          for (const pic of sweepPictures(info, a.key, valuesA)) cells.push({ src: pic.src, set: { [a.key]: pic.value }, label: String(pic.value) });
+          for (const pic of sweepPictures(info, a.key, valuesA, PICTURE(), target)) cells.push({ src: pic.src, set: { [a.key]: pic.value }, label: String(pic.value) });
         } else {
           const valuesB = valuesOf(b.key, $("sweepFrom2"), $("sweepTo2"), $("sweepCount2"), $("sweepList2"), 8);
           showElement(grid, true, "grid");
           grid.style.gridTemplateColumns = "repeat(" + valuesA.length + ", auto)";
-          for (const row of sweepGrid(info, a.key, valuesA, b.key, valuesB)) {
+          for (const row of sweepGrid(info, a.key, valuesA, b.key, valuesB, PICTURE(), target)) {
             for (const pic of row) cells.push({ src: pic.src, set: { [a.key]: pic.a, [b.key]: pic.b }, label: pic.a + ", " + pic.b });
           }
         }
@@ -204,9 +231,7 @@ export function openSweepPanel() {
           cell.title = "Use " + Object.entries(cellInfo.set).map(([k, v]) => k + " = " + v).join(", ");
           cell.innerHTML = "<img src='" + cellInfo.src + "' width='" + PICTURE() + "' height='" + PICTURE() + "'><figcaption>" + cellInfo.label + "</figcaption>";
           cell.onclick = () => {
-            Object.assign(info.parameters, asStored(info, cellInfo.set));
-            info.onParamChange?.();       // marks the tab changed
-            drawActiveTab();              // redraws and rebuilds the sliders at the new values
+            target.apply(cellInfo.set);
             grid.querySelectorAll(".sweep-cell").forEach((c) => { c.style.borderColor = "#999"; });
             cell.style.borderColor = "#d00000";
           };

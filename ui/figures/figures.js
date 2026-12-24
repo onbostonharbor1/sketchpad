@@ -79,6 +79,7 @@
 
 import { toolKey, toolRow } from "/ui/toolKeys.js";
 import { setPlacingLine } from "./figurePlaceLine.js";
+import { openFigureSweep } from "./figureSweep.js";
 import { uiState } from "/ui/uiState.js";
 import { insertLayer } from "./figureLayers.js";
 import { breakApartLayer } from "./figureBreakApart.js";
@@ -323,6 +324,9 @@ function setFiguresAction() {
     toolKey("figureLineKey", "pencil", "Draw a Line",
             "Draw a Line: press on the canvas and drag. An end on a handle is welded to it. Esc cancels.",
             () => setPlacingLine(!uiState.figures.placingLine)),
+    toolKey("figureSweepKey", "sweep", "Sweep a setting",
+            "Sweep: small pictures of the figure across a range of the chosen layer's settings; click one to use it",
+            () => openFigureSweep(uiState.figures.activeSubtab)),
     toolKey("figureSaveKey",  "save",  "Save",  "Save the figure (a red dot: unsaved changes)", () => runDocumentTool("save")),
     toolKey("figureUndoKey",  "undo",  "Undo",  "Undo (Ctrl+Z)",                                () => runDocumentTool("undo")),
     toolKey("figureRedoKey",  "redo",  "Redo",  "Redo (Ctrl+Y)",                                () => runDocumentTool("redo")),
@@ -330,7 +334,7 @@ function setFiguresAction() {
             () => runDocumentTool("nails"))
   ]);
   // A small gap between the insert keys and the document keys.
-  keys.children[2].classList.add("tool-gap");
+  keys.children[3].classList.add("tool-gap");
   buttonDiv.appendChild(keys);
   setPlacingLine(false);       // a fresh row: nothing is armed
 

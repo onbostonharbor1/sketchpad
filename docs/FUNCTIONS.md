@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1333 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1337 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -83,7 +83,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `assertFileName` | node/figureFiles.mjs:45 | refuses a name that cannot be a file name on Windows (< > : " \| ? *, or a leading or trailing dot or space). |
 | `assertNotManifest` | node/secondaryRequests.mjs:17 | refuses the name of the folder's own list, with or without ".json". |
 | `assertSimpleName` | node/safePaths.mjs:53 | The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..". |
-| `asStored` | ui/draw/drawSweep.js:62 | Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians"). |
+| `asStored` | ui/draw/drawSweep.js:63 | Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians"). |
 | `astroidPoints` | draw/curves.js:88 | the four-cusped hypocycloid, x = cos^3 t, y = sin^3 t. |
 | `attachCanvasToRegion` | ui/scriptRunner.js:229 | moves the shared canvas into a region of the page. |
 | `attachedToFrame` | ui/figures/figureWeldMove.js:383 | a layer welded to a frame (a template) by any point. |
@@ -115,7 +115,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `buildCurveFromParams` | drawRegistry/parametrics/parametrics.js:137 | the settings the parametric drawing code needs, gathered from the object's params (centre, zoom, colour, line width, intersections ...). |
 | `buildDrawParameterData` | ui/controls/builders/dataBuilder.js:11 | builds the list of control items for the active Draw registry object from its parameter schema; an empty list when no object is active. |
 | `buildEditManifestHtml` | ui/editManifestDialog.js:96 | buildEditManifestHtml - TABLE LAYOUT (REFINED) |
-| `buildEditorRegions` | ui/figures/figures.js:201 | the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js). |
+| `buildEditorRegions` | ui/figures/figures.js:202 | the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js). |
 | `buildFigureScript` | node/createFigureService.mjs:171 | Generates the ES module source for a figure file. |
 | `buildFullHelpHtmlDocument` | ui/helpEditor.js:30 | Builds a complete HTML document for saving. |
 | `buildGallerySubtabs` | ui/gallery/galleryNav.js:58 | the Gallery subtab bar: Ideabook, Patterns, Scripts. |
@@ -152,6 +152,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `centreOf` | draw/fourierCurves.js:62 | the mean of the points. |
 | `centreOfLayers` | ui/figures/figureCentroid.js:354 | the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it). |
 | `centroidHit` | ui/figures/figureCentroid.js:402 | True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected. |
+| `change` | ui/figures/figureSweep.js:28 | gives the layer the slider values in set, and lets the welds follow. |
 | `changeLine` | draw/drawRegular.js:128 | an arm with points removed: truncate drops points from the start, shorten from the end, always leaving at least two. |
 | `changeSetting` | ui/settings.js:237 | one setting set, the file written, applied at once. |
 | `check` | node/checkGuide.mjs:57 | the differences, one sentence each. |
@@ -214,7 +215,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `comparePoints` | draw/drawUtilities.js:826 | true when two points are the same to two decimal places. |
 | `computeHelpPathFromParts` | ui/helpTree.js:223 | Builds the canonical help file path for a leaf. |
 | `consumeLaunchIfForDraw` | ui/draw/draw.js:185 | the waiting launch request (from Home or Figures) if it is for the Draw tab, cleared once read; null otherwise. |
-| `consumeLaunchIfForFigures` | ui/figures/figures.js:216 | If Home launched this tab for a saved figure, clears the launch request and opens the figure. |
+| `consumeLaunchIfForFigures` | ui/figures/figures.js:217 | If Home launched this tab for a saved figure, clears the launch request and opens the figure. |
 | `containerBoxPoints` | ui/figures/figureContainers.js:98 | derive attachment positions from the outer bounds without exposing child handles. |
 | `containerPath` | ui/figures/figureLayerPanel.js:391 | the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner"). |
 | `containerStub` | ui/figures/figureContainers.js:70 | The instance kept beside a container layer. |
@@ -360,6 +361,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawSpiral` | draw/drawSpirals.js:217 | lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts. |
 | `drawSpreadHandles` | ui/figures/figureSpread.js:122 | a ring at each wedge's tip, on the main canvas. |
 | `drawStart` | draw/drawEllipse.js:42 | Internal Pattern Helpers (Original Logic & Comments) |
+| `drawTarget` | ui/draw/drawSweep.js:115 | how the open Draw object is pictured and given a picture's values. |
 | `drawTheodorusSpiral` | draw/drawSpirals.js:269 | FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT |
 | `drawThumb` | ui/thumbnailSettings.js:125 | where a Draw object's thumbnail picture is. |
 | `drawTriangle` | draw/drawSpirals.js:273 | FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT |
@@ -552,7 +554,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `indicesAt` | ui/figures/figureWeldMove.js:129 | the indices of every handle sitting at a spot (a corner shared by two arms is two handles at one spot). |
 | `initCanvasLayers` | ui/canvasLayerManager.js:118 | Registers the four canvas overlay layers from the DOM. |
 | `initDrawTab` | ui/draw/draw.js:104 | starts the Draw tab (fresh, or restored after a rebuild): finds saved settings, builds the subtabs and shows the categories or the open object. |
-| `initFiguresTab` | ui/figures/figures.js:139 | Called every time the Figures tab is shown. |
+| `initFiguresTab` | ui/figures/figures.js:140 | Called every time the Figures tab is shown. |
 | `initGalleryTab` | ui/gallery/gallery.js:105 | starts the Gallery tab: reads the lists and builds the subtabs and the first view. |
 | `initHelpJsTree` | ui/helpTree.js:262 | Initializes (or re-initializes) jsTree in the left pane. |
 | `initHomeTab` | ui/home/home.js:95 | starts the Home tab: subtabs, caption, the alert bar and the Home list. |
@@ -767,6 +769,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openErrorFor` | ui/openErrors.js:74 | the first open error naming the item, or null. |
 | `openErrorItems` | ui/openErrors.js:80 | every item named by an open error, once each, in order. |
 | `openErrors` | ui/errorChecklist.js:78 | the errors not yet ticked, as { key, line, count }. |
+| `openFigureSweep` | ui/figures/figureSweep.js:38 | the Sweep panel for the chosen layer. |
 | `openHelpEditor` | ui/overlay.js:135 | Open the help editor. |
 | `openHelpEditorTinyMCE` | ui/helpEditor.js:180 | Reuses the SAME help overlay layer. |
 | `openHelpHomeOverlay` | ui/help.js:53 | The one entry point for opening Help: - It opens the existing Help overlay layer. |
@@ -780,7 +783,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openRegistryKey` | ui/draw/drawCommands.js:37 | the registry key of the object open in Draw, or null. |
 | `openSavedFigure` | ui/figures/figuresSave.js:283 | Reads the file, makes a new figure subtab for it and rebuilds the live objects. |
 | `openScriptHistory` | ui/scriptHistory.js:72 | the side panel of a script's saved versions. |
-| `openSweepPanel` | ui/draw/drawSweep.js:140 | The side panel: setting, from, to, how many, Sweep. |
+| `openSweepPanel` | ui/draw/drawSweep.js:163 | The side panel: setting, from, to, how many, Sweep. |
 | `openTemplatePanel` | ui/figures/figureTemplatePanel.js:30 | the Template... |
 | `otherDrawings` | ui/figures/figureCompare.js:75 | what the open figure can be compared with: its last saved version, then every other open figure. |
 | `otherLayerHandleAt` | ui/figures/figurePointer.js:247 | The first layer other than the chosen one, top first, with a handle at (x, y). |
@@ -802,12 +805,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `parseErrorLog` | ui/homeAlert.js:61 | The error log (errors_<date>.txt, written by appendErrorLog in node/logAndEditorRequests.mjs): every line that starts with a date is one error. |
 | `parseGuide` | ui/home/homeChecklist.js:100 | the Checking guide's text as { id: { title, sections } }, one entry for each "### ID. |
 | `parseMaintenanceSummary` | ui/homeAlert.js:41 | the problems listed at the top of a manifest check log. |
-| `parseValueList` | ui/draw/drawSweep.js:107 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
+| `parseValueList` | ui/draw/drawSweep.js:108 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
 | `part` | draw/shapers.js:97 | the points from index `from` up to, but not including, index `to`. |
 | `pathTangent` | draw/shapers.js:331 | the unit direction the path is heading at point i, found from the points either side of it (the first and last use their one neighbour). |
 | `patternsThumb` | ui/thumbnailSettings.js:110 | where a pattern's thumbnail picture is. |
 | `pictureExists` | ui/thumbnailAuto.js:115 | whether a picture file is there. |
-| `pictureOf` | ui/draw/drawSweep.js:114 | One picture of the open object with some settings changed (overrides is { key: value, ... |
+| `pictureOf` | ui/draw/drawSweep.js:131 | One picture of the open object with some settings changed (overrides is { key: value, ... |
 | `pictureOf` | ui/figures/figureCompare.js:51 | a copy of the figure drawn in the temporary tab, returned as a picture (a canvas of its own). |
 | `pictureOfEntry` | ui/thumbnailMaker.js:293 | draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the... |
 | `pivotAboutCurvePoint` | ui/figures/figureCurvePivot.js:54 | the handle h of the layer has just been put at the mouse. |
@@ -1048,12 +1051,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setEditButton` | ui/home/homeHelp.js:65 | Edit is open for every page but a Build Document. |
 | `setEnds` | ui/figures/figurePlaceLine.js:40 | gives the new Line its two ends and draws the figure. |
 | `setFamilySpread` | ui/figures/figureSpread.js:81 | every wedge of set takes the spread value. |
-| `setFiguresAction` | ui/figures/figures.js:308 | builds the tool row, the Show group and Create Figure under the Commands button. |
+| `setFiguresAction` | ui/figures/figures.js:309 | builds the tool row, the Show group and Create Figure under the Commands button. |
 | `setFiguresCaption` | ui/figures/figuresCommands.js:293 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit... |
 | `setFiguresRegistry` | ui/figures/figuresState.js:54 | Setters |
-| `setFiguresSketchpad` | ui/figures/figures.js:378 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
+| `setFiguresSketchpad` | ui/figures/figures.js:382 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
 | `setFiguresSubtabs` | ui/figures/figuresNav.js:86 | Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs. |
-| `setFiguresText` | ui/figures/figures.js:370 | The #text region holds the category list. |
+| `setFiguresText` | ui/figures/figures.js:374 | The #text region holds the category list. |
 | `setGalleryCaption` | ui/gallery/galleryCommands.js:58 | the caption for the item shown: its category and title, Prev and Next, and the menu. |
 | `setGuidesControl` | ui/controls/widgets/guidesWidget.js:36 | the Guides row: a closed fold of tick boxes, one per kind. |
 | `setHasRunUtility` | ui/utilities/utilitiesState.js:58 | resetUtilitiesState() NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible. |
@@ -1143,7 +1146,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `showSettingsPage` | ui/utilities/utilitiesSettings.js:56 | Builds the Settings page in #text. |
 | `showSpreadOnSlider` | ui/figures/figureSpread.js:99 | the Spread slider and its readout show value, after a drag of a handle changed it. |
 | `showTab` | ui/controls/rendering/renderer.js:220 | the panel of one tab is shown and its button marked; the others are hidden. |
-| `showTickBox` | ui/figures/figures.js:295 | one labelled tick box of the Show group. |
+| `showTickBox` | ui/figures/figures.js:296 | one labelled tick box of the Show group. |
 | `showWeldNotice` | ui/figures/figurePointer.js:135 | A note in the caption bar (a weld made or refused, a move refused, what is selected). |
 | `sideAt` | ui/figures/figureCentroid.js:385 | the index of the side square within reach of (x, y), or -1 (TP1). |
 | `sideDirections` | draw/drawRegular.js:520 | the directions of a rectangle's sides at angle degrees: u along the first side, v across it (u turned a quarter turn). |
@@ -1152,6 +1155,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `slideOfLayer` | ui/figures/figurePointer.js:498 | the wedge's slide now, the distance its translation runs along its bisector. |
 | `slideWedge` | draw/wedgeSlide.js:17 | the slides after wedge `which` is set to s. |
 | `slideWeldPoint` | ui/figures/figureWeldMove.js:854 | puts the point n on nail i of its arm (the point's line), then the welds follow. |
+| `smallCopy` | ui/draw/drawSweep.js:147 | the shared canvas as a picture size pixels square, on white (a data URL). |
 | `smoothNoised` | draw/shapers.js:372 | push each point sideways (at right angles to the path) by a smooth wander. |
 | `snapshotOfFigure` | ui/figures/figureModel.js:142 | The figure as text, for telling whether it changed since it was last saved or opened. |
 | `snapshotWeldMembers` | ui/figures/figureWeldMove.js:354 | the spot of every welded point on one layer, or on each of a list of layers, taken before a change. |
@@ -1190,10 +1194,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `summaryLines` | node/maintain_manifests.mjs:327 | The lines that go at the top of the log: the problems, then the files added to manifests. |
 | `superellipsePoints` | draw/curves.js:110 | \|x\|^p + \|y\|^p = 1. |
 | `supplyInfrastructure` | drawRegistry/drawRegistry.js:75 | gives an entry the drawn lines. |
-| `sweepableSettings` | ui/draw/drawSweep.js:48 | The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }. |
-| `sweepGrid` | ui/draw/drawSweep.js:98 | A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across). |
-| `sweepPictures` | ui/draw/drawSweep.js:89 | One picture (a data URL) per value, of the open object with key set to it. |
-| `sweepValues` | ui/draw/drawSweep.js:71 | count values evenly across from..to, each on one of the slider's steps. |
+| `sweepableSettings` | ui/draw/drawSweep.js:49 | The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }. |
+| `sweepGrid` | ui/draw/drawSweep.js:99 | A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across). |
+| `sweepPictures` | ui/draw/drawSweep.js:90 | One picture (a data URL) per value, of the open object with key set to it. |
+| `sweepValues` | ui/draw/drawSweep.js:72 | count values evenly across from..to, each on one of the slider's steps. |
 | `switchHomeView` | ui/home/homeNav.js:148 | shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and remembers it. |
 | `switchTab` | ui/draw/drawNav.js:205 | makes a subtab the active one and draws what it holds. |
 | `switchToCategories` | ui/figures/figuresNav.js:415 | Shows the category list (#text) and hides the drawing area, the layer strip and the controls. |
@@ -1225,8 +1229,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `toggleLayerSealed` | ui/figures/figureLayers.js:762 | a sealed template's shape is fixed; it moves only by its own sliders. |
 | `toHexColor` | ui/controls/widgets/colorWidget.js:50 | Any CSS color text as "#rrggbb". |
 | `toObject` | ui/interactor.js:210 | canvas coordinates as the armed object's own coordinates (back through its layer transform). |
-| `toolKey` | ui/toolKeys.js:31 | one small key of the row, with its picture, its tooltip and the name a screen reader says. |
-| `toolRow` | ui/toolKeys.js:61 | a row holding the keys. |
+| `toolKey` | ui/toolKeys.js:32 | one small key of the row, with its picture, its tooltip and the name a screen reader says. |
+| `toolRow` | ui/toolKeys.js:62 | a row holding the keys. |
 | `topicNode` | ui/home/homeHelp.js:76 | one page in the tree. |
 | `topicsOf` | ui/home/homeHelp.js:82 | the topics of one help folder, A to Z by title. |
 | `toSafeName` | node/createFigureService.mjs:254 | Helpers |
@@ -1319,7 +1323,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `withMarks` | ui/home/homeTickList.js:51 | an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December). |
 | `withPlaceControls` | ui/figures/figureSealedControls.js:252 | the info of an unsealed layer's own controls, with Move X, Move Y and Scale added (item 73, Barry, 23 December). |
 | `withStringThingDefaults` | classes/classes.js:10 | params with StringThing's default added for each control the object has that its params leave out (19 December). |
-| `wordKey` | ui/toolKeys.js:71 | a key with words on it, under the row. |
+| `wordKey` | ui/toolKeys.js:72 | a key with words on it, under the row. |
 | `workOutMarks` | ui/figures/figureMagic.js:221 | One mark for each crossing of the chosen layer: { x, y, ok }. |
 | `wrappedArm` | draw/drawRegular.js:214 | steps+1 nodes of a ring from startIndex, wrapping past the last node to the first. |
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |

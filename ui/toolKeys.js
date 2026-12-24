@@ -21,6 +21,7 @@ const TOOL_PICTURES = {
   undo:     "M8 5L4 9l4 4 M4 9h8a4 4 0 0 1 0 8H9",
   redo:     "M12 5l4 4-4 4 M16 9H8a4 4 0 0 0 0 8h3",
   pencil:   "M4 16l1-4 8-8 3 3-8 8z M11 6l3 3",
+  sweep:    "M3 3h6v6H3z M11 3h6v6h-6z M3 11h6v6H3z M11 11h6v6h-6z",
   nails:    "M5 5h.1 M10 5h.1 M15 5h.1 M5 10h.1 M10 10h.1 M15 10h.1 M5 15h.1 M10 15h.1 M15 15h.1"
 };
 

@@ -813,14 +813,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawSweep.js
 
-- `sweepableSettings` (line 48): The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.
-- `asStored` (line 62): Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
-- `sweepValues` (line 71): count values evenly across from..to, each on one of the slider's steps.
-- `sweepPictures` (line 89): One picture (a data URL) per value, of the open object with key set to it.
-- `sweepGrid` (line 98): A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across).
-- `parseValueList` (line 107): A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.
-- `pictureOf` (line 114): One picture of the open object with some settings changed (overrides is { key: value, ...
-- `openSweepPanel` (line 140): The side panel: setting, from, to, how many, Sweep.
+- `sweepableSettings` (line 49): The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.
+- `asStored` (line 63): Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
+- `sweepValues` (line 72): count values evenly across from..to, each on one of the slider's steps.
+- `sweepPictures` (line 90): One picture (a data URL) per value, of the open object with key set to it.
+- `sweepGrid` (line 99): A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across).
+- `parseValueList` (line 108): A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.
+- `drawTarget` (line 115): how the open Draw object is pictured and given a picture's values.
+- `pictureOf` (line 131): One picture of the open object with some settings changed (overrides is { key: value, ...
+- `smallCopy` (line 147): the shared canvas as a picture size pixels square, on white (a data URL).
+- `openSweepPanel` (line 163): The side panel: setting, from, to, how many, Sweep.
 
 ## ui/draw/drawTabState.js
 
@@ -1204,6 +1206,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `spreadHandles` (line 111): where each wedge's handle is on the canvas: the middle of its rim ends, through its transform.
 - `drawSpreadHandles` (line 122): a ring at each wedge's tip, on the main canvas.
 
+## ui/figures/figureSweep.js
+
+- `change` (line 28): gives the layer the slider values in set, and lets the welds follow.
+- `openFigureSweep` (line 38): the Sweep panel for the chosen layer.
+
 ## ui/figures/figureTemplateCatalog.js
 
 - `loadTemplateCatalog` (line 61): [{ title, path }] }] The catalog's categories (its folders) and the templates in each, as the Node service lists them (node/libraryIndex.mjs).
@@ -1344,13 +1351,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figures.js
 
-- `initFiguresTab` (line 139): Called every time the Figures tab is shown.
-- `buildEditorRegions` (line 201): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
-- `consumeLaunchIfForFigures` (line 216): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `showTickBox` (line 295): one labelled tick box of the Show group.
-- `setFiguresAction` (line 308): builds the tool row, the Show group and Create Figure under the Commands button.
-- `setFiguresText` (line 370): The #text region holds the category list.
-- `setFiguresSketchpad` (line 378): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `initFiguresTab` (line 140): Called every time the Figures tab is shown.
+- `buildEditorRegions` (line 202): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
+- `consumeLaunchIfForFigures` (line 217): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `showTickBox` (line 296): one labelled tick box of the Show group.
+- `setFiguresAction` (line 309): builds the tool row, the Show group and Create Figure under the Commands button.
+- `setFiguresText` (line 374): The #text region holds the category list.
+- `setFiguresSketchpad` (line 382): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1880,9 +1887,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/toolKeys.js
 
-- `toolKey` (line 31): one small key of the row, with its picture, its tooltip and the name a screen reader says.
-- `toolRow` (line 61): a row holding the keys.
-- `wordKey` (line 71): a key with words on it, under the row.
+- `toolKey` (line 32): one small key of the row, with its picture, its tooltip and the name a screen reader says.
+- `toolRow` (line 62): a row holding the keys.
+- `wordKey` (line 72): a key with words on it, under the row.
 
 ## ui/uiUtilities.js
 
