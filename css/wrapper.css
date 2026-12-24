@@ -760,12 +760,12 @@ body {
 .figure-layer-mark {
   line-height: 1;
   cursor: pointer;
-  opacity: 0.3;
+  opacity: 0.55;
 }
 .figure-layer-mark svg {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 17px;
+  height: 17px;
 }
 .figure-layer-mark.on { opacity: 1; }
 .figure-layer-mark.fixed { cursor: default; }
