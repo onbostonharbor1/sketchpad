@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>25 Shapers and connectors</title>
+  <link rel="stylesheet" href="/help/help_treatise.css" />
+  <style>.tut-label{margin-bottom:0} .tut-part p{margin-top:2px} h2{margin-top:28px}</style>
+</head>
+<body>
+
+<h1>Tutorial 25: Shapers and connectors</h1>
+<p class="note">Written 24 December 2026 for Sketchpad on branch chatgpt/sketchpad-improvements. Files and functions are named rather than
+given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
+function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use Node in a terminal or the browser's developer tools (F12).</p>
+<p>Two small files do most of the point work in Sketchpad: draw/shapers.js changes arrays of points, and draw/connectors.js says which points
+to join. Neither draws. This tutorial reads both, in the order a rule is built: make points, choose some, move or reshape them, then stitch.
+The variation and spacing shapers added on 23 December have their own tutorial (24).</p>
+<ul>
+<li>25.1 The rule: arrays in, arrays out</li>
+<li>25.2 Making points</li>
+<li>25.3 Choosing and rearranging</li>
+<li>25.4 Moving points</li>
+<li>25.5 Reshaping a path</li>
+<li>25.6 Clipping</li>
+<li>25.7 Connectors</li>
+<li>25.8 How the objects use them</li>
+<li>25.9 Tests</li>
+</ul>
+
+<h2>25.1 The rule: arrays in, arrays out</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: the header and <code>moved</code>; draw/connectors.js: the header.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A <b>shaper</b> takes an array of points and returns a new array; it never changes the array it was given and never draws. A <b>connector</b> takes one or two arrays and returns <b>pairs</b> <code>[a, b]</code>, the lines to draw. Points are plain <code>{x, y}</code>. Every shaper makes its new points with <code>moved</code>, a copy of the old point with only x and y changed, so a point keeps its class and any z value. Nothing is refused: a range past the end gives what exists, a step of 0 counts as 1, an empty array gives an empty array. A rule reads as one line, for example <code>pairwise(part(A, 0, 10), reversed(B), { offset: 2 })</code>, and when it is wrong you look at each array, then at the pairs.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>None.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Say why a connector does not take a <code>reverse</code> option.</p></div>
+
+<h2>25.2 Making points</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>linePoints</code>, <code>arcPoints</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>linePoints(a, b, steps)</code> gives steps+1 points evenly from a to b, both ends included. <code>arcPoints(c, r, fromDeg, toDeg, n)</code> gives n+1 points along an arc of radius r about c, between two angles in degrees. Most objects make their own arrays (the curve library, the ellipse nodes); these two serve the stitchers and scripts.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>In a terminal in the repository: <code>node --input-type=module -e "import('./draw/shapers.js').then(S =&gt; console.log(S.linePoints({x:0,y:0},{x:10,y:0},5).map(p =&gt; p.x)))"</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make a quarter circle of 4 steps and list the coordinates.</p></div>
+
+<h2>25.3 Choosing and rearranging</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>reversed</code>, <code>part</code>, <code>everyNth</code>, <code>rotateStart</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>reversed</code> gives the same points last first. <code>part(pts, from, to)</code> gives the points from index <code>from</code> up to, not including, <code>to</code>; a negative index counts from the end, as in JavaScript's <code>slice</code>. <code>everyNth(pts, n, start)</code> keeps every nth point beginning at <code>start</code>. <code>rotateStart(pts, k)</code> treats the points as a closed loop and starts it at index k; k wraps, so it may be negative or larger than the array. Used before a connector, these decide which points meet which.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: run <code>S.rotateStart([1,2,3,4,5].map(x =&gt; ({x, y:0})), -1)</code> and read the x values.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Use <code>part</code> and <code>reversed</code> to join the first half of a ring to the second half running the other way.</p></div>
+
+<h2>25.4 Moving points</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>translated</code>, <code>rotated</code>, <code>scaled</code>, <code>mirrored</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>translated(pts, dx, dy)</code> shifts every point. <code>rotated(pts, c, deg)</code> turns the points about c by deg degrees. <code>scaled(pts, c, k)</code> moves each toward or away from c by the factor k. <code>mirrored(pts, a, b)</code> reflects every point across the line through a and b; if a and b are the same point the points come back unchanged, since there is no line. A rotated copy of a ring joined to the original is the quickest way to make a two-ring figure.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Mirror <code>{x:2, y:1}</code> across the line through (0,0) and (0,1) and check the x changes sign.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Rotate a ring by half the angle between its points and stitch it to the original with <code>pairwise</code>.</p></div>
+
+<h2>25.5 Reshaping a path</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>resampled</code>, <code>simplified</code>, <code>fourierTerms</code>, <code>fourierFiltered</code>, <code>fourierSmoothed</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>resampled(pts, n)</code> gives n points spaced evenly by distance along the path (corner to corner, not closed), keeping the first and last; it is how two arms get the same number of points before stitching. <code>simplified(pts, tol)</code> drops points that lie within tol of the straight line joining their neighbours (the Ramer-Douglas-Peucker method; <code>markFarthest</code> does the work), keeping the ends. The Fourier functions read a <b>closed loop</b> as complex numbers and rebuild it from some of its harmonics: <code>fourierTerms</code> returns the harmonics (the circles of the epicycle picture), <code>fourierFiltered(pts, from, to)</code> rebuilds from the band from..to (low-pass, high-pass or band), and <code>fourierSmoothed(pts, keep)</code> is the low-pass: keep 1 gives a circle or ellipse, a large keep gives the loop back.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>S.simplified(S.linePoints({x:0,y:0},{x:10,y:0},10), 0.1).length</code> should be 2: a straight line needs only its ends.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Smooth a ring that has been shaken (Tutorial 24) with <code>fourierSmoothed</code> and compare keep values 2, 5 and 20.</p></div>
+
+<h2>25.6 Clipping</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/shapers.js: <code>isInside</code>, <code>inside</code>, <code>outside</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>isInside(p, shape)</code> tells whether p lies inside a closed shape given as an array of corners, by the even-odd rule: count how many edges a line from p to the right crosses; odd means inside. A point exactly on an edge may count either way, and a shape of fewer than three corners has no inside. <code>inside(pts, shape)</code> and <code>outside(pts, shape)</code> keep the points inside or outside, which leaves a hole in a pattern.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: test a point just inside and just outside a square.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Clip a ring of points to a triangle and stitch what is left with <code>allPairs</code>.</p></div>
+
+<h2>25.7 Connectors</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/connectors.js: <code>pairwise</code>, <code>corner</code>, <code>chords</code>, <code>growingChords</code>, <code>timesTable</code>, <code>allPairs</code>, <code>polyline</code>, <code>mesh</code>; draw/drawUtilities.js: <code>drawPairs</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>pairwise(A, B, s)</code> joins point i of A to point i+offset of B (<code>wrap</code> wraps the offset round; <code>spread</code> stretches the shorter arm across the longer). <code>corner(a, c, b, steps)</code> is the classic curve stitch: the arm a to c joined point for point to the arm c to b. <code>chords(pts, s)</code> joins point i to point i+skip within one array, as a closed loop unless <code>wrap</code> is false. <code>growingChords</code> lets the reach grow as the lines go round, which curls the envelope into teardrops and spirals. <code>timesTable</code> joins point i to point (i x factor) mod n: factor 2 gives a cardioid, 3 a nephroid, and negative and fractional factors are allowed. <code>allPairs</code> joins every pair once (the Mystic Rose), <code>polyline</code> joins neighbours (and closes the loop with <code>close</code>), and <code>mesh</code> joins a grid of rows to its right and lower neighbours. <code>drawPairs</code> sends every pair through <code>drawLine</code>, so Final mode, figure transforms, the print aids and stepping all see the lines.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>In Draw, pick a curve object (for example Rose), set Stitch to Times table and move Factor.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Predict the picture for a ring of 60 points with a times-table factor of 2, then check it.</p></div>
+
+<h2>25.8 How the objects use them</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/ringShared.js: <code>STITCHES</code>, <code>stitchPairs</code>, <code>ringDraw</code>, <code>varied</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Every curve and shape object in the registry draws the same way. <code>ringCurvePoints</code> gets its points from draw/curves.js; <code>varied</code> applies the Vary tab's wave and shake (shapers, Tutorial 24); <code>ringDraw</code> draws the outline if ticked and then the stitch lines that <code>stitchPairs</code> names for the Stitch setting: none, chords, growing chords, times table or all pairs. So a new stitch is one more connector and one more line in <code>stitchPairs</code>, with no change to any object.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Read <code>stitchPairs</code>: it is five lines.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Add a sixth choice for <code>polyline</code> with close on, on paper first: which three places change?</p></div>
+
+<h2>25.9 Tests</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>tests/shapersConnectors.mjs.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Both files are plain functions with no page imports, so they are tested in Node without a browser (38 tests, with the curve library's). The tests check properties, not pictures: every shaper keeps z and never changes its input, an empty array gives an empty array, and a connector never throws on one.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run test:shapers</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Write a test that <code>rotateStart(pts, n)</code> gives back <code>pts</code> for an n-point loop.</p></div>
+
+<script src="/help/helpTips.js" defer></script>
+</body>
+</html>

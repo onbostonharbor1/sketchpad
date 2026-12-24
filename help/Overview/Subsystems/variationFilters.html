@@ -25,7 +25,7 @@ nailed. Randomness is built into the arrays of points before anything is shown, 
 <p><code>wavedRadial</code> pushes points toward or away from a centre by a sine wave. <code>wavedAlong</code> slides them along the path, which
 bunches and spreads the stitching. <code>smoothNoised</code> pushes them sideways by a smooth wander that neighbours share (a random value at
 every few points, a smooth curve between). <code>shaken</code> moves each by a bell-curve amount. The last two take a seed, so the same seed gives
-the same figure every time. All of them return new points and leave the old array alone.</p>
+the same figure every time. All of them return new points and leave the old array alone. Today the Vary tab of the curve and shape objects uses <code>wavedRadial</code> and <code>shaken</code> (<code>varied</code> in <code>draw/ringShared.js</code>); <code>shaken</code> there uses the default seed, which is not a setting yet. <code>wavedAlong</code> and <code>smoothNoised</code> are not called by anything.</p>
 
 <h2>Build filters (spacing built; the rest designed)</h2>
 <p><code>spacedAtLeast(pts, minDist)</code> keeps a point only if it is at least minDist from every point already kept, so it also thins two

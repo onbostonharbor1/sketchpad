@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-24 · main · Build 585
+
+- Help: Tutorial 25 "Shapers and connectors" (all of `draw/shapers.js` and `draw/connectors.js`, and how the ring objects use them) and Tutorial 26 "Parametrics" (the curve library, the ring objects, the Parametrics object, fitting, intersections, and what is designed but not built).
+- Tutorial 24 and the two subsystem topics now say that `wavedRadial` and `shaken` are used by the Vary tab of the curve and shape objects; the other four new shapers are not yet called.
+- `test:errors` expects 26 tutorials.
+
 ## 2026-12-24 · main · Build 584
 
 - Figures: every saved figure is now in Catalog. Figures Commands has Remove from Categories (and Add to Categories to undo it); only figures in Categories can be inserted, and Catalog marks them "in Categories". The press takes effect at once, without a Save. (98)

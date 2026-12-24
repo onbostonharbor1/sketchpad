@@ -306,7 +306,7 @@ try {
     await page.waitForTimeout(1500);
     const groups = await page.evaluate(() => [...document.querySelectorAll("#homeHelpTree > ul > li > a")].map((a) => a.textContent));
     check(groups.length === 4 && /^Design \(\d+\)/.test(groups[0]) && /^Reflections \(\d+\)/.test(groups[1]) && /^Build Documents \(\d+\)/.test(groups[2])
-          && /^Tutorials \(24\)/.test(groups[3]),
+          && /^Tutorials \(26\)/.test(groups[3]),
           "four groups: Design, Reflections, Build Documents, Tutorials (" + groups.join(" | ") + ")");
     await page.locator("#homeHelpTree a", { hasText: "Registry names" }).first().click();
     await page.waitForTimeout(800);

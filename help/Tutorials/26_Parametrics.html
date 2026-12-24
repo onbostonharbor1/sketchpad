@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>26 Parametrics</title>
+  <link rel="stylesheet" href="/help/help_treatise.css" />
+  <style>.tut-label{margin-bottom:0} .tut-part p{margin-top:2px} h2{margin-top:28px}</style>
+</head>
+<body>
+
+<h1>Tutorial 26: Parametrics</h1>
+<p class="note">Written 24 December 2026 for Sketchpad on branch chatgpt/sketchpad-improvements. Files and functions are named rather than
+given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
+function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use Node in a terminal or the browser's developer tools (F12).</p>
+<p>"Parametric" means two things in Sketchpad, and keeping them apart makes the code easy to read. The <b>curve library</b> (draw/curves.js) is a set of
+pure functions that return the points of a curve; every curve and shape object in the registry is built on it. The older <b>Parametrics object</b>
+(classes/parametric.js, draw/drawParametrics.js, drawRegistry/parametrics/) evaluates a formula x(t), y(t) and fits it to the canvas. The last section
+says what is designed but not built; docs/PARAMETRICS.md holds the discussion.</p>
+<ul>
+<li>26.1 The curve library</li>
+<li>26.2 From points to an object</li>
+<li>26.3 The Parametrics object</li>
+<li>26.4 Fitting and the circuit breaker</li>
+<li>26.5 Where a curve crosses itself</li>
+<li>26.6 The registry entry</li>
+<li>26.7 Designed, not built</li>
+</ul>
+
+<h2>26.1 The curve library</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/curves.js: the header and <code>ring</code>, then <code>rosePoints</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each function returns one curve's points as plain <code>{x, y}</code>, centred on c, sized by r, n points in all, evenly spaced in the curve's own parameter. They compute and nothing else: no drawing, no state. <code>ring</code> is the helper every closed curve uses: n points at parameter i/n of a full turn, from a function that gives the point as a fraction of r. The library has the rose, Lissajous, epicycloid, hypocycloid, astroid, cardioid, limacon, superellipse, Archimedean spiral and ellipse, and the shapes rectangle and polygon (<code>alongCorners</code> and <code>regularCorners</code> lay points along corners). Nothing is refused: a rose with k = 0 is a dot, and a superellipse exponent of 0.2 is a thin star.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>node --input-type=module -e "import('./draw/curves.js').then(K =&gt; console.log(K.rosePoints({x:0,y:0}, 100, 8, {k:4}).length))"</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find which settings change the number of petals of a rose, and which the number of cusps of a hypocycloid.</p></div>
+
+<h2>26.2 From points to an object</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/ringShared.js: the header, <code>ringInit</code>, <code>ringUpdate</code>, <code>ringCurvePoints</code>, <code>ringDraw</code>; one file such as drawRegistry/curves/rose.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each curve is a registry object in its own file (Tutorial 3). Its handles are <code>params.points</code>: handle 0 is the centre, which moves the whole object, and handle 1 sets the size by its distance from the centre. <code>ringUpdate</code> keeps the handles and the Size slider in step: whatever changed since the last update wins. <code>ringCurvePoints</code> finds the curve's function from the object's id (<code>curves[id + "Points"]</code>), so no registry file names it. The object's Steps, Outline, Stitch, Skip, Grow and Factor settings are shared; the curve's own settings (k for the rose, a, b and phase for the Lissajous) are its own. The Vary tab's Wave, Wave count and Shake come from <code>varied</code> (Tutorial 24).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>In Draw, drag the size handle of a rose and watch the Size slider follow.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make a list of the shared settings and the settings of the rose that are its own.</p></div>
+
+<h2>26.3 The Parametrics object</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>classes/parametric.js: the header, the constructor and <code>buildPtsFromDomain</code>; draw/drawParametrics.js: <code>drawPolar</code>, <code>drawParametric</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p><code>Parametric</code> is a pure model: it owns <code>funcX(t)</code> and <code>funcY(t)</code> and a <b>domain</b> (<code>tMin</code>, <code>tMax</code>, <code>numPoints</code>), and builds <code>pts</code>, the array of t values. It never draws. <code>drawPolar</code> turns a radius function and an optional angle function into <code>funcX</code> and <code>funcY</code> and hands them on. <code>drawParametric</code> evaluates the curve at each t, scales and centres it (next section), and draws the segments through <code>drawLine</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open the Parametrics object in Draw, set a breakpoint in <code>drawParametric</code> and step through the first few points.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Write funcX and funcY for a circle on paper and say what the domain should be.</p></div>
+
+<h2>26.4 Fitting and the circuit breaker</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/drawParametrics.js: <code>autoFitParametricToCanvas</code>, <code>measureParametricBounds</code>, the loop in <code>drawParametric</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The curve is not placed; it is <b>fitted</b>. <code>measureParametricBounds</code> finds the smallest and largest x and y over all the samples, and <code>autoFitParametricToCanvas</code> picks the smaller of the two fitting scales (so the shape keeps its proportions) inside a margin of 30 pixels, then a zoom, then centres it on the canvas or on <code>centerAt</code>. Because the fit depends on the whole curve, changing one setting can move every point. The <b>circuit breaker</b> stops a curve that has come back to its start: after 50 steps, if the point is within 2 pixels of the first point and moving the way the first step moved (a positive dot product), the loop draws one closing segment and stops.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Change a setting of the Parametrics object and notice that the whole drawing resizes, not just part of it.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Explain why a welded nail on a fitted curve can move when an unrelated setting changes.</p></div>
+
+<h2>26.5 Where a curve crosses itself</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>draw/drawParametrics.js (step 4 of <code>drawParametric</code>); draw/intersections.js: the header and <code>findIntersections</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>With Show intersections on, the points the curve was drawn through go to <code>findIntersections</code>, which lays a grid over the segments, notes each segment in the squares its box touches, and tests a segment only against the others in its squares. The result is the same as testing every pair, in a small fraction of the time. The Parametrics object tells it to ignore segments 2 or fewer apart and the last 1% of each segment, so the joints do not show marks. Figures use the same search for its crossing marks and for <b>curve points</b>: places on a fan's visible curve, shown as hollow diamonds with Show &gt; Curve points, where a weld is kept in the layer's own coordinates so it survives a change of Steps (Tutorial 7).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Tick Show intersections on the Parametrics object and count the red marks.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find the options of <code>findIntersections</code> that the Parametrics object overrides.</p></div>
+
+<h2>26.6 The registry entry</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>drawRegistry/parametrics/parametrics.js: <code>parametricRingArm</code> and the params.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The entry has a <code>variant</code> setting that chooses one of its formula sets (Four Circles and Four Ended, with Depth and Sharpness) and the usual colour and line width. For Figures it offers no node array of its own; <code>parametricRingArm</code> fits the curve the same way drawing does and hands over at most 720 of its samples, evenly spaced, as one ring, so a nail can be placed on it. It returns null when the curve has no points or cannot be fitted.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Insert the Parametrics object into a Figure and look at how many nails the ring has.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Say why 720 is a cap and not a setting.</p></div>
+
+<h2>26.7 Designed, not built</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>docs/PARAMETRICS.md; Help &gt; Design &gt; Subsystems &gt; Variation filters, spacing and recipes.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The notes describe a <b>formula curve</b> object (a small parser and named settings, so a typo gives a message and not a crash), <b>magic points</b> named by kind and number (&quot;tip of lobe 3&quot;) that other layers attach to, a two-layer <b>stringify</b> connector, <b>shared counts</b> held to the narrowest range, and a <b>simplified overlay</b> checked against the real curve within a tolerance. Beside them is the <b>recipe</b>: a reduction of a complicated figure to nails a board can hold, with a minimum nail distance in inches, a scale in pixels per inch, and a ruler drawn on the figure. Two decisions are open: whether fitting is scaled when printed or inside the figure, and whether welds and points get layers of their own. Welds and points live in the figure today (<code>figure.points</code>, <code>figure.welds</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>None: nothing here is built.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Pick one item and say which existing function it would call first.</p></div>
+
+<script src="/help/helpTips.js" defer></script>
+</body>
+</html>
