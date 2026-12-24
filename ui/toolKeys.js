@@ -4,8 +4,8 @@
    The row of small picture keys under the Commands button:
    Figures (Insert ..., Template..., Save, Undo, Redo, Nails) and
    Draw (Undo, Redo). Each key has a picture, a tooltip and the
-   name a screen reader says. The row carries the class
-   "tab-extra", so clearDivs() removes it when the tab is left.
+   name a screen reader says. They go in #buttonExtras, which
+   clearDivs() empties when the tab is left.
 
    Exports:
      toolKey(id, picture, name, tooltip, onClick)
@@ -62,7 +62,7 @@ export function toolKey(id, picture, name, tooltip, onClick) {
 export function toolRow(id, keys) {
   const row = document.createElement("div");
   row.id = id;
-  row.className = "tool-row tab-extra";
+  row.className = "tool-row";
   row.append(...keys);
   return row;
 } // end toolRow
@@ -73,7 +73,7 @@ export function wordKey(id, text, tooltip, onClick) {
   const key = document.createElement("button");
   key.type = "button";
   key.id = id;
-  key.className = "cmdButton tab-extra";
+  key.className = "cmdButton";
   key.textContent = text;
   key.title = tooltip;
   key.onclick = onClick;

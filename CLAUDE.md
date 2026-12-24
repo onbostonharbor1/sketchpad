@@ -77,7 +77,7 @@ the mechanical ones. The short form:
 - State is written through immediately, so tab switches need no save tracking.
 - No ad hoc divs. The fixed structure in `index.html` stays. The one shared `clearDivs()` in `ui/uiUtilities.js`
   tears down every tab; keep teardown code minimal. The permanent `#button` div is not cleared, so anything added
-  to it per tab must carry the class `tab-extra`, which `clearDivs()` removes.
+  to it per tab goes in `#buttonExtras`, which `clearDivs()` empties.
 - Reuse before inventing: understand the existing data flow, then reuse it or build something similar.
 - UI owns the definition; Draw owns the implementation. Controls live on the UI side and act by redefining
   the definition.

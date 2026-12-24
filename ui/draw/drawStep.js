@@ -19,7 +19,7 @@
    endStepPass after. Dragging while stepping therefore shows the first k
    lines of the changed drawing.
 
-   The controls sit in the permanent #button column, tagged "tab-extra",
+   The controls sit in #buttonExtras, under the Commands button,
    so clearDivs() removes them on a tab switch; drawLine then sees the
    box is gone and stops stepping (CLAUDE.md: no ad hoc divs).
 
@@ -127,15 +127,14 @@ function updateReadout() {
 } // end updateReadout
 
 
-/* buildControls: the stepping controls, appended to #button. Returns the
-   box, or null if #button is missing. */
+/* buildControls: the stepping controls, appended to #buttonExtras. Returns the
+   box, or null if it is missing. */
 function buildControls(offerLayerOnly = false) {
-  const buttonDiv = document.getElementById("button");
+  const buttonDiv = document.getElementById("buttonExtras");
   if (!buttonDiv) return null;
 
   const box = document.createElement("span");
   box.id = "drawStepBox";
-  box.className = "tab-extra";
   box.innerHTML =
     "<br><b>Step</b><br>" +
     "<button type='button' id='drawStepFirst' title='First line'>|&lt;</button> " +

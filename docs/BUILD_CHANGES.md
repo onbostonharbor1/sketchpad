@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 562
+
+- Draw and Figures put their own keys and buttons in a declared region, #buttonExtras, emptied like the other regions; the tab-extra class is gone. The id check knows the tool-row builders.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 561
 
 - Live Repeat (Figures, Vary tab): a stitch layer can be drawn again in rows, around a centre, or mirrored. One layer, one set of settings: editing it changes every copy, and the copies' nails go into the nail image. Handles, welds and green points are on the original only.

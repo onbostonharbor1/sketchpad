@@ -288,7 +288,7 @@ function consumeLaunchIfForFigures() {
      Create Figure   on the Categories subtab only
    Built once here; updateFigureButtons() (figuresNav.js) shows them per
    subtab and keeps the tick boxes and the Save dot in step. Every element
-   carries the class "tab-extra", so clearDivs() removes them when another
+   goes in #buttonExtras, which clearDivs() empties when another
    main tab is shown (CLAUDE.md: #button is permanent).
    ------------------------------------------------------------ */
 
@@ -310,7 +310,7 @@ function setFiguresAction() {
   // Built once: a restore finds them already there.
   if (document.getElementById("createFigureButton")) return;
 
-  const buttonDiv = document.getElementById("button");
+  const buttonDiv = document.getElementById("buttonExtras");
   if (!buttonDiv) return;
 
   // The tool row. Each key acts on the figure showing when it is pressed.
@@ -341,7 +341,6 @@ function setFiguresAction() {
   // The Show group: a titled box of four tick boxes, wired in figuresNav.js.
   const showGroup = document.createElement("fieldset");
   showGroup.id = "figureShowGroup";
-  showGroup.className = "tab-extra";
   const title = document.createElement("legend");
   title.textContent = "Show";
   showGroup.append(
@@ -361,7 +360,7 @@ function setFiguresAction() {
   // Create Figure: the Categories subtab only.
   const create = document.createElement("button");
   create.id          = "createFigureButton";
-  create.className   = "cmdButton tab-extra";
+  create.className   = "cmdButton";
   create.type        = "button";
   create.textContent = "Create Figure";
   create.onclick     = openNewFigureTab;   // the function itself, not a call: run on click

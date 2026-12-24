@@ -15,6 +15,7 @@
    =========================================================== */
 
 export const REGIONS = [
+  { id: "buttonExtras",      clear: "empty" },        // a tab's keys and buttons under Commands
   { id: "action",            clear: "empty-show" },   // parameter controls, thumbnails
   { id: "caption",           clear: "empty-show" },
   { id: "text",              clear: "empty-show" },   // lists, categories, results
@@ -27,6 +28,3 @@ export const REGIONS = [
   // errorBar is left out on purpose: errors stay shown across tab switches
   // until dismissed (ui/errorReport.js).
 ];
-
-// Per-tab additions to the permanent #button region carry this class.
-export const BUTTON_EXTRA_SELECTOR = "#button .tab-extra";

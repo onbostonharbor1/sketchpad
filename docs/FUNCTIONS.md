@@ -110,7 +110,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `buildCategoryFrameElement` | ui/categories.js:455 | <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div> |
 | `buildCategoryItemElement` | ui/categories.js:487 | <div class="item">   <span>name</span>   [chevron icon if hasSubitems] |
 | `buildCirclePairs` | draw/drawLinkedCircles.js:47 | which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all. |
-| `buildControls` | ui/draw/drawStep.js:132 | the stepping controls, appended to #button. |
+| `buildControls` | ui/draw/drawStep.js:132 | the stepping controls, appended to #buttonExtras. |
 | `buildControlsIfPresent` | ui/scriptRunner.js:271 | builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none. |
 | `buildCurveFromParams` | drawRegistry/parametrics/parametrics.js:137 | the settings the parametric drawing code needs, gathered from the object's params (centre, zoom, colour, line width, intersections ...). |
 | `buildDrawParameterData` | ui/controls/builders/dataBuilder.js:11 | builds the list of control items for the active Draw registry object from its parameter schema; an empty list when no object is active. |
@@ -604,7 +604,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `itemOfLine` | ui/openErrors.js:47 | the item recorded in an error-log line ("; item draw:cycloid" inside the bracket at its end), or null. |
 | `itemsOf` | node/libraryIndex.mjs:84 | the items of one category folder, as list entries. |
 | `joinWithinObject` | ui/figures/figureWelds.js:257 | S39 (Barry, 6 December: joining two points of the same object is true for all objects). |
-| `keepScroll` | ui/uiUtilities.js:108 | Keeps a long view's reading place (2026-12-04). |
+| `keepScroll` | ui/uiUtilities.js:105 | Keeps a long view's reading place (2026-12-04). |
 | `kindOf` | ui/figures/figureHost.js:41 | the kind entry for this session's library, or null when it is an ordinary figure. |
 | `labelText` | ui/controls/shared/helpers.js:69 | a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio... |
 | `launchDetached` | node/logAndEditorRequests.mjs:231 | Starts a command detached from this service. |
@@ -1056,9 +1056,9 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setFiguresAction` | ui/figures/figures.js:309 | builds the tool row, the Show group and Create Figure under the Commands button. |
 | `setFiguresCaption` | ui/figures/figuresCommands.js:293 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit... |
 | `setFiguresRegistry` | ui/figures/figuresState.js:54 | Setters |
-| `setFiguresSketchpad` | ui/figures/figures.js:382 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
+| `setFiguresSketchpad` | ui/figures/figures.js:381 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
 | `setFiguresSubtabs` | ui/figures/figuresNav.js:86 | Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs. |
-| `setFiguresText` | ui/figures/figures.js:374 | The #text region holds the category list. |
+| `setFiguresText` | ui/figures/figures.js:373 | The #text region holds the category list. |
 | `setGalleryCaption` | ui/gallery/galleryCommands.js:58 | the caption for the item shown: its category and title, Prev and Next, and the menu. |
 | `setGuidesControl` | ui/controls/widgets/guidesWidget.js:36 | the Guides row: a closed fold of tick boxes, one per kind. |
 | `setHasRunUtility` | ui/utilities/utilitiesState.js:58 | resetUtilitiesState() NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible. |

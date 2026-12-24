@@ -37,12 +37,12 @@ const files = [];
 // An id also counts as "created by code" when some source file writes it as id="..." inside an HTML
 // string, assigns it with .id = "...", or passes it first to one of the builders that make an element
 // with that id: button("...") (Figures' Commands panel), toolKey("...") and showTickBox("...") (the
-// Figures keys and Show box, ui/figures/figures.js). Those are the dialogs and panels that modules
+// keys, rows and Show box, ui/toolKeys.js, ui/figures/figures.js). Those are the dialogs and panels that modules
 // build; the listing below is for the ids with no source at all.
 const createdInCode = new Map();   // id -> first file that creates it
 for (const f of files) {
   const text = fs.readFileSync(f, "utf8");
-  for (const m of text.matchAll(/\bid\s*=\s*\\?["']([A-Za-z][\w-]*)\\?["']|\.id\s*=\s*["']([^"']+)["']|\b(?:button|toolKey|showTickBox)\(\s*["']([A-Za-z][\w-]*)["']/g)) {
+  for (const m of text.matchAll(/\bid\s*=\s*\\?["']([A-Za-z][\w-]*)\\?["']|\.id\s*=\s*["']([^"']+)["']|\b(?:button|toolKey|toolRow|wordKey|showTickBox)\(\s*["']([A-Za-z][\w-]*)["']/g)) {
     const id = m[1] || m[2] || m[3];
     if (!createdInCode.has(id)) createdInCode.set(id, path.relative(root, f));
   }

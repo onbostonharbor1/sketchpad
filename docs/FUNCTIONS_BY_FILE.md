@@ -810,7 +810,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `endStepPass` (line 92): a redraw has finished; bring the slider and the readout up to date (the number of lines can change when a setting changes).
 - `showLine` (line 99): draw up to line k (1 is the first line) and update the readout.
 - `updateReadout` (line 109): slider range and position, and the words under it.
-- `buildControls` (line 132): the stepping controls, appended to #button.
+- `buildControls` (line 132): the stepping controls, appended to #buttonExtras.
 
 ## ui/draw/drawSweep.js
 
@@ -1365,8 +1365,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `consumeLaunchIfForFigures` (line 217): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
 - `showTickBox` (line 296): one labelled tick box of the Show group.
 - `setFiguresAction` (line 309): builds the tool row, the Show group and Create Figure under the Commands button.
-- `setFiguresText` (line 374): The #text region holds the category list.
-- `setFiguresSketchpad` (line 382): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `setFiguresText` (line 373): The #text region holds the category list.
+- `setFiguresSketchpad` (line 381): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1904,7 +1904,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `declaredElement` (line 38): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...
 - `clearDivs` (line 48): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...
-- `keepScroll` (line 108): Keeps a long view's reading place (2026-12-04).
+- `keepScroll` (line 105): Keeps a long view's reading place (2026-12-04).
 
 ## ui/undo.js
 

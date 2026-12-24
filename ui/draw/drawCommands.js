@@ -297,7 +297,7 @@ export function clearDrawCaption() {
 export function setDrawAction() {
   if (document.getElementById("drawToolRow")) return;
   const info = uiState.draw.tabs[uiState.draw.activeSubtab];
-  const buttonDiv = document.getElementById("button");
+  const buttonDiv = document.getElementById("buttonExtras");
   if (!buttonDiv || info?.type !== "object") return;
 
   // Each key acts on the object showing when it is pressed.

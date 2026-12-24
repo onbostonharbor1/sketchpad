@@ -2,7 +2,7 @@
    uiUtilities.js
    -----------------------------------------------------------
    clearDivs(): empties the regions every tab shares (#action, #caption, #text, #sketchpad, the
-   figure sidebar, per-tab button extras, canvas layers) and disarms the interactor.
+   figure sidebar, the extras under Commands, canvas layers) and disarms the interactor.
    keepScroll(element, key): keeps a view's reading place across that teardown (2026-12-04).
    Other helpers that used to live here are in offcanvas.js, commandsButton.js, thumbnails.js,
    rebuildSync.js and htmlText.js.
@@ -10,7 +10,7 @@
 
 import { canvasLayerManager } from "./canvasLayerManager.js";
 import { disarmInteractor } from "/ui/interactor.js";
-import { REGIONS, BUTTON_EXTRA_SELECTOR } from "/ui/regions.js";
+import { REGIONS } from "/ui/regions.js";
 import { uiState } from "/ui/uiState.js";
 
 import { showElement } from "/ui/visibility.js";
@@ -44,7 +44,7 @@ export function declaredElement(id, host) {
 } // end declaredElement
 
 
-/* clearDivs: the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller names it), removes the permanent #button div's tab-extra additions, clears the canvas overlay layers and the main canvas, and disarms the interactor. */
+/* clearDivs: the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller names it), clears the canvas overlay layers and the main canvas, and disarms the interactor. */
 function clearDivs(args = "") {
     // 0. The whole page's reading place belongs to the view being torn
     //    down; stop recording it before the page shrinks (keepScroll).
@@ -67,9 +67,6 @@ function clearDivs(args = "") {
         if (clear === "empty-show") showElement(el, true, "");
         if (clear === "empty-hide") showElement(el, false);
     });
-
-    // Remove per-tab additions to the permanent #button div.
-    document.querySelectorAll(BUTTON_EXTRA_SELECTOR).forEach(el => el.remove());
 
     // 2. Clear canvas overlay layers (pixels + HTML)
     canvasLayerManager.clearAll();

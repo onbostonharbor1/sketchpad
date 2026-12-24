@@ -681,3 +681,13 @@ input.ctrl-text[type="text"] {
 
 /* A control whose name has help behind it (hover). */
 .ctrl-label[title] { cursor: help; }
+
+/* A tab's own keys and buttons under Commands (ui/regions.js): laid out as #button is. */
+#buttonExtras {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 6px;
+}
+#buttonExtras:empty { display: none; }

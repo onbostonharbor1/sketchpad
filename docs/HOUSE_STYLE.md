@@ -45,7 +45,7 @@ listed in tests/houseStyleKnown.json and are to be put right over time.
 - **Show and hide only through ui/visibility.js** (`setShown`, `showElement`); nothing else sets `style.display`.
   **(checked)** (S13, 7 December)
 - **The one shared teardown** is `clearDivs()` (ui/uiUtilities.js). Anything added per tab to the permanent #button div
-  carries the class `tab-extra`, which `clearDivs()` removes. (CLAUDE.md)
+  goes in `#buttonExtras`, which `clearDivs()` empties. (CLAUDE.md)
 - **No innerHTML built with values pasted in**: build the elements, or use `textContent`. A fixed piece of markup with
   no values in it is fine. **(checked)** (20 December, Copilot's review)
 - **No pop-up boxes.** No `window.alert`: messages go through `showNotice` (ui/notice.js) or, in Figures,
