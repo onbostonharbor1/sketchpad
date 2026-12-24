@@ -114,12 +114,6 @@
     "status": "new"
   },
   {
-    "file": "joinedParabs",
-    "path": "/gallery/Scripts/Curve Stitch/joinedParabs.js",
-    "title": "joinedParabs.js",
-    "status": "Examine"
-  },
-  {
     "file": "line",
     "path": "/figures/aConstainer/line.json",
     "title": "line",
@@ -154,12 +148,6 @@
     "path": "/gallery/Scripts/Named parametric/lissajousCurveStitch.js",
     "title": "lissajousCurveStitch.js",
     "status": "new"
-  },
-  {
-    "file": "manyJoinedParabs",
-    "path": "/gallery/Scripts/Curve Stitch/manyJoinedParabs.js",
-    "title": "Many Joined Parabs",
-    "status": "fix"
   },
   {
     "file": "manyParametric",

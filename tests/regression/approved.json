@@ -41,13 +41,6 @@
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_curveStitch.js.png"
  },
- "/gallery/Scripts/Curve Stitch/joinedParabs.js": {
-  "lines": 160,
-  "fingerprint": "1770896054bc5f05",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Curve_Stitch_joinedParabs.js.png"
- },
  "/gallery/Scripts/Curve Stitch/joinedParabsBand.js": {
   "lines": 448,
   "fingerprint": "8faf3de5be8fa6b2",
@@ -61,13 +54,6 @@
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_joinedParabsBandLinked.js.png"
- },
- "/gallery/Scripts/Curve Stitch/manyJoinedParabs.js": {
-  "lines": 160,
-  "fingerprint": "91b765639a748725",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Curve_Stitch_manyJoinedParabs.js.png"
  },
  "/gallery/Scripts/Curve Stitch/manyRowsColumns.js": {
   "lines": 160,

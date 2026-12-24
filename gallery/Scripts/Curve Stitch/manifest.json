@@ -31,18 +31,6 @@
     "title": "Joined Parabolas with a linked band"
   },
   {
-    "filename": "joinedParabs",
-    "path": "joinedParabs.js",
-    "title": "joinedParabs.js",
-    "status": "Examine"
-  },
-  {
-    "filename": "manyJoinedParabs",
-    "path": "manyJoinedParabs.js",
-    "title": "Many Joined Parabs",
-    "status": "fix"
-  },
-  {
     "filename": "manyRowsColumns",
     "path": "manyRowsColumns.js",
     "title": "manyRowsColumns.js"
