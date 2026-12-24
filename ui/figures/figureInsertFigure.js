@@ -67,7 +67,7 @@ async function savedFigureGroups() {
   const cats = manifest.getRegistry("figures") || [];
   const out = [];
   cats.forEach((category, i) => {
-    const figures = (items[i] || []).filter(e => !e.catalog).map((e) => ({
+    const figures = (items[i] || []).filter(e => e.categories !== false).map((e) => ({
       title: e.title || e.filename || e.path,
       path:  e.path,
       category

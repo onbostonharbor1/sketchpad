@@ -66,6 +66,8 @@ import { undoFigure, redoFigure, canUndo, canRedo, rememberForUndo } from "./fig
 import { hideOffcanvas } from "/ui/offcanvas.js";
 import { openInsertFigure } from "./figureInsertFigure.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
+import { nodeDispatch } from "/ui/nodeLayer.js";
+import { reportError } from "/ui/errorReport.js";
 
 
 /* runDocumentTool: one of the document keys of the tool row (Save, Undo, Redo, Nails;
@@ -128,7 +130,7 @@ function figuresPanelHtml() {
     button("figCompare", "Compare Figures...", !hasFigure, "Shows this figure over another open figure, or over its last saved version.") +
     '<div class="buttonSeparator"></div>' +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
-    catalogButtonHtml(ts0) +
+    categoriesButtonHtml(ts0) +
     '<div class="buttonSeparator"></div>' +
     editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
@@ -138,41 +140,61 @@ function figuresPanelHtml() {
 
 
 
-/* catalogButtonHtml(ts): the Add to Catalog button (a tick box until 21 December): "Add to Catalog", or "Remove
-   from Catalog" while the figure is in it. It is greyed, with the reason on hover, for no figure, for a template
-   (it is not catalogued) and from inside a container (leave it first). */
-function catalogButtonHtml(ts) {
+/* categoriesButtonHtml(ts): the button that takes a figure out of Categories or puts it back (worklist 98). It
+   starts greyed; showCategoriesButton gives it its wording once the figure's manifest entry has been read. It
+   stays greyed, with the reason on hover, for no figure, a template, inside a container (leave it first) and a
+   figure not yet saved. */
+function categoriesButtonHtml(ts) {
   const figure = ts && ts.figure;
   let reason = "";
   if (!figure)                         reason = "No figure";
-  else if (ts.library === "templates") reason = "A template is not catalogued";
+  else if (ts.library === "templates") reason = "A template is not listed in Categories";
   else if (ts.editors?.length)         reason = "Leave the container first";
-  const inCatalog = !!figure?.catalog;
-  const label = inCatalog ? "Remove from Catalog" : "Add to Catalog";
-  const tip = reason || (inCatalog
-    ? "Takes this figure out of the Catalog (the Catalog subtab): takes effect when saved."
-    : "Adds this figure to the Catalog (the Catalog subtab): takes effect when saved.");
-  return `<div class="cmdButtonRow"><button id="figCatalog" class="cmdButton" type="button"${reason ? " disabled" : ""} title="${tip}">${label}</button></div>`;
-} // end catalogButtonHtml
+  else if (!isSavedFigure(ts))         reason = "Save the figure first";
+  return `<div class="cmdButtonRow"><button id="figCategories" class="cmdButton" type="button" disabled title="${reason}"${reason ? " data-blocked" : ""}>Remove from Categories</button></div>`;
+} // end categoriesButtonHtml
 
 
-/* wireFiguresPanelButtons: Add to Catalog and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...,
+/* showCategoriesButton(tabId): reads whether the figure is in Categories and words the button to match:
+   "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only. A press writes the
+   change to the manifest at once; it is not a change to the figure, so there is nothing to save or undo. */
+async function showCategoriesButton(tabId) {
+  const button = document.getElementById("figCategories");
+  if (!button || button.hasAttribute("data-blocked")) return;
+  const figure = uiState.figures.tabs[tabId].figure;
+  const manifestPath = "/figures/" + figure.category + "/manifest.json";
+  let inCategories;
+  try {
+    const entries = await fileLayer.loadJSON(manifestPath);
+    inCategories = entries.find((e) => e && e.path === figure.name + ".json")?.categories !== false;
+  } catch (err) { reportError("Reading " + manifestPath, err); return; }
+
+  button.textContent = inCategories ? "Remove from Categories" : "Add to Categories";
+  button.title = inCategories
+    ? "Keeps this figure in Catalog only: it leaves Categories and cannot be inserted."
+    : "Lists this figure in Categories again, as well as in Catalog, so it can be inserted.";
+  button.disabled = false;
+  button.onclick = async () => {
+    button.disabled = true;
+    try {
+      const reply = await nodeDispatch("setFigureCategories", { category: figure.category, name: figure.name, inCategories: !inCategories });
+      if (reply?.status !== "ok") throw new Error(JSON.stringify(reply));
+    } catch (err) {
+      showNotice("The figure's listing was not changed.\n\n" + err.message);
+    }
+    manifest.invalidate("figures");
+    uiState.figures.needsUpdate = true;       // Categories and Catalog are read again when next shown
+    await showCategoriesButton(tabId);
+  };
+} // end showCategoriesButton
+
+
+/* wireFiguresPanelButtons: Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...,
    Compare Figures... and Archive buttons of the Commands panel. figureLayerPanel.js and figureCompare.js
    are loaded when first used, not when this file loads. */
 function wireFiguresPanelButtons() {
   const tabId = () => uiState.figures.activeSubtab;
-  // Add to Catalog is a change to the figure: one undo step, and the figure is then unsaved. The panel is
-  // then built again, so the button says the other thing.
-  document.getElementById("figCatalog")?.addEventListener("click", async () => {
-    const id = tabId();
-    const figure = uiState.figures.tabs[id].figure;
-    rememberForUndo(id);
-    if (figure.catalog) delete figure.catalog;
-    else figure.catalog = true;
-    const { renderLayerPanel } = await import("./figureLayerPanel.js");
-    renderLayerPanel(id);
-    document.getElementById("commandsButton").click();     // builds the panel again from the figure as it now is
-  });
+  showCategoriesButton(tabId());
   document.getElementById("figSave")?.addEventListener("click", () => saveFigureTab(tabId()));
   document.getElementById("figSaveAs")?.addEventListener("click", () => saveFigureAs(tabId()));
   document.getElementById("figSaveTemplate")?.addEventListener("click", () => saveAsTemplate(tabId()));

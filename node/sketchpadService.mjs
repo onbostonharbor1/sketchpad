@@ -33,6 +33,7 @@
      • writeHelpFile                  one help page under ./help
      • createFigure                   a figure file (createFigureService.mjs)
      • saveFigure                     a figure from the Figures tab, as JSON (figureFiles.mjs)
+     • setFigureCategories            a figure in Categories, or in Catalog only (figureFiles.mjs)
      • writeThumbnail                 the picture shown for an item in a category list (thumbnailRequests.mjs)
 
    Secondary objects (saved Draw settings)
@@ -82,7 +83,7 @@
 
 import { runManifestMaintenance, removeMissingManifestEntries } from "./maintain_manifests.mjs";
 import { createFigure }           from "./createFigureService.mjs";
-import { saveFigure }             from "./figureFiles.mjs";
+import { saveFigure, setFigureCategories } from "./figureFiles.mjs";
 import { writeThumbnail }         from "./thumbnailRequests.mjs";
 import { editManifestEntry, archiveItem }                     from "./manifestRequests.mjs";
 import { writePatternThumbnail, writePatternFromDrawRegistry, ensurePatternCategories, newCategory,
@@ -126,6 +127,7 @@ const HANDLERS = {
   removeMissingManifestEntries:     () => removeMissingManifestEntries(),
   createFigure:                     createFigure,
   saveFigure:                       saveFigure,
+  setFigureCategories:              setFigureCategories,
   writeThumbnail:                   writeThumbnail,
 
   editManifestEntry:                editManifestEntry,

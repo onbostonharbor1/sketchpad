@@ -127,7 +127,7 @@ export function renderSubtabs() {
   catLi.appendChild(catBtn);
   bar.appendChild(catLi);
 
-  // Catalog (Build 503): the same list, showing only the figures marked Add to Catalog.
+  // Catalog (Build 503): every saved figure, those also in Categories marked (worklist 98).
   const catalogLi  = catLi.cloneNode(true);
   const catalogBtn = catalogLi.querySelector("button");
   catalogBtn.textContent = "Catalog";

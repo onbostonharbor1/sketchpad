@@ -5,7 +5,7 @@
    ============================================================
    Everything happens in an unsaved figure subtab; no file is written.
 
-   1. Add to Catalog (Figures Commands) marks the figure (figure.catalog).
+   1. The Categories button is greyed for an unsaved figure (worklist582 stage covers the rest).
    2. A curve point: with Show > Curve points ticked, a right-click on one
       keeps it as a point of the figure (it is logged; a trial click is
       not), and it stays on the curve when the object's Steps change.
@@ -36,26 +36,16 @@ try {
   page.on("dialog", async (dialog) => { pageErrors.push("pop-up box: " + dialog.message()); await dialog.dismiss(); });
   await page.goto(URL, { waitUntil: "networkidle", timeout: 60000 });
 
-  // 1. Add to Catalog
+  // 1. Every new figure is in Categories; the button is greyed until the figure is saved (worklist 98).
   await page.click("#figures-tab");
   await page.getByRole("button", { name: "Catalog", exact: true }).click();
   await page.getByRole("button", { name: "Categories", exact: true }).click();
   await page.click("#createFigureButton");
   await page.click("#commandsButton");
-  // Add to Catalog is a button (21 December): it says Add to Catalog, then, built again, Remove from Catalog.
-  assert.equal(await page.textContent("#figCatalog"), "Add to Catalog");
-  await page.click("#figCatalog", { timeout: 4000 });
-  assert.equal(await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.catalog), true);
-  await page.waitForFunction(() => document.getElementById("figCatalog")?.textContent === "Remove from Catalog", null, { timeout: 4000 });
-  await page.click("#figCatalog");
-  assert.equal(await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.catalog), undefined);
-  await page.waitForFunction(() => document.getElementById("figCatalog")?.textContent === "Add to Catalog", null, { timeout: 4000 });
-  await page.click("#figCatalog");
-  assert.equal(await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.catalog), true);
-  await page.waitForFunction(() => document.getElementById("figCatalog")?.textContent === "Remove from Catalog", null, { timeout: 4000 });   // the panel is built again
+  assert.equal(await page.isDisabled("#figCategories"), true);
   await page.keyboard.press("Escape");
-  await page.waitForSelector("#figCatalog", { state: "hidden", timeout: 3000 });
-  console.log("ok   Add to Catalog marks the figure");
+  await page.waitForSelector("#figCategories", { state: "hidden", timeout: 3000 });
+  console.log("ok   an unsaved figure's Categories button is greyed");
 
   // 2 and 3. A curve point kept by a right-click; the nesting limit.
   const curvePoint = await page.evaluate(async () => {

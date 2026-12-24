@@ -134,6 +134,9 @@ the mechanical ones. The short form:
   A figure is `{name, category, nextPoint, points[], layers[], drawOrder[], activeLayer}` in
   `uiState.figures.tabs[tabId].figure`. Layer numbers are stable; `drawOrder` (top first) is separate. Template layers
   show as letters (`layer.letter`, `layerLabel`).
+- Catalog and Categories (24 December): every saved figure is in Catalog. It is also in Categories, and can be inserted,
+  unless its manifest entry says `"categories": false` (Figures Commands > Remove from / Add to Categories, request
+  `setFigureCategories`). The old `figure.catalog` flag is gone.
 - Figures interaction (Phase A4, PHASES.md; Tutorial 7): no points mode. A click on a nail marks a green point;
   right-click where lines of two or more layers meet welds them (`weldAtClick`: a sealed template, else the top layer,
   stays; each layer is tried in turn as the one that stays, `trialState`, `restoreTrial`); a weld is selected by a click,

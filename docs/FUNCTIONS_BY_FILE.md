@@ -399,9 +399,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## node/figureFiles.mjs
 
-- `assertFileName` (line 45): refuses a name that cannot be a file name on Windows (< > : " | ? *, or a leading or trailing dot or space).
-- `saveFigure` (line 62): writes figures/<category>/<name>.json atomically; refuses to overwrite unless asked (see the header).
-- `addCategory` (line 132): The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it.
+- `assertFileName` (line 48): refuses a name that cannot be a file name on Windows (< > : " | ? *, or a leading or trailing dot or space).
+- `saveFigure` (line 65): writes figures/<category>/<name>.json atomically; refuses to overwrite unless asked (see the header).
+- `setFigureCategories` (line 127): whether a saved figure is listed in Categories (and so can be inserted) as well as in Catalog, where every figure is (worklist 98).
+- `addCategory` (line 159): The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it.
 
 ## node/generateHelpManifest.mjs
 
@@ -536,7 +537,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## node/sketchpadService.mjs
 
-- `dispatchService` (line 168): runs the request named, with its payload, through the table above.
+- `dispatchService` (line 170): runs the request named, with its payload, through the table above.
 
 ## node/thumbnailRequests.mjs
 
@@ -584,7 +585,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/categories.js
 
 - `renderCategories` (line 70): Render an array of category frames into the specified target container.
-- `buildCard` (line 272): one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, a mark (Figures: a figure that is...
+- `buildCard` (line 272): one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, a mark (Figures, in Catalog: a fi...
 - `renderRecent` (line 303): the Recent heading and the cards of the items, in the left column (area is #recent).
 - `applyFilter` (line 316): shows the items whose category and name hold the typed words, and the frames that keep any.
 - `itemId` (line 331): an item's lasting id, for Recent: its badge key (its file), else its category and name.
@@ -1386,16 +1387,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figuresCommands.js
 
-- `runDocumentTool` (line 73): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.
-- `wireFiguresCommandsButton` (line 97): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...
-- `figuresPanelHtml` (line 117): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...
-- `catalogButtonHtml` (line 144): the Add to Catalog button (a tick box until 21 December): "Add to Catalog", or "Remove from Catalog" while the figure is in it.
-- `wireFiguresPanelButtons` (line 162): Add to Catalog and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure..., Compare Figures...
-- `editFigureManifest` (line 199): Edit Manifest for a saved figure.
-- `editingSettingsHtml` (line 241): the Editing section of the Commands panel, filled with the current values.
-- `wireEditingSettings` (line 257): writes each Editing value through as it changes.
-- `setFiguresCaption` (line 294): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...
-- `getFiguresCaptionMenuItems` (line 322): Returns the menu as an array of items.
+- `runDocumentTool` (line 75): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.
+- `wireFiguresCommandsButton` (line 99): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...
+- `figuresPanelHtml` (line 119): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...
+- `categoriesButtonHtml` (line 147): the button that takes a figure out of Categories or puts it back (worklist 98).
+- `showCategoriesButton` (line 161): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.
+- `wireFiguresPanelButtons` (line 195): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure..., Compare Figures...
+- `editFigureManifest` (line 221): Edit Manifest for a saved figure.
+- `editingSettingsHtml` (line 263): the Editing section of the Commands panel, filled with the current values.
+- `wireEditingSettings` (line 279): writes each Editing value through as it changes.
+- `setFiguresCaption` (line 316): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...
+- `getFiguresCaptionMenuItems` (line 344): Returns the menu as an array of items.
 
 ## ui/figures/figuresDisplay.js
 

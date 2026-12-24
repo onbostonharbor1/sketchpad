@@ -77,9 +77,10 @@ export async function loadFiguresCategories(catalog = false) {
         const items    = [];
 
         for (const fig of manifest) {
-          // Catalog lists only the catalogued figures. Categories lists them all, a catalogued one
-          // with a small mark (Barry, 20 December: "I may change my mind").
-          if (catalog && !fig.catalog) continue;
+          // Catalog lists every figure, those also in Categories with a small mark. Categories leaves out
+          // the ones kept in Catalog only, marked "categories": false (worklist 98).
+          const inCategories = fig.categories !== false;
+          if (!catalog && !inCategories) continue;
           const { title, filename } = fig;       // copies fig.title and fig.filename into two names
           const fileName = fig.path || (filename + ".json");
           items.push({
@@ -87,7 +88,7 @@ export async function loadFiguresCategories(catalog = false) {
             hasSubitems: false,
             thumb:       figureThumb(categoryName, fileName.replace(/\.json$/i, "")),
             badgeKey:    "file:/figures/" + categoryName + "/" + fileName,   // its badge (S6)
-            mark:        !catalog && fig.catalog ? "in the Catalog" : null,
+            mark:        catalog && inCategories ? "in Categories" : null,
             // An arrow function: a small function written in place. It
             // remembers filename, categoryName and title from this
             // loop pass, so each item opens its own figure.
@@ -110,12 +111,10 @@ export async function loadFiguresCategories(catalog = false) {
       uiState.figures.needsUpdate = true;
       return;
     }
-    if (catalog && !categories.length) {
-      document.getElementById("text").textContent = "Select Add to Catalog in Figures Commands and save a Figure to list it here.";
-    } else if (categories.length === 0) {
+    if (categories.length === 0) {
       document.getElementById("text").innerHTML =
-        "<p style='padding:12px'>No saved figures yet. " +
-        "Use Create Figure to start one.</p>";
+        "<p style='padding:12px'>No saved figures here. Use Create Figure to start one; a figure kept out of " +
+        "Categories is in Catalog.</p>";
     } else {
       renderCategories("text", categories, catalog ? null : "figures");
     }

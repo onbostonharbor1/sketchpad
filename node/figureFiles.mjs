@@ -23,6 +23,9 @@
        not true (nothing is written then). A bad request throws a
        RequestError, which the dispatcher turns into HTTP 400.
 
+     setFigureCategories   payload { category, name, inCategories }
+       Puts a saved figure in Categories, or leaves it in Catalog only.
+
    Reading a saved figure needs no request: the browser fetches
    /figures/<category>/<name>.json like any other file.
    ------------------------------------------------------------ */
@@ -102,13 +105,6 @@ export async function saveFigure(payload = {}) {
   } else {
     manifest.push({ filename: name, path: fileName, title: name, status: "new" });
   }
-  // The Catalog mark goes in the manifest entry too, so the Catalog list need not open every figure.
-  if (root === "figures") {
-    const listing = entry || manifest[manifest.length - 1];
-    if (figure.catalog === true) listing.catalog = true;
-    else delete listing.catalog;
-  }
-
   // The figure file first (written to a temporary file and renamed into place), then the manifest.
   // A manifest that cannot be written does not undo the save: the reply carries a warning instead.
   writeFileAtomicSync(figurePath, JSON.stringify(figure, null, 2) + "\n", "utf8");
@@ -122,6 +118,37 @@ export async function saveFigure(payload = {}) {
   return { request: "saveFigure", status: "ok", root, category, name, path: fileName, newCategory: isNewCategory, replaced: !!entry, metadataWarning };
 
 } // end saveFigure
+
+
+/* setFigureCategories: whether a saved figure is listed in Categories (and so can be inserted) as well as in
+   Catalog, where every figure is (worklist 98). Kept in the manifest entry: "categories": false for a figure in
+   Catalog only, and no key for one in both, so a new figure needs nothing written. A figure with no entry
+   gets one. */
+export async function setFigureCategories(payload = {}) {
+  const { category, name, inCategories } = payload;
+  assertFileName(category, "setFigureCategories: category");
+  assertFileName(name,     "setFigureCategories: name");
+  if (typeof inCategories !== "boolean") throw new RequestError("setFigureCategories: inCategories must be true or false");
+
+  const categoryDir  = path.join(path.resolve("./figures"), category);
+  const fileName     = name + ".json";
+  const manifestPath = path.join(categoryDir, "manifest.json");
+  if (!fs.existsSync(path.join(categoryDir, fileName))) throw new RequestError("setFigureCategories: no saved figure " + category + "/" + fileName);
+
+  const manifest = fs.existsSync(manifestPath) ? readJsonFileSync(manifestPath) : [];
+  if (!Array.isArray(manifest)) throw new RequestError("setFigureCategories: manifest is not an array: " + manifestPath, 500);
+
+  let entry = manifest.find((e) => e && e.path === fileName);
+  if (!entry) {
+    entry = { filename: name, path: fileName, title: name, status: "new" };
+    manifest.push(entry);
+  }
+  if (inCategories) delete entry.categories;
+  else entry.categories = false;
+  writeJsonFileSync(manifestPath, manifest);
+
+  return { request: "setFigureCategories", status: "ok", category, name, inCategories };
+} // end setFigureCategories
 
 
 /* ------------------------------------------------------------

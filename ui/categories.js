@@ -267,7 +267,7 @@ const RECENT_COUNT = 6;        // how many items Recent keeps (Barry's BR1)
 
 
 /* buildCard: one item's card, as a frame of a category list and the Recent column both show it: the card
-   itself, its key and hover text, a mark (Figures: a figure that is also in the Catalog, 20 December), the
+   itself, its key and hover text, a mark (Figures, in Catalog: a figure that is also in Categories), the
    item for its badge (S6; ui/openErrors.js refreshBadges), and a click that calls openItem(itemDesc). */
 function buildCard(itemDesc, showPictures, openItem) {
   if (

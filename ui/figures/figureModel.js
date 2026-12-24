@@ -428,7 +428,6 @@ export function checkFigureFormat(figure, depth = 0) {
   need(Number.isInteger(figure.nextPoint) && figure.nextPoint >= 1, "nextPoint is not a whole number");
   need(figure.nail && isNumber(figure.nail.diameter) && isNumber(figure.nail.clearance)
        && figure.nail.diameter > 0 && figure.nail.clearance >= 0, "nail is not { diameter, clearance } in millimetres");
-  if ("catalog" in figure) need(typeof figure.catalog === "boolean", "catalog is not true or false");
   if (!Array.isArray(figure.layers) || !Array.isArray(figure.points) || !Array.isArray(figure.drawOrder)) {
     problems.push("layers, points or drawOrder is not a list");
     return problems;                 // nothing below can be checked without them
