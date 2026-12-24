@@ -640,10 +640,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `renderParameterControls` (line 28): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).
 - `placeInTabs` (line 175): the tab buttons and a panel for each tab (Barry, 23 December).
-- `showTab` (line 220): the panel of one tab is shown and its button marked; the others are hidden.
-- `emptySlot` (line 230): the greyed row that keeps a Standard control's place when the object does not have it.
-- `buildSingleControl` (line 256): - UPDATE - Add a new case: "radio"
-- `helpText` (line 382): the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.
+- `showTab` (line 225): the panel of one tab is shown and its button marked; the others are hidden.
+- `emptySlot` (line 235): the greyed row that keeps a Standard control's place when the object does not have it.
+- `buildSingleControl` (line 261): - UPDATE - Add a new case: "radio"
+- `helpText` (line 387): the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.
 
 ## ui/controls/shared/helpers.js
 

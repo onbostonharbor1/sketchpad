@@ -58,6 +58,7 @@ export const uiState = window.uiState ?? {
   controlStarts: new WeakMap(),
 
   // The controls tab last chosen, "standard", "shape" or "vary" (ui/controls/rendering/renderer.js).
+  controlsTabObject: null,   // the object that tab was chosen on
   controlsTab: "standard",
 
   canvasView: {
