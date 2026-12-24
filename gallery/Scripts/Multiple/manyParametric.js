@@ -23,6 +23,13 @@
 
    Transparency: the guide lines use the fixed color rgba(0, 0, 0, 0.15) in params.guideColor;
    the curves themselves are not translucent.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Chords (N): how many chords are drawn round the curve. Multiplier (k): chord i
+   runs from point i to point k times i, the times-table stitch; each k gives a
+   different envelope. Samples (S): how many random points the density picture
+   takes; more is smoother and slower.
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -90,7 +97,7 @@ export const scriptInfo = {
 
     samples: {
       widget: "range",
-      label: "Samples S (density)",
+      label: "Samples (S)",
       min: 100,
       max: 100000,
       step: 1000
@@ -98,7 +105,7 @@ export const scriptInfo = {
 
     N: {
       widget: "range",
-      label: "N (basic)",
+      label: "Chords (N)",
       min: 20,
       max: 400,
       step: 1
@@ -106,7 +113,7 @@ export const scriptInfo = {
 
     k: {
       widget: "range",
-      label: "k (mapping multiplier)",
+      label: "Multiplier (k)",
       min: 0.1,
       max: 30,
       step: 0.05

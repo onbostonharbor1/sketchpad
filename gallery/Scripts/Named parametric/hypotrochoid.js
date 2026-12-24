@@ -19,6 +19,14 @@
    - ctx exists globally (your Sketchpad getter)
    - buildParameterControls exists at /ui/parameterControls.js
    - #action exists
+
+   WHAT THE SETTINGS DO
+   --------------------
+   R  the fixed circle. r  the circle that rolls round the inside of it.
+   d  how far the pen is from the rolling circle's centre.
+   R / r sets the number of points of the star: a whole number closes after one
+   turn; a fraction needs more turns. d less than r rounds the points, d equal
+   to r makes them sharp, d more than r turns them into loops.
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -63,7 +71,7 @@ export const scriptInfo = {
 
     R: {
       widget: "range",
-      label: "R (fixed radius)",
+      label: "Fixed circle (R)",
       min: 50,
       max: 200,
       step: 1
@@ -71,7 +79,7 @@ export const scriptInfo = {
 
     r: {
       widget: "range",
-      label: "r (rolling radius)",
+      label: "Rolling circle (r)",
       min: 10,
       max: 100,
       step: 1
@@ -79,7 +87,7 @@ export const scriptInfo = {
 
     d: {
       widget: "range",
-      label: "d (pen offset)",
+      label: "Pen reach (d)",
       min: 10,
       max: 100,
       step: 1

@@ -8,6 +8,14 @@
 
    Transparency: an Opacity slider (0.1 to 1.0, default 0.8) is set as ctx.globalAlpha when the
    curve is drawn.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   The pattern of a square plate shaking: two standing waves added together.
+   n and m  how many half waves each has across the plate. Higher numbers give a
+   finer pattern; n equal to m lets one wave cancel or double the other.
+   Strength A and B  how much of each wave is in the mix. Making one of them
+   negative mirrors the way the two combine.
    ============================================================ */
 
 import { Point } from "/classes/classes.js";
@@ -31,10 +39,10 @@ export const scriptInfo = {
   },
 
   controls: {
-    n: { widget: "range", label: "Freq N", min: 1, max: 20, step: 1 },
-    m: { widget: "range", label: "Freq M", min: 1, max: 20, step: 1 },
-    a: { widget: "range", label: "Resonance A", min: -1, max: 1, step: 0.1 },
-    b: { widget: "range", label: "Resonance B", min: -1, max: 1, step: 0.1 },
+    n: { widget: "range", label: "Wave count (n)", min: 1, max: 20, step: 1 },
+    m: { widget: "range", label: "Wave count (m)", min: 1, max: 20, step: 1 },
+    a: { widget: "range", label: "Strength (A)", min: -1, max: 1, step: 0.1 },
+    b: { widget: "range", label: "Strength (B)", min: -1, max: 1, step: 0.1 },
     levelOffset: { widget: "range", label: "Level Offset (L)", min: 0, max: 0.5, step: 0.01 },
     numLevels: { widget: "range", label: "Mirror Levels", min: 1, max: 2, step: 1 },
     resolution: { widget: "range", label: "Smoothness", min: 20, max: 200, step: 5 },

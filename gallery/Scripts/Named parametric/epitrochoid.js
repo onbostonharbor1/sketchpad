@@ -78,7 +78,7 @@ export const scriptInfo = {
 
     R: {
       widget: "range",
-      label: "R (fixed radius)",
+      label: "Fixed circle (R)",
       min: 0.2,
       max: 10.0,
       step: 0.2
@@ -86,7 +86,7 @@ export const scriptInfo = {
 
     r: {
       widget: "range",
-      label: "r (rolling radius)",
+      label: "Rolling circle (r)",
       min: 0.2,
       max: 10.0,
       step: 0.2
@@ -94,7 +94,7 @@ export const scriptInfo = {
 
     d: {
       widget: "range",
-      label: "d (pen offset)",
+      label: "Pen reach (d)",
       min: 0.0,
       max: 10.0,
       step: 0.2

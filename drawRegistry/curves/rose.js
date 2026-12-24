@@ -7,6 +7,11 @@
    object shares with the other curves and shapes (handles, outline,
    stitch, drawing) is in draw/ringShared.js.
    Extra settings: k: 5.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Petals (k): the curve is r = cos(k t). An odd k gives k petals, an even k
+   gives 2k. A k that is not whole leaves the flower open.
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";

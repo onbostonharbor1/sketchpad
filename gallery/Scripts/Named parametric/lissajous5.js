@@ -60,6 +60,15 @@
    - No ctx is passed into helper functions.
    - Controls are OBJECT-KEYED. No invented "key" field (or any synonym).
    - Controls use "widget".
+
+   WHAT THE SETTINGS DO
+   --------------------
+   a  how many times the curve swings across; b  how many times it swings up and
+   down. Their ratio sets the figure: 3 and 2 make a pretzel, equal numbers make
+   an ellipse, a line or a circle. Large numbers give a tight weave.
+   Phase slides the across swing against the up swing, which appears to turn the
+   figure; at some values it folds flat onto itself.
+   Rose petals (k): r = cos(k t); odd k gives k petals, even k gives 2k.
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -185,7 +194,7 @@ export const scriptInfo = {
     },
 
     roseK: {
-      label: "Rose k",
+      label: "Rose petals (k)",
       widget: "range",
       min: 1,
       max: 20,
@@ -199,7 +208,7 @@ export const scriptInfo = {
 
     /* Lissajous */
     lissA: {
-      label: "Lissajous A (x amp)",
+      label: "Width (A)",
       widget: "range",
       min: 10,
       max: 300,
@@ -207,7 +216,7 @@ export const scriptInfo = {
     },
 
     lissB: {
-      label: "Lissajous B (y amp)",
+      label: "Height (B)",
       widget: "range",
       min: 10,
       max: 300,
@@ -215,7 +224,7 @@ export const scriptInfo = {
     },
 
     lissAFreq: {
-      label: "Lissajous a (x freq)",
+      label: "Across waves (a)",
       widget: "range",
       min: 1,
       max: 12,
@@ -223,7 +232,7 @@ export const scriptInfo = {
     },
 
     lissBFreq: {
-      label: "Lissajous b (y freq)",
+      label: "Up waves (b)",
       widget: "range",
       min: 1,
       max: 12,

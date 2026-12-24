@@ -85,8 +85,8 @@ export const scriptInfo = {
     title: "Lissajous Curve",
 
     controls: {
-        a:                 { label: "a (freq x)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 3 },
-        b:                 { label: "b (freq y)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 2 },
+        a:                 { label: "Across waves (a)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 3 },
+        b:                 { label: "Up waves (b)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 2 },
         delta:             { label: "δ (phase) (°)",    widget: "range", unit: "radians", min: 0,   max: 360, step: 1, default: 1.57 },
         steps:             { label: "Steps",   widget: "range", min: 100, max: 2000, step: 100,  default: 800 },
         showIntersections: { label: "Show intersections", widget: "checkbox",                 default: true },

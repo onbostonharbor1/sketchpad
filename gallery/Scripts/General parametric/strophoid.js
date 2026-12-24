@@ -134,6 +134,11 @@
    - No local ctx variable is declared in this file.
    - No ctx is passed into helper functions.
    - Controls are OBJECT-KEYED (no "key" fields); controls use "widget".
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Size (a): x = a tan t, y = a tan t sin t. a only makes the curve bigger or
+   smaller. The first and last angle settings choose how much of the arms is drawn.
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -188,7 +193,7 @@ export const scriptInfo = {
   controls: {
 
     a: {
-      label: "a (scale)",
+      label: "Size (a)",
       widget: "range",
       min: 20,
       max: 400,

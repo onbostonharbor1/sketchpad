@@ -195,7 +195,7 @@ export const scriptInfo = {
   controls: {
     numPoints: { label: "Points",  widget: "range", min: 3,     max: 12,  step: 1,     default: 4 },
     steps:     { label: "Steps",   widget: "range", min: 50,    max: 800, step: 10,    default: 175 },
-    dt:        { label: "dt",      widget: "range", min: 0.001, max: 0.4, step: 0.001, default: 0.1 },
+    dt:        { label: "Time step (dt)",      widget: "range", min: 0.001, max: 0.4, step: 0.001, default: 0.1 },
     speed:     { label: "Speed",   widget: "range", min: 0.01,  max: 2.0, step: 0.01,  default: 0.5 },
     radius:    { label: "Radius",  widget: "range", min: 20,    max: 350, step: 1,     default: 200 },
     alpha:     { label: "Transparency",   widget: "range", min: 0.01,  max: 1.0, step: 0.01,  default: 0.4 },

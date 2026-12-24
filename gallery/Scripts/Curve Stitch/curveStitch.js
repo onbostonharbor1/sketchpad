@@ -65,14 +65,14 @@ export const scriptInfo = {
 
   controls: {
     rx: {
-      label: "RX",
+      label: "Half width (rx)",
       widget: "range",
       min: 10,
       max: 800,
       step: 1
     },
     ry: {
-      label: "RY",
+      label: "Half height (ry)",
       widget: "range",
       min: 10,
       max: 800,

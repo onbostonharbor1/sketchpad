@@ -95,11 +95,11 @@ export const scriptInfo = {
 
   controls: {
     m:      { label: "Lobes (m)",  widget: "range", min: 0,   max: 24,  step: 0.5,  default: 5 },
-    n1:     { label: "n1",         widget: "range", min: 0.1, max: 20,  step: 0.1,  default: 2 },
-    n2:     { label: "n2",         widget: "range", min: 0.1, max: 20,  step: 0.1,  default: 7 },
-    n3:     { label: "n3",         widget: "range", min: 0.1, max: 20,  step: 0.1,  default: 7 },
-    a:      { label: "a",          widget: "range", min: 0.2, max: 3,   step: 0.05, default: 1 },
-    b:      { label: "b",          widget: "range", min: 0.2, max: 3,   step: 0.05, default: 1 },
+    n1:     { label: "Fullness (n1)",         widget: "range", min: 0.1, max: 20,  step: 0.1,  default: 2 },
+    n2:     { label: "Cos bend (n2)",         widget: "range", min: 0.1, max: 20,  step: 0.1,  default: 7 },
+    n3:     { label: "Sin bend (n3)",         widget: "range", min: 0.1, max: 20,  step: 0.1,  default: 7 },
+    a:      { label: "Stretch (a)",          widget: "range", min: 0.2, max: 3,   step: 0.05, default: 1 },
+    b:      { label: "Stretch (b)",          widget: "range", min: 0.2, max: 3,   step: 0.05, default: 1 },
     turns:  { label: "Turns",      widget: "range", min: 1,   max: 12,  step: 1,    default: 2 },
     points: { label: "Points",     widget: "range", min: 20,  max: 1000, step: 10,  default: 600 },
     skip:   { label: "Skip",       widget: "range", min: 1,   max: 100, step: 1,    default: 1 },

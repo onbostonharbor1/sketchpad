@@ -7,6 +7,14 @@
    object shares with the other curves and shapes (handles, outline,
    stitch, drawing) is in draw/ringShared.js.
    Extra settings: a: 3, b: 2, phase: 90.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   a  how many times the curve swings across; b  how many times it swings up and
+   down. Their ratio sets the figure: 3 and 2 make a pretzel, equal numbers make
+   an ellipse, a line or a circle. Large numbers give a tight weave.
+   Phase slides the across swing against the up swing, which appears to turn the
+   figure; at some values it folds flat onto itself.
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";
@@ -49,8 +57,8 @@ window.drawRegistry_lissajous = {
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
     skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
     factor:    { widget: "range", min: -10, max: 10, step: 0.1, label: "Factor", belongsToGroup: "timesTable" },
-    a: { widget: "range", min: 1, max: 9, step: 1, label: "a" },
-    b: { widget: "range", min: 1, max: 9, step: 1, label: "b" },
+    a: { widget: "range", min: 1, max: 9, step: 1, label: "Across waves (a)" },
+    b: { widget: "range", min: 1, max: 9, step: 1, label: "Up waves (b)" },
     phase: { widget: "range", min: 0, max: 180, step: 5, label: "Phase" },
     color:     { widget: "colorPicker", label: "Color" },
     lineWidth: { widget: "macro", type: "lineWidth" }

@@ -15,6 +15,14 @@
 
    Transparency: the stitch bands are drawn with the fixed color rgba(55, 60, 70, alpha), where
    the alpha is passed to stitchBand and varies per band.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   R  the fixed circle. r  the circle that rolls round the outside of it.
+   d  how far the pen is from the rolling circle's centre.
+   R / r sets the number of lobes: a whole number closes after one turn; a
+   fraction needs more turns. d less than r gives rounded lobes, d equal to r
+   gives sharp points, d more than r gives loops.
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -273,9 +281,9 @@ export const scriptInfo = {
     nodes:      { label: "Nodes",        widget: "range", min: 60,   max: 600,  step: 10,   default: 210 },
     over:       { label: "Oversample",   widget: "range", min: 500,  max: 12000,step: 500,  default: 6000 },
 
-    Rbig:       { label: "R (big)",      widget: "range", min: 50,   max: 400,  step: 1,    default: 200 },
-    rsm:        { label: "r (small)",    widget: "range", min: 20,   max: 250,  step: 1,    default: 100 },
-    doff:       { label: "d (roundness)",widget: "range", min: 1,    max: 200,  step: 1,    default: 70 },
+    Rbig:       { label: "Fixed circle (R)",      widget: "range", min: 50,   max: 400,  step: 1,    default: 200 },
+    rsm:        { label: "Rolling circle (r)",    widget: "range", min: 20,   max: 250,  step: 1,    default: 100 },
+    doff:       { label: "Pen reach (d)",widget: "range", min: 1,    max: 200,  step: 1,    default: 70 },
 
     // CHANGE #2: smaller default scale so it fits initially
     scale:      { label: "Scale",        widget: "range", min: 0.5,  max: 3.5,  step: 0.1,  default: 1.2 },

@@ -103,7 +103,7 @@ export const scriptInfo = {
 
     offsetK: {
       widget: "range",
-      label: "Offset k",
+      label: "Offset (k)",
       min: 0,
       max: 200,
       step: 1
@@ -111,7 +111,7 @@ export const scriptInfo = {
 
     multM: {
       widget: "range",
-      label: "Multiplier m",
+      label: "Times table (m)",
       min: 1,
       max: 50,
       step: 1

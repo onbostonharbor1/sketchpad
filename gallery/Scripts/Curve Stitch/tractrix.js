@@ -12,6 +12,12 @@
    so you can move the whole figure down (or anywhere)
    without changing the underlying geometry math.
 
+   WHAT THE SETTINGS DO
+   --------------------
+   The path of a weight dragged on a leash by someone walking up a straight line.
+   Puller line (X)  where that line is. Start height (Y) and Start across (C)
+   where the weight starts. The leash length is X minus C, so X must be the
+   larger. Step length is how far the walker moves between leashes.
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -61,7 +67,7 @@ export const scriptInfo = {
   controls: {
 
     x: {
-      label: "X",
+      label: "Puller line (X)",
       widget: "range",
       min: 100,
       max: 2000,
@@ -69,7 +75,7 @@ export const scriptInfo = {
     },
 
     y: {
-      label: "Y",
+      label: "Start height (Y)",
       widget: "range",
       min: 50,
       max: 2000,
@@ -77,7 +83,7 @@ export const scriptInfo = {
     },
 
     c: {
-      label: "C",
+      label: "Start across (C)",
       widget: "range",
       min: 0,
       max: 400,

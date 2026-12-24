@@ -7,6 +7,11 @@
    object shares with the other curves and shapes (handles, outline,
    stitch, drawing) is in draw/ringShared.js.
    Extra settings: power: 4.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Power: |x|^p + |y|^p = 1. 2 is a circle, 4 a rounded square, 1 a diamond,
+   below 1 a four-pointed star with hollow sides.
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";

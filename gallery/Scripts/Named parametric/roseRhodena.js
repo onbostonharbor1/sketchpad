@@ -39,9 +39,9 @@ export const scriptInfo = {
   },
 
   controls: {
-    n1: { widget: "range", label: "Primary n", min: 1, max: 20, step: 1 },
-    d1: { widget: "range", label: "Primary d", min: 1, max: 20, step: 1 },
-    n2: { widget: "range", label: "Secondary n", min: 1, max: 20, step: 1 },
+    n1: { widget: "range", label: "Rose 1 top (n1)", min: 1, max: 20, step: 1 },
+    d1: { widget: "range", label: "Rose 1 bottom (d1)", min: 1, max: 20, step: 1 },
+    n2: { widget: "range", label: "Rose 2 top (n2)", min: 1, max: 20, step: 1 },
     offset: { widget: "range", label: "Inner Intensity", min: 0, max: 2, step: 0.1 },
     phase: { widget: "range", unit: "radians", label: "Phase Shift (°)", min: 0, max: 360, step: 1 },
     turns: { widget: "range", label: "Turns", min: 1, max: 50, step: 1 },

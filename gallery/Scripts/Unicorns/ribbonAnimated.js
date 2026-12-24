@@ -67,7 +67,7 @@ export const scriptInfo = {
       widget: "checkbox"
     },
     N: {
-      label: "N (Points Per Ribbon)",
+      label: "Ribbon points (N)",
       widget: "range",
       min: 40,
       max: 600,

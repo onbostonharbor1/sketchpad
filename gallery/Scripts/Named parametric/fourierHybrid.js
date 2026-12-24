@@ -27,6 +27,13 @@
    The filters are fourierFiltered in draw/shapers.js; the curves are in draw/fourierCurves.js.
    Every line goes through drawLine (draw/drawUtilities.js).
    Written 22 December 2026 (Barry: Fourier applied to selected Parametrics, Lissajous first).
+
+   WHAT THE SETTINGS DO
+   --------------------
+   A and B mean something different for each Curve: Lissajous, the two
+   frequencies; Rose, A sets the petals; Epicycloid, A lobes; Hypocycloid, A cusps;
+   Limacon, A sets the inner loop; Superellipse, A sets how square it is.
+   Cardioid uses neither (draw/fourierCurves.js).
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -100,12 +107,12 @@ export const scriptInfo = {
 
   controls: {
     shape1:  { label: "Curve 1 (broad shape)", widget: "select", options: CURVE_CHOICES },
-    a1:      { label: "A (1)",     widget: "range", min: 1, max: 24, step: 1,  default: 4 },
-    b1:      { label: "B (1)",     widget: "range", min: 1, max: 24, step: 1,  default: 3 },
+    a1:      { label: "Curve 1 (A)",     widget: "range", min: 1, max: 24, step: 1,  default: 4 },
+    b1:      { label: "Curve 1 (B)",     widget: "range", min: 1, max: 24, step: 1,  default: 3 },
     phase1:  { label: "Phase (1)", widget: "range", min: 0, max: 180, step: 5, default: 90 },
     shape2:  { label: "Curve 2 (fine detail)", widget: "select", options: CURVE_CHOICES },
-    a2:      { label: "A (2)",     widget: "range", min: 1, max: 24, step: 1,  default: 9 },
-    b2:      { label: "B (2)",     widget: "range", min: 1, max: 24, step: 1,  default: 7 },
+    a2:      { label: "Curve 2 (A)",     widget: "range", min: 1, max: 24, step: 1,  default: 9 },
+    b2:      { label: "Curve 2 (B)",     widget: "range", min: 1, max: 24, step: 1,  default: 7 },
     phase2:  { label: "Phase (2)", widget: "range", min: 0, max: 180, step: 5, default: 90 },
     points:  { label: "Points",    widget: "range", min: 64, max: 800, step: 8, default: 400 },
     cutoff:  { label: "Cutoff harmonic", widget: "range", min: 1, max: 40, step: 1, default: 2 },

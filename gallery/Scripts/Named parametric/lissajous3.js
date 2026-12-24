@@ -18,6 +18,14 @@
    -----------------------
    - global ctx exists
    - #action exists
+
+   WHAT THE SETTINGS DO
+   --------------------
+   a  how many times the curve swings across; b  how many times it swings up and
+   down. Their ratio sets the figure: 3 and 2 make a pretzel, equal numbers make
+   an ellipse, a line or a circle. Large numbers give a tight weave.
+   Phase slides the across swing against the up swing, which appears to turn the
+   figure; at some values it folds flat onto itself.
 ============================================================ */
 
 /*
@@ -60,7 +68,7 @@ export const scriptInfo = {
 
     freqX: {
       widget: "range",
-      label: "Frequency X (a)",
+      label: "Across waves (a)",
       min: 1,
       max: 20,
       step: 1
@@ -68,7 +76,7 @@ export const scriptInfo = {
 
     freqY: {
       widget: "range",
-      label: "Frequency Y (b)",
+      label: "Up waves (b)",
       min: 1,
       max: 20,
       step: 1

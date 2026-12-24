@@ -7,6 +7,11 @@
    object shares with the other curves and shapes (handles, outline,
    stitch, drawing) is in draw/ringShared.js.
    Extra settings: turns: 3.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Turns: how many times the spiral goes round from the centre out to its size.
+   More turns put the coils closer together.
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";

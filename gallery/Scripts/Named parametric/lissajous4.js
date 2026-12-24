@@ -73,6 +73,15 @@ Next steps could include:
    - ctx exists globally (your Sketchpad getter)
    - buildParameterControls exists at /ui/parameterControls.js
    - #action exists (ParameterControls target tab exists)
+
+   WHAT THE SETTINGS DO
+   --------------------
+   a  how many times the curve swings across; b  how many times it swings up and
+   down. Their ratio sets the figure: 3 and 2 make a pretzel, equal numbers make
+   an ellipse, a line or a circle. Large numbers give a tight weave.
+   Phase slides the across swing against the up swing, which appears to turn the
+   figure; at some values it folds flat onto itself.
+   Rose petals (k): r = cos(k t); odd k gives k petals, even k gives 2k.
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -207,7 +216,7 @@ export const scriptInfo = {
 
     roseK: {
       widget: "range",
-      label: "Rose k",
+      label: "Rose petals (k)",
       min: 1,
       max: 30,
       step: 1
@@ -215,7 +224,7 @@ export const scriptInfo = {
 
     lissA: {
       widget: "range",
-      label: "Lissajous A (x amp)",
+      label: "Width (A)",
       min: 10,
       max: 300,
       step: 1
@@ -223,7 +232,7 @@ export const scriptInfo = {
 
     lissB: {
       widget: "range",
-      label: "Lissajous B (y amp)",
+      label: "Height (B)",
       min: 10,
       max: 300,
       step: 1
@@ -231,7 +240,7 @@ export const scriptInfo = {
 
     lissAFreq: {
       widget: "range",
-      label: "Lissajous a (x freq)",
+      label: "Across waves (a)",
       min: 1,
       max: 20,
       step: 1
@@ -239,7 +248,7 @@ export const scriptInfo = {
 
     lissBFreq: {
       widget: "range",
-      label: "Lissajous b (y freq)",
+      label: "Up waves (b)",
       min: 1,
       max: 20,
       step: 1

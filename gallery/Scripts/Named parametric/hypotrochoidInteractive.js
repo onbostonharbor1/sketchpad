@@ -8,6 +8,14 @@
 
    This script provides manual sliders to manipulate the radii
    and pen offset independently of the Mathematica presets.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   R  the fixed circle. r  the circle that rolls round the outside of it.
+   d  how far the pen is from the rolling circle's centre.
+   R / r sets the number of lobes: a whole number closes after one turn; a
+   fraction needs more turns. d less than r gives rounded lobes, d equal to r
+   gives sharp points, d more than r gives loops.
    ============================================================ */
 
 import { Point } from "/classes/classes.js";
@@ -34,21 +42,21 @@ export const scriptInfo = {
   controls: {
     R: {
       widget: "range",
-      label: "R (fixed radius)",
+      label: "Fixed circle (R)",
       min: 50,
       max: 200,
       step: 1
     },
     r: {
       widget: "range",
-      label: "r (rolling radius)",
+      label: "Rolling circle (r)",
       min: 10,
       max: 100,
       step: 1
     },
     d: {
       widget: "range",
-      label: "d (pen offset)",
+      label: "Pen reach (d)",
       min: 10,
       max: 100,
       step: 1

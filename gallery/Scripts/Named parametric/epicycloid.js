@@ -29,6 +29,11 @@
      a simple radius parameter.
    - k controls the number of lobes (integer-like behavior).
    - rotation rotates the curve in radians.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Lobes (k): the small circle's radius is 1/k of the fixed one. A whole k gives
+   k lobes and closes; 1 is the heart shape.
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -49,7 +54,7 @@ export const scriptInfo = {
   controls: {
     k: {
       widget: "range",
-      label: "k (lobes)",
+      label: "Lobes (k)",
       min: 1,
       max: 10,
       step: 1

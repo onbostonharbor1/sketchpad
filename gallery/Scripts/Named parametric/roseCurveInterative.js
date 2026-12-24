@@ -6,6 +6,12 @@
 
    Direct rendering loop allows visible changes to 'turns' and
    'step' while manually checking for self-intersections.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   r = cos((n / d) t). Petal top (n) and Petal bottom (d) make one fraction. When
+   d is 1, n gives the petals (n if odd, 2n if even). Other fractions make petals
+   that overlap, and need more Turns to close.
    ============================================================ */
 
 import { Point } from "/classes/classes.js";
@@ -28,8 +34,8 @@ export const scriptInfo = {
   },
 
   controls: {
-    n: { widget: "range", label: "n (numerator)", min: 1, max: 20, step: 1 },
-    d: { widget: "range", label: "d (denominator)", min: 1, max: 20, step: 1 },
+    n: { widget: "range", label: "Petal top (n)", min: 1, max: 20, step: 1 },
+    d: { widget: "range", label: "Petal bottom (d)", min: 1, max: 20, step: 1 },
     phase: { widget: "range", unit: "radians", label: "Phase Shift (φ) (°)", min: 0, max: 360, step: 1 },
     turns: { widget: "range", label: "Turns (π * n)", min: 0.1, max: 20, step: 0.1 },
     step: { widget: "range", label: "Step (Δt)", min: 0.001, max: 0.5, step: 0.001 },

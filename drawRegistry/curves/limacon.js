@@ -7,6 +7,11 @@
    object shares with the other curves and shapes (handles, outline,
    stitch, drawing) is in draw/ringShared.js.
    Extra settings: loop: 1.5.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Loop: r = (1 + loop cos t). Below 1 a dimpled oval (0 is a circle), 1 the
+   heart shape (cardioid), above 1 a second loop inside.
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";

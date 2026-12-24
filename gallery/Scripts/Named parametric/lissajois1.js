@@ -17,6 +17,15 @@
    ASSUMPTIONS (FAIL-FAST)
    -----------------------
    - window.ctx exists
+
+   WHAT THE SETTINGS DO
+   --------------------
+   a  how many times the curve swings across; b  how many times it swings up and
+   down. Their ratio sets the figure: 3 and 2 make a pretzel, equal numbers make
+   an ellipse, a line or a circle. Large numbers give a tight weave.
+   Phase slides the across swing against the up swing, which appears to turn the
+   figure; at some values it folds flat onto itself.
+   Width (A) and Height (B) only stretch it.
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -117,12 +126,12 @@ export const scriptInfo = {
   title: "Lissajous Curve",
 
   controls: {
-    a:         { label: "a (freq x)", widget: "range", min: 1, max: 10, step: 1, default: 3 },
-    b:         { label: "b (freq y)", widget: "range", min: 1, max: 10, step: 1, default: 2 },
+    a:         { label: "Across waves (a)", widget: "range", min: 1, max: 10, step: 1, default: 3 },
+    b:         { label: "Up waves (b)", widget: "range", min: 1, max: 10, step: 1, default: 2 },
     delta:     { label: "δ (phase) (°)",  widget: "range", unit: "radians", min: 0, max: 360, step: 1, default: Math.PI / 2 },
 
-    A:         { label: "A (amp x)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },
-    B:         { label: "B (amp y)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },
+    A:         { label: "Width (A)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },
+    B:         { label: "Height (B)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },
 
     steps:     { label: "Steps",      widget: "range", min: 500, max: 8000, step: 100, default: 5000 },
 

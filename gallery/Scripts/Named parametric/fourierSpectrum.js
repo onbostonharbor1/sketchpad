@@ -32,6 +32,13 @@
    Every line goes through drawLine (draw/drawUtilities.js); the labels through printText. The transform is
    fourierTerms in draw/shapers.js.
    Written 22 December 2026 (Barry: Fourier applied to selected Parametrics, Lissajous first).
+
+   WHAT THE SETTINGS DO
+   --------------------
+   A and B mean something different for each Curve: Lissajous, the two
+   frequencies; Rose, A sets the petals; Epicycloid, A lobes; Hypocycloid, A cusps;
+   Limacon, A sets the inner loop; Superellipse, A sets how square it is.
+   Cardioid uses neither (draw/fourierCurves.js).
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
@@ -111,8 +118,8 @@ export const scriptInfo = {
 
   controls: {
     shape:    { label: "Curve",  widget: "select", options: CURVE_CHOICES },
-    a:        { label: "A",      widget: "range", min: 1, max: 12, step: 1,   default: 3 },
-    b:        { label: "B",      widget: "range", min: 1, max: 12, step: 1,   default: 2 },
+    a:        { label: "Curve number (A)",      widget: "range", min: 1, max: 12, step: 1,   default: 3 },
+    b:        { label: "Curve number (B)",      widget: "range", min: 1, max: 12, step: 1,   default: 2 },
     phase:    { label: "Phase",  widget: "range", min: 0, max: 180, step: 5,  default: 90 },
     points:   { label: "Points", widget: "range", min: 64, max: 800, step: 8, default: 400 },
     ripple:   { label: "Ripple size",      widget: "range", min: 0, max: 0.3, step: 0.01, default: 0 },

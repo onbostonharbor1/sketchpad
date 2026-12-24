@@ -338,12 +338,12 @@ export const scriptInfo = {
   controls: {
     n:           { label: "Points (n)",  widget: "range",  min: 3,     max: 24,   step: 1,     default: 6 },
     steps:       { label: "Steps",       widget: "range",  min: 10,    max: 8000, step: 10,    default: 3000 },
-    dt:          { label: "dt",          widget: "range",  min: 0.005, max: 0.2,  step: 0.005, default: 0.05 },
+    dt:          { label: "Time step (dt)",          widget: "range",  min: 0.005, max: 0.2,  step: 0.005, default: 0.05 },
     radius:      { label: "Radius",      widget: "range",  min: 20,    max: 280,  step: 5,     default: 200 },
     speed:       { label: "Speed",       widget: "range",  min: 0.1,   max: 3,    step: 0.05,  default: 1.0 },
 
     rule:        { label: "Rule",        widget: "select", options: ["next", "kth", "centroid", "speeds"], default: "next" },
-    k:           { label: "k (kth)",     widget: "range",  min: 1,     max: 23,   step: 1,     default: 2 },
+    k:           { label: "Chase k-th (k)",     widget: "range",  min: 1,     max: 23,   step: 1,     default: 2 },
 
     speedSpread: { label: "Spread",      widget: "range",  min: 0.0,   max: 2.0,  step: 0.05,  default: 0.7 },
     speedSeed:   { label: "Seed",        widget: "range",  min: 0,     max: 20,   step: 1,     default: 3 },

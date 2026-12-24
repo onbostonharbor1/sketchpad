@@ -7,6 +7,11 @@
    object shares with the other curves and shapes (handles, outline,
    stitch, drawing) is in draw/ringShared.js.
    Extra settings: lobes: 3.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Lobes: how many times the small circle's cusp comes round, one bulge each.
+   1 is the heart shape (cardioid), 2 the kidney shape (nephroid).
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";

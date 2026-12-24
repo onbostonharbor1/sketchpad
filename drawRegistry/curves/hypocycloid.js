@@ -7,6 +7,11 @@
    object shares with the other curves and shapes (handles, outline,
    stitch, drawing) is in draw/ringShared.js.
    Extra settings: cusps: 3.
+
+   WHAT THE SETTINGS DO
+   --------------------
+   Cusps: the number of sharp points. 3 is the deltoid, 4 the astroid; a higher
+   number approaches a circle with small teeth.
    ============================================================ */
 
 import { STITCHES, ringInit, ringUpdate, ringCurvePoints, ringDraw } from "/draw/ringShared.js";
