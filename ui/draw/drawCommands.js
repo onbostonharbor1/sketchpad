@@ -293,7 +293,7 @@ export function clearDrawCaption() {
    active subtab holds an object. (The parameter controls are put
    into #action by the draw object's own render.)
    ============================================================ */
-/* setDrawAction: the Undo and Redo keys for the open object; none on Categories. */
+/* setDrawAction: the Undo and Redo keys and Use in figure for the open object; none on Categories. */
 export function setDrawAction() {
   if (document.getElementById("drawToolRow")) return;
   const info = uiState.draw.tabs[uiState.draw.activeSubtab];
@@ -305,6 +305,37 @@ export function setDrawAction() {
     toolKey("drawUndoKey", "undo", "Undo", "Undo (Ctrl+Z)", () => undoDraw(uiState.draw.activeSubtab)),
     toolKey("drawRedoKey", "redo", "Redo", "Redo (Ctrl+Y)", () => redoDraw(uiState.draw.activeSubtab))
   ]));
+
+  const use = document.createElement("button");
+  use.type        = "button";
+  use.id          = "drawUseInFigureButton";
+  use.className   = "cmdButton tab-extra";
+  use.textContent = "Use in figure";
+  use.title       = "Starts a new figure holding this object with its settings";
+  use.onclick     = useInFigure;
+  buttonDiv.appendChild(use);
 } // end setDrawAction
+
+
+/* useInFigure: opens Figures with a new figure holding a copy of the open object and its settings. */
+async function useInFigure() {
+  const info = uiState.draw.tabs[uiState.draw.activeSubtab];
+  const key  = openRegistryKey();
+  if (!info?.drawRegistry || !key) return;
+  if (isNotInFigures(key)) {
+    showNotice("This object is marked Do not use in Figures (Draw Commands).", "news");
+    return;
+  }
+  Object.assign(uiState.launch, {
+    pending:      true,
+    sourceTab:    "draw",
+    targetTab:    "figures",
+    sourceType:   "useInFigure",
+    registryKey:  key,
+    objectParams: structuredClone(info.drawRegistry.params)
+  });
+  const { setUI } = await import("/ui/setUI.js");
+  setUI("figures");
+} // end useInFigure
 
 // end drawCommands.js

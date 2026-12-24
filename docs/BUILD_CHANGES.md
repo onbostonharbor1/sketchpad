@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 549
+
+- Draw has a Use in figure button under Undo and Redo. It starts a new figure holding the object with its settings, colour included. An object marked Do not use in Figures gets a notice instead.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 548
 
 - Draw has Undo and Redo keys under Draw Commands, the same keys Figures has. None on Categories.

@@ -755,7 +755,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `setDrawCaption` (line 163): Builds the full caption bar for a draw object tab.
 - `getDrawCaptionMenuItems` (line 195): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
 - `clearDrawCaption` (line 283): empties the caption bar.
-- `setDrawAction` (line 297): the Undo and Redo keys for the open object; none on Categories.
+- `setDrawAction` (line 297): the Undo and Redo keys and Use in figure for the open object; none on Categories.
+- `useInFigure` (line 321): opens Figures with a new figure holding a copy of the open object and its settings.
 
 ## ui/draw/drawExport.js
 
@@ -1335,10 +1336,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `initFiguresTab` (line 138): Called every time the Figures tab is shown.
 - `buildEditorRegions` (line 200): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
 - `consumeLaunchIfForFigures` (line 215): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `showTickBox` (line 292): one labelled tick box of the Show group.
-- `setFiguresAction` (line 305): builds the tool row, the Show group and Create Figure under the Commands button.
-- `setFiguresText` (line 363): The #text region holds the category list.
-- `setFiguresSketchpad` (line 371): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `showTickBox` (line 294): one labelled tick box of the Show group.
+- `setFiguresAction` (line 307): builds the tool row, the Show group and Create Figure under the Commands button.
+- `setFiguresText` (line 365): The #text region holds the category list.
+- `setFiguresSketchpad` (line 373): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 

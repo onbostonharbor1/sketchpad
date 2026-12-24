@@ -3,6 +3,7 @@
    One stage of the tab-switch test (npm run test:stage -- worklist548).
    The worklist builds of 23 December (548 on):
      - Draw has Undo and Redo keys under Commands; none on Categories
+     - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
@@ -34,6 +35,21 @@ export async function run({ page, problems }) {
   await page.locator("#drawRedoKey").click();
   await page.waitForTimeout(300);
   if (await sides() !== changed) say("the Redo key did not bring the change back: " + await sides());
+
+  await page.locator("#drawUseInFigureButton").click();
+  await page.waitForTimeout(900);
+  const layer = await page.evaluate(() => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    return t?.figure ? { count: t.figure.layers.length, id: t.figure.layers[0]?.id, sides: t.figure.layers[0]?.params.sides,
+                         chip: t.figure.layers[0]?.color, lines: t.figure.layers[0]?.params.color, tab: uiState.activeTab } : null;
+  });
+  if (!layer || layer.count !== 1 || layer.id !== "polygon") say("Use in figure did not make a one-layer figure: " + JSON.stringify(layer));
+  else {
+    if (layer.sides !== changed) say("Use in figure did not carry Sides: " + layer.sides);
+    if (layer.chip !== layer.lines) say("the layer chip is not the object's colour: " + layer.chip + " / " + layer.lines);
+  }
+  await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("draw"));
+  await page.waitForTimeout(600);
 
   await page.evaluate(async () => (await import("/ui/draw/drawNav.js")).switchTab("tab-categories"));
   await page.waitForTimeout(300);

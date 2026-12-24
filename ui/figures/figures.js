@@ -222,7 +222,8 @@ function consumeLaunchIfForFigures() {
   const markReturn = (tabId) => {
     if (fromUtilities && uiState.figures.tabs[tabId]) uiState.figures.tabs[tabId].returnTab = "utilities";
   };
-  const objectKey    = launch.sourceType === "object" ? launch.registryKey : null;
+  const breakApart   = launch.sourceType === "object";          // Draw's Break apart
+  const objectKey    = breakApart || launch.sourceType === "useInFigure" ? launch.registryKey : null;
   const objectParams = launch.objectParams;
   launch.pending     = false;
   launch.sourceTab   = null;
@@ -232,12 +233,13 @@ function consumeLaunchIfForFigures() {
   launch.registryKey = null;
   launch.objectParams = null;
 
-  // Draw's Break apart: the open object as a new figure, broken apart into its pieces, each a layer with handles (13 December).
+  // From Draw: the open object as a new figure. Use in figure keeps it whole; Break apart breaks it into its pieces,
+  // each a layer with handles (13 December).
   if (objectKey) {
     openNewFigureTab();
     const tabId = uiState.figures.activeSubtab;
     insertLayer(tabId, objectKey, { params: objectParams });
-    breakApartLayer(tabId);
+    if (breakApart) breakApartLayer(tabId);
     return;
   }
 

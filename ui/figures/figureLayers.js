@@ -208,13 +208,13 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   instance.params   = structuredClone(entry.params);
   if (!params) applyObjectDefaults(instance.params);   // Settings > New objects (S11); a copy keeps its own
   instance.elements = null;
-  // Break apart hands over the exact values the piece needs.
+  // Break apart and Use in figure hand over the exact values the object has.
   if (params) Object.assign(instance.params, structuredClone(params));
 
   const figure = tabState.figure;
   // Colors cycle: the ninth layer gets the first color again ("%" is
   // the remainder after division).
-  const color  = LAYER_COLORS[figure.layers.length % LAYER_COLORS.length];
+  const color  = params?.color || LAYER_COLORS[figure.layers.length % LAYER_COLORS.length];
 
   instance.init();
   // Identical objects must not land on the same spot. init() fills in
