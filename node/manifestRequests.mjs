@@ -481,6 +481,9 @@ export async function archiveItem(payload) {
   if (!fs.existsSync(srcAbs)) {
     throw new Error("archiveItem: source file not found: " + srcAbs);
   }
+  if (!fs.statSync(srcAbs).isFile() || filename.toLowerCase() === "manifest.json") {
+    throw new RequestError("archiveItem: only a single item file can be archived, not " + filename);
+  }
 
   // Work out the new manifest BEFORE moving anything, so a request that
   // cannot be finished leaves every file where it was.
@@ -506,7 +509,8 @@ export async function archiveItem(payload) {
     //   - entry.filename equals the base name (no ext)
     const pathBase = entryPath ? path.posix.basename(entryPath.replace(/\\/g, "/")) : "";
 
-    if (pathBase && pathBase === filename) return false;
+    // An entry with a path names one file; only an entry without one is matched by its base name.
+    if (pathBase) return pathBase !== filename;
     if (entryFile && entryFile === wantBase) return false;
 
     return true;

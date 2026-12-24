@@ -380,10 +380,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## node/createFigureService.mjs
 
-- `createFigure` (line 33): writes a new figure file from a figure name, a category (made if new) and its objects.
-- `createNewCategory` (line 121): Branch B — executed before Branch A when isNewCategory is true.
-- `buildFigureScript` (line 167): Generates the ES module source for a figure file.
-- `toSafeName` (line 250): Helpers
+- `createFigure` (line 34): writes a new figure file from a figure name, a category (made if new) and its objects.
+- `createNewCategory` (line 125): Branch B — executed before Branch A when isNewCategory is true.
+- `buildFigureScript` (line 171): Generates the ES module source for a figure file.
+- `toSafeName` (line 254): Helpers
 
 ## node/drawNotesRequests.mjs
 
@@ -430,9 +430,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `readLogFile` (line 124): TASK: readLogFile DESCRIPTION Reads one logfile from ./utilities/logfiles and returns text.
 - `openInEditor` (line 181): the request (see the header above).
 - `launchDetached` (line 231): Starts a command detached from this service.
-- `appendErrorLog` (line 270): TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's
-- `appendTraceLog` (line 321): TASK: appendTraceLog DESCRIPTION Appends debug-log lines (the Log checkbox, ui/debugLog.js) to
-- `appendStartupLog` (line 369): TASK: appendStartupLog DESCRIPTION Appends one start-up time to today's start-up log,
+- `appendErrorLog` (line 274): TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's
+- `appendTraceLog` (line 325): TASK: appendTraceLog DESCRIPTION Appends debug-log lines (the Log checkbox, ui/debugLog.js) to
+- `appendStartupLog` (line 373): TASK: appendStartupLog DESCRIPTION Appends one start-up time to today's start-up log,
 
 ## node/maintain_manifests.mjs
 
@@ -495,23 +495,26 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## node/secondaryRequests.mjs
 
-- `saveSecondaryObject` (line 26): TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject...
-- `archiveSecondaryObject` (line 131): TASK: archiveSecondaryObject
-- `deleteSecondaryObject` (line 176): TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_<name>.png) and its manifest e...
-- `getSecondaryManifest` (line 212): TASK: getSecondaryManifest
-- `getPrimaryObjectsWithSecondaries` (line 239): TASK: getPrimaryObjectsWithSecondaries
-- `readSecondaryObject` (line 277): TASK: readSecondaryObject
+- `assertNotManifest` (line 17): refuses the name of the folder's own list, with or without ".json".
+- `saveSecondaryObject` (line 32): TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject...
+- `archiveSecondaryObject` (line 140): TASK: archiveSecondaryObject
+- `deleteSecondaryObject` (line 186): TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_<name>.png) and its manifest e...
+- `getSecondaryManifest` (line 223): TASK: getSecondaryManifest
+- `getPrimaryObjectsWithSecondaries` (line 250): TASK: getPrimaryObjectsWithSecondaries
+- `readSecondaryObject` (line 288): TASK: readSecondaryObject
 
 ## node/serviceFileHelpers.mjs
 
-- `readJsonFileSync` (line 23): Reads and parses a JSON file.
-- `writeJsonFileSync` (line 33): Writes formatted JSON with a trailing newline.
-- `writeFileAtomicSync` (line 48): Writes to a temporary file in the same folder, then renames it over the real file.
-- `retryWhileBusy` (line 71): On Windows a rename or delete fails for a moment when another program has the file open (VS Code, Windows Defender, the search indexer): EPERM, EBUSY or EACCES.
-- `assertDirectoryExists` (line 90): Fail-fast directory existence check.
-- `assertFileExists` (line 101): Fail-fast file existence check.
-- `freeFileName` (line 119): filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ...
-- `makeTimestampForFilename` (line 133): The date and time now, written so it can be part of a file name.
+- `readJsonFileSync` (line 24): Reads and parses a JSON file.
+- `writeJsonFileSync` (line 34): Writes formatted JSON with a trailing newline.
+- `writeFileAtomicSync` (line 49): Writes to a temporary file in the same folder, then renames it over the real file.
+- `retryWhileBusy` (line 72): On Windows a rename or delete fails for a moment when another program has the file open (VS Code, Windows Defender, the search indexer): EPERM, EBUSY or EACCES.
+- `assertDirectoryExists` (line 91): Fail-fast directory existence check.
+- `assertFileExists` (line 102): Fail-fast file existence check.
+- `freeFileName` (line 120): filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ...
+- `makeTimestampForFilename` (line 134): The date and time now, written so it can be part of a file name.
+- `decodeBase64` (line 151): the bytes of base64 text.
+- `freeStamp` (line 159): base + a time stamp, with _2, _3 ...
 
 ## node/settingsRequests.mjs
 
@@ -527,8 +530,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `handleRequest` (line 162): DESCRIPTION Main HTTP router.
 - `handleDispatch` (line 208): DESCRIPTION Reads JSON request body, calls dispatchService(), and returns the result as JSON.
 - `readJsonBody` (line 268): DESCRIPTION Reads the entire request body and parses it as JSON.
-- `sendJson` (line 313): DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.
-- `sendCorsPreflight` (line 336): DESCRIPTION Responds to browser CORS preflight for POST /dispatch.
+- `sendJson` (line 316): DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.
+- `sendCorsPreflight` (line 339): DESCRIPTION Responds to browser CORS preflight for POST /dispatch.
 
 ## node/sketchpadService.mjs
 
@@ -548,7 +551,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `writePatternThumbnail` (line 199): TASK: writePatternThumbnail DESCRIPTION Writes a PNG thumbnail provided by the browser (200x200 since the category lists show pictures; any size is accepted).
 - `writeHelpFile` (line 279): TASK: writeHelpFile  (CREATE OR OVERWRITE) DESCRIPTION Writes Help HTML back to disk.
 - `writeGalleryPatternPng` (line 361): TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into:
-- `writePatternFromDrawRegistry` (line 543): TASK: writePatternFromDrawRegistry Payload: {
+- `writePatternFromDrawRegistry` (line 544): TASK: writePatternFromDrawRegistry Payload: {
 
 ## ui/archiveItem.js
 

@@ -9,8 +9,14 @@
 import fs from "fs";
 import path from "path";
 import { assertSimpleName, RequestError } from "./safePaths.mjs";
-import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, freeFileName } from "./serviceFileHelpers.mjs";
+import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, decodeBase64, freeFileName } from "./serviceFileHelpers.mjs";
 import { drawRegistryRoot, drawCategories, drawObjectDir } from "./drawRegistryPaths.mjs";
+
+
+/* assertNotManifest: refuses the name of the folder's own list, with or without ".json". */
+function assertNotManifest(name, label) {
+  if (/^manifest(\.json)?$/i.test(name)) throw new RequestError(label + " is the folder's list of saved settings: " + name);
+} // end assertNotManifest
 
 
 /* ===========================================================
@@ -33,6 +39,8 @@ export async function saveSecondaryObject(payload = {}) {
   assertSimpleName(name, "saveSecondaryObject: name");
   if (!jsonContent) throw new Error("saveSecondaryObject: payload (json) missing");
   if (!thumbBase64) throw new Error("saveSecondaryObject: thumbBase64 missing");
+  assertNotManifest(name.trim(), "saveSecondaryObject: name");
+  const thumbBytes = decodeBase64(thumbBase64, "saveSecondaryObject: thumbBase64");
 
   const registryRoot = drawRegistryRoot();
   const primaryDir   = drawObjectDir(primaryId);
@@ -43,6 +51,16 @@ export async function saveSecondaryObject(payload = {}) {
 
   if (isNewPrimaryId) {
     fs.mkdirSync(primaryDir, { recursive: true });
+  }
+
+  // Read the list before writing anything: a list that cannot be read is left alone, not replaced.
+  const manifestPath = path.join(primaryDir, "manifest.json");
+  let manifest = [];
+  if (fs.existsSync(manifestPath)) {
+    manifest = readJsonFileSync(manifestPath);
+    if (!Array.isArray(manifest)) {
+      throw new RequestError("saveSecondaryObject: " + primaryId + "/manifest.json is not a list; nothing was saved");
+    }
   }
 
   const imagesDir = path.join(primaryDir, "images");
@@ -58,18 +76,9 @@ export async function saveSecondaryObject(payload = {}) {
 
   const thumbFilename = "thumb_" + safeName + ".png";
   const thumbPath = path.join(imagesDir, thumbFilename);
-  writeFileAtomicSync(thumbPath, Buffer.from(thumbBase64, "base64"));
+  writeFileAtomicSync(thumbPath, thumbBytes);
 
   // Update Manifest
-  const manifestPath = path.join(primaryDir, "manifest.json");
-  let manifest = [];
-  if (fs.existsSync(manifestPath)) {
-    try {
-      manifest = readJsonFileSync(manifestPath);
-      if (!Array.isArray(manifest)) manifest = [];
-    } catch { manifest = []; }
-  }
-
   const entryIndex = manifest.findIndex(e => e.filename === safeName);
   const entry = {
     filename: safeName,
@@ -134,6 +143,7 @@ export async function archiveSecondaryObject(payload = {}) {
 
   assertSimpleName(primaryId, "archiveSecondaryObject: primaryId");
   assertSimpleName(filename, "archiveSecondaryObject: filename");
+  assertNotManifest(filename, "archiveSecondaryObject: filename");
 
   const primaryDir = drawObjectDir(primaryId);
   if (!primaryDir) throw new RequestError("archiveSecondaryObject: no Draw object " + primaryId);
@@ -179,6 +189,7 @@ export async function deleteSecondaryObject(payload = {}) {
 
   assertSimpleName(primaryId, "deleteSecondaryObject: primaryId");
   assertSimpleName(filename, "deleteSecondaryObject: filename");
+  assertNotManifest(filename, "deleteSecondaryObject: filename");
 
   const primaryDir = drawObjectDir(primaryId);
   if (!primaryDir) throw new RequestError("deleteSecondaryObject: no Draw object " + primaryId);

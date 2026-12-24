@@ -6,6 +6,7 @@
    Called by the dispatcher in sketchpadService.mjs.
    =========================================================== */
 
+import { RequestError } from "./safePaths.mjs";
 import fs from "fs";
 import path from "path";
 
@@ -144,3 +145,20 @@ export function makeTimestampForFilename() {
   return mm + dd + "_" + hh + min + ss;
 
 } // end makeTimestampForFilename
+
+
+/* decodeBase64: the bytes of base64 text. Text that is not base64 is refused, so no empty or broken file is written. */
+export function decodeBase64(text, label) {
+  const clean = String(text).replace(/\s+/g, "");
+  if (!/^[A-Za-z0-9+\/]+={0,2}$/.test(clean)) throw new RequestError(label + " is not base64");
+  return Buffer.from(clean, "base64");
+} // end decodeBase64
+
+
+/* freeStamp: base + a time stamp, with _2, _3 ... added while one of the files it would name is already there. */
+export function freeStamp(base, pathsFor) {
+  const stamped = base + makeTimestampForFilename();
+  let name = stamped;
+  for (let n = 2; pathsFor(name).some((file) => fs.existsSync(file)); n++) name = stamped + "_" + n;
+  return name;
+} // end freeStamp

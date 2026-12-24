@@ -270,8 +270,11 @@ function readJsonBody(req) {
     let raw = "";
     let size = 0;
 
+    // Decode across chunks: a character split between two of them stays one character.
+    req.setEncoding("utf8");
+
     req.on("data", (chunk) => {
-      size += chunk.length;
+      size += Buffer.byteLength(chunk);
       if (size > MAX_BODY_BYTES) {
         reject(new RequestError("Request body too large", 413));
         req.destroy();

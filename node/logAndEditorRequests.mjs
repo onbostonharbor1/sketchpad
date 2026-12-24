@@ -235,10 +235,14 @@ function launchDetached(cmd, args) {
 
     // On Windows, "code" is a .cmd file, which needs a shell. The file
     // name was validated above, and the command name is from a fixed list.
-    const child = spawn(cmd, args, {
+    // Through the Windows shell a name with a space (or &, ^, brackets) must be quoted or it is split.
+    const windows = process.platform === "win32";
+    const passed  = windows ? args.map((arg) => (/[\s&^()]/.test(arg) ? '"' + arg + '"' : arg)) : args;
+
+    const child = spawn(cmd, passed, {
       detached: true,
       stdio: "ignore",
-      shell: process.platform === "win32",
+      shell: windows,
       windowsHide: true
     });
 

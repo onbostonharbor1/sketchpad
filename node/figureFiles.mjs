@@ -72,7 +72,7 @@ export async function saveFigure(payload = {}) {
   const issues = checkFigureFormat(figure);
   if (issues.length) throw new RequestError("saveFigure: " + issues.slice(0, 8).join(", "));
   // Names Windows keeps for devices, and the category's own manifest, cannot be figure names.
-  const reserved = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|$)/i.test(name) || name.toLowerCase() === "manifest";
+  const reserved = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name) || name.toLowerCase() === "manifest";
   if (reserved) throw new RequestError("saveFigure: " + name + " is a name Windows keeps for itself");
 
   const figuresRoot = path.resolve("./" + root);

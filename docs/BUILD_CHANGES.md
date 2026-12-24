@@ -4,6 +4,17 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 550
+
+Freeze review fixes in the Node service.
+
+- Making a category that already exists no longer empties its list.
+- A saved setting cannot be named manifest; the list file cannot be deleted or archived; a list that cannot be read stops the save instead of being replaced.
+- Archive takes single files only, never manifest.json, and keeps the entry of another file that shares the base name.
+- Non-ASCII text in a large save is no longer damaged.
+- Two pattern saves in one second get different names; a picture that is not base64 is refused; a name with no letter or digit is refused; con.v2 is refused like con.
+- Open in editor quotes a file name with a space on Windows (not run: no Windows here).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 549
 
 - Draw has a Use in figure button under Undo and Redo. It starts a new figure holding the object with its settings, colour included. An object marked Do not use in Figures gets a notice instead.

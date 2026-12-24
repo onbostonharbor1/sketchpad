@@ -9,6 +9,9 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.md by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-23 · chatgpt/sketchpad-improvements · Build 550</h2>
+<p>Freeze review fixes in the Node service.</p>
+<ul><li>Making a category that already exists no longer empties its list.</li><li>A saved setting cannot be named manifest; the list file cannot be deleted or archived; a list that cannot be read stops the save instead of being replaced.</li><li>Archive takes single files only, never manifest.json, and keeps the entry of another file that shares the base name.</li><li>Non-ASCII text in a large save is no longer damaged.</li><li>Two pattern saves in one second get different names; a picture that is not base64 is refused; a name with no letter or digit is refused; con.v2 is refused like con.</li><li>Open in editor quotes a file name with a space on Windows (not run: no Windows here).</li></ul>
 <h2>2026-12-23 · chatgpt/sketchpad-improvements · Build 549</h2>
 <ul><li>Draw has a Use in figure button under Undo and Redo. It starts a new figure holding the object with its settings, colour included. An object marked Do not use in Figures gets a notice instead.</li></ul>
 <h2>2026-12-23 · chatgpt/sketchpad-improvements · Build 548</h2>

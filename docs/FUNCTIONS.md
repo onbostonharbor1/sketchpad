@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1325 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1328 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -37,10 +37,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `anySealed` | ui/figures/figureCentroid.js:168 | true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December). |
 | `apartPoints` | ui/figures/figureWeldModel.js:181 | / newlyApart(figure, apartBefore) apartPoints: the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what ne... |
 | `apartWedges` | draw/breakApart.js:94 | each wedge's rest handle (the middle of its outer side between node k and node k+1) and its bisector direction (from the centre through that handle, as a uni... |
-| `appendErrorLog` | node/logAndEditorRequests.mjs:270 | TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's |
+| `appendErrorLog` | node/logAndEditorRequests.mjs:274 | TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's |
 | `appendManifestEntry` | node/writerRequests.mjs:158 | Adds one entry to the end of a manifest (a JSON array). |
-| `appendStartupLog` | node/logAndEditorRequests.mjs:369 | TASK: appendStartupLog DESCRIPTION Appends one start-up time to today's start-up log, |
-| `appendTraceLog` | node/logAndEditorRequests.mjs:321 | TASK: appendTraceLog DESCRIPTION Appends debug-log lines (the Log checkbox, ui/debugLog.js) to |
+| `appendStartupLog` | node/logAndEditorRequests.mjs:373 | TASK: appendStartupLog DESCRIPTION Appends one start-up time to today's start-up log, |
+| `appendTraceLog` | node/logAndEditorRequests.mjs:325 | TASK: appendTraceLog DESCRIPTION Appends debug-log lines (the Log checkbox, ui/debugLog.js) to |
 | `appendWedges` | ui/figures/figureWedges.js:93 | adds the wedge layers on top of the drawing order, all within the caller's one undo step. |
 | `applyEditManifest` | ui/editManifestDialog.js:290 | sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild. |
 | `applyFilter` | ui/categories.js:316 | shows the items whose category and name hold the typed words, and the frames that keep any. |
@@ -64,7 +64,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `archiveItem` | ui/archiveItem.js:30 | Canonical call: await archiveItem({ payload: { manifestPath, filename }, |
 | `archivePatternsItem` | ui/patterns/patternsActions.js:64 | moves the pattern shown to its archive folder, after asking, and shows the next one. |
 | `archiveSecondary` | ui/draw/secondaryObjects.js:38 | Moves a secondary object to the archive folder. |
-| `archiveSecondaryObject` | node/secondaryRequests.mjs:131 | TASK: archiveSecondaryObject |
+| `archiveSecondaryObject` | node/secondaryRequests.mjs:140 | TASK: archiveSecondaryObject |
 | `archiveUtilitiesItem` | ui/utilities/utilitiesActions.js:53 | moves the utility shown to its archive folder, after asking. |
 | `arcPoints` | draw/drawEllipse.js:242 | PURPOSE: - Replaces the complex, multi-function legacy arc logic. |
 | `arcPoints` | draw/shapers.js:77 | n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down). |
@@ -78,9 +78,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `armStep` | ui/undo.js:145 | a copy taken as the mouse or a key goes down on the controls. |
 | `armUndo` | ui/figures/figureUndo.js:112 | a copy taken as the mouse or a key goes down on the layer's controls. |
 | `askSaveAs` | ui/figures/figureSaveDialog.js:61 | Shows the dialog and waits. |
-| `assertDirectoryExists` | node/serviceFileHelpers.mjs:90 | Fail-fast directory existence check. |
-| `assertFileExists` | node/serviceFileHelpers.mjs:101 | Fail-fast file existence check. |
+| `assertDirectoryExists` | node/serviceFileHelpers.mjs:91 | Fail-fast directory existence check. |
+| `assertFileExists` | node/serviceFileHelpers.mjs:102 | Fail-fast file existence check. |
 | `assertFileName` | node/figureFiles.mjs:45 | refuses a name that cannot be a file name on Windows (< > : " \| ? *, or a leading or trailing dot or space). |
+| `assertNotManifest` | node/secondaryRequests.mjs:17 | refuses the name of the folder's own list, with or without ".json". |
 | `assertSimpleName` | node/safePaths.mjs:53 | The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..". |
 | `asStored` | ui/draw/drawSweep.js:62 | Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians"). |
 | `astroidPoints` | draw/curves.js:88 | the four-cusped hypocycloid, x = cos^3 t, y = sin^3 t. |
@@ -115,7 +116,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `buildDrawParameterData` | ui/controls/builders/dataBuilder.js:11 | builds the list of control items for the active Draw registry object from its parameter schema; an empty list when no object is active. |
 | `buildEditManifestHtml` | ui/editManifestDialog.js:96 | buildEditManifestHtml - TABLE LAYOUT (REFINED) |
 | `buildEditorRegions` | ui/figures/figures.js:200 | the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js). |
-| `buildFigureScript` | node/createFigureService.mjs:167 | Generates the ES module source for a figure file. |
+| `buildFigureScript` | node/createFigureService.mjs:171 | Generates the ES module source for a figure file. |
 | `buildFullHelpHtmlDocument` | ui/helpEditor.js:30 | Builds a complete HTML document for saving. |
 | `buildGallerySubtabs` | ui/gallery/galleryNav.js:58 | the Gallery subtab bar: Ideabook, Patterns, Scripts. |
 | `buildHelpItem` | ui/help.js:161 | PURPOSE Build a Help menu item ("Help" or "Create Help") using a recursive manifest tree. |
@@ -232,12 +233,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `crc32` | ui/figures/figureImage.js:255 | the checksum PNG chunks carry. |
 | `createArms` | draw/drawRegular.js:67 | the points along each line (the arms that get stitched), each trimmed by the truncate and shorten settings. |
 | `createEmptyFigure` | ui/figures/figureModel.js:119 | A new, empty figure. |
-| `createFigure` | node/createFigureService.mjs:33 | writes a new figure file from a figure name, a category (made if new) and its objects. |
+| `createFigure` | node/createFigureService.mjs:34 | writes a new figure file from a figure name, a category (made if new) and its objects. |
 | `createGalleryPatternPng` | ui/draw/drawExport.js:53 | UI worker for "Create PNG" (Draw tab). |
 | `createLinesFromNodesMiddle` | draw/drawRegular.js:78 | a line from the middle to each node: the spokes of a star. |
 | `createLinesFromNodesOuter` | draw/drawRegular.js:87 | a line from each node to the next, round the ring: the sides of a polygon. |
 | `createMenuItem` | ui/menuManager.js:77 | one menu item. |
-| `createNewCategory` | node/createFigureService.mjs:121 | Branch B — executed before Branch A when isNewCategory is true. |
+| `createNewCategory` | node/createFigureService.mjs:125 | Branch B — executed before Branch A when isNewCategory is true. |
 | `createNodes` | draw/createNodes.js:30 | the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter. |
 | `createOrJoinWeld` | ui/figures/figureWeldModel.js:67 | Joins the two points into one weld group, merging their groups if each already had one. |
 | `createParabs` | draw/drawRegular.js:104 | Creates an array of parabolas by stitching together corresponding arms from two arrays. |
@@ -262,6 +263,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `debugLogOn` | ui/debugLog.js:27 | check whether the session is collecting diagnostics. |
 | `declaredElement` | ui/uiUtilities.js:38 | the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ... |
 | `declaresWhole` | ui/figures/figureWeldMove.js:791 | the object has its own rule in WHOLE_RULE. |
+| `decodeBase64` | node/serviceFileHelpers.mjs:151 | the bytes of base64 text. |
 | `decodeEntities` | node/homeListRequests.mjs:74 | the few HTML entities a title is likely to hold. |
 | `deflectPoint` | draw/drawUtilities.js:692 | the point distance away from origin in the direction angle (radians). |
 | `deleteActiveSecondaryObject` | ui/draw/drawActions.js:302 | deletes the open saved-settings object for good, after asking: its file, picture and list entry. |
@@ -269,7 +271,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `deleteLogFiles` | node/logAndEditorRequests.mjs:92 | TASK: deleteLogFiles (9 December 2026) Deletes log files the person has agreed to delete (Show Logs offers the ones older than Settings > Housekeeping > Keep... |
 | `deletePoint` | ui/figures/figurePoints.js:344 | Removes the point. |
 | `deleteSecondary` | ui/draw/secondaryObjects.js:55 | Deletes a secondary object for good: its file, its picture and its manifest entry (no archive copy). |
-| `deleteSecondaryObject` | node/secondaryRequests.mjs:176 | TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_<name>.png) and its manifest e... |
+| `deleteSecondaryObject` | node/secondaryRequests.mjs:186 | TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_<name>.png) and its manifest e... |
 | `deleteSelected` | ui/figures/figurePointer.js:540 | Delete on a selected green point or weld. |
 | `deleteTab` | ui/draw/drawNav.js:183 | closes an object's subtab and shows its neighbour. |
 | `densityControls` | draw/densityPlot.js:285 | The controls every density script has: k, size, how many samples, how the counts become colours, and whether to show the curve itself. |
@@ -460,7 +462,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `frameSlideAt` | ui/figures/figureFrameSlide.js:68 | resolve the frame slide constraint for a handle at the proposed position. |
 | `frameValues` | ui/draw/drawAnimate.js:64 | count values from "from" to "to", one per frame, each on one of the slider's steps (def: { min, max, step }) and inside its range. |
 | `frameWeld` | ui/figures/figureFrameSlide.js:41 | The point on handle h of the layer, and the member of its weld that sits on a frame, when there is one. |
-| `freeFileName` | node/serviceFileHelpers.mjs:119 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
+| `freeFileName` | node/serviceFileHelpers.mjs:120 | filename if dir has no file of that name; otherwise the first free one of name_v2.ext, name_v3.ext, ... |
+| `freeStamp` | node/serviceFileHelpers.mjs:159 | base + a time stamp, with _2, _3 ... |
 | `freshBoxAt` | ui/figures/figureCentroid.js:263 | the fresh template whose box outline is within reach of (x, y), or null. |
 | `freshBoxes` | ui/figures/figureCentroid.js:243 | the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels. |
 | `galleryThumb` | ui/thumbnailSettings.js:115 | where a gallery item's thumbnail picture is. |
@@ -494,8 +497,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `getMidpointSet` | classes/overlayClass.js:127 | Returns the predefined midpoint array for a given circle count. |
 | `getPatternsCaptionMenuItems` | ui/patterns/patternsCommands.js:106 | the caption menu for a pattern (Help, Show Script, Script history, Edit Manifest, Archive ...). |
 | `getPreviousIndex` | draw/drawUtilities.js:738 | the index before i in a ring of length items (0 wraps to the last). |
-| `getPrimaryObjectsWithSecondaries` | node/secondaryRequests.mjs:239 | TASK: getPrimaryObjectsWithSecondaries |
-| `getSecondaryManifest` | node/secondaryRequests.mjs:212 | TASK: getSecondaryManifest |
+| `getPrimaryObjectsWithSecondaries` | node/secondaryRequests.mjs:250 | TASK: getPrimaryObjectsWithSecondaries |
+| `getSecondaryManifest` | node/secondaryRequests.mjs:223 | TASK: getSecondaryManifest |
 | `getTinyMceConfig` | ui/helpEditor.js:63 | Returns a TinyMCE init config object. |
 | `getUtilitiesCache` | ui/utilities/utilities.js:67 | the Tools and Lab lists, each as { category: [entries] }. |
 | `getUtilitiesCaptionMenuItems` | ui/utilities/utilitiesCommands.js:149 | the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...). |
@@ -671,7 +674,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `makeShowScriptItem` | ui/menuCmds.js:72 | Returns a Show Script menu item. |
 | `makeThumbnail` | ui/thumbnailMaker.js:59 | draws one target and writes its picture. |
 | `makeThumbnailItem` | ui/menuCmds.js:115 | Returns a Create Thumbnail menu item. |
-| `makeTimestampForFilename` | node/serviceFileHelpers.mjs:133 | The date and time now, written so it can be part of a file name. |
+| `makeTimestampForFilename` | node/serviceFileHelpers.mjs:134 | The date and time now, written so it can be part of a file name. |
 | `makeWedges` | ui/figures/figureWedges.js:47 | the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed container per node of each copy. |
 | `manifestNodeToJsTreeNode` | ui/helpTree.js:121 | Recursive converter from manifest subtree to a jsTree node. |
 | `manifestRoots` | node/safePaths.mjs:33 | the absolute paths of the folders that may hold manifests. |
@@ -853,7 +856,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `readErrorStates` | ui/errorChecklist.js:102 | every error from every error log the service lists, read oldest first, with its state (errorStates). |
 | `readJson` | node/maintain_manifests.mjs:458 | Synchronously reads and parses a JSON file. |
 | `readJsonBody` | node/sketchpadServer.mjs:268 | DESCRIPTION Reads the entire request body and parses it as JSON. |
-| `readJsonFileSync` | node/serviceFileHelpers.mjs:23 | Reads and parses a JSON file. |
+| `readJsonFileSync` | node/serviceFileHelpers.mjs:24 | Reads and parses a JSON file. |
 | `readJsonQuietly` | node/libraryIndex.mjs:65 | a JSON file's contents, or the fallback if it is missing or unreadable (a broken notes file must not break a list). |
 | `readLogFile` | node/logAndEditorRequests.mjs:124 | TASK: readLogFile DESCRIPTION Reads one logfile from ./utilities/logfiles and returns text. |
 | `readNotesBody` | ui/home/homeNotes.js:30 | the inner HTML of the notes page's body, or null if the file cannot be read. |
@@ -862,7 +865,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `readRecent` | ui/categories.js:337 | the ids kept for a list, newest first; none when nothing is kept or storage is off. |
 | `readRows` | node/makeHelpTips.mjs:20 | the table rows of docs/FUNCTIONS.md as { name, where, what }. |
 | `readScriptHistoryVersion` | node/scriptHistoryRequests.mjs:119 | TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text } |
-| `readSecondaryObject` | node/secondaryRequests.mjs:277 | TASK: readSecondaryObject |
+| `readSecondaryObject` | node/secondaryRequests.mjs:288 | TASK: readSecondaryObject |
 | `readSettings` | node/settingsRequests.mjs:28 | the file's contents, or {} if there is none. |
 | `rebuildAllManifests` | ui/rebuildSync.js:45 | The complete rebuild (Barry's rule): after anything changes a manifest -- Edit Manifest, Archive, saving a figure, Create Pattern, Create Gallery PNG -- the ... |
 | `rebuildControls` | ui/controls/rendering/rebuild.js:33 | CONTROL PANEL REBUILD TRIGGER PURPOSE: Provides a self-contained rebuild mechanism for dynamic |
@@ -951,7 +954,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `restoreTab` | ui/setUI.js:109 | Lifecycle: Restore & Init |
 | `restoreTrial` | ui/figures/figureWeldMove.js:951 | puts the figure back as trialState took it, before the next way of joining is tried. |
 | `restoreUtilityTab` | ui/utilities/utilities.js:154 | shows the Utilities tab again as it was left. |
-| `retryWhileBusy` | node/serviceFileHelpers.mjs:71 | On Windows a rename or delete fails for a moment when another program has the file open (VS Code, Windows Defender, the search indexer): EPERM, EBUSY or EACCES. |
+| `retryWhileBusy` | node/serviceFileHelpers.mjs:72 | On Windows a rename or delete fails for a moment when another program has the file open (VS Code, Windows Defender, the search indexer): EPERM, EBUSY or EACCES. |
 | `reversed` | draw/shapers.js:89 | the same points in the opposite order. |
 | `rgbToHex` | draw/color.js:47 | RGB → hex helper |
 | `rideDelta` | ui/figures/figureWeldMove.js:428 | the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize. |
@@ -992,7 +995,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `saveMacro` | ui/settings.js:255 | changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file. |
 | `saveNailImage` | ui/figures/figureImage.js:288 | downloads the picture as <figure name>.png. |
 | `saveSecondary` | ui/draw/secondaryObjects.js:20 | Persists a secondary object configuration + thumbnail. |
-| `saveSecondaryObject` | node/secondaryRequests.mjs:26 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject... |
+| `saveSecondaryObject` | node/secondaryRequests.mjs:32 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject... |
 | `saveThumbnailAfterRun` | ui/thumbnailAuto.js:94 | Called just after a script was run and drawn for viewing. |
 | `saveThumbnailSettings` | ui/thumbnailSettings.js:60 | keeps the thumbnail settings in the browser (on or off, size). |
 | `saysNothing` | ui/controls/builders/conventions.js:125 | true when a control gives no widget of its own, so the table may fill it. |
@@ -1007,8 +1010,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `seededRandom` | draw/voronoiCells.js:37 | A function giving a new number from 0 up to 1 on each call, the same run of numbers for the same seed (the "mulberry32" routine). |
 | `selectLayer` | ui/figures/figureLayers.js:489 | Makes a layer active (a click on its number in the strip). |
 | `selectPoint` | ui/figures/figurePointer.js:575 | selects a green point or weld and says so in the caption. |
-| `sendCorsPreflight` | node/sketchpadServer.mjs:336 | DESCRIPTION Responds to browser CORS preflight for POST /dispatch. |
-| `sendJson` | node/sketchpadServer.mjs:313 | DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access. |
+| `sendCorsPreflight` | node/sketchpadServer.mjs:339 | DESCRIPTION Responds to browser CORS preflight for POST /dispatch. |
+| `sendJson` | node/sketchpadServer.mjs:316 | DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access. |
 | `sendSave` | ui/figures/figuresSave.js:167 | writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service. |
 | `setAccordionControl` | ui/controls/widgets/accordionWidget.js:16 | an accordion (sections that open and close) holding buttons or items, for one control. |
 | `setActiveItem` | ui/categories.js:423 | Marks the clicked item as active within the rendered frame. |
@@ -1221,7 +1224,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `toolRow` | ui/toolKeys.js:60 | a row holding the keys. |
 | `topicNode` | ui/home/homeHelp.js:76 | one page in the tree. |
 | `topicsOf` | ui/home/homeHelp.js:82 | the topics of one help folder, A to Z by title. |
-| `toSafeName` | node/createFigureService.mjs:250 | Helpers |
+| `toSafeName` | node/createFigureService.mjs:254 | Helpers |
 | `transformFromLinear` | draw/drawTransform.js:255 | a transform from the four numbers. |
 | `transformProblems` | ui/figures/figureModel.js:395 | what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone. |
 | `translated` | draw/shapers.js:122 | every point moved by dx, dy. |
@@ -1317,12 +1320,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `writeChecklist` | node/homeListRequests.mjs:29 | the request (see the header above). |
 | `writeFigureThumbnail` | ui/figures/figuresSave.js:244 | After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE. |
 | `writeFile` | ui/settings.js:267 | the changed settings, grouped as on the page, to utilities/settings.json. |
-| `writeFileAtomicSync` | node/serviceFileHelpers.mjs:48 | Writes to a temporary file in the same folder, then renames it over the real file. |
+| `writeFileAtomicSync` | node/serviceFileHelpers.mjs:49 | Writes to a temporary file in the same folder, then renames it over the real file. |
 | `writeGalleryPatternPng` | node/writerRequests.mjs:361 | TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into: |
 | `writeHelpFile` | node/writerRequests.mjs:279 | TASK: writeHelpFile  (CREATE OR OVERWRITE) DESCRIPTION Writes Help HTML back to disk. |
-| `writeJsonFileSync` | node/serviceFileHelpers.mjs:33 | Writes formatted JSON with a trailing newline. |
+| `writeJsonFileSync` | node/serviceFileHelpers.mjs:34 | Writes formatted JSON with a trailing newline. |
 | `writeJsonIfChanged` | node/maintain_manifests.mjs:418 | Alphabetizes and stringifies JSON data. |
-| `writePatternFromDrawRegistry` | node/writerRequests.mjs:543 | TASK: writePatternFromDrawRegistry Payload: { |
+| `writePatternFromDrawRegistry` | node/writerRequests.mjs:544 | TASK: writePatternFromDrawRegistry Payload: { |
 | `writePatternThumbnail` | node/writerRequests.mjs:199 | TASK: writePatternThumbnail DESCRIPTION Writes a PNG thumbnail provided by the browser (200x200 since the category lists show pictures; any size is accepted). |
 | `writeSettings` | node/settingsRequests.mjs:35 | replaces the file with the settings given (groups of key: value). |
 | `writeTargets` | ui/figures/figureWeldMove.js:170 | THE ONLY place a handle is written. |

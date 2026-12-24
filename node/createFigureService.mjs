@@ -21,6 +21,7 @@
      { status: "error", message: "..." }
    ============================================================ */
 
+import { RequestError } from "./safePaths.mjs";
 import fs   from "fs";
 import path from "path";
 import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, assertDirectoryExists, assertFileExists } from "./serviceFileHelpers.mjs";
@@ -52,6 +53,9 @@ export async function createFigure(payload = {}) {
     const categoryDirName = toSafeName(category);
     const figureBaseName  = toSafeName(figureName);
     const figureFilename  = figureBaseName + ".js";
+    if (!categoryDirName || !figureBaseName) {
+      throw new RequestError("createFigure: a name needs at least one letter or digit");
+    }
 
     // -- Branch B: new category ------------------------------------
     if (isNewCategory) {
@@ -139,9 +143,9 @@ async function createNewCategory(figuresRoot, categoryName, categoryDirName) {
     writeJsonFileSync(registryPath, registry);
   }
 
-  // 3. Write empty manifest.json
+  // 3. Write an empty manifest.json; a category that exists keeps the one it has.
   const manifestPath = path.join(categoryDir, "manifest.json");
-  writeJsonFileSync(manifestPath, []);
+  if (!fs.existsSync(manifestPath)) writeJsonFileSync(manifestPath, []);
 
   // 4. Create help directory mirror
   const helpDir = path.resolve(path.join("./help", "figures", categoryDirName));

@@ -19,7 +19,7 @@ import fs from "fs";
 import path from "path";
 import { RequestError, assertSimpleName, isInside } from "./safePaths.mjs";
 import { assertFileName } from "./figureFiles.mjs";
-import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, assertDirectoryExists, assertFileExists, makeTimestampForFilename } from "./serviceFileHelpers.mjs";
+import { readJsonFileSync, writeJsonFileSync, writeFileAtomicSync, assertDirectoryExists, assertFileExists, decodeBase64, freeStamp } from "./serviceFileHelpers.mjs";
 
 /* -----------------------------------------------------------
    prepareCategoryFolder(rootDir, category, who)
@@ -241,7 +241,7 @@ export async function writePatternThumbnail(payload = {}) {
   const outName = "thumb_" + filename + ".png";
   const outPath = path.join(imagesDir, outName);
 
-  const buf = Buffer.from(pngBase64, "base64");
+  const buf = decodeBase64(pngBase64, "writePatternThumbnail: pngBase64");
   writeFileAtomicSync(outPath, buf);
 
   assertFileExists(outPath, "writePatternThumbnail: write failed: " + outPath);
@@ -380,8 +380,9 @@ export async function writeGalleryPatternPng(payload = {}) {
   const { categoryDir, imagesDir, manifestPath } = prepareCategoryFolder(
     path.join(path.resolve("./gallery"), "Patterns"), category, "writeGalleryPatternPng");
 
-  const stamp = makeTimestampForFilename();
-  const base  = String(idName).trim() + stamp;
+  const png   = decodeBase64(pngBase64, "writeGalleryPatternPng: pngBase64");
+  const thumb = decodeBase64(thumbBase64, "writeGalleryPatternPng: thumbBase64");
+  const base  = freeStamp(String(idName).trim(), (n) => [path.join(categoryDir, n + ".png")]);
 
   const pngName   = base + ".png";
   const thumbName = "thumb_" + base + ".png";
@@ -389,10 +390,10 @@ export async function writeGalleryPatternPng(payload = {}) {
   const pngPath   = path.join(categoryDir, pngName);
   const thumbPath = path.join(imagesDir, thumbName);
 
-  writeFileAtomicSync(pngPath, Buffer.from(pngBase64, "base64"));
+  writeFileAtomicSync(pngPath, png);
   assertFileExists(pngPath, "writeGalleryPatternPng: write failed: " + pngPath);
 
-  writeFileAtomicSync(thumbPath, Buffer.from(thumbBase64, "base64"));
+  writeFileAtomicSync(thumbPath, thumb);
   assertFileExists(thumbPath, "writeGalleryPatternPng: write failed: " + thumbPath);
 
   const entryPath = category + "/" + pngName;
@@ -408,7 +409,7 @@ export async function writeGalleryPatternPng(payload = {}) {
     status: "ok",
     category,
     idName,
-    stamp,
+    stamp: base.slice(String(idName).trim().length),
     filenameBase: base,
     pngPath,
     thumbPath,
@@ -564,8 +565,8 @@ export async function writePatternFromDrawRegistry(payload = {}) {
   const { categoryDir, imagesDir, manifestPath } = prepareCategoryFolder(
     path.resolve("./patterns"), category, "writePatternFromDrawRegistry");
 
-  const stamp = makeTimestampForFilename();
-  const base  = String(idName).trim() + stamp;
+  const thumb = decodeBase64(thumbBase64, "writePatternFromDrawRegistry: thumbBase64");
+  const base  = freeStamp(String(idName).trim(), (n) => [path.join(categoryDir, n + ".js")]);
 
   const jsName    = base + ".js";
   const thumbName = "thumb_" + base + ".png";
@@ -576,7 +577,7 @@ export async function writePatternFromDrawRegistry(payload = {}) {
   writeFileAtomicSync(scriptPath, scriptText, "utf8");
   assertFileExists(scriptPath, "writePatternFromDrawRegistry: write failed: " + scriptPath);
 
-  writeFileAtomicSync(thumbPath, Buffer.from(thumbBase64, "base64"));
+  writeFileAtomicSync(thumbPath, thumb);
   assertFileExists(thumbPath, "writePatternFromDrawRegistry: write failed: " + thumbPath);
 
   const manifestIndexAdded = appendManifestEntry(manifestPath, {
@@ -591,7 +592,7 @@ export async function writePatternFromDrawRegistry(payload = {}) {
     status: "ok",
     category,
     idName,
-    stamp,
+    stamp: base.slice(String(idName).trim().length),
     filenameBase: base,
     scriptPath,
     thumbPath,
