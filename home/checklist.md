@@ -2,20 +2,13 @@
 
 ## Changes to check: controls
 
-- [ ] **Controls tabs**: Draw, Figures and Gallery scripts show Standard, Shape and Vary. Standard keeps the same order, greyed where there is no such setting. (CT1)
-- [ ] **Control macros**: Move X, Move Y, Scale and Rotate are now in Control Macro Defaults. (CT2)
 
 ## Changes to check: break apart and wedges
 
-- [ ] **Break apart** of a Circular Parabola leaves the whole wedge family chosen. (BA8)
-- [ ] **Bisectors** move, turn and size with the whole wedge family. (BA9)
-- [ ] **Spread all** shows for one wedge or the family, and is greyed for a wedge taken out of its group. (BA10)
+- [x] **Bisectors** move, turn and size with the whole wedge family. (BA9)
 
 ## Changes to check: the look
 
-- [ ] **One-line sliders**: arrows and limits show when the pointer is on the row. (LK3)
-- [ ] **Flat buttons**: the "v" is now "⋯", and the layer marks are drawn pictures. (LK4)
-- [ ] **Canvas**: white round it, and −, +, Fit are faint until the pointer is on them. (LK6)
 
 ## Version 1.2
 
@@ -23,8 +16,8 @@
 - [ ] **Pursuit**: Finish bringing into the draw registry: Pursuit (temp) is in Draw; the pursuit engine in the Ideabook scripts (pursuitEngine.js) is still to become a draw function. (S7)
 - [ ] **Chords in Ellipse**: Taper smooth, Spacing and Closest at were deleted on 21 December. If the inner curve still shows facets, crowd the chords locally opposite the start point (Rotation moves that place): one setting for how tight, one for how far it takes to return to normal, and the count does not change. (S32)
 - [ ] **Picture frames**: test out and create system for creating them. This is probably a new tab within utility.
-- [ ] **Bug wedges**: after a wedge family has been moved, Rotate and Scale still work about the original centre, not the family's new one. (BA11)
-- [ ] **Bug Circular Parabola**: Break apart a Circular Parabola, right-click one wedge's number and choose Leave family. Change that wedge's Steps: the others do not change, and changing theirs does not change it. Ctrl+Z puts it back in the family. Leave family is greyed for a wedge already on its own. (FAM1)
+- [x] **Bug wedges**: after a wedge family has been moved, Rotate and Scale still work about the original centre, not the family's new one. (BA11)
+- [x] **Bug Circular Parabola**: Break apart a Circular Parabola, right-click one wedge's number and choose Leave family. Change that wedge's Steps: the others do not change, and changing theirs does not change it. Ctrl+Z puts it back in the family. Leave family is greyed for a wedge already on its own. (FAM1)
 
 ## Parametrics
 
@@ -36,7 +29,7 @@
 ## Other version 1.2 chnanges
 
 - [ ] Chained point counts: a group of counts where changing one changes all, held to the narrowest range. (TP9)
-- [ ] Look at an Inverse Star's guide and rigid switches, and at the shared macro defaults and overrides, and say whether the background kinds offered are the ones you want.
+- [x] Look at an Inverse Star's guide and rigid switches, and at the shared macro defaults and overrides, and say whether the background kinds offered are the ones you want.
 - [ ] Decide whether to have group macros, and how a member's own setting works inside a group. Keep the guide kind separate from the group type. (VB3)
 - [ ] Discuss whether reflecting a wedge is useful. No reflect command is planned until then. (BA6)
 
