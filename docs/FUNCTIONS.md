@@ -1039,7 +1039,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setCurrentList` | ui/utilities/utilitiesState.js:55 | records the list being stepped through. |
 | `setDebugLog` | ui/debugLog.js:32 | enable or disable diagnostic collection for this session. |
 | `setDefaultControl` | ui/controls/widgets/textWidget.js:9 | a text box (or the input type the control names), the control used when no other fits. |
-| `setDrawAction` | ui/draw/drawCommands.js:297 | the Undo and Redo keys and Use in figure for the open object; none on Categories. |
+| `setDrawAction` | ui/draw/drawCommands.js:297 | the Undo and Redo keys, Sweep and Use in figure for the open object; none on Categories. |
 | `setDrawCaption` | ui/draw/drawCommands.js:163 | Builds the full caption bar for a draw object tab. |
 | `setDrawObjectNote` | node/drawNotesRequests.mjs:33 | the request (see the header). |
 | `setDrawSketchpad` | ui/draw/drawRunner.js:145 | makes the item's subtab active and draws it. |
@@ -1254,7 +1254,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `updateSecondariesDiscovery` | ui/draw/drawNav.js:331 | asks the service which objects have saved settings, so their category entries can say so. |
 | `upgradeFigureV1` | ui/figures/figureModel.js:310 | Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one. |
 | `upgradeOldStitch` | draw/ringShared.js:55 | an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked. |
-| `useInFigure` | ui/draw/drawCommands.js:315 | opens Figures with a new figure holding a copy of the open object and its settings. |
+| `useInFigure` | ui/draw/drawCommands.js:318 | opens Figures with a new figure holding a copy of the open object and its settings. |
 | `validateEditManifestSpec` | ui/editManifestDialog.js:71 | checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not. |
 | `validateItems` | ui/menuManager.js:53 | checks that each menu item has a label and an onClick, and throws if not. |
 | `validateLinkMode` | classes/linkedCircles.js:164 | Ensures mode is one of the three supported strings. |

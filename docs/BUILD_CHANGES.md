@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 554
+
+- Draw has a Sweep button under Undo and Redo. It opens the same panel as Draw Commands > Sweep a setting.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 553
 
 - A pencil key in the Figures tool row: press on the canvas and drag to draw a Line there. An end on a handle is welded to it. One Line per press of the key; Esc cancels; one Undo takes out the Line and its welds.

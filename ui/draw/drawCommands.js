@@ -293,7 +293,7 @@ export function clearDrawCaption() {
    active subtab holds an object. (The parameter controls are put
    into #action by the draw object's own render.)
    ============================================================ */
-/* setDrawAction: the Undo and Redo keys and Use in figure for the open object; none on Categories. */
+/* setDrawAction: the Undo and Redo keys, Sweep and Use in figure for the open object; none on Categories. */
 export function setDrawAction() {
   if (document.getElementById("drawToolRow")) return;
   const info = uiState.draw.tabs[uiState.draw.activeSubtab];
@@ -306,6 +306,9 @@ export function setDrawAction() {
     toolKey("drawRedoKey", "redo", "Redo", "Redo (Ctrl+Y)", () => redoDraw(uiState.draw.activeSubtab))
   ]));
 
+  buttonDiv.appendChild(wordKey("drawSweepButton", "Sweep",
+                                "Small pictures of the object across a range of one or two settings; click one to use it",
+                                () => openSweepPanel()));
   buttonDiv.appendChild(wordKey("drawUseInFigureButton", "Use in figure",
                                 "Starts a new figure holding this object with its settings", useInFigure));
 } // end setDrawAction

@@ -758,8 +758,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `setDrawCaption` (line 163): Builds the full caption bar for a draw object tab.
 - `getDrawCaptionMenuItems` (line 195): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
 - `clearDrawCaption` (line 283): empties the caption bar.
-- `setDrawAction` (line 297): the Undo and Redo keys and Use in figure for the open object; none on Categories.
-- `useInFigure` (line 315): opens Figures with a new figure holding a copy of the open object and its settings.
+- `setDrawAction` (line 297): the Undo and Redo keys, Sweep and Use in figure for the open object; none on Categories.
+- `useInFigure` (line 318): opens Figures with a new figure holding a copy of the open object and its settings.
 
 ## ui/draw/drawExport.js
 
