@@ -56,8 +56,7 @@ import { layoutCanvasView } from "/ui/canvasView.js";
 import { setFiguresCaption }   from "./figuresCommands.js";
 import { hostOf, kindOf, leaveUtilitiesEditor } from "./figureHost.js";
 import {
-  insertLayer,
-  setLayerVisible
+  insertLayer
 }                             from "./figureLayers.js";
 import { redrawFigure }      from "./figureDraw.js";
 import { renderLayerPanel }  from "./figureLayerPanel.js";
@@ -247,27 +246,13 @@ function addCaptionTools(tabId) {
   caption.insertBefore(mid, btnRow);
   ensureWeldNotice();               // the notes' place, its size fixed so a note never moves the canvas
 
-  // ---- right: active layer name and Show checkbox ----------------
+  // ---- right: active layer name (the row's eye shows and hides it) ----
   const info = document.createElement("span");
   info.style.cssText = "display:inline-flex; align-items:center; gap:8px; margin-right:10px;";
 
   const label = document.createElement("span");
   label.id = "figureLayerLabel";       // filled by updateLayerInfo() in figureLayerPanel.js
   info.appendChild(label);
-
-  const showLabel = document.createElement("label");
-  showLabel.style.cssText = "display:inline-flex; align-items:center; gap:3px; margin:0;";
-  showLabel.title = "Show or hide the active layer while editing. Hidden stitch layers still contribute nails when included in output.";
-  const box = document.createElement("input");
-  box.type = "checkbox";
-  box.id   = "figureLayerShow";
-  box.onchange = () => {
-    const fig = uiState.figures.tabs[tabId]?.figure;
-    if (fig && fig.activeLayer >= 0) setLayerVisible(tabId, fig.activeLayer, box.checked);
-  };
-  showLabel.appendChild(box);
-  showLabel.appendChild(document.createTextNode("Show"));
-  info.appendChild(showLabel);
 
   btnRow.insertBefore(info, btnRow.firstChild);
 

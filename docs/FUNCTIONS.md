@@ -20,7 +20,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `activateWithReport` | ui/setUI.js:192 | switches to a tab through runSetUI, timed; a failure is reported with the stage that was running and thrown on. |
 | `addAnchoredPoint` | ui/figures/figurePoints.js:279 | keep an arm fraction so the point follows changes to the arm. |
 | `addBoxPoint` | ui/figures/figurePoints.js:301 | a point on a container's box (C-weld). |
-| `addCaptionTools` | ui/figures/figuresNav.js:202 | Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button). |
+| `addCaptionTools` | ui/figures/figuresNav.js:201 | Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button). |
 | `addCategory` | node/figureFiles.mjs:132 | The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it. |
 | `addCells` | ui/figures/figureInsertPanel.js:79 | one picture button per object into grid, each picture size pixels square. |
 | `addChecklistLine` | ui/home/homeChecklist.js:75 | a copy of lines with "- [ ] text" added as the last item of the "Added Items" section. |
@@ -206,7 +206,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `closeNotesOverlay` | ui/overlay.js:272 | Tears the notes popup down exactly as its close (x) button does. |
 | `closeOverlay` | ui/overlay.js:129 | hides the help overlay. |
 | `closePairs` | draw/shapers.js:419 | every pair of points closer together than minDist, as [i, j] with i less than j. |
-| `closeTab` | ui/figures/figuresNav.js:531 | Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab. |
+| `closeTab` | ui/figures/figuresNav.js:516 | Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab. |
 | `collect` | ui/figures/figureImage.js:237 | a nested template uses the same composed canvas coordinates as the nails. |
 | `collectArms` | draw/infrastructure.js:100 | runs drawIt() with nothing drawn and returns the arms its builders recorded. |
 | `collectRegistryEntries` | ui/draw/drawCategories.js:48 | every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }. |
@@ -433,7 +433,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `figureKey` | ui/figures/figureMagic.js:127 | A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose... |
 | `figureShowing` | ui/notice.js:30 | true when Figures is the tab and a figure (not Categories) is showing. |
 | `figuresPanelHtml` | ui/figures/figuresCommands.js:117 | the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure... |
-| `figureTabLabel` | ui/figures/figuresNav.js:359 | the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has... |
+| `figureTabLabel` | ui/figures/figuresNav.js:344 | the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has... |
 | `figureThumb` | ui/thumbnailSettings.js:120 | where a figure's thumbnail picture is. |
 | `fillCategories` | ui/figures/figureSaveDialog.js:90 | the category list, its New category... |
 | `fillMenu` | ui/menuManager.js:161 | the items (headings, items, pull-offs) into a menu element. |
@@ -787,7 +787,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openInsertPanel` | ui/figures/figureInsertPanel.js:38 | the Insert an object side panel: a picture of every object, click to insert. |
 | `openLayerMenu` | ui/figures/figureLayerMenu.js:228 | opens the layer menu at anchor. |
 | `openNailPreview` | ui/figures/figureNailPreview.js:254 | collects the figure's nails and shows them under the ruler. |
-| `openNewFigureTab` | ui/figures/figuresNav.js:501 | Creates an empty, unnamed figure in a new subtab and shows it. |
+| `openNewFigureTab` | ui/figures/figuresNav.js:486 | Creates an empty, unnamed figure in a new subtab and shows it. |
 | `openOverlay` | ui/overlay.js:124 | Panel-style overlay open/close: the same help panel, given html as it is |
 | `openRegistryKey` | ui/draw/drawCommands.js:37 | the registry key of the object open in Draw, or null. |
 | `openSavedFigure` | ui/figures/figuresSave.js:283 | Reads the file, makes a new figure subtab for it and rebuilds the live objects. |
@@ -942,7 +942,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderPattern` | draw/drawEllipse.js:29 | INTERNAL EXECUTION ENGINE Consolidated logic for drawing patterns within a set of nodes. |
 | `renderPatternThumbGrid` | ui/patterns/patternsDisplay.js:37 | the pictures of one Patterns category. |
 | `renderRecent` | ui/categories.js:303 | the Recent heading and the cards of the items, in the left column (area is #recent). |
-| `renderSubtabs` | ui/figures/figuresNav.js:109 | Rebuilds the whole bar from uiState.figures.tabs. |
+| `renderSubtabs` | ui/figures/figuresNav.js:108 | Rebuilds the whole bar from uiState.figures.tabs. |
 | `renderTarget` | ui/thumbnailMaker.js:218 | Draws the target on the shared canvas and returns the canvas, or null when the target is skipped. |
 | `renderTemplateGuides` | ui/draw/drawRunner.js:111 | Renders the dashed templateing for the active drawing's primary arm. |
 | `renderThumbnailGrid` | ui/thumbnails.js:22 | a grid of pictures in a region, each running onClick when clicked. |
@@ -1065,7 +1065,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setFiguresCaption` | ui/figures/figuresCommands.js:294 | title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit... |
 | `setFiguresRegistry` | ui/figures/figuresState.js:54 | Setters |
 | `setFiguresSketchpad` | ui/figures/figures.js:381 | Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there. |
-| `setFiguresSubtabs` | ui/figures/figuresNav.js:86 | Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs. |
+| `setFiguresSubtabs` | ui/figures/figuresNav.js:85 | Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs. |
 | `setFiguresText` | ui/figures/figures.js:373 | The #text region holds the category list. |
 | `setGalleryCaption` | ui/gallery/galleryCommands.js:58 | the caption for the item shown: its category and title, Prev and Next, and the menu. |
 | `setGuidesControl` | ui/controls/widgets/guidesWidget.js:36 | the Guides row: a closed fold of tick boxes, one per kind. |
@@ -1092,7 +1092,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setRangeControl` | ui/controls/widgets/rangeWidget.js:205 | a slider with its minimum, maximum and current value shown. |
 | `setRangeControlUnified` | ui/controls/widgets/rangeWidget.js:16 | a slider, either with a header row (rangeHeader) or the plain kind. |
 | `setRangeHeaderControl` | ui/controls/widgets/rangeWidget.js:49 | DESCRIPTION Alternate range control UI: - header line: "Label: <value>" |
-| `setSeePoints` | ui/figures/figuresNav.js:399 | Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws. |
+| `setSeePoints` | ui/figures/figuresNav.js:384 | Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws. |
 | `setSelectControl` | ui/controls/widgets/selectWidget.js:9 | a drop-down list of the options; choosing one sets the parameter and redraws. |
 | `setShown` | ui/visibility.js:47 | records whether the element with this id shows, then shows or hides it. |
 | `setSliderShown` | ui/figures/figureSealedControls.js:69 | shows a translate value on its slider and readout after a turn or size has moved the layer. |
@@ -1213,8 +1213,8 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `sweepValues` | ui/draw/drawSweep.js:73 | count values evenly across from..to, each on one of the slider's steps. |
 | `switchHomeView` | ui/home/homeNav.js:148 | shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and remembers it. |
 | `switchTab` | ui/draw/drawNav.js:205 | makes a subtab the active one and draws what it holds. |
-| `switchToCategories` | ui/figures/figuresNav.js:415 | Shows the category list (#text) and hides the drawing area, the layer strip and the controls. |
-| `switchToFigureTab` | ui/figures/figuresNav.js:459 | Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also... |
+| `switchToCategories` | ui/figures/figuresNav.js:400 | Shows the category list (#text) and hides the drawing area, the layer strip and the controls. |
+| `switchToFigureTab` | ui/figures/figuresNav.js:444 | Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also... |
 | `switchUtilityTab` | ui/utilities/utilitiesNav.js:147 | shows one Utilities subtab and remembers it. |
 | `syncBoxMagic` | ui/figures/figurePoints.js:420 | a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS). |
 | `syncLayerToCanvas` | ui/canvasLayerManager.js:153 | Sizes and positions the named canvas layer to exactly match the dimensions of referenceCanvas. |
@@ -1263,11 +1263,11 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `undoScript` | ui/scriptUndo.js:128 | undoScript / redoScript: one step back or forward. |
 | `undoStep` | ui/undo.js:199 | / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back. |
 | `unmetWelds` | ui/figures/figureWeldModel.js:162 | the welds that are not met (weldIsMet), as a Set. |
-| `updateFigureButtons` | ui/figures/figuresNav.js:288 | The left command area. |
-| `updateFigureTabMark` | ui/figures/figuresNav.js:368 | sets the figure subtab's label to match whether the figure has unsaved changes. |
+| `updateFigureButtons` | ui/figures/figuresNav.js:273 | The left command area. |
+| `updateFigureTabMark` | ui/figures/figuresNav.js:353 | sets the figure subtab's label to match whether the figure has unsaved changes. |
 | `updateLayerInfo` | ui/figures/figureLayerPanel.js:601 | Fills the "Layer N . |
 | `updateReadout` | ui/draw/drawStep.js:109 | slider range and position, and the words under it. |
-| `updateSaveKey` | ui/figures/figuresNav.js:378 | the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr... |
+| `updateSaveKey` | ui/figures/figuresNav.js:363 | the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr... |
 | `updateSecondariesDiscovery` | ui/draw/drawNav.js:331 | asks the service which objects have saved settings, so their category entries can say so. |
 | `upgradeFigureV1` | ui/figures/figureModel.js:310 | Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one. |
 | `upgradeOldStitch` | draw/ringShared.js:57 | an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked. |

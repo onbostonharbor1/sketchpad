@@ -595,7 +595,7 @@ function textColorOn(hex) {
 /* ============================================================
    updateLayerInfo(tabId)
    ------------------------------------------------------------
-   Fills the "Layer N . Name  [x] Show" item in the subtab bar
+   Fills the "Layer N . Name" item in the subtab bar
    (built by figuresNav.js) for the active layer.
    ============================================================ */
 export function updateLayerInfo(tabId) {
@@ -607,16 +607,13 @@ export function updateLayerInfo(tabId) {
     row.classList.toggle("weld-member", !!chosen?.members.some(m => m.layer === Number(row.dataset.layer)));
   }
   const label = document.getElementById("figureLayerLabel");
-  const box   = document.getElementById("figureLayerShow");
-  if (!label || !box) return;
+  if (!label) return;
 
   const figure = uiState.figures.tabs[tabId].figure;
   const layer  = figure.layers[figure.activeLayer];
 
   if (!layer) {
     label.textContent = "";
-    box.checked  = true;
-    box.disabled = true;
     return;
   }
 
@@ -624,9 +621,6 @@ export function updateLayerInfo(tabId) {
   // · is the middle dot character.
   const ruler = rulerText(layer);       // a ruler shows its length here
   label.textContent = "Layer " + layerLabel(figure, figure.activeLayer) + " · " + (layer.name || layer.figure?.name || layer.params?.title || reg?.name || layer.id) + (ruler ? " · " + ruler : "");
-  box.checked  = layer.visible;
-  box.disabled = false;
-
 } // end updateLayerInfo
 
 // end figureLayerPanel.js

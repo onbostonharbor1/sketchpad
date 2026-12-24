@@ -1403,18 +1403,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figuresNav.js
 
-- `setFiguresSubtabs` (line 86): Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.
-- `renderSubtabs` (line 109): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 202): Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).
-- `updateFigureButtons` (line 288): The left command area.
-- `figureTabLabel` (line 359): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
-- `updateFigureTabMark` (line 368): sets the figure subtab's label to match whether the figure has unsaved changes.
-- `updateSaveKey` (line 378): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
-- `setSeePoints` (line 399): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
-- `switchToCategories` (line 415): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 459): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 501): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 531): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `setFiguresSubtabs` (line 85): Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.
+- `renderSubtabs` (line 108): Rebuilds the whole bar from uiState.figures.tabs.
+- `addCaptionTools` (line 201): Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).
+- `updateFigureButtons` (line 273): The left command area.
+- `figureTabLabel` (line 344): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
+- `updateFigureTabMark` (line 353): sets the figure subtab's label to match whether the figure has unsaved changes.
+- `updateSaveKey` (line 363): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
+- `setSeePoints` (line 384): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 400): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 444): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 486): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 516): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
