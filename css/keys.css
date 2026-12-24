@@ -49,6 +49,13 @@ body :is(button, .figure-layer-row):where(:not(#tabs *, #subtabs *, [role=tab], 
   border-color: color-mix(in srgb, var(--ink) 60%, white) !important;
 }
 
+/* The chosen controls tab (Standard, Shape, Vary) is filled with the tab's own colour, so it is plain which it is */
+body .ctrl-tabs button.ctrl-tab.is-chosen {
+  background: var(--theme-base, #607888) !important;
+  border-color: var(--theme-base, #607888) !important;
+  color: white !important;
+}
+
 /* Keyboard focus: a clear blue ring */
 body button:where(:not(#tabs *, #subtabs *, [role=tab], .nav-link)):focus-visible,
 body .figure-layer-row:focus-visible {
