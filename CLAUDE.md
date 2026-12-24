@@ -39,9 +39,11 @@ path), say so and let him decide.
 - Design discussion first, then build. Answer-seeking questions get answers; "thoughts" means discuss, do not build.
   Do not start anything until he says go.
 - Once the objective is clear, hand over a whole unit of work, not sentence-level back and forth.
+- When working through a script with him (gallery scripts), show the code in a text block for him to paste, often only
+  a couple of functions, instead of editing and pushing the file (Barry, 24 December).
 - Phases come from his numbered list in PHASES.md. Do one phase at a time and stop at the hold he sets.
-- Work goes onto the last branch worked on, unless Barry says otherwise; do not ask which (since 20 December:
-  `chatgpt/sketchpad-improvements`; version 1.0 is on `main`). Merge only when asked (fast-forward). `git fetch`
+- The working branch is `main` (since 24 December, until some major change); do not ask which. Commit and push
+  there. Version 1.1 is commit 34e541c1. Merge other branches only when asked (fast-forward). `git fetch`
   before pushing: another session's branches were once missed and the work forked.
 - He may collect items on the To Do list first ("we are just collecting items"); build them only when he says go.
 - Docs and help wait for his explicit word, then are done together.
@@ -233,7 +235,7 @@ the mechanical ones. The short form:
 
 ## Commit hygiene
 
-Small, described commits. Branch per phase. Do not push to `main`.
+Small, described commits, on `main` (see How to work with Barry).
 After each build, add its entry to `docs/BUILD_CHANGES.md`, in the same commit as the build. The entry starts with a header
 giving the date, the branch and the build number, then one line per change. A change too small for its own line is not
 listed separately; it appears in the next code change release.
