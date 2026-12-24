@@ -68,13 +68,23 @@ body {
 
 /* ---- Left control column ---- */
 #control {
-  width: 300px;
+  width: var(--control-width, 300px);
+  flex-shrink: 0;
   background-color: var(--ui-control-bg);
   display: flex;
   flex-direction: column;
   padding: 10px;
   box-sizing: border-box;
 }
+
+/* The strip that widens the left column (ui/controlResize.js) */
+#controlResizer {
+  flex: none;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+}
+#controlResizer:hover, #controlResizer:active { background: rgba(0,0,0,0.18); }
 
 /* ---- Action area inside control ---- */
 #action {

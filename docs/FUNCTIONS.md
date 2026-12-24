@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1343 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1346 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -55,6 +55,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `applyValue` | ui/controls/widgets/rangeWidget.js:121 | sets the slider, its readout and the parameter to a new value (kept in range), then redraws. |
 | `applyValue` | ui/controls/widgets/rangeWidget.js:257 | sets the slider, its readout and the parameter to a new value (kept in range), then redraws. |
 | `applyVisibility` | ui/visibility.js:70 | puts every recorded fact on the page again (after a rebuild). |
+| `applyWidth` | ui/controlResize.js:31 | puts the chosen width, or the usual one, on the page. |
 | `arcCurvature` | draw/drawEllipse.js:298 | the points of a circular arc from pt1 to pt2 whose bend is set by curve (a thousandth-scale number, 0 for a straight line); numPoints samples it. |
 | `archimedeanSpiralPoints` | draw/curves.js:119 | an Archimedean spiral from the centre out to r, turns turns. |
 | `archiveActiveSecondaryObject` | ui/draw/drawActions.js:279 | moves the open saved-settings object to its archive folder, after asking. |
@@ -166,6 +167,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `checkRegistryEntry` | ui/registryCheck.js:40 | every problem with one registry object (missing name, params, init, update or draw ...), as sentences. |
 | `chooseFirstLayers` | ui/figures/figureCompare.js:41 | a figure saved for comparison carries no chosen layer (the unsaved-changes copy leaves selections out), so each level gets its top layer chosen. |
 | `chooseWedgeGroup` | ui/figures/figureLayers.js:527 | (item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ... |
+| `chooseWidth` | ui/controlResize.js:39 | holds a width inside the limits, shows it and keeps it. |
 | `chords` | draw/connectors.js:87 | within one array, point i joined to point i+skip. |
 | `chosenCategory` | ui/figures/figureSaveDialog.js:125 | the category the dialog now names, trimmed: the one picked, or the one typed. |
 | `chosenKinds` | draw/drawGuides.js:51 | every guide kind switched on: the saved list (an older file may hold one name, not a list) and any of the object's own guide controls that are ticked. |
@@ -576,6 +578,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `inside` | draw/shapers.js:304 | only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame). |
 | `insideBox` | ui/figures/figurePointer.js:609 | true when point p is inside the four-cornered box (corners in order round it). |
 | `installCanvasView` | ui/canvasView.js:157 | wires the zoom buttons, the wheel and space-drag panning, once at start-up. |
+| `installControlResize` | ui/controlResize.js:52 | reads the kept width and wires the strip's drag and double-click. |
 | `inverseStarParabolas` | draw/drawRegular.js:402 | The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas(). |
 | `inverseTransform` | draw/drawTransform.js:131 | The object point that the transform sends to canvas point (x, y). |
 | `isAnimatedSource` | ui/thumbnailMaker.js:52 | whether a script's text uses a timer to animate. |

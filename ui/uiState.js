@@ -83,6 +83,11 @@ export const uiState = window.uiState ?? {
   ========================================================= */
   scroll: {},
 
+  /* =========================================================
+     The left column's width in pixels, null for the usual one (ui/controlResize.js)
+  ========================================================= */
+  controlWidth: null,
+
   /* Category lists' filter boxes (ui/categories.js): the text typed above the
      frames, by list (the same key as the scroll places), so a list shown
      again opens filtered as it was left. For the session only. */

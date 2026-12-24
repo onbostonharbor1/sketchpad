@@ -602,6 +602,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `setCommandsButtonHandler` (line 45): Replaces the Commands button click handler deterministically.
 - `setCommandsPanel` (line 78): The Commands button opens a slide-in panel ("offcanvas", a Bootstrap term) for things that belong to the tab as a whole: Rebuild & Validate  asks the Node se...
 
+## ui/controlResize.js
+
+- `applyWidth` (line 31): puts the chosen width, or the usual one, on the page.
+- `chooseWidth` (line 39): holds a width inside the limits, shows it and keeps it.
+- `installControlResize` (line 52): reads the kept width and wires the strip's drag and double-click.
+
 ## ui/controls/builders/conventions.js
 
 - `macroProblem` (line 93): why the changed macro cannot be used, or "" when it can.

@@ -117,6 +117,10 @@ pruneOldLogs(false).catch((err) => console.warn("Old logs were not cleaned up: "
 import { installCanvasView } from "/ui/canvasView.js";
 installCanvasView();
 
+// The strip that widens the left column (ui/controlResize.js).
+import { installControlResize } from "/ui/controlResize.js";
+installControlResize();
+
 // Every Draw category has a Patterns folder of the same name; make any
 // that are missing (ui/patterns/patternCategories.js).
 import { ensurePatternCategoriesForDraw } from "/ui/patterns/patternCategories.js";

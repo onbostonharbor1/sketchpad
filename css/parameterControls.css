@@ -3,6 +3,9 @@
    =========================================================== */
 
 /* ---- Draw controls base ---- */
+/* The controls take the column's width, so a wider column gives longer sliders. */
+#action #drawControls { flex: 1; min-width: 0; }
+
 .draw-controls {
   display: flex;
   flex-direction: column;

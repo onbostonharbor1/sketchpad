@@ -9,6 +9,7 @@
      - (65) the Nails preview counts nails closer than a nail at the chosen width
      - (66) Wave and shake on the Vary tab move a curve's points; at 0 the picture is as before
      - (68) Live Repeat: copies of a layer in rows, round a centre and mirrored, in the nails too; one Undo each
+     - (69) the strip widens the left column; a double-click puts it back
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -191,4 +192,15 @@ export async function run({ page, problems }) {
   await page.locator("#figureUndoKey").click();
   await page.waitForTimeout(600);
   if (await nails() !== repeats.repeatMirror) say("one Undo did not bring the mirrored copy back");
+
+  // The left column, dragged wider and put back.
+  const width = () => page.evaluate(() => document.getElementById("control").offsetWidth);
+  const strip = await page.locator("#controlResizer").boundingBox();
+  await page.mouse.move(strip.x + 3, 400);
+  await page.mouse.down();
+  await page.mouse.move(450, 400, { steps: 4 });
+  await page.mouse.up();
+  if (Math.abs(await width() - 450) > 2) say("the strip did not widen the column: " + await width());
+  await page.locator("#controlResizer").dblclick();
+  if (await width() !== 300) say("a double-click did not put the column back: " + await width());
 } // end run
