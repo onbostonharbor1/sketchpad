@@ -35,6 +35,7 @@
    ============================================================ */
 
 import { polyline, chords, growingChords, timesTable, allPairs } from "./connectors.js";
+import { wavedRadial, shaken } from "./shapers.js";
 import { drawPairs } from "./drawUtilities.js";
 import { noteArm } from "./infrastructure.js";
 import { drawState } from "./drawState.js";
@@ -115,10 +116,28 @@ export function ringCurvePoints(entry) {
 } // end ringCurvePoints
 
 
+/* varied: the points with the Vary tab's wave (in and out from their middle) and shake applied; the same
+   points when both are 0. A ring that ends where it began still does. */
+function varied(p, pts, closed) {
+  const wave = Number(p.wave) || 0, shake = Number(p.shake) || 0;
+  if (!wave && !shake) return pts;
+  const first = pts[0], last = pts[pts.length - 1];
+  const repeats = closed && Math.hypot(first.x - last.x, first.y - last.y) < 0.01;
+  let out = repeats ? pts.slice(0, -1) : pts;
+  if (wave) {
+    const middle = { x: out.reduce((sum, q) => sum + q.x, 0) / out.length, y: out.reduce((sum, q) => sum + q.y, 0) / out.length };
+    out = wavedRadial(out, middle, wave, Number(p.waveCount) || 8);
+  }
+  if (shake) out = shaken(out, shake);
+  return repeats ? [...out, out[0]] : out;
+} // end varied
+
+
 /* ringDraw(p, pts, closed): the outline if ticked, then the stitch lines. An old file is
    upgraded here too, in case it is drawn before init runs. Called by draw(). */
 export function ringDraw(p, pts, closed) {
   upgradeOldStitch(p);
+  pts = varied(p, pts, closed);
   if (drawState.arms) {                      // Figures: the curve's points as one ring (draw/infrastructure.js)
     noteArm({ id: "ring", points: pts.map((q) => ({ x: q.x, y: q.y })), steps: pts.length - 1, from: 0, to: pts.length - 1 });
   }

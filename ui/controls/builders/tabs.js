@@ -29,7 +29,7 @@ export const STANDARD_CONTROLS = [
   ["lineWidth",  "Line wid."]
 ];
 
-export const VARY_CONTROLS = ["jitter", "jitterMode", "jitterSeed", "wave", "shake"];
+export const VARY_CONTROLS = ["jitter", "jitterMode", "jitterSeed", "wave", "waveCount", "shake"];
 
 
 /* tabOf: the tab of the control `key` with definition def (which may be missing). */

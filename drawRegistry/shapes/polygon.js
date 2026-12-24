@@ -124,6 +124,9 @@ window.drawRegistry_polygon = {
     zoom:      1,                       // Scale about the centre of the corners (19 December)
     translateX:    0,                       // Move X: moves every corner (19 December)
     translateY:    0,                       // Move Y: moves every corner (19 December)
+    wave:      0,
+    waveCount: 8,
+    shake:     0,
     color:     "#0044cc",
     regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
     freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
@@ -147,6 +150,9 @@ window.drawRegistry_polygon = {
     skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
     grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
+    wave:      { widget: "macro", type: "wave" },
+    waveCount: { widget: "macro", type: "waveCount" },
+    shake:     { widget: "macro", type: "shake" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

@@ -41,6 +41,9 @@ window.drawRegistry_rose = {
     skip:      10,
     factor:    2,
     grow:      0.4,
+    wave:      0,
+    waveCount: 8,
+    shake:     0,
     color:     "#0044cc",
     k: 5,
     points:    []
@@ -58,6 +61,9 @@ window.drawRegistry_rose = {
     grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     k: { widget: "range", min: 0, max: 12, step: 1, label: "Petals (k)" },
+    wave:      { widget: "macro", type: "wave" },
+    waveCount: { widget: "macro", type: "waveCount" },
+    shake:     { widget: "macro", type: "shake" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

@@ -283,12 +283,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/ringShared.js
 
-- `upgradeOldStitch` (line 56): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.
-- `stitchPairs` (line 66): the stitch lines for a list of points, by the stitch setting; none for "none".
-- `ringInit` (line 76): the two handles, from the midpoint and the size, if not set yet.
-- `ringUpdate` (line 91): keeps the handles and the size in step.
-- `ringCurvePoints` (line 111): the object's points now.
-- `ringDraw` (line 120): the outline if ticked, then the stitch lines.
+- `upgradeOldStitch` (line 57): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.
+- `stitchPairs` (line 67): the stitch lines for a list of points, by the stitch setting; none for "none".
+- `ringInit` (line 77): the two handles, from the midpoint and the size, if not set yet.
+- `ringUpdate` (line 92): keeps the handles and the size in step.
+- `ringCurvePoints` (line 112): the object's points now.
+- `varied` (line 121): the points with the Vary tab's wave (in and out from their middle) and shake applied; the same points when both are 0.
+- `ringDraw` (line 138): the outline if ticked, then the stitch lines.
 
 ## draw/shapers.js
 
@@ -603,10 +604,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/builders/conventions.js
 
-- `macroProblem` (line 90): why the changed macro cannot be used, or "" when it can.
-- `applyMacro` (line 106): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
-- `saysNothing` (line 126): true when a control gives no widget of its own, so the table may fill it.
-- `expandSchema` (line 134): a new schema object (the one given is not changed).
+- `macroProblem` (line 93): why the changed macro cannot be used, or "" when it can.
+- `applyMacro` (line 109): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
+- `saysNothing` (line 129): true when a control gives no widget of its own, so the table may fill it.
+- `expandSchema` (line 137): a new schema object (the one given is not changed).
 
 ## ui/controls/builders/dataBuilder.js
 

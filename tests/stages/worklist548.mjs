@@ -7,6 +7,7 @@
      - (62) Sweep in Figures leaves the figure as it was until a picture is clicked; a click is one undo step
      - (63) Random: pictures with several settings at once, the figure still unchanged
      - (65) the Nails preview counts nails closer than a nail at the chosen width
+     - (66) Wave and shake on the Vary tab move a curve's points; at 0 the picture is as before
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -137,4 +138,28 @@ export async function run({ page, problems }) {
   if (!/ \d+ closer than 0\.125 in/.test(narrow)) say("crowded nails are not reported: " + narrow);
   if (/closer/.test(wide)) say("nails far apart are reported as close: " + wide);
   await page.locator("#nailPreviewClose").click();
+
+  // Wave and shake, on a rose in Draw.
+  await page.evaluate(async () => {
+    (await import("/ui/setUI.js")).setUI("draw");
+    (await import("/ui/draw/drawNav.js")).addDrawSubtab({ name: "Rose", entry: window.drawRegistry.rose });
+  });
+  await page.waitForTimeout(700);
+  const picture = () => page.evaluate(() => window.drawCanvas.toDataURL());
+  const plain = await picture();
+  await page.locator("#action .ctrl-tab[data-tab=vary]").click();
+  for (const id of ["wave", "shake"]) {
+    const before = await picture();
+    await page.locator("#tab-draw-" + id).fill("5");        // fill: a range slider takes the value and reports it
+    await page.waitForTimeout(400);
+    if (await picture() === before) say(id + " did not change the rose");
+    await page.locator("#tab-draw-" + id).fill("0");
+    await page.waitForTimeout(400);
+  }
+  if (await picture() !== plain) say("wave and shake at 0 do not give back the plain rose");
+  await page.evaluate(async () => {
+    (await import("/ui/draw/drawNav.js")).deleteTab("tab-rose");
+    (await import("/ui/setUI.js")).setUI("figures");
+  });
+  await page.waitForTimeout(500);
 } // end run

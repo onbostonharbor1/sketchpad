@@ -35,6 +35,9 @@ window.drawRegistry_astroid = {
     skip:      10,
     factor:    2,
     grow:      0.4,
+    wave:      0,
+    waveCount: 8,
+    shake:     0,
     color:     "#0044cc",
     points:    []
   },
@@ -47,6 +50,9 @@ window.drawRegistry_astroid = {
     skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
     grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
+    wave:      { widget: "macro", type: "wave" },
+    waveCount: { widget: "macro", type: "waveCount" },
+    shake:     { widget: "macro", type: "shake" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

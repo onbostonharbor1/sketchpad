@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 559
+
+- Curves and shapes have Wave, Waves and Shake on the Vary tab: the points are pushed in and out in waves, or moved a random amount that is the same at every redraw. Stitches and nails follow.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 558
 
 - The Nails preview rings nails closer than a nail at the chosen width and says how many. The size is Utilities > Settings > Print Image > Nail size (1/8 in).

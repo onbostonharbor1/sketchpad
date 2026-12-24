@@ -41,6 +41,9 @@ window.drawRegistry_superellipse = {
     skip:      10,
     factor:    2,
     grow:      0.4,
+    wave:      0,
+    waveCount: 8,
+    shake:     0,
     color:     "#0044cc",
     power: 4,
     points:    []
@@ -58,6 +61,9 @@ window.drawRegistry_superellipse = {
     grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     power: { widget: "range", min: 0.2, max: 10, step: 0.1, label: "Power" },
+    wave:      { widget: "macro", type: "wave" },
+    waveCount: { widget: "macro", type: "waveCount" },
+    shake:     { widget: "macro", type: "shake" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },
