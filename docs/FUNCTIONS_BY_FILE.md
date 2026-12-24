@@ -52,11 +52,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pairwise` (line 49): point i of A joined to point i+offset of B.
 - `corner` (line 78): the curve stitch most used in the ideabook.
 - `chords` (line 87): within one array, point i joined to point i+skip.
-- `growingChords` (line 103): round a loop, point i joined to point i + skip0 + i*grow.
-- `timesTable` (line 117): round a loop of n points, point i joined to point (i*factor) mod n.
-- `allPairs` (line 130): every point joined to every other, each pair once.
-- `polyline` (line 141): each point joined to the next.
-- `mesh` (line 152): a grid given as rows (an array of arrays of points).
+- `growingChords` (line 103): round a loop (wrap false: along an open line), point i joined to point i + skip0 + i*grow.
+- `timesTable` (line 119): round a loop of n points, point i joined to point (i*factor) mod n.
+- `allPairs` (line 132): every point joined to every other, each pair once.
+- `polyline` (line 143): each point joined to the next.
+- `mesh` (line 154): a grid given as rows (an array of arrays of points).
 
 ## draw/createNodes.js
 
@@ -283,12 +283,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/ringShared.js
 
-- `upgradeOldStitch` (line 55): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.
-- `stitchPairs` (line 65): the stitch lines for a list of points, by the stitch setting; none for "none".
-- `ringInit` (line 74): the two handles, from the midpoint and the size, if not set yet.
-- `ringUpdate` (line 89): keeps the handles and the size in step.
-- `ringCurvePoints` (line 109): the object's points now.
-- `ringDraw` (line 118): the outline if ticked, then the stitch lines.
+- `upgradeOldStitch` (line 56): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.
+- `stitchPairs` (line 66): the stitch lines for a list of points, by the stitch setting; none for "none".
+- `ringInit` (line 76): the two handles, from the midpoint and the size, if not set yet.
+- `ringUpdate` (line 91): keeps the handles and the size in step.
+- `ringCurvePoints` (line 111): the object's points now.
+- `ringDraw` (line 120): the outline if ticked, then the stitch lines.
 
 ## draw/shapers.js
 
@@ -603,10 +603,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/builders/conventions.js
 
-- `macroProblem` (line 89): why the changed macro cannot be used, or "" when it can.
-- `applyMacro` (line 105): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
-- `saysNothing` (line 125): true when a control gives no widget of its own, so the table may fill it.
-- `expandSchema` (line 133): a new schema object (the one given is not changed).
+- `macroProblem` (line 90): why the changed macro cannot be used, or "" when it can.
+- `applyMacro` (line 106): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
+- `saysNothing` (line 126): true when a control gives no widget of its own, so the table may fill it.
+- `expandSchema` (line 134): a new schema object (the one given is not changed).
 
 ## ui/controls/builders/dataBuilder.js
 

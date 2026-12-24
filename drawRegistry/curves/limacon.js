@@ -40,6 +40,7 @@ window.drawRegistry_limacon = {
     stitch:    "none",
     skip:      10,
     factor:    2,
+    grow:      0.4,
     color:     "#0044cc",
     loop: 1.5,
     points:    []
@@ -53,7 +54,8 @@ window.drawRegistry_limacon = {
     steps: { widget: "macro", type: "steps" },
     outline:   { widget: "macro", type: "outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
-    skip:      { widget: "macro", type: "skip", belongsToGroup: "chords" },
+    skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
+    grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     loop: { widget: "range", min: 0, max: 3, step: 0.1, label: "Loop" },
     color:     { widget: "macro", type: "color" },

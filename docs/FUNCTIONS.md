@@ -32,7 +32,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `addPatternSubtab` | ui/patterns/patternsNav.js:102 | adds (or relabels) the subtab for the pattern being shown. |
 | `addRadialGuide` | ui/figures/figureBreakApart.js:163 | a Circular Parabola's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December). |
 | `adjustStartEnd` | draw/drawEllipse.js:118 | where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length. |
-| `allPairs` | draw/connectors.js:130 | every point joined to every other, each pair once. |
+| `allPairs` | draw/connectors.js:132 | every point joined to every other, each pair once. |
 | `alongCorners` | draw/curves.js:141 | n points spread evenly by distance round the closed outline through the corners given, starting at the first corner. |
 | `anySealed` | ui/figures/figureCentroid.js:168 | true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December). |
 | `apartPoints` | ui/figures/figureWeldModel.js:181 | / newlyApart(figure, apartBefore) apartPoints: the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what ne... |
@@ -45,7 +45,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `applyEditManifest` | ui/editManifestDialog.js:290 | sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild. |
 | `applyFilter` | ui/categories.js:316 | shows the items whose category and name hold the typed words, and the frames that keep any. |
 | `applyFrameSlide` | ui/figures/figureFrameSlide.js:100 | After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t... |
-| `applyMacro` | ui/controls/builders/conventions.js:105 | lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table. |
+| `applyMacro` | ui/controls/builders/conventions.js:106 | lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table. |
 | `applyMap` | draw/drawTransform.js:271 | a canvas point through a map. |
 | `applyObjectDefaults` | ui/settings.js:178 | a new object's parameters with the "New objects" settings that are set laid over them. |
 | `applyOne` | ui/settings.js:200 | copies a setting into the object that uses it, if it has an apply. |
@@ -417,7 +417,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `everyNth` | draw/shapers.js:103 | every nth point, beginning at index `start`. |
 | `executeScriptToCanvas` | ui/scriptRunner.js:316 | Execute a module into the shared canvas. |
 | `executeScriptToText` | ui/scriptRunner.js:397 | Executes a script module and displays its output as text in the DOM. |
-| `expandSchema` | ui/controls/builders/conventions.js:133 | a new schema object (the one given is not changed). |
+| `expandSchema` | ui/controls/builders/conventions.js:134 | a new schema object (the one given is not changed). |
 | `extendWithArms` | draw/drawEllipse.js:100 | Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat |
 | `extractBodyInnerHtml` | ui/helpTree.js:25 | Returns the HTML found BETWEEN <body> ... |
 | `extractHeaderNotes` | ui/notes.js:20 | the header comment at the top of a file's text, for the Notes popup. |
@@ -513,7 +513,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `groupMembers` | ui/figures/figureCentroid.js:145 | The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones. |
 | `groupOf` | ui/figures/figureModel.js:234 | the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ... |
 | `groupUnits` | ui/figures/figureBreakApart.js:183 | the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ... |
-| `growingChords` | draw/connectors.js:103 | round a loop, point i joined to point i + skip0 + i*grow. |
+| `growingChords` | draw/connectors.js:103 | round a loop (wrap false: along an open line), point i joined to point i + skip0 + i*grow. |
 | `guideEntries` | node/checkGuide.mjs:40 | the "### ids. |
 | `guideKindsFor` | draw/guideKinds.js:47 | the guide kinds this object can be offered: none unless it draws on a ring; a kind the object already declares as its own control is not offered again. |
 | `guideLine` | draw/drawGuides.js:61 | one grey guide line from a to b. |
@@ -655,7 +655,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `loadThumbnailSettings` | ui/thumbnailSettings.js:45 | Called once when this file loads (below). |
 | `logState` | ui/figures/figureWeldMove.js:60 | the layers and the weld points, for the Log checkbox (ui/debugLog.js). |
 | `lostWeldSentence` | ui/figures/figurePoints.js:552 | what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name. |
-| `macroProblem` | ui/controls/builders/conventions.js:89 | why the changed macro cannot be used, or "" when it can. |
+| `macroProblem` | ui/controls/builders/conventions.js:90 | why the changed macro cannot be used, or "" when it can. |
 | `madeLine` | ui/draw/drawExport.js:199 | "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time. |
 | `magicDivisions` | ui/figures/figurePoints.js:383 | the object's divisions setting, or 1 for none. |
 | `magicSpot` | ui/figures/figurePoints.js:441 | where a magic point is now, in canvas space, or null if its side is gone. |
@@ -701,7 +701,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `markTabDirty` | ui/draw/drawNav.js:246 | marks a subtab as changed since it was opened (a mark on its label). |
 | `measureParametricBounds` | draw/drawParametrics.js:178 | Evaluates the curve functions across all sample points to find the mathematical min/max bounding box. |
 | `memberHandle` | ui/figures/figureWeldMove.js:113 | the handle of the point's object that sits on the point, or -1. |
-| `mesh` | draw/connectors.js:152 | a grid given as rows (an array of arrays of points). |
+| `mesh` | draw/connectors.js:154 | a grid given as rows (an array of arrays of points). |
 | `midpoint` | draw/drawUtilities.js:589 | the point half way between a and b. |
 | `mirrored` | draw/shapers.js:144 | every point reflected across the line through a and b. |
 | `moveAlong` | ui/figures/figurePointer.js:522 | Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back. |
@@ -831,7 +831,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `pointsWithCorners` | drawRegistry/shapes/polygon.js:32 | about n points round the closed outline, and every corner among them (19 December: alongCorners could step over a corner, so the drawn outline cut past the h... |
 | `polygonArea` | draw/voronoiCells.js:126 | The area of a polygon (the shoelace sum), always positive. |
 | `polygonPoints` | draw/curves.js:178 | a regular polygon of the given number of sides, n points spread round its sides. |
-| `polyline` | draw/connectors.js:141 | each point joined to the next. |
+| `polyline` | draw/connectors.js:143 | each point joined to the next. |
 | `polyline` | ui/figures/figureMagic.js:71 | The arm as a list of canvas points. |
 | `positionMenu` | ui/menuManager.js:86 | places the menu just below the button that opened it, or to its right when opensRight is set. |
 | `prepareCategoryFolder` | node/writerRequests.mjs:32 | Finds <rootDir>/<category>, makes its images/ folder if it is missing, and checks its manifest.json exists. |
@@ -966,10 +966,10 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `rgbToHex` | draw/color.js:47 | RGB → hex helper |
 | `rideDelta` | ui/figures/figureWeldMove.js:428 | the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize. |
 | `ring` | draw/curves.js:38 | n points, point i at parameter t = i/n of a full turn, from a function giving the point (as a fraction of r) for an angle t. |
-| `ringCurvePoints` | draw/ringShared.js:109 | the object's points now. |
-| `ringDraw` | draw/ringShared.js:118 | the outline if ticked, then the stitch lines. |
-| `ringInit` | draw/ringShared.js:74 | the two handles, from the midpoint and the size, if not set yet. |
-| `ringUpdate` | draw/ringShared.js:89 | keeps the handles and the size in step. |
+| `ringCurvePoints` | draw/ringShared.js:111 | the object's points now. |
+| `ringDraw` | draw/ringShared.js:120 | the outline if ticked, then the stitch lines. |
+| `ringInit` | draw/ringShared.js:76 | the two handles, from the midpoint and the size, if not set yet. |
+| `ringUpdate` | draw/ringShared.js:91 | keeps the handles and the size in step. |
 | `rippled` | draw/fourierCurves.js:77 | the loop with a ripple added, so there is fine detail for a filter to take out or keep. |
 | `rootFigureOf` | ui/figures/figureModel.js:151 | the outermost figure, with every open editor's figure written into the container it came from. |
 | `rosePoint` | draw/densityPlot.js:105 | a function for the rose r = cos(petalFactor * t). |
@@ -1005,7 +1005,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `saveSecondaryObject` | node/secondaryRequests.mjs:32 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject... |
 | `saveThumbnailAfterRun` | ui/thumbnailAuto.js:94 | Called just after a script was run and drawn for viewing. |
 | `saveThumbnailSettings` | ui/thumbnailSettings.js:60 | keeps the thumbnail settings in the browser (on or off, size). |
-| `saysNothing` | ui/controls/builders/conventions.js:125 | true when a control gives no widget of its own, so the table may fill it. |
+| `saysNothing` | ui/controls/builders/conventions.js:126 | true when a control gives no widget of its own, so the table may fill it. |
 | `scaled` | draw/shapers.js:137 | every point moved toward or away from centre c by factor k. |
 | `scaleTransformAbout` | draw/drawTransform.js:197 | Makes the whole picture f times the size about the canvas point (cx, cy) (S41). |
 | `scanDir` | node/generateHelpManifest.mjs:67 | one folder of help/ as the manifest shape: its page names, or an object of its subfolders. |
@@ -1182,7 +1182,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `stepLayer` | ui/draw/drawStep.js:74 | called by the figure redraw before each layer draws. |
 | `stepSelected` | ui/figures/figurePointer.js:563 | an arrow key on a selected green point or weld. |
 | `stitcher` | draw/drawUtilities.js:649 |    returns an array of lines |
-| `stitchPairs` | draw/ringShared.js:65 | the stitch lines for a list of points, by the stitch setting; none for "none". |
+| `stitchPairs` | draw/ringShared.js:66 | the stitch lines for a list of points, by the stitch setting; none for "none". |
 | `stopClock` | draw/drawState.js:185 | the drawing has finished; no limit applies until the next start. |
 | `stopStepping` | ui/draw/drawStep.js:62 | remove the controls and draw the whole picture again. |
 | `storedValue` | ui/controls/shared/helpers.js:29 | convert displayed degrees back to radians when the definition requires them. |
@@ -1218,7 +1218,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `thumbFromEntryPath` | ui/thumbnailSettings.js:142 | Home lists entries from every tab, each with the path of its file: /patterns/<category>/<name>.js /gallery/<domain>/<category>/<name>.js (or an image) |
 | `tick` | ui/errorReport.js:189 | Acknowledges one error in the log. |
 | `timed` | ui/instrument.js:47 | work is a function that returns a promise (or a plain value). |
-| `timesTable` | draw/connectors.js:117 | round a loop of n points, point i joined to point (i*factor) mod n. |
+| `timesTable` | draw/connectors.js:119 | round a loop of n points, point i joined to point (i*factor) mod n. |
 | `tipOf` | ui/figures/figureSpread.js:48 | the middle of the wedge's two rim ends, in its own coordinates. |
 | `titleOf` | node/copyBuildDocs.mjs:137 | the first heading of a Markdown document, else the fallback. |
 | `toCanvas` | ui/interactor.js:205 | Handles live in object space. |
@@ -1258,7 +1258,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `updateSaveKey` | ui/figures/figuresNav.js:378 | the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr... |
 | `updateSecondariesDiscovery` | ui/draw/drawNav.js:331 | asks the service which objects have saved settings, so their category entries can say so. |
 | `upgradeFigureV1` | ui/figures/figureModel.js:310 | Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one. |
-| `upgradeOldStitch` | draw/ringShared.js:55 | an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked. |
+| `upgradeOldStitch` | draw/ringShared.js:56 | an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked. |
 | `useInFigure` | ui/draw/drawCommands.js:318 | opens Figures with a new figure holding a copy of the open object and its settings. |
 | `validateEditManifestSpec` | ui/editManifestDialog.js:71 | checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not. |
 | `validateItems` | ui/menuManager.js:53 | checks that each menu item has a label and an onClick, and throws if not. |

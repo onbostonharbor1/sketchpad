@@ -40,6 +40,7 @@ window.drawRegistry_superellipse = {
     stitch:    "none",
     skip:      10,
     factor:    2,
+    grow:      0.4,
     color:     "#0044cc",
     power: 4,
     points:    []
@@ -53,7 +54,8 @@ window.drawRegistry_superellipse = {
     steps: { widget: "macro", type: "steps" },
     outline:   { widget: "macro", type: "outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
-    skip:      { widget: "macro", type: "skip", belongsToGroup: "chords" },
+    skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
+    grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     power: { widget: "range", min: 0.2, max: 10, step: 0.1, label: "Power" },
     color:     { widget: "macro", type: "color" },

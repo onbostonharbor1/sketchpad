@@ -59,6 +59,7 @@ export const CONVENTIONS = {
   radius:     { widget: "range",  label: "Radius",     min: 10,  max: 400, step: 5,   default: 150, help: "The size of the shape." },
   skip:       { widget: "range",  label: "Skip",       min: 1,   max: 100, step: 1,   default: 1, help: "How many points along each line jumps." },
   offset:     { widget: "range",  label: "Offset",     min: -50, max: 50,  step: 1,   default: 0 },
+  grow:       { widget: "range",  label: "Grow",       min: -2,  max: 2,   step: 0.05, default: 0.4, help: "How much longer each line reaches than the one before it." },
   factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2, help: "The number each point's place is multiplied by to find where its line goes." },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5 },
   count:      { widget: "range",  label: "Count",      min: 1,   max: 24,  step: 1,   default: 4, help: "How many there are." },

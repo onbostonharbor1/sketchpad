@@ -35,6 +35,7 @@ window.drawRegistry_ellipse = {
     stitch:    "none",
     skip:      10,
     factor:    2,
+    grow:      0.4,
     color:     "#0044cc",
     ratio: 0.6,
     points:    []
@@ -45,7 +46,8 @@ window.drawRegistry_ellipse = {
     steps: { widget: "macro", type: "steps" },
     outline:   { widget: "macro", type: "outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
-    skip:      { widget: "macro", type: "skip", belongsToGroup: "chords" },
+    skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
+    grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     ratio: { widget: "range", min: 0.1, max: 2, step: 0.05, label: "Height / width" },
     color:     { widget: "macro", type: "color" },

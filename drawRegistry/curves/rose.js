@@ -40,6 +40,7 @@ window.drawRegistry_rose = {
     stitch:    "none",
     skip:      10,
     factor:    2,
+    grow:      0.4,
     color:     "#0044cc",
     k: 5,
     points:    []
@@ -53,7 +54,8 @@ window.drawRegistry_rose = {
     steps: { widget: "macro", type: "steps" },
     outline:   { widget: "macro", type: "outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
-    skip:      { widget: "macro", type: "skip", belongsToGroup: "chords" },
+    skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
+    grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     k: { widget: "range", min: 0, max: 12, step: 1, label: "Petals (k)" },
     color:     { widget: "macro", type: "color" },

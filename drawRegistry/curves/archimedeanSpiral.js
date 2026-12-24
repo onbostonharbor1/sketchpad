@@ -40,6 +40,7 @@ window.drawRegistry_archimedeanSpiral = {
     stitch:    "none",
     skip:      10,
     factor:    2,
+    grow:      0.4,
     color:     "#0044cc",
     turns: 3,
     points:    []
@@ -53,7 +54,8 @@ window.drawRegistry_archimedeanSpiral = {
     steps: { widget: "macro", type: "steps" },
     outline:   { widget: "macro", type: "outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
-    skip:      { widget: "macro", type: "skip", belongsToGroup: "chords" },
+    skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
+    grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     turns: { widget: "range", min: 1, max: 12, step: 0.5, label: "Turns" },
     color:     { widget: "macro", type: "color" },

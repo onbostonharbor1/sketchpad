@@ -97,14 +97,16 @@ export function chords(pts, s = {}) {
 } // end chords
 
 
-/* growingChords: round a loop, point i joined to point i + skip0 + i*grow.
+/* growingChords: round a loop (wrap false: along an open line), point i joined to point i + skip0 + i*grow.
    The reach grows as the lines go round, so the envelope curls: the
    teardrops and spirals of many circle boards. */
 export function growingChords(pts, s = {}) {
-  const { skip0 = 30, grow = 0.4 } = s;
+  const { skip0 = 30, grow = 0.4, wrap = true } = s;
   const n = pts.length, pairs = [];
   for (let i = 0; i < n; i++) {
-    const j = ((Math.round(i + skip0 + i * grow) % n) + n) % n;
+    let j = Math.round(i + skip0 + i * grow);
+    if (wrap) j = ((j % n) + n) % n;
+    if (j < 0 || j >= n) continue;           // not a loop: a line that would reach past an end is left out
     pairs.push([pts[i], pts[j]]);
   }
   return pairs;

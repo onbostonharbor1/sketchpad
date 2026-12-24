@@ -15,8 +15,8 @@
        size. Dragging the size handle resizes; moving the size slider
        moves the size handle (ringUpdate).
      Settings: steps (how many points on the curve), outline (a tick box),
-       stitch (none, chords, times table or all pairs), skip (shown only
-       for chords), factor (shown only for the times table), colour and
+       stitch (none, chords, growing chords, times table or all pairs), skip
+       (the two kinds of chords), grow (growing chords only), factor (shown only for the times table), colour and
        line width, plus the object's own. Skip and factor are hidden by
        the control groups (showsGroup on stitch, belongsToGroup on each;
        ui/controls/builders/groupFilter.js).
@@ -34,7 +34,7 @@
             ringInit, ringUpdate, ringCurvePoints, ringDraw
    ============================================================ */
 
-import { polyline, chords, timesTable, allPairs } from "./connectors.js";
+import { polyline, chords, growingChords, timesTable, allPairs } from "./connectors.js";
 import { drawPairs } from "./drawUtilities.js";
 import { noteArm } from "./infrastructure.js";
 import { drawState } from "./drawState.js";
@@ -45,6 +45,7 @@ import * as curves from "./curves.js";
 export const STITCHES = [
   { value: "none",       label: "None" },
   { value: "chords",     label: "Chords" },
+  { value: "growing",    label: "Growing chords" },
   { value: "timesTable", label: "Times table" },
   { value: "allPairs",   label: "All pairs" }
 ];
@@ -64,6 +65,7 @@ export function upgradeOldStitch(p) {
    setting; none for "none". */
 export function stitchPairs(pts, p, closed) {
   if (p.stitch === "chords")     return chords(pts, { skip: p.skip, wrap: closed });
+  if (p.stitch === "growing")    return growingChords(pts, { skip0: p.skip, grow: p.grow, wrap: closed });
   if (p.stitch === "timesTable") return timesTable(pts, { factor: p.factor });
   if (p.stitch === "allPairs")   return allPairs(pts);
   return [];
