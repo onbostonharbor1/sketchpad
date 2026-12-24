@@ -219,6 +219,9 @@ export const uiState = window.uiState ?? {
         "tab-categories": { type: "categories" }
     }, // added
 
+    // True after the pencil key: the next press and drag on the canvas draws a Line (figurePlaceLine.js).
+    placingLine: false,
+
     // Click tolerance, in canvas pixels, for picking points in points mode.
     hitRadius: 5,
 

@@ -619,6 +619,7 @@ body {
   place-items: center;
 }
 .tool-row .tool-key svg { width: 18px; height: 18px; }
+.tool-row .tool-key[aria-pressed="true"] { background: #903ca6; color: #fff; }   /* armed (the pencil) */
 .tool-row .tool-gap { margin-right: 8px; }     /* after Template...: insert keys, then document keys */
 
 /* Unsaved changes: a small red dot on the Save key */

@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 553
+
+- A pencil key in the Figures tool row: press on the canvas and drag to draw a Line there. An end on a handle is welded to it. One Line per press of the key; Esc cancels; one Undo takes out the Line and its welds.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 552
 
 Freeze review fixes in the geometry code.
@@ -22,7 +26,7 @@ Freeze review fixes in Figures.
 - "Corner joined" by right-click has an undo step, as does a point made on a container's box.
 - An arrow key or drag that is refused leaves no empty undo step.
 - Undo clears a chosen set of layers and keeps the broken-weld record in step.
-- A drag or press does not survive leaving the tab; another mouse button's release does not end a drag.
+- A drag whose release was never seen ends at the next move; another mouse button's release does not end a drag.
 - The solver is not asked to pull a point it does not have; an old file with no transform opens; a layer with no visible flag is shown.
 - Nail ties go to the top layer; a line with no points gives no NaN; the box margin and stem keep their size on a resized layer.
 

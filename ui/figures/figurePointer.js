@@ -104,6 +104,7 @@ import { spreadHandles, familyOfChosen, outwardOf, spreadOf, setFamilySpread, sh
 import { selectLayer }     from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, rememberCopy } from "./figureUndo.js";
+import { setPlacingLine, placeStart, placeMove, placeEnd } from "./figurePlaceLine.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
 import { layerLabel, layerName, isTemplateLayer } from "./figureModel.js";
 import { setting } from "/ui/settings.js";
@@ -679,6 +680,13 @@ export function activateFigureInput(tabId, redraw) {
     pending = null;
     clearPlus();
 
+    // Draw a Line (the pencil key): the press is one end, the release the other.
+    if (uiState.figures.placingLine) {
+      take();
+      drag = placeStart(tabId, m);
+      return;
+    }
+
     if (ts.figure.layers[ts.figure.activeLayer]?.locked) { take(); return; }
     if (centroidHit(ts, m.x, m.y)) return;
 
@@ -781,6 +789,10 @@ export function activateFigureInput(tabId, redraw) {
     const ts = tabState();
     const m  = coords(e);
 
+    // A release that was never seen (the tab changed under the mouse, a dialog): a move with no button ends it.
+    if (e.buttons === 0) { drag = null; pending = null; }
+
+    if (drag && drag.tabId === tabId && drag.mode === "place") { placeMove(tabId, drag, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "wedge") { dragWedge(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "spread") { dragSpread(tabId, m); return; }
@@ -832,6 +844,7 @@ export function activateFigureInput(tabId, redraw) {
       const done = drag;
       drag = null;
       clearPlus();
+      if (done.mode === "place") { placeEnd(tabId, done, coords(e)); redraw(); return; }
       // A green point's layer becomes the chosen one (choosing it now, not at
       // the press, keeps the panel from being rebuilt mid-drag).
       const ts = tabState();
@@ -860,6 +873,7 @@ export function activateFigureInput(tabId, redraw) {
   window.addEventListener("keydown", (e) => {
     if (!live()) return;
     const ts = tabState();
+    if (e.key === "Escape" && uiState.figures.placingLine) { setPlacingLine(false); return; }
     if (ts.selectedPoint === null || ts.selectedPoint === undefined) return;
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
@@ -908,8 +922,6 @@ export function deactivateFigureInput() {
     controller.abort();
     controller = null;
   }
-  drag    = null;          // a drag or press left running does not survive the listeners
-  pending = null;
   clearPlus();
 } // end deactivateFigureInput
 

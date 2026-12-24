@@ -3,6 +3,7 @@
    One stage of the tab-switch test (npm run test:stage -- worklist548).
    The worklist builds of 23 December (548 on):
      - Draw has Undo and Redo keys under Commands; none on Categories
+     - (59) the pencil key: press and drag draws a Line; an end on a handle is welded
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -62,4 +63,32 @@ export async function run({ page, problems }) {
   await page.waitForTimeout(600);
   if (await page.locator("#drawToolRow").count()) say("the Draw tool row followed into Figures");
   if (!await page.locator("#figureToolRow .tool-key").count()) say("the Figures tool row is gone");
+
+  // Draw a Line from a corner of the polygon to open canvas.
+  const figure = () => page.evaluate(() => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    const r = window.drawCanvas.getBoundingClientRect(), k = r.width / window.drawCanvas.width;
+    const line = t.figure.layers.find((l) => l.id === "drawLine" && !l.deleted);
+    const corner = t.instances[0].params.points[0];
+    return { layers: t.figure.layers.filter((l) => !l.deleted).length, welds: (t.figure.welds || []).length,
+             ends: line ? line.params.points.slice(0, 2) : null, corner, client: { x: r.left + corner.x * k, y: r.top + corner.y * k }, k };
+  });
+  let f = await figure();
+  await page.locator("#figureLineKey").click();
+  await page.mouse.move(f.client.x + 2, f.client.y + 1);
+  await page.mouse.down();
+  await page.mouse.move(f.client.x + 150 * f.k, f.client.y + 60 * f.k, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  let g = await figure();
+  if (g.layers !== f.layers + 1 || !g.ends) say("press and drag did not add a Line: " + JSON.stringify(g));
+  else {
+    const off = Math.hypot(g.ends[0].x - f.corner.x, g.ends[0].y - f.corner.y);
+    if (off > 0.5 || g.welds !== 1) say("the Line's first end was not welded to the corner: off " + off + ", welds " + g.welds);
+    if (Math.hypot(g.ends[1].x - f.corner.x - 150, g.ends[1].y - f.corner.y - 60) > 3) say("the far end is not where it was released: " + JSON.stringify(g.ends[1]));
+  }
+  await page.locator("#figureUndoKey").click();
+  await page.waitForTimeout(500);
+  g = await figure();
+  if (g.layers !== f.layers || g.welds !== 0) say("one Undo did not take the drawn Line and its weld out: " + JSON.stringify(g));
 } // end run
