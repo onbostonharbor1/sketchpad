@@ -10,6 +10,7 @@
      - (66) Wave and shake on the Vary tab move a curve's points; at 0 the picture is as before
      - (68) Live Repeat: copies of a layer in rows, round a centre and mirrored, in the nails too; one Undo each
      - (69) the strip widens the left column; a double-click puts it back
+     - (73) Move X in Draw translates an object that has no Move setting of its own
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -203,4 +204,20 @@ export async function run({ page, problems }) {
   if (Math.abs(await width() - 450) > 2) say("the strip did not widen the column: " + await width());
   await page.locator("#controlResizer").dblclick();
   if (await width() !== 300) say("a double-click did not put the column back: " + await width());
+
+  // Draw: Move X on an object with no translate setting of its own shifts every handle.
+  await page.evaluate(async () => {
+    (await import("/ui/setUI.js")).setUI("draw");
+    (await import("/ui/draw/drawNav.js")).addDrawSubtab({ name: "Circular Parabola", entry: window.drawRegistry.circularParabola });
+  });
+  await page.waitForTimeout(600);
+  const handles = () => page.evaluate(() => uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.points.map((p) => [p.x, p.y]));
+  const atStart = await handles();
+  await page.locator("#action .ctrl-tab[data-tab=standard]").click();
+  await page.locator("#tab-draw-translateX").fill("40");
+  await page.waitForTimeout(500);
+  const shifted = await handles();
+  if (shifted.some((p, i) => Math.abs(p[0] - atStart[i][0] - 40) > 0.01 || Math.abs(p[1] - atStart[i][1]) > 0.01)) say("Move X 40 did not translate the handles: " + JSON.stringify(shifted));
+  await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("figures"));
+  await page.waitForTimeout(600);
 } // end run

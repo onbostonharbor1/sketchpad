@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1346 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1352 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -151,6 +151,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `cellCentre` | draw/voronoiCells.js:102 | The centre of a polygon's area (its centroid), from the shoelace sums. |
 | `centreOf` | draw/centre.js:22 | find the object's centre using its registry parameter convention. |
 | `centreOf` | draw/fourierCurves.js:62 | the mean of the points. |
+| `centreOf` | ui/draw/drawPlace.js:35 | the middle of the handles. |
 | `centreOfLayers` | ui/figures/figureCentroid.js:354 | the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it). |
 | `centroidHit` | ui/figures/figureCentroid.js:402 | True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected. |
 | `change` | ui/figures/figureSweep.js:28 | gives the layer the slider values in set, and lets the welds follow. |
@@ -183,7 +184,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `clear` | ui/menuManager.js:210 | closes any open menu. |
 | `clearBar` | ui/notice.js:36 | empties and hides the notice bar. |
 | `clearBarOnNextPress` | ui/notice.js:46 | news goes at the next mouse press or key press. |
-| `clearCanvas` | ui/draw/drawRunner.js:155 | wipes the shared canvas. |
+| `clearCanvas` | ui/draw/drawRunner.js:156 | wipes the shared canvas. |
 | `clearCategoryFrame` | ui/categories.js:556 | Utility: clear a category region entirely. |
 | `clearDivs` | ui/uiUtilities.js:48 | the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller... |
 | `clearDrawCaption` | ui/draw/drawCommands.js:283 | empties the caption bar. |
@@ -300,7 +301,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `dragGroup` | ui/figures/figurePointer.js:335 | A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup). |
 | `dragSpread` | ui/figures/figurePointer.js:399 | a drag of a spread handle (figureSpread.js, item 51). |
 | `dragWedge` | ui/figures/figurePointer.js:452 | A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi... |
-| `drawActiveTab` | ui/draw/drawRunner.js:38 | Core execution logic for the active Draw object. |
+| `drawActiveTab` | ui/draw/drawRunner.js:39 | Core execution logic for the active Draw object. |
 | `drawALine` | draw/drawUtilities.js:443 | draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped. |
 | `drawAParab` | draw/drawRegular.js:121 | stitches the corner made by two lines (line1 start to end, then line2) and draws it. |
 | `drawApartWedges` | drawRegistry/curve_stitch/inverseStar.js:175 | draws each wedge moved by its slide along its bisector. |
@@ -592,6 +593,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `isInside` | draw/shapers.js:290 | is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i... |
 | `isInside` | node/safePaths.mjs:73 | True when targetAbs is rootAbs itself or somewhere below it. |
 | `isJsPath` | ui/home/homeResults.js:176 | Path type utilities |
+| `isMidpoint` | ui/draw/drawPlace.js:52 | true when handle i lies halfway between two other handles. |
 | `isNotInFigures` | ui/draw/drawNotes.js:44 | true if the object is marked "Do not use in Figures". |
 | `isNumber` | ui/figures/figureModel.js:372 | true for a finite number (not NaN, not Infinity). |
 | `isRecord` | ui/figures/figureModel.js:367 | true for a plain object (not null and not a list). |
@@ -709,6 +711,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `mesh` | draw/connectors.js:154 | a grid given as rows (an array of arrays of points). |
 | `midpoint` | draw/drawUtilities.js:589 | the point half way between a and b. |
 | `mirrored` | draw/shapers.js:144 | every point reflected across the line through a and b. |
+| `move` | ui/draw/drawPlace.js:60 | every handle goes the same way. |
 | `moveAlong` | ui/figures/figurePointer.js:522 | Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back. |
 | `moveCanvasTo` | ui/scriptRunner.js:249 | attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes). |
 | `moved` | draw/shapers.js:57 | a copy of point p at (x, y). |
@@ -940,7 +943,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `renderRecent` | ui/categories.js:303 | the Recent heading and the cards of the items, in the left column (area is #recent). |
 | `renderSubtabs` | ui/figures/figuresNav.js:109 | Rebuilds the whole bar from uiState.figures.tabs. |
 | `renderTarget` | ui/thumbnailMaker.js:218 | Draws the target on the shared canvas and returns the canvas, or null when the target is skipped. |
-| `renderTemplateGuides` | ui/draw/drawRunner.js:110 | Renders the dashed templateing for the active drawing's primary arm. |
+| `renderTemplateGuides` | ui/draw/drawRunner.js:111 | Renders the dashed templateing for the active drawing's primary arm. |
 | `renderThumbnailGrid` | ui/thumbnails.js:22 | a grid of pictures in a region, each running onClick when clicked. |
 | `renderTickList` | ui/home/homeTickList.js:120 | fill container with the controls and the list. |
 | `reportError` | ui/errorReport.js:63 | where: a few words naming what was running ("Figure layer 3 (parabola)"). |
@@ -957,6 +960,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `resetPatternsState` | ui/patterns/patternsState.js:59 | Reset (used by init) |
 | `resetSetting` | ui/settings.js:248 | back to the default; the setting leaves the file. |
 | `resetUtilitiesState` | ui/utilities/utilitiesState.js:67 | NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible. |
+| `resize` | ui/draw/drawPlace.js:66 | the handles and the lengths grow by `factor` about the handles' middle. |
 | `resolveInside` | node/safePaths.mjs:88 | Joins rootAbs and a relative path from the caller. |
 | `resolveManifestPathAllowed` | node/manifestRequests.mjs:344 | DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots. |
 | `restoreDrawTab` | ui/draw/draw.js:151 | shows the Draw tab again as it was left, handling a launch from Home if one is waiting. |
@@ -1050,7 +1054,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `setDrawAction` | ui/draw/drawCommands.js:297 | the Undo and Redo keys, Sweep and Use in figure for the open object; none on Categories. |
 | `setDrawCaption` | ui/draw/drawCommands.js:163 | Builds the full caption bar for a draw object tab. |
 | `setDrawObjectNote` | node/drawNotesRequests.mjs:33 | the request (see the header). |
-| `setDrawSketchpad` | ui/draw/drawRunner.js:145 | makes the item's subtab active and draws it. |
+| `setDrawSketchpad` | ui/draw/drawRunner.js:146 | makes the item's subtab active and draws it. |
 | `setDrawSubtabs` | ui/draw/drawNav.js:70 | builds the Draw subtab bar: Categories, then a subtab for each open object. |
 | `setDrawText` | ui/draw/drawCategories.js:39 | shows the Draw categories in #text. |
 | `setEditButton` | ui/home/homeHelp.js:65 | Edit is open for every page but a Build Document. |
@@ -1157,6 +1161,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `sideAt` | ui/figures/figureCentroid.js:385 | the index of the side square within reach of (x, y), or -1 (TP1). |
 | `sideDirections` | draw/drawRegular.js:520 | the directions of a rectangle's sides at angle degrees: u along the first side, v across it (u turned a quarter turn). |
 | `simplified` | draw/shapers.js:252 | drop points that change nothing. |
+| `sizeOf` | ui/draw/drawPlace.js:43 | how big the object now is, as one number: its own length setting, or else how far its handles spread. |
 | `slideBoxPoint` | ui/figures/figureWeldMove.js:836 | puts the box point n of a container on place k of its side (item 39), then the welds follow: the line end welded there comes with it. |
 | `slideOfLayer` | ui/figures/figurePointer.js:498 | the wedge's slide now, the distance its translation runs along its bisector. |
 | `slideWedge` | draw/wedgeSlide.js:17 | the slides after wedge `which` is set to s. |
@@ -1326,6 +1331,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wireTimings` | ui/utilities/utilitiesCommands.js:86 | the Record timings box and its two buttons. |
 | `wireUtilitiesCommandsButton` | ui/utilities/utilitiesCommands.js:41 | the Commands button opens the Utilities Commands panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js). |
 | `withDotsPerInch` | ui/figures/figureImage.js:288 | the PNG's bytes with a pHYs chunk saying dotsPerInch. |
+| `withDrawPlace` | ui/draw/drawPlace.js:81 | the open object's controls with Move X, Move Y and Scale added where it lacks them; redraw() is called after any change. |
 | `withErrorsFrame` | ui/home/homeNav.js:246 | the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December). |
 | `withFamilyOfGuide` | ui/figures/figureWedges.js:133 | `members`, and, for each guide among them that follows a wedge family, that family's wedges (Barry, 23 December, item 92: moving the bisectors alone had left... |
 | `withMarks` | ui/home/homeTickList.js:51 | an item's text as pieces for the page, with **bold** and italic* shown so (Barry, 6 December). |

@@ -11,6 +11,7 @@
      (The export of a Draw object as a Pattern script is in ui/menuCmds.js.)
    ------------------------------------------------------------ */
 
+import { withDrawPlace } from "/ui/draw/drawPlace.js";
 import { drawVirtualPieces } from "/draw/drawVirtual.js";
 import { drawGuides } from "/draw/drawGuides.js";
 import { beginStepPass, endStepPass } from "/ui/draw/drawStep.js";
@@ -74,7 +75,7 @@ export function drawActiveTab() {
   // becomes one undo step (drawUndo.js).
   commitArmedDrawStep(tabId);
 
-  buildParameterControls(state, "tab-draw", true);
+  buildParameterControls(withDrawPlace(state, () => drawActiveTab(tabId)), "tab-draw", true);
   wireDrawUndo(tabId, entry);       // handle moves, presses on the controls, Ctrl+Z
 
   try {

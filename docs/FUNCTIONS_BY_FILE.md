@@ -800,12 +800,21 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `isNotInFigures` (line 44): true if the object is marked "Do not use in Figures".
 - `setNotInFigures` (line 49): ticks or unticks "Do not use in Figures" for one object.
 
+## ui/draw/drawPlace.js
+
+- `centreOf` (line 35): the middle of the handles.
+- `sizeOf` (line 43): how big the object now is, as one number: its own length setting, or else how far its handles spread.
+- `isMidpoint` (line 52): true when handle i lies halfway between two other handles.
+- `move` (line 60): every handle goes the same way.
+- `resize` (line 66): the handles and the lengths grow by `factor` about the handles' middle.
+- `withDrawPlace` (line 81): the open object's controls with Move X, Move Y and Scale added where it lacks them; redraw() is called after any change.
+
 ## ui/draw/drawRunner.js
 
-- `drawActiveTab` (line 38): Core execution logic for the active Draw object.
-- `renderTemplateGuides` (line 110): Renders the dashed templateing for the active drawing's primary arm.
-- `setDrawSketchpad` (line 145): makes the item's subtab active and draws it.
-- `clearCanvas` (line 155): wipes the shared canvas.
+- `drawActiveTab` (line 39): Core execution logic for the active Draw object.
+- `renderTemplateGuides` (line 111): Renders the dashed templateing for the active drawing's primary arm.
+- `setDrawSketchpad` (line 146): makes the item's subtab active and draws it.
+- `clearCanvas` (line 156): wipes the shared canvas.
 
 ## ui/draw/drawStep.js
 
