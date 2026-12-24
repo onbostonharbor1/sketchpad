@@ -210,6 +210,9 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   instance.elements = null;
   // Break apart and Use in figure hand over the exact values the object has.
   if (params) Object.assign(instance.params, structuredClone(params));
+  // A saved rectangle holds only its two opposite corners (a, b): the registry's own four must not stay, or
+  // init() would keep them and lose the saved place.
+  if (params?.a && params?.b && !params.points) delete instance.params.points;
 
   const figure = tabState.figure;
   // Colors cycle: the ninth layer gets the first color again ("%" is

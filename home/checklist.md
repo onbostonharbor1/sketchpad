@@ -2,6 +2,8 @@
 
 ## Changes to check: controls
 
+- [ ] **Rectangle in a saved template** comes in where it was saved, not at the default corners. (RC1)
+- [ ] **Radiate Undo** takes back one move at a time. (RAD1)
 
 ## Changes to check: break apart and wedges
 

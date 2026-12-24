@@ -1041,22 +1041,22 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `listInsertableObjects` (line 132): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.
 - `insertableGroups` (line 154): The insertable objects in groups, for the Insert ...
 - `insertLayer` (line 188): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.
-- `insertContainer` (line 268): (17 December, stage 3) Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).
-- `wireInstance` (line 305): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
-- `rebuildInstances` (line 416): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
-- `offsetParams` (line 455): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
-- `selectLayer` (line 489): Makes a layer active (a click on its number in the strip).
-- `chooseWedgeGroup` (line 527): (item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ...
-- `setWedgeGroup` (line 545): (item 42, 22 December) Takes wedge index out of its group (group null: it becomes a loose wedge, still its own container, keeping its settings and place, and...
-- `duplicateLayer` (line 571): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
-- `layersOfSet` (line 615): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
-- `copyOneLayer` (line 626): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
-- `deleteLayer` (line 663): Deletes the active layer.
-- `setLayerVisible` (line 707): The Show checkbox in the caption bar.
-- `toggleLayerLocked` (line 747): a locked layer cannot be edited, chosen for its handles or moved by welds.
-- `toggleLayerSealed` (line 762): a sealed template's shape is fixed; it moves only by its own sliders.
-- `toggleLayerInOutput` (line 776): whether a stitch layer's nails go into the nail image.
-- `convertRectangleToPolygon` (line 792): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
+- `insertContainer` (line 271): (17 December, stage 3) Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).
+- `wireInstance` (line 308): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.
+- `rebuildInstances` (line 419): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.
+- `offsetParams` (line 458): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.
+- `selectLayer` (line 492): Makes a layer active (a click on its number in the strip).
+- `chooseWedgeGroup` (line 530): (item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ...
+- `setWedgeGroup` (line 548): (item 42, 22 December) Takes wedge index out of its group (group null: it becomes a loose wedge, still its own container, keeping its settings and place, and...
+- `duplicateLayer` (line 574): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...
+- `layersOfSet` (line 618): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.
+- `copyOneLayer` (line 629): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.
+- `deleteLayer` (line 666): Deletes the active layer.
+- `setLayerVisible` (line 710): The Show checkbox in the caption bar.
+- `toggleLayerLocked` (line 750): a locked layer cannot be edited, chosen for its handles or moved by welds.
+- `toggleLayerSealed` (line 765): a sealed template's shape is fixed; it moves only by its own sliders.
+- `toggleLayerInOutput` (line 779): whether a stitch layer's nails go into the nail image.
+- `convertRectangleToPolygon` (line 795): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.
 
 ## ui/figures/figureMagic.js
 

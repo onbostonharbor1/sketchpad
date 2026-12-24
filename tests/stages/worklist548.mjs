@@ -11,6 +11,8 @@
      - (68) Live Repeat: copies of a layer in rows, round a centre and mirrored, in the nails too; one Undo each
      - (69) the strip widens the left column; a double-click puts it back
      - (73) Move X in Draw translates an object that has no Move setting of its own
+     - a saved rectangle (two corners, no points) comes into a figure where it was saved
+     - Radiate keeps its moved handles when it is rebuilt: one Undo takes back one step
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -218,6 +220,35 @@ export async function run({ page, problems }) {
   await page.waitForTimeout(500);
   const shifted = await handles();
   if (shifted.some((p, i) => Math.abs(p[0] - atStart[i][0] - 40) > 0.01 || Math.abs(p[1] - atStart[i][1]) > 0.01)) say("Move X 40 did not translate the handles: " + JSON.stringify(shifted));
+  await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("figures"));
+  await page.waitForTimeout(600);
+
+  // A rectangle handed over as it is saved: two opposite corners and no points.
+  const corners = await page.evaluate(async () => {
+    (await import("/ui/figures/figuresNav.js")).openNewFigureTab();
+    const id = uiState.figures.activeSubtab;
+    (await import("/ui/figures/figureLayers.js")).insertLayer(id, "rectangle", { params: { a: { x: 500, y: 600 }, b: { x: 700, y: 750 }, rotate: 0 } });
+    return uiState.figures.tabs[id].instances[0].params.points.map((q) => [q.x, q.y]);
+  });
+  if (String(corners[0]) !== "500,600" || String(corners[2]) !== "700,750") say("a saved rectangle did not come in at its corners: " + JSON.stringify(corners));
+
+  // Radiate in Draw: two moves, one Undo.
+  await page.evaluate(async () => {
+    (await import("/ui/setUI.js")).setUI("draw");
+    (await import("/ui/draw/drawNav.js")).addDrawSubtab({ name: "Radiate", entry: window.drawRegistry.radiate });
+  });
+  await page.waitForTimeout(600);
+  await page.locator("#action .ctrl-tab[data-tab=standard]").click();
+  const firstX = () => page.evaluate(() => uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.points[0].x);
+  const x0 = await firstX();
+  for (const value of ["40", "80"]) {
+    await page.locator("#tab-draw-translateX").dispatchEvent("pointerdown");
+    await page.locator("#tab-draw-translateX").fill(value);
+    await page.waitForTimeout(1800);
+  }
+  await page.locator("#drawUndoKey").click();
+  await page.waitForTimeout(600);
+  if (Math.abs(await firstX() - x0 - 40) > 0.01) say("one Undo on Radiate did not take back one step: " + x0 + " -> " + await firstX());
   await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("figures"));
   await page.waitForTimeout(600);
 } // end run

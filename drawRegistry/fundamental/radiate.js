@@ -47,26 +47,15 @@ window.drawRegistry_radiate = {
   init() {
     const p = this.params;
 
-    // Clear old handles (ghost prevention)
-    p.points.length = 0;
-
-    // Set default positions if array was just cleared
-    const initialRadial = { x: 300, y: 20 };
-    const initialStart  = { x: 20,  y: 150 };
-    const initialEnd    = { x: 500, y: 450 };
-
+    // The four handles are kept when the object is built again (Undo, a saved figure): [0] the point the lines
+    // radiate from, [1] and [2] the ends of the base line, [3] its midpoint. A new object has none yet.
+    if (p.points.length !== 4) {
+      p.points.length = 0;
+      p.points.push({ x: 300, y: 20 }, { x: 20, y: 150 }, { x: 500, y: 450 }, { x: 260, y: 300 });
+    }
     const line = new Line(
-      new Point(initialStart.x, initialStart.y),
-      new Point(initialEnd.x,   initialEnd.y)
-    );
-    const mid = line.midpoint();
-
-    // Rebuild the authoritative points array
-    p.points.push(
-      { x: initialRadial.x, y: initialRadial.y }, // [0] radialPt
-      { x: initialStart.x,  y: initialStart.y  }, // [1] start
-      { x: initialEnd.x,    y: initialEnd.y    }, // [2] end
-      { x: mid.x,           y: mid.y           }  // [3] midpoint
+      new Point(p.points[1].x, p.points[1].y),
+      new Point(p.points[2].x, p.points[2].y)
     );
 
     const thing = new Radiate({
