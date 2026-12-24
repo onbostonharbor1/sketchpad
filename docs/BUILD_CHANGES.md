@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 544
+
+- After Break apart, moving, turning or sizing the Bisectors guide on its own takes its wedges with it (it had left them behind).
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 543
 
 - Settings titled by a single letter or code name have word titles with the letter in brackets, such as "Across waves (a)" (Lissajous, trochoids, superformula, Chladni, Fourier, pursuit and others; 30 files). Variable names are unchanged.

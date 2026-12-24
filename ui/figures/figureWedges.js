@@ -32,6 +32,7 @@
      appendWedges(tabState, layers) adds them (inside the caller's undo step)
      wedgeSet(ts, layerIndex)       the wedges a change to this one reaches
      guidesFollowing(figure, members)  the guides that move with these layers
+     withFamilyOfGuide(figure, members)  the layers, and the wedge family of any following guide among them
    ============================================================ */
 
 import { createEmptyFigure, MAX_DEPTH } from "./figureModel.js";
@@ -125,3 +126,18 @@ export function guidesFollowing(figure, members) {
     return family.length > 0 && family.every((k) => moving.has(k));
   });
 } // end guidesFollowing
+
+
+/* withFamilyOfGuide: `members`, and, for each guide among them that follows a wedge family, that family's wedges
+   (Barry, 23 December, item 92: moving the bisectors alone had left the wedges behind). Loose and locked wedges stay. */
+export function withFamilyOfGuide(figure, members) {
+  const all = new Set(members);
+  for (const i of members) {
+    const group = figure.layers[i].follows;
+    if (!group) continue;
+    figure.layers.forEach((layer, k) => {
+      if (layer.wedge && layer.group === group && !layer.deleted && !layer.locked) all.add(k);
+    });
+  }
+  return [...all];
+} // end withFamilyOfGuide

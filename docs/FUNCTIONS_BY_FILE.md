@@ -908,7 +908,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `drawCentroid` (line 420): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
 - `mapLayers` (line 508): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
 - `activateCentroid` (line 538): Starts listening.
-- `deactivateCentroid` (line 732): Removes all four listeners with one abort.
+- `deactivateCentroid` (line 733): Removes all four listeners with one abort.
 
 ## ui/figures/figureCompare.js
 
@@ -1229,10 +1229,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureWedges.js
 
-- `makeWedges` (line 46): the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed container per node of each copy.
-- `appendWedges` (line 92): adds the wedge layers on top of the drawing order, all within the caller's one undo step.
-- `wedgeSet` (line 104): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.
-- `guidesFollowing` (line 118): the guide layers that move, turn and size with the layers `members` (Barry, 23 December): a bisector guide follows its wedge family (layer.follows, the famil...
+- `makeWedges` (line 47): the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed container per node of each copy.
+- `appendWedges` (line 93): adds the wedge layers on top of the drawing order, all within the caller's one undo step.
+- `wedgeSet` (line 105): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.
+- `guidesFollowing` (line 119): the guide layers that move, turn and size with the layers `members` (Barry, 23 December): a bisector guide follows its wedge family (layer.follows, the famil...
+- `withFamilyOfGuide` (line 133): `members`, and, for each guide among them that follows a wedge family, that family's wedges (Barry, 23 December, item 92: moving the bisectors alone had left...
 
 ## ui/figures/figureWeldMarks.js
 

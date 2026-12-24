@@ -6,6 +6,7 @@
        each control the object lacks; a control's own tab: wins
      - Break apart leaves the whole wedge family chosen
      - the bisector guide moves and turns with the family, and stays for Spread
+     - (Build 544) the guide moved by itself takes the family with it
      - Spread shows for one wedge too, and is greyed once the wedge has left its family
      - a Gallery script has the same tabs
    Starts and ends on the Figures tab.
@@ -56,6 +57,16 @@ export async function run({ page, problems, newFigure }) {
   await press("rotate", 10);
   s = await look();
   if (s.guide === "0.00,0.00,0.00" || s.wedges.some((w) => w !== s.guide)) say("the bisectors did not move and turn with the family: " + s.guide + " / " + s.wedges[0]);
+
+  // Item 92: the guide chosen by itself takes the family with it.
+  await page.evaluate(async () => {
+    const L = await import("/ui/figures/figureLayers.js");
+    const id = uiState.figures.activeSubtab;
+    L.selectLayer(id, uiState.figures.tabs[id].figure.layers.findIndex((l) => l.follows));
+  });
+  await press("translateY", 10);
+  s = await look();
+  if (s.wedges.some((w) => w !== s.guide)) say("moving the bisectors alone left the wedges behind: " + s.guide + " / " + s.wedges[0]);
 
   // One wedge chosen: Spread is live and reaches the family; the guide stays.
   const guideBefore = s.guide;

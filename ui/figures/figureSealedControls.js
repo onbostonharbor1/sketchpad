@@ -35,7 +35,7 @@
 import { uiState }                         from "/ui/uiState.js";
 import { newTransform, applyTransform, linearOf, mapAbout } from "/draw/drawTransform.js";
 import { isTemplateLayer, groupOf }        from "./figureModel.js";
-import { guidesFollowing }                 from "./figureWedges.js";
+import { guidesFollowing, withFamilyOfGuide } from "./figureWedges.js";
 import { mapLayers, centreOfLayers }       from "./figureCentroid.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { redrawFigure }                    from "./figureDraw.js";
@@ -197,6 +197,15 @@ export function sealedControlsInfo(tabId, layerIndex) {
           refreshInteractor();
           return;
         }
+      }
+      // The bisector guide chosen by itself takes its wedge family along (item 92, 23 December).
+      const family = withFamilyOfGuide(ts.figure, [layerIndex]);
+      if (family.length > 1) {
+        const pivot = ts.figure.layers.find((l, i) => l.wedge && family.includes(i)).wedge.pivot;
+        moveGroup(tabId, family, cur, parameters, pivot);
+        redrawFigure(tabId);
+        refreshInteractor();
+        return;
       }
       const changed  = layerIndex;
       const snapshot = snapshotWeldMembers(ts.figure, changed);
