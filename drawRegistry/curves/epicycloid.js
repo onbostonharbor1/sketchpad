@@ -45,6 +45,9 @@ window.drawRegistry_epicycloid = {
     points:    []
   },
 
+  help: {
+    lobes: "How many bulges there are. 1 is the heart shape (cardioid), 2 the kidney shape (nephroid).",
+  },
   controls: {
     size:      { widget: "macro", type: "radius", label: "Size" },
     steps: { widget: "macro", type: "steps" },

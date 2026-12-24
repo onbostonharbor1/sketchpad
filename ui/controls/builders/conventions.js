@@ -14,6 +14,10 @@
    its widget (no widget, type or control field): every control written
    in full, which is every one today, is left exactly as it is.
 
+   Help (Build 547): a macro may carry a general line, help. It is the hover text of the control's name.
+   A script or Draw object says something of its own in a `help` area beside `controls`, the setting's
+   name then the text, and that wins over the macro's line.
+
    Groups: one entry that stands for several. { style: "group" } becomes
    color, lineWidth and alpha, each from the table.
 
@@ -41,34 +45,34 @@ export const CONVENTIONS = {
   guide:      { widget: "checkbox", label: "Bisector guide", default: false },
   rigid:      { widget: "checkbox", label: "Rigid slide",    default: true },
   guides:     { widget: "guides",   label: "Background guides" },     // tick boxes saved as a list (draw/drawGuides.js)
-  lineWidth:  { widget: "range",  label: "Line wid.",  min: 0.25, max: 3,  step: 0.25, default: 1 },
+  lineWidth:  { widget: "range",  label: "Line wid.",  min: 0.25, max: 3,  step: 0.25, default: 1, help: "How thick the lines are drawn." },
   opacity:    { widget: "range",  label: "Opacity",    min: 0,   max: 1,   step: 0.05, default: 1 },
   size:       { widget: "range",  label: "Size",       min: 0.1, max: 4,   step: 0.1, default: 1 },
-  shorten:    { widget: "range",  label: "Shorten",    min: 0,   max: 15,  step: 1,   default: 0 },
+  shorten:    { widget: "range",  label: "Shorten",    min: 0,   max: 15,  step: 1,   default: 0, help: "How many stitches are left off." },
   truncate:   { widget: "range",  label: "Truncate",   min: 0,   max: 100, step: 1,   default: 0 },
-  color:      { widget: "color",  label: "Color",                                    default: "#0000ff" },
+  color:      { widget: "color",  label: "Color",                                    default: "#0000ff", help: "The colour of the lines." },
   color2:     { widget: "color",  label: "Color 2",                                  default: "#ff0000" },   // a second colour
-  alpha:      { widget: "range",  label: "Transparency", min: 0.05, max: 1,   step: 0.05, default: 1 },
-  steps:      { widget: "range",  label: "Steps",      min: 3,   max: 400, step: 1,   default: 20 },
+  alpha:      { widget: "range",  label: "Transparency", min: 0.05, max: 1,   step: 0.05, default: 1, help: "How solid the lines are: low is faint." },
+  steps:      { widget: "range",  label: "Steps",      min: 3,   max: 400, step: 1,   default: 20, help: "How many points or pieces the shape is divided into." },
   angle:      { widget: "range",  label: "Angle",      min: 0,   max: 360, step: 1,   default: 0 },
   rotation:   { widget: "range",  label: "Rotation",   min: 0,   max: 360, step: 1,   default: 0 },
-  radius:     { widget: "range",  label: "Radius",     min: 10,  max: 400, step: 5,   default: 150 },
-  skip:       { widget: "range",  label: "Skip",       min: 1,   max: 100, step: 1,   default: 1 },
+  radius:     { widget: "range",  label: "Radius",     min: 10,  max: 400, step: 5,   default: 150, help: "The size of the shape." },
+  skip:       { widget: "range",  label: "Skip",       min: 1,   max: 100, step: 1,   default: 1, help: "How many points along each line jumps." },
   offset:     { widget: "range",  label: "Offset",     min: -50, max: 50,  step: 1,   default: 0 },
-  factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2 },
+  factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2, help: "The number each point's place is multiplied by to find where its line goes." },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5 },
-  count:      { widget: "range",  label: "Count",      min: 1,   max: 24,  step: 1,   default: 4 },
-  nodes:      { widget: "range",  label: "Nodes",      min: 3,   max: 16,  step: 1,   default: 5 },
-  xScale:     { widget: "range",  label: "Width",      min: 0.5, max: 2,   step: 0.1, default: 1 },
-  yScale:     { widget: "range",  label: "Height",     min: 0.5, max: 2,   step: 0.1, default: 1 },
-  outline:           { widget: "checkbox", label: "Outline",            default: false },
-  showIntersections: { widget: "checkbox", label: "Show intersections", default: false },
+  count:      { widget: "range",  label: "Count",      min: 1,   max: 24,  step: 1,   default: 4, help: "How many there are." },
+  nodes:      { widget: "range",  label: "Nodes",      min: 3,   max: 16,  step: 1,   default: 5, help: "How many corners or points round the shape." },
+  xScale:     { widget: "range",  label: "Width",      min: 0.5, max: 2,   step: 0.1, default: 1, help: "Stretches it across." },
+  yScale:     { widget: "range",  label: "Height",     min: 0.5, max: 2,   step: 0.1, default: 1, help: "Stretches it up and down." },
+  outline:           { widget: "checkbox", label: "Outline",            default: false, help: "Draws the shape itself as well as the stitching." },
+  showIntersections: { widget: "checkbox", label: "Show intersections", default: false, help: "Marks where lines cross." },
   copies:     { widget: "range",  label: "Copies",     min: 1,   max: 24,  step: 1,   default: 4 },
   // The Standard tab's move, size and turn (Barry, 23 December); an object with another range gives its own.
-  translateX: { widget: "range",  label: "Move X",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true },
-  translateY: { widget: "range",  label: "Move Y",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true },
-  scale:      { widget: "range",  label: "Scale (%)", min: 10,   max: 400, step: 1,   default: 100, roundShown: true },
-  rotate:     { widget: "range",  label: "Rotate",    min: -180, max: 180, step: 1,   default: 0 },
+  translateX: { widget: "range",  label: "Move X",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true, help: "Moves it across." },
+  translateY: { widget: "range",  label: "Move Y",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true, help: "Moves it up or down." },
+  scale:      { widget: "range",  label: "Scale (%)", min: 10,   max: 400, step: 1,   default: 100, roundShown: true, help: "Sizes it, as a percentage." },
+  rotate:     { widget: "range",  label: "Rotate",    min: -180, max: 180, step: 1,   default: 0, help: "Turns it, in degrees." },
 };
 
 // The table as written, before any change from Settings.

@@ -66,7 +66,7 @@ listed in tests/houseStyleKnown.json and are to be put right over time.
 
 ## Draw registry objects
 
-- **An object holds only what the user sets**: `params`, `controls`, and its `init`, `update` and `draw`. Values the code
+- **An object holds only what the user sets**: `params`, `controls`, `help` (23 December), and its `init`, `update` and `draw`. Values the code
   works out and helper methods go in draw code, not on the object. Never add a member to a registry object. (Barry,
   10 and 18 December, repeated)
 - **Define the minimum.** StringThing (classes/classes.js) holds the defaults, so an object gives only how it differs.

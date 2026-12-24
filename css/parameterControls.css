@@ -678,3 +678,6 @@ input.ctrl-text[type="text"] {
 #action .draw-controls .ctrl-tab:disabled {
   opacity: 0.4;
 }
+
+/* A control whose name has help behind it (hover). */
+.ctrl-label[title] { cursor: help; }

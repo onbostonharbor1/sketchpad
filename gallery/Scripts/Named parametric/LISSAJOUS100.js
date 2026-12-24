@@ -62,6 +62,13 @@ export const scriptInfo = {
     lineWidth: 1
   },
 
+  help: {
+    a: "How many times the curve swings across. With Up waves it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
+    b: "How many times the curve swings up and down. Large numbers give a tight weave.",
+    delta: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",
+    A: "Stretches the figure across. It does not change its shape.",
+    B: "Stretches the figure up and down. It does not change its shape.",
+  },
   controls: {
 
     A: {

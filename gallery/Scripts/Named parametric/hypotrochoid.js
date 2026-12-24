@@ -67,6 +67,11 @@ export const scriptInfo = {
      IMPORTANT:
      - use widget (not type)
   ------------------------------------------------------------ */
+  help: {
+    R: "The fixed circle. R / r sets the number of points: a whole number closes after one turn; a fraction needs more turns.",
+    r: "The circle that rolls round the inside of the fixed one.",
+    d: "How far the pen is from the rolling circle's centre. Less than r rounds the points, equal to r makes them sharp, more than r makes loops.",
+  },
   controls: {
 
     R: {

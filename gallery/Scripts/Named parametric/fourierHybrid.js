@@ -105,6 +105,12 @@ function draw() {
 export const scriptInfo = {
   title: "Fourier Hybrid",
 
+  help: {
+    a1: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",
+    b1: "The second Lissajous frequency. The other curves mostly use only A.",
+    a2: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",
+    b2: "The second Lissajous frequency. The other curves mostly use only A.",
+  },
   controls: {
     shape1:  { label: "Curve 1 (broad shape)", widget: "select", options: CURVE_CHOICES },
     a1:      { label: "Curve 1 (A)",     widget: "range", min: 1, max: 24, step: 1,  default: 4 },

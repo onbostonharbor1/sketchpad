@@ -150,6 +150,10 @@ function draw() {
 export const scriptInfo = {
   title: "Fourier Epicycles",
 
+  help: {
+    a: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",
+    b: "The second Lissajous frequency. The other curves mostly use only A.",
+  },
   controls: {
     shape:    { label: "Curve",  widget: "select", options: CURVE_CHOICES },
     a:        { label: "Curve number (A)",      widget: "range", min: 1, max: 12, step: 1,   default: 3 },

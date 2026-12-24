@@ -50,6 +50,11 @@ window.drawRegistry_lissajous = {
     points:    []
   },
 
+  help: {
+    a: "How many times the curve swings across. With Up waves it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
+    b: "How many times the curve swings up and down. Large numbers give a tight weave.",
+    phase: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",
+  },
   controls: {
     size:      { widget: "macro", type: "radius", label: "Size" },
     steps: { widget: "macro", type: "steps" },

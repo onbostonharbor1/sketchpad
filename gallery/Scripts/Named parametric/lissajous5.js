@@ -115,6 +115,14 @@ export const scriptInfo = {
   parameters: null,
 
   /* Controls are OBJECT-KEYED. */
+  help: {
+    lissAFreq: "How many times the curve swings across. With Up waves it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
+    lissBFreq: "How many times the curve swings up and down. Large numbers give a tight weave.",
+    lissDelta: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",
+    lissA: "Stretches the figure across. It does not change its shape.",
+    lissB: "Stretches the figure up and down. It does not change its shape.",
+    roseK: "r = cos(k t): an odd k gives k petals, an even k gives 2k.",
+  },
   controls: {
 
     /* Curve selector */

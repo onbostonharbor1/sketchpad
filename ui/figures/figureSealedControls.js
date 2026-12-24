@@ -274,7 +274,7 @@ export function withPlaceControls(tabId, layerIndex, info) {
   }
 
   return {
-    drawRegistry: { name: object.name, params: parameters, controls },
+    drawRegistry: { name: object.name, params: parameters, controls, help: object.help },
     parameters,
     redrawHandler: () => {
       if (!changed) { info.redrawHandler(); return; }

@@ -45,6 +45,9 @@ window.drawRegistry_rose = {
     points:    []
   },
 
+  help: {
+    k: "The curve is r = cos(k t). An odd k gives k petals, an even k gives 2k. A k that is not whole leaves the flower open.",
+  },
   controls: {
     size:      { widget: "macro", type: "radius", label: "Size" },
     steps: { widget: "macro", type: "steps" },

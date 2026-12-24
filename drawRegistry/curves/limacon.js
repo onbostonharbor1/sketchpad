@@ -45,6 +45,9 @@ window.drawRegistry_limacon = {
     points:    []
   },
 
+  help: {
+    loop: "Below 1 a dimpled oval (0 is a circle), 1 the heart shape, above 1 a second loop inside.",
+  },
   controls: {
     size:      { widget: "macro", type: "radius", label: "Size" },
     steps: { widget: "macro", type: "steps" },

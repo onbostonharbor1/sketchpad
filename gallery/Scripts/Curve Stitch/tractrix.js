@@ -64,6 +64,12 @@ export const scriptInfo = {
   parameters: null,
 
   /* Controls (object-keyed; no invented 'key' field). */
+  help: {
+    x: "Where the line the walker goes up is. The leash is this minus Start across, so it must be the larger.",
+    y: "How high the weight starts.",
+    c: "How far across the weight starts.",
+    stepLen: "How far the walker moves between leashes.",
+  },
   controls: {
 
     x: {

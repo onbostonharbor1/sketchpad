@@ -69,6 +69,11 @@ export const scriptInfo = {
     guideColor: "rgba(0,0,0,0.15)"
   },
 
+  help: {
+    N: "How many chords are drawn round the curve.",
+    k: "Chord i runs from point i to point k times i; each k gives a different envelope.",
+    samples: "Random points in the density picture. More is smoother and slower.",
+  },
   controls: {
 
     preset: {

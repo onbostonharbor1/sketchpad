@@ -45,6 +45,9 @@ window.drawRegistry_archimedeanSpiral = {
     points:    []
   },
 
+  help: {
+    turns: "How many times the spiral goes round from the centre to its size. More turns put the coils closer.",
+  },
   controls: {
     size:      { widget: "macro", type: "radius", label: "Size" },
     steps: { widget: "macro", type: "steps" },

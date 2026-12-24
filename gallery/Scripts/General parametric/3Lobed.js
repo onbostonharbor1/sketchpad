@@ -277,6 +277,11 @@ export const scriptInfo = {
 
   title: "Epitrochoid Stitch (3-lobed)",
 
+  help: {
+    Rbig: "The fixed circle. R / r sets the number of lobes: a whole number closes after one turn; a fraction needs more turns.",
+    rsm: "The circle that rolls round the outside of the fixed one.",
+    doff: "How far the pen is from the rolling circle's centre. Less than r rounds the lobes, equal to r makes them sharp, more than r makes loops.",
+  },
   controls: {
     steps:      { widget: "macro", type: "steps", label: "Nodes", max: 600, step: 10, default: 210 },
     over:       { label: "Oversample",   widget: "range", min: 500,  max: 12000,step: 500,  default: 6000 },

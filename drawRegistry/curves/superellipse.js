@@ -45,6 +45,9 @@ window.drawRegistry_superellipse = {
     points:    []
   },
 
+  help: {
+    power: "2 is a circle, 4 a rounded square, 1 a diamond, below 1 a four-pointed star with hollow sides.",
+  },
   controls: {
     size:      { widget: "macro", type: "radius", label: "Size" },
     steps: { widget: "macro", type: "steps" },

@@ -45,6 +45,9 @@ window.drawRegistry_hypocycloid = {
     points:    []
   },
 
+  help: {
+    cusps: "The number of sharp points: 3 the deltoid, 4 the astroid; higher approaches a toothed circle.",
+  },
   controls: {
     size:      { widget: "macro", type: "radius", label: "Size" },
     steps: { widget: "macro", type: "steps" },

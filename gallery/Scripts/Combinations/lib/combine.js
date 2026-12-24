@@ -151,7 +151,7 @@ export function makeCombination(spec) {
         const schema = expandSchema(infos[i].controls || {});
         for (const [key, def] of Object.entries(schema)) {
           const name = PREFIX[i] + key;
-          const own = { ...def, belongsToGroup: names[i] };
+          const own = { ...def, help: infos[i].help?.[key] || def.help, belongsToGroup: names[i] };
           if (def.widget === "button" && typeof def.action === "function") own.action = () => def.action.call(copy);
           this.controls[name] = own;
           if (key in copy.params) this.params[name] = copy.params[key];

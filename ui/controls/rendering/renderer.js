@@ -288,6 +288,8 @@ export function buildSingleControl(info, key, def, value, tabId) {
   const notALabel = ["button", "staticText", "accordion", "thumbnailGrid"].includes(widgetType);
   label.textContent = notALabel ? (def.label || key) : labelText(def.label || key);
   label.htmlFor = tabId + "-" + key;
+  const help = helpText(info, key, def);
+  if (help) label.title = help;
 
   switch (widgetType) {
     case "range":
@@ -373,6 +375,13 @@ export function buildSingleControl(info, key, def, value, tabId) {
   return field;
 
 } // end buildSingleControl
+
+
+/* helpText: the help for one control (item 94): the script's or object's own help area first, then the line its
+   macro carries, else nothing. */
+export function helpText(info, key, def) {
+  return info.help?.[key] || info.drawRegistry?.help?.[key] || def.help || "";
+} // end helpText
 
 
 /* ------------------------------------------------------------

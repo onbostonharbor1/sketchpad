@@ -51,6 +51,9 @@ export const scriptInfo = {
     rotate: 0
   },
 
+  help: {
+    k: "The small circle is 1/k of the fixed one. A whole k gives k lobes and closes; 1 is the heart shape.",
+  },
   controls: {
     k: {
       widget: "range",

@@ -190,6 +190,11 @@ export const scriptInfo = {
   parameters: null,
 
   /* Controls are OBJECT-KEYED. */
+  help: {
+    a: "Makes the curve bigger or smaller, nothing else.",
+    tMinDeg: "Where the drawn part of the arms starts.",
+    tMaxDeg: "Where the drawn part of the arms ends.",
+  },
   controls: {
 
     a: {

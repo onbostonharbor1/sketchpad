@@ -600,10 +600,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/builders/conventions.js
 
-- `macroProblem` (line 85): why the changed macro cannot be used, or "" when it can.
-- `applyMacro` (line 101): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
-- `saysNothing` (line 121): true when a control gives no widget of its own, so the table may fill it.
-- `expandSchema` (line 129): a new schema object (the one given is not changed).
+- `macroProblem` (line 89): why the changed macro cannot be used, or "" when it can.
+- `applyMacro` (line 105): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
+- `saysNothing` (line 125): true when a control gives no widget of its own, so the table may fill it.
+- `expandSchema` (line 133): a new schema object (the one given is not changed).
 
 ## ui/controls/builders/dataBuilder.js
 
@@ -633,6 +633,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `showTab` (line 220): the panel of one tab is shown and its button marked; the others are hidden.
 - `emptySlot` (line 230): the greyed row that keeps a Standard control's place when the object does not have it.
 - `buildSingleControl` (line 256): - UPDATE - Add a new case: "radio"
+- `helpText` (line 382): the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.
 
 ## ui/controls/shared/helpers.js
 
@@ -1746,8 +1747,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/registryCheck.js
 
 - `checkRegistryEntry` (line 40): every problem with one registry object (missing name, params, init, update or draw ...), as sentences.
-- `checkDrawRegistry` (line 84): every problem in the whole draw registry, each naming its object.
-- `checkDrawsThroughDrawLine` (line 105): The rule: registry objects reach the canvas only through drawLine and drawCircle (draw/drawUtilities.js).
+- `checkDrawRegistry` (line 87): every problem in the whole draw registry, each naming its object.
+- `checkDrawsThroughDrawLine` (line 108): The rule: registry objects reach the canvas only through drawLine and drawCircle (draw/drawUtilities.js).
 
 ## ui/resultsViewController.js
 

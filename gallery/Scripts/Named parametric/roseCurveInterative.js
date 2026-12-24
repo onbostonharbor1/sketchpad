@@ -33,6 +33,10 @@ export const scriptInfo = {
     showIntersections: false
   },
 
+  help: {
+    n: "With Petal bottom makes the fraction n / d in r = cos((n / d) t). When d is 1: n petals if n is odd, 2n if even.",
+    d: "The bottom of the fraction. Other than 1, petals overlap and need more Turns to close.",
+  },
   controls: {
     n: { widget: "range", label: "Petal top (n)", min: 1, max: 20, step: 1 },
     d: { widget: "range", label: "Petal bottom (d)", min: 1, max: 20, step: 1 },

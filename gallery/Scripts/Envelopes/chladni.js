@@ -38,6 +38,12 @@ export const scriptInfo = {
     alpha: 0.8
   },
 
+  help: {
+    n: "Half waves across the plate. Higher gives a finer pattern.",
+    m: "Half waves of the second wave. Equal to n, one wave cancels or doubles the other.",
+    a: "How much of the first wave is in the mix. Negative mirrors the way the two combine.",
+    b: "How much of the second wave is in the mix.",
+  },
   controls: {
     n: { widget: "range", label: "Wave count (n)", min: 1, max: 20, step: 1 },
     m: { widget: "range", label: "Wave count (m)", min: 1, max: 20, step: 1 },

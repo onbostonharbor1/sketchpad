@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 547
+
+- Hover over a setting's name for what it does. Common settings carry one line with their macro (`ui/controls/builders/conventions.js`); a script or Draw object says its own in a `help` area beside `controls`, which wins. The 25 formula shapes have theirs; their header notes stay.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 546
 
 - Sliders across Draw and the Gallery scripts are written as control macros with only what differs: Steps (now 3 to 400), Radius (10 to 400 by 5), Rotate (-180 to 180), Shorten (0 to 15), Nodes, Count, Width, Height, Line width, Color, Skip, Factor, Transparency, Outline, Show intersections. A range is wider only where an object needs it, so most sliders reach further than before.

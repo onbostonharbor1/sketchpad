@@ -6,6 +6,7 @@
    ============================================================ */
 import assert from "node:assert/strict";
 import path from "node:path";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 
@@ -86,4 +87,26 @@ test("Move X, Move Y, Scale and Rotate are macros, and an object's own range win
   assert.deepEqual([out.rotate.min, out.rotate.max, out.rotate.step, out.rotate.label], [0, 360, 5, "Rotate"]);
   for (const name of ["translateX", "translateY", "scale", "rotate"]) assert.ok(C.macros.includes(name), name);
 });
+// Item 94: every entry of a help area names a control of the same object or script.
+test("every help entry has a control", () => {
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? (e.name === "archive" ? [] : walk(path.join(dir, e.name))) : e.name.endsWith(".js") ? [path.join(dir, e.name)] : []);
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const stray = [];
+  let areas = 0;
+  for (const file of [...walk(path.join(root, "drawRegistry")), ...walk(path.join(root, "gallery"))]) {
+    const source = fs.readFileSync(file, "utf8");
+    if (!/^\s*help:\s*\{/m.test(source)) continue;
+    areas++;
+    const block = (name) => {
+      const found = source.match(new RegExp("^([ \\t]*)" + name + "\\s*:\\s*\\{([\\s\\S]*?)^\\1\\}", "m"));
+      return found ? [...found[2].matchAll(new RegExp("^" + found[1] + "[ \\t]{1,4}(\\w+)\\s*:", "gm"))].map((m) => m[1]) : [];
+    };
+    const controls = block("controls");
+    for (const key of block("help")) if (!controls.includes(key)) stray.push(path.relative(root, file) + " " + key);
+  }
+  assert.ok(areas >= 25, "only " + areas + " files have a help area");
+  assert.deepEqual(stray, []);
+});
+
 console.log((process.exitCode ? "FAILED. " : "") + passed + " control convention tests passed.");

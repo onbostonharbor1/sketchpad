@@ -61,6 +61,9 @@ export function checkRegistryEntry(key, entry) {
   need(controls && typeof controls === "object", "controls is missing");
   if (!params || !controls) return problems;
 
+  // Help (item 94): each entry belongs to a control.
+  for (const hkey of Object.keys(entry.help || {})) need(hkey in controls, "help for " + hkey + " has no control of that name");
+
   // Sliders: each names a number setting whose default is in range.
   for (const [ckey, def] of Object.entries(expandSchema(controls))) {
     if (!def || def.widget !== "range") continue;
