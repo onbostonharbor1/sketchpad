@@ -1,6 +1,6 @@
 # Checking guide
 
-Up to date through Build 543. This guide covers exactly the items in `home/checklist.md` under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. `npm run check:guide` compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).
+Up to date through Build 547. This guide covers exactly the items in `home/checklist.md` under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. `npm run check:guide` compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).
 
 Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.
 
@@ -10,7 +10,7 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 **Do:** Draw > Chords in Ellipse, then Draw > a Line. In Figures, insert a Line, then a Polygon. Open a Gallery script. Click Shape, then choose another layer. In Utilities > Tools open a tool with a setting.
 
-**See:** Standard, Shape and Vary over the controls. Standard reads Steps, Move X, Move Y, Scale, Rotate, Color, Line wid., with the missing ones greyed. Vary is greyed. The tab you chose stays chosen. The Utilities tool has no tabs. (Gallery scripts: not tried in the app beyond the test.)
+**See:** Standard, Shape and Vary over the controls. Standard reads Steps, Move X, Move Y, Scale, Rotate, Color, Line wid., with the missing ones greyed (in Figures, Move X, Move Y and Scale are live for any unlocked layer since Build 545). Vary is greyed. The tab you chose stays chosen. The Utilities tool has no tabs. (Gallery scripts: not tried in the app beyond the test.)
 
 **Code:** `ui/controls/builders/tabs.js`, `ui/controls/rendering/renderer.js`.
 

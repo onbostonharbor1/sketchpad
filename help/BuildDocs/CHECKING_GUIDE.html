@@ -8,12 +8,12 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 543. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 547. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: controls</h2>
 <h3>CT1. Controls tabs</h3>
 <p><strong>Do:</strong> Draw &gt; Chords in Ellipse, then Draw &gt; a Line. In Figures, insert a Line, then a Polygon. Open a Gallery script. Click Shape, then choose another layer. In Utilities &gt; Tools open a tool with a setting.</p>
-<p><strong>See:</strong> Standard, Shape and Vary over the controls. Standard reads Steps, Move X, Move Y, Scale, Rotate, Color, Line wid., with the missing ones greyed. Vary is greyed. The tab you chose stays chosen. The Utilities tool has no tabs. (Gallery scripts: not tried in the app beyond the test.)</p>
+<p><strong>See:</strong> Standard, Shape and Vary over the controls. Standard reads Steps, Move X, Move Y, Scale, Rotate, Color, Line wid., with the missing ones greyed (in Figures, Move X, Move Y and Scale are live for any unlocked layer since Build 545). Vary is greyed. The tab you chose stays chosen. The Utilities tool has no tabs. (Gallery scripts: not tried in the app beyond the test.)</p>
 <p><strong>Code:</strong> <code>ui/controls/builders/tabs.js</code>, <code>ui/controls/rendering/renderer.js</code>.</p>
 <h3>CT2. Control macros</h3>
 <p><strong>Do:</strong> Utilities &gt; Tools &gt; Stuff &gt; Control Macro Defaults. Look at translateX, translateY, scale and rotate. Change one range, then put it back.</p>
