@@ -24,6 +24,7 @@ export let drawState = {
   ctr: 0,
   // Layer transform (Figures, Phase 7b; see draw/drawTransform.js). Both are
   // null except while a figure layer is drawing.
+  copy: null,        // { a, b, c, d, e, f }: where a repeated layer's copy goes (mapPoint); null for the layer itself
   transform: null,   // { angle, tx, ty } turning object space into canvas space
   bounds: null,      // { minX, minY, maxX, maxY } of what was drawn, object space
   // Print aids (Figures, Phase 9): while a figure layer draws, the canvas

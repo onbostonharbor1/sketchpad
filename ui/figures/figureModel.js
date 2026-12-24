@@ -473,6 +473,11 @@ export function checkFigureFormat(figure, depth = 0) {
       if (l[flag] !== undefined) need(typeof l[flag] === "boolean", at + flag + " is not true or false");
     }
     need(l.name === undefined || typeof l.name === "string", at + "name is not text");
+    if (l.repeat !== undefined) {
+      need(isRecord(l.repeat) && ["repeatRows", "repeatAround", "repeatMirror"].includes(l.repeat.kind) &&
+           ["count", "rows", "gapX", "gapY", "x", "y"].every((key) => isNumber(l.repeat[key])) &&
+           l.repeat.count <= 24 && l.repeat.rows <= 12, at + "repeat is not sound");
+    }
     need(isRecord(l.params), at + "no params");
     problems.push(...transformProblems(l.transform, at));
     if (l.letter !== undefined) need(typeof l.letter === "string" && /^[a-z]+$/.test(l.letter), at + "letter is not lower-case letters");

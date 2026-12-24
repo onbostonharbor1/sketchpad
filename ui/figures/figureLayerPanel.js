@@ -23,6 +23,7 @@
      updateLayerInfo(tabId)
    ============================================================ */
 
+import { withRepeatControls } from "./figureRepeat.js";
 import { updateSaveKey } from "./figuresNav.js";
 import { enterContainer, leaveContainer } from "./figureEditors.js";
 import { uiState } from "/ui/uiState.js";
@@ -343,7 +344,10 @@ export function renderLayerPanel(tabId) {
     if (isSealedTemplate(figure.layers[activeIndex])) {
       buildParameterControls(sealedControlsInfo(tabId, activeIndex), "tab-draw", true);
     } else {
-      buildParameterControls(withPlaceControls(tabId, activeIndex, info), "tab-draw", true);
+      // A stitch layer can also be repeated (figureRepeat.js).
+      const placed = withPlaceControls(tabId, activeIndex, info);
+      const repeatable = figure.layers[activeIndex].role === "stitch";
+      buildParameterControls(repeatable ? withRepeatControls(tabId, activeIndex, placed) : placed, "tab-draw", true);
     }
     // Phase A4: a slider reports after it has changed the figure, so the copy
     // for undo is taken as the mouse or a key goes down on the controls, and

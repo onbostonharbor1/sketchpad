@@ -180,11 +180,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/drawState.js
 
-- `resetDrawStateForScript` (line 77): Puts drawState back to its starting values before a pattern or gallery script runs, so nothing one script leaves behind reaches the next: the point list (pts...
-- `resetCanvas` (line 93): Clears the bitmap and resets the context state.
-- `startClock` (line 178): the drawing named by what may run for drawState.timeLimit milliseconds from now.
-- `stopClock` (line 185): the drawing has finished; no limit applies until the next start.
-- `checkClock` (line 191): throws if the drawing has run past its deadline.
+- `resetDrawStateForScript` (line 78): Puts drawState back to its starting values before a pattern or gallery script runs, so nothing one script leaves behind reaches the next: the point list (pts...
+- `resetCanvas` (line 94): Clears the bitmap and resets the context state.
+- `startClock` (line 179): the drawing named by what may run for drawState.timeLimit milliseconds from now.
+- `stopClock` (line 186): the drawing has finished; no limit applies until the next start.
+- `checkClock` (line 192): throws if the drawing has run past its deadline.
 
 ## draw/drawTransform.js
 
@@ -203,8 +203,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `mapFromThree` (line 309): The one map sending the three canvas points from[0..2] to to[0..2] (TP2: a frame's corners before and after an edit).
 - `fitMap` (line 344): The map that best sends the points from[i] to to[i] (TP2: a frame's handles before and after an edit), and worst, the largest distance in pixels between wher...
 - `mapPoint` (line 397): the point as drawn, using the transform of the layer being drawn (drawState.transform).
-- `newBounds` (line 405): An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four.
-- `noteBounds` (line 417): include pt in drawState.bounds (object space), if the caller has asked for bounds by setting drawState.bounds.
+- `newBounds` (line 407): An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four.
+- `noteBounds` (line 419): include pt in drawState.bounds (object space), if the caller has asked for bounds by setting drawState.bounds.
 
 ## draw/drawUnicorns.js
 
@@ -949,9 +949,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureDraw.js
 
-- `redrawFigure` (line 86): Clears the canvas and draws every visible layer, bottom to top.
-- `drawSeePoints` (line 216): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...
-- `drawOtherHandles` (line 246): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...
+- `redrawFigure` (line 87): Clears the canvas and draws every visible layer, bottom to top.
+- `drawSeePoints` (line 223): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...
+- `drawOtherHandles` (line 253): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...
 
 ## ui/figures/figureEditors.js
 
@@ -1010,15 +1010,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureLayerPanel.js
 
-- `renderLayerPanel` (line 62): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `containerPath` (line 391): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
-- `namesKey` (line 414): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
-- `stateMark` (line 448): one small mark at the end of a layer's row.
-- `wedgeFamilyChosen` (line 470): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.
-- `wedgeGroupRow` (line 482): the row for a whole family of wedges (item 42, 22 December).
-- `stateMarks` (line 550): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
-- `textColorOn` (line 580): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 597): Fills the "Layer N .
+- `renderLayerPanel` (line 63): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
+- `containerPath` (line 395): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
+- `namesKey` (line 418): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
+- `stateMark` (line 452): one small mark at the end of a layer's row.
+- `wedgeFamilyChosen` (line 474): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.
+- `wedgeGroupRow` (line 486): the row for a whole family of wedges (item 42, 22 December).
+- `stateMarks` (line 554): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
+- `textColorOn` (line 584): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 601): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
@@ -1172,6 +1172,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `refreshPoints` (line 450): recompute anchored point positions after a layer or transform changes.
 - `lostWeldSentence` (line 552): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.
 - `drawFigurePoints` (line 577): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).
+
+## ui/figures/figureRepeat.js
+
+- `copyMaps` (line 35): the maps { a, b, c, d, e, f } (canvas space) that put the copies where they go.
+- `settingsOf` (line 66): the layer's repeat settings as the controls show them, with the starting values for what it has not got.
+- `withRepeatControls` (line 94): info with the Repeat controls added; a change to one writes layer.repeat and redraws.
 
 ## ui/figures/figureSaveDialog.js
 

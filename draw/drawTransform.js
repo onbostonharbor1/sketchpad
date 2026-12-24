@@ -395,7 +395,9 @@ export function fitMap(from, to) {
    the point unchanged and the Draw tab behaves as it always did.
    ------------------------------------------------------------ */
 export function mapPoint(pt) {
-  return applyTransform(drawState.transform, pt);
+  const mapped = applyTransform(drawState.transform, pt);
+  // A repeated layer's copy (Figures, figureRepeat.js): one more canvas map, a shift, turn or mirror.
+  return drawState.copy ? applyMap(drawState.copy, mapped) : mapped;
 } // end mapPoint
 
 

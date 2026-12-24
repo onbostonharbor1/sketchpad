@@ -8,6 +8,7 @@
      - (63) Random: pictures with several settings at once, the figure still unchanged
      - (65) the Nails preview counts nails closer than a nail at the chosen width
      - (66) Wave and shake on the Vary tab move a curve's points; at 0 the picture is as before
+     - (68) Live Repeat: copies of a layer in rows, round a centre and mirrored, in the nails too; one Undo each
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -162,4 +163,32 @@ export async function run({ page, problems }) {
     (await import("/ui/setUI.js")).setUI("figures");
   });
   await page.waitForTimeout(500);
+
+  // Live Repeat, on a Line in a new figure.
+  await page.evaluate(async () => {
+    (await import("/ui/figures/figuresNav.js")).openNewFigureTab();
+    (await import("/ui/figures/figureLayers.js")).insertLayer(uiState.figures.activeSubtab, "drawLine");
+  });
+  await page.waitForTimeout(600);
+  const nails = () => page.evaluate(async () => {
+    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
+    return (await import("/ui/figures/figureImage.js")).nailsOf(t).nails.length;
+  });
+  const single = await nails();
+  await page.locator("#action .ctrl-tab[data-tab=vary]").click();
+  const repeats = {};
+  for (const kind of ["repeatRows", "repeatAround", "repeatMirror"]) {
+    await page.locator("#tab-draw-repeat").selectOption(kind);
+    await page.waitForTimeout(600);
+    repeats[kind] = await nails();
+    if (!(repeats[kind] > single)) say(kind + " added no nails: " + single + " -> " + repeats[kind]);
+    if (!await page.locator("#tab-draw-" + (kind === "repeatMirror" ? "repeatAxis" : "repeatCount")).count()) say(kind + " shows no settings");
+  }
+  await page.locator("#tab-draw-repeat").dispatchEvent("pointerdown");    // as a mouse on the control does: the undo copy
+  await page.locator("#tab-draw-repeat").selectOption("none");
+  await page.waitForTimeout(600);
+  if (await nails() !== single) say("Repeat: No does not give back the one layer");
+  await page.locator("#figureUndoKey").click();
+  await page.waitForTimeout(600);
+  if (await nails() !== repeats.repeatMirror) say("one Undo did not bring the mirrored copy back");
 } // end run

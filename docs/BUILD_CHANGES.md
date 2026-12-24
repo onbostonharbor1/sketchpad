@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 561
+
+- Live Repeat (Figures, Vary tab): a stitch layer can be drawn again in rows, around a centre, or mirrored. One layer, one set of settings: editing it changes every copy, and the copies' nails go into the nail image. Handles, welds and green points are on the original only.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 560
 
 - Gallery > Scripts > Curve Stitch > String Two Curves: two curves you drag into shape, strung nail to nail, with Shift and Reverse. The trial for stitching one layer to another.

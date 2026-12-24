@@ -37,6 +37,7 @@
      redrawFigure(tabId, { dim, marks })
    ============================================================ */
 
+import { copyMaps } from "./figureRepeat.js";
 import { drawGuides } from "/draw/drawGuides.js";
 import { outputsNails } from "./figureModel.js";
 import { beginStepPass, endStepPass, stepLayer } from "/ui/draw/drawStep.js";
@@ -154,7 +155,13 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
       if (!showAll && !exporting) drawGuides(inst);   // background guides, behind the object (draw/drawGuides.js)
       startClock(`Figure "${figure.name || tabId}", layer ${i + 1}`);   // time limit (drawState.js)
       inst.draw();
+      for (const map of copyMaps(figure.layers[i].repeat)) {     // Live Repeat: the same layer again, elsewhere
+        drawState.copy = map;
+        inst.draw();
+      }
+      drawState.copy = null;
     } catch (err) {
+      drawState.copy = null;
       if (exporting || wasFinal) {
         stopClock();
         drawState.final = wasFinal;
