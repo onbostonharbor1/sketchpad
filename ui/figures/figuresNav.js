@@ -213,7 +213,7 @@ function addCaptionTools(tabId) {
   // [button text, registry key, tooltip]
   const tools = [
     ["Line",      "drawLine",  "Insert a line as a new layer"],
-    ["Parabola",  "parabola",  "Insert a parabola (curve-stitch between two arms) as a new layer. Its corner is joined: Alt-drag the corner, or right-click its weld mark, to part the arms"]
+    ["Parabola",  "parabola",  "Insert a parabola (curve-stitch between two arms) as a new layer. Its corner is joined: to part the arms, click the weld mark and press Delete"]
   ];
 
   // "const [a, b, c] of list" unpacks each three-element entry into names.
