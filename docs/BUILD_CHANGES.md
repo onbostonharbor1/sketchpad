@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 556
+
+- The Sweep panel (Draw and Figures) has a Random button: up to 24 pictures, each with random values for every ticked setting. Line width, Move and Scale start unticked.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 555
 
 - A four-squares key in the Figures tool row sweeps a setting of the chosen layer. Each picture is the whole figure with welds followed; looking changes nothing; a click applies one value as one undo step. Not for a locked or sealed layer.

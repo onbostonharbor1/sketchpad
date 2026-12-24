@@ -20,6 +20,7 @@
      sweepValues(def, from, to, count)
      sweepPictures(info, key, values, size)
      sweepGrid(info, keyA, valuesA, keyB, valuesB, size)   two settings (Tier A)
+     sweepRandom(keys, count, size, target, random)
      smallCopy(size)
      parseValueList(text)                                   "3, 5, 8" as numbers
      openSweepPanel(target)
@@ -101,6 +102,25 @@ export function sweepGrid(info, keyA, valuesA, keyB, valuesB, size = PICTURE(), 
   target.done();                   // what was on the canvas, as it was
   return rows;
 } // end sweepGrid
+
+
+// Random values: count pictures, each with every setting in keys at a random place on its slider.
+// random is a function giving 0 up to 1 (a test passes its own). Returns [{ set, src }].
+export function sweepRandom(keys, count, size = PICTURE(), target, random = Math.random) {
+  const settings = sweepableSettings(target.info).filter((x) => keys.includes(x.key));
+  const pics = [];
+  for (let i = 0; i < count; i++) {
+    const set = {};
+    for (const x of settings) set[x.key] = sweepValues(x, x.min + (x.max - x.min) * random(), 0, 1)[0];
+    pics.push({ set, src: target.picture(set, size) });
+  }
+  target.done();
+  return pics;
+} // end sweepRandom
+
+
+// Settings a random sweep leaves alone unless ticked: they move the picture or thicken it rather than change its shape.
+const NOT_SHAPE = ["lineWidth", "translateX", "translateY", "scale"];
 
 
 // A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a
@@ -188,6 +208,8 @@ export function openSweepPanel(target = null) {
         "<label>Pictures <input id='sweepCount2' type='number' min='2' max='8' value='2' style='width:4em'></label> " +
         "<label>or list <input id='sweepList2' type='text' style='width:9em'></label><br>" +
         "<button id='sweepGo' type='button'>Sweep</button>" +
+        "<fieldset id='sweepRandomSet' style='margin-top:8px;'><legend>At random</legend>" +
+        "<button id='sweepRandom' type='button'>Random</button> (as many as the first Pictures box; ticked settings)<br></fieldset>" +
         "<div id='sweepGrid' style='display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;'></div>";
       const $ = (id) => body.querySelector("#" + id);
       const fill = (sel, from, to) => {
@@ -207,23 +229,20 @@ export function openSweepPanel(target = null) {
         return sweepValues(x, Number(from.value), Number(to.value), n);
       };
 
-      $("sweepGo").onclick = () => {
-        const a = settings.find((x) => x.key === $("sweepSetting").value);
-        const b = settings.find((x) => x.key === $("sweepSetting2").value);
-        const valuesA = valuesOf(a.key, $("sweepFrom"), $("sweepTo"), $("sweepCount"), $("sweepList"), 24);
-        const grid = $("sweepGrid");
-        grid.innerHTML = "";
-        const cells = [];
-        if (!b || b.key === a.key) {
-          for (const pic of sweepPictures(info, a.key, valuesA, PICTURE(), target)) cells.push({ src: pic.src, set: { [a.key]: pic.value }, label: String(pic.value) });
-        } else {
-          const valuesB = valuesOf(b.key, $("sweepFrom2"), $("sweepTo2"), $("sweepCount2"), $("sweepList2"), 8);
-          showElement(grid, true, "grid");
-          grid.style.gridTemplateColumns = "repeat(" + valuesA.length + ", auto)";
-          for (const row of sweepGrid(info, a.key, valuesA, b.key, valuesB, PICTURE(), target)) {
-            for (const pic of row) cells.push({ src: pic.src, set: { [a.key]: pic.a, [b.key]: pic.b }, label: pic.a + ", " + pic.b });
-          }
-        }
+      // One tick box per setting for the random sweep.
+      for (const x of settings) {
+        const label = document.createElement("label");
+        label.style.marginRight = "10px";
+        const tick = document.createElement("input");
+        tick.type = "checkbox";
+        tick.value = x.key;
+        tick.checked = !NOT_SHAPE.includes(x.key);
+        label.append(tick, " " + x.label);
+        $("sweepRandomSet").appendChild(label);
+      }
+
+      // Puts the cells in the grid; a click on one uses its values.
+      const show = (grid, cells) => {
         for (const cellInfo of cells) {
           const cell = document.createElement("figure");
           cell.className = "sweep-cell";
@@ -237,6 +256,38 @@ export function openSweepPanel(target = null) {
           };
           grid.appendChild(cell);
         }
+      };
+
+      $("sweepRandom").onclick = () => {
+        const keys = [...body.querySelectorAll("#sweepRandomSet input:checked")].map((tick) => tick.value);
+        if (!keys.length) { showNotice("Tick at least one setting.", "news"); return; }
+        const count = Math.min(24, Math.max(2, Number($("sweepCount").value) || 9));
+        const grid = $("sweepGrid");
+        grid.innerHTML = "";
+        showElement(grid, true, "flex");
+        show(grid, sweepRandom(keys, count, PICTURE(), target)
+          .map((pic) => ({ src: pic.src, set: pic.set, label: Object.values(pic.set).join(", ") })));
+      };
+
+      $("sweepGo").onclick = () => {
+        const a = settings.find((x) => x.key === $("sweepSetting").value);
+        const b = settings.find((x) => x.key === $("sweepSetting2").value);
+        const valuesA = valuesOf(a.key, $("sweepFrom"), $("sweepTo"), $("sweepCount"), $("sweepList"), 24);
+        const grid = $("sweepGrid");
+        grid.innerHTML = "";
+        const cells = [];
+        showElement(grid, true, "flex");
+        if (!b || b.key === a.key) {
+          for (const pic of sweepPictures(info, a.key, valuesA, PICTURE(), target)) cells.push({ src: pic.src, set: { [a.key]: pic.value }, label: String(pic.value) });
+        } else {
+          const valuesB = valuesOf(b.key, $("sweepFrom2"), $("sweepTo2"), $("sweepCount2"), $("sweepList2"), 8);
+          showElement(grid, true, "grid");
+          grid.style.gridTemplateColumns = "repeat(" + valuesA.length + ", auto)";
+          for (const row of sweepGrid(info, a.key, valuesA, b.key, valuesB, PICTURE(), target)) {
+            for (const pic of row) cells.push({ src: pic.src, set: { [a.key]: pic.a, [b.key]: pic.b }, label: pic.a + ", " + pic.b });
+          }
+        }
+        show(grid, cells);
       };
     }
   });

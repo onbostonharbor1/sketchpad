@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1337 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1338 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -83,7 +83,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `assertFileName` | node/figureFiles.mjs:45 | refuses a name that cannot be a file name on Windows (< > : " \| ? *, or a leading or trailing dot or space). |
 | `assertNotManifest` | node/secondaryRequests.mjs:17 | refuses the name of the folder's own list, with or without ".json". |
 | `assertSimpleName` | node/safePaths.mjs:53 | The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..". |
-| `asStored` | ui/draw/drawSweep.js:63 | Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians"). |
+| `asStored` | ui/draw/drawSweep.js:64 | Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians"). |
 | `astroidPoints` | draw/curves.js:88 | the four-cusped hypocycloid, x = cos^3 t, y = sin^3 t. |
 | `attachCanvasToRegion` | ui/scriptRunner.js:229 | moves the shared canvas into a region of the page. |
 | `attachedToFrame` | ui/figures/figureWeldMove.js:383 | a layer welded to a frame (a template) by any point. |
@@ -361,7 +361,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawSpiral` | draw/drawSpirals.js:217 | lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts. |
 | `drawSpreadHandles` | ui/figures/figureSpread.js:122 | a ring at each wedge's tip, on the main canvas. |
 | `drawStart` | draw/drawEllipse.js:42 | Internal Pattern Helpers (Original Logic & Comments) |
-| `drawTarget` | ui/draw/drawSweep.js:115 | how the open Draw object is pictured and given a picture's values. |
+| `drawTarget` | ui/draw/drawSweep.js:135 | how the open Draw object is pictured and given a picture's values. |
 | `drawTheodorusSpiral` | draw/drawSpirals.js:269 | FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT |
 | `drawThumb` | ui/thumbnailSettings.js:125 | where a Draw object's thumbnail picture is. |
 | `drawTriangle` | draw/drawSpirals.js:273 | FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT |
@@ -783,7 +783,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `openRegistryKey` | ui/draw/drawCommands.js:37 | the registry key of the object open in Draw, or null. |
 | `openSavedFigure` | ui/figures/figuresSave.js:283 | Reads the file, makes a new figure subtab for it and rebuilds the live objects. |
 | `openScriptHistory` | ui/scriptHistory.js:72 | the side panel of a script's saved versions. |
-| `openSweepPanel` | ui/draw/drawSweep.js:163 | The side panel: setting, from, to, how many, Sweep. |
+| `openSweepPanel` | ui/draw/drawSweep.js:183 | The side panel: setting, from, to, how many, Sweep. |
 | `openTemplatePanel` | ui/figures/figureTemplatePanel.js:30 | the Template... |
 | `otherDrawings` | ui/figures/figureCompare.js:75 | what the open figure can be compared with: its last saved version, then every other open figure. |
 | `otherLayerHandleAt` | ui/figures/figurePointer.js:247 | The first layer other than the chosen one, top first, with a handle at (x, y). |
@@ -805,12 +805,12 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `parseErrorLog` | ui/homeAlert.js:61 | The error log (errors_<date>.txt, written by appendErrorLog in node/logAndEditorRequests.mjs): every line that starts with a date is one error. |
 | `parseGuide` | ui/home/homeChecklist.js:100 | the Checking guide's text as { id: { title, sections } }, one entry for each "### ID. |
 | `parseMaintenanceSummary` | ui/homeAlert.js:41 | the problems listed at the top of a manifest check log. |
-| `parseValueList` | ui/draw/drawSweep.js:108 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
+| `parseValueList` | ui/draw/drawSweep.js:128 | A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out. |
 | `part` | draw/shapers.js:97 | the points from index `from` up to, but not including, index `to`. |
 | `pathTangent` | draw/shapers.js:331 | the unit direction the path is heading at point i, found from the points either side of it (the first and last use their one neighbour). |
 | `patternsThumb` | ui/thumbnailSettings.js:110 | where a pattern's thumbnail picture is. |
 | `pictureExists` | ui/thumbnailAuto.js:115 | whether a picture file is there. |
-| `pictureOf` | ui/draw/drawSweep.js:131 | One picture of the open object with some settings changed (overrides is { key: value, ... |
+| `pictureOf` | ui/draw/drawSweep.js:151 | One picture of the open object with some settings changed (overrides is { key: value, ... |
 | `pictureOf` | ui/figures/figureCompare.js:51 | a copy of the figure drawn in the temporary tab, returned as a picture (a canvas of its own). |
 | `pictureOfEntry` | ui/thumbnailMaker.js:293 | draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the... |
 | `pivotAboutCurvePoint` | ui/figures/figureCurvePivot.js:54 | the handle h of the layer has just been put at the mouse. |
@@ -1155,7 +1155,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `slideOfLayer` | ui/figures/figurePointer.js:498 | the wedge's slide now, the distance its translation runs along its bisector. |
 | `slideWedge` | draw/wedgeSlide.js:17 | the slides after wedge `which` is set to s. |
 | `slideWeldPoint` | ui/figures/figureWeldMove.js:854 | puts the point n on nail i of its arm (the point's line), then the welds follow. |
-| `smallCopy` | ui/draw/drawSweep.js:147 | the shared canvas as a picture size pixels square, on white (a data URL). |
+| `smallCopy` | ui/draw/drawSweep.js:167 | the shared canvas as a picture size pixels square, on white (a data URL). |
 | `smoothNoised` | draw/shapers.js:372 | push each point sideways (at right angles to the path) by a smooth wander. |
 | `snapshotOfFigure` | ui/figures/figureModel.js:142 | The figure as text, for telling whether it changed since it was last saved or opened. |
 | `snapshotWeldMembers` | ui/figures/figureWeldMove.js:354 | the spot of every welded point on one layer, or on each of a list of layers, taken before a change. |
@@ -1194,10 +1194,11 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `summaryLines` | node/maintain_manifests.mjs:327 | The lines that go at the top of the log: the problems, then the files added to manifests. |
 | `superellipsePoints` | draw/curves.js:110 | \|x\|^p + \|y\|^p = 1. |
 | `supplyInfrastructure` | drawRegistry/drawRegistry.js:75 | gives an entry the drawn lines. |
-| `sweepableSettings` | ui/draw/drawSweep.js:49 | The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }. |
-| `sweepGrid` | ui/draw/drawSweep.js:99 | A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across). |
-| `sweepPictures` | ui/draw/drawSweep.js:90 | One picture (a data URL) per value, of the open object with key set to it. |
-| `sweepValues` | ui/draw/drawSweep.js:72 | count values evenly across from..to, each on one of the slider's steps. |
+| `sweepableSettings` | ui/draw/drawSweep.js:50 | The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }. |
+| `sweepGrid` | ui/draw/drawSweep.js:100 | A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across). |
+| `sweepPictures` | ui/draw/drawSweep.js:91 | One picture (a data URL) per value, of the open object with key set to it. |
+| `sweepRandom` | ui/draw/drawSweep.js:109 | Random values: count pictures, each with every setting in keys at a random place on its slider. |
+| `sweepValues` | ui/draw/drawSweep.js:73 | count values evenly across from..to, each on one of the slider's steps. |
 | `switchHomeView` | ui/home/homeNav.js:148 | shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and remembers it. |
 | `switchTab` | ui/draw/drawNav.js:205 | makes a subtab the active one and draws what it holds. |
 | `switchToCategories` | ui/figures/figuresNav.js:415 | Shows the category list (#text) and hides the drawing area, the layer strip and the controls. |

@@ -813,16 +813,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawSweep.js
 
-- `sweepableSettings` (line 49): The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.
-- `asStored` (line 63): Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
-- `sweepValues` (line 72): count values evenly across from..to, each on one of the slider's steps.
-- `sweepPictures` (line 90): One picture (a data URL) per value, of the open object with key set to it.
-- `sweepGrid` (line 99): A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across).
-- `parseValueList` (line 108): A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.
-- `drawTarget` (line 115): how the open Draw object is pictured and given a picture's values.
-- `pictureOf` (line 131): One picture of the open object with some settings changed (overrides is { key: value, ...
-- `smallCopy` (line 147): the shared canvas as a picture size pixels square, on white (a data URL).
-- `openSweepPanel` (line 163): The side panel: setting, from, to, how many, Sweep.
+- `sweepableSettings` (line 50): The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.
+- `asStored` (line 64): Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").
+- `sweepValues` (line 73): count values evenly across from..to, each on one of the slider's steps.
+- `sweepPictures` (line 91): One picture (a data URL) per value, of the open object with key set to it.
+- `sweepGrid` (line 100): A grid over two settings: one row per value of keyB (down), one picture per value of keyA (across).
+- `sweepRandom` (line 109): Random values: count pictures, each with every setting in keys at a random place on its slider.
+- `parseValueList` (line 128): A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.
+- `drawTarget` (line 135): how the open Draw object is pictured and given a picture's values.
+- `pictureOf` (line 151): One picture of the open object with some settings changed (overrides is { key: value, ...
+- `smallCopy` (line 167): the shared canvas as a picture size pixels square, on white (a data URL).
+- `openSweepPanel` (line 183): The side panel: setting, from, to, how many, Sweep.
 
 ## ui/draw/drawTabState.js
 

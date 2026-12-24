@@ -5,6 +5,7 @@
      - Draw has Undo and Redo keys under Commands; none on Categories
      - (59) the pencil key: press and drag draws a Line; an end on a handle is welded
      - (62) Sweep in Figures leaves the figure as it was until a picture is clicked; a click is one undo step
+     - (63) Random: pictures with several settings at once, the figure still unchanged
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -109,6 +110,13 @@ export async function run({ page, problems }) {
   await page.locator(".sweep-cell").last().click();
   await page.waitForTimeout(500);
   if (await state() === was) say("a click on a Sweep picture did not change the layer");
+  const swept = await state();
+  await page.locator("#sweepRandom").click();
+  await page.waitForTimeout(1000);
+  const captions = await page.locator(".sweep-cell figcaption").allTextContents();
+  if (captions.length !== 9) say("Random made " + captions.length + " pictures, not 9");
+  if (new Set(captions).size < 2 || !captions[0].includes(",")) say("Random did not vary several settings: " + captions.join(" | "));
+  if (await state() !== swept) say("Random's pictures changed the figure");
   await page.locator(".offcanvas.show .btn-close").click();
   await page.waitForTimeout(500);
   await page.locator("#figureUndoKey").click();
