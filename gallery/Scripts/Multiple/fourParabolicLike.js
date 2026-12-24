@@ -98,8 +98,8 @@ export const scriptInfo = {
     margin:       { label: "Margin", widget: "range", min: 0, max: 200, step: 1 },
     panelPadding: { label: "Panel padding", widget: "range", min: 0, max: 80, step: 1 },
 
-    size:  { label: "Size", widget: "range", min: 150, max: 1200, step: 1 },
-    steps: { label: "Steps (N)", widget: "range", min: 20, max: 3000, step: 1 },
+    size:  { widget: "macro", type: "radius", label: "Size", max: 1200, step: 1 },
+    steps: { widget: "macro", type: "steps", label: "Steps (N)", max: 3000 },
 
     axisXDeg: { label: "Axis X angle (deg)", widget: "range", min: -180, max: 180, step: 1 },
     axisYDeg: { label: "Axis Y angle (deg)", widget: "range", min: -180, max: 180, step: 1 },
@@ -112,13 +112,13 @@ export const scriptInfo = {
     showCurve:   { label: "Show curve",   widget: "checkbox" },
 
     guideWidth:  { label: "Guide width", widget: "range", min: 1, max: 10, step: 1 },
-    guideColor:  { label: "Guide color", widget: "color" },
+    guideColor:  { widget: "macro", type: "color", label: "Guide color" },
 
     tetherWidth: { label: "Tether width", widget: "range", min: 1, max: 10, step: 1 },
-    tetherColor: { label: "Tether color", widget: "color" },
+    tetherColor: { widget: "macro", type: "color", label: "Tether color" },
 
     curveWidth:  { label: "Curve width", widget: "range", min: 1, max: 10, step: 1 },
-    curveColor:  { label: "Curve color", widget: "color" },
+    curveColor:  { widget: "macro", type: "color", label: "Curve color" },
 
     tractrixTmax:     { label: "Tractrix tMax", widget: "range", min: 1.0, max: 10.0, step: 0.01 },
     tractrixSamples:  { label: "Tractrix samples", widget: "range", min: 50, max: 2000, step: 1 }

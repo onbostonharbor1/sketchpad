@@ -16,14 +16,14 @@ export function board(title, draw, options={}) {
     title,
     params:{size,steps,turn,lineWidth,color,accent,background,...draw.defaults},
     controls:{
-      size:{widget:"range",label:"Size",min:80,max:400,step:5},
-      steps:{widget:"range",label:"Steps",min:4,max:120,step:1},
+      size:{ widget: "macro", type: "radius", label: "Size" },
+      steps:{ widget: "macro", type: "steps" },
       ...draw.controls,
       turn:{widget:"range",label:"Rotate",min:-180,max:180,step:1},
-      lineWidth:{widget:"range",label:"Line width",min:.25,max:3,step:.05},
-      color:{widget:"color",label:"Thread"},
-      accent:{widget:"color",label:"Second thread"},
-      background:{widget:"color",label:"Board"}
+      lineWidth:{ widget: "macro", type: "lineWidth", step: 0.05 },
+      color:{ widget: "macro", type: "color", label: "Thread" },
+      accent:{ widget: "macro", type: "color", label: "Second thread" },
+      background:{ widget: "macro", type: "color", label: "Board" }
     },
     draw(p) {
       const c=middle(), angle=p.turn*tau/360;

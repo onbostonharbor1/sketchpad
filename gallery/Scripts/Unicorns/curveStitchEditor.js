@@ -53,7 +53,7 @@ export const scriptInfo = {
   params: {
 
     pointGen: "circle",
-    pointCount: 100,
+    steps: 100,
 
     ruleMode: "offset",
     offsetK: 50,
@@ -83,13 +83,7 @@ export const scriptInfo = {
       ]
     },
 
-    pointCount: {
-      widget: "range",
-      label: "Point Count",
-      min: 10,
-      max: 200,
-      step: 1
-    },
+    steps: { widget: "macro", type: "steps", label: "Point Count" },
 
     ruleMode: {
       widget: "select",
@@ -117,18 +111,9 @@ export const scriptInfo = {
       step: 1
     },
 
-    color: {
-      widget: "color",
-      label: "Color"
-    },
+    color: { widget: "macro", type: "color" },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.5,
-      max: 6,
-      step: 0.5
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 0.5 },
 
     showPoints: {
       widget: "checkbox",
@@ -143,13 +128,7 @@ export const scriptInfo = {
       step: 0.5
     },
 
-    circleRadius: {
-      widget: "range",
-      label: "Circle Radius",
-      min: 20,
-      max: 280,
-      step: 1
-    }
+    circleRadius: { widget: "macro", type: "radius", label: "Circle Radius", step: 1 }
 
   },
 
@@ -220,7 +199,7 @@ function updateStitch(params) {
   e.cx = e.w / 2;
   e.cy = e.h / 2;
 
-  const count = clampInt(params.pointCount, 2, 20000);
+  const count = clampInt(params.steps, 2, 20000);
 
   if (params.pointGen === "circle") {
     e.points = generateCirclePoints(count, params.circleRadius, e.cx, e.cy);

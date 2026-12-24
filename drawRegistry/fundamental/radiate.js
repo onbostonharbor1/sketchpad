@@ -36,7 +36,7 @@ window.drawRegistry_radiate = {
   },
 
   controls: {
-    steps: { widget: "macro", type: "steps", min: 12, max: 40, step: 1 },
+    steps: { widget: "macro", type: "steps" },
     color: { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

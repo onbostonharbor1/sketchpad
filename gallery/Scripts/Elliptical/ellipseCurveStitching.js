@@ -78,35 +78,13 @@ export const scriptInfo = {
       default: 200
     },
 
-    skip: {
-      label: "Skip",
-      widget: "range",
-      min: 1,
-      max: 749,
-      step: 1,
-      default: 71
-    },
+    skip: { widget: "macro", type: "skip", max: 749, default: 71 },
 
-    width: {
-      label: "Stroke width",
-      widget: "range",
-      min: 0.1,
-      max: 4,
-      step: 0.1,
-      default: 0.8
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", label: "Stroke width", min: 0.1, max: 4, step: 0.1, default: 0.8 },
 
-    color: {
-      label: "Color",
-      widget: "color",
-      default: "#1b7bd6"
-    },
+    color: { widget: "macro", type: "color", default: "#1b7bd6" },
 
-    outline: {
-      label: "Outline",
-      widget: "checkbox",
-      default: true
-    },
+    outline: { widget: "macro", type: "outline", default: true },
 
     points: {
       label: "Show points",
@@ -165,14 +143,7 @@ export const scriptInfo = {
       default: 0.07
     },
 
-    alpha: {
-      label: "Transparency",
-      widget: "range",
-      min: 0.05,
-      max: 1,
-      step: 0.05,
-      default: 0.9
-    }
+    alpha: { widget: "macro", type: "alpha", default: 0.9 }
 
   }, // end controls
 
@@ -182,7 +153,7 @@ export const scriptInfo = {
   parameters: {
     n: 200,
     skip: 71,
-    width: 0.8,
+    lineWidth: 0.8,
     color: "#1b7bd6",
     outline: true,
     points: false,
@@ -273,7 +244,7 @@ function doInit(info) {
     element: {
       n:             p.n,
       skip:          p.skip,
-      width:         p.width,
+      lineWidth:         p.lineWidth,
       color:         p.color,
       outline:       p.outline,
       points:        p.points,
@@ -309,7 +280,7 @@ function doUpdate(info, params) {
 
   e.n             = parseInt(params.n, 10);
   e.skip          = parseInt(params.skip, 10);
-  e.width         = parseFloat(params.width);
+  e.lineWidth         = parseFloat(params.lineWidth);
   e.color         = params.color;
   e.outline       = !!params.outline;
   e.points        = !!params.points;
@@ -408,7 +379,7 @@ function drawEllipseStitching(thing) {
 
   // Stitches
   ctx.save();
-  ctx.lineWidth = thing.width;
+  ctx.lineWidth = thing.lineWidth;
   ctx.strokeStyle = thing.color;
   ctx.globalAlpha = thing.alpha;
 

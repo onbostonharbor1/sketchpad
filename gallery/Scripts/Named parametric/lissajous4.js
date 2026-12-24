@@ -100,8 +100,8 @@ export const scriptInfo = {
 
     // shared
     steps: 2000,
-    rotationDeg: 0,
-    strokeStyle: "#000000",
+    rotate: 0,
+    color: "#000000",
     lineWidth: 1.25,
 
     // intersections
@@ -140,39 +140,15 @@ export const scriptInfo = {
       ]
     },
 
-    steps: {
-      widget: "range",
-      label: "Steps",
-      min: 300,
-      max: 6000,
-      step: 10
-    },
+    steps: { widget: "macro", type: "steps", max: 6000, step: 10 },
 
-    rotationDeg: {
-      widget: "range",
-      label: "Rotation (deg)",
-      min: 0,
-      max: 360,
-      step: 1
-    },
+    rotate: { widget: "macro", type: "rotate", max: 360 },
 
-    strokeStyle: {
-      widget: "color",
-      label: "Stroke"
-    },
+    color: { widget: "macro", type: "color", label: "Stroke" },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.25,
-      max: 6,
-      step: 0.25
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6 },
 
-    showIntersections: {
-      widget: "checkbox",
-      label: "Show intersections"
-    },
+    showIntersections: { widget: "macro", type: "showIntersections" },
 
     dotRadius: {
       widget: "range",
@@ -340,7 +316,7 @@ function buildPoints() {
   const pts = [];
   const steps = p.steps;
 
-  const rot = (p.rotationDeg * Math.PI) / 180;
+  const rot = (p.rotate * Math.PI) / 180;
 
   // Precompute rotation matrix terms
   const cr = Math.cos(rot);
@@ -559,7 +535,7 @@ function draw() {
   // Draw curve polyline
   if (pts.length >= 2) {
 
-    ctx.strokeStyle = p.strokeStyle;
+    ctx.strokeStyle = p.color;
     ctx.lineWidth = p.lineWidth;
 
     ctx.beginPath();

@@ -37,9 +37,9 @@ window.drawRegistry_parabola = {
 
   controls: {
     truncate: { widget: "macro", type: "truncate", min: 0,   max: 20, step: 1 },
-    shorten: { widget: "macro", type: "shorten", min: 0,   max: 20, step: 1 },
+    shorten: { widget: "macro", type: "shorten", max: 20 },
     color: { widget: "macro", type: "color" },
-    steps: { widget: "macro", type: "steps", min: 10,  max: 30, step: 1 },
+    steps: { widget: "macro", type: "steps" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },
 

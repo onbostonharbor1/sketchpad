@@ -45,7 +45,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `applyEditManifest` | ui/editManifestDialog.js:290 | sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild. |
 | `applyFilter` | ui/categories.js:316 | shows the items whose category and name hold the typed words, and the frames that keep any. |
 | `applyFrameSlide` | ui/figures/figureFrameSlide.js:100 | After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t... |
-| `applyMacro` | ui/controls/builders/conventions.js:94 | lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table. |
+| `applyMacro` | ui/controls/builders/conventions.js:101 | lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table. |
 | `applyMap` | draw/drawTransform.js:271 | a canvas point through a map. |
 | `applyObjectDefaults` | ui/settings.js:178 | a new object's parameters with the "New objects" settings that are set laid over them. |
 | `applyOne` | ui/settings.js:200 | copies a setting into the object that uses it, if it has an apply. |
@@ -413,7 +413,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `everyNth` | draw/shapers.js:103 | every nth point, beginning at index `start`. |
 | `executeScriptToCanvas` | ui/scriptRunner.js:316 | Execute a module into the shared canvas. |
 | `executeScriptToText` | ui/scriptRunner.js:397 | Executes a script module and displays its output as text in the DOM. |
-| `expandSchema` | ui/controls/builders/conventions.js:122 | a new schema object (the one given is not changed). |
+| `expandSchema` | ui/controls/builders/conventions.js:129 | a new schema object (the one given is not changed). |
 | `extendWithArms` | draw/drawEllipse.js:100 | Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat |
 | `extractBodyInnerHtml` | ui/helpTree.js:25 | Returns the HTML found BETWEEN <body> ... |
 | `extractHeaderNotes` | ui/notes.js:20 | the header comment at the top of a file's text, for the Notes popup. |
@@ -648,7 +648,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `loadThumbnailSettings` | ui/thumbnailSettings.js:45 | Called once when this file loads (below). |
 | `logState` | ui/figures/figureWeldMove.js:60 | the layers and the weld points, for the Log checkbox (ui/debugLog.js). |
 | `lostWeldSentence` | ui/figures/figurePoints.js:552 | what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name. |
-| `macroProblem` | ui/controls/builders/conventions.js:78 | why the changed macro cannot be used, or "" when it can. |
+| `macroProblem` | ui/controls/builders/conventions.js:85 | why the changed macro cannot be used, or "" when it can. |
 | `madeLine` | ui/draw/drawExport.js:199 | "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time. |
 | `magicDivisions` | ui/figures/figurePoints.js:383 | the object's divisions setting, or 1 for none. |
 | `magicSpot` | ui/figures/figurePoints.js:441 | where a magic point is now, in canvas space, or null if its side is gone. |
@@ -994,7 +994,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `saveSecondaryObject` | node/secondaryRequests.mjs:26 | TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/<category>/<primaryId>/ (drawObject... |
 | `saveThumbnailAfterRun` | ui/thumbnailAuto.js:94 | Called just after a script was run and drawn for viewing. |
 | `saveThumbnailSettings` | ui/thumbnailSettings.js:60 | keeps the thumbnail settings in the browser (on or off, size). |
-| `saysNothing` | ui/controls/builders/conventions.js:114 | true when a control gives no widget of its own, so the table may fill it. |
+| `saysNothing` | ui/controls/builders/conventions.js:121 | true when a control gives no widget of its own, so the table may fill it. |
 | `scaled` | draw/shapers.js:137 | every point moved toward or away from centre c by factor k. |
 | `scaleTransformAbout` | draw/drawTransform.js:197 | Makes the whole picture f times the size about the canvas point (cx, cy) (S41). |
 | `scanDir` | node/generateHelpManifest.mjs:67 | one folder of help/ as the manifest shape: its page names, or an object of its subfolders. |

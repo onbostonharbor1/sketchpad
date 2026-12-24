@@ -24,9 +24,9 @@ export const scriptInfo = {
     background: "#000000"
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
+    size: { widget: "macro", type: "radius", label: "Size" },
     f: { widget: "range", label: "Fraction per step", min: 0.01, max: 0.3, step: 0.01 },
-    steps: { widget: "range", label: "Steps", min: 5, max: 120, step: 1 },
+    steps: { widget: "macro", type: "steps" },
     rows: { widget: "range", label: "Rows", min: 1, max: 12, step: 1 },
     cols: { widget: "range", label: "Columns", min: 1, max: 12, step: 1 }
   },

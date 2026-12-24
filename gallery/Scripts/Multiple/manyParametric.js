@@ -119,13 +119,7 @@ export const scriptInfo = {
       step: 0.05
     },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.2,
-      max: 3.0,
-      step: 0.1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", min: 0.2, step: 0.1 },
 
     showGuide: {
       widget: "checkbox",
@@ -137,15 +131,9 @@ export const scriptInfo = {
       label: "Invert palette"
     },
 
-    backgroundColor: {
-      widget: "color",
-      label: "Background"
-    },
+    backgroundColor: { widget: "macro", type: "color", label: "Background" },
 
-    inkColor: {
-      widget: "color",
-      label: "Ink"
-    }
+    inkColor: { widget: "macro", type: "color", label: "Ink" }
 
   },
 

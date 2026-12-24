@@ -57,19 +57,19 @@ function update(params) {
     a2:      parseFloat(params.a2),
     b2:      parseFloat(params.b2),
     phase2:  parseFloat(params.phase2),
-    points:  Math.max(64, parseInt(params.points, 10)),
+    steps:  Math.max(64, parseInt(params.steps, 10)),
     cutoff:  Math.max(1, parseInt(params.cutoff, 10)),
     detail:  parseFloat(params.detail),
     showSources: !!params.showSources,
     skip:    Math.max(1, parseInt(params.skip, 10)),
-    size:    parseFloat(params.size),
+    lineWidth:    parseFloat(params.lineWidth),
     color:   params.color
   };
   const elements = scriptInfo.elements;
   elements.settings = s;
 
-  const one = curveLoop(s.shape1, s.points, s.a1, s.b1, s.phase1);
-  const two = curveLoop(s.shape2, s.points, s.a2, s.b2, s.phase2);
+  const one = curveLoop(s.shape1, s.steps, s.a1, s.b1, s.phase1);
+  const two = curveLoop(s.shape2, s.steps, s.a2, s.b2, s.phase2);
   const broad = fourierFiltered(one, 0, s.cutoff);
   const fine = fourierFiltered(two, s.cutoff + 1, one.length);
   const hybrid = broad.map((p, k) => ({ ...p, x: p.x + s.detail * fine[k].x, y: p.y + s.detail * fine[k].y }));
@@ -97,7 +97,7 @@ function draw() {
     }
   }
   for (let i = 0; i < hybrid.length; i++) {
-    drawLine(hybrid[i], hybrid[(i + s.skip) % hybrid.length], s.color, s.size);
+    drawLine(hybrid[i], hybrid[(i + s.skip) % hybrid.length], s.color, s.lineWidth);
   }
 } // end draw
 
@@ -114,19 +114,19 @@ export const scriptInfo = {
     a2:      { label: "Curve 2 (A)",     widget: "range", min: 1, max: 24, step: 1,  default: 9 },
     b2:      { label: "Curve 2 (B)",     widget: "range", min: 1, max: 24, step: 1,  default: 7 },
     phase2:  { label: "Phase (2)", widget: "range", min: 0, max: 180, step: 5, default: 90 },
-    points:  { label: "Points",    widget: "range", min: 64, max: 800, step: 8, default: 400 },
+    steps:  { widget: "macro", type: "steps", label: "Points", max: 800, step: 8, default: 400 },
     cutoff:  { label: "Cutoff harmonic", widget: "range", min: 1, max: 40, step: 1, default: 2 },
     detail:  { label: "Detail",    widget: "range", min: 0, max: 1.5, step: 0.05, default: 0.3 },
     showSources: { label: "Show the two curves", widget: "checkbox", default: true },
-    skip:    { label: "Skip (chords)", widget: "range", min: 1, max: 60, step: 1, default: 1 },
-    size:    { label: "Line width", widget: "range", min: 0.3, max: 4, step: 0.1, default: 1.5 },
-    color:   { label: "Color", widget: "color", default: "#1a3a8a" }
+    skip:    { widget: "macro", type: "skip", label: "Skip (chords)", default: 1 },
+    lineWidth:    { widget: "macro", type: "lineWidth", max: 4, step: 0.1, default: 1.5 },
+    color:   { widget: "macro", type: "color", default: "#1a3a8a" }
   }, // end controls
 
   params: {
     shape1: "superellipse", a1: 4, b1: 3, phase1: 90,
     shape2: "rose", a2: 9, b2: 7, phase2: 90,
-    points: 400, cutoff: 2, detail: 0.3, showSources: true, skip: 1, size: 1.5, color: "#1a3a8a"
+    steps: 400, cutoff: 2, detail: 0.3, showSources: true, skip: 1, lineWidth: 1.5, color: "#1a3a8a"
   }, // end params
 
   elements: null,

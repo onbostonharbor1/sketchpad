@@ -37,13 +37,13 @@ window.drawRegistry_regularPursuit = {
 
   // --- UI metadata (controls) ---
   controls: {
-    radius:    { widget: "range", min: 10,  max: 400, step: 5,   label: "Radius" },
+    radius:    { widget: "macro", type: "radius" },
     lineWidth: { widget: "macro", type: "lineWidth" },
-    numNodes:  { widget: "range", min: 3,   max: 16,  step: 1,   label: "Nodes" },
-    steps: { widget: "macro", type: "steps", min: 10,  max: 64,  step: 1 },
-    rotate:    { widget: "macro", type: "rotate", min: 0, max: 360, step: 5, label: "Rotation (°)" },
-    xScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
-    yScale:    { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
+    numNodes:  { widget: "macro", type: "nodes" },
+    steps: { widget: "macro", type: "steps" },
+    rotate:    { widget: "macro", type: "rotate", max: 360, step: 5 },
+    xScale:    { widget: "macro", type: "xScale" },
+    yScale:    { widget: "macro", type: "yScale" },
     color: { widget: "macro", type: "color" }
     // The centre is dragged on the canvas (params.points[0]); the old
     // pointPicker control no longer exists and showed as a text box.

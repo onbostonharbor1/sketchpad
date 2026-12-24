@@ -37,7 +37,7 @@ export const scriptInfo = {
 
   params: {
     animate: true,
-    nodes: 42,           // how many starting nodes (nodes added by a click are extra and stay)
+    steps: 42,           // how many starting nodes (nodes added by a click are extra and stay)
     reach: 145,          // two nodes closer than this are joined
     speed: 1,            // animation speed multiplier
     trail: 35            // how much of the last frame is painted over (0 to 255): low leaves long trails
@@ -48,13 +48,7 @@ export const scriptInfo = {
       label: "Animate",
       widget: "checkbox"
     },
-    nodes: {
-      label: "Nodes",
-      widget: "range",
-      min: 2,
-      max: 120,
-      step: 1
-    },
+    steps: { widget: "macro", type: "steps", label: "Nodes", min: 2 },
     reach: {
       label: "Reach",
       widget: "range",
@@ -147,10 +141,10 @@ function mirrorY(horizon, y) {
 
 function init() {
   _nodes = [];
-  fitNodeCount(scriptInfo.params.nodes);
+  fitNodeCount(scriptInfo.params.steps);
   _t = 0;
   _clearNext = true;
-  scriptInfo.elements = { element: { nodes: _nodes } };
+  scriptInfo.elements = { element: { steps: _nodes } };
 } // end init
 
 /* update: moves every node to where it is at time t. */
@@ -294,7 +288,7 @@ export function runPattern() {
 
   scriptInfo.redrawHandler = function () {
 
-    fitNodeCount(scriptInfo.params.nodes);
+    fitNodeCount(scriptInfo.params.steps);
 
     if (scriptInfo.params.animate) {
       startAnimation();

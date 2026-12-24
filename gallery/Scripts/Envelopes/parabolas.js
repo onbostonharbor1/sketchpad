@@ -202,10 +202,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    stitchColor: {
-      label: "Stitch color",
-      widget: "color"
-    },
+    stitchColor: { widget: "macro", type: "color", label: "Stitch color" },
 
     boundaryWidth: {
       label: "Boundary width",
@@ -215,10 +212,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    boundaryColor: {
-      label: "Boundary color",
-      widget: "color"
-    },
+    boundaryColor: { widget: "macro", type: "color", label: "Boundary color" },
 
     sampleRadius: {
       label: "Sample radius",
@@ -228,10 +222,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    sampleColor: {
-      label: "Sample color",
-      widget: "color"
-    }
+    sampleColor: { widget: "macro", type: "color", label: "Sample color" }
 
   },
 

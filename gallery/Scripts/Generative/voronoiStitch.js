@@ -146,7 +146,7 @@ function drawOutline(polygon, color, lineWidth) {
 function colorOfCell(settings, index, sizeRank) {
   if (settings.colorBy === "cell") return "hsl(" + Math.round((index * 137.5) % 360) + ", 70%, 40%)";
   if (settings.colorBy === "size") return "hsl(" + Math.round(240 * (1 - sizeRank)) + ", 80%, 42%)";
-  return settings.stroke;
+  return settings.color;
 } // end colorOfCell
 
 
@@ -191,7 +191,7 @@ function update(params) {
     gap:      Math.min(0.9, Math.max(0, parseFloat(params.gap))),
     colorBy:  params.colorBy,
     lineWidth: parseFloat(params.lineWidth),
-    stroke:   params.stroke,
+    color:   params.color,
     alpha:    parseFloat(params.alpha),
     showCellOutlines: !!params.showCellOutlines,
     outlineStroke:    params.outlineStroke,
@@ -264,7 +264,7 @@ export const scriptInfo = {
       { value: "fan",    label: "Fan to centre" },
       { value: "both",   label: "Both" }
     ] },
-    steps:    { label: "Stitch steps", widget: "range", min: 2,    max: 40,  step: 1,    default: 12 },
+    steps:    { widget: "macro", type: "steps", label: "Stitch steps", min: 2, default: 12 },
     reach:    { label: "Reach",        widget: "range", min: 0.1,  max: 1,   step: 0.05, default: 1 },
     gap:      { label: "Cell gap",     widget: "range", min: 0,    max: 0.6, step: 0.01, default: 0.08 },
     colorBy: { label: "Colour by", widget: "select", options: [
@@ -272,11 +272,11 @@ export const scriptInfo = {
       { value: "cell", label: "By cell" },
       { value: "size", label: "By size" }
     ] },
-    lineWidth: { label: "Line width", widget: "range", min: 0.1, max: 3, step: 0.1, default: 0.5 },
-    stroke:    { label: "Color",      widget: "color",                              default: "#1a3a8a" },
-    alpha:     { label: "Transparency", widget: "range", min: 0.05, max: 1, step: 0.05, default: 0.9 },
+    lineWidth: { widget: "macro", type: "lineWidth", min: 0.1, step: 0.1, default: 0.5 },
+    color:    { widget: "macro", type: "color", default: "#1a3a8a" },
+    alpha:     { widget: "macro", type: "alpha", default: 0.9 },
     showCellOutlines: { label: "Show cell outlines", widget: "checkbox", default: false },
-    outlineStroke:    { label: "Outline color",      widget: "color",    default: "#999999" },
+    outlineStroke:    { widget: "macro", type: "color", label: "Outline color", default: "#999999" },
     showSites:        { label: "Show sites",         widget: "checkbox", default: false }
   }, // end controls
 
@@ -290,7 +290,7 @@ export const scriptInfo = {
     gap: 0.08,
     colorBy: "cell",
     lineWidth: 0.5,
-    stroke: "#1a3a8a",
+    color: "#1a3a8a",
     alpha: 0.9,
     showCellOutlines: false,
     outlineStroke: "#999999",

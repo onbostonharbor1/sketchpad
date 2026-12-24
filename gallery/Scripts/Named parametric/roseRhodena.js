@@ -47,8 +47,8 @@ export const scriptInfo = {
     turns: { widget: "range", label: "Turns", min: 1, max: 50, step: 1 },
     step: { widget: "range", label: "Resolution", min: 0.001, max: 0.2, step: 0.001 },
     scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
-    color: { widget: "color", label: "Color" },
-    showIntersections: { widget: "checkbox", label: "Show intersections" }
+    color: { widget: "macro", type: "color" },
+    showIntersections: { widget: "macro", type: "showIntersections" }
   }
 };
 

@@ -48,7 +48,7 @@ export const scriptInfo = {
   params: {
     k: 3,
     radius: 50,
-    rotation: 0
+    rotate: 0
   },
 
   controls: {
@@ -60,21 +60,9 @@ export const scriptInfo = {
       step: 1
     },
 
-    radius: {
-      widget: "range",
-      label: "Radius",
-      min: 10,
-      max: 200,
-      step: 1
-    },
+    radius: { widget: "macro", type: "radius", step: 1 },
 
-    rotation: {
-      widget: "range", unit: "radians",
-      label: "Rotation (°)",
-      min: 0,
-      max: 360,
-      step: 1
-    }
+    rotate: { widget: "macro", type: "rotate", max: 360, unit: "radians" }
   },
 
   elements: {
@@ -107,7 +95,7 @@ function update(params) {
 
   const k = Number(params.k);
   const radius = Number(params.radius);
-  const rotation = Number(params.rotation);
+  const rotation = Number(params.rotate);
 
   const w = ctx.canvas.width;
   const h = ctx.canvas.height;

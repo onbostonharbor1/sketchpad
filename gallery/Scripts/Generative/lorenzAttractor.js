@@ -22,7 +22,7 @@ export const scriptInfo = {
     iterations: { widget: "range", label: "Length", min: 1000, max: 30000, step: 1000 },
     rho: { widget: "range", label: "Rho (Shape)", min: 1, max: 50, step: 1 },
     scale: { widget: "range", label: "Scale", min: 5, max: 40, step: 1 },
-    color: { widget: "color", label: "Color" }
+    color: { widget: "macro", type: "color" }
   }
 };
 

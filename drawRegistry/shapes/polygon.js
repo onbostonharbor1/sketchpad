@@ -72,12 +72,12 @@ function applySliders(p, state) {
     p.points.forEach((q) => { q.x = c.x + (q.x - c.x) * k; q.y = c.y + (q.y - c.y) * k; });
     state.slid.zoom = zoom;
   }
-  const sx = Number(p.shiftX) || 0, sy = Number(p.shiftY) || 0;
-  if (sx !== state.slid.shiftX || sy !== state.slid.shiftY) {
-    const dx = sx - state.slid.shiftX, dy = sy - state.slid.shiftY;
+  const sx = Number(p.translateX) || 0, sy = Number(p.translateY) || 0;
+  if (sx !== state.slid.translateX || sy !== state.slid.translateY) {
+    const dx = sx - state.slid.translateX, dy = sy - state.slid.translateY;
     p.points.forEach((q) => { q.x += dx; q.y += dy; });
-    state.slid.shiftX = sx;
-    state.slid.shiftY = sy;
+    state.slid.translateX = sx;
+    state.slid.translateY = sy;
   }
 } // end applySliders
 
@@ -122,8 +122,8 @@ window.drawRegistry_polygon = {
     divisions: 2,                       // magic points per side: 2 is the midpoint (19 December, worklist item 1)
     turn:      0,                       // Rotate (degrees) about the centre of the corners (19 December)
     zoom:      1,                       // Scale about the centre of the corners (19 December)
-    shiftX:    0,                       // Move X: moves every corner (19 December)
-    shiftY:    0,                       // Move Y: moves every corner (19 December)
+    translateX:    0,                       // Move X: moves every corner (19 December)
+    translateY:    0,                       // Move Y: moves every corner (19 December)
     color:     "#0044cc",
     regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
     freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
@@ -133,20 +133,20 @@ window.drawRegistry_polygon = {
   controls: {
     regular:   { widget: "checkbox", label: "Regular", disabledWhen: { key: "freed", value: true,
                  why: "Greyed since a corner was dragged on its own: the polygon is no longer regular." } },
-    sides:     { widget: "range", min: 3, max: 24, step: 1, label: "Sides", disabledWhen: { key: "regular", value: false } },
+    sides:     { widget: "macro", type: "count", label: "Sides", min: 3, disabledWhen: { key: "regular", value: false } },
     rectangular: { widget: "checkbox", label: "Rect.", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", onlyWhen: "rectangular", disabledWhen: { key: "rectangular", value: false } },
-    steps: { widget: "macro", type: "steps", min: 3, max: 400, step: 1 },
+    steps: { widget: "macro", type: "steps" },
     divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
     turn:      { widget: "range", min: -180, max: 180, step: 1, label: "Rotate (°)" },
     zoom:      { widget: "range", min: 0.1, max: 3, step: 0.05, label: "Scale" },
-    shiftX:    { widget: "range", min: -300, max: 300, step: 1, label: "Move X" },
-    shiftY:    { widget: "range", min: -300, max: 300, step: 1, label: "Move Y" },
-    outline:   { widget: "checkbox", label: "Outline" },
+    translateX:    { widget: "macro", type: "translateX" },
+    translateY:    { widget: "macro", type: "translateY" },
+    outline:   { widget: "macro", type: "outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
-    skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
-    factor:    { widget: "range", min: -10, max: 10, step: 0.1, label: "Factor", belongsToGroup: "timesTable" },
-    color:     { widget: "colorPicker", label: "Color" },
+    skip:      { widget: "macro", type: "skip", belongsToGroup: "chords" },
+    factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
+    color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },
 
@@ -162,7 +162,7 @@ window.drawRegistry_polygon = {
     }
     this.seen = p.points.map((q) => ({ x: q.x, y: q.y }));    // the corners as the last update left them
     // The sliders' last values, as the corners were last set for them (saved corners already carry them).
-    this.slid = { turn: Number(p.turn) || 0, zoom: Number(p.zoom) || 1, shiftX: Number(p.shiftX) || 0, shiftY: Number(p.shiftY) || 0 };
+    this.slid = { turn: Number(p.turn) || 0, zoom: Number(p.zoom) || 1, translateX: Number(p.translateX) || 0, translateY: Number(p.translateY) || 0 };
   },
 
   /* update: runs after each change. Ticked Regular: a corner dragged since the last update moves the whole

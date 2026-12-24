@@ -88,10 +88,10 @@ export const scriptInfo = {
         a:                 { label: "Across waves (a)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 3 },
         b:                 { label: "Up waves (b)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 2 },
         delta:             { label: "δ (phase) (°)",    widget: "range", unit: "radians", min: 0,   max: 360, step: 1, default: 1.57 },
-        steps:             { label: "Steps",   widget: "range", min: 100, max: 2000, step: 100,  default: 800 },
-        showIntersections: { label: "Show intersections", widget: "checkbox",                 default: true },
-        lineWidth:         { label: "Line width",   widget: "range", min: 0.5, max: 5.0,  step: 0.5,  default: 1.5 },
-        color:             { label: "Color",        widget: "color",                            default: "#0000ff" }
+        steps:             { widget: "macro", type: "steps", max: 2000, step: 100, default: 800 },
+        showIntersections: { widget: "macro", type: "showIntersections", default: true },
+        lineWidth:         { widget: "macro", type: "lineWidth", max: 5, step: 0.5, default: 1.5 },
+        color:             { widget: "macro", type: "color", default: "#0000ff" }
     },
 
     params: {

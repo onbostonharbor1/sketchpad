@@ -23,7 +23,7 @@ export const scriptInfo = {
     scale: 100,
     loopSize: 1.0,
 
-    rotation: 0,   // demo: direction of tangent for the single frame
+    rotate: 0,   // demo: direction of tangent for the single frame
     bound: 400,
 
     symmetryMode: "translate", // "translate" | "rotate" | "reflect"
@@ -78,11 +78,11 @@ export const scriptInfo = {
     scale:       { label: "Scale",         widget: "range", min: 10,  max: 300, step: 5 },
     loopSize:    { label: "Loop Size",     widget: "range", min: 0.2, max: 3.0, step: 0.05 },
 
-    rotation:    { label: "Rotation (°)",      widget: "range", min: -180, max: 180, step: 10 },
+    rotate:    { widget: "macro", type: "rotate" },
     bound:       { label: "Bound",         widget: "range", min: 150,  max: 600, step: 10 },
 
-    color:       { label: "Color",         widget: "color" },
-    lineWidth:   { label: "Line width",    widget: "range", min: 0.5,  max: 4,   step: 0.5 }
+    color:       { widget: "macro", type: "color" },
+    lineWidth:   { widget: "macro", type: "lineWidth", max: 4, step: 0.5 }
   },
 
   parameters: null,
@@ -322,7 +322,7 @@ function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-  const angle = (e.rotation * Math.PI) / 180;
+  const angle = (e.rotate * Math.PI) / 180;
 
   const tangent = { x: Math.cos(angle), y: Math.sin(angle) };
   const normal  = { x: -tangent.y,      y:  tangent.x      };

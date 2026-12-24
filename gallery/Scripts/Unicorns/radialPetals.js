@@ -61,13 +61,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    radius: {
-      widget: "range",
-      label: "Radius",
-      min: 20,
-      max: 380,
-      step: 1
-    },
+    radius: { widget: "macro", type: "radius", step: 1 },
 
     curvature: {
       widget: "range",
@@ -104,18 +98,9 @@ export const scriptInfo = {
       step: 1
     },
 
-    color: {
-      widget: "color",
-      label: "Color"
-    },
+    color: { widget: "macro", type: "color" },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.5,
-      max: 6,
-      step: 0.5
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 0.5 },
 
     debugPoints: {
       widget: "checkbox",

@@ -123,23 +123,23 @@ export const scriptInfo = {
     margin: { label: "Margin (px)", widget: "range", min: 0, max: 80, step: 1 },
 
     /* Unit modulated circle */
-    baseRadius: { label: "Base radius (R)", widget: "range", min: 5, max: 200, step: 1 },
+    baseRadius: { widget: "macro", type: "radius", label: "Base radius (R)", min: 5, step: 1 },
     amplitude:  { label: "Amplitude (A)", widget: "range", min: 0, max: 160, step: 1 },
     frequency:  { label: "Frequency (n)", widget: "range", min: 1, max: 30, step: 1 },
     phaseDeg:   { label: "Phase (deg)", widget: "range", min: -180, max: 180, step: 1 },
 
     /* Sampling + stitch */
-    steps:        { label: "Steps", widget: "range", min: 200, max: 6000, step: 50 },
+    steps:        { widget: "macro", type: "steps", max: 6000, step: 50 },
     stitchEvery:  { label: "Stitch every", widget: "range", min: 1, max: 20, step: 1 },
     stitchOffset: { label: "Stitch offset", widget: "range", min: -3000, max: 3000, step: 1 },
 
     /* Rendering */
     stitchWidth: { label: "Stitch width", widget: "range", min: 1, max: 8, step: 1 },
-    stitchColor: { label: "Stitch color", widget: "color" },
+    stitchColor: { widget: "macro", type: "color", label: "Stitch color" },
 
     showOutline:  { label: "Show outline", widget: "checkbox" },
     outlineWidth: { label: "Outline width", widget: "range", min: 1, max: 8, step: 1 },
-    outlineColor: { label: "Outline color", widget: "color" },
+    outlineColor: { widget: "macro", type: "color", label: "Outline color" },
 
     /* Generative controls */
     seed:       { label: "Seed", widget: "range", min: 0, max: 1000, step: 1 },

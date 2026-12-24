@@ -65,10 +65,10 @@ export const scriptInfo = {
 
     cx:            { label: "Center X",   widget: "range", min: -1000, max: 1000, step: 1,      default: 50 },
     cy:            { label: "Center Y",   widget: "range", min: -1000, max: 1000, step: 1,      default: 150 },
-    rotation:      { label: "Rotation (°)",   widget: "range", unit: "radians", min: -360, max: 360, step: 1, default: -Math.PI * 0.25 },
+    rotate:      { widget: "macro", type: "rotate", min: -360, max: 360, unit: "radians", default: -Math.PI * 0.25 },
 
     turns:         { label: "Turns",      widget: "range", min: 0.25, max: 10.0, step: 0.05, default: 4.0 },
-    steps:         { label: "Steps",     widget: "range", min: 50,   max: 8000, step: 10,   default: 1600 },
+    steps:         { widget: "macro", type: "steps", max: 8000, step: 10, default: 1600 },
 
     startRadius:   { label: "Start Radius", widget: "range", min: 0.1, max: 200, step: 0.1,  default: 4 },
     tightness:     { label: "Tightness",    widget: "range", min: 0.01, max: 1.0, step: 0.01, default: 0.30 },
@@ -106,7 +106,7 @@ export const scriptInfo = {
 
     cx: 50,
     cy: 150,
-    rotation: -Math.PI * 0.25,
+    rotate: -Math.PI * 0.25,
 
     turns: 4.0,
     steps: 1600,
@@ -357,7 +357,7 @@ function drawNautilus(ctx, thing) {
     const theta = theta0 + t * (theta1 - theta0);
 
     const r = thing.startRadius * Math.exp(thing.tightness * theta);
-    const a = theta + thing.rotation;
+    const a = theta + thing.rotate;
 
     const x = thing.cx + r * Math.cos(a);
     const y = thing.cy + r * Math.sin(a);
@@ -446,7 +446,7 @@ function drawNautilus(ctx, thing) {
 
         const tt = (j / steps - 0.5) * span + theta;
         const rr = thing.startRadius * Math.exp(b * tt);
-        const aa = tt + thing.rotation;
+        const aa = tt + thing.rotate;
 
         local.push({
           x: thing.cx + rr * Math.cos(aa),

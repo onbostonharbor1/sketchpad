@@ -79,8 +79,8 @@ export const scriptInfo = {
     showGuides: true,
     showSamples: false,
 
-    stitchWidth: 1,
-    stitchColor: "#000000",
+    lineWidth: 1,
+    color: "#000000",
 
     guideWidth: 1,
     guideColor: "#cc0000",
@@ -173,18 +173,9 @@ export const scriptInfo = {
       widget: "checkbox"
     },
 
-    stitchWidth: {
-      label: "Stitch width",
-      widget: "range",
-      min: 1,
-      max: 8,
-      step: 1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", label: "Stitch width", max: 8, step: 1 },
 
-    stitchColor: {
-      label: "Stitch color",
-      widget: "color"
-    },
+    color: { widget: "macro", type: "color", label: "Stitch color" },
 
     guideWidth: {
       label: "Guide width",
@@ -194,10 +185,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    guideColor: {
-      label: "Guide color",
-      widget: "color"
-    },
+    guideColor: { widget: "macro", type: "color", label: "Guide color" },
 
     sampleRadius: {
       label: "Sample radius",
@@ -207,10 +195,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    sampleColor: {
-      label: "Sample color",
-      widget: "color"
-    }
+    sampleColor: { widget: "macro", type: "color", label: "Sample color" }
 
   },
 
@@ -401,8 +386,8 @@ function drawStitches(topPts, arcPts, p) {
 
   ctx.save();
 
-  ctx.lineWidth = p.stitchWidth;
-  ctx.strokeStyle = p.stitchColor;
+  ctx.lineWidth = p.lineWidth;
+  ctx.strokeStyle = p.color;
 
   ctx.beginPath();
 

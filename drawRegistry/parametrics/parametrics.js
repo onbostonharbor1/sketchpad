@@ -71,7 +71,7 @@ window.drawRegistry_parametrics = {
 
         // Complexity slider: Lowering this "thins" the ripples to reveal the star.
         complexity: { widget: "range", min: 3,   max: 200, step: 1,   label: "Loops" },
-        showIntersections: { widget: "checkbox", label: "Show intersections" },
+        showIntersections: { widget: "macro", type: "showIntersections" },
 
         parametricChooser: {
             widget: "accordion",

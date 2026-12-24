@@ -51,17 +51,10 @@ window.drawRegistry_linkedCircles = {
         { value: "allToAll", label: "allToAll" }
       ]
     },
-    numCircles: {
-      widget: "range",
-      label:  "Circles",
-      min: 2,
-      max: 7,
-      step: 1,
-      rebuildControls: true
-    },
+    numCircles: { widget: "macro", type: "count", label: "Circles", min: 2, max: 7, rebuildControls: true },
     numPoints: { widget: "range", min: 10, max: 400, step: 1, label: "Points" },
-    radius:    { widget: "range", min: 10, max: 400, step: 1, label: "Radius" },
-    steps: { widget: "macro", type: "steps", min: 0,  max: 200, step: 1 },
+    radius:    { widget: "macro", type: "radius", step: 1 },
+    steps: { widget: "macro", type: "steps", min: 0 },
     color: { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

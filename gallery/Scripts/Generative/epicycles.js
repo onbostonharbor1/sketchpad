@@ -54,8 +54,8 @@ function makeCurve(s) {
   }
 
   const raw = [];
-  for (let k = 0; k < s.points; k++) {
-    const t = 2 * Math.PI * k / s.points;
+  for (let k = 0; k < s.steps; k++) {
+    const t = 2 * Math.PI * k / s.steps;
     let x = 0;
     let y = 0;
     for (const c of circles) {
@@ -94,14 +94,14 @@ function update(params) {
     circles: Math.max(1, parseInt(params.circles, 10)),
     largest: Math.max(1, parseInt(params.largest, 10)),
     falloff: parseFloat(params.falloff),
-    points:  Math.max(20, parseInt(params.points, 10)),
+    steps:  Math.max(20, parseInt(params.steps, 10)),
     skip:    Math.max(1, parseInt(params.skip, 10)),
-    size:    parseFloat(params.size),
+    lineWidth:    parseFloat(params.lineWidth),
     color:   params.color
   };
   elements.settings = settings;
 
-  const madeFor = [settings.seed, settings.circles, settings.largest, settings.falloff, settings.points,
+  const madeFor = [settings.seed, settings.circles, settings.largest, settings.falloff, settings.steps,
     ctx.canvas.width, ctx.canvas.height].join(",");
   if (madeFor !== elements.madeFor) {
     elements.curve = makeCurve(settings);
@@ -122,7 +122,7 @@ function draw() {
   // Skip 1 joins each point to the next (the curve). A larger Skip joins each point to the one Skip places on:
   // chords across the curve, the way curve stitching does.
   for (let i = 0; i < curve.length; i++) {
-    drawLine(curve[i], curve[(i + settings.skip) % curve.length], settings.color, settings.size);
+    drawLine(curve[i], curve[(i + settings.skip) % curve.length], settings.color, settings.lineWidth);
   }
 } // end draw
 
@@ -135,14 +135,14 @@ export const scriptInfo = {
     circles: { label: "Circles",       widget: "range", min: 1,   max: 30,   step: 1,    default: 5 },
     largest: { label: "Largest speed", widget: "range", min: 1,   max: 40,   step: 1,    default: 7 },
     falloff: { label: "Falloff",       widget: "range", min: 0,   max: 3,    step: 0.1,  default: 1 },
-    points:  { label: "Points",        widget: "range", min: 20,  max: 1000, step: 10,   default: 400 },
-    skip:    { label: "Skip",          widget: "range", min: 1,   max: 60,   step: 1,    default: 1 },
-    size:    { label: "Line width",    widget: "range", min: 0.3, max: 4,    step: 0.1,  default: 1.2 },
-    color:   { label: "Color",         widget: "color", default: "#8a1a3a" }
+    steps:  { widget: "macro", type: "steps", label: "Points", max: 1000, step: 10, default: 400 },
+    skip:    { widget: "macro", type: "skip", default: 1 },
+    lineWidth:    { widget: "macro", type: "lineWidth", max: 4, step: 0.1, default: 1.2 },
+    color:   { widget: "macro", type: "color", default: "#8a1a3a" }
   }, // end controls
 
   params: {
-    seed: 3, circles: 5, largest: 7, falloff: 1, points: 400, skip: 1, size: 1.2, color: "#8a1a3a"
+    seed: 3, circles: 5, largest: 7, falloff: 1, steps: 400, skip: 1, lineWidth: 1.2, color: "#8a1a3a"
   }, // end params
 
   elements: null,

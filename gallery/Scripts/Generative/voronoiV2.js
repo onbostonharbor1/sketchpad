@@ -76,7 +76,7 @@ function spiralizeCell(cell, settings) {
   const centre = cellCentre(cell);
   let corners = cell;
   let turnDegrees = settings.r;
-  drawOutline(corners, settings.stroke, settings.t);
+  drawOutline(corners, settings.color, settings.t);
 
   for (let copy = 0; copy < settings.depth; copy++) {
     turnDegrees += settings.s;
@@ -90,7 +90,7 @@ function spiralizeCell(cell, settings) {
         y: centre.y + settings.f * (dx * sin + dy * cos)
       };
     });
-    drawOutline(corners, settings.stroke, settings.t);
+    drawOutline(corners, settings.color, settings.t);
   }
 } // end spiralizeCell
 
@@ -122,7 +122,7 @@ function update(params) {
     s:        parseFloat(params.s),
     f:        parseFloat(params.f),
     t:        parseFloat(params.t),
-    stroke:   params.stroke,
+    color:   params.color,
     alpha:    parseFloat(params.alpha),
     showCellOutlines: !!params.showCellOutlines,
     outlineStroke:    params.outlineStroke,
@@ -187,10 +187,10 @@ export const scriptInfo = {
     s:        { label: "Rotate step",   widget: "range", min: -5,   max: 5,    step: 0.1,   default: 1 },
     f:        { label: "Scale factor",  widget: "range", min: 0.70, max: 0.99, step: 0.005, default: 0.85 },
     t:        { label: "Line width",    widget: "range", min: 0.1,  max: 3,    step: 0.1,   default: 0.3 },
-    stroke:   { label: "Color",         widget: "color",                                     default: "#000000" },
-    alpha:    { label: "Transparency",  widget: "range", min: 0.05, max: 1,    step: 0.05,  default: 0.9 },
+    color:   { widget: "macro", type: "color", default: "#000000" },
+    alpha:    { widget: "macro", type: "alpha", default: 0.9 },
     showCellOutlines: { label: "Show cell outlines", widget: "checkbox", default: false },
-    outlineStroke:    { label: "Outline color",      widget: "color",    default: "#999999" },
+    outlineStroke:    { widget: "macro", type: "color", label: "Outline color", default: "#999999" },
     outlineWidth:     { label: "Outline width",      widget: "range", min: 0.1, max: 2, step: 0.1, default: 0.5 },
     showSites:        { label: "Show sites",         widget: "checkbox", default: false }
   }, // end controls
@@ -204,7 +204,7 @@ export const scriptInfo = {
     s: 1,
     f: 0.85,
     t: 0.3,
-    stroke: "#000000",
+    color: "#000000",
     alpha: 0.9,
     showCellOutlines: false,
     outlineStroke: "#999999",

@@ -22,7 +22,7 @@
 
    Macros (Build 503): a control may say { widget: "macro", type: "steps" }
    to take the table's Steps control, with any field it gives itself
-   (label, min, max ...) laid over it. Twelve of the table's controls are
+   (label, min, max ...) laid over it. Nineteen of the table's controls are
    macros whose min, max, step and default Barry can change in
    Utilities > Tools > Control Macro Defaults; the changed values are kept
    in Settings (macro.<name>, ui/settings.js) and laid over the table at
@@ -44,19 +44,25 @@ export const CONVENTIONS = {
   lineWidth:  { widget: "range",  label: "Line wid.",  min: 0.25, max: 3,  step: 0.25, default: 1 },
   opacity:    { widget: "range",  label: "Opacity",    min: 0,   max: 1,   step: 0.05, default: 1 },
   size:       { widget: "range",  label: "Size",       min: 0.1, max: 4,   step: 0.1, default: 1 },
-  shorten:    { widget: "range",  label: "Shorten",    min: 0,   max: 30,  step: 1,   default: 0 },
+  shorten:    { widget: "range",  label: "Shorten",    min: 0,   max: 15,  step: 1,   default: 0 },
   truncate:   { widget: "range",  label: "Truncate",   min: 0,   max: 100, step: 1,   default: 0 },
   color:      { widget: "color",  label: "Color",                                    default: "#0000ff" },
   color2:     { widget: "color",  label: "Color 2",                                  default: "#ff0000" },   // a second colour
-  alpha:      { widget: "range",  label: "Transparency", min: 0, max: 1,   step: 0.05, default: 1 },
-  steps:      { widget: "range",  label: "Steps",      min: 1,   max: 500, step: 1,   default: 20 },
+  alpha:      { widget: "range",  label: "Transparency", min: 0.05, max: 1,   step: 0.05, default: 1 },
+  steps:      { widget: "range",  label: "Steps",      min: 3,   max: 400, step: 1,   default: 20 },
   angle:      { widget: "range",  label: "Angle",      min: 0,   max: 360, step: 1,   default: 0 },
   rotation:   { widget: "range",  label: "Rotation",   min: 0,   max: 360, step: 1,   default: 0 },
-  radius:     { widget: "range",  label: "Radius",     min: 5,   max: 400, step: 1,   default: 150 },
+  radius:     { widget: "range",  label: "Radius",     min: 10,  max: 400, step: 5,   default: 150 },
   skip:       { widget: "range",  label: "Skip",       min: 1,   max: 100, step: 1,   default: 1 },
   offset:     { widget: "range",  label: "Offset",     min: -50, max: 50,  step: 1,   default: 0 },
   factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2 },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5 },
+  count:      { widget: "range",  label: "Count",      min: 1,   max: 24,  step: 1,   default: 4 },
+  nodes:      { widget: "range",  label: "Nodes",      min: 3,   max: 16,  step: 1,   default: 5 },
+  xScale:     { widget: "range",  label: "Width",      min: 0.5, max: 2,   step: 0.1, default: 1 },
+  yScale:     { widget: "range",  label: "Height",     min: 0.5, max: 2,   step: 0.1, default: 1 },
+  outline:           { widget: "checkbox", label: "Outline",            default: false },
+  showIntersections: { widget: "checkbox", label: "Show intersections", default: false },
   copies:     { widget: "range",  label: "Copies",     min: 1,   max: 24,  step: 1,   default: 4 },
   // The Standard tab's move, size and turn (Barry, 23 December); an object with another range gives its own.
   translateX: { widget: "range",  label: "Move X",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true },
@@ -69,7 +75,8 @@ export const CONVENTIONS = {
 export const factory = structuredClone(CONVENTIONS);
 // The controls whose numbers Barry may change (Control Macro Defaults).
 export const macros = ["lineWidth", "steps", "color", "opacity", "rotation", "size", "shorten", "truncate",
-                       "translateX", "translateY", "scale", "rotate"];
+                       "translateX", "translateY", "scale", "rotate",
+                       "radius", "nodes", "count", "xScale", "yScale", "skip", "factor"];
 
 
 /* macroProblem: why the changed macro cannot be used, or "" when it can. A slider needs numbers, min

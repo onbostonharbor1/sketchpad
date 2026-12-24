@@ -82,14 +82,8 @@ export const scriptInfo = {
       max: 1.0,
       step: 0.05
     },
-    color: {
-      widget: "color",
-      label: "Color"
-    },
-    showIntersections: {
-      widget: "checkbox",
-      label: "Show intersections"
-    }
+    color: { widget: "macro", type: "color" },
+    showIntersections: { widget: "macro", type: "showIntersections" }
   }
 };
 

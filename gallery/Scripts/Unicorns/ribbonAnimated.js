@@ -57,7 +57,7 @@ export const scriptInfo = {
     alphaRate: 1.2,      // wave speed (per second)
 
     thickness: 4,        // polygon offset magnitude (thickness illusion)
-    strokeWidth: 1.2,    // edge stroke width
+    lineWidth: 1.2,    // edge stroke width
     strokeAlpha: 0.12    // edge stroke alpha
   },
 
@@ -143,13 +143,7 @@ export const scriptInfo = {
       max: 20,
       step: 0.25
     },
-    strokeWidth: {
-      label: "Stroke Width",
-      widget: "range",
-      min: 0,
-      max: 8,
-      step: 0.1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", label: "Stroke Width", min: 0, max: 8, step: 0.1 },
     strokeAlpha: {
       label: "Stroke Alpha",
       widget: "range",
@@ -310,7 +304,7 @@ function drawOneRibbon(ribbon) {
   ctx.fill();
   ctx.globalAlpha = 1.0;
 
-  ctx.lineWidth = ribbon.strokeWidth;
+  ctx.lineWidth = ribbon.lineWidth;
   ctx.strokeStyle = "rgba(255,255,255," + ribbon.strokeAlpha + ")";
   ctx.stroke();
 
@@ -366,7 +360,7 @@ function update(params, elapsedSeconds) {
       hueTwist: params.hueTwist,
       alpha: alpha,
       thickness: params.thickness,
-      strokeWidth: params.strokeWidth,
+      lineWidth: params.lineWidth,
       strokeAlpha: params.strokeAlpha
     });
 

@@ -34,7 +34,7 @@ export async function run({ page, problems, newFigure }) {
     P.zoom = 2; poly.update();
     const c2 = centre();
     const scaleOk = Math.abs(dist(P.points[0], c2) - 2 * d1after) < 0.5;
-    P.shiftX = 40; poly.update();
+    P.translateX = 40; poly.update();
     const c3 = centre();
     const shiftOk = Math.abs((c3.x - c2.x) - 40) < 0.5 && Math.abs(c3.y - c2.y) < 0.5;
     return { regular: P.regular, rotOk, d1, d1after, scaleOk, shiftOk };

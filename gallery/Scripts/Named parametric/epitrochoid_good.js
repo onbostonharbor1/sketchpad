@@ -100,18 +100,9 @@ export const scriptInfo = {
       step: 0.2
     },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 1,
-      max: 6,
-      step: 1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 1 },
 
-    color: {
-      widget: "color",
-      label: "Color"
-    }
+    color: { widget: "macro", type: "color" }
 
   },
 

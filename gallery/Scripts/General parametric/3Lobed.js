@@ -126,8 +126,8 @@ function buildNodes(p, w, h) {
   const totalLen = lut[lut.length - 1].s;
 
   const pts = [];
-  for (let i = 0; i < p.nodes; i++) {
-    pts.push(pointAtArc(i / p.nodes, lut, totalLen));
+  for (let i = 0; i < p.steps; i++) {
+    pts.push(pointAtArc(i / p.steps, lut, totalLen));
   }
 
   return { pts, lut };
@@ -143,9 +143,9 @@ function stitchBand(p, pts, skip, alpha) {
   ctx.lineCap = "round";
   ctx.lineWidth = p.lineWidth;
 
-  for (let i = 0; i < p.nodes; i++) {
+  for (let i = 0; i < p.steps; i++) {
 
-    const j = (i + skip) % p.nodes;
+    const j = (i + skip) % p.steps;
 
     const a = pts[i];
     const b = pts[j];
@@ -229,8 +229,8 @@ function drawEpitrochoidStitch(p) {
   const pts = built.pts;
   const lut = built.lut;
 
-  const skipA = Math.max(1, Math.round(p.nodes * p.skipFracA));
-  const skipB = Math.max(1, Math.round(p.nodes * p.skipFracB));
+  const skipA = Math.max(1, Math.round(p.steps * p.skipFracA));
+  const skipB = Math.max(1, Math.round(p.steps * p.skipFracB));
 
   stitchBand(p, pts, skipA, p.alphaA);
   stitchBand(p, pts, skipB, p.alphaB);
@@ -278,7 +278,7 @@ export const scriptInfo = {
   title: "Epitrochoid Stitch (3-lobed)",
 
   controls: {
-    nodes:      { label: "Nodes",        widget: "range", min: 60,   max: 600,  step: 10,   default: 210 },
+    steps:      { widget: "macro", type: "steps", label: "Nodes", max: 600, step: 10, default: 210 },
     over:       { label: "Oversample",   widget: "range", min: 500,  max: 12000,step: 500,  default: 6000 },
 
     Rbig:       { label: "Fixed circle (R)",      widget: "range", min: 50,   max: 400,  step: 1,    default: 200 },
@@ -294,7 +294,7 @@ export const scriptInfo = {
     alphaA:     { label: "Alpha A",      widget: "range", min: 0.05, max: 1.0,  step: 0.01, default: 0.35 },
     alphaB:     { label: "Alpha B",      widget: "range", min: 0.05, max: 1.0,  step: 0.01, default: 0.22 },
 
-    lineWidth:  { label: "Line width",   widget: "range", min: 0.2,  max: 4.0,  step: 0.1,  default: 1.0 },
+    lineWidth:  { widget: "macro", type: "lineWidth", min: 0.2, max: 4, step: 0.1, default: 1.0 },
 
     showNails:  { label: "Show Nails",   widget: "checkbox", default: true },
     showAnchor: { label: "Show Anchor",  widget: "checkbox", default: false },
@@ -303,7 +303,7 @@ export const scriptInfo = {
   },
 
   params: {
-    nodes: 210,
+    steps: 210,
     over:  6000,
 
     Rbig:  200,

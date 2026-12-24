@@ -178,7 +178,7 @@ function update(params) {
     iterations: parseInt(params.iterations, 10),
     spacing:    parseFloat(params.spacing),
     mode:       params.mode,
-    size:       parseFloat(params.size),
+    lineWidth:       parseFloat(params.lineWidth),
     color:      params.color,
     alpha:      parseFloat(params.alpha)
   };
@@ -207,12 +207,12 @@ function draw() {
   ctx.globalAlpha = settings.alpha;
   if (settings.mode === "connected") {
     for (let i = 1; i < kept.length; i++) {
-      drawLine(kept[i - 1], kept[i], settings.color, settings.size);
+      drawLine(kept[i - 1], kept[i], settings.color, settings.lineWidth);
     }
   } else {
     // A dot is a short line as long as it is wide.
     for (const p of kept) {
-      drawLine(p, { x: p.x + settings.size, y: p.y }, settings.color, settings.size);
+      drawLine(p, { x: p.x + settings.lineWidth, y: p.y }, settings.color, settings.lineWidth);
     }
   }
   ctx.restore();
@@ -247,9 +247,9 @@ export const scriptInfo = {
       { value: "points",    label: "Points" },
       { value: "connected", label: "Connected" }
     ] },
-    size:  { label: "Line width", widget: "range", min: 0.2, max: 4, step: 0.1, default: 1 },
-    color: { label: "Color", widget: "color", default: "#1a3a8a" },
-    alpha: { label: "Transparency", widget: "range", min: 0.05, max: 1, step: 0.05, default: 0.9 }
+    lineWidth:  { widget: "macro", type: "lineWidth", min: 0.2, max: 4, step: 0.1, default: 1 },
+    color: { widget: "macro", type: "color", default: "#1a3a8a" },
+    alpha: { widget: "macro", type: "alpha", default: 0.9 }
   }, // end controls
 
   params: {
@@ -260,7 +260,7 @@ export const scriptInfo = {
     iterations: 300000,
     spacing: 1,
     mode: "points",
-    size: 1,
+    lineWidth: 1,
     color: "#1a3a8a",
     alpha: 0.9
   }, // end params

@@ -125,10 +125,7 @@ export const scriptInfo = {
       widget: "range",
       min:    0.5, max: 4, step: 0.5
     },
-    strokeColor: {
-      label:  "Curve color",
-      widget: "color"
-    },
+    strokeColor: { widget: "macro", type: "color", label: "Curve color" },
 
     /* Intersection tolerance */
     tol: {
@@ -138,20 +135,13 @@ export const scriptInfo = {
     },
 
     /* Curve stitch */
-    stitchColor: {
-      label:  "Stitch color",
-      widget: "color"
-    },
+    stitchColor: { widget: "macro", type: "color", label: "Stitch color" },
     stitchWidth: {
       label:  "Stitch width",
       widget: "range",
       min:    0.2, max: 3, step: 0.1
     },
-    steps: {
-      label:  "Steps",
-      widget: "range",
-      min:    5, max: 60, step: 1
-    },
+    steps: { widget: "macro", type: "steps" },
     showCurve: {
       label:  "Show curve",
       widget: "checkbox"

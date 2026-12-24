@@ -133,10 +133,10 @@ export const scriptInfo = {
     A:         { label: "Width (A)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },
     B:         { label: "Height (B)",  widget: "range", min: 50,  max: 380, step: 1, default: 350 },
 
-    steps:     { label: "Steps",      widget: "range", min: 500, max: 8000, step: 100, default: 5000 },
+    steps:     { widget: "macro", type: "steps", max: 8000, step: 100, default: 5000 },
 
-    lineWidth: { label: "Line width", widget: "range", min: 0.5, max: 6, step: 0.1, default: 2 },
-    color:     { label: "Color",      widget: "color", default: "#0000ff" }
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 0.1, default: 2 },
+    color:     { widget: "macro", type: "color", default: "#0000ff" }
   },
 
   params: {

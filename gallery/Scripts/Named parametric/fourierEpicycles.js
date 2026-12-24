@@ -74,20 +74,20 @@ function update(params) {
     a:        parseFloat(params.a),
     b:        parseFloat(params.b),
     phase:    parseFloat(params.phase),
-    points:   Math.max(32, parseInt(params.points, 10)),
+    steps:   Math.max(32, parseInt(params.steps, 10)),
     ripple:   parseFloat(params.ripple),
     rippleAt: Math.max(1, parseInt(params.rippleAt, 10)),
     circles:  Math.max(1, parseInt(params.circles, 10)),
     position: parseFloat(params.position),
     showChain: !!params.showChain,
     showSource: !!params.showSource,
-    size:     parseFloat(params.size),
+    lineWidth:     parseFloat(params.lineWidth),
     color:    params.color
   };
   const elements = scriptInfo.elements;
   elements.settings = s;
 
-  const loop = rippled(curveLoop(s.shape, s.points, s.a, s.b, s.phase), s.ripple, s.rippleAt, 0);
+  const loop = rippled(curveLoop(s.shape, s.steps, s.a, s.b, s.phase), s.ripple, s.rippleAt, 0);
   const fit = fitFor(loop, ctx.canvas.width, ctx.canvas.height, 50);
   const toCanvas = (p) => ({ x: p.x * fit.scale + fit.offsetX, y: p.y * fit.scale + fit.offsetY });
 
@@ -125,7 +125,7 @@ function draw() {
     }
   }
   for (let i = 0; i < redrawn.length; i++) {
-    drawLine(redrawn[i], redrawn[(i + 1) % redrawn.length], s.color, s.size);
+    drawLine(redrawn[i], redrawn[(i + 1) % redrawn.length], s.color, s.lineWidth);
   }
 
   if (s.showChain) {
@@ -155,20 +155,20 @@ export const scriptInfo = {
     a:        { label: "Curve number (A)",      widget: "range", min: 1, max: 12, step: 1,   default: 3 },
     b:        { label: "Curve number (B)",      widget: "range", min: 1, max: 12, step: 1,   default: 2 },
     phase:    { label: "Phase",  widget: "range", min: 0, max: 180, step: 5,  default: 90 },
-    points:   { label: "Points", widget: "range", min: 64, max: 600, step: 8, default: 300 },
+    steps:   { widget: "macro", type: "steps", label: "Points", max: 600, step: 8, default: 300 },
     ripple:   { label: "Ripple size",      widget: "range", min: 0, max: 0.3, step: 0.01, default: 0 },
     rippleAt: { label: "Ripple frequency", widget: "range", min: 1, max: 60,  step: 1,    default: 20 },
     circles:  { label: "Circles",  widget: "range", min: 1, max: 60, step: 1, default: 4 },
     position: { label: "Position", widget: "range", min: 0, max: 1, step: 0.005, default: 0.15 },
     showChain:  { label: "Show circles",  widget: "checkbox", default: true },
     showSource: { label: "Show original", widget: "checkbox", default: true },
-    size:  { label: "Line width", widget: "range", min: 0.3, max: 4, step: 0.1, default: 1.5 },
-    color: { label: "Color", widget: "color", default: "#1a3a8a" }
+    lineWidth:  { widget: "macro", type: "lineWidth", max: 4, step: 0.1, default: 1.5 },
+    color: { widget: "macro", type: "color", default: "#1a3a8a" }
   }, // end controls
 
   params: {
-    shape: "lissajous", a: 3, b: 2, phase: 90, points: 300, ripple: 0, rippleAt: 20,
-    circles: 4, position: 0.15, showChain: true, showSource: true, size: 1.5, color: "#1a3a8a"
+    shape: "lissajous", a: 3, b: 2, phase: 90, steps: 300, ripple: 0, rippleAt: 20,
+    circles: 4, position: 0.15, showChain: true, showSource: true, lineWidth: 1.5, color: "#1a3a8a"
   }, // end params
 
   elements: null,

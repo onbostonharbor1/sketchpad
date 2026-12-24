@@ -235,11 +235,7 @@ export const scriptInfo = {
       default: 1
     },
 
-    color: {
-      label: "Color",
-      widget: "color",
-      default: "#0000ff"
-    }
+    color: { widget: "macro", type: "color", default: "#0000ff" }
 
   }, // end controls
 

@@ -39,35 +39,17 @@ export const scriptInfo = {
     alphaBase: 0.03,
     alphaStep: 0.002,
 
-    inkColor: "#000000"
+    color: "#000000"
 
   },
 
   controls: {
 
-    sides: {
-      widget: "range",
-      label: "Sides",
-      min: 3,
-      max: 12,
-      step: 1
-    },
+    sides: { widget: "macro", type: "count", label: "Sides", min: 3 },
 
-    radius: {
-      widget: "range",
-      label: "Radius",
-      min: 20,
-      max: 350,
-      step: 1
-    },
+    radius: { widget: "macro", type: "radius", step: 1 },
 
-    steps: {
-      widget: "range",
-      label: "Steps",
-      min: 10,
-      max: 600,
-      step: 1
-    },
+    steps: { widget: "macro", type: "steps", max: 600 },
 
     chaseRate: {
       widget: "range",
@@ -93,10 +75,7 @@ export const scriptInfo = {
       step: 0.0005
     },
 
-    inkColor: {
-      widget: "color",
-      label: "Ink Color"
-    }
+    color: { widget: "macro", type: "color", label: "Ink Color" }
 
   },
 
@@ -215,7 +194,7 @@ function draw() {
     Number(p.chaseRate),
     Number(p.alphaBase),
     Number(p.alphaStep),
-    String(p.inkColor)
+    String(p.color)
   );
 
 } // end draw

@@ -43,10 +43,10 @@ window.drawRegistry_cycloid = {
 
     controls: {
         numCycloids: { widget: "range", min: 1,   max: 12,  step: 1,   label: "Loops" },
-        radius:      { widget: "range", min: 80,  max: 350, step: 5,   label: "Radius" },
-        steps:       { widget: "range", min: 64,  max: 300, step: 10,  label: "Steps" },
-        xScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Width" },
-        yScale:      { widget: "range", min: 0.5, max: 2,   step: 0.1, label: "Height" },
+        radius:      { widget: "macro", type: "radius" },
+        steps:       { widget: "macro", type: "steps" },
+        xScale:      { widget: "macro", type: "xScale" },
+        yScale:      { widget: "macro", type: "yScale" },
         color: { widget: "macro", type: "color" },
         lineWidth: { widget: "macro", type: "lineWidth" }
     },

@@ -39,13 +39,13 @@ window.drawRegistry_cardioid = {
   },
 
   controls: {
-    size:      { widget: "range", min: 20, max: 400, step: 5, label: "Size" },
-    steps: { widget: "macro", type: "steps", min: 3, max: 400, step: 1 },
-    outline:   { widget: "checkbox", label: "Outline" },
+    size:      { widget: "macro", type: "radius", label: "Size" },
+    steps: { widget: "macro", type: "steps" },
+    outline:   { widget: "macro", type: "outline" },
     stitch:    { widget: "select", options: STITCHES, label: "Stitch", showsGroup: true },
-    skip:      { widget: "range", min: 1, max: 100, step: 1, label: "Skip", belongsToGroup: "chords" },
-    factor:    { widget: "range", min: -10, max: 10, step: 0.1, label: "Factor", belongsToGroup: "timesTable" },
-    color:     { widget: "colorPicker", label: "Color" },
+    skip:      { widget: "macro", type: "skip", belongsToGroup: "chords" },
+    factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
+    color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },
 

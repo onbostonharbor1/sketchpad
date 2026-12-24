@@ -174,12 +174,12 @@ export const scriptInfo = {
     height:       { widget: "range", label: "Height",        min: 20,  max: 300, step: 1 },
     scale:        { widget: "range", label: "Scale",         min: 0.5, max: 2,   step: 0.05 },
     alternate:    { widget: "select", label: "Alternate",    options: ["chequer", "rows", "columns", "first"] },
-    steps:        { widget: "range", label: "Star steps",    min: 3,   max: 60,  step: 1 },
+    steps:        { widget: "macro", type: "steps", label: "Star steps" },
     circlePoints: { widget: "range", label: "Circle points", min: 6,   max: 120, step: 1 },
     circleSkip:   { widget: "range", label: "Circle skip",   min: 1,   max: 60,  step: 1 },
-    color:        { widget: "color", label: "Color" },
-    circleColor:  { widget: "color", label: "Circle colour" },
-    lineWidth:    { widget: "range", label: "Line width",          min: 0.25, max: 6,  step: 0.25 },
+    color:        { widget: "macro", type: "color" },
+    circleColor:  { widget: "macro", type: "color", label: "Circle colour" },
+    lineWidth:    { widget: "macro", type: "lineWidth", max: 6 },
     reset: {
       widget: "button", label: "Reset", fullRow: true,
       action() {

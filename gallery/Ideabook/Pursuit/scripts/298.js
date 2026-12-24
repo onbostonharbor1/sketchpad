@@ -20,8 +20,8 @@ export const scriptInfo = {
     background: "#1a1a1a"
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    steps: { widget: "range", label: "Steps per edge", min: 5, max: 80, step: 1 }
+    size: { widget: "macro", type: "radius", label: "Size" },
+    steps: { widget: "macro", type: "steps", label: "Steps per edge" }
   },
   draw(p) {
     const c = middle(), h = p.size;

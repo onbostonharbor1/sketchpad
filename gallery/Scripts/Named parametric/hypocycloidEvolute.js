@@ -13,7 +13,7 @@ export const scriptInfo = {
   params: {
     cusps: 4,
     baseRadius: 180,
-    rotationDeg: 0,
+    rotate: 0,
     samples: 1200,
     lineWidth: 1,
     strokeAlpha: 0.8,
@@ -41,8 +41,8 @@ const elements = {
 function buildControls(stitchMode) {
   const controls = {
     cusps: { widget: "range", label: "Cusps (N)", min: 2, max: 20, step: 1 },
-    baseRadius: { widget: "range", label: "Radius (R)", min: 40, max: 300, step: 1 },
-    rotationDeg: { widget: "range", label: "Rotation", min: 0, max: 360, step: 1 },
+    baseRadius: { widget: "macro", type: "radius", label: "Radius (R)", step: 1 },
+    rotate: { widget: "macro", type: "rotate", max: 360 },
     samples: { widget: "range", label: "Resolution", min: 200, max: 5000, step: 50 },
     showBase: { widget: "checkbox", label: "Show Base Path" },
     showEvolute: { widget: "checkbox", label: "Show Evolute Path" },
@@ -51,7 +51,7 @@ function buildControls(stitchMode) {
       label: "Stitch Area",
       options: ["None", "Hypo Only", "Evolute Only", "Both"]
     },
-    color: { widget: "colorPicker", label: "Color" }
+    color: { widget: "macro", type: "color" }
   };
 
   if (stitchMode !== "None") {
@@ -75,7 +75,7 @@ function computeGeometry(p) {
   const r = R / Math.max(2, p.cusps);
   const k = R - r;
   const ratio = k / r;
-  const rot = (p.rotationDeg * Math.PI) / 180;
+  const rot = (p.rotate * Math.PI) / 180;
 
   const bPts = [];
   const ePts = [];

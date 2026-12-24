@@ -22,9 +22,9 @@ export const scriptInfo = {
     sameWay: true
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
+    size: { widget: "macro", type: "radius", label: "Size" },
     f: { widget: "range", label: "Fraction per step", min: 0.01, max: 0.3, step: 0.01 },
-    steps: { widget: "range", label: "Steps", min: 5, max: 120, step: 1 },
+    steps: { widget: "macro", type: "steps" },
     sameWay: { widget: "checkbox", label: "All turn the same way" }
   },
   draw(p) {

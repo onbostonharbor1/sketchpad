@@ -22,10 +22,10 @@ export const scriptInfo = {
     lineWidth: 0.7
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
+    size: { widget: "macro", type: "radius", label: "Size" },
     f: { widget: "range", label: "Fraction per step", min: 0.01, max: 0.3, step: 0.01 },
-    steps: { widget: "range", label: "Steps", min: 5, max: 120, step: 1 },
-    copies: { widget: "range", label: "Squares", min: 2, max: 10, step: 1 },
+    steps: { widget: "macro", type: "steps" },
+    copies: { widget: "macro", type: "count", label: "Squares", min: 2 },
     spread: { widget: "range", label: "Spread", min: 0, max: 150, step: 5 }
   },
   draw(p) {

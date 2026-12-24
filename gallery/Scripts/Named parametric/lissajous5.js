@@ -88,7 +88,7 @@ export const scriptInfo = {
     /* Global controls */
     steps: 2000,
     thetaMaxTurns: 1,      /* number of full turns (1 => 2π, 2 => 4π, etc.) */
-    strokeWidth: 1,
+    lineWidth: 1,
     strokeColor: "#000000",
 
     /* Intersections */
@@ -128,13 +128,7 @@ export const scriptInfo = {
     },
 
     /* Shared */
-    steps: {
-      label: "Steps",
-      widget: "range",
-      min: 200,
-      max: 6000,
-      step: 50
-    },
+    steps: { widget: "macro", type: "steps", max: 6000, step: 50 },
 
     thetaMaxTurns: {
       label: "Theta turns",
@@ -144,24 +138,12 @@ export const scriptInfo = {
       step: 1
     },
 
-    strokeWidth: {
-      label: "Stroke width",
-      widget: "range",
-      min: 1,
-      max: 6,
-      step: 1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", label: "Stroke width", max: 6, step: 1 },
 
-    strokeColor: {
-      label: "Stroke color",
-      widget: "color"
-    },
+    strokeColor: { widget: "macro", type: "color", label: "Stroke color" },
 
     /* Intersections */
-    showIntersections: {
-      label: "Show intersections",
-      widget: "checkbox"
-    },
+    showIntersections: { widget: "macro", type: "showIntersections" },
 
     tol: {
       label: "Intersection tolerance (px)",
@@ -179,10 +161,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    markerColor: {
-      label: "Marker color",
-      widget: "color"
-    },
+    markerColor: { widget: "macro", type: "color", label: "Marker color" },
 
     /* Rose */
     roseA: {
@@ -527,7 +506,7 @@ function drawCurve(points, p) {
 
   ctx.save();
 
-  ctx.lineWidth = p.strokeWidth;
+  ctx.lineWidth = p.lineWidth;
   ctx.strokeStyle = p.strokeColor;
 
   ctx.beginPath();

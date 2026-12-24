@@ -64,7 +64,7 @@ function update(params) {
     a:        parseFloat(params.a),
     b:        parseFloat(params.b),
     phase:    parseFloat(params.phase),
-    points:   Math.max(32, parseInt(params.points, 10)),
+    steps:   Math.max(32, parseInt(params.steps, 10)),
     ripple:   parseFloat(params.ripple),
     rippleAt: Math.max(1, parseInt(params.rippleAt, 10)),
     noise:    parseFloat(params.noise),
@@ -73,13 +73,13 @@ function update(params) {
     to:       Math.max(1, parseInt(params.to, 10)),
     showSource: !!params.showSource,
     skip:     Math.max(1, parseInt(params.skip, 10)),
-    size:     parseFloat(params.size),
+    lineWidth:     parseFloat(params.lineWidth),
     color:    params.color
   };
   const elements = scriptInfo.elements;
   elements.settings = s;
 
-  let loop = curveLoop(s.shape, s.points, s.a, s.b, s.phase);
+  let loop = curveLoop(s.shape, s.steps, s.a, s.b, s.phase);
   loop = rippled(loop, s.ripple, s.rippleAt, 0);
   if (s.noise > 0) loop = rippled(loop, s.noise, 0, 7);
 
@@ -125,7 +125,7 @@ function draw() {
     }
   }
   for (let i = 0; i < filtered.length; i++) {
-    drawLine(filtered[i], filtered[(i + s.skip) % filtered.length], s.color, s.size);
+    drawLine(filtered[i], filtered[(i + s.skip) % filtered.length], s.color, s.lineWidth);
   }
 } // end draw
 
@@ -138,7 +138,7 @@ export const scriptInfo = {
     a:        { label: "Curve number (A)",      widget: "range", min: 1, max: 12, step: 1,   default: 3 },
     b:        { label: "Curve number (B)",      widget: "range", min: 1, max: 12, step: 1,   default: 2 },
     phase:    { label: "Phase",  widget: "range", min: 0, max: 180, step: 5,  default: 90 },
-    points:   { label: "Points", widget: "range", min: 64, max: 800, step: 8, default: 400 },
+    steps:   { widget: "macro", type: "steps", label: "Points", max: 800, step: 8, default: 400 },
     ripple:   { label: "Ripple size",      widget: "range", min: 0, max: 0.3, step: 0.01, default: 0.08 },
     rippleAt: { label: "Ripple frequency", widget: "range", min: 1, max: 60,  step: 1,    default: 20 },
     noise:    { label: "Noise",            widget: "range", min: 0, max: 0.1, step: 0.005, default: 0 },
@@ -150,14 +150,14 @@ export const scriptInfo = {
     from: { label: "From harmonic", widget: "range", min: 1, max: 100, step: 1, default: 15 },
     to:   { label: "To harmonic",   widget: "range", min: 1, max: 100, step: 1, default: 5 },
     showSource: { label: "Show original", widget: "checkbox", default: true },
-    skip: { label: "Skip (chords)", widget: "range", min: 1, max: 60, step: 1, default: 1 },
-    size:  { label: "Line width", widget: "range", min: 0.3, max: 4, step: 0.1, default: 1.5 },
-    color: { label: "Color", widget: "color", default: "#1a3a8a" }
+    skip: { widget: "macro", type: "skip", label: "Skip (chords)", default: 1 },
+    lineWidth:  { widget: "macro", type: "lineWidth", max: 4, step: 0.1, default: 1.5 },
+    color: { widget: "macro", type: "color", default: "#1a3a8a" }
   }, // end controls
 
   params: {
-    shape: "lissajous", a: 3, b: 2, phase: 90, points: 400, ripple: 0.08, rippleAt: 20, noise: 0,
-    kind: LOW, from: 15, to: 5, showSource: true, skip: 1, size: 1.5, color: "#1a3a8a"
+    shape: "lissajous", a: 3, b: 2, phase: 90, steps: 400, ripple: 0.08, rippleAt: 20, noise: 0,
+    kind: LOW, from: 15, to: 5, showSource: true, skip: 1, lineWidth: 1.5, color: "#1a3a8a"
   }, // end params
 
   elements: null,

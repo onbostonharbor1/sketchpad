@@ -84,11 +84,11 @@ export const scriptInfo = {
     outerR:  { label: "Outer R",  widget: "range", min: 10, max: 500, step: 10 },
     ringCount:{ label: "Ring count", widget: "range", min: 2, max: 12, step: 1 },
     pairingMode: { label: "Pairing mode", widget: "select", options: ["single", "adjacent", "all"] },
-    steps:    { label: "Steps (Density)", widget: "range", min: 20, max: 400, step: 1 },
+    steps:    { widget: "macro", type: "steps", label: "Steps (Density)" },
 
     /* Colors */
-    innerColor: { label: "Inner Color", widget: "color" },
-    outerColor: { label: "Outer Color", widget: "color" },
+    innerColor: { widget: "macro", type: "color", label: "Inner Color" },
+    outerColor: { widget: "macro", type: "color", label: "Outer Color" },
 
     /* --- MAPPING & WARP (Accordion) --- */
     mappingAccordion: {
@@ -116,12 +116,7 @@ export const scriptInfo = {
     },
 
     /* --- POLYGON --- */
-    sides: {
-      label: "Sides",
-      widget: "range",
-      min: 3, max: 8, step: 1,
-      belongsToGroup: "polygon"
-    },
+    sides: { widget: "macro", type: "count", label: "Sides", min: 3, belongsToGroup: "polygon" },
 
     /* --- ELLIPSE --- */
     ellipseRatio: {

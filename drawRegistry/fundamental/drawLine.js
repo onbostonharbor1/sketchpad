@@ -36,7 +36,7 @@ window.drawRegistry_line = {
   controls: {
     color: { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" },
-    steps: { widget: "macro", type: "steps" },
+    steps: { widget: "macro", type: "steps", min: 1 },
     rotate:    { widget: "macro", type: "rotate" }
     // The handles are dragged on the canvas (interactor.js)
   },

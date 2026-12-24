@@ -33,8 +33,8 @@ export const scriptInfo = {
     dotSize: { widget: "range", label: "Leaflet Size", min: 0.1, max: 2, step: 0.1 },
     scale: { widget: "range", label: "Scale", min: 10, max: 150, step: 5 },
     yOffset: { widget: "range", label: "Vertical Shift", min: 0, max: 200, step: 5 },
-    color: { widget: "color", label: "Color" },
-    alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 }
+    color: { widget: "macro", type: "color" },
+    alpha: { widget: "macro", type: "alpha" }
   }
 };
 

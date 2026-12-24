@@ -20,7 +20,7 @@ export const scriptInfo = {
     a: 30,          // Small 'a' creates the tight organic center
     d: 100,
 
-    rotation: 0,
+    rotate: 0,
     bound: 600,
     colorMode: "monochrome", // "monochrome" | "rainbow"
 
@@ -45,10 +45,10 @@ export const scriptInfo = {
       ]
     },
 
-    rotation:    { label: "Rotation (°)",      widget: "range", min: -180, max: 180, step: 5 },
+    rotate:    { widget: "macro", type: "rotate" },
     bound:       { label: "Bound Box",     widget: "range", min: 100,  max: 1000, step: 10 },
-    color:       { label: "Color",         widget: "color" },
-    lineWidth:   { label: "Line width",    widget: "range", min: 0.5,  max: 3,   step: 0.1 }
+    color:       { widget: "macro", type: "color" },
+    lineWidth:   { widget: "macro", type: "lineWidth", step: 0.1 }
   },
 
   parameters: null,
@@ -109,7 +109,7 @@ function draw() {
   ctx.strokeStyle = e.color;
   ctx.lineWidth = e.lineWidth;
 
-  const rad = (e.rotation * Math.PI) / 180;
+  const rad = (e.rotate * Math.PI) / 180;
 
   for (let i = 0; i < e.numCurves; i++) {
     const currentA = e.a + (i * e.spacingA);

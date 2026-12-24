@@ -55,8 +55,8 @@ export const scriptInfo = {
 
     numCurves:    { label: "# Curves",      widget: "range", min: 1,  max: 64,  step: 1 },
     scale:        { label: "Cissoid Scale",  widget: "range", min: 20, max: 300, step: 5 },
-    color:        { label: "Color",          widget: "color" },
-    lineWidth:    { label: "Line width",     widget: "range", min: 0.5, max: 4,  step: 0.5 }
+    color:        { widget: "macro", type: "color" },
+    lineWidth:    { widget: "macro", type: "lineWidth", max: 4, step: 0.5 }
   },
 
   parameters: null,

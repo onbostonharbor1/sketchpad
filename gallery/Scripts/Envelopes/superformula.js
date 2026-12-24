@@ -40,10 +40,10 @@ export const scriptInfo = {
     n3: { widget: "range", label: "Concavity (n3)", min: 0.1, max: 10, step: 0.1 },
     a: { widget: "range", label: "Width (a)", min: 0.1, max: 2, step: 0.1 },
     b: { widget: "range", label: "Height (b)", min: 0.1, max: 2, step: 0.1 },
-    steps: { widget: "range", label: "Resolution", min: 50, max: 2000, step: 50 },
+    steps: { widget: "macro", type: "steps", label: "Resolution", max: 2000, step: 50 },
     scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
-    color: { widget: "color", label: "Color" },
-    alpha: { widget: "range", label: "Transparency", min: 0.1, max: 1.0, step: 0.1 },
+    color: { widget: "macro", type: "color" },
+    alpha: { widget: "macro", type: "alpha" },
     showPoints: { widget: "checkbox", label: "Show Stitches (Points)" }
   }
 };

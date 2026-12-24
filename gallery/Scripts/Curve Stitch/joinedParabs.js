@@ -42,14 +42,14 @@ export const scriptInfo = {
   },
 
   controls: {
-    numParabs: { widget: "range", label: "Parabolas/Row", min: 2,   max: 8,   step: 1 },
-    numRows:   { widget: "range", label: "Rows",          min: 1,   max: 6,   step: 1 },
+    numParabs: { widget: "macro", type: "count", label: "Parabolas/Row", min: 2 },
+    numRows:   { widget: "macro", type: "count", label: "Rows" },
     width:     { widget: "range", label: "Width",         min: 20,  max: 300, step: 1 },
     height:    { widget: "range", label: "Height",        min: 20,  max: 300, step: 1 },
     scale:     { widget: "range", label: "Scale",         min: 0.5, max: 2,   step: 0.05 },
-    steps:     { widget: "range", label: "Steps",         min: 7,   max: 80,  step: 1 },
-    lineWidth: { widget: "range", label: "Line width",          min: 0.25, max: 6,  step: 0.25 },
-    color:     { widget: "color", label: "Color" },
+    steps:     { widget: "macro", type: "steps" },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6 },
+    color:     { widget: "macro", type: "color" },
     reset: {
       widget: "button",
       label: "Reset",

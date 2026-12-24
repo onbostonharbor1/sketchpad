@@ -28,9 +28,9 @@ window.drawRegistry_circularParabolaMulti = {
     },
 
     controls: {
-        radius:    { widget: "range", min: 50,  max: 300, step: 5,   label: "Parabola Size" },
+        radius:    { widget: "macro", type: "radius", label: "Parabola Size" },
         numNodes:  { widget: "range", min: 3,   max: 8,  step: 1,    label: "Petals" },
-        steps: { widget: "macro", type: "steps", min: 10,  max: 35,  step: 1 },
+        steps: { widget: "macro", type: "steps" },
         color: { widget: "macro", type: "color" },
         lineWidth: { widget: "macro", type: "lineWidth" }
     },

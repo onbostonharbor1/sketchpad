@@ -600,10 +600,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/builders/conventions.js
 
-- `macroProblem` (line 78): why the changed macro cannot be used, or "" when it can.
-- `applyMacro` (line 94): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
-- `saysNothing` (line 114): true when a control gives no widget of its own, so the table may fill it.
-- `expandSchema` (line 122): a new schema object (the one given is not changed).
+- `macroProblem` (line 85): why the changed macro cannot be used, or "" when it can.
+- `applyMacro` (line 101): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.
+- `saysNothing` (line 121): true when a control gives no widget of its own, so the table may fill it.
+- `expandSchema` (line 129): a new schema object (the one given is not changed).
 
 ## ui/controls/builders/dataBuilder.js
 

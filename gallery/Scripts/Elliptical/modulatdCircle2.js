@@ -184,13 +184,7 @@ export const scriptInfo = {
 
   controls: {
 
-    baseRadius: {
-      widget: "range",
-      label:  "Base Radius",
-      min:    10,
-      max:    600,
-      step:   1
-    },
+    baseRadius: { widget: "macro", type: "radius", label: "Base Radius", max: 600, step: 1 },
 
     amplitude: {
       widget: "range",
@@ -233,18 +227,9 @@ export const scriptInfo = {
       step:   1
     },
 
-    strokeStyle: {
-      widget: "color",
-      label:  "Stroke Color"
-    },
+    strokeStyle: { widget: "macro", type: "color", label: "Stroke Color" },
 
-    lineWidth: {
-      widget: "range",
-      label:  "Line width",
-      min:    0.2,
-      max:    6,
-      step:   0.1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", min: 0.2, max: 6, step: 0.1 },
 
     // --- Outer curve stitch ---
     showStitch: {
@@ -260,10 +245,7 @@ export const scriptInfo = {
       step:   1
     },
 
-    stitchColor: {
-      widget: "color",
-      label:  "Stitch color"
-    },
+    stitchColor: { widget: "macro", type: "color", label: "Stitch color" },
 
     stitchWidth: {
       widget: "range",
@@ -295,10 +277,7 @@ export const scriptInfo = {
       step:   1
     },
 
-    innerColor: {
-      widget: "color",
-      label:  "Inner Circle Color"
-    },
+    innerColor: { widget: "macro", type: "color", label: "Inner Circle Color" },
 
     // --- Stepper ---
     // stepTarget: which parameter the stepper advances.

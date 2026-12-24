@@ -56,8 +56,8 @@ function makeSource(s) {
   const pts = [];
 
   if (s.source === "ring") {
-    for (let k = 0; k < s.points; k++) {
-      const angle = 2 * Math.PI * k / s.points;
+    for (let k = 0; k < s.steps; k++) {
+      const angle = 2 * Math.PI * k / s.steps;
       const r = big * (1 - s.spikiness * random());
       pts.push({ x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) });
     }
@@ -82,8 +82,8 @@ function makeSource(s) {
       corners.push({ x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) });
     }
   }
-  for (let k = 0; k < s.points; k++) {
-    const along = (k / s.points) * corners.length;
+  for (let k = 0; k < s.steps; k++) {
+    const along = (k / s.steps) * corners.length;
     const i = Math.floor(along);
     const t = along - i;
     const a = corners[i % corners.length];
@@ -103,19 +103,19 @@ function update(params) {
   const elements = scriptInfo.elements;
   const settings = {
     source:     params.source,
-    points:     Math.max(8, parseInt(params.points, 10)),
+    steps:     Math.max(8, parseInt(params.steps, 10)),
     seed:       parseInt(params.seed, 10),
     spikes:     Math.max(2, parseInt(params.spikes, 10)),
     corners:    Math.max(3, parseInt(params.corners, 10)),
     spikiness:  parseFloat(params.spikiness),
     keep:       Math.max(1, parseInt(params.keep, 10)),
     showSource: !!params.showSource,
-    size:       parseFloat(params.size),
+    lineWidth:       parseFloat(params.lineWidth),
     color:      params.color
   };
   elements.settings = settings;
 
-  const madeFor = [settings.source, settings.points, settings.seed, settings.spikes, settings.corners,
+  const madeFor = [settings.source, settings.steps, settings.seed, settings.spikes, settings.corners,
     settings.spikiness, ctx.canvas.width, ctx.canvas.height].join(",");
   if (madeFor !== elements.madeFor) {
     elements.source = makeSource(settings);
@@ -140,7 +140,7 @@ function draw() {
     }
   }
   for (let i = 0; i < smoothed.length; i++) {
-    drawLine(smoothed[i], smoothed[(i + 1) % smoothed.length], settings.color, settings.size);
+    drawLine(smoothed[i], smoothed[(i + 1) % smoothed.length], settings.color, settings.lineWidth);
   }
 } // end draw
 
@@ -154,27 +154,27 @@ export const scriptInfo = {
       { value: "ring",    label: "Wobbly ring" },
       { value: "polygon", label: "Random polygon" }
     ] },
-    points:    { label: "Points",     widget: "range", min: 12, max: 400, step: 1,    default: 300 },
+    steps:    { widget: "macro", type: "steps", label: "Points", default: 300 },
     seed:      { label: "Seed",       widget: "range", min: 1,  max: 9999, step: 1,   default: 1 },
     spikes:    { label: "Spikes",     widget: "range", min: 2,  max: 30,  step: 1,    default: 9 },
     corners:   { label: "Corners",    widget: "range", min: 3,  max: 40,  step: 1,    default: 9 },
     spikiness: { label: "Spikiness",  widget: "range", min: 0,  max: 0.9, step: 0.01, default: 0.5 },
     keep:      { label: "Harmonics",  widget: "range", min: 1,  max: 60,  step: 1,    default: 12 },
     showSource: { label: "Show source", widget: "checkbox", default: true },
-    size:      { label: "Line width", widget: "range", min: 0.3, max: 4, step: 0.1,   default: 1.5 },
-    color:     { label: "Color",      widget: "color", default: "#1a3a8a" }
+    lineWidth:      { widget: "macro", type: "lineWidth", max: 4, step: 0.1, default: 1.5 },
+    color:     { widget: "macro", type: "color", default: "#1a3a8a" }
   }, // end controls
 
   params: {
     source: "star",
-    points: 300,
+    steps: 300,
     seed: 1,
     spikes: 9,
     corners: 9,
     spikiness: 0.5,
     keep: 12,
     showSource: true,
-    size: 1.5,
+    lineWidth: 1.5,
     color: "#1a3a8a"
   }, // end params
 

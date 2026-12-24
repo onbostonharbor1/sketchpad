@@ -77,7 +77,7 @@ export const scriptInfo = {
     // Main geometry controls
     cusps: 5,                 // integer ratio R/r; also number of cusps
     baseRadius: 220,           // radius of fixed circle (R)
-    rotation: 0,            // rotate final drawing
+    rotate: 0,            // rotate final drawing
     samples: 1600,             // number of points computed along curve
 
     // Style controls (common to both modes)
@@ -147,21 +147,9 @@ function buildControlsForMode(curveStitch) {
       step: 1
     },
 
-    baseRadius: {
-      label: "Base Radius (R)",
-      widget: "range",
-      min: 40,
-      max: 360,
-      step: 1
-    },
+    baseRadius: { widget: "macro", type: "radius", label: "Base Radius (R)", step: 1 },
 
-    rotation: {
-      label: "Rotation (deg)",
-      widget: "range",
-      min: 0,
-      max: 360,
-      step: 1
-    },
+    rotate: { widget: "macro", type: "rotate", max: 360 },
 
     samples: {
       label: "Samples",
@@ -171,13 +159,7 @@ function buildControlsForMode(curveStitch) {
       step: 50
     },
 
-    lineWidth: {
-      label: "Line Width",
-      widget: "range",
-      min: 1,
-      max: 6,
-      step: 1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 1 },
 
     strokeAlpha: {
       label: "Stroke Alpha",
@@ -311,7 +293,7 @@ function computeHypocycloidPoints(params) {
   const R = params.baseRadius;
   const r = R / cusps;
 
-  const rot = (params.rotation * Math.PI) / 180;
+  const rot = (params.rotate * Math.PI) / 180;
   const cosRot = Math.cos(rot);
   const sinRot = Math.sin(rot);
 

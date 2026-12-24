@@ -58,19 +58,19 @@ function update(params) {
     a:        parseFloat(params.a),
     b:        parseFloat(params.b),
     phase:    parseFloat(params.phase),
-    points:   Math.max(32, parseInt(params.points, 10)),
+    steps:   Math.max(32, parseInt(params.steps, 10)),
     ripple:   parseFloat(params.ripple),
     rippleAt: Math.max(1, parseInt(params.rippleAt, 10)),
     noise:    parseFloat(params.noise),
     shown:    Math.max(4, parseInt(params.shown, 10)),
-    size:     parseFloat(params.size),
+    lineWidth:     parseFloat(params.lineWidth),
     color:    params.color
   };
   const elements = scriptInfo.elements;
   elements.settings = s;
 
   // The curve, with the ripple and the noise added. Noise is the jitter alone: the ripple is the wave.
-  let loop = curveLoop(s.shape, s.points, s.a, s.b, s.phase);
+  let loop = curveLoop(s.shape, s.steps, s.a, s.b, s.phase);
   loop = rippled(loop, s.ripple, s.rippleAt, 0);
   if (s.noise > 0) loop = rippled(loop, s.noise, 0, 7);
   elements.curve = fittedToCanvas(loop, ctx.canvas.width, ctx.canvas.height * 0.62, 30);
@@ -90,7 +90,7 @@ function draw() {
   ctx.restore();
 
   for (let i = 0; i < curve.length; i++) {
-    drawLine(curve[i], curve[(i + 1) % curve.length], s.color, s.size);
+    drawLine(curve[i], curve[(i + 1) % curve.length], s.color, s.lineWidth);
   }
 
   // The spectrum: one vertical bar for each harmonic, as tall as its size, from the baseline up.
@@ -121,17 +121,17 @@ export const scriptInfo = {
     a:        { label: "Curve number (A)",      widget: "range", min: 1, max: 12, step: 1,   default: 3 },
     b:        { label: "Curve number (B)",      widget: "range", min: 1, max: 12, step: 1,   default: 2 },
     phase:    { label: "Phase",  widget: "range", min: 0, max: 180, step: 5,  default: 90 },
-    points:   { label: "Points", widget: "range", min: 64, max: 800, step: 8, default: 400 },
+    steps:   { widget: "macro", type: "steps", label: "Points", max: 800, step: 8, default: 400 },
     ripple:   { label: "Ripple size",      widget: "range", min: 0, max: 0.3, step: 0.01, default: 0 },
     rippleAt: { label: "Ripple frequency", widget: "range", min: 1, max: 60,  step: 1,    default: 20 },
     noise:    { label: "Noise",            widget: "range", min: 0, max: 0.1, step: 0.005, default: 0 },
     shown:    { label: "Harmonics shown",  widget: "range", min: 4, max: 80,  step: 1,    default: 30 },
-    size:     { label: "Line width",       widget: "range", min: 0.3, max: 4, step: 0.1,  default: 1.5 },
-    color:    { label: "Color",            widget: "color", default: "#1a3a8a" }
+    lineWidth:     { widget: "macro", type: "lineWidth", max: 4, step: 0.1, default: 1.5 },
+    color:    { widget: "macro", type: "color", default: "#1a3a8a" }
   }, // end controls
 
   params: {
-    shape: "lissajous", a: 3, b: 2, phase: 90, points: 400, ripple: 0, rippleAt: 20, noise: 0, shown: 30, size: 1.5, color: "#1a3a8a"
+    shape: "lissajous", a: 3, b: 2, phase: 90, steps: 400, ripple: 0, rippleAt: 20, noise: 0, shown: 30, lineWidth: 1.5, color: "#1a3a8a"
   }, // end params
 
   elements: null,

@@ -89,20 +89,9 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    color: {
-      widget: "color",
-      label: "Color"
-    },
+    color: { widget: "macro", type: "color" },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.5,
-      max: 6,
-      step: 0.5,
-      showValue: true,
-      showButtons: true
-    }
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 0.5, showValue: true, showButtons: true }
 
   },
 

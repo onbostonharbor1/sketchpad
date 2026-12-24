@@ -97,7 +97,7 @@ function drawBand(thing) {
   const irx = rx * thing.innerScale;
   const iry = ry * thing.innerScale;
 
-  const rot = thing.rotationDeg * Math.PI / 180;
+  const rot = thing.rotate * Math.PI / 180;
   const cosR = Math.cos(rot);
   const sinR = Math.sin(rot);
 
@@ -151,7 +151,7 @@ function init() {
       rx:          p.rx,
       ry:          p.ry,
       innerScale:  p.innerScale,
-      rotationDeg: p.rotationDeg,
+      rotate: p.rotate,
       phase:       p.phase,
       skewAmp:     p.skewAmp,
       skewFreq:    p.skewFreq,
@@ -201,13 +201,13 @@ export const scriptInfo = {
     phase:       { label: "Phase (°)",       widget: "range", unit: "radians", min: 0,    max: 360, step: 1, default: 2.35 },
     skewAmp:     { label: "Skew Amp",    widget: "range", min: 0,    max: 1.5,  step: 0.01, default: 0.38 },
     innerScale:  { label: "Inner Scale", widget: "range", min: 0.2,  max: 0.95, step: 0.01, default: 0.60 },
-    rotationDeg: { label: "Rotation",    widget: "range", min: 0,    max: 90,   step: 1,    default: 18 },
+    rotate: { widget: "macro", type: "rotate", default: 18 },
 
     rx:          { label: "Radius X",    widget: "range", min: 100,  max: 520,  step: 1,    default: 460 },
     ry:          { label: "Radius Y",    widget: "range", min: 100,  max: 420,  step: 1,    default: 300 },
 
     lines:       { label: "Lines",       widget: "range", min: 500,  max: 8000, step: 100,  default: 3200 },
-    lineWidth:   { label: "Line width",  widget: "range", min: 0.1,  max: 2.0,  step: 0.1,  default: 0.5 },
+    lineWidth:   { widget: "macro", type: "lineWidth", min: 0.1, step: 0.1, default: 0.5 },
 
     fadeEdges:   { label: "Fade Edges",  widget: "checkbox", default: true }
   },
@@ -216,7 +216,7 @@ export const scriptInfo = {
     rx:          460,
     ry:          300,
     innerScale:  0.60,
-    rotationDeg: 18,
+    rotate: 18,
     phase:       2.35,
     skewAmp:     0.38,
     skewFreq:    1,

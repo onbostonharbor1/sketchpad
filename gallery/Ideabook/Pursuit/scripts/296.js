@@ -22,9 +22,9 @@ export const scriptInfo = {
     background: "#202020"
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
+    size: { widget: "macro", type: "radius", label: "Size" },
     f: { widget: "range", label: "Fraction per step", min: 0.01, max: 0.3, step: 0.01 },
-    steps: { widget: "range", label: "Steps", min: 5, max: 120, step: 1 }
+    steps: { widget: "macro", type: "steps" }
   },
   draw(p) {
     const c = middle(), ring = polygonCorners(c, p.size, 6, 0);

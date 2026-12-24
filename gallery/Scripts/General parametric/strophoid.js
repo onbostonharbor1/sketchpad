@@ -216,13 +216,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    steps: {
-      label: "Steps",
-      widget: "range",
-      min: 300,
-      max: 8000,
-      step: 50
-    },
+    steps: { widget: "macro", type: "steps", max: 8000, step: 50 },
 
     stitchEvery: {
       label: "Stitch every",
@@ -248,10 +242,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    stitchColor: {
-      label: "Stitch color",
-      widget: "color"
-    },
+    stitchColor: { widget: "macro", type: "color", label: "Stitch color" },
 
     showAxes: {
       label: "Show axes",
@@ -266,10 +257,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    axisColor: {
-      label: "Axis color",
-      widget: "color"
-    },
+    axisColor: { widget: "macro", type: "color", label: "Axis color" },
 
     showNode: {
       label: "Show node (origin)",
@@ -284,10 +272,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    nodeColor: {
-      label: "Node color",
-      widget: "color"
-    },
+    nodeColor: { widget: "macro", type: "color", label: "Node color" },
 
     showOutline: {
       label: "Show outline",
@@ -302,10 +287,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    outlineColor: {
-      label: "Outline color",
-      widget: "color"
-    }
+    outlineColor: { widget: "macro", type: "color", label: "Outline color" }
 
   },
 

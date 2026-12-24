@@ -43,7 +43,7 @@ export const scriptInfo = {
     n2: { widget: "range", label: "Concavity (n2)", min: 0.1, max: 10, step: 0.1 },
     n3: { widget: "range", label: "Concavity (n3)", min: 0.1, max: 10, step: 0.1 },
     scale: { widget: "range", label: "Scale", min: 10, max: 400, step: 10 },
-    color: { widget: "color", label: "Color" },
+    color: { widget: "macro", type: "color" },
     showPoints: { widget: "checkbox", label: "Show Stitches" }
   }
 };

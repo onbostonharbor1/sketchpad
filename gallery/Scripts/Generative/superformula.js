@@ -28,8 +28,8 @@ import { drawLine } from "/draw/drawUtilities.js";
 /* makeCurve(settings): the outline as an array of { x, y }, scaled to fill the canvas. */
 function makeCurve(s) {
   const raw = [];
-  for (let k = 0; k < s.points; k++) {
-    const t = s.turns * 2 * Math.PI * k / s.points;
+  for (let k = 0; k < s.steps; k++) {
+    const t = s.turns * 2 * Math.PI * k / s.steps;
     const across = Math.pow(Math.abs(Math.cos(s.m * t / 4) / s.a), s.n2);
     const up = Math.pow(Math.abs(Math.sin(s.m * t / 4) / s.b), s.n3);
     const sum = across + up;
@@ -59,15 +59,15 @@ function update(params) {
     a:      Math.max(0.1, parseFloat(params.a)),
     b:      Math.max(0.1, parseFloat(params.b)),
     turns:  Math.max(1, parseInt(params.turns, 10)),
-    points: Math.max(20, parseInt(params.points, 10)),
+    steps: Math.max(20, parseInt(params.steps, 10)),
     skip:   Math.max(1, parseInt(params.skip, 10)),
-    size:   parseFloat(params.size),
+    lineWidth:   parseFloat(params.lineWidth),
     color:  params.color
   };
   elements.settings = settings;
 
   const madeFor = [settings.m, settings.n1, settings.n2, settings.n3, settings.a, settings.b, settings.turns,
-    settings.points, ctx.canvas.width, ctx.canvas.height].join(",");
+    settings.steps, ctx.canvas.width, ctx.canvas.height].join(",");
   if (madeFor !== elements.madeFor) {
     elements.curve = makeCurve(settings);
     elements.madeFor = madeFor;
@@ -85,7 +85,7 @@ function draw() {
   ctx.restore();
 
   for (let i = 0; i < curve.length; i++) {
-    drawLine(curve[i], curve[(i + settings.skip) % curve.length], settings.color, settings.size);
+    drawLine(curve[i], curve[(i + settings.skip) % curve.length], settings.color, settings.lineWidth);
   }
 } // end draw
 
@@ -101,14 +101,14 @@ export const scriptInfo = {
     a:      { label: "Stretch (a)",          widget: "range", min: 0.2, max: 3,   step: 0.05, default: 1 },
     b:      { label: "Stretch (b)",          widget: "range", min: 0.2, max: 3,   step: 0.05, default: 1 },
     turns:  { label: "Turns",      widget: "range", min: 1,   max: 12,  step: 1,    default: 2 },
-    points: { label: "Points",     widget: "range", min: 20,  max: 1000, step: 10,  default: 600 },
-    skip:   { label: "Skip",       widget: "range", min: 1,   max: 100, step: 1,    default: 1 },
-    size:   { label: "Line width", widget: "range", min: 0.3, max: 4,   step: 0.1,  default: 1.2 },
-    color:  { label: "Color",      widget: "color", default: "#1a6a3a" }
+    steps: { widget: "macro", type: "steps", label: "Points", max: 1000, step: 10, default: 600 },
+    skip:   { widget: "macro", type: "skip", default: 1 },
+    lineWidth:   { widget: "macro", type: "lineWidth", max: 4, step: 0.1, default: 1.2 },
+    color:  { widget: "macro", type: "color", default: "#1a6a3a" }
   }, // end controls
 
   params: {
-    m: 5, n1: 2, n2: 7, n3: 7, a: 1, b: 1, turns: 2, points: 600, skip: 1, size: 1.2, color: "#1a6a3a"
+    m: 5, n1: 2, n2: 7, n3: 7, a: 1, b: 1, turns: 2, steps: 600, skip: 1, lineWidth: 1.2, color: "#1a6a3a"
   }, // end params
 
   elements: null,

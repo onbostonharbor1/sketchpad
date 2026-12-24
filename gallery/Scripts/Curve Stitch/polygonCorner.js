@@ -47,48 +47,24 @@ export const scriptInfo = {
 
   params: {
     sides: 4,            // 2 = single corner fan; >=3 = polygon
-    pointsPerEdge: 80,   // number of segments per corner curve (N)
+    steps: 80,   // number of segments per corner curve (N)
     radius: 220,         // polygon size
-    rotation: -90,       // degrees
+    rotate: -90,       // degrees
     trim: 0.92,          // 0..1, stop short of the next vertex
-    strokeWidth: 1,
-    strokeColor: "#000000",
+    lineWidth: 1,
+    color: "#000000",
     showGuide: false
   },
 
   controls: {
 
-    sides: {
-      widget: "range",
-      label: "Sides (2 = single corner)",
-      min: 2,
-      max: 12,
-      step: 1
-    },
+    sides: { widget: "macro", type: "count", label: "Sides (2 = single corner)", min: 2 },
 
-    pointsPerEdge: {
-      widget: "range",
-      label: "Points per edge",
-      min: 10,
-      max: 400,
-      step: 1
-    },
+    steps: { widget: "macro", type: "steps", label: "Points per edge" },
 
-    radius: {
-      widget: "range",
-      label: "Radius",
-      min: 60,
-      max: 360,
-      step: 1
-    },
+    radius: { widget: "macro", type: "radius", step: 1 },
 
-    rotation: {
-      widget: "range",
-      label: "Rotation (°)",
-      min: -180,
-      max: 180,
-      step: 1
-    },
+    rotate: { widget: "macro", type: "rotate" },
 
     trim: {
       widget: "range",
@@ -98,18 +74,9 @@ export const scriptInfo = {
       step: 0.01
     },
 
-    strokeWidth: {
-      widget: "range",
-      label: "Stroke width",
-      min: 0.5,
-      max: 3,
-      step: 0.5
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", label: "Stroke width" },
 
-    strokeColor: {
-      widget: "color",
-      label: "Stroke color"
-    },
+    color: { widget: "macro", type: "color", label: "Stroke color" },
 
     showGuide: {
       widget: "checkbox",
@@ -219,9 +186,9 @@ function buildCornerSegments(v, prevV, nextV, count, trim) {
 function update(params) {
 
   const sides = Math.round(Number(params.sides));
-  const pointsPerEdge = Math.round(Number(params.pointsPerEdge));
+  const pointsPerEdge = Math.round(Number(params.steps));
   const radius = Number(params.radius);
-  const rotation = Number(params.rotation);
+  const rotation = Number(params.rotate);
   const trim = Number(params.trim);
 
   const w = ctx.canvas.width;
@@ -307,8 +274,8 @@ function draw() {
 
   ctx.save();
 
-  ctx.lineWidth = Number(scriptInfo.params.strokeWidth);
-  ctx.strokeStyle = String(scriptInfo.params.strokeColor);
+  ctx.lineWidth = Number(scriptInfo.params.lineWidth);
+  ctx.strokeStyle = String(scriptInfo.params.color);
 
   // Draw all stitch lines
   for (let i = 0; i < segs.length; i++) {

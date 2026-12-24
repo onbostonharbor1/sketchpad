@@ -138,7 +138,7 @@ function validateElement(e) {
   if (!Number.isFinite(e.lineWidth) || e.lineWidth <= 0)
     throw new Error("pursuitCurvesRules: lineWidth must be > 0");
 
-  if (typeof e.strokeStyle !== "string" || e.strokeStyle.length === 0)
+  if (typeof e.color !== "string" || e.color.length === 0)
     throw new Error("pursuitCurvesRules: strokeStyle must be a non-empty string");
 
 } // end validateElement
@@ -231,7 +231,7 @@ function drawPursuit(thing) {
   // Build initial points each redraw (deterministic)
   let pts = buildInitialPoints(thing.n, thing.radius);
 
-  ctx.strokeStyle = thing.strokeStyle;
+  ctx.strokeStyle = thing.color;
   ctx.lineWidth = thing.lineWidth;
 
   ctx.beginPath();
@@ -277,7 +277,7 @@ function init() {
       speedSeed:   p.speedSeed,
       speeds:      null,
 
-      strokeStyle: p.strokeStyle,
+      color: p.color,
       lineWidth:   p.lineWidth
     }
   };
@@ -310,7 +310,7 @@ function update(params) {
   e.speedSeed   = parseInt(params.speedSeed, 10);
 
   e.lineWidth   = parseFloat(params.lineWidth);
-  e.strokeStyle = params.strokeStyle;
+  e.color = params.color;
 
   validateElement(e);
 
@@ -337,9 +337,9 @@ export const scriptInfo = {
 
   controls: {
     n:           { label: "Points (n)",  widget: "range",  min: 3,     max: 24,   step: 1,     default: 6 },
-    steps:       { label: "Steps",       widget: "range",  min: 10,    max: 8000, step: 10,    default: 3000 },
+    steps:       { widget: "macro", type: "steps", max: 8000, step: 10, default: 3000 },
     dt:          { label: "Time step (dt)",          widget: "range",  min: 0.005, max: 0.2,  step: 0.005, default: 0.05 },
-    radius:      { label: "Radius",      widget: "range",  min: 20,    max: 280,  step: 5,     default: 200 },
+    radius:      { widget: "macro", type: "radius", default: 200 },
     speed:       { label: "Speed",       widget: "range",  min: 0.1,   max: 3,    step: 0.05,  default: 1.0 },
 
     rule:        { label: "Rule",        widget: "select", options: ["next", "kth", "centroid", "speeds"], default: "next" },
@@ -348,8 +348,8 @@ export const scriptInfo = {
     speedSpread: { label: "Spread",      widget: "range",  min: 0.0,   max: 2.0,  step: 0.05,  default: 0.7 },
     speedSeed:   { label: "Seed",        widget: "range",  min: 0,     max: 20,   step: 1,     default: 3 },
 
-    lineWidth:   { label: "Line width",  widget: "range",  min: 0.2,   max: 3.0,  step: 0.1,   default: 0.5 },
-    strokeStyle: { label: "Color",       widget: "color",                               default: "#0044ff" }
+    lineWidth:   { widget: "macro", type: "lineWidth", min: 0.2, step: 0.1, default: 0.5 },
+    color: { widget: "macro", type: "color", default: "#0044ff" }
   }, // end controls
 
   params: {
@@ -363,7 +363,7 @@ export const scriptInfo = {
     speedSpread: 0.7,
     speedSeed: 3,
     lineWidth: 0.5,
-    strokeStyle: "#0044ff"
+    color: "#0044ff"
   }, // end params
 
   elements: null,

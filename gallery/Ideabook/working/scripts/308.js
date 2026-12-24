@@ -19,9 +19,9 @@ export const scriptInfo = {
     background: "#1b1f2a"
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
-    copies: { widget: "range", label: "Circles", min: 3, max: 36, step: 1 },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
+    size: { widget: "macro", type: "radius", label: "Size" },
+    copies: { widget: "macro", type: "count", label: "Circles", min: 3, max: 36 },
+    lineWidth: { widget: "macro", type: "lineWidth" }
   },
   draw(p) {
     const c = middle(), r = p.size / 2;

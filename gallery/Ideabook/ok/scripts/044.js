@@ -25,15 +25,15 @@ export const scriptInfo = {
     inner: "#8b1e3f"
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
+    size: { widget: "macro", type: "radius", label: "Size", max: 420, step: 10 },
+    steps: { widget: "macro", type: "steps" },
+    color: { widget: "macro", type: "color" },
+    lineWidth: { widget: "macro", type: "lineWidth" },
     levels: { widget: "range", label: "Levels", min: 1, max: 16, step: 1 },
     shrink: { widget: "range", label: "Shrink", min: 0.4, max: 0.95, step: 0.01 },
-    sides: { widget: "range", label: "Sides", min: 3, max: 16, step: 1 },
+    sides: { widget: "macro", type: "count", label: "Sides", min: 3 },
     turn: { widget: "range", label: "Turn per level", min: -45, max: 45, step: 1 },
-    inner: { widget: "color", label: "Inner colour" }
+    inner: { widget: "macro", type: "color", label: "Inner colour" }
   },
   draw(p) {
     const c = middle(), r = p.size, n = p.steps, col = { color: p.color, lineWidth: p.lineWidth };

@@ -30,8 +30,8 @@ export const scriptInfo = {
     rotationA: 45,
     rotationB: -45,
 
-    centerX: 0,
-    centerY: 0,
+    translateX: 0,
+    translateY: 0,
 
     pointsPerEllipse: 220,
     chordOffset: 22,
@@ -79,21 +79,9 @@ export const scriptInfo = {
       step: 1
     },
 
-    centerX: {
-      widget: "range",
-      label: "Center X",
-      min: -200,
-      max: 200,
-      step: 1
-    },
+    translateX: { widget: "macro", type: "translateX", label: "Center X" },
 
-    centerY: {
-      widget: "range",
-      label: "Center Y",
-      min: -200,
-      max: 200,
-      step: 1
-    },
+    translateY: { widget: "macro", type: "translateY", label: "Center Y" },
 
     pointsPerEllipse: {
       widget: "range",
@@ -119,23 +107,11 @@ export const scriptInfo = {
       step: 0.05
     },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.3,
-      max: 3,
-      step: 0.1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", step: 0.1 },
 
-    stringColor: {
-      widget: "color",
-      label: "Strings"
-    },
+    stringColor: { widget: "macro", type: "color", label: "Strings" },
 
-    outlineColor: {
-      widget: "color",
-      label: "Outline color"
-    },
+    outlineColor: { widget: "macro", type: "color", label: "Outline color" },
 
     outlineWidth: {
       widget: "range",
@@ -213,8 +189,8 @@ function update(params) {
   e.W = ctx.canvas.width;
   e.H = ctx.canvas.height;
 
-  e.cx = (e.W / 2) + Number(params.centerX);
-  e.cy = (e.H / 2) + Number(params.centerY);
+  e.cx = (e.W / 2) + Number(params.translateX);
+  e.cy = (e.H / 2) + Number(params.translateY);
 
   e.ptsA = ellipsePoints(
     Number(params.width),

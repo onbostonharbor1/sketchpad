@@ -51,7 +51,7 @@ export const scriptInfo = {
     d: 50,    // pen offset from rolling circle center
     turns: 20,         // original code: Math.PI * 20
     step: 0.01,        // original code: t += 0.01
-    strokeStyle: "#000000",
+    color: "#000000",
     lineWidth: 1
   },
 
@@ -109,18 +109,9 @@ export const scriptInfo = {
       step: 0.001
     },
 
-    strokeStyle: {
-      widget: "color",
-      label: "Stroke"
-    },
+    color: { widget: "macro", type: "color", label: "Stroke" },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.25,
-      max: 6,
-      step: 0.25
-    }
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6 }
   },
 
   /* ------------------------------------------------------------
@@ -217,7 +208,7 @@ function draw() {
   // Center the curve on the canvas
   ctx.translate(w / 2, h / 2);
 
-  ctx.strokeStyle = scriptInfo.params.strokeStyle;
+  ctx.strokeStyle = scriptInfo.params.color;
   ctx.lineWidth = scriptInfo.params.lineWidth;
 
   ctx.beginPath();

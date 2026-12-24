@@ -28,7 +28,7 @@ test("explicit macros expand without mutating the shared table", () => {
   assert.deepEqual(schema.rays, { widget: "checkbox", default: false, label: "Rays", kind: "sample" });
   assert.equal(schema.count.min, 4);
   assert.equal(C.expandSchema({ rigid: { widget: "macro", type: "rigid" } }).rigid.default, true);
-  assert.equal(C.CONVENTIONS.steps.min, 1);
+  assert.equal(C.CONVENTIONS.steps.min, 3);
   assert.equal(C.CONVENTIONS.guide.label, "Bisector guide");
   assert.throws(() => C.expandSchema({ x: { widget: "macro", type: "unknown" } }));
 });

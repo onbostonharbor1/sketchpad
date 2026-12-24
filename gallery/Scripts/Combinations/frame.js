@@ -42,7 +42,7 @@ export const scriptInfo = {
     bandPattern:   { widget: "select", label: "Band pattern", options: BAND_PATTERNS },
     bandOffset:    { widget: "range", label: "Band offset",   min: 0,   max: 20,  step: 1 },
     bandSteps:     { widget: "range", label: "Band steps",    min: 3,   max: 60,  step: 1 },
-    bandColor:     { widget: "color", label: "Band colour" },
+    bandColor:     { widget: "macro", type: "color", label: "Band colour" },
     bandLineWidth: { widget: "range", label: "Band line",     min: 0.25, max: 6,  step: 0.25 }
   },
 

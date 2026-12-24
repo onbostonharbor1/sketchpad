@@ -43,8 +43,8 @@ export const scriptInfo = {
     maxSteps: 1200,
 
     /* NEW: global shift for the whole figure */
-    offsetX: 0,
-    offsetY: 180,
+    translateX: 0,
+    translateY: 180,
 
     /* Display */
     showTethers: true,
@@ -106,21 +106,9 @@ export const scriptInfo = {
       step: 10
     },
 
-    offsetX: {
-      label: "Offset X",
-      widget: "range",
-      min: -1200,
-      max: 1200,
-      step: 1
-    },
+    translateX: { widget: "macro", type: "translateX", label: "Offset X", min: -1200, max: 1200 },
 
-    offsetY: {
-      label: "Offset Y",
-      widget: "range",
-      min: -1200,
-      max: 1200,
-      step: 1
-    },
+    translateY: { widget: "macro", type: "translateY", label: "Offset Y", min: -1200, max: 1200 },
 
     showTethers: {
       label: "Show tethers",
@@ -140,10 +128,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    tetherColor: {
-      label: "Tether color",
-      widget: "color"
-    },
+    tetherColor: { widget: "macro", type: "color", label: "Tether color" },
 
     curveWidth: {
       label: "Curve width",
@@ -153,10 +138,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    curveColor: {
-      label: "Curve color",
-      widget: "color"
-    },
+    curveColor: { widget: "macro", type: "color", label: "Curve color" },
 
     showGuides: {
       label: "Show guides",
@@ -171,10 +153,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    guideColor: {
-      label: "Guide color",
-      widget: "color"
-    }
+    guideColor: { widget: "macro", type: "color", label: "Guide color" }
 
   },
 
@@ -260,7 +239,7 @@ function clearCanvas() {
 
 function applyGlobalOffset(p) {
 
-  ctx.translate(p.offsetX, p.offsetY);
+  ctx.translate(p.translateX, p.translateY);
 
 } // end applyGlobalOffset
 

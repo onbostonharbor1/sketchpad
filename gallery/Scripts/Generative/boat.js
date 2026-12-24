@@ -33,7 +33,7 @@ export const scriptInfo = {
     fit: "contain",          // "contain" | "cover"
 
     background: "#ffffff",   // set to "" for none
-    stroke: "#0b1a2b",
+    color: "#0b1a2b",
     lineWidth: 0.7,
     alpha: 1.0,
 
@@ -63,31 +63,13 @@ export const scriptInfo = {
       options: ["contain", "cover"]
     },
 
-    background: {
-      widget: "color",
-      label: "Background"
-    },
+    background: { widget: "macro", type: "color", label: "Background" },
 
-    stroke: {
-      widget: "color",
-      label: "Stroke"
-    },
+    color: { widget: "macro", type: "color", label: "Stroke" },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.1,
-      max: 5.0,
-      step: 0.05
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", min: 0.1, max: 5, step: 0.05 },
 
-    alpha: {
-      widget: "range",
-      label: "Transparency",
-      min: 0.05,
-      max: 1.0,
-      step: 0.05
-    },
+    alpha: { widget: "macro", type: "alpha" },
 
     gamma: {
       widget: "range",
@@ -236,7 +218,7 @@ function draw() {
 
   ctx.globalAlpha = p.alpha;
   ctx.lineWidth = p.lineWidth;
-  ctx.strokeStyle = p.stroke;
+  ctx.strokeStyle = p.color;
   ctx.lineCap = "round";
 
   const path = (typeof Path2D !== "undefined") ? new Path2D() : null;

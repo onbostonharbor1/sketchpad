@@ -106,9 +106,9 @@ export const scriptInfo = {
     d: 90,
 
     // sampling
-    count: 1400,          // number of parametric samples (points)
+    steps: 1400,          // number of parametric samples (points)
     turns: 1,             // multiply full 2π traversal by this
-    rotation: 0,       // rotate entire figure
+    rotate: 0,       // rotate entire figure
 
     // modulation
     taperPct: 0,          // 0..100; scales pen offset by (1 - taper*sinθ)
@@ -164,15 +164,7 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    count: {
-      widget: "range",
-      label: "Point Count",
-      min: 100,
-      max: 4000,
-      step: 50,
-      showValue: true,
-      showButtons: true
-    },
+    steps: { widget: "macro", type: "steps", label: "Point Count", max: 4000, step: 50, showValue: true, showButtons: true },
 
     turns: {
       widget: "range",
@@ -184,15 +176,7 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    rotation: {
-      widget: "range",
-      label: "Rotation (°)",
-      min: 0,
-      max: 360,
-      step: 1,
-      showValue: true,
-      showButtons: true
-    },
+    rotate: { widget: "macro", type: "rotate", max: 360, showValue: true, showButtons: true },
 
     taperPct: {
       widget: "range",
@@ -204,15 +188,7 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    skip: {
-      widget: "range",
-      label: "Skip",
-      min: 1,
-      max: 300,
-      step: 1,
-      showValue: true,
-      showButtons: true
-    },
+    skip: { widget: "macro", type: "skip", max: 300, showValue: true, showButtons: true },
 
     drawCurve: {
       widget: "checkbox",
@@ -224,10 +200,7 @@ export const scriptInfo = {
       label: "Draw Stitch"
     },
 
-    showIntersections: {
-      widget: "checkbox",
-      label: "Show intersections"
-    },
+    showIntersections: { widget: "macro", type: "showIntersections" },
 
     intersectionStride: {
       widget: "range",
@@ -249,15 +222,7 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.5,
-      max: 6,
-      step: 0.5,
-      showValue: true,
-      showButtons: true
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 0.5, showValue: true, showButtons: true },
 
     stitchWidth: {
       widget: "range",
@@ -279,20 +244,11 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    color: {
-      widget: "color",
-      label: "Color"
-    },
+    color: { widget: "macro", type: "color" },
 
-    stitchColor: {
-      widget: "color",
-      label: "Stitch color"
-    },
+    stitchColor: { widget: "macro", type: "color", label: "Stitch color" },
 
-    dotColor: {
-      widget: "color",
-      label: "Dot Color"
-    }
+    dotColor: { widget: "macro", type: "color", label: "Dot Color" }
 
   },
 
@@ -341,13 +297,13 @@ function update(params) {
   const cx = w / 2;
   const cy = h / 2;
 
-  const rotationRad = params.rotation * Math.PI / 180;
+  const rotationRad = params.rotate * Math.PI / 180;
 
   const pts = computeEpitrochoidPoints(
     params.R,
     params.r,
     params.d,
-    params.count,
+    params.steps,
     params.turns,
     rotationRad,
     params.taperPct,

@@ -150,7 +150,7 @@ export const scriptInfo = {
     thetaMaxTurns: 1,       // 1 => [0, 2π]
 
     /* Display */
-    strokeWidth: 1,
+    lineWidth: 1,
     strokeColor: "#000000",
 
     /* Intersections (near-duplicate points) */
@@ -175,18 +175,18 @@ export const scriptInfo = {
     useSine:  { label: "Use sin(kθ)",                 widget: "checkbox" },
 
     /* Sampling */
-    steps:         { label: "Steps",                  widget: "range", min: 200,  max: 8000, step: 50 },
+    steps:         { widget: "macro", type: "steps", max: 8000, step: 50 },
     thetaMaxTurns: { label: "Theta turns",            widget: "range", min: 1,    max: 10,   step: 1 },
 
     /* Style */
-    strokeWidth:   { label: "Stroke width",           widget: "range", min: 1,    max: 6,    step: 1 },
-    strokeColor:   { label: "Stroke color",           widget: "color" },
+    lineWidth:   { widget: "macro", type: "lineWidth", label: "Stroke width", max: 6, step: 1 },
+    strokeColor:   { widget: "macro", type: "color", label: "Stroke color" },
 
     /* Intersections */
-    showIntersections: { label: "Show intersections", widget: "checkbox" },
+    showIntersections: { widget: "macro", type: "showIntersections" },
     tolPx:             { label: "Intersection tol",   widget: "range", min: 0.25, max: 6,    step: 0.25 },
     markerRadius:      { label: "Marker radius",      widget: "range", min: 1,    max: 12,   step: 1 },
-    markerColor:       { label: "Marker color",       widget: "color" },
+    markerColor:       { widget: "macro", type: "color", label: "Marker color" },
 
     /* Advanced */
     adjacencyWindow: { label: "Adjacency skip (0=auto)", widget: "range", min: 0, max: 100, step: 1 }
@@ -413,7 +413,7 @@ function drawCurve(points, p) {
 
   ctx.save();
 
-  ctx.lineWidth = p.strokeWidth;
+  ctx.lineWidth = p.lineWidth;
   ctx.strokeStyle = p.strokeColor;
 
   ctx.beginPath();

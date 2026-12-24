@@ -45,11 +45,11 @@ export const scriptInfo = {
     curveType: "ellipse",
 
     // shared
-    rotation: 0,
+    rotate: 0,
     resolution: 1000,
 
     // ellipse stitch
-    nodeCount: 200,
+    steps: 200,
     skip: 30,
     radiusX: 250,
     radiusY: 150,
@@ -84,13 +84,7 @@ export const scriptInfo = {
       ]
     },
 
-    rotation: {
-      label: "Rotation (°)",
-      widget: "range",
-      min: 0,
-      max: 360,
-      step: 1
-    },
+    rotate: { widget: "macro", type: "rotate", max: 360 },
 
     resolution: {
       label: "Resolution",
@@ -100,21 +94,9 @@ export const scriptInfo = {
       step: 10
     },
 
-    nodeCount: {
-      label: "Node Count",
-      widget: "range",
-      min: 10,
-      max: 600,
-      step: 1
-    },
+    steps: { widget: "macro", type: "steps", label: "Node Count", max: 600 },
 
-    skip: {
-      label: "Skip",
-      widget: "range",
-      min: 1,
-      max: 200,
-      step: 1
-    },
+    skip: { widget: "macro", type: "skip", max: 200 },
 
     radiusX: {
       label: "Radius X",
@@ -257,7 +239,7 @@ function update(params) {
   const centerX = w / 2;
   const centerY = h / 2;
 
-  const rot = params.rotation * Math.PI / 180;
+  const rot = params.rotate * Math.PI / 180;
 
   if (params.curveType === "ellipse") {
     updateEllipseStitch(params, centerX, centerY, rot);
@@ -335,7 +317,7 @@ function draw() {
 ============================================================ */
 function updateEllipseStitch(params, cx, cy, rot) {
 
-  const nodeCount = params.nodeCount;
+  const nodeCount = params.steps;
   const skip = params.skip;
 
   const radiusX = params.radiusX;

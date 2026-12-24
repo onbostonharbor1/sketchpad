@@ -21,11 +21,11 @@ export const scriptInfo = {
     skip: 71
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 10, max: 400, step: 1 },
-    skip: { widget: "range", label: "Skip", min: 1, max: 200, step: 1 }
+    size: { widget: "macro", type: "radius", label: "Size", max: 420, step: 10 },
+    color: { widget: "macro", type: "color" },
+    lineWidth: { widget: "macro", type: "lineWidth" },
+    steps: { widget: "macro", type: "steps" },
+    skip: { widget: "macro", type: "skip", max: 200 }
   },
   draw(p) {
     const c = middle(), r = p.size, col = { color: p.color, lineWidth: p.lineWidth };

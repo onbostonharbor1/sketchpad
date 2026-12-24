@@ -22,10 +22,10 @@ export const scriptInfo = {
     offset: 40
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 80, max: 420, step: 10 },
-    color: { widget: "color", label: "Color" },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 },
-    steps: { widget: "range", label: "Steps", min: 20, max: 400, step: 1 },
+    size: { widget: "macro", type: "radius", label: "Size", max: 420, step: 10 },
+    color: { widget: "macro", type: "color" },
+    lineWidth: { widget: "macro", type: "lineWidth" },
+    steps: { widget: "macro", type: "steps" },
     growth: { widget: "range", label: "Growth", min: 0.05, max: 0.4, step: 0.01 },
     offset: { widget: "range", label: "Chord skip", min: 1, max: 120, step: 1 }
   },

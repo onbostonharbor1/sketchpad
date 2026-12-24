@@ -39,9 +39,9 @@ window.drawRegistry_rectangle = {
   },
 
   controls: {
-    steps: { widget: "macro", type: "steps", min: 1, max: 60, step: 1 },
+    steps: { widget: "macro", type: "steps", min: 1 },
     divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
-    rotate:    { widget: "macro", type: "rotate", label: "Rotation (°)" },
+    rotate:    { widget: "macro", type: "rotate" },
     rectangular: { widget: "checkbox", label: "Rect.", disabledWhen: { key: "rectangular", value: false } },
     square:    { widget: "checkbox", label: "Square", disabledWhen: { key: "rectangular", value: false } },
     color: { widget: "macro", type: "color" },

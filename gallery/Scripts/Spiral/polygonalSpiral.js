@@ -60,8 +60,8 @@ export const scriptInfo = {
     stepSize: 10,
     turns: 20,
 
-    strokeWidth: 1,
-    strokeColor: "#000000"
+    lineWidth: 1,
+    color: "#000000"
 
   },
 
@@ -70,13 +70,7 @@ export const scriptInfo = {
 
   controls: {
 
-    sides: {
-      label: "Sides",
-      widget: "range",
-      min: 3,
-      max: 12,
-      step: 1
-    },
+    sides: { widget: "macro", type: "count", label: "Sides", min: 3 },
 
     stepSize: {
       label: "Step size",
@@ -94,18 +88,9 @@ export const scriptInfo = {
       step: 1
     },
 
-    strokeWidth: {
-      label: "Stroke width",
-      widget: "range",
-      min: 1,
-      max: 8,
-      step: 1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", label: "Stroke width", max: 8, step: 1 },
 
-    strokeColor: {
-      label: "Stroke color",
-      widget: "color"
-    }
+    color: { widget: "macro", type: "color", label: "Stroke color" }
 
   },
 
@@ -180,8 +165,8 @@ function drawPolylineCentered(points, p) {
   /* Center the spiral at canvas center (original spiral starts at 0,0). */
   ctx.translate(cx, cy);
 
-  ctx.lineWidth = p.strokeWidth;
-  ctx.strokeStyle = p.strokeColor;
+  ctx.lineWidth = p.lineWidth;
+  ctx.strokeStyle = p.color;
 
   ctx.beginPath();
 

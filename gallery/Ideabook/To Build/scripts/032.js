@@ -20,10 +20,10 @@ export const scriptInfo = {
     background: "#ffffff"
   },
   controls: {
-    size: { widget: "range", label: "Size", min: 100, max: 400, step: 10 },
+    size: { widget: "macro", type: "radius", label: "Size" },
     points: { widget: "range", label: "Points", min: 3, max: 16, step: 1 },
-    steps: { widget: "range", label: "Steps", min: 4, max: 60, step: 1 },
-    lineWidth: { widget: "range", label: "Line width", min: 0.25, max: 3, step: 0.25 }
+    steps: { widget: "macro", type: "steps" },
+    lineWidth: { widget: "macro", type: "lineWidth" }
   },
   draw(p) {
     const c = middle();

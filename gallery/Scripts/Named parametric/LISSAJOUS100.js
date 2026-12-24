@@ -55,10 +55,10 @@ export const scriptInfo = {
     a: 3,
     b: 2,
     delta: 1.57,
-    pointCount: 300,
+    steps: 300,
     step: 50,
 
-    strokeStyle: "#3366cc",
+    color: "#3366cc",
     lineWidth: 1
   },
 
@@ -104,13 +104,7 @@ export const scriptInfo = {
       step: 1
     },
 
-    pointCount: {
-      widget: "range",
-      label: "Point Count",
-      min: 50,
-      max: 1000,
-      step: 1
-    },
+    steps: { widget: "macro", type: "steps", label: "Point Count", max: 1000 },
 
     step: {
       widget: "range",
@@ -120,18 +114,9 @@ export const scriptInfo = {
       step: 1
     },
 
-    strokeStyle: {
-      widget: "color",
-      label: "Stroke Color"
-    },
+    color: { widget: "macro", type: "color", label: "Stroke Color" },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.5,
-      max: 6,
-      step: 0.5
-    }
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 0.5 }
 
   },
 
@@ -223,7 +208,7 @@ function generateLissajousPoints(params, cx, cy) {
   const b = params.b;
   const delta = params.delta;
 
-  const pointCount = Math.max(10, Math.floor(params.pointCount));
+  const pointCount = Math.max(10, Math.floor(params.steps));
 
   for (let i = 0; i < pointCount; i++) {
 
@@ -252,7 +237,7 @@ function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, e.W, e.H);
 
-  ctx.strokeStyle = p.strokeStyle;
+  ctx.strokeStyle = p.color;
   ctx.lineWidth = p.lineWidth;
 
   const pts = e.points;

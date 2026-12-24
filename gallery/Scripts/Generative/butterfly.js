@@ -45,13 +45,7 @@ export const scriptInfo = {
       max: 300,
       step: 1
     },
-    baseRadius: {
-      widget: "range",
-      label: "Base Radius",
-      min: 10,
-      max: 400,
-      step: 1
-    },
+    baseRadius: { widget: "macro", type: "radius", label: "Base Radius", step: 1 },
     shiftRate: {
       widget: "range",
       label: "Interference Shift",
@@ -59,17 +53,8 @@ export const scriptInfo = {
       max: 0.1,
       step: 0.001
     },
-    strokeStyle: {
-      widget: "color",
-      label: "Stroke Color"
-    },
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.1,
-      max: 3,
-      step: 0.1
-    }
+    strokeStyle: { widget: "macro", type: "color", label: "Stroke Color" },
+    lineWidth: { widget: "macro", type: "lineWidth", min: 0.1, step: 0.1 }
   },
 
   elements: {

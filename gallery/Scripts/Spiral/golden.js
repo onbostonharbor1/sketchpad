@@ -52,7 +52,7 @@ export const scriptInfo = {
 
     scale: 2,
     segments: 50,
-    rotation: 0,
+    rotate: 0,
 
     color: "#000000",
     lineWidth: 2
@@ -81,30 +81,11 @@ export const scriptInfo = {
       showButtons: true
     },
 
-    rotation: {
-      widget: "range", unit: "radians",
-      label: "Rotation (°)",
-      min: 0,
-      max: 360,
-      step: 1,
-      showValue: true,
-      showButtons: true
-    },
+    rotate: { widget: "macro", type: "rotate", max: 360, unit: "radians", showValue: true, showButtons: true },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.5,
-      max: 6,
-      step: 0.5,
-      showValue: true,
-      showButtons: true
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 6, step: 0.5, showValue: true, showButtons: true },
 
-    color: {
-      widget: "color",
-      label: "Color"
-    }
+    color: { widget: "macro", type: "color" }
 
   },
 
@@ -130,7 +111,7 @@ function init() {
     last: {
       scale: null,
       segments: null,
-      rotation: null,
+      rotate: null,
       color: null,
       lineWidth: null
     }
@@ -144,7 +125,7 @@ function update(params) {
 
   if (!Number.isFinite(params.scale)) throw new Error("goldenSpiral: scale must be numeric");
   if (!Number.isFinite(params.segments)) throw new Error("goldenSpiral: segments must be numeric");
-  if (!Number.isFinite(params.rotation)) throw new Error("goldenSpiral: rotation must be numeric");
+  if (!Number.isFinite(params.rotate)) throw new Error("goldenSpiral: rotation must be numeric");
   if (!Number.isFinite(params.lineWidth)) throw new Error("goldenSpiral: lineWidth must be numeric");
 
   // normalize integer-like params deterministically
@@ -155,7 +136,7 @@ function update(params) {
   const same =
     L.scale === params.scale &&
     L.segments === params.segments &&
-    L.rotation === params.rotation &&
+    L.rotate === params.rotate &&
     L.color === params.color &&
     L.lineWidth === params.lineWidth;
 
@@ -163,7 +144,7 @@ function update(params) {
 
   L.scale = params.scale;
   L.segments = params.segments;
-  L.rotation = params.rotation;
+  L.rotate = params.rotate;
   L.color = params.color;
   L.lineWidth = params.lineWidth;
 
@@ -188,7 +169,7 @@ function draw() {
 
   const scale = scriptInfo.params.scale;
   const segments = scriptInfo.params.segments;
-  const rotation = scriptInfo.params.rotation;
+  const rotation = scriptInfo.params.rotate;
 
   ctx.beginPath();
 

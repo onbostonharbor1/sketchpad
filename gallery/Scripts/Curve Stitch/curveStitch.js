@@ -50,7 +50,7 @@ export const scriptInfo = {
     skewFreq: 1,
 
     innerScale: 0.60,
-    rotationDeg: 18,
+    rotate: 18,
 
     lineWidth: 0.8,
 
@@ -115,21 +115,9 @@ export const scriptInfo = {
       max: 0.95,
       step: 0.01
     },
-    rotationDeg: {
-      label: "Rotation (Deg)",
-      widget: "range",
-      min: 0,
-      max: 180,
-      step: 1
-    },
+    rotate: { widget: "macro", type: "rotate" },
 
-    lineWidth: {
-      label: "Line width",
-      widget: "range",
-      min: 0.1,
-      max: 5,
-      step: 0.1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", min: 0.1, max: 5, step: 0.1 },
 
     startR: {
       label: "Start R",
@@ -211,7 +199,7 @@ function update(params) {
   const cx = w / 2;
   const cy = h / 2;
 
-  const rot = params.rotationDeg * Math.PI / 180;
+  const rot = params.rotate * Math.PI / 180;
   const cosR = Math.cos(rot);
   const sinR = Math.sin(rot);
 

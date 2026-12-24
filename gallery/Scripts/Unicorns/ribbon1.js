@@ -157,7 +157,7 @@ export const scriptInfo = {
 
   controls: {
     n:           { label: "Lines (n)",          widget: "range", min: 100, max: 3000, step: 50, default: 1200 },
-    radius:      { label: "Base Radius",        widget: "range", min: 50,  max: 450,  step: 1,  default: 250 },
+    radius:      { widget: "macro", type: "radius", label: "Base Radius", max: 450, step: 1, default: 250 },
     radius2Mult: { label: "2nd Radius Mult",    widget: "range", min: 0.2, max: 3.0,  step: 0.05, default: 1.2 },
 
     offset:      { label: "Offset (°)",   widget: "range", unit: "radians", min: -360, max: 360, step: 1, default: Math.PI / 3 },
@@ -165,7 +165,7 @@ export const scriptInfo = {
 
     mapMult:     { label: "Mapping Mult",       widget: "range", min: 1, max: 40, step: 1, default: 7 },
 
-    lineWidth:   { label: "Line width",         widget: "range", min: 0.05, max: 2.0, step: 0.05, default: 0.25 },
+    lineWidth:   { widget: "macro", type: "lineWidth", min: 0.05, step: 0.05, default: 0.25 },
     strokeStyle: { label: "Stroke RGBA",        widget: "text", default: "rgba(0,0,0,0.2)" }
   },
 

@@ -134,23 +134,11 @@ export const scriptInfo = {
     },
 
     // Style controls
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.5,
-      max: 10,
-      step: 0.5
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", max: 10, step: 0.5 },
 
-    roseColor: {
-      widget: "color",
-      label: "Rose Color"
-    },
+    roseColor: { widget: "macro", type: "color", label: "Rose Color" },
 
-    lissColor: {
-      widget: "color",
-      label: "Lissajous Color"
-    }
+    lissColor: { widget: "macro", type: "color", label: "Lissajous Color" }
 
   },
 

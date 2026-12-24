@@ -516,14 +516,7 @@ export const scriptInfo = {
       default: 0.6
     },
 
-    lineWidth: {
-      label: "Line width",
-      widget: "range",
-      min: 0.5,
-      max: 3,
-      step: 0.1,
-      default: 1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", step: 0.1, default: 1 },
 
     minLineLength: {
         label: "Min Line Length",

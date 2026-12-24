@@ -62,13 +62,7 @@ export const scriptInfo = {
       step: 20
     },
 
-    baseRadius: {
-      widget: "range",
-      label: "Base Radius",
-      min: 20,
-      max: 420,
-      step: 1
-    },
+    baseRadius: { widget: "macro", type: "radius", label: "Base Radius", max: 420, step: 1 },
 
     outerRadiusScale: {
       widget: "range",
@@ -102,21 +96,9 @@ export const scriptInfo = {
       step: 1
     },
 
-    lineWidth: {
-      widget: "range",
-      label: "Line width",
-      min: 0.1,
-      max: 4.0,
-      step: 0.1
-    },
+    lineWidth: { widget: "macro", type: "lineWidth", min: 0.1, max: 4, step: 0.1 },
 
-    alpha: {
-      widget: "range",
-      label: "Transparency",
-      min: 0.02,
-      max: 1.0,
-      step: 0.01
-    },
+    alpha: { widget: "macro", type: "alpha", min: 0.02, step: 0.01 },
 
     hueShift: {
       widget: "range",
