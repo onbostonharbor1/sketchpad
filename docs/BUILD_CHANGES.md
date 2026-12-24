@@ -4,6 +4,15 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 552
+
+Freeze review fixes in the geometry code.
+
+- The crossing search stops at its maximum count and leaves out a segment too long to search.
+- A stretch fitted to three or more points is judged by their spread: points on one line give none.
+- No NaN from one step with a bend at the middle, a spacing bias of -0.25 or lower, a negative start or skip, or a fractional pairing offset.
+- -0.001 and 0.001 count as the same point; point numbers follow the layer in Figures; parabola drawing no longer changes the list it is given.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 551
 
 Freeze review fixes in Figures.

@@ -48,6 +48,9 @@
    ============================================================ */
 
 
+// The most grid squares one segment may cover.
+const MAX_SQUARES = 1e6;
+
 /* crossingOf: where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub }
    (ua and ub: how far along each, 0 to 1), or null. Parallel segments never
    cross here. margin: the fraction at each end that does not count. ends:
@@ -116,12 +119,18 @@ export function findIntersections(paths, options = {}) {
     const s = segs[k];
     const c0 = Math.floor(Math.min(s.p1.x, s.p2.x) / cell), c1 = Math.floor(Math.max(s.p1.x, s.p2.x) / cell);
     const r0 = Math.floor(Math.min(s.p1.y, s.p2.y) / cell), r1 = Math.floor(Math.max(s.p1.y, s.p2.y) / cell);
+    // A segment with an end at infinity, or so long for the cell size that it would cover millions of squares, is left out.
+    if (!((c1 - c0 + 1) * (r1 - r0 + 1) <= MAX_SQUARES)) {
+      notes.push("A segment too long to search was left out.");
+      continue;
+    }
     for (let c = c0; c <= c1 && !stopped; c++) {
       for (let r = r0; r <= r1 && !stopped; r++) {
         const key = c + "," + r;
         const here = grid.get(key);
         if (here) {
           for (const m of here) {
+            if (stopped) break;                       // maxCount reached: take no more
             if (seenBy[m] === k) continue;
             seenBy[m] = k;
             const t = segs[m];

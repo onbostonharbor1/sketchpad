@@ -88,13 +88,18 @@ function createPrintNodes(thing) {
   return nodes;
 } // end createPrintNodes
 
+/* fourPoints: a 3-point corner as four points, its middle point doubled; the caller's list is left alone. */
+function fourPoints(parab) {
+  return parab.length === 3 ? [parab[0], parab[1], parab[1], parab[2]] : parab;
+} // end fourPoints
+
+
 /* convertParabPtsToLines: each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has
    its middle point doubled). */
 function convertParabPtsToLines(parabs) {
   let converted = [];
   for (let parab of parabs) {
-    if (parab.length === 3)
-      parab.splice(1, 0, parab[1]);
+    parab = fourPoints(parab);
     let line1 = new Line(parab[0],parab[1]);
     let line2 = new Line(parab[2],parab[3]);
     converted.push([line1,line2]);
@@ -105,9 +110,7 @@ function convertParabPtsToLines(parabs) {
 /* drawManyParabs: draws each parabola of a list (3-point corners have their middle point doubled first). */
 export function drawManyParabs(thing, parabs) {
   for (let parab of parabs) {
-    if (parab.length === 3)
-      parab.splice(1, 0, parab[1]);
-    drawParab(thing,parab);
+    drawParab(thing, fourPoints(parab));
   }
 } // end drawManyParabs
 
@@ -115,8 +118,8 @@ export function drawManyParabs(thing, parabs) {
 /* drawParabs: draws the stitch lines of each parabola, leaving out the last thing.truncate lines. */
 function drawParabs(thing, parabs) {
   for (let parab of parabs) {
+    parab = fourPoints(parab);
     const firstEnd = drawState.collect?.length;
-   if (parab.length === 3) parab.splice(1, 0, parab[1]);
     for (let j = 0; j < parab.length-thing.truncate; j++) {
       let start = parab[j].start;
       let end = parab[j].end;
@@ -267,7 +270,7 @@ function drawManyLines(s) {
 
   let j = 0;
 
-  for (let i = start; i < end; i++) {
+  for (let i = Math.max(0, start); i < end; i++) {
 
     j = i + skip;
 
@@ -275,7 +278,7 @@ function drawManyLines(s) {
       if (j >= pts.length) return;
     }
 
-    j = j % pts.length;
+    j = ((j % pts.length) + pts.length) % pts.length;     // a negative skip counts back round
 
     drawLine(pts[i], pts[j], color);
   }
@@ -603,11 +606,12 @@ function printCircNum(pt, num = 9999) {
   ctx.fillStyle = "black";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  const at = mapPoint(pt);       // the number goes where the circle does, in a figure layer too
   if (num === 9999) {
-    ctx.fillText(drawState.ctr, pt.x, pt.y);
+    ctx.fillText(drawState.ctr, at.x, at.y);
     drawState.ctr++;
   } else
-    ctx.fillText(num, pt.x, pt.y);
+    ctx.fillText(num, at.x, at.y);
   ctx.restore();
 } // end printCircNum
 
@@ -717,7 +721,7 @@ function ptsOnLine(thing, line) {
       bendPt,
       Math.floor(numSteps / 2)
     );
-    const secondHalf = ptsOnStraightLine(bendPt, end, Math.ceil(numSteps / 2));
+    const secondHalf = ptsOnStraightLine(bendPt, end, Math.max(1, Math.ceil(numSteps / 2)));
     return [...firstHalf, ...secondHalf.slice(1)];
   }
 
@@ -725,8 +729,8 @@ function ptsOnLine(thing, line) {
     // bend point becomes new endpoint
     const bendPt = deflectPoint(mid, baseAngle + angleRad, halfLen);
 
-    const firstHalf  = ptsOnStraightLine(start, mid, Math.floor(numSteps / 2));
-    const secondHalf = ptsOnStraightLine(mid, bendPt, Math.ceil(numSteps / 2));
+    const firstHalf  = ptsOnStraightLine(start, mid, Math.max(1, Math.floor(numSteps / 2)));   // one step still has two halves
+    const secondHalf = ptsOnStraightLine(mid, bendPt, Math.max(1, Math.ceil(numSteps / 2)));
     return [...firstHalf, ...secondHalf.slice(1)];
   }
 
@@ -820,12 +824,9 @@ function numbersToPoints(coords) {
 
 /* comparePoints: true when two points are the same to two decimal places. */
 function comparePoints(pt1,pt2) {
-  if (pt1.x.toFixed(2) === pt2.x.toFixed(2)) {
-	  if (pt1.y.toFixed(2) === pt2.y.toFixed(2)) {
-	    return true;
-	  }
-  }
-  return false;
+  // Rounded as numbers, so that -0.001 and 0.001 are both 0 (as text they are "-0.00" and "0.00").
+  const same = (a, b) => Math.round(a * 100) === Math.round(b * 100);
+  return same(pt1.x, pt2.x) && same(pt1.y, pt2.y);
 } // end comparePoints
 
 /* getLineEquation: the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical). */

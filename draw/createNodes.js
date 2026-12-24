@@ -78,7 +78,7 @@ export function createNodes(thing) {
     const points = new Array(numNodes);
 
     // --- STEP 2: Distribution & Modification ---
-    const remap = (t) => (spacingBias === 0) ? t : Math.pow(t, 1 + 4 * spacingBias);
+    const remap = (t) => (spacingBias === 0) ? t : Math.pow(t, Math.max(0.05, 1 + 4 * spacingBias));   // at -0.25 and below the power would be 0 or less
 
     for (let i = 0; i < numNodes; i++) {
         // Apply bias to the index 't'

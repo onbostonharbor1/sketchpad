@@ -63,7 +63,7 @@ export function pairwise(A, B, s = {}) {
   }
 
   for (let i = 0; i < A.length; i++) {
-    let j = i + offset;
+    let j = i + Math.round(offset);
     if (wrap) j = ((j % B.length) + B.length) % B.length;
     if (j < 0 || j >= B.length) continue;       // past an end of B: nothing to join
     pairs.push([A[i], B[j]]);
@@ -117,6 +117,7 @@ export function growingChords(pts, s = {}) {
 export function timesTable(pts, s = {}) {
   const { factor = 2 } = s;
   const n = pts.length, pairs = [];
+  if (!Number.isFinite(factor)) return pairs;
   for (let i = 0; i < n; i++) {
     const j = ((Math.round(i * factor) % n) + n) % n;
     if (j !== i) pairs.push([pts[i], pts[j]]);

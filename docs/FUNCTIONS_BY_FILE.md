@@ -54,9 +54,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `chords` (line 87): within one array, point i joined to point i+skip.
 - `growingChords` (line 103): round a loop, point i joined to point i + skip0 + i*grow.
 - `timesTable` (line 117): round a loop of n points, point i joined to point (i*factor) mod n.
-- `allPairs` (line 129): every point joined to every other, each pair once.
-- `polyline` (line 140): each point joined to the next.
-- `mesh` (line 151): a grid given as rows (an array of arrays of points).
+- `allPairs` (line 130): every point joined to every other, each pair once.
+- `polyline` (line 141): each point joined to the next.
+- `mesh` (line 152): a grid given as rows (an array of arrays of points).
 
 ## draw/createNodes.js
 
@@ -202,10 +202,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `stretchMap` (line 295): A stretch by f along the direction (ux, uy) (a unit vector), through (cx, cy): distances along that direction are multiplied by f, distances across it stay.
 - `mapFromThree` (line 309): The one map sending the three canvas points from[0..2] to to[0..2] (TP2: a frame's corners before and after an edit).
 - `fitMap` (line 344): The map that best sends the points from[i] to to[i] (TP2: a frame's handles before and after an edit), and worst, the largest distance in pixels between wher...
-- `solve3` (line 388): the three unknowns of M u = v by Cramer's rule, or null when M has no inverse (the points all lie on one line).
-- `mapPoint` (line 405): the point as drawn, using the transform of the layer being drawn (drawState.transform).
-- `newBounds` (line 413): An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four.
-- `noteBounds` (line 425): include pt in drawState.bounds (object space), if the caller has asked for bounds by setting drawState.bounds.
+- `mapPoint` (line 397): the point as drawn, using the transform of the layer being drawn (drawState.transform).
+- `newBounds` (line 405): An empty extent: every real point will be smaller than Infinity and larger than -Infinity, so the first noteBounds() call sets all four.
+- `noteBounds` (line 417): include pt in drawState.bounds (object space), if the caller has asked for bounds by setting drawState.bounds.
 
 ## draw/drawUnicorns.js
 
@@ -217,36 +216,37 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## draw/drawUtilities.js
 
 - `createPrintNodes` (line 70): CREATE PRINT NODES
-- `convertParabPtsToLines` (line 93): each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).
-- `drawManyParabs` (line 106): draws each parabola of a list (3-point corners have their middle point doubled first).
-- `drawParabs` (line 116): draws the stitch lines of each parabola, leaving out the last thing.truncate lines.
-- `displayPoint` (line 134): marks a point with a filled circle on the canvas (radius 4, red unless a colour is given); a debugging aid.
-- `drawCircle` (line 155): a stroked circle (not filled).
-- `drawNodes` (line 207): joins the nodes in order round the ring, the last back to the first: the outline of the shape.
-- `drawManyLines` (line 256): PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.
-- `noteFan` (line 294): while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).
-- `drawLines` (line 304): draws each Line of a list; with close, also joins the last line's end to the first line's start.
-- `drawLinesAround` (line 359): PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).
-- `drawLinesWithin` (line 400): PURPOSE - Draw many straight line segments between points in an array.
-- `drawALine` (line 440): draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped.
-- `drawLine` (line 452): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).
-- `strokeLine` (line 553): puts one line on the canvas, from pt1 to pt2 in canvas space.
-- `rectangleCornersFromPair` (line 573): the four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).
-- `midpoint` (line 586): the point half way between a and b.
-- `_m` (line 590): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).
-- `printCircNum` (line 596): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).
-- `printText` (line 615): text drawn at pt.
-- `printTitle` (line 637): sets the drawing's title (drawState.title).
-- `stitcher` (line 645):    returns an array of lines
-- `ptsOnLine` (line 671): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.
-- `ptsOnStraightLine` (line 680): --- base helper: straight interpolation ---
-- `deflectPoint` (line 692): the point distance away from origin in the direction angle (radians).
-- `getPreviousIndex` (line 738): the index before i in a ring of length items (0 wraps to the last).
-- `numbersToPoints` (line 785): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.
-- `comparePoints` (line 822): true when two points are the same to two decimal places.
-- `getLineEquation` (line 832): the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical).
-- `setPt` (line 847): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.
-- `drawPairs` (line 859): draw the lines a connector returned (draw/connectors.js).
+- `fourPoints` (line 92): a 3-point corner as four points, its middle point doubled; the caller's list is left alone.
+- `convertParabPtsToLines` (line 99): each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).
+- `drawManyParabs` (line 111): draws each parabola of a list (3-point corners have their middle point doubled first).
+- `drawParabs` (line 119): draws the stitch lines of each parabola, leaving out the last thing.truncate lines.
+- `displayPoint` (line 137): marks a point with a filled circle on the canvas (radius 4, red unless a colour is given); a debugging aid.
+- `drawCircle` (line 158): a stroked circle (not filled).
+- `drawNodes` (line 210): joins the nodes in order round the ring, the last back to the first: the outline of the shape.
+- `drawManyLines` (line 259): PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.
+- `noteFan` (line 297): while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).
+- `drawLines` (line 307): draws each Line of a list; with close, also joins the last line's end to the first line's start.
+- `drawLinesAround` (line 362): PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).
+- `drawLinesWithin` (line 403): PURPOSE - Draw many straight line segments between points in an array.
+- `drawALine` (line 443): draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped.
+- `drawLine` (line 455): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).
+- `strokeLine` (line 556): puts one line on the canvas, from pt1 to pt2 in canvas space.
+- `rectangleCornersFromPair` (line 576): the four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).
+- `midpoint` (line 589): the point half way between a and b.
+- `_m` (line 593): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).
+- `printCircNum` (line 599): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).
+- `printText` (line 619): text drawn at pt.
+- `printTitle` (line 641): sets the drawing's title (drawState.title).
+- `stitcher` (line 649):    returns an array of lines
+- `ptsOnLine` (line 675): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.
+- `ptsOnStraightLine` (line 684): --- base helper: straight interpolation ---
+- `deflectPoint` (line 696): the point distance away from origin in the direction angle (radians).
+- `getPreviousIndex` (line 742): the index before i in a ring of length items (0 wraps to the last).
+- `numbersToPoints` (line 789): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.
+- `comparePoints` (line 826): true when two points are the same to two decimal places.
+- `getLineEquation` (line 833): the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical).
+- `setPt` (line 848): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.
+- `drawPairs` (line 860): draw the lines a connector returned (draw/connectors.js).
 
 ## draw/drawVirtual.js
 
@@ -278,8 +278,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## draw/intersections.js
 
-- `crossingOf` (line 55): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.
-- `findIntersections` (line 70): see the header.
+- `crossingOf` (line 58): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.
+- `findIntersections` (line 73): see the header.
 
 ## draw/ringShared.js
 

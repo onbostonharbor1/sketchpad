@@ -359,19 +359,23 @@ export function fitMap(from, to) {
     map = { ...L, e: to[0].x - (L.a * from[0].x + L.c * from[0].y),
                   f: to[0].y - (L.b * from[0].x + L.d * from[0].y) };
   } else {
-    // Sums for the normal equations: [Sxx Sxy Sx; Sxy Syy Sy; Sx Sy n] [a c e] = [SxX SyX SX], and the same for Y.
-    let Sxx = 0, Sxy = 0, Syy = 0, Sx = 0, Sy = 0, SxX = 0, SyX = 0, SX = 0, SxY = 0, SyY = 0, SY = 0;
+    // Least squares about the middle of the from points, so that where the figure sits on the canvas makes no
+    // difference: [Sxx Sxy; Sxy Syy] [a c] = [SxX SyX], the same for Y, then the shift from the two middles.
+    const mid = (list, key) => list.reduce((sum, p) => sum + p[key], 0) / n;
+    const mx = mid(from, "x"), my = mid(from, "y"), MX = mid(to, "x"), MY = mid(to, "y");
+    let Sxx = 0, Sxy = 0, Syy = 0, SxX = 0, SyX = 0, SxY = 0, SyY = 0;
     for (let i = 0; i < n; i++) {
-      const p = from[i], q = to[i];
-      Sxx += p.x * p.x; Sxy += p.x * p.y; Syy += p.y * p.y; Sx += p.x; Sy += p.y;
-      SxX += p.x * q.x; SyX += p.y * q.x; SX += q.x;
-      SxY += p.x * q.y; SyY += p.y * q.y; SY += q.y;
+      const x = from[i].x - mx, y = from[i].y - my, X = to[i].x - MX, Y = to[i].y - MY;
+      Sxx += x * x; Sxy += x * y; Syy += y * y;
+      SxX += x * X; SyX += y * X;
+      SxY += x * Y; SyY += y * Y;
     }
-    const M = [[Sxx, Sxy, Sx], [Sxy, Syy, Sy], [Sx, Sy, n]];
-    const X = solve3(M, [SxX, SyX, SX]);
-    const Y = solve3(M, [SxY, SyY, SY]);
-    if (!X || !Y) return null;
-    map = { a: X[0], c: X[1], e: X[2], b: Y[0], d: Y[1], f: Y[2] };
+    // No inverse when the points all lie on one line; judged against their spread, not a fixed number.
+    const D = Sxx * Syy - Sxy * Sxy;
+    if (!(D > 1e-9 * (Sxx + Syy) ** 2)) return null;
+    const a = (SxX * Syy - SyX * Sxy) / D, c = (SyX * Sxx - SxX * Sxy) / D;
+    const b = (SxY * Syy - SyY * Sxy) / D, d = (SyY * Sxx - SxY * Sxy) / D;
+    map = { a, b, c, d, e: MX - (a * mx + c * my), f: MY - (b * mx + d * my) };
   }
   let worst = 0;
   for (let i = 0; i < n; i++) {
@@ -382,18 +386,6 @@ export function fitMap(from, to) {
 
 } // end fitMap
 
-
-/* solve3(M, v): the three unknowns of M u = v by Cramer's rule, or null
-   when M has no inverse (the points all lie on one line). */
-function solve3(M, v) {
-  const det3 = (A) =>
-    A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) -
-    A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) +
-    A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]);
-  const D = det3(M);
-  if (Math.abs(D) < 1e-9) return null;
-  return [0, 1, 2].map((k) => det3(M.map((row, r) => row.map((x, cIdx) => (cIdx === k ? v[r] : x)))) / D);
-} // end solve3
 
 
 /* ------------------------------------------------------------

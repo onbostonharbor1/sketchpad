@@ -103,7 +103,7 @@ export function part(pts, from = 0, to = pts.length) {
 export function everyNth(pts, n = 2, start = 0) {
   const step = Math.max(1, Math.round(n));
   const out = [];
-  for (let i = start; i < pts.length; i += step) out.push(pts[i]);
+  for (let i = Math.max(0, Math.round(start)); i < pts.length; i += step) out.push(pts[i]);
   return out;
 } // end everyNth
 
