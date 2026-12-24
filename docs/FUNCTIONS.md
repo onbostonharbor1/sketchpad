@@ -2,7 +2,7 @@
 
 Made by `npm run dictionary` from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.
 
-1352 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
+1353 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.
 
 | Function | Where | What it does |
 |---|---|---|
@@ -338,6 +338,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `drawManyParabs` | draw/drawRegular.js:116 | draws each stitched parabola of a list. |
 | `drawManyParabs` | draw/drawUtilities.js:111 | draws each parabola of a list (3-point corners have their middle point doubled first). |
 | `drawMysticRose` | draw/drawUnicorns.js:52 | Mystic Rose: every node joined to every other node. |
+| `drawnBox` | ui/canvasView.js:139 | { left, top, right, bottom } of what is painted on the canvas, in canvas pixels, or null. |
 | `drawnInfrastructure` | drawRegistry/drawRegistry.js:70 | Defaults (9 December, Barry: a definition gives only its differences). |
 | `drawNodes` | draw/drawUtilities.js:210 | joins the nodes in order round the ring, the last back to the first: the outline of the shape. |
 | `drawObjectCategory` | node/drawRegistryPaths.mjs:46 | the category folder holding <key>.js, or null. |
@@ -452,7 +453,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `fitRectangle` | draw/drawRegular.js:561 | keep the four corners of a rectangle a rectangle after corner moved has been dragged (or, with square, made square). |
 | `fittedScale` | ui/canvasView.js:64 | the scale at which the whole canvas fits in the space shown for it (never above 1). |
 | `fittedToCanvas` | draw/fourierCurves.js:121 | the points scaled and moved by fitFor. |
-| `fitView` | ui/canvasView.js:139 | back to the fitted size, not moved. |
+| `fitView` | ui/canvasView.js:158 | the drawing as large as the space takes it, in the middle (within the zoom limits). |
 | `flatten` | ui/settings.js:292 | the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }. |
 | `flushDebugLog` | ui/debugLog.js:51 | send accumulated diagnostic messages to the log writer. |
 | `followAnchorPair` | ui/figures/figureWeldMove.js:410 | a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap). |
@@ -578,7 +579,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `insertTemplate` | ui/figures/figureTemplates.js:232 | choice is a value from TEMPLATE_CHOICES. |
 | `inside` | draw/shapers.js:304 | only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame). |
 | `insideBox` | ui/figures/figurePointer.js:609 | true when point p is inside the four-cornered box (corners in order round it). |
-| `installCanvasView` | ui/canvasView.js:157 | wires the zoom buttons, the wheel and space-drag panning, once at start-up. |
+| `installCanvasView` | ui/canvasView.js:191 | wires the zoom buttons, the wheel and space-drag panning, once at start-up. |
 | `installControlResize` | ui/controlResize.js:52 | reads the kept width and wires the strip's drag and double-click. |
 | `inverseStarParabolas` | draw/drawRegular.js:402 | The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas(). |
 | `inverseTransform` | draw/drawTransform.js:131 | The object point that the transform sends to canvas point (x, y). |
@@ -1255,7 +1256,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `trialState` | ui/figures/figureWeldMove.js:940 | / restoreTrial(tabState, state): copy and put back what a move can change. |
 | `trimmedRange` | draw/drawRegular.js:616 | The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array. |
 | `trimmedRange` | draw/infrastructure.js:58 | the clamp changeLine() (drawRegular.js) applies, as the index window { from, to } it leaves of an arm with steps + 1 points, instead of a cut-down array. |
-| `typingInAField` | ui/canvasView.js:149 | true when a key press belongs to a text field, so the space bar must type a space. |
+| `typingInAField` | ui/canvasView.js:183 | true when a key press belongs to a text field, so the space bar must type a space. |
 | `undoDraw` | ui/draw/drawUndo.js:108 | undoDraw / redoDraw: one step back or forward. |
 | `undoFigure` | ui/figures/figureUndo.js:162 | / redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back. |
 | `undoMenuItems` | ui/undo.js:232 | The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do. |

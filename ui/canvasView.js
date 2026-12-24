@@ -11,7 +11,7 @@
 
    The controls:
      − and +        zoom out and in (the buttons in #canvasViewTools, index.html)
-     Fit            the fitted size again, not moved
+     Fit            the drawing as large as the space takes it (the whole canvas when the drawing fills it)
      mouse wheel    zoom about the pointer, while the pointer is over the canvas
      space + drag   hold the space bar with the pointer over the canvas and
                     drag to move the view (20 December: replaces the Pan button)
@@ -135,12 +135,46 @@ function zoomAboutCentre(factor) {
 } // end zoomAboutCentre
 
 
-/* fitView: back to the fitted size, not moved. */
+/* drawnBox: { left, top, right, bottom } of what is painted on the canvas, in canvas pixels, or null. */
+function drawnBox(canvas) {
+  const { width, height } = canvas;
+  const alpha = canvas.getContext("2d").getImageData(0, 0, width, height).data;
+  let left = width, top = height, right = 0, bottom = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (!alpha[(y * width + x) * 4 + 3]) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x + 1);
+      top = Math.min(top, y);
+      bottom = y + 1;
+    }
+  }
+  return right > left ? { left, top, right, bottom } : null;
+} // end drawnBox
+
+
+/* fitView: the drawing as large as the space takes it, in the middle (within the zoom limits). With nothing
+   drawn, or a drawing that fills the canvas, this is the fitted size, not moved. */
 function fitView() {
+  const container = document.getElementById("sketchpad-container");
+  const canvas    = document.getElementById("sharedCanvas");
+  if (!container || !canvas) return;
   const view = currentView();
+  const box  = drawnBox(canvas);
   view.zoom = 1;
   view.x = 0;
   view.y = 0;
+  if (box) {
+    const fitted = fittedScale(container, canvas);
+    const height = visibleHeight(container);
+    const best = Math.min(container.clientWidth / (box.right - box.left), height / (box.bottom - box.top)) / fitted;
+    view.zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, best * 0.92));     // a little air round it
+    if (view.zoom > MIN_ZOOM) {
+      const scale = fitted * view.zoom;
+      view.x = container.clientWidth / 2 - (box.left + box.right) / 2 * scale;
+      view.y = height / 2 - (box.top + box.bottom) / 2 * scale;
+    }
+  }
   layoutCanvasView();
 } // end fitView
 

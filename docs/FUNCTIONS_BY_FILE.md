@@ -572,9 +572,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `layoutCanvasView` (line 77): puts the current tab's zoom and position on the canvas stack.
 - `zoomAbout` (line 92): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
 - `zoomAboutCentre` (line 121): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...
-- `fitView` (line 139): back to the fitted size, not moved.
-- `typingInAField` (line 149): true when a key press belongs to a text field, so the space bar must type a space.
-- `installCanvasView` (line 157): wires the zoom buttons, the wheel and space-drag panning, once at start-up.
+- `drawnBox` (line 139): { left, top, right, bottom } of what is painted on the canvas, in canvas pixels, or null.
+- `fitView` (line 158): the drawing as large as the space takes it, in the middle (within the zoom limits).
+- `typingInAField` (line 183): true when a key press belongs to a text field, so the space bar must type a space.
+- `installCanvasView` (line 191): wires the zoom buttons, the wheel and space-drag panning, once at start-up.
 
 ## ui/caption.js
 
