@@ -204,6 +204,13 @@ export const scriptInfo = {
 
   title: "Pursuit Polygon Curve Stitch",
 
+  help: {
+    SIDES: "Number of sides of the polygon.",
+    STEPS: "How many parts each side is divided into. More gives more, closer lines.",
+    reflectX: "Mirrors the figure left to right about the middle of the canvas. The figure is symmetrical, so you mostly see it shift sideways if it was off centre.",
+    reflectY: "Flips the figure top to bottom about the middle of the canvas.",
+  },
+
   controls: {
     SIDES:    { label: "Sides",    widget: "range",     min: 3,  max: 16,  step: 1, default: 6 },
     STEPS:    { label: "Steps",    widget: "range",     min: 1,  max: 200, step: 1, default: 40 },

@@ -153,6 +153,14 @@ export const scriptInfo = {
   help: {
     a: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",
     b: "The second Lissajous frequency. The other curves mostly use only A.",
+    shape: "The curve that is taken apart into circles.",
+    phase: "Lissajous only. Slides one swing against the other, which appears to turn the figure.",
+    ripple: "Adds small waves to the original curve. At 0 it is smooth.",
+    rippleAt: "How many small waves go round the curve. Only shows when Ripple size is above 0.",
+    circles: "How many circles are used, biggest first. Fewer loses fine detail from the coloured curve.",
+    position: "Moves the chain of circles and arms along the curve; 0 is the start, 1 the finish.",
+    showChain: "Shows the circles and arms that draw the curve.",
+    showSource: "Shows the original curve in grey underneath.",
   },
   controls: {
     shape:    { label: "Curve",  widget: "select", options: CURVE_CHOICES },

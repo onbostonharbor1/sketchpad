@@ -27,6 +27,16 @@ export const scriptInfo = {
     points: []
   },
 
+  help: {
+    globalScale: "Makes all the curves larger or smaller about the centre.",
+    a: "Distance from the centre to the straight line the first pair of curves hugs.",
+    d: "How far the two curves stand off that line. When larger than Base Asymptote, one curve makes a loop.",
+    numCurves: "How many pairs of curves are nested.",
+    spacingD: "Added to the distance for each new pair; negative takes it away.",
+    spacingA: "Moves each new pair's straight line farther out, which fans the curves apart.",
+    colorMode: "One colour, or a different rainbow colour for each pair.",
+    bound: "Cuts the curves off outside a square reaching this far from the centre.",
+  },
   controls: {
     globalScale: { label: "Global Scale", widget: "range", min: 0.1, max: 2.0, step: 0.1 },
     a:           { label: "Base Asymptote", widget: "range", min: 2,   max: 200, step: 1 },

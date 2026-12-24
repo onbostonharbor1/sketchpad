@@ -234,6 +234,18 @@ export const scriptInfo = {
     points: []
   },
 
+  help: {
+    width: "Distance between neighbouring lattice points across. Dragged points are stretched with it.",
+    height: "Distance between neighbouring rows of points. Dragged points are stretched with it.",
+    scale: "Makes the lattice spacing larger or smaller both ways at once.",
+    gap: "The empty space between the lattice and the band.",
+    bandWidth: "How thick the band is, from its inner edge to its outer edge.",
+    bandPattern: "How the band is stitched: straight rungs, slanted, crossed, or only its corners.",
+    bandOffset: "For slant and crossed, how far along each line leans. For corners, how far the corner stitch reaches. Not used by ladder.",
+    bandDensity: "How many band points to each lattice spacing. Higher packs the band lines closer.",
+    bandSteps: "Number of stitches in each corner. Used by the corners pattern only.",
+    bandLineWidth: "Thickness of the band's lines.",
+  },
   controls: {
     numParabs:     { widget: "macro", type: "count", label: "Parabolas/Row", min: 2 },
     numRows:       { widget: "macro", type: "count", label: "Rows" },

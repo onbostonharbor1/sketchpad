@@ -52,6 +52,17 @@ export const scriptInfo = {
     lightness: 45
   },
 
+  help: {
+    n: "How many points are on each circle, and so how many lines are drawn.",
+    outerRadiusScale: "How big the second circle is compared with the first.",
+    offset: "Turns the second circle's points round, which twists the lines.",
+    scale: "Also makes the second circle bigger or smaller, on top of Outer Radius Scale.",
+    mult: "A line from point i on the first circle goes to point i times this number on the second. It changes the pattern.",
+    hueShift: "Moves every line's colour round the colour wheel.",
+    hueSpread: "How much of the colour wheel is used from first line to last. 0 is one colour, 360 a full rainbow.",
+    saturation: "How strong the colours are. 0 is grey.",
+    lightness: "How light the colours are: 0 is black, 100 white.",
+  },
   controls: {
 
     n: {

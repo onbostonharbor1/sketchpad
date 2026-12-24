@@ -62,6 +62,22 @@ export const scriptInfo = {
     strokeAlpha: 0.12    // edge stroke alpha
   },
 
+  help: {
+    animate: "Keeps the ribbons moving. Untick to see one still frame.",
+    N: "How many points run along each side of a ribbon. More gives more, finer zigzags.",
+    spacing: "Points skipped from one zigzag to the next. Larger gives fewer, wider zigzags.",
+    speed: "How fast the ribbons move while animating. It does not change the colour or fade timing.",
+    ribbons: "How many ribbons are laid over each other.",
+    hueRate: "How fast the colours cycle while animating, in degrees of the colour wheel per second.",
+    huePerRibbon: "How far apart in colour one ribbon is from the next.",
+    hueTwist: "How different the colour at one corner of a ribbon's shading is from the colour at the opposite corner.",
+    alphaBase: "How solid the ribbon fill is on average. Low is faint.",
+    alphaWave: "How much the solidness swings above and below Alpha Base.",
+    alphaRate: "How fast that swing pulses while animating.",
+    thickness: "How far the second edge of a ribbon is set off from the first, which makes it look thicker.",
+    strokeAlpha: "How strongly the white edge line shows over the coloured fill.",
+  },
+
   controls: {
     animate: {
       label: "Animate",

@@ -148,6 +148,15 @@ function draw() {
 export const scriptInfo = {
   title: "Fourier Smooth",
 
+  help: {
+    source: "The outline to start from: a star, a wobbly ring or a random polygon.",
+    seed: "Picks a different random outline. Wobbly ring and Random polygon only.",
+    spikes: "How many tips the star has. Star only.",
+    corners: "How many corners the random polygon has. Random polygon only.",
+    spikiness: "How deep the star's dips go, or how uneven the ring or polygon is.",
+    keep: "How many of the broadest waves are kept. Few gives a round, smooth loop; many keeps the sharp corners.",
+    showSource: "Draws the original outline thin and grey behind the smoothed one.",
+  },
   controls: {
     source: { label: "Source", widget: "select", options: [
       { value: "star",    label: "Star" },

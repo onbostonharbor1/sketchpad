@@ -74,6 +74,17 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    scale: "Makes the whole figure larger or smaller.",
+    outerFreq: "How often the main wave repeats in each turn. Higher gives more large loops.",
+    innerDiv: "Slows a second wave that changes the shape from one turn to the next. Higher makes it change more gradually.",
+    innerPower: "Higher confines the second wave's effect to narrower parts of the tracing. Odd and even values give different shapes.",
+    expAmp: "Strength of the term that makes the figure lopsided, fuller on one side than the other.",
+    outerAmp: "Strength of the main wave: how far the large loops reach in and out.",
+    innerAmp: "Strength of the second wave that varies the loops between turns.",
+    thetaMaxPi: "How long the pen keeps going round; 2 is one full turn. More adds more loops until they repeat.",
+    thetaStep: "Distance between plotted points. Small is smooth; large is angular.",
+  },
   controls: {
 
     scale: {

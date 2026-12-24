@@ -154,6 +154,14 @@ export const scriptInfo = {
 
   title: "Curve Stitch Ribbon",
 
+  help: {
+    n: "How many lines are drawn, one from each point of the first circle.",
+    radius2Mult: "Size of the second circle compared with the first.",
+    offset: "Turns the second circle, which twists the ribbon.",
+    scale: "Grows or shrinks the second circle only.",
+    mapMult: "Point number i on the first circle joins point i times this on the second. It changes the folds completely.",
+    strokeStyle: "Line colour typed as rgba(red, green, blue, strength); a low last number makes faint lines.",
+  },
   controls: {
     n:           { label: "Lines (n)",          widget: "range", min: 100, max: 3000, step: 50, default: 1200 },
     radius:      { widget: "macro", type: "radius", label: "Base Radius", max: 450, step: 1, default: 250 },

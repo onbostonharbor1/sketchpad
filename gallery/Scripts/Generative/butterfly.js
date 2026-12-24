@@ -30,6 +30,11 @@ export const scriptInfo = {
     lineWidth: 0.6
   },
 
+  help: {
+    lines: "How many closed lines are drawn on top of each other. More builds darker shading and spreads the pattern further.",
+    amplitude: "How deep the waves in each line are.",
+    shiftRate: "How much the waves move from one line to the next. At 0 the lines nearly coincide.",
+  },
   controls: {
     lines: {
       widget: "range",

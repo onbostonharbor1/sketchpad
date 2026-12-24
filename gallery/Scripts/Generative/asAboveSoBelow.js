@@ -43,6 +43,12 @@ export const scriptInfo = {
     trail: 35            // how much of the last frame is painted over (0 to 255): low leaves long trails
   },
 
+  help: {
+    animate: "Sets the points drifting. Untick to hold a still picture.",
+    reach: "Points closer together than this are joined. Higher gives a denser web.",
+    speed: "How fast the points drift. Used with Animate.",
+    trail: "How quickly old frames are painted over. Low leaves long trails. Used with Animate.",
+  },
   controls: {
     animate: {
       label: "Animate",

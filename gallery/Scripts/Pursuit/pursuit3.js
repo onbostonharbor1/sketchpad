@@ -138,6 +138,11 @@ export const scriptInfo = {
 
   title: "Pursuit Curves (N-gon)",
 
+  help: {
+    numPoints: "Number of corners in the starting polygon.",
+    stepSize: "The share of the gap each corner covers per step. Small gives closely packed curves.",
+    trailAlpha: "How solid the lines are. Low lets overlaps build up.",
+  },
   controls: {
     numPoints:  { label: "Points",      widget: "range", min: 3,     max: 12,   step: 1,     default: 4 },
     stepSize:   { label: "Step Size",   widget: "range", min: 0.001, max: 0.2,  step: 0.001, default: 0.06 },

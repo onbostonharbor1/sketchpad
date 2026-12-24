@@ -27,6 +27,13 @@ export const scriptInfo = {
     yOffset: 40
   },
 
+  help: {
+    iterations: "How many dots are scattered. More makes a fuller fern.",
+    mutation: "Alters the rule that builds most of the fern, so it leans, curls, spreads or shrinks. 0 is the usual fern.",
+    dotSize: "How big each dot is.",
+    scale: "Makes the fern bigger or smaller.",
+    yOffset: "How far the foot of the fern is above the bottom of the canvas. Higher moves it up.",
+  },
   controls: {
     iterations: { widget: "range", label: "Density", min: 1000, max: 50000, step: 1000 },
     mutation: { widget: "range", label: "Mutation Strength", min: -0.1, max: 0.1, step: 0.005 },

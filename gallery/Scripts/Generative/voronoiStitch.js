@@ -255,6 +255,17 @@ function draw() {
 export const scriptInfo = {
   title: "Voronoi Stitch",
 
+  help: {
+    numSites: "How many cells the canvas is cut into.",
+    seed: "Picks a different random scatter. The same number always gives the same picture.",
+    evenness: "0 is a plain random scatter; 3 to 6 makes the cells nearly equal in size.",
+    style: "Stitch each cell's corners, fan lines from its sides to its centre, or both.",
+    reach: "How much of each side the corner stitch uses: 1 is the whole side. Corner stitch and Both only.",
+    gap: "Shrinks each cell towards its centre, leaving space between neighbours.",
+    colorBy: "One colour, a different colour for each cell, or blue through red from smallest cell to largest.",
+    showCellOutlines: "Draws the edge of every stitched cell on top.",
+    showSites: "Marks each cell's starting point with a dot.",
+  },
   controls: {
     numSites: { label: "Sites",    widget: "range", min: 3, max: 150,  step: 1, default: 30 },
     seed:     { label: "Seed",     widget: "range", min: 1, max: 9999, step: 1, default: 1 },

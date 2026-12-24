@@ -94,6 +94,10 @@ function draw() {
 export const scriptInfo = {
   title: "Density Two Circles, Radii (Fig 7b)",
 
+  help: {
+    radiusA: "How big circle A is, as a fraction of the full size.",
+    radiusB: "How big circle B is, as a fraction of the full size.",
+  },
   controls: {
     radiusA: { label: "Radius of circle A", widget: "range", min: 0.1, max: 1, step: 0.01 },
     radiusB: { label: "Radius of circle B", widget: "range", min: 0.1, max: 1, step: 0.01 },

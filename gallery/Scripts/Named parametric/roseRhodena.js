@@ -38,6 +38,16 @@ export const scriptInfo = {
     showIntersections: false
   },
 
+  help: {
+    n1: "Top of the first rose's fraction n1 / d1. It changes the main petals.",
+    d1: "Bottom of that fraction. Other than 1, petals overlap and need more Turns to close.",
+    n2: "How fast the second, added wave goes round. Higher puts finer ripples or petals in the figure.",
+    offset: "How strong the second wave is. 0 leaves only the first rose.",
+    phase: "Shifts the first rose against the second, changing how the petals nest.",
+    turns: "How far the curve is traced, in half turns. Raise it if the shape has not closed.",
+    step: "Gap between plotted points. Smaller is smoother; large values give straight, zig-zag lines.",
+    scale: "Size of the figure.",
+  },
   controls: {
     n1: { widget: "range", label: "Rose 1 top (n1)", min: 1, max: 20, step: 1 },
     d1: { widget: "range", label: "Rose 1 bottom (d1)", min: 1, max: 20, step: 1 },

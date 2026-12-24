@@ -33,6 +33,16 @@ export const scriptInfo = {
     showPoints: false
   },
 
+  help: {
+    m: "Sets how many corners or lobes go round. Whole numbers close best; others can leave a join or kink.",
+    n1: "Changes how strongly the lobes show: low values exaggerate them, high values round the shape toward a circle.",
+    n2: "Changes how the sides bulge or pinch. It works on one half of the formula; n3 works on the other.",
+    n3: "Changes how the sides bulge or pinch. Set it different from n2 for a lopsided shape.",
+    a: "One of the two size numbers inside the formula. With m at 4 it reads as width; at other values it changes the shape too.",
+    b: "The other size number inside the formula. With m at 4 it reads as height; at other values it changes the shape too.",
+    scale: "Makes the whole shape bigger or smaller.",
+    showPoints: "Puts a small circle on each point of the outline.",
+  },
   controls: {
     m: { widget: "range", label: "Symmetry (m)", min: 0, max: 20, step: 0.1 },
     n1: { widget: "range", label: "Sharpness (n1)", min: 0.1, max: 10, step: 0.1 },

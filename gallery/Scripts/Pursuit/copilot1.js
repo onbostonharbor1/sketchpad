@@ -259,6 +259,15 @@ export const scriptInfo = {
 
   title: "Unified Pursuit Engine (Extended)",
 
+  help: {
+    pursuitMode: "Multi-Agent: each corner chases its target. Chained: each chases the next and the last stays put. Cyclic: each chases the next round the ring.",
+    targetMode: "Whom each corner chases: the next, a random one (new at every redraw) or the one opposite. Multi-Agent only.",
+    numPoints: "Number of corners in the starting polygon.",
+    stepSize: "The share of the gap each corner covers per step. Small gives closely packed curves.",
+    trailAlpha: "How solid the lines are. Low lets overlaps build up.",
+    jitter: "Adds a random wobble to every step. Multi-Agent only.",
+    curvatureBias: "Above 0, bends each corner's heading away from its target and makes the steps tiny. Multi-Agent only.",
+  },
   controls: {
     pursuitMode: {
       label: "Pursuit Mode",

@@ -94,6 +94,10 @@ function draw() {
 export const scriptInfo = {
   title: "Density Hypocycloid and Circle (Fig 8c)",
 
+  help: {
+    cusps: "Number of points on the star-shaped curve where each line starts.",
+    radiusB: "Size of the circle where each line ends, as a share of the full size.",
+  },
   controls: {
     cusps:   { label: "Cusps", widget: "range", min: 3, max: 12, step: 1 },
     radiusB: { label: "Radius of the circle", widget: "range", min: 0.1, max: 1, step: 0.01 },

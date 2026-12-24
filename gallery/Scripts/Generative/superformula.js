@@ -93,6 +93,16 @@ function draw() {
 export const scriptInfo = {
   title: "Superformula",
 
+  help: {
+    m: "Number of lobes or corners round the shape: 5 gives five points, 6 a hexagon.",
+    n1: "Small values exaggerate the points and dents; large values bring the shape closer to a circle.",
+    n2: "Reshapes the lobes through the cosine half of the formula. When it differs from n3 they come out uneven.",
+    n3: "Reshapes the lobes through the sine half of the formula. When it differs from n2 they come out uneven.",
+    a: "Scales the cosine half of the formula. With 4 lobes it stretches the shape across; with other counts it changes lobes unevenly.",
+    b: "Scales the sine half of the formula. With 4 lobes it stretches the shape up and down; with other counts it changes lobes unevenly.",
+    turns: "How many times round the centre the line is traced. Some lobe counts need more than one turn to close.",
+  },
+
   controls: {
     m:      { label: "Lobes (m)",  widget: "range", min: 0,   max: 24,  step: 0.5,  default: 5 },
     n1:     { label: "Fullness (n1)",         widget: "range", min: 0.1, max: 20,  step: 0.1,  default: 2 },

@@ -45,6 +45,17 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    width: "Width of both ellipses before they are tilted.",
+    height: "Height of both ellipses before they are tilted.",
+    rotationA: "Tilt of the first ellipse, the one with the outline.",
+    rotationB: "Tilt of the second ellipse.",
+    pointsPerEllipse: "How many points are spaced round each ellipse. More gives a denser weave.",
+    chordOffset: "How many points ahead or behind each string reaches, both between the ellipses and within each one.",
+    bundleOpacity: "How solid the strings are. Low lets crossings build up as darker areas.",
+    outlineWidth: "Thickness of the outline, which is drawn round the first ellipse only.",
+  },
+
   controls: {
 
     width: {

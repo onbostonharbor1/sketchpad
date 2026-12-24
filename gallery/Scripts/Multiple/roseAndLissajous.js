@@ -64,6 +64,17 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    mode: "Which curve is drawn: the rose or the Lissajous. The other one's settings are ignored.",
+    lobes: "Sets the rose's petals: an odd number gives that many, an even number twice as many. Rose only.",
+    amplitude: "Length of the rose's petals, in pixels. Rose only.",
+    roseResolution: "How many short pieces make up the rose. Too few looks angular. Rose only.",
+    freqX: "How many times the curve swings across. Lissajous only.",
+    freqY: "How many times the curve swings up and down. Lissajous only.",
+    phase: "Slides the across swing against the up swing, which appears to turn the figure. 314 is about half a turn. Lissajous only.",
+    lissResolution: "How many short pieces make up the Lissajous. Too few looks angular. Lissajous only.",
+  },
+
   controls: {
 
     mode: {

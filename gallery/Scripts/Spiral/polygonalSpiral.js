@@ -68,6 +68,10 @@ export const scriptInfo = {
   /* Alias for compatibility with existing scriptRunner expectations. */
   parameters: null,
 
+  help: {
+    stepSize: "How much longer each side is than the one before, so larger spreads the spiral out.",
+    turns: "How many sides are drawn, not full turns. The first has no length.",
+  },
   controls: {
 
     sides: { widget: "macro", type: "count", label: "Sides", min: 3 },

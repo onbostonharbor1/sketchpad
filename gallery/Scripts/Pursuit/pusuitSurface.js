@@ -43,6 +43,11 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    chaseRate: "How far each corner moves toward the next at each step. Higher shrinks and twists the shape faster.",
+    alphaBase: "How dark the first, outermost polygon's shading is.",
+    alphaStep: "How much darker each following polygon's shading is than the one before.",
+  },
   controls: {
 
     sides: { widget: "macro", type: "count", label: "Sides", min: 3 },

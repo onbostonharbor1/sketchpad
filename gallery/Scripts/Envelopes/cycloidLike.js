@@ -92,6 +92,22 @@ export const scriptInfo = {
 
   parameters: null,
 
+  help: {
+    arches: "How many copies of the arch sit side by side across the canvas.",
+    stepsPerArch: "How many parts the line and the arc are divided into. More gives more, closer stitch lines.",
+    topY: "How far down the canvas the straight line sits.",
+    arcBaseY: "How far down the canvas the two ends of the arc sit.",
+    arcBulge: "Height of the arc: 0 is flat, 1 is a half circle.",
+    arcFlip: "Bulges the arc downward instead of upward.",
+    inset: "Gap left at each side of every arch. Too large for the number of arches gives an error.",
+    stitchEvery: "Draws a line from only every this-many-th top point. Larger is more open.",
+    stitchOffset: "Joins each top point to an arc point this many places further on, wrapping round, so the lines slant.",
+    showGuides: "Draws the straight line and the arc themselves.",
+    showSamples: "Puts a dot on every point the stitches can use.",
+    guideWidth: "Thickness of the line and arc. Seen only with Show guides ticked.",
+    sampleRadius: "Size of the dots. Seen only with Show samples ticked.",
+  },
+
   controls: {
 
     arches: {

@@ -225,6 +225,21 @@ function draw() {
 export const scriptInfo = {
   title: "Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)",
 
+  help: {
+    map: "The rule that moves a point to its next place. Choosing one shows its settings and resets them to values that draw well.",
+    a: "One of the four numbers in the Peter de Jong and Clifford rules. A small change can change the whole shape.",
+    b: "The second number in the Peter de Jong and Clifford rules. Move it slowly and watch the shape change.",
+    c: "The third number in the Peter de Jong and Clifford rules.",
+    d: "The fourth number in the Peter de Jong and Clifford rules.",
+    h: "How far a Popcorn point moves each time, which changes the swirls. Popcorn only.",
+    startX: "How far across the first run starts. It matters most for Gingerbread man.",
+    startY: "The up-and-down value the first run starts from. It matters most for Gingerbread man.",
+    orbits: "How many start points are followed. Popcorn and Gingerbread man need many to show much.",
+    spread: "How far from the start the other start points are scattered. No effect with 1 orbit.",
+    iterations: "How many times the rule is applied, shared among the orbits. More fills in the shape.",
+    spacing: "Keeps only one point in each square of this size. Higher gives fewer, more evenly spread points.",
+    mode: "Draws each kept point as a dot, or joins them in the order they were made, which gives a web.",
+  },
   controls: {
     map: { label: "Map", widget: "select", showsGroup: true, options: [
       { value: DE_JONG,     label: "Peter de Jong" },

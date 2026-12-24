@@ -92,6 +92,10 @@ function draw() {
 export const scriptInfo = {
   title: "Density Rose (Fig 6c)",
 
+  help: {
+    petals: "Sets the rose's petals: an odd number gives that many, an even number twice as many.",
+  },
+
   controls: {
     petals: { label: "Petals factor", widget: "range", min: 1, max: 12, step: 1 },
     ...densityControls()

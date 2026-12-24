@@ -70,6 +70,20 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    curveType: "Chooses the figure drawn. Each type uses only some of the settings below.",
+    resolution: "All types except Ellipse Stitch. How many points the curve is drawn with; too few makes it angular.",
+    radiusX: "Ellipse Stitch only. Half the width of the ellipse.",
+    radiusY: "Ellipse Stitch only. Half the height of the ellipse.",
+    roseA: "Rose only. How far the petals reach from the centre.",
+    roseK: "Rose only. Sets the petals: an odd number gives that many, an even number twice as many.",
+    roseUseSine: "Rose only. 0 uses cosine, 1 uses sine, which turns the rose.",
+    R: "Hypotrochoid and Epitrochoid only. Radius of the fixed circle.",
+    r: "Hypotrochoid and Epitrochoid only. Radius of the rolling circle; with R it sets how many lobes there are.",
+    d: "Hypotrochoid and Epitrochoid only. How far the pen is from the rolling circle's centre; larger makes the loops bigger.",
+    taper: "Fourier Wave only. Squeezes the figure on one side and swells it on the other, top against bottom before rotating.",
+    fourierSkip: "Fourier Wave only. Uses only every so-many-th point, so a larger number gives longer straight lines.",
+  },
   controls: {
 
     curveType: {

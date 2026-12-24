@@ -78,6 +78,21 @@ export const scriptInfo = {
 
   parameters: null, // compatibility shim
 
+  help: {
+    lissA: "Half the width of the figure. Stretches it left and right.",
+    lissB: "Half the height of the figure. Stretches it up and down.",
+    lissAFreq: "How many times the curve swings across. With Y frequency it sets the figure and how many cells it has.",
+    lissBFreq: "How many times the curve swings up and down.",
+    lissDelta: "Slides the across swing against the up swing, which appears to turn the figure.",
+    samples: "How many points trace the curve. More is smoother and finds crossings more reliably.",
+    thetaMaxTurns: "How many times round the curve is traced. The points are shared out, so more turns means coarser tracing.",
+    strokeWidth: "Thickness of the curve. Used with Show curve.",
+    tol: "How close two parts of the curve must come to count as a crossing. It changes which cells are found and stitched.",
+    stitchWidth: "Thickness of the stitch lines.",
+    showCurve: "Shows or hides the curve itself.",
+    showStitch: "Shows or hides the stitching in the cells.",
+    checkerOffset: "Picks which alternate set of cells is stitched, 0 or 1.",
+  },
   controls: {
 
     /* Lissajous geometry */

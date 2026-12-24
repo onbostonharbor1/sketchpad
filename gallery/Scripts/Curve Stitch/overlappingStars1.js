@@ -23,6 +23,14 @@ export const scriptInfo = {
     points: [] // [0-19] mapped to drawState.pts[1-20]
   },
 
+  help: {
+    xDist: "Widens the middle of the figure from side to side. Loses any dragged points.",
+    yDist: "Spreads the figure up and down between the arms. Loses any dragged points.",
+    x1: "Moves the figure left or right (it places the left edge, not the middle). Loses any dragged points.",
+    y1: "Moves the figure up or down (it places the top, not the middle). Loses any dragged points.",
+    xLength: "Length of the arms at the left and right. Loses any dragged points.",
+    yLength: "Length of the upright arms. Loses any dragged points.",
+  },
   controls: {
     steps:     { widget: "macro", type: "steps" },
     xDist:     { widget: "range", label: "x Scale",   min: 10, max: 250, step: 1 },

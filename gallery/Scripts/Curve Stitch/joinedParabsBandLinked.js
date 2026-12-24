@@ -97,6 +97,21 @@ export const scriptInfo = {
     points: []
   },
 
+  help: {
+    width: "The distance across between neighbouring points of the lattice. Dragged points are stretched with it.",
+    height: "The distance down between the lattice rows. Dragged points are stretched with it.",
+    scale: "Stretches the whole lattice, across and down together.",
+    gap: "The empty space between the lattice and the band round it.",
+    bandWidth: "The distance from the band's inner edge to its outer edge.",
+    bandPattern: "How the band is stitched: ladder, slant, crossed, stitches in the corners only, or echo (zigzag parabolas like the lattice's).",
+    bandOffset: "How far along each band line leans (slant, crossed), how long the corner arms are (corners) or how wide the zigzags are (echo). Ladder ignores it.",
+    bandDensity: "How many band points there are for each lattice spacing.",
+    bandSteps: "How many lines make each curve in the band. Used by the corners and echo patterns.",
+    bandLineWidth: "How thick the band's lines are.",
+    bridgeEvery: "Joins every Nth outer point of the lattice across the gap to the band. 0 draws none.",
+    anchorFan: "Fans lines from each lattice corner to the band's matching corner, this many points to each side. 0 draws none.",
+    linkLineWidth: "How thick the bridge and fan lines are.",
+  },
   controls: {
     numParabs:     { widget: "macro", type: "count", label: "Parabolas/Row", min: 2 },
     numRows:       { widget: "macro", type: "count", label: "Rows" },

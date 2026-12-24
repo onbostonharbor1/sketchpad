@@ -26,6 +26,14 @@ export const scriptInfo = {
     showIntersections: false
   },
 
+  help: {
+    R: "Radius of the fixed outer circle.",
+    r: "Radius of the circle rolling inside it. With R it sets how many points or loops there are.",
+    d: "How far the pen is from the rolling circle's centre; larger makes bigger loops.",
+    turns: "How long the pen runs, in half turns: 2 is once round. More draws more of the pattern.",
+    step: "Jump between plotted points. Small is smooth; large gives straight lines and star-like effects.",
+    scale: "Makes the whole figure larger or smaller.",
+  },
   controls: {
     R: { widget: "range", label: "Outer Radius (R)", min: 10, max: 300, step: 1 },
     r: { widget: "range", label: "Inner Radius (r)", min: 1, max: 200, step: 1 },

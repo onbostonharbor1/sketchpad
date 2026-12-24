@@ -132,6 +132,19 @@ export const scriptInfo = {
     dotRadius: 2
   },
 
+  help: {
+    R: "Radius of the fixed circle.",
+    r: "Radius of the circle rolling round the outside. With R it sets how many lobes there are.",
+    d: "How far the pen is from the rolling circle's centre; larger makes deeper loops.",
+    turns: "How many times the rolling circle goes round. More turns add more of the curve, until it repeats.",
+    taperPct: "Makes the pen reach shorter on one side of the figure and longer on the other.",
+    drawCurve: "Shows the smooth curve itself.",
+    drawStitch: "Shows the straight stitch lines between points on the curve.",
+    intersectionStride: "Only with intersections shown. 1 finds them all; higher checks fewer pairs of lines, so it is faster and shows fewer dots.",
+    maxSegments: "Limits how many stitch lines are drawn and checked for crossings. A low limit leaves part of the figure unstitched.",
+    stitchWidth: "Thickness of the stitch lines.",
+    dotRadius: "Size of the intersection dots.",
+  },
   controls: {
 
     R: {

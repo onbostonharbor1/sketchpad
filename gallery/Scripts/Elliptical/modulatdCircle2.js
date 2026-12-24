@@ -182,6 +182,21 @@ export const scriptInfo = {
     changeArmed:     false          // when true, Next advances the target param
   },
 
+  help: {
+    amplitude: "How far the outer lobes rise and dip. Above the base radius the curve crosses over itself.",
+    frequency: "Number of lobes on the outer circle. The inner circle has half as many.",
+    phaseDeg: "Turns both sets of lobes round the centre.",
+    waveform: "Sine or cosine wave, which mainly turns the lobes. The inner tips line up with outer tips only with Sine.",
+    samples: "How many points make each curve. More is smoother and also gives more stitch lines.",
+    showStitch: "Shows or hides the stitching inside the outer lobes.",
+    stitchSkip: "Draws every outer stitch line (1), every second one, and so on. Higher is more open.",
+    stitchWidth: "Thickness of the stitch lines, outer and inner.",
+    showInner: "Shows or hides the inner circle and its stitching.",
+    innerAmplitude: "How far the inner lobes rise and dip. Used with Show Inner Circle.",
+    innerStitchSkip: "Draws every inner stitch line (1), every second one, and so on. Used with Show Inner Circle.",
+    stepTarget: "Which setting the Next button steps through: Amplitude or Lobes.",
+    changeArmed: "Ticking it puts the chosen setting at its smallest value and lets Next step it up.",
+  },
   controls: {
 
     baseRadius: { widget: "macro", type: "radius", label: "Base Radius", max: 600, step: 1 },

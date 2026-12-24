@@ -36,6 +36,10 @@ export const scriptInfo = {
   help: {
     n: "With Petal bottom makes the fraction n / d in r = cos((n / d) t). When d is 1: n petals if n is odd, 2n if even.",
     d: "The bottom of the fraction. Other than 1, petals overlap and need more Turns to close.",
+    phase: "Turns the petals round the centre.",
+    turns: "How far the curve is traced, in half turns. Raise it if the shape has not closed.",
+    step: "Gap between plotted points. Smaller is smoother; large values give straight, star-like lines.",
+    scale: "Length of the petals, which sets the size.",
   },
   controls: {
     n: { widget: "range", label: "Petal top (n)", min: 1, max: 20, step: 1 },

@@ -75,6 +75,19 @@ export const scriptInfo = {
 
   parameters: null,
 
+  help: {
+    centerX: "Moves the whole figure left or right.",
+    centerY: "Moves the whole figure up or down.",
+    innerR: "Size of the smallest ring.",
+    outerR: "Size of the largest ring.",
+    ringCount: "How many rings, evenly spaced from the inner size to the outer.",
+    pairingMode: "Which rings are stitched together: single joins the first and third only, adjacent joins neighbours, all joins every pair.",
+    boundaryType: "The outline every ring takes: circle, ellipse, wavy circle or polygon.",
+    ellipseRatio: "Ellipse only. Height compared with width; 1 is a circle, smaller is flatter.",
+    modAmp: "Wavy (modulated) rings only. How deep the waves are.",
+    modFreq: "Wavy (modulated) rings only. How many waves go round each ring.",
+    modPhase: "Wavy (modulated) rings only. Turns the waves round the ring.",
+  },
   controls: {
     /* --- GLOBAL --- */
     groupGlobal: { widget: "staticText", text: "--- UNIVERSAL SETTINGS ---" },

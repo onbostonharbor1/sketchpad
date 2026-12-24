@@ -93,6 +93,23 @@ export const scriptInfo = {
 
   parameters: null,
 
+  help: {
+    margin: "Blank border round the group of four drawings. Larger makes the panels smaller.",
+    panelPadding: "Space between each drawing's starting corner and the edge of its panel. It also limits how big the drawing can be.",
+    axisXDeg: "Direction of each drawing's first axis, turning anticlockwise from pointing right.",
+    axisYDeg: "Direction of the second axis, measured the same way. When it is not 90 from the first, the drawings lean.",
+    offsetU: "Slides each drawing along its first axis. Anything leaving its panel is cut off.",
+    offsetV: "Slides each drawing along its second axis. Anything leaving its panel is cut off.",
+    showGuides: "Draws the two axes and the box round each drawing.",
+    showTethers: "Draws the straight stitch lines in all four panels.",
+    showCurve: "Draws the curve line in each panel. In the two top panels it joins the middle points of the stitches.",
+    guideWidth: "Thickness of the axes and box.",
+    tetherWidth: "Thickness of the stitch lines.",
+    curveWidth: "Thickness of the curve line.",
+    tractrixTmax: "How far along the tractrix is followed (bottom right). Larger adds more of its long flat tail.",
+    tractrixSamples: "How many points make up the tractrix. Its stitch lines start from these, so few samples also means few lines.",
+  },
+
   controls: {
 
     margin:       { label: "Margin", widget: "range", min: 0, max: 200, step: 1 },

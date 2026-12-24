@@ -71,6 +71,15 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    pointGen: "Where the points go: round a circle, along a straight line (the stitches then lie on top of each other) or in a grid over the canvas.",
+    ruleMode: "How each point picks its partner: a fixed number ahead, a times table, or its mirror from the other end of the list.",
+    offsetK: "How many points ahead each line reaches. Used only by the (i + k) rule.",
+    multM: "Point i joins point i times this, wrapping round. Used only by the (i * m) rule.",
+    showPoints: "Puts a faint dot on every point.",
+    pointRadius: "Size of the dots. Seen only with Show Points ticked.",
+  },
+
   controls: {
 
     pointGen: {

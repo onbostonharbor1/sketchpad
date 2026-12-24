@@ -14,6 +14,9 @@ export const scriptInfo = makeCombination({
   first: shapes, firstName: "Shapes",
   second: frame, secondName: "Frame"
 });
+scriptInfo.help = {
+  show: "Picks whose settings the panel shows: the shapes or the frame. The drawing has both either way.",
+};
 
 /* runPattern: the entry point the script runner calls. */
 export function runPattern() {

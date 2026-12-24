@@ -18,6 +18,12 @@ export const scriptInfo = {
     dt: 0.01, scale: 15,
     color: "#00ff88", alpha: 0.5
   },
+  help: {
+    iterations: "How many steps of the path are drawn. More makes a longer trail that fills in the wings.",
+    rho: "The main number in the Lorenz equations. Low values settle into a spiral; around 28 the path keeps swapping between two wings.",
+    scale: "Enlarges or shrinks the drawing, which stays centred.",
+  },
+
   controls: {
     iterations: { widget: "range", label: "Length", min: 1000, max: 30000, step: 1000 },
     rho: { widget: "range", label: "Rho (Shape)", min: 1, max: 50, step: 1 },

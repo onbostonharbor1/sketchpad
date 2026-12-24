@@ -167,6 +167,15 @@ export const scriptInfo = {
   /* Compatibility alias (scriptRunner sometimes reads .parameters). */
   parameters: null,
 
+  help: {
+    a: "How far the petals reach from the centre.",
+    roseK: "Sets the petals: an odd number gives that many, an even number twice as many.",
+    useSine: "Uses sine instead of cosine, which turns the rose.",
+    thetaMaxTurns: "How many times round the curve is traced. A whole k repeats itself, so extra turns mostly add roughness and extra dots.",
+    tolPx: "Only with intersections shown. How close two parts of the curve must be to count as crossing; higher finds more dots.",
+    markerRadius: "Size of the intersection dots.",
+    adjacencyWindow: "Only with intersections shown. Ignores points this near each other along the curve, so neighbours don't count as crossings. 0 chooses for you.",
+  },
    controls: {
 
     /* Rose */

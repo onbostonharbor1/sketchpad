@@ -53,6 +53,12 @@ export const scriptInfo = {
     scale: 1.0,
     lineWidth: 1.5
   },
+  help: {
+    index: "Picks the fraction b that shapes the curve. Negative values draw in red, positive in blue.",
+    scale: "Shrinks the drawing toward the middle of the canvas. 1 is the fitted size.",
+    resolution: "How many short pieces make up the curve. Too few looks angular.",
+  },
+
   controls: {
     index: {
       widget: "thumbnailGrid",

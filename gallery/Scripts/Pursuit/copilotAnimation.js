@@ -420,6 +420,20 @@ export const scriptInfo = {
     }
   },
 
+  help: {
+    animation: "Runs the chase continuously. Untick to stop it; Step then moves it one step at a time.",
+    animationRate: "Screen frames per step while animating. Larger is slower.",
+    targetMode: "What each point heads for: the next point, a random other point, the middle of them all, a spot going round a circle, or a fixed spot. Changing it restarts.",
+    curvatureBias: "How sharply each point turns toward its target. 0 ignores the target; 1 heads straight for it.",
+    jitter: "Random nudge given to every point at each step, so the paths wobble.",
+    fadeStrength: "How quickly old lines fade to white at each step. 0 never fades them.",
+    numPoints: "How many points are chasing. Changing it restarts.",
+    dt: "How much time passes in one step. Larger moves the points farther each step.",
+    trailAlpha: "How dark the lines joining the points are.",
+    minLineLength: "While animating, the chase starts over once the average side of the polygon is shorter than this.",
+    initialSpeed: "How fast the points can be moving when they start, in random directions. Takes effect at the next Reset.",
+  },
+
   controls: {
     animation: {
       label: "Animation",

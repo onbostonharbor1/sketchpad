@@ -42,6 +42,11 @@ export const scriptInfo = {
     lineWidth: 2
   },
 
+  help: {
+    lobes: "Sets the petals: an odd number gives that many, an even number twice as many.",
+    amplitude: "How far the petals reach from the centre.",
+    resolution: "How many points the curve is drawn with. Too few makes it angular.",
+  },
   controls: {
 
     lobes: {

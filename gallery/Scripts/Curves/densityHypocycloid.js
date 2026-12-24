@@ -91,6 +91,9 @@ function draw() {
 export const scriptInfo = {
   title: "Density Hypocycloid (Fig 6a)",
 
+  help: {
+    cusps: "Number of points on the star-shaped curve. 3 is the deltoid, 4 the astroid.",
+  },
   controls: {
     cusps: { label: "Cusps", widget: "range", min: 3, max: 12, step: 1 },
     ...densityControls()

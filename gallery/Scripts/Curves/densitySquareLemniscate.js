@@ -93,6 +93,10 @@ function draw() {
 export const scriptInfo = {
   title: "Density Square and Lemniscate (Fig 8b)",
 
+  help: {
+    squareSize: "Size of the square, where each line starts, as a fraction of full size.",
+    lemniscateSize: "Size of the figure eight, where each line ends, as a fraction of full size.",
+  },
   controls: {
     squareSize:    { label: "Size of the square", widget: "range", min: 0.1, max: 1, step: 0.01 },
     lemniscateSize: { label: "Size of the lemniscate", widget: "range", min: 0.1, max: 1, step: 0.01 },

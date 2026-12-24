@@ -74,6 +74,11 @@ export const scriptInfo = {
 
   parameters: null,
 
+  help: {
+    R: "Size of the still circle. Compared with the rolling circle it sets how many loops appear.",
+    r: "Size of the circle rolling round the outside. Smaller gives more loops. The picture is always fitted to the canvas.",
+    d: "How far the pen is from the rolling circle's centre. 0 draws a circle; larger makes bigger loops.",
+  },
   controls: {
 
     R: {

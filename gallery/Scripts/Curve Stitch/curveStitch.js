@@ -63,6 +63,21 @@ export const scriptInfo = {
     endB: 0
   },
 
+  help: {
+    rx: "Half the width of the outer oval, measured before any rotation.",
+    ry: "Half the height of the outer oval, measured before any rotation.",
+    lines: "How many stitch lines make up the band. More gives a denser, smoother look.",
+    phase: "How far round the inner oval each line's far end is carried, which slants the lines and changes the hole in the middle.",
+    skewAmp: "Makes the slant of the lines swing back and forth as you go round. At 0 it is even all the way.",
+    skewFreq: "How many times the slant swings on the way round. Only shows when Skew Amp is above 0.",
+    innerScale: "Size of the inner oval compared with the outer one. At 0 every line runs to the centre.",
+    startR: "Amount of red in the colour where the band begins.",
+    startG: "Amount of green in the colour where the band begins.",
+    startB: "Amount of blue in the colour where the band begins.",
+    endR: "Amount of red in the colour where the band ends. The colour shades gradually from start to end.",
+    endG: "Amount of green in the colour where the band ends.",
+    endB: "Amount of blue in the colour where the band ends.",
+  },
   controls: {
     rx: {
       label: "Half width (rx)",

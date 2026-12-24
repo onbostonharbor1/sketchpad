@@ -32,6 +32,18 @@ export const scriptInfo = {
     bandPattern: "slant", bandOffset: 3, bandSteps: 12, bandColor: "#aa5500", bandLineWidth: 1
   },
 
+  help: {
+    frameLeft: "Where the left side of the inner rectangle is; the band reaches outward from it.",
+    frameTop: "Where the top of the inner rectangle is; the band reaches outward from it.",
+    frameWidth: "How wide the inner rectangle is.",
+    frameHeight: "How tall the inner rectangle is.",
+    bandWidth: "The distance from the inner rectangle out to the outer one.",
+    spacing: "Roughly how far apart the points are along each side. Smaller gives more lines.",
+    bandPattern: "How the band is stitched: ladder, slant, crossed, or stitches in the corners only.",
+    bandOffset: "How many points along each line leans (slant, crossed) or how long the corner arms are (corners). Ladder ignores it.",
+    bandSteps: "How many lines make each corner curve. Corners pattern only.",
+    bandLineWidth: "How thick the band's lines are.",
+  },
   controls: {
     frameLeft:     { widget: "range", label: "Left",          min: 0,   max: 600, step: 1 },
     frameTop:      { widget: "range", label: "Top",           min: 0,   max: 600, step: 1 },

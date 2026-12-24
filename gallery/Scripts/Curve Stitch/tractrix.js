@@ -69,6 +69,13 @@ export const scriptInfo = {
     y: "How high the weight starts.",
     c: "How far across the weight starts.",
     stepLen: "How far the walker moves between leashes.",
+    maxSteps: "Upper limit on the number of leashes. Lowering it can cut the path short.",
+    showTethers: "Draws the leash at every step.",
+    showCurve: "Draws the path the weight follows.",
+    tetherWidth: "Thickness of the leash lines.",
+    curveWidth: "Thickness of the weight's path.",
+    showGuides: "Draws the start height line, the walker's line and a dot where they meet.",
+    guideWidth: "Thickness of those guide lines.",
   },
   controls: {
 

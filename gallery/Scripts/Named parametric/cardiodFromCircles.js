@@ -62,6 +62,15 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    circles: "How many circles are drawn. More makes the outline they form clearer.",
+    R: "Size of the base circle that the circle centres sit on.",
+    lobes: "How many times the centres go round the base circle, which makes more lobes.",
+    notchBias: "Moves the point the circles are measured to; positive is up. This changes the notch.",
+    notchMix: "At 1 the circles reach that point, giving the heart shape. At 0 they are all the same size.",
+    notchScale: "Enlarges or shrinks every circle without moving its centre.",
+    drawBaseCircle: "Shows the circle the centres sit on.",
+  },
   controls: {
 
     circles: {

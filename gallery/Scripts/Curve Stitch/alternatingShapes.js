@@ -239,6 +239,16 @@ export const scriptInfo = {
 
   // "range" is a slider, "select" a drop-down list, "macro" a ready-made
   // control whose usual settings can be overridden.
+  help: {
+    cols: "Number of cells across. Changing it rebuilds the grid and loses any drags.",
+    rows: "Number of cells down. Changing it rebuilds the grid and loses any drags.",
+    width: "Width of each cell. Dragged points are stretched with it.",
+    height: "Height of each cell. Dragged points are stretched with it.",
+    scale: "Makes all the cells larger or smaller both ways.",
+    alternate: "Where the circles go: chequerboard, every other row, every other column, or none (all stars).",
+    circlePoints: "Number of points round each circle. More gives a denser web.",
+    circleSkip: "Each point of a circle is joined to the one this many further round.",
+  },
   controls: {
     cols:         { widget: "range", label: "Columns",       min: 1,   max: 10,  step: 1 },
     rows:         { widget: "range", label: "Rows",          min: 1,   max: 10,  step: 1 },

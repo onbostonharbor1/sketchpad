@@ -43,6 +43,9 @@ export const scriptInfo = {
     m: "Half waves of the second wave. Equal to n, one wave cancels or doubles the other.",
     a: "How much of the first wave is in the mix. Negative mirrors the way the two combine.",
     b: "How much of the second wave is in the mix.",
+    levelOffset: "0 traces where the plate stays still. Raising it traces where the shake has this strength instead.",
+    numLevels: "2 also traces the matching negative level. No difference when Level Offset is 0.",
+    resolution: "How finely the plate is divided for tracing. Higher is smoother with shorter lines.",
   },
   controls: {
     n: { widget: "range", label: "Wave count (n)", min: 1, max: 20, step: 1 },

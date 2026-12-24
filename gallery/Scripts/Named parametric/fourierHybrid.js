@@ -106,6 +106,13 @@ export const scriptInfo = {
   title: "Fourier Hybrid",
 
   help: {
+    shape1: "The curve that supplies the overall shape.",
+    phase1: "Changes the form of Curve 1 when it is a Lissajous. Other curves ignore it.",
+    shape2: "The curve that supplies the small detail.",
+    phase2: "Changes the form of Curve 2 when it is a Lissajous. Other curves ignore it.",
+    cutoff: "Where the split is made. Low takes only a simple outline from Curve 1 and more from Curve 2; high keeps more of Curve 1.",
+    detail: "How much of Curve 2's fine detail is added. 0 leaves just Curve 1, smoothed.",
+    showSources: "Draws the two starting curves faintly behind the result.",
     a1: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",
     b1: "The second Lissajous frequency. The other curves mostly use only A.",
     a2: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",

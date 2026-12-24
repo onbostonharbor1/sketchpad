@@ -59,6 +59,17 @@ export const scriptInfo = {
     showIntersections: false
   },
 
+  help: {
+    f1: "How fast the pen swings from side to side. Close to Freq Y makes a slowly turning figure.",
+    p1: "Where in its swing the side-to-side pendulum starts, which changes how open the figure is.",
+    d1: "How quickly the side-to-side swing dies away. 0 never dies.",
+    f2: "How fast the pen swings up and down.",
+    p2: "Where in its swing the up-and-down pendulum starts.",
+    d2: "How quickly the up-and-down swing dies away. 0 never dies.",
+    duration: "How long the pen keeps drawing. Longer fills in more of the curve.",
+    step: "The time between drawn points. Small gives smooth curves; large gives straight-edged ones.",
+    scale: "Makes the whole drawing bigger or smaller.",
+  },
   controls: {
     f1: { widget: "range", label: "Freq X (f1)", min: 0.1, max: 10, step: 0.01 },
     p1: { widget: "range", unit: "radians", label: "Phase X (p1) (°)", min: 0, max: 360, step: 1 },

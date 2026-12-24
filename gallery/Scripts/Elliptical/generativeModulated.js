@@ -115,6 +115,32 @@ export const scriptInfo = {
   /* Alias for compatibility with existing scriptRunner expectations. */
   parameters: null,
 
+  help: {
+    rows: "How many shapes are stacked down the grid. More rows make each one smaller.",
+    cols: "How many shapes sit across the grid. More columns make each one smaller.",
+    margin: "Empty border left round the whole grid, in pixels.",
+    amplitude: "How deep the wobbles are compared with the base radius. Each shape is still fitted to its cell.",
+    frequency: "How many wobbles go round each shape.",
+    phaseDeg: "Slides the wobbles round each shape.",
+    stitchEvery: "Draws a stitch from only every Nth point, so a higher number gives a more open weave.",
+    stitchOffset: "Moves the far end of every stitch this many points along, which changes the pattern inside the shape.",
+    stitchWidth: "How thick the stitches are. The thickness also grows or shrinks with each shape.",
+    showOutline: "Draws the wobbly curve itself over the stitching.",
+    outlineWidth: "How thick the outline is, when Show outline is ticked.",
+    seed: "Picks a different set of random differences between the shapes. The same number always gives the same picture.",
+    variation: "How strongly all five jitter settings act. At 0 there is no random difference; the by-row and by-column settings still work.",
+    phaseJitterDeg: "The most each shape's wobbles may be slid round at random.",
+    amplitudeJitter: "The most each shape's wobble depth may differ at random, as a fraction of Amplitude.",
+    frequencyJitter: "The most each shape may gain or lose in number of wobbles.",
+    rotationJitterDeg: "The most each shape may be tilted at random.",
+    scaleJitter: "The most each shape may be made bigger or smaller at random.",
+    phaseByRowDeg: "Slides the wobbles this much further round with each row down.",
+    phaseByColDeg: "Slides the wobbles this much further round with each column across.",
+    amplitudeByRow: "Makes the wobbles deeper (or, below 0, shallower) with each row down.",
+    amplitudeByCol: "Makes the wobbles deeper (or, below 0, shallower) with each column across.",
+    rotationByRowDeg: "Turns each shape this much more with each row down.",
+    rotationByColDeg: "Turns each shape this much more with each column across.",
+  },
   controls: {
 
     /* Grid */

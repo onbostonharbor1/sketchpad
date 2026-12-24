@@ -108,6 +108,23 @@ export const scriptInfo = {
 
   parameters: null,
 
+  help: {
+    boundaryMode: "Shape of the top and bottom edges: straight lines, or arcs bowing away from each other. Custom hook is not written yet and gives an error.",
+    arches: "How many copies of the figure sit side by side across the canvas.",
+    stepsPerArch: "How many parts each top and bottom edge is divided into. More gives more, closer stitch lines.",
+    topY: "How far down the canvas the top edge sits.",
+    bottomY: "How far down the canvas the bottom edge sits.",
+    inset: "Gap left at each side of every arch. Too large for the number of arches gives an error.",
+    arcBend: "How far the edges bulge, up at the top and down at the bottom. Used only in Arc mode.",
+    stitchEvery: "Draws a line from only every this-many-th top point. Larger is more open.",
+    stitchOffset: "Shifts which bottom point each top point joins, wrapping round at the ends, so the crossing moves or splits.",
+    showBoundaries: "Draws the top and bottom edges themselves.",
+    showSamples: "Puts a dot on every point the stitches can use.",
+    stitchWidth: "Thickness of the stitch lines.",
+    boundaryWidth: "Thickness of the top and bottom edges. Seen only with Show boundaries ticked.",
+    sampleRadius: "Size of the dots. Seen only with Show samples ticked.",
+  },
+
   controls: {
 
     boundaryMode: {

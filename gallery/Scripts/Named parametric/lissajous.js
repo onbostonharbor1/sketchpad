@@ -84,6 +84,11 @@ function update(params) {
 export const scriptInfo = {
     title: "Lissajous Curve",
 
+    help: {
+      a: "How many times the curve swings across. With Up waves it sets the figure.",
+      b: "How many times the curve swings up and down. Large numbers give a tight weave.",
+      delta: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",
+    },
     controls: {
         a:                 { label: "Across waves (a)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 3 },
         b:                 { label: "Up waves (b)",   widget: "range", min: 1,   max: 10,   step: 1,    default: 2 },

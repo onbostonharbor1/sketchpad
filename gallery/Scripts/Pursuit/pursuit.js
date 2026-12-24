@@ -204,6 +204,11 @@ export const scriptInfo = {
 
   title: "Pursuit Curves in Polygon",
 
+  help: {
+    iterations: "How many polygons are drawn, each a little turned and smaller than the last.",
+    step: "How far each corner moves toward its neighbour between polygons. Larger twists in faster.",
+    direction: "Whether the corners chase clockwise or anticlockwise, which sets which way the spiral twists.",
+  },
   controls: {
     sides:      { widget: "macro", type: "count", label: "Sides", min: 3, default: 5 },
     iterations: { label: "Iterations", widget: "range",  min: 10,   max: 2000, step: 10,   default: 200 },

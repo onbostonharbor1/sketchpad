@@ -68,6 +68,8 @@ export const scriptInfo = {
      - use widget (not type)
   ------------------------------------------------------------ */
   help: {
+    turns: "How long the pen keeps going. Too few leaves the figure unfinished.",
+    step: "The distance between drawn points. Small is smooth; large shows straight edges.",
     R: "The fixed circle. R / r sets the number of points: a whole number closes after one turn; a fraction needs more turns.",
     r: "The circle that rolls round the inside of the fixed one.",
     d: "How far the pen is from the rolling circle's centre. Less than r rounds the points, equal to r makes them sharp, more than r makes loops.",

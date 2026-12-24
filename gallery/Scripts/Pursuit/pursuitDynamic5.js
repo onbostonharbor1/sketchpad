@@ -191,6 +191,14 @@ export const scriptInfo = {
 
   title: "Pursuit Polygons (Interactive)",
 
+  help: {
+    numPoints: "Number of corners in each of the four chasing polygons.",
+    dt: "Size of each step. Together with Speed it sets how far apart the polygons are drawn.",
+    speed: "How far each corner moves toward the next one at every step, together with Time step.",
+    reverseNW: "Makes the top right polygon chase the other way round, so its spiral twists the opposite way.",
+    reverseSW: "Makes the bottom left polygon chase the other way round, so its spiral twists the opposite way.",
+  },
+
   controls: {
     numPoints: { label: "Points",  widget: "range", min: 3,     max: 12,  step: 1,     default: 4 },
     steps:     { widget: "macro", type: "steps", max: 800, step: 10, default: 175 },

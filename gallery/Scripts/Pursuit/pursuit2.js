@@ -334,6 +334,16 @@ export const scriptInfo = {
 
   title: "Pursuit Curves (Rules)",
 
+  help: {
+    n: "How many chasers start on the circle, so how many corners each polygon has.",
+    dt: "How far along the gap to its target each chaser moves per step. Larger spreads the polygons farther apart.",
+    speed: "Multiplies the distance moved each step. With the speeds rule it is the middle speed.",
+    rule: "Who each point chases: the next one, the k-th one ahead, the middle of them all, or the next one with each at its own speed.",
+    k: "How many places ahead the target is, for the kth rule. It must stay below Points (n) under every rule, or the script gives an error.",
+    speedSpread: "How much the points' speeds differ from each other. Used only by the speeds rule.",
+    speedSeed: "Picks a different mix of speeds. Used only by the speeds rule.",
+  },
+
   controls: {
     n:           { label: "Points (n)",  widget: "range",  min: 3,     max: 24,   step: 1,     default: 6 },
     steps:       { widget: "macro", type: "steps", max: 8000, step: 10, default: 3000 },

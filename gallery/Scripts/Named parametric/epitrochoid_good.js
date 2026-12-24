@@ -74,6 +74,11 @@ export const scriptInfo = {
 
   parameters: null,
 
+  help: {
+    R: "The still circle. The figure is fitted to the canvas, so what matters is its size compared with r and d.",
+    r: "The circle rolling round the outside. Smaller compared with R gives more lobes.",
+    d: "How far the pen is from the rolling circle's centre. Less than r is rounded, more than r makes loops.",
+  },
   controls: {
 
     R: {

@@ -51,6 +51,12 @@ export const scriptInfo = {
     lineWidth: 1.5,
     scale: 1.0
   },
+  help: {
+    index: "Meant to pick which rose ratio is drawn. At present every picture draws the first one, 1/7.",
+    scale: "Shrinks the drawing toward the middle of the canvas. 1 is the fitted size.",
+    resolution: "How many short pieces make up the curve. Too few looks angular.",
+  },
+
   controls: {
     index: {
       widget: "thumbnailGrid",

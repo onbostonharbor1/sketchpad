@@ -68,6 +68,8 @@ export const scriptInfo = {
     freqX: "How many times the curve swings across. With Up waves it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
     freqY: "How many times the curve swings up and down. Large numbers give a tight weave.",
     phase: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",
+    resolution: "How many pieces make the curve. Low values look angular.",
+    amplitude: "Size of the figure, from its centre to its edge, in pixels.",
   },
   controls: {
 

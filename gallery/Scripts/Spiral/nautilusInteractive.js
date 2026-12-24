@@ -64,6 +64,15 @@ export const scriptInfo = {
   // --------------------------------------------------------
   // controls (kept as-is; uses rangeHeader + staticText + button)
   // --------------------------------------------------------
+  help: {
+    introText: "A note about this drawing; there is nothing to set.",
+    steps: "How many points are put along the spiral. More gives a denser shell.",
+    turns: "How many times the spiral goes round. It is always scaled to fit.",
+    b: "How fast the spiral grows each turn. Higher leaves the inner turns small and the outer one wide.",
+    skip: "How many points ahead each chord reaches. Two more sets of chords use about 0.6 and 1.5 times this.",
+    alpha: "How solid the chords are. Higher is stronger, lower is fainter.",
+    tipText: "A tip about the settings; there is nothing to set.",
+  },
   controls: {
 
     introText: {

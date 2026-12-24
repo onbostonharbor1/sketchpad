@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-24 · main · Build 583
+
+- Help on every control of the gallery scripts: hover a control's name. Settings shared by the density scripts and the ready-made controls carry their own. Written from the code, not checked one by one in the app. (97)
+
 ## 2026-12-24 · main · Build 582
 
 - Gallery scripts no longer clear the canvas themselves: every redraw (controls, buttons, handle drags, Undo) goes through one function, ui/scriptRedraw.js, which wipes it first. Lissajous (Gallery) no longer piles each new drawing on the last. (96)

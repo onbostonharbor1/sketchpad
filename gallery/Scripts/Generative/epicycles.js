@@ -130,6 +130,12 @@ function draw() {
 export const scriptInfo = {
   title: "Epicycles (Fourier synthesis)",
 
+  help: {
+    seed: "Each number gives a different random set of circles, so a different curve. The same number repeats it.",
+    circles: "How many turning circles are added together. More makes a busier curve.",
+    largest: "The fastest a circle may turn. Higher allows tighter, more frequent wiggles.",
+    falloff: "How much smaller the fast circles are. At 0 all are the same size; higher gives a calmer curve.",
+  },
   controls: {
     seed:    { label: "Seed",          widget: "range", min: 1,   max: 9999, step: 1,    default: 3 },
     circles: { label: "Circles",       widget: "range", min: 1,   max: 30,   step: 1,    default: 5 },

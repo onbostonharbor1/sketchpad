@@ -136,6 +136,15 @@ export const scriptInfo = {
   help: {
     a: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",
     b: "The second Lissajous frequency. The other curves mostly use only A.",
+    shape: "Which curve is filtered.",
+    phase: "Slides a Lissajous's across swing against its up swing. The other curves ignore it.",
+    ripple: "Height of a wave added round the curve, as a fraction of its size. 0 is none.",
+    rippleAt: "How many waves of ripple go round the curve. No effect when Ripple size is 0.",
+    noise: "Adds random jitter to the curve, giving it fine roughness. 0 is none.",
+    kind: "What is kept: the broad shape (low), only the fine detail (high), or a band between From and To.",
+    from: "Lowest harmonic kept, for High-pass and Band-pass. Raising it drops more of the coarse shape.",
+    to: "Highest harmonic kept, for Low-pass and Band-pass. Raising it brings back finer detail.",
+    showSource: "Draws the unfiltered curve in grey behind the result. Low-pass only.",
   },
   controls: {
     shape:    { label: "Curve",  widget: "select", options: CURVE_CHOICES },

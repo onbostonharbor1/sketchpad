@@ -56,6 +56,11 @@ export const scriptInfo = {
     showGuide: false
   },
 
+  help: {
+    trim: "How far along each edge the stitching reaches before it stops short of the next corner.",
+    showGuide: "Draws the grey outline of the shape the corners come from.",
+  },
+
   controls: {
 
     sides: { widget: "macro", type: "count", label: "Sides (2 = single corner)", min: 2 },

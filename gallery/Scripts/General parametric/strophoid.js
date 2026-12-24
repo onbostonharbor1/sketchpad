@@ -191,6 +191,15 @@ export const scriptInfo = {
 
   /* Controls are OBJECT-KEYED. */
   help: {
+    stitchEvery: "Draws a stitch from only every Nth point, so a higher number gives a more open weave.",
+    stitchOffset: "Moves the far end of every stitch this many points along, which changes the pattern.",
+    stitchWidth: "How thick the stitches are.",
+    showAxes: "Draws a level and an upright line through the middle.",
+    axisWidth: "How thick those two lines are, when Show axes is ticked.",
+    showNode: "Puts a dot where the curve crosses itself, in the middle.",
+    nodeRadius: "How big that dot is, when Show node is ticked.",
+    showOutline: "Draws the curve itself over the stitching.",
+    outlineWidth: "How thick the outline is, when Show outline is ticked.",
     a: "Makes the curve bigger or smaller, nothing else.",
     tMinDeg: "Where the drawn part of the arms starts.",
     tMaxDeg: "Where the drawn part of the arms ends.",

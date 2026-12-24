@@ -197,6 +197,15 @@ export const scriptInfo = {
 
   title: "Curve Stitch Oval Band",
 
+  help: {
+    phase: "Twists the inner oval's end of each line round, which changes where the lines cross.",
+    skewAmp: "Makes the twist uneven, bunching the lines in some places and spreading them in others.",
+    innerScale: "The size of the inner oval compared with the outer. Higher makes a narrower band.",
+    rx: "How far the outer oval reaches across (before any rotation).",
+    ry: "How far the outer oval reaches up and down (before any rotation).",
+    lines: "How many lines are drawn between the two ovals.",
+    fadeEdges: "Makes the lines fainter near where the loop starts and ends, so the band is strongest halfway round.",
+  },
   controls: {
     phase:       { label: "Phase (°)",       widget: "range", unit: "radians", min: 0,    max: 360, step: 1, default: 2.35 },
     skewAmp:     { label: "Skew Amp",    widget: "range", min: 0,    max: 1.5,  step: 0.01, default: 0.38 },

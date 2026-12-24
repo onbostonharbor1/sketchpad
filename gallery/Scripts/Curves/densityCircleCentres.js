@@ -102,6 +102,11 @@ function draw() {
 export const scriptInfo = {
   title: "Density Two Circles, Centres (Fig 7c)",
 
+  help: {
+    radius: "How big both circles are, as a fraction of the full size.",
+    offsetX: "How far circle B's centre is to the right of A's. Negative puts it to the left.",
+    offsetY: "How far circle B's centre is above A's. Negative puts it below.",
+  },
   controls: {
     radius:  { label: "Radius of both circles", widget: "range", min: 0.1, max: 1, step: 0.01 },
     offsetX: { label: "Centres apart, across", widget: "range", min: -1, max: 1, step: 0.01 },

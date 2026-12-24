@@ -35,6 +35,11 @@ export const scriptInfo = {
     ]
   },
 
+  help: {
+    shift: "Moves each thread's end on the second curve this many nails along, which changes how the threads lean.",
+    reverse: "Counts the second curve's nails from the other end, so the threads join opposite ends.",
+    curves: "Shows the two curves the nails are on.",
+  },
   controls: {
     steps:     { widget: "macro", type: "steps", min: 2 },
     shift:     { widget: "range", label: "Shift", min: -40, max: 40, step: 1 },

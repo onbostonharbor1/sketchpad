@@ -58,6 +58,32 @@ export const scriptInfo = {
   // --------------------------------------------------------
   // controls (as provided)
   // --------------------------------------------------------
+  help: {
+    translateXFrac: "Slides the whole shell left or right, as a fraction of the canvas width.",
+    translateYFrac: "Slides the whole shell up or down, as a fraction of the canvas height.",
+    cx: "Nudges the centre of the spiral left or right, in pixels, on top of Translate X.",
+    cy: "Nudges the centre of the spiral up or down, in pixels, on top of Translate Y.",
+    turns: "How many times the spiral goes round. More turns reach much farther out.",
+    startRadius: "How far from the centre the spiral starts. It scales the whole shell.",
+    tightness: "How fast the spiral grows outward. Higher opens it quickly; low keeps the coils close.",
+    drawSpiral: "Shows or hides the spiral line itself.",
+    spiralWidth: "Thickness of the spiral line.",
+    spiralColor: "Colour of the spiral line, typed as a name or a code such as #222.",
+    fillShell: "Lays a broad band of colour along the spiral, behind everything else.",
+    shellThickness: "How wide that band is. Used with Fill Shell.",
+    shellColor: "Colour of the band, typed as a name or code. Used with Fill Shell.",
+    ribs: "Shows or hides the curved ribs that join one point of the spiral to another farther along.",
+    interval: "How far along the spiral each rib reaches. Larger makes longer ribs.",
+    ribEvery: "Starts a rib at every point (1), every second point, and so on. Higher gives fewer ribs.",
+    ribAlpha: "Meant to set how see-through the ribs are. With an ordinary colour such as #2c3e50 it currently has no effect.",
+    ribWidth: "Thickness of the rib lines.",
+    ribColor: "Colour of the ribs, typed as a name or code.",
+    chambers: "Shows or hides the chamber marks: short, heavier arcs spaced along the spiral.",
+    chamberGrowth: "How much farther out each mark is than the one before. Higher spreads them apart.",
+    maxChambers: "The most chamber marks drawn, counting from the centre.",
+    chamberWidth: "Thickness of the chamber marks.",
+    chamberColor: "Colour of the chamber marks, typed as a name or code.",
+  },
   controls: {
 
     translateXFrac: { label: "Translate X", widget: "range", min: 0.0, max: 1.0, step: 0.01, default: 0.48 },

@@ -136,6 +136,12 @@ export const scriptInfo = {
     lissA: "Stretches the figure across. It does not change its shape.",
     lissB: "Stretches the figure up and down. It does not change its shape.",
     roseK: "r = cos(k t): an odd k gives k petals, an even k gives 2k.",
+    curveType: "Draws a rose or a Lissajous figure.",
+    dotRadius: "Size of the crossing dots. Used with Show intersections.",
+    maxIntersections: "Stops marking crossings after this many. Used with Show intersections.",
+    minSegGap: "Ignores crossings between pieces this close together along the curve. Used with Show intersections.",
+    maxSegSpan: "Only looks for crossings between pieces no farther apart than this along the curve. Low values miss some but run faster.",
+    roseAmplitude: "Size of the rose: the length of its petals. Rose only.",
   },
   controls: {
 

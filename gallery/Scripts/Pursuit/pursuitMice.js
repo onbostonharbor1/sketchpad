@@ -187,6 +187,13 @@ export const scriptInfo = {
 
   title: "Mice Pursuit (Curve Stitch)",
 
+  help: {
+    nMice: "How many mice, one at each corner of the starting polygon, each chasing the next.",
+    sideLength: "Length of each side of the starting polygon.",
+    iterations: "How many moves the mice make; each one adds another polygon further in.",
+    tStep: "How far each mouse moves at a time. Larger spaces the polygons further apart.",
+    scale: "Enlarges or shrinks the whole figure.",
+  },
   controls: {
 
     nMice: {

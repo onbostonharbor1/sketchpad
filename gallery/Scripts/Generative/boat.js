@@ -40,6 +40,13 @@ export const scriptInfo = {
     gamma: 1.0               // 0.9..1.2 typical; 1.0 = none
   },
 
+  help: {
+    N: "How many lines are drawn. More gives a denser picture.",
+    margin: "Blank border round the picture, in pixels. Larger makes it smaller.",
+    fit: "contain keeps the whole picture inside the canvas; cover enlarges it to fill the canvas, which may cut off edges.",
+    gamma: "Above 1 draws the picture's detail toward the horizontal middle line; below 1 pushes it toward the top and bottom.",
+  },
+
   controls: {
     N: {
       widget: "range",

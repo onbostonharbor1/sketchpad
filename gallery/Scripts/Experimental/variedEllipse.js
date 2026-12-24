@@ -39,6 +39,18 @@ export const scriptInfo = {
   parameters: null,
   elements: null,
 
+  help: {
+    withinCirc: "How the chords go round: Start-End stops where it began, Full goes all the way with a dot on each point, and the Taper choices grow or shrink the chords at one or both ends.",
+    ellipse_a: "Half the width of the ellipse, in pixels.",
+    ellipse_b: "Half the height of the ellipse, in pixels.",
+    chordLength: "How many points ahead each chord reaches. Larger makes longer chords.",
+    variationGroup: "A heading for the settings that make the points uneven. Not a setting.",
+    spacingBias: "Bunches the points toward one end of the loop: above 0 just after the start, below 0 just before it. Below -0.25 changes nothing more.",
+    jitter: "How far, in pixels, each point may be knocked out of place.",
+    jitterMode: "Which way Jitter amount moves points: in and out (radial), along the edge (tangent) or any way (xy).",
+    styleGroup: "A heading for the colour and line settings. Not a setting.",
+  },
+
   controls: {
     withinCirc: {
       label: "Mode",

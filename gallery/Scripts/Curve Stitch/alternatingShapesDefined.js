@@ -43,6 +43,24 @@ export const scriptInfo = {
 
   // "range" is a slider, "select" a drop-down list, "macro" a ready-made
   // control. Each control writes into the params entry of the same name.
+  help: {
+    cols: "How many cells across. A new number lays the grid out afresh, so dragged tips are lost.",
+    rows: "How many cells down. A new number lays the grid out afresh, so dragged tips are lost.",
+    width: "Width of each cell. Dragged tips keep their places in proportion.",
+    height: "Height of each cell. Dragged tips keep their places in proportion.",
+    scale: "Grows or shrinks the whole grid from its top left corner.",
+    alternate: "How the two shapes take turns: like a chequerboard, by whole rows, by whole columns, or first shape only.",
+    aKind: "Which figure the first shape is: star, circle, petals or diamond.",
+    aSteps: "Fineness of the first shape: stitches per corner for star and petals, points round a circle, stitches per side for diamond.",
+    aSkip: "Circle only. Each point of the first shape is joined to the one this many further round.",
+    aSize: "At 1 the first shape reaches the cell's tips. Less pulls it in toward the centre; more pushes it beyond.",
+    aLine: "Thickness of the first shape's lines.",
+    bKind: "Which figure the second shape is: star, circle, petals or diamond.",
+    bSteps: "Fineness of the second shape: stitches per corner for star and petals, points round a circle, stitches per side for diamond.",
+    bSkip: "Circle only. Each point of the second shape is joined to the one this many further round.",
+    bSize: "At 1 the second shape reaches the cell's tips. Less pulls it in toward the centre; more pushes it beyond.",
+    bLine: "Thickness of the second shape's lines.",
+  },
   controls: {
     cols:      { widget: "range", label: "Columns",       min: 1,   max: 10,  step: 1 },
     rows:      { widget: "range", label: "Rows",          min: 1,   max: 10,  step: 1 },

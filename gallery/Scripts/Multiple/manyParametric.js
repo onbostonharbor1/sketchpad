@@ -70,6 +70,9 @@ export const scriptInfo = {
   },
 
   help: {
+    preset: "Which figure is drawn. 5a and 5c are straight chords; the rest are density pictures. Multiplier only affects 5a to 5d.",
+    showGuide: "Draws a faint cross through the middle. Seen only on 5a and 5c; density pictures cover it.",
+    invert: "Swaps a density picture between light on black (off) and dark on white (on). No effect on 5a and 5c.",
     N: "How many chords are drawn round the curve.",
     k: "Chord i runs from point i to point k times i; each k gives a different envelope.",
     samples: "Random points in the density picture. More is smoother and slower.",

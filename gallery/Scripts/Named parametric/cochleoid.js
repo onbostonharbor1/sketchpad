@@ -47,6 +47,12 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    scale: "Makes the spiral bigger or smaller.",
+    decayRate: "Divides the size: higher makes the whole curve smaller, without changing its shape.",
+    thetaMaxPi: "How far the curve is followed. More adds more, ever smaller loops toward the middle.",
+    thetaStep: "The angle between drawn points. Small is smooth; large shows straight edges.",
+  },
   controls: {
 
     scale: {

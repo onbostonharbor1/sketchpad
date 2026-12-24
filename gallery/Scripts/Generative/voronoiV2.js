@@ -178,6 +178,19 @@ function draw() {
 export const scriptInfo = {
   title: "Spiralize Voronoi",
 
+  help: {
+    numSites: "How many cells the canvas is cut into.",
+    seed: "Picks a different random scatter. The same number always gives the same picture.",
+    evenness: "0 is a plain random scatter; higher makes the cells more alike in size.",
+    depth: "How many shrinking copies are drawn inside each cell.",
+    r: "Degrees of turn from one copy to the next, to start with.",
+    s: "Extra turn added with each new copy, so the twist gets faster or slower going inward.",
+    f: "Size of each copy compared with the one before. Lower closes in on the centre quickly.",
+    t: "Thickness of the copies' lines.",
+    showCellOutlines: "Draws the edge of every cell on top.",
+    outlineWidth: "Thickness of the cell edges. Used with Show cell outlines.",
+    showSites: "Marks each cell's starting point with a dot.",
+  },
   controls: {
     numSites: { label: "Sites",         widget: "range", min: 5,    max: 200,  step: 1,     default: 50 },
     seed:     { label: "Seed",          widget: "range", min: 1,    max: 9999, step: 1,     default: 1 },

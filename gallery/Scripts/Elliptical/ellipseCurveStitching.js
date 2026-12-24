@@ -63,6 +63,18 @@ export const scriptInfo = {
   // --------------------------------------------------------
   // controls (as close as possible to drawRegistry)
   // --------------------------------------------------------
+  help: {
+    infoText: "Notes about curve stitching on an ellipse. Not a setting.",
+    n: "How many points are spaced round the ellipse. Each one starts a stitch line.",
+    points: "Puts a dot on each point round the ellipse.",
+    animate: "Keeps the stitching moving.",
+    rotationSpeed: "How fast the points slide round the ellipse while Animate is on.",
+    skipSpeed: "Meant to make the skip climb while Animate is on. Because of rounding it usually has no effect unless the screen is drawing slowly.",
+    cx: "Moves the drawing left or right of the canvas centre.",
+    cy: "Moves the drawing up or down from the canvas centre.",
+    paddingFrac: "Blank border round the ellipse, as a fraction of the canvas. Larger makes the ellipse smaller.",
+  },
+
   controls: {
 
     infoText: {

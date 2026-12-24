@@ -57,6 +57,17 @@ export const scriptInfo = {
     }
   },
 
+  help: {
+    n: "Top of the fraction n / d that shapes the rose. It changes the number and form of the petals.",
+    d: "Bottom of that fraction. It changes how the petals overlap.",
+    maurer: "Degrees jumped round the rose from one point to the next. Small changes give very different webs.",
+    gg: "Pushes every point outward from the rose by this much, which opens up the middle.",
+    drawMaurer: "Shows or hides the web of straight lines.",
+    colorize: "Draws the web in rainbow colours instead of the Maurer Color.",
+    drawRose: "Draws the smooth rose curve as well, in the Rose Color.",
+    showDots: "Puts a dot at each point of the web, where a nail would go. Needs Draw Maurer.",
+    scale: "Zooms the whole picture in or out about the centre.",
+  },
   controls: {
     n: { widget: "range", label: "Petal Count (n)", min: 0, max: 20, step: 0.01 },
     d: { widget: "range", label: "Overlapping (d)", min: 0.1, max: 30, step: 0.01 },

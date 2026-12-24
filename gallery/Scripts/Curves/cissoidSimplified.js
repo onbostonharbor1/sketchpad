@@ -26,6 +26,16 @@ export const scriptInfo = {
     points: []
   },
 
+  help: {
+    effect: "How the copies are arranged. Offset Curve and Contracting Fan currently draw the same ring of copies.",
+    colorMode: "One colour for everything, or a rainbow running through the copies.",
+    offsetStep: "Parallel Offset only. Distance between neighbouring curves.",
+    bound: "Cuts off anything outside an invisible square around the centre point.",
+    arcRange: "Angle over which the copies are spread. Not used by Parallel Offset.",
+    globalRotation: "Turns the whole arrangement.",
+    numCurves: "How many copies of the curve are drawn.",
+    scale: "Size of each curve.",
+  },
   controls: {
     effect: {
       label: "Effect",

@@ -51,6 +51,14 @@ export const scriptInfo = {
     lineWidth: 1
   },
 
+  help: {
+    petals: "How many petals are set round the centre.",
+    curvature: "How wide and rounded the petals are. At 0 they are flat lines.",
+    cpScale: "Also widens or narrows the petals, multiplying the effect of Curvature.",
+    segMode: "What the Segments slider counts: pieces per side, per petal or round the outline, or how fine an automatic fit is.",
+    segments: "Higher gives smoother petals. In adaptive mode it sets how closely the curve is followed.",
+    debugPoints: "Shows a faint dot at each point the outline is drawn through.",
+  },
   controls: {
 
     petals: {

@@ -50,6 +50,19 @@ export const scriptInfo = {
     showIntersections: false
   },
 
+  help: {
+    A1: "How wide the first circling pendulum swings.",
+    f1: "How fast the first pendulum goes round. A negative number turns it the other way.",
+    p1: "Where on its circle the first pendulum starts.",
+    d1: "How quickly the first swing dies away, pulling its circle inward.",
+    A2: "How wide the second circling pendulum swings.",
+    f2: "How fast the second pendulum goes round. Its ratio to Freq 1 sets how many petals or loops appear.",
+    p2: "Where on its circle the second pendulum starts.",
+    d2: "How quickly the second swing dies away.",
+    duration: "How long the pen keeps drawing.",
+    step: "The time between drawn points. Small gives smooth curves; large gives straight-edged ones.",
+    scale: "Makes the whole drawing bigger or smaller.",
+  },
   controls: {
     A1: { widget: "range", label: "Amp 1", min: 10, max: 200, step: 1 },
     f1: { widget: "range", label: "Freq 1", min: -10, max: 10, step: 0.01 },

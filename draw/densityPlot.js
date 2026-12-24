@@ -284,13 +284,13 @@ export function paintDensity(ctx, counts, width, height, palette, exposure, gamm
 ------------------------------------------------------------ */
 export function densityControls() {
   return {
-    k:        { label: "k", widget: "range", min: -6, max: 6, step: 0.01 },
-    size:     { label: "Size", widget: "range", min: 0.3, max: 1, step: 0.01 },
-    samples:  { label: "Samples (millions)", widget: "range", min: 0.5, max: 40, step: 0.5 },
-    exposure: { label: "Exposure", widget: "range", min: 0.1, max: 6, step: 0.1 },
-    gamma:    { label: "Gamma",    widget: "range", min: 0.3, max: 2.5, step: 0.05 },
-    palette:  { label: "Palette",  widget: "select", options: PALETTE_OPTIONS },
-    showCurve: { label: "Show the curve", widget: "checkbox" }
+    k:        { label: "k", widget: "range", min: -6, max: 6, step: 0.01, help: "The second end of each line is at k times the angle of the first. A whole number gives a smooth edge, a fraction a sharp one." },
+    size:     { label: "Size", widget: "range", min: 0.3, max: 1, step: 0.01, help: "How much of the canvas the curve fills." },
+    samples:  { label: "Samples (millions)", widget: "range", min: 0.5, max: 40, step: 0.5, help: "How many points are scattered, in millions. More is smoother and slower." },
+    exposure: { label: "Exposure", widget: "range", min: 0.1, max: 6, step: 0.1, help: "How bright the picture is: higher brings up the faint parts." },
+    gamma:    { label: "Gamma",    widget: "range", min: 0.3, max: 2.5, step: 0.05, help: "Shifts the middle tones without moving black or full brightness." },
+    palette:  { label: "Palette",  widget: "select", options: PALETTE_OPTIONS, help: "The colours used, from empty to most crowded." },
+    showCurve: { label: "Show the curve", widget: "checkbox", help: "Draws the curve itself over the density picture." }
   };
 } // end densityControls
 

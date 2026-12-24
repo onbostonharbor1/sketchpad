@@ -34,6 +34,18 @@ export const scriptInfo = {
     points: []
   },
 
+  help: {
+    symmetryMode: "How each copy differs: Translate just steps them along, Rotate turns each one a further 20 degrees, Reflect flips every other one.",
+    sizeVariation: "Bias makes each copy bigger than the one before, by an amount set with Spacing Bias.",
+    offsetMode: "Normal Offset pushes each point sideways from its line to the curve's starting point, which changes the shape.",
+    offsetAmount: "How far the points are pushed. Only with Offset Mode set to Normal Offset.",
+    numCurves: "How many copies of the curve are drawn.",
+    spacing: "Distance between one copy and the next.",
+    spacingBias: "Draws later copies closer together. With Size Variation on Bias it also makes them grow.",
+    scale: "Overall size of the curve.",
+    loopSize: "Another size multiplier: it enlarges or shrinks the curve along with Scale.",
+    bound: "Cuts the curves off at the edge of an invisible square around the starting point. Larger shows longer arms.",
+  },
   controls: {
     symmetryMode: {
       label: "Symmetry",

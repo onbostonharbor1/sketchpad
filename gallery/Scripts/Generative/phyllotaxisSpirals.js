@@ -27,6 +27,15 @@ export const scriptInfo = {
     alpha: 0.5
   },
 
+  help: {
+    dotCount: "How many seeds are placed. More makes a bigger head.",
+    pointsPerRing: "Sets the angle between one seed and the next (360 divided by this). Tiny changes rearrange the spiral arms.",
+    spacing: "How far apart the seeds are, which sets the overall size.",
+    offset: "Each seed is joined to the one this many before it. Used with Show Spiral Lines.",
+    dotSize: "Size of the dots; 0 hides them.",
+    showDots: "Shows or hides the seed dots.",
+    showLines: "Shows or hides the lines joining seeds.",
+  },
   controls: {
     dotCount: { widget: "range", label: "Seed Count", min: 10, max: 2000, step: 10 },
     pointsPerRing: { widget: "range", label: "Points Per Ring", min: 1, max: 200, step: 0.1 },

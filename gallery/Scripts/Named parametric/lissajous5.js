@@ -116,6 +116,12 @@ export const scriptInfo = {
 
   /* Controls are OBJECT-KEYED. */
   help: {
+    curveType: "Draws a rose or a Lissajous curve. Each uses only its own settings below.",
+    thetaMaxTurns: "How many full turns are drawn. Extra turns mostly go over the same path, with the points spread further apart.",
+    tol: "How close two points of the curve must be to be marked as a crossing. Used with Show intersections.",
+    markerRadius: "How big the crossing dots are, with Show intersections on.",
+    roseA: "How long the rose's petals are. Rose only.",
+    roseUseSine: "Builds the rose from sine instead of cosine, which turns it. Rose only.",
     lissAFreq: "How many times the curve swings across. With Up waves it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
     lissBFreq: "How many times the curve swings up and down. Large numbers give a tight weave.",
     lissDelta: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",

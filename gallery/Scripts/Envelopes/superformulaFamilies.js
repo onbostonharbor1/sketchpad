@@ -26,6 +26,15 @@ export const scriptInfo = {
     showPoints: false
   },
 
+  help: {
+    preset: "Picks a ready-made shape and sets the four numbers below. It changes to Custom when you move one of them.",
+    m: "How many corners or lobes round the shape. Fractions leave a mismatch where the outline joins up.",
+    n1: "Raise it and the outline gets closer to a circle; lower it and the bulges and dips get more extreme.",
+    n2: "Shapes one half of each wave. Below 2 the sides pinch in, above 2 they bulge out.",
+    n3: "Shapes the other half of each wave. Making it differ from n2 makes the corners uneven.",
+    scale: "Makes the whole shape larger or smaller.",
+    showPoints: "Not used by this script.",
+  },
   controls: {
     // Moved back into the declarative flow for reliability
     preset: {

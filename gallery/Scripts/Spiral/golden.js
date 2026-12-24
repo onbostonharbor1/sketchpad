@@ -59,6 +59,11 @@ export const scriptInfo = {
 
   },
 
+  help: {
+    scale: "Enlarges the spiral. Its outer turns can run off the canvas.",
+    segments: "How many short pieces are drawn. Each one carries the spiral further out.",
+  },
+
   controls: {
 
     scale: {

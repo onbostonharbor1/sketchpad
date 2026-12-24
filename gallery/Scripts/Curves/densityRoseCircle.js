@@ -95,6 +95,11 @@ function draw() {
 export const scriptInfo = {
   title: "Density Rose and Circle (Fig 8a)",
 
+  help: {
+    petals: "Sets the rose's petals: an odd number gives that many, an even number twice as many.",
+    radiusB: "Size of the circle that the other end of each line lands on, compared with the rose.",
+  },
+
   controls: {
     petals:  { label: "Petals factor", widget: "range", min: 1, max: 12, step: 1 },
     radiusB: { label: "Radius of the circle", widget: "range", min: 0.1, max: 1, step: 0.01 },

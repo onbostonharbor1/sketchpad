@@ -119,6 +119,12 @@ export const scriptInfo = {
   help: {
     a: "Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon's inner loop; how square the Superellipse is. Cardioid ignores it.",
     b: "The second Lissajous frequency. The other curves mostly use only A.",
+    shape: "Which curve is taken apart into harmonics.",
+    phase: "Slides a Lissajous's across swing against its up swing. The other curves ignore it.",
+    ripple: "Height of a wave added round the curve, as a fraction of its size. 0 is none.",
+    rippleAt: "How many waves of ripple go round the curve. No effect when Ripple size is 0.",
+    noise: "Adds random jitter to the curve, giving it fine roughness. 0 is none.",
+    shown: "How far the bar chart reaches on each side of 0. Higher shows finer detail with the bars closer together.",
   },
   controls: {
     shape:    { label: "Curve",  widget: "select", options: CURVE_CHOICES },
