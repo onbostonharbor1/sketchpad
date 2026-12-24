@@ -749,13 +749,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/draw/drawCommands.js
 
 - `openRegistryKey` (line 37): the registry key of the object open in Draw, or null.
-- `panelMenuContext` (line 56): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
-- `wireDrawCommandsButton` (line 68): the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js).
-- `editDrawObjectManifest` (line 121): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
-- `setDrawCaption` (line 162): Builds the full caption bar for a draw object tab.
-- `getDrawCaptionMenuItems` (line 194): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
-- `clearDrawCaption` (line 282): empties the caption bar.
-- `setDrawAction` (line 294): No-op placeholder -- parameter controls are injected directly by the draw object's own init()/render().
+- `panelMenuContext` (line 57): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
+- `wireDrawCommandsButton` (line 69): the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js).
+- `editDrawObjectManifest` (line 122): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
+- `setDrawCaption` (line 163): Builds the full caption bar for a draw object tab.
+- `getDrawCaptionMenuItems` (line 195): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
+- `clearDrawCaption` (line 283): empties the caption bar.
+- `setDrawAction` (line 297): the Undo and Redo keys for the open object; none on Categories.
 
 ## ui/draw/drawExport.js
 
@@ -1332,14 +1332,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figures.js
 
-- `initFiguresTab` (line 137): Called every time the Figures tab is shown.
-- `buildEditorRegions` (line 199): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
-- `consumeLaunchIfForFigures` (line 214): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `toolKey` (line 302): one small key of the tool row, with its picture, its tooltip and the name a screen reader says.
-- `showTickBox` (line 321): one labelled tick box of the Show group.
-- `setFiguresAction` (line 334): builds the tool row, the Show group and Create Figure under the Commands button.
-- `setFiguresText` (line 395): The #text region holds the category list.
-- `setFiguresSketchpad` (line 403): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `initFiguresTab` (line 138): Called every time the Figures tab is shown.
+- `buildEditorRegions` (line 200): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
+- `consumeLaunchIfForFigures` (line 215): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `showTickBox` (line 292): one labelled tick box of the Show group.
+- `setFiguresAction` (line 305): builds the tool row, the Show group and Create Figure under the Commands button.
+- `setFiguresText` (line 363): The #text region holds the category list.
+- `setFiguresSketchpad` (line 371): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1866,6 +1865,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `markSelectedThumbnail` (line 7): thumbnails.js Thumbnail grids (draw, mark the selected one) and making a cropped canvas thumbnail.
 - `renderThumbnailGrid` (line 22): a grid of pictures in a region, each running onClick when clicked.
 - `buildCanvasThumbnailBase64` (line 67): Crops excess whitespace and scales the result to fit within w x h while MAINTAINING ASPECT RATIO.
+
+## ui/toolKeys.js
+
+- `toolKey` (line 29): one small key of the row, with its picture, its tooltip and the name a screen reader says.
+- `toolRow` (line 59): a row holding the keys.
 
 ## ui/uiUtilities.js
 

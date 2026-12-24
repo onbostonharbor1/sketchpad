@@ -601,16 +601,16 @@ body {
   outline-offset: -2px;
 }
 
-/* ---- Figures left side (ui/figures/figures.js setFiguresAction, 20 December) ----
-   Row 1: small picture keys (Insert ..., Template..., then the document keys).
-   Row 2: the Show box with its four tick boxes. */
-#figureToolRow {
+/* ---- Picture keys under Commands (ui/toolKeys.js, 20 December) and the Figures left side ----
+   A row of small keys (Figures: Insert ..., Template..., then the document keys; Draw: Undo, Redo).
+   Figures also has the Show box with its four tick boxes. */
+.tool-row {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
   margin: 6px 0 4px;
 }
-#figureToolRow .figure-tool-key {
+.tool-row .tool-key {
   position: relative;
   width: 30px;
   height: 28px;
@@ -618,8 +618,8 @@ body {
   display: inline-grid;
   place-items: center;
 }
-#figureToolRow .figure-tool-key svg { width: 18px; height: 18px; }
-#figureToolRow .figure-tool-gap { margin-right: 8px; }     /* after Template...: insert keys, then document keys */
+.tool-row .tool-key svg { width: 18px; height: 18px; }
+.tool-row .tool-gap { margin-right: 8px; }     /* after Template...: insert keys, then document keys */
 
 /* Unsaved changes: a small red dot on the Save key */
 #figureSaveKey.unsaved::after {

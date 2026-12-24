@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 548
+
+- Draw has Undo and Redo keys under Draw Commands, the same keys Figures has. None on Categories.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 547
 
 - Hover over a setting's name for what it does. Common settings carry one line with their macro (`ui/controls/builders/conventions.js`); a script or Draw object says its own in a `help` area beside `controls`, which wins. The 25 formula shapes have theirs; their header notes stay.

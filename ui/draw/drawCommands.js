@@ -44,7 +44,8 @@ import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { fileLayer } from "/ui/fileLayer.js";
 import { manifest } from "/ui/manifest.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
-import { drawUndoMenuItems } from "/ui/draw/drawUndo.js";
+import { drawUndoMenuItems, undoDraw, redoDraw } from "/ui/draw/drawUndo.js";
+import { toolKey, toolRow } from "/ui/toolKeys.js";
 import { uiState } from "/ui/uiState.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { createPngFromActiveDrawObject, createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
@@ -288,13 +289,22 @@ export function clearDrawCaption() {
 /* ============================================================
    setDrawAction()
    ------------------------------------------------------------
-   No-op placeholder -- parameter controls are injected directly
-   by the draw object's own init()/render().
+   Builds the Draw tool row under the Commands button when the
+   active subtab holds an object. (The parameter controls are put
+   into #action by the draw object's own render.)
    ============================================================ */
+/* setDrawAction: the Undo and Redo keys for the open object; none on Categories. */
 export function setDrawAction() {
-  // Parameter controls are wired by drawRunner / parameterControls.
-  // This function exists as the hook consumed by DrawTabSpec and
-  // drawNav.switchTab(); it intentionally does nothing here.
+  if (document.getElementById("drawToolRow")) return;
+  const info = uiState.draw.tabs[uiState.draw.activeSubtab];
+  const buttonDiv = document.getElementById("button");
+  if (!buttonDiv || info?.type !== "object") return;
+
+  // Each key acts on the object showing when it is pressed.
+  buttonDiv.appendChild(toolRow("drawToolRow", [
+    toolKey("drawUndoKey", "undo", "Undo", "Undo (Ctrl+Z)", () => undoDraw(uiState.draw.activeSubtab)),
+    toolKey("drawRedoKey", "redo", "Redo", "Redo (Ctrl+Y)", () => redoDraw(uiState.draw.activeSubtab))
+  ]));
 } // end setDrawAction
 
 // end drawCommands.js
