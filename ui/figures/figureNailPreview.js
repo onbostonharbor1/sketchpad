@@ -28,7 +28,7 @@
 
 import { uiState } from "/ui/uiState.js";
 import { setting } from "/ui/settings.js";
-import { nailsOf, nailBox, nailImage, saveNailImage, NAIL_COLOURS, DOTS_PER_INCH } from "./figureImage.js";
+import { nailsOf, nailBox, crowdedNails, nailImage, saveNailImage, NAIL_COLOURS, DOTS_PER_INCH } from "./figureImage.js";
 import { showNotice } from "/ui/notice.js";
 
 const RULER_INCHES = 24;       // the ruler's length, unless the drawing is set wider
@@ -134,6 +134,11 @@ function drawPreview() {
   const inchesPerFigurePixel = box.spanX > 0 ? width / box.spanX : 0;
   const left = drawingLeft();
   const drawingTop = top + margin * inchPixels;
+  // Nails closer than a nail's size at this width are ringed in red, and counted in the heading.
+  const size = setting("nailSize");
+  const crowded = inchesPerFigurePixel > 0 ? crowdedNails(state.nails, size / inchesPerFigurePixel) : new Set();
+  document.getElementById("nailPreviewCount").textContent = state.nails.length + " nails" +
+    (crowded.size ? " · " + crowded.size + " closer than " + size + " in (ringed red)" : "");
   state.nails.forEach((nail, i) => {
     const x = left + (nail.x - box.minX) * inchesPerFigurePixel * inchPixels;
     const y = drawingTop + (nail.y - box.minY) * inchesPerFigurePixel * inchPixels;
@@ -141,6 +146,12 @@ function drawPreview() {
     pen.beginPath();
     pen.arc(x, y, 1.6, 0, 2 * Math.PI);
     pen.fill();
+    if (crowded.has(i)) {
+      pen.strokeStyle = "#d00000";
+      pen.beginPath();
+      pen.arc(x, y, 4.5, 0, 2 * Math.PI);
+      pen.stroke();
+    }
   });
 
   // The drag handle, at the middle of the drawing's right edge.
@@ -270,7 +281,6 @@ export function openNailPreview(tabId) {
 
   const dialog = document.getElementById("nailPreviewDialog");
   wireDialog(dialog);
-  document.getElementById("nailPreviewCount").textContent = nails.length + " nails";
   dialog.showModal();
 
   // The canvas fills the dialog's width; its pixels match the screen.

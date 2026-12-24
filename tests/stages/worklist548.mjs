@@ -6,6 +6,7 @@
      - (59) the pencil key: press and drag draws a Line; an end on a handle is welded
      - (62) Sweep in Figures leaves the figure as it was until a picture is clicked; a click is one undo step
      - (63) Random: pictures with several settings at once, the figure still unchanged
+     - (65) the Nails preview counts nails closer than a nail at the chosen width
      - Use in figure starts a figure holding the object with its settings
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
@@ -122,4 +123,18 @@ export async function run({ page, problems }) {
   await page.locator("#figureUndoKey").click();
   await page.waitForTimeout(500);
   if (await state() !== was) say("one Undo did not put the swept layer back: " + was + " -> " + await state());
+
+  // The Nails preview: at half an inch wide the polygon's nails crowd; at 40 inches they do not.
+  await page.locator("#figureNailsKey").click();
+  await page.waitForTimeout(800);
+  const heading = async (width) => {
+    await page.locator("#nailPreviewWidth").fill(String(width));
+    await page.locator("#nailPreviewWidth").dispatchEvent("change");
+    await page.waitForTimeout(300);
+    return page.locator("#nailPreviewCount").textContent();
+  };
+  const narrow = await heading(0.5), wide = await heading(40);
+  if (!/ \d+ closer than 0\.125 in/.test(narrow)) say("crowded nails are not reported: " + narrow);
+  if (/closer/.test(wide)) say("nails far apart are reported as close: " + wide);
+  await page.locator("#nailPreviewClose").click();
 } // end run

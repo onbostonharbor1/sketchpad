@@ -135,6 +135,8 @@ export const SETTINGS = [
   { group: "Print Image", items: [
     { key: "imageSize", help: "Save image for Snagit: the picture's longer side, in pixels.",
       label: "Picture size (longer side)", kind: "number", default: 4000, min: 500, max: 12000, step: 100, unit: "px" },
+    { key: "nailSize", help: "The width of a nail's head. The Nails preview rings, in red, nails whose centres are closer than this at the chosen width.",
+      label: "Nail size", kind: "number", default: 0.125, min: 0.02, max: 1, step: 0.005, unit: "in" },
     { key: "imageMargin", help: "Save image for Snagit: the white margin round the nails.",
       label: "Margin", kind: "number", default: 120, min: 0, max: 1000, step: 10, unit: "px" },
     { key: "crosshairArm", help: "Save image for Snagit: half the width of each nail's crosshair.",

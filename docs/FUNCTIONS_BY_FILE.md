@@ -980,13 +980,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `includedLayers` (line 70): The layers whose nails go into the image, by index.
 - `groupBySpot` (line 81): Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group.
 - `nailsOf` (line 100): { source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".
-- `nailBox` (line 126): the box round a list of points, { minX, minY, maxX, maxY, spanX, spanY }.
-- `nailImage` (line 150): The nails drawn on a new canvas (not the page's).
-- `templateSegments` (line 212): every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8).
-- `collect` (line 215): a nested template uses the same composed canvas coordinates as the nails.
-- `crc32` (line 255): the checksum PNG chunks carry.
-- `withDotsPerInch` (line 266): the PNG's bytes with a pHYs chunk saying dotsPerInch.
-- `saveNailImage` (line 288): downloads the picture as <figure name>.png.
+- `crowdedNails` (line 127): the places in the list of the nails that have another within `limit` (the same units as the nails).
+- `nailBox` (line 148): the box round a list of points, { minX, minY, maxX, maxY, spanX, spanY }.
+- `nailImage` (line 172): The nails drawn on a new canvas (not the page's).
+- `templateSegments` (line 234): every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8).
+- `collect` (line 237): a nested template uses the same composed canvas coordinates as the nails.
+- `crc32` (line 277): the checksum PNG chunks carry.
+- `withDotsPerInch` (line 288): the PNG's bytes with a pHYs chunk saying dotsPerInch.
+- `saveNailImage` (line 310): downloads the picture as <figure name>.png.
 
 ## ui/figures/figureInsertFigure.js
 
@@ -1085,11 +1086,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `drawingLeft` (line 77): the preview x of the leftmost nail, which is also the ruler's 0: the width is measured from the leftmost nail to the rightmost.
 - `drawRuler` (line 84): the ruler band: a line with a tick every quarter inch, longer at the half and the inch, and the inch numbers (every inch, or every second inch when they woul...
 - `drawPreview` (line 113): the ruler, the outline of the saved picture, the nails as dots and the drag handle, at the width now chosen.
-- `setWidth` (line 161): a new width, from typing or dragging.
-- `canvasPoint` (line 173): where a pointer event falls on the preview canvas, in canvas pixels.
-- `saveAtWidth` (line 184): makes the picture at the chosen width at 300 dots per inch and downloads it.
-- `wireDialog` (line 204): the dialog's buttons, width field and drag handle, wired once.
-- `openNailPreview` (line 243): collects the figure's nails and shows them under the ruler.
+- `setWidth` (line 172): a new width, from typing or dragging.
+- `canvasPoint` (line 184): where a pointer event falls on the preview canvas, in canvas pixels.
+- `saveAtWidth` (line 195): makes the picture at the chosen width at 300 dots per inch and downloads it.
+- `wireDialog` (line 215): the dialog's buttons, width field and drag handle, wired once.
+- `openNailPreview` (line 254): collects the figure's nails and shows them under the ruler.
 
 ## ui/figures/figureNails.js
 
@@ -1830,15 +1831,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/settings.js
 
-- `applyObjectDefaults` (line 178): a new object's parameters with the "New objects" settings that are set laid over them.
-- `setting` (line 191): the value now: the file's if it has one, else the default.
-- `applyOne` (line 200): copies a setting into the object that uses it, if it has an apply.
-- `loadSettings` (line 209): reads utilities/settings.json (Node service) into uiState.settings and applies them.
-- `changeSetting` (line 237): one setting set, the file written, applied at once.
-- `resetSetting` (line 246): back to the default; the setting leaves the file.
-- `saveMacro` (line 255): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
-- `writeFile` (line 267): the changed settings, grouped as on the page, to utilities/settings.json.
-- `flatten` (line 290): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
+- `applyObjectDefaults` (line 180): a new object's parameters with the "New objects" settings that are set laid over them.
+- `setting` (line 193): the value now: the file's if it has one, else the default.
+- `applyOne` (line 202): copies a setting into the object that uses it, if it has an apply.
+- `loadSettings` (line 211): reads utilities/settings.json (Node service) into uiState.settings and applies them.
+- `changeSetting` (line 239): one setting set, the file written, applied at once.
+- `resetSetting` (line 248): back to the default; the setting leaves the file.
+- `saveMacro` (line 257): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
+- `writeFile` (line 269): the changed settings, grouped as on the page, to utilities/settings.json.
+- `flatten` (line 292): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
 
 ## ui/thumbnailAuto.js
 

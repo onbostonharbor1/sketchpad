@@ -122,6 +122,28 @@ export function nailsOf(tabState, { fresh = true } = {}) {
 } // end nailsOf
 
 
+/* crowdedNails: the places in the list of the nails that have another within `limit` (the same units as the
+   nails). The nails are sorted into squares of that size, so only neighbouring squares are compared. */
+export function crowdedNails(nails, limit) {
+  const squares = new Map();                      // "column,row" -> [places in nails]
+  const crowded = new Set();
+  nails.forEach((nail, i) => {
+    const column = Math.floor(nail.x / limit), row = Math.floor(nail.y / limit);
+    for (let c = column - 1; c <= column + 1; c++) {
+      for (let r = row - 1; r <= row + 1; r++) {
+        for (const j of squares.get(c + "," + r) || []) {
+          if (Math.hypot(nail.x - nails[j].x, nail.y - nails[j].y) < limit) { crowded.add(i); crowded.add(j); }
+        }
+      }
+    }
+    const key = column + "," + row;
+    if (!squares.has(key)) squares.set(key, []);
+    squares.get(key).push(i);
+  });
+  return crowded;
+} // end crowdedNails
+
+
 /* nailBox: the box round a list of points, { minX, minY, maxX, maxY, spanX, spanY }. */
 export function nailBox(points) {
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
