@@ -4,6 +4,7 @@
    ============================================================ */
 
 import { rebuildControls } from "../rendering/rebuild.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 /* setRadioControl: a group of radio buttons, one per option; choosing one sets the parameter and redraws. */
 export function setRadioControl(field, label, def, value, info, key, tabId) {
@@ -65,7 +66,7 @@ export function setRadioControl(field, label, def, value, info, key, tabId) {
       info.parameters[key] = (typeof opt === "object" && opt !== null) ? optValue : String(optValue);
 
       if (typeof info.onParamChange === "function") info.onParamChange();
-      info.redrawHandler();
+      redraw(info);
 
       // If this control has showsGroup flag, trigger a full rebuild
       if (def.showsGroup === true) {

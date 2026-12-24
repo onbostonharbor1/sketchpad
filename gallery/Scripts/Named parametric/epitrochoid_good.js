@@ -172,7 +172,6 @@ function update(params) {
 
 function draw() {
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   drawParametric(elements.element);
 

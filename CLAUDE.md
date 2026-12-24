@@ -191,6 +191,9 @@ the mechanical ones. The short form:
   session (Help by page, To Do, Errors, Notes, category cards). Picture cards show about `CARD_ROWS` (6) rows, then scroll.
 - Menus: `menuManager` items may be headings or one-level pull-offs (`{ label, submenu }`); Figures' Insert Object is
   such a menu, grouped by `insertableGroups()` (Shapes, Curves, then Draw categories), and Insert... uses the same groups.
+- A gallery script does not clear the canvas. The runner gives the first run a clean one, and every redraw goes through
+  `redraw(info)` (`ui/scriptRedraw.js`), which wipes it first; an animation's frame calls `clearCanvas()`. A button
+  action that draws calls `redraw(this)`.
 - Gallery hint scripts open in an overlay (`toggleIdeabookScript`): the shared canvas moves into `#overlayContainer` and
   the controls go to the runner's `controlsRegionId`, which the controls renderer honours (`info.targetId`).
 - `node/`: the local Node service on port 5174, request shape `{requestName, payload}`. The page posts to `/dispatch`

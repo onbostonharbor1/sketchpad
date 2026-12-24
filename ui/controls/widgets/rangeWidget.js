@@ -11,6 +11,7 @@ import { numberInput } from "./numberWidget.js";
 import { buildDrawParameterData} from   "/ui/controls/builders/dataBuilder.js";
 import { renderParameterControls } from "/ui/controls/rendering/renderer.js";
 import { shownValue, storedValue, labelText, greyedReason, showGreyed } from "../shared/helpers.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 /* setRangeControlUnified: a slider, either with a header row (rangeHeader) or the plain kind. */
 export function setRangeControlUnified(field, label, def, value, info, key, tabId) {
@@ -131,7 +132,7 @@ export function setRangeHeaderControl(field, _label, def, value, info, key, tabI
       info.onParamChange();
     }
 
-    info.redrawHandler();
+    redraw(info);
 
     if (def.rebuildControls) {
       const data = buildDrawParameterData(info);
@@ -272,7 +273,7 @@ export function setRangeControl(field, label, def, value, info, key, tabId) {
       info.onParamChange();
     }
 
-    info.redrawHandler();
+    redraw(info);
 
     if (def.rebuildControls) {
       const data = buildDrawParameterData(info);

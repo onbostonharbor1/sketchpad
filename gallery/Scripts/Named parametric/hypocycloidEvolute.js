@@ -131,7 +131,6 @@ scriptInfo.redrawHandler = function() {
   }
 
   computeGeometry(p);
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.globalAlpha = p.strokeAlpha;
 
   const b = elements.basePoints;

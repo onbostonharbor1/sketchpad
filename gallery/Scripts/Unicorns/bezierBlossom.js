@@ -292,7 +292,6 @@ function draw() {
   const w = ctx.canvas.width;
   const h = ctx.canvas.height;
 
-  ctx.clearRect(0, 0, w, h);
 
   ctx.save();
   ctx.translate(w / 2, h / 2);

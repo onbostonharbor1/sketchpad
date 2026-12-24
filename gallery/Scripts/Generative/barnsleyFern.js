@@ -52,7 +52,6 @@ scriptInfo.redrawHandler = function() {
   const yShift = Number(p.yOffset);
   const mut = Number(p.mutation);
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   const cx = ctx.canvas.width / 2;
   const bottom = ctx.canvas.height - yShift;

@@ -1,49 +1,104 @@
 /* ============================================================
-   Joined Parabolas — M parabolas per row, N rows
+   Joined Parabolas: many parabolas in a row, many rows
    ============================================================
-   Points are seeded from a rectangular grid derived from
-   radius and the canvas centroid. Radius and rotate apply
-   incremental centroid-based transforms to the live points.
+   WHAT IT DRAWS
 
-   POINT LAYOUT (M parabolas, N rows):
-   - Top row:            M+1 points  (indices 0 .. M)
-   - Interior bands:     N-1 bands × 2 points each
-                         band b: left = M+1 + b*2, right = M+1 + b*2 + 1
-   - Bottom row:         M+1 points  (indices M+1 + (N-1)*2 .. end)
+   A mesh of stitched parabolas that share their end points. Drag one
+   red handle and every parabola that uses that point changes shape, so
+   neighbours reshape together.
 
-   PARABOLA RECIPE:
-   For each row r (0..N-1), build a sequence by interleaving
-   that row's M+1 exterior points with the interior band points,
-   then slide a window of 3 across the sequence.
+   ONE PARABOLA
 
-   Top row sequence:    top[0], band[0].left, top[1], band[0].right, top[2], ...
-   Bottom row sequence: bot[0], band[N-2].left, bot[1], band[N-2].right, bot[2], ...
-   Middle rows (N>2):   band[r-1].left, band[r].left, band[r-1].right ...
-                        (uses two adjacent bands)
+   A parabola here is three points: a start, an apex and an end. It is
+   stitched between two straight sides, start-to-apex and apex-to-end.
+   Each side is divided into "steps" equal parts, and each stitch joins
+   the next point on the first side to the next point on the second.
+   The stitches leave a curve: the parabola.
 
-   Transparency: a params.alpha value (1.0, fully opaque) is set as ctx.globalAlpha before
-   drawing. It is a parameter in the script, not a slider.
+   THE POINTS
+
+   The points start as a regular grid with two kinds of line, taking
+   turns from the top down:
+
+     outer line    numParabs points
+     band line     numParabs - 1 points, each halfway between two of the
+                   outer points above and below it
+
+   With numParabs 3 and numRows 2:
+
+        o       o       o        grid line 0   outer   (3 points)
+            o       o            grid line 1   band    (2 points)
+        o       o       o        grid line 2   outer   (3 points)
+
+   There are numRows outer lines and numRows - 1 band lines between
+   them: 2 * numRows - 1 grid lines in all. (The drawing above is
+   numRows 2.) With one row there is no band line, so nothing to join,
+   and nothing is drawn.
+
+   All the points are kept in one list, params.points, in reading order:
+   top grid line first, left to right along each line. The red handles
+   are that list.
+
+   HOW A SCRIPT LIKE THIS IS PUT TOGETHER
+
+     scriptInfo     everything about the script in one object: its
+                    settings (params), its sliders (controls) and its
+                    functions.
+     init           called once, at the start: makes the points.
+     update         called before every draw: remakes the points if a
+                    count changed.
+     draw           draws the parabolas.
+     runPattern     the app calls this to start the script.
+
+   The app does the rest. It builds the sliders from "controls", shows a
+   red handle on each of params.points because "interactive" is true,
+   and after a slider move or a drag it wipes the canvas and calls
+   redrawHandler. That is why nothing here clears the canvas.
+
+   READING NOTES FOR THE LANGUAGE
+
+     this           inside a function written as  name() { ... }  in an
+                    object, "this" is that object: here, scriptInfo.
+     a % b          the remainder of a divided by b. i % 2 is 0 for even
+                    i and 1 for odd i.
+     x ? y : z      y if x is true, otherwise z.
+     [p, q, r]      a list of three things.
+     list.push(p)   adds p to the end of the list.
    ============================================================ */
-import { Point, StringThing } from "/classes/classes.js";
-import { drawManyParabs } from "/draw/drawUtilities.js";
-import { armInteractor } from "/ui/interactor.js";
 
+// What this script borrows from the rest of Sketchpad.
+import { StringThing } from "/classes/classes.js";          // the settings object the drawing functions read
+import { drawManyParabs } from "/draw/drawUtilities.js";    // stitches a whole list of parabolas
+import { armInteractor } from "/ui/interactor.js";          // puts the red drag handles on a list of points
+import { redraw } from "/ui/scriptRedraw.js";               // wipes the canvas and draws the script again
+
+// The grid as first made: where its top-left point is, and the distance
+// between neighbouring points across and down. In pixels.
+const LEFT = 100;
+const TOP = 50;
+const ACROSS = 100;
+const DOWN = 100;
+
+
+// "export" lets the app see it. "const" means the name scriptInfo always
+// refers to this same object; what is inside it can still change.
 export const scriptInfo = {
   title: "Joined Parabolas (M×N)",
-  interactive: true,
+  interactive: true,                     // true: show the drag handles
 
+  // The settings. Each slider writes into the entry of the same name.
   params: {
-    numParabs: 3,
-    numRows:   2,
-    steps:     19,
+    numParabs: 3,                        // outer points along a row
+    numRows:   2,                        // outer lines of points
+    steps:     19,                       // stitches in each parabola
     color:     "blue",
     lineWidth: 1,
-    alpha:     1.0,
-    background: "",
-    compositeOperation: "source-over",
-    points: []
+    points:    []                        // filled by seedPoints
   },
 
+  // The controls, in the order shown. "macro" means a ready-made control:
+  // "type" picks it, and anything else written here overrides its usual
+  // setting (label, min, max).
   controls: {
     numParabs: { widget: "macro", type: "count", label: "Parabolas/Row", min: 2 },
     numRows:   { widget: "macro", type: "count", label: "Rows" },
@@ -53,153 +108,147 @@ export const scriptInfo = {
     reset: {
       widget: "button",
       label: "Reset",
-      fullRow: true,
+      fullRow: true,                     // the button gets a line to itself
       action() {
-        this._state.seeded = false;
-        this._state.lastM  = null;
-        this._state.lastN  = null;
-        this.update(this.params);
-        this.draw();
-        armInteractor(this);
+        // Forget the counts the points were made for, so that update
+        // thinks they are new and makes the points again. Drags are lost.
+        this._state.numParabs = null;
+        this._state.numRows = null;
+        redraw(this);
       }
     }
   },
 
+  // What the script remembers between draws: the counts the present points
+  // were made for. null means "no points made yet". (The leading _ is a
+  // habit marking something private to the script.)
   _state: {
-    seeded: false,
-    lastM:  null,
-    lastN:  null
+    numParabs: null,
+    numRows:   null
   },
 
+  /* init: make the points if there are none. A combination script calls
+     this and expects the points to exist afterwards. */
   init() {
-    this.elements = {
-      thing: new StringThing({ ...this.params }),
-      parabs: []
-    };
     if (this.params.points.length === 0) this.update(this.params);
   },
 
+  /* update: if Parabolas/Row or Rows changed, make the points afresh.
+     A change of steps, colour or width keeps the points, so drags survive.
+     "||" means "or". */
   update(params) {
-    const t = this.elements.thing;
-    Object.assign(t, params);
+    const countsChanged =
+      params.numParabs !== this._state.numParabs ||
+      params.numRows   !== this._state.numRows;
+    if (!countsChanged) return;          // "!" means "not"; return leaves the function here
 
-    const M = params.numParabs;
-    const N = params.numRows;
-
-    const mustReseed =
-      (!this._state.seeded) ||
-      (M !== this._state.lastM) ||
-      (N !== this._state.lastN);
-
-    if (mustReseed) {
-      this._seed(params);
-      this._state.seeded = true;
-      this._state.lastM  = M;
-      this._state.lastN  = N;
-      armInteractor(this);
-    }
-
-    this.elements.parabs = this._buildParabs(params);
+    this.seedPoints(params);
+    this._state.numParabs = params.numParabs;
+    this._state.numRows   = params.numRows;
+    armInteractor(this);                 // new points, so new handles
   },
 
+  /* draw: list the parabolas, then stitch them all. */
   draw() {
-    ctx.save();
-    if (this.params.background) {
-      ctx.fillStyle = this.params.background;
-      ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    } else {
-      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    }
-    ctx.globalCompositeOperation = this.params.compositeOperation;
-    ctx.globalAlpha = this.params.alpha;
-    ctx.strokeStyle = this.params.color;
-    ctx.lineWidth = this.params.lineWidth;
-    drawManyParabs(this.elements.thing, this.elements.parabs);
-    ctx.restore();
+    // StringThing copies the settings and supplies a default for anything
+    // they leave out. drawManyParabs reads steps, color and lineWidth
+    // from it. It is made fresh each draw, so it is never out of date.
+    const thing = new StringThing(this.params);
+    drawManyParabs(thing, this.buildParabs(this.params));
   },
 
-  /* ============================================================
-   POINT LAYOUT
-   Alternating exterior rows (M points) and band rows (M-1 points).
-   Exterior row i: x = x0, x0+dx, x0+2*dx, ...        (M values)
-   Band row:       x = x0+dx/2, x0+3*dx/2, ...         (M-1 values)
+  /* seedPoints: fill params.points with the starting grid, line by line
+     from the top. */
+  seedPoints(params) {
+    const numParabs = params.numParabs;
+    const gridLines = 2 * params.numRows - 1;
 
-   Flat array order: all rows top to bottom, left to right within each row.
-   Row start index:
-     exterior row r: r*(M + M-1) ... but simpler to just track offset.
-   ============================================================ */
-
-  _seed(params) {
-    const M  = params.numParabs;
-    const N  = params.numRows;
-    const dx = 100, dy = 100;
-    const x0 = 100, y0 = 50;
-
-    const extX  = [];
-    const bandX = [];
-    for (let x = x0;        extX.length  < M;     x += dx) extX.push(x);
-    for (let x = x0 + dx/2; bandX.length < M - 1; x += dx) bandX.push(x);
-
+    // Emptying the list this way keeps it the same list, which matters
+    // because the handles are attached to it.
     params.points.length = 0;
-    for (let i = 0, y = y0; i < 2 * N - 1; i++, y += dy) {
-      const xs = (i % 2 === 0) ? extX : bandX;
-      xs.forEach(x => params.points.push({ x, y }));
+
+    for (let line = 0; line < gridLines; line++) {
+      const isOuter = line % 2 === 0;    // even lines are outer, odd are bands
+
+      // A band line has one point fewer and starts half a space in.
+      const count = isOuter ? numParabs : numParabs - 1;
+      const start = isOuter ? LEFT : LEFT + ACROSS / 2;
+
+      for (let i = 0; i < count; i++) {
+        params.points.push({ x: start + i * ACROSS, y: TOP + line * DOWN });
+      }
     }
   },
 
-  _buildParabs(params) {
-    const M  = params.numParabs;
-    const N  = params.numRows;
-    const v  = params.points;
+  /* buildParabs: the list of parabolas, each given as [start, apex, end].
+     Nothing is moved or copied: each entry refers to points that are in
+     params.points, which is why a drag shows in every parabola using
+     that point. */
+  buildParabs(params) {
+    const numParabs = params.numParabs;
+    const gridLines = 2 * params.numRows - 1;
 
-    // Compute the start index of each grid row in the flat array
-    const rowStart = [];
-    let offset = 0;
-    for (let i = 0; i < 2 * N - 1; i++) {
-      rowStart.push(offset);
-      offset += (i % 2 === 0) ? M : M - 1;
+    // Where each grid line begins in the one long list of points. With
+    // numParabs 3 the lines begin at 0, 3, 5, 8, ...
+    const lineStart = [];
+    let next = 0;
+    for (let line = 0; line < gridLines; line++) {
+      lineStart.push(next);
+      next += line % 2 === 0 ? numParabs : numParabs - 1;    // "+=" adds to next
     }
 
-    // pt(gridRow, col) → point object
-    const pt = (row, col) => v[rowStart[row] + col];
+    // pointAt: the point at a given place along a given grid line, both
+    // counted from 0. "=>" is a short way of writing a small function.
+    const pointAt = (line, place) => params.points[lineStart[line] + place];
 
-    const triplets = [];
+    const parabolas = [];
 
-    // Each adjacent pair of grid rows produces a set of parabolas
-    for (let i = 0; i < 2 * N - 2; i++) {
-      const extRow  = (i % 2 === 0) ? i     : i + 1;
-      const bandRow = (i % 2 === 0) ? i + 1 : i;
+    // Take each pair of neighbouring grid lines in turn: 0 and 1, 1 and 2,
+    // and so on. One of the two is outer and the other is a band.
+    for (let line = 0; line < gridLines - 1; line++) {
+      const outerLine = line % 2 === 0 ? line : line + 1;
+      const bandLine  = line % 2 === 0 ? line + 1 : line;
 
-      // Sequence: ext[0], band[0], ext[1], band[1], ..., ext[M-1]
-      const seq = [];
-      for (let j = 0; j < M; j++) {
-        seq.push(pt(extRow, j));
-        if (j < M - 1)
-          seq.push(pt(bandRow, j));
+      // 1. A zigzag between the two lines:
+      //    outer 0, band 0, outer 1, band 1, ... outer last.
+      const zigzag = [];
+      for (let i = 0; i < numParabs; i++) {
+        zigzag.push(pointAt(outerLine, i));
+        if (i < numParabs - 1) zigzag.push(pointAt(bandLine, i));
       }
 
-      // Slide window of 3
-      for (let k = 0; k < seq.length - 2; k++)
-        triplets.push([seq[k], seq[k + 1], seq[k + 2]]);
+      // 2. Every run of three neighbouring points along the zigzag is one
+      //    parabola: (0,1,2), then (1,2,3), then (2,3,4) ... Sharing two
+      //    points with the one before is what joins them.
+      for (let k = 0; k < zigzag.length - 2; k++) {
+        parabolas.push([zigzag[k], zigzag[k + 1], zigzag[k + 2]]);
+      }
 
-      // Outer envelope: one parabola per side per row-slot
-      if (i % 2 === 0) {
-        const nextExt = i + 2;
-        triplets.push([pt(i, 0),     pt(bandRow, 0),     pt(nextExt, 0)]);
-        triplets.push([pt(i, M - 1), pt(bandRow, M - 2), pt(nextExt, M - 1)]);
+      // 3. The two outside edges. Once for each outer line that has
+      //    another outer line below it (line + 2): a parabola down the
+      //    left side and one down the right, with the band line's end
+      //    point as the apex.
+      if (line % 2 === 0) {
+        const nextOuter = line + 2;
+        parabolas.push([pointAt(line, 0),             pointAt(bandLine, 0),             pointAt(nextOuter, 0)]);
+        parabolas.push([pointAt(line, numParabs - 1), pointAt(bandLine, numParabs - 2), pointAt(nextOuter, numParabs - 1)]);
       }
     }
 
-    return triplets;
-  },
-
+    return parabolas;
+  }
 };
 
+
+/* runPattern: the app calls this to start the script. */
 export function runPattern() {
   scriptInfo.init();
   scriptInfo.redrawHandler();
-}
+} // end runPattern
 
+
+/* redrawHandler: bring the points up to date, then draw. The app calls it
+   after a control or a handle changes something, having wiped the canvas. */
 scriptInfo.redrawHandler = () => {
   scriptInfo.update(scriptInfo.params);
   scriptInfo.draw();

@@ -186,8 +186,6 @@ function drawPetals() {
   const e = scriptInfo.elements.element;
   const p = scriptInfo.params;
 
-  // Clear
-  ctx.clearRect(0, 0, e.w, e.h);
 
   // Stroke style
   ctx.strokeStyle = p.color;

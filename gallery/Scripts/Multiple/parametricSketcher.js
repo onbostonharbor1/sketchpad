@@ -275,7 +275,6 @@ function update(params) {
 ============================================================ */
 function draw() {
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   ctx.save();
   ctx.lineWidth = 1;

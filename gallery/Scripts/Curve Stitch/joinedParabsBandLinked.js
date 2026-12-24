@@ -29,6 +29,7 @@ import { corner }        from "/draw/connectors.js";
 import { armInteractor } from "/ui/interactor.js";
 import { seedLattice, stretchLattice, latticePerimeter, latticeCorners,
          bandRings, bandPairs, drawLattice, BAND_PATTERNS } from "./joinedParabsBand.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 
 /* echoPairs: the band filled with joined parabolas, the lattice's rule:
@@ -122,7 +123,7 @@ export const scriptInfo = {
       action() {
         /* Make the lattice afresh, losing any drags. */
         this._state.seeded = false;
-        this.redrawHandler();
+        redraw(this);
       }
     }
   },
@@ -161,9 +162,8 @@ export const scriptInfo = {
   }
 };
 
-/* redrawHandler: clear the canvas, bring the lattice up to date, draw. */
+/* redrawHandler: bring the lattice up to date, draw. The app wipes the canvas first. */
 scriptInfo.redrawHandler = () => {
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   scriptInfo.update(scriptInfo.params);
   scriptInfo.draw();
 };

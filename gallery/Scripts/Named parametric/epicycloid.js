@@ -144,7 +144,6 @@ function draw() {
 
   const pts = scriptInfo.elements.curve.points;
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   ctx.save();
 

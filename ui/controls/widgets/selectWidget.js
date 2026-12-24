@@ -4,6 +4,7 @@
    ============================================================ */
 
 import { rebuildControls } from "../rendering/rebuild.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 /* setSelectControl: a drop-down list of the options; choosing one sets the parameter and redraws. */
 export function setSelectControl(field, label, def, value, info, key, tabId) {
@@ -40,7 +41,7 @@ export function setSelectControl(field, label, def, value, info, key, tabId) {
     }
     
     if (typeof info.onParamChange === "function") info.onParamChange();
-    info.redrawHandler();
+    redraw(info);
   });
 
   field.appendChild(label);

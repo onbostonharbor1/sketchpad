@@ -242,7 +242,6 @@ function draw() {
   const p = scriptInfo.params;
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, e.W, e.H);
 
   ctx.strokeStyle = p.color;
   ctx.lineWidth = p.lineWidth;

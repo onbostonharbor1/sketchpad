@@ -12,6 +12,8 @@
    controls (for example an rgba() string) are not affected by this widget.
 */
 
+import { redraw } from "/ui/scriptRedraw.js";
+
 
 /* setColorControl: a colour control (the browser's colour picker); a new colour sets the parameter and redraws. */
 export function setColorControl(field, label, def, value, info, key, tabId) {
@@ -31,7 +33,7 @@ export function setColorControl(field, label, def, value, info, key, tabId) {
   input.addEventListener("input", () => {
     info.parameters[key] = input.value;
     if (typeof info.onParamChange === "function") info.onParamChange();
-    info.redrawHandler();
+    redraw(info);
   });
 
   wrap.appendChild(input);

@@ -225,8 +225,6 @@ function draw() {
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-  // Always clear to transparent (NO black background fill)
-  ctx.clearRect(0, 0, e.W, e.H);
 
   if (p.mode === "rose") {
     drawRose(p.lobes, p.amplitude, p.roseResolution);

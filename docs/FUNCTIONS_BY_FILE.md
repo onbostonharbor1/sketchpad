@@ -656,29 +656,29 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/widgets/accordionWidget.js
 
-- `setAccordionControl` (line 16): an accordion (sections that open and close) holding buttons or items, for one control.
-- `markChosen` (line 229): marks each row whose item says it is the current choice (class is-chosen; the tick comes from the style sheet).
-- `toggleAccordionSection` (line 240): Opens a closed section (and closes the others, so one section is open at a time) or closes an open one.
+- `setAccordionControl` (line 17): an accordion (sections that open and close) holding buttons or items, for one control.
+- `markChosen` (line 230): marks each row whose item says it is the current choice (class is-chosen; the tick comes from the style sheet).
+- `toggleAccordionSection` (line 241): Opens a closed section (and closes the others, so one section is open at a time) or closes an open one.
 
 ## ui/controls/widgets/buttonWidget.js
 
-- `setButtonControl` (line 7): controls/widgets/buttonWidget.js BUTTON WIDGET
+- `setButtonControl` (line 9): Resolve the action function (fail-fast)
 
 ## ui/controls/widgets/checkboxWidget.js
 
-- `refreshGreyedCheckboxes` (line 12): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule, after any checkbox change and after each drag (interactor.js).
-- `setCheckboxControl` (line 21): a checkbox control; ticking it sets the parameter and redraws.
+- `refreshGreyedCheckboxes` (line 13): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule, after any checkbox change and after each drag (interactor.js).
+- `setCheckboxControl` (line 22): a checkbox control; ticking it sets the parameter and redraws.
 
 ## ui/controls/widgets/colorWidget.js
 
-- `setColorControl` (line 17): a colour control (the browser's colour picker); a new colour sets the parameter and redraws.
-- `toHexColor` (line 50): Any CSS color text as "#rrggbb".
+- `setColorControl` (line 19): a colour control (the browser's colour picker); a new colour sets the parameter and redraws.
+- `toHexColor` (line 52): Any CSS color text as "#rrggbb".
 
 ## ui/controls/widgets/guidesWidget.js
 
-- `chosenList` (line 24): the kinds now ticked, read from the object's params.
-- `headingText` (line 30): the fold's heading: the guides that are on, or "none".
-- `setGuidesControl` (line 36): the Guides row: a closed fold of tick boxes, one per kind.
+- `chosenList` (line 25): the kinds now ticked, read from the object's params.
+- `headingText` (line 31): the fold's heading: the guides that are on, or "none".
+- `setGuidesControl` (line 37): the Guides row: a closed fold of tick boxes, one per kind.
 
 ## ui/controls/widgets/hiddenWidget.js
 
@@ -686,38 +686,38 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/controls/widgets/numberWidget.js
 
-- `numberInput` (line 21): a number box with the control's (or a slider's) min, max and step, used by Number controls and by typing a slider's value (rangeWidget.js).
-- `setNumberControl` (line 37): A Number control: a number box bound to its parameter.
+- `numberInput` (line 22): a number box with the control's (or a slider's) min, max and step, used by Number controls and by typing a slider's value (rangeWidget.js).
+- `setNumberControl` (line 38): A Number control: a number box bound to its parameter.
 
 ## ui/controls/widgets/radioWidget.js
 
-- `setRadioControl` (line 9): a group of radio buttons, one per option; choosing one sets the parameter and redraws.
+- `setRadioControl` (line 10): a group of radio buttons, one per option; choosing one sets the parameter and redraws.
 
 ## ui/controls/widgets/rangeWidget.js
 
-- `setRangeControlUnified` (line 16): a slider, either with a header row (rangeHeader) or the plain kind.
-- `setRangeHeaderControl` (line 49): DESCRIPTION Alternate range control UI: - header line: "Label: <value>"
-- `clampValue` (line 112): v kept within the slider's range.
-- `applyValue` (line 121): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
-- `setRangeControl` (line 205): a slider with its minimum, maximum and current value shown.
-- `clampValue` (line 248): v kept within the slider's range.
-- `applyValue` (line 257): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
-- `moveSliderTo` (line 365): sets the slider to a shown value and lets it report the change as a drag would.
-- `firstShownValue` (line 373): the value the slider showed when this object's controls were first built.
-- `makeEditable` (line 384): double-click the slider to reset it; click the value text to type a number.
+- `setRangeControlUnified` (line 17): a slider, either with a header row (rangeHeader) or the plain kind.
+- `setRangeHeaderControl` (line 50): DESCRIPTION Alternate range control UI: - header line: "Label: <value>"
+- `clampValue` (line 113): v kept within the slider's range.
+- `applyValue` (line 122): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
+- `setRangeControl` (line 206): a slider with its minimum, maximum and current value shown.
+- `clampValue` (line 249): v kept within the slider's range.
+- `applyValue` (line 258): sets the slider, its readout and the parameter to a new value (kept in range), then redraws.
+- `moveSliderTo` (line 366): sets the slider to a shown value and lets it report the change as a drag would.
+- `firstShownValue` (line 374): the value the slider showed when this object's controls were first built.
+- `makeEditable` (line 385): double-click the slider to reset it; click the value text to type a number.
 
 ## ui/controls/widgets/selectWidget.js
 
-- `setSelectControl` (line 9): a drop-down list of the options; choosing one sets the parameter and redraws.
+- `setSelectControl` (line 10): a drop-down list of the options; choosing one sets the parameter and redraws.
 
 ## ui/controls/widgets/textWidget.js
 
-- `setDefaultControl` (line 9): a text box (or the input type the control names), the control used when no other fits.
-- `setStaticTextControl` (line 34): a display-only block of text in the Action panel: no label, no stored parameter, no redraw.
+- `setDefaultControl` (line 10): a text box (or the input type the control names), the control used when no other fits.
+- `setStaticTextControl` (line 35): a display-only block of text in the Action panel: no label, no stored parameter, no redraw.
 
 ## ui/controls/widgets/thumbnailWidget.js
 
-- `setThumbnailGridControl` (line 11): a grid of small pictures, one per option; clicking one chooses it.
+- `setThumbnailGridControl` (line 12): a grid of small pictures, one per option; clicking one chooses it.
 
 ## ui/debugLog.js
 
@@ -1635,18 +1635,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/interactor.js
 
-- `armInteractor` (line 42): DRAW SIDE: Coordination Logic
-- `refreshInteractor` (line 127): Redraws the handles of the armed object.
-- `pressInteractor` (line 133): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
-- `clearInteractorSelection` (line 139): Figures (Phase A4): forget the selected handle.
-- `disarmInteractor` (line 144): stops the armed interactor: removes its listeners and clears and hides the interaction canvas, so no ghost dots stay.
-- `activatePointPicker` (line 167): CORE PICKER LOGIC
-- `getCanvasCoords` (line 192): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
-- `toCanvas` (line 205): Handles live in object space.
-- `toObject` (line 210): canvas coordinates as the armed object's own coordinates (back through its layer transform).
-- `moveHandle` (line 220): The one place a handle is moved, by drag or by arrow key.
-- `render` (line 234): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
-- `pressAt` (line 277): A press at a canvas point: grab the handle there, or clear the selection.
+- `armInteractor` (line 43): DRAW SIDE: Coordination Logic
+- `refreshInteractor` (line 129): Redraws the handles of the armed object.
+- `pressInteractor` (line 135): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.
+- `clearInteractorSelection` (line 141): Figures (Phase A4): forget the selected handle.
+- `disarmInteractor` (line 146): stops the armed interactor: removes its listeners and clears and hides the interaction canvas, so no ghost dots stay.
+- `activatePointPicker` (line 169): CORE PICKER LOGIC
+- `getCanvasCoords` (line 194): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).
+- `toCanvas` (line 207): Handles live in object space.
+- `toObject` (line 212): canvas coordinates as the armed object's own coordinates (back through its layer transform).
+- `moveHandle` (line 222): The one place a handle is moved, by drag or by arrow key.
+- `render` (line 236): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.
+- `pressAt` (line 279): A press at a canvas point: grab the handle there, or clear the selection.
 
 ## ui/logRetention.js
 
@@ -1810,29 +1810,36 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `para` (line 215): a paragraph holding text.
 - `button` (line 222): a button with text that runs onClick.
 
+## ui/scriptRedraw.js
+
+- `noteScript` (line 27): the runner says this scriptInfo belongs to a script.
+- `isScript` (line 33): whether the runner has run this scriptInfo.
+- `clearCanvas` (line 40): the whole canvas painted white, as a first run finds it, whatever transform is set.
+- `redraw` (line 51): draws info's picture again, on a clean canvas if it is a script.
+
 ## ui/scriptRunner.js
 
-- `loadScriptModule` (line 114): imports a script file as a module, fresh each time, so it runs as saved.
-- `loadScriptModuleFromText` (line 180): Loads script text as a module, as if it were the file at path.
-- `normalizeScriptInfo` (line 207): Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters <-> scriptInfo.params
-- `attachCanvasToRegion` (line 229): moves the shared canvas into a region of the page.
-- `moveCanvasTo` (line 249): attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).
-- `buildControlsIfPresent` (line 271): builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.
-- `executeScriptToCanvas` (line 316): Execute a module into the shared canvas.
-- `executeScriptToText` (line 397): Executes a script module and displays its output as text in the DOM.
-- `runScriptByPath` (line 438): runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.
+- `loadScriptModule` (line 115): imports a script file as a module, fresh each time, so it runs as saved.
+- `loadScriptModuleFromText` (line 181): Loads script text as a module, as if it were the file at path.
+- `normalizeScriptInfo` (line 208): Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters <-> scriptInfo.params
+- `attachCanvasToRegion` (line 230): moves the shared canvas into a region of the page.
+- `moveCanvasTo` (line 250): attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).
+- `buildControlsIfPresent` (line 272): builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.
+- `executeScriptToCanvas` (line 317): Execute a module into the shared canvas.
+- `executeScriptToText` (line 399): Executes a script module and displays its output as text in the DOM.
+- `runScriptByPath` (line 440): runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.
 
 ## ui/scriptUndo.js
 
-- `scriptBook` (line 54): the book for ui/undo.js, or null when no such script is showing.
-- `refill` (line 66): puts saved's contents into params, keeping params and its arrays.
-- `putBack` (line 77): the saved params back in the script, redrawn, sliders and handles renewed.
-- `wireControls` (line 91): presses on the script's controls arm a step; letting go keeps it if anything changed.
-- `setUndoScript` (line 110): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).
-- `scriptShowing` (line 122): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).
-- `undoScript` (line 128): undoScript / redoScript: one step back or forward.
-- `redoScript` (line 133): replay the next change in the script editor history.
-- `scriptUndoMenuItems` (line 140): the Edit group for a caption menu, or nothing when the script showing has no scriptInfo (its menu is then as before).
+- `scriptBook` (line 55): the book for ui/undo.js, or null when no such script is showing.
+- `refill` (line 67): puts saved's contents into params, keeping params and its arrays.
+- `putBack` (line 78): the saved params back in the script, redrawn, sliders and handles renewed.
+- `wireControls` (line 88): presses on the script's controls arm a step; letting go keeps it if anything changed.
+- `setUndoScript` (line 107): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).
+- `scriptShowing` (line 119): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).
+- `undoScript` (line 125): undoScript / redoScript: one step back or forward.
+- `redoScript` (line 130): replay the next change in the script editor history.
+- `scriptUndoMenuItems` (line 137): the Edit group for a caption menu, or nothing when the script showing has no scriptInfo (its menu is then as before).
 
 ## ui/scriptView.js
 

@@ -250,8 +250,6 @@ export function runPattern() {
   // Define redrawHandler used by parameterControls
   scriptInfo.redrawHandler = function redrawHandler() {
 
-    // Clear canvas (deterministic)
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
     // Recompute geometry then draw
     update(scriptInfo.params);

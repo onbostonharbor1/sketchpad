@@ -111,7 +111,6 @@ scriptInfo.redrawHandler = function() {
   const dt = parseFloat(p.step);
   const tMax = parseFloat(p.duration);
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   const cx = ctx.canvas.width / 2;
   const cy = ctx.canvas.height / 2;

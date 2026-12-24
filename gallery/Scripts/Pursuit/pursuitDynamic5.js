@@ -100,7 +100,6 @@ function drawAll(thing) {
   const h = ctx.canvas.height;
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, w, h);
 
   const rot = Math.PI / 4;
 

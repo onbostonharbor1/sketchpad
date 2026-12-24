@@ -25,6 +25,7 @@
 
 import { printTitle } from "/draw/drawUtilities.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
+import { clearCanvas } from "/ui/scriptRedraw.js";
 
 /* ------------------------------------------------------------
    clearCanvasFull()
@@ -36,7 +37,7 @@ function clearCanvasFull() {
 
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, w, h);
+  clearCanvas();
   ctx.restore();
 }
 

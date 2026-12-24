@@ -11,6 +11,7 @@
    ============================================================ */
 
 import { buildSingleControl } from "../rendering/renderer.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 /* setAccordionControl: an accordion (sections that open and close) holding buttons or items, for one control. */
 export function setAccordionControl(field, label, def, value, info, key, tabId) {
@@ -214,7 +215,7 @@ export function setAccordionControl(field, label, def, value, info, key, tabId) 
   // Optional redraw on accordion toggle
   if (def.redrawOnToggle === true) {
     acc.addEventListener("accordion-toggled", () => {
-      if (typeof info.redrawHandler === "function") info.redrawHandler();
+      if (typeof info.redrawHandler === "function") redraw(info);
     });
   }
 

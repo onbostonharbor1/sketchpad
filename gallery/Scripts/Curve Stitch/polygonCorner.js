@@ -270,7 +270,6 @@ function draw() {
   const segs = scriptInfo.elements.segments;
   const verts = scriptInfo.elements.vertices;
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   ctx.save();
 

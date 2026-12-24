@@ -104,6 +104,7 @@ import { drawState, resetCanvas, resetDrawStateForScript, startClock, stopClock 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { setUndoScript } from "/ui/scriptUndo.js";
+import { noteScript } from "/ui/scriptRedraw.js";
 
 
 import { showElement } from "/ui/visibility.js";
@@ -352,6 +353,7 @@ export async function executeScriptToCanvas(mod, title, options = {}) {
 
   // 2. NORMALIZE scriptInfo to check for interactivity
   const info = normalizeScriptInfo(mod);
+  noteScript(info);                               // its redraws start on a clean canvas (scriptRedraw.js)
 
   // 3. THE BURIAL: Arm after execution
   // Now info.params.points will actually have data in it.

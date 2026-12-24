@@ -4,6 +4,7 @@
    ============================================================ */
 
 import { greyedReason, showGreyed } from "../shared/helpers.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 /* refreshGreyedCheckboxes(): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule,
    after any checkbox change and after each drag (interactor.js). Each control checks its own object's parameters, so
@@ -38,7 +39,7 @@ export function setCheckboxControl(field, label, def, value, info, key, tabId) {
     refreshGreyedCheckboxes();
 
     if (typeof info.onParamChange === "function") info.onParamChange();
-    info.redrawHandler();
+    redraw(info);
   });
 
   field.appendChild(label);

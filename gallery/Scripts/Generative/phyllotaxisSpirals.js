@@ -58,7 +58,6 @@ scriptInfo.redrawHandler = function() {
   const opacity = Number(p.alpha);
   const k = Math.floor(Number(p.offset));
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   const cx = ctx.canvas.width / 2;
   const cy = ctx.canvas.height / 2; // Fixed initialization error

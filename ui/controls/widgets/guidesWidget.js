@@ -18,6 +18,7 @@
    ============================================================ */
 
 import { guideKindsFor } from "/draw/guideKinds.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 
 /* chosenList: the kinds now ticked, read from the object's params. */
@@ -63,7 +64,7 @@ export function setGuidesControl(field, label, def, value, info, key, tabId) {
       heading.textContent = headingText(ordered);
 
       if (typeof info.onParamChange === "function") info.onParamChange();
-      info.redrawHandler();
+      redraw(info);
     });
 
     kindLabel.appendChild(tickBox);

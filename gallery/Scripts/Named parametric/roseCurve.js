@@ -153,9 +153,7 @@ function drawRose() {
   const e = scriptInfo.elements.element;
   const p = scriptInfo.params;
 
-  // Clear (transparent canvas)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, e.W, e.H);
 
   // Draw rose
   ctx.save();

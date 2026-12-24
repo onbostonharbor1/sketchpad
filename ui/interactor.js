@@ -23,6 +23,7 @@ import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 
 import { showElement } from "/ui/visibility.js";
+import { isScript, redraw } from "/ui/scriptRedraw.js";
 export const PointPickerPresets = {
     handleRadius: 5,        // Normal size
     hitTolerance: 10,       // Grab tolerance
@@ -101,12 +102,13 @@ export function armInteractor(instance) {
 
             // Trigger engine redraw via uiState bridge OR instance callback
             // Priority:
-            // 1. instance.redrawHandler (e.g. Figures tab)
+            // 1. A gallery script, or anything with a redrawHandler (Figures):
+            //    redraw (scriptRedraw.js), which gives a script a clean canvas
             // 2. uiState.draw (Legacy Draw tab)
             // 3. instance.draw() (Fallback)
 
-            if (typeof instance.redrawHandler === "function") {
-                instance.redrawHandler();
+            if (isScript(instance) || typeof instance.redrawHandler === "function") {
+                redraw(instance);
             } else {
                 const activeTabId = uiState.draw.activeSubtab;
                 const activeTab = uiState.draw.tabs[activeTabId];

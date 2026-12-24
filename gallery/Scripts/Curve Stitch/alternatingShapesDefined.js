@@ -9,15 +9,31 @@
    a star at size 0.6, say, between full stars.
 
    Grid, tips, handles and alternation come from alternatingShapes.js.
+   Read that file first: this one is short because it borrows the work.
+
+   WHAT IS BORROWED
+     keepTips    makes or stretches the list of tips
+     cellTips    the four tips of one cell
+     cellOrder   whether a cell gets the first shape or the second
+     drawShape   draws one shape in one cell
+     SHAPES      the names offered in the two "shape" lists
+
+   WHAT IS ITS OWN
+     Its settings and controls: two full sets, one starting with "a" for
+     the first shape and one with "b" for the second. draw() bundles each
+     set into an object with the names drawShape expects (kind, steps,
+     skip, size, color, lineWidth).
    ============================================================ */
-import { StringThing } from "/classes/classes.js";
 import { cellTips, cellOrder, drawShape, keepTips, SHAPES } from "./alternatingShapes.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 
 export const scriptInfo = {
   title: "Alternating Shapes, each defined",
   interactive: true,
 
+  // The settings. cols to alternate are about the grid; the a... entries
+  // describe the first shape, the b... entries the second.
   params: {
     cols: 5, rows: 4, width: 90, height: 90, scale: 1, alternate: "chequer",
     aKind: "star",   aSteps: 15, aSkip: 1,  aSize: 1,   aColor: "#0044cc", aLine: 1,
@@ -25,6 +41,8 @@ export const scriptInfo = {
     points: []
   },
 
+  // "range" is a slider, "select" a drop-down list, "macro" a ready-made
+  // control. Each control writes into the params entry of the same name.
   controls: {
     cols:      { widget: "range", label: "Columns",       min: 1,   max: 10,  step: 1 },
     rows:      { widget: "range", label: "Rows",          min: 1,   max: 10,  step: 1 },
@@ -49,16 +67,17 @@ export const scriptInfo = {
       action() {
         /* Make the tips afresh, losing any drags. */
         this._state.seeded = false;
-        this.redrawHandler();
+        redraw(this);
       }
     }
   },
 
+  // What keepTips remembers: whether tips exist, and the counts and cell
+  // size they were made for.
   _state: { seeded: false, C: null, R: null, w: null, h: null },
 
-  /* init: the settings object, and the tips if there are none yet. */
+  /* init: the tips, if there are none yet. */
   init() {
-    this.elements = { thing: new StringThing({ ...this.params }) };
     if (this.params.points.length === 0) this.update(this.params);
   },
 
@@ -70,16 +89,19 @@ export const scriptInfo = {
   /* draw: every cell, with the first or second shape by its place. */
   draw() {
     const p = this.params;
+    // a and b: each shape's settings under the names drawShape reads.
     const a = { kind: p.aKind, steps: p.aSteps, skip: p.aSkip, size: p.aSize, color: p.aColor, lineWidth: p.aLine };
     const b = { kind: p.bKind, steps: p.bSteps, skip: p.bSkip, size: p.bSize, color: p.bColor, lineWidth: p.bLine };
+    // Every cell, row by row. cellOrder gives 0 for the first shape and 1
+    // for the second, according to the Alternate list.
     for (let r = 0; r < p.rows; r++)
       for (let c = 0; c < p.cols; c++) drawShape(cellTips(p, r, c), cellOrder(p.alternate, r, c) === 0 ? a : b);
   }
 };
 
-/* redrawHandler: clear the canvas, bring the tips up to date, draw. */
+/* redrawHandler: bring the tips up to date, then draw. The app wipes the
+   canvas before calling it. */
 scriptInfo.redrawHandler = () => {
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   scriptInfo.update(scriptInfo.params);
   scriptInfo.draw();
 };

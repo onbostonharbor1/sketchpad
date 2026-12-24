@@ -3,6 +3,7 @@
    ============================================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
+import { clearCanvas } from "/ui/scriptRedraw.js";
 
 export const scriptInfo = {
   title: "Cissoid Families (Parallel Option)",
@@ -193,7 +194,7 @@ function update(incoming) {
 function draw() {
   const e = scriptInfo.elements.element;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  clearCanvas();
   drawFamilies(ctx, e);
 
   if (e.effect === "breathing" || e.colorMode === "rainbow") {

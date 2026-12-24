@@ -47,6 +47,7 @@ import { StringThing }   from "/classes/classes.js";
 import { drawPairs }     from "/draw/drawUtilities.js";
 import { corner, pairwise } from "/draw/connectors.js";
 import { armInteractor } from "/ui/interactor.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 const X0 = 140, Y0 = 120;            // the lattice's top-left point when it is made afresh
 
@@ -255,7 +256,7 @@ export const scriptInfo = {
       action() {
         /* Make the lattice afresh, losing any drags. */
         this._state.seeded = false;
-        this.redrawHandler();
+        redraw(this);
       }
     }
   },
@@ -292,9 +293,8 @@ export const scriptInfo = {
   }
 };
 
-/* redrawHandler: clear the canvas, bring the lattice up to date, draw. */
+/* redrawHandler: bring the lattice up to date, draw. The app wipes the canvas first. */
 scriptInfo.redrawHandler = () => {
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   scriptInfo.update(scriptInfo.params);
   scriptInfo.draw();
 };

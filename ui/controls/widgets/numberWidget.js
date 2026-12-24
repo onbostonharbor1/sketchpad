@@ -14,6 +14,7 @@
    ============================================================ */
 
 import { CONTROL_CLASSES } from "/ui/controls/shared/constants.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 
 /* numberInput: a number box with the control's (or a slider's) min, max and step, used by Number
@@ -50,7 +51,7 @@ export function setNumberControl(field, label, def, value, info, key, tabId) {
     info.parameters[key] = val;
 
     if (typeof info.redrawHandler === "function") {
-      info.redrawHandler();
+      redraw(info);
     }
   });
 

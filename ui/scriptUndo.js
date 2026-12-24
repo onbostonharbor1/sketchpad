@@ -43,6 +43,7 @@ import { rememberStep, armStep, commitArmedStep, undoStep, redoStep,
          undoMenuItems, registerUndoKeys } from "/ui/undo.js";
 import { armInteractor } from "/ui/interactor.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
+import { redraw } from "/ui/scriptRedraw.js";
 
 const SCRIPT_TABS = ["gallery", "patterns", "utilities", "home"];
 
@@ -76,11 +77,7 @@ function refill(params, saved) {
 /* putBack: the saved params back in the script, redrawn, sliders and handles renewed. */
 function putBack(info, saved) {
   refill(info.params, saved);
-  if (typeof info.redrawHandler === "function") info.redrawHandler();
-  else {
-    if (typeof info.update === "function") info.update(info.params);
-    if (typeof info.draw === "function")   info.draw();
-  }
+  redraw(info);
   buildParameterControls(info);
   if (info.interactive === true && info.params.points) armInteractor(info);
   wireControls(info);

@@ -31,7 +31,6 @@ scriptInfo.redrawHandler = function() {
   const dt = Number(p.dt);
   const scale = Number(p.scale);
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   // --- PASS 1: Calculate Raw Points ---
   let x = 0.1, y = 0, z = 0;

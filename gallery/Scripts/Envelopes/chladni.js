@@ -107,7 +107,6 @@ function traceIsoline(target, p, ctx, mapX, mapY) {
 
 scriptInfo.redrawHandler = function() {
   const p = scriptInfo.params;
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   const w = ctx.canvas.width;
   const h = ctx.canvas.height;

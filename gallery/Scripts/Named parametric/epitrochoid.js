@@ -321,7 +321,6 @@ function buildModel(spec, curve, domain) {
 
 function render(model) {
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   drawParametric(model);
 

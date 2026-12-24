@@ -50,7 +50,6 @@ function drawMicePursuit(thing) {
   // Clear full canvas in default coordinate system
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, w, h);
   ctx.restore();
 
   // Background

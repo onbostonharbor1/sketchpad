@@ -211,7 +211,6 @@ function drawNicholson() {
   // ABSOLUTE RESET + CLEAR
   // ----------------------------------------------------------
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, e.W, e.H);
 
   // ----------------------------------------------------------
   // ALWAYS PAINT A LIGHT BACKGROUND

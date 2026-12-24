@@ -7,6 +7,7 @@ import { buildDrawParameterData } from "/ui/controls/builders/dataBuilder.js";
 import { renderParameterControls } from "/ui/controls/rendering/renderer.js";
 
 import { showElement } from "/ui/visibility.js";
+import { redraw } from "/ui/scriptRedraw.js";
 /* setThumbnailGridControl: a grid of small pictures, one per option; clicking one chooses it. */
 export function setThumbnailGridControl(field, label, def, value, info, key, tabId) {
 
@@ -59,7 +60,7 @@ export function setThumbnailGridControl(field, label, def, value, info, key, tab
       img.style.border = "2px solid #0d6efd";
 
       // Trigger redraw/action
-      info.redrawHandler();
+      redraw(info);
 
       if (def.rebuildControls) {
         const data = buildDrawParameterData(info);

@@ -231,7 +231,6 @@ function drawStitch() {
   const e = scriptInfo.elements.element;
   const p = scriptInfo.params;
 
-  ctx.clearRect(0, 0, e.w, e.h);
 
   ctx.strokeStyle = p.color;
   ctx.lineWidth = p.lineWidth;

@@ -98,7 +98,6 @@ function draw() {
 
   // Clear background
   ctx.globalCompositeOperation = "source-over";
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   // Draw Grid Lines
   const c = scriptInfo.params.color;

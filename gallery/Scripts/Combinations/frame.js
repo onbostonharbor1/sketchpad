@@ -52,9 +52,8 @@ export const scriptInfo = {
   }
 };
 
-/* redrawHandler: clear the canvas and draw. */
+/* redrawHandler: draw. The app wipes the canvas first. */
 scriptInfo.redrawHandler = () => {
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   scriptInfo.draw();
 };
 

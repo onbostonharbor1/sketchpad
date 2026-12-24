@@ -3,6 +3,8 @@
    BUTTON WIDGET
    ============================================================ */
 
+import { redraw } from "/ui/scriptRedraw.js";
+
 
 export function setButtonControl(field, label, def, value, info, key, tabId) {
 
@@ -71,7 +73,7 @@ export function setButtonControl(field, label, def, value, info, key, tabId) {
       if (typeof info.redrawHandler !== "function") {
         throw new Error("setButtonControl: redrawHandler missing");
       }
-      info.redrawHandler();
+      redraw(info);
     }
 
   }); // end button.addEventListener

@@ -29,6 +29,7 @@
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
+import { clearCanvas } from "/ui/scriptRedraw.js";
 
 /* ============================================================
    scriptInfo
@@ -373,7 +374,7 @@ function draw() {
   const w = ctx.canvas.width;
   const h = ctx.canvas.height;
 
-  ctx.clearRect(0, 0, w, h);
+  clearCanvas();
 
   const list = scriptInfo.elements.element.ribbons;
 

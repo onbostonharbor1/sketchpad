@@ -320,7 +320,6 @@ function draw() {
   const baseLocal = generateCissoidLocal(e.loopSize, e.scale);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
   const angle = (e.rotate * Math.PI) / 180;
 

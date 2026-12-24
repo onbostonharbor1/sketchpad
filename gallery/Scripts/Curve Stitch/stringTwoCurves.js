@@ -71,7 +71,6 @@ export const scriptInfo = {
     const first  = this.curve(0);
     const second = this.curve(4);
     if (p.reverse) second.reverse();
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     if (p.curves) {
       drawPairs(polyline(first),  "#888888", 1);
       drawPairs(polyline(second), "#888888", 1);

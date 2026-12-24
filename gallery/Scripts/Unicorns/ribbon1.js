@@ -65,7 +65,6 @@ function drawRibbon(thing) {
 
   window.ctx.save();
   window.ctx.setTransform(1, 0, 0, 1, 0, 0);
-  window.ctx.clearRect(0, 0, w, h);
   window.ctx.restore();
 
   window.ctx.lineWidth = thing.lineWidth;
