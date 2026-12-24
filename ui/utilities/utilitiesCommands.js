@@ -3,7 +3,7 @@
    Utilities Tab -- Commands Button and Caption Bar
    ============================================================
    Role:
-     Owns the "Utilities Maintenance" side panel and the caption bar
+     Owns the "Utilities Commands" side panel and the caption bar
      (title plus the "⋯" menu) for a utility. What the menu items do is
      in utilitiesActions.js.
 
@@ -36,12 +36,12 @@ import { uiState } from "/ui/uiState.js";
 /* ============================================================
    wireUtilitiesCommandsButton()
    ============================================================ */
-/* wireUtilitiesCommandsButton: the Commands button opens the Utilities Maintenance panel
+/* wireUtilitiesCommandsButton: the Commands button opens the Utilities Commands panel
    (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js). */
 export function wireUtilitiesCommandsButton() {
 
   setCommandsPanel({
-    title:    "Utilities Maintenance",
+    title:    "Utilities Commands",
     idPrefix: "utilities",
     refreshTab: async () => {
       const { initUtilityTab } = await import("/ui/utilities/utilities.js");

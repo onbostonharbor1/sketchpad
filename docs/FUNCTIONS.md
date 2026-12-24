@@ -1311,20 +1311,20 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `wireControls` | ui/scriptUndo.js:91 | presses on the script's controls arm a step; letting go keeps it if anything changed. |
 | `wireDialog` | ui/figures/figureNailPreview.js:215 | the dialog's buttons, width field and drag handle, wired once. |
 | `wireDialog` | ui/figures/figureSaveDialog.js:143 | the list, the buttons and Escape, wired once. |
-| `wireDrawCommandsButton` | ui/draw/drawCommands.js:69 | the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js). |
+| `wireDrawCommandsButton` | ui/draw/drawCommands.js:69 | the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js). |
 | `wireDrawUndo` | ui/draw/drawUndo.js:132 | Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ... |
 | `wireEditingSettings` | ui/figures/figuresCommands.js:256 | writes each Editing value through as it changes. |
 | `wireEditManifestHandlers` | ui/editManifestDialog.js:185 | wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON) |
 | `wireFiguresCommandsButton` | ui/figures/figuresCommands.js:97 | The Commands panel (setCommandsPanel in commandsButton.js: Rebuild & Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before... |
 | `wireFiguresPanelButtons` | ui/figures/figuresCommands.js:161 | Add to Catalog and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure..., Compare Figures... |
-| `wireGalleryCommandsButton` | ui/gallery/galleryCommands.js:40 | the Commands button opens the Gallery Maintenance panel (setCommandsPanel in commandsButton.js). |
-| `wireHomeCommandsButton` | ui/home/homeCommands.js:43 | the Commands button opens the Home Maintenance panel (setCommandsPanel in commandsButton.js). |
+| `wireGalleryCommandsButton` | ui/gallery/galleryCommands.js:40 | the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js). |
+| `wireHomeCommandsButton` | ui/home/homeCommands.js:43 | the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js). |
 | `wireInstance` | ui/figures/figureLayers.js:305 | Attaches the callbacks that interactor.js and the weld code use to one layer's live object. |
 | `wirePage` | ui/thumbnailPreview.js:43 | once, the presses, keys, scrolls and resizes that hide the preview. |
-| `wirePatternsCommandsButton` | ui/patterns/patternsCommands.js:37 | the Commands button opens the Patterns Maintenance panel (setCommandsPanel in commandsButton.js). |
+| `wirePatternsCommandsButton` | ui/patterns/patternsCommands.js:37 | the Commands button opens the Patterns Commands panel (setCommandsPanel in commandsButton.js). |
 | `wireRemoveMissing` | ui/utilities/utilitiesCommands.js:69 | the Remove missing manifest entries button. |
 | `wireTimings` | ui/utilities/utilitiesCommands.js:86 | the Record timings box and its two buttons. |
-| `wireUtilitiesCommandsButton` | ui/utilities/utilitiesCommands.js:41 | the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js). |
+| `wireUtilitiesCommandsButton` | ui/utilities/utilitiesCommands.js:41 | the Commands button opens the Utilities Commands panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js). |
 | `withDotsPerInch` | ui/figures/figureImage.js:288 | the PNG's bytes with a pHYs chunk saying dotsPerInch. |
 | `withErrorsFrame` | ui/home/homeNav.js:246 | the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December). |
 | `withFamilyOfGuide` | ui/figures/figureWedges.js:133 | `members`, and, for each guide among them that follows a wedge family, that family's wedges (Barry, 23 December, item 92: moving the bisectors alone had left... |

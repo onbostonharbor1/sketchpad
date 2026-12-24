@@ -3,7 +3,7 @@
    Patterns Tab -- Commands Button and Caption Bar
    ============================================================
    Role:
-     Owns the "Patterns Maintenance" side panel and the caption bar
+     Owns the "Patterns Commands" side panel and the caption bar
      (title, Prev, Next and the "⋯" menu) for a pattern. What the menu
      items do is in patternsActions.js.
 
@@ -33,11 +33,11 @@ import { createPatternThumbnail, archivePatternsItem, editPatternsManifestItem }
 /* ============================================================
    wirePatternsCommandsButton()
    ============================================================ */
-/* wirePatternsCommandsButton: the Commands button opens the Patterns Maintenance panel (setCommandsPanel in commandsButton.js). */
+/* wirePatternsCommandsButton: the Commands button opens the Patterns Commands panel (setCommandsPanel in commandsButton.js). */
 export function wirePatternsCommandsButton() {
 
   setCommandsPanel({
-    title:    "Patterns Maintenance",
+    title:    "Patterns Commands",
     idPrefix: "patterns",
     refreshTab: async () => {
       const { ensurePatternsManifestLoaded, restorePatternsTab } = await import("/ui/patterns/patterns.js");

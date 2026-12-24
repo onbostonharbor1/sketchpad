@@ -3,7 +3,7 @@
    Gallery Tab -- Commands Button and Caption Bar
    ============================================================
    Role:
-     Owns the "Gallery Maintenance" side panel and the caption bar
+     Owns the "Gallery Commands" side panel and the caption bar
      (title, Prev, Next, Run script and the "⋯" menu) for a Gallery item.
      What the menu items do is in galleryActions.js.
 
@@ -36,11 +36,11 @@ const DOMAIN_SCRIPTS = "Scripts";
 /* ============================================================
    wireGalleryCommandsButton()
    ============================================================ */
-/* wireGalleryCommandsButton: the Commands button opens the Gallery Maintenance panel (setCommandsPanel in commandsButton.js). */
+/* wireGalleryCommandsButton: the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js). */
 export function wireGalleryCommandsButton() {
 
   setCommandsPanel({
-    title:    "Gallery Maintenance",
+    title:    "Gallery Commands",
     idPrefix: "gallery",
     refreshTab: async () => {
       const { initGalleryTab } = await import("/ui/gallery/gallery.js");

@@ -760,7 +760,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `openRegistryKey` (line 37): the registry key of the object open in Draw, or null.
 - `panelMenuContext` (line 57): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
-- `wireDrawCommandsButton` (line 69): the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js).
+- `wireDrawCommandsButton` (line 69): the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).
 - `editDrawObjectManifest` (line 122): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
 - `setDrawCaption` (line 163): Builds the full caption bar for a draw object tab.
 - `getDrawCaptionMenuItems` (line 195): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
@@ -1444,7 +1444,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/gallery/galleryCommands.js
 
-- `wireGalleryCommandsButton` (line 40): the Commands button opens the Gallery Maintenance panel (setCommandsPanel in commandsButton.js).
+- `wireGalleryCommandsButton` (line 40): the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).
 - `setGalleryCaption` (line 58): the caption for the item shown: its category and title, Prev and Next, and the menu.
 - `getGalleryCaptionMenuItems` (line 144): the caption menu for a Gallery item (Help, Show Script, Edit Manifest, Archive ...).
 
@@ -1535,7 +1535,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/homeCommands.js
 
-- `wireHomeCommandsButton` (line 43): the Commands button opens the Home Maintenance panel (setCommandsPanel in commandsButton.js).
+- `wireHomeCommandsButton` (line 43): the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js).
 - `clearHomeCaption` (line 61): empties the caption bar.
 - `setHomeCaption` (line 72): the caption bar with just a title.
 - `setHomeCaptionForResult` (line 88): the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu.
@@ -1745,7 +1745,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/patterns/patternsCommands.js
 
-- `wirePatternsCommandsButton` (line 37): the Commands button opens the Patterns Maintenance panel (setCommandsPanel in commandsButton.js).
+- `wirePatternsCommandsButton` (line 37): the Commands button opens the Patterns Commands panel (setCommandsPanel in commandsButton.js).
 - `setPatternsCaption` (line 57): Title rule: "{category}: {title}"
 - `getPatternsCaptionMenuItems` (line 106): the caption menu for a pattern (Help, Show Script, Script history, Edit Manifest, Archive ...).
 
@@ -1953,7 +1953,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/utilities/utilitiesCommands.js
 
-- `wireUtilitiesCommandsButton` (line 41): the Commands button opens the Utilities Maintenance panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js).
+- `wireUtilitiesCommandsButton` (line 41): the Commands button opens the Utilities Commands panel (setCommandsPanel in commandsButton.js), which here also has the timings (ui/instrument.js).
 - `wireRemoveMissing` (line 69): the Remove missing manifest entries button.
 - `wireTimings` (line 86): the Record timings box and its two buttons.
 - `setUtilitiesCaption` (line 103): the caption for the utility shown: its category and title, and the menu.

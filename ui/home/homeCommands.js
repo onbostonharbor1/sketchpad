@@ -3,7 +3,7 @@
    Home Tab -- Commands Button and Caption Bar
    ============================================================
    Role:
-     Owns the "Home Maintenance" side panel and the caption bar (title,
+     Owns the "Home Commands" side panel and the caption bar (title,
      file path and the "⋯" menu) for an item opened from Home. What
      Edit Manifest does is in homeActions.js.
 
@@ -39,11 +39,11 @@ import { uiState } from "/ui/uiState.js";
 /* ============================================================
    wireHomeCommandsButton()
    ============================================================ */
-/* wireHomeCommandsButton: the Commands button opens the Home Maintenance panel (setCommandsPanel in commandsButton.js). */
+/* wireHomeCommandsButton: the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js). */
 export function wireHomeCommandsButton() {
 
   setCommandsPanel({
-    title:    "Home Maintenance",
+    title:    "Home Commands",
     idPrefix: "home",
     refreshTab: async () => {
       const { initHomeTab } = await import("/ui/home/home.js");

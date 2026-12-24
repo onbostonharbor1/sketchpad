@@ -3,7 +3,7 @@
    Draw Tab -- Commands Button and Caption Bar
    ============================================================
    Role:
-     Owns the "Draw Maintenance" side panel and the caption bar
+     Owns the "Draw Commands" side panel and the caption bar
      (title plus the "⋯" menu) for a Draw subtab. What the menu items
      do is in drawActions.js.
 
@@ -13,12 +13,12 @@
 
    Caption menu, top to bottom: Help, Notes, Edit Manifest, Duplicate,
    Reset Parameters, Sweep settings, Animate, Step; then Save Secondary and Archive Secondary (a saved setting).
-   Draw Maintenance panel (off-screen, Commands button): Do not use in
+   Draw Commands panel (off-screen, Commands button): Do not use in
    Figures for the open object; Save as PNG, Save as Pattern, Save as
    Secondary (an object) and Delete Secondary (grayed on an object).
 
    Exports:
-     wireDrawCommandsButton()        the Draw Maintenance panel (with "Do not use in Figures" for the open object)
+     wireDrawCommandsButton()        the Draw Commands panel (with "Do not use in Figures" for the open object)
      setDrawCaption()
      getDrawCaptionMenuItems()
      clearDrawCaption()
@@ -65,11 +65,11 @@ function panelMenuContext() {
 /* ============================================================
    wireDrawCommandsButton()
    ============================================================ */
-/* wireDrawCommandsButton: the Commands button opens the Draw Maintenance panel (setCommandsPanel in commandsButton.js). */
+/* wireDrawCommandsButton: the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js). */
 export function wireDrawCommandsButton() {
 
   setCommandsPanel({
-    title:    "Draw Maintenance",
+    title:    "Draw Commands",
     idPrefix: "draw",
     refreshTab: async () => {
       const { initDrawTab } = await import("/ui/draw/draw.js");
