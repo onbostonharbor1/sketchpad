@@ -26,6 +26,7 @@
    ============================================================ */
 import { Point, StringThing } from "/classes/classes.js";
 import { drawManyParabs } from "/draw/drawUtilities.js";
+import { armInteractor } from "/ui/interactor.js";
 
 export const scriptInfo = {
   title: "Joined Parabolas (M×N)",
