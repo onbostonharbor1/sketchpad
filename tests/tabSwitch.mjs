@@ -229,14 +229,11 @@ if (fig.nextPoint !== 1 || fig.layers.length !== 0 || fig.points.length !== 0) {
 
 /* ---- Part 5: Insert objects (Phase 6a) ---------------------- */
 stage = "figures insert";
-// Show or hide layer i (0-based): select it, then use the Show checkbox.
+// Show or hide layer i (0-based, as the strip lists them): select it, then use the eye on its row.
 const setVis = async (i, on) => {
   await page.locator("#figure-sidebar .figure-layer-row .figure-layer-number").nth(i).click();
-  // Click only if the state differs. Not setChecked: hiding the active layer
-  // makes another layer active, so the box then shows that layer's state.
-  if ((await page.locator("#figureLayerShow").isChecked()) !== on) {
-    await page.locator("#figureLayerShow").click();
-  }
+  const eye = () => page.locator("#figure-sidebar .figure-layer-row").nth(i).locator(".figure-layer-mark").first();
+  if ((await eye().getAttribute("aria-checked")) !== String(on)) await eye().click();
   await page.waitForTimeout(150);
 };
 const inked = () => page.evaluate(() => {
@@ -490,7 +487,7 @@ const layerState = () => page.evaluate(() => {
 });
 let ls = await layerState();
 if (ls.active !== 1 || ls.order !== "1,0") problems.push("[hide active] setup: " + JSON.stringify(ls));
-await page.locator("#figureLayerShow").click();
+await page.locator('#figure-sidebar .figure-layer-row[data-layer="1"] .figure-layer-mark').first().click();   // the eye of layer 1, the active one
 await page.waitForTimeout(250);
 ls = await layerState();
 if (ls.active !== 0 || ls.order !== "1,0" || ls.vis !== "true,false") problems.push("[hide active] layer 1 should become active, order unchanged: " + JSON.stringify(ls));
