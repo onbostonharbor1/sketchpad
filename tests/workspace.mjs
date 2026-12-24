@@ -69,7 +69,7 @@ try {
   await subtab("To Do");
   // Compared with the file itself: Barry adds and removes checklist lines.
   const lines = fs.readFileSync(import.meta.dirname + "/../home/checklist.md", "utf8").split("\n")
-    .filter((line) => /^\s*- \[[ xX]\] /.test(line));
+    .filter((line) => /^\s*- \[ \] /.test(line));   // ticked lines are hidden until Show all
   const boxes = page.locator("#homeChecklistList input[type=checkbox]");
   await boxes.first().waitFor({ state: "attached" });
   assert.equal(await boxes.count(), lines.length);

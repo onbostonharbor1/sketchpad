@@ -19,33 +19,11 @@
 <p><strong>Do:</strong> Draw &gt; Radiate. Move X to 40, wait two seconds, move it to 80. Press Undo once. Then drag a handle and press Undo once.</p>
 <p><strong>See:</strong> Each Undo takes back only the last change. (The two moves were run in the app; the handle drag was not.)</p>
 <p><strong>Code:</strong> <code>drawRegistry/fundamental/radiate.js</code>.</p>
-<h3>CT1. Controls tabs</h3>
-<p><strong>Do:</strong> Draw &gt; Chords in Ellipse, then Draw &gt; a Line. In Figures, insert a Line, then a Polygon. Open a Gallery script. Click Shape, then choose another layer. In Utilities &gt; Tools open a tool with a setting.</p>
-<p><strong>See:</strong> Standard, Shape and Vary over the controls. Standard reads Steps, Move X, Move Y, Scale, Rotate, Color, Line wid., with the missing ones greyed (in Figures, Move X, Move Y and Scale are live for any unlocked layer since Build 545). Vary is greyed. The tab you chose stays chosen. The Utilities tool has no tabs. (Gallery scripts: not tried in the app beyond the test.)</p>
-<p><strong>Code:</strong> <code>ui/controls/builders/tabs.js</code>, <code>ui/controls/rendering/renderer.js</code>.</p>
-<h3>CT2. Control macros</h3>
-<p><strong>Do:</strong> Utilities &gt; Tools &gt; Stuff &gt; Control Macro Defaults. Look at translateX, translateY, scale and rotate. Change one range, then put it back.</p>
-<p><strong>See:</strong> Each has min, max, step and default like Steps. An object with its own range keeps it. (Not run in the app.)</p>
-<p><strong>Code:</strong> <code>ui/controls/builders/conventions.js</code>, <code>utilities/Tools/Stuff/controlMacroDefaults.js</code>.</p>
 <h2>Changes to check: break apart and wedges</h2>
-<h3>BA8. Family chosen after break apart</h3>
-<p><strong>Do:</strong> Figures: insert a Circular Parabola and Break apart. Without clicking anything, move Move X.</p>
-<p><strong>See:</strong> The group row is chosen and every wedge moves.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureBreakApart.js</code>.</p>
 <h3>BA9. Bisectors follow</h3>
 <p><strong>Do:</strong> With the family chosen, move Move X, Rotate and Scale, and drag the diamond. Then choose one wedge and move it.</p>
 <p><strong>See:</strong> The grey bisectors go with the family, and stay put for one wedge or for Spread all. A figure broken apart before Build 539 does not follow: break apart again. (Diamond drag and Scale: not tried in the app.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figureWedges.js</code>, <code>ui/figures/figureCentroid.js</code>, <code>ui/figures/figureSealedControls.js</code>.</p>
-<h3>BA10. Spread all</h3>
-<p><strong>Do:</strong> After a break apart, Shape tab: move Spread all. Choose one wedge and move it again. Then drag a wedge out of the group in the layer strip and choose it.</p>
-<p><strong>See:</strong> Every wedge spreads, whether the family or one wedge is chosen. For the wedge you took out, Spread all is greyed.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureSealedControls.js</code>, <code>ui/figures/figureSpread.js</code>.</p>
 <h2>Changes to check: the look</h2>
-<h3>LK3. One-line sliders</h3>
-<p><strong>Do:</strong> In Draw open a Circular Parabola. Rest the pointer on a slider's row, press <code>&gt;</code>, and click the value to type one. <strong>See:</strong> Label, track and value are on one line. The step keys and limits appear without anything moving. <strong>Code:</strong> <code>css/parameterControls.css</code></p>
-<h3>LK4. Flat buttons</h3>
-<p><strong>Do:</strong> In Figures insert two layers, then press ⋯ at the right of the caption and click the eye on a layer's row. <strong>See:</strong> Buttons have no shadow. The menu opens, and the eye hides the layer and turns faint. <strong>Code:</strong> <code>css/keys.css</code>, <code>ui/caption.js</code>, <code>ui/figures/figureLayerPanel.js</code></p>
-<h3>LK6. Canvas</h3>
-<p><strong>Do:</strong> Open any Draw object and point at −, +, Fit. <strong>See:</strong> The surround is white; the three keys are faint until pointed at. <strong>Code:</strong> <code>css/wrapper.css</code></p>
 </body>
 </html>

@@ -22,31 +22,7 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 **Code:** `drawRegistry/fundamental/radiate.js`.
 
-### CT1. Controls tabs
-
-**Do:** Draw > Chords in Ellipse, then Draw > a Line. In Figures, insert a Line, then a Polygon. Open a Gallery script. Click Shape, then choose another layer. In Utilities > Tools open a tool with a setting.
-
-**See:** Standard, Shape and Vary over the controls. Standard reads Steps, Move X, Move Y, Scale, Rotate, Color, Line wid., with the missing ones greyed (in Figures, Move X, Move Y and Scale are live for any unlocked layer since Build 545). Vary is greyed. The tab you chose stays chosen. The Utilities tool has no tabs. (Gallery scripts: not tried in the app beyond the test.)
-
-**Code:** `ui/controls/builders/tabs.js`, `ui/controls/rendering/renderer.js`.
-
-### CT2. Control macros
-
-**Do:** Utilities > Tools > Stuff > Control Macro Defaults. Look at translateX, translateY, scale and rotate. Change one range, then put it back.
-
-**See:** Each has min, max, step and default like Steps. An object with its own range keeps it. (Not run in the app.)
-
-**Code:** `ui/controls/builders/conventions.js`, `utilities/Tools/Stuff/controlMacroDefaults.js`.
-
 ## Changes to check: break apart and wedges
-
-### BA8. Family chosen after break apart
-
-**Do:** Figures: insert a Circular Parabola and Break apart. Without clicking anything, move Move X.
-
-**See:** The group row is chosen and every wedge moves.
-
-**Code:** `ui/figures/figureBreakApart.js`.
 
 ### BA9. Bisectors follow
 
@@ -56,30 +32,4 @@ Save anything you make while checking under a test name (TestLine, Outer, Board)
 
 **Code:** `ui/figures/figureWedges.js`, `ui/figures/figureCentroid.js`, `ui/figures/figureSealedControls.js`.
 
-### BA10. Spread all
-
-**Do:** After a break apart, Shape tab: move Spread all. Choose one wedge and move it again. Then drag a wedge out of the group in the layer strip and choose it.
-
-**See:** Every wedge spreads, whether the family or one wedge is chosen. For the wedge you took out, Spread all is greyed.
-
-**Code:** `ui/figures/figureSealedControls.js`, `ui/figures/figureSpread.js`.
-
 ## Changes to check: the look
-
-### LK3. One-line sliders
-
-**Do:** In Draw open a Circular Parabola. Rest the pointer on a slider's row, press `>`, and click the value to type one.
-**See:** Label, track and value are on one line. The step keys and limits appear without anything moving.
-**Code:** `css/parameterControls.css`
-
-### LK4. Flat buttons
-
-**Do:** In Figures insert two layers, then press ⋯ at the right of the caption and click the eye on a layer's row.
-**See:** Buttons have no shadow. The menu opens, and the eye hides the layer and turns faint.
-**Code:** `css/keys.css`, `ui/caption.js`, `ui/figures/figureLayerPanel.js`
-
-### LK6. Canvas
-
-**Do:** Open any Draw object and point at −, +, Fit.
-**See:** The surround is white; the three keys are faint until pointed at.
-**Code:** `css/wrapper.css`
