@@ -272,8 +272,12 @@ function joinWithinObject(tabId, near, radius) {
       const partner = handles.find((b) => b.h !== a.h && Math.hypot(b.at.x - a.at.x, b.at.y - a.at.y) <= 0.5);
       if (!partner) continue;
       const before = (figure.welds || []).length;
+      const unjoined = structuredClone(figure);
       weldHandleDrop(tabId, li, a.h);
-      if ((figure.welds || []).length > before) return { message: "Corner joined: layer " + layerLabel(figure, li) + "." };
+      if ((figure.welds || []).length > before) {
+        rememberCopy(tabId, unjoined);        // a drag records its own step; a right-click records this one
+        return { message: "Corner joined: layer " + layerLabel(figure, li) + "." };
+      }
     }
 
     // B. Two of its own lines passing the click.
@@ -299,7 +303,8 @@ function joinWithinObject(tabId, near, radius) {
     const moved = comeNail.d <= EPS || bringWithinLayer(tabState, come, at.x, at.y, held);
     refreshPoints(tabState);
     const stayNow = pointByN(figure, stayN), comeNow = pointByN(figure, come.n);
-    const together = moved && stayNow && comeNow &&
+    // Two lines that share the nail are already one point there: nothing to weld.
+    const together = moved && stayN !== come.n && stayNow && comeNow &&
                      Math.hypot(stayNow.x - at.x, stayNow.y - at.y) <= 0.5 &&
                      Math.hypot(comeNow.x - at.x, comeNow.y - at.y) <= 0.5;
     if (together) createOrJoinWeld(figure, stayN, come.n);
@@ -401,7 +406,15 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   }
 
   // C-weld (17 December): a right-click on a container's box makes a box point there, which then acts as a green point.
-  if (!trial && !weldAt(tabState, x, y, WELD_REACH) && !greenAt(tabState, x, y, GREEN_REACH)) makeBoxPointNear(tabState, x, y, WELD_REACH);
+  // A point made here is its own undo step, whether or not a weld follows.
+  let boxPointMade = false;
+  if (!trial && !weldAt(tabState, x, y, WELD_REACH) && !greenAt(tabState, x, y, GREEN_REACH)) {
+    const unmade = structuredClone(figure);
+    const count  = figure.points.length;
+    makeBoxPointNear(tabState, x, y, WELD_REACH);
+    boxPointMade = figure.points.length > count;
+    if (boxPointMade) rememberCopy(tabId, unmade);
+  }
 
   // 1. What was right-clicked: a weld point, a green point, or bare lines.
   const weld  = weldAt(tabState, x, y, WELD_REACH);
@@ -499,7 +512,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     if (!trial) redrawFigure(tabId);
     return { ok: anchorN !== null, at: weldSpot, message: anchorN !== null ? "A right-click here welds." : refusalFor(tabState, plans) };
   }
-  rememberCopy(tabId, undoCopy);
+  if (!boxPointMade) rememberCopy(tabId, undoCopy);
   tabState.selectedPoint = anchorN;
   redrawFigure(tabId);
   const members = weldOf(figure, anchorN).members.map((m) => m.layer);
@@ -621,7 +634,7 @@ export function weldTargetSpot(tabId, layerIndex, h, at) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
   if (tabState.instances?.[layerIndex]?.alignmentGrid) return null;
-  const target = findDropTarget(tabState, layerIndex, h, at, travellingHandles(tabState, layerIndex, h));
+  const target = findDropTarget(tabState, layerIndex, h, at, weldedHandles(tabState, layerIndex, h));
   if (!target) return null;
   const roleOf = (li) => tabState.figure.layers[li]?.role;
   if (roleOf(layerIndex) === "template" && roleOf(target.layer) === "template") return null;
@@ -636,29 +649,34 @@ export function weldTargetSpot(tabId, layerIndex, h, at) {
 export function hasWeldTargetNear(tabId, layerIndex, h, at) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return false;
-  return !!findDropTarget(tabState, layerIndex, h, at, travellingHandles(tabState, layerIndex, h));
+  return !!weldTargetSpot(tabId, layerIndex, h, at);     // the same rules as the drop and the ring
 } // end hasWeldTargetNear
 
 
-/* travellingHandles: the handles sitting on handle h of layer layerIndex
-   right now, as a Set of "layer:handle" strings. Welded handles sit
-   together and travel together (a joined Parabola corner's other handle,
-   for one), so they are not something new to weld to. */
-function travellingHandles(tabState, layerIndex, h) {
+/* weldedHandles: the handles welded to handle h of layer layerIndex, as a
+   Set of "layer:handle" strings. They sit together and travel together (a
+   joined Parabola corner's other handle, for one), so they are not something
+   new to weld to. A handle that only happens to lie on the same spot, as one
+   just dropped there does, is not among them. */
+function weldedHandles(tabState, layerIndex, h) {
   const out = new Set();
   const { figure, instances = [] } = tabState;
   const own = instances[layerIndex]?.params?.points?.[h];
   if (!own) return out;
   const here = applyTransform(figure.layers[layerIndex]?.transform || null, own);
-  figure.layers.forEach((layer, li) => {
-    if (!layer || !layer.visible) return;
+  const at   = (p) => Math.hypot(p.x - here.x, p.y - here.y) <= EPS;
+  const joined = new Set();        // the layers welded to this layer at this spot
+  for (const weld of figure.welds || []) {
+    const members = weld.members.map((m) => pointByN(figure, m.n)).filter(Boolean);
+    if (members.some((p) => p.layer === layerIndex && at(p))) members.forEach((p) => joined.add(p.layer));
+  }
+  for (const li of joined) {
     (instances[li]?.params?.points || []).forEach((pt, hi) => {
-      const c = applyTransform(layer.transform || null, pt);
-      if (Math.hypot(c.x - here.x, c.y - here.y) <= EPS) out.add(li + ":" + hi);
+      if (at(applyTransform(figure.layers[li].transform || null, pt))) out.add(li + ":" + hi);
     });
-  });
+  }
   return out;
-} // end travellingHandles
+} // end weldedHandles
 
 
 /* ============================================================
@@ -686,8 +704,8 @@ export function weldHandleDrop(tabId, layerIndex, h) {
   const xform   = figure.layers[layerIndex]?.transform || null;
   const dropped = applyTransform(xform, own);
 
-  // 1. What it was dropped on: another handle.
-  const target = findDropTarget(tabState, layerIndex, h, dropped);
+  // 1. What it was dropped on: another handle, passing over those the dashed ring passed over.
+  const target = findDropTarget(tabState, layerIndex, h, dropped, weldedHandles(tabState, layerIndex, h));
   if (!target) return null;
   // Two templates are never welded together (TP2), and a guide never (TP3).
   const roleOf = (li) => figure.layers[li]?.role;

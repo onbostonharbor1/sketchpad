@@ -903,17 +903,17 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `freshBoxes` (line 243): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.
 - `freshBoxAt` (line 263): the fresh template whose box outline is within reach of (x, y), or null.
 - `geometry` (line 286): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).
-- `canvasBoundsOf` (line 331): the box, square to the canvas, around the turned bounds of every layer in members.
-- `centreOfLayers` (line 352): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
-- `newBoundsBox` (line 369): An empty box for growing (as newBounds in drawTransform.js).
-- `finish` (line 374): the geometry object, with the middles of the four sides added.
-- `sideAt` (line 383): the index of the side square within reach of (x, y), or -1 (TP1).
-- `cornerAt` (line 389): the index of the box corner within reach of (x, y), or -1.
-- `centroidHit` (line 400): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
-- `drawCentroid` (line 420): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
-- `mapLayers` (line 508): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
-- `activateCentroid` (line 538): Starts listening.
-- `deactivateCentroid` (line 733): Removes all four listeners with one abort.
+- `canvasBoundsOf` (line 333): the box, square to the canvas, around the turned bounds of every layer in members.
+- `centreOfLayers` (line 354): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).
+- `newBoundsBox` (line 371): An empty box for growing (as newBounds in drawTransform.js).
+- `finish` (line 376): the geometry object, with the middles of the four sides added.
+- `sideAt` (line 385): the index of the side square within reach of (x, y), or -1 (TP1).
+- `cornerAt` (line 391): the index of the box corner within reach of (x, y), or -1.
+- `centroidHit` (line 402): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.
+- `drawCentroid` (line 422): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.
+- `mapLayers` (line 510): Gives every layer in starts (a Map: layer index -> its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...
+- `activateCentroid` (line 540): Starts listening.
+- `deactivateCentroid` (line 735): Removes all four listeners with one abort.
 
 ## ui/figures/figureCompare.js
 
@@ -1065,12 +1065,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `layerName` (line 272): the name the layer strip shows beside a layer's number: its own name, a container's figure name, its group's name, its title, else its Draw object's name or ...
 - `checkDepth` (line 290): throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure.
 - `upgradeFigureV1` (line 310): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.
-- `outputsNails` (line 342): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.
-- `isRecord` (line 365): true for a plain object (not null and not a list).
-- `isNumber` (line 370): true for a finite number (not NaN, not Infinity).
-- `wedgeIsSound` (line 378): true when a wedge layer is a sealed container holding one Circular Parabola (or Multi) that draws one of its own sectors, with a centre.
-- `transformProblems` (line 395): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.
-- `checkFigureFormat` (line 415): every problem found in a figure's data, as sentences (empty when sound).
+- `outputsNails` (line 344): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.
+- `isRecord` (line 367): true for a plain object (not null and not a list).
+- `isNumber` (line 372): true for a finite number (not NaN, not Infinity).
+- `wedgeIsSound` (line 380): true when a wedge layer is a sealed container holding one Circular Parabola (or Multi) that draws one of its own sectors, with a centre.
+- `transformProblems` (line 397): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.
+- `checkFigureFormat` (line 417): every problem found in a figure's data, as sentences (empty when sound).
 
 ## ui/figures/figureNailPreview.js
 
@@ -1130,11 +1130,11 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `moveAlong` (line 521): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
 - `deleteSelected` (line 540): Delete on a selected green point or weld.
 - `stepSelected` (line 562): an arrow key on a selected green point or weld.
-- `selectPoint` (line 575): selects a green point or weld and says so in the caption.
-- `markNail` (line 588): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `insideBox` (line 605): true when point p is inside the four-cornered box (corners in order round it).
-- `activateFigureInput` (line 622): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 898): removes every listener with one abort, and the plus.
+- `selectPoint` (line 578): selects a green point or weld and says so in the caption.
+- `markNail` (line 591): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `insideBox` (line 608): true when point p is inside the four-cornered box (corners in order round it).
+- `activateFigureInput` (line 625): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 906): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -1219,19 +1219,19 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureUndo.js
 
-- `figureBook` (line 81): the figure subtab's book for ui/undo.js (see its header): the stacks live in the subtab's state, a copy is the whole figure, and putting one back rebuilds th...
-- `rememberForUndo` (line 98): Call at the start of an action, before anything changes.
-- `rememberCopy` (line 106): pushes a copy the caller took before trying an action that may be refused (a right-click weld that would pull another weld apart), so a refused action leaves...
-- `armUndo` (line 112): a copy taken as the mouse or a key goes down on the layer's controls.
-- `commitArmedUndo` (line 118): a control has changed the figure; the armed copy becomes a step.
-- `holdUndo` (line 124): runs fn with steps switched off, so a compound action is one step.
-- `canUndo` (line 130): canUndo / canRedo: whether there is a step to take (the caption menu greys the items).
-- `canRedo` (line 134): check the current Figure's shared history for a redo step.
-- `putBack` (line 140): makes `figure` the subtab's figure and shows it, keeping the current name and category.
-- `undoFigure` (line 159): / redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.
-- `redoFigure` (line 165): restore the next Figure snapshot through the shared undo mechanism.
-- `activateUndoKeys` (line 179): / deactivateUndoKeys() Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).
-- `deactivateUndoKeys` (line 189): retain the tab teardown hook for the shared undo keyboard handler.
+- `figureBook` (line 82): the figure subtab's book for ui/undo.js (see its header): the stacks live in the subtab's state, a copy is the whole figure, and putting one back rebuilds th...
+- `rememberForUndo` (line 99): Call at the start of an action, before anything changes.
+- `rememberCopy` (line 107): pushes a copy the caller took before trying an action that may be refused (a right-click weld that would pull another weld apart), so a refused action leaves...
+- `armUndo` (line 113): a copy taken as the mouse or a key goes down on the layer's controls.
+- `commitArmedUndo` (line 119): a control has changed the figure; the armed copy becomes a step.
+- `holdUndo` (line 125): runs fn with steps switched off, so a compound action is one step.
+- `canUndo` (line 131): canUndo / canRedo: whether there is a step to take (the caption menu greys the items).
+- `canRedo` (line 135): check the current Figure's shared history for a redo step.
+- `putBack` (line 141): makes `figure` the subtab's figure and shows it, keeping the current name and category.
+- `undoFigure` (line 162): / redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.
+- `redoFigure` (line 168): restore the next Figure snapshot through the shared undo mechanism.
+- `activateUndoKeys` (line 182): / deactivateUndoKeys() Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).
+- `deactivateUndoKeys` (line 192): retain the tab teardown hook for the shared undo keyboard handler.
 
 ## ui/figures/figureWedges.js
 
@@ -1321,18 +1321,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pointOnNail` (line 208): the layer's point on that spot (any kind), or a new one on nail i of the arm.
 - `bendingNail` (line 220): for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...
 - `joinWithinObject` (line 257): S39 (Barry, 6 December: joining two points of the same object is true for all objects).
-- `nearestMark` (line 323): the crossing mark nearest (x, y) within the mark size that passes the test, or null.
-- `placeIsAt` (line 336): true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.
-- `weldAtClick` (line 358): The right-click action (see the header).
-- `shortOfNails` (line 514): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.
-- `refusalFor` (line 528): why every way of making the weld failed.
-- `discOnHandle` (line 554): A point on handle h of the layer, found or made.
-- `findDropTarget` (line 594): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
-- `weldTargetSpot` (line 620): where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.
-- `hasWeldTargetNear` (line 636): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
-- `travellingHandles` (line 647): the handles sitting on handle h of layer layerIndex right now, as a Set of "layer:handle" strings.
-- `weldHandleDrop` (line 675): Called when a drag of handle h of layer layerIndex ends (see the header).
-- `makeBoxPointNear` (line 753): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
+- `nearestMark` (line 328): the crossing mark nearest (x, y) within the mark size that passes the test, or null.
+- `placeIsAt` (line 341): true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.
+- `weldAtClick` (line 363): The right-click action (see the header).
+- `shortOfNails` (line 527): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.
+- `refusalFor` (line 541): why every way of making the weld failed.
+- `discOnHandle` (line 567): A point on handle h of the layer, found or made.
+- `findDropTarget` (line 607): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...
+- `weldTargetSpot` (line 633): where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.
+- `hasWeldTargetNear` (line 649): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.
+- `weldedHandles` (line 661): the handles welded to handle h of layer layerIndex, as a Set of "layer:handle" strings.
+- `weldHandleDrop` (line 693): Called when a drag of handle h of layer layerIndex ends (see the header).
+- `makeBoxPointNear` (line 771): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).
 
 ## ui/figures/figures.js
 
@@ -1890,15 +1890,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pushStep` (line 105): adds one copy to past, unless it continues the run in progress.
 - `rememberStep` (line 122): Call at the start of an action, before anything changes.
 - `rememberCopyStep` (line 137): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.
-- `armStep` (line 145): a copy taken as the mouse or a key goes down on the controls.
-- `commitArmedStep` (line 154): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.
-- `holdSteps` (line 168): runs fn with steps switched off, so a compound action is one step.
-- `canUndoStep` (line 182): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).
-- `canRedoStep` (line 186): a redo is available only while the future stack has entries.
-- `undoStep` (line 198): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.
-- `redoStep` (line 211): restore the next future state and retain the current state for undo.
-- `undoMenuItems` (line 231): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.
-- `registerUndoKeys` (line 247): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).
+- `armStep` (line 146): a copy taken as the mouse or a key goes down on the controls.
+- `commitArmedStep` (line 155): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.
+- `holdSteps` (line 169): runs fn with steps switched off, so a compound action is one step.
+- `canUndoStep` (line 183): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).
+- `canRedoStep` (line 187): a redo is available only while the future stack has entries.
+- `undoStep` (line 199): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.
+- `redoStep` (line 212): restore the next future state and retain the current state for undo.
+- `undoMenuItems` (line 232): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.
+- `registerUndoKeys` (line 248): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).
 
 ## ui/utilities/utilities.js
 

@@ -103,7 +103,7 @@ import { pivotWeldedLayers } from "./figureCurvePivot.js";
 import { spreadHandles, familyOfChosen, outwardOf, spreadOf, setFamilySpread, showSpreadOnSlider } from "./figureSpread.js";
 import { selectLayer }     from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
-import { rememberForUndo } from "./figureUndo.js";
+import { rememberForUndo, rememberCopy } from "./figureUndo.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
 import { layerLabel, layerName, isTemplateLayer } from "./figureModel.js";
 import { setting } from "/ui/settings.js";
@@ -562,12 +562,15 @@ function deleteSelected(tabId) {
 function stepSelected(tabId, vx, vy, steps) {
   const tabState = uiState.figures.tabs[tabId];
   const n = tabState.selectedPoint;
-  rememberForUndo(tabId, "point:" + n);          // a run of presses is one undo step
+  const before = structuredClone(tabState.figure);
+  let moved = false;
   for (let k = 0; k < steps; k++) {
     const best = bestStep(tabState, lineChoices(tabState, n), vx, vy);
-    if (!best) return;
-    if (!moveAlong(tabId, best.choice, best.i)) { showWeldNotice(REFUSED_MOVE); return; }
+    if (!best) break;
+    if (!moveAlong(tabId, best.choice, best.i)) { showWeldNotice(REFUSED_MOVE); break; }
+    moved = true;
   }
+  if (moved) rememberCopy(tabId, before, "point:" + n);   // a run of presses is one undo step; a refused one leaves none
 } // end stepSelected
 
 
@@ -794,12 +797,16 @@ export function activateFigureInput(tabId, redraw) {
         const best = bestStep(ts, drag.choices, m.x - drag.from.x, m.y - drag.from.y);
         drag.choice = best ? best.choice : drag.choices[0] || null;
         if (!drag.choice) { drag = null; return; }
-        rememberForUndo(tabId);                    // the whole drag is one step
+        drag.before = structuredClone(ts.figure);
       }
       const c    = drag.choice;
       const near = nearestNailOnArm(c.arm, m.x, m.y, xformOf(ts, c.layer));
       if (near.i !== c.i) {
         if (!moveAlong(tabId, c, near.i)) showWeldNotice(REFUSED_MOVE);
+        else if (drag.before) {                       // the whole drag is one step, from its first move that holds
+          rememberCopy(tabId, drag.before);
+          drag.before = null;
+        }
         redraw();
       }
       const p = pointByN(ts.figure, drag.n);
@@ -820,6 +827,7 @@ export function activateFigureInput(tabId, redraw) {
 
   // ---- release --------------------------------------------------------
   window.addEventListener("mouseup", (e) => {
+    if (e.button !== 0) return;                       // another button's release does not end the drag
     if (drag && drag.tabId === tabId) {
       const done = drag;
       drag = null;
@@ -900,6 +908,8 @@ export function deactivateFigureInput() {
     controller.abort();
     controller = null;
   }
+  drag    = null;          // a drag or press left running does not survive the listeners
+  pending = null;
   clearPlus();
 } // end deactivateFigureInput
 

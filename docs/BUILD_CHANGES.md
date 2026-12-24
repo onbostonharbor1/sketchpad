@@ -4,6 +4,19 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-23 · chatgpt/sketchpad-improvements · Build 551
+
+Freeze review fixes in Figures.
+
+- A dropped handle welds to what the dashed ring shows; a handle lying on the target is no longer passed over, and the grid gives way only to targets that would weld.
+- A point is never welded to itself (two arms sharing a nail).
+- "Corner joined" by right-click has an undo step, as does a point made on a container's box.
+- An arrow key or drag that is refused leaves no empty undo step.
+- Undo clears a chosen set of layers and keeps the broken-weld record in step.
+- A drag or press does not survive leaving the tab; another mouse button's release does not end a drag.
+- The solver is not asked to pull a point it does not have; an old file with no transform opens; a layer with no visible flag is shown.
+- Nail ties go to the top layer; a line with no points gives no NaN; the box margin and stem keep their size on a resized layer.
+
 ## 2026-12-23 · chatgpt/sketchpad-improvements · Build 550
 
 Freeze review fixes in the Node service.

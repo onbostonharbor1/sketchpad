@@ -303,14 +303,16 @@ function geometry(ts) {
     const t  = figure.layers[members[0]].transform || null;
     const cx = (b.minX + b.maxX) / 2;
     const cy = (b.minY + b.maxY) / 2;
-    const x0 = b.minX - BOX_PAD(), x1 = b.maxX + BOX_PAD();
-    const y0 = b.minY - BOX_PAD(), y1 = b.maxY + BOX_PAD();
+    const size = t?.scale || 1;                    // the margin and stem keep their canvas size on a resized layer
+    const pad  = BOX_PAD() / size;
+    const x0 = b.minX - pad, x1 = b.maxX + pad;
+    const y0 = b.minY - pad, y1 = b.maxY + pad;
     return finish(applyTransform(t, { x: cx, y: cy }), [
       applyTransform(t, { x: x0, y: y0 }),
       applyTransform(t, { x: x1, y: y0 }),
       applyTransform(t, { x: x1, y: y1 }),
       applyTransform(t, { x: x0, y: y1 })
-    ], applyTransform(t, { x: cx, y: y0 }), applyTransform(t, { x: cx, y: y0 - STEM() }));
+    ], applyTransform(t, { x: cx, y: y0 }), applyTransform(t, { x: cx, y: y0 - STEM() / size }));
   }
 
   // A set of layers: a box square to the canvas around every member's

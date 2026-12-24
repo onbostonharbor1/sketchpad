@@ -55,7 +55,7 @@
    undo works there).
 
    Exports:
-     rememberStep(book, key), rememberCopyStep(book, copy)
+     rememberStep(book, key), rememberCopyStep(book, copy, key)
      armStep(book), commitArmedStep(book, key)
      holdSteps(book, fn)
      undoStep(book), redoStep(book)
@@ -134,10 +134,11 @@ export function rememberStep(book, key = null) {
 
 /* rememberCopyStep: pushes a copy the caller took before trying an action
    that may be refused, so a refused action leaves no step. */
-export function rememberCopyStep(book, copy) {
+export function rememberCopyStep(book, copy, key = null) {
   if (!book || !book.holder || !copy) return;
+  if (book.changed) book.changed();
   const stacks = stacksOf(book.holder);
-  if (!stacks.held) pushStep(stacks, copy, null);
+  if (!stacks.held) pushStep(stacks, copy, key);
 } // end rememberCopyStep
 
 

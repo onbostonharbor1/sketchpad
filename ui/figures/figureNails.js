@@ -63,7 +63,7 @@ export function layersTopFirst(tabState) {
 
 /* nailOf: where nail i of an arm is, in canvas space. */
 export function nailOf(arm, i, transform) {
-  return armPoint(arm, i / arm.steps, transform);
+  return armPoint(arm, arm.steps ? i / arm.steps : 0, transform);   // no steps: the one point is the start
 } // end nailOf
 
 
@@ -109,7 +109,7 @@ export function nearestNail(tabState, x, y, radius) {
       for (let i = arm.from; i <= arm.to; i++) {
         const pt = nailOf(arm, i, xform);
         const d  = Math.hypot(pt.x - x, pt.y - y);
-        if (d <= radius && (!best || d < best.d)) best = { layer: li, arm, i, x: pt.x, y: pt.y, d };
+        if (d <= radius && (!best || d < best.d - 1e-6)) best = { layer: li, arm, i, x: pt.x, y: pt.y, d };
       }
     }
   }

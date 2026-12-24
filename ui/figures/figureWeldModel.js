@@ -68,7 +68,7 @@ export function createOrJoinWeld(figure, nA, nB) {
   if (!figure.welds) figure.welds = [];
   const pa = pointByN(figure, nA);
   const pb = pointByN(figure, nB);
-  if (!pa || !pb) return null;
+  if (!pa || !pb || nA === nB) return null;      // a point is not welded to itself
   // Two wedges are never welded (Barry, BA2), even where they meet, and not through a third layer:
   // refused when the weld would hold points of more than one wedge.
   const members = [pa, pb, ...(weldOf(figure, nA)?.members || []), ...(weldOf(figure, nB)?.members || [])];

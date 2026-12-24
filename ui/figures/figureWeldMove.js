@@ -497,7 +497,7 @@ function buildModel(tabState, wholeMoved) {
 /* recordBroken(tabState): the welds whose points are apart now (by where the points actually are,
    so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for the open
    padlock. Returns the keys that are newly broken since the last record. */
-function recordBroken(tabState) {
+export function recordBroken(tabState) {
   const figure = tabState.figure;
   const keys = new Set();
   for (const weld of figure.welds || []) {
@@ -553,7 +553,7 @@ function settle(tabState, before, { whole = false, moved = [], pulls = null, to 
     const model = buildModel(tabState, wholeMoved);
     for (const n of pullIds) {
       const p = pointByN(figure, n);
-      if (p) model.pulls.push({ id: n, x: p.x, y: p.y });
+      if (p && model.points.has(n)) model.pulls.push({ id: n, x: p.x, y: p.y });   // the solver takes no pull on a point it has not got
     }
     const solved = solveWelds(model, { tolerance: setting("solverTolerance") }).points;   // where every welded point must be
 

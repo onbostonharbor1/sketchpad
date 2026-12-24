@@ -331,6 +331,8 @@ export function upgradeFigureV1(figure, depth = 0) {
     if (layer.objectVersion   === undefined) layer.objectVersion   = 1;
     if (layer.role            === undefined) layer.role            = "stitch";
     if (layer.includeInOutput === undefined) layer.includeInOutput = true;
+    if (layer.visible         === undefined) layer.visible = true;               // a layer is hidden only when it says so
+    if (layer.transform       === undefined) layer.transform = { angle: 0, tx: 0, ty: 0 };   // a file from before layers moved (newTransform needs a canvas)
     if (isTemplateLayer(layer) && !layer.deleted && !layer.letter) layer.letter = nextTemplateLetter(figure);
   });
   return figure;

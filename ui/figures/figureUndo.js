@@ -55,7 +55,7 @@
 
    Exports:
      rememberForUndo(tabId, key)
-     rememberCopy(tabId, copy)
+     rememberCopy(tabId, copy, key)
      armUndo(tabId), commitArmedUndo(tabId, key)
      holdUndo(tabId, fn)
      undoFigure(tabId), redoFigure(tabId)
@@ -72,6 +72,7 @@ import { rememberStep, rememberCopyStep, armStep, commitArmedStep, holdSteps,
 import { rebuildInstances } from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { redrawFigure }     from "./figureDraw.js";
+import { recordBroken }     from "./figureWeldMove.js";
 
 
 /* figureBook: the figure subtab's book for ui/undo.js (see its header):
@@ -103,8 +104,8 @@ export function rememberForUndo(tabId, key = null) {
 /* rememberCopy: pushes a copy the caller took before trying an action that may
    be refused (a right-click weld that would pull another weld apart), so a
    refused action leaves no step. */
-export function rememberCopy(tabId, copy) {
-  rememberCopyStep(figureBook(tabId), copy);
+export function rememberCopy(tabId, copy, key = null) {
+  rememberCopyStep(figureBook(tabId), copy, key);
 } // end rememberCopy
 
 
@@ -143,8 +144,10 @@ function putBack(tabId, figure) {
   figure.category = tabState.figure.category;
   tabState.figure           = figure;
   tabState.selectedPoint    = null;     // what was selected may be gone
+  tabState.groupLayers      = [];       // a set of layer numbers from the figure that was
   tabState.centroidSelected = false;
   rebuildInstances(tabId);
+  recordBroken(tabState);               // the padlocks' record follows the figure that is back
   renderLayerPanel(tabId);              // the strip, and sliders showing the restored values
   redrawFigure(tabId);
 } // end putBack
