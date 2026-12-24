@@ -176,7 +176,7 @@ export const scriptInfo = {
     markerRadius: "Size of the intersection dots.",
     adjacencyWindow: "Only with intersections shown. Ignores points this near each other along the curve, so neighbours don't count as crossings. 0 chooses for you.",
   },
-   controls: {
+  controls: {
 
     /* Rose */
     a:        { label: "Amplitude (a)",               widget: "range", min: 10,   max: 350,  step: 1 },
