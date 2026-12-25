@@ -1,6 +1,8 @@
-/* ui/draw/secondaryObjects.js
+/* ui/secondaryObjects.js
    ------------------------------------------------------------
-   Service Bridge for Secondary Object Management
+   Saved settings (secondary objects) of Draw objects: the requests to the
+   Node service, and where an item's picture is. Shared by Draw and by
+   Figures' Insert panel (25 December).
    ------------------------------------------------------------
 */
 
@@ -105,3 +107,11 @@ export async function loadSecondary(primaryId, filename) {
 
   return result.content;
 }
+
+/* secondaryPicture: the address of a saved setting's picture. The object's folder is
+   drawRegistry/<category>/<key> (since 8 December). */
+export function secondaryPicture(primaryId, item) {
+  return `/drawRegistry/${window.drawRegistry[primaryId]?.category || ""}/${primaryId}/${item.thumb}`;
+} // end secondaryPicture
+
+// end secondaryObjects.js

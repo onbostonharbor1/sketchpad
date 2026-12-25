@@ -575,7 +575,7 @@ await pickLayer(0);
 if ((await layerInfo()).sel) problems.push("[7b deselect] selection survived a layer change");
 
 stage = "7b every object draws and has a centroid";
-for (const key of await page.evaluate(() => Object.keys(window.drawRegistry).filter((k) => !window.drawRegistry[k].template && !window.drawRegistry[k].artifact && !uiState.drawNotes?.[k]?.notInFigures))) {   // Do not use in Figures is left out (Barry, 13 December)
+for (const key of await page.evaluate(() => Object.keys(window.drawRegistry).filter((k) => !window.drawRegistry[k].template && !window.drawRegistry[k].artifact && !uiState.drawNotes?.[k]?.experiment))) {   // Experiment objects are left out (25 December)
   await newFigure();
   await insertObject(key);
   await page.waitForTimeout(250);
@@ -774,14 +774,14 @@ await page.waitForTimeout(300);
 arms = await infra();
 if (arms.length !== 1 || arms[0].id !== "ring" || arms[0].points.length !== 20) problems.push("[7d mystic rose ellipse] arms: " + JSON.stringify({ len: arms.length, id: arms[0]?.id, n: arms[0]?.points.length }));
 
-stage = "7d cycloid not in Figures";
+stage = "7d cycloid is an experiment";
 await newFigure();
-// Cycloid is marked "Do not use in Figures" (Barry, 13 December), so Insert Object does not offer it.
+// Cycloid is in Draw's Experiment (25 December), so Insert does not offer it.
 const offered = await page.evaluate(async () => {
   const { listInsertableObjects } = await import("/ui/figures/figureLayers.js");
   return listInsertableObjects().some((o) => o.key === "cycloid");
 });
-if (offered) problems.push("[7d cycloid] Insert Object offers Cycloid, which is marked Do not use in Figures");
+if (offered) problems.push("[7d cycloid] Insert offers Cycloid, which is in Experiment");
 await page.keyboard.press("Escape");
 await page.waitForTimeout(200);
 

@@ -107,7 +107,7 @@ export function initDrawTab(restored = false) {
 
   /* 1. Async secondaries discovery */
   updateSecondariesDiscovery().then(() => {
-    if (uiState.draw.activeSubtab === "tab-categories") {
+    if (uiState.draw.tabs[uiState.draw.activeSubtab]?.type === "categories") {
       renderDrawCategories();
     }
     if (restored) {

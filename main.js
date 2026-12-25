@@ -73,7 +73,7 @@ import "/ui/overlay.js";
 import "/ui/parameterControls.js";
 import "/ui/resultsViewController";
 import "/ui/scriptRunner.js";
-import "/ui/draw/secondaryObjects.js";
+import "/ui/secondaryObjects.js";
 
 import "/ui/draw/draw.js";
 import "/ui/draw/drawCategories.js";

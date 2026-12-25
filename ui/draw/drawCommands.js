@@ -13,12 +13,12 @@
 
    Caption menu, top to bottom: Help, Notes, Edit Manifest, Duplicate,
    Reset Parameters, Sweep settings, Animate, Step; then Save Secondary and Archive Secondary (a saved setting).
-   Draw Commands panel (off-screen, Commands button): Do not use in
-   Figures for the open object; Save as PNG, Save as Pattern, Save as
+   Draw Commands panel (off-screen, Commands button): Add to (or Remove
+   from) Experiment for the open object; Save as PNG, Save as Pattern, Save as
    Secondary (an object) and Delete Secondary (grayed on an object).
 
    Exports:
-     wireDrawCommandsButton()        the Draw Commands panel (with "Do not use in Figures" for the open object)
+     wireDrawCommandsButton()        the Draw Commands panel
      setDrawCaption()
      getDrawCaptionMenuItems()
      clearDrawCaption()
@@ -31,7 +31,7 @@ import { openAnimatePanel } from "/ui/draw/drawAnimate.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { armInteractor } from "/ui/interactor.js";
-import { isNotInFigures, setNotInFigures } from "/ui/draw/drawNotes.js";
+import { isExperiment, setExperiment } from "/ui/draw/drawNotes.js";
 
 /* openRegistryKey: the registry key of the object open in Draw, or null. */
 function openRegistryKey() {
@@ -75,17 +75,15 @@ export function wireDrawCommandsButton() {
       const { initDrawTab } = await import("/ui/draw/draw.js");
       await initDrawTab(true);
     },
-    // "Do not use in Figures" for the object open in Draw (8 December):
-    // ticked, the object is left out of Figures' Insert lists; the tick is
-    // written to its category's manifest (ui/draw/drawNotes.js). With no
-    // object open (the categories page) there is no box.
+    // Add to Experiment (25 December): the open object moves to Draw's Experiment subtab, out of Figures; the
+    // button then reads Remove from Experiment. Kept in the category's manifest (ui/draw/drawNotes.js). With no
+    // object open (the categories page) there are no buttons.
     settingsHtml: () => {
       const key = openRegistryKey();
       if (!key) return "";
-      const checked = isNotInFigures(key) ? " checked" : "";
       const secondary = !!uiState.draw.tabs?.[uiState.draw.activeSubtab]?.secondary;
-      return `<label class="cmdCheckRow" title="Leave this object out of the Insert ... panel in Figures. Figures that already use it still open.">` +
-             `<input type="checkbox" id="drawNotInFigures"${checked}> Do not use in Figures</label>` +
+      const move = isExperiment(key) ? "Remove from Experiment" : "Add to Experiment";
+      return `<div class="cmdButtonRow"><button id="drawExperiment" class="cmdButton" type="button">${move}</button></div>` +
              `<div class="buttonSeparator"></div>` +
              `<div class="cmdButtonRow"><button id="drawSavePng" class="cmdButton" type="button">Save as PNG</button></div>` +
              `<div class="cmdButtonRow"><button id="drawSavePattern" class="cmdButton" type="button">Save as Pattern</button></div>` +
@@ -94,9 +92,13 @@ export function wireDrawCommandsButton() {
              ` title="${secondary ? "Delete these saved settings for good (file, picture and list entry)" : "Open a saved setting (the > beside an object's picture) to delete it"}">Delete Secondary</button></div>`;
     },
     wireExtra: () => {
-      const box = document.getElementById("drawNotInFigures");
+      const button = document.getElementById("drawExperiment");
       const key = openRegistryKey();
-      if (box && key) box.addEventListener("change", () => setNotInFigures(key, box.checked));
+      if (button && key) button.addEventListener("click", async () => {
+        const on = !isExperiment(key);
+        await setExperiment(key, on);
+        button.textContent = on ? "Remove from Experiment" : "Add to Experiment";
+      });
       const context = panelMenuContext();
       if (!context) return;
       document.getElementById("drawSavePng")?.addEventListener("click", () => createPngFromActiveDrawObject(context));
@@ -293,7 +295,7 @@ export function clearDrawCaption() {
    active subtab holds an object. (The parameter controls are put
    into #action by the draw object's own render.)
    ============================================================ */
-/* setDrawAction: the Undo and Redo keys, Sweep and Use in figure for the open object; none on Categories. */
+/* setDrawAction: the Undo and Redo keys and Sweep for the open object; none on Categories or Experiment. */
 export function setDrawAction() {
   if (document.getElementById("drawToolRow")) return;
   const info = uiState.draw.tabs[uiState.draw.activeSubtab];
@@ -309,30 +311,7 @@ export function setDrawAction() {
   buttonDiv.appendChild(wordKey("drawSweepButton", "Sweep",
                                 "Small pictures of the object across a range of one or two settings; click one to use it",
                                 () => openSweepPanel()));
-  buttonDiv.appendChild(wordKey("drawUseInFigureButton", "Use in figure",
-                                "Starts a new figure holding this object with its settings", useInFigure));
 } // end setDrawAction
 
-
-/* useInFigure: opens Figures with a new figure holding a copy of the open object and its settings. */
-async function useInFigure() {
-  const info = uiState.draw.tabs[uiState.draw.activeSubtab];
-  const key  = openRegistryKey();
-  if (!info?.drawRegistry || !key) return;
-  if (isNotInFigures(key)) {
-    showNotice("This object is marked Do not use in Figures (Draw Commands).", "news");
-    return;
-  }
-  Object.assign(uiState.launch, {
-    pending:      true,
-    sourceTab:    "draw",
-    targetTab:    "figures",
-    sourceType:   "useInFigure",
-    registryKey:  key,
-    objectParams: structuredClone(info.drawRegistry.params)
-  });
-  const { setUI } = await import("/ui/setUI.js");
-  setUI("figures");
-} // end useInFigure
 
 // end drawCommands.js

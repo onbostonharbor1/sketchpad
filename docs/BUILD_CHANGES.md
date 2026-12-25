@@ -4,6 +4,12 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-25 · main · Build 589
+
+- Draw: a second subtab, Experiment. Draw Commands has Add to Experiment / Remove from Experiment; an object there is left out of Figures' Insert. Cycloid moved to Experiment. (105)
+- The Do not use in Figures tick box and the Use in figure button are gone. (105)
+- Figures > Insert: an object with saved settings has a > beside its picture; picking a setting inserts a layer with a copy of it. The reading of saved settings moved to ui/secondaryObjects.js. (105)
+
 ## 2026-12-25 · main · Build 588
 
 - docs/HOUSE_STYLE.md is now the one place for the coding rules: the design rules from CLAUDE.md and the code rules from DECISIONS.md are in it, with a new section on how data flows. CLAUDE.md and DECISIONS.md point to it. (100)

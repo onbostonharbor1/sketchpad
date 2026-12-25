@@ -2,7 +2,7 @@
    drawExport.js
    -----------------------------------------------------------
    Draw's export requests to the Node service: Gallery PNG and Pattern script (text built from
-   the Draw registry object). Used only by Draw. (Saved settings are in ui/draw/secondaryObjects.js.)
+   the Draw registry object). Used only by Draw. (Saved settings are in ui/secondaryObjects.js.)
    =========================================================== */
 
 import { nodeDispatch } from "/ui/nodeLayer.js";

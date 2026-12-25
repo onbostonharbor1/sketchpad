@@ -136,7 +136,7 @@ export const uiState = window.uiState ?? {
 
   /* =========================================================
      Notes on Draw objects from their category manifests (ui/draw/drawNotes.js):
-     { <registry key>: { notInFigures: true } }. Read at start-up.
+     { <registry key>: { experiment: true } }. Read at start-up.
   ========================================================= */
   drawNotes: {},
 

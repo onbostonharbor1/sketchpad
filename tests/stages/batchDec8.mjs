@@ -4,7 +4,7 @@
    The 8 December worklist (hand checks in Home > To Do):
      - a layer welded at two places follows both (a Line stretches)
      - crossing marks are grey rings while a button is held
-     - "Do not use in Figures" leaves an object out of the Insert lists
+     - an Experiment object is left out of the Insert lists
      - S6: an open error naming an item puts a badge on its card
      - S18: Animate's frames (frameValues)
      - S11: setting() reads uiState.settings, else the default
@@ -57,17 +57,17 @@ export async function run({ page, problems, newFigure }) {
   });
   if (two.welds !== 2 || two.apart !== 0 || !two.moved) say("two-place follow: the Line should stretch and keep both welds: " + JSON.stringify(two));
 
-  /* ---- Do not use in Figures ---- */
+  /* ---- Experiment objects ---- */
   const flag = await page.evaluate(async () => {
     const { insertableGroups } = await import("/ui/figures/figureLayers.js");
     const has = () => insertableGroups().flatMap((g) => g.objects.map((o) => o.key)).includes("rose");
     const before = has();
-    uiState.drawNotes.rose = { notInFigures: true };
+    uiState.drawNotes.rose = { experiment: true };
     const flagged = has();
     delete uiState.drawNotes.rose;
     return { before, flagged, after: has() };
   });
-  if (!flag.before || flag.flagged || !flag.after) say("Do not use in Figures did not hide Rose from Insert: " + JSON.stringify(flag));
+  if (!flag.before || flag.flagged || !flag.after) say("Experiment did not hide Rose from Insert: " + JSON.stringify(flag));
 
   /* ---- S6 badge ---- */
   const badge = await page.evaluate(async () => {

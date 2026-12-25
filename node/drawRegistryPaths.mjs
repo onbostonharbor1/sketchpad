@@ -10,7 +10,7 @@
                                                manifest.json)
        drawRegistry/<category>/manifest.json   notes on the category's
                                                objects (title, status,
-                                               "Do not use in Figures")
+                                               Experiment)
 
    The category is the folder; nothing else records it. These helpers find
    an object's folder from its key by looking for <key>.js in each

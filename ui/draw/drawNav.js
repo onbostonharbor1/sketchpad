@@ -41,7 +41,7 @@ import { isRegistryEntry, makeDrawInstance } from "/ui/draw/drawInstance.js";
 import { applyObjectDefaults } from "/ui/settings.js";
 import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
 import { renderThumbnailGrid } from "/ui/thumbnails.js";
-import { getIDsWithSecondaries, listSecondaries, loadSecondary } from "/ui/draw/secondaryObjects.js";
+import { getIDsWithSecondaries, listSecondaries, loadSecondary, secondaryPicture } from "/ui/secondaryObjects.js";
 import { drawActiveTab }                                        from "/ui/draw/drawRunner.js";
 import { getIdsWithSecondaries, setIdsWithSecondaries }        from "./drawTabState.js";
 import { renderDrawCategories }                                from "./drawCategories.js";
@@ -66,7 +66,7 @@ const DEFAULT_DRAW_SUBTAB = "tab-categories";
 /* ============================================================
    setDrawSubtabs()
    ============================================================ */
-/* setDrawSubtabs: builds the Draw subtab bar: Categories, then a subtab for each open object. */
+/* setDrawSubtabs: builds the Draw subtab bar: Categories, Experiment, then a subtab for each open object. */
 export function setDrawSubtabs() {
 
   const el = document.getElementById("subtabs");
@@ -80,15 +80,18 @@ export function setDrawSubtabs() {
 
   const ids = Object.keys(uiState.draw.tabs || {});
 
+  // The two category subtabs are always there, first (Experiment: 25 December).
   if (!ids.length) {
     addDrawSubtab({ name: "Categories" });
+    addDrawSubtab({ name: "Experiment" });
+    switchTab(DEFAULT_DRAW_SUBTAB);
     return;
   }
 
   ids.forEach((id) => {
     const info = uiState.draw.tabs[id];
     const name = (info.type === "categories")
-      ? "Categories"
+      ? (id === DEFAULT_DRAW_SUBTAB ? "Categories" : "Experiment")
       : (info.drawRegistry?.name || id.replace(/^tab-/, ""));
     addDrawSubtab({ name, entry: info.drawRegistry });
   });
@@ -124,7 +127,9 @@ export function addDrawSubtab(item) {
   label.textContent = item.name;
   btn.appendChild(label);
 
-  if (item.name !== "Categories") {
+  const isList = item.name === "Categories" || item.name === "Experiment";   // no close cross, no object
+
+  if (!isList) {
     const closeBtn = document.createElement("span");
     closeBtn.textContent = "×";
     closeBtn.className   = "tab-close";
@@ -138,7 +143,7 @@ export function addDrawSubtab(item) {
   li.appendChild(btn);
   bar.appendChild(li);
 
-  if (item.name === "Categories") {
+  if (isList) {
 
     uiState.draw.tabs[tabId]  = { type: "categories" };
     uiState.draw.activeSubtab = tabId;
@@ -359,9 +364,7 @@ export async function showSecondaryOffcanvas(primaryId) {
       bodyHtml: `<div id="secondaryThumbGrid">Loading thumbnails...</div>`
     });
 
-    // The object's folder: drawRegistry/<category>/<key> since 8 December.
-    const objectFolder = `/drawRegistry/${window.drawRegistry[primaryId]?.category || ""}/${primaryId}`;
-    const buildSrc = (item) => `${objectFolder}/${item.thumb}`;
+    const buildSrc = (item) => secondaryPicture(primaryId, item);
 
     const onClick = async (item, idx) => {
       await loadSecondaryObjectInTab(primaryId, item, list, idx);

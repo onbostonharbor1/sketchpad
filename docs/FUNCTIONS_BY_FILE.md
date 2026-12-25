@@ -388,7 +388,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## node/drawNotesRequests.mjs
 
-- `setDrawObjectNote` (line 33): the request (see the header).
+- `setDrawObjectNote` (line 32): the request (see the header).
 
 ## node/drawRegistryPaths.mjs
 
@@ -753,22 +753,21 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawCategories.js
 
-- `setDrawText` (line 39): shows the Draw categories in #text.
-- `collectRegistryEntries` (line 48): every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }.
-- `groupEntriesByCategory` (line 64): the entries grouped by category, categories and entries in alphabetical order.
-- `renderDrawCategories` (line 86): the Draw categories view: a frame per category with each object's picture or name.
+- `setDrawText` (line 41): shows the Draw categories in #text.
+- `collectRegistryEntries` (line 50): every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }.
+- `groupEntriesByCategory` (line 66): the entries grouped by category, categories and entries in alphabetical order.
+- `renderDrawCategories` (line 89): the Draw categories view: a frame per category with each object's picture or name.
 
 ## ui/draw/drawCommands.js
 
 - `openRegistryKey` (line 37): the registry key of the object open in Draw, or null.
 - `panelMenuContext` (line 57): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
 - `wireDrawCommandsButton` (line 69): the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).
-- `editDrawObjectManifest` (line 122): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
-- `setDrawCaption` (line 163): Builds the full caption bar for a draw object tab.
-- `getDrawCaptionMenuItems` (line 195): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
-- `clearDrawCaption` (line 283): empties the caption bar.
-- `setDrawAction` (line 297): the Undo and Redo keys, Sweep and Use in figure for the open object; none on Categories.
-- `useInFigure` (line 318): opens Figures with a new figure holding a copy of the open object and its settings.
+- `editDrawObjectManifest` (line 124): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
+- `setDrawCaption` (line 165): Builds the full caption bar for a draw object tab.
+- `getDrawCaptionMenuItems` (line 197): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
+- `clearDrawCaption` (line 285): empties the caption bar.
+- `setDrawAction` (line 299): the Undo and Redo keys and Sweep for the open object; none on Categories or Experiment.
 
 ## ui/draw/drawExport.js
 
@@ -785,22 +784,22 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawNav.js
 
-- `setDrawSubtabs` (line 70): builds the Draw subtab bar: Categories, then a subtab for each open object.
-- `addDrawSubtab` (line 103): opens an object in its own subtab (or switches to it if already open) and draws it.
-- `deleteTab` (line 183): closes an object's subtab and shows its neighbour.
-- `switchTab` (line 205): makes a subtab the active one and draws what it holds.
-- `markTabDirty` (line 246): marks a subtab as changed since it was opened (a mark on its label).
-- `markTabClean` (line 266): clears a subtab's changed mark.
-- `validateOpenSecondaryTabs` (line 284): closes any open saved-settings subtab whose file has gone (archived or deleted).
-- `updateSecondariesDiscovery` (line 331): asks the service which objects have saved settings, so their category entries can say so.
-- `showSecondaryOffcanvas` (line 347): the side panel listing an object's saved settings; choosing one opens it.
-- `loadSecondaryObjectInTab` (line 386): reads one saved setting and opens it in a subtab as a copy of its object with those settings.
+- `setDrawSubtabs` (line 70): builds the Draw subtab bar: Categories, Experiment, then a subtab for each open object.
+- `addDrawSubtab` (line 106): opens an object in its own subtab (or switches to it if already open) and draws it.
+- `deleteTab` (line 188): closes an object's subtab and shows its neighbour.
+- `switchTab` (line 210): makes a subtab the active one and draws what it holds.
+- `markTabDirty` (line 251): marks a subtab as changed since it was opened (a mark on its label).
+- `markTabClean` (line 271): clears a subtab's changed mark.
+- `validateOpenSecondaryTabs` (line 289): closes any open saved-settings subtab whose file has gone (archived or deleted).
+- `updateSecondariesDiscovery` (line 336): asks the service which objects have saved settings, so their category entries can say so.
+- `showSecondaryOffcanvas` (line 352): the side panel listing an object's saved settings; choosing one opens it.
+- `loadSecondaryObjectInTab` (line 389): reads one saved setting and opens it in a subtab as a copy of its object with those settings.
 
 ## ui/draw/drawNotes.js
 
-- `loadDrawNotes` (line 31): reads every Draw category's manifest into uiState.drawNotes.
-- `isNotInFigures` (line 44): true if the object is marked "Do not use in Figures".
-- `setNotInFigures` (line 49): ticks or unticks "Do not use in Figures" for one object.
+- `loadDrawNotes` (line 32): reads every Draw category's manifest into uiState.drawNotes.
+- `isExperiment` (line 45): true if the object is in Draw's Experiment subtab.
+- `setExperiment` (line 50): moves one object to Experiment, or back to Categories.
 
 ## ui/draw/drawPlace.js
 
@@ -860,15 +859,6 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `redoDraw` (line 113): replay the next change in this Draw tab.
 - `drawUndoMenuItems` (line 119): the caption menu's Edit group for the subtab.
 - `wireDrawUndo` (line 132): Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ...
-
-## ui/draw/secondaryObjects.js
-
-- `saveSecondary` (line 20): Persists a secondary object configuration + thumbnail.
-- `archiveSecondary` (line 38): Moves a secondary object to the archive folder.
-- `deleteSecondary` (line 55): Deletes a secondary object for good: its file, its picture and its manifest entry (no archive copy).
-- `listSecondaries` (line 71): Returns the manifest array for a given primary ID.
-- `getIDsWithSecondaries` (line 86): Returns an array of primary IDs that possess at least one secondary object.
-- `loadSecondary` (line 96): Fetches the JSON content of a secondary object.
 
 ## ui/editManifestDialog.js
 
@@ -1015,9 +1005,12 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figureInsertPanel.js
 
-- `openInsertPanel` (line 38): the Insert an object side panel: a picture of every object, click to insert.
-- `insertGroups` (line 69): the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name).
-- `addCells` (line 79): one picture button per object into grid, each picture size pixels square.
+- `openInsertPanel` (line 45): the Insert an object side panel: a picture of every object, click to insert.
+- `addSettingsButtons` (line 75): puts a > after the picture of each object that has saved settings.
+- `openSettingsPanel` (line 96): a picture of each saved setting of one object; click one to insert it.
+- `insertSetting` (line 107): a new layer of the object with a copy of the saved settings laid over its defaults.
+- `insertGroups` (line 116): the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name).
+- `addCells` (line 126): one picture button per object into grid, each picture size pixels square.
 
 ## ui/figures/figureLayerMenu.js
 
@@ -1380,10 +1373,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `initFiguresTab` (line 140): Called every time the Figures tab is shown.
 - `buildEditorRegions` (line 202): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
 - `consumeLaunchIfForFigures` (line 217): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `showTickBox` (line 296): one labelled tick box of the Show group.
-- `setFiguresAction` (line 309): builds the tool row, the Show group and Create Figure under the Commands button.
-- `setFiguresText` (line 373): The #text region holds the category list.
-- `setFiguresSketchpad` (line 381): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `showTickBox` (line 295): one labelled tick box of the Show group.
+- `setFiguresAction` (line 308): builds the tool row, the Show group and Create Figure under the Commands button.
+- `setFiguresText` (line 372): The #text region holds the category list.
+- `setFiguresSketchpad` (line 380): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1846,6 +1839,16 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/scriptView.js
 
 - `showScriptOffcanvas` (line 16): the side panel showing a script's source text.
+
+## ui/secondaryObjects.js
+
+- `saveSecondary` (line 22): Persists a secondary object configuration + thumbnail.
+- `archiveSecondary` (line 40): Moves a secondary object to the archive folder.
+- `deleteSecondary` (line 57): Deletes a secondary object for good: its file, its picture and its manifest entry (no archive copy).
+- `listSecondaries` (line 73): Returns the manifest array for a given primary ID.
+- `getIDsWithSecondaries` (line 88): Returns an array of primary IDs that possess at least one secondary object.
+- `loadSecondary` (line 98): Fetches the JSON content of a secondary object.
+- `secondaryPicture` (line 113): the address of a saved setting's picture.
 
 ## ui/setUI.js
 

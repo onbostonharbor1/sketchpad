@@ -101,7 +101,7 @@ import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFi
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
-import { isNotInFigures } from "/ui/draw/drawNotes.js";
+import { isExperiment } from "/ui/draw/drawNotes.js";
 import { rememberForUndo }  from "./figureUndo.js";
 import { setting, applyObjectDefaults } from "/ui/settings.js";
 
@@ -124,7 +124,7 @@ const INSERT_STEP = () => setting("insertOffset");  // Utilities > Settings (S11
 
    Read as a pipeline over the registry's keys:
      filter  drop any key whose entry is missing, and any marked
-             "Do not use in Figures" (ui/draw/drawNotes.js)
+             in Draw's Experiment (ui/draw/drawNotes.js)
      map     turn each key into { key, name }
      sort    alphabetical by name (localeCompare is the
              language-aware string comparison)
@@ -135,7 +135,7 @@ export function listInsertableObjects() {
 
   return Object.keys(reg)
     .filter((key) => reg[key] && !reg[key].template && !reg[key].artifact)   // templates and artifacts have their own pulldown
-    .filter((key) => !isNotInFigures(key))                                   // "Do not use in Figures" (Draw Commands, 8 December)
+    .filter((key) => !isExperiment(key))                                     // Draw's Experiment objects (25 December)
     .map((key) => ({ key, name: reg[key].name || key }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
@@ -208,7 +208,7 @@ export function insertLayer(tabId, registryKey, { params = null, transform = nul
   instance.params   = structuredClone(entry.params);
   if (!params) applyObjectDefaults(instance.params);   // Settings > New objects (S11); a copy keeps its own
   instance.elements = null;
-  // Break apart and Use in figure hand over the exact values the object has.
+  // Break apart and a saved setting hand over the exact values the object has.
   if (params) Object.assign(instance.params, structuredClone(params));
   // A saved rectangle holds only its two opposite corners (a, b): the registry's own four must not stay, or
   // init() would keep them and lose the saved place.

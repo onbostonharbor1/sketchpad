@@ -146,7 +146,7 @@ You can have several objects open; each keeps its place when you switch tabs and
 
 Press **Commands** at the top of the left column. The Draw panel holds:
 
-- **Do not use in Figures**: keeps the object out of Figures' Insert menus (a note on the object).
+- **Add to Experiment** / **Remove from Experiment**: moves the object to the Experiment subtab, out of Figures' Insert, or back.
 - **Save as PNG**: the drawing as a picture.
 - **Save as Pattern**: the drawing as a script, in the Patterns category with the same name as the object's Draw category.
 - **Save as Secondary**: saves the current control values as a variation of this object, with a picture. Greyed when a
@@ -180,7 +180,7 @@ strength"). Pressing any layer's handle, green point or nail chooses that layer.
 - Open **Insert ...** or **Template** for grouped pictures. Hover for a preview.
 - A second copy of an object lands a little right and down from the first (Settings > "New layer offset").
 
-An object marked Do not use in Figures is not offered.
+An object on Draw's Experiment subtab is not offered. An object with saved settings has a > beside its picture; picking a setting inserts a copy of it.
 
 ### 6.4 Shaping, moving, turning, resizing
 

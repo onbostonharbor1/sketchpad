@@ -21,7 +21,7 @@ import { makeDrawInstance, registryKeyOf } from "/ui/draw/drawInstance.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { rememberDrawStep } from "/ui/draw/drawUndo.js";
 import { createGalleryPatternPng, createPatternScript } from "/ui/draw/drawExport.js";
-import { saveSecondary, archiveSecondary, deleteSecondary } from "/ui/draw/secondaryObjects.js";
+import { saveSecondary, archiveSecondary, deleteSecondary } from "/ui/secondaryObjects.js";
 import { uiState } from "/ui/uiState.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";

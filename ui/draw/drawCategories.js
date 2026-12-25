@@ -30,6 +30,8 @@
 import { renderCategories }      from "/ui/categories.js";
 import { drawThumb } from "/ui/thumbnailSettings.js";
 import { getIdsWithSecondaries } from "./drawTabState.js";
+import { isExperiment } from "./drawNotes.js";
+import { uiState } from "/ui/uiState.js";
 
 
 /* ============================================================
@@ -82,12 +84,15 @@ export function groupEntriesByCategory(list = []) {
 /* ============================================================
    renderDrawCategories()
    ============================================================ */
-/* renderDrawCategories: the Draw categories view: a frame per category with each object's picture or name. */
+/* renderDrawCategories: the Draw categories view: a frame per category with each object's picture or name. The
+   Experiment subtab shows the objects marked experiment; Categories shows the rest (25 December). */
 export function renderDrawCategories() {
 
   const idsWithSecondaries = getIdsWithSecondaries();
 
-  const grouped    = groupEntriesByCategory(collectRegistryEntries());
+  const experiment = uiState.draw.activeSubtab === "tab-experiment";
+  const listed     = collectRegistryEntries().filter((it) => isExperiment(it.key) === experiment);
+  const grouped    = groupEntriesByCategory(listed);
   const descriptor = Object.entries(grouped).map(([cat, items]) => ({
     title: cat,
     items: items.map((it) => ({

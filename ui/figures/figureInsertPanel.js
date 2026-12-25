@@ -21,6 +21,10 @@
    category. Each group is a card with its own scrolling list (S26,
    2026-12-04).
 
+   An object with saved settings has a > beside its picture (25 December): it
+   lists them, and picking one inserts a layer holding a copy of its
+   settings (the layer keeps no link to the saved file).
+
    addCells also renders the Template choices, including hover previews.
 
    Exports:
@@ -32,6 +36,9 @@ import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
 import { drawThumb }                    from "/ui/thumbnailSettings.js";
 import { insertableGroups, insertLayer } from "./figureLayers.js";
 import { uiState }                      from "/ui/uiState.js";
+import { renderThumbnailGrid }          from "/ui/thumbnails.js";
+import { getIDsWithSecondaries, listSecondaries, loadSecondary, secondaryPicture } from "/ui/secondaryObjects.js";
+import { reportError }                  from "/ui/errorReport.js";
 
 
 /* openInsertPanel: the Insert an object side panel: a picture of every object, click to insert. */
@@ -58,9 +65,49 @@ export function openInsertPanel(tabId) {
         body.appendChild(grid);
         addCells(grid, group.objects, tabId, size);
       }
+      addSettingsButtons(body, tabId).catch((err) => reportError("Insert: find the saved settings", err));
     }
   });
 } // end openInsertPanel
+
+
+/* addSettingsButtons: puts a > after the picture of each object that has saved settings. */
+async function addSettingsButtons(body, tabId) {
+  const withSettings = new Set(await getIDsWithSecondaries());
+  for (const cell of body.querySelectorAll(".insert-cell")) {
+    const key = cell.dataset.key;
+    if (!withSettings.has(key)) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-sm btn-light insert-settings";
+    button.dataset.key = key;
+    button.textContent = ">";
+    // Narrow, the height of the picture beside it.
+    button.style.cssText = "width:18px; min-width:0; flex:0 0 18px; height:" + cell.style.height + "; padding:0;" +
+                           " margin-left:-6px; border:1px solid #999;";
+    button.title = "Saved settings of " + cell.title;
+    button.onclick = () => openSettingsPanel(tabId, key, cell.title).catch((err) => reportError("Insert: list the saved settings", err));
+    cell.after(button);
+  }
+} // end addSettingsButtons
+
+
+/* openSettingsPanel: a picture of each saved setting of one object; click one to insert it. */
+async function openSettingsPanel(tabId, key, name) {
+  const list = await listSecondaries(key);
+  showOffcanvas({ title: "Saved settings: " + name, bodyHtml: `<div id="secondaryThumbGrid"></div>` });
+  renderThumbnailGrid("secondaryThumbGrid", list, (item) => secondaryPicture(key, item), (item) => {
+    insertSetting(tabId, key, item).catch((err) => reportError("Insert: read a saved setting", err));
+    hideOffcanvas();
+  });
+} // end openSettingsPanel
+
+
+/* insertSetting: a new layer of the object with a copy of the saved settings laid over its defaults. */
+async function insertSetting(tabId, key, item) {
+  const content = await loadSecondary(key, item.path);
+  insertLayer(tabId, key, { params: content.params });
+} // end insertSetting
 
 
 /* insertGroups: the objects in the order the panel shows them: Shapes,

@@ -82,7 +82,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
 - `drawRegistry/<category>/<key>.js` (since 8 December; the category is the folder, `drawRegistry.js` notes `entry.category` and
   `entry.file` from the folders): one file per drawable object, each a singleton with `params`, `controls`, `init`,
   `update`, `draw`. Assembled in `drawRegistry/drawRegistry.js`. Its pictures and saved settings are in
-  `drawRegistry/<category>/<key>/`; notes (title, status, Do not use in Figures) in `drawRegistry/<category>/manifest.json`
+  `drawRegistry/<category>/<key>/`; notes (title, status, experiment) in `drawRegistry/<category>/manifest.json`
   (`node/drawRegistryPaths.mjs` finds an object's folder from its key). For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.
 - `ui/controls`: `buildParameterControls(info, "tab-draw", true)` renders an object's sliders into `#action`.
@@ -92,7 +92,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   `ui/utilities/utilitiesSettings.js`). Do not edit that file unless Barry asks.
 - Badges (S6): `reportError(where, err, item)` records the item ("draw:<key>" or "file:<path>"); `ui/openErrors.js` keeps
   the open errors in `uiState.openErrors` and marks cards that carry a `badgeKey`; Home shows an Errors frame.
-- Draw notes: `ui/draw/drawNotes.js` (`uiState.drawNotes`, "Do not use in Figures"); Animate a setting: `ui/draw/drawAnimate.js`.
+- Draw notes: `ui/draw/drawNotes.js` (`uiState.drawNotes`, which objects are on the Experiment subtab; saved settings: `ui/secondaryObjects.js`); Animate a setting: `ui/draw/drawAnimate.js`.
 - `ui/interactor.js`: drag handles on `params.points` for one armed object at a time. A pressed handle is selected
   and the arrow keys nudge it (1 px, 10 with Shift). All handle moves go through `moveHandle`. Figures hands it a press
   on another layer's handle (`pressInteractor`) after choosing that layer.

@@ -6,12 +6,13 @@
    (drawRegistry/<category>/manifest.json). The page keeps the ones it
    acts on in uiState.drawNotes, keyed by registry key:
 
-       uiState.drawNotes = { parabola: { notInFigures: true }, ... }
+       uiState.drawNotes = { cycloid: { experiment: true }, ... }
 
-   notInFigures ("Do not use in Figures", ticked in Draw Commands) leaves
-   the object out of Figures' Insert ... panel
-   (figureLayers.js listInsertableObjects). A figure that already uses it
-   still opens and draws.
+   experiment: the draw registry is a development area (Barry, 25
+   December). An object marked experiment is shown on Draw's Experiment
+   subtab instead of Categories, and is left out of Figures' Insert ...
+   panel (figureLayers.js listInsertableObjects). A figure that already
+   uses it still opens and draws.
 
    The notes are read once at start-up through the Node service
    (listLibrary of drawRegistry); without the service nothing is flagged.
@@ -20,8 +21,8 @@
 
    Exports:
      loadDrawNotes()                    read every category's notes
-     isNotInFigures(key)                true if the object is flagged
-     setNotInFigures(key, on)           tick or untick, written to the manifest
+     isExperiment(key)                  true if the object is in Experiment
+     setExperiment(key, on)             move it there or back, written to the manifest
    ============================================================ */
 
 import { uiState }      from "/ui/uiState.js";
@@ -34,20 +35,20 @@ export async function loadDrawNotes() {
   for (const list of result?.items || []) {
     for (const entry of list || []) {
       const key = String(entry.path || "").replace(/\.js$/, "");
-      if (key && entry.notInFigures) notes[key] = { notInFigures: true };
+      if (key && entry.experiment) notes[key] = { experiment: true };
     }
   }
   uiState.drawNotes = notes;
 } // end loadDrawNotes
 
-/* isNotInFigures: true if the object is marked "Do not use in Figures". */
-export function isNotInFigures(key) {
-  return !!uiState.drawNotes?.[key]?.notInFigures;
-} // end isNotInFigures
+/* isExperiment: true if the object is in Draw's Experiment subtab. */
+export function isExperiment(key) {
+  return !!uiState.drawNotes?.[key]?.experiment;
+} // end isExperiment
 
-/* setNotInFigures: ticks or unticks "Do not use in Figures" for one object. */
-export async function setNotInFigures(key, on) {
-  await nodeDispatch("setDrawObjectNote", { key, field: "notInFigures", value: !!on });
-  if (on) uiState.drawNotes[key] = { ...(uiState.drawNotes[key] || {}), notInFigures: true };
-  else if (uiState.drawNotes[key]) delete uiState.drawNotes[key].notInFigures;
-} // end setNotInFigures
+/* setExperiment: moves one object to Experiment, or back to Categories. */
+export async function setExperiment(key, on) {
+  await nodeDispatch("setDrawObjectNote", { key, field: "experiment", value: !!on });
+  if (on) uiState.drawNotes[key] = { ...(uiState.drawNotes[key] || {}), experiment: true };
+  else if (uiState.drawNotes[key]) delete uiState.drawNotes[key].experiment;
+} // end setExperiment
