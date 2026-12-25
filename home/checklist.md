@@ -37,3 +37,4 @@
 - [ ] create nodes work
 
 ## Added Items
+- [ ] **Drag to add a line or parabola**: drag from the Line or Parabola button into position on the canvas. Remove the pencil key. An end point or midpoint near an end point or midpoint of another object snaps to it, including the midpoint of a parabola.
