@@ -154,7 +154,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
   });
   if (kept.insert || kept.categories) issues.push("artifacts leak into lists " + JSON.stringify(kept));
 
-  // Utilities > Artifacts: one card, six pictures; clicking one shows it with its controls.
+  // Utilities > Artifacts: one card, seven pictures (Radials since 25 December); clicking one shows it with its controls.
   await page.click("#utilities-tab"); await page.waitForTimeout(800);
   await page.locator("#subtabs button", { hasText: "Templates" }).click(); await page.waitForTimeout(1500);
   const list = await page.evaluate(() => ({ frames: document.querySelectorAll("#text .frame, #text .category-frame").length,
@@ -164,7 +164,7 @@ export async function run({ page, problems, newFigure, plainParabola }) {
     canvasShown: !!document.querySelector("#sketchpad canvas") }));
   await page.click("#artifactsBack"); await page.waitForTimeout(800);
   const back = await page.evaluate(() => document.querySelectorAll("#text .item").length);
-  if (list.items < 6 || list.pictures !== 6 || !/templateRectangle/.test(shown.text) || shown.sliders < 1 || !shown.canvasShown || back !== list.items) {
+  if (list.items < 7 || list.pictures !== 7 || !/templateRectangle/.test(shown.text) || shown.sliders < 1 || !shown.canvasShown || back !== list.items) {
     issues.push("utilities artifacts " + JSON.stringify({ list, shown: { ...shown, text: shown.text.slice(0, 80) }, back }));
   }
   await page.click("#figures-tab"); await page.waitForTimeout(800);

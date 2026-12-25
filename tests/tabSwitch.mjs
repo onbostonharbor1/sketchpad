@@ -89,6 +89,9 @@ for (let pass = 1; pass <= 2; pass++) {
   }
 }
 
+// Cycloid has been in Draw's Experiment subtab since 25 December; everything else is in Categories.
+const drawList = (key) => key === "Cycloid" ? "Experiment" : "Categories";
+
 /* ---- Part 2: tabs holding state ----------------------------
    Open an object in Draw and a pattern in Patterns, leave, come
    back, and check the same subtab and caption are showing. */
@@ -96,6 +99,7 @@ async function stateScenario(tab, itemKey) {
   stage = `${tab} open ${itemKey}`;
   await page.click(`#${tab}-tab`);
   await page.waitForTimeout(800);
+  if (tab === "draw") await page.locator("#subtabs button", { hasText: drawList(itemKey) }).first().click();
   await page.click(`#text .item[data-key="${itemKey}"]`);
   await page.waitForTimeout(1500);
   const opened = await snapshot(tab);
@@ -123,7 +127,7 @@ async function drawMenuItems(key) {
   stage = `draw menu ${key}`;
   await page.click("#draw-tab");
   await page.waitForTimeout(800);
-  await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+  await page.locator("#subtabs button", { hasText: drawList(key) }).first().click();
   await page.waitForTimeout(600);
   await page.click(`#text .item[data-key="${key}"]`);
   await page.waitForTimeout(1500);
@@ -1688,7 +1692,7 @@ await page.waitForTimeout(500);
 stage = "draw handle drag";
 await page.click("#draw-tab");
 await page.waitForTimeout(700);
-await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
+await page.locator("#subtabs button", { hasText: drawList("Cycloid") }).first().click();
 await page.waitForTimeout(500);
 await page.click('#text .item[data-key="Cycloid"]');
 // Cycloid open and its sliders showing (its tab may already exist from the

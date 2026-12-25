@@ -19,7 +19,7 @@
 export const title = "Build 548 on: worklist items";
 
 /* run: t is { page, problems } from the runner. */
-export async function run({ page, problems }) {
+export async function run({ page, problems, newFigure }) {
   const say = (msg) => problems.push("worklist548 " + msg);
 
   await page.evaluate(async () => {
@@ -46,10 +46,8 @@ export async function run({ page, problems }) {
   if (await sides() !== changed) say("the Redo key did not bring the change back: " + await sides());
 
   // A figure holding the polygon, with the Sides just chosen, for the Figures checks below.
-  await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("figures"));
-  await page.waitForTimeout(600);
-  await page.locator("#createFigureButton").click();
-  await page.waitForTimeout(600);
+  await page.click("#figures-tab");
+  await newFigure();
   await page.evaluate(async (n) => (await import("/ui/figures/figureLayers.js"))
     .insertLayer(uiState.figures.activeSubtab, "polygon", { params: { sides: n } }), changed);
   await page.waitForTimeout(600);
