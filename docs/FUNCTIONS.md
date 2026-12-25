@@ -1229,7 +1229,7 @@ Made by `npm run dictionary` from the comments above each function (tests/functi
 | `tableRow` | node/copyBuildDocs.mjs:57 | the cells of one Markdown table line ("\| a \| b \|"). |
 | `tabOf` | ui/controls/builders/tabs.js:36 | the tab of the control `key` with definition def (which may be missing). |
 | `templateCategories` | ui/figures/figuresSave.js:136 | the template catalog's categories (folders), for the Save As list. |
-| `templatePicture` | ui/figures/figureTemplatePanel.js:95 | the picture for a guide or artifact, as an image address, or "" when it has none. |
+| `templatePicture` | ui/figures/figureTemplatePanel.js:96 | the picture for a guide or artifact, as an image address, or "" when it has none. |
 | `templateSegments` | ui/figures/figureImage.js:234 | every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8). |
 | `templateSignature` | ui/figures/figureCentroid.js:226 | the template group's layers (without their transforms), the points on them and the welds that touch them, as one string. |
 | `textColorOn` | ui/figures/figureLayerPanel.js:584 | Black or white, whichever reads better on the given background. |

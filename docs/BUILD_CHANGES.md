@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-25 · main · Build 587
+
+- New template Radials (Template... > Artifacts): lines from a centre out to a circle or ellipse, with sliders for Lines (3 to 72), Points on each line, Size and Height / width. It moves by the centre handle and by Move X and Move Y. Like other templates it comes in sealed; click the sealed mark on its row for the shape sliders. (99)
+
 ## 2026-12-24 · main · Build 586
 
 - manyRowsColumns.js (Joined Parabolas): Undo and Redo now bring your dragged points back after Rows or Parabolas/Row has been changed.

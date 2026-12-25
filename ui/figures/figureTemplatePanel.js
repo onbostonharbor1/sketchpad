@@ -88,7 +88,8 @@ const TEMPLATE_PICTURES = {
   templateRectangle: "M5 10H43V38H5Z",
   boundingBox:       "M4 6H44V42H4Z M8 30L22 11 40 39Z",
   templatePolygon:   "M24 3L45 18 37 43H11L3 18Z",
-  templateEllipse:   "M4 24a20 15 0 1 0 40 0a20 15 0 1 0 -40 0"
+  templateEllipse:   "M4 24a20 15 0 1 0 40 0a20 15 0 1 0 -40 0",
+  templateRadials:   "M24 24V4 M24 24L41 14 M24 24L41 34 M24 24V44 M24 24L7 34 M24 24L7 14"
 };
 
 /* templatePicture: the picture for a guide or artifact, as an image address, or "" when it has none. */

@@ -1248,7 +1248,7 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 - `openTemplatePanel` (line 30): the Template...
 - `makeFrame` (line 55): one bordered frame with a heading and a button for each choice.
-- `templatePicture` (line 95): the picture for a guide or artifact, as an image address, or "" when it has none.
+- `templatePicture` (line 96): the picture for a guide or artifact, as an image address, or "" when it has none.
 
 ## ui/figures/figureTemplates.js
 
