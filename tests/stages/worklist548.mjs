@@ -45,6 +45,17 @@ export async function run({ page, problems }) {
   await page.waitForTimeout(300);
   if (await sides() !== changed) say("the Redo key did not bring the change back: " + await sides());
 
+  // A figure holding the polygon, with the Sides just chosen, for the Figures checks below.
+  await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("figures"));
+  await page.waitForTimeout(600);
+  await page.locator("#createFigureButton").click();
+  await page.waitForTimeout(600);
+  await page.evaluate(async (n) => (await import("/ui/figures/figureLayers.js"))
+    .insertLayer(uiState.figures.activeSubtab, "polygon", { params: { sides: n } }), changed);
+  await page.waitForTimeout(600);
+  await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("draw"));
+  await page.waitForTimeout(600);
+
   await page.evaluate(async () => (await import("/ui/draw/drawNav.js")).switchTab("tab-categories"));
   await page.waitForTimeout(300);
   if (await page.locator("#drawToolRow").count()) say("the tool row shows on Categories");
