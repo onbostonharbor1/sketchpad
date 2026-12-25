@@ -179,17 +179,23 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
 
 ## Running and testing
 
+**Validation and testing are different (Barry, 25 December).**
+
+- **Validation:** after a build, check that the new item does what was asked, in the real app. Always do this.
+- **Testing:** running the test suites (the `test:` commands below, one stage or all). Do not run tests after a build; run
+  them only when Barry asks.
+
 - Restart Vite (`npx vite --port 5173 --strictPort`) before any test run. A dev server that has been edited while running can serve modules with `?t=` URLs, so the page holds two copies of `uiState` and Create Figure silently does nothing (found 19 December; test:errors failed until the restart).
 
 - `npx vite --port 5173 --strictPort` and `node node/sketchpadServer.mjs` (or `sketchpad.bat`).
 - `npm run test:tabs` runs the Playwright tab-switch tests (set `TEST_LOCAL_BOOTSTRAP=1` where the CDN is blocked).
   Extend it with every phase, as a stage file in `tests/stages/` listed in `stageList.mjs`; `npm run test:stage -- <name>`
-  runs one stage alone in under a minute. The full run takes over nine minutes: build, probe, lint, push, then run it
-  (in the background) and fix in follow-up commits. Search the tests for anything a change touches before the first run.
+  runs one stage alone in under a minute. The full run takes over nine minutes: build, validate, lint, push; when Barry asks
+  for the full run, do it in the background and fix in follow-up commits. Search the tests for anything a change touches before the first run.
   Do not edit files under `help/` or other watched folders while a browser test runs: Vite reloads the page and the test
   fails for no real reason. Verify changes in the real app, not just by reading code.
 - `npm run test:regression` draws every Draw object and every pattern and gallery script and compares each with its
-  approved copy in `tests/regression/` (report in `tests/regression/report.html`). Run it before every review. An
+  approved copy in `tests/regression/` (report in `tests/regression/report.html`). An
   intended change is approved with `npm run test:regression -- accept <name>`, and the new approved copy is committed.
 - `npm run check:guide` compares the ids on the checklist's "Changes to check" lines with the entries of `docs/CHECKING_GUIDE.md` and checks the source files the guide names (Node, instant).
 - `npm run test:errors` tests the error bar, the error log, the Home summary, the error checklist (Tick, Home > Errors,
@@ -221,4 +227,4 @@ giving the date, the branch and the build number, then one line per change. A ch
 listed separately; it appears in the next code change release.
 Changes that touch only the worklist or the checklist, such as removing an item, recording a decision, or noting that an item is superseded, do not go into `docs/BUILD_CHANGES.md`.
 After each build, also update `docs/CHECKING_GUIDE.md` (Home > Help > Build Documents > Checking guide), in the same commit as the build (Barry, 21 December). Since 22 December the guide covers only the items on `home/checklist.md` under "Changes to check", in the checklist's order and sections, and has no section per build. For each line the build adds to the checklist, add an entry under the matching section, headed `### ID. Title` (ids as the checklist's last parentheses, `### (no id). Title` for a line with none), with `**Do:**` the steps, `**See:**` what Barry should see, and `**Code:**` the source files, each between backticks. Write the steps from the code, and say "not run" where the build was not tried in the app. Take out the entry for a line Barry has removed from the checklist. Then run `npm run check:guide`, which must say the two agree, and `npm run help:builddocs`, which makes the Help page from the file, and commit both. Update the line under the guide's title that says which build it is up to date through.
-Building code always ends with a push to origin (Barry, 12 December). Commit everything, push, then begin the tests; the tests run in the background so Barry is not kept waiting (12 December).
+Building code always ends with a push to origin (Barry, 12 December). Validate the new item, commit everything and push. Tests are not part of a build; when Barry asks for them, push first and run them in the background so he is not kept waiting (12 December).
