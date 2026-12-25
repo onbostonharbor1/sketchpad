@@ -4,6 +4,11 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-25 · main · Build 591
+
+- Figures: drag from the Line or Parabola button onto the figure to place it. An end point or middle (a Parabola's ends and corner) near one on another object snaps and is welded. A click still inserts. (107)
+- The pencil key is gone. (107)
+
 ## 2026-12-25 · main · Build 590
 
 - All archive folders purged (66 files). The Archive commands make the folder again when used. (106)

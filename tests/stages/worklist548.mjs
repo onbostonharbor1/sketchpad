@@ -3,7 +3,7 @@
    One stage of the tab-switch test (npm run test:stage -- worklist548).
    The worklist builds of 23 December (548 on):
      - Draw has Undo and Redo keys under Commands; none on Categories
-     - (59) the pencil key: press and drag draws a Line; an end on a handle is welded
+     - (107) a Line dragged from its button: an end near a handle snaps and is welded
      - (62) Sweep in Figures leaves the figure as it was until a picture is clicked; a click is one undo step
      - (63) Random: pictures with several settings at once, the figure still unchanged
      - (65) the Nails preview counts nails closer than a nail at the chosen width
@@ -68,28 +68,29 @@ export async function run({ page, problems }) {
   if (await page.locator("#drawToolRow").count()) say("the Draw tool row followed into Figures");
   if (!await page.locator("#figureToolRow .tool-key").count()) say("the Figures tool row is gone");
 
-  // Draw a Line from a corner of the polygon to open canvas.
+  // Drag a Line onto a corner of the polygon.
   const figure = () => page.evaluate(() => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
     const r = window.drawCanvas.getBoundingClientRect(), k = r.width / window.drawCanvas.width;
     const line = t.figure.layers.find((l) => l.id === "drawLine" && !l.deleted);
     const corner = t.instances[0].params.points[0];
     return { layers: t.figure.layers.filter((l) => !l.deleted).length, welds: (t.figure.welds || []).length,
-             ends: line ? line.params.points.slice(0, 2) : null, corner, client: { x: r.left + corner.x * k, y: r.top + corner.y * k }, k };
+             ends: line ? line.params.points.slice(0, 2).map((p) => ({ x: p.x + (line.transform?.tx || 0), y: p.y + (line.transform?.ty || 0) })) : null, corner, client: { x: r.left + corner.x * k, y: r.top + corner.y * k }, k };
   });
   let f = await figure();
-  await page.locator("#figureLineKey").click();
-  await page.mouse.move(f.client.x + 2, f.client.y + 1);
+  // Drag from the Line button so that the Line's first end lands a few pixels from the corner.
+  const button = await page.locator("#figureInsert_drawLine").boundingBox();
+  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
   await page.mouse.down();
-  await page.mouse.move(f.client.x + 150 * f.k, f.client.y + 60 * f.k, { steps: 5 });
+  await page.mouse.move(f.client.x + 102 * f.k, f.client.y + 101 * f.k, { steps: 8 });   // the middle is carried: 100,100 past the end
   await page.mouse.up();
   await page.waitForTimeout(500);
   let g = await figure();
-  if (g.layers !== f.layers + 1 || !g.ends) say("press and drag did not add a Line: " + JSON.stringify(g));
+  if (g.layers !== f.layers + 1 || !g.ends) say("the drag from the button did not add a Line: " + JSON.stringify(g));
   else {
     const off = Math.hypot(g.ends[0].x - f.corner.x, g.ends[0].y - f.corner.y);
     if (off > 0.5 || g.welds !== 1) say("the Line's first end was not welded to the corner: off " + off + ", welds " + g.welds);
-    if (Math.hypot(g.ends[1].x - f.corner.x - 150, g.ends[1].y - f.corner.y - 60) > 3) say("the far end is not where it was released: " + JSON.stringify(g.ends[1]));
+    if (Math.hypot(g.ends[1].x - g.ends[0].x - 200, g.ends[1].y - g.ends[0].y - 200) > 0.5) say("the Line was reshaped, not moved: " + JSON.stringify(g.ends));
   }
   await page.locator("#figureUndoKey").click();
   await page.waitForTimeout(500);

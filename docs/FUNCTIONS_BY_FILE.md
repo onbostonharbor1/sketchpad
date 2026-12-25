@@ -954,6 +954,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `pivotAboutCurvePoint` (line 54): the handle h of the layer has just been put at the mouse.
 - `pivotWeldedLayers` (line 112): a drag of the weld disc n, the mouse now at (mouse).
 
+## ui/figures/figureDragInsert.js
+
+- `addCarried` (line 42): inserts the object for a drag; a Parabola with its corner joined.
+- `targets` (line 58): the points of the other objects the carried one can snap to, in canvas pixels.
+- `carry` (line 73): moves the object to the mouse, then onto the nearest target in reach.
+- `release` (line 99): welds every point of the object that is sitting on a target.
+- `dragFromButton` (line 120): arms button so that a drag from it places the object key.
+
 ## ui/figures/figureDraw.js
 
 - `redrawFigure` (line 87): Clears the canvas and draws every visible layer, bottom to top.
@@ -1116,48 +1124,40 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `nailsAt` (line 199): Every arm of the layer that has a nail on the spot (x, y), with that nail: [{ arm, i }].
 - `snapToTemplates` (line 224): TP3 (Barry, 9 December): a handle dragged near a template (a guide or a weld template) jumps to the template's nearest point.
 
-## ui/figures/figurePlaceLine.js
-
-- `setPlacingLine` (line 33): arms or disarms, and shows it on the pencil key.
-- `setEnds` (line 40): gives the new Line its two ends and draws the figure.
-- `placeStart` (line 51): a new Line with both ends at the press; returns the drag figurePointer.js keeps.
-- `placeMove` (line 60): the far end follows the mouse.
-- `placeEnd` (line 66): the release.
-
 ## ui/figures/figurePointer.js
 
-- `showWeldNotice` (line 135): A note in the caption bar (a weld made or refused, a move refused, what is selected).
-- `isErrorNote` (line 161): (no comment)
-- `clearNoticeOnNextPress` (line 168): an ephemeral note goes at the next mouse press or key press (13 December).
-- `ensureWeldNotice` (line 187): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
-- `coords` (line 208): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
-- `clientSpot` (line 217): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
-- `onTheCanvas` (line 222): True when the event is over the drawing canvas, not a panel or menu.
-- `xformOf` (line 227): return the layer transform used for pointer coordinate conversion.
-- `handleAt` (line 232): The handle of the layer within the interactor's grab distance of (x, y), or -1.
-- `otherLayerHandleAt` (line 247): The first layer other than the chosen one, top first, with a handle at (x, y).
-- `sameGroup` (line 259): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
-- `weldNames` (line 265): "layers 1, 3, a": the layers of a weld, by their strip labels.
-- `weldIsFree` (line 274): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
-- `lineChoices` (line 294): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
-- `bestStep` (line 319): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
-- `dragGroup` (line 335): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
-- `dragAlongBox` (line 364): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...
-- `dragSpread` (line 399): a drag of a spread handle (figureSpread.js, item 51).
-- `spreadHandleAt` (line 416): the chosen family's spread handle within reach of (x, y): { layer }, or null.
-- `wedgeAt` (line 433): find the nearest draggable wedge within the pointer radius.
-- `dragWedge` (line 452): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
-- `wedgeFirstLayers` (line 491): one layer index per break-apart wedge (the first piece of each group that has a bisector).
-- `slideOfLayer` (line 498): the wedge's slide now, the distance its translation runs along its bisector.
-- `moveWedgeWelded` (line 506): moves every layer of one wedge (layer group) by dx, dy, once each.
-- `moveAlong` (line 522): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
-- `deleteSelected` (line 541): Delete on a selected green point or weld.
-- `stepSelected` (line 563): an arrow key on a selected green point or weld.
-- `selectPoint` (line 579): selects a green point or weld and says so in the caption.
-- `markNail` (line 592): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
-- `insideBox` (line 609): true when point p is inside the four-cornered box (corners in order round it).
-- `activateFigureInput` (line 626): redraw() redraws the whole figure.
-- `deactivateFigureInput` (line 920): removes every listener with one abort, and the plus.
+- `showWeldNotice` (line 134): A note in the caption bar (a weld made or refused, a move refused, what is selected).
+- `isErrorNote` (line 160): (no comment)
+- `clearNoticeOnNextPress` (line 167): an ephemeral note goes at the next mouse press or key press (13 December).
+- `ensureWeldNotice` (line 186): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).
+- `coords` (line 207): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).
+- `clientSpot` (line 216): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.
+- `onTheCanvas` (line 221): True when the event is over the drawing canvas, not a panel or menu.
+- `xformOf` (line 226): return the layer transform used for pointer coordinate conversion.
+- `handleAt` (line 231): The handle of the layer within the interactor's grab distance of (x, y), or -1.
+- `otherLayerHandleAt` (line 246): The first layer other than the chosen one, top first, with a handle at (x, y).
+- `sameGroup` (line 258): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.
+- `weldNames` (line 264): "layers 1, 3, a": the layers of a weld, by their strip labels.
+- `weldIsFree` (line 273): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.
+- `lineChoices` (line 293): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.
+- `bestStep` (line 318): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.
+- `dragGroup` (line 334): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).
+- `dragAlongBox` (line 363): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...
+- `dragSpread` (line 398): a drag of a spread handle (figureSpread.js, item 51).
+- `spreadHandleAt` (line 415): the chosen family's spread handle within reach of (x, y): { layer }, or null.
+- `wedgeAt` (line 432): find the nearest draggable wedge within the pointer radius.
+- `dragWedge` (line 451): A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide does: the mouse's movement is projected on the bi...
+- `wedgeFirstLayers` (line 490): one layer index per break-apart wedge (the first piece of each group that has a bisector).
+- `slideOfLayer` (line 497): the wedge's slide now, the distance its translation runs along its bisector.
+- `moveWedgeWelded` (line 505): moves every layer of one wedge (layer group) by dx, dy, once each.
+- `moveAlong` (line 521): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.
+- `deleteSelected` (line 540): Delete on a selected green point or weld.
+- `stepSelected` (line 562): an arrow key on a selected green point or weld.
+- `selectPoint` (line 578): selects a green point or weld and says so in the caption.
+- `markNail` (line 591): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.
+- `insideBox` (line 608): true when point p is inside the four-cornered box (corners in order round it).
+- `activateFigureInput` (line 625): redraw() redraws the whole figure.
+- `deactivateFigureInput` (line 909): removes every listener with one abort, and the plus.
 
 ## ui/figures/figurePoints.js
 
@@ -1370,13 +1370,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figures.js
 
-- `initFiguresTab` (line 140): Called every time the Figures tab is shown.
-- `buildEditorRegions` (line 202): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
-- `consumeLaunchIfForFigures` (line 217): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
-- `showTickBox` (line 295): one labelled tick box of the Show group.
-- `setFiguresAction` (line 308): builds the tool row, the Show group and Create Figure under the Commands button.
-- `setFiguresText` (line 372): The #text region holds the category list.
-- `setFiguresSketchpad` (line 380): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
+- `initFiguresTab` (line 139): Called every time the Figures tab is shown.
+- `buildEditorRegions` (line 201): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).
+- `consumeLaunchIfForFigures` (line 216): If Home launched this tab for a saved figure, clears the launch request and opens the figure.
+- `showTickBox` (line 294): one labelled tick box of the Show group.
+- `setFiguresAction` (line 307): builds the tool row, the Show group and Create Figure under the Commands button.
+- `setFiguresText` (line 367): The #text region holds the category list.
+- `setFiguresSketchpad` (line 375): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.
 
 ## ui/figures/figuresCommands.js
 
@@ -1398,18 +1398,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/figures/figuresNav.js
 
-- `setFiguresSubtabs` (line 85): Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.
-- `renderSubtabs` (line 108): Rebuilds the whole bar from uiState.figures.tabs.
-- `addCaptionTools` (line 201): Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).
-- `updateFigureButtons` (line 273): The left command area.
-- `figureTabLabel` (line 344): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
-- `updateFigureTabMark` (line 353): sets the figure subtab's label to match whether the figure has unsaved changes.
-- `updateSaveKey` (line 363): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
-- `setSeePoints` (line 384): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
-- `switchToCategories` (line 400): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 444): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 486): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 516): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `setFiguresSubtabs` (line 86): Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.
+- `renderSubtabs` (line 109): Rebuilds the whole bar from uiState.figures.tabs.
+- `addCaptionTools` (line 202): Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).
+- `updateFigureButtons` (line 275): The left command area.
+- `figureTabLabel` (line 346): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...
+- `updateFigureTabMark` (line 355): sets the figure subtab's label to match whether the figure has unsaved changes.
+- `updateSaveKey` (line 365): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
+- `setSeePoints` (line 386): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
+- `switchToCategories` (line 402): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
+- `switchToFigureTab` (line 446): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 488): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 518): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
@@ -1924,9 +1924,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/toolKeys.js
 
-- `toolKey` (line 32): one small key of the row, with its picture, its tooltip and the name a screen reader says.
-- `toolRow` (line 62): a row holding the keys.
-- `wordKey` (line 72): a key with words on it, under the row.
+- `toolKey` (line 31): one small key of the row, with its picture, its tooltip and the name a screen reader says.
+- `toolRow` (line 61): a row holding the keys.
+- `wordKey` (line 71): a key with words on it, under the row.
 
 ## ui/uiUtilities.js
 

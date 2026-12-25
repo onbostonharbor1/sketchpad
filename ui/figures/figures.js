@@ -78,7 +78,6 @@
    ============================================================ */
 
 import { toolKey, toolRow } from "/ui/toolKeys.js";
-import { setPlacingLine } from "./figurePlaceLine.js";
 import { openFigureSweep } from "./figureSweep.js";
 import { uiState } from "/ui/uiState.js";
 import { insertLayer } from "./figureLayers.js";
@@ -320,9 +319,6 @@ function setFiguresAction() {
     toolKey("figureTemplateButton", "template", "Template...",
             "Template...: add a guide, an artifact or a saved template",
             () => openTemplatePanel(uiState.figures.activeSubtab)),
-    toolKey("figureLineKey", "pencil", "Draw a Line",
-            "Draw a Line: press on the canvas and drag. An end on a handle is welded to it. Esc cancels.",
-            () => setPlacingLine(!uiState.figures.placingLine)),
     toolKey("figureSweepKey", "sweep", "Sweep a setting",
             "Sweep: small pictures of the figure across a range of the chosen layer's settings; click one to use it",
             () => openFigureSweep(uiState.figures.activeSubtab)),
@@ -333,9 +329,8 @@ function setFiguresAction() {
             () => runDocumentTool("nails"))
   ]);
   // A small gap between the insert keys and the document keys.
-  keys.children[3].classList.add("tool-gap");
+  keys.children[2].classList.add("tool-gap");
   buttonDiv.appendChild(keys);
-  setPlacingLine(false);       // a fresh row: nothing is armed
 
   // The Show group: a titled box of four tick boxes, wired in figuresNav.js.
   const showGroup = document.createElement("fieldset");

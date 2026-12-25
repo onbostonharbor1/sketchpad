@@ -165,7 +165,7 @@ first.
 
 ### 6.2 What is on the screen
 
-- Use the Line and Parabola icons to insert directly. Read messages in the centre and find the menu at the right. Show All, See points and Show Templates share a group. Show affects the chosen layer. A new figure opens with Show Templates ticked and Show All not. **Curve points** (off to start) shows hollow diamonds where neighbouring strings of a curve cross; right-click one to keep it, and right-click it again with a Line end near to weld them. A Line welded to a kept curve point keeps the weld when you drag it: dragging either end turns and stretches the Line about the point.
+- Click the Line or Parabola icon to insert directly, or drag from it onto the figure. Read messages in the centre and find the menu at the right. Show All, See points and Show Templates share a group. Show affects the chosen layer. A new figure opens with Show Templates ticked and Show All not. **Curve points** (off to start) shows hollow diamonds where neighbouring strings of a curve cross; right-click one to keep it, and right-click it again with a Line end near to weld them. A Line welded to a kept curve point keeps the weld when you drag it: dragging either end turns and stretches the Line about the point.
 - **Layer strip**, beside the canvas: a chip for each layer in its colour, numbers first, then templates by letter (a, b ...).
   Click one to choose that layer. Right-click for the layer menu. A hidden layer's label is struck through.
 - **Controls panel**: the chosen layer's controls, the same as in Draw.
@@ -175,7 +175,7 @@ strength"). Pressing any layer's handle, green point or nail chooses that layer.
 
 ### 6.3 Inserting objects
 
-- **Line** and **Parabola** in the caption insert one at once. The Parabola comes with its corner welded: dragging the corner
+- **Line** and **Parabola** in the caption insert one at once, or drag from either onto the figure: an end or middle near one on another object snaps to it and is welded. The Parabola comes with its corner welded: dragging the corner
   moves both arms. Click its weld disc and press Delete to part them.
 - Open **Insert ...** or **Template** for grouped pictures. Hover for a preview.
 - A second copy of an object lands a little right and down from the first (Settings > "New layer offset").

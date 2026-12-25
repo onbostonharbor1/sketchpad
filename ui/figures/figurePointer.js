@@ -104,7 +104,6 @@ import { spreadHandles, familyOfChosen, outwardOf, spreadOf, setFamilySpread, sh
 import { selectLayer }     from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, rememberCopy } from "./figureUndo.js";
-import { setPlacingLine, placeStart, placeMove, placeEnd } from "./figurePlaceLine.js";
 import { showPlus, clearPlus } from "./figureWeldMarks.js";
 import { layerLabel, layerName, isTemplateLayer } from "./figureModel.js";
 import { setting } from "/ui/settings.js";
@@ -205,7 +204,7 @@ export function ensureWeldNotice() {
 
 // Where a mouse event is, in canvas pixels (the canvas may be shown larger
 // or smaller than its own size).
-function coords(e) {
+export function coords(e) {
   const main = window.drawCanvas;
   const rect = main.getBoundingClientRect();
   return { x: (e.clientX - rect.left) * (main.width / rect.width),
@@ -219,7 +218,7 @@ function clientSpot(e) {
 } // end clientSpot
 
 // True when the event is over the drawing canvas, not a panel or menu.
-function onTheCanvas(e) {
+export function onTheCanvas(e) {
   return !!(e.target && e.target.closest && e.target.closest("#sketchpad-stack"));
 } // end onTheCanvas
 
@@ -680,13 +679,6 @@ export function activateFigureInput(tabId, redraw) {
     pending = null;
     clearPlus();
 
-    // Draw a Line (the pencil key): the press is one end, the release the other.
-    if (uiState.figures.placingLine) {
-      take();
-      drag = placeStart(tabId, m);
-      return;
-    }
-
     if (ts.figure.layers[ts.figure.activeLayer]?.locked) { take(); return; }
     if (centroidHit(ts, m.x, m.y)) return;
 
@@ -792,7 +784,6 @@ export function activateFigureInput(tabId, redraw) {
     // A release that was never seen (the tab changed under the mouse, a dialog): a move with no button ends it.
     if (e.buttons === 0) { drag = null; pending = null; }
 
-    if (drag && drag.tabId === tabId && drag.mode === "place") { placeMove(tabId, drag, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "wedge") { dragWedge(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "spread") { dragSpread(tabId, m); return; }
@@ -844,7 +835,6 @@ export function activateFigureInput(tabId, redraw) {
       const done = drag;
       drag = null;
       clearPlus();
-      if (done.mode === "place") { placeEnd(tabId, done, coords(e)); redraw(); return; }
       // A green point's layer becomes the chosen one (choosing it now, not at
       // the press, keeps the panel from being rebuilt mid-drag).
       const ts = tabState();
@@ -873,7 +863,6 @@ export function activateFigureInput(tabId, redraw) {
   window.addEventListener("keydown", (e) => {
     if (!live()) return;
     const ts = tabState();
-    if (e.key === "Escape" && uiState.figures.placingLine) { setPlacingLine(false); return; }
     if (ts.selectedPoint === null || ts.selectedPoint === undefined) return;
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;

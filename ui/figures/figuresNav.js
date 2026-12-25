@@ -76,6 +76,7 @@ import { uiState }          from "/ui/uiState.js";
 
 import { showElement } from "/ui/visibility.js";
 import { setting } from "/ui/settings.js";
+import { dragFromButton } from "./figureDragInsert.js";
 /* ============================================================
    setFiguresSubtabs()
    ------------------------------------------------------------
@@ -211,8 +212,8 @@ function addCaptionTools(tabId) {
 
   // [button text, registry key, tooltip]
   const tools = [
-    ["Line",      "drawLine",  "Insert a line as a new layer"],
-    ["Parabola",  "parabola",  "Insert a parabola (curve-stitch between two arms) as a new layer. Its corner is joined: to part the arms, click the weld mark and press Delete"]
+    ["Line",      "drawLine",  "Line: drag onto the figure, or click to insert"],
+    ["Parabola",  "parabola",  "Parabola: drag onto the figure, or click to insert. Its corner is joined: to part the arms, click the weld mark and press Delete"]
   ];
 
   // "const [a, b, c] of list" unpacks each three-element entry into names.
@@ -241,6 +242,7 @@ function addCaptionTools(tabId) {
         }
       });
     };
+    dragFromButton(b, tabId, key);    // or drag it into place (worklist 107)
     mid.appendChild(b);
   }
   caption.insertBefore(mid, btnRow);
