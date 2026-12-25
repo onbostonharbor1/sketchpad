@@ -4,6 +4,13 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-25 · main · Build 588
+
+- docs/HOUSE_STYLE.md is now the one place for the coding rules: the design rules from CLAUDE.md and the code rules from DECISIONS.md are in it, with a new section on how data flows. CLAUDE.md and DECISIONS.md point to it. (100)
+- New rules there: write a rule once; update it in the build that changes it; delete dead rules. Settled entries, a stale comment in ui/interactor.js and dead build notes were removed. (101)
+- The open issues moved from DECISIONS.md to docs/OPEN_ISSUES.md (four are still open); they are added to the checklist whenever it is updated. (102)
+- A failure that is a testing problem is fixed, without loosening the test. (103)
+
 ## 2026-12-25 · main · Build 587
 
 - New template Radials (Template... > Artifacts): lines from a centre out to a circle or ellipse, with sliders for Lines (3 to 72), Points on each line, Size and Height / width. It moves by the centre handle and by Move X and Move Y. Like other templates it comes in sealed; click the sealed mark on its row for the shape sliders. (99)

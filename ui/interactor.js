@@ -81,7 +81,7 @@ export function armInteractor(instance) {
         // Draw tab) means nothing happens on release.
         onRelease:  instance.onRelease,
         // Figures, Phase A1: called with the handle's index and { alt } when
-        // a handle is pressed. Alt-press pulls a welded handle loose.
+        // a handle is pressed.
         onGrab:     instance.onGrab,
         // Figures (2026-12-04): called with the handle's index, the mouse's
         // place in canvas space and { free } while a handle is dragged; returns

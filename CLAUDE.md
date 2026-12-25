@@ -9,11 +9,11 @@ Phase order and status are in PHASES.md. Read it before starting work.
 
 - Read this file, PHASES.md and the latest home/checklist.md (`git fetch`, then pull) before doing anything else.
 - Before writing code, read docs/HOUSE_STYLE.md (how the code is written) and docs/DECISIONS.md (Barry's design
-  decisions, dated, and the places where written rules disagree). How a weld behaves is in
+  decisions, dated; open disagreements are in docs/OPEN_ISSUES.md). How a weld behaves is in
   help/Overview/Subsystems/welds.html; parametrics so far in docs/PARAMETRICS.md.
 - Begin the first reply by listing the working rules from this file that apply to the task. If the list is vague or wrong, read the file again before continuing.
 - If Barry gives a worklist, print it first, numbered, with every item's status. Build the items in order. When all are built, print the worklist again, with each item's status (built, not built, or stopped, with the reason).
-- When an item on a worklist is built, remove it from the worklist file in the same commit. Only open items stay on the list.
+- The worklist is in the claude.ai Project (claude/worklist-...md). When an item is built, remove it from there. Only open items stay on the list.
 
 ## What Sketchpad is for (two purposes, Barry 2026-10-27)
 
@@ -72,29 +72,8 @@ path), say so and let him decide.
 
 ## Design rules (his, hard)
 
-The full set, with where each came from, is docs/HOUSE_STYLE.md; `npm run check:style` (run by `lint:globals`) catches
-the mechanical ones. The short form:
-
-- Resist globals. A global value must be declared in its state object (`uiState` or `drawState`), never implicit.
-- State is written through immediately, so tab switches need no save tracking.
-- No ad hoc divs. The fixed structure in `index.html` stays. The one shared `clearDivs()` in `ui/uiUtilities.js`
-  tears down every tab; keep teardown code minimal. The permanent `#button` div is not cleared, so anything added
-  to it per tab goes in `#buttonExtras`, which `clearDivs()` empties.
-- Reuse before inventing: understand the existing data flow, then reuse it or build something similar.
-- UI owns the definition; Draw owns the implementation. Controls live on the UI side and act by redefining
-  the definition.
-- Draw registry objects reach the canvas only through `drawLine` and, for circles, `drawCircle` (`draw/drawUtilities.js`). `drawState.final` is
-  the only render-mode flag: when true, `drawLine` draws just the points.
-- Gallery scripts are an experimental playpen and are never promoted as-is. Promotion means pulling reusable
-  code into draw files, then he minimizes it, then it becomes a registry file.
-- Registry names are permanent API, because saved figures will refer to them. Derive a new name from the shape it draws,
-  descriptive (`rose`, `rectangle`); record any ambiguous name in `docs/registryNames.md` (shown in Home > Help > Build Documents).
-- Names: readability always wins. A name says what the thing is, so he can follow the code without searching back:
-  `subtabs` or `subtabsEl`, not `el`. Loop counters (`i`, `j`, `k`) and other throwaways are fine: short names for
-  something used inside a few lines with one candidate (`tmp`, `x`). Not for an element or object that matters in the function (`el`). Where neighbouring code already names the same thing (`container` for `#subtabs`, `bar` for its
-  `ul`), use that name.
-- Header comments at the top of each source file describe what the file does. The Notes popup reads them.
-- Some drawRegistry objects exist only as tests or variations. Do not delete them unasked.
+The rules for how code is written, and how data flows, are in docs/HOUSE_STYLE.md and nowhere else; read it before
+writing code. `npm run check:style` (run by `lint:globals`) catches the mechanical ones.
 
 ## Architecture in brief
 
@@ -107,11 +86,7 @@ the mechanical ones. The short form:
   (`node/drawRegistryPaths.mjs` finds an object's folder from its key). For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.
 - `ui/controls`: `buildParameterControls(info, "tab-draw", true)` renders an object's sliders into `#action`.
-  Labels in the source carry no colon: the renderer adds one (`labelText`). A slider with `unit: "radians"` is written and
-  shown in degrees and keeps radians in the parameter (`shownValue`/`storedValue`, `ui/controls/shared/helpers.js`).
-  A count of points is `steps` everywhere, StringThing and the draw functions included (9 December). A global change
-  is made all the way through, saved files included: no compatibility shims. No `handleNames`: a handle is its index
-  in `params.points`.
+  The rules for controls (labels, units, `steps`, handles) are in docs/HOUSE_STYLE.md.
 - Settings (S11, 8 December): `ui/settings.js` holds every setting's default (`SETTINGS`); code asks `setting(key)` each time.
   Changed values are in `utilities/settings.json` (in source control; written by the Node service from Utilities > Settings,
   `ui/utilities/utilitiesSettings.js`). Do not edit that file unless Barry asks.
@@ -167,11 +142,10 @@ the mechanical ones. The short form:
 - Layer transform (`draw/drawTransform.js`): each figure layer has `transform {angle, tx, ty}`, plus `scale` once resized by a box corner (S41; none means 1). Objects draw in
   object space; `drawLine` maps through `drawState.transform` (null outside a figure layer) and notes
   `drawState.bounds`. Anything that shows or hits a handle or point maps through the same transform
-  (`interactor.js` via `getTransform`, `figurePoints.js`). No ctx.translate or ctx.rotate.
+  (`interactor.js` via `getTransform`, `figurePoints.js`).
 - Show and hide (S13): only `ui/visibility.js` sets `style.display` (`setShown`, `showElement`; recorded in `uiState.visibility`).
   `#categories` and `#drawControls` are declared in index.html inside `#text` and `#action`; `declaredElement` puts them back.
-- Errors (`ui/errorReport.js`): catch only at choke points (a figure layer's draw, the Draw redraw, a tab switch,
-  opening a file) and call `reportError(where, err)`; never scatter try/catch through logic. It shows the red
+- Errors (`ui/errorReport.js`): the choke points call `reportError(where, err)`, which shows the red
   `#errorBar` (all tabs) and appends once to `utilities/logfiles/errors_<date>.txt`; Home summarises the newest log.
   Start-up runs `checkDrawRegistry` (`ui/registryCheck.js`); figure files are checked by `checkFigureFormat`.
 - Ideabook hint scripts: `gallery/Ideabook/<category>/scripts/<image name>.js` (& , # ? % + ; written as _),

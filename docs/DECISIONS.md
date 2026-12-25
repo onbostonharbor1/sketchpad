@@ -2,8 +2,8 @@
 
 Barry's design decisions for Sketchpad, by subject, each with its date. Written on 20 December 2026 from CLAUDE.md, the
 project transcripts, the build notes and Barry's answers to the reviews. Where a later decision replaced an earlier one,
-the later one is given and the earlier one noted. The last section lists the places where the written rules disagree,
-for Barry to settle.
+the later one is given and the earlier one noted. Places where the written rules
+disagree are in docs/OPEN_ISSUES.md, for Barry to settle.
 
 How the code is written is in docs/HOUSE_STYLE.md. How a weld behaves, in full, is in Help > Design > Subsystems > Welds.
 
@@ -70,15 +70,11 @@ How the code is written is in docs/HOUSE_STYLE.md. How a weld behaves, in full, 
 - A Polygon is made regular once; Regular ticked moves it whole; the first unticked corner drag frees it for good
   (19 December).
 - A Line is its two ends; everything else comes from the defaults (18 December).
-- Control ranges come from shared macros; an object that needs a larger range overrides it (20 December: "IF I NEED
-  LARGER, I CAN OVERRIDE INDIVIDUALLY").
 
 ## The UI
 
-- Economy of space is "really, really important"; even spacing and short labels (20 December).
-- No pop-up alerts (20 December).
-- Catalog figures are also listed in Categories, marked with a diamond (20 December: "MAKE THE CHANGE, BUT NOTE I MAY
-  CHANGE MY MIND").
+- Every saved figure is in Catalog; it is also in Categories, and can be inserted, unless removed from them
+  (24 December).
 - Curve points: kept, behind Show > Curve points, off to start, hollow diamonds (20 December).
 - Layer names shown by default, with clickable state marks in the rows (20 December).
 - Zoom with the wheel, pan with space + drag, the view kept per figure (20 December).
@@ -86,29 +82,8 @@ How the code is written is in docs/HOUSE_STYLE.md. How a weld behaves, in full, 
 - Not wanted: an inches readout under the canvas, Recent shared between machines (no iPad), names under the Insert
   pictures, Inches to Pixels next to the nail image (20 December).
 
-## Builds, branches and tests
+## Branches and tests
 
-- Each build has a number, and its heading in docs/BUILD_CHANGES.md names the branch (20 December). Renumbering the
-  existing builds was stopped: the 1.1 list (UT2) says one series from Build 503.
-- Version 1.0 is on main (20 December). Further work is merged only after Barry has validated it and gone over the open
-  decisions.
+- The working branch is main (24 December).
 - Gallery matters little for testing (20 December).
 - Copilot reviews the code but never changes it (20 December).
-
-## Where the written rules disagree
-
-These are places where CLAUDE.md, the code's comments or earlier notes say different things. The first column is what
-the code does now. The first four rows are facts of the code, and CLAUDE.md was corrected to match on 20 December (the
-interactor's onGrab comment is still to be corrected); the rest are Barry's to settle.
-
-| Subject | Now | Disagreeing text |
-|---|---|---|
-| Alt on a welded handle | Alt + drag on a weld slides it; nothing pulls a handle loose (figureWelds.js, 12 December). | CLAUDE.md, Templates: "Alt-drag pulls loose"; ui/interactor.js's comment on onGrab: "Alt-press pulls a welded handle loose". |
-| Refusing a move | Nothing is refused; a weld breaks (figureWeldMove.js, 14 December). | CLAUDE.md, Figures interaction: "a join or slide is refused only if that fails too". |
-| Ticks on notes | Only error notes keep a Tick (13 December). | CLAUDE.md: "Figures notes (showWeldNotice) stay until their Tick". |
-| Branches | Work is on the last branch worked on (now chatgpt/sketchpad-improvements). | CLAUDE.md: work goes onto claude1, and the repo has only main and claude1. |
-| The checklist | CLAUDE.md: add a line for every hand check a phase needs; also, do not update it unless told. | Barry, 12 December: the checklist changes with every feature, without asking; 14 December: do not change it in a build. |
-| Where the worklist lives | The worklist is in the project (claude/worklist-...md); claude/WORKLIST.md is no longer used (14 December). | CLAUDE.md: "remove it from the worklist file in the same commit"; docs/WORKLIST.md is still in the repo. |
-| Welding on drop | A handle dropped on a handle welds, with a ring shown first (Phase 8, 20 December). | 9 December, weld templates: "welding is by click, not on drop, since drop-welding gave accidental welds". |
-| Parametrics placed or fitted | Open (docs/PARAMETRICS.md). | The review proposed placed; Barry answered that fitting is fine with his scaling of the output. |
-| Tests in reports | CLAUDE.md asks for test runs after every build. | Barry, 12 December: do not mention tests when reporting unless asked; 18 December: when he says not to run tests, do not. |
