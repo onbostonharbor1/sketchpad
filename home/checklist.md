@@ -175,6 +175,29 @@ One line per feature, from the feature list of 25 December. Say which to drop.
 - [ ] **Codespace support**: Run it on GitHub. Impact if removed: Low. Setup files only. (F113)
 - [ ] **Nested solver (common/solveNested)**: Not used by the app; kept at your direction, 20 December. Impact if removed: Low. 56 lines and its test. (F114)
 
+## Features: found in the full sweep
+
+Added 25 December after going through the menus, tabs, keys and commands.
+
+- [ ] **Draw: Experiment subtab**: Keeps an object in Draw and out of Figures. Impact if removed: Low. One command, one subtab and a manifest flag; without it every object appears in Figures. (F115)
+- [ ] **Control tabs (Shape, Vary and so on)**: Groups an object's sliders. Impact if removed: Low to medium. The control renderer; objects with many sliders become one long list. (F116)
+- [ ] **Slider value typing and double-click reset**: Type an exact value, or go back to the default. Impact if removed: Low. Part of rangeWidget. (F117)
+- [ ] **Outline and Show intersections tick boxes**: Draw the shape itself, or mark where lines cross. Impact if removed: Low. The intersection search stays for Parametrics and crossing marks. (F118)
+- [ ] **Help on an object or page (Help, Create Help)**: Your own help pages, written in the app. Impact if removed: Low to medium. help.js and the help editor; the editor is shared with Notes and Reflections. (F119)
+- [ ] **Open in VS Code**: Opens the file behind what is showing. Impact if removed: Low. A menu item and one service request. (F120)
+- [ ] **Drawing time limit**: Stops a drawing that runs too long. Impact if removed: Low code, but a runaway script could then hang the page. Keep. (F121)
+- [ ] **Commands panel**: The slide-in panel of each tab: Rebuild & Validate, Help and that tab's commands. Impact if removed: High. Most tabs put commands in it. (F122)
+- [ ] **Several figures open at once**: New figures in their own subtabs. Impact if removed: High. Figures is built around them. (F123)
+- [ ] **Save and open figures**: Save, the Save key, Ctrl+S, opening from Categories and Catalog. Impact if removed: Keep. (F124)
+- [ ] **Add to / Remove from Categories**: Keeps a saved figure in Catalog only. Impact if removed: Low. One button and a manifest flag. (F125)
+- [ ] **Layer colour**: Color... in the layer menu. Impact if removed: Low. (F126)
+- [ ] **Delete layer**: Impact if removed: Keep. (F127)
+- [ ] **Green points**: A click on a nail marks it; adds nothing to the template. Impact if removed: Low. A marker kept with the welding points. (F128)
+- [ ] **Magic points on rectangles, polygons and containers**: Extra places on the sides to weld to. Impact if removed: Medium. Cases in the weld, point and container code, with its own tests. (F129)
+- [ ] **Radials template**: Equal-angle lines from a centre. Impact if removed: Low. One file and its entry in the list of templates. (F130)
+- [ ] **Ideabook Run script**: Hint scripts that redraw a picture's idea. Impact if removed: Low in code. The button, its overlay and the hint scripts with their shared routines. (F131)
+- [ ] **Utilities Result subtab**: Shows what a tool reported. Impact if removed: Low, but the tools would need another place to report. (F132)
+
 ## Open issues
 
 - [ ] **The checklist**: CLAUDE.md says both not to update it unless told and to add a line for every hand check. 12 December: it changes with every feature; 14 December: not in a build. (OI1)
