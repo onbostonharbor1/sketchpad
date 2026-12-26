@@ -30,6 +30,7 @@
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
+import { snapshotOfFigure, rootFigureOf } from "./figureModel.js";
 
 
 export const ARTIFACT_KINDS = {
@@ -121,6 +122,10 @@ document.addEventListener("figure-show", (e) => {
 });
 document.addEventListener("figure-close", async (e) => {
   const { closeTab } = await import("/ui/figures/figuresNav.js");
+  // unchangedSince (Archive, item 123): the figure as it was when the close was asked for. A tab edited while the
+  // listener waited for the navigation to load is left open.
+  const tab = uiState.figures.tabs[e.detail.tabId];
+  if (tab && e.detail.unchangedSince !== undefined && snapshotOfFigure(rootFigureOf(tab)) !== e.detail.unchangedSince) return;
   closeTab(e.detail.tabId, { force: e.detail.force === true });
 });
 

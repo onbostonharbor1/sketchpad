@@ -121,7 +121,7 @@ check("no Origin is allowed",       (await call("listLogFiles", {})).status === 
 check("foreign Host is refused",    (await call("listLogFiles", {}, { Host: "evil.example" })).status === 403);
 
 /* ---- 3. every request name, empty payload: never a 500 ---- */
-const NAMES = ["writePatternThumbnail", "createFigure", "editManifestEntry",
+const NAMES = ["createFigure", "editManifestEntry",
   "listLogFiles", "readLogFile", "appendErrorLog", "appendTraceLog", "listScriptHistory", "readScriptHistoryVersion", "listIdeabookScripts", "openInEditor", "writeChecklist", "listHelpTopics", "listLibrary", "listHomeItems", "setDrawObjectNote", "readSettings", "writeSettings", "deleteLogFiles", "archiveItem", "writePatternFromDrawRegistry", "ensurePatternCategories", "newCategory",
   "writeHelpFile", "writeGalleryPatternPng", "saveFigure", "setFigureCategories", "writeThumbnail", "saveSecondaryObject", "archiveSecondaryObject", "deleteSecondaryObject", "getSecondaryManifest",
   "getPrimaryObjectsWithSecondaries", "readSecondaryObject", "manifestMaintenance", "appendStartupLog", "removeMissingManifestEntries"];
@@ -145,9 +145,6 @@ check("saveSecondaryObject outside repo: refused", refused(r), "status " + r.sta
 r = await call("saveSecondaryObject", { primaryId: "parabola", name: "../../evil", payload: { a: 1 }, thumbBase64: "AAAA" });
 check("saveSecondaryObject name with ..: refused", refused(r), "status " + r.status);
 check("nothing created outside the repo copy", JSON.stringify(fs.readdirSync(base)) === before);
-r = await call("writePatternThumbnail", { category: "../utilities", filename: "x", pngBase64: "iVBORw0KGgo=" });
-check("writePatternThumbnail category ..: refused", refused(r), "status " + r.status);
-check("writePatternThumbnail wrote nothing in utilities", !exists("utilities", "images"));
 const cat = fs.readdirSync(path.join(scratch, "patterns"), { withFileTypes: true }).find(e => e.isDirectory() && exists("patterns", e.name, "manifest.json")).name;
 r = await call("writePatternFromDrawRegistry", { category: cat, idName: "../evil", scriptText: "x", thumbBase64: "AAAA" });
 check("writePatternFromDrawRegistry idName ..: refused", refused(r), "status " + r.status);
@@ -175,8 +172,6 @@ check("openInEditor ..: refused", refused(r), "status " + r.status);
 /* ---- 5. happy paths ---- */
 r = await call("writeHelpFile", { helpPath: "/help/test/ok.html", html: "<p>ok</p>" });
 check("writeHelpFile valid", r.status === 200 && exists("help", "test", "ok.html"), "status " + r.status + " " + (r.json && r.json.error));
-r = await call("writePatternThumbnail", { category: cat, filename: "zzthumb", pngBase64: "iVBORw0KGgo=" });
-check("writePatternThumbnail valid", r.status === 200 && exists("patterns", cat, "images", "thumb_zzthumb.png"), "status " + r.status + " " + (r.json && r.json.error));
 r = await call("saveSecondaryObject", { primaryId: "parabola", name: "smoke1", payload: { a: 1 }, thumbBase64: "AAAA" });
 check("saveSecondaryObject valid", r.status === 200 && exists("drawRegistry", "fundamental", "parabola", "smoke1.json"), "status " + r.status + " " + (r.json && r.json.error));
 // An object whose folder already exists (cycloid has images/) gets its ">" button too.

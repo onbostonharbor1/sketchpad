@@ -64,6 +64,7 @@
    Where the figure's state lives:
      uiState.figures = {
        activeSubtab: "tab-categories" or "tab-figure-N",
+       lastTabNumber: the N of the last figure subtab made (ids are not reused),
        tabs: {
          "tab-categories": { type: "categories" },
          "tab-figure-1":   { type: "figure", figure, instances, mode,

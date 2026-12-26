@@ -8,7 +8,6 @@
    in the object's file, so a registry object defines only what the user
    sets and how it draws.
      circularParabola        one Parabola per radial
-     circularParabolaMulti   every copy's radials, units kept apart
      inverseStar             two Parabolas per wedge
      regularPolygon          one Parabola per pair of neighbouring sides
      regularPursuit          one Parabola per side pair
@@ -25,12 +24,6 @@ import { circularParabolaPieces, regularPolygonPieces, inverseStarParabolas } fr
 const KINDS = {
     circularParabola(instance) {
         return circularParabolaPieces(instance.elements.thing);
-    },
-
-    circularParabolaMulti(instance) {
-        // A copy's units are numbered apart from the others', so only the ends that coincide are welded.
-        return instance.elements.flatMap((stitch, c) =>
-            circularParabolaPieces(stitch).map((piece) => ({ ...piece, unit: c * 1000 + piece.unit })));
     },
 
     inverseStar(instance) {
@@ -51,8 +44,6 @@ const KINDS = {
                 pieces[index] = {
                     key: "parabola",
                     unit: k,
-                    // The wedge's bisector in object space: a press on the wedge slides it along this (figurePointer.js).
-                    bisector: { c: { x: c.x, y: c.y }, dir: { x: w.dir.x, y: w.dir.y }, rest: { x: w.rest.x, y: w.rest.y } },
                     params: {
                         line1_pt1: { x: part.line1[0].x, y: part.line1[0].y },
                         line1_pt2: { x: part.line1[1].x,   y: part.line1[1].y },

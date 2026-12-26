@@ -1,33 +1,31 @@
 /* figureWedges.js
    ============================================================
-   Figures Tab -- Circular Parabola wedges (Barry's BA1 to BA5)
+   Figures Tab -- wedges (Barry's BA1 to BA5, rewritten 25 December: one mechanism)
    ============================================================
    Role:
-     Break apart of a Circular Parabola, and of every copy in a
-     Circular Parabola (Multi), gives one wedge per node: a sealed
-     container (Barry: "wedges are containers") holding a copy of the
-     object that draws only its own sector, the spoke and the curved
-     rim together. So each wedge keeps the original's exact curve.
+     Break apart of a Circular Parabola, an Inverse Star or a Regular Polygon gives one wedge per
+     node: a sealed container (Barry: "wedges are containers") holding a copy of the object that
+     draws only its own sector (the object's `sector` setting). So each wedge keeps the original's
+     exact curve, and all three objects break apart the same way.
 
-   The rules (Barry, BA1 to BA5, and 22 December):
-     - the angle between a wedge's two radials stays fixed: a wedge
-       moves and turns, but is not skewed or stretched (it is sealed);
-     - wedges are never welded to each other, even where their centres
-       or rim ends meet (figureWelds.js refuses it);
-     - the wedges of one breakup form a group (layer.group, the same
-       group the layer strip shows as one row with an arrow). A wedge
-       chosen on its own is changed on its own: Color, Steps, Line width,
-       and its Move, Scale and Rotate sliders. The group row chooses
-       every wedge together, and then each change goes to all of them,
-       moving, turning and sizing about the original centre (the pivot).
+   The rules (Barry, 25 December):
+     - a wedge has one movement: a slide along its own bisector, outward from the original centre,
+       never below zero (figureSlide.js). Its angle and size never change, whatever is welded to it;
+     - a wedge is a frame (weldTarget "none"): a weld from outside never moves, turns or sizes it.
+       Layers welded to its ends ride it when it slides;
+     - wedges are never welded to each other, even where their centres or rim ends meet (figureWelds.js);
+     - the wedges of one breakup form a group (layer.group, shown as one row with an arrow in the
+       layer strip). A wedge chosen on its own is changed on its own: Slide, Color, Steps and Line
+       width. The group row chooses every wedge together, and each change goes to all of them;
+     - the bisector guide follows its family: moved by itself it takes the whole family along.
 
-   Each wedge layer carries wedge: { pivot, ends }: the original centre in the parent
-   figure's coordinates, and the wedge's three ends (the centre and the two rim ends) in
-   its own coordinates. A right-click on an end makes a point of kind "end" there
-   (figureWelds.js), which welds like a box point, so a line can hold a wedge by its end
-   (item 38, 22 December).
+   Each wedge layer carries wedge: { ends, slide }: the wedge's three ends (the centre and the two
+   rim ends) in its own coordinates, and how far it has slid. A right-click on an end makes a point
+   of kind "end" there (figureWelds.js), which welds like a box point, so a line can hold a wedge by
+   its end (item 38, 22 December).
 
    Exports:
+     WEDGE_OBJECTS                  the registry ids that break apart into wedges
      makeWedges(tabState, index)    the wedge layers, not yet added
      appendWedges(tabState, layers) adds them (inside the caller's undo step)
      wedgeSet(ts, layerIndex)       the wedges a change to this one reaches
@@ -35,55 +33,71 @@
      withFamilyOfGuide(figure, members)  the layers, and the wedge family of any following guide among them
    ============================================================ */
 
-import { createEmptyFigure, MAX_DEPTH } from "./figureModel.js";
-import { applyTransform, newTransform } from "/draw/drawTransform.js";
+import { createEmptyFigure, MAX_DEPTH, WEDGE_OBJECTS } from "./figureModel.js";
+import { newTransform } from "/draw/drawTransform.js";
 import { containerStub } from "./figureContainers.js";
 import { createNodes } from "/draw/createNodes.js";
 
+export { WEDGE_OBJECTS };
 
-/* makeWedges: the wedge layers for the Circular Parabola (or Multi) at layer index: one sealed
-   container per node of each copy. Nothing is added to the figure here (appendWedges does that),
-   so a failure part way leaves the figure as it was. */
+
+/* thingOf(instance): the drawn settings of a wedge object: a Regular Polygon keeps them in elements.element, the
+   other two in elements.thing. */
+function thingOf(instance) {
+  return instance.id === "regularPolygon" ? instance.elements.element : instance.elements.thing;
+} // end thingOf
+
+
+/* endsOf(id, thing, nodes, sector): the three ends of a wedge, in the object's own coordinates: the centre and the two
+   rim ends. A Circular Parabola's and an Inverse Star's wedge lies between node `sector` and the next. A Regular
+   Polygon's wedge is the corner at the node after `sector`, between sides `sector` and the next, so its rim ends are the
+   far ends of those two sides: the middle of the two lies on the corner's bisector. */
+function endsOf(id, thing, nodes, sector) {
+  const count  = nodes.length;
+  const first  = nodes[sector];
+  const second = nodes[(sector + (id === "regularPolygon" ? 2 : 1)) % count];
+  return [{ x: thing.midpoint.x, y: thing.midpoint.y }, { x: first.x, y: first.y }, { x: second.x, y: second.y }];
+} // end endsOf
+
+
+/* makeWedges: the wedge layers for the Circular Parabola, Inverse Star or Regular Polygon at layer index: one sealed
+   container per node. Nothing is added to the figure here (appendWedges does that), so a failure part way leaves the
+   figure as it was. */
 export function makeWedges(tabState, index) {
   if ((tabState.editors?.length || 0) >= MAX_DEPTH) {
     throw new Error("A wedge would go deeper than eight levels of containers.");
   }
   const source   = tabState.figure.layers[index];
   const instance = tabState.instances[index];
-  // Multi holds one drawing per copy; the single object has one.
-  const copies = source.id === "circularParabolaMulti" ? instance.elements : [instance.elements.thing];
-  const pivot  = applyTransform(source.transform, source.params.points[0]);   // the original centre
-  const group  = 1 + Math.max(0, ...tabState.figure.layers.map((l) => l.group || 0));   // one group for the breakup
+  const thing    = thingOf(instance);
+  const nodes    = createNodes(thing);
+  const group    = 1 + Math.max(0, ...tabState.figure.layers.map((l) => l.group || 0));   // one group for the breakup
 
   const wedges = [];
-  copies.forEach((copy, copyIndex) => {
-    const nodes = createNodes(copy);
-    for (let sector = 0; sector < copy.numNodes; sector++) {
-      // The wedge's own ends, a weld can reach them: the centre and the two rim ends (in the wedge's own coordinates).
-      const next = nodes[(sector + 1) % copy.numNodes];
-      const ends = [{ x: copy.midpoint.x, y: copy.midpoint.y }, { x: nodes[sector].x, y: nodes[sector].y }, { x: next.x, y: next.y }];
-      // Inside: the object itself, drawing only this sector.
-      const inner = createEmptyFigure("Wedge " + (wedges.length + 1));
-      const piece = structuredClone(source);
-      Object.assign(piece.params, { sector, copyIndex, steps: copy.steps, lineWidth: copy.lineWidth, color: copy.color });
-      Object.assign(piece, { lid: "L1", transform: newTransform(), visible: true, sealed: true });
-      delete piece.group;
-      inner.layers = [piece];
-      inner.drawOrder = [0];
-      inner.activeLayer = 0;
+  for (let sector = 0; sector < thing.numNodes; sector++) {
+    // Inside: the object itself, drawing only this sector.
+    const inner = createEmptyFigure("Wedge " + (wedges.length + 1));
+    const piece = structuredClone(source);
+    Object.assign(piece.params, { sector, steps: thing.steps, lineWidth: thing.lineWidth, color: thing.color });
+    if (source.id === "inverseStar") piece.params.apart = false;       // Draw's own way of pulling a star apart is off here
+    Object.assign(piece, { lid: "L1", transform: newTransform(), visible: true, sealed: true });
+    delete piece.group;
+    inner.layers = [piece];
+    inner.drawOrder = [0];
+    inner.activeLayer = 0;
 
-      // Outside: a sealed container where the original stood, never welded to its brothers.
-      wedges.push({
-        id: "container", kind: "container", objectVersion: 1, role: "stitch",
-        lid: "L" + (tabState.figure.layers.length + wedges.length + 1),
-        figure: inner, sealed: true, weldTarget: "translate",   // a weld to an end carries the wedge
-        includeInOutput: source.includeInOutput !== false, visible: true, color: source.color, params: {},
-        transform: structuredClone(source.transform),
-        group,
-        wedge: { pivot: { x: pivot.x, y: pivot.y }, ends }
-      });
-    }
-  });
+    // Outside: a sealed container where the original stood, never welded to its brothers. A frame: a weld from
+    // outside does not move it.
+    wedges.push({
+      id: "container", kind: "container", objectVersion: 1, role: "stitch",
+      lid: "L" + (tabState.figure.layers.length + wedges.length + 1),
+      figure: inner, sealed: true, weldTarget: "none",
+      includeInOutput: source.includeInOutput !== false, visible: true, color: source.color, params: {},
+      transform: structuredClone(source.transform),
+      group,
+      wedge: { ends: endsOf(source.id, thing, nodes, sector), slide: 0 }
+    });
+  }
   return wedges;
 } // end makeWedges
 
@@ -113,9 +127,9 @@ export function wedgeSet(ts, layerIndex) {
 } // end wedgeSet
 
 
-/* guidesFollowing: the guide layers that move, turn and size with the layers `members` (Barry, 23 December): a
-   bisector guide follows its wedge family (layer.follows, the family's group) when every wedge of the family is among
-   them. A wedge moved alone leaves the guide where it is. */
+/* guidesFollowing: the guide layers that move, turn and size with the layers `members`: a bisector guide follows its
+   wedge family (layer.follows, the family's group) when every wedge of the family is among them. A wedge slid alone
+   leaves the guide where it is. */
 export function guidesFollowing(figure, members) {
   const moving = new Set(members);
   return figure.layers.map((layer, i) => i).filter((i) => {
@@ -129,7 +143,7 @@ export function guidesFollowing(figure, members) {
 
 
 /* withFamilyOfGuide: `members`, and, for each guide among them that follows a wedge family, that family's wedges
-   (Barry, 23 December, item 92: moving the bisectors alone had left the wedges behind). Loose and locked wedges stay. */
+   (Barry, 23 December, item 92: moving the bisectors alone had left the wedges behind). Locked wedges stay. */
 export function withFamilyOfGuide(figure, members) {
   const all = new Set(members);
   for (const i of members) {

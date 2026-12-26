@@ -25,7 +25,8 @@
      transform's scale is scale / 100. A stretch (transform.m) is removed, because a
      sealed template takes no stretch.
 
-     A wedge also has a Spread all slider (figureSpread.js, item 51), greyed when the wedge has left its family.
+     A wedge is different (25 December): it has no Move, Scale or Rotate. It shows Slide (figureSlide.js), Steps, Color and
+     Line width, and a change goes to the wedge alone, or to every wedge of its group when the group row is chosen.
 
    Exports:
      isSealedTemplate(layer)
@@ -43,7 +44,7 @@ import { redrawFigure }                    from "./figureDraw.js";
 import { commitArmedUndo, holdUndo }       from "./figureUndo.js";
 import { refreshInteractor }               from "/ui/interactor.js";
 import { wedgeSet }                       from "./figureWedges.js";
-import { spreadOf, familyOfChosen, setFamilySpread } from "./figureSpread.js";
+import { slideOf, setSlide } from "./figureSlide.js";
 
 const WEDGE_SETTINGS = ["steps", "color", "lineWidth"];   // a wedge shows its object's settings; a chosen group changes them all
 
@@ -79,7 +80,7 @@ function setSliderShown(key, value) {
 /* moveGroup(tabId, members, cur, parameters): a slider of a template group has changed. The change is worked out as
    one canvas map from the chosen layer's transform (cur.transform, as it was) to the slider values, and every layer
    of the group is given that map (mapLayers): a Move slider is a shift; Scale and Rotate keep the centre of the
-   whole group where it is (or about `centre`, when one is given: a wedge group turns and sizes about its pivot).
+   whole group where it is (or about `centre`, when one is given: a wedge family turns and sizes about the original centre).
    The Move sliders then show the chosen layer's new place. */
 function moveGroup(tabId, members, cur, parameters, centre = null) {
   const ts   = uiState.figures.tabs[tabId];
@@ -145,17 +146,12 @@ export function sealedControlsInfo(tabId, layerIndex) {
     draw()   {}
   };
 
-  // Item 51: a wedge family can be pulled apart: each wedge moves outward by the Spread. Every wedge shows the
-  // slider, chosen alone or with its family; it is greyed for a wedge that has left its family (Barry, 23 December).
+  // A wedge (25 December) has no Move, Scale or Rotate: it slides along its bisector (Slide, from zero up), and shows its
+  // object's Steps, Color and Line width. A change goes to this wedge, or to every wedge when the group row is chosen.
   if (layer.wedge) {
-    parameters.spread = spreadOf(layer);
-    parameters.loose  = familyOfChosen(ts).length === 0;
-    entry.controls.spread = { widget: "range", roundShown: true, min: 0, max: 300, step: 1, label: "Spread all",
-                              disabledWhen: { key: "loose", value: true, why: "This wedge has left its family." } };
-  }
-
-  // A wedge (Barry, BA3) also shows its object's Steps, Color and Line width; they change this wedge, or every wedge when the group is chosen.
-  if (layer.wedge) {
+    for (const key of ["scale", "translateX", "translateY", "rotate"]) { delete parameters[key]; delete entry.controls[key]; }
+    parameters.slide = slideOf(layer);
+    entry.controls.slide = { widget: "range", roundShown: true, min: 0, max: 300, step: 1, label: "Slide", tab: "standard" };
     const pieceParams = layer.figure.layers[0].params;
     for (const key of WEDGE_SETTINGS) {
       parameters[key] = pieceParams[key];
@@ -174,36 +170,25 @@ export function sealedControlsInfo(tabId, layerIndex) {
         moveGroup(tabId, group, cur, parameters);
         return;
       }
-      // Item 51: Spread moves each wedge of the family outward by the same distance.
-      if (cur.wedge && !parameters.loose && parameters.spread !== spreadOf(cur)) {
-        setFamilySpread(tabId, familyOfChosen(ts), parameters.spread);
-        parameters.translateX = cur.transform.tx;
-        parameters.translateY = cur.transform.ty;
-        setSliderShown("translateX", parameters.translateX);
-        setSliderShown("translateY", parameters.translateY);
-        redrawFigure(tabId);
-        refreshInteractor();
-        return;
-      }
-      // A wedge changes alone, or with every wedge of its group when the group row has chosen them (item 38).
+      // A wedge changes alone, or with every wedge of its group when the group row has chosen them (item 38). Its
+      // Slide moves each of them along its own bisector to the same slide; nothing else moves a wedge.
       if (cur.wedge) {
         const set = wedgeSet(ts, layerIndex);
         for (const i of set) {
           const pieceParams = ts.figure.layers[i].figure.layers[0].params;
           for (const key of WEDGE_SETTINGS) pieceParams[key] = parameters[key];
         }
-        if (set.length > 1) {
-          moveGroup(tabId, set, cur, parameters, cur.wedge.pivot);
-          redrawFigure(tabId);
-          refreshInteractor();
-          return;
-        }
+        if (parameters.slide !== slideOf(cur)) setSlide(tabId, set, parameters.slide);
+        redrawFigure(tabId);
+        refreshInteractor();
+        return;
       }
-      // The bisector guide chosen by itself takes its wedge family along (item 92, 23 December).
+      // The bisector guide chosen by itself takes its wedge family along (item 92, 23 December): the only move of the
+      // whole flower. It turns and sizes about the guide's own centre, the original centre of the object.
       const family = withFamilyOfGuide(ts.figure, [layerIndex]);
       if (family.length > 1) {
-        const pivot = ts.figure.layers.find((l, i) => l.wedge && family.includes(i)).wedge.pivot;
-        moveGroup(tabId, family, cur, parameters, pivot);
+        const centre = applyTransform(cur.transform, cur.params.points[0]);
+        moveGroup(tabId, family, cur, parameters, centre);
         redrawFigure(tabId);
         refreshInteractor();
         return;

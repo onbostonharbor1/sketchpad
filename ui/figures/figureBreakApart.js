@@ -14,9 +14,8 @@
 
 import { debugLog } from "/ui/debugLog.js";
 import { uiState } from "/ui/uiState.js";
-import { makeWedges, appendWedges } from "./figureWedges.js";
+import { makeWedges, appendWedges, WEDGE_OBJECTS } from "./figureWedges.js";
 import { hasBreakApart, breakApartPieces } from "/draw/breakApart.js";
-import { hasCentre, centreOf } from "/draw/centre.js";
 import { insertLayer, selectLayer, chooseWedgeGroup } from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, holdUndo } from "./figureUndo.js";
@@ -56,8 +55,9 @@ export function canBreakApart(tabId) {
    new layer of its own, on top of the stack, with the same transform, so
    the picture does not change. The original layer is deleted, as Delete
    layer does: its points go, and its number is not used again. The last piece becomes the active layer.
-   A Circular Parabola (or Multi) becomes wedges instead (figureWedges.js,
-   Barry's BA1 to BA5): one sealed container per node.
+   A Circular Parabola, an Inverse Star or a Regular Polygon becomes wedges
+   instead (figureWedges.js, Barry's BA1 to BA5, one mechanism since 25 December):
+   one sealed container per node. Regular Pursuit still comes apart into pieces.
    ============================================================ */
 export function breakApartLayer(tabId) {
 
@@ -69,7 +69,7 @@ export function breakApartLayer(tabId) {
   const layer  = figure.layers[index];
   const instance = ts.instances[index];
   let wedges = null;
-  if (layer.id === "circularParabola" || layer.id === "circularParabolaMulti") {
+  if (WEDGE_OBJECTS.includes(layer.id)) {
     try {
       wedges = makeWedges(ts, index);
     } catch (err) {
@@ -77,22 +77,7 @@ export function breakApartLayer(tabId) {
       return;
     }
   }
-  const pieces = wedges ? [] : breakApartPieces(instance);
-  // Item 2 (13 December): an object with a centre gets its centre template (bisectors) as a guide layer, welded
-  // invisibly to the centre point. The guide's only weld end is its centre handle (weldEnds).
-  // An object with no ellipse settings (a regular polygon, 17 December) has no nodes to make, so it gets no bisector guide.
-  if (!wedges && hasCentre(instance) && instance.elements && instance.elements.thing) {
-    const c = centreOf(instance);
-    const nodes = createNodes(instance.elements.thing);
-    pieces.push({
-      key: "guideBisectors",
-      role: "guide",
-      weldEnds: [0],
-      weldAcross: true,
-      params: { points: [{ x: c.x, y: c.y }, ...nodes.map((n) => ({ x: n.x, y: n.y }))] }
-    });
-  }
-
+  const pieces = wedges ? [] : breakApartPieces(instance);   // Regular Pursuit: one Parabola per side pair
   // One undo step for the whole break (Phase A4): the inserts below would
   // each be a step of their own otherwise.
   rememberForUndo(tabId);
@@ -120,8 +105,6 @@ export function breakApartLayer(tabId) {
     for (const piece of pieces) {
       insertLayer(tabId, piece.key, { params: piece.params, transform: layer.transform, role: piece.role || null });
       made.push(figure.layers.length - 1);
-      // A wedge's bisector (Inverse Star): the layer slides along it (figurePointer.js, wedge mode).
-      if (piece.bisector) figure.layers[made[made.length - 1]].bisector = piece.bisector;
     }
     weldUnits(figure, pieces, made);
     groupUnits(figure, pieces, made);
@@ -154,16 +137,15 @@ export function breakApartLayer(tabId) {
 } // end breakApartLayer
 
 
-/* addRadialGuide(tabId, ts, instance, layer, group): a Circular Parabola's radials as a guide layer, so the wedges can be seen against
+/* addRadialGuide(tabId, ts, instance, layer, group): the object's radials as a guide layer, so the wedges can be seen against
    them (item 37, 22 December). Same guide as an Inverse Star's centre template: the centre, then each node, drawn grey.
    It is not welded to the wedges (wedges are never welded to each other); it follows their family (layer.follows) when
-   the whole family is moved, turned or sized, and stays put for Spread or a wedge moved alone.
-   Only a single Circular Parabola has the one centre it needs; a Multi has none to give. The last wedge stays active. */
+   the whole family is moved, turned or sized, and stays put for a Slide or a wedge slid alone. The last wedge stays active. */
 function addRadialGuide(tabId, ts, instance, layer, group) {
-  if (layer.id !== "circularParabola") return;
-  if (!instance.elements || !instance.elements.thing) return;
+  const thing = instance.elements?.thing || instance.elements?.element;
+  if (!thing) return;
   const centre = instance.params.points[0];
-  const nodes  = createNodes(instance.elements.thing);
+  const nodes  = createNodes(thing);
   const active = ts.figure.activeLayer;
   insertLayer(tabId, "guideBisectors", {
     params:    { points: [{ x: centre.x, y: centre.y }, ...nodes.map((n) => ({ x: n.x, y: n.y }))] },

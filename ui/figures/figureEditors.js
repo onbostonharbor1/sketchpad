@@ -13,8 +13,10 @@
 
      Undo is per editor (Barry, 17 December: "Undo is per editor"). Each
      editor has its own undo and redo stacks; entering starts empty ones, and
-     leaving puts back the stacks of the editor you return to. Entering and
-     leaving are not undo steps themselves.
+     leaving puts back the stacks of the editor you return to. Entering is not
+     an undo step. Leaving is one, in the outer figure, when the visit changed
+     something (its redo steps then go): Undo there puts the container and the
+     layers its welds moved back as they were (item 124).
 
      While an editor is open, the figure on the tab is the innermost one. Save
      writes the outermost figure with every open editor's changes written into
@@ -26,9 +28,11 @@
 
      A locked container, and a wedge, cannot be entered (Build 506).
 
-   The stack is tabState.editors: a list of { figure, index, undo, redo }, the
-   figure being the parent that was on the tab, and index the container's
-   layer in it.
+   The stack is tabState.editors: a list of { figure, index, undo, redo, snapshot,
+   parentBefore, enteredSnapshot }, the figure being the parent that was on the tab,
+   index the container's layer in it, parentBefore a copy of the parent as it was on
+   entering, and enteredSnapshot the editor's figure as text, to tell on leaving
+   whether it changed.
 
    Exports:
      enterContainer(tabId, index)
@@ -45,7 +49,8 @@ import { redrawFigure } from "./figureDraw.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { forgetEmbedded } from "./figureContainers.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
-import { rootFigureOf } from "./figureModel.js";
+import { rootFigureOf, snapshotOfFigure } from "./figureModel.js";
+import { rememberCopy } from "./figureUndo.js";
 export { rootFigureOf };
 
 /* enterContainer(tabId, index): opens the container at layer index for
@@ -60,7 +65,11 @@ export function enterContainer(tabId, index) {
 
   if (!tabState.editors) tabState.editors = [];
   // The welded points on the container's box, before the edit (worklist item 4): leaving settles the welds from these.
-  tabState.editors.push({ figure, index, undo: tabState.undo, redo: tabState.redo, snapshot: snapshotWeldMembers(figure, index) });
+  // parentBefore: a copy of the outer figure as it is now. The container's own figure is edited in place, so
+  // without a copy the outer figure could not be put back as it was (item 124). enteredSnapshot, taken once the
+  // editor is drawn, tells on leaving whether anything inside changed.
+  tabState.editors.push({ figure, index, undo: tabState.undo, redo: tabState.redo, snapshot: snapshotWeldMembers(figure, index),
+                          parentBefore: structuredClone(figure), enteredSnapshot: null });
   tabState.undo = undefined;             // a fresh pair of stacks for this editor (undo.js makes them when needed)
   tabState.redo = undefined;
   forgetEmbedded(layer.figure);
@@ -71,18 +80,21 @@ export function enterContainer(tabId, index) {
   rebuildInstances(tabId);
   renderLayerPanel(tabId);
   redrawFigure(tabId);
+  tabState.editors[tabState.editors.length - 1].enteredSnapshot = snapshotOfFigure(tabState.figure);
   return true;
 } // end enterContainer
 
 
 /* leaveContainer(tabId): closes the innermost editor. Its figure is written
    back into the container it came from, and the outer figure is shown again
-   with its own undo stacks. Returns false when no editor is open. */
+   with its own undo stacks. When the visit changed something, the outer figure
+   gets one undo step for it and its redo steps are dropped (item 124). Returns false when no editor is open. */
 export function leaveContainer(tabId) {
   debugLog("leave container");
   const tabState = uiState.figures.tabs[tabId];
   const frame = tabState?.editors?.pop();
   if (!frame) return false;
+  const edited = snapshotOfFigure(tabState.figure) !== frame.enteredSnapshot;   // anything changed inside (item 124)
   frame.figure.layers[frame.index].figure = tabState.figure;   // the editor's figure, back into its container
   forgetEmbedded(tabState.figure);                              // lines may have been added or removed inside (worklist item 1)
   tabState.figure = frame.figure;
@@ -95,6 +107,10 @@ export function leaveContainer(tabId) {
   renderLayerPanel(tabId);
   redrawFigure(tabId);                                        // the outer draw refreshes the container's box (extent)
   propagateAfterChange(tabId, frame.index, frame.snapshot);   // then the welds on the box follow it (worklist item 4)
+  // One undo step in the outer figure for the whole visit, with the layers the welds moved: Undo there puts the
+  // container and its neighbours back, and a Redo from before the visit is gone. A visit that changed nothing
+  // leaves the outer undo and redo as they were.
+  if (edited) rememberCopy(tabId, frame.parentBefore);
   return true;
 } // end leaveContainer
 

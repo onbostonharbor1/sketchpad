@@ -4,6 +4,29 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-25 · main · Build 593
+
+- Node: the `writePatternThumbnail` request is removed. (116)
+- Show Script is gone from every tab; the caption menus have Open in VS Code (`ui/scriptView.js` removed). (117)
+- Figures: closing a background tab no longer disables the active editor. (118)
+- Figures: a closed tab's id is not used again in a session (`nextFigureTabId`). (119)
+- Figures: two opens of one file at once make one editor; Save As refuses a name another editor has open. (120)
+- Figures: one prepare step (`ui/figures/figurePrepare.js`) for everything inserted; a rejected insert leaves the figure, selection and undo as they were. (121)
+- Figures: a template keeps its saved stacking order when inserted. (122)
+- Figures: Archive closes the tab it started with, and only if the figure was not edited meanwhile. (123)
+- Figures: leaving an edited container is one undo step in the parent and clears its redo; an unchanged visit leaves none. (124)
+- Tests: the fuzz test logs the weld-indicator mismatch (`tests/figureFuzz.mjs`). (125)
+- Tests: stage `build593` checks rectangle and circle nails against exact geometry, and the other items of this build. (126)
+- Figures: the saved thumbnail draws the saved version, not the figure as it has become since. (127)
+- Figures: Reset replaces the figure the way Open does, and a failed rebuild puts the old figure back. (128)
+- Figures: the nail preview says Saved only after the PNG is encoded; a failed encoding shows a notice. (129)
+- Figures: Break apart rewritten. Circular Parabola, Inverse Star and Regular Polygon all become wedge containers (`ui/figures/figureWedges.js`). A wedge only slides along its bisector (`ui/figures/figureSlide.js`, renamed from figureSpread.js; Spread is now Slide); no free move, turn or scale; no leaving the group. A welded line rides a wedge without changing angle or size. Circular Parabola (Multi) no longer breaks apart. `drawInverseStar` and `drawRegularPolygon` take a sector. (130)
+- Help: the Commands panels keep Help, which now opens the browser tab; Home's panel has none. (131)
+- Home: the Help subtab is gone; a Help key under the Commands button opens the browser tab. (132)
+- Notes: Edit guards the removal of the old editor and reports a failure instead of throwing (the intermittent error was not reproduced). (133)
+- Errors: the error bar has no Tick all button; errors are ticked one at a time. (134)
+- Docs: Overview, Tutorials 7, 8, 11 and 14, USER_MANUAL, checklist and checking guide brought up to date.
+
 ## 2026-12-25 · main · Build 592
 
 - Patterns: Create Thumbnail is gone from the menu (Edit Manifest and Archive stay). The Node request `writePatternThumbnail` is now unused and stays. (108)

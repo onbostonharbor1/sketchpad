@@ -33,12 +33,10 @@
    (groupOf, the layers of one template group, is in figureModel.js.)
    ============================================================ */
 
-import { checkDepth, upgradeFigureV1 } from "./figureModel.js";
+import { prepareFigure } from "./figurePrepare.js";
 import { uiState }      from "/ui/uiState.js";
 import { manifest }     from "/ui/manifest.js";
 import { insertLayer, insertContainer, selectLayer } from "./figureLayers.js";
-import { registerTemplates } from "./figureTemplates.js";
-import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { saveFigureTo } from "./figuresSave.js";
 import { nextTemplateLetter } from "./figureModel.js";
 import { refreshPoints } from "./figurePoints.js";
@@ -46,7 +44,7 @@ import { redrawFigure } from "./figureDraw.js";
 import { markFreshTemplate } from "./figureCentroid.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { reportError }  from "/ui/errorReport.js";
-import { rememberForUndo, holdUndo } from "./figureUndo.js";
+import { rememberCopy, holdUndo, restoreFigureCopy } from "./figureUndo.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 import { askSaveAs } from "./figureSaveDialog.js";
 import { debugLog } from "/ui/debugLog.js";
@@ -115,10 +113,9 @@ export async function insertCatalogTemplate(tabId, category, path) {
   try {
     const res = await fetch("/templates/" + encodeURIComponent(category) + "/" + encodeURIComponent(path), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    source = await res.json();
-    checkDepth(source, ts.editors?.length || 0);      // the containers already open around this figure count too
-    if (!Array.isArray(source?.layers)) throw new Error("the file is not a template");
-    upgradeFigureV1(source);
+    // Checked in full before anything in the figure is touched (item 121); the containers already open around this
+    // figure count towards the depth. It registers the templates and artifacts the layers use.
+    source = prepareFigure(await res.json(), ts.editors?.length || 0, "template");
   } catch (err) {
     reportError("Inserting template " + category + "/" + path, err, "file:/templates/" + category + "/" + path);
     showNotice("Could not insert " + category + "/" + path + ".\n\n" + err.message);
@@ -131,8 +128,6 @@ export async function insertCatalogTemplate(tabId, category, path) {
 
   // Check every layer before inserting any (worklist item 4, 19 December): a layer this
   // figure cannot take refuses the whole template, so nothing is left half-inserted.
-  registerTemplates();      // the registry names the guide and artifact layers use
-  registerArtifacts();
   const cannot = source.layers.find((layer) => layer && !layer.deleted && !canInsertLayer(layer));
   if (cannot) {
     const err = new Error("the template has a layer this figure cannot take: " + (cannot.id || cannot.kind || "unnamed"));
@@ -145,28 +140,47 @@ export async function insertCatalogTemplate(tabId, category, path) {
   // whole insert is one undo step (holdUndo: the inserts inside ask for none).
   // One alignment grid per figure (worklist item 3): a grid the figure already has is not added again.
   const hasGrid = figure.layers.some((l) => l && !l.deleted && l.id === "alignmentGrid");
-  rememberForUndo(tabId);
+  // A copy of the figure and what is chosen, taken first. The undo step is made only when the whole insert has
+  // worked; if it fails part way the copy is put back and the undo and redo steps are as they were (item 121).
+  const before   = structuredClone(figure);
+  const chosen   = { groupLayers: [...(ts.groupLayers || [])], selectedPoint: ts.selectedPoint, centroidSelected: ts.centroidSelected };
   const mapped = new Map();
-  holdUndo(tabId, () => {
-    source.layers.forEach((layer, i) => {
-      if (!layer || layer.deleted) return;
-      if (layer.id === "alignmentGrid" && hasGrid) return;
-      if (layer.kind === "container") {
-        // A container holds a whole figure, so it comes in as insertContainer makes one (17 December).
-        insertContainer(tabId, layer.figure, layer.name);
-        const added = figure.layers[figure.layers.length - 1];
-        if (layer.transform) added.transform = structuredClone(layer.transform);
-        added.role = "template";
-        // A wedge keeps its pivot; the template's group number is given below, as for every layer.
-        if (layer.wedge) added.wedge = structuredClone(layer.wedge);
-      } else {
-        insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });
-      }
-      const here = figure.layers.length - 1;
-      Object.assign(figure.layers[here], { group, groupName: name, letter });
-      mapped.set(i, here);
+  try {
+    holdUndo(tabId, () => {
+      source.layers.forEach((layer, i) => {
+        if (!layer || layer.deleted) return;
+        if (layer.id === "alignmentGrid" && hasGrid) return;
+        if (layer.kind === "container") {
+          // A container holds a whole figure, so it comes in as insertContainer makes one (17 December).
+          insertContainer(tabId, layer.figure, layer.name);
+          const added = figure.layers[figure.layers.length - 1];
+          if (layer.transform) added.transform = structuredClone(layer.transform);
+          added.role = "template";
+          // A wedge keeps its ends and slide; the template's group number is given below, as for every layer.
+          if (layer.wedge) added.wedge = structuredClone(layer.wedge);
+        } else {
+          insertLayer(tabId, layer.id, { params: structuredClone(layer.params), transform: layer.transform, role: "template" });
+        }
+        const here = figure.layers.length - 1;
+        Object.assign(figure.layers[here], { group, groupName: name, letter });
+        mapped.set(i, here);
+      });
     });
-  });
+  } catch (err) {
+    restoreFigureCopy(tabId, before);
+    Object.assign(ts, chosen);
+    reportError("Inserting template " + category + "/" + path, err, "file:/templates/" + category + "/" + path);
+    showNotice("Could not insert " + category + "/" + path + ".\n\n" + err.message);
+    return -1;
+  }
+
+  // The template's stacking order (item 122): each layer came in at the front, one after another, which reversed
+  // the order the template was saved in. Its own drawOrder, through the numbers the layers have here and without
+  // the layers that were skipped, goes in front of the figure's order as it was.
+  const insertedHere = new Set(mapped.values());
+  const templateOrder = (source.drawOrder || []).filter((i) => mapped.has(i)).map((i) => mapped.get(i));
+  const unlisted = [...insertedHere].filter((i) => !templateOrder.includes(i));
+  figure.drawOrder = [...templateOrder, ...unlisted, ...figure.drawOrder.filter((i) => !insertedHere.has(i))];
 
   // Points and welds, renumbered. A weld comes in only if all its layers did.
   const numbers = new Map();
@@ -184,6 +198,7 @@ export async function insertCatalogTemplate(tabId, category, path) {
     figure.welds.push(copy);
   }
 
+  rememberCopy(tabId, before);       // the one undo step for the whole insert
   refreshPoints(ts);
   const first = [...mapped.values()][0];
   if (first !== undefined) selectLayer(tabId, first);

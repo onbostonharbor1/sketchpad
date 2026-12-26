@@ -487,7 +487,7 @@ export function switchToFigureTab(tabId) {
 export function openNewFigureTab() {
 
   const tabs  = uiState.figures.tabs;
-  const tabId = nextFigureTabId(tabs);
+  const tabId = nextFigureTabId(uiState.figures);
 
   // instances is not set here; insertLayer() creates the array with the
   // first layer. preview is not set either; undefined counts as false.
@@ -511,8 +511,9 @@ export function openNewFigureTab() {
    closeTab(tabId)
    ------------------------------------------------------------
    Throws the figure away (after asking, if it has unsaved changes),
-   stops every mouse listener that may belong to it, and shows
-   another subtab.
+   stops the mouse and key listeners when the figure is the one on screen
+   (a background figure's close mark leaves the editor on screen alone,
+   item 118), and shows another subtab.
    ============================================================ */
 export function closeTab(tabId, { force = false } = {}) {
 
@@ -526,12 +527,17 @@ export function closeTab(tabId, { force = false } = {}) {
 
   const returnTab = ts && ts.returnTab;     // "utilities" for a figure opened from Utilities (17 December)
   const inUtilities = hostOf(ts) === "utilities";     // an editor session shown by a Utilities subtab (Build 528)
+  // The mouse, key and centroid listeners belong to the editor on screen (item 118). Closing a background figure's
+  // mark only removes its subtab; closing the editor on screen, or a Utilities session, stops them as before.
+  const ownsInput = inUtilities || uiState.figures.activeSubtab === tabId;
   delete uiState.figures.tabs[tabId];
-  delete uiState.canvasView.views["figures/" + tabId];   // a new figure that reuses the id starts fitted
-  disarmInteractor();
-  deactivateFigureInput();
-  deactivateCentroid();
-  deactivateUndoKeys();
+  delete uiState.canvasView.views["figures/" + tabId];   // forget its view (ids are not reused, item 119)
+  if (ownsInput) {
+    disarmInteractor();
+    deactivateFigureInput();
+    deactivateCentroid();
+    deactivateUndoKeys();
+  }
 
   if (inUtilities) {
     leaveUtilitiesEditor();

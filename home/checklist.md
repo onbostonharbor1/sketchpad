@@ -3,7 +3,13 @@
 ## Changes to check: 25 December cleanup
 
 - [ ] **Reset** is the last button of every script panel (Gallery, Patterns, Utilities), puts the settings back to what the script declared, and Undo takes it back. The five Curve Stitch scripts have no Reset of their own. copilotAnimation's Reset (it restarts the simulation) is unchanged. (W113)
-- [ ] **Home > Help** opens a browser tab with Tutorials, Design, Reflections, Build Documents and docs; a page opens in the frame, its link opens it alone; New reflection and Edit in VS Code open files in VS Code. Check how a Markdown file from docs shows with your Firefox extension. (W115)
+- [ ] **Home's Help key** (under the Commands button) opens a browser tab with Tutorials, Design, Reflections, Build Documents and docs; a page opens in the frame, its link opens it alone; New reflection and Edit in VS Code open files in VS Code. Check how a Markdown file from docs shows with your Firefox extension. (W115)
+- [ ] **Break apart: wedges slide**: Break apart of Inverse Star, Circular Parabola and Regular Polygon gives wedges that only slide along their bisector (one wedge, or all from the group row); a welded line rides along without turning or stretching. (W116)
+- [ ] **Help key and Help button**: Home has a Help key under Commands and no Help subtab; the other Commands panels keep Help; all open the browser tab. (W117)
+- [ ] **Figure tabs: close, open, Archive, Reset**: Closing a background figure tab, fast double opens, Save As onto an open file, Archive and Reset behave as the guide says. (W118)
+- [ ] **Inserts and containers**: A template keeps its stacking order on insert; a broken insert changes nothing; leaving an edited container is one undo step. (W119)
+- [ ] **Thumbnail, nail preview, nail image**: The saved thumbnail shows the saved version; the nail preview says Saved only after the PNG exists. (W120)
+- [ ] **Show Script gone, Notes Edit**: No Show Script in any caption menu; Home > Notes > Edit gives no red error after repeated open and close. (W121)
 
 ## Changes to check: controls
 

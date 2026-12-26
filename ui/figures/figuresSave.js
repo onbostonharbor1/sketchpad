@@ -50,14 +50,13 @@ import { debugLog } from "/ui/debugLog.js";
 import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
-import { snapshotOfFigure, nextFigureTabId, nextUntitledName, upgradeFigureV1, checkFigureFormat, hasUnsavedChanges } from "./figureModel.js";
+import { snapshotOfFigure, nextFigureTabId, nextUntitledName, checkFigureFormat, hasUnsavedChanges } from "./figureModel.js";
 import { rootFigureOf, prepareRootForSave } from "./figureEditors.js";
-import { rememberForUndo } from "./figureUndo.js";
+import { rememberCopy } from "./figureUndo.js";
 import { reportError } from "/ui/errorReport.js";
 import { hostOf, showEditor } from "./figureHost.js";
 import { rebuildInstances } from "./figureLayers.js";
-import { registerTemplates } from "./figureTemplates.js";
-import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
+import { prepareFigure } from "./figurePrepare.js";
 import { redrawFigure }     from "./figureDraw.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE, figureThumb } from "/ui/thumbnailSettings.js";
@@ -161,6 +160,18 @@ function storeRectanglePairs(figure) {
 } // end storeRectanglePairs
 
 
+/* openEditorOf(root, category, name, exceptTabId): the id of an editor, other than exceptTabId, that has the file
+   root/category/name open, or null. Whatever shows it, a Figures subtab or a Utilities session. */
+function openEditorOf(root, category, name, exceptTabId) {
+  for (const [id, tab] of Object.entries(uiState.figures.tabs)) {
+    if (id === exceptTabId) continue;
+    const figure = rootFigureOf(tab);
+    if (figure && figure.category === category && figure.name === name && libraryOf(tab) === root && tab.savedSnapshot !== undefined) return id;
+  }
+  return null;
+} // end openEditorOf
+
+
 /* sendSave: writes the whole figure (the outermost one, even from inside a container) to
    root/category/name.json through the Node service. overwrite says whether an existing file may be
    replaced. False when it was not saved; the notice says why. */
@@ -176,6 +187,9 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
   toSave.category = category;
   // The figure as sent, kept now: a change made while the file is being written then still counts as unsaved.
   const sentSnapshot = snapshotOfFigure(toSave);
+  // The picture is of this version, the one the file holds, and not of whatever the figure has become by the time
+  // the file is written (item 127).
+  const submitted = structuredClone(toSave);
   storeRectanglePairs(toSave);     // R1: a rectangle is saved as its two opposite corners
 
   // A file that later versions could not read is worse than no file.
@@ -183,6 +197,15 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
   if (problems.length) {
     showNotice("The figure was not saved: its data is not in the expected form.\n\n" + problems.slice(0, 8).join("\n"));
     return false;
+  }
+
+  // A destination another editor has open is refused (item 120): two editors on one file overwrite each other's work.
+  if (!overwrite) {
+    const other = openEditorOf(root, category, name, tabId);
+    if (other) {
+      showNotice("The figure was not saved: " + category + "/" + name + " is open in another editor. Close that one first, or choose another name.");
+      return false;
+    }
   }
 
   let reply;
@@ -217,7 +240,7 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
   // The manifest changed (a new entry, or a refreshed title): rebuild everything so Home lists it too.
   try {
     await rebuildAllManifests();
-    await writeFigureThumbnail(tabId, category, name, root);
+    await writeFigureThumbnail(tabId, category, name, root, submitted);
   } catch (err) {
     reportError("The figure was saved, but its category list or picture was not brought up to date", err);
   }
@@ -233,15 +256,17 @@ async function sendSave(tabId, category, name, overwrite, root = "figures") {
 
 
 /* ------------------------------------------------------------
-   writeFigureThumbnail(tabId, category, name)
+   writeFigureThumbnail(tabId, category, name, root, version)
    After a save, the picture for the category list: the figure as Show All
    draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.
-   The picture is always of the whole figure: when a container is open,
-   the outermost figure is drawn from a copy, then the open container,
-   its layers and its own undo are put back. A failure here is reported
+   The picture is always of the whole figure, drawn from a detached copy:
+   version (the figure as the save sent it, so edits made while the file was
+   being written do not change the picture), or else a copy of the figure
+   as it is now. The figure, its instances and any open containers are put
+   back afterwards. A failure here is reported
    in the error bar; the figure itself is already saved.
    ------------------------------------------------------------ */
-async function writeFigureThumbnail(tabId, category, name, root = "figures") {
+async function writeFigureThumbnail(tabId, category, name, root = "figures", version = null) {
 
   const tabState = uiState.figures.tabs[tabId];
   const canvas   = document.getElementById("sharedCanvas");
@@ -251,11 +276,9 @@ async function writeFigureThumbnail(tabId, category, name, root = "figures") {
   let pngBase64;
   const wasPreview = tabState.preview;
   try {
-    if (original.editors?.length) {
-      tabState.figure = structuredClone(rootFigureOf(tabState));
-      tabState.editors = [];
-      rebuildInstances(tabId);
-    }
+    tabState.figure = version || structuredClone(rootFigureOf(tabState));
+    tabState.editors = [];
+    rebuildInstances(tabId);
     tabState.preview = true;
     redrawFigure(tabId, { marks: false });      // the figure alone: no green points or weld discs
     pngBase64 = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
@@ -275,12 +298,32 @@ async function writeFigureThumbnail(tabId, category, name, root = "figures") {
 
 
 /* ------------------------------------------------------------
-   openSavedFigure(category, fileName, root)
+   openSavedFigure(category, fileName, root, host)
+   Opens a saved figure for editing. Two requests for the same file at the same time (a double click) share one
+   open, so there is one editor and not two that could overwrite each other (item 120). The open is kept in
+   uiState.figures.pendingOpens, keyed by host, library, category and file name, until it has finished,
+   whether it worked or not. A Utilities session and a Figures tab of the same file are separate, as before.
+   ------------------------------------------------------------ */
+export function openSavedFigure(category, fileName, root = "figures", host = "figures") {
+
+  const pending = uiState.figures.pendingOpens;
+  const key     = [host, root, category, fileName].join("|");
+  if (pending[key]) return pending[key];
+
+  const job = openSavedFigureNow(category, fileName, root, host).finally(() => { delete pending[key]; });
+  pending[key] = job;
+  return job;
+
+} // end openSavedFigure
+
+
+/* ------------------------------------------------------------
+   openSavedFigureNow(category, fileName, root, host)
    Reads the file, makes a new figure subtab for it and rebuilds
    the live objects. A figure that is already open is just shown.
    root "templates" opens a template of the catalog for editing (TP10).
    ------------------------------------------------------------ */
-export async function openSavedFigure(category, fileName, root = "figures", host = "figures") {
+async function openSavedFigureNow(category, fileName, root, host) {
 
   // The figure's name is its file name without ".json". (The manifest title
   // can be changed with Edit Manifest; the name must stay the file's, or Save
@@ -304,16 +347,10 @@ export async function openSavedFigure(category, fileName, root = "figures", host
     if (!figure || !Array.isArray(figure.layers) || !Array.isArray(figure.points) || !Array.isArray(figure.drawOrder)) {
       throw new Error("the file is not a figure");
     }
-    // These read every layer, point and weld, so a damaged entry (a null in a list) fails here, by name.
-    upgradeFigureV1(figure);       // fills in any field added to the format since the file was written
-    // Templates and template artifacts join the draw registry only when
-    // Figures first needs them, so they are added before the check, or a
-    // file with a template layer would be reported as using an unknown object
-    // when it is the first thing opened (6 December).
-    registerTemplates();
-    registerArtifacts();
-    const problems = checkFigureFormat(figure);
-    if (problems.length) throw new Error(problems.slice(0, 8).join("\n"));
+    // Reads every layer, point and weld, so a damaged entry (a null in a list) fails here, by name. It also
+    // registers the templates and artifacts first, or a file with a template layer would be reported as using
+    // an unknown object when it is the first thing opened (6 December). The same step prepares every insert (item 121).
+    prepareFigure(figure);
   } catch (err) {
     reportError("Reading or validating " + source, err, "file:/" + source);
     showNotice("Could not open " + category + "/" + fileName + ".\n\n" + err.message);
@@ -325,7 +362,7 @@ export async function openSavedFigure(category, fileName, root = "figures", host
 
   // The subtabs as they are now, after the file was read (another may have opened meanwhile).
   const tabs = uiState.figures.tabs;
-  const tabId = nextFigureTabId(tabs);
+  const tabId = nextFigureTabId(uiState.figures);
   tabs[tabId] = {
     type:             "figure",
     figure,
@@ -357,7 +394,7 @@ export async function openSavedFigure(category, fileName, root = "figures", host
     .catch((err) => reportError("Rendering thumbnail " + source, err));
   return tabId;
 
-} // end openSavedFigure
+} // end openSavedFigureNow
 
 
 /* ensureFigureThumbnail(tabId, category, name, root)
@@ -398,7 +435,7 @@ export function copyFigureTab(tabId) {
   const from = rootFigureOf(tabs[tabId]);
   if (!from) return null;
 
-  const newId = nextFigureTabId(tabs);
+  const newId = nextFigureTabId(uiState.figures);
   tabs[newId] = {
     type:             "figure",
     figure:           structuredClone(from),
@@ -422,7 +459,11 @@ export function copyFigureTab(tabId) {
 /* ------------------------------------------------------------
    resetFigureTab(tabId)
    Throws away the changes since the last save: reads the saved file
-   again and rebuilds the figure from it. Asks first.
+   again and replaces the figure the way Open does (item 128): the file is
+   prepared (prepareFigure), the live objects are rebuilt, the layer set and
+   the selection are cleared, and the figure as first drawn counts as saved.
+   If the rebuild fails the figure is put back as it was and no undo step is
+   kept. Asks first.
    ------------------------------------------------------------ */
 export async function resetFigureTab(tabId) {
 
@@ -438,9 +479,7 @@ export async function resetFigureTab(tabId) {
     const res = await fetch("/" + libraryOf(uiState.figures.tabs[tabId]) + "/" + encodeURIComponent(figure.category) + "/" + encodeURIComponent(figure.name + ".json"), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     saved = await res.json();
-    upgradeFigureV1(saved);
-    const problems = checkFigureFormat(saved);
-    if (problems.length) throw new Error(problems.slice(0, 8).join("\n"));
+    prepareFigure(saved);
   } catch (err) {
     showNotice("Could not read the saved figure.\n\n" + err.message);
     return false;
@@ -448,14 +487,30 @@ export async function resetFigureTab(tabId) {
 
   saved.name     = figure.name;
   saved.category = figure.category;
-  rememberForUndo(tabId);               // Phase A4: Ctrl+Z goes back to the changes Reset threw away
+  // What the tab holds now, to put back if the new figure cannot be built, and a copy for Ctrl+Z to return to
+  // the changes Reset threw away (Phase A4).
+  const before = {
+    figure: tabState.figure, instances: tabState.instances, selectedPoint: tabState.selectedPoint,
+    centroidSelected: tabState.centroidSelected, groupLayers: tabState.groupLayers
+  };
+  const undoCopy = structuredClone(figure);
   tabState.figure           = saved;
   tabState.selectedPoint    = null;
   tabState.centroidSelected = false;
-  rebuildInstances(tabId);
+  tabState.groupLayers      = [];
+  try {
+    rebuildInstances(tabId);
+  } catch (err) {
+    Object.assign(tabState, before);
+    reportError("Rebuilding editor " + tabId + " after Reset", err);
+    showNotice("Reset failed: the saved figure could not be built, so the figure is as it was.\n\n" + err.message);
+    return false;
+  }
+  rememberCopy(tabId, undoCopy);
+  // The first draw works out the points again, and the figure as drawn is what counts as saved, as when opening.
+  await showEditor(tabId);
   tabState.savedSnapshot = snapshotOfFigure(saved);
-
-  document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
+  updateSaveKey(tabId);
   return true;
 
 } // end resetFigureTab
@@ -480,6 +535,10 @@ export async function archiveFigureTab(tabId) {
   const note = unsaved ? " Its edits since the last save will be lost." : "";
   if (!window.confirm("Move the saved file of \"" + figure.name + "\" to the archive folder and close its tab?" + note)) return false;
 
+  // The figure as it was when the question was answered. The move takes a moment, and the tab can be edited or
+  // closed meanwhile (item 123): the tab is closed afterwards only if it is the same tab and still unchanged.
+  const askedAbout = snapshotOfFigure(rootFigureOf(tabState));
+
   try {
     await archiveItem({
       payload:   { manifestPath: "/" + libraryOf(tabState) + "/" + figure.category + "/manifest.json", filename: figure.name + ".json" },
@@ -490,10 +549,15 @@ export async function archiveFigureTab(tabId) {
     return false;
   }
 
-  delete tabState.savedSnapshot;                   // no file now
   uiState.figures.needsUpdate = true;
+  if (uiState.figures.tabs[tabId] !== tabState) return true;     // the tab was closed while the file moved: nothing to close
+  delete tabState.savedSnapshot;                   // no file now
+  if (snapshotOfFigure(rootFigureOf(tabState)) !== askedAbout) {
+    showNotice("\"" + figure.name + "\" is archived. Its tab stays open because the figure was changed while the file moved.");
+    return true;
+  }
   // figuresNav.js closes the tab (forced: the question above already asked about unsaved edits).
-  document.dispatchEvent(new CustomEvent("figure-close", { detail: { tabId, force: true } }));
+  document.dispatchEvent(new CustomEvent("figure-close", { detail: { tabId, force: true, unchangedSince: askedAbout } }));
   return true;
 
 } // end archiveFigureTab

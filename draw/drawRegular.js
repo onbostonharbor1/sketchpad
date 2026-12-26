@@ -337,14 +337,16 @@ function drawInnerStar(thing) {
   //  displayPoint(thing.midpoint);
 } // end drawInnerStar
 
-/* drawInverseStar: Inverse Star: each spoke stitched to a side of the polygon, so the curves bow outward. */
-function drawInverseStar(thing) {
+/* drawInverseStar(thing, sector): Inverse Star: each spoke stitched to a side of the polygon, so the curves bow outward.
+   Given a sector (0 to numNodes - 1), only that wedge: the pair of Parabolas at spoke `sector` and the clockwise pair at the
+   next spoke, which are the two pieces of Draw's break apart unit (Figures' wedge, figureWedges.js). */
+function drawInverseStar(thing, sector = null) {
   const nodes = createNodes(thing);
   const linesInner = createLinesFromNodesMiddle(nodes, thing.midpoint);
   let linesOuter = createLinesFromNodesOuter(nodes);
   const arms1 = createArms(thing, linesInner, "radial");
   let arms2 = createArms(thing, linesOuter, "outer");
-  let parabs = createParabs(thing, arms1, arms2);
+  let parabs = sector === null ? createParabs(thing, arms1, arms2) : createParabs(thing, [arms1[sector]], [arms2[sector]]);
   drawParabs(thing, parabs);
   // do clockwise
   linesOuter.forEach((line) => {
@@ -354,7 +356,9 @@ function drawInverseStar(thing) {
   });
   arms2 = createArms(thing, linesOuter, "outer");
   arms2 = [arms2[arms2.length - 1], ...arms2.slice(0, -1)];
-  parabs = createParabs(thing, arms1, arms2);
+  // A wedge (Figures' break apart, sector k) is the forward pair at spoke k and the clockwise pair at spoke k + 1.
+  const next = sector === null ? null : (sector + 1) % arms1.length;
+  parabs = sector === null ? createParabs(thing, arms1, arms2) : createParabs(thing, [arms1[next]], [arms2[next]]);
   drawParabs(thing, parabs);
   // displayPoint(thing.midpoint);
 } // end drawInverseStar
@@ -451,11 +455,13 @@ function regularPolygonSides(thing) {
   return createArms(thing, createLinesFromNodesOuter(createNodes(thing)), "side");
 } // end regularPolygonSides
 
-/* drawRegularPolygon(thing): each side of the polygon stitched to the next. */
-function drawRegularPolygon(thing) {
+/* drawRegularPolygon(thing, sector): each side of the polygon stitched to the next; or, given a sector (0 to
+   numNodes - 1), only the corner between side `sector` and the next, one wedge of Figures' break apart. */
+function drawRegularPolygon(thing, sector = null) {
   const arms = regularPolygonSides(thing);
   const parabs = [];
   for (let i = 0; i < arms.length; i++) {
+    if (sector !== null && i !== sector) continue;       // a wedge draws only its own corner (figureWedges.js)
     let j = (i + 1) % arms.length;
     parabs.push(stitcher(arms[i], arms[j]));
   }

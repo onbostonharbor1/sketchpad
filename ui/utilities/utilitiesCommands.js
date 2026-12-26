@@ -11,7 +11,7 @@
      * Does NOT own lifecycle (init/restore/save). That is utilities.js.
      * Does NOT render utilities or navigate: utilitiesDisplay.js, utilitiesNav.js.
 
-   Caption menu, top to bottom: Help, Show Script, Notes, Edit
+   Caption menu, top to bottom: Help, Open in VS Code, Notes, Edit
    Manifest, Archive.
 
    Exports:
@@ -22,9 +22,8 @@
 
 import { setCaptionBar } from "/ui/caption.js";
 import { menuManager } from "/ui/menuManager.js";
-import { makeHelpItem, makeShowScriptItem, makeNotesItem, makeEditManifestItem, makeArchiveItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeOpenInVsCodeItem, makeNotesItem, makeEditManifestItem, makeArchiveItem } from "/ui/menuCmds.js";
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
-import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { nodeRemoveMissingManifestEntries } from "/ui/nodeLayer.js";
 import { syncSystemStateAfterRebuild } from "/ui/rebuildSync.js";
@@ -145,14 +144,14 @@ export function setUtilitiesCaption({ title, path, subtab, category, manifestPat
 /* ============================================================
    getUtilitiesCaptionMenuItems(info)
    ============================================================ */
-/* getUtilitiesCaptionMenuItems: the caption menu for a utility (Help, Show Script, Edit Manifest, Archive ...). */
+/* getUtilitiesCaptionMenuItems: the caption menu for a utility (Help, Open in VS Code, Edit Manifest, Archive ...). */
 export async function getUtilitiesCaptionMenuItems(info) {
 
   if (!info) throw new Error("getUtilitiesCaptionMenuItems: info missing");
 
   return [
     await makeHelpItem("utilities", info.helpKey),
-    makeShowScriptItem(info, showScriptOffcanvas),
+    makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" }),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editUtilitiesManifestItem(info)),
     makeArchiveItem(() => archiveUtilitiesItem(info)),

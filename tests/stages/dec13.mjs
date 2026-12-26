@@ -27,7 +27,8 @@ export async function run({ page, problems, newFigure }) {
 
   await newFigure();
 
-  // Item 2 and 7: break apart an Inverse Star; its centre template is a guide layer, invisibly and lockedly welded.
+  // Item 2: break apart an Inverse Star (25 December: five wedges, the same mechanism as a Circular Parabola); its centre
+  // template is a guide layer that follows the wedge family.
   const brk = await page.evaluate(async () => {
     const { insertLayer }      = await import("/ui/figures/figureLayers.js");
     const { breakApartLayer }  = await import("/ui/figures/figureBreakApart.js");
@@ -40,14 +41,26 @@ export async function run({ page, problems, newFigure }) {
     return {
       guideIdx,
       guideId: guideIdx >= 0 ? f.layers[guideIdx].id : null,
+      guideFollows: guideIdx >= 0 ? f.layers[guideIdx].follows : null,
+      wedges: pieces.filter((l) => l.wedge && l.weldTarget === "none").length,
       pieces: pieces.length
     };
   });
   if (brk.guideIdx < 0) say("break apart of an Inverse Star made no guide layer");
   if (brk.guideIdx >= 0 && brk.guideId !== "guideBisectors") say("centre guide is " + brk.guideId + ", not guideBisectors");
-  if (brk.pieces !== 10) say("Inverse Star (5 nodes) gave " + brk.pieces + " pieces, expected 10 Parabolas");
+  if (brk.guideIdx >= 0 && !brk.guideFollows) say("the centre guide does not follow the wedge family");
+  if (brk.pieces !== 5 || brk.wedges !== 5) say("Inverse Star (5 nodes) gave " + brk.pieces + " layers, " + brk.wedges + " of them wedge frames, expected 5 wedges");
 
-  // Item 4 and 21: the rigid move. A piece welded to others: ticked moves the group, unticked moves alone.
+  // Item 4 and 21: the rigid move, which Regular Pursuit still has (its break apart keeps the pieces). A piece welded
+  // to others: ticked moves the group, unticked moves alone.
+  await newFigure();
+  await page.evaluate(async () => {
+    const { insertLayer }      = await import("/ui/figures/figureLayers.js");
+    const { breakApartLayer }  = await import("/ui/figures/figureBreakApart.js");
+    const tab = uiState.figures.activeSubtab;
+    insertLayer(tab, "regularPursuit");
+    breakApartLayer(tab);
+  });
   // Same rule as weldDragStep: the dragged piece always moves; a welded member moves whole only when movesAsWhole says so
   // (its Rigid is ticked). This counts one step of direct weld members, as the drag does.
   const rig = await page.evaluate(async () => {
@@ -75,7 +88,7 @@ export async function run({ page, problems, newFigure }) {
   }
 
 
-  // Item 8: Regular Polygon break apart, one unit per wedge, welded at the radials.
+  // Item 8: Regular Polygon break apart, one unit per wedge, welded at the radials (Draw's pieces; Figures makes wedges, below).
   const rp = await page.evaluate(async () => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
     const tab = uiState.figures.activeSubtab;
@@ -109,6 +122,31 @@ export async function run({ page, problems, newFigure }) {
   // 14 December: two pieces per radial (the clockwise and counter-clockwise sets), one wedge per radial.
   if (cp.count !== 2 * cp.numNodes) say("item 9: Circular Parabola gave " + cp.count + " pieces for " + cp.numNodes + " radials (expected two per radial)");
   if (!cp.twoArms) say("item 9: a Circular Parabola piece is missing an arm");
+
+  // Figures makes wedges of a Circular Parabola, an Inverse Star and a Regular Polygon alike (25 December): one wedge per
+  // node, each a sealed frame holding the object with its own sector.
+  const kinds = await page.evaluate(async () => {
+    const { insertLayer } = await import("/ui/figures/figureLayers.js");
+    const { breakApartLayer } = await import("/ui/figures/figureBreakApart.js");
+    const { checkFigureFormat } = await import("/ui/figures/figureModel.js");
+    const out = {};
+    for (const key of ["circularParabola", "inverseStar", "regularPolygon"]) {
+      const tab = uiState.figures.activeSubtab;
+      insertLayer(tab, key);
+      const ts = uiState.figures.tabs[tab];
+      const nodes = ts.instances[ts.figure.activeLayer].params.numNodes;
+      breakApartLayer(tab);
+      const wedges = ts.figure.layers.filter((l) => l.wedge && !l.deleted && l.figure.layers[0].id === key);
+      out[key] = { nodes, wedges: wedges.length, frames: wedges.every((l) => l.weldTarget === "none" && l.wedge.slide === 0 && !("pivot" in l.wedge)),
+                   sectors: wedges.map((l) => l.figure.layers[0].params.sector).sort().join(), fileCheck: checkFigureFormat(ts.figure).length };
+    }
+    return out;
+  });
+  for (const [key, got] of Object.entries(kinds)) {
+    if (got.wedges !== got.nodes) say(key + ": " + got.wedges + " wedges for " + got.nodes + " nodes");
+    if (!got.frames) say(key + ": a wedge is not a frame with slide 0 and no pivot");
+    if (got.fileCheck) say(key + ": the broken-apart figure fails the file check");
+  }
 
   // Item 13: Edit Manifest on an unsaved figure is shown and greyed.
   const em = await page.evaluate(async () => {

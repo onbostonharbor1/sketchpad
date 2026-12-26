@@ -101,7 +101,7 @@ window.drawRegistry_inverseStar = {
             drawApartWedges(this);
             return;
         }
-        drawInverseStar(thing);
+        drawInverseStar(thing, this.params.sector ?? null);   // a wedge draws only its sector (figureWedges.js)
     },
 
     /* ==========================================================

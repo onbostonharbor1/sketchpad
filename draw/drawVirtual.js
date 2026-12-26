@@ -7,7 +7,7 @@
    makes layers from) behind the object, as display only: the pieces
    are not saved and are not part of the object.
 
-   A Circular Parabola (and each copy of a Multi) is drawn as its wedges,
+   A Circular Parabola is drawn as its wedges,
    one sector at a time, as Figures makes them (figureWedges.js), so the
    display matches what Break apart makes there.
 
@@ -23,11 +23,9 @@ import { hasBreakApart, breakApartPieces } from "./breakApart.js";
    object it names (key), with its own params and init(); a key that is not in the registry is skipped. */
 export function drawVirtualPieces(entry) {
   if (!hasBreakApart(entry)) return;
-  if (entry.id === "circularParabola" || entry.id === "circularParabolaMulti") {
-    const copies = entry.id === "circularParabola" ? [entry.elements.thing] : entry.elements;
-    copies.forEach((copy, i) => {
-      for (let sector = 0; sector < copy.numNodes; sector++) drawCircularParabola(copy, "copy" + i, sector);
-    });
+  if (entry.id === "circularParabola") {
+    const thing = entry.elements.thing;
+    for (let sector = 0; sector < thing.numNodes; sector++) drawCircularParabola(thing, "copy0", sector);
     return;
   }
   for (const piece of breakApartPieces(entry)) {

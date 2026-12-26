@@ -11,7 +11,7 @@
      * Does NOT own lifecycle (init/restore/save). That is gallery.js.
      * Does NOT render lists or items: galleryNav.js, galleryResults.js.
 
-   Caption menu, top to bottom: Help, Show Script, Script history,
+   Caption menu, top to bottom: Help, Open in VS Code, Script history,
    Notes, Edit Manifest, Archive.
 
    Exports:
@@ -22,12 +22,12 @@
 
 import { setCaptionBar } from "/ui/caption.js";
 import { menuManager } from "/ui/menuManager.js";
-import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeEditManifestItem, makeNotesItem, makeArchiveItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeOpenInVsCodeItem, makeScriptHistoryItem, makeEditManifestItem, makeNotesItem, makeArchiveItem } from "/ui/menuCmds.js";
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { getCurrentCategory } from "./galleryState.js";
 import { showPrevGalleryItem, showNextGalleryItem, normalizeGalleryEntryPath, ideabookHasScript, toggleIdeabookScript } from "./galleryResults.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
-import { showGalleryScriptSource, editGalleryManifestItem, archiveGalleryItem } from "./galleryActions.js";
+import { editGalleryManifestItem, archiveGalleryItem } from "./galleryActions.js";
 import { uiState } from "/ui/uiState.js";
 
 const DOMAIN_SCRIPTS = "Scripts";
@@ -140,14 +140,14 @@ export function setGalleryCaption(domain, categoryLabel) {
 /* ============================================================
    getGalleryCaptionMenuItems(info)
    ============================================================ */
-/* getGalleryCaptionMenuItems: the caption menu for a Gallery item (Help, Show Script, Edit Manifest, Archive ...). */
+/* getGalleryCaptionMenuItems: the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive ...). */
 export async function getGalleryCaptionMenuItems(info) {
 
   if (!info) throw new Error("getGalleryCaptionMenuItems: info missing");
 
   return [
     await makeHelpItem("gallery", info.helpKey, { subdirs: info.helpSubdirs }),
-    makeShowScriptItem(info, (path, label) => showGalleryScriptSource({ ...info, scriptPath: path })),
+    makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" }),
     makeScriptHistoryItem(info),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editGalleryManifestItem(info)),

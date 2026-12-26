@@ -115,6 +115,6 @@ window.drawRegistry_regularPolygon = {
      3. draw()
      ========================================================== */
   draw() {
-    drawRegularPolygon(this.elements.element);
+    drawRegularPolygon(this.elements.element, this.params.sector ?? null);   // a wedge draws only its corner (figureWedges.js)
   }
 };

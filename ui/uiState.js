@@ -203,6 +203,13 @@ export const uiState = window.uiState ?? {
     // The Figures subtab that was active when an editor session took over a Utilities subtab (figureHost.js).
     subtabBeforeUtilities: null,
 
+    // Figure files being opened right now, { "host|library|category|file": Promise } (figuresSave.js, openSavedFigure):
+    // a second request for the same file waits for the first.
+    pendingOpens: {},
+
+    // The number of the last figure subtab made, "tab-figure-N": ids are never used twice in a session (figureModel.js, nextFigureTabId).
+    lastTabNumber: 0,
+
     // Stores state for each open subtab (categories or figure instances)
     tabs: {
         "tab-categories": { type: "categories" }

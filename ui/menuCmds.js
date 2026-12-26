@@ -4,14 +4,13 @@
     ------------------------------------------------------------
     Purpose:
       - Build the menu items every tab's caption and Commands menus
-        share: Help, Show Script, Open in VS Code, Edit Manifest, Archive,
+        share: Help, Open in VS Code, Edit Manifest, Archive,
         Notes. Each factory takes a handler from the tab.
       - This file knows nothing about tabs.
 
     Moved out (see their headers):
       - archiveItem()           ui/archiveItem.js
       - Edit Manifest dialog    ui/editManifestDialog.js
-      - showScriptOffcanvas()   ui/scriptView.js
       - Draw export requests    ui/draw/drawExport.js
 */
 
@@ -60,37 +59,12 @@ export async function makeHelpItem(tabName, helpKey, options = {}) {
 
 
 /* ------------------------------------------------------------
-   makeShowScriptItem(info, handler)
-   ------------------------------------------------------------
-   Returns a Show Script menu item.
-     • Disabled when info.isScript is falsy or info.scriptPath missing.
-     • handler is called with (scriptPath, label) when clicked.
-
-   Arguments:
-     info    — { isScript, scriptPath, filename, title }
-     handler — fn(scriptPath, label) — typically showScriptOffcanvas
-   ------------------------------------------------------------ */
-export function makeShowScriptItem(info, handler) {
-  const scriptPath = info.scriptPath || "";
-  const enabled    = !!(info.isScript && scriptPath);
-  const label      = info.filename || info.title || info.file || scriptPath || "(untitled)";
-
-  return {
-    label:    "Show Script",
-    disabled: !enabled,
-    tooltip:  "View the source code for this item",
-    onClick:  () => { if (enabled) handler(scriptPath, label); }
-  };
-} // end makeShowScriptItem
-
-
-/* ------------------------------------------------------------
    makeOpenInVsCodeItem(info)
    ------------------------------------------------------------
    Returns an Open in VS Code menu item: the object's own source file
    opens in VS Code (the openInEditor request of the Node service, the
-   same one the Notes popup uses). Draw's caption menu has it in place of
-   Show Script (25 December): the code is read and changed in the editor,
+   same one the Notes popup uses). Every tab's caption menu has it (25 December;
+   Show Script is gone): the code is read and changed in the editor,
    with its history and checks, not inside the app.
      • Disabled when info.scriptPath is missing.
      • A failure goes to the error bar.
@@ -123,7 +97,7 @@ export function makeOpenInVsCodeItem(info) {
    ------------------------------------------------------------
    Returns a "Script history..." menu item: the versions VS Code saved
    of the open script, to run or compare (ui/scriptHistory.js).
-   Disabled, like Show Script, when the item is not a script.
+   Disabled, like Open in VS Code, when the item is not a script.
    ------------------------------------------------------------ */
 export function makeScriptHistoryItem(info) {
   const scriptPath = info.scriptPath || "";

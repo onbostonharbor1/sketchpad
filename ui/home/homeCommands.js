@@ -14,7 +14,7 @@
    setHomeCaptionForResult() reads the open item FRESH inside the menu's
    closure, never a stale one.
 
-   Caption menu, top to bottom: Help, Show Script, Script history,
+   Caption menu, top to bottom: Help, Open in VS Code, Script history,
    Notes, Edit Manifest. A gallery script gets the same Help and Notes here
    as in Gallery.
 
@@ -28,10 +28,9 @@
 
 import { menuManager } from "/ui/menuManager.js";
 import { setCaptionBar } from "/ui/caption.js";
-import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeNotesItem,
+import { makeHelpItem, makeOpenInVsCodeItem, makeScriptHistoryItem, makeNotesItem,
          makeEditManifestItem } from "/ui/menuCmds.js";
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
-import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { isJsPath } from "./homeResults.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { editHomeManifestItem } from "./homeActions.js";
@@ -47,6 +46,7 @@ export function wireHomeCommandsButton() {
   setCommandsPanel({
     title:    "Home Commands",
     idPrefix: "home",
+    withHelp: false,           // Home's Help key is under the Commands button (home.js)
     refreshTab: async () => {
       const { initHomeTab } = await import("/ui/home/home.js");
       initHomeTab(false);
@@ -150,7 +150,7 @@ export function setHomeCaptionForResult(entry) {
 /* ============================================================
    getHomeCaptionMenuItems(info)
    ============================================================ */
-/* getHomeCaptionMenuItems: the caption menu for an item opened from Home (Help, Show Script, Edit Manifest ...). */
+/* getHomeCaptionMenuItems: the caption menu for an item opened from Home (Help, Open in VS Code, Edit Manifest ...). */
 export async function getHomeCaptionMenuItems(info) {
 
   if (!info) throw new Error("getHomeCaptionMenuItems: info missing");
@@ -164,7 +164,7 @@ export async function getHomeCaptionMenuItems(info) {
     inGallery
       ? await makeHelpItem("gallery", parts[3], { subdirs: [parts[1], parts[2]] })
       : await makeHelpItem("home", info.helpKey),
-    makeShowScriptItem(info, showScriptOffcanvas),
+    makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" }),
     makeScriptHistoryItem(info),
     await makeNotesItem(info.scriptPath, info.file || info.title),
     makeEditManifestItem(() => editHomeManifestItem(info)),

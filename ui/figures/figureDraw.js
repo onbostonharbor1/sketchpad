@@ -56,7 +56,7 @@ import { updateLayerInfo }        from "./figureLayerPanel.js";
 import { setting } from "/ui/settings.js";
 import { isTemplateLayer } from "./figureModel.js";
 import { drawContainerLayer } from "./figureContainers.js";
-import { drawSpreadHandles } from "./figureSpread.js";
+import { drawSlideHandles } from "./figureSlide.js";
 
 // Alpha for layers that are not the active one.
 const DIM_ALPHA = () => setting("dimOtherLayers");  // Utilities > Settings (S11); default 0.2
@@ -196,7 +196,7 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
     if (!showAll) {
       drawCrossingMarks(tabId);
       drawOtherHandles(tabState);
-      drawSpreadHandles(tabState);     // item 51: the handles that spread a chosen wedge family
+      drawSlideHandles(tabState);      // the rings that slide the chosen wedges
     }
     drawWeldMarks(tabState);
     drawWeldRing(tabState);          // during a handle drag: where it would weld if released now

@@ -87,8 +87,7 @@ import { enterContainer } from "./figureEditors.js";
 import { containerBoxPoints } from "./figureContainers.js";
 import { editorOnScreen } from "./figureHost.js";
 import { uiState }        from "/ui/uiState.js";
-import { applyTransform, translateTransform } from "/draw/drawTransform.js";
-import { slideWedge } from "/draw/wedgeSlide.js";
+import { applyTransform } from "/draw/drawTransform.js";
 import { PointPickerPresets, pressInteractor, clearInteractorSelection } from "/ui/interactor.js";
 import { addAnchoredPoint, deletePoint, armsOf, nailNumberOf } from "./figurePoints.js";
 import { nearestNail, nearestNailOnArm, nailsAt, stepAlong, layersTopFirst } from "./figureNails.js";
@@ -100,7 +99,8 @@ import { redrawFigure } from "./figureDraw.js";
 import { memberHandle, slideWeldPoint, slideBoxPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, declaresWhole } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { pivotWeldedLayers } from "./figureCurvePivot.js";
-import { spreadHandles, familyOfChosen, outwardOf, spreadOf, setFamilySpread, showSpreadOnSlider } from "./figureSpread.js";
+import { slideHandles, outwardOf, slideOf, setSlide, showSlideOnSlider } from "./figureSlide.js";
+import { wedgeSet } from "./figureWedges.js";
 import { selectLayer }     from "./figureLayers.js";
 import { renderLayerPanel } from "./figureLayerPanel.js";
 import { rememberForUndo, rememberCopy } from "./figureUndo.js";
@@ -392,10 +392,11 @@ function dragAlongBox(tabId, m) {
 } // end dragAlongBox
 
 
-/* dragSpread(tabId, m): a drag of a spread handle (figureSpread.js, item 51). The mouse's movement along the grabbed
-   wedge's outward direction, from where the press was, is added to the spread it had; every wedge of the chosen
-   family takes that spread. Spread does not go below zero. */
-function dragSpread(tabId, m) {
+/* dragSlide(tabId, m): a drag of a wedge's slide ring (figureSlide.js). The mouse's movement along the grabbed wedge's
+   bisector, from where the press was, is added to the slide it had (the movement is projected on the bisector, so a
+   sideways pull does nothing). The grabbed wedge takes that slide, and so does every wedge chosen with it (the group
+   row). A slide does not go below zero. */
+function dragSlide(tabId, m) {
   const ts = uiState.figures.tabs[tabId];
   if (!drag.moved) {
     drag.from = coords(drag.pressedAt);
@@ -405,110 +406,24 @@ function dragSpread(tabId, m) {
   }
   const direction = outwardOf(ts.figure.layers[drag.layer]);
   const along = (m.x - drag.from.x) * direction.x + (m.y - drag.from.y) * direction.y;
-  setFamilySpread(tabId, familyOfChosen(ts), Math.max(0, drag.startSpread + along));
+  setSlide(tabId, wedgeSet(ts, drag.layer), Math.max(0, drag.startSlide + along));
   redrawFigure(tabId);
-  showSpreadOnSlider(spreadOf(ts.figure.layers[drag.layer]));
-} // end dragSpread
+  showSlideOnSlider(slideOf(ts.figure.layers[drag.layer]));
+} // end dragSlide
 
 
-/* spreadHandleAt: the chosen family's spread handle within reach of (x, y): { layer }, or null. */
-function spreadHandleAt(ts, x, y) {
+/* slideHandleAt: the slide ring of a chosen wedge within reach of (x, y): { layer }, or null. */
+function slideHandleAt(ts, x, y) {
   let best = null;
-  for (const handle of spreadHandles(ts)) {
+  for (const handle of slideHandles(ts)) {
     const d = Math.hypot(handle.x - x, handle.y - y);
-    if (d <= SPREAD_REACH && (!best || d < best.d)) best = { d, layer: handle.layer };
+    if (d <= SLIDE_REACH && (!best || d < best.d)) best = { d, layer: handle.layer };
   }
   return best;
-} // end spreadHandleAt
+} // end slideHandleAt
 
 
-const SPREAD_REACH = 10;     // px: a press this near a spread handle grabs it
-
-
-/* wedgeAt(ts, x, y, reach): the break-apart wedge whose outer side's middle (its rest point, through its layer's
-   transform) is within reach of (x, y): { layer, bisector }, or null. */
-const WEDGE_REACH = 24;
-/* wedgeAt: find the nearest draggable wedge within the pointer radius. */
-function wedgeAt(tabState, x, y, reach) {
-  let best = null;
-  tabState.figure.layers.forEach((l, i) => {
-    if (!l || l.deleted || !l.visible || l.locked || !l.bisector) return;
-    const at = applyTransform(l.transform || null, l.bisector.rest);
-    const d = Math.hypot(at.x - x, at.y - y);
-    if (d <= reach && (!best || d < best.d)) best = { d, layer: i, bisector: l.bisector };
-  });
-  return best ? { layer: best.layer, bisector: best.bisector } : null;
-} // end wedgeAt
-
-
-/* ============================================================
-   dragWedge(tabId, m)
-   ------------------------------------------------------------
-   A press on a wedge of a break-apart Inverse Star slides the whole wedge along its bisector, as Draw's slide
-   does: the mouse's movement is projected on the bisector (on the canvas, through the layer's transform), and
-   every handle of the wedge's group moves by that much. Each weld moves once (weldDragStep moves its members).
-   ============================================================ */
-function dragWedge(tabId, m) {
-  const ts     = uiState.figures.tabs[tabId];
-  const figure = ts.figure;
-  const layer  = figure.layers[drag.layer];
-  if (!drag.moved) {
-    drag.from = coords(drag.pressedAt);
-    if (Math.hypot(m.x - drag.from.x, m.y - drag.from.y) < CLICK_SLOP()) return;
-    drag.moved = true;
-    drag.last  = drag.from;
-    rememberForUndo(tabId);
-  }
-  // The bisector on the canvas: the centre and the point one unit along it, both through the layer's transform.
-  const b  = drag.bisector;
-  const t  = layer.transform || null;
-  const c0 = applyTransform(t, b.c);
-  const c1 = applyTransform(t, { x: b.c.x + b.dir.x, y: b.c.y + b.dir.y });
-  const sx = c1.x - c0.x, sy = c1.y - c0.y;
-  const len = Math.hypot(sx, sy) || 1;
-  const dx = m.x - drag.last.x, dy = m.y - drag.last.y;
-  drag.last = m;
-  const s = (dx * sx + dy * sy) / len;          // the mouse's movement along the bisector
-  if (s === 0) return;
-  // One slide rule for Draw and Figures (draw/wedgeSlide.js). The grabbed wedge takes the new slide; with Rigid ticked
-  // every wedge takes the same slide. Each wedge then moves by its own change through weldDragStep, so its welds hold.
-  const list = wedgeFirstLayers(figure);
-  const which = list.findIndex((i) => figure.layers[i].group === layer.group);
-  if (which < 0) return;
-  const slides = list.map((i) => slideOfLayer(figure.layers[i]));
-  const next = slideWedge(slides, which, slides[which] + s, layer.rigid !== false);
-  list.forEach((i, k) => {
-    const d = next[k] - slides[k];
-    if (d === 0) return;
-    const bisector = figure.layers[i].bisector;
-    moveWedgeWelded(tabId, figure.layers[i].group, d * bisector.dir.x, d * bisector.dir.y);
-  });
-  redrawFigure(tabId);
-} // end dragWedge
-
-/* wedgeFirstLayers(figure): one layer index per break-apart wedge (the first piece of each group that has a bisector). */
-function wedgeFirstLayers(figure) {
-  const seen = new Map();
-  figure.layers.forEach((l, i) => { if (l && !l.deleted && l.bisector && !seen.has(l.group)) seen.set(l.group, i); });
-  return [...seen.values()];
-} // end wedgeFirstLayers
-
-/* slideOfLayer(layer): the wedge's slide now, the distance its translation runs along its bisector. */
-function slideOfLayer(layer) {
-  const t = layer.transform || { tx: 0, ty: 0 };
-  return t.tx * layer.bisector.dir.x + t.ty * layer.bisector.dir.y;
-} // end slideOfLayer
-
-/* moveWedgeWelded(tabId, group, dx, dy): moves every layer of one wedge (layer group) by dx, dy, once each. The wedge's
-   pieces are welded to each other at several points, so following the welds moved each piece once per weld (three
-   times here, 17 December); the pieces are moved whole instead. Welds to other layers are not followed: wedges have none. */
-function moveWedgeWelded(tabId, group, dx, dy) {
-  const figure = uiState.figures.tabs[tabId].figure;
-  figure.layers.forEach((l) => {
-    if (!l || l.deleted || l.locked || l.group !== group) return;
-    l.transform = translateTransform(l.transform, dx, dy);
-  });
-} // end moveWedgeWelded
+const SLIDE_REACH = 10;     // px: a press this near a slide ring grabs it
 
 
 /* ============================================================
@@ -712,20 +627,11 @@ export function activateFigureInput(tabId, redraw) {
     }
 
     if (!e.altKey) {
-      // A press on a spread handle (item 51) pulls the chosen wedge family apart.
-      const spreadHandle = spreadHandleAt(ts, m.x, m.y);
-      if (spreadHandle) {
+      // A press on a wedge's slide ring slides that wedge (and the others chosen with it) along its bisector.
+      const slideHandle = slideHandleAt(ts, m.x, m.y);
+      if (slideHandle) {
         take();
-        drag = { tabId, mode: "spread", n: -1, layer: spreadHandle.layer, startSpread: spreadOf(ts.figure.layers[spreadHandle.layer]), from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
-        redraw();
-        return;
-      }
-
-      // A press on a wedge's outer side (its rest point, as Draw's slide handle) slides that wedge along its bisector.
-      const wedge = wedgeAt(ts, m.x, m.y, WEDGE_REACH);
-      if (wedge) {
-        take();
-        drag = { tabId, mode: "wedge", n: -1, layer: wedge.layer, bisector: wedge.bisector, from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        drag = { tabId, mode: "slide", n: -1, layer: slideHandle.layer, startSlide: slideOf(ts.figure.layers[slideHandle.layer]), from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }
@@ -785,8 +691,7 @@ export function activateFigureInput(tabId, redraw) {
     if (e.buttons === 0) { drag = null; pending = null; }
 
     if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
-    if (drag && drag.tabId === tabId && drag.mode === "wedge") { dragWedge(tabId, m); return; }
-    if (drag && drag.tabId === tabId && drag.mode === "spread") { dragSpread(tabId, m); return; }
+    if (drag && drag.tabId === tabId && drag.mode === "slide") { dragSlide(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "slideBox") { dragAlongBox(tabId, m); return; }
     if (drag && drag.tabId === tabId) {
       if (!drag.moved) {
@@ -842,8 +747,8 @@ export function activateFigureInput(tabId, redraw) {
         selectLayer(tabId, done.layerWhenDone);
         selectPoint(ts, done.n);
       }
-      // A spread handle moved the wedges without the Spread slider: the panel is built again, so its controls start from where the wedges are now (23 December, review).
-      if (ts && done.mode === "spread" && done.moved) renderLayerPanel(tabId);
+      // A slide ring moved the wedges without the Slide slider: the panel is built again, so its controls start from where the wedges are now (23 December, review).
+      if (ts && done.mode === "slide" && done.moved) renderLayerPanel(tabId);
       redraw();
       return;
     }

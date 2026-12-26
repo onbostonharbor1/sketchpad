@@ -10,12 +10,13 @@
       keeps it as a point of the figure (it is logged; a trial click is
       not), and it stays on the curve when the object's Steps change.
    3. Nesting: eight containers deep is allowed, nine is refused.
-   4. Break apart of a Circular Parabola, and of a Multi: one wedge per
-      node (per copy); the nails are where they were; a wedge's Color,
-      Steps and Line width, and a resize, change its whole family (the
-      resize about the family's centre); no welds are made; the figure
-      passes the format check and draws the same after a save and reopen
-      (a JSON round trip).
+   4. Break apart of a Circular Parabola, an Inverse Star and a Regular
+      Polygon (one mechanism, 25 December): one wedge per node; the nails
+      are where they were; the group row's Color, Steps, Line width and
+      Slide change the whole family, each wedge sliding by the same distance
+      along its own bisector with no turn and no change of size; no welds
+      are made; the figure passes the format check and draws the same after
+      a save and reopen (a JSON round trip).
    5. Compare Figures opens, Swap works, Escape closes it.
    6. Each breakup gets a new family number, above every number used
       before, and two families are not taken for one.
@@ -93,7 +94,7 @@ try {
   console.log("ok   a curve point is kept by a right-click and stays on the curve; nine containers deep is refused");
 
   // 4. Wedges
-  for (const key of ["circularParabola", "circularParabolaMulti"]) {
+  for (const key of ["circularParabola", "inverseStar", "regularPolygon"]) {
     const result = await page.evaluate(async (key) => {
       const { insertLayer, rebuildInstances } = await import("/ui/figures/figureLayers.js");
       const { breakApartLayer }    = await import("/ui/figures/figureBreakApart.js");
@@ -116,21 +117,17 @@ try {
 
       const wedges = tabState.figure.layers.slice(1).filter((layer) => layer.wedge);     // not the radial guide (Build 524)
       if (!wedges.length) return { problem: "no wedges" };
-      wedges[0].transform.tx += 30;                     // one wedge moved on its own
       tabState.groupLayers = wedges.map((layer) => tabState.figure.layers.indexOf(layer));     // the group row has chosen every wedge (Build 525)
       const controls = sealedControlsInfo(tabId, 1);
-      Object.assign(controls.parameters, { color: "#123456", steps: 14, lineWidth: 1.25, scale: 150 });
+      Object.assign(controls.parameters, { color: "#123456", steps: 14, lineWidth: 1.25, slide: 25 });
       controls.redrawHandler();
 
-      // Every wedge took the settings, and was resized by 1.5 about the family's centre.
-      const pivot = wedges[0].wedge.pivot;
-      const familyChanged = wedges.every((layer, i) => {
+      // Every wedge took the settings and slid by 25 along its own bisector: turned and sized by nothing.
+      const familyChanged = wedges.every((layer) => {
         const p = layer.figure.layers[0].params;
-        const startX = i === 0 ? 30 : 0;
-        const wantX = 1.5 * startX - 0.5 * pivot.x;
-        const wantY = -0.5 * pivot.y;
-        return p.color === "#123456" && p.steps === 14 && p.lineWidth === 1.25
-            && Math.abs(layer.transform.tx - wantX) < 1e-6 && Math.abs(layer.transform.ty - wantY) < 1e-6;
+        const moved = Math.hypot(layer.transform.tx || 0, layer.transform.ty || 0);
+        return p.color === "#123456" && p.steps === 14 && p.lineWidth === 1.25 && layer.wedge.slide === 25
+            && Math.abs(moved - 25) < 1e-6 && (layer.transform.angle || 0) === 0 && (layer.transform.scale ?? 1) === 1;
       });
 
       const drawn = nailPlaces();
@@ -139,7 +136,7 @@ try {
       redrawFigure(tabId);
       return {
         wedges: wedges.length,
-        expected: key === "circularParabola" ? nodes : nodes * nodes,    // a Multi has one copy per node
+        expected: nodes,
         nailsUnchanged: before.length > 0 && JSON.stringify(before) === JSON.stringify(after),
         familyChanged,
         problems: checkFigureFormat(tabState.figure),

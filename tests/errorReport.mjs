@@ -290,65 +290,11 @@ try {
   }
 
   console.log("10. Home > Help");
-  const reflectionFile = path.join(ROOT, "help", "Reflections", "Probe_reflection_from_the_test.html");
-  try {
-    await page.click("#home-tab");
-    await page.waitForTimeout(600);
-    await page.locator("#subtabs button", { hasText: "Help" }).click();
-    await page.waitForTimeout(1500);
-    const groups = await page.evaluate(() => [...document.querySelectorAll("#homeHelpTree > ul > li > a")].map((a) => a.textContent));
-    check(groups.length === 4 && /^Design \(\d+\)/.test(groups[0]) && /^Reflections \(\d+\)/.test(groups[1]) && /^Build Documents \(\d+\)/.test(groups[2])
-          && /^Tutorials \(26\)/.test(groups[3]),
-          "four groups: Design, Reflections, Build Documents, Tutorials (" + groups.join(" | ") + ")");
-    await page.locator("#homeHelpTree a", { hasText: "Registry names" }).first().click();
-    await page.waitForTimeout(800);
-    const shown = await page.evaluate(() => document.getElementById("homeHelpPane").innerHTML);
-    check(shown.includes("<table>") && shown.includes("Registry names"), "a build document (registryNames.md) shows formatted, with its tables");
-    const editState = () => page.evaluate(() => { const b = document.getElementById("homeHelpEdit"); return { disabled: b.disabled, title: b.title }; });
-    let es = await editState();
-    check(es.disabled && es.title.includes("docs/registryNames.md") && es.title.includes("help:builddocs"),
-      "Edit is greyed for a build document, and its tooltip names docs/registryNames.md (" + JSON.stringify(es) + ")");
-    await page.locator("#homeHelpTree a", { hasText: "About Reflections" }).first().click();
-    await page.waitForTimeout(500);
-    check(!(await editState()).disabled, "Edit is open for a reflection");
-    await page.locator("#homeHelpTree a", { hasText: "Design" }).first().click();     // open the Design group
-    await page.waitForTimeout(500);
-    await page.evaluate(() => { const t = window.$("#homeHelpTree").jstree(true); t.open_all(); });
-    await page.waitForTimeout(500);
-    const designPage = await page.evaluate(() => {
-      const t = window.$("#homeHelpTree").jstree(true);
-      const leaf = Object.values(t._model.data).find((n) => n.id && n.id.startsWith("/help/Overview/"));
-      if (leaf) { t.deselect_all(); t.select_node(leaf.id); }
-      return leaf ? leaf.id : null;
-    });
-    await page.waitForTimeout(500);
-    check(designPage && !(await editState()).disabled, "Edit is open for a Design page (" + designPage + ")");
-    // Leaving Help and coming back shows the page that was open.
-    await page.locator("#subtabs button", { hasText: "To Do" }).click();
-    await page.waitForTimeout(800);
-    await page.locator("#subtabs button", { hasText: "Help" }).click();
-    await page.waitForTimeout(1500);
-    const back = await page.evaluate(() => document.querySelector("#homeHelpTree .jstree-clicked")?.id || "");
-    check(designPage && back.startsWith(designPage), "coming back to Help shows the page chosen before (" + back + ")");
-    page.once("dialog", (d) => d.accept("Probe reflection from the test"));
-    await page.click("#homeHelpNew");
-    await page.waitForTimeout(2000);
-    check(fs.existsSync(reflectionFile) && fs.readFileSync(reflectionFile, "utf8").includes("<title>Probe reflection from the test</title>"),
-          "New reflection creates help/Reflections/<title>.html");
-    const editorOpen = await page.evaluate(() => !!document.getElementById("helpEditorArea"));
-    check(editorOpen, "and opens it in the help editor");
-    await page.evaluate(() => document.getElementById("helpCancelButton")?.click());
-    await page.waitForTimeout(500);
-    await page.click("#overlayClose");                // close the help overlay as Barry would
-    await page.click("#home-tab");
-    await page.waitForTimeout(600);
-    await page.locator("#subtabs button", { hasText: "Help" }).click();
-    await page.waitForTimeout(1500);
-    const reflections = await page.evaluate(() => document.getElementById("homeHelpTree").textContent);
-    check(reflections.includes("Probe reflection from the test"), "the new reflection is listed by its title");
-  } finally {
-    fs.rmSync(reflectionFile, { force: true });
-  }
+  // Help is a browser tab now (Build 593): Home has a Help key under the Commands button and no Help subtab.
+  await page.click("#home-tab");
+  await page.waitForTimeout(600);
+  check((await page.locator("#subtabs button", { hasText: "Help" }).count()) === 0, "Home has no Help subtab");
+  check((await page.locator("#buttonExtras #homeHelpKey").count()) === 1, "Home has a Help key");
 
   console.log("11. The time limit");
   const clock = await page.evaluate(async () => {

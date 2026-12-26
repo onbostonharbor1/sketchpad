@@ -3,17 +3,15 @@
    Patterns Tab -- What the Menu Items Do
    ============================================================
    Role:
-     The Patterns caption menu's commands: archive, show
-     script, edit manifest.
+     The Patterns caption menu's commands: archive and edit
+     manifest.
 
    Exports:
      archivePatternsItem()
-     showPatternScript()
      editPatternsManifestItem()
    ============================================================ */
 
 import { manifest } from "/ui/manifest.js";
-import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { archiveItem } from "/ui/archiveItem.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { uiState } from "/ui/uiState.js";
@@ -79,17 +77,6 @@ export async function archivePatternsItem(info) {
   }
 
 } // end archivePatternsItem
-
-
-/* ============================================================
-   showPatternScript(info)
-   ============================================================ */
-/* showPatternScript: shows the pattern script's source text. */
-export async function showPatternScript(info) {
-  if (!info || !info.isScript) return;
-  const label = info.filename || info.title || "(untitled)";
-  showScriptOffcanvas(String(info.scriptPath), String(label));
-} // end showPatternScript
 
 
 /* ============================================================

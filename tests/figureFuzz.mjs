@@ -153,6 +153,7 @@ function diffSnapshots(a, b) {
 } // end diffSnapshots
 
 let staleNotices = 0;   // moves after which tabState.brokenKeys did not match the welds that are apart
+const staleLog = [];    // the first few of them, each with the keys that differ and the move (item 125)
 const failures = [];
 for (let run = 0; run < runCount; run++) {
   const random = makeRandom(seed + run);
@@ -203,7 +204,14 @@ for (let run = 0; run < runCount; run++) {
 
     if (after.notFinite) await fail("a number in the figure is not finite after: " + note);
     if (after.openErrors > before.openErrors) await fail("an error badge opened after: " + note);
-    if (JSON.stringify(after.unmetKeys) !== JSON.stringify(after.shownBroken)) staleNotices++;
+    if (JSON.stringify(after.unmetKeys) !== JSON.stringify(after.shownBroken)) {
+      staleNotices++;
+      // Which keys differ, and the move after which they did: the weld solver is wrong if the weld really is apart
+      // and not shown; the display is stale if the keys are shown but the weld is together.
+      const apartNotShown = after.unmetKeys.filter((key) => !after.shownBroken.includes(key));
+      const shownNotApart = after.shownBroken.filter((key) => !after.unmetKeys.includes(key));
+      if (staleLog.length < 20) staleLog.push("seed " + (seed + run) + " move " + m + " (" + note + "): apart but not shown [" + apartNotShown.join(",") + "], shown but not apart [" + shownNotApart.join(",") + "]");
+    }
     if (kind === "drag") {
       if (after.snapshot !== history[position]) {
         history.length = position + 1;
@@ -238,5 +246,6 @@ if (pageErrors.length) failures.push({ why: "page errors: " + [...new Set(pageEr
 await browser.close();
 for (const f of failures.slice(0, 12)) console.log("FAIL  seed " + f.seed + " move " + f.move + ": " + f.why + (f.moves ? "\n      last moves: " + f.moves.slice(-4).join(" / ") : ""));
 console.log("brokenKeys out of step with the welds that are apart after " + staleNotices + " moves (information, not counted)");
+for (const line of staleLog) console.log("      " + line);
 console.log("figure fuzz: " + runCount + " runs, " + failures.length + " problems");
 process.exit(failures.length ? 1 : 0);

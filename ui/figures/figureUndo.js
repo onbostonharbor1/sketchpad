@@ -58,6 +58,7 @@
      rememberCopy(tabId, copy, key)
      armUndo(tabId), commitArmedUndo(tabId, key)
      holdUndo(tabId, fn)
+     restoreFigureCopy(tabId, copy)
      undoFigure(tabId), redoFigure(tabId)
      canUndo(tabState), canRedo(tabState)
      activateUndoKeys(tabId), deactivateUndoKeys()
@@ -135,6 +136,13 @@ export function canUndo(tabState) {
 export function canRedo(tabState) {
   return canRedoStep(tabState);
 } // end canRedo
+
+
+/* restoreFigureCopy(tabId, copy): makes the copy the subtab's figure again, as undo does, but without touching the
+   undo or redo stacks. For an action that failed part way and put a copy of the figure back (item 121). */
+export function restoreFigureCopy(tabId, copy) {
+  putBack(tabId, copy);
+} // end restoreFigureCopy
 
 
 /* putBack: makes `figure` the subtab's figure and shows it, keeping the current name and category. */

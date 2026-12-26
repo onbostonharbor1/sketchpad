@@ -157,18 +157,9 @@ else {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(1200);
   const drawItems = await drawMenuItems("Cycloid");
-  const showItem  = drawItems.find(m => m[0] === "Show Script");
-  if (!showItem || showItem[1]) problems.push("[draw menu Cycloid] no Show Script item, or it is grayed: " + JSON.stringify(drawItems));
-  else {
-    await page.click(".caption-menu-item:has-text('Show Script')");
-    await page.waitForTimeout(1200);
-    const state = await page.evaluate(() => ({
-      panel: document.getElementById("offcanvasPanel").classList.contains("show"),
-      text:  document.querySelector("#offcanvasPanel .offcanvas-body")?.innerText || ""
-    }));
-    if (!state.panel)                       problems.push("[show script] script panel not shown");
-    else if (!/drawRegistry_cycloid|cycloid/i.test(state.text)) problems.push("[show script] the panel does not show cycloid.js");
-  }
+  const openItem  = drawItems.find(m => m[0] === "Open in VS Code");
+  if (!openItem || openItem[1]) problems.push("[draw menu Cycloid] no Open in VS Code item, or it is grayed: " + JSON.stringify(drawItems));
+  if (drawItems.some(m => m[0] === "Show Script")) problems.push("[draw menu Cycloid] Show Script is still in the menu");
 }
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForTimeout(1200);
@@ -1107,16 +1098,6 @@ const dlg = await page.evaluate(async () => {
   return out;
 });
 if (dlg.radios < 2 || !dlg.ok || !dlg.cancel || !dlg.closed) problems.push("[edit manifest dialog] " + JSON.stringify(dlg));
-const sv = await page.evaluate(async () => {
-  const s = await import("/ui/scriptView.js");
-  s.showScriptOffcanvas("/ui/scriptView.js", "probe");
-  await new Promise(r => setTimeout(r, 800));
-  const o = document.getElementById("offcanvasPanel");
-  return { shown: o.classList.contains("show"), len: o.querySelector(".offcanvas-body").innerText.length, title: o.querySelector(".offcanvas-title").textContent };
-});
-await page.keyboard.press("Escape");
-await page.waitForTimeout(500);
-if (!sv.shown || sv.len < 100 || !/probe/.test(sv.title)) problems.push("[show script] " + JSON.stringify(sv));
 
 stage = "help editor loads on demand";
 const tinyBefore = tinyRequests.length;

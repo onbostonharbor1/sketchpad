@@ -5,7 +5,7 @@
      39  Alt-drag of a weld between a line end and a frame's box slides it along the side; the frame stays
      40  a closed loop of four lines: a corner dragged alone moves alone
      41  a template just inserted shows a faint box that goes when an object in it changes
-     42  a wedge group has its own row; a wedge taken out of the group is changed alone
+     42  a wedge group has its own row, and a wedge cannot be taken out of it
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
@@ -69,14 +69,15 @@ export async function run({ page, problems, newFigure }) {
   });
   const wedgeCount = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.filter((l) => l.wedge).length);
   if ((await chosen()) !== wedgeCount) say("the group row did not choose every wedge");
+  // A wedge cannot be taken out of its group (25 December): its menu has no such entry, and the group stays whole.
   await page.locator(".figure-group-toggle").click();
   await page.waitForTimeout(300);
   await page.locator("#figure-sidebar .figure-layer-row:not(.figure-group-row)").nth(1).click({ button: "right" });
   await page.waitForTimeout(300);
-  await page.getByText("Take out of group").click();
-  await page.waitForTimeout(300);
+  if ((await page.getByText("Take out of group").count()) !== 0) say("a wedge's menu still offers Take out of group");
+  await page.keyboard.press("Escape");
   const left = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.filter((l) => l.wedge && l.group).length);
-  if (left !== wedgeCount - 1) say("Take out of group left " + left + " of " + wedgeCount + " wedges in the group");
+  if (left !== wedgeCount) say("the wedge group has " + left + " of " + wedgeCount + " wedges");
 
   // Item 39: a line welded to a frame's side slides along it; the frame stays.
   await newFigure();

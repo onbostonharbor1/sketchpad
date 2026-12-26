@@ -192,7 +192,7 @@ function canvasPoint(event) {
 
 
 /* saveAtWidth: makes the picture at the chosen width at 300 dots per inch and downloads it. */
-function saveAtWidth() {
+async function saveAtWidth() {
   const state    = preview();
   const tabState = uiState.figures.tabs[state.tabId];
   const width    = tabState.nailWidthInches;
@@ -202,7 +202,9 @@ function saveAtWidth() {
   try {
     const image = nailImage(tabState, { zoom });
     if (!image) { note.textContent = "No image saved: no stitches on layers that go into the image."; return; }
-    saveNailImage(state.tabId, image, DOTS_PER_INCH);
+    note.textContent = "Saving...";
+    const saved = await saveNailImage(state.tabId, image, DOTS_PER_INCH);   // says why itself when it fails
+    if (!saved) { note.textContent = "No image saved."; return; }
     note.textContent = "Saved: " + image.canvas.width + " × " + image.canvas.height + " pixels at " +
                        DOTS_PER_INCH + " dots per inch.";
   } catch (err) {

@@ -59,7 +59,7 @@
                       { kind: "container", id: "container", lid, role: "stitch",
                         includeInOutput, visible, color, params: {},
                         transform, sealed: true, figure: { ...a complete figure... } }
-                    A wedge stores its original centre in the parent (wedge.pivot); the wedges of one breakup share layer.group.
+                    A wedge stores its three ends and its slide (wedge.ends, wedge.slide); the wedges of one breakup share layer.group.
                     The catalog flag belongs to the saved Figure.
                     weldTarget: none (the default: only its own sliders move it), translate, or
                     full (move, turn and resize from two welds) (Barry, 17 December).
@@ -105,7 +105,7 @@
      snapshotOfFigure(figure)
      hasUnsavedChanges(tabState)
      nextUntitledName(tabs)
-     nextFigureTabId(tabs)
+     nextFigureTabId(figuresState)
      rootFigureOf(tabState)
      layerName(figure, index)
      checkDepth(figure, depth = 0)   -- throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers...
@@ -187,13 +187,18 @@ export function nextUntitledName(tabs) {
 } // end nextUntitledName
 
 
-// Smallest "tab-figure-N" id not used in the tabs object. A closed
-// tab's id becomes free again, unlike a point number: tab ids are
-// only screen bookkeeping and nothing else refers to them.
-export function nextFigureTabId(tabs) {
-  let n = 1;
-  while (tabs["tab-figure-" + n]) n++;
-  return "tab-figure-" + n;
+// nextFigureTabId: the next "tab-figure-N" id. figuresState is uiState.figures. An id is never used twice in a
+// session (item 119): a slow job that started for a closed tab, such as an Archive waiting for the service, can
+// then never find a new tab under its old id. N is one more than the last number given out and than any tab
+// still open, and is remembered in figuresState.lastTabNumber.
+export function nextFigureTabId(figuresState) {
+  let highest = figuresState.lastTabNumber || 0;
+  for (const id of Object.keys(figuresState.tabs)) {
+    const match = /^tab-figure-(\d+)$/.exec(id);
+    if (match) highest = Math.max(highest, Number(match[1]));
+  }
+  figuresState.lastTabNumber = highest + 1;
+  return "tab-figure-" + (highest + 1);
 } // end nextFigureTabId
 
 /* ============================================================
@@ -361,7 +366,7 @@ const ROLES = ["stitch", "guide", "template", "image"];
 // own sliders move it), translate, or full (move, turn and resize from two welds).
 const WELD_TARGETS = ["none", "translate", "full"];
 const POINT_KINDS = ["envelope", "anchored", "free", "handle", "magic", "box", "end"];
-const WEDGE_OBJECTS = ["circularParabola", "circularParabolaMulti"];
+export const WEDGE_OBJECTS = ["circularParabola", "inverseStar", "regularPolygon"];
 
 /* isRecord: true for a plain object (not null and not a list). */
 function isRecord(value) {
@@ -374,9 +379,9 @@ function isNumber(value) {
 } // end isNumber
 
 
-/* wedgeIsSound: true when a wedge layer is a sealed container holding one Circular Parabola (or Multi)
-   that draws one of its own sectors, with a centre. A wedge may be in a group (a whole number above 0) or loose
-   (no group): a copy of a wedge and a wedge taken out of its group are loose (23 December, review). */
+/* wedgeIsSound: true when a wedge layer is a sealed frame (weldTarget "none") holding one Circular Parabola, Inverse
+   Star or Regular Polygon that draws one of its own sectors, with its three ends and a slide of zero or more. A wedge
+   may be in a group (a whole number above 0) or have none (a copy of a wedge is loose). */
 function wedgeIsSound(layer) {
   const piece = layer.figure?.layers?.[0];
   const sector = piece?.params?.sector;
@@ -385,7 +390,8 @@ function wedgeIsSound(layer) {
   return layer.kind === "container" && layer.sealed === true
       && groupOk
       && isRecord(wedge)
-      && isNumber(wedge.pivot?.x) && isNumber(wedge.pivot?.y)
+      && layer.weldTarget === "none"
+      && isNumber(wedge.slide) && wedge.slide >= 0
       && Array.isArray(wedge.ends) && wedge.ends.length === 3 && wedge.ends.every((e) => isNumber(e?.x) && isNumber(e?.y))
       && layer.figure?.layers?.length === 1 && WEDGE_OBJECTS.includes(piece?.id)
       && Number.isInteger(sector) && sector >= 0 && sector < piece.params.numNodes;
@@ -456,7 +462,7 @@ export function checkFigureFormat(figure, depth = 0) {
         for (const problem of checkFigureFormat(l.figure, depth + 1)) problems.push(at + "container: " + problem);
       }
     }
-    if (l.wedge) need(wedgeIsSound(l), at + "the wedge is not a sealed container holding one sector of a Circular Parabola");
+    if (l.wedge) need(wedgeIsSound(l), at + "the wedge is not a sealed frame holding one sector of a Circular Parabola, Inverse Star or Regular Polygon");
     if (l.id === "drawLine" && !l.deleted) {
       const ends = l.params?.points;
       need(Array.isArray(ends) && [0, 1].every((k) => isNumber(ends[k]?.x) && isNumber(ends[k]?.y)),

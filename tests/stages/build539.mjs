@@ -5,15 +5,16 @@
      - the controls are on three tabs, Standard, Shape and Vary; Standard keeps a fixed order with a greyed slot for
        each control the object lacks; a control's own tab: wins
      - Break apart leaves the whole wedge family chosen
-     - the bisector guide moves and turns with the family, and stays for Spread
+     - (25 December) a wedge has Slide, Steps, Color and Line width and no Move, Scale or Rotate; the bisector guide stays
+       for a Slide
      - (Build 544) the guide moved by itself takes the family with it
      - (Build 545) Move X, Move Y and Scale work on any figure layer; the ellipse's points are Steps
-     - Spread shows for one wedge too, and is greyed once the wedge has left its family
+     - Slide shows for one wedge too and reaches that wedge alone
      - a Gallery script has the same tabs
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
-export const title = "Build 539: controls tabs, wedge Spread and bisectors";
+export const title = "Build 539: controls tabs, wedge Slide and bisectors";
 
 /* run: t is { page, problems, newFigure } from the runner. */
 export async function run({ page, problems, newFigure }) {
@@ -31,12 +32,14 @@ export async function run({ page, problems, newFigure }) {
   const look = () => page.evaluate(() => {
     const t = uiState.figures.tabs[uiState.figures.activeSubtab];
     const place = (l) => [l.transform.tx || 0, l.transform.ty || 0, l.transform.angle || 0].map((v) => v.toFixed(2)).join();
-    const spread = document.getElementById("tab-draw-spread");
+    const slide = document.getElementById("tab-draw-slide");
     return {
       others: (t.groupLayers || []).length,
       wedges: t.figure.layers.filter((l) => l.wedge).map(place),
+      slides: t.figure.layers.filter((l) => l.wedge).map((l) => l.wedge.slide || 0),
       guide:  place(t.figure.layers.find((l) => l.follows)),
-      spread: spread ? (spread.disabled ? "greyed" : "live") : "absent",
+      slide:  slide ? (slide.disabled ? "greyed" : "live") : "absent",
+      placeControls: ["translateX", "translateY", "scale", "rotate"].filter((id) => document.getElementById("tab-draw-" + id)).join(),
       tabs:   [...document.querySelectorAll("#action .ctrl-tab")].map((b) => b.textContent).join(),
       slots:  [...document.querySelector('#action .ctrl-panel[data-tab="standard"]').children].map((c) => c.dataset.slot || c.querySelector("input, select")?.id.replace("tab-draw-", "")).join()
     };
@@ -50,16 +53,11 @@ export async function run({ page, problems, newFigure }) {
 
   let s = await look();
   if (s.tabs !== "Standard,Shape,Vary") say("the tabs are " + s.tabs);
-  if (s.slots !== "steps,translateX,translateY,scale,rotate,color,lineWidth") say("Standard is in the order " + s.slots);
   if (s.others !== 4) say("break apart did not leave the family chosen: " + s.others + " others");
-  if (s.spread !== "live") say("Spread after break apart is " + s.spread);
+  if (s.slide !== "live") say("Slide after break apart is " + s.slide);
+  if (s.placeControls !== "") say("a wedge still has " + s.placeControls + " (only Slide, Steps, Color and Line width)");
 
-  await press("translateX", 10);
-  await press("rotate", 10);
-  s = await look();
-  if (s.guide === "0.00,0.00,0.00" || s.wedges.some((w) => w !== s.guide)) say("the bisectors did not move and turn with the family: " + s.guide + " / " + s.wedges[0]);
-
-  // Item 92: the guide chosen by itself takes the family with it.
+  // Item 92: the guide chosen by itself takes the family with it (the only move of the whole flower).
   await page.evaluate(async () => {
     const L = await import("/ui/figures/figureLayers.js");
     const id = uiState.figures.activeSubtab;
@@ -67,32 +65,20 @@ export async function run({ page, problems, newFigure }) {
   });
   await press("translateY", 10);
   s = await look();
-  if (s.wedges.some((w) => w !== s.guide)) say("moving the bisectors alone left the wedges behind: " + s.guide + " / " + s.wedges[0]);
+  if (s.guide === "0.00,0.00,0.00" || s.wedges.some((w) => w !== s.guide)) say("moving the bisectors alone left the wedges behind: " + s.guide + " / " + s.wedges[0]);
 
-  // One wedge chosen: Spread is live and reaches the family; the guide stays.
+  // One wedge chosen: Slide is live and reaches that wedge alone; the guide stays.
   const guideBefore = s.guide;
   await page.evaluate(async () => {
     const L = await import("/ui/figures/figureLayers.js");
     const id = uiState.figures.activeSubtab;
     L.selectLayer(id, uiState.figures.tabs[id].figure.layers.findIndex((l) => l.wedge));
   });
-  await page.locator("#tab-draw-spread").evaluate((input) => { input.value = "40"; input.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.locator("#tab-draw-slide").evaluate((input) => { input.value = "40"; input.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.waitForTimeout(300);
   s = await look();
-  if (new Set(s.wedges).size !== 5) say("Spread from one wedge did not move each wedge its own way: " + s.wedges.join(" | "));
-  if (s.guide !== guideBefore) say("Spread moved the bisectors");
-
-  // The wedge leaves its family: Spread stays, greyed; the tab chosen stays when an object lacks nothing on it.
-  await page.evaluate(async () => {
-    const L = await import("/ui/figures/figureLayers.js");
-    const id = uiState.figures.activeSubtab;
-    const index = uiState.figures.tabs[id].figure.activeLayer;
-    L.setWedgeGroup(id, index, null);
-    L.selectLayer(id, index);
-  });
-  await page.waitForTimeout(300);
-  s = await look();
-  if (s.spread !== "greyed") say("Spread on a wedge that left its family is " + s.spread);
+  if (s.slides.filter((v) => v === 40).length !== 1 || s.slides.filter((v) => v === 0).length !== 4) say("Slide from one wedge did not stay on that wedge: " + s.slides.join());
+  if (s.guide !== guideBefore) say("Slide moved the bisectors");
 
   // A Line: the same Standard slots, greyed where it has no such control.
   await page.click("#figureInsert_drawLine");

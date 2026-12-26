@@ -1,7 +1,7 @@
 /* ===========================================================
    writerRequests.mjs  (Node.js)
    -----------------------------------------------------------
-   Requests that write files from data the browser sends: pattern thumbnails, help pages,
+   Requests that write files from data the browser sends: help pages,
    Gallery PNGs, and Pattern scripts made from the Draw registry.
    Called by the dispatcher in sketchpadService.mjs.
 
@@ -175,87 +175,6 @@ function appendManifestEntry(manifestPath, entry, who) {
    NEW BEHAVIOR
    ------------
    In addition to scanning ./patterns
-
-
-/* ===========================================================
-   TASK: writePatternThumbnail
-
-   DESCRIPTION
-   -----------
-   Writes a PNG thumbnail provided by the browser (200x200 since the category lists show pictures; any size is accepted).
-
-   Payload:
-     {
-       category  : "<category>",
-       filename  : "<base filename>",
-       pngBase64 : "<base64 png bytes>"
-     }
-
-   Output path:
-     ./patterns/<category>/images/thumb_<filename>.png
-
-   =========================================================== */
-
-export async function writePatternThumbnail(payload = {}) {
-
-  const category  = payload.category;
-  const filename  = payload.filename;
-  const pngBase64 = payload.pngBase64;
-
-  /* ---- validate payload ---- */
-  assertSimpleName(category, "writePatternThumbnail: category");
-
-  assertSimpleName(filename, "writePatternThumbnail: filename");
-
-  if (typeof pngBase64 !== "string" || pngBase64.trim() === "") {
-    throw new Error("writePatternThumbnail: pngBase64 missing or invalid");
-  }
-
-  /* ---- validate patterns root ---- */
-  const patternsRoot = path.resolve("./patterns");
-  assertDirectoryExists(
-    patternsRoot,
-    "writePatternThumbnail: patterns root missing: " + patternsRoot
-  );
-
-  /* ---- validate category directory ---- */
-  const categoryDir = path.join(patternsRoot, category);
-  assertDirectoryExists(
-    categoryDir,
-    "writePatternThumbnail: category dir missing: " + categoryDir
-  );
-
-  /* ---- ensure images dir exists ---- */
-  const imagesDir = path.join(categoryDir, "images");
-
-  if (!fs.existsSync(imagesDir)) {
-    fs.mkdirSync(imagesDir, { recursive: true });
-  }
-
-  assertDirectoryExists(
-    imagesDir,
-    "writePatternThumbnail: images dir not a directory: " + imagesDir
-  );
-
-  /* ---- write thumbnail file (force overwrite) ---- */
-  const outName = "thumb_" + filename + ".png";
-  const outPath = path.join(imagesDir, outName);
-
-  const buf = decodeBase64(pngBase64, "writePatternThumbnail: pngBase64");
-  writeFileAtomicSync(outPath, buf);
-
-  assertFileExists(outPath, "writePatternThumbnail: write failed: " + outPath);
-
-  /* ---- report ---- */
-  return {
-    request: "writePatternThumbnail",
-    status: "ok",
-    category,
-    filename,
-    outPath
-  };
-
-} // end writePatternThumbnail
 
 
 /* ===========================================================

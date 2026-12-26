@@ -15,8 +15,8 @@
    and Home > Errors are gone). It lists this session's errors, and at
    start-up the errors still open from earlier sessions and the problems
    the last manifest check found (showEarlierProblems). Each has a Tick
-   checkbox, and the bar has Tick all (ui/errorChecklist.js): ticking
-   acknowledges the error in the log. Until ticked, an error comes back at
+   checkbox (ui/errorChecklist.js): ticking acknowledges the error in the
+   log, one at a time (there is no Tick all, 25 December). Until ticked, an error comes back at
    the next start-up.
 
    An error that repeats (a layer that fails on every redraw) is logged
@@ -170,15 +170,7 @@ function showBar() {
   head.className = "alert-head";
   const title = document.createElement("strong");
   title.textContent = seen.length === 1 ? "An error:" : seen.length + " different errors:";
-  // Tick all: every error listed is acknowledged in the log and leaves the bar.
-  const dismiss = document.createElement("button");
-  dismiss.type = "button";
-  dismiss.className = "alert-dismiss";
-  dismiss.textContent = "Tick all";
-  dismiss.title = "Acknowledge every error listed; each is noted in the error log";
-  dismiss.addEventListener("click", () => { for (const e of seen.splice(0)) tick(e); showBar(); });
   head.appendChild(title);
-  head.appendChild(dismiss);
   bar.appendChild(head);
 
   const ul = document.createElement("ul");

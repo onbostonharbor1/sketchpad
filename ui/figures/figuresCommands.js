@@ -18,8 +18,8 @@
               is nothing to undo or redo
      FIGURE   Save, Save As... (figuresSave.js);
               Archive, Reset
-              (Archive and Reset need a saved figure); Show Script
-              (S31, 6 December: the saved figure's file,
+              (Archive and Reset need a saved figure); Open in VS Code
+              (the saved figure's file,
               figures/<category>/<name>.json; grayed until saved)
      LAYER    Layer...  opens the layer menu for the active layer
               (figureLayerMenu.js: Color,
@@ -50,8 +50,7 @@ import { saveNailImage }          from "./figureImage.js";
 import { openNailPreview }        from "./figureNailPreview.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { menuManager }              from "/ui/menuManager.js";
-import { makeHelpItem, makeNotesItem, makeShowScriptItem } from "/ui/menuCmds.js";
-import { showScriptOffcanvas } from "/ui/scriptView.js";
+import { makeHelpItem, makeNotesItem, makeOpenInVsCodeItem } from "/ui/menuCmds.js";
 import { setCommandsButtonLabel, setCommandsPanel } from "/ui/commandsButton.js";
 import { uiState }                  from "/ui/uiState.js";
 import { redrawFigure }                    from "./figureDraw.js";
@@ -409,9 +408,7 @@ export async function getFiguresCaptionMenuItems(title) {
     redoItem,
     { heading: "Figure" },
     resetItem,
-    makeShowScriptItem({ isScript: isSavedFigure(ts0),
-                         scriptPath: isSavedFigure(ts0) ? "/figures/" + ts0.figure.category + "/" + ts0.figure.name + ".json" : "",
-                         filename: title }, showScriptOffcanvas),
+    makeOpenInVsCodeItem({ scriptPath: isSavedFigure(ts0) ? "/figures/" + ts0.figure.category + "/" + ts0.figure.name + ".json" : "" }),
     { heading: "Layer" },
     layerItem,
     { heading: "View" },

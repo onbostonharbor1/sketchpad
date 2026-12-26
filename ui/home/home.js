@@ -39,6 +39,7 @@ import {
 
 
 import { showElement } from "/ui/visibility.js";
+import { wordKey } from "/ui/toolKeys.js";
 import { uiState } from "/ui/uiState.js";
 /* ============================================================
    Constants
@@ -103,6 +104,7 @@ export function initHomeTab(restored = false) {
   setHomeCaption("Home");
   setHomeText("Home tab: loading...");
   setHomeAction();
+  setHomeHelpKey();
   setHomeSketchpad();
 
   ensureHomeSavedState();
@@ -132,6 +134,7 @@ function restoreHomeTab() {
   setCommandsButtonLabel("Home Commands");
   wireHomeCommandsButton();
 
+  setHomeHelpKey();
   ensureHomeSavedState();
   setHomeSubtabs();
   loadHomeManifest();
@@ -167,6 +170,17 @@ function setHomeAction() {
   if (!el) throw new Error("setHomeAction: #action not found");
   el.innerHTML = "";
 } // end setHomeAction
+
+/* setHomeHelpKey: the Help key under the Commands button (#buttonExtras, which clearDivs empties when another tab
+   comes up). It opens Help (help/browser.html) in a browser tab, in the click itself, before anything is awaited, so a
+   pop-up blocker lets it through. */
+function setHomeHelpKey() {
+  const buttonDiv = document.getElementById("buttonExtras");
+  if (!buttonDiv) throw new Error("setHomeHelpKey: #buttonExtras not found");
+  buttonDiv.appendChild(wordKey("homeHelpKey", "Help", "Open Help in a browser tab", () => {
+    window.open("/help/browser.html", "sketchpadHelp");
+  }));
+} // end setHomeHelpKey
 
 /* setHomeSketchpad: empties the canvas area and hides it. */
 function setHomeSketchpad() {

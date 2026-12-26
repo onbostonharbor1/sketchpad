@@ -6,7 +6,7 @@
      - S33 the objects with no lines (Circular Parabola, Circular
        Parabola (Multi), Chords in Ellipse, Pursuit): in a figure a
        right-click explains, and a handle dropped on a handle welds
-     - S31 Figures' Show Script is greyed until the figure is saved
+     - S31 Figures' Open in VS Code is greyed until the figure is saved
      - (S28 Spacing and S32 Taper smooth were removed on 21 December)
        differently
      - S34 Draw: a handle drag and a slider are each one undo step;
@@ -86,9 +86,9 @@ export async function run({ page, problems, newFigure }) {
   if (!(plus.arm > 0)) say("S36: the plus does not reach 9 px from the nail");
   if (plus.outside > 0) say("S36: the plus reaches 14 px from the nail");
 
-  // S31: an unsaved figure's Show Script is grey.
+  // S31: an unsaved figure's Open in VS Code is grey (Show Script went on 25 December).
   const figItems = await captionItems();
-  if (!figItems.includes("(grey) Show Script")) say("S31: Figures Show Script not grey on an unsaved figure: " + JSON.stringify(figItems));
+  if (!figItems.includes("(grey) Open in VS Code")) say("S31: Figures Open in VS Code not grey on an unsaved figure: " + JSON.stringify(figItems));
 
   // S33: each object with no lines.
   for (const key of ["circularParabola", "circularParabolaMulti", "inEllipse", "regularPursuit"]) {

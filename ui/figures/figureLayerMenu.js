@@ -9,8 +9,6 @@
        Break apart                      Phase 7c
        Delete layer                     no question since Phase A4:
                                         Ctrl+Z brings the layer back
-       Take out of group                a wedge in a group (item 42, 22 December):
-                                        it becomes a loose wedge
 
    Two ways to open it:
      * right-click a layer's number in the strip by the canvas. That
@@ -33,7 +31,7 @@
 
 import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
-import { deleteLayer, duplicateLayer, layersOfSet, toggleLayerLocked, toggleLayerSealed, setWedgeGroup } from "./figureLayers.js";
+import { deleteLayer, duplicateLayer, layersOfSet, toggleLayerLocked, toggleLayerSealed } from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
 import { enterContainer, leaveContainer, editorDepth } from "./figureEditors.js";
@@ -154,10 +152,6 @@ export function getLayerMenuItems(tabId) {
       { label: "Rename layer", disabled: !!layer.locked, onClick: () => renameLayerInStrip(tabId, layerIndex, layerName) },
       { label: layer.locked ? "Unlock layer" : "Lock layer", onClick: () => toggleLayerLocked(tabId, layerIndex) }
     );
-  }
-  // A wedge in a group (item 42): take it out, to be a loose wedge.
-  if (layer && layer.wedge && layer.group) {
-    items.push({ label: "Take out of group", disabled: !!layer.locked, onClick: () => setWedgeGroup(tabId, layerIndex, null) });
   }
   // Containers (17 December, stage 5): enter one to change what is inside it; leave to come back out.
   if (layer && layer.kind === "container" && !layer.wedge) {

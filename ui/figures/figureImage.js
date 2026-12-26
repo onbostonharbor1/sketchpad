@@ -44,7 +44,7 @@
      nailsOf(tabState)
      nailBox(nails)           the box round the nails (canvas px)
      nailImage(tabState, options)   the picture, as a canvas
-     saveNailImage(tabId, preview, dotsPerInch)   downloads it
+     saveNailImage(tabId, preview, dotsPerInch)   downloads it (async: null when nothing was saved)
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -306,8 +306,10 @@ function withDotsPerInch(pngBytes, dotsPerInch) {
 
 /* saveNailImage: downloads the picture as <figure name>.png. preview: a picture already made
    (the Nails preview's), else one is made at the Settings size. dotsPerInch: written into the
-   file when given, so the picture prints at the size chosen. Returns { canvas, nails }, or null. */
-export function saveNailImage(tabId, preview = null, dotsPerInch = null) {
+   file when given, so the picture prints at the size chosen. Returns a promise: { canvas, nails } once the
+   PNG has been encoded and the download started, or null when nothing was saved (the reason is shown).
+   Success is reported only after the encoding, so a failed encoding is never called "Saved" (item 129). */
+export async function saveNailImage(tabId, preview = null, dotsPerInch = null) {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
   let image;
@@ -316,7 +318,9 @@ export function saveNailImage(tabId, preview = null, dotsPerInch = null) {
   if (!image) { showNotice("No image saved: no stitches on layers that go into the image."); return null; }
 
   const fileName = (tabState.figure.name || "figure").replace(/[^A-Za-z0-9 _-]/g, "_") + ".png";
-  image.canvas.toBlob(async (blob) => {
+  try {
+    const blob = await new Promise((resolve) => image.canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("the browser could not encode the picture (it may be too large)");
     let bytes = new Uint8Array(await blob.arrayBuffer());
     if (dotsPerInch) bytes = withDotsPerInch(bytes, dotsPerInch);
     const link = document.createElement("a");
@@ -324,7 +328,10 @@ export function saveNailImage(tabId, preview = null, dotsPerInch = null) {
     link.download = fileName;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  }, "image/png");
+  } catch (err) {
+    showNotice("No image saved: " + err.message);
+    return null;
+  }
   return image;
 } // end saveNailImage
 

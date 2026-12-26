@@ -48,7 +48,7 @@ export class RequestError extends Error {
    The value must be a non-empty string that is a single path
    segment: no "/" or "\", no NUL character, and not "." or "..".
    Returns the value unchanged. `label` names the field in the
-   error message, for example "writePatternThumbnail: category".
+   error message, for example "newCategory: category".
    ------------------------------------------------------------ */
 export function assertSimpleName(value, label) {
   if (typeof value !== "string" || value.trim() === "") {

@@ -73,7 +73,6 @@
      insertableGroups()
      insertContainer(tabId, source, name)
      chooseWedgeGroup(tabId, group)
-     setWedgeGroup(tabId, index, group)
      duplicateLayer(tabId)
      layersOfSet(ts)
      convertRectangleToPolygon(tabId, index)
@@ -81,7 +80,7 @@
 
 import { wedgeSet } from "./figureWedges.js";
 import { uiState } from "/ui/uiState.js";
-import { checkDepth } from "./figureModel.js";
+import { prepareFigure } from "./figurePrepare.js";
 import { debugLog } from "/ui/debugLog.js";
 import { deletePoint }      from "./figurePoints.js";
 import { showWeldNotice }   from "./figurePointer.js";
@@ -97,7 +96,7 @@ import { renderLayerPanel } from "./figureLayerPanel.js";
 import { newTransform, translateTransform, applyTransform } from "/draw/drawTransform.js";
 import { withStringThingDefaults } from "/classes/classes.js";
 import { containerStub } from "./figureContainers.js";
-import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, upgradeFigureV1, layerLabel, layerName } from "./figureModel.js";
+import { newLayerFields, isTemplateLayer, nextTemplateLetter, groupOf, layerLabel, layerName } from "./figureModel.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
@@ -272,12 +271,11 @@ export function insertContainer(tabId, source, name) {
   debugLog(() => `insert container ${name || ""} into ${tabId}`);
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) throw new Error("insertContainer: no figure for " + tabId);
-  if (!source || !Array.isArray(source.layers)) throw new Error("insertContainer: the source is not a figure");
-  checkDepth(source, (tabState.editors?.length || 0) + 1);
+  // The copy is prepared and checked in full before anything in the figure, or its undo steps, is touched (item 121).
+  const embedded = prepareFigure(structuredClone(source), (tabState.editors?.length || 0) + 1);
   rememberForUndo(tabId);
 
   const figure   = tabState.figure;
-  const embedded = upgradeFigureV1(structuredClone(source));   // the copy, its format filled in
   embedded.name  = name || embedded.name || "Container";
   const color    = LAYER_COLORS[figure.layers.length % LAYER_COLORS.length];
   const layer    = {
@@ -537,24 +535,6 @@ export function chooseWedgeGroup(tabId, group) {
   renderLayerPanel(tabId);
   redrawFigure(tabId);
 } // end chooseWedgeGroup
-
-
-/* ============================================================
-   setWedgeGroup(tabId, index, group)   (item 42, 22 December)
-   ------------------------------------------------------------
-   Takes wedge index out of its group (group null: it becomes a loose wedge, still its own container, keeping its
-   settings and place, and no longer reached by changes to the family) or puts it into another group. One undo step.
-   ============================================================ */
-export function setWedgeGroup(tabId, index, group) {
-  const tabState = uiState.figures.tabs[tabId];
-  const layer    = tabState?.figure?.layers[index];
-  if (!layer || !layer.wedge || (layer.group || null) === group) return;
-  rememberForUndo(tabId);
-  if (group === null) delete layer.group;
-  else layer.group = group;
-  tabState.groupLayers = [];
-  selectLayer(tabId, index);
-} // end setWedgeGroup
 
 
 /* ============================================================

@@ -17,6 +17,7 @@ import { showHelpOverlay } from "./overlay.js";
 import { overlayManager }  from "./overlay.js";
 
 import { showElement } from "/ui/visibility.js";
+import { reportError } from "/ui/errorReport.js";
 /* ============================================================
    buildFullHelpHtmlDocument(titleText, fileName, bodyHtml)
 
@@ -151,6 +152,21 @@ function getTinyMceConfig(overrides = {}) {
 
 } // end getTinyMceConfig
 
+/* removeEditors: takes every TinyMCE editor down, if any is up. A failure is reported and does not stop the caller:
+   an editor left behind must not stop the next one from opening (item 133, "Node cannot be null or undefined"). */
+function removeEditors(where) {
+  try {
+    tinymce.remove();
+  } catch (err) {
+    reportError(where, err);
+  }
+} // end removeEditors
+
+// The overlay's close (x) button announces itself before it empties the panel (overlay.js): the editor goes first, while
+// the page elements it stands on still exist. Closing with x used to leave it registered with nothing under it, and the
+// next Edit then failed in tinymce.remove().
+document.addEventListener("overlay-closing", () => removeEditors("Closing the help editor"));
+
 /* ============================================================
    openHelpEditorTinyMCE(helpPath, titleText, options)
    ------------------------------------------------------------
@@ -190,6 +206,8 @@ export function openHelpEditorTinyMCE(helpPath, titleText, options = {}) {
       ? options.initialBodyHtml
       : "";
 
+  removeEditors("Opening the help editor");     // one at a time, before the panel's contents are replaced
+
   const editorHtml =
     "<div class='helpEditorToolbar'>" +
       "<button id='helpSaveButton' type='button'>Save</button>" +
@@ -215,9 +233,6 @@ export function openHelpEditorTinyMCE(helpPath, titleText, options = {}) {
     width: "100%",
     menubar: true
   });
-
-  // Ensure we do not accumulate editors
-  tinymce.remove();
 
   tinymce.init(cfg).then(() => {
 

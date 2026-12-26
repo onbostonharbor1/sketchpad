@@ -35,7 +35,7 @@ import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./fi
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
 import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
-import { selectLayer, setLayerVisible, chooseWedgeGroup, setWedgeGroup, LAYER_COLORS, convertRectangleToPolygon,
+import { selectLayer, setLayerVisible, chooseWedgeGroup, LAYER_COLORS, convertRectangleToPolygon,
          toggleLayerLocked, toggleLayerSealed, toggleLayerInOutput } from "./figureLayers.js";
 import { rulerText }              from "./figureTemplates.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
@@ -87,13 +87,6 @@ export function renderLayerPanel(tabId) {
     const showNames = !tabState.hideLayerNames;
     strip.classList.toggle("with-names", showNames);
     strip.append(namesKey(tabId, showNames));
-    // A wedge row dropped anywhere in the strip but on a group row leaves its group (item 42).
-    strip.ondragover = (e) => e.preventDefault();
-    strip.ondrop = (e) => {
-      e.preventDefault();
-      const dropped = Number(e.dataTransfer.getData("text/plain"));
-      if (Number.isInteger(dropped) && figure.layers[dropped]?.wedge) setWedgeGroup(tabId, dropped, null);
-    };
 
     const live      = figure.layers.map((layer, i) => i).filter((i) => !figure.layers[i].deleted);
     const objects   = live.filter((i) => !isTemplateLayer(figure.layers[i]));
@@ -131,11 +124,7 @@ export function renderLayerPanel(tabId) {
       const row = document.createElement("div");
       row.className = "figure-layer-row";
       row.dataset.layer = String(i);          // the layer menu finds the row by this
-      if (isWedgeGroup(i)) {                  // item 42: drag the row out from under its group row to take the wedge out
-        row.draggable = true;
-        row.style.paddingLeft = "16px";
-        row.ondragstart = (e) => { e.dataTransfer.setData("text/plain", String(i)); e.dataTransfer.effectAllowed = "move"; };
-      }
+      if (isWedgeGroup(i)) row.style.paddingLeft = "16px";    // a wedge's row sits under its group row
       row.title = layerName(figure, i);      // the tooltip names the object
       // Item 50: with the whole wedge family chosen, the group row is the chosen row; its wedges show as members of the set.
       const inFamilyChosen = isWedgeGroup(i) && wedgeFamilyChosen(tabState, layer.group);
@@ -480,8 +469,7 @@ function wedgeFamilyChosen(tabState, group) {
 
 /* wedgeGroupRow: the row for a whole family of wedges (item 42, 22 December). Its arrow opens the family to show the
    wedges one by one; a click on the row chooses every wedge, so the box, the sliders and the keys reach them all; its
-   eye and padlock act on all of them. A wedge row dragged out of the family (dropped anywhere else in the strip) takes
-   the wedge out of the group; dropped on this row, it joins. */
+   eye and padlock act on all of them. A wedge cannot leave its family (25 December). */
 function wedgeGroupRow(tabId, firstIndex, showNames, open) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
@@ -535,13 +523,6 @@ function wedgeGroupRow(tabId, firstIndex, showNames, open) {
   row.tabIndex = 0;
   row.setAttribute("role", "button");
   row.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); } };
-  row.ondragover = (e) => e.preventDefault();
-  row.ondrop = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const dropped = Number(e.dataTransfer.getData("text/plain"));
-    if (Number.isInteger(dropped) && figure.layers[dropped]?.wedge) setWedgeGroup(tabId, dropped, group);
-  };
   return row;
 } // end wedgeGroupRow
 

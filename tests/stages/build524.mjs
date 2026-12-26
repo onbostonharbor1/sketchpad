@@ -1,15 +1,16 @@
 /* tests/stages/build524.mjs
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- build524).
-   Builds 524 and 525 (22 December), worklist items 37 and 38:
+   Builds 524 and 525 (22 December), worklist items 37 and 38; rewritten 25 December for the one-mechanism wedges (item 130):
      37  Break apart of a Circular Parabola leaves a radial guide layer
-     38  the wedges of a break apart share one group: the group row chooses all of them and a Scale change
-         reaches every wedge; with the group open, a chosen wedge is changed alone
-     38  an Inverse Star's breakup row chooses every piece; opened, a wedge (two pieces) alone; a wedge end takes a weld
+     38  the wedges of a break apart share one group: the group row chooses all of them and a Slide change
+         reaches every wedge (the same slide for each); with the group open, a chosen wedge is changed alone
+     38  an Inverse Star's wedges are one group too, and Steps on one wedge reaches that wedge only
+     38  a wedge end takes a weld, a line welded there rides the wedge, and a sideways pull on the line does not move the wedge
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
-export const title = "Build 524: radial guide after Break apart, wedge groups";
+export const title = "Build 524: radial guide after Break apart, wedge groups, slide and welds";
 
 /* run: t is { page, problems, newFigure } from the runner. */
 export async function run({ page, problems, newFigure }) {
@@ -33,11 +34,11 @@ export async function run({ page, problems, newFigure }) {
       guide: ts.figure.layers.some((l) => l.id === "guideBisectors" && l.role === "guide" && !l.deleted),
       groups: [...new Set(wedges.map((l) => l.group))],
       chosen: 1 + ts.groupLayers.length,
-      scales: wedges.map((l) => +(l.transform.scale || 1).toFixed(2))
+      slides: wedges.map((l) => +(l.wedge.slide || 0).toFixed(2))
     };
   });
-  const setScale = (value) => page.evaluate((v) => {
-    const input = document.getElementById("tab-draw-scale");
+  const setSlide = (value) => page.evaluate((v) => {
+    const input = document.getElementById("tab-draw-slide");
     input.value = v;
     input.dispatchEvent(new Event("input", { bubbles: true }));
   }, value);
@@ -48,12 +49,12 @@ export async function run({ page, problems, newFigure }) {
   await page.locator(".figure-group-row").click();
   await page.waitForTimeout(300);
   s = await state();
-  if (s.chosen !== s.scales.length) say("the group row does not choose every wedge: " + s.chosen + " of " + s.scales.length);
+  if (s.chosen !== s.slides.length) say("the group row does not choose every wedge: " + s.chosen + " of " + s.slides.length);
 
-  await setScale("150");
+  await setSlide("150");
   await page.waitForTimeout(300);
   s = await state();
-  if (!s.scales.every((v) => v === 1.5)) say("a Scale change on the group did not reach every wedge: " + JSON.stringify(s.scales));
+  if (!s.slides.every((v) => v === 150)) say("a Slide change on the group did not give every wedge the same slide: " + JSON.stringify(s.slides));
 
   await page.locator(".figure-group-toggle").click();
   await page.waitForTimeout(300);
@@ -61,14 +62,14 @@ export async function run({ page, problems, newFigure }) {
   await page.waitForTimeout(300);
   s = await state();
   if (s.chosen !== 1) say("with the group open, a wedge was not chosen alone: " + s.chosen);
-  await setScale("80");
+  await setSlide("80");
   await page.waitForTimeout(300);
   s = await state();
-  if (s.scales.filter((v) => v === 0.8).length !== 1 || s.scales.filter((v) => v === 1.5).length !== s.scales.length - 1) {
-    say("a Scale change on one wedge did not stay on that wedge: " + JSON.stringify(s.scales));
+  if (s.slides.filter((v) => v === 80).length !== 1 || s.slides.filter((v) => v === 150).length !== s.slides.length - 1) {
+    say("a Slide change on one wedge did not stay on that wedge: " + JSON.stringify(s.slides));
   }
 
-  // Item 38a: an Inverse Star's pieces share a breakup; the closed row chooses them all, an opened one a wedge alone.
+  // Item 38a: an Inverse Star's wedges are one group; the closed row chooses them all, an opened one a wedge alone.
   await newFigure();
   await page.evaluate(async () => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
@@ -80,8 +81,8 @@ export async function run({ page, problems, newFigure }) {
   await page.waitForTimeout(500);
   const star = () => page.evaluate(() => {
     const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
-    const pieces = ts.figure.layers.filter((l) => l.breakup && !l.deleted);
-    return { chosen: 1 + ts.groupLayers.length, total: pieces.length, steps: pieces.map((l) => l.params.steps) };
+    const wedges = ts.figure.layers.filter((l) => l.wedge && !l.deleted);
+    return { chosen: 1 + ts.groupLayers.length, total: wedges.length, steps: wedges.map((l) => l.figure.layers[0].params.steps) };
   });
   const setSteps = (value) => page.evaluate((v) => {
     const input = document.getElementById("tab-draw-steps");
@@ -89,23 +90,28 @@ export async function run({ page, problems, newFigure }) {
     input.dispatchEvent(new Event("input", { bubbles: true }));
   }, value);
   let t = await star();
-  if (t.chosen !== t.total) say("the Inverse Star's breakup row does not choose every piece: " + t.chosen + " of " + t.total);
-  await page.locator(".figure-breakup-toggle").click();
+  if (t.total !== 5) say("an Inverse Star of five nodes gave " + t.total + " wedges");
+  if (t.chosen !== t.total) say("the Inverse Star's group row does not choose every wedge: " + t.chosen + " of " + t.total);
+  await page.locator(".figure-group-toggle").click();
+  await page.waitForTimeout(300);
+  await page.locator("#figure-sidebar .figure-layer-row").nth(2).click();
   await page.waitForTimeout(300);
   t = await star();
-  if (t.chosen !== 2) say("with the breakup open a wedge chooses its two pieces, not " + t.chosen);
+  if (t.chosen !== 1) say("with the group open a wedge was not chosen alone: " + t.chosen);
   await setSteps("30");
   await page.waitForTimeout(300);
   t = await star();
-  if (t.steps.filter((v) => v === 30).length !== 2) say("Steps on one wedge reached " + t.steps.filter((v) => v === 30).length + " pieces, not 2");
-  await page.locator(".figure-breakup-toggle").click();
+  if (t.steps.filter((v) => v === 30).length !== 1) say("Steps on one wedge reached " + t.steps.filter((v) => v === 30).length + " wedges, not 1");
+  await page.locator(".figure-group-toggle").click();
+  await page.waitForTimeout(300);
+  await page.locator(".figure-group-row").click();
   await page.waitForTimeout(300);
   await setSteps("50");
   await page.waitForTimeout(300);
   t = await star();
-  if (!t.steps.every((v) => v === t.steps[0])) say("Steps on the closed breakup did not reach every piece: " + JSON.stringify(t.steps));
+  if (!t.steps.every((v) => v === 50)) say("Steps on the group row did not reach every wedge: " + JSON.stringify(t.steps));
 
-  // Item 38b: a wedge end takes a weld, and a line welded there carries the wedge.
+  // Item 38b: a wedge end takes a weld; a line welded there rides the wedge when it slides and cannot pull it sideways.
   await newFigure();
   const ends = await page.evaluate(async () => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");
@@ -135,12 +141,29 @@ export async function run({ page, problems, newFigure }) {
   await page.mouse.move(ends.mid[0] + 40, ends.mid[1] + 30, { steps: 6 });
   await page.mouse.up();
   await page.waitForTimeout(400);
-  const held = await page.evaluate((wedge) => {
-    const figure = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
-    return { end: figure.points.some((p) => p.kind === "end" && p.layer === wedge), welded: (figure.welds || []).length, moved: Math.abs(figure.layers[wedge].transform.tx || 0) > 20 };
-  }, ends.wedge);
+  const held = await page.evaluate(({ wedge, tab }) => {
+    const figure = uiState.figures.tabs[tab].figure;
+    const layer = figure.layers[wedge];
+    return { end: figure.points.some((p) => p.kind === "end" && p.layer === wedge), welded: (figure.welds || []).length,
+             stayed: Math.abs(layer.transform.tx || 0) < 1e-6 && Math.abs(layer.transform.ty || 0) < 1e-6 && (layer.wedge.slide || 0) === 0 };
+  }, { wedge: ends.wedge, tab: await page.evaluate(() => uiState.figures.activeSubtab) });
   if (!held.end || held.welded !== 1) say("a right-click on a wedge end did not weld the line to it: " + JSON.stringify(held));
-  else if (!held.moved) say("dragging a line welded to a wedge end did not carry the wedge");
+  else if (!held.stayed) say("pulling a line welded to a wedge end moved the wedge");
+
+  // The wedge slides: the welded line's end goes with it, and the weld holds.
+  const rode = await page.evaluate(async ({ wedge }) => {
+    const { setSlide } = await import("/ui/figures/figureSlide.js");
+    const { unmetWelds } = await import("/ui/figures/figureWeldModel.js");
+    const tab = uiState.figures.activeSubtab;
+    const ts = uiState.figures.tabs[tab];
+    const before = structuredClone(ts.figure.points.find((p) => p.kind === "end" && p.layer === wedge));
+    setSlide(tab, [wedge], 40);
+    const after = ts.figure.points.find((p) => p.kind === "end" && p.layer === wedge);
+    const lineHandle = ts.figure.points.find((p) => p.kind === "handle" && p.layer !== wedge && (ts.figure.welds || []).some((w) => w.members.some((m) => m.n === p.n)));
+    return { moved: Math.hypot(after.x - before.x, after.y - before.y), together: lineHandle ? Math.hypot(after.x - lineHandle.x, after.y - lineHandle.y) : -1 };
+  }, { wedge: ends.wedge });
+  if (Math.abs(rode.moved - 40) > 1) say("a slide of 40 moved the wedge end by " + rode.moved);
+  if (!(rode.together >= 0 && rode.together < 1)) say("the line welded to the wedge end did not ride the wedge: " + JSON.stringify(rode));
 
   for (const i of issues) problems.push(i);
 } // end run

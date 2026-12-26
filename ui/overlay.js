@@ -88,6 +88,9 @@ export function initOverlay() {
   if (!closeBtn) throw new Error("initOverlay: #overlayClose missing");
 
    closeBtn.onclick = function () {
+    // Whatever lives in the panel is told first, while its page elements still exist: the help editor (TinyMCE) must
+    // be taken down before the panel's contents are emptied, or it is left registered with nothing to stand on (item 133).
+    document.dispatchEvent(new CustomEvent("overlay-closing"));
     const overlayPanel = document.getElementById("overlayPanel");
     if (!overlayPanel) throw new Error("initOverlay: #overlayPanel missing");
 

@@ -37,7 +37,7 @@ is out of date and does nothing, so you never see the wrong item.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where a Draw object item launches the Draw tab.</p></div>
 
 <h2>14.2 Home's newer subtabs</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/home/homeChecklist.js (<code>parseChecklist</code>), homeNav.js (the Help subtab), homeNotes.js, homeTickList.js (<code>renderTickList</code>); node/homeListRequests.mjs.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/home/homeChecklist.js (<code>parseChecklist</code>), homeNav.js (the subtabs), homeNotes.js, homeTickList.js (<code>renderTickList</code>); node/homeListRequests.mjs.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>To Do (the checklist, called To Do on screen since 3 December) uses one list display: checkboxes, Show all, Purge ticked and Add item. A checklist line whose id has an entry in docs/CHECKING_GUIDE.md gets a <b>?</b> at its end; it opens the entry under the line and stays open (<code>parseGuide</code>, <code>detailsOf</code> in ui/home/homeChecklist.js; <code>addHelpMark</code> in homeTickList.js; the open ones are in <code>uiState.home.openChecks</code>). The checklist is home/checklist.md, rewritten whole through <code>writeChecklist</code>. There is no Errors subtab (errors show in the red bar, tutorial 17). Help is not a view: its subtab opens help/browser.html in a browser tab, a jsTree
 of five groups (Tutorials, Design, Reflections, Build Documents, docs) beside a page frame (ui/helpBrowser.js); New reflection writes a page and Edit opens a page's file, both in VS Code. Notes shows help/Notes/notes.html, edited in the same help editor.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Use each subtab.</p></div>
@@ -59,7 +59,7 @@ a Maintenance panel. Its restore path rebuilds the subtab bar and shows the acti
 <h2>14.5 Patterns</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/patterns/patterns.js (PatternsTabSpec, <code>initPatternsTab</code>, <code>restorePatternsTab</code>, <code>rehydratePatternsState</code>), patternsNav.js, patternsDisplay.js (<code>renderPatternThumbGrid</code>, <code>showSelectedPattern</code>, <code>onPrev</code>, <code>onNext</code>), patternsCommands.js, patternsActions.js, patternsState.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Patterns lists categories, shows a picture grid for a category, runs a pattern on the canvas with its caption and
-controls, and steps with Prev and Next (wrapping round). The caption menu has Help, Show Script, Script history, Edit Manifest,
+controls, and steps with Prev and Next (wrapping round). The caption menu has Help, Open in VS Code, Script history, Edit Manifest,
 thumbnail and Archive.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Run a pattern and step through its category.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where Prev wraps from the first to the last.</p></div>

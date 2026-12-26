@@ -138,7 +138,7 @@ You can have several objects open; each keeps its place when you switch tabs and
 | Sweep settings... | Pictures of the object across a range of one setting, or a grid for two; either may be a typed list ("3, 5, 8"). Click a picture to use it. |
 | Animate... | Runs the object slowly through a range of one or two settings, in an overlay, with the controls on the left; use the values of any frame. A Seconds per frame slider sets the pace. |
 | Step | Draws the object one line at a time; the current line is red. |
-| Break apart / Put together | Only on objects that can: Inverse Star draws itself as its wedges over a grey bisector guide. Each wedge slides only along its bisector, by its outer handle. A tick box, Rigid slide, makes all the wedges slide together. Put together returns the star. Greyed for other objects. |
+| Break apart / Put together | Only on objects that can: Inverse Star, Circular Parabola and Regular Polygon become wedge containers over a grey bisector guide (Figures). Each wedge slides only along its bisector (Slide). Put together returns the object. Greyed for other objects. |
 | Save Secondary, Archive Secondary | Only when a saved setting is open. |
 
 ### 5.4 The Commands panel
@@ -240,12 +240,12 @@ button in the Commands panel, or the layer menu.
 
 | Object | Pieces |
 |---|---|
-| Inverse Star | Two Parabolas per wedge with shared ends within the wedge. |
-| Regular Polygon | One piece per radial wedge, welded at the radials. |
-| Circular Parabola (and Multi) | One sealed container per sector per copy, with its curved rim and no welds between wedges. |
+| Inverse Star | One sealed wedge container per sector, like a Circular Parabola. |
+| Regular Polygon | One sealed wedge container per sector, like a Circular Parabola. |
+| Circular Parabola | One sealed container per sector, with its curved rim and no welds between wedges. |
 | Rectangle | Four Lines, one per side, welded at the corners. |
 
-A Circular Parabola's wedges show as a group row above them in the layer strip. Click the row to choose the whole family (the row is the highlighted one; its wedges show as members of the set). With the family chosen, the controls include **Spread**, and each wedge shows an orange ring at its tip: drag a ring, or move the slider, to pull every wedge outward along its own direction by the same distance; zero closes them. A drag or a slider change is one undo step, and the wedges stay independent layers.
+The wedges of a Circular Parabola, Inverse Star or Regular Polygon show as a group row above them in the layer strip. Click the row to choose the whole family. A wedge has one movement, **Slide**: it moves along its own bisector, away from or toward the centre, and cannot be moved sideways, turned or resized. With the family chosen, Slide moves every wedge the same distance and each wedge shows an orange ring at its tip: drag a ring, or move the slider; zero closes them. A drag or a slider change is one undo step. Choose one wedge and Slide moves it alone, and Color, Steps and Line width can differ from wedge to wedge.
 
 The original object is deleted (its points leave their welds, as Delete layer does). For ordinary pieces with a centre, a grey **Bisectors** guide layer appears, one bisector from the centre per wedge, welded to the centre; it moves with the centre. Ctrl+Z
 puts the whole object back.
@@ -421,7 +421,7 @@ timings. Use Rebuild & Validate after adding files by hand.
 When something fails (a drawing, opening a file, switching a tab), Sketchpad shows a red **error bar** on every tab, and
 writes the error to a log, `utilities/logfiles/errors_<date>.txt`. The bar lists the different errors, up to a setting.
 
-- Each error has a **Tick** checkbox (and the bar has **Tick all**); it stays until ticked. Errors you have not ticked, and the problems the last manifest check found, are in the bar again at the next start-up. The bar is the one place errors show.
+- Each error has a **Tick** checkbox (errors are ticked one at a time); it stays until ticked. Errors you have not ticked, and the problems the last manifest check found, are in the bar again at the next start-up. The bar is the one place errors show.
 - An item with an open error has a **badge** on its card.
 - **Show Logs** (Utilities > Tools > Stuff) shows the logs. Figure errors distinguish file reading and validation from editor reconstruction. A thumbnail failure can occur after the drawing is safely saved.
 - **Debug log on or off** in the same menu records the current session's editor activity, breakup numbers and weld separations. Simulated crossing clicks are excluded from the click list. Turn it off after investigating.

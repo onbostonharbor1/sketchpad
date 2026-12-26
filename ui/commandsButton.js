@@ -10,7 +10,6 @@
    =========================================================== */
 
 import { showOffcanvas, hideOffcanvas } from "/ui/offcanvas.js";
-import { openHelpHomeOverlay }             from "/ui/help.js";
 import { nodeRebuildAndValidateManifests } from "/ui/nodeLayer.js";
 import { formatRebuildReportShared }       from "/ui/rebuildSync.js";
 
@@ -64,18 +63,22 @@ export function setCommandsButtonHandler(onClick) {
    Bootstrap term) for things that belong to the tab as a whole:
      Rebuild & Validate  asks the Node service to rebuild every
                          manifest, reloads the tab, shows the report
-     Help                closes the panel and opens the help overlay
+     Help                closes the panel and opens the Help page in a browser
+                         tab (help/browser.html). Home has no such button in its
+                         panel: its Help key sits under the Commands button
+                         (ui/home/home.js)
 
    Options:
      title         heading of the panel
      idPrefix      "draw", "home" ...: starts the ids of the parts
+     withHelp      false leaves the Help button out (Home)
      refreshTab    reloads the tab after a rebuild (may be async)
      settingsHtml  optional function giving HTML, shown above the
                    report; called each time the panel opens
      extraHtml     optional: shown below the report
      wireExtra     optional: wires whatever those two added
    ============================================================ */
-export function setCommandsPanel({ title, idPrefix, refreshTab, settingsHtml = null, extraHtml = "", wireExtra }) {
+export function setCommandsPanel({ title, idPrefix, refreshTab, settingsHtml = null, extraHtml = "", wireExtra, withHelp = true }) {
 
   setCommandsButtonHandler(() => {
     showOffcanvas({
@@ -90,11 +93,11 @@ export function setCommandsPanel({ title, idPrefix, refreshTab, settingsHtml = n
               Rebuild &amp; Validate
             </button>
           </div>
-          <div class="cmdButtonRow">
+          ${withHelp ? `<div class="cmdButtonRow">
             <button id="${idPrefix}HelpButton" class="cmdButton" type="button">
               Help
             </button>
-          </div>
+          </div>` : ""}
           <div class="buttonSeparator"></div>
           ${settingsHtml ? settingsHtml() + '<div class="buttonSeparator"></div>' : ""}
           <div id="${idPrefix}RebuildReport" class="${idPrefix}RebuildReport"></div>
@@ -118,11 +121,11 @@ export function setCommandsPanel({ title, idPrefix, refreshTab, settingsHtml = n
             report.textContent = formatRebuildReportShared(result);
           });
 
-        document.getElementById(idPrefix + "HelpButton")
-          .addEventListener("click", () => {
-            hideOffcanvas();
-            openHelpHomeOverlay();
-          });
+        // Opened at once in the click, before anything is awaited, so a pop-up blocker lets it through.
+        document.getElementById(idPrefix + "HelpButton")?.addEventListener("click", () => {
+          window.open("/help/browser.html", "sketchpadHelp");
+          hideOffcanvas();
+        });
 
         if (wireExtra) wireExtra();
       }

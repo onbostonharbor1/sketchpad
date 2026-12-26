@@ -11,7 +11,7 @@
      * Does NOT own lifecycle (init/restore/save). That is patterns.js.
      * Does NOT render patterns or navigate: patternsDisplay.js.
 
-   Caption menu, top to bottom: Help, Show Script, Script history,
+   Caption menu, top to bottom: Help, Open in VS Code, Script history,
    Notes, Edit Manifest, Archive.
 
    Exports:
@@ -22,9 +22,8 @@
 
 import { menuManager } from "/ui/menuManager.js";
 import { setCaptionBar } from "/ui/caption.js";
-import { makeHelpItem, makeShowScriptItem, makeScriptHistoryItem, makeNotesItem, makeEditManifestItem, makeArchiveItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeOpenInVsCodeItem, makeScriptHistoryItem, makeNotesItem, makeEditManifestItem, makeArchiveItem } from "/ui/menuCmds.js";
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
-import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { onPrev, onNext } from "./patternsDisplay.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { archivePatternsItem, editPatternsManifestItem } from "./patternsActions.js";
@@ -101,14 +100,14 @@ export function setPatternsCaption(category, item, helpKey) {
 /* ============================================================
    getPatternsCaptionMenuItems(info)
    ============================================================ */
-/* getPatternsCaptionMenuItems: the caption menu for a pattern (Help, Show Script, Script history, Edit
+/* getPatternsCaptionMenuItems: the caption menu for a pattern (Help, Open in VS Code, Script history, Edit
    Manifest, Archive ...). */
 export async function getPatternsCaptionMenuItems(info) {
   if (!info) throw new Error("getPatternsCaptionMenuItems: info missing");
 
   return [
     await makeHelpItem("patterns", info.helpKey),
-    makeShowScriptItem(info, showScriptOffcanvas),
+    makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" }),
     makeScriptHistoryItem(info),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editPatternsManifestItem(info)),

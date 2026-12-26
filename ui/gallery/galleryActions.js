@@ -3,42 +3,21 @@
    Gallery Tab -- What the Menu Items Do
    ============================================================
    Role:
-     The Gallery caption menu's commands: show script, edit manifest,
+     The Gallery caption menu's commands: edit manifest,
      archive, and reading the lists again after an edit.
 
    Exports:
-     showGalleryScriptSource()
      editGalleryManifestItem()
      archiveGalleryItem()
      refreshGalleryFromManifestEdit()
    ============================================================ */
 
 import { manifest } from "/ui/manifest.js";
-import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { normalizeGalleryEntryPath } from "./galleryResults.js";
 import { uiState } from "/ui/uiState.js";
 
 const DOMAIN_SCRIPTS = "Scripts";
-
-
-/* ============================================================
-   showGalleryScriptSource(info)
-   ============================================================ */
-/* showGalleryScriptSource: shows a gallery script's source text. */
-export function showGalleryScriptSource(info) {
-
-  if (!info) throw new Error("showGalleryScriptSource: info missing");
-  if (!info.isScript) return;
-
-  const scriptPath = info.scriptPath;
-  const label      = info.filename || info.title || "(untitled)";
-
-  if (!scriptPath) throw new Error("showGalleryScriptSource: scriptPath missing");
-
-  showScriptOffcanvas(String(scriptPath), String(label));
-
-} // end showGalleryScriptSource
 
 
 /* ============================================================

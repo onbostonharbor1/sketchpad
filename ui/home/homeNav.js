@@ -20,8 +20,9 @@
      renderHomeCategories(grouped)
      renderHomeCategoriesIfReady()
 
-   Subtabs: Categories, Results (when an item is open), To Do (homeChecklist.js), Help (a button that opens
-   help/browser.html in a new browser tab) and Notes (homeNotes.js). (The Errors subtab went on 25 December: errors show in the red error bar.)
+   Subtabs: Categories, Results (when an item is open), To Do (homeChecklist.js) and Notes (homeNotes.js). (The Errors subtab
+   went on 25 December: errors show in the red error bar. The Help subtab went the same day: Home's Help key is under the
+   Commands button, home.js.)
    ============================================================ */
 
 import { openErrorItems } from "/ui/openErrors.js";
@@ -87,15 +88,6 @@ function buildHomeAdapter() {
         label: "To Do",
         async onClick() {
           await switchHomeView(HOME_VIEW_CHECKLIST);
-        }
-      },
-      {
-        id:    "home-help",
-        label: "Help",
-        // Help is a page of its own in a new browser tab (help/browser.html, ui/helpBrowser.js). Opened at once in
-        // the click, before anything is awaited, so a pop-up blocker lets it through.
-        onClick() {
-          window.open("/help/browser.html", "sketchpadHelp");
         }
       },
       {
