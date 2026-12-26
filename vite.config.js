@@ -16,6 +16,10 @@
    coming from http://localhost:5173. A request from any other site keeps
    its own origin, and the service refuses it as before.
 
+   Markdown files (docs/*.md, home/checklist.md) are served as text/plain.
+   Vite's own type, text/markdown, makes Firefox offer a download instead of
+   showing the file, so a Markdown viewer extension never gets to format it.
+
    allowedHosts lets the page be reached through a Codespace's forwarded
    address (https://<name>-5173.app.github.dev).
 
@@ -29,7 +33,7 @@
 
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 
 /* buildStamp: { number, date, branch } from the newest Build Changes heading and git. */
 function buildStamp() {
@@ -73,9 +77,27 @@ const keepPageOnContentChange = {
   }
 };
 
+/* markdownAsText: answers a request for a .md file with the file itself as text/plain, so Firefox shows it
+   and a Markdown viewer extension can format it. */
+const markdownAsText = {
+  name: "sketchpad-markdown-as-text",
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const urlPath = decodeURIComponent((req.url || "").split("?")[0]);
+      if (!urlPath.toLowerCase().endsWith(".md")) return next();
+      const file = path.resolve(server.config.root, "." + urlPath);
+      const insideProject = file.startsWith(server.config.root + path.sep);
+      if (!insideProject || !existsSync(file) || !statSync(file).isFile()) return next();
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      res.setHeader("Cache-Control", "no-cache");
+      res.end(readFileSync(file));
+    });
+  }
+}; // end markdownAsText
+
 export default {
   define: { __SKETCHPAD_BUILD__: JSON.stringify(buildStamp()) },     // the build stamp (see above)
-  plugins: [keepPageOnContentChange],
+  plugins: [keepPageOnContentChange, markdownAsText],
   server: {
     allowedHosts: [".app.github.dev"],
     proxy: {

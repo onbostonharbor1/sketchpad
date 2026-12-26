@@ -4,6 +4,10 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-25 · main · Build 594
+
+- Markdown files are served as text/plain (`vite.config.js`), so Firefox shows them and a Markdown viewer extension can format them. Restart Vite to take effect.
+
 ## 2026-12-25 · main · Build 593
 
 - Node: the `writePatternThumbnail` request is removed. (116)
