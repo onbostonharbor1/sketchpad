@@ -27,9 +27,9 @@
      fitFor(pts, w, h, margin)  the scale and offsets that fit the points in a w by h canvas
      fittedToCanvas(pts, w, h, margin) the points scaled and moved to fill a w by h canvas
      rippled(pts, amount, freq, seed)  the loop with a ripple added: its distance from the centre varied
-     centreOf(pts)              the mean of the points
    ============================================================ */
 
+import { centreOfPoints } from "/draw/shapers.js";
 import { lissajousPoints, rosePoints, epicycloidPoints, hypocycloidPoints, limaconPoints,
          superellipsePoints, cardioidPoints } from "/draw/curves.js";
 
@@ -58,25 +58,13 @@ export function curveLoop(shape, n, a = 3, b = 2, phase = 90) {
 } // end curveLoop
 
 
-/* centreOf: the mean of the points. */
-export function centreOf(pts) {
-  let x = 0;
-  let y = 0;
-  for (const p of pts) {
-    x += p.x;
-    y += p.y;
-  }
-  return { x: x / Math.max(1, pts.length), y: y / Math.max(1, pts.length) };
-} // end centreOf
-
-
 /* rippled: the loop with a ripple added, so there is fine detail for a filter to take out or keep. Each point is
    pushed away from the loop's centre (or pulled towards it) by amount times a wave that goes freq times round the
    loop, plus, when seed is not 0, a little seeded random jitter of the same size. amount is a fraction of the
    loop's size (0.05 is a ripple a twentieth as tall as the loop). */
 export function rippled(pts, amount = 0.05, freq = 20, seed = 0) {
   if (amount === 0 || pts.length < 3) return [...pts];
-  const c = centreOf(pts);
+  const c = centreOfPoints(pts);
   let size = 0;
   for (const p of pts) size = Math.max(size, Math.hypot(p.x - c.x, p.y - c.y));
   let state = seed >>> 0;

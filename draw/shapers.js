@@ -36,6 +36,10 @@
      part(pts, from, to)        points from index from up to (not including) to;
                                 negative numbers count from the end
      resampled(pts, n)          n points evenly spaced by distance along the path
+     centreOfPoints(pts)        the mean of the points
+     movedCorner(points, seen)  the index of the point that was dragged, or -1
+     pointAlong(points, upTo, want)  the point a distance along the path
+     runLengths(points)         the distance along the path to each point
      reversed(pts)              the same points, last first
      rotated(pts, c, deg)       turned about c by deg degrees
      rotateStart(pts, k)        the same closed loop, starting at index k
@@ -57,6 +61,47 @@ const RAD = Math.PI / 180;
 export function moved(p, x, y) {
   return Object.assign(Object.create(Object.getPrototypeOf(p)), p, { x, y });
 } // end moved
+
+
+/* movedCorner: the index of the first point that is not where it was in seen, or -1 if none moved. A drag
+   moves one corner, so this is the corner that was dragged. */
+export function movedCorner(points, seen) {
+  return points.findIndex((q, i) => i < seen.length && (Math.abs(q.x - seen[i].x) > 1e-9 || Math.abs(q.y - seen[i].y) > 1e-9));
+} // end movedCorner
+
+
+/* centreOfPoints: the mean of the points; (0, 0) for none. */
+export function centreOfPoints(pts) {
+  const count = Math.max(1, pts.length);
+  return { x: pts.reduce((sum, p) => sum + p.x, 0) / count, y: pts.reduce((sum, p) => sum + p.y, 0) / count };
+} // end centreOfPoints
+
+
+/* runLengths(points): { upTo, total }: upTo[i] is the distance along the path from the first point to point i,
+   total the whole length, 1 for a path of no length. */
+export function runLengths(points) {
+  const upTo = [0];
+  for (let i = 1; i < points.length; i++) {
+    upTo.push(upTo[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+  }
+  return { upTo, total: upTo[upTo.length - 1] || 1 };      // 1: safe to divide by for a path of no length
+} // end runLengths
+
+
+/* pointAlong(points, upTo, want): the point the distance want along the path, upTo being runLengths' distances.
+   The one place a point is found by distance. */
+export function pointAlong(points, upTo, want) {
+  let low = 1, high = points.length - 1;                 // the first point at or past want ends the piece
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (upTo[middle] < want) low = middle + 1;
+    else high = middle;
+  }
+  const a = points[low - 1], b = points[low];
+  const piece = upTo[low] - upTo[low - 1];
+  const f = piece > 0 ? (want - upTo[low - 1]) / piece : 0;
+  return moved(a, a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f);
+} // end pointAlong
 
 
 /* linePoints: steps+1 points evenly spaced from a to b, both ends included.
@@ -135,8 +180,7 @@ export function rotated(pts, c, deg = 0) {
 
 /* turnedAboutMiddle: the points turned by deg degrees about their mean (a Line's ends about its middle). */
 export function turnedAboutMiddle(pts, deg = 0) {
-  const c = { x: pts.reduce((sum, p) => sum + p.x, 0) / pts.length, y: pts.reduce((sum, p) => sum + p.y, 0) / pts.length };
-  return rotated(pts, c, deg);
+  return rotated(pts, centreOfPoints(pts), deg);
 } // end turnedAboutMiddle
 
 
@@ -230,26 +274,9 @@ export function resampled(pts, n = 10) {
   const count = Math.max(2, Math.round(n));
   if (pts.length < 2) return [...pts];
 
-  // Running distance at each point.
-  const at = [0];
-  for (let i = 1; i < pts.length; i++) {
-    at.push(at[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-  }
-  const total = at[at.length - 1];
-  if (total === 0) return Array.from({ length: count }, () => pts[0]);
-
-  // Walk along the path, placing a point every total/(count-1).
-  const out = [];
-  let seg = 1;
-  for (let k = 0; k < count; k++) {
-    const want = total * k / (count - 1);
-    while (seg < pts.length - 1 && at[seg] < want) seg++;
-    const a = pts[seg - 1], b = pts[seg];
-    const len = at[seg] - at[seg - 1];
-    const t = len === 0 ? 0 : (want - at[seg - 1]) / len;
-    out.push(moved(a, a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t));
-  }
-  return out;
+  const { upTo, total } = runLengths(pts);
+  if (upTo[upTo.length - 1] === 0) return Array.from({ length: count }, () => pts[0]);
+  return Array.from({ length: count }, (_, k) => pointAlong(pts, upTo, total * k / (count - 1)));
 } // end resampled
 
 

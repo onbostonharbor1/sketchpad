@@ -76,7 +76,6 @@
      armsOf(instance)
      armPoint(arm, t, transform)
      nearestOnArm(arm, x, y, transform)
-     runLengths(points), pointAtLength(points, t)   by length along a chain (TP3)
      addAnchoredPoint(figure, place)
      addHandlePoint(figure, layer, h, x, y)
      deletePoint(figure, n)
@@ -90,6 +89,7 @@
      syncMagicPoints(figure, layerIndex, instance)
    ============================================================ */
 
+import { runLengths, pointAlong } from "/draw/shapers.js";
 import { infrastructureOf } from "/draw/infrastructure.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { boxPointAt, BOX_POINTS } from "./figureContainers.js";
@@ -136,7 +136,8 @@ export function armsOf(instance) {
 export function armPoint(arm, t, transform) {
   let pt;
   if (arm.points && arm.byLength) {
-    pt = pointAtLength(arm.points, t);          // TP3: a template span, t by length
+    const { upTo, total } = runLengths(arm.points);
+    pt = pointAlong(arm.points, upTo, Math.min(1, Math.max(0, t)) * total);          // TP3: a template span, t by length
   } else if (arm.points) {
     // A t between two nodes (a crossing, say: figureMagic.js) lies on the
     // straight run between them; a t on a node gives that node exactly.
@@ -188,35 +189,6 @@ export function nearestOnArm(arm, x, y, transform) {
   }
   return best;
 } // end nearestOnArm
-
-
-/* ------------------------------------------------------------
-   runLengths(points) -> { upTo, total }
-   upTo[i] is the length of the chain of points from the first to point i;
-   total the whole length. pointAtLength(points, t): the point a fraction t
-   of the whole length along the chain (TP3: a template span's points and
-   welds are placed by length, so they lie evenly round a circle and keep
-   their place when the span's number of points changes).
-   ------------------------------------------------------------ */
-export function runLengths(points) {
-  const upTo = [0];
-  for (let i = 1; i < points.length; i++) {
-    upTo.push(upTo[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
-  }
-  return { upTo, total: upTo[upTo.length - 1] || 1 };
-} // end runLengths
-
-/* pointAtLength: interpolate along the polyline by cumulative distance. */
-export function pointAtLength(points, t) {
-  const { upTo, total } = runLengths(points);
-  const want = Math.min(1, Math.max(0, t)) * total;
-  let i = 1;
-  while (i < points.length - 1 && upTo[i] < want) i++;
-  const a = points[i - 1], b = points[i];
-  const piece = upTo[i] - upTo[i - 1];
-  const f = piece > 0 ? (want - upTo[i - 1]) / piece : 0;
-  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
-} // end pointAtLength
 
 
 // The transform of layer number i of the figure, or null.

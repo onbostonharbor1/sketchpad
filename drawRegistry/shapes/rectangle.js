@@ -17,7 +17,8 @@
    ============================================================ */
 
 import { StringThing }                 from "/classes/classes.js";
-import { drawRectangle, fitRectangle, movedCorner } from "/draw/drawRegular.js";
+import { drawRectangle, fitRectangle } from "/draw/drawRegular.js";
+import { movedCorner } from "/draw/shapers.js";
 import { rotated }                     from "/draw/shapers.js";
 import { midpoint, rectangleCornersFromPair } from "/draw/drawUtilities.js";
 

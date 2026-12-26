@@ -12,6 +12,7 @@
 
 import { drawLine, drawCircle } from "./drawUtilities.js";
 import { Point }    from "/classes/classes.js";
+import { createNodes } from "/draw/createNodes.js";
 
 /* circlePoints(center, radius, numPoints)
    ------------------------------------------------------------
@@ -20,13 +21,10 @@ import { Point }    from "/classes/classes.js";
    its lines (Phase 7d) so discs can anchor to a circle's rim;
    kept here instead of duplicating the angle formula a second time. */
 export function circlePoints(center, radius, numPoints) {
-  const stepAngle = (2 * Math.PI) / numPoints;
-  const pts = [];
-  for (let i = 0; i < numPoints; i++) {
-    const a = i * stepAngle;
-    pts.push(new Point(center.x + radius * Math.sin(a), center.y - radius * Math.cos(a)));
-  }
-  return pts;
+  return createNodes({
+    numNodes: numPoints, midpoint: center, ellipse: { a: radius * 2, b: radius * 2 },
+    rotate: -90, xScale: 1, yScale: 1, spacingBias: 0, jitter: 0     // -90: the first point at the top
+  }).map((q) => new Point(q.x, q.y));
 } // end circlePoints
 
 /* buildAllToAllPairs: every pair of circle numbers once, for the all-to-all link style. */

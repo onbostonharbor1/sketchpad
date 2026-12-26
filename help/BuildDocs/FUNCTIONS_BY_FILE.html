@@ -19,12 +19,6 @@
 <li><code>clonePoints</code> (line 147): Creates a deep-ish clone of an array of Points.</li>
 <li><code>validateLinkMode</code> (line 164): Ensures mode is one of the three supported strings.</li>
 </ul>
-<h2>classes/overlayClass.js</h2>
-<ul>
-<li><code>getMidpointSet</code> (line 127): Returns the predefined midpoint array for a given circle count.</li>
-<li><code>clonePoints</code> (line 156): Creates a deep-ish clone of an array of Points.</li>
-<li><code>validateLinkMode</code> (line 173): Ensures mode is one of the three supported strings.</li>
-</ul>
 <h2>common/solveNested.js</h2>
 <ul>
 <li><code>solveNested</code> (line 42): (17 December) A container is a rigid frame from outside (Barry, 17 December).</li>
@@ -65,7 +59,7 @@
 </ul>
 <h2>draw/createNodes.js</h2>
 <ul>
-<li><code>createNodes</code> (line 30): the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter.</li>
+<li><code>createNodes</code> (line 29): the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter.</li>
 </ul>
 <h2>draw/curves.js</h2>
 <ul>
@@ -103,17 +97,16 @@
 </ul>
 <h2>draw/drawEllipse.js</h2>
 <ul>
-<li><code>renderPattern</code> (line 29): INTERNAL EXECUTION ENGINE Consolidated logic for drawing patterns within a set of nodes.</li>
-<li><code>drawStart</code> (line 42): Internal Pattern Helpers (Original Logic &amp; Comments)</li>
-<li><code>drawWithin</code> (line 62): length = how many nodes to cover starting at `start` (not an index).</li>
-<li><code>drawEnd</code> (line 80): Draws the taper-down phase at the end of the pattern.</li>
-<li><code>extendWithArms</code> (line 100): Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat</li>
-<li><code>adjustStartEnd</code> (line 118): where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length.</li>
-<li><code>drawInCircle</code> (line 189): In Circle, which is In Ellipse with both axes set from the radius.</li>
-<li><code>drawInEllipse</code> (line 198): makes the ring of nodes for the object and stitches them (renderPattern).</li>
-<li><code>pointAtArcLength</code> (line 208): Given cumulative arc-lengths (S) and corresponding points (X), returns the interpolated point at the specified arc length.</li>
-<li><code>arcPoints</code> (line 242): PURPOSE: - Replaces the complex, multi-function legacy arc logic.</li>
-<li><code>arcCurvature</code> (line 298): the points of a circular arc from pt1 to pt2 whose bend is set by curve (a thousandth-scale number, 0 for a straight line); numPoints samples it.</li>
+<li><code>renderPattern</code> (line 28): INTERNAL EXECUTION ENGINE Consolidated logic for drawing patterns within a set of nodes.</li>
+<li><code>drawStart</code> (line 41): Internal Pattern Helpers (Original Logic &amp; Comments)</li>
+<li><code>drawWithin</code> (line 61): length = how many nodes to cover starting at `start` (not an index).</li>
+<li><code>drawEnd</code> (line 79): Draws the taper-down phase at the end of the pattern.</li>
+<li><code>extendWithArms</code> (line 99): Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat</li>
+<li><code>adjustStartEnd</code> (line 117): where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length.</li>
+<li><code>drawInCircle</code> (line 188): In Circle, which is In Ellipse with both axes set from the radius.</li>
+<li><code>drawInEllipse</code> (line 197): makes the ring of nodes for the object and stitches them (renderPattern).</li>
+<li><code>arcPoints</code> (line 213): PURPOSE: - Replaces the complex, multi-function legacy arc logic.</li>
+<li><code>arcCurvature</code> (line 269): the points of a circular arc from pt1 to pt2 whose bend is set by curve (a thousandth-scale number, 0 for a straight line); numPoints samples it.</li>
 </ul>
 <h2>draw/drawGuides.js</h2>
 <ul>
@@ -123,10 +116,10 @@
 </ul>
 <h2>draw/drawLinkedCircles.js</h2>
 <ul>
-<li><code>circlePoints</code> (line 22): The numPoints points evenly spaced around one circle, in the same order and starting angle drawLinkedCircles() stitches from.</li>
-<li><code>buildAllToAllPairs</code> (line 33): every pair of circle numbers once, for the all-to-all link style.</li>
-<li><code>buildCirclePairs</code> (line 47): which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all.</li>
-<li><code>drawLinkedCircles</code> (line 68): draws a Linked Circles object: validates it (it throws at once on a missing part, so the fault shows in the console), then stitches the circle pairs its link...</li>
+<li><code>circlePoints</code> (line 23): The numPoints points evenly spaced around one circle, in the same order and starting angle drawLinkedCircles() stitches from.</li>
+<li><code>buildAllToAllPairs</code> (line 31): every pair of circle numbers once, for the all-to-all link style.</li>
+<li><code>buildCirclePairs</code> (line 45): which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all.</li>
+<li><code>drawLinkedCircles</code> (line 66): draws a Linked Circles object: validates it (it throws at once on a missing part, so the fault shows in the console), then stitches the circle pairs its link...</li>
 </ul>
 <h2>draw/drawParametrics.js</h2>
 <ul>
@@ -138,12 +131,11 @@
 <h2>draw/drawPolygonOutline.js</h2>
 <ul>
 <li><code>pointsWithCorners</code> (line 18): about n points round the closed outline, and every corner among them (19 December: alongCorners could step over a corner, so the drawn outline cut past the h...</li>
-<li><code>movedCorner</code> (line 36): the index of the first corner that differs from its place in seen, or -1.</li>
-<li><code>applySliders</code> (line 46): Rotate, Scale, Move X and Move Y (19 December).</li>
-<li><code>regularAbout</code> (line 73): sides corners on a circle about the centre of points, at the mean distance of points from that centre, the first corner where points[0] is.</li>
-<li><code>drawPolygonOutline</code> (line 89): the points round the outline (steps of them), then the outline and stitch lines (ringDraw).</li>
-<li><code>startPolygonCorners</code> (line 97): seen is the corners as the last update left them; slid is the sliders' last values, as the corners were last set for them (saved corners already carry them).</li>
-<li><code>updatePolygonCorners</code> (line 110): runs after each change.</li>
+<li><code>applySliders</code> (line 38): Rotate, Scale, Move X and Move Y (19 December).</li>
+<li><code>regularAbout</code> (line 65): sides corners on a circle about the centre of points, at the mean distance of points from that centre, the first corner where points[0] is.</li>
+<li><code>drawPolygonOutline</code> (line 81): the points round the outline (steps of them), then the outline and stitch lines (ringDraw).</li>
+<li><code>startPolygonCorners</code> (line 89): seen is the corners as the last update left them; slid is the sliders' last values, as the corners were last set for them (saved corners already carry them).</li>
+<li><code>updatePolygonCorners</code> (line 102): runs after each change.</li>
 </ul>
 <h2>draw/drawPursuit.js</h2>
 <ul>
@@ -151,36 +143,33 @@
 </ul>
 <h2>draw/drawRegular.js</h2>
 <ul>
-<li><code>createArms</code> (line 68): the points along each line (the arms that get stitched), each trimmed by the truncate and shorten settings.</li>
-<li><code>createLinesFromNodesMiddle</code> (line 79): a line from the middle to each node: the spokes of a star.</li>
-<li><code>createLinesFromNodesOuter</code> (line 88): a line from each node to the next, round the ring: the sides of a polygon.</li>
-<li><code>createParabs</code> (line 105): Creates an array of parabolas by stitching together corresponding arms from two arrays.</li>
-<li><code>drawManyParabs</code> (line 117): draws each stitched parabola of a list.</li>
-<li><code>drawAParab</code> (line 122): stitches the corner made by two lines (line1 start to end, then line2) and draws it.</li>
-<li><code>changeLine</code> (line 129): an arm with points removed: truncate drops points from the start, shorten from the end, always leaving at least two.</li>
-<li><code>drawParab</code> (line 160): PURPOSE - Build two arms from two lines and stitch them into a parabola.</li>
-<li><code>circularParabolaLines</code> (line 192): The lines a Circular Parabola stitches between: { spokes, rim }.</li>
-<li><code>armOfPoints</code> (line 207): one of an object's lines (the lines Figures finds points on, S42) from an array of points: { id, points, steps, from, to }, each point copied as plain { x, y }.</li>
-<li><code>wrappedArm</code> (line 215): steps+1 nodes of a ring from startIndex, wrapping past the last node to the first.</li>
-<li><code>circularParabolaPieces</code> (line 228): the pieces Break apart once made for a Circular Parabola (13 December item 9, corrected 14 December), still given to anything that asks the registry for them.</li>
-<li><code>circularParabolaCopies</code> (line 269): Circular Parabola (Multi)'s copies, one CurveStitch each: numNodes of them, spaced evenly round the first handle (points[0]), each pushed out from it by drif...</li>
-<li><code>drawCircularParabola</code> (line 289): the whole Circular Parabola, both sets of parabolas; or, given a sector (0 to numNodes - 1), only that wedge: its own rim arc and the two sets of parabolas t...</li>
-<li><code>drawInnerStar</code> (line 346): a star of stitched corners between neighbouring spokes (lines from the middle to each node).</li>
-<li><code>drawInverseStar</code> (line 362): Inverse Star: each spoke stitched to a side of the polygon, so the curves bow outward.</li>
-<li><code>regularPolygonParabolas</code> (line 396): The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart).</li>
-<li><code>inverseStarParabolas</code> (line 425): The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</li>
-<li><code>regularPolygonPieces</code> (line 450): what Break apart returns for a drawRegularPolygon object (Regular Polygon and Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, param...</li>
-<li><code>regularPolygonSides</code> (line 473): the arms a regular polygon stitches between: one per side, an array of points each (createArms).</li>
-<li><code>drawRegularPolygon</code> (line 479): each side of the polygon stitched to the next; or, given a sector (0 to numNodes - 1), only the corner between side `sector` and the next, one wedge of Figur...</li>
-<li><code>drawRegularPolygonCorner</code> (line 496): From each node, draw a curve-stitch parabola.</li>
-<li><code>drawRegularPolygonTouch</code> (line 520): a regular polygon whose stitched curves touch across the middle (an even number of sides is used).</li>
-<li><code>sideDirections</code> (line 545): the directions of a rectangle's sides at angle degrees: u along the first side, v across it (u turned a quarter turn).</li>
-<li><code>rectangleRest</code> (line 554): the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner opposite a is at moved, the sides at angle degrees.</li>
-<li><code>movedCorner</code> (line 567): the index of the first corner of points that is not where it was in seen, or -1 if none moved.</li>
-<li><code>squareCorner</code> (line 573): where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...</li>
-<li><code>fitRectangle</code> (line 586): keep the four corners of a rectangle a rectangle after corner moved has been dragged (or, with square, made square).</li>
-<li><code>drawRectangle</code> (line 599): the rectangle's sides from its four corners (thing.points, in order round it), each side drawn point to point (so Final shows the points) with steps points o...</li>
-<li><code>trimmedRange</code> (line 641): The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array.</li>
+<li><code>createArms</code> (line 64): the points along each line (the arms that get stitched), each trimmed by the truncate and shorten settings.</li>
+<li><code>createLinesFromNodesMiddle</code> (line 75): a line from the middle to each node: the spokes of a star.</li>
+<li><code>createLinesFromNodesOuter</code> (line 84): a line from each node to the next, round the ring: the sides of a polygon.</li>
+<li><code>createParabs</code> (line 101): Creates an array of parabolas by stitching together corresponding arms from two arrays.</li>
+<li><code>drawAParab</code> (line 113): stitches the corner made by two lines (line1 start to end, then line2) and draws it.</li>
+<li><code>changeLine</code> (line 120): an arm with points removed: truncate drops points from the start, shorten from the end, always leaving at least two.</li>
+<li><code>drawParab</code> (line 151): PURPOSE - Build two arms from two lines and stitch them into a parabola.</li>
+<li><code>circularParabolaLines</code> (line 183): The lines a Circular Parabola stitches between: { spokes, rim }.</li>
+<li><code>armOfPoints</code> (line 198): one of an object's lines (the lines Figures finds points on, S42) from an array of points: { id, points, steps, from, to }, each point copied as plain { x, y }.</li>
+<li><code>wrappedArm</code> (line 206): steps+1 nodes of a ring from startIndex, wrapping past the last node to the first.</li>
+<li><code>circularParabolaPieces</code> (line 219): the pieces Break apart once made for a Circular Parabola (13 December item 9, corrected 14 December), still given to anything that asks the registry for them.</li>
+<li><code>circularParabolaCopies</code> (line 260): Circular Parabola (Multi)'s copies, one CurveStitch each: numNodes of them, spaced evenly round the first handle (points[0]), each pushed out from it by drif...</li>
+<li><code>drawCircularParabola</code> (line 280): the whole Circular Parabola, both sets of parabolas; or, given a sector (0 to numNodes - 1), only that wedge: its own rim arc and the two sets of parabolas t...</li>
+<li><code>drawInnerStar</code> (line 337): a star of stitched corners between neighbouring spokes (lines from the middle to each node).</li>
+<li><code>drawInverseStar</code> (line 353): Inverse Star: each spoke stitched to a side of the polygon, so the curves bow outward.</li>
+<li><code>regularPolygonParabolas</code> (line 387): The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart).</li>
+<li><code>inverseStarParabolas</code> (line 416): The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</li>
+<li><code>regularPolygonPieces</code> (line 441): what Break apart returns for a drawRegularPolygon object (Regular Polygon and Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, param...</li>
+<li><code>regularPolygonSides</code> (line 464): the arms a regular polygon stitches between: one per side, an array of points each (createArms).</li>
+<li><code>drawRegularPolygon</code> (line 470): each side of the polygon stitched to the next; or, given a sector (0 to numNodes - 1), only the corner between side `sector` and the next, one wedge of Figur...</li>
+<li><code>drawRegularPolygonCorner</code> (line 487): From each node, draw a curve-stitch parabola.</li>
+<li><code>drawRegularPolygonTouch</code> (line 511): a regular polygon whose stitched curves touch across the middle (an even number of sides is used).</li>
+<li><code>sideDirections</code> (line 535): the directions of a rectangle's sides at angle degrees: u along the first side, v across it (u turned a quarter turn).</li>
+<li><code>rectangleRest</code> (line 544): the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner opposite a is at moved, the sides at angle degrees.</li>
+<li><code>squareCorner</code> (line 557): where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...</li>
+<li><code>fitRectangle</code> (line 570): keep the four corners of a rectangle a rectangle after corner moved has been dragged (or, with square, made square).</li>
+<li><code>drawRectangle</code> (line 583): the rectangle's sides from its four corners (thing.points, in order round it), each side drawn point to point (so Final shows the points) with steps points o...</li>
 </ul>
 <h2>draw/drawSpirals.js</h2>
 <ul>
@@ -231,37 +220,37 @@
 </ul>
 <h2>draw/drawUtilities.js</h2>
 <ul>
-<li><code>createPrintNodes</code> (line 70): CREATE PRINT NODES</li>
-<li><code>fourPoints</code> (line 92): a 3-point corner as four points, its middle point doubled; the caller's list is left alone.</li>
-<li><code>convertParabPtsToLines</code> (line 99): each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).</li>
-<li><code>drawManyParabs</code> (line 111): draws each parabola of a list (3-point corners have their middle point doubled first).</li>
-<li><code>drawParabs</code> (line 119): draws the stitch lines of each parabola, leaving out the last thing.truncate lines.</li>
-<li><code>displayPoint</code> (line 137): marks a point with a filled circle on the canvas (radius 4, red unless a colour is given); a debugging aid.</li>
-<li><code>drawCircle</code> (line 158): a stroked circle (not filled).</li>
-<li><code>drawNodes</code> (line 210): joins the nodes in order round the ring, the last back to the first: the outline of the shape.</li>
-<li><code>drawManyLines</code> (line 259): PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.</li>
-<li><code>noteFan</code> (line 297): while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).</li>
-<li><code>drawLines</code> (line 307): draws each Line of a list; with close, also joins the last line's end to the first line's start.</li>
-<li><code>drawLinesAround</code> (line 362): PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).</li>
-<li><code>drawLinesWithin</code> (line 403): PURPOSE - Draw many straight line segments between points in an array.</li>
-<li><code>drawALine</code> (line 443): draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped.</li>
-<li><code>drawLine</code> (line 455): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).</li>
-<li><code>strokeLine</code> (line 556): puts one line on the canvas, from pt1 to pt2 in canvas space.</li>
-<li><code>rectangleCornersFromPair</code> (line 576): the four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).</li>
-<li><code>midpoint</code> (line 589): the point half way between a and b.</li>
-<li><code>_m</code> (line 593): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</li>
-<li><code>printCircNum</code> (line 599): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).</li>
-<li><code>printText</code> (line 619): text drawn at pt.</li>
-<li><code>printTitle</code> (line 641): sets the drawing's title (drawState.title).</li>
-<li><code>stitcher</code> (line 649):    returns an array of lines</li>
-<li><code>ptsOnLine</code> (line 675): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.</li>
-<li><code>ptsOnStraightLine</code> (line 684): --- base helper: straight interpolation ---</li>
-<li><code>deflectPoint</code> (line 696): the point distance away from origin in the direction angle (radians).</li>
-<li><code>getPreviousIndex</code> (line 742): the index before i in a ring of length items (0 wraps to the last).</li>
-<li><code>numbersToPoints</code> (line 789): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.</li>
-<li><code>comparePoints</code> (line 826): true when two points are the same to two decimal places.</li>
-<li><code>setPt</code> (line 834): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.</li>
-<li><code>drawPairs</code> (line 846): draw the lines a connector returned (draw/connectors.js).</li>
+<li><code>createPrintNodes</code> (line 71): CREATE PRINT NODES</li>
+<li><code>fourPoints</code> (line 93): a 3-point corner as four points, its middle point doubled; the caller's list is left alone.</li>
+<li><code>convertParabPtsToLines</code> (line 100): each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).</li>
+<li><code>drawManyParabs</code> (line 112): draws each parabola of a list (3-point corners have their middle point doubled first).</li>
+<li><code>drawParabs</code> (line 120): draws the stitch lines of each parabola, leaving out the last thing.truncate lines.</li>
+<li><code>displayPoint</code> (line 138): marks a point with a filled circle on the canvas (radius 4, red unless a colour is given); a debugging aid.</li>
+<li><code>drawCircle</code> (line 159): a stroked circle (not filled).</li>
+<li><code>drawNodes</code> (line 211): joins the nodes in order round the ring, the last back to the first: the outline of the shape.</li>
+<li><code>drawManyLines</code> (line 260): PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.</li>
+<li><code>noteFan</code> (line 298): while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).</li>
+<li><code>drawLines</code> (line 308): draws each Line of a list; with close, also joins the last line's end to the first line's start.</li>
+<li><code>drawLinesAround</code> (line 363): PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).</li>
+<li><code>drawLinesWithin</code> (line 404): PURPOSE - Draw many straight line segments between points in an array.</li>
+<li><code>drawALine</code> (line 444): draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped.</li>
+<li><code>drawLine</code> (line 456): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).</li>
+<li><code>strokeLine</code> (line 557): puts one line on the canvas, from pt1 to pt2 in canvas space.</li>
+<li><code>rectangleCornersFromPair</code> (line 577): the four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).</li>
+<li><code>midpoint</code> (line 590): the point half way between a and b.</li>
+<li><code>_m</code> (line 594): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</li>
+<li><code>printCircNum</code> (line 600): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).</li>
+<li><code>printText</code> (line 620): text drawn at pt.</li>
+<li><code>printTitle</code> (line 642): sets the drawing's title (drawState.title).</li>
+<li><code>stitcher</code> (line 650):    returns an array of lines</li>
+<li><code>ptsOnLine</code> (line 672): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.</li>
+<li><code>ptsOnStraightLine</code> (line 681): --- base helper: straight interpolation ---</li>
+<li><code>deflectPoint</code> (line 693): the point distance away from origin in the direction angle (radians).</li>
+<li><code>getPreviousIndex</code> (line 739): the index before i in a ring of length items (0 wraps to the last).</li>
+<li><code>numbersToPoints</code> (line 786): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.</li>
+<li><code>comparePoints</code> (line 823): true when two points are the same to two decimal places.</li>
+<li><code>setPt</code> (line 831): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.</li>
+<li><code>drawPairs</code> (line 843): draw the lines a connector returned (draw/connectors.js).</li>
 </ul>
 <h2>draw/drawVirtual.js</h2>
 <ul>
@@ -284,10 +273,9 @@
 <h2>draw/fourierCurves.js</h2>
 <ul>
 <li><code>curveLoop</code> (line 49): n points of the chosen curve, centred on 0, 0 and about 1 across.</li>
-<li><code>centreOf</code> (line 62): the mean of the points.</li>
-<li><code>rippled</code> (line 77): the loop with a ripple added, so there is fine detail for a filter to take out or keep.</li>
-<li><code>fitFor</code> (line 104): the scale, offsetX and offsetY that fit the points in a w by h canvas inside a margin, keeping their proportions, with their bounding box centred.</li>
-<li><code>fittedToCanvas</code> (line 121): the points scaled and moved by fitFor.</li>
+<li><code>rippled</code> (line 65): the loop with a ripple added, so there is fine detail for a filter to take out or keep.</li>
+<li><code>fitFor</code> (line 92): the scale, offsetX and offsetY that fit the points in a w by h canvas inside a margin, keeping their proportions, with their bounding box centred.</li>
+<li><code>fittedToCanvas</code> (line 109): the points scaled and moved by fitFor.</li>
 </ul>
 <h2>draw/guideKinds.js</h2>
 <ul>
@@ -323,36 +311,40 @@
 </ul>
 <h2>draw/shapers.js</h2>
 <ul>
-<li><code>moved</code> (line 57): a copy of point p at (x, y).</li>
-<li><code>linePoints</code> (line 64): steps+1 points evenly spaced from a to b, both ends included.</li>
-<li><code>arcPoints</code> (line 77): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).</li>
-<li><code>reversed</code> (line 89): the same points in the opposite order.</li>
-<li><code>part</code> (line 97): the points from index `from` up to, but not including, index `to`.</li>
-<li><code>everyNth</code> (line 103): every nth point, beginning at index `start`.</li>
-<li><code>rotateStart</code> (line 113): treat the points as a closed loop and start it at index k.</li>
-<li><code>translated</code> (line 122): every point moved by dx, dy.</li>
-<li><code>rotated</code> (line 128): every point turned about centre c by deg degrees.</li>
-<li><code>turnedAboutMiddle</code> (line 137): the points turned by deg degrees about their mean (a Line's ends about its middle).</li>
-<li><code>scaled</code> (line 144): every point moved toward or away from centre c by factor k.</li>
-<li><code>mirrored</code> (line 151): every point reflected across the line through a and b.</li>
-<li><code>fourierTerms</code> (line 169): the harmonics of a closed loop of points, by the discrete Fourier transform.</li>
-<li><code>fourierFiltered</code> (line 196): the loop rebuilt from only the harmonics with from &lt;= |f| &lt;= to.</li>
-<li><code>fourierSmoothed</code> (line 221): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.</li>
-<li><code>resampled</code> (line 229): n points spaced evenly by distance along the path the points make (corner to corner, not closed).</li>
-<li><code>simplified</code> (line 259): drop points that change nothing.</li>
-<li><code>markFarthest</code> (line 271): the working part of simplified.</li>
-<li><code>distanceToLine</code> (line 287): how far p is from the line through a and b (from a itself if a and b are the same point).</li>
-<li><code>isInside</code> (line 297): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...</li>
-<li><code>inside</code> (line 311): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</li>
-<li><code>outside</code> (line 317): only the points outside the shape (a hole left in a pattern).</li>
-<li><code>makeRandom</code> (line 324): a small seeded random number generator (mulberry32).</li>
-<li><code>pathTangent</code> (line 338): the unit direction the path is heading at point i, found from the points either side of it (the first and last use their one neighbour).</li>
-<li><code>wavedRadial</code> (line 352): push each point toward or away from the centre c by a sine wave of its place in the array.</li>
-<li><code>wavedAlong</code> (line 367): slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</li>
-<li><code>smoothNoised</code> (line 379): push each point sideways (at right angles to the path) by a smooth wander.</li>
-<li><code>shaken</code> (line 400): move every point in a random direction by a bell-curve (Gaussian) amount, sigma pixels typical.</li>
-<li><code>spacedAtLeast</code> (line 414): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
-<li><code>closePairs</code> (line 426): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
+<li><code>moved</code> (line 61): a copy of point p at (x, y).</li>
+<li><code>movedCorner</code> (line 68): the index of the first point that is not where it was in seen, or -1 if none moved.</li>
+<li><code>centreOfPoints</code> (line 74): the mean of the points; (0, 0) for none.</li>
+<li><code>runLengths</code> (line 82): { upTo, total }: upTo[i] is the distance along the path from the first point to point i, total the whole length, 1 for a path of no length.</li>
+<li><code>pointAlong</code> (line 93): the point the distance want along the path, upTo being runLengths' distances.</li>
+<li><code>linePoints</code> (line 109): steps+1 points evenly spaced from a to b, both ends included.</li>
+<li><code>arcPoints</code> (line 122): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).</li>
+<li><code>reversed</code> (line 134): the same points in the opposite order.</li>
+<li><code>part</code> (line 142): the points from index `from` up to, but not including, index `to`.</li>
+<li><code>everyNth</code> (line 148): every nth point, beginning at index `start`.</li>
+<li><code>rotateStart</code> (line 158): treat the points as a closed loop and start it at index k.</li>
+<li><code>translated</code> (line 167): every point moved by dx, dy.</li>
+<li><code>rotated</code> (line 173): every point turned about centre c by deg degrees.</li>
+<li><code>turnedAboutMiddle</code> (line 182): the points turned by deg degrees about their mean (a Line's ends about its middle).</li>
+<li><code>scaled</code> (line 188): every point moved toward or away from centre c by factor k.</li>
+<li><code>mirrored</code> (line 195): every point reflected across the line through a and b.</li>
+<li><code>fourierTerms</code> (line 213): the harmonics of a closed loop of points, by the discrete Fourier transform.</li>
+<li><code>fourierFiltered</code> (line 240): the loop rebuilt from only the harmonics with from &lt;= |f| &lt;= to.</li>
+<li><code>fourierSmoothed</code> (line 265): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.</li>
+<li><code>resampled</code> (line 273): n points spaced evenly by distance along the path the points make (corner to corner, not closed).</li>
+<li><code>simplified</code> (line 286): drop points that change nothing.</li>
+<li><code>markFarthest</code> (line 298): the working part of simplified.</li>
+<li><code>distanceToLine</code> (line 314): how far p is from the line through a and b (from a itself if a and b are the same point).</li>
+<li><code>isInside</code> (line 324): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...</li>
+<li><code>inside</code> (line 338): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</li>
+<li><code>outside</code> (line 344): only the points outside the shape (a hole left in a pattern).</li>
+<li><code>makeRandom</code> (line 351): a small seeded random number generator (mulberry32).</li>
+<li><code>pathTangent</code> (line 365): the unit direction the path is heading at point i, found from the points either side of it (the first and last use their one neighbour).</li>
+<li><code>wavedRadial</code> (line 379): push each point toward or away from the centre c by a sine wave of its place in the array.</li>
+<li><code>wavedAlong</code> (line 394): slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</li>
+<li><code>smoothNoised</code> (line 406): push each point sideways (at right angles to the path) by a smooth wander.</li>
+<li><code>shaken</code> (line 427): move every point in a random direction by a bell-curve (Gaussian) amount, sigma pixels typical.</li>
+<li><code>spacedAtLeast</code> (line 441): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
+<li><code>closePairs</code> (line 453): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
 </ul>
 <h2>draw/voronoiCells.js</h2>
 <ul>
@@ -807,12 +799,11 @@
 </ul>
 <h2>ui/draw/drawPlace.js</h2>
 <ul>
-<li><code>centreOf</code> (line 35): the middle of the handles.</li>
-<li><code>sizeOf</code> (line 43): how big the object now is, as one number: its own length setting, or else how far its handles spread.</li>
-<li><code>isMidpoint</code> (line 52): true when handle i lies halfway between two other handles.</li>
-<li><code>move</code> (line 60): every handle goes the same way.</li>
-<li><code>resize</code> (line 66): the handles and the lengths grow by `factor` about the handles' middle.</li>
-<li><code>withDrawPlace</code> (line 81): the open object's controls with Move X, Move Y and Scale added where it lacks them; redraw() is called after any change.</li>
+<li><code>sizeOf</code> (line 37): how big the object now is, as one number: its own length setting, or else how far its handles spread.</li>
+<li><code>isMidpoint</code> (line 46): true when handle i lies halfway between two other handles.</li>
+<li><code>move</code> (line 54): every handle goes the same way.</li>
+<li><code>resize</code> (line 60): the handles and the lengths grow by `factor` about the handles' middle.</li>
+<li><code>withDrawPlace</code> (line 75): the open object's controls with Move X, Move Y and Scale added where it lacks them; redraw() is called after any change.</li>
 </ul>
 <h2>ui/draw/drawRunner.js</h2>
 <ul>
@@ -1152,25 +1143,23 @@
 <ul>
 <li><code>armsOf</code> (line 121): -- infrastructure of one layer ([] if none) Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two co...</li>
 <li><code>armPoint</code> (line 136): The point at fraction t along an arm, in canvas space.</li>
-<li><code>nearestOnArm</code> (line 169): -- the point of an arm nearest to (x, y), anywhere along it, not only at its step points.</li>
-<li><code>runLengths</code> (line 201): upTo[i] is the length of the chain of points from the first to point i; total the whole length.</li>
-<li><code>pointAtLength</code> (line 210): interpolate along the polyline by cumulative distance.</li>
-<li><code>layerTransform</code> (line 223): The transform of layer number i of the figure, or null.</li>
-<li><code>nailNumberOf</code> (line 238): the nail number of an anchored point on its arm (the nearest).</li>
-<li><code>fractionAfterStepsChange</code> (line 254): where an anchored point goes when its arm's Steps change (worklist 27), as a fraction of the arm, or null when it stays where it is.</li>
-<li><code>addAnchoredPoint</code> (line 278): keep an arm fraction so the point follows changes to the arm.</li>
-<li><code>addBoxPoint</code> (line 300): a point on a container's box (C-weld).</li>
-<li><code>addEndPoint</code> (line 310): a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38).</li>
-<li><code>wedgeEndAt</code> (line 319): end e of a wedge in figure coordinates (its transform applied), or null.</li>
-<li><code>addHandlePoint</code> (line 325): tie a persistent point number to a layer handle.</li>
-<li><code>deletePoint</code> (line 343): Removes the point.</li>
-<li><code>magicDivisions</code> (line 382): the object's divisions setting, or 1 for none.</li>
-<li><code>syncMagicPoints</code> (line 391): makes the layer's magic points match its divisions setting.</li>
-<li><code>syncBoxMagic</code> (line 419): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).</li>
-<li><code>magicSpot</code> (line 440): where a magic point is now, in canvas space, or null if its side is gone.</li>
-<li><code>refreshPoints</code> (line 449): recompute anchored point positions after a layer or transform changes.</li>
-<li><code>lostWeldSentence</code> (line 551): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</li>
-<li><code>drawFigurePoints</code> (line 576): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).</li>
+<li><code>nearestOnArm</code> (line 170): -- the point of an arm nearest to (x, y), anywhere along it, not only at its step points.</li>
+<li><code>layerTransform</code> (line 195): The transform of layer number i of the figure, or null.</li>
+<li><code>nailNumberOf</code> (line 210): the nail number of an anchored point on its arm (the nearest).</li>
+<li><code>fractionAfterStepsChange</code> (line 226): where an anchored point goes when its arm's Steps change (worklist 27), as a fraction of the arm, or null when it stays where it is.</li>
+<li><code>addAnchoredPoint</code> (line 250): keep an arm fraction so the point follows changes to the arm.</li>
+<li><code>addBoxPoint</code> (line 272): a point on a container's box (C-weld).</li>
+<li><code>addEndPoint</code> (line 282): a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38).</li>
+<li><code>wedgeEndAt</code> (line 291): end e of a wedge in figure coordinates (its transform applied), or null.</li>
+<li><code>addHandlePoint</code> (line 297): tie a persistent point number to a layer handle.</li>
+<li><code>deletePoint</code> (line 315): Removes the point.</li>
+<li><code>magicDivisions</code> (line 354): the object's divisions setting, or 1 for none.</li>
+<li><code>syncMagicPoints</code> (line 363): makes the layer's magic points match its divisions setting.</li>
+<li><code>syncBoxMagic</code> (line 391): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).</li>
+<li><code>magicSpot</code> (line 412): where a magic point is now, in canvas space, or null if its side is gone.</li>
+<li><code>refreshPoints</code> (line 421): recompute anchored point positions after a layer or transform changes.</li>
+<li><code>lostWeldSentence</code> (line 523): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</li>
+<li><code>drawFigurePoints</code> (line 548): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).</li>
 </ul>
 <h2>ui/figures/figurePrepare.js</h2>
 <ul>
@@ -1261,12 +1250,11 @@
 </ul>
 <h2>ui/figures/figureWedges.js</h2>
 <ul>
-<li><code>thingOf</code> (line 47): the drawn settings of a wedge object: a Regular Polygon keeps them in elements.element, the other two in elements.thing.</li>
-<li><code>makeWedges</code> (line 55): the wedge layers for the Circular Parabola, Inverse Star or Regular Polygon at layer index: one sealed container per node.</li>
-<li><code>appendWedges</code> (line 96): adds the wedge layers on top of the drawing order, all within the caller's one undo step.</li>
-<li><code>wedgeSet</code> (line 110): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.</li>
-<li><code>guidesFollowing</code> (line 125): the guide layers that move, turn and size with the layers `members`: a bisector guide follows its wedge family (layer.follows, the family's group) when every...</li>
-<li><code>withFamilyOfGuide</code> (line 139): `members`, and, for each guide among them that follows a wedge family, that family's wedges (Barry, 23 December, item 92: moving the bisectors alone had left...</li>
+<li><code>makeWedges</code> (line 48): the wedge layers for the Circular Parabola, Inverse Star or Regular Polygon at layer index: one sealed container per node.</li>
+<li><code>appendWedges</code> (line 89): adds the wedge layers on top of the drawing order, all within the caller's one undo step.</li>
+<li><code>wedgeSet</code> (line 103): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.</li>
+<li><code>guidesFollowing</code> (line 118): the guide layers that move, turn and size with the layers `members`: a bisector guide follows its wedge family (layer.follows, the family's group) when every...</li>
+<li><code>withFamilyOfGuide</code> (line 132): `members`, and, for each guide among them that follows a wedge family, that family's wedges (Barry, 23 December, item 92: moving the bisectors alone had left...</li>
 </ul>
 <h2>ui/figures/figureWeldMarks.js</h2>
 <ul>

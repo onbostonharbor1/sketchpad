@@ -30,7 +30,7 @@ export const WEDGE_SETTINGS = ["apart", "rigid", "slide", "apartCentre"];
 
 /* thingOf(instance): the drawn settings: a Regular Polygon keeps them in elements.element, the others in
    elements.thing. */
-function thingOf(instance) {
+export function thingOf(instance) {
   return instance.elements.element || instance.elements.thing;
 } // end thingOf
 

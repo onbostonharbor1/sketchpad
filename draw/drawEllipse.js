@@ -5,10 +5,9 @@
    createNodes (draw/createNodes.js) puts the ring of nodes; renderPattern stitches them, with the
    taper and arm-extension rules of the older In Ellipse and In Varied Ellipse. arcPoints and
    arcCurvature give the points of a circular arc between two points, the first from a fraction of
-   the radius and the second from a bend number; pointAtArcLength finds the point at a given
-   distance along a table of cumulative lengths.
+   the radius and the second from a bend number.
 
-   Exports: drawInCircle, drawInEllipse, pointAtArcLength, arcPoints, arcCurvature.
+   Exports: drawInCircle, drawInEllipse, arcPoints, arcCurvature.
 */
 
 import { START_END, FULL, START_TAPER, END_TAPER } from "/classes/ellipseClass.js";
@@ -199,34 +198,6 @@ export function drawInEllipse(thing) {
     let nodes = createNodes(thing);
     renderPattern(thing, nodes);
 } // end drawInEllipse
-
-/* ------------------------------------------------------------
-   pointAtArcLength()
-   Given cumulative arc-lengths (S) and corresponding points (X),
-   returns the interpolated point at the specified arc length.
-   ------------------------------------------------------------ */
-export function pointAtArcLength(targetLength, maxSamples, cumulativeLengths, pointArray) {
-    let lowIndex = 1;
-    let highIndex = maxSamples;
-    while (lowIndex < highIndex) {
-        const midIndex = (lowIndex + highIndex) >>> 1;
-        if (cumulativeLengths[midIndex] < targetLength) lowIndex = midIndex + 1;
-        else highIndex = midIndex;
-    }
-    const k = lowIndex;
-    const prevLength = cumulativeLengths[k - 1];
-    const nextLength = cumulativeLengths[k];
-    const prevPoint  = pointArray[k - 1];
-    const nextPoint  = pointArray[k];
-    const t = (targetLength - prevLength) / Math.max(1e-9, nextLength - prevLength);
-
-    return {
-        x: prevPoint.x + t * (nextPoint.x - prevPoint.x),
-        y: prevPoint.y + t * (nextPoint.y - prevPoint.y)
-    };
-} // end pointAtArcLength
-
-
 
 /**
  * ====================================================================

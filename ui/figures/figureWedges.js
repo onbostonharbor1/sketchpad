@@ -37,16 +37,9 @@ import { createEmptyFigure, MAX_DEPTH, WEDGE_OBJECTS } from "./figureModel.js";
 import { newTransform } from "/draw/drawTransform.js";
 import { containerStub } from "./figureContainers.js";
 import { createNodes } from "/draw/createNodes.js";
-import { wedgeEnds } from "/draw/drawWedges.js";
+import { wedgeEnds, thingOf } from "/draw/drawWedges.js";
 
 export { WEDGE_OBJECTS };
-
-
-/* thingOf(instance): the drawn settings of a wedge object: a Regular Polygon keeps them in elements.element, the
-   other two in elements.thing. */
-function thingOf(instance) {
-  return instance.id === "regularPolygon" ? instance.elements.element : instance.elements.thing;
-} // end thingOf
 
 
 /* makeWedges: the wedge layers for the Circular Parabola, Inverse Star or Regular Polygon at layer index: one sealed

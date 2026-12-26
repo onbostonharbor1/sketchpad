@@ -17,8 +17,7 @@ PIPELINE:
 ====================================================================
 */
 import { toRadians } from "/draw/drawUtilities.js";
-import { pointAtArcLength } from "/draw/drawEllipse.js";
-import { makeRandom } from "/draw/shapers.js";
+import { makeRandom, pointAlong } from "/draw/shapers.js";
 
 // The seed used when an object has no jitterSeed (an older saved figure).
 const DEFAULT_JITTER_SEED = 1;
@@ -86,7 +85,7 @@ export function createNodes(thing) {
         const targetLength = t * totalArcLength;
 
         // Get the "perfect" point from the arc-length map
-        let pt = pointAtArcLength(targetLength, samples, cumulativeLengths, samplePoints);
+        let pt = pointAlong(samplePoints, cumulativeLengths, targetLength);
 
         // --- STEP 3: Apply Jitter ---
         if (jitter > 0) {

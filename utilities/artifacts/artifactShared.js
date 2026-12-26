@@ -28,11 +28,11 @@
      MARKER_HALF
      drawAttachMarker(pt, color)
      scaleAboutCentre(points, factor)
-     centreOf(points)
      lerpPoint(a, b, t)
    ============================================================ */
 
 import { drawLine } from "/draw/drawUtilities.js";
+import { centreOfPoints } from "/draw/shapers.js";
 import { drawState } from "/draw/drawState.js";
 
 export const TEMPLATE_COLOR = "#2f7fb5";   // a quiet blue, so a template reads as "not stitching"
@@ -55,19 +55,12 @@ export function drawAttachMarker(pt, color) {
 } // end drawAttachMarker
 
 
-/* centreOf: the average of a list of points. */
-export function centreOf(points) {
-  const sum = points.reduce((s, p) => ({ x: s.x + p.x, y: s.y + p.y }), { x: 0, y: 0 });
-  return { x: sum.x / points.length, y: sum.y / points.length };
-} // end centreOf
-
-
 /* scaleAboutCentre: moves every point towards or away from the
    points' centre by factor (2 doubles the size). Changes the points in
    place, because the handle dragger (ui/interactor.js) holds on to
    this very array. */
 export function scaleAboutCentre(points, factor) {
-  const c = centreOf(points);
+  const c = centreOfPoints(points);
   for (const p of points) {
     p.x = c.x + (p.x - c.x) * factor;
     p.y = c.y + (p.y - c.y) * factor;

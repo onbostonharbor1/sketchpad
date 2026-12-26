@@ -23,6 +23,8 @@
      withDrawPlace(tabState, redraw)   the info to build the controls from
    ============================================================ */
 
+import { centreOfPoints } from "/draw/shapers.js";
+
 const LENGTHS = ["radius", "size", "ellipseLength", "ellipseHeight"];   // params that are lengths on the canvas
 
 
@@ -31,19 +33,11 @@ const LENGTHS = ["radius", "size", "ellipseLength", "ellipseHeight"];   // param
 const FIXED_SIZE = ["regularPursuit"];
 
 
-/* centreOf: the middle of the handles. */
-function centreOf(points) {
-  let x = 0, y = 0;
-  for (const p of points) { x += p.x; y += p.y; }
-  return { x: x / points.length, y: y / points.length };
-} // end centreOf
-
-
 /* sizeOf: how big the object now is, as one number: its own length setting, or else how far its handles spread. */
 function sizeOf(params) {
   for (const key of LENGTHS) if (params[key] > 0) return params[key];
   if (params.ellipse?.a > 0) return params.ellipse.a;
-  const c = centreOf(params.points);
+  const c = centreOfPoints(params.points);
   return Math.max(...params.points.map((p) => Math.hypot(p.x - c.x, p.y - c.y)));
 } // end sizeOf
 
@@ -64,7 +58,7 @@ function move(params, dx, dy) {
 
 /* resize: the handles and the lengths grow by `factor` about the handles' middle. */
 function resize(params, factor) {
-  const c = centreOf(params.points);
+  const c = centreOfPoints(params.points);
   const held = params.points.map((p, i) => isMidpoint(params.points, i));
   params.points.forEach((p, i) => {
     if (held[i]) return;
@@ -82,12 +76,12 @@ export function withDrawPlace(tabState, redraw) {
   const object = tabState.drawRegistry;
   const params = object.params;
   if (!params.points?.length) return tabState;
-  if (!tabState.place) tabState.place = { ...centreOf(params.points), size: sizeOf(params) };
+  if (!tabState.place) tabState.place = { ...centreOfPoints(params.points), size: sizeOf(params) };
   const start = tabState.place;
 
   const now = {
-    translateX: () => centreOf(params.points).x - start.x,
-    translateY: () => centreOf(params.points).y - start.y,
+    translateX: () => centreOfPoints(params.points).x - start.x,
+    translateY: () => centreOfPoints(params.points).y - start.y,
     scale:      () => "zoom" in params ? params.zoom * 100 : start.size > 0 ? sizeOf(params) / start.size * 100 : 100
   };
   const added = Object.keys(now).filter((key) => !(key in params) && !(key === "scale" && FIXED_SIZE.includes(object.id)));

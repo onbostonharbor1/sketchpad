@@ -56,6 +56,7 @@ drawManyLines(s) / drawLinesAround / drawLinesWithin
 import { Point, Line } from "/classes/classes.js";
 import { drawState, checkClock } from "./drawState.js";
 import { drawParab }   from "/draw/drawRegular.js";
+import { pairwise }    from "/draw/connectors.js";
 import { createNodes } from "/draw/createNodes.js";
 import { mapPoint, noteBounds, linearOf } from "./drawTransform.js";
 
@@ -650,11 +651,7 @@ function stitcher(arm1, arm2) {
   if (arm1.length > arm2.length) {
     [arm1, arm2] = [arm2, arm1];
   }
-  const lines = [];
-  for (let i = 0; i < arm1.length; i++) {
-    lines.push(new Line(arm1[i], arm2[i]));
-  }
-  return lines;
+  return pairwise(arm1, arm2).map(([a, b]) => new Line(a, b));
 } // end stitcher
 
 /**

@@ -46,7 +46,8 @@
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine } from "/draw/drawUtilities.js";
 import { fourierFiltered } from "/draw/shapers.js";
-import { CURVE_CHOICES, curveLoop, rippled, centreOf, fittedToCanvas } from "/draw/fourierCurves.js";
+import { CURVE_CHOICES, curveLoop, rippled, fittedToCanvas } from "/draw/fourierCurves.js";
+import { centreOfPoints } from "/draw/shapers.js";
 
 const LOW = "low";
 const HIGH = "high";
@@ -93,7 +94,7 @@ function update(params) {
     filtered = fourierFiltered(loop, 0, s.to);
   }
   if (s.kind !== LOW) {
-    const c = centreOf(loop);
+    const c = centreOfPoints(loop);
     filtered = filtered.map((p) => ({ ...p, x: p.x + c.x, y: p.y + c.y }));
   }
 

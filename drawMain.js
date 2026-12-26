@@ -13,7 +13,6 @@ import "./classes/classes.js";
 import "./classes/curveStitchClass.js";
 import "./classes/ellipseClass.js";
 import "./classes/linkedCircles.js";
-import "./classes/overlayClass.js";
 import "./classes/radiate.js";
 
 // === Drawing utilities ===

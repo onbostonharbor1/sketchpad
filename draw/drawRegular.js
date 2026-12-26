@@ -17,10 +17,6 @@ createParabs(thing, arms1, arms2)
 - High-level wrapper for the stitcher; iterates through two sets of
   arms to build a collection of parabolas.
 
-drawManyParabs(thing, parabs)
-- Iterates through an array of pre-stitched parabolas and renders
-  each one using the current style settings.
-
 drawParab(thing, pts)
 - The workhorse for single parabolas. It constructs two arms from
   input points, applies optional line transforms (like flexing),
@@ -56,7 +52,7 @@ drawRegularPolygonTouch(thing)
 
 
 import { CurveStitch } from "/classes/curveStitchClass.js";
-import { noteArm, lineArm } from "/draw/infrastructure.js";
+import { noteArm, lineArm, trimmedRange } from "/draw/infrastructure.js";
 import { createNodes } from "/draw/createNodes.js";
 import { Line, Point } from "../classes/classes.js";
 import {  drawLines, drawParabs, drawNodes,
@@ -112,11 +108,6 @@ function createParabs(thing, arms1, arms2) {
   }
   return parabs;
 } // end createParabs
-
-/* drawManyParabs: draws each stitched parabola of a list. */
-function drawManyParabs(thing, parabs) {
-  parabs.forEach((parab) => drawParab(thing, parab));
-} // end drawManyParabs
 
 /* drawAParab: stitches the corner made by two lines (line1 start to end, then line2) and draws it. */
 function drawAParab(thing, line1, line2) {
@@ -536,7 +527,6 @@ function drawRegularPolygonTouch(thing) {
      drawRectangle     the four corners drawn as its sides, with steps points on each
      fitRectangle      after a corner is dragged (or the Square box is ticked), works
                        out the other corners so the shape stays a rectangle
-     movedCorner       which corner was dragged since the last update
    Sides are named side1..side4 (createArms first = 1): saved welds refer to them.
    ============================================================ */
 
@@ -561,12 +551,6 @@ function rectangleRest(anchor, moved, anchorIndex, angle) {
   return [{ x: anchor.x + alongFirst * first.x,   y: anchor.y + alongFirst * first.y },
           { x: anchor.x + alongSecond * second.x, y: anchor.y + alongSecond * second.y }];
 } // end rectangleRest
-
-/* movedCorner: the index of the first corner of points that is not where it was in seen, or -1 if none
-   moved. A drag moves one corner, so this is the corner that was dragged. */
-function movedCorner(points, seen) {
-  return points.findIndex((q, i) => Math.abs(q.x - seen[i].x) > 1e-9 || Math.abs(q.y - seen[i].y) > 1e-9);
-} // end movedCorner
 
 /* squareCorner: where the second corner goes to make the rectangle from corner a to corner b, at angle
    degrees, a square: both sides as long as the longer one, each still on its own side of a. */
@@ -607,7 +591,6 @@ function drawRectangle(thing) {
 export {
     drawRectangle,
     fitRectangle,
-    movedCorner,
     drawAParab,
     drawCircularParabola, circularParabolaCopies,
     circularParabolaLines,
@@ -615,7 +598,6 @@ export {
     armOfPoints,
     drawInnerStar,
     drawInverseStar,
-    drawManyParabs,
     drawParab,
     drawRegularPolygon,
     regularPolygonParabolas, regularPolygonPieces,
@@ -625,27 +607,5 @@ export {
     drawRegularPolygonTouch,
     createLinesFromNodesMiddle,
     createLinesFromNodesOuter,
-    createArms,
-    trimmedRange
+    createArms
 };
-
-/* ============================================================
-   trimmedRange(steps, truncate, shorten)
-   ------------------------------------------------------------
-   The same clamp changeLine() applies, but returning the index window
-   { from, to } instead of a cut-down array. Used for an object's lines
-   methods (Phase 7d) that need the trimmed range of an arm without
-   building its points: candidates are t = i/steps for i = from..to,
-   matching Parabola's own lines.
-   ============================================================ */
-function trimmedRange(steps, truncate, shorten) {
-  truncate = Number(truncate) || 0;
-  shorten  = Number(shorten)  || 0;
-  const available = Math.max(0, (steps + 1) - 2);
-  if (truncate + shorten > available) {
-    const ratio = available / (truncate + shorten);
-    truncate = Math.floor(truncate * ratio);
-    shorten  = Math.floor(shorten * ratio);
-  }
-  return { from: shorten, to: steps - truncate };
-} // end trimmedRange

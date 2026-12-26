@@ -10,7 +10,7 @@
 
 import { StringThing } from "/classes/classes.js";
 import { ringDraw }    from "/draw/ringShared.js";
-import { rotated }     from "/draw/shapers.js";
+import { rotated, movedCorner } from "/draw/shapers.js";
 
 /* pointsWithCorners(corners, n): about n points round the closed outline, and every corner among them (19 December:
    alongCorners could step over a corner, so the drawn outline cut past the handles). Each side gets its corner, then
@@ -31,14 +31,6 @@ function pointsWithCorners(corners, n) {
   });
   return out;
 } // end pointsWithCorners
-
-/* movedCorner(points, seen): the index of the first corner that differs from its place in seen, or -1. */
-function movedCorner(points, seen) {
-  for (let i = 0; i < points.length && i < seen.length; i++) {
-    if (Math.abs(points[i].x - seen[i].x) > 1e-9 || Math.abs(points[i].y - seen[i].y) > 1e-9) return i;
-  }
-  return -1;
-} // end movedCorner
 
 /* applySliders(p, state): Rotate, Scale, Move X and Move Y (19 December). Rotate and Scale act about the centre
    of the corners (their mean); Move X and Move Y move every corner. Each slider moves the corners by the change since its
