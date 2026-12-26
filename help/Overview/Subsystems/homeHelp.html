@@ -8,45 +8,47 @@
 </head>
 <body>
 
-<h1>Home Help: Design, Reflections, Build Documents, Tutorials</h1>
+<h1>Home Help: a browser tab</h1>
 
-<p class="note">Written 5 November 2026. Code: <code>ui/home/homeHelp.js</code>, <code>node/homeListRequests.mjs</code>
-(<code>listHelpTopics</code>), <code>node/copyBuildDocs.mjs</code>.</p>
+<p class="note">Rewritten 25 December 2026. Code: <code>help/browser.html</code>, <code>ui/helpBrowser.js</code>,
+<code>ui/home/homeNav.js</code>, <code>node/homeListRequests.mjs</code> (<code>listHelpTopics</code>),
+<code>node/copyBuildDocs.mjs</code>.</p>
 
-<p>Home &gt; <b>Help</b> is a notes and information viewer laid out like the Help browser: a contents tree on the left
-(jsTree) and the chosen page on the right.</p>
+<p>Home &gt; <b>Help</b> is not a view of the app any more. Its subtab calls <code>window.open("/help/browser.html")</code>
+at once in the click, so a pop-up blocker lets it through, and the page opens in a browser tab named sketchpadHelp: a
+contents tree (jsTree) on the left and the chosen page in a frame on the right. Above the frame a link opens the page in a
+tab of its own. The page chosen is kept in the address (<code>#path</code>), so a reload (F5) opens the same page.</p>
 
 <table>
 <tr><th>Group</th><th>Folder</th><th>Listed</th><th>Changed by</th></tr>
-<tr><td>Design</td><td><code>help/Overview</code></td><td>by subfolder</td><td>Edit, here or in the Help browser</td></tr>
-<tr><td>Reflections</td><td><code>help/Reflections</code></td><td>by title, A to Z</td><td>New reflection and Edit, here</td></tr>
-<tr><td>Build Documents</td><td><code>help/BuildDocs</code></td><td>A to Z</td><td><code>npm run help:builddocs</code> (never by hand)</td></tr>
-<tr><td>Tutorials</td><td><code>help/Tutorials</code></td><td>in order (titles start with the tutorial number)</td><td>Edit, here or in the Help browser</td></tr>
+<tr><td>Tutorials</td><td><code>help/Tutorials</code></td><td>in order (titles start with the tutorial number)</td><td>Edit in VS Code</td></tr>
+<tr><td>Design</td><td><code>help/Overview</code></td><td>by subfolder</td><td>Edit in VS Code</td></tr>
+<tr><td>Reflections</td><td><code>help/Reflections</code></td><td>by title, A to Z</td><td>New reflection and Edit in VS Code</td></tr>
+<tr><td>Build Documents</td><td><code>help/BuildDocs</code></td><td>A to Z</td><td><code>npm run help:builddocs</code> (never by hand); Edit opens the docs/ file</td></tr>
+<tr><td>docs</td><td><code>docs/*.md</code></td><td>A to Z, by first heading</td><td>Edit in VS Code</td></tr>
 </table>
 
-<h2>Reflections</h2>
+<h2>Reflections and editing</h2>
 <p><b>New reflection...</b> asks for a title, makes a file name from it (letters, digits and spaces kept, spaces as
-underscores), writes <code>help/Reflections/&lt;name&gt;.html</code> with the title as its <code>&lt;title&gt;</code>
-through <code>writeHelpFile</code>, and opens the help editor (TinyMCE, <code>ui/helpEditor.js</code>, loaded only then).
-The title is what the tree shows. <b>Edit</b> opens the chosen page in the same editor: a reflection, a Design page or a
-tutorial (since 28 November 2026). Closing the editor's window shows the page as saved. For a Build Document Edit is
-greyed: it is a copy that <code>npm run help:builddocs</code> overwrites, and the greyed button's tooltip names the
-docs/ file to edit instead (<code>setEditButton</code>).</p>
-<p>Each page's full title is its tooltip (<code>topicNode</code>), since the tree is narrow and long titles are cut off.
-The tree never scrolls sideways: choosing a long title used to slide it left, hiding the arrows and folder icons.</p>
-<p>Notes (Home &gt; Notes, <code>ui/home/homeNotes.js</code>) uses the same editor: the notes are
-<code>help/Notes/notes.html</code>, shown formatted, with one button, Edit. They live under help/ because
-<code>writeHelpFile</code> writes only there.</p>
+underscores), writes <code>help/Reflections/&lt;name&gt;.html</code> through <code>writeHelpFile</code> and opens it in VS Code
+(the <code>openInEditor</code> request). <b>Edit in VS Code</b> opens the chosen page's file there. The page has no
+TinyMCE: that editor (<code>ui/helpEditor.js</code>) runs in the app's overlay and still serves the Help menu items and
+Notes. Vite ignores changes under <code>help/</code>, so a new topic shows after a reload.</p>
+
+<h2>Markdown</h2>
+<p>The docs group lists the Markdown files themselves. Vite serves them as <code>text/markdown</code>; how they show in the
+frame depends on a Markdown reader in the browser.</p>
 
 <h2>Build Documents</h2>
 <p><code>node/copyBuildDocs.mjs</code> empties <code>help/BuildDocs</code> and fills it from <code>docs/</code>: each
-Markdown file becomes an HTML page (a browser shows Markdown as plain text), converted by a small converter that knows
-headings, paragraphs, lists, tables, fenced code, quotes and the inline marks; each PDF gets a page that shows it from
-<code>docs/</code> in a frame (not copied). Run it after the docs change.</p>
+Markdown file becomes an HTML page, converted by a small converter that knows headings, paragraphs, lists, tables, fenced
+code, quotes and the inline marks; each PDF gets a page that shows it from <code>docs/</code> in a frame (not copied).
+Run it after the docs change.</p>
 
 <h2>The lists</h2>
-<p><code>listHelpTopics { folder }</code> returns every .html under one of the four folders with its title and subfolder,
-so a new reflection appears at once. (Four folders now: Overview, Reflections, BuildDocs and Tutorials.)</p>
+<p><code>listHelpTopics { folder }</code> returns every .html under Overview, Reflections, BuildDocs or Tutorials with its
+title and subfolder; the folder "docs" returns the .md files of docs/ (path <code>/docs/NAME.md</code>, title from the
+first heading).</p>
 
 </body>
 </html>

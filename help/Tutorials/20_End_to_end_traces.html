@@ -29,8 +29,7 @@ at each stop.</p>
 <h2>20.1 Opening the app</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>main.js, ui/errorReport.js, draw/drawState.js, drawRegistry/drawRegistry.js, ui/registryCheck.js, ui/setUI.js, ui/home/home.js, ui/home/homeManifest.js, node/libraryIndex.mjs.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Imports run in order (1.3); the registry is checked; <code>onDomContentLoaded</code> starts menus, overlays and layers and wires the
-tabs; setUI(START_APP) applies the Home theme and starts Home with init(false); Home builds its subtabs and caption, shows the
-alert bar if needed, and asks for listHomeItems; the service reads the folders; Home groups by status and categories.js draws the
+tabs; setUI(START_APP) applies the Home theme and starts Home with init(false); Home builds its subtabs and caption and asks for listHomeItems; the service reads the folders; Home groups by status and categories.js draws the
 frames.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoints: <code>onDomContentLoaded</code>, <code>initHomeTab</code>, <code>loadHomeManifest_async</code>, <code>renderCategories</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Time each step with Record timings.</p></div>
@@ -57,9 +56,9 @@ Script history asks the service for VS Code's saved versions and shows them with
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Run an older version and compare it with the current one.</p></div>
 
 <h2>20.5 An error, from where it happens to the ticked log line</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Any drawing code, the nearest choke point, ui/errorReport.js, node/logAndEditorRequests.mjs (<code>appendErrorLog</code>), ui/errorChecklist.js, ui/home/homeErrors.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Any drawing code, the nearest choke point, ui/errorReport.js, node/logAndEditorRequests.mjs (<code>appendErrorLog</code>), ui/errorChecklist.js.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>An error is thrown in a drawing; it rises to the choke point, which calls reportError; the bar shows it; appendErrorLog
-writes the line; Tick writes Acknowledged; Home &gt; Errors reads every log and leaves it out.</p></div>
+writes the line; Tick (a checkbox) writes Acknowledged; at the next start-up showEarlierProblems reads every log and leaves it out.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoints: <code>reportError</code>, <code>writeToLog</code>, <code>acknowledge</code>, <code>errorStates</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Purge it and read the log.</p></div>
 

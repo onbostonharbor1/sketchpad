@@ -4,11 +4,11 @@ Updated 20 December 2026 for Build 505 on chatgpt/sketchpad-improvements. Sectio
 
 Sketchpad is for two things. One is a printable point template for pounding nails into wood, to make curve-stitch work. The
 other is a place to sketch: to try designs by changing how objects are drawn and how they relate to each other. The manual
-covers both. The in-app Help (Home > Help) has the Tutorials, which go deeper into how the program works inside.
+covers both. Help (Home > Help, which opens a browser tab) has the Tutorials, which go deeper into how the program works inside.
 
 ## Builds 503–505
 
-In Figures Commands, check Add to Catalog and save. Open Catalog and find the drawing under its original category. Clear the check and save to return it to Categories and the insertion list. Recent keeps the six most recently opened distinct items in each of Figures Categories, Draw and Gallery Scripts in this browser. Compare Figures lets you adjust opacity and swap two drawings without editing either.
+In Figures Commands, check Add to Catalog and save. Open Catalog and find the drawing under its original category. Clear the check and save to return it to Categories and the insertion list. Compare Figures lets you adjust opacity and swap two drawings without editing either.
 
 Break apart a Circular Parabola or Multi to get one sealed container per sector per copy. Move or rotate a single wedge. Points, width, colour and scale affect all surviving wedges from that breakup. Scaling uses the original centre, including for wedges you have moved. The angle and curved rim stay fixed.
 
@@ -18,7 +18,7 @@ Open Utilities > Tools > Stuff > Control Macro Defaults. Choose a macro, edit it
 
 ## Workspace changes on 20 December
 
-- Filter a category by name. Pause over a picture for about 400 ms to see its name and a larger image. Utilities > Settings > Drawing > Thumbnail preview size controls this view. Reset restores 300 px. The grid has its own size. A 200 px source can look soft when enlarged.
+- Pause over a picture for about 400 ms to see its name and a larger image. Utilities > Settings > Drawing > Thumbnail preview size controls this view. Reset restores 300 px. The grid has its own size. A 200 px source can look soft when enlarged.
 - Click a slider's number for direct entry. The controls stay visible. Use + and − to zoom, Pan to drag the view and Fit to reset it. These controls leave geometry and the Snagit image unchanged.
 - In Figures click » for layer names, group and visibility information. Select a layer with Enter. The document controls offer Save, Undo, Redo, Copy and Nails. An asterisk on Save means the document has changes.
 - Ctrl+S inside a container saves the enclosing document. Leave the container before resetting or archiving the document. In Utilities > Templates, Edit on one of your saved templates opens it in a subtab of Utilities ("T name ×"), with the editing of Figures; Edit on a built-in template opens a new figure in Figures.
@@ -95,14 +95,13 @@ Home opens first. Its subtabs:
 - **Categories**: a frame for each status, with the items that have it. Click an item to run a script or show a picture
   here, or, for a built-in Draw object, to open it in Draw.
 - **Results**: appears once you have chosen something; shows it.
-- **Errors**: every error from the logs that you have not ticked (section 10).
+- (The Errors subtab is gone: errors show in the red error bar, section 10.)
 - **Checklist**: Home > To Do, the list of things to check by hand. Each line has a box; a line with a **?** at its end opens its entry in the Checking guide below it (kept open until you close it). Show all, Purge ticked, and Add item
   are at the top: type what you saw in the box and press Add item.
-- **Help**: Design (the Overview), Reflections (your own topics; New reflection and Edit), Build Documents (the files in
-  `docs/`), and the Tutorials.
+- **Help**: opens a browser tab with the Tutorials, Design (the Overview), Reflections (your own topics; New reflection and Edit in VS Code), Build Documents and the Markdown files of `docs/`. Reload the tab (F5) to list new topics.
 - **Notes**: the Notes page, shown formatted; Edit changes it.
 
-A bar at the top of Home lists a few problems (the number is a setting).
+Home has no problem bar: problems, and errors you have not ticked, show in the red error bar.
 
 ## 5. Draw
 
@@ -124,7 +123,7 @@ You can have several objects open; each keeps its place when you switch tabs and
   nudge it 1 pixel, or 10 with Shift. The Rectangle has a handle on each of its four corners; dragging one keeps it a
   rectangle (the opposite corner stays put). Rotation turns it; Square makes the sides equal; Rectangular unticked lets a
   corner move alone.
-- **Undo**: Ctrl+Z and Ctrl+Y undo and redo changes in Draw.
+- **No undo in Draw**: use Reset Parameters to go back to the object's own values. Figures and scripts have Ctrl+Z and Ctrl+Y, and every script panel ends with a Reset button.
 - A drawing that runs longer than the **Drawing time limit** (2 seconds by default) is stopped, with "Drawing stopped" in
   the error bar. What it had drawn stays.
 
@@ -132,7 +131,7 @@ You can have several objects open; each keeps its place when you switch tabs and
 
 | Item | What it does |
 |---|---|
-| Help, Show Script, Notes | The help page for Draw; the object's own file; its notes. |
+| Help, Open in VS Code, Notes | The help page for Draw; opens the object's own file in VS Code; its notes. |
 | Edit Manifest | Change the object's title or status. OK saves it; the object's card shows the new title. |
 | Duplicate | A second copy of the object, as a new subtab. |
 | Reset Parameters | Puts every control back to the object's own values. |
@@ -147,7 +146,6 @@ You can have several objects open; each keeps its place when you switch tabs and
 Press **Commands** at the top of the left column. The Draw panel holds:
 
 - **Add to Experiment** / **Remove from Experiment**: moves the object to the Experiment subtab, out of Figures' Insert, or back.
-- **Save as PNG**: the drawing as a picture.
 - **Save as Pattern**: the drawing as a script, in the Patterns category with the same name as the object's Draw category.
 - **Save as Secondary**: saves the current control values as a variation of this object, with a picture. Greyed when a
   secondary is already open.
@@ -341,7 +339,7 @@ Templates are also managed in **Utilities > Templates** (section 9.3).
 
 **Patterns** holds saved pattern scripts, one category frame for each folder. Click one to run it on the canvas, with its
 category's thumbnails beside it and **Prev** and **Next** in the caption (they wrap round). The caption menu has Help, Show
-Script, Notes, Create Thumbnail, Edit Manifest and Archive.
+Script, Notes, Edit Manifest and Archive.
 
 Every Draw category has a Patterns folder of the same name; Save as Pattern puts a drawing in the matching one.
 
@@ -400,7 +398,7 @@ Values are kept in `utilities/settings.json`.
 | Figures: reaching and grabbing | Right-click weld reach (40 px); click slop; how near a press must be to grab a handle, the centroid or a corner square; arrow-key steps; points per Shift+arrow when sliding a weld; new layer offset; how long crossing marks are checked. |
 | Undo | Steps kept (50); the pause that separates two steps (1.5 s). |
 | Nail image | Picture size (4000 px), margin, crosshair size. |
-| Lists and Home | Rows of pictures in a card; problems listed in the Home bar and in the error bar (5 each). |
+| Lists and Home | Rows of pictures in a card; errors listed in the error bar (5). |
 | Sweep and Animate | Sweep picture size; Animate's starting rate. |
 | Housekeeping | **Keep logs for** (days; empty keeps all); Record timings from the start. |
 
@@ -423,8 +421,7 @@ timings. Use Rebuild & Validate after adding files by hand.
 When something fails (a drawing, opening a file, switching a tab), Sketchpad shows a red **error bar** on every tab, and
 writes the error to a log, `utilities/logfiles/errors_<date>.txt`. The bar lists the different errors, up to a setting.
 
-- Each error stays until you **Tick** it (or **Tick all**).
-- **Home > Errors** lists every error you have not ticked, with **Show all** and **Purge ticked**.
+- Each error has a **Tick** checkbox (and the bar has **Tick all**); it stays until ticked. Errors you have not ticked, and the problems the last manifest check found, are in the bar again at the next start-up. The bar is the one place errors show.
 - An item with an open error has a **badge** on its card.
 - **Show Logs** (Utilities > Tools > Stuff) shows the logs. Figure errors distinguish file reading and validation from editor reconstruction. A thumbnail failure can occur after the drawing is safely saved.
 - **Debug log on or off** in the same menu records the current session's editor activity, breakup numbers and weld separations. Simulated crossing clicks are excluded from the click list. Turn it off after investigating.
@@ -438,7 +435,7 @@ writes the error to a log, `utilities/logfiles/errors_<date>.txt`. The bar lists
 
 | Do this | In | Result |
 |---|---|---|
-| Ctrl+Z, Ctrl+Y | Draw, Figures, scripts | Undo, redo. |
+| Ctrl+Z, Ctrl+Y | Figures, scripts | Undo, redo. |
 | Arrow keys | A selected handle, green point or layer | Nudge 1 pixel; Shift 10. On a selected weld, Shift+arrow slides it by several points. |
 | Click a nail | Figures | A green point. |
 | Right-click where lines meet | Figures | Weld. |

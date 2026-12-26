@@ -30,8 +30,8 @@ history and the Ideabook.</p>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/scriptRunner.js: <code>loadScriptModule</code>, <code>executeScriptToCanvas</code>, <code>executeScriptToText</code>, <code>normalizeScriptInfo</code>, <code>buildControlsIfPresent</code>, <code>runScriptByPath</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A script is a module that exports <code>runPattern()</code>. <code>loadScriptModule(path)</code> imports it fresh each time (a time stamp on
 the address), so an edit in VS Code runs as saved. <code>executeScriptToCanvas</code> puts drawState back as it was at load
-(<code>resetDrawStateForScript</code>), clears the canvas, starts the time-limit clock, runs <code>runPattern()</code>, stops the clock, then reads the
-script's <code>scriptInfo</code> (<code>normalizeScriptInfo</code>): if it is interactive its handles are armed, and if it has controls they are built.
+(<code>resetDrawStateForScript</code>), clears the canvas, copies the script's declared settings (<code>noteScriptDefaults</code>), starts the time-limit clock, runs <code>runPattern()</code>, stops the clock, then reads the
+script's <code>scriptInfo</code> (<code>normalizeScriptInfo</code>): if it is interactive its handles are armed, and if it has controls they are built, ending with a Reset button the runner adds (<code>resetScriptToDefaults</code> in ui/scriptUndo.js puts the settings back to the declared ones, as one undo step; a script writes no Reset of its own).
 <code>executeScriptToText</code> is for utilities that return HTML.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Breakpoint in <code>executeScriptToCanvas</code>; run a pattern.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find what <code>resetDrawStateForScript</code> removes, and why that stops one script's leftovers reaching the next.</p></div>

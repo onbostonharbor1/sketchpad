@@ -19,7 +19,7 @@ Figures that are about the tab rather than the drawing.</p>
 <ul>
 <li>14.1 Home: state, Categories, Results</li>
 <li>14.2 Home's newer subtabs</li>
-<li>14.3 The alert bar</li>
+<li>14.3 Problems at start-up</li>
 <li>14.4 Draw as a tab</li>
 <li>14.5 Patterns</li>
 <li>14.6 Gallery</li>
@@ -37,19 +37,16 @@ is out of date and does nothing, so you never see the wrong item.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where a Draw object item launches the Draw tab.</p></div>
 
 <h2>14.2 Home's newer subtabs</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/home/homeErrors.js, homeChecklist.js (<code>parseChecklist</code>), homeHelp.js (<code>renderHomeHelp</code>, <code>reflectionFileName</code>), homeNotes.js, homeTickList.js (<code>renderTickList</code>); node/homeListRequests.mjs.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Errors and To Do (the checklist, called To Do on screen since 3 December) share one list display: checkboxes, Show all, Purge ticked, and for the checklist Add item. A checklist line whose id has an entry in docs/CHECKING_GUIDE.md gets a <b>?</b> at its end; it opens the entry under the line and stays open (<code>parseGuide</code>, <code>detailsOf</code> in ui/home/homeChecklist.js; <code>addHelpMark</code> in homeTickList.js; the open ones are in <code>uiState.home.openChecks</code>). Errors are
-read from the logs (tutorial 17); the checklist is home/checklist.md, rewritten whole through <code>writeChecklist</code>. Help is a jsTree
-of four groups (Design, Reflections, Build Documents, Tutorials) beside a page pane; New reflection writes a page and opens the
-help editor; Edit opens any page but a Build Document there. Notes shows help/Notes/notes.html, edited in the same help editor.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/home/homeChecklist.js (<code>parseChecklist</code>), homeNav.js (the Help subtab), homeNotes.js, homeTickList.js (<code>renderTickList</code>); node/homeListRequests.mjs.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>To Do (the checklist, called To Do on screen since 3 December) uses one list display: checkboxes, Show all, Purge ticked and Add item. A checklist line whose id has an entry in docs/CHECKING_GUIDE.md gets a <b>?</b> at its end; it opens the entry under the line and stays open (<code>parseGuide</code>, <code>detailsOf</code> in ui/home/homeChecklist.js; <code>addHelpMark</code> in homeTickList.js; the open ones are in <code>uiState.home.openChecks</code>). The checklist is home/checklist.md, rewritten whole through <code>writeChecklist</code>. There is no Errors subtab (errors show in the red bar, tutorial 17). Help is not a view: its subtab opens help/browser.html in a browser tab, a jsTree
+of five groups (Tutorials, Design, Reflections, Build Documents, docs) beside a page frame (ui/helpBrowser.js); New reflection writes a page and Edit opens a page's file, both in VS Code. Notes shows help/Notes/notes.html, edited in the same help editor.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Use each subtab.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find how the checklist keeps lines that are not items.</p></div>
 
-<h2>14.3 The alert bar</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/homeAlert.js (<code>showHomeAlert</code>, <code>parseMaintenanceSummary</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>On Home, a yellow bar appears when errors are not yet ticked, or when the last manifest check found problems; each part
-has its own Dismiss, remembered for the present count or log.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Make an error, reload Home.</p></div>
+<h2>14.3 Problems at start-up</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/errorReport.js (<code>showEarlierProblems</code>), ui/errorChecklist.js (<code>readManifestProblems</code>, <code>parseMaintenanceSummary</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>At start-up main.js calls <code>showEarlierProblems</code>: the errors still open in the logs, and the problems the last manifest check found, go into the red error bar on every tab, each with a Tick checkbox. (Until 25 December Home had its own yellow alert bar with Dismiss.)</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Make an error, reload the page.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where a dismissed part is remembered.</p></div>
 
 <h2>14.4 Draw as a tab</h2>

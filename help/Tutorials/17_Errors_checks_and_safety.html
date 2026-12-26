@@ -19,7 +19,7 @@ Alongside them sit the start-up and file checks, the time limit and the timing t
 <ul>
 <li>17.1 Choke points</li>
 <li>17.2 reportError</li>
-<li>17.3 Ticking, Show all and purging</li>
+<li>17.3 Ticking and the start-up list</li>
 <li>17.4 Uncaught and async errors</li>
 <li>17.5 The registry check</li>
 <li>17.6 The figure-file check</li>
@@ -44,12 +44,11 @@ async errors are caught by window handlers installed when the file loads. The fi
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Console: <code>setTimeout(() =&gt; { throw new Error("probe") }, 0)</code>.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Make the same error three times: read the count in the bar and the single line in the log.</p></div>
 
-<h2>17.3 Ticking, Show all and purging</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/errorChecklist.js (<code>errorStates</code>, <code>openErrors</code>, <code>acknowledge</code>, <code>purge</code>, <code>readErrorStates</code>); ui/home/homeErrors.js.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Ticking writes "Acknowledged: &lt;key&gt;" to the log; purging writes "Purged: &lt;key&gt;". <code>errorStates</code> reads every error log in
-order: an error line opens its key, Acknowledged ticks it, Purged removes it, the same error after a tick opens again. Home &gt;
-Errors shows the result; the log keeps every line as history.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open a log in VS Code after ticking and purging.</p></div>
+<h2>17.3 Ticking and the start-up list</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/errorChecklist.js (<code>errorStates</code>, <code>openErrors</code>, <code>acknowledge</code>, <code>readErrorStates</code>, <code>readManifestProblems</code>); <code>showEarlierProblems</code> in ui/errorReport.js.</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Ticking (a checkbox on each error in the red bar) writes "Acknowledged: &lt;key&gt;" to the log. <code>errorStates</code> reads every error log in
+order: an error line opens its key, Acknowledged ticks it, a "Purged:" line (old logs only; the Purge button is gone) removes it, the same error after a tick opens again. At start-up the errors still open, and the problems of the last manifest check, are put into the bar; the log keeps every line as history.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open a log in VS Code after ticking.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Work <code>errorStates</code> by hand on a five-line example log, then check with the test in tests/errorReport.mjs, section 8.</p></div>
 
 <h2>17.4 Uncaught and async errors</h2>

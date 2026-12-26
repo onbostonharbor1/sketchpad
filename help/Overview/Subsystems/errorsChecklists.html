@@ -11,18 +11,19 @@
 <h1>Errors and checklists</h1>
 
 <p class="note">Written 5 November 2026. Code: <code>ui/errorReport.js</code>, <code>ui/errorChecklist.js</code>,
-<code>ui/home/homeErrors.js</code>, <code>ui/home/homeChecklist.js</code>, <code>ui/home/homeTickList.js</code>,
+<code>ui/home/homeChecklist.js</code>, <code>ui/home/homeTickList.js</code>,
 <code>node/homeListRequests.mjs</code>.</p>
 
 <h2>Errors</h2>
 <p>An error caught at a choke point (a figure layer's draw, the Draw redraw, a tab switch, opening a file) or not caught at
 all is shown in the red error bar on every tab and written once to <code>utilities/logfiles/errors_&lt;date&gt;.txt</code>.
 A repeat is counted, not logged again.</p>
-<p><b>A checklist, not a dismissal.</b> Each error in the bar has <b>Tick</b>, and the bar has <b>Tick all</b>. Ticking writes
-<code>Acknowledged: &lt;where&gt;: &lt;message&gt;</code> to the log. Home &gt; <b>Errors</b> reads every error log and lists
-each error not yet ticked, across restarts. <b>Show all</b> shows the ticked ones too, greyed. <b>Purge ticked</b> writes
-<code>Purged: ...</code> lines, after which those errors are not shown at all. The log lines themselves are never removed:
-a log is history.</p>
+<p><b>A checklist, not a dismissal.</b> The red bar is the one place errors show (since 25 December the Home alert bar and
+Home &gt; Errors are gone). Each error in the bar has a <b>Tick</b> checkbox, and the bar has <b>Tick all</b>. Ticking writes
+<code>Acknowledged: &lt;where&gt;: &lt;message&gt;</code> to the log. At start-up <code>showEarlierProblems()</code> reads every
+error log and puts the errors not yet ticked into the bar, and the problems of the newest manifest check
+(<code>manifestMaintenance_*.txt</code>) as errors "Manifest check: ...". Old logs may hold <code>Purged: ...</code> lines
+(the Purge button is gone); those errors are not shown. The log lines themselves are never removed: a log is history.</p>
 <p><code>errorStates(logTexts)</code> works this out by reading the log lines in order: an error line opens its error (the
 key is the line without its time and its file:line), an Acknowledged line ticks it, a Purged line removes it, and the same
 error reported again after a tick is open again.</p>
@@ -35,7 +36,7 @@ atomically. Lines that are not items (headings, notes) are kept as they are. Eac
 the details in its <code>home/checklist.md</code> (section 9).</p>
 
 <h2>One list display</h2>
-<p>Both subtabs use <code>renderTickList(container, spec)</code>: an intro sentence, Show all, Purge ticked (it asks first),
+<p>The Checklist uses <code>renderTickList(container, spec)</code>: an intro sentence, Show all, Purge ticked (it asks first),
 an optional Add item box, and the items with checkboxes. Where the items live is the caller's business.</p>
 
 <h2>Tests</h2>

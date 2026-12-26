@@ -15,6 +15,7 @@ Commit messages hold the full detail: the commit hashes are given where an item 
 - Errors: the red error bar is the one place. Each error has a Tick checkbox; at start-up it also lists errors still open in the logs and the last manifest check's problems. The Home alert bar (`ui/homeAlert.js`), the Home Errors subtab (`ui/home/homeErrors.js`) and the Home bar setting are gone. (114)
 - Help: Home > Help opens `help/browser.html` in a new browser tab (`ui/helpBrowser.js`): Tutorials, Design, Reflections, Build Documents and every `docs/*.md`. The in-app Help view (`ui/home/homeHelp.js`) is gone; `listHelpTopics` accepts "docs". (115)
 - Notes page rewritten to the open items; `home/checklist.md` revised.
+- Docs brought up to date for these changes: USER_MANUAL, CLAUDE.md, the Overview pages (Home, Draw, Patterns, keyboard and mouse, errors and checklists, Home Help, uiState, menus) and Tutorials 1, 5, 6, 8, 9, 11, 14, 17, 18, 19 and 20.
 
 ## 2026-12-25 · main · Build 591
 

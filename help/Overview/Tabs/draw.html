@@ -43,7 +43,7 @@ tab system inside the main one: a permanent <strong>Categories</strong> subtab t
   category, render with <code>categories.js</code></td></tr>
 <tr><td><code>drawRunner.js</code></td><td><code>drawActiveTab()</code>: put the canvas in <code>#sketchpad</code>, build the
   controls, <code>update()</code> then <code>draw()</code>; scaffold guides; export to a Pattern script</td></tr>
-<tr><td><code>drawCommands.js</code>, <code>drawActions.js</code></td><td>caption bar and its menu; Save / Copy / Reset; PNG and Pattern export;
+<tr><td><code>drawCommands.js</code>, <code>drawActions.js</code></td><td>caption bar and its menu; Save / Copy / Reset; Pattern export;
   secondary save and archive; the Commands panel</td></tr>
 <tr><td><code>drawTabState.js</code></td><td>one shared value: the set of registry ids that have secondaries on disk</td></tr>
 <tr><td><code>ui/secondaryObjects.js</code></td><td>the requests to the Node service that save, list, load and archive
@@ -105,8 +105,8 @@ active subtab, so open objects survive a trip to another tab. <code>restoreDrawT
 </ol>
 
 <h2>Caption menu and commands</h2>
-<p>The caption shows the object's name and a "v" menu built each time it opens: Help, Notes, Save as
-PNG, Save as Pattern, Copy Object, Reset Parameters, then either Save as Secondary (for a primary object)
+<p>The caption shows the object's name and a "v" menu built each time it opens: Help, Open in VS Code, Notes,
+Save as Pattern, Copy Object, Reset Parameters, then either Save as Secondary (for a primary object)
 or Save Secondary and Archive Secondary (for a loaded secondary), and Delete Secondary, greyed unless a saved setting is open; it deletes its file, picture and list entry for good, and the last one takes the ">" beside the object's picture with it (30 November 2026). The Commands button opens a maintenance
 panel (Rebuild &amp; Validate through the Node service).</p>
 <p><b>Patterns categories follow Draw</b> (2 December 2026). Save as Pattern writes into the Patterns category with the

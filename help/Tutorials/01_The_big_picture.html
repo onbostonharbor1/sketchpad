@@ -39,7 +39,7 @@ tab and the controls serve the second; the drawing core serves both.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>index.html, from the DIV STRUCTURE comment to the end of the body. Then ui/regions.js and ui/uiUtilities.js (<code>clearDivs</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The page never builds its main areas on the fly. index.html declares them once: the tab row (#mainTabs), the left column
 (#button, holding the Commands button), the subtab row (#subtabs), the caption (#caption), the canvas area (#sketchpad),
-the text area (#text), the controls area (#action), the error bar (#errorBar), the Home alert bar (#alertBar), the side panel
+the text area (#text), the controls area (#action), the error bar (#errorBar), the side panel
 (#offcanvasPanel) and the overlays.</p><p>When a tab is shown, <code>clearDivs()</code> empties every region the region table lists, and the tab fills in what it needs. #button
 itself is never emptied, because the Commands button lives there; anything a tab adds to it carries the class <code>tab-extra</code>,
 and <code>clearDivs()</code> removes just those. This is the "no ad hoc divs" rule: content goes into fixed regions, never into new
