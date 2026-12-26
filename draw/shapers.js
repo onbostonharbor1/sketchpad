@@ -133,6 +133,13 @@ export function rotated(pts, c, deg = 0) {
 } // end rotated
 
 
+/* turnedAboutMiddle: the points turned by deg degrees about their mean (a Line's ends about its middle). */
+export function turnedAboutMiddle(pts, deg = 0) {
+  const c = { x: pts.reduce((sum, p) => sum + p.x, 0) / pts.length, y: pts.reduce((sum, p) => sum + p.y, 0) / pts.length };
+  return rotated(pts, c, deg);
+} // end turnedAboutMiddle
+
+
 /* scaled: every point moved toward or away from centre c by factor k. */
 export function scaled(pts, c, k = 1) {
   return pts.map((p) => moved(p, c.x + (p.x - c.x) * k, c.y + (p.y - c.y) * k));

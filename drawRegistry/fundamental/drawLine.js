@@ -11,6 +11,7 @@
 import { Line, Point, StringThing } from "/classes/classes.js";
 import { drawALine, drawLine }      from "/draw/drawUtilities.js";
 import { noteArm }                  from "/draw/infrastructure.js";
+import { turnedAboutMiddle }        from "/draw/shapers.js";
 
 window.drawRegistry_line = {
   name:        "Line",
@@ -46,7 +47,6 @@ window.drawRegistry_line = {
 
     // Rotate starts from where it rests, whatever the file says.
     p.rotate = 0;
-    this.lastRotate = 0;
 
     const line = new Line(
       new Point(p.points[0].x, p.points[0].y),
@@ -58,35 +58,23 @@ window.drawRegistry_line = {
       lineWidth: p.lineWidth
     });
 
-    this.elements = { line, thing };
+    this.elements = { line, thing, turned: 0 };   // turned: the Rotate the ends already have
 
     // The middle is computed, and written to its handle (a drag point, points[2]).
     const mid = line.midpoint();
     p.points[2] = { x: mid.x, y: mid.y };
   },
 
-  /* moveEnds: Rotate. When it has moved since the last update, both ends turn
-     by the change about the middle, as if they had been dragged. */
-  moveEnds() {
-    const p = this.params;
-    const rotate = Number(p.rotate) || 0;
-    if (rotate === this.lastRotate) return;
-    const turn = (rotate - this.lastRotate) * Math.PI / 180;
-    this.lastRotate = rotate;
-    const mid = { x: (p.points[0].x + p.points[1].x) / 2, y: (p.points[0].y + p.points[1].y) / 2 };
-    const cos = Math.cos(turn), sin = Math.sin(turn);
-    for (const k of [0, 1]) {
-      const dx = p.points[k].x - mid.x, dy = p.points[k].y - mid.y;
-      p.points[k] = { x: mid.x + dx * cos - dy * sin, y: mid.y + dx * sin + dy * cos };
-    }
-  },
-
   update(incoming) {
     const p = this.params;
     const { line, thing } = this.elements;
 
-    // 0. Rotate turns the ends
-    this.moveEnds();
+    // 0. Rotate turns the ends by its change since the last update, as if they had been dragged
+    const rotate = Number(p.rotate) || 0;
+    if (rotate !== this.elements.turned) {
+      [p.points[0], p.points[1]] = turnedAboutMiddle([p.points[0], p.points[1]], rotate - this.elements.turned);
+      this.elements.turned = rotate;
+    }
 
     // 1. Handle Point Interaction (The definitive source)
     if (incoming.points) {

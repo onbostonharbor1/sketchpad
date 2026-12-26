@@ -8,6 +8,14 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-26 · v1.1 · Build 600</h2>
+<ul>
+<li>Work moves to the new branch <code>v1.1</code>.</li>
+<li>Circular Parabola (Multi), Line and Polygon keep only <code>init</code>, <code>update</code> and <code>draw</code>: the copies are built in <code>draw/drawRegular.js</code>, Line's Rotate uses <code>turnedAboutMiddle</code> in <code>draw/shapers.js</code>, and Polygon's drawing and corner rules are in <code>draw/drawPolygonOutline.js</code>.</li>
+<li>No object carries an <code>infrastructure</code> function: Figures asks <code>infrastructureOf</code> (<code>draw/infrastructure.js</code>), and the guides record their lines as they draw.</li>
+<li>House style: no functions on an object other than <code>init</code>, <code>update</code> and <code>draw</code>.</li>
+</ul>
+
 <h2>2026-12-26 · main · Build 599</h2>
 <ul>
 <li>The break apart code Draw and Figures share is in one new file, <code>draw/drawWedges.js</code> (a wedge's ends, bisector, slide, handles and drawing). Inverse Star lost its three added members and its drawing helper; <code>draw/wedgeSlide.js</code> and the second copy of the wedge geometry in <code>draw/breakApart.js</code> are gone.</li>

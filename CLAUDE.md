@@ -42,9 +42,9 @@ path), say so and let him decide.
 - When working through a script with him (gallery scripts), show the code in a text block for him to paste, often only
   a couple of functions, instead of editing and pushing the file (Barry, 24 December).
 - Phases come from his numbered list in PHASES.md. Do one phase at a time and stop at the hold he sets.
-- The working branch is `main` (since 24 December, until some major change); do not ask which. Commit and push
-  there. Version 1.1 is commit 34e541c1. Merge other branches only when asked (fast-forward). `git fetch`
-  before pushing: another session's branches were once missed and the work forked.
+- The working branch is `v1.1` (since 26 December, Barry); do not ask which. Commit and push there. `main` is left as
+  it was at Build 599 (commit 8b3940c). Version 1.1's freeze commit is 34e541c1. Merge other branches only when asked
+  (fast-forward). `git fetch` before pushing: another session's branches were once missed and the work forked.
 - He may collect items on the To Do list first ("we are just collecting items"); build them only when he says go.
 - Docs and help wait for his explicit word, then are done together.
 - Do not update `home/checklist.md` unless told to do so. Before updating it, make sure you have the latest version (`git fetch`, then pull).
@@ -222,7 +222,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
 
 ## Commit hygiene
 
-Small, described commits, on `main` (see How to work with Barry).
+Small, described commits, on `v1.1` (see How to work with Barry).
 After each build, add its entry to `docs/BUILD_CHANGES.html`, in the same commit as the build. The docs in `docs/` are HTML (25 December, Barry), not Markdown. The entry starts with a header
 `<h2>date · branch · Build n</h2>` (newest first, the form `vite.config.js` reads the build stamp from), then a `<ul>` with one `<li>` per change. A change too small for its own line is not
 listed separately; it appears in the next code change release.
