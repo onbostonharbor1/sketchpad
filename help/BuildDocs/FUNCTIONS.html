@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1341 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.</p>
+<p>1337 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:593</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -233,7 +233,7 @@
 <tr><td><code>convertRectangleToPolygon</code></td><td>ui/figures/figureLayers.js:775</td><td>18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.</td></tr>
 <tr><td><code>coords</code></td><td>ui/figures/figurePointer.js:207</td><td>Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).</td></tr>
 <tr><td><code>copyActiveDrawObject</code></td><td>ui/draw/drawActions.js:69</td><td>opens a copy of the open object in a new subtab, with the same settings (Copy Object).</td></tr>
-<tr><td><code>copyBuildDocs</code></td><td>node/copyBuildDocs.mjs:151</td><td>empty help/BuildDocs and fill it again from docs/.</td></tr>
+<tr><td><code>copyBuildDocs</code></td><td>node/copyBuildDocs.mjs:47</td><td>empty help/BuildDocs and fill it again from docs/.</td></tr>
 <tr><td><code>copyFigureTab</code></td><td>ui/figures/figuresSave.js:432</td><td>Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...</td></tr>
 <tr><td><code>copyFrom</code></td><td>ui/undo.js:88</td><td>the book's copy, or null (reported) if it cannot be made.</td></tr>
 <tr><td><code>copyMaps</code></td><td>ui/figures/figureRepeat.js:35</td><td>the maps { a, b, c, d, e, f } (canvas space) that put the copies where they go.</td></tr>
@@ -274,7 +274,7 @@
 <tr><td><code>declaredElement</code></td><td>ui/uiUtilities.js:37</td><td>the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</td></tr>
 <tr><td><code>declaresWhole</code></td><td>ui/figures/figureWeldMove.js:791</td><td>the object has its own rule in WHOLE_RULE.</td></tr>
 <tr><td><code>decodeBase64</code></td><td>node/serviceFileHelpers.mjs:151</td><td>the bytes of base64 text.</td></tr>
-<tr><td><code>decodeEntities</code></td><td>node/homeListRequests.mjs:85</td><td>the few HTML entities a title is likely to hold.</td></tr>
+<tr><td><code>decodeEntities</code></td><td>node/homeListRequests.mjs:74</td><td>the few HTML entities a title is likely to hold.</td></tr>
 <tr><td><code>deflectPoint</code></td><td>draw/drawUtilities.js:696</td><td>the point distance away from origin in the direction angle (radians).</td></tr>
 <tr><td><code>deleteActiveSecondaryObject</code></td><td>ui/draw/drawActions.js:276</td><td>deletes the open saved-settings object for good, after asking: its file, picture and list entry.</td></tr>
 <tr><td><code>deleteLayer</code></td><td>ui/figures/figureLayers.js:646</td><td>Deletes the active layer.</td></tr>
@@ -420,7 +420,7 @@
 <tr><td><code>epicycloidPoints</code></td><td>draw/curves.js:69</td><td>the path of a point on a small circle rolling round the outside of a big one; lobes is how many cusps.</td></tr>
 <tr><td><code>errorStates</code></td><td>ui/errorChecklist.js:50</td><td>go through every log line in order and work out, for each different error, whether it is open or ticked.</td></tr>
 <tr><td><code>escapeAttr</code></td><td>ui/editManifestDialog.js:388</td><td>text made safe for an HTML attribute.</td></tr>
-<tr><td><code>escapeHtml</code></td><td>node/copyBuildDocs.mjs:36</td><td>text made safe to put inside HTML.</td></tr>
+<tr><td><code>escapeHtml</code></td><td>node/copyBuildDocs.mjs:34</td><td>text made safe to put inside HTML.</td></tr>
 <tr><td><code>escapeHtml</code></td><td>ui/htmlText.js:7</td><td>htmlText.js Text helpers for building HTML strings.</td></tr>
 <tr><td><code>evenCells</code></td><td>draw/voronoiCells.js:143</td><td>The sites and their cells: count sites scattered by the seed, then moved to their cells' centres evenness times (Lloyd's method).</td></tr>
 <tr><td><code>everyNth</code></td><td>draw/shapers.js:103</td><td>every nth point, beginning at index `start`.</td></tr>
@@ -522,7 +522,7 @@
 <tr><td><code>groupOf</code></td><td>ui/figures/figureModel.js:239</td><td>the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ...</td></tr>
 <tr><td><code>groupUnits</code></td><td>ui/figures/figureBreakApart.js:164</td><td>the pieces of one unit (a wedge of Inverse Star, two Parabolas) become one group (layer.group, the same set that Ctrl+click and the template groups use), so ...</td></tr>
 <tr><td><code>growingChords</code></td><td>draw/connectors.js:103</td><td>round a loop (wrap false: along an open line), point i joined to point i + skip0 + i*grow.</td></tr>
-<tr><td><code>guideEntries</code></td><td>node/checkGuide.mjs:40</td><td>the "### ids.</td></tr>
+<tr><td><code>guideEntries</code></td><td>node/checkGuide.mjs:40</td><td>the "&lt;h3&gt;ids.</td></tr>
 <tr><td><code>guideKindsFor</code></td><td>draw/guideKinds.js:47</td><td>the guide kinds this object can be offered: none unless it draws on a ring; a kind the object already declares as its own control is not offered again.</td></tr>
 <tr><td><code>guideLine</code></td><td>draw/drawGuides.js:61</td><td>one grey guide line from a to b.</td></tr>
 <tr><td><code>guidesFollowing</code></td><td>ui/figures/figureWedges.js:133</td><td>the guide layers that move, turn and size with the layers `members`: a bisector guide follows its wedge family (layer.follows, the family's group) when every...</td></tr>
@@ -555,7 +555,7 @@
 <tr><td><code>ideabookHasScript</code></td><td>ui/gallery/galleryResults.js:313</td><td>True if the image has a hint script.</td></tr>
 <tr><td><code>ideabookScriptName</code></td><td>ui/gallery/galleryResults.js:300</td><td>The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</td></tr>
 <tr><td><code>ideabookScriptPath</code></td><td>ui/gallery/galleryResults.js:305</td><td>The app path of an image's hint script (it may not exist).</td></tr>
-<tr><td><code>idsOfLine</code></td><td>ui/home/homeChecklist.js:120</td><td>the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses.</td></tr>
+<tr><td><code>idsOfLine</code></td><td>ui/home/homeChecklist.js:121</td><td>the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses.</td></tr>
 <tr><td><code>inchesToPixels</code></td><td>ui/utilities/utilitiesSettings.js:35</td><td>"Inches to Pixels (300 DPI)", a number box for inches, and the pixels beside it.</td></tr>
 <tr><td><code>includedLayers</code></td><td>ui/figures/figureImage.js:70</td><td>The layers whose nails go into the image, by index.</td></tr>
 <tr><td><code>incrementHomeResultsRenderToken</code></td><td>ui/home/homeState.js:40</td><td>counts one more render, so a slow earlier one can tell it is out of date.</td></tr>
@@ -571,7 +571,6 @@
 <tr><td><code>initPatternsTab</code></td><td>ui/patterns/patterns.js:73</td><td>starts the Patterns tab: reads the lists and builds the subtabs and the categories view.</td></tr>
 <tr><td><code>initTab</code></td><td>ui/setUI.js:119</td><td>clears the page and starts a tab (restored true after a rebuild).</td></tr>
 <tr><td><code>initUtilityTab</code></td><td>ui/utilities/utilities.js:79</td><td>starts the Utilities tab: reads the lists and builds the subtabs and the first view.</td></tr>
-<tr><td><code>inline</code></td><td>node/copyBuildDocs.mjs:43</td><td>the marks inside one line of text: `code`, **bold**, *italic*, [text](link).</td></tr>
 <tr><td><code>insertableGroups</code></td><td>ui/figures/figureLayers.js:153</td><td>The insertable objects in groups, for the Insert ...</td></tr>
 <tr><td><code>insertCatalogTemplate</code></td><td>ui/figures/figureTemplateCatalog.js:105</td><td>Copies the template's layers, points and welds into the figure as one template group (see the header).</td></tr>
 <tr><td><code>insertContainer</code></td><td>ui/figures/figureLayers.js:270</td><td>(17 December, stage 3) Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).</td></tr>
@@ -639,7 +638,7 @@
 <tr><td><code>lineSpan</code></td><td>ui/scriptHistory.js:206</td><td>one line of a comparison, in a colour.</td></tr>
 <tr><td><code>lissajousPoints</code></td><td>draw/curves.js:60</td><td>x = sin(a t + phase), y = sin(b t).</td></tr>
 <tr><td><code>listFilesByExt</code></td><td>node/maintain_manifests.mjs:463</td><td>Lists files in a directory that match a specific extension, with exclusion support.</td></tr>
-<tr><td><code>listHelpTopics</code></td><td>node/homeListRequests.mjs:52</td><td>TASK: listHelpTopics The topics in one help folder, for the help browser tab (ui/helpBrowser.js): every .html file under help/&lt;folder&gt;, with the title from i...</td></tr>
+<tr><td><code>listHelpTopics</code></td><td>node/homeListRequests.mjs:51</td><td>TASK: listHelpTopics The topics in one help folder, for the help browser tab (ui/helpBrowser.js): every .html file under help/&lt;folder&gt;, with the title from i...</td></tr>
 <tr><td><code>listHomeItems</code></td><td>node/libraryIndex.mjs:139</td><td>the request (see the header above).</td></tr>
 <tr><td><code>listIdeabookScripts</code></td><td>node/scriptHistoryRequests.mjs:141</td><td>TASK: listIdeabookScripts The hint scripts of one Ideabook category: the .js files in gallery/Ideabook/&lt;category&gt;/scripts/.</td></tr>
 <tr><td><code>listImageFiles</code></td><td>node/maintain_manifests.mjs:471</td><td>Lists image files in a directory based on standard web extensions.</td></tr>
@@ -701,7 +700,6 @@
 <tr><td><code>mapVector</code></td><td>ui/figures/figureSlide.js:42</td><td>a vector in a layer's own coordinates as a vector on the canvas (its transform without the move).</td></tr>
 <tr><td><code>marginInches</code></td><td>ui/figures/figureNailPreview.js:49</td><td>the white margin round the nails in the saved picture, in inches.</td></tr>
 <tr><td><code>markChosen</code></td><td>ui/controls/widgets/accordionWidget.js:230</td><td>marks each row whose item says it is the current choice (class is-chosen; the tick comes from the style sheet).</td></tr>
-<tr><td><code>markdownToHtml</code></td><td>node/copyBuildDocs.mjs:65</td><td>a Markdown document as the HTML of a page body.</td></tr>
 <tr><td><code>markFarthest</code></td><td>draw/shapers.js:264</td><td>the working part of simplified.</td></tr>
 <tr><td><code>markFreshTemplate</code></td><td>ui/figures/figureCentroid.js:217</td><td>Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.</td></tr>
 <tr><td><code>markListsForRedraw</code></td><td>ui/thumbnailSettings.js:94</td><td>Each tab that lists its items with pictures builds its list again the next time it is opened (the same needsUpdate flag a manifest rebuild uses).</td></tr>
@@ -788,7 +786,7 @@
 <tr><td><code>openInEditor</code></td><td>node/logAndEditorRequests.mjs:181</td><td>the request (see the header above).</td></tr>
 <tr><td><code>openInsertFigure</code></td><td>ui/figures/figureInsertFigure.js:33</td><td>the Insert Figure side panel.</td></tr>
 <tr><td><code>openInsertPanel</code></td><td>ui/figures/figureInsertPanel.js:45</td><td>the Insert an object side panel: a picture of every object, click to insert.</td></tr>
-<tr><td><code>openInVsCode</code></td><td>ui/helpBrowser.js:119</td><td>asks the Node service to open a file in VS Code.</td></tr>
+<tr><td><code>openInVsCode</code></td><td>ui/helpBrowser.js:116</td><td>asks the Node service to open a file in VS Code.</td></tr>
 <tr><td><code>openLayerMenu</code></td><td>ui/figures/figureLayerMenu.js:222</td><td>opens the layer menu at anchor.</td></tr>
 <tr><td><code>openNailPreview</code></td><td>ui/figures/figureNailPreview.js:256</td><td>collects the figure's nails and shows them under the ruler.</td></tr>
 <tr><td><code>openNewFigureTab</code></td><td>ui/figures/figuresNav.js:487</td><td>Creates an empty, unnamed figure in a new subtab and shows it.</td></tr>
@@ -806,7 +804,7 @@
 <tr><td><code>outside</code></td><td>draw/shapers.js:310</td><td>only the points outside the shape (a hole left in a pattern).</td></tr>
 <tr><td><code>outwardOf</code></td><td>ui/figures/figureSlide.js:56</td><td>the wedge's outward direction on the canvas, a unit vector.</td></tr>
 <tr><td><code>ownGuideKinds</code></td><td>draw/guideKinds.js:27</td><td>the guides the object declares as its own macro controls, as [{ key, kind }].</td></tr>
-<tr><td><code>page</code></td><td>node/copyBuildDocs.mjs:144</td><td>a complete help page around a body.</td></tr>
+<tr><td><code>page</code></td><td>node/copyBuildDocs.mjs:40</td><td>a complete help page around a body.</td></tr>
 <tr><td><code>pagesIn</code></td><td>node/makeHelpPdf.mjs:30</td><td>the .html files of a help folder, each { file, title }, A to Z by title.</td></tr>
 <tr><td><code>paint</code></td><td>ui/figures/figureCompare.js:121</td><td>the two pictures, the bottom one solid and the top one at the slider's strength.</td></tr>
 <tr><td><code>paintDensity</code></td><td>draw/densityPlot.js:248</td><td>Counts to colours, put on the canvas as one image.</td></tr>
@@ -817,7 +815,7 @@
 <tr><td><code>para</code></td><td>ui/scriptHistory.js:215</td><td>a paragraph holding text.</td></tr>
 <tr><td><code>parametricRingArm</code></td><td>drawRegistry/parametrics/parametrics.js:12</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
 <tr><td><code>parseChecklist</code></td><td>ui/home/homeChecklist.js:58</td><td>the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...</td></tr>
-<tr><td><code>parseGuide</code></td><td>ui/home/homeChecklist.js:100</td><td>the Checking guide's text as { id: { title, sections } }, one entry for each "### ID.</td></tr>
+<tr><td><code>parseGuide</code></td><td>ui/home/homeChecklist.js:100</td><td>the Checking guide's text as { id: { title, sections } }, one entry for each "&lt;h3&gt;ID.</td></tr>
 <tr><td><code>parseMaintenanceSummary</code></td><td>ui/errorChecklist.js:126</td><td>the problems listed at the top of a manifest check log, which starts PROBLEMS: 2 patterns/circles: "ghost.js" is listed in manifest.json but the file is missing</td></tr>
 <tr><td><code>parseValueList</code></td><td>ui/draw/drawSweep.js:128</td><td>A list typed by Barry ("3, 5, 8, 13") as numbers; anything that is not a number is left out.</td></tr>
 <tr><td><code>part</code></td><td>draw/shapers.js:97</td><td>the points from index `from` up to, but not including, index `to`.</td></tr>
@@ -896,7 +894,7 @@
 <tr><td><code>redraw</code></td><td>ui/scriptRedraw.js:51</td><td>draws info's picture again, on a clean canvas if it is a script.</td></tr>
 <tr><td><code>redrawFigure</code></td><td>ui/figures/figureDraw.js:87</td><td>Clears the canvas and draws every visible layer, bottom to top.</td></tr>
 <tr><td><code>refill</code></td><td>ui/scriptUndo.js:79</td><td>puts saved's contents into params, keeping params and its arrays.</td></tr>
-<tr><td><code>reflectionFileName</code></td><td>ui/helpBrowser.js:47</td><td>a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</td></tr>
+<tr><td><code>reflectionFileName</code></td><td>ui/helpBrowser.js:44</td><td>a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</td></tr>
 <tr><td><code>reflowNotes</code></td><td>ui/notes.js:73</td><td>Header notes are hard-wrapped for the editor.</td></tr>
 <tr><td><code>refreshBadges</code></td><td>ui/openErrors.js:88</td><td>marks every card on the page whose item has an open error (class has-badge; the error goes in its hover text).</td></tr>
 <tr><td><code>refreshGalleryFromManifestEdit</code></td><td>ui/gallery/galleryActions.js:100</td><td>forgets the Gallery and Home lists and reads them again, after an edit.</td></tr>
@@ -930,7 +928,7 @@
 <tr><td><code>renderDrawCategories</code></td><td>ui/draw/drawCategories.js:89</td><td>the Draw categories view: a frame per category with each object's picture or name.</td></tr>
 <tr><td><code>renderHomeCategories</code></td><td>ui/home/homeNav.js:213</td><td>the Home categories view: a frame per status.</td></tr>
 <tr><td><code>renderHomeCategoriesIfReady</code></td><td>ui/home/homeNav.js:193</td><td>shows the Home categories if the list has been read, otherwise says it is loading.</td></tr>
-<tr><td><code>renderHomeChecklist</code></td><td>ui/home/homeChecklist.js:128</td><td>read the file, show the list, and wire the changes.</td></tr>
+<tr><td><code>renderHomeChecklist</code></td><td>ui/home/homeChecklist.js:129</td><td>read the file, show the list, and wire the changes.</td></tr>
 <tr><td><code>renderHomeImageEntryToText</code></td><td>ui/home/homeResults.js:120</td><td>shows a picture item in #text.</td></tr>
 <tr><td><code>renderHomeJsEntryToCanvas</code></td><td>ui/home/homeResults.js:93</td><td>runs a script item on the canvas.</td></tr>
 <tr><td><code>renderHomeNotes</code></td><td>ui/home/homeNotes.js:39</td><td>the Edit button and the notes as they stand.</td></tr>
@@ -1014,7 +1012,7 @@
 <tr><td><code>saveSecondaryObject</code></td><td>node/secondaryRequests.mjs:32</td><td>TASK: saveSecondaryObject Saves one set of Draw settings (a secondary object) as JSON plus a thumbnail under drawRegistry/&lt;category&gt;/&lt;primaryId&gt;/ (drawObject...</td></tr>
 <tr><td><code>saveThumbnailAfterRun</code></td><td>ui/thumbnailAuto.js:94</td><td>Called just after a script was run and drawn for viewing.</td></tr>
 <tr><td><code>saveThumbnailSettings</code></td><td>ui/thumbnailSettings.js:60</td><td>keeps the thumbnail settings in the browser (on or off, size).</td></tr>
-<tr><td><code>say</code></td><td>ui/helpBrowser.js:113</td><td>a message above the page frame (this page has no pop-up boxes).</td></tr>
+<tr><td><code>say</code></td><td>ui/helpBrowser.js:110</td><td>a message above the page frame (this page has no pop-up boxes).</td></tr>
 <tr><td><code>saysNothing</code></td><td>ui/controls/builders/conventions.js:129</td><td>true when a control gives no widget of its own, so the table may fill it.</td></tr>
 <tr><td><code>scaled</code></td><td>draw/shapers.js:137</td><td>every point moved toward or away from centre c by factor k.</td></tr>
 <tr><td><code>scaleTransformAbout</code></td><td>draw/drawTransform.js:197</td><td>Makes the whole picture f times the size about the canvas point (cx, cy) (S41).</td></tr>
@@ -1141,7 +1139,7 @@
 <tr><td><code>showNotice</code></td><td>ui/notice.js:60</td><td>shows one message on the figure's notice line, or in the notice bar.</td></tr>
 <tr><td><code>shownValue</code></td><td>ui/controls/shared/helpers.js:17</td><td>Angles kept in radians, shown in degrees (Barry, 9 December) A slider whose control says unit: "radians" shows degrees: its min, max and step are written in ...</td></tr>
 <tr><td><code>showOffcanvas</code></td><td>ui/offcanvas.js:23</td><td>Unified offcanvas display function.</td></tr>
-<tr><td><code>showPage</code></td><td>ui/helpBrowser.js:99</td><td>loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</td></tr>
+<tr><td><code>showPage</code></td><td>ui/helpBrowser.js:96</td><td>loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</td></tr>
 <tr><td><code>showPanel</code></td><td>ui/offcanvas.js:62</td><td>Show #offcanvasPanel as it stands (a caller that filled it in itself uses this).</td></tr>
 <tr><td><code>showPatternsCategories</code></td><td>ui/gallery/galleryNav.js:234</td><td>the gallery Patterns view: a frame per category of pictures.</td></tr>
 <tr><td><code>showPicture</code></td><td>ui/thumbnailAuto.js:71</td><td>in every list item on screen that is showing its name while waiting for thumbSrc, put the picture in place of the name.</td></tr>
@@ -1175,13 +1173,13 @@
 <tr><td><code>solveNested</code></td><td>common/solveNested.js:42</td><td>(17 December) A container is a rigid frame from outside (Barry, 17 December).</td></tr>
 <tr><td><code>solveWelds</code></td><td>ui/figures/figureSolver.js:59</td><td>see the header.</td></tr>
 <tr><td><code>sortCaseInsensitive</code></td><td>node/generateHelpManifest.mjs:62</td><td>compares two names ignoring upper and lower case, for sorting.</td></tr>
-<tr><td><code>sourceFileOf</code></td><td>ui/helpBrowser.js:55</td><td>the file to edit for a page path: a Build Document is a copy of a docs/ Markdown file (npm run help:builddocs overwrites it), so its source is that file; any...</td></tr>
+<tr><td><code>sourceFileOf</code></td><td>ui/helpBrowser.js:52</td><td>the file to edit for a page path: a Build Document is a copy of a docs/ file (npm run help:builddocs overwrites it), so its source is that file; any other pa...</td></tr>
 <tr><td><code>spacedAtLeast</code></td><td>draw/shapers.js:407</td><td>keep a point only if it is at least minDist from every point already kept, going through the array in order.</td></tr>
 <tr><td><code>squareCorner</code></td><td>draw/drawRegular.js:554</td><td>where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...</td></tr>
 <tr><td><code>squarePoint</code></td><td>draw/densityPlot.js:117</td><td>the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.</td></tr>
 <tr><td><code>stacksOf</code></td><td>ui/undo.js:81</td><td>the holder's undo record, made on first use.</td></tr>
 <tr><td><code>startClock</code></td><td>draw/drawState.js:179</td><td>the drawing named by what may run for drawState.timeLimit milliseconds from now.</td></tr>
-<tr><td><code>startHelpBrowser</code></td><td>ui/helpBrowser.js:126</td><td>builds the tree and wires the two buttons.</td></tr>
+<tr><td><code>startHelpBrowser</code></td><td>ui/helpBrowser.js:123</td><td>builds the tree and wires the two buttons.</td></tr>
 <tr><td><code>startServer</code></td><td>node/sketchpadServer.mjs:126</td><td>DESCRIPTION Creates and starts the HTTP server.</td></tr>
 <tr><td><code>startStep</code></td><td>ui/figures/figureWeldMove.js:691</td><td>taken before a drag step moves anything.</td></tr>
 <tr><td><code>startStepping</code></td><td>ui/draw/drawStep.js:50</td><td>draw everything once to count the lines, then show the controls with the last line marked.</td></tr>
@@ -1218,7 +1216,6 @@
 <tr><td><code>syncLayerToCanvas</code></td><td>ui/canvasLayerManager.js:153</td><td>Sizes and positions the named canvas layer to exactly match the dimensions of referenceCanvas.</td></tr>
 <tr><td><code>syncMagicPoints</code></td><td>ui/figures/figurePoints.js:392</td><td>makes the layer's magic points match its divisions setting.</td></tr>
 <tr><td><code>syncSystemStateAfterRebuild</code></td><td>ui/rebuildSync.js:17</td><td>Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs.</td></tr>
-<tr><td><code>tableRow</code></td><td>node/copyBuildDocs.mjs:57</td><td>the cells of one Markdown table line ("| a | b |").</td></tr>
 <tr><td><code>tabOf</code></td><td>ui/controls/builders/tabs.js:36</td><td>the tab of the control `key` with definition def (which may be missing).</td></tr>
 <tr><td><code>targets</code></td><td>ui/figures/figureDragInsert.js:58</td><td>the points of the other objects the carried one can snap to, in canvas pixels.</td></tr>
 <tr><td><code>templateCategories</code></td><td>ui/figures/figuresSave.js:135</td><td>the template catalog's categories (folders), for the Save As list.</td></tr>
@@ -1232,7 +1229,6 @@
 <tr><td><code>timed</code></td><td>ui/instrument.js:47</td><td>work is a function that returns a promise (or a plain value).</td></tr>
 <tr><td><code>timesTable</code></td><td>draw/connectors.js:119</td><td>round a loop of n points, point i joined to point (i*factor) mod n.</td></tr>
 <tr><td><code>tipOf</code></td><td>ui/figures/figureSlide.js:49</td><td>the middle of the wedge's two rim ends, in its own coordinates.</td></tr>
-<tr><td><code>titleOf</code></td><td>node/copyBuildDocs.mjs:137</td><td>the first heading of a Markdown document, else the fallback.</td></tr>
 <tr><td><code>toCanvas</code></td><td>ui/interactor.js:207</td><td>Handles live in object space.</td></tr>
 <tr><td><code>toggleAccordionSection</code></td><td>ui/controls/widgets/accordionWidget.js:241</td><td>Opens a closed section (and closes the others, so one section is open at a time) or closes an open one.</td></tr>
 <tr><td><code>toggleGroupLayer</code></td><td>ui/figures/figureCentroid.js:192</td><td>Ctrl+click on layer i's number (figureLayerPanel.js).</td></tr>
@@ -1244,15 +1240,15 @@
 <tr><td><code>toObject</code></td><td>ui/interactor.js:212</td><td>canvas coordinates as the armed object's own coordinates (back through its layer transform).</td></tr>
 <tr><td><code>toolKey</code></td><td>ui/toolKeys.js:31</td><td>one small key of the row, with its picture, its tooltip and the name a screen reader says.</td></tr>
 <tr><td><code>toolRow</code></td><td>ui/toolKeys.js:61</td><td>a row holding the keys.</td></tr>
-<tr><td><code>topicNode</code></td><td>ui/helpBrowser.js:63</td><td>one page in the tree.</td></tr>
-<tr><td><code>topicsOf</code></td><td>ui/helpBrowser.js:69</td><td>the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it).</td></tr>
+<tr><td><code>topicNode</code></td><td>ui/helpBrowser.js:60</td><td>one page in the tree.</td></tr>
+<tr><td><code>topicsOf</code></td><td>ui/helpBrowser.js:66</td><td>the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it).</td></tr>
 <tr><td><code>toSafeName</code></td><td>node/createFigureService.mjs:254</td><td>Helpers</td></tr>
 <tr><td><code>transformFromLinear</code></td><td>draw/drawTransform.js:255</td><td>a transform from the four numbers.</td></tr>
 <tr><td><code>transformProblems</code></td><td>ui/figures/figureModel.js:403</td><td>what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.</td></tr>
 <tr><td><code>translated</code></td><td>draw/shapers.js:122</td><td>every point moved by dx, dy.</td></tr>
 <tr><td><code>translateTransform</code></td><td>draw/drawTransform.js:158</td><td>The same transform, moved (dx, dy) canvas pixels.</td></tr>
 <tr><td><code>translateWholeLayer</code></td><td>ui/figures/figureWeldMove.js:635</td><td>moves a layer as a rigid body by a canvas amount (its transform), for Rigid.</td></tr>
-<tr><td><code>treeData</code></td><td>ui/helpBrowser.js:80</td><td>the jsTree nodes.</td></tr>
+<tr><td><code>treeData</code></td><td>ui/helpBrowser.js:77</td><td>the jsTree nodes.</td></tr>
 <tr><td><code>trialState</code></td><td>ui/figures/figureWeldMove.js:940</td><td>/ restoreTrial(tabState, state): copy and put back what a move can change.</td></tr>
 <tr><td><code>trimmedRange</code></td><td>draw/drawRegular.js:622</td><td>The same clamp changeLine() applies, but returning the index window { from, to } instead of a cut-down array.</td></tr>
 <tr><td><code>trimmedRange</code></td><td>draw/infrastructure.js:58</td><td>the clamp changeLine() (drawRegular.js) applies, as the index window { from, to } it leaves of an arm with steps + 1 points, instead of a cut-down array.</td></tr>

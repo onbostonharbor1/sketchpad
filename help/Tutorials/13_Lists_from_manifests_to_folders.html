@@ -33,7 +33,7 @@ the story, reads the new code, and traces a file from saving to appearing.</p>
 </ul>
 
 <h2>13.1 The history: why manifests were fragile</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>docs/old/ (the batch-1 documents), help/Overview/Subsystems/manifest.html, node/maintain_manifests.mjs.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>help/Overview/Subsystems/manifest.html, node/maintain_manifests.mjs.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Each category folder had a manifest.json listing its items, and each library a directoryRegistry.json listing its
 categories. A list was only as right as its manifest: a script saved in VS Code did not appear until the manifest was edited or
 rebuilt; an entry whose file had gone broke the list; a start-up rebuild (maintain_manifests.mjs, run by sketchpad.bat) tried to

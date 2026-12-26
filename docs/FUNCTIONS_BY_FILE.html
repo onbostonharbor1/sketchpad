@@ -367,7 +367,7 @@
 <h2>node/checkGuide.mjs</h2>
 <ul>
 <li><code>checklistChecks</code> (line 25): the lines of the "Changes to check" sections, as { text, ids }.</li>
-<li><code>guideEntries</code> (line 40): the "### ids.</li>
+<li><code>guideEntries</code> (line 40): the "&lt;h3&gt;ids.</li>
 <li><code>check</code> (line 57): the differences, one sentence each.</li>
 </ul>
 <h2>node/check_ports.mjs</h2>
@@ -377,13 +377,9 @@
 </ul>
 <h2>node/copyBuildDocs.mjs</h2>
 <ul>
-<li><code>escapeHtml</code> (line 36): text made safe to put inside HTML.</li>
-<li><code>inline</code> (line 43): the marks inside one line of text: `code`, **bold**, *italic*, [text](link).</li>
-<li><code>tableRow</code> (line 57): the cells of one Markdown table line ("| a | b |").</li>
-<li><code>markdownToHtml</code> (line 65): a Markdown document as the HTML of a page body.</li>
-<li><code>titleOf</code> (line 137): the first heading of a Markdown document, else the fallback.</li>
-<li><code>page</code> (line 144): a complete help page around a body.</li>
-<li><code>copyBuildDocs</code> (line 151): empty help/BuildDocs and fill it again from docs/.</li>
+<li><code>escapeHtml</code> (line 34): text made safe to put inside HTML.</li>
+<li><code>page</code> (line 40): a complete help page around a body.</li>
+<li><code>copyBuildDocs</code> (line 47): empty help/BuildDocs and fill it again from docs/.</li>
 </ul>
 <h2>node/createFigureService.mjs</h2>
 <ul>
@@ -420,8 +416,8 @@
 <h2>node/homeListRequests.mjs</h2>
 <ul>
 <li><code>writeChecklist</code> (line 29): the request (see the header above).</li>
-<li><code>listHelpTopics</code> (line 52): TASK: listHelpTopics The topics in one help folder, for the help browser tab (ui/helpBrowser.js): every .html file under help/&lt;folder&gt;, with the title from i...</li>
-<li><code>decodeEntities</code> (line 85): the few HTML entities a title is likely to hold.</li>
+<li><code>listHelpTopics</code> (line 51): TASK: listHelpTopics The topics in one help folder, for the help browser tab (ui/helpBrowser.js): every .html file under help/&lt;folder&gt;, with the title from i...</li>
+<li><code>decodeEntities</code> (line 74): the few HTML entities a title is likely to hold.</li>
 </ul>
 <h2>node/libraryIndex.mjs</h2>
 <ul>
@@ -1487,15 +1483,15 @@
 </ul>
 <h2>ui/helpBrowser.js</h2>
 <ul>
-<li><code>reflectionFileName</code> (line 47): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</li>
-<li><code>sourceFileOf</code> (line 55): the file to edit for a page path: a Build Document is a copy of a docs/ Markdown file (npm run help:builddocs overwrites it), so its source is that file; any...</li>
-<li><code>topicNode</code> (line 63): one page in the tree.</li>
-<li><code>topicsOf</code> (line 69): the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it).</li>
-<li><code>treeData</code> (line 80): the jsTree nodes.</li>
-<li><code>showPage</code> (line 99): loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</li>
-<li><code>say</code> (line 113): a message above the page frame (this page has no pop-up boxes).</li>
-<li><code>openInVsCode</code> (line 119): asks the Node service to open a file in VS Code.</li>
-<li><code>startHelpBrowser</code> (line 126): builds the tree and wires the two buttons.</li>
+<li><code>reflectionFileName</code> (line 44): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</li>
+<li><code>sourceFileOf</code> (line 52): the file to edit for a page path: a Build Document is a copy of a docs/ file (npm run help:builddocs overwrites it), so its source is that file; any other pa...</li>
+<li><code>topicNode</code> (line 60): one page in the tree.</li>
+<li><code>topicsOf</code> (line 66): the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it).</li>
+<li><code>treeData</code> (line 77): the jsTree nodes.</li>
+<li><code>showPage</code> (line 96): loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</li>
+<li><code>say</code> (line 110): a message above the page frame (this page has no pop-up boxes).</li>
+<li><code>openInVsCode</code> (line 116): asks the Node service to open a file in VS Code.</li>
+<li><code>startHelpBrowser</code> (line 123): builds the tree and wires the two buttons.</li>
 </ul>
 <h2>ui/helpEditor.js</h2>
 <ul>
@@ -1536,9 +1532,9 @@
 <ul>
 <li><code>parseChecklist</code> (line 58): the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...</li>
 <li><code>addChecklistLine</code> (line 75): a copy of lines with "- [ ] text" added as the last item of the "Added Items" section.</li>
-<li><code>parseGuide</code> (line 100): the Checking guide's text as { id: { title, sections } }, one entry for each "### ID.</li>
-<li><code>idsOfLine</code> (line 120): the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses.</li>
-<li><code>renderHomeChecklist</code> (line 128): read the file, show the list, and wire the changes.</li>
+<li><code>parseGuide</code> (line 100): the Checking guide's text as { id: { title, sections } }, one entry for each "&lt;h3&gt;ID.</li>
+<li><code>idsOfLine</code> (line 121): the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses.</li>
+<li><code>renderHomeChecklist</code> (line 129): read the file, show the list, and wire the changes.</li>
 </ul>
 <h2>ui/home/homeCommands.js</h2>
 <ul>
