@@ -6,11 +6,12 @@
    with curve stitching from each node (steps stitches). rotate turns
    the polygon, Shorten trims the stitches, and Width and Height scale
    it. The one handle moves the center.
-   Break apart (Figures): breakApartPieces (draw/breakApart.js) gives one Parabola per side pair.
+   Break apart: one wedge per corner (draw/drawWedges.js).
 */
 import { Point }                from "../../classes/classes.js";
 import { CurveStitch }           from "../../classes/curveStitchClass.js";
 import { drawRegularPolygon } from "../../draw/drawRegular.js";
+import { WEDGE_SETTINGS, keepWedgeHandles, drawWithWedges } from "../../draw/drawWedges.js";
 
 window.drawRegistry_regularPolygon = {
   name:         "Regular Polygon",
@@ -33,6 +34,10 @@ window.drawRegistry_regularPolygon = {
     numNodes:  5,
     color:     "blue",
     // [0]: midpoint handle
+    apart:     false,   // Break apart (draw/drawWedges.js)
+    rigid:     true,
+    slide:     [],
+    apartCentre: null,
     points:    []
   },
 
@@ -45,7 +50,8 @@ window.drawRegistry_regularPolygon = {
     yScale:    { widget: "macro", type: "yScale" },
     shorten: { widget: "macro", type: "shorten" },
     color: { widget: "macro", type: "color" },
-    lineWidth: { widget: "macro", type: "lineWidth" }
+    lineWidth: { widget: "macro", type: "lineWidth" },
+    rigid:     { widget: "macro", type: "rigid", label: "Rigid slide" }
   },
 
   /* ==========================================================
@@ -88,6 +94,7 @@ window.drawRegistry_regularPolygon = {
     // Handle standard UI control updates
     for (const key in incoming) {
       if (key === "points" || key === "midpoint" || incoming[key] === undefined) continue;
+      if (WEDGE_SETTINGS.includes(key)) continue;   // not numbers for the shape
       if (key === "radius") {
         e.ellipse.a = incoming[key]*2;
         e.ellipse.b = incoming[key]*2;
@@ -99,6 +106,7 @@ window.drawRegistry_regularPolygon = {
         p[key] = e[key];
       }
     }
+    keepWedgeHandles(this);
   },
 
   /* ==========================================================
@@ -115,6 +123,6 @@ window.drawRegistry_regularPolygon = {
      3. draw()
      ========================================================== */
   draw() {
-    drawRegularPolygon(this.elements.element, this.params.sector ?? null);   // a wedge draws only its corner (figureWedges.js)
+    drawWithWedges(this, (sector) => drawRegularPolygon(this.elements.element, sector));
   }
 };

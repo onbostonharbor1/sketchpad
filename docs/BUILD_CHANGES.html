@@ -8,6 +8,12 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-26 · main · Build 599</h2>
+<ul>
+<li>The break apart code Draw and Figures share is in one new file, <code>draw/drawWedges.js</code> (a wedge's ends, bisector, slide, handles and drawing). Inverse Star lost its three added members and its drawing helper; <code>draw/wedgeSlide.js</code> and the second copy of the wedge geometry in <code>draw/breakApart.js</code> are gone.</li>
+<li>Draw: Break apart now works on Circular Parabola and Regular Polygon as well as Inverse Star, each with Rigid slide. A wedge drawn apart now follows Shorten.</li>
+</ul>
+
 <h2>2026-12-26 · main · Build 598</h2>
 <ul>
 <li>Archive is now Archive or Delete (Patterns, Gallery and Utilities caption menus, the Figures Commands button, the template's button in Utilities &gt; Templates). One dialog (<code>ui/archiveDialog.js</code>) asks Archive, Delete or Cancel, in place of the old confirm boxes; Utilities had asked nothing before.</li>

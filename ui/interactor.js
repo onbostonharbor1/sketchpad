@@ -16,6 +16,7 @@
      clearInteractorSelection()   a green point or weld was selected
                                   instead, so the arrow keys are theirs
    =========================================================== */
+import { wedgeHandleSnap } from "/draw/drawWedges.js";
 import { debugLog } from "/ui/debugLog.js";
 import { refreshGreyedCheckboxes } from "/ui/controls/widgets/checkboxWidget.js";
 import { canvasLayerManager } from "./canvasLayerManager.js";
@@ -89,7 +90,7 @@ export function armInteractor(instance) {
         // free is true while Shift is held: the hook then snaps nothing (it still
         // notes where the handle would weld, 20 December). Undefined (the Draw tab)
         // means no snapping.
-        snapPoint:  instance.snapPoint,
+        snapPoint:  instance.snapPoint || wedgeHandleSnap(instance),
         onUpdate: () => {
             // Safety: Only proceed if this instance is still the active one
             if (!deactivateCurrent) return;

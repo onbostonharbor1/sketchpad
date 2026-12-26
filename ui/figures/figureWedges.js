@@ -37,6 +37,7 @@ import { createEmptyFigure, MAX_DEPTH, WEDGE_OBJECTS } from "./figureModel.js";
 import { newTransform } from "/draw/drawTransform.js";
 import { containerStub } from "./figureContainers.js";
 import { createNodes } from "/draw/createNodes.js";
+import { wedgeEnds } from "/draw/drawWedges.js";
 
 export { WEDGE_OBJECTS };
 
@@ -46,18 +47,6 @@ export { WEDGE_OBJECTS };
 function thingOf(instance) {
   return instance.id === "regularPolygon" ? instance.elements.element : instance.elements.thing;
 } // end thingOf
-
-
-/* endsOf(id, thing, nodes, sector): the three ends of a wedge, in the object's own coordinates: the centre and the two
-   rim ends. A Circular Parabola's and an Inverse Star's wedge lies between node `sector` and the next. A Regular
-   Polygon's wedge is the corner at the node after `sector`, between sides `sector` and the next, so its rim ends are the
-   far ends of those two sides: the middle of the two lies on the corner's bisector. */
-function endsOf(id, thing, nodes, sector) {
-  const count  = nodes.length;
-  const first  = nodes[sector];
-  const second = nodes[(sector + (id === "regularPolygon" ? 2 : 1)) % count];
-  return [{ x: thing.midpoint.x, y: thing.midpoint.y }, { x: first.x, y: first.y }, { x: second.x, y: second.y }];
-} // end endsOf
 
 
 /* makeWedges: the wedge layers for the Circular Parabola, Inverse Star or Regular Polygon at layer index: one sealed
@@ -79,7 +68,7 @@ export function makeWedges(tabState, index) {
     const inner = createEmptyFigure("Wedge " + (wedges.length + 1));
     const piece = structuredClone(source);
     Object.assign(piece.params, { sector, steps: thing.steps, lineWidth: thing.lineWidth, color: thing.color });
-    if (source.id === "inverseStar") piece.params.apart = false;       // Draw's own way of pulling a star apart is off here
+    piece.params.apart = false;       // Draw's own way of pulling the object apart is off here
     Object.assign(piece, { lid: "L1", transform: newTransform(), visible: true, sealed: true });
     delete piece.group;
     inner.layers = [piece];
@@ -95,7 +84,7 @@ export function makeWedges(tabState, index) {
       includeInOutput: source.includeInOutput !== false, visible: true, color: source.color, params: {},
       transform: structuredClone(source.transform),
       group,
-      wedge: { ends: endsOf(source.id, thing, nodes, sector), slide: 0 }
+      wedge: { ends: wedgeEnds(source.id, thing, nodes, sector), slide: 0 }
     });
   }
   return wedges;

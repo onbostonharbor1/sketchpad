@@ -30,6 +30,7 @@ import { openAnimatePanel } from "/ui/draw/drawAnimate.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { registryKeyOf } from "/ui/draw/drawInstance.js";
 import { armInteractor } from "/ui/interactor.js";
+import { canBreakApart, setApart } from "/draw/drawWedges.js";
 import { isExperiment, setExperiment } from "/ui/draw/drawNotes.js";
 
 /* openRegistryKey: the registry key of the object open in Draw, or null. */
@@ -225,16 +226,16 @@ export async function getDrawCaptionMenuItems(entry) {
     onClick: () => startStepping()
   };
   // Break apart (13 December): the object is drawn as its wedges, each sliding along its bisector in this same
-  // object (Inverse Star's setApart). Objects without setApart have no Break apart.
+  // object (draw/drawWedges.js). An object with no `apart` setting has no Break apart.
   const apartOn = !!entry.params?.apart;
   const apartItem = {
     label:    apartOn ? "Put together" : "Break apart",
-    disabled: typeof entry.setApart !== "function",
+    disabled: !canBreakApart(entry),
     tooltip:  apartOn ? "Puts the wedges back into the object." : "Draws the object as its wedges, each sliding along its bisector.",
     onClick:  () => {
       const st = uiState.draw.tabs[uiState.draw.activeSubtab];
-      if (!st || !st.drawRegistry || typeof st.drawRegistry.setApart !== "function") return;
-      st.drawRegistry.setApart(!st.drawRegistry.params.apart);
+      if (!st || !canBreakApart(st.drawRegistry)) return;
+      setApart(st.drawRegistry, !st.drawRegistry.params.apart);
       armInteractor(st.drawRegistry);
       st.redrawHandler?.();
     }

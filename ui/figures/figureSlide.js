@@ -27,6 +27,7 @@ import { newTransform, linearOf, applyTransform } from "/draw/drawTransform.js";
 import { mapLayers } from "./figureCentroid.js";
 import { holdUndo } from "./figureUndo.js";
 import { wedgeSet } from "./figureWedges.js";
+import { bisectorOf } from "/draw/drawWedges.js";
 
 const HANDLE_RADIUS = 7;      // px: the ring drawn at each wedge's tip
 const HANDLE_COLOR  = "#e07000";
@@ -45,18 +46,10 @@ function mapVector(layer, vx, vy) {
 } // end mapVector
 
 
-/* tipOf: the middle of the wedge's two rim ends, in its own coordinates. */
-function tipOf(layer) {
-  const [, first, second] = layer.wedge.ends;
-  return { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
-} // end tipOf
-
-
 /* outwardOf: the wedge's outward direction on the canvas, a unit vector. */
 export function outwardOf(layer) {
-  const centre = layer.wedge.ends[0];
-  const tip = tipOf(layer);
-  const along = mapVector(layer, tip.x - centre.x, tip.y - centre.y);
+  const { dir } = bisectorOf(layer.wedge.ends);
+  const along = mapVector(layer, dir.x, dir.y);
   const length = Math.hypot(along.x, along.y) || 1;
   return { x: along.x / length, y: along.y / length };
 } // end outwardOf
@@ -103,7 +96,7 @@ export function slideHandles(tabState) {
   if (!active || !active.wedge) return [];
   return wedgeSet(tabState, figure.activeLayer).map((i) => {
     const layer = figure.layers[i];
-    const spot = applyTransform(layer.transform || null, tipOf(layer));
+    const spot = applyTransform(layer.transform || null, bisectorOf(layer.wedge.ends).rest);
     return { layer: i, x: spot.x, y: spot.y };
   });
 } // end slideHandles

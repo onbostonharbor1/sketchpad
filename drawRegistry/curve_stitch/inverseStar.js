@@ -1,11 +1,8 @@
 /* drawRegistry/curve_stitch/inverseStar.js */
-import { Point, StringThing } from "../../classes/classes.js";
+import { Point }           from "../../classes/classes.js";
 import { CurveStitch }     from "../../classes/curveStitchClass.js";
-import { createNodes }     from "../../draw/createNodes.js";
-import { slideWedge }      from "../../draw/wedgeSlide.js";
-import { drawAParab }      from "../../draw/drawRegular.js";
-import { apartWedges, wedgeParts } from "../../draw/breakApart.js";
 import { drawInverseStar } from "../../draw/drawRegular.js";
+import { keepWedgeHandles, drawWithWedges } from "../../draw/drawWedges.js";
 
 window.drawRegistry_inverseStar = {
     name:         "Inverse Star",
@@ -57,9 +54,6 @@ window.drawRegistry_inverseStar = {
         if (this.params.points.length === 0) {
             this.params.points.push({ x: this.params.midpoint.x, y: this.params.midpoint.y });
         }
-        // The interactor calls snapPoint without its object, so it is an arrow kept on the instance (apart only).
-        this.snapPoint = (i, place) => this.projectHandle(i, place);
-
         const p = this.params.points[0];
         this.params.midpoint = { x: p.x, y: p.y };   // the centre handle, kept as midpoint (19 December)
         this.elements = {
@@ -92,95 +86,10 @@ window.drawRegistry_inverseStar = {
                 s[key] = value;
             }
         }
-        if (this.params.apart) this.slideHandles();
+        keepWedgeHandles(this);
     },
 
     draw() {
-        const thing = this.elements.thing;
-        if (this.params.apart) {
-            drawApartWedges(this);
-            return;
-        }
-        drawInverseStar(thing, this.params.sector ?? null);   // a wedge draws only its sector (figureWedges.js)
-    },
-
-    /* ==========================================================
-       setApart(on)  (Draw, Break apart; 13 December)
-       ----------------------------------------------------------
-       On: the object is drawn as its wedges, each sliding along its
-       bisector. Each wedge has one handle, on its outer side, and the
-       handle is the only way to slide it. Off: the star again.
-       ========================================================== */
-    setApart(on) {
-        const p = this.params;
-        const c = this.params.midpoint;
-        p.apart = !!on;
-        if (on) {
-            const wedges = apartWedges(c, createNodes(this.elements.thing));
-            p.slide = wedges.map(() => 0);
-            p.apartCentre = { x: c.x, y: c.y };
-            p.points = [{ x: c.x, y: c.y }, ...wedges.map((w) => ({ x: w.rest.x, y: w.rest.y }))];
-        } else {
-            p.slide = [];
-            p.apartCentre = null;
-            p.points = [{ x: c.x, y: c.y }];
-        }
-    },
-    /* projectHandle(i, place): a wedge's handle (i is its points index, 1 and up) moves only along its bisector.
-       Handle 0, the centre, is free. */
-    projectHandle(i, place) {
-        if (!this.params.apart || i === 0) return place;
-        const w = apartWedges(this.params.midpoint, createNodes(this.elements.thing))[i - 1];
-        if (!w) return place;
-        const t = (place.x - w.rest.x) * w.dir.x + (place.y - w.rest.y) * w.dir.y;
-        return { x: w.rest.x + t * w.dir.x, y: w.rest.y + t * w.dir.y };
-    },
-    /* slideHandles(): works out each wedge's slide from its handle, and puts the handles where their slides say.
-       If the centre moved, the handles go with the centre and the slides stay. If a handle moved, its slide is taken
-       from it; with Rigid slide ticked, every wedge takes that same slide. */
-    slideHandles() {
-        const p = this.params;
-        const c = this.params.midpoint;
-        const wedges = apartWedges(c, createNodes(this.elements.thing));
-        if (wedges.length !== p.slide.length) p.slide = wedges.map(() => 0);
-        const moved = !p.apartCentre || p.apartCentre.x !== c.x || p.apartCentre.y !== c.y;
-        if (!moved) {
-            let biggest = 0, which = -1;
-            wedges.forEach((w, k) => {
-                const h = p.points[k + 1];
-                if (!h) return;
-                const s = (h.x - w.rest.x) * w.dir.x + (h.y - w.rest.y) * w.dir.y;
-                const change = Math.abs(s - p.slide[k]);
-                if (change > biggest) { biggest = change; which = k; }
-                p.slide[k] = s;
-            });
-            if (which >= 0) p.slide = slideWedge(p.slide, which, p.slide[which], p.rigid);   // the shared rule (draw/wedgeSlide.js)
-        }
-        p.apartCentre = { x: c.x, y: c.y };
-        // Changed in place: the interactor holds this array, so a new one would leave the handles behind.
-        p.points.length = 0;
-        p.points.push({ x: c.x, y: c.y });
-        wedges.forEach((w, k) => p.points.push({
-            x: w.rest.x + p.slide[k] * w.dir.x,
-            y: w.rest.y + p.slide[k] * w.dir.y
-        }));
+        drawWithWedges(this, (sector) => drawInverseStar(this.elements.thing, sector));
     },
 };
-
-
-
-/* drawApartWedges(entry): draws each wedge moved by its slide along its bisector. A wedge is two Parabolas: the
-   first has its corner at the node (centre to node, then node to next node); the second has its corner at the
-   next node. Both use drawAParab, the same primitive as the Parabola object. */
-function drawApartWedges(entry) {
-    const p = entry.params;
-    const c = entry.params.midpoint;
-    const thing = new StringThing({ steps: p.steps, color: p.color, lineWidth: p.lineWidth, truncate: 0, shorten: 0 });
-    apartWedges(c, createNodes(entry.elements.thing)).forEach((w, k) => {
-        const s = p.slide[k] || 0;
-        const dx = w.dir.x * s, dy = w.dir.y * s;
-        for (const part of wedgeParts(w, c, dx, dy)) drawAParab(thing, part.line1, part.line2);
-    });
-} // end drawApartWedges
-
-

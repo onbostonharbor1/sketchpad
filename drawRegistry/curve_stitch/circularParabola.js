@@ -6,6 +6,7 @@
 import { Point }                from "/classes/classes.js";
 import { CurveStitch }          from "/classes/curveStitchClass.js";
 import { drawCircularParabola } from "/draw/drawRegular.js";
+import { keepWedgeHandles, drawWithWedges } from "/draw/drawWedges.js";
 
 window.drawRegistry_circularParabola = {
     name:         "Circular Parabola",
@@ -31,6 +32,10 @@ window.drawRegistry_circularParabola = {
         radius:    150,
         numNodes:  5,
         color:     "blue",
+        apart:     false,   // Break apart (draw/drawWedges.js)
+        rigid:     true,
+        slide:     [],
+        apartCentre: null,
         points:    [] // For canvas interaction
     },
 
@@ -43,7 +48,8 @@ window.drawRegistry_circularParabola = {
         yScale:    { widget: "macro", type: "yScale" },
         shorten: { widget: "macro", type: "shorten" },
         color: { widget: "macro", type: "color" },
-        lineWidth: { widget: "macro", type: "lineWidth" }
+        lineWidth: { widget: "macro", type: "lineWidth" },
+        rigid:     { widget: "macro", type: "rigid", label: "Rigid slide" }
     },
 
     init() {
@@ -79,11 +85,11 @@ window.drawRegistry_circularParabola = {
                 s[key] = value;
             }
         }
+        keepWedgeHandles(this);
     },
 
     draw() {
-        const thing = this.elements.thing;
-        drawCircularParabola(thing, "", this.params.sector ?? null);   // a wedge draws only its sector (figureWedges.js)
+        drawWithWedges(this, (sector) => drawCircularParabola(this.elements.thing, "", sector));
     },
 
 };
