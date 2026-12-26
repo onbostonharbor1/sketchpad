@@ -6,7 +6,7 @@ Commit messages hold the full detail: the commit hashes are given where an item 
 
 ## 2026-12-25 · main · Build 594
 
-- Markdown files are served as text/plain (`vite.config.js`), so Firefox shows them and a Markdown viewer extension can format them. Restart Vite to take effect.
+- Markdown files are served as text/plain with ETag and Last-Modified (`vite.config.js`), so Firefox shows them and a Markdown viewer extension can format them; an unchanged file answers 304. Restart Vite to take effect.
 
 ## 2026-12-25 · main · Build 593
 

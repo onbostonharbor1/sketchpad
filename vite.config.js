@@ -88,8 +88,16 @@ const markdownAsText = {
       const file = path.resolve(server.config.root, "." + urlPath);
       const insideProject = file.startsWith(server.config.root + path.sep);
       if (!insideProject || !existsSync(file) || !statSync(file).isFile()) return next();
+      const info = statSync(file);
+      const etag = 'W/"' + info.size + "-" + Math.floor(info.mtimeMs) + '"';
       res.setHeader("Content-Type", "text/plain; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache");
+      res.setHeader("ETag", etag);
+      res.setHeader("Last-Modified", info.mtime.toUTCString());
+      if (req.headers["if-none-match"] === etag) {         // unchanged: a viewer that polls the file gets "not modified"
+        res.statusCode = 304;
+        return res.end();
+      }
       res.end(readFileSync(file));
     });
   }
