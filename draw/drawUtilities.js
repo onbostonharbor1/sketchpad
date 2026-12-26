@@ -829,20 +829,6 @@ function comparePoints(pt1,pt2) {
   return same(pt1.x, pt2.x) && same(pt1.y, pt2.y);
 } // end comparePoints
 
-/* getLineEquation: the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical). */
-function getLineEquation(pt1, pt2) {
-
-  if (pt2.x - pt1.x === 0) {  // vertical line
-    return "x = " + pt1.x;
-  }
-
-  const m = (pt2.y - pt1.y) / (pt2.x - pt1.x);
-  const b = pt1.y - m * pt1.x;
-
-  return "y = " + m + "x + " + b;
-
-} // end getLineEquation
-
 
 /* setPt: adds a point to drawState.pts, draws its number unless draw is false, and returns its index. */
 function setPt(pt,draw=true) {
@@ -878,7 +864,6 @@ export {
   drawALine,
   drawLine,
   drawPairs,
-  getLineEquation,
   midpoint,
   _m,
   printCircNum,

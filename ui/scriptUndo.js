@@ -33,8 +33,9 @@
    Patterns, Utilities, Home); those tabs' caption menus show Undo and
    Redo when the script showing has scriptInfo.
 
-   Reset (25 December): every script panel gets a Reset button, made by
-   the runner, not written in the script. It puts the params, and the
+   Reset Parameters (26 December): the caption menu of every script tab
+   with a panel has this item, in the Edit group, made here and not
+   written in the script. It puts the params, and the
    script's own _state if it has one, back to what the script declared
    when it was first run (noteScriptDefaults, called before runPattern),
    as one undo step. A script has no Reset code of its own.
@@ -107,7 +108,7 @@ export function noteScriptDefaults(info) {
 } // end noteScriptDefaults
 
 
-/* resetScriptToDefaults: the Reset button. The script showing goes back to its declared settings, as one
+/* resetScriptToDefaults: Reset Parameters in the caption menu. The script showing goes back to its declared settings, as one
    undo step: params and _state refilled in place, init() if the script has one, then redrawn like Undo does. */
 export function resetScriptToDefaults() {
   const info     = current;
@@ -172,11 +173,12 @@ export function redoScript() {
 } // end redoScript
 
 
-/* scriptUndoMenuItems: the Edit group for a caption menu, or nothing when
+/* scriptUndoMenuItems: the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when
    the script showing has no scriptInfo (its menu is then as before). */
 export function scriptUndoMenuItems() {
   if (!scriptBook()) return [];
-  return undoMenuItems(current, undoScript, redoScript);
+  const resetItem = { label: "Reset Parameters", tooltip: "Put every setting back to what the script declared (one undo step)", onClick: resetScriptToDefaults };
+  return [...undoMenuItems(current, undoScript, redoScript), resetItem];
 } // end scriptUndoMenuItems
 
 // end scriptUndo.js

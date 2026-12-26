@@ -44,6 +44,7 @@
      getFiguresCaptionMenuItems(title)
    ============================================================ */
 
+import { setChainSteps } from "./figureChain.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
 import { saveNailImage }          from "./figureImage.js";
@@ -112,8 +113,7 @@ export function wireFiguresCommandsButton() {
 } // end wireFiguresCommandsButton
 
 
-/* figuresPanelHtml: the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure... and
-   Compare Figures...; then Save as template... and Add to Catalog (or Remove from Catalog); then the Editing
+/* figuresPanelHtml: the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template... and Add to Catalog (or Remove from Catalog); then the Editing
    settings; Archive last. The buttons follow the open figure. */
 function figuresPanelHtml() {
   const ts0 = uiState.figures.tabs[uiState.figures.activeSubtab];
@@ -126,10 +126,11 @@ function figuresPanelHtml() {
     button("figSaveAs", editingTemplate ? "Save template as" : "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figCopy", "Duplicate Figure", !hasFigure, hasFigure ? "Opens a copy of this figure in a new, unsaved subtab named Untitled. The original is untouched." : "No figure is open to copy.") +
     button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
-    button("figCompare", "Compare Figures...", !hasFigure, "Shows this figure over another open figure, or over its last saved version.") +
     '<div class="buttonSeparator"></div>' +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
     categoriesButtonHtml(ts0) +
+    '<div class="buttonSeparator"></div>' +
+    chainStepsHtml(ts0) +
     '<div class="buttonSeparator"></div>' +
     editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
@@ -188,9 +189,8 @@ async function showCategoriesButton(tabId) {
 } // end showCategoriesButton
 
 
-/* wireFiguresPanelButtons: Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...,
-   Compare Figures... and Archive buttons of the Commands panel. figureLayerPanel.js and figureCompare.js
-   are loaded when first used, not when this file loads. */
+/* wireFiguresPanelButtons: Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure... and
+   Archive buttons of the Commands panel. figureLayerPanel.js is loaded when first used, not when this file loads. */
 function wireFiguresPanelButtons() {
   const tabId = () => uiState.figures.activeSubtab;
   showCategoriesButton(tabId());
@@ -205,12 +205,7 @@ function wireFiguresPanelButtons() {
     hideOffcanvas();
     openInsertFigure(tabId());
   });
-  document.getElementById("figCompare")?.addEventListener("click", async () => {
-    const id = tabId();
-    hideOffcanvas();
-    const { compareFigures } = await import("./figureCompare.js");
-    compareFigures(id);
-  });
+  document.getElementById("figChainSteps")?.addEventListener("change", (event) => setChainSteps(tabId(), event.target.checked));
   document.getElementById("figArchive")?.addEventListener("click", () => archiveFigureTab(tabId()));
 } // end wireFiguresPanelButtons
 
@@ -255,6 +250,17 @@ async function editFigureManifest(ts, tabId) {
   manifest.invalidate(basedir);
   document.dispatchEvent(new CustomEvent("figure-show", { detail: { tabId } }));
 } // end editFigureManifest
+
+
+/* chainStepsHtml: the Chain Steps tick box (item 148, 26 December). It belongs to the open figure (figure.chainSteps). */
+function chainStepsHtml(ts) {
+  const has = !!(ts && ts.figure);
+  return `
+    <div id="figuresChainSteps" style="padding:0 6px">
+      <label title="While ticked, Steps changes on welded layers move together"><input id="figChainSteps" type="checkbox"${has && ts.figure.chainSteps ? " checked" : ""}${has ? "" : " disabled"} /> Chain Steps</label>
+      <div style="color:#777; font-size:0.9em">a Steps change reaches every stitch layer welded to this one (this figure)</div>
+    </div>`;
+} // end chainStepsHtml
 
 
 /* editingSettingsHtml: the Editing section of the Commands panel, filled

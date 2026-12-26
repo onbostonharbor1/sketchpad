@@ -77,7 +77,7 @@ export async function loadFiguresCategories(catalog = false) {
         const items    = [];
 
         for (const fig of manifest) {
-          // Catalog lists every figure, those also in Categories with a small mark. Categories leaves out
+          // Catalog lists every figure. Categories leaves out
           // the ones kept in Catalog only, marked "categories": false (worklist 98).
           const inCategories = fig.categories !== false;
           if (!catalog && !inCategories) continue;
@@ -88,7 +88,6 @@ export async function loadFiguresCategories(catalog = false) {
             hasSubitems: false,
             thumb:       figureThumb(categoryName, fileName.replace(/\.json$/i, "")),
             badgeKey:    "file:/figures/" + categoryName + "/" + fileName,   // its badge (S6)
-            mark:        catalog && inCategories ? "in Categories" : null,
             // An arrow function: a small function written in place. It
             // remembers filename, categoryName and title from this
             // loop pass, so each item opens its own figure.
@@ -105,7 +104,7 @@ export async function loadFiguresCategories(catalog = false) {
 
     if (request !== generation || uiState.activeTab !== "figures") return;
     // A figure is showing (coming back to Figures from another tab restarts this load): the list is drawn
-    // when Categories is next shown.
+    // when Categories is next shown. Drawing it now would put Recent into the figure's controls (worklist 19).
     // needsUpdate says it is still owed, or switchToCategories would leave "Loading categories..." showing.
     if (uiState.figures.activeSubtab !== "tab-categories") {
       uiState.figures.needsUpdate = true;
@@ -116,7 +115,7 @@ export async function loadFiguresCategories(catalog = false) {
         "<p style='padding:12px'>No saved figures here. Use Create Figure to start one; a figure kept out of " +
         "Categories is in Catalog.</p>";
     } else {
-      renderCategories("text", categories);
+      renderCategories("text", categories, catalog ? null : "figures");
     }
 
   } catch (e) {

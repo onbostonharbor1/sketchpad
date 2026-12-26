@@ -145,6 +145,7 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
     // drawLine maps what the object draws through this layer's transform and
     // notes its extent in drawState.bounds. Both are null again afterwards.
     drawState.transform = figure.layers[i].transform || null;
+    drawState.pointMarks = !!tabState.seePoints && !exporting;   // template point markers only when Show > Points is ticked
     drawState.bounds    = newBounds();
     drawState.collect   = [];                 // stitch ends, for the nail image (figureImage.js)
     // update() first: it brings the object's internal geometry in line
@@ -165,6 +166,7 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
       if (exporting || wasFinal) {
         stopClock();
         drawState.final = wasFinal;
+        drawState.pointMarks = false;
         drawState.bounds = drawState.transform = drawState.collect = null;
         ctx.restore();
         endStepPass();
@@ -179,6 +181,7 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
     inst.bounds         = drawState.bounds;    // kept for figureCentroid.js
     inst.stitchEnds     = drawState.collect;   // kept for figureImage.js
     drawState.transform = null;
+    drawState.pointMarks = false;
     drawState.bounds    = null;
     drawState.collect   = null;
     ctx.restore();

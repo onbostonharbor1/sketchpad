@@ -1,7 +1,6 @@
 /* tests/build503.mjs
    ============================================================
-   Build 503 in the browser: Catalog, curve points, nesting, wedges,
-   Compare Figures
+   Build 503 in the browser: Catalog, curve points, nesting, wedges
    ============================================================
    Everything happens in an unsaved figure subtab; no file is written.
 
@@ -17,8 +16,7 @@
       along its own bisector with no turn and no change of size; no welds
       are made; the figure passes the format check and draws the same after
       a save and reopen (a JSON round trip).
-   5. Compare Figures opens, Swap works, Escape closes it.
-   6. Each breakup gets a new family number, above every number used
+   5. Each breakup gets a new family number, above every number used
       before, and two families are not taken for one.
 
    Run: npm run test:503 (Vite must be running)
@@ -151,21 +149,7 @@ try {
     console.log("ok   " + key + ": " + result.wedges + " wedges, nails unchanged, family changes together, no welds, reopens the same");
   }
 
-  // 5. Compare Figures
-  await page.evaluate(async () => {
-    const { compareFigures }    = await import("/ui/figures/figureCompare.js");
-    const { snapshotOfFigure }  = await import("/ui/figures/figureModel.js");
-    const tabId = uiState.figures.activeSubtab;
-    const tabState = uiState.figures.tabs[tabId];
-    tabState.savedSnapshot = snapshotOfFigure(tabState.figure);       // a "last saved version" to compare with
-    compareFigures(tabId);
-  });
-  await page.getByText("Swap top and bottom", { exact: true }).click({ timeout: 3000 });
-  await page.keyboard.press("Escape");
-  await page.locator("#figureComparison").waitFor({ state: "detached", timeout: 2000 });
-  console.log("ok   Compare Figures opens, swaps and closes");
-
-  // 6. Groups (item 38, 22 December): each breakup is its own group of wedges.
+  // 5. Groups (item 38, 22 December): each breakup is its own group of wedges.
   const groups = await page.evaluate(async () => {
     const { insertLayer }     = await import("/ui/figures/figureLayers.js");
     const { breakApartLayer } = await import("/ui/figures/figureBreakApart.js");

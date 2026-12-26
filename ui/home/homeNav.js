@@ -212,7 +212,7 @@ export function renderHomeCategoriesIfReady() {
 /* renderHomeCategories: the Home categories view: a frame per status. */
 export function renderHomeCategories(grouped) {
   const frames = buildHomeCategoryDescriptor(withErrorsFrame(grouped));
-  renderCategories("text", frames);
+  renderCategories("text", frames, "home");     // Recent for Home too (26 December): its own list name
 } // end renderHomeCategories
 
 

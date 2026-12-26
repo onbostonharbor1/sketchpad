@@ -8,6 +8,19 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-26 · main · Build 596</h2>
+<ul>
+<li>Script tabs (Gallery, Patterns, Utilities, Home): the Reset button at the foot of the panel is gone; Reset Parameters is in the caption menu (one undo step), as in Draw.</li>
+<li>Draw: the Sweep key under Commands is gone; Sweep settings stays in the caption menu beside Animate.</li>
+<li>The category filter box and the Recent list are back (Home, Draw, Figures Categories, Gallery scripts); Home has a Recent list of its own.</li>
+<li>Figures: the cat icon on Categories cards is gone.</li>
+<li>Template point markers (Radials, Grid, Curve and their span dots) show only when Show &gt; Points is ticked (<code>drawState.pointMarks</code>).</li>
+<li>Break apart: dragging the ring of a wedge now slides the chosen wedge too (it was left in place); a wedge's right-click menu has Leave group.</li>
+<li>Removed: Get Equation of Line (Utilities &gt; Tools &gt; Stuff), Compare Figures, and the grouped macro controls (<code>GROUPS</code>, <code>{ style: "group" }</code>).</li>
+<li>Figures Commands: Chain Steps tick box. While ticked, a Steps change reaches every stitch layer connected by welds (<code>ui/figures/figureChain.js</code>); it replaces the parked TP9.</li>
+<li>Docs: welding on drop is recorded as decided (OI2 closed); Tutorial 7 has sections on the Vary tab and Live Repeat (7.21) and Chain Steps (7.22).</li>
+</ul>
+
 <h2>2026-12-25 · main · Build 595</h2>
 <ul>
 <li>The documents in <code>docs/</code> are HTML, not Markdown (12 files: BUILD_CHANGES, CHECKING_GUIDE, DECISIONS, FIGURE_SOLVER, FUNCTIONS, FUNCTIONS_BY_FILE, HOUSE_STYLE, NOTE_crossing-welds, OPEN_ISSUES, PARAMETRICS, USER_MANUAL, registryNames). A browser shows them as pages with no Markdown viewer.</li>

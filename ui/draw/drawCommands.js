@@ -12,7 +12,7 @@
      * Does NOT render objects or build subtabs: drawRunner.js, drawNav.js.
 
    Caption menu, top to bottom: Help, Notes, Edit Manifest, Duplicate,
-   Reset Parameters, Sweep settings, Animate, Step; then Save Secondary and Archive Secondary (a saved setting).
+   Reset Parameters, Sweep settings, Animate, Step (Sweep has no key under Commands since 26 December); then Save Secondary and Archive Secondary (a saved setting).
    Draw Commands panel (off-screen, Commands button): Add to (or Remove
    from) Experiment for the open object; Save as Pattern, Save as
    Secondary (an object) and Delete Secondary (grayed on an object).
@@ -22,7 +22,6 @@
      setDrawCaption()
      getDrawCaptionMenuItems()
      clearDrawCaption()
-     setDrawAction()
    ============================================================ */
 
 import { menuManager } from "/ui/menuManager.js";
@@ -43,7 +42,6 @@ import { makeHelpItem, makeNotesItem, makeOpenInVsCodeItem, makeEditManifestItem
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { fileLayer } from "/ui/fileLayer.js";
 import { manifest } from "/ui/manifest.js";
-import { wordKey } from "/ui/toolKeys.js";
 import { uiState } from "/ui/uiState.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
@@ -280,26 +278,6 @@ export function clearDrawCaption() {
   const el = document.getElementById("caption");
   if (el) el.innerHTML = "";
 } // end clearDrawCaption
-
-
-/* ============================================================
-   setDrawAction()
-   ------------------------------------------------------------
-   Builds the Draw tool row under the Commands button when the
-   active subtab holds an object. (The parameter controls are put
-   into #action by the draw object's own render.)
-   ============================================================ */
-/* setDrawAction: the Sweep key for the open object; none on Categories or Experiment. */
-export function setDrawAction() {
-  if (document.getElementById("drawSweepButton")) return;
-  const info = uiState.draw.tabs[uiState.draw.activeSubtab];
-  const buttonDiv = document.getElementById("buttonExtras");
-  if (!buttonDiv || info?.type !== "object") return;
-
-  buttonDiv.appendChild(wordKey("drawSweepButton", "Sweep",
-                                "Small pictures of the object across a range of one or two settings; click one to use it",
-                                () => openSweepPanel()));
-} // end setDrawAction
 
 
 // end drawCommands.js

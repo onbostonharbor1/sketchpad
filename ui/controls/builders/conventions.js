@@ -18,9 +18,6 @@
    A script or Draw object says something of its own in a `help` area beside `controls`, the setting's
    name then the text, and that wins over the macro's line.
 
-   Groups: one entry that stands for several. { style: "group" } becomes
-   color, lineWidth and alpha, each from the table.
-
    The table grows as names come up. A name that is not in it, declared
    with nothing, becomes a plain text box (as before).
 
@@ -35,10 +32,9 @@
    written, so a change can always be measured from it).
 
    Exports:
-     CONVENTIONS, GROUPS, factory, macros
+     CONVENTIONS, factory, macros
      applyMacro(name, values)  lays changed numbers over one macro
-     expandSchema(schema)    groups replaced by their members, and every
-                             name-only control filled from the table
+     expandSchema(schema)    every name-only control filled from the table
    ============================================================ */
 
 export const CONVENTIONS = {
@@ -118,11 +114,6 @@ export function applyMacro(name, values = {}) {
 } // end applyMacro
 
 
-export const GROUPS = {
-  style: ["color", "lineWidth", "alpha"]      // { style: "group" } in an object's controls
-};
-
-
 /* saysNothing: true when a control gives no widget of its own, so the
    table may fill it. true, "", null and {} all say nothing; an object
    with only label, min, max, step or default says nothing about its widget. */
@@ -143,10 +134,6 @@ export function expandSchema(schema) {
       const { widget, type, overrides: overridesField, ...ownFields } = def;
       if (!Object.hasOwn(CONVENTIONS, type)) throw new Error("There is no control macro called " + type + ".");
       out[key] = { ...CONVENTIONS[type], ...ownFields, ...overridesField };
-      continue;
-    }
-    if (def === "group" && GROUPS[key]) {
-      for (const member of GROUPS[key]) out[member] = { ...CONVENTIONS[member] };
       continue;
     }
     if (CONVENTIONS[key] && saysNothing(def)) {

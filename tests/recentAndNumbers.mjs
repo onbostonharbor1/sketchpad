@@ -1,11 +1,16 @@
 /* tests/recentAndNumbers.mjs
    ============================================================
-   Typing a slider's value (Build 503; Recent went on 25 December)
+   Recent and typing a slider's value (Build 503)
    ============================================================
    In a fresh browser (its own empty storage), so nothing of Barry's is
    read or written:
 
-   Typing a slider's value (ui/controls/widgets/rangeWidget.js): a
+   1. Recent (Barry's BR1), ui/categories.js: a list that asks for Recent
+      shows, in the left column (#recent, since 21 December), the six items opened last, newest first; opening one again
+      moves it to the front; an item no longer in the list is left out;
+      each list keeps its own (Draw's are not Gallery's), and a list that
+      does not ask for Recent has none.
+   2. Typing a slider's value (ui/controls/widgets/rangeWidget.js): a
       value off the slider's step, or outside its range, is refused (the
       number box stays open); Escape leaves the value as it was; Enter
       sets it; a double-click on the slider goes back to the value it
@@ -27,7 +32,46 @@ try {
   page.on("dialog", async (dialog) => { pageErrors.push("pop-up box: " + dialog.message()); await dialog.dismiss(); });
   await page.goto(URL, { waitUntil: "networkidle", timeout: 60000 });
 
-  // Typing a slider's value
+  // 1. Recent
+  const recent = await page.evaluate(async () => {
+    const { renderCategories } = await import("/ui/categories.js");
+    const samples = Array.from({ length: 8 }, (_, i) => ({ name: "Example" + i, badgeKey: "case" + i, onClick() {} }));
+
+    // render: the list drawn as list "listName" (none: a list without Recent); returns the names in Recent (the left column).
+    function render(listName, items = samples) {
+      renderCategories("text", [{ title: "Samples", items }], listName);
+      return [...document.querySelectorAll("#recent [data-key]")].map((item) => item.dataset.key);
+    }
+    // open: clicks Example<i> in the Samples frame (the only frame).
+    function open(i) {
+      const frames = [...document.querySelectorAll("#text .category-frame")];
+      frames[frames.length - 1].querySelector('[data-key="Example' + i + '"]').click();
+    }
+
+    render("draw");
+    for (let i = 0; i < 8; i++) open(i);
+    const sixNewest     = render("draw");
+    open(4);
+    const fourToFront   = render("draw");
+    const fiveRemoved   = render("draw", samples.filter((item) => item.name !== "Example5"));
+    const galleryBefore = render("galleryScripts");
+    open(1);
+    const galleryAfter  = render("galleryScripts");
+    return { sixNewest, fourToFront, fiveRemoved, galleryBefore, galleryAfter, noRecent: render(), figures: render("figures") };
+  });
+  const names = (...numbers) => numbers.map((i) => "Example" + i);
+  assert.deepEqual(recent, {
+    sixNewest:     names(7, 6, 5, 4, 3, 2),
+    fourToFront:   names(4, 7, 6, 5, 3, 2),
+    fiveRemoved:   names(4, 7, 6, 3, 2),
+    galleryBefore: [],
+    galleryAfter:  names(1),
+    noRecent:      [],
+    figures:       []
+  });
+  console.log("ok   Recent: newest six, moved to the front, removed items left out, one list per tab");
+
+  // 2. Typing a slider's value
   const slider = await page.evaluate(async () => {
     const { setRangeControl } = await import("/ui/controls/widgets/rangeWidget.js");
     const field = document.createElement("div");

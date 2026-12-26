@@ -90,7 +90,7 @@ def anchor(group, name):
 INTRO_ABOUT = """
 <p>This is the <code>help/Overview</code> section of Sketchpad's help, all pages in one document. In the app
 the same pages open from the Help browser (Commands &rarr; Help).</p>
-<p>For Build 503, start in Subsystems with Finding and comparing Figures, Working with curved wedges and Choosing control defaults. Earlier dated notes record the design at the time.</p>
+<p>For Build 503, start in Subsystems with Finding Figures in the Catalog, Working with curved wedges and Choosing control defaults. Earlier dated notes record the design at the time.</p>
 <p><strong>What changed on 27 October 2026.</strong> Every page was read against the code as it stands after
 Phase 8 (welds). Each page now opens with a yellow note saying when it was checked and what changed:</p>
 <ul>

@@ -38,7 +38,6 @@ import {
 import {
   clearDrawCaption,
   setDrawCaption,
-  setDrawAction,
   wireDrawCommandsButton
 }                                           from "/ui/draw/drawCommands.js";
 import { copyActiveDrawObject }             from "/ui/draw/drawActions.js";
@@ -66,7 +65,7 @@ export const DrawTabSpec = {
   clearCaption:          clearDrawCaption,
   buildCaptionForObject: setDrawCaption,
   buildText:             setDrawText,
-  buildAction:           setDrawAction,
+  buildAction:           () => {},
   buildSketchpad:        setDrawSketchpad
 };
 
@@ -84,7 +83,6 @@ export const DrawController = {
   markTabDirty,
   markTabClean,
   clearCanvas:          null, /* set by drawRunner at startup */
-  setDrawAction,
   clearDrawCaption,
   setDrawCaption,
   setDrawSketchpad,

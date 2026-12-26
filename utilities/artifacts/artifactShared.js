@@ -40,8 +40,10 @@ export const MARKER_HALF    = 4;           // half the side of an attach-point s
 export const GUIDE_COLOR    = "#8a8a8a";   // the same grey as the guides in figureTemplates.js
 
 
-/* drawAttachMarker: a small hollow square centred on pt. */
+/* drawAttachMarker: a small hollow square centred on pt, drawn only when Figures' Show > Points is ticked
+   (drawState.pointMarks, set by figureDraw.js); never in Draw, Utilities or the nail image. */
 export function drawAttachMarker(pt, color) {
+  if (!drawState.pointMarks) return;
   if (drawState.record) return;         // being exported as template lines: a marker is not part of the picture
   const h = MARKER_HALF;
   const a = { x: pt.x - h, y: pt.y - h }, b = { x: pt.x + h, y: pt.y - h };
@@ -105,9 +107,9 @@ export function spanControls(count, word = "Side") {
 
 /* drawSpanPoints: a small dot at each point of each span, so you can see
    where a weld or a snap will land. The ends are left to the corner
-   markers. Not in a template export. */
+   markers. Only when Show > Points is ticked; not in a template export. */
 export function drawSpanPoints(arms, color) {
-  if (drawState.record) return;
+  if (!drawState.pointMarks || drawState.record) return;
   for (const arm of arms) {
     for (let i = 1; i < arm.steps; i++) {
       const p = arm.points ? pointAlong(arm.points, i / arm.steps)

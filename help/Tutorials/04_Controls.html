@@ -53,13 +53,12 @@ objects whose settings depend on a mode.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Add a group to a copy of a script's controls and watch controls appear and disappear.</p></div>
 
 <h2>4.4 Controls by name alone</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/controls/builders/conventions.js (<code>CONVENTIONS</code>, <code>GROUPS</code>, <code>expandSchema</code>); tests/controlConventions.mjs.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/controls/builders/conventions.js (<code>CONVENTIONS</code>, <code>expandSchema</code>); tests/controlConventions.mjs.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>A control declared by name only (<code>lineWidth: true</code>) is filled from the conventions table: widget, label, range, step and
-default. One change keeps the rest (<code>{ lineWidth: { max: 3 } }</code>). A group stands for several: <code>{ style: "group" }</code> becomes
-colour, line width and transparency. Anything written in full is untouched. <code>expandSchema</code> is applied by the data builders,
-the group filter and the renderer, so all three see the same filled-in description. <b>Since 4 December:</b> a second group, <code>{ spacing: "group" }</code>, gives Spacing and Closest at (°) (<code>spacingStrength</code>, <code>spacingCentre</code>).</p></div>
+default. One change keeps the rest (<code>{ lineWidth: { max: 3 } }</code>). Anything written in full is untouched. <code>expandSchema</code> is applied by the data builders,
+the group filter and the renderer, so all three see the same filled-in description.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run test:controls</code>.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Write a tiny script with <code>controls: { style: "group", steps: true }</code> and run it in Utilities &gt; Lab.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Write a tiny script with <code>controls: { color: true, lineWidth: true, steps: true }</code> and run it in Utilities &gt; Lab.</p></div>
 
 <h2>4.5 When a control changes</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>The <code>applyValue</code> functions in rangeWidget.js; <code>onParamChange</code> and <code>redrawHandler</code> set in ui/draw/drawRunner.js (<code>drawActiveTab</code>); figures: ui/figures/figureLayerPanel.js.</p></div>

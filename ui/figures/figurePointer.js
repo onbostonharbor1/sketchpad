@@ -99,6 +99,7 @@ import { redrawFigure } from "./figureDraw.js";
 import { memberHandle, slideWeldPoint, slideBoxPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, declaresWhole } from "./figureWeldMove.js";
 import { centroidHit }     from "./figureCentroid.js";
 import { pivotWeldedLayers } from "./figureCurvePivot.js";
+import { chainAfterWeld } from "./figureChain.js";
 import { slideHandles, outwardOf, slideOf, setSlide, showSlideOnSlider } from "./figureSlide.js";
 import { wedgeSet } from "./figureWedges.js";
 import { selectLayer }     from "./figureLayers.js";
@@ -804,6 +805,7 @@ export function activateFigureInput(tabId, redraw) {
     const m = coords(e);
     const result = weldAtClick(tabId, m.x, m.y, Math.max(hitRadius(), RIGHT_CLICK_REACH));
     showWeldNotice(result.message);
+    if (result.ok) chainAfterWeld(tabId);   // Chain Steps: the layers welded now share Steps
     redraw();
   }, { signal });
 

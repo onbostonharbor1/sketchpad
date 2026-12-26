@@ -102,6 +102,7 @@ import { registerTemplates } from "./figureTemplates.js";
 import { registerArtifacts } from "/utilities/artifacts/artifacts.js";
 import { isExperiment } from "/ui/draw/drawNotes.js";
 import { rememberForUndo }  from "./figureUndo.js";
+import { chainAfterWeld }   from "./figureChain.js";
 import { setting, applyObjectDefaults } from "/ui/settings.js";
 
 // Experiment switch: true = the last layer clicked goes on top.
@@ -399,7 +400,7 @@ function wireInstance(tabId, instance, layer, index) {
     tabState.weldRing = null;                        // the drag is over: no ring
     const result = weldHandleDrop(tabId, index, h);
     if (hadRing && !result) redrawFigure(tabId);     // a drop that welded nothing redraws nothing: take the ring off
-    if (result) showWeldNotice(result.message);
+    if (result) { showWeldNotice(result.message); chainAfterWeld(tabId, index); }   // Chain Steps: the dropped layer takes the Steps of the layer it joins
   };
 
 } // end wireInstance
@@ -535,6 +536,28 @@ export function chooseWedgeGroup(tabId, group) {
   renderLayerPanel(tabId);
   redrawFigure(tabId);
 } // end chooseWedgeGroup
+
+
+/* ============================================================
+   leaveWedgeGroup(tabId, index)   (item 143, 26 December)
+   ------------------------------------------------------------
+   The wedge takes a group of its own, so the group row's Slide and its other settings no longer reach it. Its own
+   Slide, Steps, Color and Line width still work. The other wedges and the group row stay as they are. One undo step.
+   Returns true when the wedge left; false when it is not a wedge or is alone in its group already.
+   ============================================================ */
+export function leaveWedgeGroup(tabId, index) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState?.figure;
+  const layer    = figure?.layers[index];
+  if (!layer || !layer.wedge || layer.deleted) return false;
+  const family = figure.layers.filter((l) => l.wedge && l.group === layer.group && !l.deleted);
+  if (family.length < 2) return false;
+  rememberForUndo(tabId);
+  layer.group = 1 + Math.max(0, ...figure.layers.map((l) => l.group || 0));
+  tabState.groupLayers = (tabState.groupLayers || []).filter((i) => i !== index);
+  selectLayer(tabId, index);   // the wedge alone is chosen; the strip and the sliders are rebuilt
+  return true;
+} // end leaveWedgeGroup
 
 
 /* ============================================================

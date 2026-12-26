@@ -49,6 +49,10 @@ export let drawState = {
   // are drawn. drawLine then only draws the line: no bounds, nails, template
   // lines or steps, and nothing at all in Final mode.
   guide: false,
+  // Point markers (26 December): true while a figure layer draws with Show > Points ticked
+  // (ui/figures/figureDraw.js). Templates and guides draw their small point markers only then
+  // (utilities/artifacts/artifactShared.js drawAttachMarker); false everywhere else.
+  pointMarks: false,
   // Time limit (6 November 2026): a drawing that runs longer than timeLimit
   // milliseconds is stopped with a message, keeping what it drew, instead of
   // freezing the page. deadline is set by startClock() at the choke points

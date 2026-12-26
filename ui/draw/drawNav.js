@@ -18,7 +18,7 @@
      * Does NOT build caption bars, menu items, or commands.
        drawCommands.js.
      * Reads and writes idsWithSecondaries via drawTabState.js.
-     * setDrawCaption(), setDrawAction(), and clearDrawCaption()
+     * setDrawCaption() and clearDrawCaption()
        are called here but live in drawCommands.js -- imported
        statically since drawCommands.js does NOT import drawNav.js
        (no cycle).
@@ -47,8 +47,7 @@ import { getIdsWithSecondaries, setIdsWithSecondaries }        from "./drawTabSt
 import { renderDrawCategories }                                from "./drawCategories.js";
 import {
   setDrawCaption,
-  clearDrawCaption,
-  setDrawAction
+  clearDrawCaption
 }                                                              from "./drawCommands.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
@@ -149,7 +148,6 @@ export function addDrawSubtab(item) {
     uiState.draw.activeSubtab = tabId;
     renderDrawCategories();
     clearDrawCaption();
-    setDrawAction();
 
   } else {
 
@@ -173,7 +171,6 @@ export function addDrawSubtab(item) {
     };
 
     uiState.draw.activeSubtab = tabId;
-    setDrawAction();
     drawActiveTab();
     setDrawCaption(entry);
   }
@@ -229,9 +226,7 @@ export function switchTab(tabId) {
   if (info.type === "categories") {
     renderDrawCategories();
     clearDrawCaption();
-    setDrawAction();
   } else {
-    setDrawAction();
     drawActiveTab();
     const entry = info.drawRegistry;
     setDrawCaption(entry);
@@ -417,7 +412,6 @@ export async function loadSecondaryObjectInTab(primaryId, item, list, index) {
     index
   };
 
-  setDrawAction();
   setDrawCaption(mergedEntry);
 
 } // end loadSecondaryObjectInTab

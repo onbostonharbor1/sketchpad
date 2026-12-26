@@ -187,11 +187,11 @@
 </ul>
 <h2>draw/drawState.js</h2>
 <ul>
-<li><code>resetDrawStateForScript</code> (line 78): Puts drawState back to its starting values before a pattern or gallery script runs, so nothing one script leaves behind reaches the next: the point list (pts...</li>
-<li><code>resetCanvas</code> (line 94): Clears the bitmap and resets the context state.</li>
-<li><code>startClock</code> (line 179): the drawing named by what may run for drawState.timeLimit milliseconds from now.</li>
-<li><code>stopClock</code> (line 186): the drawing has finished; no limit applies until the next start.</li>
-<li><code>checkClock</code> (line 192): throws if the drawing has run past its deadline.</li>
+<li><code>resetDrawStateForScript</code> (line 82): Puts drawState back to its starting values before a pattern or gallery script runs, so nothing one script leaves behind reaches the next: the point list (pts...</li>
+<li><code>resetCanvas</code> (line 98): Clears the bitmap and resets the context state.</li>
+<li><code>startClock</code> (line 183): the drawing named by what may run for drawState.timeLimit milliseconds from now.</li>
+<li><code>stopClock</code> (line 190): the drawing has finished; no limit applies until the next start.</li>
+<li><code>checkClock</code> (line 196): throws if the drawing has run past its deadline.</li>
 </ul>
 <h2>draw/drawTransform.js</h2>
 <ul>
@@ -251,9 +251,8 @@
 <li><code>getPreviousIndex</code> (line 742): the index before i in a ring of length items (0 wraps to the last).</li>
 <li><code>numbersToPoints</code> (line 789): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.</li>
 <li><code>comparePoints</code> (line 826): true when two points are the same to two decimal places.</li>
-<li><code>getLineEquation</code> (line 833): the equation of the line through two points, as text ("y = mx + b", or "x = c" when vertical).</li>
-<li><code>setPt</code> (line 848): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.</li>
-<li><code>drawPairs</code> (line 860): draw the lines a connector returned (draw/connectors.js).</li>
+<li><code>setPt</code> (line 834): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.</li>
+<li><code>drawPairs</code> (line 846): draw the lines a connector returned (draw/connectors.js).</li>
 </ul>
 <h2>draw/drawVirtual.js</h2>
 <ul>
@@ -582,13 +581,18 @@
 <h2>ui/categories.js</h2>
 <ul>
 <li><code>renderCategories</code> (line 68): Render an array of category frames into the specified target container.</li>
-<li><code>buildCard</code> (line 209): one item's card, for a frame of a category list: the card itself, its key and hover text, a mark (Figures, in Catalog: a figure that is also in Categories), ...</li>
-<li><code>buildCategoryDescriptor</code> (line 276): Helper function to build a category descriptor array from a grouped data structure.</li>
-<li><code>setActiveItem</code> (line 302): Marks the clicked item as active within the rendered frame.</li>
-<li><code>buildCategoryFrameElement</code> (line 334): &lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</li>
-<li><code>buildCategoryItemElement</code> (line 366): &lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</li>
-<li><code>clearCategoryFrame</code> (line 435): Utility: clear a category region entirely.</li>
-<li><code>buildCategoryFrame</code> (line 450): Utility: create outer #categories wrapper manually.</li>
+<li><code>buildCard</code> (line 270): one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</li>
+<li><code>renderRecent</code> (line 297): the Recent heading and the cards of the items, in the left column (area is #recent).</li>
+<li><code>applyFilter</code> (line 310): shows the items whose category and name hold the typed words, and the frames that keep any.</li>
+<li><code>itemId</code> (line 325): an item's lasting id, for Recent: its badge key (its file), else its category and name.</li>
+<li><code>readRecent</code> (line 331): the ids kept for a list, newest first; none when nothing is kept or storage is off.</li>
+<li><code>noteRecent</code> (line 342): puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</li>
+<li><code>buildCategoryDescriptor</code> (line 391): Helper function to build a category descriptor array from a grouped data structure.</li>
+<li><code>setActiveItem</code> (line 417): Marks the clicked item as active within the rendered frame.</li>
+<li><code>buildCategoryFrameElement</code> (line 449): &lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</li>
+<li><code>buildCategoryItemElement</code> (line 481): &lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</li>
+<li><code>clearCategoryFrame</code> (line 550): Utility: clear a category region entirely.</li>
+<li><code>buildCategoryFrame</code> (line 565): Utility: create outer #categories wrapper manually.</li>
 </ul>
 <h2>ui/commandsButton.js</h2>
 <ul>
@@ -604,10 +608,10 @@
 </ul>
 <h2>ui/controls/builders/conventions.js</h2>
 <ul>
-<li><code>macroProblem</code> (line 93): why the changed macro cannot be used, or "" when it can.</li>
-<li><code>applyMacro</code> (line 109): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
-<li><code>saysNothing</code> (line 129): true when a control gives no widget of its own, so the table may fill it.</li>
-<li><code>expandSchema</code> (line 137): a new schema object (the one given is not changed).</li>
+<li><code>macroProblem</code> (line 89): why the changed macro cannot be used, or "" when it can.</li>
+<li><code>applyMacro</code> (line 105): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
+<li><code>saysNothing</code> (line 120): true when a control gives no widget of its own, so the table may fill it.</li>
+<li><code>expandSchema</code> (line 128): a new schema object (the one given is not changed).</li>
 </ul>
 <h2>ui/controls/builders/dataBuilder.js</h2>
 <ul>
@@ -721,10 +725,10 @@
 </ul>
 <h2>ui/draw/draw.js</h2>
 <ul>
-<li><code>initDrawTab</code> (line 104): starts the Draw tab (fresh, or restored after a rebuild): finds saved settings, builds the subtabs and shows the categories or the open object.</li>
-<li><code>restoreDrawTab</code> (line 151): shows the Draw tab again as it was left, handling a launch from Home if one is waiting.</li>
-<li><code>consumeLaunchIfForDraw</code> (line 185): the waiting launch request (from Home or Figures) if it is for the Draw tab, cleared once read; null otherwise.</li>
-<li><code>clearLaunch</code> (line 207): empties the launch request.</li>
+<li><code>initDrawTab</code> (line 102): starts the Draw tab (fresh, or restored after a rebuild): finds saved settings, builds the subtabs and shows the categories or the open object.</li>
+<li><code>restoreDrawTab</code> (line 149): shows the Draw tab again as it was left, handling a launch from Home if one is waiting.</li>
+<li><code>consumeLaunchIfForDraw</code> (line 183): the waiting launch request (from Home or Figures) if it is for the Draw tab, cleared once read; null otherwise.</li>
+<li><code>clearLaunch</code> (line 205): empties the launch request.</li>
 </ul>
 <h2>ui/draw/drawActions.js</h2>
 <ul>
@@ -751,14 +755,13 @@
 </ul>
 <h2>ui/draw/drawCommands.js</h2>
 <ul>
-<li><code>openRegistryKey</code> (line 37): the registry key of the object open in Draw, or null.</li>
-<li><code>panelMenuContext</code> (line 55): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.</li>
-<li><code>wireDrawCommandsButton</code> (line 67): the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).</li>
-<li><code>editDrawObjectManifest</code> (line 120): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.</li>
-<li><code>setDrawCaption</code> (line 161): Builds the full caption bar for a draw object tab.</li>
-<li><code>getDrawCaptionMenuItems</code> (line 193): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }</li>
-<li><code>clearDrawCaption</code> (line 279): empties the caption bar.</li>
-<li><code>setDrawAction</code> (line 293): the Sweep key for the open object; none on Categories or Experiment.</li>
+<li><code>openRegistryKey</code> (line 36): the registry key of the object open in Draw, or null.</li>
+<li><code>panelMenuContext</code> (line 53): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.</li>
+<li><code>wireDrawCommandsButton</code> (line 65): the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).</li>
+<li><code>editDrawObjectManifest</code> (line 118): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.</li>
+<li><code>setDrawCaption</code> (line 159): Builds the full caption bar for a draw object tab.</li>
+<li><code>getDrawCaptionMenuItems</code> (line 191): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }</li>
+<li><code>clearDrawCaption</code> (line 277): empties the caption bar.</li>
 </ul>
 <h2>ui/draw/drawExport.js</h2>
 <ul>
@@ -774,16 +777,16 @@
 </ul>
 <h2>ui/draw/drawNav.js</h2>
 <ul>
-<li><code>setDrawSubtabs</code> (line 70): builds the Draw subtab bar: Categories, Experiment, then a subtab for each open object.</li>
-<li><code>addDrawSubtab</code> (line 106): opens an object in its own subtab (or switches to it if already open) and draws it.</li>
-<li><code>deleteTab</code> (line 188): closes an object's subtab and shows its neighbour.</li>
-<li><code>switchTab</code> (line 210): makes a subtab the active one and draws what it holds.</li>
-<li><code>markTabDirty</code> (line 251): marks a subtab as changed since it was opened (a mark on its label).</li>
-<li><code>markTabClean</code> (line 271): clears a subtab's changed mark.</li>
-<li><code>validateOpenSecondaryTabs</code> (line 289): closes any open saved-settings subtab whose file has gone (archived or deleted).</li>
-<li><code>updateSecondariesDiscovery</code> (line 336): asks the service which objects have saved settings, so their category entries can say so.</li>
-<li><code>showSecondaryOffcanvas</code> (line 352): the side panel listing an object's saved settings; choosing one opens it.</li>
-<li><code>loadSecondaryObjectInTab</code> (line 389): reads one saved setting and opens it in a subtab as a copy of its object with those settings.</li>
+<li><code>setDrawSubtabs</code> (line 69): builds the Draw subtab bar: Categories, Experiment, then a subtab for each open object.</li>
+<li><code>addDrawSubtab</code> (line 105): opens an object in its own subtab (or switches to it if already open) and draws it.</li>
+<li><code>deleteTab</code> (line 185): closes an object's subtab and shows its neighbour.</li>
+<li><code>switchTab</code> (line 207): makes a subtab the active one and draws what it holds.</li>
+<li><code>markTabDirty</code> (line 246): marks a subtab as changed since it was opened (a mark on its label).</li>
+<li><code>markTabClean</code> (line 266): clears a subtab's changed mark.</li>
+<li><code>validateOpenSecondaryTabs</code> (line 284): closes any open saved-settings subtab whose file has gone (archived or deleted).</li>
+<li><code>updateSecondariesDiscovery</code> (line 331): asks the service which objects have saved settings, so their category entries can say so.</li>
+<li><code>showSecondaryOffcanvas</code> (line 347): the side panel listing an object's saved settings; choosing one opens it.</li>
+<li><code>loadSecondaryObjectInTab</code> (line 384): reads one saved setting and opens it in a subtab as a copy of its object with those settings.</li>
 </ul>
 <h2>ui/draw/drawNotes.js</h2>
 <ul>
@@ -905,14 +908,15 @@
 <li><code>activateCentroid</code> (line 540): Starts listening.</li>
 <li><code>deactivateCentroid</code> (line 735): Removes all four listeners with one abort.</li>
 </ul>
-<h2>ui/figures/figureCompare.js</h2>
+<h2>ui/figures/figureChain.js</h2>
 <ul>
-<li><code>chooseFirstLayers</code> (line 41): a figure saved for comparison carries no chosen layer (the unsaved-changes copy leaves selections out), so each level gets its top layer chosen.</li>
-<li><code>pictureOf</code> (line 51): a copy of the figure drawn in the temporary tab, returned as a picture (a canvas of its own).</li>
-<li><code>otherDrawings</code> (line 75): what the open figure can be compared with: its last saved version, then every other open figure.</li>
-<li><code>compareFigures</code> (line 90): opens the comparison of the figure in tabId with another drawing.</li>
-<li><code>paint</code> (line 121): the two pictures, the bottom one solid and the top one at the slider's strength.</li>
-<li><code>drawBoth</code> (line 136): the pictures of the open figure and of the drawing chosen.</li>
+<li><code>chainable</code> (line 40): true for a layer the chain may pass through: a live stitch layer of a plain object that has Steps.</li>
+<li><code>chainedLayers</code> (line 48): the layer numbers of the stitch layers connected to layer start through figure.welds, start first.</li>
+<li><code>stepsRange</code> (line 68): the Steps range an instance's object allows, { min, max }.</li>
+<li><code>chainStepsChange</code> (line 85): lays Steps value on every layer connected to start (start included), clamped to the narrowest range of the layers it reaches.</li>
+<li><code>applyChainSteps</code> (line 118): sets every layer connected to start to start's Steps now, redraws, and lets the welds follow.</li>
+<li><code>setChainSteps</code> (line 134): the tick box.</li>
+<li><code>chainAfterWeld</code> (line 151): a weld was just made (the weld of the selected point).</li>
 </ul>
 <h2>ui/figures/figureContainers.js</h2>
 <ul>
@@ -944,8 +948,8 @@
 <h2>ui/figures/figureDraw.js</h2>
 <ul>
 <li><code>redrawFigure</code> (line 87): Clears the canvas and draws every visible layer, bottom to top.</li>
-<li><code>drawSeePoints</code> (line 223): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
-<li><code>drawOtherHandles</code> (line 253): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
+<li><code>drawSeePoints</code> (line 226): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
+<li><code>drawOtherHandles</code> (line 256): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
 </ul>
 <h2>ui/figures/figureEditors.js</h2>
 <ul>
@@ -1001,42 +1005,43 @@
 </ul>
 <h2>ui/figures/figureLayerMenu.js</h2>
 <ul>
-<li><code>getLayerMenuItems</code> (line 47): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).</li>
-<li><code>renameLayerInStrip</code> (line 188): the layer's row in the strip becomes a text box holding its name.</li>
-<li><code>openLayerMenu</code> (line 222): opens the layer menu at anchor.</li>
+<li><code>getLayerMenuItems</code> (line 48): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).</li>
+<li><code>renameLayerInStrip</code> (line 196): the layer's row in the strip becomes a text box holding its name.</li>
+<li><code>openLayerMenu</code> (line 230): opens the layer menu at anchor.</li>
 </ul>
 <h2>ui/figures/figureLayerPanel.js</h2>
 <ul>
-<li><code>renderLayerPanel</code> (line 63): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.</li>
-<li><code>containerPath</code> (line 383): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</li>
-<li><code>namesKey</code> (line 406): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</li>
-<li><code>stateMark</code> (line 440): one small mark at the end of a layer's row.</li>
-<li><code>wedgeFamilyChosen</code> (line 462): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</li>
-<li><code>wedgeGroupRow</code> (line 473): the row for a whole family of wedges (item 42, 22 December).</li>
-<li><code>stateMarks</code> (line 534): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</li>
-<li><code>textColorOn</code> (line 564): Black or white, whichever reads better on the given background.</li>
-<li><code>updateLayerInfo</code> (line 581): Fills the "Layer N .</li>
+<li><code>renderLayerPanel</code> (line 65): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.</li>
+<li><code>containerPath</code> (line 398): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</li>
+<li><code>namesKey</code> (line 421): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</li>
+<li><code>stateMark</code> (line 455): one small mark at the end of a layer's row.</li>
+<li><code>wedgeFamilyChosen</code> (line 477): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</li>
+<li><code>wedgeGroupRow</code> (line 488): the row for a whole family of wedges (item 42, 22 December).</li>
+<li><code>stateMarks</code> (line 549): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</li>
+<li><code>textColorOn</code> (line 579): Black or white, whichever reads better on the given background.</li>
+<li><code>updateLayerInfo</code> (line 596): Fills the "Layer N .</li>
 </ul>
 <h2>ui/figures/figureLayers.js</h2>
 <ul>
-<li><code>listInsertableObjects</code> (line 131): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.</li>
-<li><code>insertableGroups</code> (line 153): The insertable objects in groups, for the Insert ...</li>
-<li><code>insertLayer</code> (line 187): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.</li>
-<li><code>insertContainer</code> (line 270): (17 December, stage 3) Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).</li>
-<li><code>wireInstance</code> (line 306): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.</li>
-<li><code>rebuildInstances</code> (line 417): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.</li>
-<li><code>offsetParams</code> (line 456): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.</li>
-<li><code>selectLayer</code> (line 490): Makes a layer active (a click on its number in the strip).</li>
-<li><code>chooseWedgeGroup</code> (line 528): (item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ...</li>
-<li><code>duplicateLayer</code> (line 554): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...</li>
-<li><code>layersOfSet</code> (line 598): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.</li>
-<li><code>copyOneLayer</code> (line 609): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.</li>
-<li><code>deleteLayer</code> (line 646): Deletes the active layer.</li>
-<li><code>setLayerVisible</code> (line 690): The Show checkbox in the caption bar.</li>
-<li><code>toggleLayerLocked</code> (line 730): a locked layer cannot be edited, chosen for its handles or moved by welds.</li>
-<li><code>toggleLayerSealed</code> (line 745): a sealed template's shape is fixed; it moves only by its own sliders.</li>
-<li><code>toggleLayerInOutput</code> (line 759): whether a stitch layer's nails go into the nail image.</li>
-<li><code>convertRectangleToPolygon</code> (line 775): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.</li>
+<li><code>listInsertableObjects</code> (line 132): Registry objects for the Insert pulldown: [{ key, name }], sorted by name.</li>
+<li><code>insertableGroups</code> (line 154): The insertable objects in groups, for the Insert ...</li>
+<li><code>insertLayer</code> (line 188): Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.</li>
+<li><code>insertContainer</code> (line 271): (17 December, stage 3) Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).</li>
+<li><code>wireInstance</code> (line 307): Attaches the callbacks that interactor.js and the weld code use to one layer's live object.</li>
+<li><code>rebuildInstances</code> (line 418): For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.</li>
+<li><code>offsetParams</code> (line 457): Shifts whatever positions a registry object keeps: its points, midpoint, center or start.</li>
+<li><code>selectLayer</code> (line 491): Makes a layer active (a click on its number in the strip).</li>
+<li><code>chooseWedgeGroup</code> (line 529): (item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ...</li>
+<li><code>leaveWedgeGroup</code> (line 548): (item 143, 26 December) The wedge takes a group of its own, so the group row's Slide and its other settings no longer reach it.</li>
+<li><code>duplicateLayer</code> (line 577): (Build 503; for a set of layers 21 December) Copies the chosen layer, or, while a set of layers is chosen (Ctrl+click on layer numbers, tabState.groupLayers)...</li>
+<li><code>layersOfSet</code> (line 621): the layers added to the chosen one with Ctrl+click, in layer order, leaving out a template (it never joins a set) and a deleted layer.</li>
+<li><code>copyOneLayer</code> (line 632): the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.</li>
+<li><code>deleteLayer</code> (line 669): Deletes the active layer.</li>
+<li><code>setLayerVisible</code> (line 713): The Show checkbox in the caption bar.</li>
+<li><code>toggleLayerLocked</code> (line 753): a locked layer cannot be edited, chosen for its handles or moved by welds.</li>
+<li><code>toggleLayerSealed</code> (line 768): a sealed template's shape is fixed; it moves only by its own sliders.</li>
+<li><code>toggleLayerInOutput</code> (line 782): whether a stitch layer's nails go into the nail image.</li>
+<li><code>convertRectangleToPolygon</code> (line 798): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.</li>
 </ul>
 <h2>ui/figures/figureMagic.js</h2>
 <ul>
@@ -1051,27 +1056,27 @@
 </ul>
 <h2>ui/figures/figureModel.js</h2>
 <ul>
-<li><code>createEmptyFigure</code> (line 119): A new, empty figure.</li>
-<li><code>snapshotOfFigure</code> (line 142): The figure as text, for telling whether it changed since it was last saved or opened.</li>
-<li><code>rootFigureOf</code> (line 151): the outermost figure, with every open editor's figure written into the container it came from.</li>
-<li><code>hasUnsavedChanges</code> (line 167): True when closing this figure subtab would lose work.</li>
-<li><code>nextUntitledName</code> (line 178): Smallest "Untitled N" not used by an open figure tab.</li>
-<li><code>nextFigureTabId</code> (line 194): the next "tab-figure-N" id.</li>
-<li><code>newLayerFields</code> (line 211): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).</li>
-<li><code>groupOf</code> (line 239): the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ...</li>
-<li><code>isTemplateLayer</code> (line 247): recognise template roles independently of the layer's visibility.</li>
-<li><code>letterName</code> (line 252): convert a template index to its alphabetic layer label.</li>
-<li><code>nextTemplateLetter</code> (line 259): The lowest letter not held by a template layer that still exists.</li>
-<li><code>layerLabel</code> (line 267): choose the displayed layer number or template letter.</li>
-<li><code>layerName</code> (line 277): the name the layer strip shows beside a layer's number: its own name, a container's figure name, its group's name, its title, else its Draw object's name or ...</li>
-<li><code>checkDepth</code> (line 295): throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure.</li>
-<li><code>upgradeFigureV1</code> (line 315): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.</li>
-<li><code>outputsNails</code> (line 349): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.</li>
-<li><code>isRecord</code> (line 372): true for a plain object (not null and not a list).</li>
-<li><code>isNumber</code> (line 377): true for a finite number (not NaN, not Infinity).</li>
-<li><code>wedgeIsSound</code> (line 385): true when a wedge layer is a sealed frame (weldTarget "none") holding one Circular Parabola, Inverse Star or Regular Polygon that draws one of its own sector...</li>
-<li><code>transformProblems</code> (line 403): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.</li>
-<li><code>checkFigureFormat</code> (line 423): every problem found in a figure's data, as sentences (empty when sound).</li>
+<li><code>createEmptyFigure</code> (line 120): A new, empty figure.</li>
+<li><code>snapshotOfFigure</code> (line 143): The figure as text, for telling whether it changed since it was last saved or opened.</li>
+<li><code>rootFigureOf</code> (line 152): the outermost figure, with every open editor's figure written into the container it came from.</li>
+<li><code>hasUnsavedChanges</code> (line 168): True when closing this figure subtab would lose work.</li>
+<li><code>nextUntitledName</code> (line 179): Smallest "Untitled N" not used by an open figure tab.</li>
+<li><code>nextFigureTabId</code> (line 195): the next "tab-figure-N" id.</li>
+<li><code>newLayerFields</code> (line 212): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).</li>
+<li><code>groupOf</code> (line 240): the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ...</li>
+<li><code>isTemplateLayer</code> (line 248): recognise template roles independently of the layer's visibility.</li>
+<li><code>letterName</code> (line 253): convert a template index to its alphabetic layer label.</li>
+<li><code>nextTemplateLetter</code> (line 260): The lowest letter not held by a template layer that still exists.</li>
+<li><code>layerLabel</code> (line 268): choose the displayed layer number or template letter.</li>
+<li><code>layerName</code> (line 278): the name the layer strip shows beside a layer's number: its own name, a container's figure name, its group's name, its title, else its Draw object's name or ...</li>
+<li><code>checkDepth</code> (line 296): throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure.</li>
+<li><code>upgradeFigureV1</code> (line 316): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.</li>
+<li><code>outputsNails</code> (line 350): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.</li>
+<li><code>isRecord</code> (line 373): true for a plain object (not null and not a list).</li>
+<li><code>isNumber</code> (line 378): true for a finite number (not NaN, not Infinity).</li>
+<li><code>wedgeIsSound</code> (line 386): true when a wedge layer is a sealed frame (weldTarget "none") holding one Circular Parabola, Inverse Star or Regular Polygon that draws one of its own sector...</li>
+<li><code>transformProblems</code> (line 404): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.</li>
+<li><code>checkFigureFormat</code> (line 424): every problem found in a figure's data, as sentences (empty when sound).</li>
 </ul>
 <h2>ui/figures/figureNailPreview.js</h2>
 <ul>
@@ -1104,33 +1109,33 @@
 </ul>
 <h2>ui/figures/figurePointer.js</h2>
 <ul>
-<li><code>showWeldNotice</code> (line 134): A note in the caption bar (a weld made or refused, a move refused, what is selected).</li>
-<li><code>isErrorNote</code> (line 160): (no comment)</li>
-<li><code>clearNoticeOnNextPress</code> (line 167): an ephemeral note goes at the next mouse press or key press (13 December).</li>
-<li><code>ensureWeldNotice</code> (line 186): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).</li>
-<li><code>coords</code> (line 207): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).</li>
-<li><code>clientSpot</code> (line 216): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.</li>
-<li><code>onTheCanvas</code> (line 221): True when the event is over the drawing canvas, not a panel or menu.</li>
-<li><code>xformOf</code> (line 226): return the layer transform used for pointer coordinate conversion.</li>
-<li><code>handleAt</code> (line 231): The handle of the layer within the interactor's grab distance of (x, y), or -1.</li>
-<li><code>otherLayerHandleAt</code> (line 246): The first layer other than the chosen one, top first, with a handle at (x, y).</li>
-<li><code>sameGroup</code> (line 258): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.</li>
-<li><code>weldNames</code> (line 264): "layers 1, 3, a": the layers of a weld, by their strip labels.</li>
-<li><code>weldIsFree</code> (line 273): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.</li>
-<li><code>lineChoices</code> (line 293): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.</li>
-<li><code>bestStep</code> (line 318): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.</li>
-<li><code>dragGroup</code> (line 334): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).</li>
-<li><code>dragAlongBox</code> (line 363): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...</li>
-<li><code>dragSlide</code> (line 399): a drag of a wedge's slide ring (figureSlide.js).</li>
-<li><code>slideHandleAt</code> (line 416): the slide ring of a chosen wedge within reach of (x, y): { layer }, or null.</li>
-<li><code>moveAlong</code> (line 436): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.</li>
-<li><code>deleteSelected</code> (line 455): Delete on a selected green point or weld.</li>
-<li><code>stepSelected</code> (line 477): an arrow key on a selected green point or weld.</li>
-<li><code>selectPoint</code> (line 493): selects a green point or weld and says so in the caption.</li>
-<li><code>markNail</code> (line 506): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.</li>
-<li><code>insideBox</code> (line 523): true when point p is inside the four-cornered box (corners in order round it).</li>
-<li><code>activateFigureInput</code> (line 540): redraw() redraws the whole figure.</li>
-<li><code>deactivateFigureInput</code> (line 814): removes every listener with one abort, and the plus.</li>
+<li><code>showWeldNotice</code> (line 135): A note in the caption bar (a weld made or refused, a move refused, what is selected).</li>
+<li><code>isErrorNote</code> (line 161): (no comment)</li>
+<li><code>clearNoticeOnNextPress</code> (line 168): an ephemeral note goes at the next mouse press or key press (13 December).</li>
+<li><code>ensureWeldNotice</code> (line 187): The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).</li>
+<li><code>coords</code> (line 208): Where a mouse event is, in canvas pixels (the canvas may be shown larger or smaller than its own size).</li>
+<li><code>clientSpot</code> (line 217): Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.</li>
+<li><code>onTheCanvas</code> (line 222): True when the event is over the drawing canvas, not a panel or menu.</li>
+<li><code>xformOf</code> (line 227): return the layer transform used for pointer coordinate conversion.</li>
+<li><code>handleAt</code> (line 232): The handle of the layer within the interactor's grab distance of (x, y), or -1.</li>
+<li><code>otherLayerHandleAt</code> (line 247): The first layer other than the chosen one, top first, with a handle at (x, y).</li>
+<li><code>sameGroup</code> (line 259): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.</li>
+<li><code>weldNames</code> (line 265): "layers 1, 3, a": the layers of a weld, by their strip labels.</li>
+<li><code>weldIsFree</code> (line 274): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.</li>
+<li><code>lineChoices</code> (line 294): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.</li>
+<li><code>bestStep</code> (line 319): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.</li>
+<li><code>dragGroup</code> (line 335): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).</li>
+<li><code>dragAlongBox</code> (line 364): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...</li>
+<li><code>dragSlide</code> (line 400): a drag of a wedge's slide ring (figureSlide.js).</li>
+<li><code>slideHandleAt</code> (line 417): the slide ring of a chosen wedge within reach of (x, y): { layer }, or null.</li>
+<li><code>moveAlong</code> (line 437): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.</li>
+<li><code>deleteSelected</code> (line 456): Delete on a selected green point or weld.</li>
+<li><code>stepSelected</code> (line 478): an arrow key on a selected green point or weld.</li>
+<li><code>selectPoint</code> (line 494): selects a green point or weld and says so in the caption.</li>
+<li><code>markNail</code> (line 507): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.</li>
+<li><code>insideBox</code> (line 524): true when point p is inside the four-cornered box (corners in order round it).</li>
+<li><code>activateFigureInput</code> (line 541): redraw() redraws the whole figure.</li>
+<li><code>deactivateFigureInput</code> (line 816): removes every listener with one abort, and the plus.</li>
 </ul>
 <h2>ui/figures/figurePoints.js</h2>
 <ul>
@@ -1250,9 +1255,9 @@
 <li><code>endsOf</code> (line 55): the three ends of a wedge, in the object's own coordinates: the centre and the two rim ends.</li>
 <li><code>makeWedges</code> (line 66): the wedge layers for the Circular Parabola, Inverse Star or Regular Polygon at layer index: one sealed container per node.</li>
 <li><code>appendWedges</code> (line 107): adds the wedge layers on top of the drawing order, all within the caller's one undo step.</li>
-<li><code>wedgeSet</code> (line 119): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.</li>
-<li><code>guidesFollowing</code> (line 133): the guide layers that move, turn and size with the layers `members`: a bisector guide follows its wedge family (layer.follows, the family's group) when every...</li>
-<li><code>withFamilyOfGuide</code> (line 147): `members`, and, for each guide among them that follows a wedge family, that family's wedges (Barry, 23 December, item 92: moving the bisectors alone had left...</li>
+<li><code>wedgeSet</code> (line 121): the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.</li>
+<li><code>guidesFollowing</code> (line 136): the guide layers that move, turn and size with the layers `members`: a bisector guide follows its wedge family (layer.follows, the family's group) when every...</li>
+<li><code>withFamilyOfGuide</code> (line 150): `members`, and, for each guide among them that follows a wedge family, that family's wedges (Barry, 23 December, item 92: moving the bisectors alone had left...</li>
 </ul>
 <h2>ui/figures/figureWeldMarks.js</h2>
 <ul>
@@ -1359,17 +1364,18 @@
 </ul>
 <h2>ui/figures/figuresCommands.js</h2>
 <ul>
-<li><code>runDocumentTool</code> (line 74): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
-<li><code>wireFiguresCommandsButton</code> (line 98): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
-<li><code>figuresPanelHtml</code> (line 118): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...</li>
-<li><code>categoriesButtonHtml</code> (line 146): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
-<li><code>showCategoriesButton</code> (line 160): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
-<li><code>wireFiguresPanelButtons</code> (line 194): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure..., Compare Figures...</li>
-<li><code>editFigureManifest</code> (line 220): Edit Manifest for a saved figure.</li>
-<li><code>editingSettingsHtml</code> (line 262): the Editing section of the Commands panel, filled with the current values.</li>
-<li><code>wireEditingSettings</code> (line 278): writes each Editing value through as it changes.</li>
-<li><code>setFiguresCaption</code> (line 315): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
-<li><code>getFiguresCaptionMenuItems</code> (line 343): Returns the menu as an array of items.</li>
+<li><code>runDocumentTool</code> (line 75): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
+<li><code>wireFiguresCommandsButton</code> (line 99): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
+<li><code>figuresPanelHtml</code> (line 118): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
+<li><code>categoriesButtonHtml</code> (line 147): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
+<li><code>showCategoriesButton</code> (line 161): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
+<li><code>wireFiguresPanelButtons</code> (line 194): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
+<li><code>editFigureManifest</code> (line 215): Edit Manifest for a saved figure.</li>
+<li><code>chainStepsHtml</code> (line 256): the Chain Steps tick box (item 148, 26 December).</li>
+<li><code>editingSettingsHtml</code> (line 268): the Editing section of the Commands panel, filled with the current values.</li>
+<li><code>wireEditingSettings</code> (line 284): writes each Editing value through as it changes.</li>
+<li><code>setFiguresCaption</code> (line 321): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
+<li><code>getFiguresCaptionMenuItems</code> (line 349): Returns the menu as an array of items.</li>
 </ul>
 <h2>ui/figures/figuresDisplay.js</h2>
 <ul>
@@ -1790,23 +1796,23 @@
 <li><code>attachCanvasToRegion</code> (line 230): moves the shared canvas into a region of the page.</li>
 <li><code>moveCanvasTo</code> (line 250): attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).</li>
 <li><code>buildControlsIfPresent</code> (line 272): builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.</li>
-<li><code>executeScriptToCanvas</code> (line 329): Execute a module into the shared canvas.</li>
-<li><code>executeScriptToText</code> (line 412): Executes a script module and displays its output as text in the DOM.</li>
-<li><code>runScriptByPath</code> (line 453): runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.</li>
+<li><code>executeScriptToCanvas</code> (line 317): Execute a module into the shared canvas.</li>
+<li><code>executeScriptToText</code> (line 400): Executes a script module and displays its output as text in the DOM.</li>
+<li><code>runScriptByPath</code> (line 441): runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.</li>
 </ul>
 <h2>ui/scriptUndo.js</h2>
 <ul>
-<li><code>scriptBook</code> (line 67): the book for ui/undo.js, or null when no such script is showing.</li>
-<li><code>refill</code> (line 79): puts saved's contents into params, keeping params and its arrays.</li>
-<li><code>putBack</code> (line 90): the saved params back in the script, redrawn, sliders and handles renewed.</li>
-<li><code>noteScriptDefaults</code> (line 101): copies the params (and _state, if any) as the script declared them.</li>
-<li><code>resetScriptToDefaults</code> (line 112): the Reset button.</li>
-<li><code>wireControls</code> (line 128): presses on the script's controls arm a step; letting go keeps it if anything changed.</li>
-<li><code>setUndoScript</code> (line 147): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).</li>
-<li><code>scriptShowing</code> (line 159): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</li>
-<li><code>undoScript</code> (line 165): undoScript / redoScript: one step back or forward.</li>
-<li><code>redoScript</code> (line 170): replay the next change in the script editor history.</li>
-<li><code>scriptUndoMenuItems</code> (line 177): the Edit group for a caption menu, or nothing when the script showing has no scriptInfo (its menu is then as before).</li>
+<li><code>scriptBook</code> (line 68): the book for ui/undo.js, or null when no such script is showing.</li>
+<li><code>refill</code> (line 80): puts saved's contents into params, keeping params and its arrays.</li>
+<li><code>putBack</code> (line 91): the saved params back in the script, redrawn, sliders and handles renewed.</li>
+<li><code>noteScriptDefaults</code> (line 102): copies the params (and _state, if any) as the script declared them.</li>
+<li><code>resetScriptToDefaults</code> (line 113): Reset Parameters in the caption menu.</li>
+<li><code>wireControls</code> (line 129): presses on the script's controls arm a step; letting go keeps it if anything changed.</li>
+<li><code>setUndoScript</code> (line 148): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).</li>
+<li><code>scriptShowing</code> (line 160): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</li>
+<li><code>undoScript</code> (line 166): undoScript / redoScript: one step back or forward.</li>
+<li><code>redoScript</code> (line 171): replay the next change in the script editor history.</li>
+<li><code>scriptUndoMenuItems</code> (line 178): the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when the script showing has no scriptInfo (its menu is then as before).</li>
 </ul>
 <h2>ui/secondaryObjects.js</h2>
 <ul>
@@ -1898,9 +1904,9 @@
 </ul>
 <h2>ui/uiUtilities.js</h2>
 <ul>
-<li><code>declaredElement</code> (line 37): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</li>
-<li><code>clearDivs</code> (line 47): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</li>
-<li><code>keepScroll</code> (line 104): Keeps a long view's reading place (2026-12-04).</li>
+<li><code>declaredElement</code> (line 38): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</li>
+<li><code>clearDivs</code> (line 48): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</li>
+<li><code>keepScroll</code> (line 105): Keeps a long view's reading place (2026-12-04).</li>
 </ul>
 <h2>ui/undo.js</h2>
 <ul>

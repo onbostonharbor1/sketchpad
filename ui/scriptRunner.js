@@ -103,7 +103,7 @@ import { drawState, resetCanvas, resetDrawStateForScript, startClock, stopClock 
 */
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
-import { setUndoScript, noteScriptDefaults, resetScriptToDefaults } from "/ui/scriptUndo.js";
+import { setUndoScript, noteScriptDefaults } from "/ui/scriptUndo.js";
 import { noteScript } from "/ui/scriptRedraw.js";
 
 
@@ -286,18 +286,6 @@ function buildControlsIfPresent(mod, options) {
   // Ensure parameterControls knows where to render.
   // Default for canvas scripts is #action.
   info.targetId = options.controlsRegionId || "action";
-
-  // Every panel ends with Reset (25 December): made here, never written in a script.
-  // A Reset of the script's own is replaced.
-  if (info.controls && typeof info.controls === "object") {
-    delete info.controls.reset;
-    info.controls.reset = {
-      widget:  "button",
-      label:   "Reset",
-      fullRow: true,
-      action:  () => resetScriptToDefaults()
-    };
-  }
 
   buildParameterControls(info);
 

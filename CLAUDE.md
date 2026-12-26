@@ -105,7 +105,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   `figureWeldMarks.js` (welds: make, data, follow, discs and the small plus), `figureMagic.js` (crossing marks: a cross only where a right-click welds, tried with `weldAtClick(..., { trial: true })`), `figureCentroid.js` (centroid, bounding box, move and rotate a
   layer), `figureTemplates.js` (Template...: Guides and Artifacts), `alignmentGrid.js` (the alignment grid and its
   snapping), `figureFlatten.js` (Flatten into artifact...), `figureInsertPanel.js` (Insert...), `figuresCommands.js`,
-  `figuresDisplay.js`, `figures.js` (TabSpec).
+  `figuresDisplay.js`, `figureChain.js` (Chain Steps), `figures.js` (TabSpec).
   A figure is `{name, category, nextPoint, points[], layers[], drawOrder[], activeLayer}` in
   `uiState.figures.tabs[tabId].figure`. Layer numbers are stable; `drawOrder` (top first) is separate. Template layers
   show as letters (`layer.letter`, `layerLabel`).
@@ -129,7 +129,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   locked handles (TP4); square weld marks (TP5); `figureTemplateCatalog.js` (Save as template, Template... >
   Templates, groups `layer.group`, `groupOf` in `figureModel.js`); `templates/<category>/` via `saveFigure` root;
   Utilities > Templates (`utilitiesArtifacts.js`); Create Category (Stuff tool, `newCategory`, `node/writerRequests.mjs`);
-  Template lines (`tabState.templateLines`); a welded handle slides on its frame (`figureFrameSlide.js`). TP9 is parked.
+  Template lines (`tabState.templateLines`); a welded handle slides on its frame (`figureFrameSlide.js`). Chain Steps (`figureChain.js`, the tick box in Figures Commands, `figure.chainSteps`) replaced TP9, chained point counts (26 December).
 - Templates (Phase A1 and 4 December; Tutorial 23): a layer's role is stitch, guide or scaffold. Guides
   (`figureTemplates.js`, `alignmentGrid.js`) are drawn grey to draw against. Scaffold artifacts live in
   `utilities/artifacts/` (Rectangle, Polygon, Circle / Ellipse, Line, Grid, Curve; `flatArtifact` behind every flattened
@@ -166,6 +166,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   which makes any that are missing; Save as Pattern writes into the folder named by the object's Draw category.
 - Reading places: `keepScroll(element, key)` (`ui/uiUtilities.js`) keeps a long view's scroll in `uiState.scroll` for the
   session (Help by page, To Do, Errors, Notes, category cards). Picture cards show about `CARD_ROWS` (6) rows, then scroll.
+- Category lists (`renderCategories`, `ui/categories.js`) have a filter box (text kept per list in `uiState.categoryFilters`) and, for Home, Draw, Figures (Categories only) and Gallery scripts, a Recent list of up to six thumbnails in `#recent` (storage `sketchpad.recent.<list>`). Script tabs have Reset Parameters in the caption menu (`scriptUndoMenuItems`). Template point markers (`drawAttachMarker`, `drawSpanPoints`) draw only when Show > Points is ticked (`drawState.pointMarks`, set by `figureDraw.js`).
 - Menus: `menuManager` items may be headings or one-level pull-offs (`{ label, submenu }`); Figures' Insert Object is
   such a menu, grouped by `insertableGroups()` (Shapes, Curves, then Draw categories), and Insert... uses the same groups.
 - A gallery script does not clear the canvas. The runner gives the first run a clean one, and every redraw goes through

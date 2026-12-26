@@ -48,14 +48,11 @@ test("a control written in full is left exactly as it is", () => {
   const full = { widget: "range", label: "Width", min: 1, max: 2, step: 1 };
   assert.deepEqual(C.expandSchema({ lineWidth: full }).lineWidth, full);
 });
-test("a group becomes its members", () => {
-  assert.deepEqual(Object.keys(C.expandSchema({ style: "group", steps: true })), ["color", "lineWidth", "alpha", "steps"]);
-});
 test("an unknown name is left alone", () => {
   assert.equal(C.expandSchema({ wobble: true }).wobble, true);
 });
 test("the data builder uses the table (a script declaring names only)", () => {
-  const items = D.buildScriptParameterData({ controls: { style: "group", steps: true }, parameters: { steps: 40 } });
+  const items = D.buildScriptParameterData({ controls: { color: true, lineWidth: true, alpha: true, steps: true }, parameters: { steps: 40 } });
   assert.deepEqual(items.map((i) => i.key + ":" + i.widget), ["color:color", "lineWidth:range", "alpha:range", "steps:range"]);
   assert.equal(items.find((i) => i.key === "steps").value, 40);
   assert.equal(items.find((i) => i.key === "lineWidth").value, 1);    // the table's default

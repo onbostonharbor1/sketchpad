@@ -53,7 +53,7 @@ const CARD_ROWS = () => setting("cardRows");  // Utilities > Settings (S11); def
 
 
 /* ============================================================
-   renderCategories(targetId, descriptor)
+   renderCategories(targetId, descriptor, recentList)
    ------------------------------------------------------------
    Render an array of category frames into the specified target
    container.
@@ -61,11 +61,11 @@ const CARD_ROWS = () => setting("cardRows");  // Utilities > Settings (S11); def
    targetId   - DOM id of the container (e.g., "text")
    descriptor - array of category frames, each containing:
                   title: string
-                  items: [ { name, onClick, hasSubitems?, mark? }, ... ]
-                  (mark: a few words; the card gets a small sign, and
-                  the words in its hover text)
+                  items: [ { name, onClick, hasSubitems? }, ... ]
+   recentList - the list's name when it keeps a Recent list in the left column
+                ("figures", "draw", "galleryScripts", "home"), else null
 ============================================================ */
-export function renderCategories(targetId, descriptor) {
+export function renderCategories(targetId, descriptor, recentList = null) {
 
   const showPictures = !!uiState.thumbnails.on;
 
@@ -93,6 +93,27 @@ export function renderCategories(targetId, descriptor) {
   // Create outer wrapper
   const outer = declaredElement("categories", container);   // declared in index.html (S14)
 
+  // ------------------------------------------------------------
+  // Filter box (Build 503): typing hides the items, and then the
+  // frames, whose category and name do not hold the typed words. The
+  // items and their words are noted here as the cards are built
+  // (filterEntries), so the filter never reads the page back.
+  // ------------------------------------------------------------
+  const filterEntries = [];        // one per frame: { frame, items: [{ element, words }] }
+  const filterBox = document.createElement("input");
+  filterBox.type = "search";
+  filterBox.className = "category-filter";
+  filterBox.placeholder = "Filter categories and items";
+  filterBox.setAttribute("aria-label", filterBox.placeholder);
+  // The list is known by its target and its category titles: the tab is not yet the active one while its
+  // list is built (setUI.js sets activeTab afterwards), so `where` would give a new list its predecessor's text.
+  const filterKey = targetId + ":" + descriptor.map(frameDesc => frameDesc?.title).sort().join("|");
+  filterBox.addEventListener("input", () => {
+    uiState.categoryFilters[filterKey] = filterBox.value;      // kept for the session: the list opens filtered again
+    applyFilter(filterEntries, filterBox.value);
+  });
+  outer.append(filterBox);
+
 
   // Sort categories by title (case-insensitive)
   // ------------------------------------------------------------
@@ -113,11 +134,41 @@ export function renderCategories(targetId, descriptor) {
     return 0;
   });
 
-  // openItem: what a click on a card does.
+  // ------------------------------------------------------------
+  // Recent (Barry's BR1; moved to the left column 21 December): the items
+  // opened last from this list, newest first, RECENT_COUNT at most, under
+  // the heading "Recent" in #action below Commands, not in a frame of the
+  // list. Only for the lists that ask for it (recentList names the list:
+  // "figures", "draw", "galleryScripts", "home"). Kept in the browser's storage,
+  // so they last from one session to the next; an item no longer in the
+  // list is left out, so a removed or archived item cannot be opened from
+  // here. The filter box does not touch them.
+  // ------------------------------------------------------------
+  const recentKey  = "sketchpad.recent." + recentList;
+  const keepRecent = targetId === "text" && !!recentList;
+  const itemById   = new Map();      // every item of the list, by its lasting id
+  const idByItem   = new Map();      // and the other way round
+  for (const frameDesc of frames) {
+    for (const item of frameDesc.items) {
+      const id = itemId(frameDesc.title, item);
+      itemById.set(id, item);
+      idByItem.set(item, id);
+    }
+  }
+  // openItem: what a click on a card does, whichever place the card is in.
   const openItem = (itemDesc) => {
     setActiveItem(targetId, itemDesc.name);
+    if (keepRecent) noteRecent(recentKey, idByItem.get(itemDesc), itemById);
     itemDesc.onClick();
   };
+  if (targetId === "text") declaredElement("recent", document.getElementById("action"));   // declared in index.html; emptied now
+  if (keepRecent) {
+    const recentItems = readRecent(recentKey)
+      .filter(id => itemById.has(id))
+      .slice(0, RECENT_COUNT)
+      .map(id => itemById.get(id));
+    if (recentItems.length) renderRecent(document.getElementById("recent"), recentItems, showPictures, openItem);
+  }
 
   // Render each category frame
   frames.forEach((frameDesc) => {
@@ -134,6 +185,8 @@ export function renderCategories(targetId, descriptor) {
 
     const { frame, content } =
       buildCategoryFrameElement(frameDesc.title, items.length);
+    const filterItems = [];          // this frame's items, for the filter box
+    filterEntries.push({ frame, items: filterItems });
 
     // ----------------------------------------------------------
     // Sort items by name (case-insensitive)
@@ -190,6 +243,8 @@ export function renderCategories(targetId, descriptor) {
         const cell = uiState.thumbnails.size + 6;
         content.style.maxHeight = (CARD_ROWS() * cell + (CARD_ROWS() - 1) * 6 + 12) + "px";
       }
+      filterItems.push({ element: itemEl, words: ((frameDesc.title || "") + " " + itemDesc.name).toLowerCase() });
+
       content.appendChild(itemEl);
     });
 
@@ -198,13 +253,19 @@ export function renderCategories(targetId, descriptor) {
     keepScroll(content, "cards:" + where + ":" + (frameDesc.title || ""));
   });
   refreshBadges();
+  // The filter text left in this list's box comes back, and the frames are filtered by it.
+  filterBox.value = uiState.categoryFilters[filterKey] || "";
+  if (filterBox.value) applyFilter(filterEntries, filterBox.value);
   // The page of cards keeps its place too.
   keepScroll(document.scrollingElement, "cardsPage:" + where);
 } // end renderCategories
 
 
-/* buildCard: one item's card, for a frame of a category list: the card
-   itself, its key and hover text, a mark (Figures, in Catalog: a figure that is also in Categories), the
+const RECENT_COUNT = 6;        // how many items Recent keeps (Barry's BR1)
+
+
+/* buildCard: one item's card, as a frame of a category list and the Recent column both show it: the card
+   itself, its key and hover text, the
    item for its badge (S6; ui/openErrors.js refreshBadges), and a click that calls openItem(itemDesc). */
 function buildCard(itemDesc, showPictures, openItem) {
   if (
@@ -225,14 +286,68 @@ function buildCard(itemDesc, showPictures, openItem) {
     thumbSrc
   );
   itemEl.setAttribute("data-key", itemDesc.name);
-  if (itemDesc.mark) {
-    itemEl.classList.add("category-item-marked");
-    itemEl.title = itemDesc.name + " (" + itemDesc.mark + ")";
-  }
   if (typeof itemDesc.badgeKey === "string" && itemDesc.badgeKey) itemEl.dataset.badgeKey = itemDesc.badgeKey;
   itemEl.addEventListener("click", () => openItem(itemDesc));
   return itemEl;
 } // end buildCard
+
+
+/* renderRecent: the Recent heading and the cards of the items, in the left column (area is #recent).
+   No frame and no count: a plain heading, then the pictures (or the names). */
+function renderRecent(area, recentItems, showPictures, openItem) {
+  const heading = document.createElement("div");
+  heading.className = "recent-heading";
+  heading.textContent = "Recent";
+  const cards = document.createElement("div");
+  cards.className = "recent-cards";
+  for (const itemDesc of recentItems) cards.appendChild(buildCard(itemDesc, showPictures, openItem));
+  area.append(heading, cards);
+  showElement(document.getElementById("action"), true, "flex");   // Figures hides the column on its Categories subtab
+} // end renderRecent
+
+
+/* applyFilter: shows the items whose category and name hold the typed words, and the frames that keep any. */
+function applyFilter(filterEntries, typed) {
+  const wanted = typed.trim().toLowerCase();
+  for (const entry of filterEntries) {
+    let shownItems = 0;
+    for (const item of entry.items) {
+      const match = item.words.includes(wanted);
+      showElement(item.element, match, "flex");
+      if (match) shownItems++;
+    }
+    showElement(entry.frame, shownItems > 0, "flex");
+  }
+} // end applyFilter
+
+
+/* itemId: an item's lasting id, for Recent: its badge key (its file), else its category and name. */
+function itemId(categoryTitle, item) {
+  return item.badgeKey || JSON.stringify([categoryTitle, item.name]);
+} // end itemId
+
+
+/* readRecent: the ids kept for a list, newest first; none when nothing is kept or storage is off. */
+function readRecent(recentKey) {
+  try {
+    const ids = JSON.parse(localStorage.getItem(recentKey));
+    return Array.isArray(ids) ? [...new Set(ids)] : [];
+  } catch {
+    return [];
+  }
+} // end readRecent
+
+
+/* noteRecent: puts an opened item first in its list's Recent ids, keeping RECENT_COUNT. */
+function noteRecent(recentKey, id, itemById) {
+  if (!id) return;
+  const others = readRecent(recentKey).filter(other => other !== id && itemById.has(other));
+  try {
+    localStorage.setItem(recentKey, JSON.stringify([id, ...others].slice(0, RECENT_COUNT)));
+  } catch {
+    // Storage switched off: browsing still works, without Recent.
+  }
+} // end noteRecent
 
 
 /* ============================================================

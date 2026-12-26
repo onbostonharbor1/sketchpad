@@ -9,6 +9,7 @@
        Break apart                      Phase 7c
        Delete layer                     no question since Phase A4:
                                         Ctrl+Z brings the layer back
+       Leave group                      a wedge takes a group of its own (26 December)
 
    Two ways to open it:
      * right-click a layer's number in the strip by the canvas. That
@@ -31,7 +32,7 @@
 
 import { uiState }                        from "/ui/uiState.js";
 import { menuManager }                    from "/ui/menuManager.js";
-import { deleteLayer, duplicateLayer, layersOfSet, toggleLayerLocked, toggleLayerSealed } from "./figureLayers.js";
+import { deleteLayer, duplicateLayer, layersOfSet, toggleLayerLocked, toggleLayerSealed, leaveWedgeGroup } from "./figureLayers.js";
 import { canBreakApart, breakApartLayer } from "./figureBreakApart.js";
 import { layerLabel, isTemplateLayer }    from "./figureModel.js";
 import { enterContainer, leaveContainer, editorDepth } from "./figureEditors.js";
@@ -152,6 +153,13 @@ export function getLayerMenuItems(tabId) {
       { label: "Rename layer", disabled: !!layer.locked, onClick: () => renameLayerInStrip(tabId, layerIndex, layerName) },
       { label: layer.locked ? "Unlock layer" : "Lock layer", onClick: () => toggleLayerLocked(tabId, layerIndex) }
     );
+  }
+  // Leave (item 143, 26 December): a wedge takes a group of its own, so its group's movement no longer reaches it.
+  if (layer && layer.wedge) {
+    const family = figure.layers.filter((l) => l.wedge && l.group === layer.group && !l.deleted).length;
+    items.push({ label: "Leave group", disabled: !!layer.locked || family < 2,
+                 tooltip: "This wedge gets a group of its own: the group row's Slide and other settings no longer reach it. Its own Slide, Steps, Color and Line width still work.",
+                 onClick: () => leaveWedgeGroup(tabId, layerIndex) });
   }
   // Containers (17 December, stage 5): enter one to change what is inside it; leave to come back out.
   if (layer && layer.kind === "container" && !layer.wedge) {

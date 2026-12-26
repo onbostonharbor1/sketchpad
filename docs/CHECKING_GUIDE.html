@@ -22,12 +22,12 @@
 <p><strong>Do:</strong> Draw: open an object, open the caption menu, choose Open in VS Code.</p>
 <p><strong>See:</strong> VS Code opens the object's file under <code>drawRegistry/</code>. No tab has Show Script now. (The menu item was seen; the editor opening: not run.)</p>
 <p><strong>Code:</strong> <code>ui/menuCmds.js</code> (<code>makeOpenInVsCodeItem</code>), <code>ui/draw/drawCommands.js</code>.</p>
-<h3 id="W112">W112. Category lists</h3>
+<h3 id="W112">W112. Category lists: filter box and Recent</h3>
 <p><strong>Do:</strong> Open Draw, Figures (Categories) and Gallery.</p>
-<p><strong>See:</strong> No filter box above the cards and no Recent column at the left. (Draw's list was checked in the app; the others: not run.)</p>
-<p><strong>Code:</strong> <code>ui/categories.js</code>.</p>
-<h3 id="W113">W113. Reset on script panels</h3>
-<p><strong>Do:</strong> Gallery: run Curve Stitch &gt; manyRowsColumns. Change Rows, drag a point, press Reset at the foot of the panel, then press Undo.</p>
+<p><strong>See:</strong> A filter box above the cards (type to narrow, × or Escape clears it). A plain Recent heading with up to six thumbnails at the left under Commands, for Home, Draw, Figures (Categories only) and Gallery scripts. No cat icon on Figures cards. (Build 596; Draw, Gallery and Home were checked by script; Figures: not run.)</p>
+<p><strong>Code:</strong> <code>ui/categories.js</code>, <code>css/categories.css</code>.</p>
+<h3 id="W113">W113. Reset Parameters on script tabs</h3>
+<p><strong>Do:</strong> Gallery: run Curve Stitch &gt; manyRowsColumns. Change Rows, drag a point, open the ⋯ menu beside the title and choose Reset Parameters, then press Undo.</p>
 <p><strong>See:</strong> The settings and points go back to the first picture; Undo brings your changes back. (Reset was tried in the app on manyRowsColumns by script; the Undo: not run.)</p>
 <p><strong>Code:</strong> <code>ui/scriptUndo.js</code>, <code>ui/scriptRunner.js</code>.</p>
 <h3 id="W114">W114. Errors in the red bar</h3>

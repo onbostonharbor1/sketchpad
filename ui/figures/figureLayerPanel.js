@@ -33,6 +33,8 @@ import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager
 import { armInteractor, disarmInteractor, refreshInteractor } from "/ui/interactor.js";
 import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./figurePointer.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
+import { chainStepsChange } from "./figureChain.js";
+import { showNotice } from "/ui/notice.js";
 import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
 import { redrawFigure }           from "./figureDraw.js";
 import { selectLayer, setLayerVisible, chooseWedgeGroup, LAYER_COLORS, convertRectangleToPolygon,
@@ -283,6 +285,7 @@ export function renderLayerPanel(tabId) {
 
   // ---- heading and controls for the active layer ---------------------
   action.innerHTML = "";
+  declaredElement("recent", null);     // the Recent items belong to the Categories list, not to a figure (worklist 19)
   const active = instances[figure.activeLayer];
 
   if (figure.layers[figure.activeLayer]?.locked) {
@@ -294,6 +297,7 @@ export function renderLayerPanel(tabId) {
     // before the redraw moves them, and anything welded to them follows
     // (Phase A1: resizing a template carries what is attached to it).
     const activeIndex = figure.activeLayer;
+    let stepsBefore = active.params.steps;     // for Chain Steps: what Steps was before the change
     const info = {
       drawRegistry:  active,           // controls come from the registry entry
       parameters:    active.params,
@@ -305,7 +309,18 @@ export function renderLayerPanel(tabId) {
           if (!other || other.deleted || !other.breakup || other.id !== figure.layers[activeIndex].id) continue;
           for (const key of ["steps", "color", "lineWidth"]) if (key in active.params) other.params[key] = active.params[key];
         }
-        const snapshot = snapshotWeldMembers(figure, activeIndex);
+        // Chain Steps (item 148): a Steps change reaches the stitch layers connected by welds.
+        let snapshotLayers = activeIndex;
+        if (figure.chainSteps && typeof active.params.steps === "number" && active.params.steps !== stepsBefore) {
+          const asked = active.params.steps;
+          const chain = chainStepsChange(tabId, activeIndex, asked);
+          if (chain.notes.length) showNotice(chain.notes.join(" "));
+          if (chain.refused) active.params.steps = stepsBefore;
+          snapshotLayers = chain.layers;
+          if (chain.refused || chain.value !== asked) setTimeout(() => renderLayerPanel(tabId), 0);   // the slider shows the value kept
+        }
+        stepsBefore = active.params.steps;
+        const snapshot = snapshotWeldMembers(figure, snapshotLayers);
         redrawFigure(tabId);
         refreshInteractor();   // the red handles move with the shape while a slider runs
         propagateAfterChange(tabId, activeIndex, snapshot);
@@ -469,7 +484,7 @@ function wedgeFamilyChosen(tabState, group) {
 
 /* wedgeGroupRow: the row for a whole family of wedges (item 42, 22 December). Its arrow opens the family to show the
    wedges one by one; a click on the row chooses every wedge, so the box, the sliders and the keys reach them all; its
-   eye and padlock act on all of them. A wedge cannot leave its family (25 December). */
+   eye and padlock act on all of them. A wedge leaves its family with Leave group in its right-click menu (26 December). */
 function wedgeGroupRow(tabId, firstIndex, showNames, open) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;

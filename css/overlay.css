@@ -216,17 +216,3 @@
     pointer-events: auto; /* CRITICAL: Must be auto to catch the mouse */
     display: block;       /* Ensure it's not hidden */
 }
-
-/* Compare Figures (ui/figures/figureCompare.js): a wide panel, the two drawings one over the other */
-#overlayPanel.figure-compare-panel {
-  width: 92vw;
-  max-width: 92vw;
-  height: 86vh;
-  max-height: 86vh;
-}
-.figure-compare-view {
-  display: block;
-  max-width: 80vw;
-  max-height: 72vh;
-  background: white;
-}

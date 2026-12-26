@@ -80,6 +80,11 @@ export const uiState = window.uiState ?? {
   ========================================================= */
   controlWidth: null,
 
+  /* Category lists' filter boxes (ui/categories.js): the text typed above the
+     frames, by list (the same key as the scroll places), so a list shown
+     again opens filtered as it was left. For the session only. */
+  categoryFilters: {},
+
 
   // Show and hide (S13, 7 December): whether each fixed element of the page
   // shows, by its id: { shown, how }, how being the display it takes when

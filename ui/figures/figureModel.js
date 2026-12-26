@@ -87,6 +87,7 @@
                     renumbers anything.
      activeLayer -- index into layers, -1 when there are none. Only
                     the active layer can be edited.
+     chainSteps  -- true when Figures Commands > Chain Steps is ticked (figureChain.js); absent otherwise.
      welds       -- added by figureWeldModel.js on the first weld (absent
                     until then):
                       [ { members: [ { layer, n }, ... ] }, ... ]
@@ -445,6 +446,8 @@ export function checkFigureFormat(figure, depth = 0) {
     const notObject = list.findIndex((entry) => !isRecord(entry));
     if (notObject >= 0) return [key + " entry " + (notObject + 1) + " is not an object"];
   }
+
+  if (figure.chainSteps !== undefined && figure.chainSteps !== true) return ["chainSteps is not true"];
 
   // The layers.
   const lids = new Set();

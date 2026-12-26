@@ -115,11 +115,14 @@ export function appendWedges(tabState, layers) {
 
 
 /* wedgeSet: the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click)
-   has chosen others of its group, those too. Wedges that are deleted or locked are left out. The chosen one is first. */
+   has chosen others of its group, those too. The chosen set is the active layer plus tabState.groupLayers, so a change
+   that starts on one of the others (a drag of its ring) must still reach the active layer (26 December, item 142: the
+   active wedge was left in place). Wedges that are deleted or locked are left out. The one asked about is first. */
 export function wedgeSet(ts, layerIndex) {
   const figure = ts.figure;
   const group  = figure.layers[layerIndex].group;
-  const others = (ts.groupLayers || []).filter((i) => {
+  const chosen = [figure.activeLayer, ...(ts.groupLayers || [])];
+  const others = chosen.filter((i) => {
     const other = figure.layers[i];
     return i !== layerIndex && other && other.wedge && other.group === group && !other.deleted && !other.locked;
   });

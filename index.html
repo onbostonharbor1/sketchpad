@@ -69,6 +69,7 @@
        itself is kept (ui/uiUtilities.js declaredElement) and its code
        puts it back, emptied, when it is next used:
          • #categories                inside #text; ui/categories.js fills it
+         • #recent                    inside #action; ui/categories.js fills it (the Recent items)
          • #drawControls              inside #action; ui/controls/rendering/renderer.js
                                       fills it with an object's sliders
 
@@ -150,7 +151,7 @@
 
           <div id="interface-controls"></div>
 
-          <div id="action">TBD<div id="drawControls" class="draw-controls"></div></div>
+          <div id="action">TBD<div id="recent"></div><div id="drawControls" class="draw-controls"></div></div>
         </div>
 
         <!-- Dragged to widen the left column (ui/controlResize.js) -->
