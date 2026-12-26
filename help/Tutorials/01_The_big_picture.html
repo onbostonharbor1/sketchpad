@@ -12,7 +12,7 @@
 <h1>Tutorial 1: The big picture</h1>
 <p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
-function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
+function, or look it up in docs/FUNCTIONS.html. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
 <p>This first tutorial is the map. It says what Sketchpad is for, how the page is built, what happens when it starts, where
 state lives and how the folders are laid out. Everything later fills in one part of this map.</p><p>Have VS Code open on the repository, the app running (sketchpad.bat), and the browser's developer tools (F12) at hand.</p>
@@ -26,7 +26,7 @@ state lives and how the folders are laid out. Everything later fills in one part
 </ul>
 
 <h2>1.1 What Sketchpad is for</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>CLAUDE.md, the section "What Sketchpad is for". Then docs/BUILD_CHANGES.md for what each build added.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>CLAUDE.md, the section "What Sketchpad is for". Then docs/BUILD_CHANGES.html for what each build added.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Sketchpad has two purposes, and the code serves both. The first is a template for driving nails: that is
 why figures have welds and green points, and Save image for Snagit, which hands the nails to Snagit for sizing and tiling. The second is a place to
 sketch: to try ideas cheaply. That is why there are sliders on everything, handles you can drag, Sweep, stepping, and
@@ -81,13 +81,13 @@ holds Home's notes and checklist.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Without searching, guess which folder holds: the weld code, the rose curve's points, the error bar, the thumbnail writer. Then check.</p></div>
 
 <h2>1.6 Reading a file</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Any file, for example draw/connectors.js. Then docs/FUNCTIONS.md, and tests/functionDictionary.mjs.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Any file, for example draw/connectors.js. Then docs/FUNCTIONS.html, and tests/functionDictionary.mjs.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Every source file starts with a header comment saying what it does; the Notes popup shows the header of scripts.
 Every function has a comment just above it (since the November comment sweep). <code>npm run dictionary</code> gathers the first
-sentence of each into docs/FUNCTIONS.md, alphabetically, with the file and line. When you meet an unfamiliar name, look it up
+sentence of each into docs/FUNCTIONS.html, alphabetically, with the file and line. When you meet an unfamiliar name, look it up
 there first; Ctrl+click in VS Code then takes you to it.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run dictionary</code>, then open docs/FUNCTIONS.md and search for <code>drawLine</code>.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Pick three functions in docs/FUNCTIONS.md whose one-line summary you find unclear, read the functions, and write a better sentence (then tell me, or change the comment yourself).</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Terminal: <code>npm run dictionary</code>, then open docs/FUNCTIONS.html and search for <code>drawLine</code>.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Pick three functions in docs/FUNCTIONS.html whose one-line summary you find unclear, read the functions, and write a better sentence (then tell me, or change the comment yourself).</p></div>
 
 <script src="/help/helpTips.js" defer></script>
 </body>

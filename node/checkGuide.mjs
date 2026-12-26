@@ -1,7 +1,7 @@
 /* ============================================================
    checkGuide.mjs  (Node.js)       npm run check:guide
    ------------------------------------------------------------
-   Compares home/checklist.md with docs/CHECKING_GUIDE.md. The guide is
+   Compares home/checklist.md with docs/CHECKING_GUIDE.html. The guide is
    only for the checklist's items, so:
      - every id on a "Changes to check" line of the checklist has an entry
        in the guide (a heading "### ID, ID. Title");
@@ -36,16 +36,16 @@ function checklistChecks(text) {
 } // end checklistChecks
 
 
-/* guideEntries: the "### ids. Title" headings of the guide, as { ids, code }. */
+/* guideEntries: the "<h3>ids. Title</h3>" headings of the guide, as { ids, code }. */
 function guideEntries(text) {
   const entries = [];
   let current = null;
   for (const line of text.split("\n")) {
-    const head = line.match(/^### (.+?)\. (.+)$/);
+    const head = line.match(/^<h3[^>]*>(.+?)\. (.+)<\/h3>$/);
     if (head) {
       current = { ids: head[1] === "(no id)" ? [] : head[1].split(",").map((id) => id.trim()), noId: head[1] === "(no id)", code: "" };
       entries.push(current);
-    } else if (current && line.startsWith("**Code:**")) {
+    } else if (current && line.startsWith("<p><strong>Code:</strong>")) {
       current.code = line;
     }
   }
@@ -57,7 +57,7 @@ function guideEntries(text) {
 function check() {
   const problems = [];
   const checks  = checklistChecks(fs.readFileSync(path.join(ROOT, "home", "checklist.md"), "utf8"));
-  const entries = guideEntries(fs.readFileSync(path.join(ROOT, "docs", "CHECKING_GUIDE.md"), "utf8"));
+  const entries = guideEntries(fs.readFileSync(path.join(ROOT, "docs", "CHECKING_GUIDE.html"), "utf8"));
 
   const checklistIds = new Set(checks.flatMap((c) => c.ids));
   const guideIds     = new Set(entries.flatMap((e) => e.ids));
@@ -72,9 +72,9 @@ function check() {
   }
 
   for (const entry of entries) {
-    for (const quoted of entry.code.match(/`[^`]+`/g) || []) {          // a file is named between backticks
-      const file = quoted.slice(1, -1);
-      if (/\/.*\.(js|mjs|md)$/.test(file) && !fs.existsSync(path.join(ROOT, file))) problems.push("the guide names a file that is not there: " + file);
+    for (const quoted of entry.code.match(/<code>[^<]+<\/code>/g) || []) {          // a file is named inside <code>
+      const file = quoted.slice(6, -7);
+      if (/\/.*\.(js|mjs|md|html)$/.test(file) && !fs.existsSync(path.join(ROOT, file))) problems.push("the guide names a file that is not there: " + file);
     }
   }
   return problems;

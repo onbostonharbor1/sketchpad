@@ -8,9 +8,9 @@ Phase order and status are in PHASES.md. Read it before starting work.
 ## Start of each session
 
 - Read this file, PHASES.md and the latest home/checklist.md (`git fetch`, then pull) before doing anything else.
-- Before writing code, read docs/HOUSE_STYLE.md (how the code is written) and docs/DECISIONS.md (Barry's design
-  decisions, dated; open disagreements are in docs/OPEN_ISSUES.md). How a weld behaves is in
-  help/Overview/Subsystems/welds.html; parametrics so far in docs/PARAMETRICS.md.
+- Before writing code, read docs/HOUSE_STYLE.html (how the code is written) and docs/DECISIONS.html (Barry's design
+  decisions, dated; open disagreements are in docs/OPEN_ISSUES.html). How a weld behaves is in
+  help/Overview/Subsystems/welds.html; parametrics so far in docs/PARAMETRICS.html.
 - Begin the first reply by listing the working rules from this file that apply to the task. If the list is vague or wrong, read the file again before continuing.
 - If Barry gives a worklist, print it first, numbered, with every item's status. Build the items in order. When all are built, print the worklist again, with each item's status (built, not built, or stopped, with the reason).
 - The worklist is in the claude.ai Project (claude/worklist-...md). When an item is built, remove it from there. Only open items stay on the list.
@@ -72,7 +72,7 @@ path), say so and let him decide.
 
 ## Design rules (his, hard)
 
-The rules for how code is written, and how data flows, are in docs/HOUSE_STYLE.md and nowhere else; read it before
+The rules for how code is written, and how data flows, are in docs/HOUSE_STYLE.html and nowhere else; read it before
 writing code. `npm run check:style` (run by `lint:globals`) catches the mechanical ones.
 
 ## Architecture in brief
@@ -86,7 +86,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   (`node/drawRegistryPaths.mjs` finds an object's folder from its key). For several independent copies (figure layers),
   use `Object.create(entry)` with `structuredClone(entry.params)` and call `init()`.
 - `ui/controls`: `buildParameterControls(info, "tab-draw", true)` renders an object's sliders into `#action`.
-  The rules for controls (labels, units, `steps`, handles) are in docs/HOUSE_STYLE.md.
+  The rules for controls (labels, units, `steps`, handles) are in docs/HOUSE_STYLE.html.
 - Settings (S11, 8 December): `ui/settings.js` holds every setting's default (`SETTINGS`); code asks `setting(key)` each time.
   Changed values are in `utilities/settings.json` (in source control; written by the Node service from Utilities > Settings,
   `ui/utilities/utilitiesSettings.js`). Do not edit that file unless Barry asks.
@@ -197,7 +197,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
 - `npm run test:regression` draws every Draw object and every pattern and gallery script and compares each with its
   approved copy in `tests/regression/` (report in `tests/regression/report.html`). An
   intended change is approved with `npm run test:regression -- accept <name>`, and the new approved copy is committed.
-- `npm run check:guide` compares the ids on the checklist's "Changes to check" lines with the entries of `docs/CHECKING_GUIDE.md` and checks the source files the guide names (Node, instant).
+- `npm run check:guide` compares the ids on the checklist's "Changes to check" lines with the entries of `docs/CHECKING_GUIDE.html` and checks the source files the guide names (Node, instant).
 - `npm run test:errors` tests the error bar, the error log, the error checklist (Tick in the bar,
   `ui/errorChecklist.js`), Home > Notes, and the registry and figure-file checks.
 - `npm run test:history` tests Script history (VS Code's saved versions of a script; `ui/scriptHistory.js`).
@@ -205,7 +205,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   Both are pure: arrays in, arrays or [a, b] pairs out, no drawing; draw pairs with `drawPairs` (`draw/drawUtilities.js`).
 - `npm run test:intersections` tests the intersection search (Node).
 - `npm run test:controls` tests controls declared by name alone (`ui/controls/builders/conventions.js`).
-- `npm run dictionary` writes `docs/FUNCTIONS.md`, the alphabetical function dictionary, from the comments; run it
+- `npm run dictionary` writes `docs/FUNCTIONS.html`, the alphabetical function dictionary, from the comments; run it
   after adding or renaming functions.
 - Home > To Do shows `home/checklist.md` (things for Barry to check). Add a line there for every hand check a phase
   needs, with its details in home/checklist.md (section 9 holds the older phases' checks).
@@ -222,9 +222,9 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
 ## Commit hygiene
 
 Small, described commits, on `main` (see How to work with Barry).
-After each build, add its entry to `docs/BUILD_CHANGES.md`, in the same commit as the build. The entry starts with a header
-giving the date, the branch and the build number, then one line per change. A change too small for its own line is not
+After each build, add its entry to `docs/BUILD_CHANGES.html`, in the same commit as the build. The docs in `docs/` are HTML (25 December, Barry), not Markdown. The entry starts with a header
+`<h2>date · branch · Build n</h2>` (newest first, the form `vite.config.js` reads the build stamp from), then a `<ul>` with one `<li>` per change. A change too small for its own line is not
 listed separately; it appears in the next code change release.
-Changes that touch only the worklist or the checklist, such as removing an item, recording a decision, or noting that an item is superseded, do not go into `docs/BUILD_CHANGES.md`.
-After each build, also update `docs/CHECKING_GUIDE.md` (Home > Help > Build Documents > Checking guide), in the same commit as the build (Barry, 21 December). Since 22 December the guide covers only the items on `home/checklist.md` under "Changes to check", in the checklist's order and sections, and has no section per build. For each line the build adds to the checklist, add an entry under the matching section, headed `### ID. Title` (ids as the checklist's last parentheses, `### (no id). Title` for a line with none), with `**Do:**` the steps, `**See:**` what Barry should see, and `**Code:**` the source files, each between backticks. Write the steps from the code, and say "not run" where the build was not tried in the app. Take out the entry for a line Barry has removed from the checklist. Then run `npm run check:guide`, which must say the two agree, and `npm run help:builddocs`, which makes the Help page from the file, and commit both. Update the line under the guide's title that says which build it is up to date through.
+Changes that touch only the worklist or the checklist, such as removing an item, recording a decision, or noting that an item is superseded, do not go into `docs/BUILD_CHANGES.html`.
+After each build, also update `docs/CHECKING_GUIDE.html` (Home > Help > Build Documents > Checking guide), in the same commit as the build (Barry, 21 December). Since 22 December the guide covers only the items on `home/checklist.md` under "Changes to check", in the checklist's order and sections, and has no section per build. For each line the build adds to the checklist, add an entry under the matching section, headed `<h3 id="ID">ID. Title</h3>` (ids as the checklist's last parentheses, `(no id). Title` for a line with none), followed by three paragraphs: `<p><strong>Do:</strong> ...</p>` the steps, `<p><strong>See:</strong> ...</p>` what Barry should see, and `<p><strong>Code:</strong> ...</p>` the source files, each inside `<code>`. Write the steps from the code, and say "not run" where the build was not tried in the app. Take out the entry for a line Barry has removed from the checklist. Then run `npm run check:guide`, which must say the two agree, and `npm run help:builddocs`, which makes the Help page from the file, and commit both. Update the line under the guide's title that says which build it is up to date through.
 Building code always ends with a push to origin (Barry, 12 December). Validate the new item, commit everything and push. Tests are not part of a build; when Barry asks for them, push first and run them in the background so he is not kept waiting (12 December).

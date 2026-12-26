@@ -12,7 +12,7 @@
 <h1>Tutorial 14: Each tab in depth</h1>
 <p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
-function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
+function, or look it up in docs/FUNCTIONS.html. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
 <p>Tutorials 6 and 7 covered Draw and Figures. This one goes through the other tabs file by file, and the parts of Draw and
 Figures that are about the tab rather than the drawing.</p>
@@ -38,7 +38,7 @@ is out of date and does nothing, so you never see the wrong item.</p></div>
 
 <h2>14.2 Home's newer subtabs</h2>
 <div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/home/homeChecklist.js (<code>parseChecklist</code>), homeNav.js (the subtabs), homeNotes.js, homeTickList.js (<code>renderTickList</code>); node/homeListRequests.mjs.</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>To Do (the checklist, called To Do on screen since 3 December) uses one list display: checkboxes, Show all, Purge ticked and Add item. A checklist line whose id has an entry in docs/CHECKING_GUIDE.md gets a <b>?</b> at its end; it opens the entry under the line and stays open (<code>parseGuide</code>, <code>detailsOf</code> in ui/home/homeChecklist.js; <code>addHelpMark</code> in homeTickList.js; the open ones are in <code>uiState.home.openChecks</code>). The checklist is home/checklist.md, rewritten whole through <code>writeChecklist</code>. There is no Errors subtab (errors show in the red bar, tutorial 17). Help is not a view: its subtab opens help/browser.html in a browser tab, a jsTree
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>To Do (the checklist, called To Do on screen since 3 December) uses one list display: checkboxes, Show all, Purge ticked and Add item. A checklist line whose id has an entry in docs/CHECKING_GUIDE.html gets a <b>?</b> at its end; it opens the entry under the line and stays open (<code>parseGuide</code>, <code>detailsOf</code> in ui/home/homeChecklist.js; <code>addHelpMark</code> in homeTickList.js; the open ones are in <code>uiState.home.openChecks</code>). The checklist is home/checklist.md, rewritten whole through <code>writeChecklist</code>. There is no Errors subtab (errors show in the red bar, tutorial 17). Help is not a view: its subtab opens help/browser.html in a browser tab, a jsTree
 of five groups (Tutorials, Design, Reflections, Build Documents, docs) beside a page frame (ui/helpBrowser.js); New reflection writes a page and Edit opens a page's file, both in VS Code. Notes shows help/Notes/notes.html, edited in the same help editor.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Use each subtab.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find how the checklist keeps lines that are not items.</p></div>

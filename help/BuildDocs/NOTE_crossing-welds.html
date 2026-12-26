@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="/help/help.css" />
 </head>
 <body>
-<p class="buildDocSource"><em>Copied from docs/NOTE_crossing-welds.md by npm run help:builddocs.</em></p>
+<p class="buildDocSource"><em>Copied from docs/NOTE_crossing-welds.html by npm run help:builddocs.</em></p>
 <h1>Welding a Line to a Crossing Point</h1>
 <p>20 December update. A right-click at a marked intersection of two unambiguous infrastructure arms creates fractional anchors without moving either arm. A third Line can attach at the weld. Only actual stitch ends contribute nails. Right-click a marked intersection of adjacent stitches on the curve to create an envelope anchor. Interior crossings are excluded. Changing Steps leaves the anchor at its original local position. An anchor alone adds no nail. If a protected layer cannot follow a drag, it stays in place and the broken lock identifies the separated weld. The original 6 December proposal follows.</p>
 <p>Status on 14 December 2026 (<code>punch-list</code>): still not built. Right-clicking a purple crossing mark does not weld at the exact crossing; <code>weldAtClick</code> still joins the nearest nails (<code>figureWelds.js</code>). What has changed around it since 6 December: the crossing marks were made truthful (7 December: a cross only where a right-click would weld, grey rings while a drag or slider is held), S37's bend is built, a Line starts with 16 points (S38, so two Lines can be welded at the nearest points), and (14 December, built but not yet run) a weld is one shared point that a plain drag moves alone. The text below is as written on 6 December; where it says "once built" or "S38 gives", read "built".</p>

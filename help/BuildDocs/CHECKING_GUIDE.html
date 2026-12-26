@@ -6,65 +6,65 @@
   <link rel="stylesheet" href="/help/help.css" />
 </head>
 <body>
-<p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
+<p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
 <p>Up to date through Build 592. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 25 December cleanup</h2>
-<h3>W108. Patterns menu</h3>
+<h3 id="W108">W108. Patterns menu</h3>
 <p><strong>Do:</strong> Patterns: open a pattern and open the caption menu.</p>
 <p><strong>See:</strong> Edit Manifest and Archive are there; Create Thumbnail is not. (Not run.)</p>
 <p><strong>Code:</strong> <code>ui/patterns/patternsCommands.js</code>, <code>ui/menuCmds.js</code>.</p>
-<h3>W109, W111. Draw without Save as PNG, Undo and Redo</h3>
+<h3 id="W109-W111">W109, W111. Draw without Save as PNG, Undo and Redo</h3>
 <p><strong>Do:</strong> Draw: open an object. Look at the Commands panel, the keys under it and the caption menu. Drag a handle, move a slider and use Reset Parameters.</p>
 <p><strong>See:</strong> No Save as PNG, no Undo or Redo key, no Undo or Redo in the menu. Each change puts the star on the subtab. (Not run.)</p>
 <p><strong>Code:</strong> <code>ui/draw/drawCommands.js</code>, <code>ui/draw/drawActions.js</code>, <code>ui/draw/drawRunner.js</code>.</p>
-<h3>W110. Open in VS Code</h3>
+<h3 id="W110">W110. Open in VS Code</h3>
 <p><strong>Do:</strong> Draw: open an object, open the caption menu, choose Open in VS Code.</p>
 <p><strong>See:</strong> VS Code opens the object's file under <code>drawRegistry/</code>. No tab has Show Script now. (The menu item was seen; the editor opening: not run.)</p>
 <p><strong>Code:</strong> <code>ui/menuCmds.js</code> (<code>makeOpenInVsCodeItem</code>), <code>ui/draw/drawCommands.js</code>.</p>
-<h3>W112. Category lists</h3>
+<h3 id="W112">W112. Category lists</h3>
 <p><strong>Do:</strong> Open Draw, Figures (Categories) and Gallery.</p>
 <p><strong>See:</strong> No filter box above the cards and no Recent column at the left. (Draw's list was checked in the app; the others: not run.)</p>
 <p><strong>Code:</strong> <code>ui/categories.js</code>.</p>
-<h3>W113. Reset on script panels</h3>
+<h3 id="W113">W113. Reset on script panels</h3>
 <p><strong>Do:</strong> Gallery: run Curve Stitch &gt; manyRowsColumns. Change Rows, drag a point, press Reset at the foot of the panel, then press Undo.</p>
 <p><strong>See:</strong> The settings and points go back to the first picture; Undo brings your changes back. (Reset was tried in the app on manyRowsColumns by script; the Undo: not run.)</p>
 <p><strong>Code:</strong> <code>ui/scriptUndo.js</code>, <code>ui/scriptRunner.js</code>.</p>
-<h3>W114. Errors in the red bar</h3>
+<h3 id="W114">W114. Errors in the red bar</h3>
 <p><strong>Do:</strong> Start the app. Look at the bar at the top. Tick one error with its checkbox, then restart the app.</p>
 <p><strong>See:</strong> Errors still open from earlier runs, and any problems of the last manifest check, are listed, each with a Tick checkbox. A ticked one is gone after the restart (a manifest problem comes back while it is still a problem). Home has no alert bar and no Errors subtab. (The list at start-up was seen; the restart after a tick: not run.)</p>
 <p><strong>Code:</strong> <code>ui/errorReport.js</code>, <code>ui/errorChecklist.js</code>, <code>main.js</code>.</p>
-<h3>W115. Help in a browser tab</h3>
+<h3 id="W115">W115. Help in a browser tab</h3>
 <p><strong>Do:</strong> Home: press the Help key under the Commands button. Open a Tutorial, a docs file and a Build Document. Press Edit in VS Code on one. Press New reflection..., give a title, then reload the page.</p>
-<p><strong>See:</strong> A new tab shows the tree and the page. The link above the frame opens the page alone. VS Code opens the file; the reflection is listed after a reload. Say how a Markdown file shows with your Firefox extension. (The tree and its five groups were seen; a page in the frame and the Markdown reader: not run.)</p>
+<p><strong>See:</strong> A new tab shows the tree and the page. The link above the frame opens the page alone. VS Code opens the file; the reflection is listed after a reload. (The tree and its groups were seen; a page in the frame: not run.)</p>
 <p><strong>Code:</strong> <code>help/browser.html</code>, <code>ui/helpBrowser.js</code>, <code>ui/home/homeNav.js</code>, <code>node/homeListRequests.mjs</code>.</p>
-<h3>W116. Break apart: wedges slide</h3>
+<h3 id="W116">W116. Break apart: wedges slide</h3>
 <p><strong>Do:</strong> Figures: insert an Inverse Star, press Break apart. Choose one wedge and move Slide. Choose the group row and drag an orange ring. Right-click a wedge end and weld a Line to it, then slide the wedge. Repeat with a Circular Parabola and a Regular Polygon.</p>
 <p><strong>See:</strong> One wedge per sector for each of the three objects, the picture unchanged. Slide moves a wedge along its bisector only, never below zero; the group row slides all together; a welded Line rides the wedge without turning or stretching; there is no Move, Scale or Rotate on a wedge and no way to take a wedge out of its group. Ctrl+Z puts the object back. (Probed by script for all three objects; the hand drag: not run.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figureWedges.js</code>, <code>ui/figures/figureSlide.js</code>, <code>ui/figures/figureSealedControls.js</code>, <code>ui/figures/figureBreakApart.js</code>, <code>draw/drawRegular.js</code>.</p>
-<h3>W117. Help key and Help button</h3>
+<h3 id="W117">W117. Help key and Help button</h3>
 <p><strong>Do:</strong> Home: look under the Commands button and at the subtabs. Press the Help key. Then open the Commands panel on Draw, Figures, Gallery, Patterns and Utilities and press Help.</p>
 <p><strong>See:</strong> Home has no Help subtab; a Help key sits under the Commands button and Home's Commands panel has no Help. Every other Commands panel has Help. All of them open the Help browser in a browser tab (the same tab is reused). (Home's key and the missing subtab were seen by script; the browser tab opening: not run.)</p>
 <p><strong>Code:</strong> <code>ui/commandsButton.js</code>, <code>ui/home/home.js</code>, <code>ui/home/homeNav.js</code>.</p>
-<h3>W118. Figure tabs: close, open, Archive, Reset</h3>
+<h3 id="W118">W118. Figure tabs: close, open, Archive, Reset</h3>
 <p><strong>Do:</strong> Figures: open two figures, close the one in the background, then drag a handle in the other. Open the same saved figure twice by double-clicking fast. Save As onto a name that is open in another tab. Archive a figure, and edit another while its Archive prompt is up. Press Reset after editing.</p>
 <p><strong>See:</strong> The active editor keeps working after a background tab closes; a closed tab's number is not used again; fast double opens give one editor; Save As onto an open file is refused with a notice; Archive leaves the tab alone if the figure changed meanwhile; Reset gives the saved figure, with undo able to bring the old one back. (Not run by hand; stage <code>build593</code> holds the checks.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figuresNav.js</code>, <code>ui/figures/figuresSave.js</code>, <code>ui/figures/figureHost.js</code>, <code>ui/figures/figureModel.js</code>.</p>
-<h3>W119. Inserts and containers</h3>
+<h3 id="W119">W119. Inserts and containers</h3>
 <p><strong>Do:</strong> Figures: insert a template that has layers in a non-default stacking order, and insert something broken (a hand-edited template file). Enter a container, change nothing, leave; enter again, change a line, leave, press Ctrl+Z, Ctrl+Y.</p>
 <p><strong>See:</strong> The template keeps its stacking order. The broken insert is refused and leaves the figure, selection and undo alone. A visit that changed nothing leaves no undo step; one that changed something is one undo step in the outer figure. (Not run by hand.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figurePrepare.js</code>, <code>ui/figures/figureLayers.js</code>, <code>ui/figures/figureTemplateCatalog.js</code>, <code>ui/figures/figureEditors.js</code>.</p>
-<h3>W120. Thumbnail, nail preview, nail image</h3>
+<h3 id="W120">W120. Thumbnail, nail preview, nail image</h3>
 <p><strong>Do:</strong> Figures: save a figure, edit it further without saving, look at the thumbnail. Open the nail preview and press Save image.</p>
 <p><strong>See:</strong> The thumbnail shows the saved version. The preview says Saved only after the PNG exists, or No image saved with a notice. (Not run by hand.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figuresSave.js</code>, <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureNailPreview.js</code>.</p>
-<h3>W121. Show Script gone, Notes Edit</h3>
+<h3 id="W121">W121. Show Script gone, Notes Edit</h3>
 <p><strong>Do:</strong> Open a pattern, a Gallery item, a Utilities item and a Home item: look at the caption menu. Home &gt; Notes &gt; Edit, close with the x, Edit again, several times, fast.</p>
 <p><strong>See:</strong> No Show Script anywhere; Open in VS Code is there. No red error bar from Notes Edit. (The original intermittent error was not reproduced; the fix guards the editor's removal and reports a failure instead of throwing.)</p>
 <p><strong>Code:</strong> <code>ui/helpEditor.js</code>, <code>ui/overlay.js</code>, <code>ui/menuCmds.js</code>.</p>
 <h2>Changes to check: controls</h2>
-<h3>RC1. Rectangle in a saved template</h3>
+<h3 id="RC1">RC1. Rectangle in a saved template</h3>
 <p><strong>Do:</strong> Figures: new figure, insert a Rectangle, move it well off its starting place and drag one corner to resize it. Figures Commands &gt; Save as template..., under a test category. Open another new figure, press the Template... key and choose the template you saved.</p>
 <p><strong>See:</strong> The rectangle is where you left it and the size you left it. (Tried in the app with the rectangle handed over as it is saved; the whole save and insert: not run.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figureLayers.js</code>.</p>

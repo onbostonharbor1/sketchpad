@@ -12,7 +12,7 @@
          - [x] F1 Figure files: ...
 
      A "## " line is a heading: its section number matches the Checking
-     guide's (docs/CHECKING_GUIDE.md). Each heading is shown in bold above
+     guide's (docs/CHECKING_GUIDE.html). Each heading is shown in bold above
      its items, and disappears once all of them are ticked (unless Show
      all). Any other line (the intro, notes) is kept as it is and not
      shown. Ticking or unticking an item, Purge ticked (removes the
@@ -24,7 +24,7 @@
      the file if there is none yet, so his own items are never filed
      under someone else's heading.
      Longer steps for each check are in the Checking guide
-     (docs/CHECKING_GUIDE.md), under the same id. A line whose id has an
+     (docs/CHECKING_GUIDE.html), under the same id. A line whose id has an
      entry there ends with a ? that opens the entry (Do, See, Code) under
      the line, and opens again when you come back (uiState.home.openChecks,
      23 December). A line with no entry has no ?.
@@ -46,7 +46,7 @@ import { renderTickList } from "/ui/home/homeTickList.js";
 import { showElement } from "/ui/visibility.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 const FILE = "/home/checklist.md";
-const GUIDE_FILE = "/docs/CHECKING_GUIDE.md";
+const GUIDE_FILE = "/docs/CHECKING_GUIDE.html";
 const ITEM = /^- \[( |x|X)\] (.*)$/;
 const HEADING = /^## (.*)$/;
 const ADDED_HEADING = "## Added Items";
@@ -95,21 +95,22 @@ export function addChecklistLine(lines, text) {
 
 
 /* parseGuide: the Checking guide's text as { id: { title, sections } }, one
-   entry for each "### ID. Title" heading (the ID may be several ids, "BR2, UI9"). Sections are the **Do:**, **See:**
-   and **Code:** paragraphs, as { label, text }, with the backticks taken off. */
+   entry for each "<h3>ID. Title</h3>" heading (the ID may be several ids, "BR2, UI9"). Sections are the **Do:**, **See:**
+   and Code: paragraphs, as { label, text }, with the tags taken off. */
 export function parseGuide(text) {
   const entries = {};
-  const blocks = String(text).replace(/\r\n/g, "\n").split(/^### /m).slice(1);
+  const unescape = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
+  const blocks = String(text).replace(/\r\n/g, "\n").split(/^<h3[^>]*>/m).slice(1);
   for (const block of blocks) {
     const lines = block.split("\n");
-    const head = /^(.+?)\. (.*)$/.exec(lines[0]);
+    const head = /^(.+?)\. (.*?)<\/h3>/.exec(lines[0]);
     if (!head) continue;
     const sections = [];
-    for (const piece of lines.slice(1).join("\n").split(/\n(?=\*\*[A-Za-z ]+:\*\* )/)) {
-      const found = /^\*\*([A-Za-z ]+):\*\* ([\s\S]*)$/.exec(piece.trim());
-      if (found) sections.push({ label: found[1] + ":", text: found[2].replace(/`/g, "").replace(/\s+/g, " ").trim() });
+    for (const piece of lines.slice(1).join("\n").split(/\n(?=<p><strong>[A-Za-z ]+:<\/strong> )/)) {
+      const found = /^<p><strong>([A-Za-z ]+):<\/strong> ([\s\S]*?)<\/p>/.exec(piece.trim());
+      if (found) sections.push({ label: found[1] + ":", text: unescape(found[2].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim() });
     }
-    entries[head[1]] = { title: head[2].trim(), sections };
+    entries[head[1]] = { title: unescape(head[2].replace(/<[^>]+>/g, "")).trim(), sections };
   }
   return entries;
 } // end parseGuide

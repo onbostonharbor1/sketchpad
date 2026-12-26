@@ -5,7 +5,7 @@
    Two things:
      1. A function name in a <code> element that the function dictionary knows gets a faint dotted
         underline. Hover it (or tap it, or tab to it) and a popup shows its file, line and comment.
-        The text comes from help/tips.json, made by node/makeHelpTips.mjs from docs/FUNCTIONS.md.
+        The text comes from help/tips.json, made by node/makeHelpTips.mjs from docs/FUNCTIONS.html.
      2. Each "Read" paragraph (the list of files and functions to open) is folded away behind a small
         "?" at the end of its section heading. Click the "?" to see the list; click it again, press
         Escape or click elsewhere to close it. The names in the list have their own hover popups.

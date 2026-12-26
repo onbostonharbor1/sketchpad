@@ -12,7 +12,7 @@
 <h1>Tutorial 3: Draw objects (the registry)</h1>
 <p class="note">Written 6 November 2026 for Sketchpad on branch claude/tier-a. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
-function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use the browser's developer tools (F12): Sources to set a
+function, or look it up in docs/FUNCTIONS.html. "Watch it" lines use the browser's developer tools (F12): Sources to set a
 breakpoint, Console to run a line.</p>
 <p>A Draw object is one file in drawRegistry/ that knows its settings, its controls and how to draw itself. This tutorial
 takes an object apart, walks through simple, stitched, node-ring and curve-library objects, and then goes through making a
@@ -91,9 +91,9 @@ needs. Its centre handle moves the curve and its size handle zooms it. Show Inte
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find where the zoom from the size handle reaches <code>autoFitParametricToCanvas</code>.</p></div>
 
 <h2>3.8 Making a new object, start to finish</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Any two registry files; main.js (the registry imports); drawRegistry/drawRegistry.js; docs/registryNames.md.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>Any two registry files; main.js (the registry imports); drawRegistry/drawRegistry.js; docs/registryNames.html.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Steps: write drawRegistry/&lt;name&gt;.js (or a points function plus a small file for a curve); import it in main.js; add it to
-the object in drawRegistry/drawRegistry.js under its permanent key; record the name in docs/registryNames.md if it could be
+the object in drawRegistry/drawRegistry.js under its permanent key; record the name in docs/registryNames.html if it could be
 confused with another; reload and check the red bar stays empty (the start-up check); open it in Draw; run
 <code>npm run test:regression</code> and approve it (<code>-- accept &lt;name&gt;</code>); make its thumbnail (Utilities &gt; Tools &gt; Thumbnails &gt;
 Regenerate, Draw). The promotion rule: an idea grows in a gallery script first, reusable code moves into draw/, you minimise
@@ -102,10 +102,10 @@ it, and only then does it become a registry file.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Do it for a trivial object (a single circle of points with polyline), then delete it.</p></div>
 
 <h2>3.9 Registry names are permanent</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>CLAUDE.md (Design rules), docs/registryNames.md.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>CLAUDE.md (Design rules), docs/registryNames.html.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Saved figures store each layer's object by its registry key. Renaming a key would break every figure that uses it. So
 names are chosen once, from the shape drawn, descriptively; an ambiguous one (polygon, ellipse, archimedeanSpiral) is
-explained in docs/registryNames.md. The menu name (<code>name</code>) can change freely; the key cannot.</p></div>
+explained in docs/registryNames.html. The menu name (<code>name</code>) can change freely; the key cannot.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Open a saved figure .json in VS Code and find the <code>id</code> of each layer.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find the one old key whose name and menu name differ (drawLine and Line).</p></div>
 

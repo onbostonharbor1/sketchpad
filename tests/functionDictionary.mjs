@@ -2,7 +2,7 @@
    ============================================================
    The function dictionary: every named function in Sketchpad's own code,
    alphabetically, with its file and line and the first sentence of the
-   comment just above it. Written to docs/FUNCTIONS.md.
+   comment just above it. Written to docs/FUNCTIONS.html.
    ============================================================
    Barry asked for an alphabetical dictionary of functions with a line or
    two each. Kept by hand it would go stale; made from the comments it
@@ -114,27 +114,36 @@ for (const folder of FOLDERS) {
 entries.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || a.where.localeCompare(b.where));
 
 const owed = entries.filter((e) => e.summary === "(no comment)").length;
-let md = "# Function dictionary\n\nMade by `npm run dictionary` from the comments above each function " +
-         "(tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.\n\n" +
-         `${entries.length} functions in ${FOLDERS.join(", ")}; ${owed} without a comment above them.\n\n` +
-         "| Function | Where | What it does |\n|---|---|---|\n";
-for (const e of entries) md += `| \`${e.name}\` | ${e.where} | ${e.summary.replace(/\|/g, "\\|")} |\n`;
-fs.writeFileSync(path.join(ROOT, "docs", "FUNCTIONS.md"), md);
+
+/* escapeHtml: text made safe to put inside HTML. */
+const escapeHtml = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/* pageOf: a complete help-style page around a body. */
+const pageOf = (title, body) => "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <title>" + title +
+  "</title>\n  <link rel=\"stylesheet\" href=\"/help/help.css\" />\n</head>\n<body>\n" + body + "</body>\n</html>\n";
+
+let html = "<h1>Function dictionary</h1>\n<p>Made by <code>npm run dictionary</code> from the comments above each function " +
+           "(tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>\n" +
+           `<p>${entries.length} functions in ${FOLDERS.join(", ")}; ${owed} without a comment above them.</p>\n` +
+           "<table>\n<tr><th>Function</th><th>Where</th><th>What it does</th></tr>\n";
+for (const e of entries) html += `<tr><td><code>${escapeHtml(e.name)}</code></td><td>${escapeHtml(e.where)}</td><td>${escapeHtml(e.summary)}</td></tr>\n`;
+html += "</table>\n";
+fs.writeFileSync(path.join(ROOT, "docs", "FUNCTIONS.html"), pageOf("Function dictionary", html));
 
 /* Second part (12 December, Barry): the same functions grouped by the file they are in, so one file reads as a unit.
-   Written to docs/FUNCTIONS_BY_FILE.md. */
+   Written to docs/FUNCTIONS_BY_FILE.html. */
 const byFile = new Map();
 for (const e of entries) {
   if (!byFile.has(e.where.split(":")[0])) byFile.set(e.where.split(":")[0], []);
   byFile.get(e.where.split(":")[0]).push(e);
 }
-let files = "# Functions by file\n\nMade by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as " +
-            "docs/FUNCTIONS.md, grouped by file in file order. Do not edit by hand.\n\n";
+let files = "<h1>Functions by file</h1>\n<p>Made by <code>npm run dictionary</code> (tests/functionDictionary.mjs), the same entries as " +
+            "docs/FUNCTIONS.html, grouped by file in file order. Do not edit by hand.</p>\n";
 for (const file of [...byFile.keys()].sort()) {
-  files += `## ${file}\n\n`;
+  files += `<h2>${escapeHtml(file)}</h2>\n<ul>\n`;
   const sorted = byFile.get(file).sort((a, b) => parseInt(a.where.split(":")[1], 10) - parseInt(b.where.split(":")[1], 10));
-  for (const e of sorted) files += `- \`${e.name}\` (line ${e.where.split(":")[1]}): ${e.summary}\n`;
-  files += "\n";
+  for (const e of sorted) files += `<li><code>${escapeHtml(e.name)}</code> (line ${e.where.split(":")[1]}): ${escapeHtml(e.summary)}</li>\n`;
+  files += "</ul>\n";
 }
-fs.writeFileSync(path.join(ROOT, "docs", "FUNCTIONS_BY_FILE.md"), files);
-console.log(`docs/FUNCTIONS.md and docs/FUNCTIONS_BY_FILE.md: ${entries.length} functions, ${owed} without a comment.`);
+fs.writeFileSync(path.join(ROOT, "docs", "FUNCTIONS_BY_FILE.html"), pageOf("Functions by file", files));
+console.log(`docs/FUNCTIONS.html and docs/FUNCTIONS_BY_FILE.html: ${entries.length} functions, ${owed} without a comment.`);

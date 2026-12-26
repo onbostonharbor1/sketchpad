@@ -4,7 +4,7 @@
    Settings (12 December 2026, Barry).
    ============================================================
    Since Build 503 the stamp is not written here by hand: when Vite
-   starts, it reads the newest heading of docs/BUILD_CHANGES.md and the
+   starts, it reads the newest heading of docs/BUILD_CHANGES.html and the
    branch checked out (vite.config.js, buildStamp) and gives them to the
    page as __SKETCHPAD_BUILD__. Reloading the page does not change it.
    The stamp below is used only when the page is served some other way.

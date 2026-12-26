@@ -13,8 +13,6 @@
        Reflections       Barry's own topics, help/Reflections, A to Z
        Build Documents   help/BuildDocs, A to Z (made from docs/ by
                          npm run help:builddocs)
-       docs              every Markdown file in docs/, A to Z (a Markdown
-                         reader in the browser shows these formatted)
 
      The lists come from the Node service (listHelpTopics,
      node/homeListRequests.mjs), so a new topic shows after a reload (F5).
@@ -37,8 +35,7 @@ const GROUPS = [
   { id: "tutorials",   label: "Tutorials",       folder: "Tutorials" },
   { id: "design",      label: "Design",          folder: "Overview" },
   { id: "reflections", label: "Reflections",     folder: "Reflections" },
-  { id: "builddocs",   label: "Build Documents", folder: "BuildDocs" },
-  { id: "docs",        label: "docs",            folder: "docs" }
+  { id: "builddocs",   label: "Build Documents", folder: "BuildDocs" }
 ];
 
 
@@ -50,11 +47,11 @@ export function reflectionFileName(title) {
 } // end reflectionFileName
 
 
-/* sourceFileOf: the file to edit for a page path: a Build Document is a copy of a docs/ Markdown file
+/* sourceFileOf: the file to edit for a page path: a Build Document is a copy of a docs/ file
    (npm run help:builddocs overwrites it), so its source is that file; any other page is its own file. */
 function sourceFileOf(pagePath) {
   const buildDoc = /^\/help\/BuildDocs\/(.+)\.html$/.exec(pagePath);
-  const file = buildDoc ? "/docs/" + buildDoc[1] + ".md" : pagePath;
+  const file = buildDoc ? "/docs/" + buildDoc[1] + ".html" : pagePath;
   return file.replace(/^\//, "");
 } // end sourceFileOf
 
@@ -133,7 +130,7 @@ async function startHelpBrowser() {
   const tree = window.$(document.getElementById("helpTree"));
   tree.on("select_node.jstree", (event, data) => {
     const id = data.node.id;
-    if (!id.startsWith("/help/") && !id.startsWith("/docs/")) return;      // a group or a subfolder
+    if (!id.startsWith("/help/")) return;      // a group or a subfolder
     chosen = { path: id, title: data.node.text };
     editButton.disabled = false;
     editButton.title = /^\/help\/BuildDocs\//.test(id) ? "Made from a docs/ file: opens that file" : "Open this page's file in VS Code";

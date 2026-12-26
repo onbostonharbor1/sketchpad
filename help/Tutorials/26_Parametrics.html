@@ -12,11 +12,11 @@
 <h1>Tutorial 26: Parametrics</h1>
 <p class="note">Written 24 December 2026 for Sketchpad on branch chatgpt/sketchpad-improvements. Files and functions are named rather than
 given line numbers, so the text stays right as lines move: in VS Code press Ctrl+P to open a file and Ctrl+Shift+O to jump to a
-function, or look it up in docs/FUNCTIONS.md. "Watch it" lines use Node in a terminal or the browser's developer tools (F12).</p>
+function, or look it up in docs/FUNCTIONS.html. "Watch it" lines use Node in a terminal or the browser's developer tools (F12).</p>
 <p>"Parametric" means two things in Sketchpad, and keeping them apart makes the code easy to read. The <b>curve library</b> (draw/curves.js) is a set of
 pure functions that return the points of a curve; every curve and shape object in the registry is built on it. The older <b>Parametrics object</b>
 (classes/parametric.js, draw/drawParametrics.js, drawRegistry/parametrics/) evaluates a formula x(t), y(t) and fits it to the canvas. The last section
-says what is designed but not built; docs/PARAMETRICS.md holds the discussion.</p>
+says what is designed but not built; docs/PARAMETRICS.html holds the discussion.</p>
 <ul>
 <li>26.1 The curve library</li>
 <li>26.2 From points to an object</li>
@@ -64,7 +64,7 @@ says what is designed but not built; docs/PARAMETRICS.md holds the discussion.</
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Say why 720 is a cap and not a setting.</p></div>
 
 <h2>26.7 Designed, not built</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>docs/PARAMETRICS.md; Help &gt; Design &gt; Subsystems &gt; Variation filters, spacing and recipes.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>docs/PARAMETRICS.html; Help &gt; Design &gt; Subsystems &gt; Variation filters, spacing and recipes.</p></div>
 <div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The notes describe a <b>formula curve</b> object (a small parser and named settings, so a typo gives a message and not a crash), <b>magic points</b> named by kind and number (&quot;tip of lobe 3&quot;) that other layers attach to, a two-layer <b>stringify</b> connector, <b>shared counts</b> held to the narrowest range, and a <b>simplified overlay</b> checked against the real curve within a tolerance. Beside them is the <b>recipe</b>: a reduction of a complicated figure to nails a board can hold, with a minimum nail distance in inches, a scale in pixels per inch, and a ruler drawn on the figure. Two decisions are open: whether fitting is scaled when printed or inside the figure, and whether welds and points get layers of their own. Welds and points live in the figure today (<code>figure.points</code>, <code>figure.welds</code>).</p></div>
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>None: nothing here is built.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Pick one item and say which existing function it would call first.</p></div>

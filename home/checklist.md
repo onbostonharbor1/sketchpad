@@ -3,7 +3,7 @@
 ## Changes to check: 25 December cleanup
 
 - [ ] **Reset** is the last button of every script panel (Gallery, Patterns, Utilities), puts the settings back to what the script declared, and Undo takes it back. The five Curve Stitch scripts have no Reset of their own. copilotAnimation's Reset (it restarts the simulation) is unchanged. (W113)
-- [ ] **Home's Help key** (under the Commands button) opens a browser tab with Tutorials, Design, Reflections, Build Documents and docs; a page opens in the frame, its link opens it alone; New reflection and Edit in VS Code open files in VS Code. Check how a Markdown file from docs shows with your Firefox extension. (W115)
+- [ ] **Home's Help key** (under the Commands button) opens a browser tab with Tutorials, Design, Reflections, Build Documents and docs; a page opens in the frame, its link opens it alone; New reflection and Edit in VS Code open files in VS Code. (W115)
 - [ ] **Break apart: wedges slide**: Break apart of Inverse Star, Circular Parabola and Regular Polygon gives wedges that only slide along their bisector (one wedge, or all from the group row); a welded line rides along without turning or stretching. (W116)
 - [ ] **Help key and Help button**: Home has a Help key under Commands and no Help subtab; the other Commands panels keep Help; all open the browser tab. (W117)
 - [ ] **Figure tabs: close, open, Archive, Reset**: Closing a background figure tab, fast double opens, Save As onto an open file, Archive and Reset behave as the guide says. (W118)
@@ -37,7 +37,7 @@
 
 ## Parametrics
 
-- [ ] Answer the design questions, then build. Still open: the inputs, how accurate the overlay must be, how magic points are named, string connections, and what happens when linked counts have different ranges. docs/PARAMETRICS.md has the discussion and your 20 December answers. (S2)
+- [ ] Answer the design questions, then build. Still open: the inputs, how accurate the overlay must be, how magic points are named, string connections, and what happens when linked counts have different ranges. docs/PARAMETRICS.html has the discussion and your 20 December answers. (S2)
 - [ ] The simplified-curve overlay: a parametric shown as its actual curve and as a simplified one. (S12)
 - [ ] Magic points on parametric curves.
 - [ ] Stringify parametric curves: stitch one curve's points to another layer's.

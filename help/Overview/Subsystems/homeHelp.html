@@ -35,20 +35,14 @@ underscores), writes <code>help/Reflections/&lt;name&gt;.html</code> through <co
 TinyMCE: that editor (<code>ui/helpEditor.js</code>) runs in the app's overlay and still serves the Help menu items and
 Notes. Vite ignores changes under <code>help/</code>, so a new topic shows after a reload.</p>
 
-<h2>Markdown</h2>
-<p>The docs group lists the Markdown files themselves. Vite serves them as <code>text/markdown</code>; how they show in the
-frame depends on a Markdown reader in the browser.</p>
-
 <h2>Build Documents</h2>
 <p><code>node/copyBuildDocs.mjs</code> empties <code>help/BuildDocs</code> and fills it from <code>docs/</code>: each
-Markdown file becomes an HTML page, converted by a small converter that knows headings, paragraphs, lists, tables, fenced
-code, quotes and the inline marks; each PDF gets a page that shows it from <code>docs/</code> in a frame (not copied).
+HTML file in <code>docs/</code> is copied with a line at the top saying where it came from; each PDF gets a page that shows it from <code>docs/</code> in a frame (not copied).
 Run it after the docs change.</p>
 
 <h2>The lists</h2>
 <p><code>listHelpTopics { folder }</code> returns every .html under Overview, Reflections, BuildDocs or Tutorials with its
-title and subfolder; the folder "docs" returns the .md files of docs/ (path <code>/docs/NAME.md</code>, title from the
-first heading).</p>
+title and subfolder.</p>
 
 </body>
 </html>

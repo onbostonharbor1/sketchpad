@@ -1,7 +1,7 @@
 /* node/makeHelpTips.mjs
    ------------------------------------------------------------
    Makes help/tips.json, the text of the popups in the Tutorials (help/helpTips.js).
-   Each function in docs/FUNCTIONS.md becomes an entry: its name, and for each place it is
+   Each function in docs/FUNCTIONS.html becomes an entry: its name, and for each place it is
    defined, the file with its line and the comment above the function. Run it after
    `npm run dictionary` (npm run help:builddocs does both). Nothing is edited by hand.
 
@@ -12,17 +12,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root      = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const source    = path.join(root, "docs", "FUNCTIONS.md");
+const source    = path.join(root, "docs", "FUNCTIONS.html");
 const target    = path.join(root, "help", "tips.json");
 const MAX_PLACES = 3;                       // a name defined in many files lists the first few
 
-/* readRows: the table rows of docs/FUNCTIONS.md as { name, where, what }. */
+/* readRows: the table rows of docs/FUNCTIONS.html as { name, where, what }. */
 function readRows(text) {
   const rows = [];
+  const decode = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   for (const line of text.split("\n")) {
-    const match = /^\| `([^`]+)` \| ([^|]+) \| (.*) \|$/.exec(line);
+    const match = /^<tr><td><code>([^<]+)<\/code><\/td><td>([^<]+)<\/td><td>(.*)<\/td><\/tr>$/.exec(line);
     if (!match) continue;
-    rows.push({ name: match[1], where: match[2].trim(), what: match[3].replace(/\\\|/g, "|").trim() });
+    rows.push({ name: decode(match[1]), where: match[2].trim(), what: decode(match[3]).trim() });
   }
   return rows;
 } // end readRows

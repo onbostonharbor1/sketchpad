@@ -23,7 +23,7 @@ import path from "path";
 import { writeFileAtomicSync } from "./serviceFileHelpers.mjs";
 
 const MAX_CHARS = 1000000;                                   // writeChecklist: a list, not a book
-const HELP_FOLDERS = ["Overview", "Reflections", "BuildDocs", "Tutorials", "docs"]; // listHelpTopics: the folders Home > Help shows
+const HELP_FOLDERS = ["Overview", "Reflections", "BuildDocs", "Tutorials"]; // listHelpTopics: the folders Home > Help shows
 
 /* writeChecklist: the request (see the header above). */
 export async function writeChecklist(payload = {}) {
@@ -42,10 +42,9 @@ export async function writeChecklist(payload = {}) {
    The topics in one help folder, for the help browser tab (ui/helpBrowser.js):
    every .html file under help/<folder>, with the title from its <title>
    (or its file name), and the subfolder it is in ("" at the top).
-   Only the folders the help browser shows may be asked for. "docs" is
-   different: the .md files of docs/ (path /docs/NAME.md).
+   Only the folders the help browser shows may be asked for.
 
-   Payload:  { folder: "Overview" | "Reflections" | "BuildDocs" | "Tutorials" | "docs" }
+   Payload:  { folder: "Overview" | "Reflections" | "BuildDocs" | "Tutorials" }
    Returns:  { request: "listHelpTopics", status: "ok",
                topics: [ { path: "/help/Overview/Tabs/draw.html", title, group: "Tabs" } ] }
    =========================================================== */
@@ -53,16 +52,6 @@ export async function listHelpTopics(payload = {}) {
   const folder = payload.folder;
   if (!HELP_FOLDERS.includes(folder)) throw new Error("listHelpTopics: folder must be one of " + HELP_FOLDERS.join(", "));
   const topics = [];
-  if (folder === "docs") {
-    // The Markdown files of docs/ (help browser, 25 December): the title is the first # heading, else the file name.
-    const docsDir = path.resolve("./docs");
-    for (const name of fs.existsSync(docsDir) ? fs.readdirSync(docsDir) : []) {
-      if (!/\.md$/i.test(name)) continue;
-      const heading = /^#\s+(.+)$/m.exec(fs.readFileSync(path.join(docsDir, name), "utf8"));
-      topics.push({ path: "/docs/" + name, title: heading ? heading[1].trim() : name.replace(/\.md$/i, ""), group: "" });
-    }
-    return { request: "listHelpTopics", status: "ok", topics };
-  }
   const base = path.resolve("./help", folder);
   const walk = (dir, group) => {
     if (!fs.existsSync(dir)) return;

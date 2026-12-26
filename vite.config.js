@@ -16,15 +16,11 @@
    coming from http://localhost:5173. A request from any other site keeps
    its own origin, and the service refuses it as before.
 
-   Markdown files (docs/*.md, home/checklist.md) are served as text/plain.
-   Vite's own type, text/markdown, makes Firefox offer a download instead of
-   showing the file, so a Markdown viewer extension never gets to format it.
-
    allowedHosts lets the page be reached through a Codespace's forwarded
    address (https://<name>-5173.app.github.dev).
 
    The build stamp (Build 503): when Vite starts, it reads the newest
-   heading of docs/BUILD_CHANGES.md ("## <date> · <branch> · Build <n>")
+   heading of docs/BUILD_CHANGES.html (<h2><date> · <branch> · Build <n></h2>)
    and the branch checked out, and gives them to the page as
    __SKETCHPAD_BUILD__ (ui/build.js), shown on Utilities > Settings. So
    the number and date are those of the last build written up, not of
@@ -33,13 +29,13 @@
 
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 /* buildStamp: { number, date, branch } from the newest Build Changes heading and git. */
 function buildStamp() {
-  const changes = readFileSync(path.resolve("docs/BUILD_CHANGES.md"), "utf8");
-  const heading = changes.match(/^## (\d{4}-\d{2}-\d{2}) · .+ · Build (\d+)/m);
-  if (!heading) throw new Error("docs/BUILD_CHANGES.md has no heading of the form ## <date> · <branch> · Build <n>");
+  const changes = readFileSync(path.resolve("docs/BUILD_CHANGES.html"), "utf8");
+  const heading = changes.match(/<h2>(\d{4}-\d{2}-\d{2}) · .+ · Build (\d+)<\/h2>/);
+  if (!heading) throw new Error("docs/BUILD_CHANGES.html has no heading of the form <h2><date> · <branch> · Build <n></h2>");
   const date = new Date(heading[1]).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
 
   let branch = "unversioned";                       // a copy of the files with no git
@@ -77,35 +73,9 @@ const keepPageOnContentChange = {
   }
 };
 
-/* markdownAsText: answers a request for a .md file with the file itself as text/plain, so Firefox shows it
-   and a Markdown viewer extension can format it. */
-const markdownAsText = {
-  name: "sketchpad-markdown-as-text",
-  configureServer(server) {
-    server.middlewares.use((req, res, next) => {
-      const urlPath = decodeURIComponent((req.url || "").split("?")[0]);
-      if (!urlPath.toLowerCase().endsWith(".md")) return next();
-      const file = path.resolve(server.config.root, "." + urlPath);
-      const insideProject = file.startsWith(server.config.root + path.sep);
-      if (!insideProject || !existsSync(file) || !statSync(file).isFile()) return next();
-      const info = statSync(file);
-      const etag = 'W/"' + info.size + "-" + Math.floor(info.mtimeMs) + '"';
-      res.setHeader("Content-Type", "text/plain; charset=utf-8");
-      res.setHeader("Cache-Control", "no-cache");
-      res.setHeader("ETag", etag);
-      res.setHeader("Last-Modified", info.mtime.toUTCString());
-      if (req.headers["if-none-match"] === etag) {         // unchanged: a viewer that polls the file gets "not modified"
-        res.statusCode = 304;
-        return res.end();
-      }
-      res.end(readFileSync(file));
-    });
-  }
-}; // end markdownAsText
-
 export default {
   define: { __SKETCHPAD_BUILD__: JSON.stringify(buildStamp()) },     // the build stamp (see above)
-  plugins: [keepPageOnContentChange, markdownAsText],
+  plugins: [keepPageOnContentChange],
   server: {
     allowedHosts: [".app.github.dev"],
     proxy: {
