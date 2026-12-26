@@ -38,7 +38,7 @@ export async function run({ page, problems, newFigure }) {
     const st = (await import("/ui/uiState.js")).uiState;
     const { weldAtClick } = await import("/ui/figures/figureWelds.js");
     const t = st.figures.tabs[tab];
-    const arm = t.instances[0].infrastructure()[0];
+    const arm = (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[0])[0];
     const f = 5 / arm.steps;
     const x = arm.a.x + (arm.b.x - arm.a.x) * f, y = arm.a.y + (arm.b.y - arm.a.y) * f;
     const h = t.instances[1].params.points[0];
@@ -51,7 +51,7 @@ export async function run({ page, problems, newFigure }) {
   const weldState = () => page.evaluate(async (tab) => {
     const st = (await import("/ui/uiState.js")).uiState;
     const t = st.figures.tabs[tab];
-    const arm = t.instances[0].infrastructure()[0];
+    const arm = (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[0])[0];
     const p = t.figure.points.find((q) => q.layer === 0 && q.kind === "anchored");
     if (!p) return { gone: true };
     return { gone: false, f: p.f, steps: arm.steps, x: p.x, y: p.y };

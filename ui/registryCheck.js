@@ -15,7 +15,7 @@
    folder), params and controls (objects) and a draw function. The rest
    is checked only when an object has it: version (a whole number, 1 or
    more), firstOrder and interactive (true/false), and the functions
-   init, update, infrastructure, center and refreshElements.
+   init, update and center.
    (the elements field is no longer asked for.)
      Each slider (widget "range") whose name is a setting in params: the
      setting is a number and its default lies inside the slider's min and
@@ -32,7 +32,7 @@ import { expandSchema } from "./controls/builders/conventions.js";
 import { makeDrawInstance } from "/ui/draw/drawInstance.js";
 import { resetCanvas }      from "/draw/drawState.js";
 
-const OPTIONAL_FUNCTIONS = ["infrastructure", "center", "refreshElements"];
+const OPTIONAL_FUNCTIONS = ["center"];
 
 
 /* checkRegistryEntry: every problem with one registry object (missing name, params, init, update or draw ...),

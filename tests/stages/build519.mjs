@@ -48,7 +48,7 @@ export async function run({ page, problems, newFigure }) {
   const geo = await page.evaluate(async () => {
     const st = (await import("/ui/uiState.js")).uiState;
     const t = st.figures.tabs[st.figures.activeSubtab];
-    const arm = t.instances[0].infrastructure()[0];
+    const arm = (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[0])[0];
     const canvas = document.querySelector("#sketchpad-wrapper canvas") || document.querySelector("canvas");
     const box = canvas.getBoundingClientRect();
     return { a: arm.a, b: arm.b, steps: arm.steps, left: box.left, top: box.top, k: box.width / canvas.width, handle: t.instances[1].params.points[0] };

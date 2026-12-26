@@ -30,7 +30,7 @@ export async function run({ page, problems, newFigure }) {
   }, [x, y]);
 
   /* ---- S38 and S42: in the registry, no page needed beyond it ---- */
-  const objects = await page.evaluate(() => {
+  const objects = await page.evaluate(async () => {
     const make = (key) => {
       const e = window.drawRegistry[key];
       const inst = Object.create(e);
@@ -40,9 +40,9 @@ export async function run({ page, problems, newFigure }) {
       return inst;
     };
     const line = make("drawLine");
-    const steps0 = line.infrastructure()[0].steps;
+    const steps0 = (await import("/draw/infrastructure.js")).infrastructureOf(line)[0].steps;
     line.params.steps = 10; line.update(line.params);
-    const steps1 = line.infrastructure()[0].steps;
+    const steps1 = (await import("/draw/infrastructure.js")).infrastructureOf(line)[0].steps;
     line.params.rotate = 90; line.update(line.params);
     const turned = [{ ...line.params.points[0] }, { ...line.params.points[1] }];
     line.update(line.params);
@@ -50,7 +50,7 @@ export async function run({ page, problems, newFigure }) {
     line.init();
     const lines = {};
     for (const key of ["circularParabola", "circularParabolaMulti", "inEllipse", "regularPursuit"]) {
-      const arms = make(key).infrastructure();
+      const arms = (await import("/draw/infrastructure.js")).infrastructureOf(make(key));
       lines[key] = { count: arms.length, points: arms[0] ? arms[0].steps + 1 : 0 };   // a point run or a straight arm: steps + 1 points
     }
     return { steps0, steps1, turned, again, rest: line.params.rotate, lines };

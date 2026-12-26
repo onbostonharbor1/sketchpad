@@ -684,9 +684,9 @@ await page.evaluate(() => {
 // Phase 7d: infrastructure() widened to Regular Polygon, Inverse Star, Radiate
 // ---------------------------------------------------------------------------
 stage = "7d infrastructure shapes";
-const infra = () => page.evaluate(() => {
+const infra = () => page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-  return t.instances[0].infrastructure();
+  return (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[0]);
 });
 // The polygon's centre: the mean of its corners (a regular polygon's corners lie on a circle about it).
 const center = () => page.evaluate(() => {
@@ -1884,7 +1884,7 @@ const para = await page.evaluate(async () => {
   const t = uiState.figures.tabs[id];
   const { insertLayer } = await import("/ui/figures/figureLayers.js");
   insertLayer(id, "parametrics");
-  const arms = t.instances[t.figure.layers.length - 1].infrastructure();
+  const arms = (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[t.figure.layers.length - 1]);
   return { arms: arms.length, armPoints: arms[0]?.points.length };
 });
 if (para.arms !== 1 || !(para.armPoints > 50 && para.armPoints <= 721)) problems.push("[parametrics infrastructure] " + JSON.stringify(para));
@@ -2230,10 +2230,10 @@ await insertByPicture("rectangle");
 await insertByPicture("polygon");
 await insertByPicture("ellipse");
 await insertByPicture("rose");
-const palette = await page.evaluate(() => {
+const palette = await page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   return { ids: t.figure.layers.map((l) => l.id), lines: t.instances.map((i) => (i.stitchEnds || []).length / 2),
-           ring: t.instances[3].infrastructure()[0].points.length };
+           ring: (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[3])[0].points.length };
 });
 const wantCurves = ["archimedeanSpiral", "astroid", "cardioid", "epicycloid", "hypocycloid", "limacon", "lissajous", "rose", "superellipse"];
 if (JSON.stringify(palette.ids) !== JSON.stringify(["rectangle", "polygon", "ellipse", "rose"]) || palette.lines.some((n) => n < 3)

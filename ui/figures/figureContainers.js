@@ -80,7 +80,6 @@ export function containerStub(layer) {
     init() {},
     update() {},
     draw() {},
-    infrastructure() { return []; },
     getTransform() { return layer.transform; }
   };
 } // end containerStub

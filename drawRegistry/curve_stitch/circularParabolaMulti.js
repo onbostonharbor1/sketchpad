@@ -1,7 +1,5 @@
 /* drawRegistry/circularParabolaDrift.js */
-import { Point } from "../../classes/classes.js";
-import { CurveStitch } from "../../classes/curveStitchClass.js";
-import { drawCircularParabola } from "../../draw/drawRegular.js";
+import { drawCircularParabola, circularParabolaCopies } from "../../draw/drawRegular.js";
 
 window.drawRegistry_circularParabolaMulti = {
     name:         "Circular Parabola (Multi)",
@@ -54,28 +52,7 @@ window.drawRegistry_circularParabolaMulti = {
                 y: midpoint.y + (drift + 50) * Math.sin(handleAngle)
             });
         }
-        this.refreshElements();
-    },
-
-    refreshElements() {
-        this.elements = [];
-        const pCenter = this.params.points[0];
-        const angleStep = 360 / this.params.numNodes;
-
-        for (let i = 0; i < this.params.numNodes; i++) {
-            const currentAngleDeg = this.params.rotate + (i * angleStep);
-            const rad = currentAngleDeg * (Math.PI / 180);
-
-            // Each parabola's midpoint is pushed out by the drift amount
-            const localX = pCenter.x + (this.params.drift * Math.cos(rad));
-            const localY = pCenter.y + (this.params.drift * Math.sin(rad));
-
-            this.elements.push(new CurveStitch({
-                ...this.params,
-                midpoint: new Point(localX, localY),
-                rotate: currentAngleDeg
-            }));
-        }
+        this.elements = circularParabolaCopies(this.params);
     },
 
     update(incoming) {
@@ -93,7 +70,7 @@ window.drawRegistry_circularParabolaMulti = {
             // Rotation is determined by the handle position
             this.params.rotate = (Math.atan2(dy, dx) * 180 / Math.PI) - (180 / this.params.numNodes);
 
-            this.refreshElements();
+            this.elements = circularParabolaCopies(this.params);
         } else {
             // Attributes like color/width can be updated on existing elements
             this.elements.forEach(stitch => {

@@ -30,7 +30,6 @@ import lineFile      from "./templates/templateLine.json";
 import rectangleFile from "./templates/templateRectangle.json";
 import polygonFile   from "./templates/templatePolygon.json";
 import ellipseFile   from "./templates/templateEllipse.json";
-import { supplyInfrastructure } from "/drawRegistry/drawRegistry.js";
 
 /* The generic properties of every template. */
 const GENERIC = {
@@ -87,9 +86,6 @@ export function registerArtifacts() {
   if (!window.drawRegistry.templateGrid)  window.drawRegistry.templateGrid  = objectTemplate("templateGrid", gridObject);
   if (!window.drawRegistry.templateCurve) window.drawRegistry.templateCurve = objectTemplate("templateCurve", curveObject);
   if (!window.drawRegistry.templateRadials) window.drawRegistry.templateRadials = objectTemplate("templateRadials", radialsObject);
-  supplyInfrastructure(window.drawRegistry.templateGrid);
-  supplyInfrastructure(window.drawRegistry.templateCurve);
-  supplyInfrastructure(window.drawRegistry.templateRadials);
 } // end registerArtifacts
 
 /* ARTIFACTS: the list of templates by registry name, each with its generic properties (name, id, description). The

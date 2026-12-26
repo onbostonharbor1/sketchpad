@@ -109,13 +109,6 @@ window.drawRegistry_radiate = {
   },
 
   /* ==========================================================
-     infrastructure()  (Figures points mode, Phase 7d)
-     ----------------------------------------------------------
-     Only the base segment carries points; the fan lines from the
-     radial point are stitch lines, same rule as everywhere else.
-     No Trim or Shorten here, so the full 0..steps range stands.
-     ========================================================== */
-  /* ==========================================================
      3. draw()
      ========================================================== */
   draw() {

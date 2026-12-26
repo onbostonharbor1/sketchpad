@@ -14,9 +14,8 @@
 
    collectArms(drawIt) runs a drawing with drawState.arms set: drawLine
    and drawCircle then draw nothing (draw/drawUtilities.js), and the
-   builders' reports are gathered and returned. drawRegistry.js uses it to
-   give every declared object its infrastructure(), so no registry file
-   writes one.
+   builders' reports are gathered and returned. infrastructureOf(instance)
+   is how Figures asks for an object's lines.
 
    An arm is in the shape Figures reads (ui/figures/figurePoints.js):
      { id, a, b, steps, from, to }   a straight line, nails at t = i / steps
@@ -30,6 +29,7 @@
    Exports:
      noteArm(arm)          record one arm, if a collection is running
      collectArms(drawIt)   run drawIt() without drawing; the arms recorded
+     infrastructureOf(instance)       the arms an object's draw records
      lineArm(id, thing, line, pts)    the arm for a line and the points put on it
      armOfPoints(id, pts, closed)     the arm for a run of points (closed: a ring)
      trimmedRange(steps, truncate, shorten)   the from..to a trim leaves
@@ -107,5 +107,11 @@ export function collectArms(drawIt) {
     drawState.arms = before;
   }
 } // end collectArms
+
+/* infrastructureOf(instance): an object's lines, the ones Figures finds nails, green points and welds on: what its
+   draw records. No object has a function of its own for this; one that draws nothing has none. */
+export function infrastructureOf(instance) {
+  return typeof instance?.draw === "function" ? collectArms(() => instance.draw()) : [];
+} // end infrastructureOf
 
 // end infrastructure.js

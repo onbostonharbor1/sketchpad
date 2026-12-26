@@ -17,7 +17,7 @@ import { Point }    from "/classes/classes.js";
    ------------------------------------------------------------
    The numPoints points evenly spaced around one circle, in the same
    order and starting angle drawLinkedCircles() stitches from. Used by
-   infrastructure() (Phase 7d) so discs can anchor to a circle's rim;
+   its lines (Phase 7d) so discs can anchor to a circle's rim;
    kept here instead of duplicating the angle formula a second time. */
 export function circlePoints(center, radius, numPoints) {
   const stepAngle = (2 * Math.PI) / numPoints;

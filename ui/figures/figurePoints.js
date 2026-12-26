@@ -49,7 +49,7 @@
    before a point is found or placed on it, so all point positions are
    in canvas space.
 
-   Infrastructure: a registry object may define infrastructure(),
+   Infrastructure: infrastructureOf (draw/infrastructure.js) gives an object's,
    returning arms. An arm is either { id, a, b, steps, from, to } (a
    straight run between two points) or { id, points, from, to } (an
    explicit array, for an arc or a ring of nodes; steps = points.length - 1
@@ -90,6 +90,7 @@
      syncMagicPoints(figure, layerIndex, instance)
    ============================================================ */
 
+import { infrastructureOf } from "/draw/infrastructure.js";
 import { applyTransform } from "/draw/drawTransform.js";
 import { boxPointAt, BOX_POINTS } from "./figureContainers.js";
 import { removeFromWeld, weldOf } from "./figureWeldModel.js";
@@ -113,14 +114,12 @@ const GREEN_DIM_ALPHA = () => setting("dimGreen");  // Utilities > Settings (S11
    Exported for figureWelds.js (Phase 8), which has to look across an
    object's own other arms -- a Parabola's two corner handles, say --
    when a weld is made at a spot more than one arm touches.
-   An object without infrastructure() simply has no arms, so no nails:
+   An object whose draw records no lines has no arms, so no nails:
    nothing on it can be marked or welded except its handles (handle
    onto handle). Home > To Do lists the objects to check.
    ------------------------------------------------------------ */
 export function armsOf(instance) {
-  return (instance && typeof instance.infrastructure === "function")
-    ? instance.infrastructure()
-    : [];
+  return infrastructureOf(instance);
 } // end armsOf
 
 

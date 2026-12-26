@@ -14,7 +14,7 @@
      welded to (figureNails.js linesNear leaves them out).
 
    The template objects have the same shape as draw registry objects
-   (params, controls, init, update, draw, infrastructure), so layers,
+   (params, controls, init, update, draw), so layers,
    handles, saving and reopening need nothing new. They are added to
    window.drawRegistry under the keys below, marked template: true; the
    Draw tab, the Insert list and thumbnail making skip entries marked
@@ -35,6 +35,7 @@
      rulerText(layer)
    ============================================================ */
 
+import { noteArm } from "/draw/infrastructure.js";
 import { uiState } from "/ui/uiState.js";
 import { drawLine } from "/draw/drawUtilities.js";
 import { applyTransform } from "/draw/drawTransform.js";
@@ -86,11 +87,8 @@ const guideRectangle = {
   },
   draw() {
     const c = this.corners();
+    ["top", "right", "bottom", "left"].forEach((id, i) => noteArm({ id, a: c[i], b: c[(i + 1) % 4], steps: 10, from: 0, to: 10 }));
     for (let i = 0; i < 4; i++) drawLine(c[i], c[(i + 1) % 4], this.params.color, 1);
-  },
-  infrastructure() {
-    const c = this.corners();
-    return ["top", "right", "bottom", "left"].map((id, i) => ({ id, a: c[i], b: c[(i + 1) % 4], steps: 10, from: 0, to: 10 }));
   }
 };
 
@@ -123,11 +121,8 @@ const guideCircle = {
   },
   draw() {
     const r = this.ring();
+    noteArm({ id: "rim", points: r, steps: r.length - 1, from: 0, to: r.length - 1 });
     for (let i = 0; i < r.length - 1; i++) drawLine(r[i], r[i + 1], this.params.color, 1);
-  },
-  infrastructure() {
-    const points = this.ring();
-    return [{ id: "rim", points, steps: points.length - 1, from: 0, to: points.length - 1 }];
   }
 };
 
@@ -148,14 +143,12 @@ const guideRuler = {
   },
   draw() {
     const { a, b, color } = this.params;
+    noteArm({ id: "line", a, b, steps: 10, from: 0, to: 10 });
     drawLine(a, b, color, 1);
     // Short ticks across each end.
     const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
     const nx = -(b.y - a.y) / len * 6, ny = (b.x - a.x) / len * 6;
     for (const e of [a, b]) drawLine({ x: e.x - nx, y: e.y - ny }, { x: e.x + nx, y: e.y + ny }, color, 1);
-  },
-  infrastructure() {
-    return [{ id: "line", a: this.params.a, b: this.params.b, steps: 10, from: 0, to: 10 }];
   }
 };
 

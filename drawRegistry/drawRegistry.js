@@ -13,7 +13,6 @@
 // A file in a category folder that is not imported in main.js is listed by
 // the glob but has no entry, so nothing happens.
 import { withStringThingDefaults } from "../classes/classes.js";
-import { collectArms } from "../draw/infrastructure.js";
 
 window.drawRegistry = Object.assign(
   {},
@@ -65,19 +64,6 @@ for (const relative of Object.keys(registryFiles)) {
 // setting an object has a control for, but does not list in its params, starts
 // at StringThing's default (classes/classes.js), so no object has to repeat a
 // default to make its slider work.
-// infrastructure(): the lines Figures finds nails on. An object does not write it; the lines its draw
-// records (createArms with a name, draw/infrastructure.js) are the answer. An entry that defines its own
-// infrastructure() keeps it (until its lines are named).
-function drawnInfrastructure() {
-  return collectArms(() => this.draw());
-} // end drawnInfrastructure
-// supplyInfrastructure(entry): gives an entry the drawn lines. Used for every entry at start-up, and by
-// utilities/artifacts/artifacts.js for the templates it registers later.
-export function supplyInfrastructure(entry) {
-  if (entry && typeof entry.draw === "function" && !entry.infrastructure) entry.infrastructure = drawnInfrastructure;
-} // end supplyInfrastructure
-for (const entry of Object.values(window.drawRegistry)) supplyInfrastructure(entry);
-
 for (const entry of Object.values(window.drawRegistry)) {
   if (!entry || !entry.params) continue;
   withStringThingDefaults(entry.params, entry.controls);

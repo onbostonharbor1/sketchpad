@@ -55,6 +55,7 @@ drawRegularPolygonTouch(thing)
 */
 
 
+import { CurveStitch } from "/classes/curveStitchClass.js";
 import { noteArm, lineArm } from "/draw/infrastructure.js";
 import { createNodes } from "/draw/createNodes.js";
 import { Line, Point } from "../classes/classes.js";
@@ -185,7 +186,7 @@ function changeLine(arm, truncate = 0, shorten = 0) {
    applied) from the centre to each of the Nodes points on the circle.
    rim: the Nodes x Steps points round the circle, in order. The
    drawing (drawCircularParabola) and the points Figures can select
-   (the object's infrastructure(), S42, 7 December) both come from here,
+   (the object's lines, S42, 7 December) both come from here,
    so the two cannot disagree.
    ------------------------------------------------------------ */
 function circularParabolaLines(thing, prefix = "") {
@@ -198,7 +199,7 @@ function circularParabolaLines(thing, prefix = "") {
   return { spokes, rim };
 } // end circularParabolaLines
 
-/* armOfPoints: one entry of an object's infrastructure() (the lines Figures
+/* armOfPoints: one of an object's lines (the lines Figures
    finds points on, S42) from an array of points: { id, points, steps, from,
    to }, each point copied as plain { x, y }. closed: a ring, whose first
    point is repeated at the end so stepping wraps round (figureNails.js
@@ -262,6 +263,24 @@ function circularParabolaPieces(thing) {
   });
   return [...piecesFor(arms1, arms2), ...piecesFor(arms1, backArcs)];
 } // end circularParabolaPieces
+
+/* circularParabolaCopies(params): Circular Parabola (Multi)'s copies, one CurveStitch each: numNodes of them,
+   spaced evenly round the first handle (points[0]), each pushed out from it by drift and turned to face outward. */
+function circularParabolaCopies(params) {
+  const centre = params.points[0];
+  const angleStep = 360 / params.numNodes;
+  const copies = [];
+  for (let i = 0; i < params.numNodes; i++) {
+    const degrees = params.rotate + (i * angleStep);
+    const rad = degrees * (Math.PI / 180);
+    copies.push(new CurveStitch({
+      ...params,
+      midpoint: new Point(centre.x + params.drift * Math.cos(rad), centre.y + params.drift * Math.sin(rad)),
+      rotate: degrees
+    }));
+  }
+  return copies;
+} // end circularParabolaCopies
 
 /* drawCircularParabola(thing, prefix, sector): the whole Circular Parabola, both sets of parabolas; or,
    given a sector (0 to numNodes - 1), only that wedge: its own rim arc and the two sets of parabolas
@@ -450,7 +469,7 @@ function regularPolygonPieces(thing, { wedges = false } = {}) {
 /* drawRegularPolygon: a regular polygon with a stitched corner between each pair of neighbouring sides. */
 /* regularPolygonSides: the arms a regular polygon stitches between: one per
    side, an array of points each (createArms). The drawing and the points
-   Figures can select (Pursuit's infrastructure(), S42) both use it. */
+   Figures can select (Pursuit's lines, S42) both use it. */
 function regularPolygonSides(thing) {
   return createArms(thing, createLinesFromNodesOuter(createNodes(thing)), "side");
 } // end regularPolygonSides
@@ -590,7 +609,7 @@ export {
     fitRectangle,
     movedCorner,
     drawAParab,
-    drawCircularParabola,
+    drawCircularParabola, circularParabolaCopies,
     circularParabolaLines,
     regularPolygonSides,
     armOfPoints,
@@ -614,10 +633,10 @@ export {
    trimmedRange(steps, truncate, shorten)
    ------------------------------------------------------------
    The same clamp changeLine() applies, but returning the index window
-   { from, to } instead of a cut-down array. Used by infrastructure()
+   { from, to } instead of a cut-down array. Used for an object's lines
    methods (Phase 7d) that need the trimmed range of an arm without
    building its points: candidates are t = i/steps for i = from..to,
-   matching Parabola's own infrastructure().
+   matching Parabola's own lines.
    ============================================================ */
 function trimmedRange(steps, truncate, shorten) {
   truncate = Number(truncate) || 0;

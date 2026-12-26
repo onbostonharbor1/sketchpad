@@ -32,6 +32,7 @@
    Settled 15 December: settle uses figureSolver.js, not the chain walk.
    ============================================================ */
 
+import { infrastructureOf } from "/draw/infrastructure.js";
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, fitMap, mapTransform } from "/draw/drawTransform.js";
 import { refreshPoints } from "./figurePoints.js";
@@ -99,8 +100,8 @@ function findHandleIndex(instance, pt) {
 /* straightArm(instance, point): the straight arm an anchored point sits on, or null
    (a ring or curve, or a point that is not anchored). */
 function straightArm(instance, point) {
-  if (point.kind !== "anchored" || typeof instance?.infrastructure !== "function") return null;
-  const arm = instance.infrastructure().find((a) => a.id === point.arm);
+  if (point.kind !== "anchored" || !instance) return null;
+  const arm = infrastructureOf(instance).find((a) => a.id === point.arm);
   return arm && !arm.points ? arm : null;
 } // end straightArm
 
@@ -223,7 +224,7 @@ function armHolds(tabState, layerIndex, arm, skipN) {
       // A welded nail on another arm of this object that shares one of this arm's
       // handles: moving that handle would move the nail, so the handle is held.
       // A corner is shared by the arms that meet at its spot (the parabola's corner pair, diagonal case).
-      const other = instance?.infrastructure?.().find((a) => a.id === p.arm);
+      const other = infrastructureOf(instance).find((a) => a.id === p.arm);
       if (!other) continue;
       for (const end of [other.a, other.b]) {
         const h = findHandleIndex(instance, end);
@@ -895,7 +896,7 @@ export function bendCost(tabState, layerIndex, arm, i, at) {
    ------------------------------------------------------------ */
 export function whyNoBend(tabState, layerIndex, armId, i) {
   const instance = tabState.instances?.[layerIndex];
-  const arm = instance?.infrastructure?.().find((a) => a.id === armId);
+  const arm = infrastructureOf(instance).find((a) => a.id === armId);
   if (!arm) return "";
   if (arm.points) return "its line is part of a curve or ring, which cannot bend";
   const holds = armHolds(tabState, layerIndex, arm, null);

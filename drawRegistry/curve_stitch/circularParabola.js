@@ -1,7 +1,7 @@
 /* drawRegistry/curve_stitch/circularParabola.js
    Circular Parabola: spokes from a centre to points on a circle, each
    stitched to the arc of the circle beside it. In Figures its spokes and
-   its rim carry points (infrastructure(), S42, 7 December), so green
+   its rim carry points (S42, 7 December), so green
    points, the plus and right-click welds work on them. */
 import { Point }                from "/classes/classes.js";
 import { CurveStitch }          from "/classes/curveStitchClass.js";
