@@ -14,7 +14,8 @@
 <li><code>npm run dictionary</code> writes <code>docs/FUNCTIONS.html</code> and <code>docs/FUNCTIONS_BY_FILE.html</code>; <code>npm run help:builddocs</code> copies the HTML documents into Build Documents (the Markdown converter is gone); <code>node/makeHelpTips.mjs</code>, <code>node/checkGuide.mjs</code>, the Home To Do guide parser (<code>parseGuide</code>) and the build stamp in <code>vite.config.js</code> read the HTML.</li>
 <li>The Help browser's <code>docs</code> group is gone (Build Documents has the same pages); the Markdown-as-text rule in <code>vite.config.js</code> from Build 594 is removed.</li>
 <li><code>home/checklist.md</code>, <code>home/notes.md</code>, <code>CLAUDE.md</code>, <code>PHASES.md</code>, <code>README.md</code>, <code>FIGURES_REVIEW.md</code> and <code>combinable.md</code> stay Markdown: the app or Claude Code reads them as text.</li>
-<li><code>docs/old</code> (ten superseded documents) is deleted.</li>
+<li><code>docs/old</code> (ten superseded documents) and the four <code>docs/build/v2*</code> specification-PDF folders are deleted. <code>docs/build</code> keeps only the scripts that make <code>Figures-code.pdf</code> and <code>Help-Overview.pdf</code>.</li>
+<li><code>npm run help:pdf</code> and <code>node/makeHelpPdf.mjs</code> are removed; <code>python3 docs/build/makeHelpPdf.py</code> makes the Help PDF.</li>
 </ul>
 
 <h2>2026-12-25 · main · Build 594</h2>

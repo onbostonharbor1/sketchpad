@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1337 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.</p>
+<p>1335 functions in ui, draw, classes, drawRegistry, node, common; 1 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:593</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -102,7 +102,6 @@
 <tr><td><code>bendingNail</code></td><td>ui/figures/figureWelds.js:220</td><td>for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...</td></tr>
 <tr><td><code>bendPlan</code></td><td>ui/figures/figureWeldMove.js:256</td><td>how to bend a straight arm so its nail i lands on the canvas spot at.</td></tr>
 <tr><td><code>bestStep</code></td><td>ui/figures/figurePointer.js:318</td><td>of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.</td></tr>
-<tr><td><code>bodyOf</code></td><td>node/makeHelpPdf.mjs:41</td><td>the inside of a page's body element.</td></tr>
 <tr><td><code>boxOfFigure</code></td><td>ui/figures/figureTemplates.js:209</td><td>The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</td></tr>
 <tr><td><code>boxPointAt</code></td><td>ui/figures/figureContainers.js:122</td><td>(17 December, C-weld) The point k of side (0 to 3) of a container's box, in figure coordinates, or null when there is no extent yet.</td></tr>
 <tr><td><code>boxWeldCount</code></td><td>ui/figures/figureWeldMove.js:459</td><td>how many welds join the layer to the box of a container that a weld may move (Edge welds translate or full).</td></tr>
@@ -805,7 +804,6 @@
 <tr><td><code>outwardOf</code></td><td>ui/figures/figureSlide.js:56</td><td>the wedge's outward direction on the canvas, a unit vector.</td></tr>
 <tr><td><code>ownGuideKinds</code></td><td>draw/guideKinds.js:27</td><td>the guides the object declares as its own macro controls, as [{ key, kind }].</td></tr>
 <tr><td><code>page</code></td><td>node/copyBuildDocs.mjs:40</td><td>a complete help page around a body.</td></tr>
-<tr><td><code>pagesIn</code></td><td>node/makeHelpPdf.mjs:30</td><td>the .html files of a help folder, each { file, title }, A to Z by title.</td></tr>
 <tr><td><code>paint</code></td><td>ui/figures/figureCompare.js:121</td><td>the two pictures, the bottom one solid and the top one at the slider's strength.</td></tr>
 <tr><td><code>paintDensity</code></td><td>draw/densityPlot.js:248</td><td>Counts to colours, put on the canvas as one image.</td></tr>
 <tr><td><code>paintEmbedded</code></td><td>ui/figures/figureContainers.js:225</td><td>The layers of one embedded figure, bottom to top.</td></tr>

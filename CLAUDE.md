@@ -211,7 +211,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   needs, with its details in home/checklist.md (section 9 holds the older phases' checks).
 - Home > Help opens `help/browser.html` in a browser tab (`ui/helpBrowser.js`; reload with F5 to list new topics): `help/Reflections` (Barry's topics, made with New reflection), `help/BuildDocs` (made by
   `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (26 tutorials; revise one when the code it
-  names changes). `npm run help:pdf -- <file>` prints the Overview and Tutorials as one PDF (app must be running; not committed).
+  names changes). `python3 docs/build/makeHelpPdf.py` prints the Overview as `docs/Help-Overview.pdf` (not part of the app).
 - `npm run test:ideabook` tests the Ideabook Run script button and runs every hint script.
 - `npm run lint:globals` must report zero errors. Seven warnings in gallery scripts are known and are Barry's. It also runs
   the house-style check (`npm run check:style`, tests/houseStyle.mjs), which must find nothing new; the known cases are
