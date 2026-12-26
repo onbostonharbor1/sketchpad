@@ -109,15 +109,7 @@ window.drawRegistry_regularPolygon = {
     keepWedgeHandles(this);
   },
 
-  /* ==========================================================
-     infrastructure()  (Figures points mode, Phase 7d)
-     ----------------------------------------------------------
-     One arm per side of the polygon, matching the outer edges
-     regularPolygonParabolas() pairs up for Break apart. Shorten trims
-     the start of every side the same way changeLine() does in
-     draw/drawRegular.js; there is no separate truncate control here,
-     but trimmedRange() reads it as 0 if it's ever added.
-     ========================================================== */
+
 
   /* ==========================================================
      3. draw()
