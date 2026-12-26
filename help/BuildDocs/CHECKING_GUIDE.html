@@ -8,17 +8,42 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.md by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 586. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 592. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
+<h2>Changes to check: 25 December cleanup</h2>
+<h3>W108. Patterns menu</h3>
+<p><strong>Do:</strong> Patterns: open a pattern and open the caption menu.</p>
+<p><strong>See:</strong> Edit Manifest and Archive are there; Create Thumbnail is not. (Not run.)</p>
+<p><strong>Code:</strong> <code>ui/patterns/patternsCommands.js</code>, <code>ui/menuCmds.js</code>.</p>
+<h3>W109, W111. Draw without Save as PNG, Undo and Redo</h3>
+<p><strong>Do:</strong> Draw: open an object. Look at the Commands panel, the keys under it and the caption menu. Drag a handle, move a slider and use Reset Parameters.</p>
+<p><strong>See:</strong> No Save as PNG, no Undo or Redo key, no Undo or Redo in the menu. Each change puts the star on the subtab. (Not run.)</p>
+<p><strong>Code:</strong> <code>ui/draw/drawCommands.js</code>, <code>ui/draw/drawActions.js</code>, <code>ui/draw/drawRunner.js</code>.</p>
+<h3>W110. Open in VS Code</h3>
+<p><strong>Do:</strong> Draw: open an object, open the caption menu, choose Open in VS Code.</p>
+<p><strong>See:</strong> VS Code opens the object's file under <code>drawRegistry/</code>. Show Script is not in Draw's menu but is in Gallery's. (The menu item was seen; the editor opening: not run.)</p>
+<p><strong>Code:</strong> <code>ui/menuCmds.js</code> (<code>makeOpenInVsCodeItem</code>), <code>ui/draw/drawCommands.js</code>.</p>
+<h3>W112. Category lists</h3>
+<p><strong>Do:</strong> Open Draw, Figures (Categories) and Gallery.</p>
+<p><strong>See:</strong> No filter box above the cards and no Recent column at the left. (Draw's list was checked in the app; the others: not run.)</p>
+<p><strong>Code:</strong> <code>ui/categories.js</code>.</p>
+<h3>W113. Reset on script panels</h3>
+<p><strong>Do:</strong> Gallery: run Curve Stitch &gt; manyRowsColumns. Change Rows, drag a point, press Reset at the foot of the panel, then press Undo.</p>
+<p><strong>See:</strong> The settings and points go back to the first picture; Undo brings your changes back. (Reset was tried in the app on manyRowsColumns by script; the Undo: not run.)</p>
+<p><strong>Code:</strong> <code>ui/scriptUndo.js</code>, <code>ui/scriptRunner.js</code>.</p>
+<h3>W114. Errors in the red bar</h3>
+<p><strong>Do:</strong> Start the app. Look at the bar at the top. Tick one error with its checkbox, then restart the app.</p>
+<p><strong>See:</strong> Errors still open from earlier runs, and any problems of the last manifest check, are listed, each with a Tick checkbox. A ticked one is gone after the restart (a manifest problem comes back while it is still a problem). Home has no alert bar and no Errors subtab. (The list at start-up was seen; the restart after a tick: not run.)</p>
+<p><strong>Code:</strong> <code>ui/errorReport.js</code>, <code>ui/errorChecklist.js</code>, <code>main.js</code>.</p>
+<h3>W115. Help in a browser tab</h3>
+<p><strong>Do:</strong> Home &gt; Help. Open a Tutorial, a docs file and a Build Document. Press Edit in VS Code on one. Press New reflection..., give a title, then reload the page.</p>
+<p><strong>See:</strong> A new tab shows the tree and the page. The link above the frame opens the page alone. VS Code opens the file; the reflection is listed after a reload. Say how a Markdown file shows with your Firefox extension. (The tree and its five groups were seen; a page in the frame and the Markdown reader: not run.)</p>
+<p><strong>Code:</strong> <code>help/browser.html</code>, <code>ui/helpBrowser.js</code>, <code>ui/home/homeNav.js</code>, <code>node/homeListRequests.mjs</code>.</p>
 <h2>Changes to check: controls</h2>
 <h3>RC1. Rectangle in a saved template</h3>
 <p><strong>Do:</strong> Figures: new figure, insert a Rectangle, move it well off its starting place and drag one corner to resize it. Figures Commands &gt; Save as template..., under a test category. Open another new figure, press the Template... key and choose the template you saved.</p>
 <p><strong>See:</strong> The rectangle is where you left it and the size you left it. (Tried in the app with the rectangle handed over as it is saved; the whole save and insert: not run.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figureLayers.js</code>.</p>
-<h3>RAD1. Radiate Undo</h3>
-<p><strong>Do:</strong> Draw &gt; Radiate. Move X to 40, wait two seconds, move it to 80. Press Undo once. Then drag a handle and press Undo once.</p>
-<p><strong>See:</strong> Each Undo takes back only the last change. (The two moves were run in the app; the handle drag was not.)</p>
-<p><strong>Code:</strong> <code>drawRegistry/fundamental/radiate.js</code>.</p>
 <h2>Changes to check: break apart and wedges</h2>
 <h2>Changes to check: the look</h2>
 </body>

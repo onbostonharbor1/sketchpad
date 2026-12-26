@@ -4,6 +4,18 @@ What changed in each build. Each build has a header with its date, its branch an
 at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed.
 Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.
 
+## 2026-12-25 · main · Build 592
+
+- Patterns: Create Thumbnail is gone from the menu (Edit Manifest and Archive stay). The Node request `writePatternThumbnail` is now unused and stays. (108)
+- Draw: Save as PNG is gone (`drawExport` stays for Save as Pattern). (109)
+- Draw: Show Script is replaced by Open in VS Code (the `openInEditor` request). Other tabs keep Show Script. (110)
+- Draw: Undo and Redo are gone (`ui/draw/drawUndo.js` removed); a handle move, Reset and Animate still mark the subtab. Figures and Gallery undo are unchanged. (111)
+- Category lists: the filter box and Recent are gone, with their storage, styles and the `#recent` element. (112)
+- Scripts: every panel ends with a Reset made by the runner (`noteScriptDefaults`, `resetScriptToDefaults` in `ui/scriptUndo.js`); the five Curve Stitch scripts lose their own Reset. (113)
+- Errors: the red error bar is the one place. Each error has a Tick checkbox; at start-up it also lists errors still open in the logs and the last manifest check's problems. The Home alert bar (`ui/homeAlert.js`), the Home Errors subtab (`ui/home/homeErrors.js`) and the Home bar setting are gone. (114)
+- Help: Home > Help opens `help/browser.html` in a new browser tab (`ui/helpBrowser.js`): Tutorials, Design, Reflections, Build Documents and every `docs/*.md`. The in-app Help view (`ui/home/homeHelp.js`) is gone; `listHelpTopics` accepts "docs". (115)
+- Notes page rewritten to the open items; `home/checklist.md` revised.
+
 ## 2026-12-25 · main · Build 591
 
 - Figures: drag from the Line or Parabola button onto the figure to place it. An end point or middle (a Parabola's ends and corner) near one on another object snaps and is welded. A click still inserts. (107)

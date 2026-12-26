@@ -262,15 +262,7 @@ export const scriptInfo = {
     bandDensity:   { widget: "range", label: "Band density",  min: 1,   max: 8,   step: 1 },
     bandSteps:     { widget: "range", label: "Band steps",    min: 3,   max: 60,  step: 1 },
     bandColor:     { widget: "macro", type: "color", label: "Band colour" },
-    bandLineWidth: { widget: "range", label: "Band line",     min: 0.25, max: 6,  step: 0.25 },
-    reset: {
-      widget: "button", label: "Reset", fullRow: true,
-      action() {
-        /* Make the lattice afresh, losing any drags. */
-        this._state.seeded = false;
-        redraw(this);
-      }
-    }
+    bandLineWidth: { widget: "range", label: "Band line",     min: 0.25, max: 6,  step: 0.25 }
   },
 
   _state: { seeded: false, M: null, N: null, dx: null, dy: null },

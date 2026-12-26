@@ -8,13 +8,13 @@
         today's error log; a repeat is counted in the bar, not logged again.
      3. A figure layer that throws is named in the bar, and the other
         layers still draw.
-     4. After a reload, the Home tab's alert says the error log has errors.
+     4. After a reload, the red error bar lists the errors still open in the log, each with a Tick checkbox.
      5. Utilities > Show Logs lists the error log under "Error logs".
      6. Validate Draw Registry shows every object, all sound (shape and
         drawing only through drawLine).
      7. Check Figure Files runs, and checkFigureFormat names a figure's
         broken references (a layer not in the registry, a bad drawOrder).
-     8. The error checklist: Tick in the bar, Home > Errors (tick, Show all, Purge), Home > Notes.
+     8. The error checklist: Tick (a checkbox) in the bar, and an earlier error ticked after a reload; Home > Notes.
      9. Home > To Do: headings, tick, Add item (into Added Items), Show all, Purge ticked (home/checklist.md is restored).
     10. Home > Help: the three groups, a build document shown formatted, New reflection (removed after).
     11. The time limit stops a runaway drawing, through drawLine or the canvas directly.
@@ -119,11 +119,13 @@ try {
   check(/layer 1 \(drawLine\): regression probe layer/.test(bar3), "the bar names the failed layer");
   check(layerResult.goodLines > 0, "the other layer still drew (" + layerResult.goodLines / 2 + " lines)");
 
-  console.log("4. Home after a reload");
+  console.log("4. The error bar after a reload");
   await load();
-  const alert = await page.evaluate(() => document.getElementById("alertBar").textContent);
-  check(/\d+ errors? (is|are) not yet ticked/.test(alert), "Home says errors are not yet ticked");
-  check(alert.includes("regression probe"), "and lists the latest of them");
+  await page.waitForTimeout(1500);
+  const earlier = await barText();
+  check(/\d+ (different )?errors?/.test(earlier) || earlier.includes("An error"), "the bar says there are errors still open");
+  check(earlier.includes("regression probe"), "and lists the latest of them");
+  check(await page.locator("#errorBar li input[type=checkbox]").count() > 0, "each has a Tick checkbox");
 
   console.log("5. Show Logs");
   await page.click("#utilities-tab");
@@ -204,29 +206,19 @@ try {
   check(JSON.stringify(pure) === JSON.stringify(["A: two/2", "A: three/1"]), "openErrors: ticked errors leave, repeats count, a later report reopens (" + pure.join(", ") + ")");
   await page.evaluate(() => { setTimeout(() => { throw new Error("regression probe tick"); }, 0); });
   await page.waitForTimeout(500);
-  const tickButtons = page.locator("#errorBar li", { hasText: "regression probe tick" }).locator("button", { hasText: "Tick" });
-  await tickButtons.click();
+  await page.locator("#errorBar li", { hasText: "regression probe tick" }).locator("input[type=checkbox]").check();
   await page.waitForTimeout(600);
   check(!(await barText()).includes("regression probe tick"), "Tick removes the error from the bar");
   check(newLogText().includes("Acknowledged: Uncaught error: regression probe tick"), "and writes Acknowledged to the log");
-  await page.click("#home-tab");
-  await page.waitForTimeout(800);
-  await page.locator("#subtabs button", { hasText: "Errors" }).click();
+  // An error still open from before shows in the bar after a reload, and ticking it there acknowledges it.
+  await load();
+  await page.waitForTimeout(1500);
+  const olderRow = page.locator("#errorBar li", { hasText: "regression probe one" }).first();
+  check(await olderRow.count() > 0, "after a reload the bar lists an earlier open error");
+  await olderRow.locator("input[type=checkbox]").check();
   await page.waitForTimeout(1200);
-  const listed = await page.evaluate(() => document.getElementById("text").textContent);
-  check(listed.includes("regression probe one") && !listed.includes("regression probe tick"), "Home > Errors lists open errors, not ticked ones");
-  await page.locator("#homeErrorsList li", { hasText: "regression probe one" }).first().locator("input[type=checkbox]").check();
-  await page.waitForTimeout(1200);
-  const after = await page.evaluate(() => document.getElementById("text").textContent);
-  check(!after.includes("regression probe one"), "ticking on Home > Errors removes it");
-  await page.locator("#text .tick-show-all").check();
-  await page.waitForTimeout(1200);
-  check((await page.evaluate(() => document.getElementById("text").textContent)).includes("regression probe one"), "Show all shows it again, ticked");
-  page.once("dialog", (d) => d.accept());
-  await page.locator("#text .tick-purge").click();
-  await page.waitForTimeout(1200);
-  check(!(await page.evaluate(() => document.getElementById("text").textContent)).includes("regression probe one"), "Purge ticked removes it even with Show all");
-  check(newLogText().includes("Purged: Uncaught error: regression probe one"), "and writes Purged to the log");
+  check(!(await barText()).includes("regression probe one"), "ticking it removes it from the bar");
+  check(newLogText().includes("Acknowledged: Uncaught error: regression probe one"), "and writes Acknowledged to the log");
 
   if (!process.argv.includes("--diagnostics-only")) {
   console.log("9. Home > To Do");

@@ -3,11 +3,10 @@
    Patterns Tab -- What the Menu Items Do
    ============================================================
    Role:
-     The Patterns caption menu's commands: thumbnail, archive, show
+     The Patterns caption menu's commands: archive, show
      script, edit manifest.
 
    Exports:
-     createPatternThumbnail()
      archivePatternsItem()
      showPatternScript()
      editPatternsManifestItem()
@@ -17,44 +16,8 @@ import { manifest } from "/ui/manifest.js";
 import { showScriptOffcanvas } from "/ui/scriptView.js";
 import { archiveItem } from "/ui/archiveItem.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
-import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
-import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
 import { uiState } from "/ui/uiState.js";
-import { reportError } from "/ui/errorReport.js";
 
-
-/* ============================================================
-   createPatternThumbnail(info)
-   ============================================================ */
-/* createPatternThumbnail: saves the canvas as the pattern's thumbnail picture. */
-export async function createPatternThumbnail(info) {
-
-  const canvas = document.querySelector("#sketchpad canvas");
-  if (!canvas) {
-    reportError("Pattern thumbnail for " + info.filename, new Error("There is no canvas to take the picture from."));
-    return;
-  }
-
-  try {
-    const base64Data = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
-    const baseName   = info.filename.replace(/\.js$/i, "");
-
-    const { nodeDispatch } = await import("/ui/nodeLayer.js");
-    const result = await nodeDispatch("writePatternThumbnail", {
-      category:  info.category,
-      filename:  baseName,
-      pngBase64: base64Data
-    });
-
-    if (result.status === "ok") {
-      const { renderPatternThumbGrid } = await import("/ui/patterns/patternsDisplay.js");
-      setTimeout(() => renderPatternThumbGrid(info.category), 100);
-    }
-  } catch (err) {
-    reportError("Pattern thumbnail for " + info.filename, err);
-  }
-
-} // end createPatternThumbnail
 
 
 /* ============================================================

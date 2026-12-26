@@ -13,7 +13,6 @@
    3. A figure opens from its picture, with every layer built; a second
       figure opens in a second subtab; closing unchanged figures asks
       nothing.
-   4. After a reload, the figure opens from Recent (the left column).
    5. A figure marked for the Catalog opens from Catalog, and from
       Categories after the mark is gone.
    6. Closing a figure with a change asks first ("changes that are not
@@ -89,11 +88,6 @@ try {
   await closeSubtab();
   assert.deepEqual(messages, [], "closing unchanged figures asks nothing");
   assert.equal(await page.locator("#subtabs button").count(), 2);
-
-  // 4. Recent, after a reload.
-  await page.reload({ waitUntil: "networkidle" });
-  await page.click("#figures-tab");
-  await openFigure("#recent " + CONTAINER, "aContainer", 1);
 
   // 5. Catalog: the manifest as read says aContainer is in the Catalog.
   await page.route("**/figures/aConstainer/manifest.json", async (route) => {

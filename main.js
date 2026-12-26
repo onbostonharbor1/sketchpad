@@ -138,6 +138,9 @@ loadSettings().catch((err) => reportError("start-up: read the settings (defaults
 // The open errors, for badges on cards (S6, ui/openErrors.js).
 import { loadOpenErrors } from "/ui/openErrors.js";
 loadOpenErrors().catch((err) => reportError("start-up: read the open errors", err));
+// Errors still open in the logs, and the last manifest check's problems, go into the red error bar (ui/errorReport.js).
+import { showEarlierProblems } from "/ui/errorReport.js";
+showEarlierProblems();
 
 // Start-up time (14 December): from the start of the page load to the first painted frame, written to the start-up log
 // (utilities/logfiles/startup_<date>.txt) as one line, not the error log. performance.now() counts from the start of the page load.

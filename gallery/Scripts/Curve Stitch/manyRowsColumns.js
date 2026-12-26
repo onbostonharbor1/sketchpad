@@ -116,18 +116,7 @@ export const scriptInfo = {
     numRows:   { widget: "macro", type: "count", label: "Rows" },
     steps:     { widget: "macro", type: "steps" },
     lineWidth: { widget: "macro", type: "lineWidth", max: 6 },
-    color:     { widget: "macro", type: "color" },
-    reset: {
-      widget: "button",
-      label: "Reset",
-      fullRow: true,                     // the button gets a line to itself
-      action() {
-        // Forget the counts the points were made for, so that update
-        // makes the points again. Drags are lost (Undo brings them back).
-        this.params.madeFor = null;
-        redraw(this);
-      }
-    }
+    color:     { widget: "macro", type: "color" }
   },
 
   /* init: make the points if there are none. A combination script calls

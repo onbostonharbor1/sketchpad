@@ -1,9 +1,18 @@
 # To Do
 
+## Changes to check: 25 December cleanup
+
+- [ ] **Patterns menu** has Edit Manifest and Archive, and no Create Thumbnail. (W108)
+- [ ] **Draw** has no Save as PNG, no Undo or Redo keys and no Undo or Redo in its menu; a handle move, a slider and Reset still put the star on the subtab. (W109, W111)
+- [ ] **Open in VS Code** in Draw's menu opens the object's own file in VS Code; Show Script is gone from Draw (other tabs keep it). (W110)
+- [ ] **Category lists** have no filter box and no Recent column, on Draw, Figures and Gallery. (W112)
+- [ ] **Reset** is the last button of every script panel (Gallery, Patterns, Utilities), puts the settings back to what the script declared, and Undo takes it back. The five Curve Stitch scripts have no Reset of their own. copilotAnimation's Reset (it restarts the simulation) is unchanged. (W113)
+- [ ] **Errors** show only in the red error bar: each has a Tick checkbox; after a restart the errors still open in the logs and the last manifest check's problems are in it; Home has no alert bar and no Errors subtab. (W114)
+- [ ] **Home > Help** opens a browser tab with Tutorials, Design, Reflections, Build Documents and docs; a page opens in the frame, its link opens it alone; New reflection and Edit in VS Code open files in VS Code. Check how a Markdown file from docs shows with your Firefox extension. (W115)
+
 ## Changes to check: controls
 
 - [ ] **Rectangle in a saved template** comes in where it was saved, not at the default corners. (RC1)
-- [ ] **Radiate Undo** takes back one move at a time. (RAD1)
 
 ## Version 1.2
 
@@ -43,15 +52,9 @@ One line per feature, from the feature list of 25 December. Say which to drop.
 ## Features: Home
 
 - [ ] **Results**: Results pictures. Impact if removed: Low. homeResults (about 200 lines). (F4)
-- [ ] **Help: design, reflections, build documents**: Reading pages inside the app. Impact if removed: Low. Reading pages; homeHelp and helpTree are shared with Tutorials. (F5)
-- [ ] **Problem bar**: Shows problems at the top. Impact if removed: Low. homeAlert (168 lines); error reporting calls it, so unhook there. (F8)
 
 ## Features: Draw
 
-- [ ] **Category filter and Recent**: Find an object by name or recent use. Impact if removed: Low. Part of categories.js (shared, 584 lines). Saves little. (F9)
-- [ ] **Reset Parameters**: Back to defaults. Impact if removed: Low. (F18)
-- [ ] **Show Script (Draw)**: Shows the object's code. Impact if removed: Low. (F19)
-- [ ] **Save as PNG**: Picture file of the drawing. Impact if removed: Low to medium. drawExport (295) is shared with the menu commands. (F22)
 - [ ] **Guides tick boxes**: *NEED MORE INFORMATION** Show construction guides. Impact if removed: Low to medium. drawGuides and the guides control; templates and Figures have their own. (F24)
 - [ ] **Growing chords**: *NEED MORE INFORMATION* A stitch whose reach grows line by line. Impact if removed: Low to medium. connectors and ringShared; same 11 objects. (F26)
 
@@ -83,7 +86,6 @@ One line per feature, from the feature list of 25 December. Say which to drop.
 
 ## Features: Patterns and Gallery
 
-- [ ] **Create Thumbnail, Edit Manifest, Archive (Patterns)**: Impact if removed: Low. (F91)
 - [ ] **Scripts and Run overlay**: Scripts that draw, by category. Impact if removed: Medium. Script runner is shared with Patterns and Home; hundreds of scripts stop being reachable. (F94)
 - [ ] **Control hover help, script Undo, script history**: Impact if removed: Low to medium. scriptUndo and history serve other tabs too. (F95)
 
@@ -119,7 +121,6 @@ Added 25 December after going through the menus, tabs, keys and commands.
 
 - [ ] **Welding on drop**: A handle dropped on a handle welds (20 December). 9 December, weld templates: weld by click, not on drop. (OI2)
 - [ ] **Parametrics placed or fitted**: The review proposed placed; you answered that fitting is fine with your scaling of the output. (OI3)
-- [ ] **Tests in reports**: CLAUDE.md asks for test runs after every build. 12 December: do not mention tests unless asked; 18 December: when you say not to run them, do not. (OI4)
 
 ## Added Items
 - [ ] **Drag to add a line or parabola**: drag from the Line or Parabola button into position on the canvas. Remove the pencil key. An end point or midpoint near an end point or midpoint of another object snaps to it and is welded, including the midpoint of a parabola (where its two lines join).

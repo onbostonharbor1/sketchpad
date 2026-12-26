@@ -38,14 +38,6 @@ export const uiState = window.uiState ?? {
   },
 
   /* =========================================================
-     Home alert (ui/homeAlert.js): the log whose problems were dismissed
-  ========================================================= */
-  homeAlert: {
-    dismissedLog: null,    // name of the manifest log the person dismissed, or null
-    dismissedErrors: null  // "<error log name>:<count>" when its errors were dismissed, or null
-  },
-
-  /* =========================================================
      Zoom and pan of the canvas display (ui/canvasView.js, 20 December)
   ========================================================= */
   // The hover preview of a picture (ui/thumbnailPreview.js): the timer of a preview about to
@@ -88,10 +80,6 @@ export const uiState = window.uiState ?? {
   ========================================================= */
   controlWidth: null,
 
-  /* Category lists' filter boxes (ui/categories.js): the text typed above the
-     frames, by list (the same key as the scroll places), so a list shown
-     again opens filtered as it was left. For the session only. */
-  categoryFilters: {},
 
   // Show and hide (S13, 7 December): whether each fixed element of the page
   // shows, by its id: { shown, how }, how being the display it takes when
@@ -117,16 +105,12 @@ export const uiState = window.uiState ?? {
     // Minimal “restore contract” object for Home.
     // null means “cold start”.
     needsUpdate: false,
-    // Home > Errors and Home > To Do: also show the items already ticked.
-    showAllErrors: false,
+    // Home > To Do: also show the items already ticked.
     showAllChecks: false,
     // Home > To Do: the lines whose ? is open (keys are the ids at the end of the line), kept for the session.
     openChecks: [],
-    // Home > Help: the page last chosen (its /help/... path), shown again
-    // when Help is opened, so leaving the subtab does not lose the place.
-    helpPage: null,
     saved: {
-      view: "categories",     // "categories" | "results" | "errors" | "checklist" | "notes"
+      view: "categories",     // "categories" | "results" | "checklist" | "notes"
       activeStatus: null,     // status string (or null)
       activeIndex: null,      // index within activeStatus group (or null)
       activeEntry: null       // manifest entry object (or null)

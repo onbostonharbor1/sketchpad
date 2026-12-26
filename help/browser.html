@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sketchpad Help</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    #helpBar { padding: 6px 10px; border-bottom: 1px solid #ccc; display: flex; gap: 10px; align-items: center; }
+    #helpRow { display: flex; height: calc(100vh - 42px); }
+    #helpTree { flex: 0 0 320px; overflow-y: auto; overflow-x: hidden; border-right: 1px solid #ccc; padding: 4px; }
+    #helpPageArea { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+    #helpPageLink { padding: 4px 10px; font-size: 0.85rem; border-bottom: 1px solid #eee; min-height: 1.4em; }
+    #helpPage { flex: 1 1 auto; border: 0; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="helpBar">
+    <strong>Sketchpad Help</strong>
+    <button id="helpNewReflection" type="button">New reflection...</button>
+    <button id="helpEditPage" type="button" disabled title="Choose a page to edit">Edit in VS Code</button>
+  </div>
+  <div id="helpRow">
+    <div id="helpTree"></div>
+    <div id="helpPageArea">
+      <div id="helpPageLink">Choose a topic on the left.</div>
+      <iframe id="helpPage" title="Help page"></iframe>
+    </div>
+  </div>
+  <script type="module" src="/ui/helpBrowser.js"></script>
+</body>
+</html>

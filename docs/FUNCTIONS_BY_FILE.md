@@ -414,8 +414,8 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## node/homeListRequests.mjs
 
 - `writeChecklist` (line 29): the request (see the header above).
-- `listHelpTopics` (line 51): TASK: listHelpTopics The topics in one help folder, for Home > Help (ui/home/homeHelp.js): every .html file under help/<folder>, with the title from its <title>
-- `decodeEntities` (line 74): the few HTML entities a title is likely to hold.
+- `listHelpTopics` (line 52): TASK: listHelpTopics The topics in one help folder, for the help browser tab (ui/helpBrowser.js): every .html file under help/<folder>, with the title from i...
+- `decodeEntities` (line 85): the few HTML entities a title is likely to hold.
 
 ## node/libraryIndex.mjs
 
@@ -584,19 +584,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/categories.js
 
-- `renderCategories` (line 70): Render an array of category frames into the specified target container.
-- `buildCard` (line 272): one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, a mark (Figures, in Catalog: a fi...
-- `renderRecent` (line 303): the Recent heading and the cards of the items, in the left column (area is #recent).
-- `applyFilter` (line 316): shows the items whose category and name hold the typed words, and the frames that keep any.
-- `itemId` (line 331): an item's lasting id, for Recent: its badge key (its file), else its category and name.
-- `readRecent` (line 337): the ids kept for a list, newest first; none when nothing is kept or storage is off.
-- `noteRecent` (line 348): puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.
-- `buildCategoryDescriptor` (line 397): Helper function to build a category descriptor array from a grouped data structure.
-- `setActiveItem` (line 423): Marks the clicked item as active within the rendered frame.
-- `buildCategoryFrameElement` (line 455): <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div>
-- `buildCategoryItemElement` (line 487): <div class="item">   <span>name</span>   [chevron icon if hasSubitems]
-- `clearCategoryFrame` (line 556): Utility: clear a category region entirely.
-- `buildCategoryFrame` (line 571): Utility: create outer #categories wrapper manually.
+- `renderCategories` (line 68): Render an array of category frames into the specified target container.
+- `buildCard` (line 209): one item's card, for a frame of a category list: the card itself, its key and hover text, a mark (Figures, in Catalog: a figure that is also in Categories), ...
+- `buildCategoryDescriptor` (line 276): Helper function to build a category descriptor array from a grouped data structure.
+- `setActiveItem` (line 302): Marks the clicked item as active within the rendered frame.
+- `buildCategoryFrameElement` (line 334): <div class="category-frame">   <div class="category-header">title</div>   <div class="category-content"></div>
+- `buildCategoryItemElement` (line 366): <div class="item">   <span>name</span>   [chevron icon if hasSubitems]
+- `clearCategoryFrame` (line 435): Utility: clear a category region entirely.
+- `buildCategoryFrame` (line 450): Utility: create outer #categories wrapper manually.
 
 ## ui/commandsButton.js
 
@@ -736,14 +731,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawActions.js
 
-- `createPngFromActiveDrawObject` (line 35): saves the canvas as a PNG in the Gallery (Save as PNG).
-- `createPatternFromActiveDrawObject` (line 61): writes the open Draw object, with its present settings, as a pattern script (Save as Pattern).
-- `copyActiveDrawObject` (line 95): opens a copy of the open object in a new subtab, with the same settings (Copy Object).
-- `resetActiveDrawObject` (line 142): puts the open object's settings back to its defaults (Reset Parameters).
-- `saveActiveDrawObjectAsSecondary` (line 197): Secondary Object Commands
-- `saveActiveSecondaryObject` (line 238): saves the open saved-settings object (a secondary) with its present settings.
-- `archiveActiveSecondaryObject` (line 279): moves the open saved-settings object to its archive folder, after asking.
-- `deleteActiveSecondaryObject` (line 302): deletes the open saved-settings object for good, after asking: its file, picture and list entry.
+- `createPatternFromActiveDrawObject` (line 35): writes the open Draw object, with its present settings, as a pattern script (Save as Pattern).
+- `copyActiveDrawObject` (line 69): opens a copy of the open object in a new subtab, with the same settings (Copy Object).
+- `resetActiveDrawObject` (line 116): puts the open object's settings back to its defaults (Reset Parameters).
+- `saveActiveDrawObjectAsSecondary` (line 171): Secondary Object Commands
+- `saveActiveSecondaryObject` (line 212): saves the open saved-settings object (a secondary) with its present settings.
+- `archiveActiveSecondaryObject` (line 253): moves the open saved-settings object to its archive folder, after asking.
+- `deleteActiveSecondaryObject` (line 276): deletes the open saved-settings object for good, after asking: its file, picture and list entry.
 
 ## ui/draw/drawAnimate.js
 
@@ -761,20 +755,19 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/draw/drawCommands.js
 
 - `openRegistryKey` (line 37): the registry key of the object open in Draw, or null.
-- `panelMenuContext` (line 57): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
-- `wireDrawCommandsButton` (line 69): the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).
-- `editDrawObjectManifest` (line 124): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
-- `setDrawCaption` (line 165): Builds the full caption bar for a draw object tab.
-- `getDrawCaptionMenuItems` (line 197): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
-- `clearDrawCaption` (line 285): empties the caption bar.
-- `setDrawAction` (line 299): the Undo and Redo keys and Sweep for the open object; none on Categories or Experiment.
+- `panelMenuContext` (line 55): the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.
+- `wireDrawCommandsButton` (line 67): the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).
+- `editDrawObjectManifest` (line 120): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.
+- `setDrawCaption` (line 161): Builds the full caption bar for a draw object tab.
+- `getDrawCaptionMenuItems` (line 193): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }
+- `clearDrawCaption` (line 279): empties the caption bar.
+- `setDrawAction` (line 293): the Sweep key for the open object; none on Categories or Experiment.
 
 ## ui/draw/drawExport.js
 
-- `createGalleryPatternPng` (line 53): UI worker for "Create PNG" (Draw tab).
-- `createPatternScript` (line 119): UI worker for Draw command "Create Pattern".
-- `madeLine` (line 199): "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time.
-- `createPatternScriptTextFromDrawRegistry` (line 228): Produces a Patterns-style script file: Example: export function runPattern() { const s = {...}
+- `createPatternScript` (line 25): UI worker for Draw command "Create Pattern".
+- `madeLine` (line 105): "Made: 6 December 2026, 18:42", the day and time a generated script was written, local time.
+- `createPatternScriptTextFromDrawRegistry` (line 134): Produces a Patterns-style script file: Example: export function runPattern() { const s = {...}
 
 ## ui/draw/drawInstance.js
 
@@ -812,10 +805,10 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/draw/drawRunner.js
 
-- `drawActiveTab` (line 39): Core execution logic for the active Draw object.
-- `renderTemplateGuides` (line 111): Renders the dashed templateing for the active drawing's primary arm.
-- `setDrawSketchpad` (line 146): makes the item's subtab active and draws it.
-- `clearCanvas` (line 156): wipes the shared canvas.
+- `drawActiveTab` (line 38): Core execution logic for the active Draw object.
+- `renderTemplateGuides` (line 106): Renders the dashed templateing for the active drawing's primary arm.
+- `setDrawSketchpad` (line 141): makes the item's subtab active and draws it.
+- `clearCanvas` (line 151): wipes the shared canvas.
 
 ## ui/draw/drawStep.js
 
@@ -847,19 +840,6 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `getIdsWithSecondaries` (line 35): Getter
 - `setIdsWithSecondaries` (line 43): Setter
 
-## ui/draw/drawUndo.js
-
-- `drawBook` (line 52): the subtab's book for ui/undo.js, or null if the subtab does not hold an object (the Categories subtab).
-- `refill` (line 65): puts saved's contents into params, keeping params and its arrays.
-- `putBack` (line 76): makes the saved params the object's own and shows them.
-- `rememberDrawStep` (line 90): call before a change; key as in ui/undo.js.
-- `armDrawStep` (line 96): the mouse or a key went down on the controls.
-- `commitArmedDrawStep` (line 102): a redraw; if a control changed the params, a step.
-- `undoDraw` (line 108): undoDraw / redoDraw: one step back or forward.
-- `redoDraw` (line 113): replay the next change in this Draw tab.
-- `drawUndoMenuItems` (line 119): the caption menu's Edit group for the subtab.
-- `wireDrawUndo` (line 132): Called as the subtab draws (drawRunner.js drawActiveTab): a handle move on the object is a step; a press on the controls arms one; the keys know what Draw's ...
-
 ## ui/editManifestDialog.js
 
 - `openEditManifestDialog` (line 43): Opens the shared "Edit Manifest" dialog.
@@ -872,21 +852,23 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/errorChecklist.js
 
-- `errorStates` (line 48): go through every log line in order and work out, for each different error, whether it is open or ticked.
-- `openErrors` (line 78): the errors not yet ticked, as { key, line, count }.
-- `purge` (line 86): write "Purged: <key>" for each key, so those errors no longer appear, even with Show all.
-- `acknowledge` (line 94): write "Acknowledged: <key>" to today's error log.
-- `readErrorStates` (line 102): every error from every error log the service lists, read oldest first, with its state (errorStates).
-- `readOpenErrors` (line 120): the errors not yet ticked (for Home's alert).
+- `errorStates` (line 50): go through every log line in order and work out, for each different error, whether it is open or ticked.
+- `openErrors` (line 80): the errors not yet ticked, as { key, line, count }.
+- `acknowledge` (line 87): write "Acknowledged: <key>" to today's error log.
+- `readErrorStates` (line 95): every error from every error log the service lists, read oldest first, with its state (errorStates).
+- `readOpenErrors` (line 113): the errors not yet ticked.
+- `parseMaintenanceSummary` (line 126): the problems listed at the top of a manifest check log, which starts PROBLEMS: 2 patterns/circles: "ghost.js" is listed in manifest.json but the file is missing
+- `readManifestProblems` (line 138): the problems in the newest manifest check log (manifestMaintenance_*.txt, written by Rebuild & Validate and at start-up); none without the Node service or a ...
 
 ## ui/errorReport.js
 
-- `reportError` (line 63): where: a few words naming what was running ("Figure layer 3 (parabola)").
-- `reportProblems` (line 99): For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error.
-- `placeOf` (line 106): The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").
-- `writeToLog` (line 114): Appends one error to today's error log.
-- `showBar` (line 126): The error bar
-- `tick` (line 189): Acknowledges one error in the log.
+- `reportError` (line 67): where: a few words naming what was running ("Figure layer 3 (parabola)").
+- `reportProblems` (line 103): For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error.
+- `showEarlierProblems` (line 120): Called once at start-up.
+- `placeOf` (line 143): The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").
+- `writeToLog` (line 151): Appends one error to today's error log.
+- `showBar` (line 163): The error bar
+- `tick` (line 227): Acknowledges one error in the log.
 
 ## ui/figures/alignmentGrid.js
 
@@ -1029,14 +1011,14 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 ## ui/figures/figureLayerPanel.js
 
 - `renderLayerPanel` (line 63): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.
-- `containerPath` (line 395): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
-- `namesKey` (line 418): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
-- `stateMark` (line 452): one small mark at the end of a layer's row.
-- `wedgeFamilyChosen` (line 474): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.
-- `wedgeGroupRow` (line 486): the row for a whole family of wedges (item 42, 22 December).
-- `stateMarks` (line 554): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
-- `textColorOn` (line 584): Black or white, whichever reads better on the given background.
-- `updateLayerInfo` (line 601): Fills the "Layer N .
+- `containerPath` (line 394): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").
+- `namesKey` (line 417): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).
+- `stateMark` (line 451): one small mark at the end of a layer's row.
+- `wedgeFamilyChosen` (line 473): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.
+- `wedgeGroupRow` (line 485): the row for a whole family of wedges (item 42, 22 December).
+- `stateMarks` (line 553): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.
+- `textColorOn` (line 583): Black or white, whichever reads better on the given background.
+- `updateLayerInfo` (line 600): Fills the "Layer N .
 
 ## ui/figures/figureLayers.js
 
@@ -1407,9 +1389,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `updateSaveKey` (line 365): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...
 - `setSeePoints` (line 386): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.
 - `switchToCategories` (line 402): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.
-- `switchToFigureTab` (line 446): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
-- `openNewFigureTab` (line 488): Creates an empty, unnamed figure in a new subtab and shows it.
-- `closeTab` (line 518): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
+- `switchToFigureTab` (line 445): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...
+- `openNewFigureTab` (line 487): Creates an empty, unnamed figure in a new subtab and shows it.
+- `closeTab` (line 517): Throws the figure away (after asking, if it has unsaved changes), stops every mouse listener that may belong to it, and shows another subtab.
 
 ## ui/figures/figuresSave.js
 
@@ -1497,6 +1479,18 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `openHelpHomeOverlay` (line 53): The one entry point for opening Help: - It opens the existing Help overlay layer.
 - `buildHelpItem` (line 161): PURPOSE Build a Help menu item ("Help" or "Create Help") using a recursive manifest tree.
 
+## ui/helpBrowser.js
+
+- `reflectionFileName` (line 47): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.
+- `sourceFileOf` (line 55): the file to edit for a page path: a Build Document is a copy of a docs/ Markdown file (npm run help:builddocs overwrites it), so its source is that file; any...
+- `topicNode` (line 63): one page in the tree.
+- `topicsOf` (line 69): the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it).
+- `treeData` (line 80): the jsTree nodes.
+- `showPage` (line 99): loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.
+- `say` (line 113): a message above the page frame (this page has no pop-up boxes).
+- `openInVsCode` (line 119): asks the Node service to open a file in VS Code.
+- `startHelpBrowser` (line 126): builds the tree and wires the two buttons.
+
 ## ui/helpEditor.js
 
 - `buildFullHelpHtmlDocument` (line 30): Builds a complete HTML document for saving.
@@ -1518,13 +1512,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/home.js
 
-- `ensureHomeSavedState` (line 74): makes sure Home's remembered state exists, starting on Categories.
-- `initHomeTab` (line 95): starts the Home tab: subtabs, caption, the alert bar and the Home list.
-- `restoreHomeTab` (line 131): shows the Home tab again in the view it was left in.
-- `clearHomeLocalState` (line 150): forgets Home's working values (the grouped list and the render count).
-- `setHomeText` (line 158): Region builder stubs
-- `setHomeAction` (line 168): empties #action (Home has no controls).
-- `setHomeSketchpad` (line 175): empties the canvas area and hides it.
+- `ensureHomeSavedState` (line 73): makes sure Home's remembered state exists, starting on Categories.
+- `initHomeTab` (line 94): starts the Home tab: subtabs, caption, the alert bar and the Home list.
+- `restoreHomeTab` (line 129): shows the Home tab again in the view it was left in.
+- `clearHomeLocalState` (line 147): forgets Home's working values (the grouped list and the render count).
+- `setHomeText` (line 155): Region builder stubs
+- `setHomeAction` (line 165): empties #action (Home has no controls).
+- `setHomeSketchpad` (line 172): empties the canvas area and hides it.
 
 ## ui/home/homeActions.js
 
@@ -1546,20 +1540,6 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `setHomeCaptionForResult` (line 90): the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu.
 - `getHomeCaptionMenuItems` (line 154): the caption menu for an item opened from Home (Help, Show Script, Edit Manifest ...).
 
-## ui/home/homeErrors.js
-
-- `renderHomeErrors` (line 27): read the logs, then show the list.
-
-## ui/home/homeHelp.js
-
-- `reflectionFileName` (line 55): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.
-- `setEditButton` (line 65): Edit is open for every page but a Build Document.
-- `topicNode` (line 76): one page in the tree.
-- `topicsOf` (line 82): the topics of one help folder, A to Z by title.
-- `treeData` (line 95): the jsTree nodes.
-- `showPage` (line 114): load one help page into the right pane (its <body> only).
-- `renderHomeHelp` (line 128): the buttons, the tree and the page pane, side by side.
-
 ## ui/home/homeManifest.js
 
 - `loadHomeManifest` (line 42): loadHomeManifest_async without waiting for it; a failure is reported.
@@ -1570,15 +1550,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/home/homeNav.js
 
-- `buildHomeAdapter` (line 64): the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.
-- `setHomeSubtabs` (line 126): builds Home's subtab bar.
-- `activateHomeSubtabButton` (line 137): marks the subtab for a view as active.
-- `switchHomeView` (line 148): shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and remembers it.
-- `renderHomeCategoriesIfReady` (line 216): shows the Home categories if the list has been read, otherwise says it is loading.
-- `renderHomeCategories` (line 236): the Home categories view: a frame per status.
-- `withErrorsFrame` (line 246): the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December).
-- `buildHomeCategoryDescriptor` (line 265): the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.
-- `launchTabViaSetUI` (line 349): switches to another main tab (used to open an item there).
+- `buildHomeAdapter` (line 60): the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.
+- `setHomeSubtabs` (line 117): builds Home's subtab bar.
+- `activateHomeSubtabButton` (line 128): marks the subtab for a view as active.
+- `switchHomeView` (line 139): shows one of Home's views (Categories, Results, Checklist, Notes) and remembers it.
+- `renderHomeCategoriesIfReady` (line 201): shows the Home categories if the list has been read, otherwise says it is loading.
+- `renderHomeCategories` (line 221): the Home categories view: a frame per status.
+- `withErrorsFrame` (line 231): the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December).
+- `buildHomeCategoryDescriptor` (line 250): the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.
+- `launchTabViaSetUI` (line 334): switches to another main tab (used to open an item there).
 
 ## ui/home/homeNotes.js
 
@@ -1609,13 +1589,6 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `helpPanel` (line 69): the longer explanation of one item, as a block under its line.
 - `addHelpMark` (line 95): puts the ? at the end of an item's line.
 - `renderTickList` (line 120): fill container with the controls and the list.
-
-## ui/homeAlert.js
-
-- `parseMaintenanceSummary` (line 41): the problems listed at the top of a manifest check log.
-- `parseErrorLog` (line 61): The error log (errors_<date>.txt, written by appendErrorLog in node/logAndEditorRequests.mjs): every line that starts with a date is one error.
-- `showHomeAlert` (line 76): Two parts, each shown only when it has something to say and has not been dismissed: - the newest manifest check, when it found problems;
-- `readQuietly` (line 164): A log's text, or "" if it cannot be read.
 
 ## ui/htmlText.js
 
@@ -1649,13 +1622,13 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/menuCmds.js
 
-- `makeHelpItem` (line 52): Returns a Help menu item.
-- `makeShowScriptItem` (line 72): Returns a Show Script menu item.
-- `makeScriptHistoryItem` (line 93): Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js).
-- `makeThumbnailItem` (line 115): Returns a Create Thumbnail menu item.
-- `makeEditManifestItem` (line 135): Returns an Edit Manifest menu item.
-- `makeArchiveItem` (line 154): Returns an Archive menu item.
-- `makeNotesItem` (line 178): Returns a Notes menu item for a source file.
+- `makeHelpItem` (line 53): Returns a Help menu item.
+- `makeShowScriptItem` (line 73): Returns a Show Script menu item.
+- `makeOpenInVsCodeItem` (line 102): Returns an Open in VS Code menu item: the object's own source file opens in VS Code (the openInEditor request of the Node service, the same one the Notes pop...
+- `makeScriptHistoryItem` (line 128): Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js).
+- `makeEditManifestItem` (line 152): Returns an Edit Manifest menu item.
+- `makeArchiveItem` (line 171): Returns an Archive menu item.
+- `makeNotesItem` (line 195): Returns a Notes menu item for a source file.
 
 ## ui/menuManager.js
 
@@ -1743,10 +1716,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/patterns/patternsActions.js
 
-- `createPatternThumbnail` (line 30): saves the canvas as the pattern's thumbnail picture.
-- `archivePatternsItem` (line 64): moves the pattern shown to its archive folder, after asking, and shows the next one.
-- `showPatternScript` (line 125): shows the pattern script's source text.
-- `editPatternsManifestItem` (line 136): opens Edit Manifest for the pattern shown (title, status).
+- `archivePatternsItem` (line 27): moves the pattern shown to its archive folder, after asking, and shows the next one.
+- `showPatternScript` (line 88): shows the pattern script's source text.
+- `editPatternsManifestItem` (line 99): opens Edit Manifest for the pattern shown (title, status).
 
 ## ui/patterns/patternsCommands.js
 
@@ -1820,21 +1792,23 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 - `attachCanvasToRegion` (line 230): moves the shared canvas into a region of the page.
 - `moveCanvasTo` (line 250): attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).
 - `buildControlsIfPresent` (line 272): builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.
-- `executeScriptToCanvas` (line 317): Execute a module into the shared canvas.
-- `executeScriptToText` (line 399): Executes a script module and displays its output as text in the DOM.
-- `runScriptByPath` (line 440): runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.
+- `executeScriptToCanvas` (line 329): Execute a module into the shared canvas.
+- `executeScriptToText` (line 412): Executes a script module and displays its output as text in the DOM.
+- `runScriptByPath` (line 453): runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.
 
 ## ui/scriptUndo.js
 
-- `scriptBook` (line 55): the book for ui/undo.js, or null when no such script is showing.
-- `refill` (line 67): puts saved's contents into params, keeping params and its arrays.
-- `putBack` (line 78): the saved params back in the script, redrawn, sliders and handles renewed.
-- `wireControls` (line 88): presses on the script's controls arm a step; letting go keeps it if anything changed.
-- `setUndoScript` (line 107): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).
-- `scriptShowing` (line 119): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).
-- `undoScript` (line 125): undoScript / redoScript: one step back or forward.
-- `redoScript` (line 130): replay the next change in the script editor history.
-- `scriptUndoMenuItems` (line 137): the Edit group for a caption menu, or nothing when the script showing has no scriptInfo (its menu is then as before).
+- `scriptBook` (line 67): the book for ui/undo.js, or null when no such script is showing.
+- `refill` (line 79): puts saved's contents into params, keeping params and its arrays.
+- `putBack` (line 90): the saved params back in the script, redrawn, sliders and handles renewed.
+- `noteScriptDefaults` (line 101): copies the params (and _state, if any) as the script declared them.
+- `resetScriptToDefaults` (line 112): the Reset button.
+- `wireControls` (line 128): presses on the script's controls arm a step; letting go keeps it if anything changed.
+- `setUndoScript` (line 147): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).
+- `scriptShowing` (line 159): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).
+- `undoScript` (line 165): undoScript / redoScript: one step back or forward.
+- `redoScript` (line 170): replay the next change in the script editor history.
+- `scriptUndoMenuItems` (line 177): the Edit group for a caption menu, or nothing when the script showing has no scriptInfo (its menu is then as before).
 
 ## ui/scriptView.js
 
@@ -1866,15 +1840,15 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/settings.js
 
-- `applyObjectDefaults` (line 180): a new object's parameters with the "New objects" settings that are set laid over them.
-- `setting` (line 193): the value now: the file's if it has one, else the default.
-- `applyOne` (line 202): copies a setting into the object that uses it, if it has an apply.
-- `loadSettings` (line 211): reads utilities/settings.json (Node service) into uiState.settings and applies them.
-- `changeSetting` (line 239): one setting set, the file written, applied at once.
-- `resetSetting` (line 248): back to the default; the setting leaves the file.
-- `saveMacro` (line 257): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
-- `writeFile` (line 269): the changed settings, grouped as on the page, to utilities/settings.json.
-- `flatten` (line 292): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
+- `applyObjectDefaults` (line 178): a new object's parameters with the "New objects" settings that are set laid over them.
+- `setting` (line 191): the value now: the file's if it has one, else the default.
+- `applyOne` (line 200): copies a setting into the object that uses it, if it has an apply.
+- `loadSettings` (line 209): reads utilities/settings.json (Node service) into uiState.settings and applies them.
+- `changeSetting` (line 237): one setting set, the file written, applied at once.
+- `resetSetting` (line 246): back to the default; the setting leaves the file.
+- `saveMacro` (line 255): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.
+- `writeFile` (line 267): the changed settings, grouped as on the page, to utilities/settings.json.
+- `flatten` (line 290): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.
 
 ## ui/thumbnailAuto.js
 
@@ -1930,9 +1904,9 @@ Made by `npm run dictionary` (tests/functionDictionary.mjs), the same entries as
 
 ## ui/uiUtilities.js
 
-- `declaredElement` (line 38): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...
-- `clearDivs` (line 48): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...
-- `keepScroll` (line 105): Keeps a long view's reading place (2026-12-04).
+- `declaredElement` (line 37): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...
+- `clearDivs` (line 47): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...
+- `keepScroll` (line 104): Keeps a long view's reading place (2026-12-04).
 
 ## ui/undo.js
 

@@ -33,8 +33,15 @@
    Patterns, Utilities, Home); those tabs' caption menus show Undo and
    Redo when the script showing has scriptInfo.
 
+   Reset (25 December): every script panel gets a Reset button, made by
+   the runner, not written in the script. It puts the params, and the
+   script's own _state if it has one, back to what the script declared
+   when it was first run (noteScriptDefaults, called before runPattern),
+   as one undo step. A script has no Reset code of its own.
+
    Exports:
      setUndoScript(info), scriptShowing()
+     noteScriptDefaults(info), resetScriptToDefaults()
      undoScript(), redoScript()
      scriptUndoMenuItems()
    ============================================================ */
@@ -49,6 +56,11 @@ const SCRIPT_TABS = ["gallery", "patterns", "utilities", "home"];
 
 // The scriptInfo of the script on screen with controls, or null.
 let current = null;
+
+
+// What each script declared when it was first run: { params, state } copies, by scriptInfo.
+// A WeakMap forgets one once nothing else holds the scriptInfo.
+const defaultsOf = new WeakMap();
 
 
 /* scriptBook: the book for ui/undo.js, or null when no such script is showing. */
@@ -82,6 +94,34 @@ function putBack(info, saved) {
   if (info.interactive === true && info.params.points) armInteractor(info);
   wireControls(info);
 } // end putBack
+
+
+/* noteScriptDefaults: copies the params (and _state, if any) as the script declared them. Only the
+   first call for a scriptInfo counts: a script run again keeps the settings it first had. */
+export function noteScriptDefaults(info) {
+  if (!info || !info.params || defaultsOf.has(info)) return;
+  defaultsOf.set(info, {
+    params: structuredClone(info.params),
+    state:  info._state ? structuredClone(info._state) : null
+  });
+} // end noteScriptDefaults
+
+
+/* resetScriptToDefaults: the Reset button. The script showing goes back to its declared settings, as one
+   undo step: params and _state refilled in place, init() if the script has one, then redrawn like Undo does. */
+export function resetScriptToDefaults() {
+  const info     = current;
+  const defaults = info ? defaultsOf.get(info) : null;
+  if (!info || !defaults) return;
+  rememberStep(scriptBook(), "reset");
+  refill(info.params, structuredClone(defaults.params));
+  if (defaults.state) refill(info._state, structuredClone(defaults.state));
+  if (typeof info.init === "function") info.init();
+  redraw(info);
+  buildParameterControls(info);
+  if (info.interactive === true && info.params.points) armInteractor(info);
+  wireControls(info);
+} // end resetScriptToDefaults
 
 
 /* wireControls: presses on the script's controls arm a step; letting go keeps it if anything changed. */

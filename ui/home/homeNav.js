@@ -20,8 +20,8 @@
      renderHomeCategories(grouped)
      renderHomeCategoriesIfReady()
 
-   Subtabs: Categories, Results (when an item is open), Errors
-   (homeErrors.js), To Do (homeChecklist.js), Help (homeHelp.js) and Notes (homeNotes.js).
+   Subtabs: Categories, Results (when an item is open), To Do (homeChecklist.js), Help (a button that opens
+   help/browser.html in a new browser tab) and Notes (homeNotes.js). (The Errors subtab went on 25 December: errors show in the red error bar.)
    ============================================================ */
 
 import { openErrorItems } from "/ui/openErrors.js";
@@ -37,17 +37,13 @@ import { uiState } from "/ui/uiState.js";
    ============================================================ */
 const HOME_VIEW_CATEGORIES = "categories";
 const HOME_VIEW_RESULTS    = "results";
-const HOME_VIEW_ERRORS     = "errors";      // Tier A step 3: homeErrors.js
 const HOME_VIEW_NOTES      = "notes";       // Tier A step 3: homeNotes.js
 const HOME_VIEW_CHECKLIST  = "checklist";   // homeChecklist.js: things Barry is to check
-const HOME_VIEW_HELP       = "help";        // homeHelp.js: Design, Reflections, Build Documents
 
 const VIEW_IDS = {
   categories: "home-categories",
   results:    "home-results",
-  errors:     "home-errors",
   checklist:  "home-checklist",
-  help:       "home-help",
   notes:      "home-notes"
 };
 
@@ -87,13 +83,6 @@ function buildHomeAdapter() {
         }
       },
       {
-        id:    VIEW_IDS.errors,
-        label: "Errors",
-        async onClick() {
-          await switchHomeView(HOME_VIEW_ERRORS);
-        }
-      },
-      {
         id:    VIEW_IDS.checklist,
         label: "To Do",
         async onClick() {
@@ -101,10 +90,12 @@ function buildHomeAdapter() {
         }
       },
       {
-        id:    VIEW_IDS.help,
+        id:    "home-help",
         label: "Help",
-        async onClick() {
-          await switchHomeView(HOME_VIEW_HELP);
+        // Help is a page of its own in a new browser tab (help/browser.html, ui/helpBrowser.js). Opened at once in
+        // the click, before anything is awaited, so a pop-up blocker lets it through.
+        onClick() {
+          window.open("/help/browser.html", "sketchpadHelp");
         }
       },
       {
@@ -143,7 +134,7 @@ export function activateHomeSubtabButton(viewKey) {
 /* ============================================================
    switchHomeView(viewKey)
    ============================================================ */
-/* switchHomeView: shows one of Home's views (Categories, Results, Errors, Checklist, Help, Notes) and
+/* switchHomeView: shows one of Home's views (Categories, Results, Checklist, Notes) and
    remembers it. */
 export async function switchHomeView(viewKey) {
 
@@ -176,19 +167,13 @@ export async function switchHomeView(viewKey) {
     return;
   }
 
-  if (viewKey === HOME_VIEW_ERRORS || viewKey === HOME_VIEW_NOTES || viewKey === HOME_VIEW_CHECKLIST || viewKey === HOME_VIEW_HELP) {
+  if (viewKey === HOME_VIEW_NOTES || viewKey === HOME_VIEW_CHECKLIST) {
     for (const id of ["caption", "sketchpad", "action"]) {
       const div = document.getElementById(id);
       if (!div) throw new Error("switchHomeView: #" + id + " not found");
       div.innerHTML = "";
     }
-    if (viewKey === HOME_VIEW_ERRORS) {
-      const { renderHomeErrors } = await import("/ui/home/homeErrors.js");
-      await renderHomeErrors();
-    } else if (viewKey === HOME_VIEW_HELP) {
-      const { renderHomeHelp } = await import("/ui/home/homeHelp.js");
-      await renderHomeHelp();
-    } else if (viewKey === HOME_VIEW_CHECKLIST) {
+    if (viewKey === HOME_VIEW_CHECKLIST) {
       const { renderHomeChecklist } = await import("/ui/home/homeChecklist.js");
       await renderHomeChecklist();
     } else {

@@ -27,7 +27,6 @@ import { showElement } from "/ui/visibility.js";
    loads (index.html has been read by then), and put back by declaredElement. */
 const DECLARED = {
   categories:   document.getElementById("categories"),
-  recent:       document.getElementById("recent"),
   drawControls: document.getElementById("drawControls")
 };
 

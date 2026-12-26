@@ -147,8 +147,6 @@ export const SETTINGS = [
   { group: "Lists and Home", items: [
     { key: "cardRows", help: "About this many rows of pictures show in a category card before it scrolls.",
       label: "Rows of pictures in a card before it scrolls", kind: "number", default: 6, min: 1, max: 30, step: 1 },
-    { key: "homeBarShown", help: "How many problems the bar at the top of Home lists.",
-      label: "Problems listed in the Home bar", kind: "number", default: 5, min: 1, max: 50, step: 1 },
     { key: "errorBarShown", help: "How many different errors the red error bar lists.",
       label: "Errors listed in the error bar", kind: "number", default: 5, min: 1, max: 50, step: 1 }
   ]},

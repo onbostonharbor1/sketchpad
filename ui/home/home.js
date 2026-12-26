@@ -27,7 +27,6 @@
 import { clearDivs } from "/ui/uiUtilities.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
 import { manifest }                          from "/ui/manifest.js";
-import { showHomeAlert } from "/ui/homeAlert.js";
 import { reportError } from "/ui/errorReport.js";
 import { resetHomeState }                    from "/ui/home/homeState.js";
 import { loadHomeManifest, loadHomeManifest_async } from "/ui/home/homeManifest.js";
@@ -110,7 +109,6 @@ export function initHomeTab(restored = false) {
   switchHomeView(uiState.home.saved.view).catch((err) => reportError("home: switch view", err));
 
   loadHomeManifest();
-  showHomeAlert();
 
   if (!initHomeTab._registered) {
     manifest.register("home", () => {
@@ -137,7 +135,6 @@ function restoreHomeTab() {
   ensureHomeSavedState();
   setHomeSubtabs();
   loadHomeManifest();
-  showHomeAlert();
   switchHomeView(uiState.home.saved.view);
 
 } // end restoreHomeTab

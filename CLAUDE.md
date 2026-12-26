@@ -100,8 +100,8 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   `figureLayers.js` (insert, select, delete, hide), `figureDraw.js` (draw, dim, marks), `figureLayerPanel.js` (number
   strip, controls, arming), `figurePointer.js` (the mouse and keys: green points, welds, grabbing any layer,
   right-click), `figureNails.js` (nails along a layer's lines), `figurePoints.js` (point data), `figureUndo.js` (undo
-  and redo, Ctrl+Z / Ctrl+Y; Figures' book for the shared `ui/undo.js`, which Draw's `ui/draw/drawUndo.js` and scripts'
-  `ui/scriptUndo.js` use too), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
+  and redo, Ctrl+Z / Ctrl+Y; Figures' book for the shared `ui/undo.js`, which scripts'
+  `ui/scriptUndo.js` uses too; Draw has no undo since 25 December), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
   `figureWeldMarks.js` (welds: make, data, follow, discs and the small plus), `figureMagic.js` (crossing marks: a cross only where a right-click welds, tried with `weldAtClick(..., { trial: true })`), `figureCentroid.js` (centroid, bounding box, move and rotate a
   layer), `figureTemplates.js` (Template...: Guides and Artifacts), `alignmentGrid.js` (the alignment grid and its
   snapping), `figureFlatten.js` (Flatten into artifact...), `figureInsertPanel.js` (Insert...), `figuresCommands.js`,
@@ -146,7 +146,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
 - Show and hide (S13): only `ui/visibility.js` sets `style.display` (`setShown`, `showElement`; recorded in `uiState.visibility`).
   `#categories` and `#drawControls` are declared in index.html inside `#text` and `#action`; `declaredElement` puts them back.
 - Errors (`ui/errorReport.js`): the choke points call `reportError(where, err)`, which shows the red
-  `#errorBar` (all tabs) and appends once to `utilities/logfiles/errors_<date>.txt`; Home summarises the newest log.
+  `#errorBar` (all tabs) and appends once to `utilities/logfiles/errors_<date>.txt`. It is the one place errors show: each has a Tick checkbox, and `showEarlierProblems` adds the errors still open in the logs and the last manifest check's problems at start-up.
   Start-up runs `checkDrawRegistry` (`ui/registryCheck.js`); figure files are checked by `checkFigureFormat`.
 - Ideabook hint scripts: `gallery/Ideabook/<category>/scripts/<image name>.js` (& , # ? % + ; written as _),
   shown by the caption's Run script button. Shared routines in `gallery/Ideabook/scripts/ideabookRoutines.js`
@@ -198,7 +198,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   approved copy in `tests/regression/` (report in `tests/regression/report.html`). An
   intended change is approved with `npm run test:regression -- accept <name>`, and the new approved copy is committed.
 - `npm run check:guide` compares the ids on the checklist's "Changes to check" lines with the entries of `docs/CHECKING_GUIDE.md` and checks the source files the guide names (Node, instant).
-- `npm run test:errors` tests the error bar, the error log, the Home summary, the error checklist (Tick, Home > Errors,
+- `npm run test:errors` tests the error bar, the error log, the error checklist (Tick in the bar,
   `ui/errorChecklist.js`), Home > Notes, and the registry and figure-file checks.
 - `npm run test:history` tests Script history (VS Code's saved versions of a script; `ui/scriptHistory.js`).
 - `npm run test:shapers` tests `draw/shapers.js` (point-array operations) and `draw/connectors.js` (ways of stitching) in Node.
@@ -209,7 +209,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   after adding or renaming functions.
 - Home > To Do shows `home/checklist.md` (things for Barry to check). Add a line there for every hand check a phase
   needs, with its details in home/checklist.md (section 9 holds the older phases' checks).
-- Home > Help: `help/Reflections` (Barry's topics, made with New reflection), `help/BuildDocs` (made by
+- Home > Help opens `help/browser.html` in a browser tab (`ui/helpBrowser.js`; reload with F5 to list new topics): `help/Reflections` (Barry's topics, made with New reflection), `help/BuildDocs` (made by
   `npm run help:builddocs` from docs/; do not edit by hand) and `help/Tutorials` (26 tutorials; revise one when the code it
   names changes). `npm run help:pdf -- <file>` prints the Overview and Tutorials as one PDF (app must be running; not committed).
 - `npm run test:ideabook` tests the Ideabook Run script button and runs every hint script.

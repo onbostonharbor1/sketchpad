@@ -132,15 +132,7 @@ export const scriptInfo = {
     bridgeEvery:   { widget: "range", label: "Bridges every", min: 0,   max: 10,  step: 1 },
     anchorFan:     { widget: "range", label: "Anchor fan",    min: 0,   max: 10,  step: 1 },
     linkColor:     { widget: "macro", type: "color", label: "Link colour" },
-    linkLineWidth: { widget: "range", label: "Link line",     min: 0.25, max: 6,  step: 0.25 },
-    reset: {
-      widget: "button", label: "Reset", fullRow: true,
-      action() {
-        /* Make the lattice afresh, losing any drags. */
-        this._state.seeded = false;
-        redraw(this);
-      }
-    }
+    linkLineWidth: { widget: "range", label: "Link line",     min: 0.25, max: 6,  step: 0.25 }
   },
 
   _state: { seeded: false, M: null, N: null, dx: null, dy: null },

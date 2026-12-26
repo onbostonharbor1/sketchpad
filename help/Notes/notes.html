@@ -8,21 +8,12 @@
 </head>
 <body>
 <h1>Notes</h1>
+<p>Built on 25 December and so gone from this page: Create Thumbnail (Patterns), Save as PNG, Show Script in Draw (Open in VS Code replaces it), Undo and Redo in Draw, the category filter and Recent, the Home problem bar and the Errors subtab (every error and manifest problem now shows in the red error bar with a Tick checkbox), and Help in the app (Home &gt; Help opens a browser tab). Reset is now one button on every script panel, made by the runner. The test rule (OI4) is settled: validation checks after a build, tests only when asked.</p>
 <ul>
-<li><strong>Tests in reports: CLAUDE.md asks for test runs after every build. 12 December: do not mention tests unless asked; 18 December: when you say not to run them, do not. (OI4)&nbsp;</strong>we discussed and changed this today.</li>
-<li><strong>Nested solver (common/solveNested): Not used by the app; kept at your direction, 20 December. Impact if removed: Low. 56 lines and its test. (F114)&nbsp;</strong> discuss</li>
-<li><strong>Scripts and Run overlay: Scripts that draw, by category. Impact if removed: Medium. Script runner is shared with Patterns and Home; hundreds of scripts stop being reachable. (F94) </strong>running these scripts is a core feature. are you proposing a different way of doing this?</li>
-<li><strong>Create Thumbnail, Edit Manifest, Archive (Patterns): Impact if removed: Low. (F91)&nbsp;</strong> create thumbnail can be removed</li>
-<li><strong>Pattern categories and run: Run patterns with Prev and Next. Impact if removed: Medium-low. About 1,000 lines of tab code plus 5,200 of pattern scripts, which could be archived. (F89)&nbsp;</strong>I had no idea that this was so complicated. are you proposing i get rid of scripts as well&gt;</li>
-<li><strong>Layer names, lock, state marks: Layer strip. Impact if removed: Low. Part of the layer panel. (F59) </strong>if there is an alternative, i'd like to know about it.</li>
-<li><strong>Save as PNG: Picture file of the drawing. Impact if removed: Low to medium. drawExport (295) is shared with the menu commands. (F22) </strong>I no longer need this command.</li>
-<li><strong>Show Script (Draw): Shows the object's code. Impact if removed: Low. (F19) </strong>This can be removed. In one place, there exists a button that opens code in vs. opening either in vs or in emacs would be just as useful if very cheap. however, this can be removed.</li>
-<li><strong>Reset Parameters: Back to defaults. Impact if removed: Low. (F18) </strong>While this is useful, i saw it surfaced in some scripts. This would be better if it could be built into the code without any special code needed in a script.</li>
-<li><strong>Undo and Redo in Draw: Step back and forward. Impact if removed: Medium in Draw (drawUndo, 145 lines). Shared undo.js stays. (F11)</strong> i don't think this is very useful. It sort of came along with changes in figures. however, it doesn't get in the way. if it simplifies things, remove it. I don't think i'll miss it. where it is most useful is gallery and figures.</li>
-<li><strong>Category filter and Recent: Find an object by name or recent use. Impact if removed: Low. Part of categories.js (shared, 584 lines). Saves little. (F9) </strong>I actually would prefer this removed.&nbsp;</li>
-<li><strong>Problem bar</strong>: Shows problems at the top. Impact if removed: Low. homeAlert (168 lines); error reporting calls it, so unhook there. (F8) <em>any solution you propose is good.</em></li>
-<li><strong>Errors tab</strong> can disappear. part of the reason was the errors were transitory. now all errors appear with a checkbox. add to wishlist: all errors must display an error message with a checkbox.</li>
-<li><strong>Help: design, reflections, build documents</strong>: Reading pages inside the app. Impact if removed: Low. Reading pages; homeHelp and helpTree are shared with Tutorials. (F5). Help could easily be launched in a browser tab. the issue for me is the toc on the left. I have the markdown reader extension in firefox. it would be good to have everything in /docs accessible if this is a cheap addition</li>
+<li><strong>Nested solver (common/solveNested): Not used by the app; kept at your direction, 20 December. Impact if removed: Low. 56 lines and its test. (F114)&nbsp;</strong> discuss. My view: keep it.</li>
+<li><strong>Scripts and Run overlay (F94)</strong>: a core feature; no different way proposed. Kept.</li>
+<li><strong>Pattern categories and run: Run patterns with Prev and Next. Impact if removed: Medium-low. About 1,000 lines of tab code plus 5,200 of pattern scripts, which could be archived. (F89)&nbsp;</strong> not decided. Patterns are saved recipes under patterns/ and are separate from the Gallery scripts; removing the tab would not touch scripts.</li>
+<li><strong>Layer names, lock, state marks: Layer strip. Impact if removed: Low. Part of the layer panel. (F59) </strong>no alternative found; my view: keep.</li>
 </ul>
 </body>
 </html>

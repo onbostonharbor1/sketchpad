@@ -1,108 +1,14 @@
 /* ===========================================================
    drawExport.js
    -----------------------------------------------------------
-   Draw's export requests to the Node service: Gallery PNG and Pattern script (text built from
+   Draw's export request to the Node service: the Pattern script (text built from
    the Draw registry object). Used only by Draw. (Saved settings are in ui/secondaryObjects.js.)
    =========================================================== */
 
 import { nodeDispatch } from "/ui/nodeLayer.js";
-import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
-import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
 import { rebuildAllManifests } from "/ui/rebuildSync.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
-/*************************************************************
-    createGalleryPatternPng(spec)
-    -----------------------------------------------------------
-    Worker for creating a PNG + thumbnail from a canvas and
-    writing both under:
-      /gallery/Patterns/<category>/
-
-    Expected spec:
-      {
-        category : "<category>",
-        id       : "<base id>",
-        canvas   : HTMLCanvasElement
-      }
-*************************************************************/
-/* ============================================================
-    createGalleryPatternPng(spec)
-    ------------------------------------------------------------
-    UI worker for "Create PNG" (Draw tab).
-
-    Responsibilities:
-      1) Validate spec + canvas
-      2) Convert canvas to PNG base64 + 50x50 thumb base64
-      3) Dispatch Node request: writeGalleryPatternPng
-      4) Rebuild all manifests (same as archive and Edit Manifest)
-      5) Display a clear completion message
-
-    NOTE
-    ----
-    - Thumbnail is written under:
-        /gallery/Patterns/<category>/images/thumb_<id><stamp>.png
-    - Full PNG is written under:
-        /gallery/Patterns/<category>/<id><stamp>.png
-=========================================================== */
-
-/* ============================================================
-    createGalleryPatternPng(spec)
-    ------------------------------------------------------------
-    UI worker for "Create PNG" (Draw tab).
-=========================================================== */
-export async function createGalleryPatternPng(spec = {}) {
-
-  const category = spec.category;
-  const idName   = spec.idName;
-  const canvas   = spec.canvas;
-
-  // 1. Validation
-  if (typeof category !== "string" || category.trim() === "") {
-    throw new Error("createGalleryPatternPng: category missing/invalid");
-  }
-  if (typeof idName !== "string" || idName.trim() === "") {
-    throw new Error("createGalleryPatternPng: idName missing/invalid");
-  }
-  if (!canvas || !canvas.toDataURL) {
-    throw new Error("createGalleryPatternPng: canvas missing or invalid");
-  }
-
-  // 2. Generate Full PNG Base64 (The complete drawing)
-  const dataUrl = canvas.toDataURL("image/png");
-  const pngBase64 = dataUrl.split(",")[1];
-
-  // 3. Generate Cropped Thumbnail Base64 (Using the shared utility)
-  const thumbBase64 = buildCanvasThumbnailBase64(canvas, THUMB_FILE_SIZE, THUMB_FILE_SIZE);
-
-  const payload = {
-    category: category,
-    idName:   idName,
-    pngBase64: pngBase64,
-    thumbBase64: thumbBase64
-  };
-
-  // 4. Dispatch to Node service
-  const result = await nodeDispatch("writeGalleryPatternPng", payload);
-
-  if (!result || result.status !== "ok") {
-    throw new Error("createGalleryPatternPng: service failed: " + JSON.stringify(result));
-  }
-
-  // 5. Rebuild the manifests so the new picture is listed everywhere
-  await rebuildAllManifests();
-
-  // 6. User Feedback
-  showNotice(
-    "PNG and written: " +
-    result.pngPath +
-    "\nThumbnail: " +
-    result.thumbPath,
-    "news"
-  );
-
-  return result;
-
-} // end createGalleryPatternPng
 
 /* ============================================================
     createPatternScript(spec)

@@ -29,8 +29,6 @@
               │     ├── errorBar             every tab: errors since the page loaded, until
               │     │                        dismissed (ui/errorReport.js); not cleared on a
               │     │                        tab switch; hidden when there are none
-              │     ├── alertBar             Home only: a summary of the last manifest check
-              │     │                        when it found problems; hidden otherwise
               │     ├── noticeBar            messages in place of pop-up boxes (ui/notice.js);
               │     │                        hidden when there are none
               │     ├── text
@@ -71,7 +69,6 @@
        itself is kept (ui/uiUtilities.js declaredElement) and its code
        puts it back, emptied, when it is next used:
          • #categories                inside #text; ui/categories.js fills it
-         • #recent                    inside #action; ui/categories.js fills it (the Recent items)
          • #drawControls              inside #action; ui/controls/rendering/renderer.js
                                       fills it with an object's sliders
 
@@ -153,7 +150,7 @@
 
           <div id="interface-controls"></div>
 
-          <div id="action">TBD<div id="recent"></div><div id="drawControls" class="draw-controls"></div></div>
+          <div id="action">TBD<div id="drawControls" class="draw-controls"></div></div>
         </div>
 
         <!-- Dragged to widen the left column (ui/controlResize.js) -->
@@ -163,7 +160,6 @@
           <div id="subtabs">TBD</div>
           <div id="caption">TBD</div>
           <div id="errorBar" style="display: none;"></div>
-          <div id="alertBar" style="display: none;"></div>
           <!-- Messages in place of pop-up boxes (ui/notice.js), with a Tick -->
           <div id="noticeBar" style="display: none;"></div>
           <div id="text">TBD<div id="categories"></div></div>

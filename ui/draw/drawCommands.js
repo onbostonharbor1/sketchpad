@@ -14,7 +14,7 @@
    Caption menu, top to bottom: Help, Notes, Edit Manifest, Duplicate,
    Reset Parameters, Sweep settings, Animate, Step; then Save Secondary and Archive Secondary (a saved setting).
    Draw Commands panel (off-screen, Commands button): Add to (or Remove
-   from) Experiment for the open object; Save as PNG, Save as Pattern, Save as
+   from) Experiment for the open object; Save as Pattern, Save as
    Secondary (an object) and Delete Secondary (grayed on an object).
 
    Exports:
@@ -39,16 +39,14 @@ function openRegistryKey() {
   return info?.drawRegistry ? registryKeyOf(info.drawRegistry) : null;
 } // end openRegistryKey
 import { setCaptionBar } from "/ui/caption.js";
-import { makeHelpItem, makeNotesItem, makeShowScriptItem, makeEditManifestItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeNotesItem, makeOpenInVsCodeItem, makeEditManifestItem } from "/ui/menuCmds.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { fileLayer } from "/ui/fileLayer.js";
 import { manifest } from "/ui/manifest.js";
-import { showScriptOffcanvas } from "/ui/scriptView.js";
-import { drawUndoMenuItems, undoDraw, redoDraw } from "/ui/draw/drawUndo.js";
-import { toolKey, toolRow, wordKey } from "/ui/toolKeys.js";
+import { wordKey } from "/ui/toolKeys.js";
 import { uiState } from "/ui/uiState.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
-import { createPngFromActiveDrawObject, createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
+import { createPatternFromActiveDrawObject, copyActiveDrawObject, resetActiveDrawObject, saveActiveDrawObjectAsSecondary, saveActiveSecondaryObject, archiveActiveSecondaryObject, deleteActiveSecondaryObject } from "./drawActions.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
 
 
@@ -85,7 +83,6 @@ export function wireDrawCommandsButton() {
       const move = isExperiment(key) ? "Remove from Experiment" : "Add to Experiment";
       return `<div class="cmdButtonRow"><button id="drawExperiment" class="cmdButton" type="button">${move}</button></div>` +
              `<div class="buttonSeparator"></div>` +
-             `<div class="cmdButtonRow"><button id="drawSavePng" class="cmdButton" type="button">Save as PNG</button></div>` +
              `<div class="cmdButtonRow"><button id="drawSavePattern" class="cmdButton" type="button">Save as Pattern</button></div>` +
              `<div class="cmdButtonRow"><button id="drawSaveSecondary" class="cmdButton" type="button"${secondary ? " disabled" : ""}>Save as Secondary</button></div>` +
              `<div class="cmdButtonRow"><button id="drawDeleteSecondary" class="cmdButton" type="button"${secondary ? "" : " disabled"}` +
@@ -101,7 +98,6 @@ export function wireDrawCommandsButton() {
       });
       const context = panelMenuContext();
       if (!context) return;
-      document.getElementById("drawSavePng")?.addEventListener("click", () => createPngFromActiveDrawObject(context));
       document.getElementById("drawSavePattern")?.addEventListener("click", () => createPatternFromActiveDrawObject(context));
       document.getElementById("drawSaveSecondary")?.addEventListener("click", () => saveActiveDrawObjectAsSecondary(context));
       document.getElementById("drawDeleteSecondary")?.addEventListener("click", () => deleteActiveSecondaryObject());
@@ -258,12 +254,10 @@ export async function getDrawCaptionMenuItems(entry) {
     await makeHelpItem("draw", null),
     // S31 (6 December): the object's own file in drawRegistry/.
     // Its path (drawRegistry/<category>/<key>.js) is entry.file (drawRegistry.js).
-    makeShowScriptItem({ isScript: !!registryKey, scriptPath: registryKey ? (window.drawRegistry[registryKey]?.file || "") : "",
-                         filename: entry.name }, showScriptOffcanvas),
+    makeOpenInVsCodeItem({ scriptPath: registryKey ? (window.drawRegistry[registryKey]?.file || "") : "" }),
     await makeNotesItem(registryKey ? (window.drawRegistry[registryKey]?.file || null) : null, entry.name),
     // Edit Manifest for the open object: its title and status in drawRegistry/<category>/manifest.json.
     ...(registryKey ? [makeEditManifestItem(() => editDrawObjectManifest(registryKey))] : []),
-    ...drawUndoMenuItems(uiState.draw.activeSubtab),     // S34: Edit, Undo, Redo
     { heading: "Object" },
     copyItem,
     resetItem,
@@ -295,18 +289,12 @@ export function clearDrawCaption() {
    active subtab holds an object. (The parameter controls are put
    into #action by the draw object's own render.)
    ============================================================ */
-/* setDrawAction: the Undo and Redo keys and Sweep for the open object; none on Categories or Experiment. */
+/* setDrawAction: the Sweep key for the open object; none on Categories or Experiment. */
 export function setDrawAction() {
-  if (document.getElementById("drawToolRow")) return;
+  if (document.getElementById("drawSweepButton")) return;
   const info = uiState.draw.tabs[uiState.draw.activeSubtab];
   const buttonDiv = document.getElementById("buttonExtras");
   if (!buttonDiv || info?.type !== "object") return;
-
-  // Each key acts on the object showing when it is pressed.
-  buttonDiv.appendChild(toolRow("drawToolRow", [
-    toolKey("drawUndoKey", "undo", "Undo", "Undo (Ctrl+Z)", () => undoDraw(uiState.draw.activeSubtab)),
-    toolKey("drawRedoKey", "redo", "Redo", "Redo (Ctrl+Y)", () => redoDraw(uiState.draw.activeSubtab))
-  ]));
 
   buttonDiv.appendChild(wordKey("drawSweepButton", "Sweep",
                                 "Small pictures of the object across a range of one or two settings; click one to use it",

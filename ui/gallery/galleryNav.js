@@ -300,6 +300,6 @@ export async function showScriptsCategories() {
     };
   });
 
-  renderCategories("text", frames, "galleryScripts");
+  renderCategories("text", frames);
 
 } // end showScriptsCategories

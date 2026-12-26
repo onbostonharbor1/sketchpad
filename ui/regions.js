@@ -20,7 +20,6 @@ export const REGIONS = [
   { id: "caption",           clear: "empty-show" },
   { id: "text",              clear: "empty-show" },   // lists, categories, results
   { id: "sketchpad",         clear: "empty-show" },   // hosts the drawing canvas
-  { id: "alertBar",          clear: "empty-hide" },   // Home only (ui/homeAlert.js)
   { id: "noticeBar",         clear: "empty-hide" },   // a message with a Tick (ui/notice.js)
   { id: "figure-sidebar",    clear: "empty-hide" },   // Figures only
   { id: "interface-controls", clear: "empty" },

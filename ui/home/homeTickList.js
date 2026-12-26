@@ -3,8 +3,8 @@
    Home Tab -- a list of items with checkboxes
    ============================================================
    Role:
-     The one way Home shows a list to work through: Errors
-     (homeErrors.js) and Checklist (homeChecklist.js) both use it.
+     The one way Home shows a list to work through: the To Do
+     list (homeChecklist.js).
      Each item has a checkbox. A ticked item leaves the list unless
      "Show all" is ticked, which shows the ticked ones too, greyed.
      "Purge ticked" removes ticked items for good (after asking).

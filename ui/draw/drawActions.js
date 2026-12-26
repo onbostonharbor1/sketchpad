@@ -3,11 +3,10 @@
    Draw Tab -- What the Menu Items Do
    ============================================================
    Role:
-     The Draw caption menu's commands: PNG and pattern, copy, reset,
+     The Draw caption menu's commands: pattern, copy, reset,
      and saved settings (secondaries).
 
    Exports:
-     createPngFromActiveDrawObject()
      createPatternFromActiveDrawObject()
      copyActiveDrawObject()
      resetActiveDrawObject()
@@ -19,38 +18,13 @@
 
 import { makeDrawInstance, registryKeyOf } from "/ui/draw/drawInstance.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
-import { rememberDrawStep } from "/ui/draw/drawUndo.js";
-import { createGalleryPatternPng, createPatternScript } from "/ui/draw/drawExport.js";
+import { markTabDirty } from "/ui/draw/drawNav.js";
+import { createPatternScript } from "/ui/draw/drawExport.js";
 import { saveSecondary, archiveSecondary, deleteSecondary } from "/ui/secondaryObjects.js";
 import { uiState } from "/ui/uiState.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE } from "/ui/thumbnailSettings.js";
 import { showNotice } from "/ui/notice.js";   // messages in place of pop-up boxes
-
-
-/* ============================================================
-   createPngFromActiveDrawObject(menuContext)
-   ============================================================ */
-/* createPngFromActiveDrawObject: saves the canvas as a PNG in the Gallery (Save as PNG). */
-export async function createPngFromActiveDrawObject(menuContext) {
-
-  if (!menuContext) throw new Error("createPngFromActiveDrawObject: menuContext missing");
-
-  const category = menuContext.category;
-  const idName   = menuContext.id;
-
-  if (typeof category !== "string" || category.trim() === "")
-    throw new Error("createPngFromActiveDrawObject: menuContext.category missing/invalid");
-
-  if (typeof idName !== "string" || idName.trim() === "")
-    throw new Error("createPngFromActiveDrawObject: menuContext.id missing/invalid");
-
-  const canvas = window.drawCanvas;
-  if (!canvas) throw new Error("createPngFromActiveDrawObject: window.drawCanvas missing");
-
-  await createGalleryPatternPng({ category, idName, canvas });
-
-} // end createPngFromActiveDrawObject
 
 
 /* ============================================================
@@ -148,7 +122,7 @@ export async function resetActiveDrawObject() {
   const oldEntry = info.drawRegistry;
   const key = registryKeyOf(oldEntry);
   if (!key) throw new Error("Reset: registry key not found");
-  rememberDrawStep(tabId);          // S34: Reset is one undo step (drawUndo.js)
+  markTabDirty(tabId);              // a Reset changes the object: mark the subtab's label
 
   // Fresh defaults: load the object's file again and take its params. The
   // shared registry object itself is kept (every open copy of it, here and

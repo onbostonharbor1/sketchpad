@@ -261,15 +261,7 @@ export const scriptInfo = {
     circleSkip:   { widget: "range", label: "Circle skip",   min: 1,   max: 60,  step: 1 },
     color:        { widget: "macro", type: "color" },
     circleColor:  { widget: "macro", type: "color", label: "Circle colour" },
-    lineWidth:    { widget: "macro", type: "lineWidth", max: 6 },
-    reset: {
-      widget: "button", label: "Reset", fullRow: true,
-      action() {
-        /* Make the tips afresh, losing any drags. */
-        this._state.seeded = false;
-        redraw(this);
-      }
-    }
+    lineWidth:    { widget: "macro", type: "lineWidth", max: 6 }
   },
 
   _state: { seeded: false, C: null, R: null, w: null, h: null },

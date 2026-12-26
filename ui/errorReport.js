@@ -9,12 +9,15 @@
      2. written to the error log, utilities/logfiles/errors_<date>.txt
         (one file per day, through the Node service). Utilities > Show
         Logs lists it, and the Home tab says at start-up when the newest
-        one has errors (ui/homeAlert.js).
+        one has errors.
 
-   Each error in the bar has a Tick button, and the bar has Tick all
-   (Tier A step 3, ui/errorChecklist.js): ticking acknowledges the error
-   in the log. Until ticked, an error stays on Home > Errors, across
-   restarts.
+   The bar is the one place errors show (25 December: the Home alert bar
+   and Home > Errors are gone). It lists this session's errors, and at
+   start-up the errors still open from earlier sessions and the problems
+   the last manifest check found (showEarlierProblems). Each has a Tick
+   checkbox, and the bar has Tick all (ui/errorChecklist.js): ticking
+   acknowledges the error in the log. Until ticked, an error comes back at
+   the next start-up.
 
    An error that repeats (a layer that fails on every redraw) is logged
    once; the bar counts the repeats. If the Node service is not running,
@@ -35,11 +38,12 @@
    Exports:
      reportError(where, err, item) show and log one error (item: what it is about, for its badge)
      reportProblems(where, list)   the same for a list of problem texts (a check's findings)
+     showEarlierProblems()         at start-up: errors still open in the logs, and the last manifest check's problems
    ------------------------------------------------------------ */
 
 import { debugLog } from "/ui/debugLog.js";
 import { nodeDispatch } from "/ui/nodeLayer.js";
-import { acknowledge }  from "/ui/errorChecklist.js";
+import { acknowledge, readOpenErrors, readManifestProblems } from "/ui/errorChecklist.js";
 import { noteOpenError, forgetOpenError } from "/ui/openErrors.js";
 
 import { showElement } from "/ui/visibility.js";
@@ -101,6 +105,39 @@ export function reportProblems(where, list) {
 } // end reportProblems
 
 
+/* ------------------------------------------------------------
+   showEarlierProblems()
+   ------------------------------------------------------------
+   Called once at start-up. Puts into the bar:
+     - the errors still open in the error logs (not ticked), as the logs
+       give them: their key is "where: message", which is what a Tick
+       acknowledges;
+     - the problems of the newest manifest check, each reported as an
+       error "Manifest check: <problem>" unless the same one is already
+       open (so it is logged once, and a Tick works as for any error).
+   Never throws.
+   ------------------------------------------------------------ */
+export async function showEarlierProblems() {
+  try {
+    for (const open of await readOpenErrors()) {
+      if (seen.some((e) => e.where + ": " + e.message === open.key)) continue;
+      const split = open.key.indexOf(": ");
+      const where   = split >= 0 ? open.key.slice(0, split) : "Earlier error";
+      const message = split >= 0 ? open.key.slice(split + 2) : open.key;
+      seen.push({ key: where + "|" + message, where, message, place: "", item: null, count: open.count, logged: true });
+    }
+    showBar();
+    for (const problem of await readManifestProblems()) {
+      if (!seen.some((e) => e.where + ": " + e.message === "Manifest check: " + problem)) {
+        reportError("Manifest check", problem);
+      }
+    }
+  } catch (inner) {
+    console.error("showEarlierProblems failed:", inner);
+  }
+} // end showEarlierProblems
+
+
 // The file and line an error was raised at, from the first line of its
 // stack that names a file of ours ("ui/figures/figureDraw.js:104").
 function placeOf(err) {
@@ -150,20 +187,21 @@ function showBar() {
     li.textContent = e.where + ": " + e.message +
                      (e.place ? "  (" + e.place + ")" : "") +
                      (e.count > 1 ? "  [" + e.count + " times]" : "") + "  ";
-    // Tick: acknowledge this one error (errorChecklist.js); it leaves the bar.
-    const tickBtn = document.createElement("button");
-    tickBtn.type = "button";
-    tickBtn.className = "alert-dismiss";
-    tickBtn.textContent = "Tick";
-    tickBtn.title = "Acknowledge this error; it is noted in the error log";
-    tickBtn.addEventListener("click", () => {
+    // Tick: a checkbox that acknowledges this one error (errorChecklist.js); it leaves the bar.
+    const tickLabel = document.createElement("label");
+    tickLabel.className = "error-tick";
+    const tickBox = document.createElement("input");
+    tickBox.type = "checkbox";
+    tickBox.title = "Acknowledge this error; it is noted in the error log";
+    tickBox.addEventListener("change", () => {
       // An error already gone from the list (a Tick pressed twice) is not looked for again: indexOf would say -1 and remove the last one.
       const position = seen.indexOf(e);
       if (position >= 0) seen.splice(position, 1);
       tick(e);
       showBar();
     });
-    li.appendChild(tickBtn);
+    tickLabel.append(tickBox, " Tick");
+    li.appendChild(tickLabel);
     ul.appendChild(li);
   }
   bar.appendChild(ul);

@@ -5,13 +5,13 @@
    Role:
      Keeps a list of copies taken before each change and puts one back
      on Undo. It grew out of Figures' undo (figureUndo.js, Phase A4),
-     which now uses it too; Draw (ui/draw/drawUndo.js) and Gallery
-     scripts with sliders or handles (ui/scriptUndo.js) use it as well.
+     which now uses it too; Gallery scripts with sliders or handles
+     (ui/scriptUndo.js) use it as well. (Draw had a book too, until 25 December.)
 
    A book. Each tab hands this file a "book" saying what to keep and
    how to put it back:
      book.holder     the object the stacks live in (as holder.undo):
-                     a figure subtab, a Draw subtab, a script's
+                     a figure subtab, a script's
                      scriptInfo. One holder, one list of steps.
      book.copy()     a deep copy of what an undo restores: the figure,
                      an object's params, a script's params
@@ -19,9 +19,9 @@
      book.changed()  optional: called whenever an action that changes the
                      state is about to start or has just changed it (a
                      remembered step, or an armed step that found a
-                     change). Draw uses it for the changed mark on the
-                     subtab's label (21 December), so every kind of change
-                     marks it through this one path.
+                     change). A tab can use it for a changed mark on its
+                     subtab's label, so every kind of change marks it
+                     through this one path.
    The book is made fresh when needed; only the stacks are kept.
 
    One step per action. A step is "the state as it was before the

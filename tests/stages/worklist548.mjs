@@ -38,13 +38,6 @@ export async function run({ page, problems, newFigure }) {
   const changed = await sides();
   if (changed === before) say("the Sides slider did not change the polygon");
 
-  await page.locator("#drawUndoKey").click();
-  await page.waitForTimeout(300);
-  if (await sides() !== before) say("the Undo key did not put Sides back: " + await sides());
-  await page.locator("#drawRedoKey").click();
-  await page.waitForTimeout(300);
-  if (await sides() !== changed) say("the Redo key did not bring the change back: " + await sides());
-
   // A figure holding the polygon, with the Sides just chosen, for the Figures checks below.
   await page.click("#figures-tab");
   await newFigure();
@@ -56,14 +49,14 @@ export async function run({ page, problems, newFigure }) {
 
   await page.evaluate(async () => (await import("/ui/draw/drawNav.js")).switchTab("tab-categories"));
   await page.waitForTimeout(300);
-  if (await page.locator("#drawToolRow").count()) say("the tool row shows on Categories");
+  if (await page.locator("#drawSweepButton").count()) say("the Sweep key shows on Categories");
 
   await page.evaluate(async () => {
     (await import("/ui/draw/drawNav.js")).deleteTab("tab-polygon");
     (await import("/ui/setUI.js")).setUI("figures");
   });
   await page.waitForTimeout(600);
-  if (await page.locator("#drawToolRow").count()) say("the Draw tool row followed into Figures");
+  if (await page.locator("#drawSweepButton").count()) say("the Draw Sweep key followed into Figures");
   if (!await page.locator("#figureToolRow .tool-key").count()) say("the Figures tool row is gone");
 
   // Drag a Line onto a corner of the polygon.
@@ -226,23 +219,6 @@ export async function run({ page, problems, newFigure }) {
   });
   if (String(corners[0]) !== "500,600" || String(corners[2]) !== "700,750") say("a saved rectangle did not come in at its corners: " + JSON.stringify(corners));
 
-  // Radiate in Draw: two moves, one Undo.
-  await page.evaluate(async () => {
-    (await import("/ui/setUI.js")).setUI("draw");
-    (await import("/ui/draw/drawNav.js")).addDrawSubtab({ name: "Radiate", entry: window.drawRegistry.radiate });
-  });
-  await page.waitForTimeout(600);
-  await page.locator("#action .ctrl-tab[data-tab=standard]").click();
-  const firstX = () => page.evaluate(() => uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.points[0].x);
-  const x0 = await firstX();
-  for (const value of ["40", "80"]) {
-    await page.locator("#tab-draw-translateX").dispatchEvent("pointerdown");
-    await page.locator("#tab-draw-translateX").fill(value);
-    await page.waitForTimeout(1800);
-  }
-  await page.locator("#drawUndoKey").click();
-  await page.waitForTimeout(600);
-  if (Math.abs(await firstX() - x0 - 40) > 0.01) say("one Undo on Radiate did not take back one step: " + x0 + " -> " + await firstX());
   await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("figures"));
   await page.waitForTimeout(600);
 } // end run

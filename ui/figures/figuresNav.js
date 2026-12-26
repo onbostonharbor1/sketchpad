@@ -411,8 +411,7 @@ export function switchToCategories(catalog = false) {
   const wrapper = document.getElementById("sketchpad-wrapper");
   if (wrapper) showElement(wrapper, false);
 
-  // The left column belongs to the figure just left (its layer controls); empty it, so Recent, drawn into it
-  // when the list loads (renderRecent), does not show beside stale controls (worklist 26).
+  // The left column belongs to the figure just left (its layer controls); empty it, so no stale controls remain.
   const action = document.getElementById("action");
   action.innerHTML = "";
   showElement(action, false);

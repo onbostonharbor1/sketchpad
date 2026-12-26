@@ -294,7 +294,6 @@ export function renderLayerPanel(tabId) {
 
   // ---- heading and controls for the active layer ---------------------
   action.innerHTML = "";
-  declaredElement("recent", null);     // the Recent items belong to the Categories list, not to a figure (worklist 19)
   const active = instances[figure.activeLayer];
 
   if (figure.layers[figure.activeLayer]?.locked) {

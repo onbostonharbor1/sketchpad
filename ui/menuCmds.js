@@ -4,7 +4,7 @@
     ------------------------------------------------------------
     Purpose:
       - Build the menu items every tab's caption and Commands menus
-        share: Help, Show Script, Thumbnail, Edit Manifest, Archive,
+        share: Help, Show Script, Open in VS Code, Edit Manifest, Archive,
         Notes. Each factory takes a handler from the tab.
       - This file knows nothing about tabs.
 
@@ -18,6 +18,7 @@
 import { openScriptHistory } from "/ui/scriptHistory.js";
 import { nodeDispatch } from "./nodeLayer.js";
 import { showNotesOverlay } from "./overlay.js";
+import { reportError } from "/ui/errorReport.js";
 import { extractHeaderNotes, reflowNotes } from "./notes.js";
 
 
@@ -84,6 +85,40 @@ export function makeShowScriptItem(info, handler) {
 
 
 /* ------------------------------------------------------------
+   makeOpenInVsCodeItem(info)
+   ------------------------------------------------------------
+   Returns an Open in VS Code menu item: the object's own source file
+   opens in VS Code (the openInEditor request of the Node service, the
+   same one the Notes popup uses). Draw's caption menu has it in place of
+   Show Script (25 December): the code is read and changed in the editor,
+   with its history and checks, not inside the app.
+     • Disabled when info.scriptPath is missing.
+     • A failure goes to the error bar.
+
+   Arguments:
+     info — { scriptPath, title }   scriptPath is the URL path of the file,
+            e.g. "/drawRegistry/circles/cycloid.js"
+   ------------------------------------------------------------ */
+export function makeOpenInVsCodeItem(info) {
+  const scriptPath = info.scriptPath || "";
+  return {
+    label:    "Open in VS Code",
+    disabled: !scriptPath,
+    tooltip:  "Open this object's source file in VS Code",
+    onClick:  async () => {
+      if (!scriptPath) return;
+      try {
+        const result = await nodeDispatch("openInEditor", { editor: "vscode", file: scriptPath });
+        if (!result || result.status !== "ok") throw new Error("The service did not open the file.");
+      } catch (err) {
+        reportError("Open in VS Code: " + scriptPath, err);
+      }
+    }
+  };
+} // end makeOpenInVsCodeItem
+
+
+/* ------------------------------------------------------------
    makeScriptHistoryItem(info)
    ------------------------------------------------------------
    Returns a "Script history..." menu item: the versions VS Code saved
@@ -102,24 +137,6 @@ export function makeScriptHistoryItem(info) {
   };
 } // end makeScriptHistoryItem
 
-
-/* ------------------------------------------------------------
-   makeThumbnailItem(handler)
-   ------------------------------------------------------------
-   Returns a Create Thumbnail menu item.
-     • Always enabled — handler is responsible for checking canvas.
-
-   Arguments:
-     handler — async fn() — tab-specific thumbnail creation
-   ------------------------------------------------------------ */
-export function makeThumbnailItem(handler) {
-  return {
-    label:    "Create Thumbnail",
-    disabled: false,
-    tooltip:  "Generate a thumbnail from the current canvas",
-    onClick:  () => { handler(); }
-  };
-} // end makeThumbnailItem
 
 
 /* ------------------------------------------------------------

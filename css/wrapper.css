@@ -471,6 +471,7 @@ body {
 #errorBar ul          { margin: 4px 0 4px 18px; padding: 0; }
 #errorBar .alert-foot { font-size: 0.72rem; opacity: 0.8; }
 #errorBar .alert-dismiss { font-size: 0.72rem; padding: 0 8px; }
+#errorBar .error-tick { margin-left: 8px; font-size: 0.72rem; white-space: nowrap; cursor: pointer; }
 
 /* Notice bar (ui/notice.js): a message in place of a pop-up box, with a Tick */
 #noticeBar {
@@ -486,34 +487,6 @@ body {
 }
 #noticeBar .notice-text { white-space: pre-line; }
 #noticeBar .alert-dismiss { font-size: 0.72rem; padding: 0 8px; }
-
-/* Home alert bar: a summary of the last manifest check when it found problems */
-#alertBar {
-  margin: 6px 8px;
-  padding: 6px 10px;
-  background: #fff3cd;
-  border: 1px solid #e0b84a;
-  border-radius: 4px;
-  color: #5c4500;
-  font-size: 0.8rem;
-}
-#alertBar .alert-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-#alertBar ul {
-  margin: 4px 0 4px 18px;
-  padding: 0;
-}
-#alertBar .alert-foot {
-  font-size: 0.72rem;
-  opacity: 0.8;
-}
-#alertBar .alert-dismiss {
-  font-size: 0.72rem;
-  padding: 0 8px;
-}
 
 /* Figures caption note (figurePointer.js showWeldNotice): stays until Tick. */
 /* Its size is fixed, empty or not, so a note never moves the canvas below. */

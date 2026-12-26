@@ -13,12 +13,13 @@
    Acknowledged line with the same text. The same error reported again
    after it was ticked is open again.
 
-   The Home tab's Errors subtab (ui/home/homeErrors.js) lists the open
-   errors from every error log; the red error bar (ui/errorReport.js)
-   ticks the errors of this session.
+   The red error bar (ui/errorReport.js) is the one place errors show: it
+   lists this session's errors and, at start-up, the open errors from the
+   logs (25 December; the Home Errors subtab and the Home alert bar are
+   gone), each with a Tick checkbox that writes the Acknowledged line.
 
-   Purge ticked (Home > Errors) writes "Purged: ..." lines, and those
-   errors no longer appear at all. The log lines themselves are kept.
+   Old logs may hold "Purged: ..." lines (the Purge ticked button is gone);
+   those errors still do not appear. The log lines themselves are kept.
 
    Exports:
      errorStates(logTexts)    pure: every error with { key, line, count, done }
@@ -26,9 +27,10 @@
                               first, in; the open errors out, as
                               { key, line, count }, oldest first
      acknowledge(key)         writes the Acknowledged line (Node service)
-     purge(keys)              writes the Purged lines (Node service)
      readErrorStates()        reads every error log and returns errorStates
      readOpenErrors()         the same, open errors only
+     parseMaintenanceSummary(text)  pure: a manifest check log in, its problem lines out
+     readManifestProblems()   the problems the newest manifest check log lists
    ------------------------------------------------------------ */
 
 import { nodeDispatch, nodeListLogFiles, nodeReadLogFile } from "/ui/nodeLayer.js";
@@ -80,15 +82,6 @@ export function openErrors(logTexts) {
 } // end openErrors
 
 
-/* purge: write "Purged: <key>" for each key, so those errors no longer
-   appear, even with Show all. The log lines themselves are kept: a log is
-   history. */
-export async function purge(keys) {
-  if (!keys.length) return;
-  await nodeDispatch("appendErrorLog", { entries: keys.map((k) => ({ where: "Purged", message: k, place: "" })) });
-} // end purge
-
-
 /* acknowledge: write "Acknowledged: <key>" to today's error log. key is the
    error as openErrors gives it, or "where: message" from the error bar. */
 export async function acknowledge(key) {
@@ -116,9 +109,41 @@ export async function readErrorStates() {
 } // end readErrorStates
 
 
-/* readOpenErrors: the errors not yet ticked (for Home's alert). */
+/* readOpenErrors: the errors not yet ticked. */
 export async function readOpenErrors() {
   return (await readErrorStates()).filter((e) => !e.done);
 } // end readOpenErrors
+
+
+/* parseMaintenanceSummary: the problems listed at the top of a manifest check log, which starts
+
+       PROBLEMS: 2
+         patterns/circles: "ghost.js" is listed in manifest.json but the file is missing
+         ...
+       ADDED: 1
+
+   Pure: the log text in, the problem lines out. */
+export function parseMaintenanceSummary(text) {
+  const lines = String(text).split(/\r?\n/);
+  const at = lines.findIndex((l) => /^PROBLEMS: \d+/.test(l));
+  if (at < 0) return [];
+  const problems = [];
+  for (let i = at + 1; i < lines.length && lines[i].startsWith("  "); i++) problems.push(lines[i].trim());
+  return problems;
+} // end parseMaintenanceSummary
+
+
+/* readManifestProblems: the problems in the newest manifest check log (manifestMaintenance_*.txt, written by
+   Rebuild & Validate and at start-up); none without the Node service or a log. */
+export async function readManifestProblems() {
+  try {
+    const files = (await nodeListLogFiles(60)).files || [];
+    const newest = files.find((f) => f.name.startsWith("manifestMaintenance_"));
+    if (!newest) return [];
+    return parseMaintenanceSummary((await nodeReadLogFile(newest.name)).text || "");
+  } catch (err) {
+    return [];
+  }
+} // end readManifestProblems
 
 // end errorChecklist.js

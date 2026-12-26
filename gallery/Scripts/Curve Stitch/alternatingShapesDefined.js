@@ -79,15 +79,7 @@ export const scriptInfo = {
     bSkip:     { widget: "range", label: "Second skip",   min: 1,   max: 60,  step: 1 },
     bSize:     { widget: "range", label: "Second size",   min: 0.1, max: 1.5, step: 0.05 },
     bColor:    { widget: "macro", type: "color", label: "Second colour" },
-    bLine:     { widget: "range", label: "Second line",   min: 0.25, max: 6,  step: 0.25 },
-    reset: {
-      widget: "button", label: "Reset", fullRow: true,
-      action() {
-        /* Make the tips afresh, losing any drags. */
-        this._state.seeded = false;
-        redraw(this);
-      }
-    }
+    bLine:     { widget: "range", label: "Second line",   min: 0.25, max: 6,  step: 0.25 }
   },
 
   // What keepTips remembers: whether tips exist, and the counts and cell

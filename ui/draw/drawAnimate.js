@@ -22,7 +22,7 @@
      < Step, Step >                one frame back or forward (while stopped)
      Use these values              gives the open object the values of the
                                    frame on screen and redraws the main
-                                   display; one undo step (drawUndo.js)
+                                   display; marks the subtab as changed
    It runs once, from From to To, and stops on the last frame; it does not
    repeat. Each frame is drawn in full before it is shown, so a slow
    object just runs slower; no frame is skipped.
@@ -42,7 +42,7 @@ import { resetCanvas }        from "/draw/drawState.js";
 import { makeDrawInstance }   from "/ui/draw/drawInstance.js";
 import { drawActiveTab }      from "/ui/draw/drawRunner.js";
 import { sweepableSettings, asStored } from "/ui/draw/drawSweep.js";
-import { rememberDrawStep }   from "/ui/draw/drawUndo.js";
+import { markTabDirty }       from "/ui/draw/drawNav.js";
 import { overlayManager }     from "/ui/overlay.js";
 import { showElement }        from "/ui/visibility.js";
 import { setting } from "/ui/settings.js";
@@ -209,7 +209,7 @@ export function openAnimatePanel() {
   $("animUse").onclick = () => {
     if (run.index < 0) return;
     stop();
-    rememberDrawStep(tabId, "animate");          // one undo step
+    markTabDirty(tabId);          // using a frame changes the object: mark the subtab's label
     Object.assign(info.parameters, asStored(info, run.frames[run.index]));
     info.onParamChange?.();
     drawActiveTab();                             // the main display, at the new values

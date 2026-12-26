@@ -105,7 +105,7 @@ export async function loadFiguresCategories(catalog = false) {
 
     if (request !== generation || uiState.activeTab !== "figures") return;
     // A figure is showing (coming back to Figures from another tab restarts this load): the list is drawn
-    // when Categories is next shown. Drawing it now would put Recent into the figure's controls (worklist 19).
+    // when Categories is next shown.
     // needsUpdate says it is still owed, or switchToCategories would leave "Loading categories..." showing.
     if (uiState.figures.activeSubtab !== "tab-categories") {
       uiState.figures.needsUpdate = true;
@@ -116,7 +116,7 @@ export async function loadFiguresCategories(catalog = false) {
         "<p style='padding:12px'>No saved figures here. Use Create Figure to start one; a figure kept out of " +
         "Categories is in Catalog.</p>";
     } else {
-      renderCategories("text", categories, catalog ? null : "figures");
+      renderCategories("text", categories);
     }
 
   } catch (e) {

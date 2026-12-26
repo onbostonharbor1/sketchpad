@@ -117,6 +117,6 @@ export function renderDrawCategories() {
     }))
   }));
 
-  renderCategories("text", descriptor, "draw");
+  renderCategories("text", descriptor);
 
 } // end renderDrawCategories
