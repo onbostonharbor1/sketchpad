@@ -9,12 +9,14 @@
     "filename": "mysticRose",
     "path": "mysticRose.js",
     "title": "Mystic Rose (circle)",
-    "status": ""
+    "status": "",
+    "experiment": true
   },
   {
     "filename": "mysticRoseEllipse",
     "path": "mysticRoseEllipse.js",
     "title": "Mystic Rose (ellipse)",
-    "status": ""
+    "status": "",
+    "experiment": true
   }
 ]

@@ -13,6 +13,7 @@
     "Help-Overview",
     "HOUSE_STYLE",
     "NOTE_crossing-welds",
+    "OPEN_ISSUES",
     "PARAMETRICS",
     "registryNames",
     "USER_MANUAL"
@@ -166,7 +167,9 @@
     "21_Testing",
     "22_Working_practices",
     "23_Templates_scaffolds_and_flattening",
-    "24_Variation_and_spacing"
+    "24_Variation_and_spacing",
+    "25_Shapers_and_connectors",
+    "26_Parametrics"
   ],
   "utilities": {
     "Lab": {
