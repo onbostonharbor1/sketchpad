@@ -12,6 +12,12 @@
     "status": ""
   },
   {
+    "filename": "innerStar",
+    "path": "innerStar.js",
+    "title": "Inner Star",
+    "status": ""
+  },
+  {
     "filename": "inverseStar",
     "path": "inverseStar.js",
     "title": "Inverse Star",

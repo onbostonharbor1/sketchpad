@@ -22,6 +22,7 @@ window.drawRegistry = Object.assign(
     circularParabolaMulti: window.drawRegistry_circularParabolaMulti,
     cycloid:            window.drawRegistry_cycloid,
     inEllipse:          window.drawRegistry_inEllipse,
+    innerStar:          window.drawRegistry_innerStar,
     inverseStar:        window.drawRegistry_inverseStar,
     drawLine:           window.drawRegistry_line,
     linkedCircles:      window.drawRegistry_linkedCircles,

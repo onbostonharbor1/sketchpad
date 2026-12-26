@@ -1392,6 +1392,13 @@
   "stable": true,
   "picture": "draw_inEllipse.png"
  },
+ "draw:innerStar": {
+  "lines": 126,
+  "fingerprint": "5eead86814bc2471",
+  "error": "",
+  "stable": true,
+  "picture": "draw_innerStar.png"
+ },
  "draw:inverseStar": {
   "lines": 210,
   "fingerprint": "a1844789c7e78753",
