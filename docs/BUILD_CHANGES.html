@@ -8,6 +8,13 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-26 · main · Build 598</h2>
+<ul>
+<li>Archive is now Archive or Delete (Patterns, Gallery and Utilities caption menus, the Figures Commands button, the template's button in Utilities &gt; Templates). One dialog (<code>ui/archiveDialog.js</code>) asks Archive, Delete or Cancel, in place of the old confirm boxes; Utilities had asked nothing before.</li>
+<li>Delete does the same manifest cleanup as Archive and removes the file instead of moving it (<code>archiveItem</code> takes <code>mode</code>). Archive and Delete both remove the item's thumbnail. Archive Secondary in Draw is unchanged.</li>
+<li>Docs: Tutorial 13.8 and the User manual say Archive or Delete.</li>
+</ul>
+
 <h2>2026-12-26 · main · Build 597</h2>
 <ul>
 <li>Draw: new object Inner Star (Curve Stitch), built like Regular Polygon: one middle handle, the same controls, drawn through <code>drawInnerStar</code> (<code>drawRegistry/curve_stitch/innerStar.js</code>); its thumbnail and regression picture are added.</li>

@@ -439,6 +439,7 @@ function makeRootedPath(manifestDirAbs, entry) {
                   OR "/utilities/<domain>/<cat>/manifest.json",
        filename     : "<full filename including extension>"
                     // examples: "foo.js", "IMG_9649.PNG", "316 - Copy.js"
+       mode         : "archive" (the default) or "delete"
      }
 
    Behavior:
@@ -452,7 +453,10 @@ function makeRootedPath(manifestDirAbs, entry) {
          OR entry.filename      === baseName(filename)
        A file with no entry is archived all the same: since 4 November
        2026 the lists come from the folders and manifests are only notes.
-     - returns archivedAs, the name it has in archive/
+     - mode "delete" removes the file instead of moving it (the manifest is written first, so a failure leaves
+       everything as it was); the manifest cleanup is the same
+     - either way the item's thumbnail, images/thumb_<name>.png, is removed
+     - returns archivedAs, the name it has in archive/ (null for a delete)
 =========================================================== */
 export async function archiveItem(payload) {
 
@@ -460,9 +464,13 @@ export async function archiveItem(payload) {
 
   const manifestPathInput = payload.manifestPath;
   const filename          = payload.filename;
+  const mode              = payload.mode ?? "archive";
 
   if (typeof manifestPathInput !== "string" || manifestPathInput.trim() === "") {
     throw new Error("archiveItem: manifestPath missing");
+  }
+  if (mode !== "archive" && mode !== "delete") {
+    throw new RequestError("archiveItem: mode must be archive or delete, not " + mode);
   }
 
   assertSimpleName(filename, "archiveItem: filename");
@@ -518,26 +526,36 @@ export async function archiveItem(payload) {
 
   const entryRemoved = afterList.length !== before;
 
-  // Now move the file, then write the manifest. If the manifest cannot be
-  // written, put the file back.
-  const archiveDirAbs = path.join(manifestDir, "archive");
-  if (!fs.existsSync(archiveDirAbs)) {
-    fs.mkdirSync(archiveDirAbs, { recursive: true });
-  }
+  let archivedAs = null;
+  if (mode === "delete") {
+    // A deleted file cannot be put back, so the manifest is written first: if that fails, nothing has changed.
+    if (entryRemoved) writeJsonFileSync(manifestAbs, afterList);
+    fs.unlinkSync(srcAbs);
+  } else {
+    // Move the file, then write the manifest. If the manifest cannot be written, put the file back.
+    const archiveDirAbs = path.join(manifestDir, "archive");
+    if (!fs.existsSync(archiveDirAbs)) {
+      fs.mkdirSync(archiveDirAbs, { recursive: true });
+    }
 
-  const archivedAs = freeFileName(archiveDirAbs, filename);
-  const destAbs = path.join(archiveDirAbs, archivedAs);
+    archivedAs = freeFileName(archiveDirAbs, filename);
+    const destAbs = path.join(archiveDirAbs, archivedAs);
 
-  fs.renameSync(srcAbs, destAbs);
+    fs.renameSync(srcAbs, destAbs);
 
-  if (entryRemoved) {
-    try {
-      writeJsonFileSync(manifestAbs, afterList);
-    } catch (writeErr) {
-      fs.renameSync(destAbs, srcAbs);
-      throw writeErr;
+    if (entryRemoved) {
+      try {
+        writeJsonFileSync(manifestAbs, afterList);
+      } catch (writeErr) {
+        fs.renameSync(destAbs, srcAbs);
+        throw writeErr;
+      }
     }
   }
+
+  // The item's thumbnail goes with it, archived or deleted (26 December, Barry).
+  const thumbAbs = path.join(manifestDir, "images", "thumb_" + wantBase + ".png");
+  if (fs.existsSync(thumbAbs)) fs.unlinkSync(thumbAbs);
 
   // Mirror the removal into ./home/manifest.json so the Home tab
   // stays consistent without requiring a full rebuild.
@@ -566,6 +584,7 @@ export async function archiveItem(payload) {
     status: "ok",
     manifestPath: manifestPathInput,
     filename,
+    mode,
     archivedAs
   };
 

@@ -240,6 +240,21 @@
   </form>
 </dialog>
 
+<!-- Archive or Delete (ui/archiveDialog.js): one question for every Archive or Delete menu item (26 December). -->
+<dialog id="archiveDialog" aria-labelledby="archiveDialogTitle">
+  <form id="archiveDialogForm" method="dialog">
+    <strong id="archiveDialogTitle">Archive or Delete</strong>
+    <div id="archiveDialogName"></div>
+    <div id="archiveDialogText">Archive moves the file to the archive folder. Delete removes it for good. Either way its manifest entry and its thumbnail go.</div>
+    <div id="archiveDialogNote"></div>
+    <div id="archiveDialogButtons">
+      <button id="archiveDialogArchive" type="button">Archive</button>
+      <button id="archiveDialogDelete" type="button">Delete</button>
+      <button id="archiveDialogCancel" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- Hover preview of a picture (ui/thumbnailPreview.js) -->
 <figure id="thumbnailPreview" class="thumbnail-preview" style="display: none;">
   <img id="thumbnailPreviewImage" alt="">

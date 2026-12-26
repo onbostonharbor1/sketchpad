@@ -472,7 +472,7 @@
 <li><code>resolveManifestPathAllowed</code> (line 344): DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</li>
 <li><code>walkFindManifests</code> (line 389): every manifest.json under a folder, node_modules skipped.</li>
 <li><code>makeRootedPath</code> (line 413): an entry's file as a path from the project root ("/patterns/circles/circle.js").</li>
-<li><code>archiveItem</code> (line 457): TASK: archiveItem  (GENERIC) Payload: {</li>
+<li><code>archiveItem</code> (line 461): TASK: archiveItem  (GENERIC) Payload: {</li>
 </ul>
 <h2>node/safePaths.mjs</h2>
 <ul>
@@ -550,9 +550,15 @@
 <li><code>writeGalleryPatternPng</code> (line 280): TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into:</li>
 <li><code>writePatternFromDrawRegistry</code> (line 463): TASK: writePatternFromDrawRegistry Payload: {</li>
 </ul>
+<h2>ui/archiveDialog.js</h2>
+<ul>
+<li><code>askArchiveOrDelete</code> (line 26): shows the dialog for the item called name and waits.</li>
+<li><code>finish</code> (line 45): hands the choice to the menu item waiting on the dialog, once, and shuts the dialog.</li>
+<li><code>wireDialog</code> (line 55): the three buttons and Escape, wired once.</li>
+</ul>
 <h2>ui/archiveItem.js</h2>
 <ul>
-<li><code>archiveItem</code> (line 30): Canonical call: await archiveItem({ payload: { manifestPath, filename },</li>
+<li><code>archiveItem</code> (line 31): Canonical call: await archiveItem({ payload: { manifestPath, filename, mode },   // mode: "archive" (default) or "delete"</li>
 </ul>
 <h2>ui/canvasLayerManager.js</h2>
 <ul>
@@ -1397,22 +1403,22 @@
 </ul>
 <h2>ui/figures/figuresSave.js</h2>
 <ul>
-<li><code>saveFigureTab</code> (line 77): Save.</li>
-<li><code>libraryOf</code> (line 92): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".</li>
-<li><code>saveFigureTo</code> (line 100): one save into a library, asking before a file of that name is replaced.</li>
-<li><code>saveFigureAs</code> (line 111): Asks for a category and a name (the Save As dialog), then saves.</li>
-<li><code>templateCategories</code> (line 135): the template catalog's categories (folders), for the Save As list.</li>
-<li><code>storeRectanglePairs</code> (line 155): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.</li>
-<li><code>openEditorOf</code> (line 165): the id of an editor, other than exceptTabId, that has the file root/category/name open, or null.</li>
-<li><code>sendSave</code> (line 178): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.</li>
-<li><code>writeFigureThumbnail</code> (line 269): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.</li>
-<li><code>openSavedFigure</code> (line 307): Opens a saved figure for editing.</li>
-<li><code>openSavedFigureNow</code> (line 326): Reads the file, makes a new figure subtab for it and rebuilds the live objects.</li>
-<li><code>ensureFigureThumbnail</code> (line 403): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...</li>
-<li><code>isSavedFigure</code> (line 420): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).</li>
-<li><code>copyFigureTab</code> (line 432): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...</li>
-<li><code>resetFigureTab</code> (line 468): Throws away the changes since the last save: reads the saved file again and replaces the figure the way Open does (item 128): the file is prepared (prepareFi...</li>
-<li><code>archiveFigureTab</code> (line 525): Moves the saved file to figures/&lt;category&gt;/archive/ and drops its manifest entry (the same service call the other tabs use).</li>
+<li><code>saveFigureTab</code> (line 78): Save.</li>
+<li><code>libraryOf</code> (line 93): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".</li>
+<li><code>saveFigureTo</code> (line 101): one save into a library, asking before a file of that name is replaced.</li>
+<li><code>saveFigureAs</code> (line 112): Asks for a category and a name (the Save As dialog), then saves.</li>
+<li><code>templateCategories</code> (line 136): the template catalog's categories (folders), for the Save As list.</li>
+<li><code>storeRectanglePairs</code> (line 156): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.</li>
+<li><code>openEditorOf</code> (line 166): the id of an editor, other than exceptTabId, that has the file root/category/name open, or null.</li>
+<li><code>sendSave</code> (line 179): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.</li>
+<li><code>writeFigureThumbnail</code> (line 270): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.</li>
+<li><code>openSavedFigure</code> (line 308): Opens a saved figure for editing.</li>
+<li><code>openSavedFigureNow</code> (line 327): Reads the file, makes a new figure subtab for it and rebuilds the live objects.</li>
+<li><code>ensureFigureThumbnail</code> (line 404): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...</li>
+<li><code>isSavedFigure</code> (line 421): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).</li>
+<li><code>copyFigureTab</code> (line 433): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...</li>
+<li><code>resetFigureTab</code> (line 469): Throws away the changes since the last save: reads the saved file again and replaces the figure the way Open does (item 128): the file is prepared (prepareFi...</li>
+<li><code>archiveFigureTab</code> (line 526): Archives or deletes the saved file, as asked (askArchiveOrDelete): archive moves it to figures/&lt;category&gt;/archive/; either way its manifest entry and thumbna...</li>
 </ul>
 <h2>ui/figures/figuresState.js</h2>
 <ul>
@@ -1428,15 +1434,15 @@
 </ul>
 <h2>ui/gallery/galleryActions.js</h2>
 <ul>
-<li><code>editGalleryManifestItem</code> (line 27): opens Edit Manifest for the item shown (title, status).</li>
-<li><code>archiveGalleryItem</code> (line 58): moves the item shown to its archive folder, after asking.</li>
-<li><code>refreshGalleryFromManifestEdit</code> (line 100): forgets the Gallery and Home lists and reads them again, after an edit.</li>
+<li><code>editGalleryManifestItem</code> (line 28): opens Edit Manifest for the item shown (title, status).</li>
+<li><code>archiveGalleryItem</code> (line 59): archives or deletes the item shown, as asked.</li>
+<li><code>refreshGalleryFromManifestEdit</code> (line 102): forgets the Gallery and Home lists and reads them again, after an edit.</li>
 </ul>
 <h2>ui/gallery/galleryCommands.js</h2>
 <ul>
 <li><code>wireGalleryCommandsButton</code> (line 40): the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</li>
 <li><code>setGalleryCaption</code> (line 58): the caption for the item shown: its category and title, Prev and Next, and the menu.</li>
-<li><code>getGalleryCaptionMenuItems</code> (line 144): the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive ...).</li>
+<li><code>getGalleryCaptionMenuItems</code> (line 144): the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</li>
 </ul>
 <h2>ui/gallery/galleryNav.js</h2>
 <ul>
@@ -1631,7 +1637,7 @@
 <li><code>makeOpenInVsCodeItem</code> (line 76): Returns an Open in VS Code menu item: the object's own source file opens in VS Code (the openInEditor request of the Node service, the same one the Notes pop...</li>
 <li><code>makeScriptHistoryItem</code> (line 102): Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js).</li>
 <li><code>makeEditManifestItem</code> (line 126): Returns an Edit Manifest menu item.</li>
-<li><code>makeArchiveItem</code> (line 145): Returns an Archive menu item.</li>
+<li><code>makeArchiveItem</code> (line 145): Returns the "Archive or Delete" menu item (26 December).</li>
 <li><code>makeNotesItem</code> (line 169): Returns a Notes menu item for a source file.</li>
 </ul>
 <h2>ui/menuManager.js</h2>
@@ -1720,14 +1726,14 @@
 </ul>
 <h2>ui/patterns/patternsActions.js</h2>
 <ul>
-<li><code>archivePatternsItem</code> (line 25): moves the pattern shown to its archive folder, after asking, and shows the next one.</li>
-<li><code>editPatternsManifestItem</code> (line 86): opens Edit Manifest for the pattern shown (title, status).</li>
+<li><code>archivePatternsItem</code> (line 26): archives or deletes the pattern shown, as asked, and shows the next one.</li>
+<li><code>editPatternsManifestItem</code> (line 87): opens Edit Manifest for the pattern shown (title, status).</li>
 </ul>
 <h2>ui/patterns/patternsCommands.js</h2>
 <ul>
 <li><code>wirePatternsCommandsButton</code> (line 36): the Commands button opens the Patterns Commands panel (setCommandsPanel in commandsButton.js).</li>
 <li><code>setPatternsCaption</code> (line 56): Title rule: "{category}: {title}"</li>
-<li><code>getPatternsCaptionMenuItems</code> (line 105): the caption menu for a pattern (Help, Open in VS Code, Script history, Edit Manifest, Archive ...).</li>
+<li><code>getPatternsCaptionMenuItems</code> (line 105): the caption menu for a pattern (Help, Open in VS Code, Script history, Edit Manifest, Archive or Delete ...).</li>
 </ul>
 <h2>ui/patterns/patternsDisplay.js</h2>
 <ul>
@@ -1935,16 +1941,16 @@
 </ul>
 <h2>ui/utilities/utilitiesActions.js</h2>
 <ul>
-<li><code>editUtilitiesManifestItem</code> (line 21): opens Edit Manifest for the utility shown (title, status).</li>
-<li><code>archiveUtilitiesItem</code> (line 53): moves the utility shown to its archive folder, after asking.</li>
+<li><code>editUtilitiesManifestItem</code> (line 22): opens Edit Manifest for the utility shown (title, status).</li>
+<li><code>archiveUtilitiesItem</code> (line 54): archives or deletes the utility shown, as asked.</li>
 </ul>
 <h2>ui/utilities/utilitiesArtifacts.js</h2>
 <ul>
-<li><code>showArtifactList</code> (line 48): a card of the built-in artifacts, a picture each, and the catalog cards.</li>
-<li><code>showArtifact</code> (line 77): one artifact on the canvas, with its controls and handles.</li>
-<li><code>editArtifact</code> (line 126): opens a built-in artifact in Figures as a new figure holding it as its layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).</li>
-<li><code>showCatalogTemplate</code> (line 141): One template of the catalog: its picture, and Edit and Archive.</li>
-<li><code>editCatalogTemplate</code> (line 171): opens the template for editing in a subtab of Utilities, with the editing of a Figures tab (Build 528, item 43; the editor host is figureHost.js), and a note...</li>
+<li><code>showArtifactList</code> (line 49): a card of the built-in artifacts, a picture each, and the catalog cards.</li>
+<li><code>showArtifact</code> (line 78): one artifact on the canvas, with its controls and handles.</li>
+<li><code>editArtifact</code> (line 127): opens a built-in artifact in Figures as a new figure holding it as its layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).</li>
+<li><code>showCatalogTemplate</code> (line 142): One template of the catalog: its picture, and Edit and Archive or Delete.</li>
+<li><code>editCatalogTemplate</code> (line 173): opens the template for editing in a subtab of Utilities, with the editing of a Figures tab (Build 528, item 43; the editor host is figureHost.js), and a note...</li>
 </ul>
 <h2>ui/utilities/utilitiesCommands.js</h2>
 <ul>
@@ -1952,7 +1958,7 @@
 <li><code>wireRemoveMissing</code> (line 68): the Remove missing manifest entries button.</li>
 <li><code>wireTimings</code> (line 85): the Record timings box and its two buttons.</li>
 <li><code>setUtilitiesCaption</code> (line 102): the caption for the utility shown: its category and title, and the menu.</li>
-<li><code>getUtilitiesCaptionMenuItems</code> (line 148): the caption menu for a utility (Help, Open in VS Code, Edit Manifest, Archive ...).</li>
+<li><code>getUtilitiesCaptionMenuItems</code> (line 148): the caption menu for a utility (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</li>
 </ul>
 <h2>ui/utilities/utilitiesDisplay.js</h2>
 <ul>

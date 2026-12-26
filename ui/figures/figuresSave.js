@@ -41,7 +41,7 @@
      isSavedFigure(tabState)        true when the file exists (saved or opened)
      copyFigureTab(tabId)
      resetFigureTab(tabId)          back to the last saved version
-     archiveFigureTab(tabId)        move the saved file to archive/
+     archiveFigureTab(tabId)        archive or delete the saved file
      libraryOf(tabState)            "figures" or "templates" (TP10)
      saveFigureTo(tabId, root, category, name)   one save into a library
    ============================================================ */
@@ -61,6 +61,7 @@ import { redrawFigure }     from "./figureDraw.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { THUMB_FILE_SIZE, figureThumb } from "/ui/thumbnailSettings.js";
 import { archiveItem }               from "/ui/archiveItem.js";
+import { askArchiveOrDelete }         from "/ui/archiveDialog.js";
 import { rebuildAllManifests }       from "/ui/rebuildSync.js";
 import { setting } from "/ui/settings.js";
 import { manifest } from "/ui/manifest.js";
@@ -518,9 +519,9 @@ export async function resetFigureTab(tabId) {
 
 /* ------------------------------------------------------------
    archiveFigureTab(tabId)
-   Moves the saved file to figures/<category>/archive/ and drops its
-   manifest entry (the same service call the other tabs use). The
-   figure's tab then closes (13 December). Asks first.
+   Archives or deletes the saved file, as asked (askArchiveOrDelete): archive moves it to
+   figures/<category>/archive/; either way its manifest entry and thumbnail go (the same
+   service call the other tabs use). The figure's tab then closes (13 December).
    ------------------------------------------------------------ */
 export async function archiveFigureTab(tabId) {
 
@@ -532,8 +533,9 @@ export async function archiveFigureTab(tabId) {
   // 13 December (Barry: "the tab for the archived function is removed"): the tab closes with the archive.
   // Any edits since the last save are named in the question, since they go with the tab.
   const unsaved = hasUnsavedChanges(tabState);
-  const note = unsaved ? " Its edits since the last save will be lost." : "";
-  if (!window.confirm("Move the saved file of \"" + figure.name + "\" to the archive folder and close its tab?" + note)) return false;
+  const note = "The tab closes." + (unsaved ? " Its edits since the last save will be lost." : "");
+  const choice = await askArchiveOrDelete({ name: figure.name, note });
+  if (!choice) return false;
 
   // The figure as it was when the question was answered. The move takes a moment, and the tab can be edited or
   // closed meanwhile (item 123): the tab is closed afterwards only if it is the same tab and still unchanged.
@@ -541,11 +543,11 @@ export async function archiveFigureTab(tabId) {
 
   try {
     await archiveItem({
-      payload:   { manifestPath: "/" + libraryOf(tabState) + "/" + figure.category + "/manifest.json", filename: figure.name + ".json" },
+      payload:   { manifestPath: "/" + libraryOf(tabState) + "/" + figure.category + "/manifest.json", filename: figure.name + ".json", mode: choice },
       showAlert: true
     });
   } catch (err) {
-    showNotice("Not archived.\n\n" + err.message);
+    showNotice("Not done.\n\n" + err.message);
     return false;
   }
 
@@ -553,7 +555,7 @@ export async function archiveFigureTab(tabId) {
   if (uiState.figures.tabs[tabId] !== tabState) return true;     // the tab was closed while the file moved: nothing to close
   delete tabState.savedSnapshot;                   // no file now
   if (snapshotOfFigure(rootFigureOf(tabState)) !== askedAbout) {
-    showNotice("\"" + figure.name + "\" is archived. Its tab stays open because the figure was changed while the file moved.");
+    showNotice("\"" + figure.name + "\" is " + (choice === "delete" ? "deleted" : "archived") + ". Its tab stays open because the figure was changed while the file moved.");
     return true;
   }
   // figuresNav.js closes the tab (forced: the question above already asked about unsaved edits).

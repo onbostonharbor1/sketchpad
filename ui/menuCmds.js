@@ -4,7 +4,7 @@
     ------------------------------------------------------------
     Purpose:
       - Build the menu items every tab's caption and Commands menus
-        share: Help, Open in VS Code, Edit Manifest, Archive,
+        share: Help, Open in VS Code, Edit Manifest, Archive or Delete,
         Notes. Each factory takes a handler from the tab.
       - This file knows nothing about tabs.
 
@@ -136,17 +136,17 @@ export function makeEditManifestItem(handler, disabled = false) {
 /* ------------------------------------------------------------
    makeArchiveItem(handler)
    ------------------------------------------------------------
-   Returns an Archive menu item.
-     • Always enabled — handler shows its own confirm dialog.
+   Returns the "Archive or Delete" menu item (26 December).
+     • Always enabled — handler asks which, with askArchiveOrDelete (ui/archiveDialog.js).
 
    Arguments:
      handler — async fn() — tab-specific archive + navigation
    ------------------------------------------------------------ */
 export function makeArchiveItem(handler) {
   return {
-    label:    "Archive",
+    label:    "Archive or Delete",
     disabled: false,
-    tooltip:  "Move this item to the archive folder",
+    tooltip:  "Move this item to the archive folder, or delete it",
     onClick:  async () => { await handler(); }
   };
 } // end makeArchiveItem

@@ -13,6 +13,7 @@
 
 import { manifest } from "/ui/manifest.js";
 import { archiveItem } from "/ui/archiveItem.js";
+import { askArchiveOrDelete } from "/ui/archiveDialog.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { uiState } from "/ui/uiState.js";
 
@@ -21,11 +22,11 @@ import { uiState } from "/ui/uiState.js";
 /* ============================================================
    archivePatternsItem(info)
    ============================================================ */
-/* archivePatternsItem: moves the pattern shown to its archive folder, after asking, and shows the next one. */
+/* archivePatternsItem: archives or deletes the pattern shown, as asked, and shows the next one. */
 export async function archivePatternsItem(info) {
 
-  const confirm = window.confirm(`Archive "${info.title || info.filename}"?`);
-  if (!confirm) return;
+  const choice = await askArchiveOrDelete({ name: info.title || info.filename });
+  if (!choice) return;
 
   const category     = info.category;
   const currentIndex = uiState.patterns.activeItem;
@@ -42,7 +43,7 @@ export async function archivePatternsItem(info) {
   }
 
   await archiveItem({
-    payload:   { manifestPath: info.manifestPath, filename: info.filename },
+    payload:   { manifestPath: info.manifestPath, filename: info.filename, mode: choice },
     showAlert: false
   });
 

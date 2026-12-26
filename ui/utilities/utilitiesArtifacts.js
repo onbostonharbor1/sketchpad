@@ -39,6 +39,7 @@ import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager
 import { resetCanvas }           from "/draw/drawState.js";
 import { loadTemplateCatalog }   from "/ui/figures/figureTemplateCatalog.js";
 import { archiveItem }           from "/ui/archiveItem.js";
+import { askArchiveOrDelete }     from "/ui/archiveDialog.js";
 import { manifest }              from "/ui/manifest.js";
 
 
@@ -136,7 +137,7 @@ async function editArtifact(key) {
 
 /* ------------------------------------------------------------
    showCatalogTemplate(category, path, title)
-   One template of the catalog: its picture, and Edit and Archive.
+   One template of the catalog: its picture, and Edit and Archive or Delete.
    ------------------------------------------------------------ */
 export function showCatalogTemplate(category, path, title) {
   const textDiv = document.getElementById("text");
@@ -146,18 +147,19 @@ export function showCatalogTemplate(category, path, title) {
     "<p><b>" + title + "</b> (" + category + ")</p>" +
     "<p><img src='/templates/" + category + "/images/thumb_" + name + ".png' style='max-width:200px;border:1px solid #ccc' alt=''></p>" +
     "<p><button type='button' class='cmdButton' id='templateEdit'>Edit</button> " +
-    "<button type='button' class='cmdButton' id='templateArchive'>Archive</button></p>" +
+    "<button type='button' class='cmdButton' id='templateArchive'>Archive or Delete</button></p>" +
     "<p style='color:#666'>Edit opens the template here, in a subtab of Utilities, with the editing of Figures. Figures that already hold a " +
     "copy keep their copy; Save As makes a variant. In a figure, Template... &gt; Templates inserts it. " +
     "<a href='#' id='artifactsBack'>Back to the templates</a></p>";
   document.getElementById("artifactsBack").onclick = (e) => { e.preventDefault(); showArtifactList(); };
   document.getElementById("templateEdit").onclick = () => editCatalogTemplate(category, path);
   document.getElementById("templateArchive").onclick = async () => {
-    if (!window.confirm("Move the template \"" + title + "\" to the archive folder? Figures that hold a copy keep it.")) return;
+    const choice = await askArchiveOrDelete({ name: title, note: "Figures that hold a copy of the template keep it." });
+    if (!choice) return;
     try {
-      await archiveItem({ payload: { manifestPath: "/templates/" + category + "/manifest.json", filename: path }, showAlert: true });
+      await archiveItem({ payload: { manifestPath: "/templates/" + category + "/manifest.json", filename: path, mode: choice }, showAlert: true });
     } catch (err) {
-      showNotice("Not archived.\n\n" + err.message);
+      showNotice("Not done.\n\n" + err.message);
       return;
     }
     manifest.clearCache();

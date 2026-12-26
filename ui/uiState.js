@@ -44,6 +44,10 @@ export const uiState = window.uiState ?? {
   // show, and whether the page's presses and keys that hide it are wired.
   thumbnailPreview: { timer: null, wired: false },
 
+  // The Archive or Delete dialog (ui/archiveDialog.js, 26 December): whether it is wired, and the function that
+  // hands the choice back to the menu item that opened it (null when it is shut).
+  archiveDialog: { wired: false, answer: null },
+
   // The value each slider showed when an object's controls were first built, kept by the object's
   // params (a WeakMap: an object no longer in use is let go). Double-click resets to it when the
   // control has no default (ui/controls/widgets/rangeWidget.js, Build 503).

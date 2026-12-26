@@ -12,7 +12,7 @@
      * Does NOT render lists or items: galleryNav.js, galleryResults.js.
 
    Caption menu, top to bottom: Help, Open in VS Code, Script history,
-   Notes, Edit Manifest, Archive.
+   Notes, Edit Manifest, Archive or Delete.
 
    Exports:
      wireGalleryCommandsButton()
@@ -140,7 +140,7 @@ export function setGalleryCaption(domain, categoryLabel) {
 /* ============================================================
    getGalleryCaptionMenuItems(info)
    ============================================================ */
-/* getGalleryCaptionMenuItems: the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive ...). */
+/* getGalleryCaptionMenuItems: the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...). */
 export async function getGalleryCaptionMenuItems(info) {
 
   if (!info) throw new Error("getGalleryCaptionMenuItems: info missing");

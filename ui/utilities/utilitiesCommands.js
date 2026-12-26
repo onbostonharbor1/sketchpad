@@ -144,7 +144,7 @@ export function setUtilitiesCaption({ title, path, subtab, category, manifestPat
 /* ============================================================
    getUtilitiesCaptionMenuItems(info)
    ============================================================ */
-/* getUtilitiesCaptionMenuItems: the caption menu for a utility (Help, Open in VS Code, Edit Manifest, Archive ...). */
+/* getUtilitiesCaptionMenuItems: the caption menu for a utility (Help, Open in VS Code, Edit Manifest, Archive or Delete ...). */
 export async function getUtilitiesCaptionMenuItems(info) {
 
   if (!info) throw new Error("getUtilitiesCaptionMenuItems: info missing");

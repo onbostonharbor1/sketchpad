@@ -1357,10 +1357,11 @@ if (resetRes.before.layers !== 3 || !resetRes.before.unsaved || !resetRes.ok || 
 
 // Archive: sends the service call with the manifest and file name; the figure stays open, unsaved.
 sentSave = null;
-dialogs.length = 0; answers = ["yes", "yes"];            // the question, then the "Archived" notice
+dialogs.length = 0; answers = ["yes"];                   // the "Archived" notice; the question is the Archive or Delete dialog (26 December)
 const archived = await page.evaluate(async () => {
   const m = await import("/ui/figures/figuresSave.js");
   const id = uiState.figures.activeSubtab;
+  setTimeout(() => document.getElementById("archiveDialogArchive").click(), 100);   // answer: Archive
   const ok = await m.archiveFigureTab(id);
   // The tab closes on a "figure-close" event, which is handled a moment after the call returns (Build 528).
   for (let i = 0; i < 50 && uiState.figures.tabs[id]; i++) await new Promise((r) => setTimeout(r, 20));

@@ -11,6 +11,7 @@
    ============================================================ */
 
 import { archiveItem } from "/ui/archiveItem.js";
+import { askArchiveOrDelete } from "/ui/archiveDialog.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 
 
@@ -49,15 +50,18 @@ export async function editUtilitiesManifestItem(info) {
 /* ============================================================
    archiveUtilitiesItem(info)
    ============================================================ */
-/* archiveUtilitiesItem: moves the utility shown to its archive folder, after asking. */
+/* archiveUtilitiesItem: archives or deletes the utility shown, as asked. */
 export async function archiveUtilitiesItem(info) {
 
   if (!info)              throw new Error("archiveUtilitiesItem: info missing");
   if (!info.manifestPath) throw new Error("archiveUtilitiesItem: manifestPath missing");
   if (!info.filename)     throw new Error("archiveUtilitiesItem: filename missing");
 
+  const choice = await askArchiveOrDelete({ name: info.title || info.filename });
+  if (!choice) return;
+
   await archiveItem({
-    payload:   { manifestPath: info.manifestPath, filename: info.filename },
+    payload:   { manifestPath: info.manifestPath, filename: info.filename, mode: choice },
     showAlert: true,
     onSuccess: async () => {
       const { refreshUtilitiesFromManifestEdit } = await import("/ui/utilities/utilities.js");

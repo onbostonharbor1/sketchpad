@@ -114,7 +114,7 @@ export function wireFiguresCommandsButton() {
 
 
 /* figuresPanelHtml: the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template... and Add to Catalog (or Remove from Catalog); then the Editing
-   settings; Archive last. The buttons follow the open figure. */
+   settings; Archive or Delete last. The buttons follow the open figure. */
 function figuresPanelHtml() {
   const ts0 = uiState.figures.tabs[uiState.figures.activeSubtab];
   const hasFigure = !!(ts0 && ts0.figure);
@@ -134,7 +134,7 @@ function figuresPanelHtml() {
     '<div class="buttonSeparator"></div>' +
     editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
-    button("figArchive", "Archive", !saved, "Moves the saved file to the archive folder and closes the figure's tab. Edits since the last save are lost.");
+    button("figArchive", "Archive or Delete", !saved, "Asks whether to move the saved file to the archive folder or delete it, then closes the figure's tab. Edits since the last save are lost.");
 } // end figuresPanelHtml
 
 

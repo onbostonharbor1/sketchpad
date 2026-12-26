@@ -91,11 +91,11 @@ which writes the manifest, then the complete rebuild runs so every list and Home
 <div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Edit a status and watch Home.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Find how the dialog knows which entry to edit (the match field).</p></div>
 
-<h2>13.8 Archive</h2>
-<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/archiveItem.js; node/manifestRequests.mjs (<code>archiveItem</code>).</p></div>
-<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>Archive moves the item's file into the category's archive folder and takes it out of the manifest, then the lists are
+<h2>13.8 Archive or Delete</h2>
+<div class="tut-part"><p class="tut-label"><b>Read</b></p><p>ui/archiveDialog.js; ui/archiveItem.js; node/manifestRequests.mjs (<code>archiveItem</code>).</p></div>
+<div class="tut-part"><p class="tut-label"><b>What happens</b></p><p>The menu item asks which (a dialog with Archive, Delete and Cancel). Archive moves the item's file into the category's archive folder; Delete removes it. Either way the item's manifest entry and its thumbnail go, then the lists are
 read again. Archive folders are skipped by the index, so the item leaves its list.</p></div>
-<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Archive a test item and find it in the archive folder.</p></div>
+<div class="tut-part"><p class="tut-label"><b>Watch it</b></p><p>Archive a test item and find it in the archive folder; delete another and see that it is gone.</p></div>
 <div class="tut-part"><p class="tut-label"><b>Try</b></p><p>Read <code>archiveItem</code> and find the path safety check.</p></div>
 
 <h2>13.9 Rebuild and Validate</h2>

@@ -12,7 +12,7 @@
      * Does NOT render patterns or navigate: patternsDisplay.js.
 
    Caption menu, top to bottom: Help, Open in VS Code, Script history,
-   Notes, Edit Manifest, Archive.
+   Notes, Edit Manifest, Archive or Delete.
 
    Exports:
      wirePatternsCommandsButton()
@@ -101,7 +101,7 @@ export function setPatternsCaption(category, item, helpKey) {
    getPatternsCaptionMenuItems(info)
    ============================================================ */
 /* getPatternsCaptionMenuItems: the caption menu for a pattern (Help, Open in VS Code, Script history, Edit
-   Manifest, Archive ...). */
+   Manifest, Archive or Delete ...). */
 export async function getPatternsCaptionMenuItems(info) {
   if (!info) throw new Error("getPatternsCaptionMenuItems: info missing");
 

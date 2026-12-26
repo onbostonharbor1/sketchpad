@@ -13,6 +13,7 @@
    ============================================================ */
 
 import { manifest } from "/ui/manifest.js";
+import { askArchiveOrDelete } from "/ui/archiveDialog.js";
 import { openEditManifestDialog } from "/ui/editManifestDialog.js";
 import { normalizeGalleryEntryPath } from "./galleryResults.js";
 import { uiState } from "/ui/uiState.js";
@@ -54,15 +55,16 @@ export async function editGalleryManifestItem(info) {
 /* ============================================================
    archiveGalleryItem(info)
    ============================================================ */
-/* archiveGalleryItem: moves the item shown to its archive folder, after asking. */
+/* archiveGalleryItem: archives or deletes the item shown, as asked. */
 export async function archiveGalleryItem(info) {
 
-  if (!window.confirm(`Archive "${info.title || info.filename}"?`)) return;
+  const choice = await askArchiveOrDelete({ name: info.title || info.filename });
+  if (!choice) return;
 
   const { archiveItem } = await import("/ui/archiveItem.js");
 
   const result = await archiveItem({
-    payload:   { manifestPath: info.manifestPath, filename: info.filename },
+    payload:   { manifestPath: info.manifestPath, filename: info.filename, mode: choice },
     showAlert: false
   });
 

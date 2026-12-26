@@ -697,6 +697,29 @@ body {
   gap: 8px;
 }
 
+/* ---- Archive or Delete (ui/archiveDialog.js) ---- */
+#archiveDialog {
+  width: min(420px, 92vw);
+  border: 1px solid #abb8c4;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+#archiveDialogForm {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+#archiveDialogName { font-weight: bold; overflow-wrap: anywhere; }
+#archiveDialogText,
+#archiveDialogNote { font-size: 13px; }
+#archiveDialogNote { color: #7a1612; }
+#archiveDialogNote:empty { display: none; }
+#archiveDialogButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 /* ---- Layer strip with names (ui/figures/figureLayerPanel.js, 20 December) ----
    Names show beside the numbers unless switched off by the key at the top;
    each row then ends in four small marks: shown, sealed, locked, in the image. */
