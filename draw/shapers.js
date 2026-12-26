@@ -55,6 +55,9 @@
 
 const RAD = Math.PI / 180;
 
+/* toRadians: degrees to radians. */
+export const toRadians = (deg) => deg * RAD;
+
 
 /* moved: a copy of point p at (x, y). Everything else p carries (its class,
    a z value, a name) is kept. Every shaper makes its points with this. */

@@ -2,10 +2,11 @@
    ============================================================
    The curve library and the shape palette: points on each curve or shape
    ============================================================
-   Each function gives the points of one closed curve or shape, centred on
-   c, sized by r (roughly its radius in pixels), n points in all, evenly
-   spaced in the curve's own parameter. They only compute points: no
-   drawing, no state. The registry objects in drawRegistry/ (made by
+   Each curve is defined by its equations and sampled by curvePoints(). Each
+   ...Points function gives the points of one curve or shape, centred on c,
+   sized by r (roughly its radius in pixels), n points in all. A curve's
+   points are evenly spaced in its own parameter, a shape's by distance.
+   They only compute points: no drawing, no state. The registry objects in drawRegistry/ (made by
    draw/ringShared.js) stitch these points with the connectors in
    draw/connectors.js.
 
@@ -14,6 +15,7 @@
    thin star).
 
    FUNCTIONS (alphabetical)
+     curvePoints(curve, c, r, n, s)       n points of a curve given by its equations
      astroidPoints(c, r, n)               a four-cusped star (hypocycloid of 4)
      cardioidPoints(c, r, n)              a heart shape (epicycloid of 1)
      ellipsePoints(c, r, n, s)            an ellipse; s.ratio is height / width
@@ -28,111 +30,123 @@
      superellipsePoints(c, r, n, s)       |x|^p + |y|^p = 1: s.power (2 a circle, 4 a squircle, below 1 a star)
    ============================================================ */
 
+import { createNodes } from "./createNodes.js";
+
 const TAU = 2 * Math.PI;
 const RAD = Math.PI / 180;
 
 
-/* ring: n points, point i at parameter t = i/n of a full turn, from a
-   function giving the point (as a fraction of r) for an angle t. The
-   helper every closed curve below uses. */
-function ring(c, r, n, f) {
-  const count = Math.max(3, Math.round(n));
+/* A curve is defined by its equations, on a circle of radius 1: x(t, s) and y(t, s), or r(t, s) for a polar
+   one, s being the object's settings. turns(s): how many full turns t runs through (1 if not given).
+   open: the curve does not come back to its start. */
+
+/* curvePoints: n points of a curve, centred on c and sized by size, evenly spaced in t. The one sampler
+   every curve goes through, and the one place a radius becomes x and y. */
+export function curvePoints(curve, c, size, n, s = {}) {
+  const count = Math.max(curve.open ? 2 : 3, Math.round(n));
+  const pieces = curve.open ? count - 1 : count;          // an open curve has a point on each end
+  const turns = curve.turns ? curve.turns(s) : 1;
   const out = [];
   for (let i = 0; i < count; i++) {
-    const [x, y] = f(TAU * i / count);
-    out.push({ x: c.x + r * x, y: c.y + r * y });
+    const t = TAU * i / pieces * turns;
+    const radius = curve.r ? curve.r(t, s) : null;
+    const x = curve.r ? radius * Math.cos(t) : curve.x(t, s);
+    const y = curve.r ? radius * Math.sin(t) : curve.y(t, s);
+    out.push({ x: c.x + size * x, y: c.y + size * y });
   }
   return out;
-} // end ring
+} // end curvePoints
 
 
-/* rosePoints: the rose curve r = cos(k t). k odd gives k petals, k even
-   2k petals; the curve is traced once over a full turn (twice for odd k,
-   which lays the same petals again). */
-export function rosePoints(c, r, n, s = {}) {
-  const k = Number(s.k ?? 5);
-  return ring(c, r, n, (t) => { const m = Math.cos(k * t); return [m * Math.cos(t), m * Math.sin(t)]; });
-} // end rosePoints
+/* rose: r = cos(k t). k odd gives k petals, k even 2k petals. */
+export const rose = {
+  r: (t, s) => Math.cos(Number(s.k ?? 5) * t)
+};
+
+/* lissajous: x = sin(a t + phase), y = sin(b t). Small whole numbers for a and b give the familiar figures
+   (3 and 2 a pretzel). */
+export const lissajous = {
+  x: (t, s) => Math.sin(Number(s.a ?? 3) * t + Number(s.phase ?? 90) * RAD),
+  y: (t, s) => Math.sin(Number(s.b ?? 2) * t)
+};
+
+/* epicycloid: a point on a small circle rolling round the outside of a big one; lobes is how many cusps.
+   Scaled so the curve reaches radius 1. */
+export const epicycloid = {
+  x: (t, s) => { const k = Number(s.lobes ?? 3); return ((k + 1) * Math.cos(t) - Math.cos((k + 1) * t)) / (k + 2); },
+  y: (t, s) => { const k = Number(s.lobes ?? 3); return ((k + 1) * Math.sin(t) - Math.sin((k + 1) * t)) / (k + 2); }
+};
+
+/* hypocycloid: a small circle rolling round the inside of a big one; cusps is how many points the star has
+   (3 a deltoid, 4 an astroid). */
+export const hypocycloid = {
+  x: (t, s) => { const k = Number(s.cusps ?? 3); return ((k - 1) * Math.cos(t) + Math.cos((k - 1) * t)) / Math.max(1, k); },
+  y: (t, s) => { const k = Number(s.cusps ?? 3); return ((k - 1) * Math.sin(t) - Math.sin((k - 1) * t)) / Math.max(1, k); }
+};
+
+/* astroid: the four-cusped star, x = cos^3 t, y = sin^3 t. */
+export const astroid = {
+  x: (t) => Math.cos(t) ** 3,
+  y: (t) => Math.sin(t) ** 3
+};
+
+/* cardioid: the heart, r = (1 + cos t) / 2: its cusp at the centre, reaching radius 1 to the right. */
+export const cardioid = {
+  r: (t) => (1 + Math.cos(t)) / 2
+};
+
+/* limacon: r = (1 + loop cos t) / (1 + loop). loop 1 is the cardioid, above 1 an inner loop appears, below 1
+   a dimpled oval. */
+export const limacon = {
+  r: (t, s) => { const loop = Number(s.loop ?? 1.5); return (1 + loop * Math.cos(t)) / (1 + Math.abs(loop)); }
+};
+
+/* superellipse: |x|^p + |y|^p = 1. power 2 is a circle, 4 a squircle, 1 a diamond, below 1 a star with
+   curved sides. */
+const signedPower = (v, s) => Math.sign(v) * Math.abs(v) ** (2 / Math.max(0.05, Number(s.power ?? 4)));
+export const superellipse = {
+  x: (t, s) => signedPower(Math.cos(t), s),
+  y: (t, s) => signedPower(Math.sin(t), s)
+};
+
+/* archimedeanSpiral: from the centre out to radius 1 in turns turns. Not closed. */
+export const archimedeanSpiral = {
+  r: (t, s) => t / (TAU * Number(s.turns ?? 3)),
+  turns: (s) => Number(s.turns ?? 3),
+  open: true
+};
 
 
-/* lissajousPoints: x = sin(a t + phase), y = sin(b t). Small whole numbers
-   for a and b give the familiar figures (3 and 2 a pretzel). */
-export function lissajousPoints(c, r, n, s = {}) {
-  const a = Number(s.a ?? 3), b = Number(s.b ?? 2), ph = Number(s.phase ?? 90) * RAD;
-  return ring(c, r, n, (t) => [Math.sin(a * t + ph), Math.sin(b * t)]);
-} // end lissajousPoints
+/* The points of each curve by name, for code that wants points and not a definition. */
+export const rosePoints              = (c, r, n, s) => curvePoints(rose, c, r, n, s);
+export const lissajousPoints         = (c, r, n, s) => curvePoints(lissajous, c, r, n, s);
+export const epicycloidPoints        = (c, r, n, s) => curvePoints(epicycloid, c, r, n, s);
+export const hypocycloidPoints       = (c, r, n, s) => curvePoints(hypocycloid, c, r, n, s);
+export const astroidPoints           = (c, r, n, s) => curvePoints(astroid, c, r, n, s);
+export const cardioidPoints          = (c, r, n, s) => curvePoints(cardioid, c, r, n, s);
+export const limaconPoints           = (c, r, n, s) => curvePoints(limacon, c, r, n, s);
+export const superellipsePoints      = (c, r, n, s) => curvePoints(superellipse, c, r, n, s);
+export const archimedeanSpiralPoints = (c, r, n, s) => curvePoints(archimedeanSpiral, c, r, n, s);
 
 
-/* epicycloidPoints: the path of a point on a small circle rolling round
-   the outside of a big one; lobes is how many cusps. Scaled so the curve
-   reaches r. */
-export function epicycloidPoints(c, r, n, s = {}) {
-  const k = Number(s.lobes ?? 3);
-  const scale = 1 / (k + 2);
-  return ring(c, r, n, (t) => [scale * ((k + 1) * Math.cos(t) - Math.cos((k + 1) * t)),
-                               scale * ((k + 1) * Math.sin(t) - Math.sin((k + 1) * t))]);
-} // end epicycloidPoints
-
-
-/* hypocycloidPoints: a small circle rolling round the inside of a big one;
-   cusps is how many points the star has (3 a deltoid, 4 an astroid). */
-export function hypocycloidPoints(c, r, n, s = {}) {
-  const k = Number(s.cusps ?? 3);
-  const scale = 1 / Math.max(1, k);
-  return ring(c, r, n, (t) => [scale * ((k - 1) * Math.cos(t) + Math.cos((k - 1) * t)),
-                               scale * ((k - 1) * Math.sin(t) - Math.sin((k - 1) * t))]);
-} // end hypocycloidPoints
-
-
-/* astroidPoints: the four-cusped hypocycloid, x = cos^3 t, y = sin^3 t. */
-export function astroidPoints(c, r, n) {
-  return ring(c, r, n, (t) => [Math.cos(t) ** 3, Math.sin(t) ** 3]);
-} // end astroidPoints
-
-
-/* cardioidPoints: the heart, r = (1 + cos t) / 2: the epicycloid with one
-   cusp, which sits at the centre c, the curve reaching r to the right. */
-export function cardioidPoints(c, r, n) {
-  return ring(c, r, n, (t) => { const m = (1 + Math.cos(t)) / 2; return [m * Math.cos(t), m * Math.sin(t)]; });
-} // end cardioidPoints
-
-
-/* limaconPoints: r = (1 + loop cos t) / (1 + loop). loop 1 is the cardioid,
-   above 1 an inner loop appears, below 1 a dimpled oval. */
-export function limaconPoints(c, r, n, s = {}) {
-  const b = Number(s.loop ?? 1.5);
-  return ring(c, r, n, (t) => { const m = (1 + b * Math.cos(t)) / (1 + Math.abs(b)); return [m * Math.cos(t), m * Math.sin(t)]; });
-} // end limaconPoints
-
-
-/* superellipsePoints: |x|^p + |y|^p = 1. power 2 is a circle, 4 a squircle,
-   1 a diamond, below 1 a star with curved sides. */
-export function superellipsePoints(c, r, n, s = {}) {
-  const p = Math.max(0.05, Number(s.power ?? 4));
-  const sgnPow = (v) => Math.sign(v) * Math.abs(v) ** (2 / p);
-  return ring(c, r, n, (t) => [sgnPow(Math.cos(t)), sgnPow(Math.sin(t))]);
-} // end superellipsePoints
-
-
-/* archimedeanSpiralPoints: an Archimedean spiral from the centre out to r, turns
-   turns. The one curve here that is not closed. */
-export function archimedeanSpiralPoints(c, r, n, s = {}) {
-  const turns = Number(s.turns ?? 3);
-  const count = Math.max(2, Math.round(n));
-  const out = [];
-  for (let i = 0; i < count; i++) {
-    const f = i / (count - 1), t = TAU * turns * f;
-    out.push({ x: c.x + r * f * Math.cos(t), y: c.y + r * f * Math.sin(t) });
-  }
-  return out;
-} // end archimedeanSpiralPoints
-
-
-/* ellipsePoints: an ellipse of half-width r and half-height r * ratio. */
+/* ellipsePoints: an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance
+   along it (createNodes), as nails should be. */
 export function ellipsePoints(c, r, n, s = {}) {
+  if (!Number.isFinite(Number(n))) return [];          // no number of points: none
   const ratio = Number(s.ratio ?? 0.6);
-  return ring(c, r, n, (t) => [Math.cos(t), ratio * Math.sin(t)]);
+  return createNodes({
+    numNodes: Math.max(3, Math.round(n)), midpoint: c, ellipse: { a: r * 2, b: r * ratio * 2 },
+    rotate: 0, xScale: 1, yScale: 1, spacingBias: 0, jitter: 0
+  });
 } // end ellipsePoints
+
+
+/* equalAngleEllipse: the same ellipse as equations, its points evenly spaced in angle. The Radials template
+   uses it: its arms must stay at equal angles. */
+export const equalAngleEllipse = {
+  x: (t) => Math.cos(t),
+  y: (t, s) => Number(s.ratio ?? 0.6) * Math.sin(t)
+};
 
 
 /* alongCorners: n points spread evenly by distance round the closed

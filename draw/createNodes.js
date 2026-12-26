@@ -16,8 +16,7 @@ PIPELINE:
 4. Jitter: Displace the point based on jitterMode if jitter > 0.
 ====================================================================
 */
-import { toRadians } from "/draw/drawUtilities.js";
-import { makeRandom, pointAlong } from "/draw/shapers.js";
+import { makeRandom, pointAlong, toRadians } from "./shapers.js";
 
 // The seed used when an object has no jitterSeed (an older saved figure).
 const DEFAULT_JITTER_SEED = 1;

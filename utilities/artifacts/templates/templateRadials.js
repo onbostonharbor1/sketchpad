@@ -4,7 +4,7 @@
    ============================================================
    Lines from one centre, out to an ellipse (Barry, 25 December). Each line
    ends where the Ellipse shape would put its point for the same count and
-   Height / width (ellipsePoints), so the two match when laid together. The
+   Height / width (equalAngleEllipse), so the two match when laid together. The
    angles between the lines are equal when Height / width is 1.
 
    Handles (params.points): the centre. In a figure, Move X and Move Y are the ones every layer has.
@@ -14,7 +14,7 @@
 
 import { drawLine }       from "/draw/drawUtilities.js";
 import { noteArm }        from "/draw/infrastructure.js";
-import { ellipsePoints }  from "/draw/curves.js";
+import { curvePoints, equalAngleEllipse } from "/draw/curves.js";
 import { TEMPLATE_COLOR, drawAttachMarker, lerpPoint } from "../artifactShared.js";
 
 export default {
@@ -46,7 +46,7 @@ export default {
     const p = this.params;
     const centre = p.points[0];
     const steps = Math.max(1, Math.round(Number(p.steps)));
-    const ends = ellipsePoints(centre, p.size, p.lines, { ratio: p.ratio });
+    const ends = curvePoints(equalAngleEllipse, centre, p.size, p.lines, { ratio: p.ratio });
     ends.forEach((end, k) => {
       noteArm({ id: "line" + (k + 1), a: { ...centre }, b: { ...end }, steps, from: 0, to: steps });
       drawLine(centre, end, p.color, 1.5);

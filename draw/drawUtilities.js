@@ -53,6 +53,7 @@ drawManyLines(s) / drawLinesAround / drawLinesWithin
 */
 
 
+import { toRadians } from "/draw/shapers.js";
 import { Point, Line } from "/classes/classes.js";
 import { drawState, checkClock } from "./drawState.js";
 import { drawParab }   from "/draw/drawRegular.js";
@@ -60,8 +61,6 @@ import { pairwise }    from "/draw/connectors.js";
 import { createNodes } from "/draw/createNodes.js";
 import { mapPoint, noteBounds, linearOf } from "./drawTransform.js";
 
-/* toRadians: degrees to radians. */
-const toRadians = (deg) => deg * (Math.PI / 180);
 /* toDegrees: radians to degrees. */
 const toDegrees = (rad) => rad * (180 / Math.PI);
 

@@ -22,6 +22,7 @@ window.drawRegistry = Object.assign(
     cycloid:            window.drawRegistry_cycloid,
     inEllipse:          window.drawRegistry_inEllipse,
     innerStar:          window.drawRegistry_innerStar,
+    oldInnerStar:       window.drawRegistry_oldInnerStar,
     inverseStar:        window.drawRegistry_inverseStar,
     drawLine:           window.drawRegistry_line,
     linkedCircles:      window.drawRegistry_linkedCircles,

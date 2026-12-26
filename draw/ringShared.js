@@ -2,12 +2,10 @@
    ============================================================
    Shared behaviour for the curve library and shape palette objects
    ============================================================
-   Every curve (rose, Lissajous, epicycloid ...) and every shape (rectangle,
-   polygon, ellipse) is a registry object of its own, in its own file under
-   drawRegistry/. Each file writes out its params, controls and the four
-   methods (init, update, draw) in full, so the definition can
-   be read in one place. The behaviour those methods share is here, as plain
-   functions: each method hands itself (this) or its params to one of them.
+   Every curve (rose, Lissajous, epicycloid ...) is built by makeCurveObject
+   (draw/factory.js) from its equations; the Ellipse and Polygon shapes are
+   written out in their own files. The behaviour they all share is here, as
+   plain functions: each method hands itself (this) or its params to one of them.
 
    What every such object has:
      Handles (params.points): [0] the centre, which moves the whole
