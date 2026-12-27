@@ -111,7 +111,7 @@ import { setting } from "/ui/settings.js";
 import { debugLog } from "/ui/debugLog.js";
 
 const CLICK_SLOP        = () => setting("clickSlop");    // canvas pixels a press may move and still be a click  // Utilities > Settings (S11); default 4
-const RIGHT_CLICK_REACH = 8;    // a right-click weld reaches at least this far, whatever the hit radius
+const RIGHT_CLICK_REACH = 20;   // a right-click weld reaches at least this far, whatever the hit radius (8 until 27 December: two tips a few pixels apart need more)
 const SHIFT_STEPS       = () => setting("nailsPerShift");   // nails per arrow press with Shift  // Utilities > Settings (S11); default 10
 const REFUSED_MOVE      = "Not moved: it would pull another weld apart.";
 const PINNED_WELD       = "Pinned: this weld does not slide, and Delete does not remove it.";

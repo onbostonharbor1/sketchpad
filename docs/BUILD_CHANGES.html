@@ -8,6 +8,12 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 604</h2>
+<ul>
+<li>A weld on the tip of a spoke now resizes the object. When the middle of a spoke is held by a weld and its far end has no handle (Inner Star, Circular Parabola: the tip is set by the radius), <code>bendPlan</code> (<code>ui/figures/figureWeldMove.js</code>) changes the object's radius so the tip meets the other line, and <code>writeTargets</code> writes <code>{layer, radius}</code> targets. Welding the star's tips to the circle after the middle points are welded no longer refuses.</li>
+<li>A right-click weld reaches at least 20 px (was 8) around the click (<code>RIGHT_CLICK_REACH</code> in <code>ui/figures/figurePointer.js</code>), so two tips a few pixels apart are both found.</li>
+</ul>
+
 <h2>2026-12-26 · v1.1 · Build 603</h2>
 <ul>
 <li>Inner Star and its kept copy Old Inner Star now report their spokes to Figures as lines <code>radial0</code>, <code>radial1</code>... (<code>drawInnerStar</code> in <code>draw/drawRegular.js</code> names its arms, as Inverse Star does). The spoke tips and the middle can now carry nails, green points and welds. The drawing is unchanged.</li>

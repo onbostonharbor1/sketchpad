@@ -18,6 +18,10 @@
        layer by the drag. Rigid unticked: only the welded point moves.
      - A handle drag lengthens its arm. A welded nail in the middle of a
        bare arm bends the arm to reach its spot. The nail keeps its number.
+     - A spoke with a handle at one end (the middle) and none at the other,
+       whose length is the object's radius (Inner Star, Circular Parabola),
+       is stretched by changing the radius, once its middle is held by a weld
+       (27 December, Barry: the weld resizes the object).
      - A point on a rectangle's side keeps its place on the side. The side
        grows or shrinks at the end that moves least.
        Ticked Rectangular: the opposite side moves with it.
@@ -162,8 +166,8 @@ function handlesMovedWith(points, spots, j) {
   return welded ? indicesAt(points, spot) : [j];
 } // end handlesMovedWith
 
-/* writeTargets(tabState, targets): THE ONLY place a handle is written. targets is a list of
-   { layer, h, x, y } in canvas spots, produced by planPlace or the solver. A corner is one node
+/* writeTargets(tabState, targets): THE ONLY place a handle (or a radius) is written. targets is a list of
+   { layer, h, x, y } in canvas spots, or { layer, radius } (a spoke stretched by its radius), produced by planPlace or the solver. A corner is one node
    only where a weld sits on it (handlesMovedWith): the handles at a welded spot move together,
    and handles that merely share a spot do not. Canvas spots map back into object space through
    the layer's transform. Each object's update() runs once, then any welded corner the update
@@ -172,6 +176,13 @@ export function writeTargets(tabState, targets) {
   const byLayer = new Map();
   for (const t of targets) {
     if (tabState.figure.layers[t.layer]?.locked) continue;
+    if (t.radius !== undefined) {                    // a spoke stretched by its object's radius (bendPlan)
+      const instance = tabState.instances?.[t.layer];
+      if (!instance) continue;
+      instance.params.radius = t.radius;
+      if (typeof instance.update === "function") instance.update(instance.params);
+      continue;
+    }
     if (!byLayer.has(t.layer)) byLayer.set(t.layer, []);
     byLayer.get(t.layer).push(t);
   }
@@ -245,7 +256,8 @@ function armHolds(tabState, layerIndex, arm, skipN) {
 /* ------------------------------------------------------------
    bendPlan(tabState, layerIndex, arm, i, at, skipN): how to bend a straight
    arm so its nail i lands on the canvas spot at. Only a free end moves; the
-   other end stays put.
+   other end stays put. A spoke with no handle at its far end is stretched by
+   the object's radius instead (plan.radius, no plan.h).
 
    The arithmetic. With A and B the arm's ends on the canvas and t = i / steps,
    nail i is A + t (B - A).
@@ -271,6 +283,16 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
   if (!holds.heldB && ib >= 0 && t > 1e-9) {
     plans.push({ h: ib, from: B, to: { x: A.x + (at.x - A.x) / t, y: A.y + (at.y - A.y) / t } });
   }
+  // A spoke whose far end has no handle but is the object's radius away from the middle: with the middle held
+  // (a weld sits on it), the end is brought to its place by changing the radius. The whole spoke scales about the middle.
+  const radius = instance.params?.radius;
+  if (ib < 0 && ia >= 0 && holds.heldA && !holds.heldB && t > 1e-9 && Number.isFinite(radius) && radius > 0) {
+    const reach = dist(A, B);
+    const want  = dist(A, at);
+    if (reach > 1e-9 && want > 1e-9) {
+      plans.push({ radius: radius * (want / t) / reach, from: B, to: { x: A.x + (at.x - A.x) / t, y: A.y + (at.y - A.y) / t } });
+    }
+  }
   if (!holds.heldA && ia >= 0 && t < 1 - 1e-9) {
     plans.push({ h: ia, from: A, to: { x: (at.x - t * B.x) / (1 - t), y: (at.y - t * B.y) / (1 - t) } });
   }
@@ -287,8 +309,8 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
    planPlace(tabState, point, x, y): the handle targets that put a point on the
    canvas spot (x, y). A handle point, or an anchored point at an arm end, moves
    its handle. Any other anchored
-   point bends its arm. Returns a list of { layer, h, x, y }, or null when it
-   cannot. Nothing is written here: writeTargets (via settle) writes.
+   point bends its arm, or stretches its object's radius. Returns a list of
+   { layer, h, x, y } or { layer, radius }, or null when it cannot. Nothing is written here: writeTargets (via settle) writes.
    ------------------------------------------------------------ */
 function planPlace(tabState, point, x, y) {
   if (tabState.figure.layers[point.layer].locked) return null;
@@ -300,6 +322,7 @@ function planPlace(tabState, point, x, y) {
   const arm = straightArm(instance, point);
   const plan = bendPlan(tabState, point.layer, arm, point.f, { x, y }, point.n);
   if (!plan) return null;
+  if (plan.radius !== undefined) return [{ layer: point.layer, radius: plan.radius }];
   return [{ layer: point.layer, h: plan.h, x: plan.to.x, y: plan.to.y }];
 } // end planPlace
 
