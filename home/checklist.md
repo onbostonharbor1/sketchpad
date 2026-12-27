@@ -8,6 +8,7 @@
 
 ## Version 1.2
 
+- [ ] **Cursor over every grab point in Figures** (the rest of the mouse-over, after the first step of handles, magic points and the bounding box's squares and corners): a weld disc (a sliding one gets its own look), the centroid, the rotation handle, `not-allowed` over a locked or pinned handle, and `grabbing` during a drag. The hover must give the answer the press would: one hit-test function used by both, in the press's priority order. It must be quick on a layer with hundreds of nails and skip work during a drag. (Barry 27 December)
 - [ ] **Chords in Ellipse**: Taper smooth, Spacing and Closest at were deleted on 21 December. If the inner curve still shows facets, crowd the chords locally opposite the start point (Rotation moves that place): one setting for how tight, one for how far it takes to return to normal, and the count does not change. (S32)
 
 ## Joined Shapes
