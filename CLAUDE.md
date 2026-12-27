@@ -42,8 +42,9 @@ path), say so and let him decide.
 - When working through a script with him (gallery scripts), show the code in a text block for him to paste, often only
   a couple of functions, instead of editing and pushing the file (Barry, 24 December).
 - Phases come from his numbered list in PHASES.md. Do one phase at a time and stop at the hold he sets.
-- The working branch is `v1.1` (since 26 December, Barry); do not ask which. Commit and push there. `main` is left as
-  it was at Build 599 (commit 8b3940c). Version 1.1's freeze commit is 34e541c1. Merge other branches only when asked
+- The working branch is `v1.1` (since 26 December, Barry); do not ask which. Commit and push there. `main` is kept the same
+  as `v1.1`: after each push, fast-forward it (`git push origin v1.1:main`) and check both point at one commit (Barry, 26 December).
+  Version 1.1's freeze commit is 34e541c1. Merge other branches only when asked
   (fast-forward). `git fetch` before pushing: another session's branches were once missed and the work forked.
 - He may collect items on the To Do list first ("we are just collecting items"); build them only when he says go.
 - Docs and help wait for his explicit word, then are done together.
