@@ -63,6 +63,7 @@ export const CONVENTIONS = {
   jitter:     { widget: "range",  label: "Jitter",     min: 0,   max: 4,   step: 0.1, default: 0, help: "Moves every point a random amount, this many pixels at most, the same each time it is drawn." },
   jitterMode: { widget: "select", label: "Jitter mode", options: ["xy", "tangent", "radial", "smooth"], default: "xy", help: "Which way Jitter moves a point: any way (xy), along the shape (tangent), in and out across it (radial), or in smooth wobbles, so neighbouring points move together (smooth)." },
   jitterDetail: { widget: "range", label: "Jitter detail", min: 1, max: 24, step: 1, default: 4, help: "With Jitter mode smooth: how many wobbles fit round the shape. Few give a slow drift, many a ripple." },
+  jitterDistribution: { widget: "select", label: "Jitter spread", options: ["uniform", "bell"], default: "uniform", help: "How Jitter picks its amounts: uniform (any amount up to the limit equally likely) or bell (most points stay close to where they were, an occasional one strays as far as the limit)." },
   jitterSeed: { widget: "range",  label: "Jitter seed", min: 1,   max: 99,  step: 1,   default: 1, help: "Which random pattern Jitter uses. The same seed gives the same points." },
   factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2, help: "The number each point's place is multiplied by to find where its line goes." },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5, help: "How many sides the shape has." },

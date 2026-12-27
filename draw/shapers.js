@@ -28,7 +28,7 @@
      fourierTerms(pts, keep, from)  the loop's harmonics as { freq, re, im } (the circles of the epicycle picture)
      inside(pts, shape)         the points inside a closed shape (an array of corners)
      isInside(p, shape)         is point p inside the closed shape?
-     jittered(pts, amount, mode, seed, closed, detail)  every point moved a random amount (xy, tangent, radial) or by smooth wobbles (smooth), the same every time for one seed
+     jittered(pts, amount, mode, seed, closed, detail, distribution)  every point moved a random amount (xy, tangent, radial) or by smooth wobbles (smooth), evenly or by a bell curve, the same every time for one seed
      closePairs(pts, minDist)   the index pairs [i, j] of points closer together than minDist
      linePoints(a, b, steps)    steps+1 points evenly from a to b
      makeRandom(seed)           a seeded random number generator: each call gives the next number from 0 up to 1
@@ -428,13 +428,13 @@ export function smoothNoised(pts, amp = 1, seed = 1, every = 8) {
 
 
 /* wobbled: move each point across the path by an amount that varies smoothly along it, so neighbouring points move
-   together and the shape stays one wobbly figure. detail random heights (each from -amount to amount, from the random
-   function given) are spread evenly along the path and joined by a smooth curve (a cosine ease). On a closed loop the
+   together and the shape stays one wobbly figure. detail random heights (each from -amount to amount, each one a
+   number from -1 to 1 given by the function spread, times amount) are spread evenly along the path and joined by a smooth curve (a cosine ease). On a closed loop the
    last height is the first, so the end meets the start without a step. Called by jittered's smooth mode. */
-function wobbled(pts, amount, random, closed, detail) {
+function wobbled(pts, amount, spread, closed, detail) {
   const wobbles = Math.max(1, Math.round(detail));
   const heights = [];
-  for (let k = 0; k <= wobbles; k++) heights.push((random() * 2 - 1) * amount);
+  for (let k = 0; k <= wobbles; k++) heights.push(spread() * amount);
   if (closed) heights[wobbles] = heights[0];
   return pts.map((p, i) => {
     const share = closed ? i / pts.length : i / Math.max(1, pts.length - 1);
@@ -448,20 +448,34 @@ function wobbled(pts, amount, random, closed, detail) {
 } // end wobbled
 
 
+/* bellSpread: the next random number from a bell curve (Gaussian, by the Box-Muller method) scaled so that three
+   standard deviations are 1, and kept between -1 and 1. Most numbers are near 0 and an occasional one is near 1 or
+   -1; none is further, so a nail cannot land far away. Takes two numbers from the random function given. */
+function bellSpread(random) {
+  const first = Math.max(random(), 1e-12);
+  const second = random();
+  const bell = Math.sqrt(-2 * Math.log(first)) * Math.cos(2 * Math.PI * second);
+  return Math.max(-1, Math.min(1, bell / 3));
+} // end bellSpread
+
+
 /* jittered: move every point a random amount, from 0 to amount pixels either way, the same every time for one seed
    (a redraw does not move the points). The mode says which way: "xy" moves x and y each by their own amount;
    "tangent" slides the point along the path; "radial" (any other value) pushes it across the path, at right angles to
    the direction the neighbouring points give. closed true treats the points as a loop, so the first and last have
    neighbours on both sides. The mode "smooth" is different: the amount is the most a point moves, always across the
    path, and neighbouring points move together, by smooth wobbles (detail of them round a closed loop, or along an open
-   path; see wobbled). An amount of 0 or less gives the points unchanged. */
-export function jittered(pts, amount = 1, mode = "radial", seed = 1, closed = true, detail = 4) {
+   path; see wobbled). The distribution is "uniform" (every amount from -amount to amount equally likely) or "bell"
+   (a bell curve: most points stay near where they were, an occasional one strays as far as amount, none further; see
+   bellSpread). An amount of 0 or less gives the points unchanged. */
+export function jittered(pts, amount = 1, mode = "radial", seed = 1, closed = true, detail = 4, distribution = "uniform") {
   if (!(amount > 0)) return pts.map((p) => moved(p, p.x, p.y));
   const random = makeRandom(seed);
-  if (mode === "smooth") return wobbled(pts, amount, random, closed, detail);
+  const spread = distribution === "bell" ? () => bellSpread(random) : () => random() * 2 - 1;
+  if (mode === "smooth") return wobbled(pts, amount, spread, closed, detail);
   return pts.map((p, i) => {
-    const noise = (random() * 2 - 1) * amount;
-    if (mode === "xy") return moved(p, p.x + noise, p.y + (random() * 2 - 1) * amount);
+    const noise = spread() * amount;
+    if (mode === "xy") return moved(p, p.x + noise, p.y + spread() * amount);
     const direction = pathTangent(pts, i, closed);
     if (mode === "tangent") return moved(p, p.x + noise * direction.x, p.y + noise * direction.y);
     return moved(p, p.x - noise * direction.y, p.y + noise * direction.x);

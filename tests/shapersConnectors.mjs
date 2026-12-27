@@ -279,6 +279,18 @@ test("jittered smooth: the same wobbles on a straight line move it across, and d
   const turns = (list) => { let n = 0; for (let i = 2; i < list.length; i++) if ((list[i].y - list[i - 1].y) * (list[i - 1].y - list[i - 2].y) < 0) n++; return n; };
   assert.ok(turns(S.jittered(line, 4, "smooth", 2, false, 12)) > turns(S.jittered(line, 4, "smooth", 2, false, 2)));
 });
+test("jittered bell: uniform is the default, a bell curve keeps most points nearer and none past the amount", () => {
+  const A = ring(2000, 100);
+  assert.deepEqual(S.jittered(A, 3, "xy", 5, true, 4, "uniform"), S.jittered(A, 3, "xy", 5, true));
+  const bell = S.jittered(A, 3, "xy", 5, true, 4, "bell");
+  assert.deepEqual(bell, S.jittered(A, 3, "xy", 5, true, 4, "bell"));
+  assert.notDeepEqual(bell, S.jittered(A, 3, "xy", 5, true));
+  const meanMove = (list) => list.reduce((sum, p, i) => sum + Math.abs(p.x - A[i].x), 0) / list.length;
+  bell.forEach((p, i) => assert.ok(Math.abs(p.x - A[i].x) <= 3 + 1e-9 && Math.abs(p.y - A[i].y) <= 3 + 1e-9));
+  assert.ok(meanMove(bell) < 0.7 * meanMove(S.jittered(A, 3, "xy", 5, true)));
+  assert.ok(Math.max(...bell.map((p, i) => Math.abs(p.x - A[i].x))) > 2, "an occasional point still strays");
+  S.jittered(A, 3, "smooth", 5, true, 4, "bell").forEach((p, i) => assert.ok(Math.abs(Math.hypot(p.x, p.y) - 100) <= 3 + 1e-6));
+});
 test("biased: 0 gives the points unchanged; a bias moves them along the path, not off it", () => {
   const A = ring(60, 100);
   assert.deepEqual(S.biased(A, 0, true), A);
