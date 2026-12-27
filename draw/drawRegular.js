@@ -337,7 +337,7 @@ function drawCircularParabola(thing, prefix = "", sector = null) {
 function drawInnerStar(thing) {
   const nodes = createNodes(thing);
   const lines = createLinesFromNodesMiddle(nodes, thing.midpoint);
-  const arms = createArms(thing, lines);
+  const arms = createArms(thing, lines, "radial");   // named so Figures finds the spokes' nails and welds (draw/infrastructure.js), as drawInverseStar does
   const parabs = [];
   for (let i = 0; i < arms.length; i++) {
     let j = (i + 1) % arms.length;
