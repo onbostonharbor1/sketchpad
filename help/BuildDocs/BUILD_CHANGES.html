@@ -9,6 +9,11 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 609</h2>
+<ul>
+<li>Fixed a crash: Alt + drag on a weld did not slide it along its line. The wedge's slide ring had taken the same drag mode name, <code>slide</code>, so the weld slide ran the wedge code (<code>TypeError ... reading 'wedge'</code>). The ring's mode is now <code>wedgeSlide</code> (<code>ui/figures/figurePointer.js</code>).</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 608</h2>
 <ul>
 <li>Layers welded at two or more separate spots now move together. Moving, turning or resizing one (rotation handle, centroid, box corner, or the Move across, Move down, Scale and Rotate sliders) gives the other the same move, and so on to anything held to it the same way (<code>ui/figures/figureRigidCarry.js</code>). A layer with one shared spot, a locked or sealed layer and a layer on a template are left alone; a side stretch and a dragged handle behave as before. Before, turning one of a pair left the other behind, or dragged it sideways, and the welds came apart.</li>

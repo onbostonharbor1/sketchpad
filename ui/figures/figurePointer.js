@@ -647,7 +647,7 @@ export function activateFigureInput(tabId, redraw) {
       const slideHandle = slideHandleAt(ts, m.x, m.y);
       if (slideHandle) {
         take();
-        drag = { tabId, mode: "slide", n: -1, layer: slideHandle.layer, startSlide: slideOf(ts.figure.layers[slideHandle.layer]), from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
+        drag = { tabId, mode: "wedgeSlide", n: -1, layer: slideHandle.layer, startSlide: slideOf(ts.figure.layers[slideHandle.layer]), from: m, pressedAt: clientSpot(e), choices: [], choice: null, moved: false, layerWhenDone: null };
         redraw();
         return;
       }
@@ -719,7 +719,7 @@ export function activateFigureInput(tabId, redraw) {
     if (e.buttons === 0) { drag = null; pending = null; }
 
     if (drag && drag.tabId === tabId && drag.mode === "group") { dragGroup(tabId, m); return; }
-    if (drag && drag.tabId === tabId && drag.mode === "slide") { dragSlide(tabId, m); return; }
+    if (drag && drag.tabId === tabId && drag.mode === "wedgeSlide") { dragSlide(tabId, m); return; }
     if (drag && drag.tabId === tabId && drag.mode === "slideBox") { dragAlongBox(tabId, m); return; }
     if (drag && drag.tabId === tabId) {
       if (!drag.moved) {
@@ -776,7 +776,7 @@ export function activateFigureInput(tabId, redraw) {
         selectPoint(ts, done.n);
       }
       // A slide ring moved the wedges without the Slide slider: the panel is built again, so its controls start from where the wedges are now (23 December, review).
-      if (ts && done.mode === "slide" && done.moved) renderLayerPanel(tabId);
+      if (ts && done.mode === "wedgeSlide" && done.moved) renderLayerPanel(tabId);
       redraw();
       return;
     }
