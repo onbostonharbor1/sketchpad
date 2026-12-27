@@ -43,6 +43,7 @@ window.drawRegistry = Object.assign(
     limacon:            window.drawRegistry_limacon,
     superellipse:       window.drawRegistry_superellipse,
     archimedeanSpiral:  window.drawRegistry_archimedeanSpiral,
+    curveChooser:       window.drawRegistry_curveChooser,
     rectangle:          window.drawRegistry_rectangle,
     polygon:            window.drawRegistry_polygon,
     ellipse:            window.drawRegistry_ellipse,

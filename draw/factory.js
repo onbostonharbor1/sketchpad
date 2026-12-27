@@ -79,7 +79,8 @@ export function makeStitchObject({ draw: drawStitch, params, controls = {}, ...i
 
 /* makeCurveObject: a curve given by its equations (draw/curves.js), with a centre and a size handle,
    an outline and a choice of stitch (draw/ringShared.js).
-   curve              { x, y } or { r }, and turns and open where they apply
+   curve              { x, y } or { r }, and turns and open where they apply; or a function from the settings
+                      to one (the Curve Chooser), looked up each time it draws
    params, controls   only the curve's own settings
    info               name, id, description, tags and any other header field */
 export function makeCurveObject({ curve, params = {}, controls = {}, ...info }) {
@@ -127,7 +128,8 @@ export function makeCurveObject({ curve, params = {}, controls = {}, ...info }) 
     /* draw: the outline if ticked, then the stitch lines, from the curve's points. */
     draw() {
       const p = this.params;
-      ringDraw(p, curvePoints(curve, p.points[0], p.size, p.steps, p), !curve.open);
+      const equations = typeof curve === "function" ? curve(p) : curve;
+      ringDraw(p, curvePoints(equations, p.points[0], p.size, p.steps, p), !equations.open);
     }
   };
 } // end makeCurveObject

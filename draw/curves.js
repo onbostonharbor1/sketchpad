@@ -14,6 +14,8 @@
    curves (a rose with k = 0 is a dot; a superellipse exponent of 0.2 is a
    thin star).
 
+   curveLibrary is every curve by name (rose, lissajous ...), for an object that lets the person choose one.
+
    FUNCTIONS (alphabetical)
      curvePoints(curve, c, r, n, s)       n points of a curve given by its equations
      astroidPoints(c, r, n)               a four-cusped star (hypocycloid of 4)
@@ -152,6 +154,11 @@ export const archimedeanSpiral = {
   turns: (s) => Number(s.turns ?? 3),
   open: true
 };
+
+
+/* curveLibrary: every curve above by name, for the Curve Chooser (drawRegistry/curves/curveChooser.js), which holds
+   them all in one control. */
+export const curveLibrary = { rose, lissajous, epicycloid, hypocycloid, astroid, cardioid, limacon, superellipse, archimedeanSpiral };
 
 
 /* The points of each curve by name, for code that wants points and not a definition. */

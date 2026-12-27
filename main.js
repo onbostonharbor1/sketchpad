@@ -49,6 +49,7 @@ import "./drawRegistry/curves/cardioid.js";
 import "./drawRegistry/curves/limacon.js";
 import "./drawRegistry/curves/superellipse.js";
 import "./drawRegistry/curves/archimedeanSpiral.js";
+import "./drawRegistry/curves/curveChooser.js";
 import "./drawRegistry/shapes/rectangle.js";
 import "./drawRegistry/shapes/polygon.js";
 import "./drawRegistry/shapes/ellipse.js";

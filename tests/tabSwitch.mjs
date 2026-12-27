@@ -2235,7 +2235,7 @@ const palette = await page.evaluate(async () => {
   return { ids: t.figure.layers.map((l) => l.id), lines: t.instances.map((i) => (i.stitchEnds || []).length / 2),
            ring: (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[3])[0].points.length };
 });
-const wantCurves = ["archimedeanSpiral", "astroid", "cardioid", "epicycloid", "hypocycloid", "limacon", "lissajous", "rose", "superellipse"];
+const wantCurves = ["archimedeanSpiral", "astroid", "cardioid", "curveChooser", "epicycloid", "hypocycloid", "limacon", "lissajous", "rose", "superellipse"];
 if (JSON.stringify(palette.ids) !== JSON.stringify(["rectangle", "polygon", "ellipse", "rose"]) || palette.lines.some((n) => n < 3)
     || palette.ring !== 120 || JSON.stringify([...curveOptions].sort()) !== JSON.stringify(wantCurves)) {
   problems.push("[curve library and shape palette] " + JSON.stringify({ palette, curveOptions }));
