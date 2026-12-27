@@ -8,6 +8,13 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 607</h2>
+<ul>
+<li>Moving a layer by its centroid and letting go with one of its handles near another layer's handle now welds them, as dropping a dragged handle does: the layer moves the last few pixels so the two sit exactly together, then they weld (<code>handleLandingTarget</code> in <code>ui/figures/figureWelds.js</code>, <code>dropWeld</code> in <code>ui/figures/figureCentroid.js</code>). A dashed ring shows the handle it would weld to during the move. Before, a centre handle under the centroid diamond was never dropped as a handle, so nothing welded.</li>
+<li>A weld at the centroid shows its disc over the diamond: <code>drawCentroid</code> draws the weld discs near the centre again on its own layer (<code>drawWeldMarks(tabState, pen, near)</code>).</li>
+<li>The cursor shows what a press would grab (<code>cursorAt</code> in <code>ui/figures/figurePointer.js</code>, <code>boxCursorAt</code> in <code>ui/figures/figureCentroid.js</code>): a resize cursor over the box's corners (<code>nwse-resize</code>, <code>nesw-resize</code>) and side squares (<code>ew-resize</code>, <code>ns-resize</code>), a hand (<code>grab</code>) over a handle of any layer or a green or magic point. It uses the press's own tests, in the press's order, and changes nothing during a drag.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 606</h2>
 <ul>
 <li>A right-click weld at the tips of two spokes of one generator (parallel lines, same direction, starts within the weld reach, not yet welded) now welds their starts first, then the tips, as one undo step (<code>startToTie</code> and <code>weldStarts</code> in <code>ui/figures/figureWelds.js</code>). When both starts are handles, the second layer's handle is put on the first's and welded as a handle drop is. The note says "Their centres are welded too." Inner Star in a Circular Parabola now lines up whichever tip is welded first.</li>

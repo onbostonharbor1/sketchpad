@@ -698,6 +698,35 @@ function findDropTarget(tabState, layerIndex, h, at, skip = null) {
 } // end findDropTarget
 
 
+/* handleLandingTarget(tabId, layers): when whole layers have been moved (by the centroid), the handle of one of them that
+   now lies within the snap radius of another layer's handle, nearest first, as { layer, h, target, dx, dy }: dx and dy
+   are what the moved layers must still move for the handle to sit exactly on the target. Null when none is near. The
+   same rules as weldHandleDrop: two templates never weld, nor does a guide, nor the alignment grid; a handle already
+   welded to the target is passed over. (27 December, Barry: drop one centre on the other and they weld.) */
+export function handleLandingTarget(tabId, layers) {
+  const tabState = uiState.figures.tabs[tabId];
+  if (!tabState || !tabState.figure) return null;
+  const figure = tabState.figure;
+  const moved  = new Set(layers);
+  const roleOf = (li) => figure.layers[li]?.role;
+  let best = null;
+  for (const li of layers) {
+    const instance = tabState.instances?.[li];
+    if (!instance || instance.alignmentGrid || roleOf(li) === "guide") continue;
+    const xform = figure.layers[li]?.transform || null;
+    (instance.params?.points || []).forEach((pt, h) => {
+      const at     = applyTransform(xform, pt);
+      const target = findDropTarget(tabState, li, h, at, weldedHandles(tabState, li, h));
+      if (!target || moved.has(target.layer) || roleOf(target.layer) === "guide") return;
+      if (roleOf(li) === "template" && roleOf(target.layer) === "template") return;
+      const d = Math.hypot(target.x - at.x, target.y - at.y);
+      if (!best || d < best.d) best = { layer: li, h, target, dx: target.x - at.x, dy: target.y - at.y, d };
+    });
+  }
+  return best;
+} // end handleLandingTarget
+
+
 /* weldTargetSpot(tabId, layerIndex, h, at): where handle h of layer layerIndex would weld if it were
    released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null. The
    same rules as weldHandleDrop: two templates never weld, nor does a guide, nor the alignment grid;

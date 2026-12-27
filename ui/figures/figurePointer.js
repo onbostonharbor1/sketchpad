@@ -97,7 +97,7 @@ import { setSeePoints } from "./figuresNav.js";
 import { weldOf, weldPlace, pointByN, apartPoints, newlyApart } from "./figureWeldModel.js";
 import { redrawFigure } from "./figureDraw.js";
 import { memberHandle, slideWeldPoint, slideBoxPoint, trialState, restoreTrial, weldDragStep, weldGrabMember, movesAsWhole, declaresWhole } from "./figureWeldMove.js";
-import { centroidHit }     from "./figureCentroid.js";
+import { centroidHit, boxCursorAt } from "./figureCentroid.js";
 import { pivotWeldedLayers } from "./figureCurvePivot.js";
 import { chainAfterWeld } from "./figureChain.js";
 import { slideHandles, outwardOf, slideOf, setSlide, showSlideOnSlider } from "./figureSlide.js";
@@ -240,6 +240,21 @@ function handleAt(tabState, layerIndex, x, y) {
   }
   return -1;
 } // end handleAt
+
+/* cursorAt(ts, x, y): the cursor for the spot (x, y), or null for the ordinary one (worklist 164). The box's corners and
+   sides first, then, unless the centroid diamond outranks them as it does at a press, a green or magic point, a handle of
+   the chosen layer, and a handle of another layer. */
+function cursorAt(ts, x, y) {
+  const box = boxCursorAt(ts, x, y);
+  if (box) return box;
+  if (centroidHit(ts, x, y)) return null;
+  if (greenAt(ts, x, y, GREEN_REACH)) return "grab";
+  const chosen = ts.figure.activeLayer;
+  if (ts.figure.layers[chosen]?.visible && handleAt(ts, chosen, x, y) >= 0) return "grab";
+  if (otherLayerHandleAt(ts, x, y)) return "grab";
+  return null;
+} // end cursorAt
+
 
 // The first layer other than the chosen one, top first, with a handle at (x, y).
 // A template's handles are locked unless its layer is the chosen one (TP4):
@@ -681,6 +696,18 @@ export function activateFigureInput(tabId, redraw) {
 
     if (ts.selectedPoint !== null) { ts.selectedPoint = null; redraw(); }
   }, { signal, capture: true });
+
+  // ---- cursor -----------------------------------------------------------
+  // The cursor says what a press here would take hold of (worklist 164, Barry 27 December): a resize cursor over the
+  // box's corners and side squares, a hand over a handle of any layer or a green or magic point. It asks the same tests
+  // as the press, in the press's order. Nothing is changed during a drag.
+  const stack = document.getElementById("sketchpad-stack");
+  window.addEventListener("mousemove", (e) => {
+    if (!live() || !stack || drag || e.buttons !== 0) return;
+    const m = coords(e);
+    stack.style.cursor = cursorAt(tabState(), m.x, m.y) || "";
+  }, { signal });
+  signal.addEventListener("abort", () => { if (stack) stack.style.cursor = ""; });
 
   // ---- move -----------------------------------------------------------
   window.addEventListener("mousemove", (e) => {

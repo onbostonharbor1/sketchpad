@@ -27,7 +27,7 @@
    Figures uses, so it can come and go without redrawing the figure.
 
    Exports:
-     drawWeldMarks(tabState)
+     drawWeldMarks(tabState, pen, near)
      drawWeldRing(tabState)
      showPlus(x, y), clearPlus()
      WELD_DISC_RADIUS()
@@ -47,51 +47,53 @@ const PLUS_ARM     = () => setting("plusSize");    // and its arms (7 until S36)
 
 
 /* ============================================================
-   drawWeldMarks(tabState)
+   drawWeldMarks(tabState, pen, near)
    ------------------------------------------------------------
-   One disc per weld, at its first member's spot (all of a whole
+   pen is the 2D context to draw on (the main canvas by default); near, { x, y, r }, limits the discs to those within r of
+   the spot: drawCentroid redraws the ones at the centroid over its diamond (27 December). One disc per weld, at its first member's spot (all of a whole
    weld's members are there). A weld none of whose layers is visible
    is not drawn. Figured fresh every call, nothing is stored.
    ============================================================ */
-export function drawWeldMarks(tabState) {
+export function drawWeldMarks(tabState, pen = ctx, near = null) {
 
   const figure = tabState.figure;
   if (!figure.welds || !figure.welds.length) return;
 
-  ctx.save();
+  pen.save();
   for (const weld of figure.welds) {
     if (weld.invisible) continue;          // a centre template's weld (13 December, item 2): nothing is drawn
     const at = weldPlace(figure, weld);
     if (!at) continue;
     const visible = weld.members.some((m) => figure.layers[m.layer]?.visible && !figure.layers[m.layer]?.deleted);
     if (!visible) continue;
+    if (near && Math.hypot(at.x - near.x, at.y - near.y) > near.r) continue;   // only the discs near a spot
 
     const toTemplate = weld.members.some((m) => figure.layers[m.layer]?.role === "template");
     const r = WELD_DISC_RADIUS();
-    ctx.beginPath();
-    if (toTemplate) ctx.rect(at.x - r * 0.85, at.y - r * 0.85, r * 1.7, r * 1.7);   // TP5: one-way
-    else ctx.arc(at.x, at.y, r, 0, Math.PI * 2);
+    pen.beginPath();
+    if (toTemplate) pen.rect(at.x - r * 0.85, at.y - r * 0.85, r * 1.7, r * 1.7);   // TP5: one-way
+    else pen.arc(at.x, at.y, r, 0, Math.PI * 2);
     // Broken lock (SV1, 15 December; Barry's WL2): the solver could not meet this weld. Red, with an
     // open padlock drawn on it in white.
     const broken = !weldIsMet(figure, weld, setting("solverTolerance"));
-    ctx.fillStyle   = broken ? UNMET_COLOR : WELD_COLOR;
-    ctx.fill();
-    ctx.lineWidth   = 1.5;
-    ctx.strokeStyle = "white";
-    ctx.stroke();
+    pen.fillStyle   = broken ? UNMET_COLOR : WELD_COLOR;
+    pen.fill();
+    pen.lineWidth   = 1.5;
+    pen.strokeStyle = "white";
+    pen.stroke();
     if (broken) {
       // The open padlock: its body, the left side of the shackle and the shackle's arch,
       // and a short stroke at the right where the shackle has come open.
-      ctx.beginPath();
-      ctx.rect(at.x - r * 0.5, at.y, r, r * 0.55);                       // the body
-      ctx.moveTo(at.x - r * 0.36, at.y);
-      ctx.lineTo(at.x - r * 0.36, at.y - r * 0.3);                       // the shackle's left side
-      ctx.arc(at.x, at.y - r * 0.3, r * 0.36, Math.PI, 2 * Math.PI);      // its arch
-      ctx.moveTo(at.x + r * 0.4, at.y - r * 0.16);
-      ctx.lineTo(at.x + r * 0.7, at.y - r * 0.4);                         // sprung open
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "white";
-      ctx.stroke();
+      pen.beginPath();
+      pen.rect(at.x - r * 0.5, at.y, r, r * 0.55);                       // the body
+      pen.moveTo(at.x - r * 0.36, at.y);
+      pen.lineTo(at.x - r * 0.36, at.y - r * 0.3);                       // the shackle's left side
+      pen.arc(at.x, at.y - r * 0.3, r * 0.36, Math.PI, 2 * Math.PI);      // its arch
+      pen.moveTo(at.x + r * 0.4, at.y - r * 0.16);
+      pen.lineTo(at.x + r * 0.7, at.y - r * 0.4);                         // sprung open
+      pen.lineWidth = 2;
+      pen.strokeStyle = "white";
+      pen.stroke();
     }
 
     // some(...) is true if the test holds for any member.
@@ -100,19 +102,19 @@ export function drawWeldMarks(tabState) {
       for (const member of weld.members) {
         const memberPoint = figure.points.find(point => point.n === member.n);
         if (!memberPoint || !figure.layers[member.layer]?.visible) continue;
-        ctx.beginPath();
-        ctx.arc(memberPoint.x, memberPoint.y, r + SELECT_GAP + 3, 0, Math.PI * 2);
-        ctx.strokeStyle = "#903ca6";
-        ctx.stroke();
+        pen.beginPath();
+        pen.arc(memberPoint.x, memberPoint.y, r + SELECT_GAP + 3, 0, Math.PI * 2);
+        pen.strokeStyle = "#903ca6";
+        pen.stroke();
       }
-      ctx.beginPath();
-      ctx.arc(at.x, at.y, WELD_DISC_RADIUS() + SELECT_GAP, 0, Math.PI * 2);
-      ctx.lineWidth   = 1.5;
-      ctx.strokeStyle = "black";
-      ctx.stroke();
+      pen.beginPath();
+      pen.arc(at.x, at.y, WELD_DISC_RADIUS() + SELECT_GAP, 0, Math.PI * 2);
+      pen.lineWidth   = 1.5;
+      pen.strokeStyle = "black";
+      pen.stroke();
     }
   }
-  ctx.restore();
+  pen.restore();
 
 } // end drawWeldMarks
 

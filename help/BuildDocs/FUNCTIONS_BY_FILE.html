@@ -887,26 +887,29 @@
 </ul>
 <h2>ui/figures/figureCentroid.js</h2>
 <ul>
-<li><code>groupMembers</code> (line 145): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.</li>
-<li><code>anySealed</code> (line 168): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).</li>
-<li><code>welded</code> (line 173): the layers joined to layer index by welds, directly or through other layers (not index).</li>
-<li><code>toggleGroupLayer</code> (line 192): Ctrl+click on layer i's number (figureLayerPanel.js).</li>
-<li><code>markFreshTemplate</code> (line 217): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.</li>
-<li><code>templateSignature</code> (line 226): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.</li>
-<li><code>freshBoxes</code> (line 243): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.</li>
-<li><code>freshBoxAt</code> (line 263): the fresh template whose box outline is within reach of (x, y), or null.</li>
-<li><code>geometry</code> (line 286): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).</li>
-<li><code>canvasBoundsOf</code> (line 333): the box, square to the canvas, around the turned bounds of every layer in members.</li>
-<li><code>centreOfLayers</code> (line 354): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).</li>
-<li><code>newBoundsBox</code> (line 371): An empty box for growing (as newBounds in drawTransform.js).</li>
-<li><code>finish</code> (line 376): the geometry object, with the middles of the four sides added.</li>
-<li><code>sideAt</code> (line 385): the index of the side square within reach of (x, y), or -1 (TP1).</li>
-<li><code>cornerAt</code> (line 391): the index of the box corner within reach of (x, y), or -1.</li>
-<li><code>centroidHit</code> (line 402): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.</li>
-<li><code>drawCentroid</code> (line 422): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.</li>
-<li><code>mapLayers</code> (line 510): Gives every layer in starts (a Map: layer index -&gt; its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...</li>
-<li><code>activateCentroid</code> (line 540): Starts listening.</li>
-<li><code>deactivateCentroid</code> (line 735): Removes all four listeners with one abort.</li>
+<li><code>groupMembers</code> (line 148): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.</li>
+<li><code>anySealed</code> (line 171): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).</li>
+<li><code>welded</code> (line 176): the layers joined to layer index by welds, directly or through other layers (not index).</li>
+<li><code>toggleGroupLayer</code> (line 195): Ctrl+click on layer i's number (figureLayerPanel.js).</li>
+<li><code>markFreshTemplate</code> (line 220): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.</li>
+<li><code>templateSignature</code> (line 229): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.</li>
+<li><code>freshBoxes</code> (line 246): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.</li>
+<li><code>freshBoxAt</code> (line 266): the fresh template whose box outline is within reach of (x, y), or null.</li>
+<li><code>geometry</code> (line 289): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).</li>
+<li><code>canvasBoundsOf</code> (line 336): the box, square to the canvas, around the turned bounds of every layer in members.</li>
+<li><code>centreOfLayers</code> (line 357): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).</li>
+<li><code>newBoundsBox</code> (line 374): An empty box for growing (as newBounds in drawTransform.js).</li>
+<li><code>finish</code> (line 379): the geometry object, with the middles of the four sides added.</li>
+<li><code>sideAt</code> (line 388): the index of the side square within reach of (x, y), or -1 (TP1).</li>
+<li><code>cornerAt</code> (line 394): the index of the box corner within reach of (x, y), or -1.</li>
+<li><code>resizeCursor</code> (line 401): the CSS resize cursor for a box corner or side in the direction (dx, dy) from the centroid, in canvas pixels (y points down): ew, nwse, ns or nesw by the dir...</li>
+<li><code>boxCursorAt</code> (line 413): the cursor for a press at canvas point (x, y) on the selected layer's box: a resize cursor over a corner or a side square, or null.</li>
+<li><code>centroidHit</code> (line 431): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.</li>
+<li><code>drawCentroid</code> (line 451): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.</li>
+<li><code>mapLayers</code> (line 542): Gives every layer in starts (a Map: layer index -&gt; its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...</li>
+<li><code>dropWeld</code> (line 569): the layers were moved whole and let go.</li>
+<li><code>activateCentroid</code> (line 589): Starts listening.</li>
+<li><code>deactivateCentroid</code> (line 793): Removes all four listeners with one abort.</li>
 </ul>
 <h2>ui/figures/figureChain.js</h2>
 <ul>
@@ -1118,24 +1121,25 @@
 <li><code>onTheCanvas</code> (line 222): True when the event is over the drawing canvas, not a panel or menu.</li>
 <li><code>xformOf</code> (line 227): return the layer transform used for pointer coordinate conversion.</li>
 <li><code>handleAt</code> (line 232): The handle of the layer within the interactor's grab distance of (x, y), or -1.</li>
-<li><code>otherLayerHandleAt</code> (line 247): The first layer other than the chosen one, top first, with a handle at (x, y).</li>
-<li><code>sameGroup</code> (line 259): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.</li>
-<li><code>weldNames</code> (line 265): "layers 1, 3, a": the layers of a weld, by their strip labels.</li>
-<li><code>weldIsFree</code> (line 274): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.</li>
-<li><code>lineChoices</code> (line 294): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.</li>
-<li><code>bestStep</code> (line 319): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.</li>
-<li><code>dragGroup</code> (line 335): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).</li>
-<li><code>dragAlongBox</code> (line 364): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...</li>
-<li><code>dragSlide</code> (line 400): a drag of a wedge's slide ring (figureSlide.js).</li>
-<li><code>slideHandleAt</code> (line 417): the slide ring of a chosen wedge within reach of (x, y): { layer }, or null.</li>
-<li><code>moveAlong</code> (line 437): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.</li>
-<li><code>deleteSelected</code> (line 456): Delete on a selected green point or weld.</li>
-<li><code>stepSelected</code> (line 478): an arrow key on a selected green point or weld.</li>
-<li><code>selectPoint</code> (line 494): selects a green point or weld and says so in the caption.</li>
-<li><code>markNail</code> (line 507): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.</li>
-<li><code>insideBox</code> (line 524): true when point p is inside the four-cornered box (corners in order round it).</li>
-<li><code>activateFigureInput</code> (line 541): redraw() redraws the whole figure.</li>
-<li><code>deactivateFigureInput</code> (line 816): removes every listener with one abort, and the plus.</li>
+<li><code>cursorAt</code> (line 247): the cursor for the spot (x, y), or null for the ordinary one (worklist 164).</li>
+<li><code>otherLayerHandleAt</code> (line 262): The first layer other than the chosen one, top first, with a handle at (x, y).</li>
+<li><code>sameGroup</code> (line 274): the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.</li>
+<li><code>weldNames</code> (line 280): "layers 1, 3, a": the layers of a weld, by their strip labels.</li>
+<li><code>weldIsFree</code> (line 289): true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.</li>
+<li><code>lineChoices</code> (line 309): The lines point n can slide along, each with the nail it is on: [{ layer, arm, i, n }], n being the member on that line.</li>
+<li><code>bestStep</code> (line 334): of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.</li>
+<li><code>dragGroup</code> (line 350): A plain drag on a weld: the welded group moves with the mouse, rigidly (carryWeldedGroup).</li>
+<li><code>dragAlongBox</code> (line 379): Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...</li>
+<li><code>dragSlide</code> (line 415): a drag of a wedge's slide ring (figureSlide.js).</li>
+<li><code>slideHandleAt</code> (line 432): the slide ring of a chosen wedge within reach of (x, y): { layer }, or null.</li>
+<li><code>moveAlong</code> (line 452): Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.</li>
+<li><code>deleteSelected</code> (line 471): Delete on a selected green point or weld.</li>
+<li><code>stepSelected</code> (line 493): an arrow key on a selected green point or weld.</li>
+<li><code>selectPoint</code> (line 509): selects a green point or weld and says so in the caption.</li>
+<li><code>markNail</code> (line 522): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.</li>
+<li><code>insideBox</code> (line 539): true when point p is inside the four-cornered box (corners in order round it).</li>
+<li><code>activateFigureInput</code> (line 556): redraw() redraws the whole figure.</li>
+<li><code>deactivateFigureInput</code> (line 843): removes every listener with one abort, and the plus.</li>
 </ul>
 <h2>ui/figures/figurePoints.js</h2>
 <ul>
@@ -1256,10 +1260,10 @@
 </ul>
 <h2>ui/figures/figureWeldMarks.js</h2>
 <ul>
-<li><code>drawWeldMarks</code> (line 56): One disc per weld, at its first member's spot (all of a whole weld's members are there).</li>
-<li><code>drawWeldRing</code> (line 122): the dashed ring round the handle a dragged handle would weld to if it were released now (tabState.weldRing, { x, y }, or null when it would weld to nothing).</li>
-<li><code>showPlus</code> (line 142): / clearPlus() The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.</li>
-<li><code>clearPlus</code> (line 162): clear the temporary weld indicator from the nodes overlay.</li>
+<li><code>drawWeldMarks</code> (line 57): pen is the 2D context to draw on (the main canvas by default); near, { x, y, r }, limits the discs to those within r of the spot: drawCentroid redraws the on...</li>
+<li><code>drawWeldRing</code> (line 124): the dashed ring round the handle a dragged handle would weld to if it were released now (tabState.weldRing, { x, y }, or null when it would weld to nothing).</li>
+<li><code>showPlus</code> (line 144): / clearPlus() The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.</li>
+<li><code>clearPlus</code> (line 164): clear the temporary weld indicator from the nodes overlay.</li>
 </ul>
 <h2>ui/figures/figureWeldModel.js</h2>
 <ul>
@@ -1345,11 +1349,12 @@
 <li><code>refusalFor</code> (line 614): why every way of making the weld failed.</li>
 <li><code>discOnHandle</code> (line 640): A point on handle h of the layer, found or made.</li>
 <li><code>findDropTarget</code> (line 680): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...</li>
-<li><code>weldTargetSpot</code> (line 706): where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.</li>
-<li><code>hasWeldTargetNear</code> (line 722): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.</li>
-<li><code>weldedHandles</code> (line 734): the handles welded to handle h of layer layerIndex, as a Set of "layer:handle" strings.</li>
-<li><code>weldHandleDrop</code> (line 766): Called when a drag of handle h of layer layerIndex ends (see the header).</li>
-<li><code>makeBoxPointNear</code> (line 844): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</li>
+<li><code>handleLandingTarget</code> (line 706): when whole layers have been moved (by the centroid), the handle of one of them that now lies within the snap radius of another layer's handle, nearest first,...</li>
+<li><code>weldTargetSpot</code> (line 735): where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.</li>
+<li><code>hasWeldTargetNear</code> (line 751): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.</li>
+<li><code>weldedHandles</code> (line 763): the handles welded to handle h of layer layerIndex, as a Set of "layer:handle" strings.</li>
+<li><code>weldHandleDrop</code> (line 795): Called when a drag of handle h of layer layerIndex ends (see the header).</li>
+<li><code>makeBoxPointNear</code> (line 873): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</li>
 </ul>
 <h2>ui/figures/figures.js</h2>
 <ul>

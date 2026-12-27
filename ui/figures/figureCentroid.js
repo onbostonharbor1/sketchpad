@@ -110,6 +110,9 @@ import {
 } from "/draw/drawTransform.js";
 import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
 import { showWeldNotice } from "./figurePointer.js";
+import { handleLandingTarget, weldHandleDrop } from "./figureWelds.js";
+import { drawWeldMarks, WELD_DISC_RADIUS } from "./figureWeldMarks.js";
+import { chainAfterWeld } from "./figureChain.js";
 import { rememberForUndo } from "./figureUndo.js";
 import { midpoint } from "/draw/drawUtilities.js";
 // figureDraw.js imports this file too; redrawFigure is only used inside a
@@ -393,6 +396,32 @@ function cornerAt(g, x, y) {
 } // end cornerAt
 
 
+/* resizeCursor(dx, dy): the CSS resize cursor for a box corner or side in the direction (dx, dy) from the centroid, in
+   canvas pixels (y points down): ew, nwse, ns or nesw by the direction's angle modulo 180 degrees. */
+function resizeCursor(dx, dy) {
+  const degrees = ((Math.atan2(dy, dx) * 180 / Math.PI) % 180 + 180) % 180;
+  if (degrees < 22.5 || degrees >= 157.5) return "ew-resize";
+  if (degrees < 67.5)  return "nwse-resize";
+  if (degrees < 112.5) return "ns-resize";
+  return "nesw-resize";
+} // end resizeCursor
+
+
+/* boxCursorAt(ts, x, y): the cursor for a press at canvas point (x, y) on the selected layer's box: a resize cursor
+   over a corner or a side square, or null. Offered only where the press is: the box is selected, the layer is not a
+   sealed template, and the rotation handle (which outranks them) is not under the mouse. */
+export function boxCursorAt(ts, x, y) {
+  const g = geometry(ts);
+  if (!g || !ts.centroidSelected || anySealed(ts)) return null;
+  if (Math.hypot(g.handle.x - x, g.handle.y - y) < HIT_RADIUS()) return null;
+  const corner = cornerAt(g, x, y);
+  if (corner >= 0) return resizeCursor(g.corners[corner].x - g.center.x, g.corners[corner].y - g.center.y);
+  const side = sideAt(g, x, y);
+  if (side >= 0) return resizeCursor(g.sides[side].x - g.center.x, g.sides[side].y - g.center.y);
+  return null;
+} // end boxCursorAt
+
+
 /* ============================================================
    centroidHit(tabState, x, y)
    ------------------------------------------------------------
@@ -493,6 +522,9 @@ export function drawCentroid(ts) {
   c.stroke();
   c.restore();
 
+  // A weld at the centroid shows over the diamond: its disc is drawn again on this layer (27 December).
+  drawWeldMarks(ts, c, { x: g.center.x, y: g.center.y, r: DIAMOND() + WELD_DISC_RADIUS() });
+
 } // end drawCentroid
 
 
@@ -529,6 +561,23 @@ export function mapLayers(tabId, starts, map, redraw = () => redrawFigure(tabId)
   return stopped;
 
 } // end mapLayers
+
+
+/* dropWeld(tabId, layers, redraw): the layers were moved whole and let go. If a handle of one now lies near another
+   layer's handle, the layers are moved the last few pixels so the two sit exactly together, and the handles are welded as a
+   dragged handle dropped there is welded (weldHandleDrop). The ring that showed the target is taken off. */
+function dropWeld(tabId, layers, redraw) {
+  const ts = uiState.figures.tabs[tabId];
+  const hadRing = !!ts.weldRing;
+  ts.weldRing = null;
+  const landing = handleLandingTarget(tabId, layers);
+  if (!landing) { if (hadRing) redraw(); return; }
+  const starts = new Map(layers.map((i) => [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
+  mapLayers(tabId, starts, { a: 1, b: 0, c: 0, d: 1, e: landing.dx, f: landing.dy }, redraw);
+  const result = weldHandleDrop(tabId, landing.layer, landing.h);
+  redraw();
+  if (result) { showWeldNotice(result.message); chainAfterWeld(tabId, landing.layer); }
+} // end dropWeld
 
 
 /* ============================================================
@@ -677,6 +726,13 @@ export function activateCentroid(tabId, redraw) {
 
     if (drag.kind === "move") {
       applyMap(ts, drag.starts, moveMap(m.x - drag.from.x, m.y - drag.from.y));
+      // The dashed ring shows the handle the layer would weld to if let go now, as a dragged handle does.
+      const landing = handleLandingTarget(tabId, [...drag.starts.keys()]);
+      const ring    = landing ? { x: landing.target.x, y: landing.target.y } : null;
+      if ((ring?.x ?? null) !== (ts.weldRing?.x ?? null) || (ring?.y ?? null) !== (ts.weldRing?.y ?? null)) {
+        ts.weldRing = ring;
+        redraw();
+      }
     } else if (drag.kind === "size") {
       const f = Math.hypot(m.x - c.x, m.y - c.y) / drag.d0;
       const startSize = Math.min(...[...drag.starts.values()].map((t) => t.scale ?? 1));
@@ -696,7 +752,9 @@ export function activateCentroid(tabId, redraw) {
   }, { signal });
 
   window.addEventListener("mouseup", () => {
+    const finished = drag;
     drag = null;
+    if (finished?.kind === "move") dropWeld(tabId, [...finished.starts.keys()], redraw);
   }, { signal });
 
   // Arrow keys move the layer while the diamond is selected.
