@@ -62,12 +62,13 @@
 </ul>
 <h2>draw/curves.js</h2>
 <ul>
-<li><code>curvePoints</code> (line 45): n points of a curve, centred on c and sized by size, evenly spaced in t.</li>
-<li><code>ellipsePoints</code> (line 134): an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</li>
-<li><code>alongCorners</code> (line 155): n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</li>
-<li><code>rectanglePoints</code> (line 173): a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</li>
-<li><code>regularCorners</code> (line 182): the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</li>
-<li><code>polygonPoints</code> (line 192): a regular polygon of the given number of sides, n points spread round its sides.</li>
+<li><code>distanceFractions</code> (line 47): a function from a share of the curve's length (0 to 1) to the share of its parameter t (0 to 1) that reaches that far, found by walking the curve in small st...</li>
+<li><code>curvePoints</code> (line 78): n points of a curve, centred on c and sized by size, evenly spaced in t, or, as s.evenSpacing goes from 0 to 1, more and more evenly spaced by distance along...</li>
+<li><code>ellipsePoints</code> (line 171): an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</li>
+<li><code>alongCorners</code> (line 192): n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</li>
+<li><code>rectanglePoints</code> (line 210): a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</li>
+<li><code>regularCorners</code> (line 219): the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</li>
+<li><code>polygonPoints</code> (line 229): a regular polygon of the given number of sides, n points spread round its sides.</li>
 </ul>
 <h2>draw/densityPlot.js</h2>
 <ul>
@@ -608,10 +609,10 @@
 </ul>
 <h2>ui/controls/builders/conventions.js</h2>
 <ul>
-<li><code>macroProblem</code> (line 89): why the changed macro cannot be used, or "" when it can.</li>
-<li><code>applyMacro</code> (line 105): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
-<li><code>saysNothing</code> (line 120): true when a control gives no widget of its own, so the table may fill it.</li>
-<li><code>expandSchema</code> (line 128): a new schema object (the one given is not changed).</li>
+<li><code>macroProblem</code> (line 90): why the changed macro cannot be used, or "" when it can.</li>
+<li><code>applyMacro</code> (line 106): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
+<li><code>saysNothing</code> (line 121): true when a control gives no widget of its own, so the table may fill it.</li>
+<li><code>expandSchema</code> (line 129): a new schema object (the one given is not changed).</li>
 </ul>
 <h2>ui/controls/builders/dataBuilder.js</h2>
 <ul>

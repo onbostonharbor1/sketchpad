@@ -56,6 +56,7 @@ export const CONVENTIONS = {
   skip:       { widget: "range",  label: "Skip",       min: 1,   max: 100, step: 1,   default: 1, help: "How many points along each line jumps." },
   offset:     { widget: "range",  label: "Offset",     min: -50, max: 50,  step: 1,   default: 0, help: "Shifts it from its normal place." },
   grow:       { widget: "range",  label: "Grow",       min: -2,  max: 2,   step: 0.05, default: 0.4, help: "How much longer each line reaches than the one before it." },
+  evenSpacing: { widget: "range", label: "Even spacing", min: 0,   max: 1,   step: 0.05, default: 0, help: "0 spaces the points evenly in the curve's own parameter, which bunches them where it slows down. 1 spaces them evenly by distance along the curve." },
   wave:       { widget: "range",  label: "Wave",       min: 0,   max: 60,  step: 1,   default: 0, help: "Pushes the points in and out in waves, this many pixels at most." },
   waveCount:  { widget: "range",  label: "Waves",      min: 1,   max: 40,  step: 1,   default: 8, help: "How many waves fit round the shape." },
   shake:      { widget: "range",  label: "Shake",      min: 0,   max: 20,  step: 0.5, default: 0, help: "Moves every point a random amount, the same each time it is drawn." },

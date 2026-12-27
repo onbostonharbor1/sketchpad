@@ -40,15 +40,52 @@ const RAD = Math.PI / 180;
    one, s being the object's settings. turns(s): how many full turns t runs through (1 if not given).
    open: the curve does not come back to its start. */
 
-/* curvePoints: n points of a curve, centred on c and sized by size, evenly spaced in t. The one sampler
+/* distanceFractions: a function from a share of the curve's length (0 to 1) to the share of its parameter t
+   (0 to 1) that reaches that far, found by walking the curve in small steps and adding up the distance. It is
+   how nails are placed evenly by distance instead of evenly in t. The curve is measured on a circle of
+   radius 1, so the answer does not depend on its size. */
+function distanceFractions(curve, s, turns, pieces) {
+  const samples = Math.max(2048, pieces * 16);
+  const lengths = new Float64Array(samples + 1);
+  let before = null;
+  for (let i = 0; i <= samples; i++) {
+    const t = TAU * i / samples * turns;
+    const radius = curve.r ? curve.r(t, s) : null;
+    const x = curve.r ? radius * Math.cos(t) : curve.x(t, s);
+    const y = curve.r ? radius * Math.sin(t) : curve.y(t, s);
+    lengths[i] = i === 0 ? 0 : lengths[i - 1] + Math.hypot(x - before.x, y - before.y);
+    before = { x, y };
+  }
+  const total = lengths[samples];
+  return (share) => {
+    if (!(total > 0)) return share;                        // a dot: nothing to measure
+    const want = share * total;
+    let low = 0, high = samples;
+    while (high - low > 1) {                               // the last sample not past the wanted length
+      const mid = (low + high) >> 1;
+      if (lengths[mid] <= want) low = mid; else high = mid;
+    }
+    const span = lengths[high] - lengths[low];
+    const inside = span > 0 ? (want - lengths[low]) / span : 0;
+    return (low + inside) / samples;
+  };
+} // end distanceFractions
+
+
+/* curvePoints: n points of a curve, centred on c and sized by size, evenly spaced in t, or, as s.evenSpacing
+   goes from 0 to 1, more and more evenly spaced by distance along the curve (0 is the old placing). The one sampler
    every curve goes through, and the one place a radius becomes x and y. */
 export function curvePoints(curve, c, size, n, s = {}) {
   const count = Math.max(curve.open ? 2 : 3, Math.round(n));
   const pieces = curve.open ? count - 1 : count;          // an open curve has a point on each end
   const turns = curve.turns ? curve.turns(s) : 1;
+  const evenSpacing = Math.min(1, Math.max(0, Number(s.evenSpacing) || 0));
+  const byDistance = evenSpacing > 0 ? distanceFractions(curve, s, turns, pieces) : null;
   const out = [];
   for (let i = 0; i < count; i++) {
-    const t = TAU * i / pieces * turns;
+    const even = byDistance ? byDistance(i / pieces) : i / pieces;   // the share of the way round, in t
+    const share = (1 - evenSpacing) * (i / pieces) + evenSpacing * even;
+    const t = TAU * share * turns;
     const radius = curve.r ? curve.r(t, s) : null;
     const x = curve.r ? radius * Math.cos(t) : curve.x(t, s);
     const y = curve.r ? radius * Math.sin(t) : curve.y(t, s);
