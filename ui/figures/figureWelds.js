@@ -104,6 +104,7 @@ export const GREEN_REACH = 8;    // a green point (radius 5) and a little more
 // the weld point. A Line left at 2 points has only its two ends as nails, so without
 // this a right-click where two Lines cross would drag an end across the
 // canvas to weld it.
+const SAME_LINE_TURN = 0.02;     // two lines run the same way if the sine of the angle between them is under this (tieSpokeStarts)
 const NAIL_REACH = () => setting("weldReach");  // Utilities > Settings (S11); default 40
 
 const NO_LINES = "Nothing to weld here. Right-click where lines of two layers cross. " +
@@ -360,7 +361,7 @@ function placeIsAt(tabState, place, mark) {
    stays (a template first, then top down): a Line welded once can
    only come to a ring by turning about its weld, not the ring to it.
    ============================================================ */
-export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
+export function weldAtClick(tabId, x, y, radius, { trial = false, silent = false } = {}) {
   if (!trial) debugLog(() => `weld click at (${Math.round(x)},${Math.round(y)})`);
 
   const tabState = uiState.figures.tabs[tabId];
@@ -441,6 +442,21 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     if (!comers.length) return { ok: false, message: reaching.length ? templatesOnly : "No other layer's line passes here." };
     plans.push({ anchorN: weld ? weld.members[0].n : green.n, anchor: null, at: near, comers });
   } else {
+    // Spokes of one generator (Inner Star in a Circular Parabola): weld their starts first, then the tips, as one undo step.
+    const startTie = (!trial && !silent) ? startToTie(tabState, lines, xformOf) : null;
+    if (startTie) {
+      const before = structuredClone(figure);
+      const mark   = trialState(figure);
+      if (weldStarts(tabId, startTie, radius)) {
+        const tips = weldAtClick(tabId, x, y, radius, { silent: true });
+        if (tips.ok) {
+          rememberCopy(tabId, before);
+          return { ...tips, message: tips.message + " Their centres are welded too." };
+        }
+      }
+      restoreTrial(tabState, mark);
+      refreshPoints(tabState);
+    }
     if (lines.length < 2) {
       if (trial) return { ok: false, message: shortOfNails(tabState, nearLines, near, nailNear) };
       // Two points of one object (S39): two of its handles together (a loose
@@ -512,7 +528,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
     if (!trial) redrawFigure(tabId);
     return { ok: anchorN !== null, at: weldSpot, message: anchorN !== null ? "A right-click here welds." : refusalFor(tabState, plans) };
   }
-  if (!boxPointMade) rememberCopy(tabId, undoCopy);
+  if (!boxPointMade && !silent) rememberCopy(tabId, undoCopy);
   tabState.selectedPoint = anchorN;
   redrawFigure(tabId);
   const members = weldOf(figure, anchorN).members.map((m) => m.layer);
@@ -520,6 +536,63 @@ export function weldAtClick(tabId, x, y, radius, { trial = false } = {}) {
   return { ok: true, message: "Welded: layers " + names.join(", ") + "." };
 
 } // end weldAtClick
+
+
+/* startToTie(lines, xformOf): two lines of different layers, near a right-click, that are spokes of one generator (they run
+   the same way: parallel, same direction) and whose starts are within NAIL_REACH of each other and not welded: the spot
+   of the second one's start, as { x, y }, or null. weldAtClick welds that start first, then the tips, so the two objects
+   share their centre (27 December, Barry: "they should be coming from a common generator"). The other order
+   fails: with a nail near the tip welded, moving a centre pulls that weld apart. */
+function startToTie(tabState, lines, xformOf) {
+  const straight = lines.filter((l) => l.arm && !l.arm.points && l.arm.a && l.arm.b);
+  for (const first of straight) {
+    for (const second of straight) {
+      if (second.layer <= first.layer) continue;
+      const a1 = applyTransform(xformOf(first.layer),  first.arm.a);
+      const b1 = applyTransform(xformOf(first.layer),  first.arm.b);
+      const a2 = applyTransform(xformOf(second.layer), second.arm.a);
+      const b2 = applyTransform(xformOf(second.layer), second.arm.b);
+      const u = { x: b1.x - a1.x, y: b1.y - a1.y };
+      const v = { x: b2.x - a2.x, y: b2.y - a2.y };
+      const lengths = Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y);
+      if (lengths < 1e-9) continue;
+      const sameWay = (u.x * v.x + u.y * v.y) / lengths > 0 && Math.abs(u.x * v.y - u.y * v.x) / lengths < SAME_LINE_TURN;
+      if (!sameWay) continue;
+      if (Math.hypot(a1.x - a2.x, a1.y - a2.y) > NAIL_REACH() || weldAt(tabState, a2.x, a2.y, WELD_REACH)) continue;
+      return { x: a2.x, y: a2.y, first: first.layer, second: second.layer, firstStart: a1, secondStart: a2 };
+    }
+  }
+  return null;
+} // end startToTie
+
+
+/* handleAt(tabState, layerIndex, spot): the index of the handle of that layer that sits at the canvas spot, or -1. */
+function handleAt(tabState, layerIndex, spot) {
+  const xform  = tabState.figure.layers[layerIndex]?.transform || null;
+  const points = tabState.instances?.[layerIndex]?.params?.points || [];
+  return points.findIndex((pt) => { const c = applyTransform(xform, pt); return Math.hypot(c.x - spot.x, c.y - spot.y) < 1e-6; });
+} // end handleAt
+
+
+/* weldStarts(tabId, tie): welds the two starts found by startToTie. When both starts are handles (the centres), the
+   second layer's handle is put on the first's and the two are welded as a handle drop is; otherwise the ordinary
+   weld at the start. True if they are welded. */
+function weldStarts(tabId, tie, radius) {
+  const tabState = uiState.figures.tabs[tabId];
+  const figure   = tabState.figure;
+  const h1 = handleAt(tabState, tie.first,  tie.firstStart);
+  const h2 = handleAt(tabState, tie.second, tie.secondStart);
+  if (h1 < 0 || h2 < 0) return weldAtClick(tabId, tie.x, tie.y, Math.max(radius, NAIL_REACH()), { silent: true }).ok;
+  const instance = tabState.instances[tie.second];
+  const own      = instance.params.points[h2];
+  const snapshot = snapshotWeldMembers(figure, tie.second);
+  const o = inverseTransform(figure.layers[tie.second].transform || null, tie.firstStart.x, tie.firstStart.y);
+  own.x = o.x;
+  own.y = o.y;
+  if (typeof instance.update === "function") instance.update(instance.params);
+  propagateAfterChange(tabId, tie.second, snapshot, h2);
+  return !!weldHandleDrop(tabId, tie.second, h2)?.message?.startsWith("Welded");
+} // end weldStarts
 
 
 /* shortOfNails: the message for a place where lines cross but a layer has no

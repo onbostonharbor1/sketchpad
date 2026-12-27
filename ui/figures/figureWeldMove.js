@@ -238,6 +238,7 @@ function armHolds(tabState, layerIndex, arm, skipN) {
       const other = infrastructureOf(instance).find((a) => a.id === p.arm);
       if (!other) continue;
       for (const end of [other.a, other.b]) {
+        if (!end) continue;           // a ring arm (the rim) has points, no ends
         const h = findHandleIndex(instance, end);
         if (h < 0) continue;
         if (h === ia) holds.heldA = true;
@@ -251,6 +252,22 @@ function armHolds(tabState, layerIndex, arm, skipN) {
   }
   return holds;
 } // end armHolds
+
+
+/* ------------------------------------------------------------
+   radiusPlan(instance, ia, ib, holds, A, B, t, at): the plan, if any, that brings the nail at fraction t of a spoke to
+   the canvas spot at by changing the object's radius. It applies to a spoke with a handle at its start (A, held by a
+   weld) and none at its far end (B, set by params.radius): the whole spoke scales about A. Returns a list of
+   zero or one { radius, from, to }.
+   ------------------------------------------------------------ */
+function radiusPlan(instance, ia, ib, holds, A, B, t, at) {
+  const radius = instance.params?.radius;
+  if (!(ib < 0 && ia >= 0 && holds.heldA && !holds.heldB && t > 1e-9 && Number.isFinite(radius) && radius > 0)) return [];
+  const reach = dist(A, B);
+  const want  = dist(A, at);
+  if (reach <= 1e-9 || want <= 1e-9) return [];
+  return [{ radius: radius * (want / t) / reach, from: B, to: { x: A.x + (at.x - A.x) / t, y: A.y + (at.y - A.y) / t } }];
+} // end radiusPlan
 
 
 /* ------------------------------------------------------------
@@ -272,7 +289,6 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
   const xform = tabState.figure.layers[layerIndex]?.transform || null;
   if (!instance) return null;
   const holds = armHolds(tabState, layerIndex, arm, skipN);
-  if (holds.middle) return null;
 
   const A = applyTransform(xform, arm.a);
   const B = applyTransform(xform, arm.b);
@@ -280,19 +296,16 @@ function bendPlan(tabState, layerIndex, arm, t, at, skipN) {
   const ib = findHandleIndex(instance, arm.b);
 
   const plans = [];
+  // A weld partway along the arm stops its ends being moved one at a time, but not a stretch of the whole spoke by
+  // the radius: that carries the welded nail along, and the caller refuses the weld if that pulls it apart.
+  if (holds.middle) {
+    plans.push(...radiusPlan(instance, ia, ib, holds, A, B, t, at));
+    return plans[0] || null;
+  }
   if (!holds.heldB && ib >= 0 && t > 1e-9) {
     plans.push({ h: ib, from: B, to: { x: A.x + (at.x - A.x) / t, y: A.y + (at.y - A.y) / t } });
   }
-  // A spoke whose far end has no handle but is the object's radius away from the middle: with the middle held
-  // (a weld sits on it), the end is brought to its place by changing the radius. The whole spoke scales about the middle.
-  const radius = instance.params?.radius;
-  if (ib < 0 && ia >= 0 && holds.heldA && !holds.heldB && t > 1e-9 && Number.isFinite(radius) && radius > 0) {
-    const reach = dist(A, B);
-    const want  = dist(A, at);
-    if (reach > 1e-9 && want > 1e-9) {
-      plans.push({ radius: radius * (want / t) / reach, from: B, to: { x: A.x + (at.x - A.x) / t, y: A.y + (at.y - A.y) / t } });
-    }
-  }
+  plans.push(...radiusPlan(instance, ia, ib, holds, A, B, t, at));
   if (!holds.heldA && ia >= 0 && t < 1 - 1e-9) {
     plans.push({ h: ia, from: A, to: { x: (at.x - t * B.x) / (1 - t), y: (at.y - t * B.y) / (1 - t) } });
   }

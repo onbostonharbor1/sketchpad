@@ -9,6 +9,13 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 606</h2>
+<ul>
+<li>A right-click weld at the tips of two spokes of one generator (parallel lines, same direction, starts within the weld reach, not yet welded) now welds their starts first, then the tips, as one undo step (<code>startToTie</code> and <code>weldStarts</code> in <code>ui/figures/figureWelds.js</code>). When both starts are handles, the second layer's handle is put on the first's and welded as a handle drop is. The note says "Their centres are welded too." Inner Star in a Circular Parabola now lines up whichever tip is welded first.</li>
+<li>A spoke with a weld partway along it can still be stretched by the object's radius (<code>radiusPlan</code> in <code>ui/figures/figureWeldMove.js</code>); the weld is refused if that pulls another weld apart.</li>
+<li>Fixed a crash: <code>armHolds</code> read the ends of a ring arm (the Circular Parabola rim), which has points and no ends, when a nail on the rim was welded (<code>TypeError ... reading 'x'</code> in <code>findHandleIndex</code>).</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 605</h2>
 <ul>
 <li>New Home subtab Scrapbook, beside Categories. It lists the items ticked <b>Scrapbook</b> in Edit Manifest, in frames by status like Categories; Categories lists the rest, so an unticked item (and an item with no manifest entry) stays where it was. Edit Manifest from Home has the new Scrapbook checkbox. The flag is <code>"scrapbook": true</code> on the item's own manifest entry (<code>editManifestEntry</code> in <code>node/manifestRequests.mjs</code>, listed by <code>listHomeItems</code>); ticking keeps the status.</li>
