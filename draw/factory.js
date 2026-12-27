@@ -88,7 +88,8 @@ export function makeCurveObject({ curve, params = {}, controls = {}, ...info }) 
 
     params: {
       midpoint: { x: 300, y: 300 }, size: 150, steps: 120, outline: true, stitch: "none",
-      evenSpacing: 0, skip: 10, factor: 2, grow: 0.4, wave: 0, waveCount: 8, shake: 0, color: "#0044cc",
+      evenSpacing: 0, skip: 10, factor: 2, grow: 0.4,
+      spacingBias: 0, jitter: 0, jitterMode: "xy", jitterSeed: 1, wave: 0, waveCount: 8, color: "#0044cc",
       ...params,
       points: []
     },
@@ -103,9 +104,12 @@ export function makeCurveObject({ curve, params = {}, controls = {}, ...info }) 
       grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
       factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
       ...controls,
+      spacingBias: { widget: "macro", type: "spacingBias" },
+      jitter:    { widget: "macro", type: "jitter" },
+      jitterMode: { widget: "macro", type: "jitterMode" },
+      jitterSeed: { widget: "macro", type: "jitterSeed" },
       wave:      { widget: "macro", type: "wave" },
       waveCount: { widget: "macro", type: "waveCount" },
-      shake:     { widget: "macro", type: "shake" },
       color:     { widget: "macro", type: "color" },
       lineWidth: { widget: "macro", type: "lineWidth" }
     },

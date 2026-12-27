@@ -10,13 +10,14 @@ PURPOSE:
 - If jitter and bias are 0 (class defaults), output is standard.
 
 PIPELINE:
-1. Sample: Create a high-resolution map of the ellipse geometry.
-2. Remap: Apply spacingBias to the 't' index if non-zero.
-3. Interpolate: Find the exact x/y at that arc-length.
-4. Jitter: Displace the point based on jitterMode if jitter > 0.
+1. Sample: Create a high-resolution run of points round the ellipse.
+2. Place: biased (draw/shapers.js) puts numNodes points along that run, evenly by arc length, or
+   crowded toward one end by spacingBias.
+3. Jitter: jittered (draw/shapers.js) displaces the points based on jitterMode if jitter > 0.
+   The same two functions serve the curve library's Vary tab, so there is one copy of the logic.
 ====================================================================
 */
-import { makeRandom, pointAlong, toRadians } from "./shapers.js";
+import { biased, jittered, toRadians } from "./shapers.js";
 
 // The seed used when an object has no jitterSeed (an older saved figure).
 const DEFAULT_JITTER_SEED = 1;
@@ -30,7 +31,6 @@ export function createNodes(thing) {
         numNodes, rotate, xScale, yScale,
         spacingBias, jitter, jitterMode, midpoint
     } = thing;
-    const random = makeRandom(thing.jitterSeed ?? DEFAULT_JITTER_SEED);
     const width  = thing.ellipse.a * xScale;
     const height = thing.ellipse.b * yScale;
     const radiusX = width / 2;
@@ -50,62 +50,17 @@ export function createNodes(thing) {
         };
     };
 
-    // --- STEP 1: Arc-Length Sampling ---
-    // Create a high-resolution map to solve the "equal spacing" problem
+    // --- STEP 1: Sampling ---
+    // A high-resolution run of points round the ellipse, one more than the samples, ending where it began
     const samples = Math.max(2048, numNodes * 16);
     const samplePoints = new Array(samples + 1);
-    const cumulativeLengths = new Float64Array(samples + 1);
-    let cumulativeDistance = 0;
-    let previousPoint = null;
-
     for (let i = 0; i <= samples; i++) {
-        const theta = (i * 2 * Math.PI) / samples;
-        const currentPoint = pointAtAngle(theta);
-        samplePoints[i] = currentPoint;
-        if (previousPoint) {
-            cumulativeDistance += Math.hypot(
-                currentPoint.x - previousPoint.x,
-                currentPoint.y - previousPoint.y
-            );
-        }
-        cumulativeLengths[i] = cumulativeDistance;
-        previousPoint = currentPoint;
+        samplePoints[i] = pointAtAngle((i * 2 * Math.PI) / samples);
     }
 
-    const totalArcLength = cumulativeLengths[samples];
-    const points = new Array(numNodes);
+    // --- STEP 2: Place the nodes, evenly by arc length or crowded by spacingBias ---
+    const placed = biased(samplePoints, Number(spacingBias) || 0, true, numNodes);
 
-    // --- STEP 2: Distribution & Modification ---
-    const remap = (t) => (spacingBias === 0) ? t : Math.pow(t, Math.max(0.05, 1 + 4 * spacingBias));   // at -0.25 and below the power would be 0 or less
-
-    for (let i = 0; i < numNodes; i++) {
-        // Apply bias to the index 't'
-        const t = remap(i / numNodes);
-        const targetLength = t * totalArcLength;
-
-        // Get the "perfect" point from the arc-length map
-        let pt = pointAlong(samplePoints, cumulativeLengths, targetLength);
-
-        // --- STEP 3: Apply Jitter ---
-        if (jitter > 0) {
-            const theta = t * Math.PI * 2; // Approximate angle for directional jitter
-            const noise = (random() * 2 - 1) * jitter;
-
-            if (jitterMode === "xy") {
-                pt.x += noise;
-                pt.y += (random() * 2 - 1) * jitter;
-            } else if (jitterMode === "tangent") {
-                // Perpendicular to normal
-                pt.x += noise * -Math.sin(theta);
-                pt.y += noise * Math.cos(theta);
-            } else {
-                // Radial (default)
-                pt.x += noise * Math.cos(theta);
-                pt.y += noise * Math.sin(theta);
-            }
-        }
-        points[i] = pt;
-    }
-
-    return points;
-}
+    // --- STEP 3: Apply Jitter ---
+    return jittered(placed, Number(jitter) || 0, jitterMode, thing.jitterSeed ?? DEFAULT_JITTER_SEED, true);
+} // end createNodes

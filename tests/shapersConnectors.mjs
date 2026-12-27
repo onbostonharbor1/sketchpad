@@ -215,13 +215,6 @@ test("smoothNoised neighbours move together (smooth, not jitter)", () => {
   const out = S.smoothNoised(line, 6, 3, 10);
   for (let i = 1; i < out.length; i++) assert.ok(Math.abs(out[i].y - out[i - 1].y) < 2.5);
 });
-test("shaken: seeded, and about sigma in size", () => {
-  const A = ring(2000, 100);
-  const out = S.shaken(A, 2, 5);
-  assert.deepEqual(out, S.shaken(A, 2, 5));
-  const mean = out.reduce((sum, p, i) => sum + Math.hypot(p.x - A[i].x, p.y - A[i].y), 0) / A.length;
-  assert.ok(mean > 1.8 && mean < 3.2, "mean move " + mean);
-});
 test("makeRandom: same seed same numbers, all from 0 up to 1", () => {
   const r1 = S.makeRandom(4), r2 = S.makeRandom(4);
   for (let i = 0; i < 50; i++) { const v = r1(); assert.equal(v, r2()); assert.ok(v >= 0 && v < 1); }
@@ -246,6 +239,42 @@ test("odd settings are not refused (empty array, minDist 0)", () => {
   assert.equal(S.spacedAtLeast([P(0, 0), P(0, 0)], 0).length, 2);
   assert.deepEqual(S.smoothNoised([], 3, 1, 4), []);
   assert.deepEqual(S.wavedAlong([P(1, 1)], 3, 1), [P(1, 1)]);
+});
+
+test("jittered: seeded, amount 0 changes nothing, no point moves more than amount", () => {
+  const A = ring(200, 100);
+  const a = S.jittered(A, 3, "xy", 5, true);
+  assert.deepEqual(a, S.jittered(A, 3, "xy", 5, true));
+  assert.notDeepEqual(a, S.jittered(A, 3, "xy", 6, true));
+  assert.deepEqual(S.jittered(A, 0, "xy", 5, true), A);
+  a.forEach((p, i) => { assert.ok(Math.abs(p.x - A[i].x) <= 3 + 1e-9); assert.ok(Math.abs(p.y - A[i].y) <= 3 + 1e-9); });
+});
+test("jittered: tangent moves along the path, radial across it, on a straight line", () => {
+  const line = S.linePoints(P(0, 0), P(100, 0), 20);
+  S.jittered(line, 4, "tangent", 2, false).forEach((p) => assert.ok(near(p.y, 0)));
+  S.jittered(line, 4, "radial", 2, false).forEach((p, i) => assert.ok(near(p.x, line[i].x)));
+});
+test("jittered: a closed loop's first point has the last point as its neighbour, an open path's does not", () => {
+  const A = ring(8, 100);                                    // point 0 is at (100, 0); on the loop the path runs straight up there
+  const closedOut = S.jittered(A, 5, "tangent", 3, true);
+  const openOut = S.jittered(A, 5, "tangent", 3, false);
+  assert.ok(near(closedOut[0].x, 100));
+  assert.ok(!near(openOut[0].x, 100));
+});
+test("biased: 0 gives the points unchanged; a bias moves them along the path, not off it", () => {
+  const A = ring(60, 100);
+  assert.deepEqual(S.biased(A, 0, true), A);
+  const out = S.biased(A, 0.2, true);
+  assert.equal(out.length, A.length);
+  out.forEach((p) => assert.ok(Math.abs(Math.hypot(p.x, p.y) - 100) < 1.2));
+  assert.deepEqual(out[0], A[0]);
+});
+test("biased: a positive bias crowds the points toward the start, a negative one toward the end", () => {
+  const line = S.linePoints(P(0, 0), P(100, 0), 20);
+  const up = S.biased(line, 0.25, false), down = S.biased(line, -0.1, false);
+  assert.ok(up[10].x < line[10].x);
+  assert.ok(down[10].x > line[10].x);
+  assert.ok(near(up[20].x, 100) && near(up[0].x, 0));
 });
 
 console.log((process.exitCode ? "FAILED. " : "") + passed + " shaper, connector and curve tests passed.");

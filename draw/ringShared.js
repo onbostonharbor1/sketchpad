@@ -33,7 +33,7 @@
    ============================================================ */
 
 import { polyline, chords, growingChords, timesTable, allPairs } from "./connectors.js";
-import { wavedRadial, shaken } from "./shapers.js";
+import { biased, jittered, wavedRadial } from "./shapers.js";
 import { drawPairs } from "./drawUtilities.js";
 import { noteArm } from "./infrastructure.js";
 import { drawState } from "./drawState.js";
@@ -114,19 +114,21 @@ export function ringCurvePoints(entry) {
 } // end ringCurvePoints
 
 
-/* varied: the points with the Vary tab's wave (in and out from their middle) and shake applied; the same
-   points when both are 0. A ring that ends where it began still does. */
+/* varied: the points with the Vary tab's Spacing bias, Jitter and Wave applied, in that order (Even spacing was
+   applied when the points were made); the same points when all three are 0. A ring that ends where it began still
+   does. */
 function varied(p, pts, closed) {
-  const wave = Number(p.wave) || 0, shake = Number(p.shake) || 0;
-  if (!wave && !shake) return pts;
+  const bias = Number(p.spacingBias) || 0, jitter = Number(p.jitter) || 0, wave = Number(p.wave) || 0;
+  if (!bias && !jitter && !wave) return pts;
   const first = pts[0], last = pts[pts.length - 1];
   const repeats = closed && Math.hypot(first.x - last.x, first.y - last.y) < 0.01;
   let out = repeats ? pts.slice(0, -1) : pts;
+  if (bias) out = biased(out, bias, closed);
+  if (jitter) out = jittered(out, jitter, p.jitterMode || "xy", Number(p.jitterSeed) || 1, closed);
   if (wave) {
     const middle = { x: out.reduce((sum, q) => sum + q.x, 0) / out.length, y: out.reduce((sum, q) => sum + q.y, 0) / out.length };
     out = wavedRadial(out, middle, wave, Number(p.waveCount) || 8);
   }
-  if (shake) out = shaken(out, shake);
   return repeats ? [...out, out[0]] : out;
 } // end varied
 

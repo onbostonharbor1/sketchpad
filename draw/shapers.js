@@ -21,12 +21,14 @@
 
    FUNCTIONS (alphabetical)
      arcPoints(c, r, fromDeg, toDeg, n)  n+1 points along an arc
+     biased(pts, bias, closed, count)  the points placed again along the path so they bunch toward one end (Spacing bias); unchanged at 0
      everyNth(pts, n, start)    every nth point, beginning at start
      fourierFiltered(pts, from, to)  a closed loop rebuilt from only the harmonics from..to (low-, high- or band-pass)
      fourierSmoothed(pts, keep) a closed loop with only its lowest `keep` harmonics (rounds off corners)
      fourierTerms(pts, keep, from)  the loop's harmonics as { freq, re, im } (the circles of the epicycle picture)
      inside(pts, shape)         the points inside a closed shape (an array of corners)
      isInside(p, shape)         is point p inside the closed shape?
+     jittered(pts, amount, mode, seed, closed)  every point moved a random amount (xy, tangent or radial), the same every time for one seed
      closePairs(pts, minDist)   the index pairs [i, j] of points closer together than minDist
      linePoints(a, b, steps)    steps+1 points evenly from a to b
      makeRandom(seed)           a seeded random number generator: each call gives the next number from 0 up to 1
@@ -44,7 +46,6 @@
      rotated(pts, c, deg)       turned about c by deg degrees
      rotateStart(pts, k)        the same closed loop, starting at index k
      scaled(pts, c, k)          scaled about c by k
-     shaken(pts, sigma, seed)   every point moved by a bell-curve (Gaussian) random amount, the same every time for one seed
      simplified(pts, tol)       points that change nothing (within tol) dropped
      smoothNoised(pts, amp, seed, every)  points pushed sideways by a smooth, seeded wander along the path
      spacedAtLeast(pts, minDist)  points dropped so that no two kept points are closer than minDist
@@ -363,11 +364,13 @@ export function makeRandom(seed = 1) {
 } // end makeRandom
 
 
-/* pathTangent: the unit direction the path is heading at point i, found from the points either side of it (the
-   first and last use their one neighbour). Two identical neighbours give (1, 0). */
-function pathTangent(pts, i) {
-  const before = pts[Math.max(i - 1, 0)];
-  const after = pts[Math.min(i + 1, pts.length - 1)];
+/* pathTangent: the unit direction the path is heading at point i, found from the points either side of it. On an
+   open path the first and last use their one neighbour; on a closed one (closed true) they use the point at the
+   other end, so the direction round the join is the same as anywhere else. Two identical neighbours give (1, 0). */
+function pathTangent(pts, i, closed = false) {
+  const last = pts.length - 1;
+  const before = pts[closed ? (i + last) % pts.length : Math.max(i - 1, 0)];
+  const after = pts[closed ? (i + 1) % pts.length : Math.min(i + 1, last)];
   const dx = after.x - before.x;
   const dy = after.y - before.y;
   const length = Math.hypot(dx, dy);
@@ -424,17 +427,43 @@ export function smoothNoised(pts, amp = 1, seed = 1, every = 8) {
 } // end smoothNoised
 
 
-/* shaken: move every point in a random direction by a bell-curve (Gaussian) amount, sigma pixels typical. Most
-   points move a little and a few move a lot, which looks more natural than an even jitter. The same seed gives the
-   same result. */
-export function shaken(pts, sigma = 1, seed = 1) {
+/* jittered: move every point a random amount, from 0 to amount pixels either way, the same every time for one seed
+   (a redraw does not move the points). The mode says which way: "xy" moves x and y each by their own amount;
+   "tangent" slides the point along the path; "radial" (any other value) pushes it across the path, at right angles to
+   the direction the neighbouring points give. closed true treats the points as a loop, so the first and last have
+   neighbours on both sides. An amount of 0 or less gives the points unchanged. */
+export function jittered(pts, amount = 1, mode = "radial", seed = 1, closed = true) {
+  if (!(amount > 0)) return pts.map((p) => moved(p, p.x, p.y));
   const random = makeRandom(seed);
-  return pts.map((p) => {
-    const radius = sigma * Math.sqrt(-2 * Math.log(1 - random()));
-    const angle = 2 * Math.PI * random();
-    return moved(p, p.x + radius * Math.cos(angle), p.y + radius * Math.sin(angle));
+  return pts.map((p, i) => {
+    const noise = (random() * 2 - 1) * amount;
+    if (mode === "xy") return moved(p, p.x + noise, p.y + (random() * 2 - 1) * amount);
+    const direction = pathTangent(pts, i, closed);
+    if (mode === "tangent") return moved(p, p.x + noise * direction.x, p.y + noise * direction.y);
+    return moved(p, p.x - noise * direction.y, p.y + noise * direction.x);
   });
-} // end shaken
+} // end jittered
+
+
+/* biased: the Spacing bias. The points are placed again along the path they make, the share of the way along the
+   path of each one raised to a power (1 + 4 * bias, at least 0.05): a bias above 0 crowds them toward the start,
+   below 0 toward the end, and 0 gives the points unchanged. count says how many points to place (the default is as
+   many as there are); with a different count, even a bias of 0 places them again, evenly by distance, which is how
+   a dense run of points becomes a set of nails. The path is the straight pieces between the points (closed true adds
+   the piece from the last back to the first), so it follows the shape well only when the points are close together
+   or already even by distance (Even spacing 1). */
+export function biased(pts, bias = 0, closed = true, count = pts.length) {
+  if ((!bias && count === pts.length) || pts.length < 2 || count < 1) return pts.map((p) => moved(p, p.x, p.y));
+  const path = closed ? [...pts, pts[0]] : pts;
+  const { upTo, total } = runLengths(path);
+  const power = Math.max(0.05, 1 + 4 * bias);      // at -0.25 and below the power would be 0 or less
+  const placed = [];
+  for (let i = 0; i < count; i++) {
+    const share = closed ? i / count : i / Math.max(1, count - 1);
+    placed.push(pointAlong(path, upTo, Math.pow(share, power) * total));
+  }
+  return placed;
+} // end biased
 
 
 /* spacedAtLeast: keep a point only if it is at least minDist from every point already kept, going through the array

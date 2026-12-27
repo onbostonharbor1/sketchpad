@@ -38,7 +38,9 @@ window.drawRegistry_ellipse = {
     grow:      0.4,
     wave:      0,
     waveCount: 8,
-    shake:     0,
+    jitter:    0,
+    jitterMode: "xy",
+    jitterSeed: 1,
     color:     "#0044cc",
     ratio: 0.6,
     points:    []
@@ -55,7 +57,9 @@ window.drawRegistry_ellipse = {
     ratio: { widget: "range", min: 0.1, max: 2, step: 0.05, label: "Height / width" },
     wave:      { widget: "macro", type: "wave" },
     waveCount: { widget: "macro", type: "waveCount" },
-    shake:     { widget: "macro", type: "shake" },
+    jitter:    { widget: "macro", type: "jitter" },
+    jitterMode: { widget: "macro", type: "jitterMode" },
+    jitterSeed: { widget: "macro", type: "jitterSeed" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

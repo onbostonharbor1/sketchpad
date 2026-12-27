@@ -54,7 +54,9 @@ window.drawRegistry_polygon = {
     translateY:    0,                       // Move Y: moves every corner (19 December)
     wave:      0,
     waveCount: 8,
-    shake:     0,
+    jitter:    0,
+    jitterMode: "xy",
+    jitterSeed: 1,
     color:     "#0044cc",
     regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
     freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
@@ -80,7 +82,9 @@ window.drawRegistry_polygon = {
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
     wave:      { widget: "macro", type: "wave" },
     waveCount: { widget: "macro", type: "waveCount" },
-    shake:     { widget: "macro", type: "shake" },
+    jitter:    { widget: "macro", type: "jitter" },
+    jitterMode: { widget: "macro", type: "jitterMode" },
+    jitterSeed: { widget: "macro", type: "jitterSeed" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

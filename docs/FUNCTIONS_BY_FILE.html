@@ -58,7 +58,7 @@
 </ul>
 <h2>draw/createNodes.js</h2>
 <ul>
-<li><code>createNodes</code> (line 28): the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter.</li>
+<li><code>createNodes</code> (line 29): the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter.</li>
 </ul>
 <h2>draw/curves.js</h2>
 <ul>
@@ -304,45 +304,46 @@
 <li><code>ringInit</code> (line 75): the two handles, from the midpoint and the size, if not set yet.</li>
 <li><code>ringUpdate</code> (line 90): keeps the handles and the size in step.</li>
 <li><code>ringCurvePoints</code> (line 110): the object's points now.</li>
-<li><code>varied</code> (line 119): the points with the Vary tab's wave (in and out from their middle) and shake applied; the same points when both are 0.</li>
-<li><code>ringDraw</code> (line 136): the outline if ticked, then the stitch lines.</li>
+<li><code>varied</code> (line 120): the points with the Vary tab's Spacing bias, Jitter and Wave applied, in that order (Even spacing was applied when the points were made); the same points whe...</li>
+<li><code>ringDraw</code> (line 138): the outline if ticked, then the stitch lines.</li>
 </ul>
 <h2>draw/shapers.js</h2>
 <ul>
-<li><code>moved</code> (line 64): a copy of point p at (x, y).</li>
-<li><code>movedCorner</code> (line 71): the index of the first point that is not where it was in seen, or -1 if none moved.</li>
-<li><code>centreOfPoints</code> (line 77): the mean of the points; (0, 0) for none.</li>
-<li><code>runLengths</code> (line 85): { upTo, total }: upTo[i] is the distance along the path from the first point to point i, total the whole length, 1 for a path of no length.</li>
-<li><code>pointAlong</code> (line 96): the point the distance want along the path, upTo being runLengths' distances.</li>
-<li><code>linePoints</code> (line 112): steps+1 points evenly spaced from a to b, both ends included.</li>
-<li><code>arcPoints</code> (line 125): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).</li>
-<li><code>reversed</code> (line 137): the same points in the opposite order.</li>
-<li><code>part</code> (line 145): the points from index `from` up to, but not including, index `to`.</li>
-<li><code>everyNth</code> (line 151): every nth point, beginning at index `start`.</li>
-<li><code>rotateStart</code> (line 161): treat the points as a closed loop and start it at index k.</li>
-<li><code>translated</code> (line 170): every point moved by dx, dy.</li>
-<li><code>rotated</code> (line 176): every point turned about centre c by deg degrees.</li>
-<li><code>turnedAboutMiddle</code> (line 185): the points turned by deg degrees about their mean (a Line's ends about its middle).</li>
-<li><code>scaled</code> (line 191): every point moved toward or away from centre c by factor k.</li>
-<li><code>mirrored</code> (line 198): every point reflected across the line through a and b.</li>
-<li><code>fourierTerms</code> (line 216): the harmonics of a closed loop of points, by the discrete Fourier transform.</li>
-<li><code>fourierFiltered</code> (line 243): the loop rebuilt from only the harmonics with from &lt;= |f| &lt;= to.</li>
-<li><code>fourierSmoothed</code> (line 268): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.</li>
-<li><code>resampled</code> (line 276): n points spaced evenly by distance along the path the points make (corner to corner, not closed).</li>
-<li><code>simplified</code> (line 289): drop points that change nothing.</li>
-<li><code>markFarthest</code> (line 301): the working part of simplified.</li>
-<li><code>distanceToLine</code> (line 317): how far p is from the line through a and b (from a itself if a and b are the same point).</li>
-<li><code>isInside</code> (line 327): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...</li>
-<li><code>inside</code> (line 341): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</li>
-<li><code>outside</code> (line 347): only the points outside the shape (a hole left in a pattern).</li>
-<li><code>makeRandom</code> (line 354): a small seeded random number generator (mulberry32).</li>
-<li><code>pathTangent</code> (line 368): the unit direction the path is heading at point i, found from the points either side of it (the first and last use their one neighbour).</li>
-<li><code>wavedRadial</code> (line 382): push each point toward or away from the centre c by a sine wave of its place in the array.</li>
-<li><code>wavedAlong</code> (line 397): slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</li>
-<li><code>smoothNoised</code> (line 409): push each point sideways (at right angles to the path) by a smooth wander.</li>
-<li><code>shaken</code> (line 430): move every point in a random direction by a bell-curve (Gaussian) amount, sigma pixels typical.</li>
-<li><code>spacedAtLeast</code> (line 444): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
-<li><code>closePairs</code> (line 456): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
+<li><code>moved</code> (line 65): a copy of point p at (x, y).</li>
+<li><code>movedCorner</code> (line 72): the index of the first point that is not where it was in seen, or -1 if none moved.</li>
+<li><code>centreOfPoints</code> (line 78): the mean of the points; (0, 0) for none.</li>
+<li><code>runLengths</code> (line 86): { upTo, total }: upTo[i] is the distance along the path from the first point to point i, total the whole length, 1 for a path of no length.</li>
+<li><code>pointAlong</code> (line 97): the point the distance want along the path, upTo being runLengths' distances.</li>
+<li><code>linePoints</code> (line 113): steps+1 points evenly spaced from a to b, both ends included.</li>
+<li><code>arcPoints</code> (line 126): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).</li>
+<li><code>reversed</code> (line 138): the same points in the opposite order.</li>
+<li><code>part</code> (line 146): the points from index `from` up to, but not including, index `to`.</li>
+<li><code>everyNth</code> (line 152): every nth point, beginning at index `start`.</li>
+<li><code>rotateStart</code> (line 162): treat the points as a closed loop and start it at index k.</li>
+<li><code>translated</code> (line 171): every point moved by dx, dy.</li>
+<li><code>rotated</code> (line 177): every point turned about centre c by deg degrees.</li>
+<li><code>turnedAboutMiddle</code> (line 186): the points turned by deg degrees about their mean (a Line's ends about its middle).</li>
+<li><code>scaled</code> (line 192): every point moved toward or away from centre c by factor k.</li>
+<li><code>mirrored</code> (line 199): every point reflected across the line through a and b.</li>
+<li><code>fourierTerms</code> (line 217): the harmonics of a closed loop of points, by the discrete Fourier transform.</li>
+<li><code>fourierFiltered</code> (line 244): the loop rebuilt from only the harmonics with from &lt;= |f| &lt;= to.</li>
+<li><code>fourierSmoothed</code> (line 269): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.</li>
+<li><code>resampled</code> (line 277): n points spaced evenly by distance along the path the points make (corner to corner, not closed).</li>
+<li><code>simplified</code> (line 290): drop points that change nothing.</li>
+<li><code>markFarthest</code> (line 302): the working part of simplified.</li>
+<li><code>distanceToLine</code> (line 318): how far p is from the line through a and b (from a itself if a and b are the same point).</li>
+<li><code>isInside</code> (line 328): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...</li>
+<li><code>inside</code> (line 342): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</li>
+<li><code>outside</code> (line 348): only the points outside the shape (a hole left in a pattern).</li>
+<li><code>makeRandom</code> (line 355): a small seeded random number generator (mulberry32).</li>
+<li><code>pathTangent</code> (line 370): the unit direction the path is heading at point i, found from the points either side of it.</li>
+<li><code>wavedRadial</code> (line 385): push each point toward or away from the centre c by a sine wave of its place in the array.</li>
+<li><code>wavedAlong</code> (line 400): slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</li>
+<li><code>smoothNoised</code> (line 412): push each point sideways (at right angles to the path) by a smooth wander.</li>
+<li><code>jittered</code> (line 435): move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</li>
+<li><code>biased</code> (line 455): the Spacing bias.</li>
+<li><code>spacedAtLeast</code> (line 473): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
+<li><code>closePairs</code> (line 485): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
 </ul>
 <h2>draw/voronoiCells.js</h2>
 <ul>
@@ -609,10 +610,10 @@
 </ul>
 <h2>ui/controls/builders/conventions.js</h2>
 <ul>
-<li><code>macroProblem</code> (line 90): why the changed macro cannot be used, or "" when it can.</li>
-<li><code>applyMacro</code> (line 106): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
-<li><code>saysNothing</code> (line 121): true when a control gives no widget of its own, so the table may fill it.</li>
-<li><code>expandSchema</code> (line 129): a new schema object (the one given is not changed).</li>
+<li><code>macroProblem</code> (line 93): why the changed macro cannot be used, or "" when it can.</li>
+<li><code>applyMacro</code> (line 109): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
+<li><code>saysNothing</code> (line 124): true when a control gives no widget of its own, so the table may fill it.</li>
+<li><code>expandSchema</code> (line 132): a new schema object (the one given is not changed).</li>
 </ul>
 <h2>ui/controls/builders/dataBuilder.js</h2>
 <ul>

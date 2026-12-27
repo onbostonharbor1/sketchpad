@@ -8,6 +8,13 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 611</h2>
+<ul>
+<li>Item 168: two post-processes in <code>draw/shapers.js</code> that take a finished list of points and return a new one: <code>jittered(pts, amount, mode, seed, closed)</code> moves every point a seeded random amount (modes <code>xy</code>, <code>tangent</code> and <code>radial</code>, the direction taken from the neighbouring points, wrapping round a closed loop), and <code>biased(pts, bias, closed, count)</code> places the points again along their path with the Spacing bias remap. <code>pathTangent</code> takes a <code>closed</code> flag. Tests in <code>tests/shapersConnectors.mjs</code>.</li>
+<li>Item 169: every object made by <code>makeCurveObject</code>, and the Ellipse and Polygon, get Jitter, Jitter mode and Jitter seed in the Vary tab, and the curve library gets Spacing bias there too (<code>spacingBias</code>, <code>jitter</code>, <code>jitterMode</code>, <code>jitterSeed</code> in <code>conventions.js</code>, <code>factory.js</code>, <code>tabs.js</code>). <code>varied()</code> in <code>draw/ringShared.js</code> applies Spacing bias, then Jitter, then Wave. The Shake control, its <code>shake</code> setting and <code>shaken</code> are gone; no saved file held a shake value. At 0 every curve draws as before.</li>
+<li>Item 170: <code>createNodes</code> (Ellipse and Circle) calls <code>biased</code> and <code>jittered</code> in place of its own remap and jitter code. Checked against the old code on 40 settings: defaults, bias and xy jitter give the same points to the last digit. The radial and tangent jitter modes now take their direction from the neighbouring points, not from the parameter angle.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 610</h2>
 <ul>
 <li>Every curve in the curve library (rose, Lissajous, astroid, epicycloid, hypocycloid, cardioid, limacon, superellipse, Archimedean spiral) has an Even spacing slider, 0 to 1 (<code>evenSpacing</code>, <code>curvePoints</code> and <code>distanceFractions</code> in <code>draw/curves.js</code>, shown in the Shape tab by <code>draw/factory.js</code>). 0 places the points evenly in the curve's own parameter, as before, so saved curves do not change. 1 places them evenly by distance along the curve; between is a blend. On an astroid of 40 points the shortest and longest gaps go from 3.7 and 23.2 pixels at 0 to 15.0 and 15.0 at 1.</li>
