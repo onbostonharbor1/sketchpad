@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1360 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1368 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:593</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -266,9 +266,16 @@
 <tr><td><code>createPatternScriptTextFromDrawRegistry</code></td><td>ui/draw/drawExport.js:134</td><td>Produces a Patterns-style script file: Example: export function runPattern() { const s = {...}</td></tr>
 <tr><td><code>createPrintNodes</code></td><td>draw/drawUtilities.js:70</td><td>CREATE PRINT NODES</td></tr>
 <tr><td><code>crossHair</code></td><td>draw/drawUnicorns.js:9</td><td>a grey cross 40 pixels wide over each point, to mark it.</td></tr>
+<tr><td><code>crossingAngle</code></td><td>draw/crossings.js:46</td><td>the angle between segment p1-p2 and segment p3-p4 in degrees, from 0 (side by side) to 90 (square on).</td></tr>
 <tr><td><code>crossingMarksStale</code></td><td>ui/figures/figureMagic.js:142</td><td>True when the marks kept for this figure no longer match it, so a redraw on the mouse's release has something to show.</td></tr>
 <tr><td><code>crossingOf</code></td><td>draw/intersections.js:58</td><td>where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.</td></tr>
 <tr><td><code>crossingPair</code></td><td>ui/figures/figureMagic.js:156</td><td>The two lines that cross at this crossing, as the arm and the fraction along it where each meets it: [{ layer, arm, f, x, y }, ...].</td></tr>
+<tr><td><code>crossingPoints</code></td><td>draw/crossings.js:134</td><td>the entries as plain { x, y } points, so that another object can take the set as its list of nodes.</td></tr>
+<tr><td><code>crossingsAbove</code></td><td>draw/crossings.js:116</td><td>a keep function that accepts only crossings at an angle of at least this many degrees, which leaves out the shallow crossings where two lines only just meet.</td></tr>
+<tr><td><code>crossingsBetween</code></td><td>draw/crossings.js:122</td><td>a keep function that accepts only crossings of the two named layers, in either order.</td></tr>
+<tr><td><code>crossingSet</code></td><td>draw/crossings.js:71</td><td>the crossings of the layers, as a list (see the header).</td></tr>
+<tr><td><code>crossingsInside</code></td><td>draw/crossings.js:128</td><td>a keep function that accepts only crossings inside a box (its edges included).</td></tr>
+<tr><td><code>crossingsWhere</code></td><td>draw/crossings.js:109</td><td>the entries of a list that the keep function accepts, in the same order.</td></tr>
 <tr><td><code>crowdedNails</code></td><td>ui/figures/figureImage.js:127</td><td>the places in the list of the nails that have another within `limit` (the same units as the nails).</td></tr>
 <tr><td><code>currentView</code></td><td>ui/canvasView.js:55</td><td>the view of the tab now showing, made at the fitted size if it has none yet.</td></tr>
 <tr><td><code>cursorAt</code></td><td>ui/figures/figurePointer.js:247</td><td>the cursor for the spot (x, y), or null for the ordinary one (worklist 164).</td></tr>
@@ -1038,6 +1045,7 @@
 <tr><td><code>sealedControlsInfo</code></td><td>ui/figures/figureSealedControls.js:118</td><td>the info object that buildParameterControls takes for a sealed template's three sliders.</td></tr>
 <tr><td><code>secondaryPicture</code></td><td>ui/secondaryObjects.js:113</td><td>the address of a saved setting's picture.</td></tr>
 <tr><td><code>seededRandom</code></td><td>draw/voronoiCells.js:37</td><td>A function giving a new number from 0 up to 1 on each call, the same run of numbers for the same seed (the "mulberry32" routine).</td></tr>
+<tr><td><code>segmentEnds</code></td><td>draw/crossings.js:57</td><td>the two points of one segment of a line, the closing segment of a closed line included.</td></tr>
 <tr><td><code>selectLayer</code></td><td>ui/figures/figureLayers.js:491</td><td>Makes a layer active (a click on its number in the strip).</td></tr>
 <tr><td><code>selectPoint</code></td><td>ui/figures/figurePointer.js:509</td><td>selects a green point or weld and says so in the caption.</td></tr>
 <tr><td><code>sendCorsPreflight</code></td><td>node/sketchpadServer.mjs:339</td><td>DESCRIPTION Responds to browser CORS preflight for POST /dispatch.</td></tr>

@@ -60,6 +60,17 @@
 <ul>
 <li><code>createNodes</code> (line 29): the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter.</li>
 </ul>
+<h2>draw/crossings.js</h2>
+<ul>
+<li><code>crossingAngle</code> (line 46): the angle between segment p1-p2 and segment p3-p4 in degrees, from 0 (side by side) to 90 (square on).</li>
+<li><code>segmentEnds</code> (line 57): the two points of one segment of a line, the closing segment of a closed line included.</li>
+<li><code>crossingSet</code> (line 71): the crossings of the layers, as a list (see the header).</li>
+<li><code>crossingsWhere</code> (line 109): the entries of a list that the keep function accepts, in the same order.</li>
+<li><code>crossingsAbove</code> (line 116): a keep function that accepts only crossings at an angle of at least this many degrees, which leaves out the shallow crossings where two lines only just meet.</li>
+<li><code>crossingsBetween</code> (line 122): a keep function that accepts only crossings of the two named layers, in either order.</li>
+<li><code>crossingsInside</code> (line 128): a keep function that accepts only crossings inside a box (its edges included).</li>
+<li><code>crossingPoints</code> (line 134): the entries as plain { x, y } points, so that another object can take the set as its list of nodes.</li>
+</ul>
 <h2>draw/curves.js</h2>
 <ul>
 <li><code>distanceFractions</code> (line 49): a function from a share of the curve's length (0 to 1) to the share of its parameter t (0 to 1) that reaches that far, found by walking the curve in small st...</li>
