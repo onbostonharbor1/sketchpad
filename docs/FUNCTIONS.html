@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1356 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1357 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:593</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -40,7 +40,7 @@
 <tr><td><code>addSettingsButtons</code></td><td>ui/figures/figureInsertPanel.js:75</td><td>puts a &gt; after the picture of each object that has saved settings.</td></tr>
 <tr><td><code>adjustStartEnd</code></td><td>draw/drawEllipse.js:117</td><td>where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length.</td></tr>
 <tr><td><code>allPairs</code></td><td>draw/connectors.js:132</td><td>every point joined to every other, each pair once.</td></tr>
-<tr><td><code>alongCorners</code></td><td>draw/curves.js:155</td><td>n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</td></tr>
+<tr><td><code>alongCorners</code></td><td>draw/curves.js:192</td><td>n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</td></tr>
 <tr><td><code>anySealed</code></td><td>ui/figures/figureCentroid.js:172</td><td>true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).</td></tr>
 <tr><td><code>apartPoints</code></td><td>ui/figures/figureWeldModel.js:181</td><td>/ newlyApart(figure, apartBefore) apartPoints: the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what ne...</td></tr>
 <tr><td><code>appendErrorLog</code></td><td>node/logAndEditorRequests.mjs:274</td><td>TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's</td></tr>
@@ -52,7 +52,7 @@
 <tr><td><code>applyEditManifest</code></td><td>ui/editManifestDialog.js:300</td><td>sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</td></tr>
 <tr><td><code>applyFilter</code></td><td>ui/categories.js:310</td><td>shows the items whose category and name hold the typed words, and the frames that keep any.</td></tr>
 <tr><td><code>applyFrameSlide</code></td><td>ui/figures/figureFrameSlide.js:100</td><td>After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t...</td></tr>
-<tr><td><code>applyMacro</code></td><td>ui/controls/builders/conventions.js:105</td><td>lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</td></tr>
+<tr><td><code>applyMacro</code></td><td>ui/controls/builders/conventions.js:106</td><td>lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</td></tr>
 <tr><td><code>applyMap</code></td><td>draw/drawTransform.js:271</td><td>a canvas point through a map.</td></tr>
 <tr><td><code>applyObjectDefaults</code></td><td>ui/settings.js:178</td><td>a new object's parameters with the "New objects" settings that are set laid over them.</td></tr>
 <tr><td><code>applyOne</code></td><td>ui/settings.js:200</td><td>copies a setting into the object that uses it, if it has an apply.</td></tr>
@@ -271,7 +271,7 @@
 <tr><td><code>cursorAt</code></td><td>ui/figures/figurePointer.js:247</td><td>the cursor for the spot (x, y), or null for the ordinary one (worklist 164).</td></tr>
 <tr><td><code>curveLoop</code></td><td>draw/fourierCurves.js:49</td><td>n points of the chosen curve, centred on 0, 0 and about 1 across.</td></tr>
 <tr><td><code>curvePointOfLayer</code></td><td>ui/figures/figureCurvePivot.js:35</td><td>the one curve point that the layer is welded to, or null.</td></tr>
-<tr><td><code>curvePoints</code></td><td>draw/curves.js:45</td><td>n points of a curve, centred on c and sized by size, evenly spaced in t.</td></tr>
+<tr><td><code>curvePoints</code></td><td>draw/curves.js:78</td><td>n points of a curve, centred on c and sized by size, evenly spaced in t, or, as s.evenSpacing goes from 0 to 1, more and more evenly spaced by distance along...</td></tr>
 <tr><td><code>curveTable</code></td><td>draw/densityPlot.js:137</td><td>The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen.</td></tr>
 <tr><td><code>deactivateCentroid</code></td><td>ui/figures/figureCentroid.js:796</td><td>Removes all four listeners with one abort.</td></tr>
 <tr><td><code>deactivateFigureInput</code></td><td>ui/figures/figurePointer.js:843</td><td>removes every listener with one abort, and the plus.</td></tr>
@@ -307,6 +307,7 @@
 <tr><td><code>displayUtilityResult</code></td><td>ui/utilities/utilitiesDisplay.js:194</td><td>shows a utility's result (HTML) in #text.</td></tr>
 <tr><td><code>dist</code></td><td>ui/figures/figureSolver.js:52</td><td>measure point separation in drawing coordinates for constraint checks.</td></tr>
 <tr><td><code>dist</code></td><td>ui/figures/figureWeldMove.js:59</td><td>the distance between two points.</td></tr>
+<tr><td><code>distanceFractions</code></td><td>draw/curves.js:47</td><td>a function from a share of the curve's length (0 to 1) to the share of its parameter t (0 to 1) that reaches that far, found by walking the curve in small st...</td></tr>
 <tr><td><code>distanceToLine</code></td><td>draw/shapers.js:317</td><td>how far p is from the line through a and b (from a itself if a and b are the same point).</td></tr>
 <tr><td><code>dragAlongBox</code></td><td>ui/figures/figurePointer.js:379</td><td>Alt + drag on a weld that holds a point of a frame's (container's) box (item 39, Barry 22 December): the weld slides along the side it is on, to the place ne...</td></tr>
 <tr><td><code>dragFromButton</code></td><td>ui/figures/figureDragInsert.js:120</td><td>arms button so that a drag from it places the object key.</td></tr>
@@ -400,7 +401,7 @@
 <tr><td><code>editorTabs</code></td><td>ui/utilities/utilitiesNav.js:48</td><td>one subtab for each editor session that Utilities shows (Build 528, item 43): the template being edited, with a close mark.</td></tr>
 <tr><td><code>editPatternsManifestItem</code></td><td>ui/patterns/patternsActions.js:87</td><td>opens Edit Manifest for the pattern shown (title, status).</td></tr>
 <tr><td><code>editUtilitiesManifestItem</code></td><td>ui/utilities/utilitiesActions.js:22</td><td>opens Edit Manifest for the utility shown (title, status).</td></tr>
-<tr><td><code>ellipsePoints</code></td><td>draw/curves.js:134</td><td>an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</td></tr>
+<tr><td><code>ellipsePoints</code></td><td>draw/curves.js:171</td><td>an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</td></tr>
 <tr><td><code>embeddedInstances</code></td><td>ui/figures/figureContainers.js:142</td><td>The draw instances of an embedded figure, one per layer, in layer order.</td></tr>
 <tr><td><code>emptySlot</code></td><td>ui/controls/rendering/renderer.js:230</td><td>the greyed row that keeps a Standard control's place when the object does not have it.</td></tr>
 <tr><td><code>enableNextPrevOverlay</code></td><td>ui/nextPrevOverlay.js:101</td><td>Args: spec = { targetEl: &lt;HTMLElement&gt;,</td></tr>
@@ -430,7 +431,7 @@
 <tr><td><code>everyNth</code></td><td>draw/shapers.js:151</td><td>every nth point, beginning at index `start`.</td></tr>
 <tr><td><code>executeScriptToCanvas</code></td><td>ui/scriptRunner.js:317</td><td>Execute a module into the shared canvas.</td></tr>
 <tr><td><code>executeScriptToText</code></td><td>ui/scriptRunner.js:400</td><td>Executes a script module and displays its output as text in the DOM.</td></tr>
-<tr><td><code>expandSchema</code></td><td>ui/controls/builders/conventions.js:128</td><td>a new schema object (the one given is not changed).</td></tr>
+<tr><td><code>expandSchema</code></td><td>ui/controls/builders/conventions.js:129</td><td>a new schema object (the one given is not changed).</td></tr>
 <tr><td><code>extendWithArms</code></td><td>draw/drawEllipse.js:99</td><td>Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat</td></tr>
 <tr><td><code>extractBodyInnerHtml</code></td><td>ui/helpTree.js:25</td><td>Returns the HTML found BETWEEN &lt;body&gt; ...</td></tr>
 <tr><td><code>extractHeaderNotes</code></td><td>ui/notes.js:20</td><td>the header comment at the top of a file's text, for the Notes popup.</td></tr>
@@ -672,7 +673,7 @@
 <tr><td><code>loadThumbnailSettings</code></td><td>ui/thumbnailSettings.js:45</td><td>Called once when this file loads (below).</td></tr>
 <tr><td><code>logState</code></td><td>ui/figures/figureWeldMove.js:65</td><td>the layers and the weld points, for the Log checkbox (ui/debugLog.js).</td></tr>
 <tr><td><code>lostWeldSentence</code></td><td>ui/figures/figurePoints.js:523</td><td>what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</td></tr>
-<tr><td><code>macroProblem</code></td><td>ui/controls/builders/conventions.js:89</td><td>why the changed macro cannot be used, or "" when it can.</td></tr>
+<tr><td><code>macroProblem</code></td><td>ui/controls/builders/conventions.js:90</td><td>why the changed macro cannot be used, or "" when it can.</td></tr>
 <tr><td><code>madeLine</code></td><td>ui/draw/drawExport.js:105</td><td>"Made: 6 December 2026, 18:42", the day and time a generated script was written, local time.</td></tr>
 <tr><td><code>magicDivisions</code></td><td>ui/figures/figurePoints.js:354</td><td>the object's divisions setting, or 1 for none.</td></tr>
 <tr><td><code>magicSpot</code></td><td>ui/figures/figurePoints.js:412</td><td>where a magic point is now, in canvas space, or null if its side is gone.</td></tr>
@@ -845,7 +846,7 @@
 <tr><td><code>pointOnNail</code></td><td>ui/figures/figureWelds.js:209</td><td>the layer's point on that spot (any kind), or a new one on nail i of the arm.</td></tr>
 <tr><td><code>pointsWithCorners</code></td><td>draw/drawPolygonOutline.js:18</td><td>about n points round the closed outline, and every corner among them (19 December: alongCorners could step over a corner, so the drawn outline cut past the h...</td></tr>
 <tr><td><code>polygonArea</code></td><td>draw/voronoiCells.js:126</td><td>The area of a polygon (the shoelace sum), always positive.</td></tr>
-<tr><td><code>polygonPoints</code></td><td>draw/curves.js:192</td><td>a regular polygon of the given number of sides, n points spread round its sides.</td></tr>
+<tr><td><code>polygonPoints</code></td><td>draw/curves.js:229</td><td>a regular polygon of the given number of sides, n points spread round its sides.</td></tr>
 <tr><td><code>polyline</code></td><td>draw/connectors.js:143</td><td>each point joined to the next.</td></tr>
 <tr><td><code>polyline</code></td><td>ui/figures/figureMagic.js:71</td><td>The arm as a list of canvas points.</td></tr>
 <tr><td><code>positionMenu</code></td><td>ui/menuManager.js:86</td><td>places the menu just below the button that opened it, or to its right when opensRight is set.</td></tr>
@@ -894,7 +895,7 @@
 <tr><td><code>rebuildInstances</code></td><td>ui/figures/figureLayers.js:418</td><td>For a figure that was read from a file (Phase 10): makes one live object per saved layer, in the same order, the way insertLayer() makes one.</td></tr>
 <tr><td><code>recordBroken</code></td><td>ui/figures/figureWeldMove.js:537</td><td>the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...</td></tr>
 <tr><td><code>rectangleCornersFromPair</code></td><td>draw/drawUtilities.js:576</td><td>the four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).</td></tr>
-<tr><td><code>rectanglePoints</code></td><td>draw/curves.js:173</td><td>a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</td></tr>
+<tr><td><code>rectanglePoints</code></td><td>draw/curves.js:210</td><td>a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</td></tr>
 <tr><td><code>rectangleRest</code></td><td>draw/drawRegular.js:544</td><td>the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner opposite a is at moved, the sides at angle degrees.</td></tr>
 <tr><td><code>redoFigure</code></td><td>ui/figures/figureUndo.js:176</td><td>restore the next Figure snapshot through the shared undo mechanism.</td></tr>
 <tr><td><code>redoScript</code></td><td>ui/scriptUndo.js:171</td><td>replay the next change in the script editor history.</td></tr>
@@ -917,7 +918,7 @@
 <tr><td><code>registerUndoKeys</code></td><td>ui/undo.js:248</td><td>Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</td></tr>
 <tr><td><code>registryKeyOf</code></td><td>ui/draw/drawInstance.js:43</td><td>Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key.</td></tr>
 <tr><td><code>regularAbout</code></td><td>draw/drawPolygonOutline.js:65</td><td>sides corners on a circle about the centre of points, at the mean distance of points from that centre, the first corner where points[0] is.</td></tr>
-<tr><td><code>regularCorners</code></td><td>draw/curves.js:182</td><td>the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</td></tr>
+<tr><td><code>regularCorners</code></td><td>draw/curves.js:219</td><td>the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</td></tr>
 <tr><td><code>regularPolygonParabolas</code></td><td>draw/drawRegular.js:387</td><td>The parts drawRegularPolygon draws, as data instead of pixels (Phase 7c, Break apart).</td></tr>
 <tr><td><code>regularPolygonPieces</code></td><td>draw/drawRegular.js:441</td><td>what Break apart returns for a drawRegularPolygon object (Regular Polygon and Pursuit): one Parabola per entry of regularPolygonParabolas(), as [{ key, param...</td></tr>
 <tr><td><code>regularPolygonSides</code></td><td>draw/drawRegular.js:464</td><td>the arms a regular polygon stitches between: one per side, an array of points each (createArms).</td></tr>
@@ -1022,7 +1023,7 @@
 <tr><td><code>saveThumbnailAfterRun</code></td><td>ui/thumbnailAuto.js:94</td><td>Called just after a script was run and drawn for viewing.</td></tr>
 <tr><td><code>saveThumbnailSettings</code></td><td>ui/thumbnailSettings.js:60</td><td>keeps the thumbnail settings in the browser (on or off, size).</td></tr>
 <tr><td><code>say</code></td><td>ui/helpBrowser.js:110</td><td>a message above the page frame (this page has no pop-up boxes).</td></tr>
-<tr><td><code>saysNothing</code></td><td>ui/controls/builders/conventions.js:120</td><td>true when a control gives no widget of its own, so the table may fill it.</td></tr>
+<tr><td><code>saysNothing</code></td><td>ui/controls/builders/conventions.js:121</td><td>true when a control gives no widget of its own, so the table may fill it.</td></tr>
 <tr><td><code>scaled</code></td><td>draw/shapers.js:191</td><td>every point moved toward or away from centre c by factor k.</td></tr>
 <tr><td><code>scaleTransformAbout</code></td><td>draw/drawTransform.js:197</td><td>Makes the whole picture f times the size about the canvas point (cx, cy) (S41).</td></tr>
 <tr><td><code>scanDir</code></td><td>node/generateHelpManifest.mjs:67</td><td>one folder of help/ as the manifest shape: its page names, or an object of its subfolders.</td></tr>

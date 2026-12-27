@@ -9,6 +9,11 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 610</h2>
+<ul>
+<li>Every curve in the curve library (rose, Lissajous, astroid, epicycloid, hypocycloid, cardioid, limacon, superellipse, Archimedean spiral) has an Even spacing slider, 0 to 1 (<code>evenSpacing</code>, <code>curvePoints</code> and <code>distanceFractions</code> in <code>draw/curves.js</code>, shown in the Shape tab by <code>draw/factory.js</code>). 0 places the points evenly in the curve's own parameter, as before, so saved curves do not change. 1 places them evenly by distance along the curve; between is a blend. On an astroid of 40 points the shortest and longest gaps go from 3.7 and 23.2 pixels at 0 to 15.0 and 15.0 at 1.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 609</h2>
 <ul>
 <li>Fixed a crash: Alt + drag on a weld did not slide it along its line. The wedge's slide ring had taken the same drag mode name, <code>slide</code>, so the weld slide ran the wedge code (<code>TypeError ... reading 'wedge'</code>). The ring's mode is now <code>wedgeSlide</code> (<code>ui/figures/figurePointer.js</code>).</li>
