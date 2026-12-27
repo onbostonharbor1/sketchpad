@@ -261,6 +261,24 @@ test("jittered: a closed loop's first point has the last point as its neighbour,
   assert.ok(near(closedOut[0].x, 100));
   assert.ok(!near(openOut[0].x, 100));
 });
+test("jittered smooth: seeded, across the path, never more than amount, neighbours move together", () => {
+  const A = ring(200, 100);
+  const a = S.jittered(A, 3, "smooth", 5, true, 4);
+  assert.deepEqual(a, S.jittered(A, 3, "smooth", 5, true, 4));
+  assert.notDeepEqual(a, S.jittered(A, 3, "smooth", 6, true, 4));
+  assert.deepEqual(S.jittered(A, 0, "smooth", 5, true, 4), A);
+  a.forEach((p, i) => { assert.ok(Math.abs(Math.hypot(p.x, p.y) - Math.hypot(A[i].x, A[i].y)) <= 3 + 1e-6); });
+  const offsets = a.map((p) => Math.hypot(p.x, p.y) - 100);
+  for (let i = 1; i < offsets.length; i++) assert.ok(Math.abs(offsets[i] - offsets[i - 1]) < 0.3, "a step of " + (offsets[i] - offsets[i - 1]) + " at " + i);
+  assert.ok(Math.abs(offsets[0] - offsets[offsets.length - 1]) < 0.3, "the end meets the start");
+});
+test("jittered smooth: the same wobbles on a straight line move it across, and detail sets how many", () => {
+  const line = S.linePoints(P(0, 0), P(100, 0), 100);
+  const out = S.jittered(line, 4, "smooth", 2, false, 5);
+  out.forEach((p, i) => assert.ok(near(p.x, line[i].x)));
+  const turns = (list) => { let n = 0; for (let i = 2; i < list.length; i++) if ((list[i].y - list[i - 1].y) * (list[i - 1].y - list[i - 2].y) < 0) n++; return n; };
+  assert.ok(turns(S.jittered(line, 4, "smooth", 2, false, 12)) > turns(S.jittered(line, 4, "smooth", 2, false, 2)));
+});
 test("biased: 0 gives the points unchanged; a bias moves them along the path, not off it", () => {
   const A = ring(60, 100);
   assert.deepEqual(S.biased(A, 0, true), A);

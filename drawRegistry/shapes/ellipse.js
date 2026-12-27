@@ -41,6 +41,7 @@ window.drawRegistry_ellipse = {
     jitter:    0,
     jitterMode: "xy",
     jitterSeed: 1,
+    jitterDetail: 4,
     color:     "#0044cc",
     ratio: 0.6,
     points:    []
@@ -60,6 +61,7 @@ window.drawRegistry_ellipse = {
     jitter:    { widget: "macro", type: "jitter" },
     jitterMode: { widget: "macro", type: "jitterMode" },
     jitterSeed: { widget: "macro", type: "jitterSeed" },
+    jitterDetail: { widget: "macro", type: "jitterDetail" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },

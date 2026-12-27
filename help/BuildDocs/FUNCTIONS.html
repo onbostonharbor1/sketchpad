@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1358 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1359 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:593</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -53,7 +53,7 @@
 <tr><td><code>applyEditManifest</code></td><td>ui/editManifestDialog.js:300</td><td>sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</td></tr>
 <tr><td><code>applyFilter</code></td><td>ui/categories.js:310</td><td>shows the items whose category and name hold the typed words, and the frames that keep any.</td></tr>
 <tr><td><code>applyFrameSlide</code></td><td>ui/figures/figureFrameSlide.js:100</td><td>After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t...</td></tr>
-<tr><td><code>applyMacro</code></td><td>ui/controls/builders/conventions.js:109</td><td>lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</td></tr>
+<tr><td><code>applyMacro</code></td><td>ui/controls/builders/conventions.js:110</td><td>lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</td></tr>
 <tr><td><code>applyMap</code></td><td>draw/drawTransform.js:271</td><td>a canvas point through a map.</td></tr>
 <tr><td><code>applyObjectDefaults</code></td><td>ui/settings.js:178</td><td>a new object's parameters with the "New objects" settings that are set laid over them.</td></tr>
 <tr><td><code>applyOne</code></td><td>ui/settings.js:200</td><td>copies a setting into the object that uses it, if it has an apply.</td></tr>
@@ -103,7 +103,7 @@
 <tr><td><code>bendingNail</code></td><td>ui/figures/figureWelds.js:221</td><td>for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...</td></tr>
 <tr><td><code>bendPlan</code></td><td>ui/figures/figureWeldMove.js:286</td><td>how to bend a straight arm so its nail i lands on the canvas spot at.</td></tr>
 <tr><td><code>bestStep</code></td><td>ui/figures/figurePointer.js:334</td><td>of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.</td></tr>
-<tr><td><code>biased</code></td><td>draw/shapers.js:455</td><td>the Spacing bias.</td></tr>
+<tr><td><code>biased</code></td><td>draw/shapers.js:479</td><td>the Spacing bias.</td></tr>
 <tr><td><code>bisectorOf</code></td><td>draw/drawWedges.js:51</td><td>rest is the middle of the two rim ends; dir is the unit vector from the centre through it.</td></tr>
 <tr><td><code>boxCursorAt</code></td><td>ui/figures/figureCentroid.js:414</td><td>the cursor for a press at canvas point (x, y) on the selected layer's box: a resize cursor over a corner or a side square, or null.</td></tr>
 <tr><td><code>boxOfFigure</code></td><td>ui/figures/figureTemplates.js:202</td><td>The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</td></tr>
@@ -220,7 +220,7 @@
 <tr><td><code>closeFormsOverlay</code></td><td>ui/editManifestDialog.js:389</td><td>closes the dialog overlay.</td></tr>
 <tr><td><code>closeNotesOverlay</code></td><td>ui/overlay.js:275</td><td>Tears the notes popup down exactly as its close (x) button does.</td></tr>
 <tr><td><code>closeOverlay</code></td><td>ui/overlay.js:132</td><td>hides the help overlay.</td></tr>
-<tr><td><code>closePairs</code></td><td>draw/shapers.js:485</td><td>every pair of points closer together than minDist, as [i, j] with i less than j.</td></tr>
+<tr><td><code>closePairs</code></td><td>draw/shapers.js:509</td><td>every pair of points closer together than minDist, as [i, j] with i less than j.</td></tr>
 <tr><td><code>closeTab</code></td><td>ui/figures/figuresNav.js:518</td><td>Throws the figure away (after asking, if it has unsaved changes), stops the mouse and key listeners when the figure is the one on screen (a background figure...</td></tr>
 <tr><td><code>collect</code></td><td>ui/figures/figureImage.js:237</td><td>a nested template uses the same composed canvas coordinates as the nails.</td></tr>
 <tr><td><code>collectArms</code></td><td>draw/infrastructure.js:100</td><td>runs drawIt() with nothing drawn and returns the arms its builders recorded.</td></tr>
@@ -433,7 +433,7 @@
 <tr><td><code>everyNth</code></td><td>draw/shapers.js:152</td><td>every nth point, beginning at index `start`.</td></tr>
 <tr><td><code>executeScriptToCanvas</code></td><td>ui/scriptRunner.js:317</td><td>Execute a module into the shared canvas.</td></tr>
 <tr><td><code>executeScriptToText</code></td><td>ui/scriptRunner.js:400</td><td>Executes a script module and displays its output as text in the DOM.</td></tr>
-<tr><td><code>expandSchema</code></td><td>ui/controls/builders/conventions.js:132</td><td>a new schema object (the one given is not changed).</td></tr>
+<tr><td><code>expandSchema</code></td><td>ui/controls/builders/conventions.js:133</td><td>a new schema object (the one given is not changed).</td></tr>
 <tr><td><code>extendWithArms</code></td><td>draw/drawEllipse.js:99</td><td>Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat</td></tr>
 <tr><td><code>extractBodyInnerHtml</code></td><td>ui/helpTree.js:25</td><td>Returns the HTML found BETWEEN &lt;body&gt; ...</td></tr>
 <tr><td><code>extractHeaderNotes</code></td><td>ui/notes.js:20</td><td>the header comment at the top of a file's text, for the Notes popup.</td></tr>
@@ -621,7 +621,7 @@
 <tr><td><code>itemId</code></td><td>ui/categories.js:325</td><td>an item's lasting id, for Recent: its badge key (its file), else its category and name.</td></tr>
 <tr><td><code>itemOfLine</code></td><td>ui/openErrors.js:47</td><td>the item recorded in an error-log line ("; item draw:cycloid" inside the bracket at its end), or null.</td></tr>
 <tr><td><code>itemsOf</code></td><td>node/libraryIndex.mjs:84</td><td>the items of one category folder, as list entries.</td></tr>
-<tr><td><code>jittered</code></td><td>draw/shapers.js:435</td><td>move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</td></tr>
+<tr><td><code>jittered</code></td><td>draw/shapers.js:458</td><td>move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</td></tr>
 <tr><td><code>joinWithinObject</code></td><td>ui/figures/figureWelds.js:258</td><td>S39 (Barry, 6 December: joining two points of the same object is true for all objects).</td></tr>
 <tr><td><code>keepScroll</code></td><td>ui/uiUtilities.js:105</td><td>Keeps a long view's reading place (2026-12-04).</td></tr>
 <tr><td><code>keepWedgeHandles</code></td><td>draw/drawWedges.js:111</td><td>if the centre moved, the handles go with it and the slides stay.</td></tr>
@@ -676,7 +676,7 @@
 <tr><td><code>loadThumbnailSettings</code></td><td>ui/thumbnailSettings.js:45</td><td>Called once when this file loads (below).</td></tr>
 <tr><td><code>logState</code></td><td>ui/figures/figureWeldMove.js:65</td><td>the layers and the weld points, for the Log checkbox (ui/debugLog.js).</td></tr>
 <tr><td><code>lostWeldSentence</code></td><td>ui/figures/figurePoints.js:523</td><td>what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</td></tr>
-<tr><td><code>macroProblem</code></td><td>ui/controls/builders/conventions.js:93</td><td>why the changed macro cannot be used, or "" when it can.</td></tr>
+<tr><td><code>macroProblem</code></td><td>ui/controls/builders/conventions.js:94</td><td>why the changed macro cannot be used, or "" when it can.</td></tr>
 <tr><td><code>madeLine</code></td><td>ui/draw/drawExport.js:105</td><td>"Made: 6 December 2026, 18:42", the day and time a generated script was written, local time.</td></tr>
 <tr><td><code>magicDivisions</code></td><td>ui/figures/figurePoints.js:354</td><td>the object's divisions setting, or 1 for none.</td></tr>
 <tr><td><code>magicSpot</code></td><td>ui/figures/figurePoints.js:412</td><td>where a magic point is now, in canvas space, or null if its side is gone.</td></tr>
@@ -1026,7 +1026,7 @@
 <tr><td><code>saveThumbnailAfterRun</code></td><td>ui/thumbnailAuto.js:94</td><td>Called just after a script was run and drawn for viewing.</td></tr>
 <tr><td><code>saveThumbnailSettings</code></td><td>ui/thumbnailSettings.js:60</td><td>keeps the thumbnail settings in the browser (on or off, size).</td></tr>
 <tr><td><code>say</code></td><td>ui/helpBrowser.js:110</td><td>a message above the page frame (this page has no pop-up boxes).</td></tr>
-<tr><td><code>saysNothing</code></td><td>ui/controls/builders/conventions.js:124</td><td>true when a control gives no widget of its own, so the table may fill it.</td></tr>
+<tr><td><code>saysNothing</code></td><td>ui/controls/builders/conventions.js:125</td><td>true when a control gives no widget of its own, so the table may fill it.</td></tr>
 <tr><td><code>scaled</code></td><td>draw/shapers.js:192</td><td>every point moved toward or away from centre c by factor k.</td></tr>
 <tr><td><code>scaleTransformAbout</code></td><td>draw/drawTransform.js:197</td><td>Makes the whole picture f times the size about the canvas point (cx, cy) (S41).</td></tr>
 <tr><td><code>scanDir</code></td><td>node/generateHelpManifest.mjs:67</td><td>one folder of help/ as the manifest shape: its page names, or an object of its subfolders.</td></tr>
@@ -1190,7 +1190,7 @@
 <tr><td><code>solveWelds</code></td><td>ui/figures/figureSolver.js:59</td><td>see the header.</td></tr>
 <tr><td><code>sortCaseInsensitive</code></td><td>node/generateHelpManifest.mjs:62</td><td>compares two names ignoring upper and lower case, for sorting.</td></tr>
 <tr><td><code>sourceFileOf</code></td><td>ui/helpBrowser.js:52</td><td>the file to edit for a page path: a Build Document is a copy of a docs/ file (npm run help:builddocs overwrites it), so its source is that file; any other pa...</td></tr>
-<tr><td><code>spacedAtLeast</code></td><td>draw/shapers.js:473</td><td>keep a point only if it is at least minDist from every point already kept, going through the array in order.</td></tr>
+<tr><td><code>spacedAtLeast</code></td><td>draw/shapers.js:497</td><td>keep a point only if it is at least minDist from every point already kept, going through the array in order.</td></tr>
 <tr><td><code>squareCorner</code></td><td>draw/drawRegular.js:557</td><td>where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...</td></tr>
 <tr><td><code>squarePoint</code></td><td>draw/densityPlot.js:117</td><td>the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.</td></tr>
 <tr><td><code>stacksOf</code></td><td>ui/undo.js:81</td><td>the holder's undo record, made on first use.</td></tr>
@@ -1351,6 +1351,7 @@
 <tr><td><code>withPlaceControls</code></td><td>ui/figures/figureSealedControls.js:237</td><td>the info of an unsealed layer's own controls, with Move X, Move Y and Scale added (item 73, Barry, 23 December).</td></tr>
 <tr><td><code>withRepeatControls</code></td><td>ui/figures/figureRepeat.js:94</td><td>info with the Repeat controls added; a change to one writes layer.repeat and redraws.</td></tr>
 <tr><td><code>withStringThingDefaults</code></td><td>classes/classes.js:10</td><td>params with StringThing's default added for each control the object has that its params leave out (19 December).</td></tr>
+<tr><td><code>wobbled</code></td><td>draw/shapers.js:434</td><td>move each point across the path by an amount that varies smoothly along it, so neighbouring points move together and the shape stays one wobbly figure.</td></tr>
 <tr><td><code>wordKey</code></td><td>ui/toolKeys.js:71</td><td>a key with words on it, under the row.</td></tr>
 <tr><td><code>workOutMarks</code></td><td>ui/figures/figureMagic.js:221</td><td>One mark for each crossing of the chosen layer: { x, y, ok }.</td></tr>
 <tr><td><code>wrappedArm</code></td><td>draw/drawRegular.js:206</td><td>steps+1 nodes of a ring from startIndex, wrapping past the last node to the first.</td></tr>

@@ -340,10 +340,11 @@
 <li><code>wavedRadial</code> (line 385): push each point toward or away from the centre c by a sine wave of its place in the array.</li>
 <li><code>wavedAlong</code> (line 400): slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</li>
 <li><code>smoothNoised</code> (line 412): push each point sideways (at right angles to the path) by a smooth wander.</li>
-<li><code>jittered</code> (line 435): move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</li>
-<li><code>biased</code> (line 455): the Spacing bias.</li>
-<li><code>spacedAtLeast</code> (line 473): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
-<li><code>closePairs</code> (line 485): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
+<li><code>wobbled</code> (line 434): move each point across the path by an amount that varies smoothly along it, so neighbouring points move together and the shape stays one wobbly figure.</li>
+<li><code>jittered</code> (line 458): move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</li>
+<li><code>biased</code> (line 479): the Spacing bias.</li>
+<li><code>spacedAtLeast</code> (line 497): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
+<li><code>closePairs</code> (line 509): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
 </ul>
 <h2>draw/voronoiCells.js</h2>
 <ul>
@@ -610,10 +611,10 @@
 </ul>
 <h2>ui/controls/builders/conventions.js</h2>
 <ul>
-<li><code>macroProblem</code> (line 93): why the changed macro cannot be used, or "" when it can.</li>
-<li><code>applyMacro</code> (line 109): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
-<li><code>saysNothing</code> (line 124): true when a control gives no widget of its own, so the table may fill it.</li>
-<li><code>expandSchema</code> (line 132): a new schema object (the one given is not changed).</li>
+<li><code>macroProblem</code> (line 94): why the changed macro cannot be used, or "" when it can.</li>
+<li><code>applyMacro</code> (line 110): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
+<li><code>saysNothing</code> (line 125): true when a control gives no widget of its own, so the table may fill it.</li>
+<li><code>expandSchema</code> (line 133): a new schema object (the one given is not changed).</li>
 </ul>
 <h2>ui/controls/builders/dataBuilder.js</h2>
 <ul>

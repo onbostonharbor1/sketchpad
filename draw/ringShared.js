@@ -124,7 +124,7 @@ function varied(p, pts, closed) {
   const repeats = closed && Math.hypot(first.x - last.x, first.y - last.y) < 0.01;
   let out = repeats ? pts.slice(0, -1) : pts;
   if (bias) out = biased(out, bias, closed);
-  if (jitter) out = jittered(out, jitter, p.jitterMode || "xy", Number(p.jitterSeed) || 1, closed);
+  if (jitter) out = jittered(out, jitter, p.jitterMode || "xy", Number(p.jitterSeed) || 1, closed, Number(p.jitterDetail) || 4);
   if (wave) {
     const middle = { x: out.reduce((sum, q) => sum + q.x, 0) / out.length, y: out.reduce((sum, q) => sum + q.y, 0) / out.length };
     out = wavedRadial(out, middle, wave, Number(p.waveCount) || 8);

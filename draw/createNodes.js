@@ -62,5 +62,5 @@ export function createNodes(thing) {
     const placed = biased(samplePoints, Number(spacingBias) || 0, true, numNodes);
 
     // --- STEP 3: Apply Jitter ---
-    return jittered(placed, Number(jitter) || 0, jitterMode, thing.jitterSeed ?? DEFAULT_JITTER_SEED, true);
+    return jittered(placed, Number(jitter) || 0, jitterMode, thing.jitterSeed ?? DEFAULT_JITTER_SEED, true, Number(thing.jitterDetail) || 4);
 } // end createNodes

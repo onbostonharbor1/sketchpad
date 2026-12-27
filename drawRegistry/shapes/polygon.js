@@ -57,6 +57,7 @@ window.drawRegistry_polygon = {
     jitter:    0,
     jitterMode: "xy",
     jitterSeed: 1,
+    jitterDetail: 4,
     color:     "#0044cc",
     regular:   true,                    // Regular: a corner drag translates the whole polygon (19 December)
     freed:     false,                   // set by an unticked drag that moves a corner; then Regular is greyed
@@ -85,6 +86,7 @@ window.drawRegistry_polygon = {
     jitter:    { widget: "macro", type: "jitter" },
     jitterMode: { widget: "macro", type: "jitterMode" },
     jitterSeed: { widget: "macro", type: "jitterSeed" },
+    jitterDetail: { widget: "macro", type: "jitterDetail" },
     color:     { widget: "macro", type: "color" },
     lineWidth: { widget: "macro", type: "lineWidth" }
   },
