@@ -94,7 +94,8 @@
     "filename": "LISSAJOUS100",
     "path": "LISSAJOUS100.js",
     "title": "LISSAJOUS100.js",
-    "status": "favorite"
+    "status": "Named parametric",
+    "scrapbook": true
   },
   {
     "filename": "lissajous3",
@@ -105,7 +106,8 @@
     "filename": "lissajous4",
     "path": "lissajous4.js",
     "title": "lissajous4.js",
-    "status": "favorite"
+    "status": "Named parametric",
+    "scrapbook": true
   },
   {
     "filename": "lissajous5",

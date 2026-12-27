@@ -33,7 +33,9 @@ export async function editHomeManifestItem(homeItem) {
     initialStatus:     String(homeItem.status || ""),
     statusPresets:     ["new", "working", "current", "favorite"],
     allowCustomStatus: true,
-    allowClearStatus:  true
+    allowClearStatus:  true,
+    scrapbookOption:   true,                       // Home only: the Scrapbook checkbox (27 December)
+    initialScrapbook:  homeItem.scrapbook === true
   });
 
   if (!ok) return;

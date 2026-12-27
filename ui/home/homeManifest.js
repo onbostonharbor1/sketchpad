@@ -15,6 +15,7 @@
        re-entry point after any Home manifest mutation.
 
    Exports:
+     badgeKeyOf(entry)
      loadHomeManifest()
      loadHomeManifest_async()
      groupHomeEntriesByStatus(list)
@@ -25,6 +26,7 @@ import { nodeDispatch } from "/ui/nodeLayer.js";
 import { manifest }   from "/ui/manifest.js";
 import { fileLayer }  from "/ui/fileLayer.js";
 import { setHomeManifestGrouped } from "./homeState.js";
+import { refreshBadges } from "/ui/openErrors.js";
 import { uiState } from "/ui/uiState.js";
 
 
@@ -32,6 +34,7 @@ import { uiState } from "/ui/uiState.js";
    Constants
    ============================================================ */
 const HOME_VIEW_CATEGORIES = "categories";
+const HOME_VIEW_SCRAPBOOK  = "scrapbook";
 const HOME_VIEW_RESULTS    = "results";
 
 
@@ -78,23 +81,35 @@ export async function loadHomeManifest_async() {
     manifest.cache["home"] = data;
   }
 
-  const grouped = groupHomeEntriesByStatus(data);
+  // An item ticked Scrapbook (Edit Manifest) is listed on Home > Scrapbook; every other item in Categories.
+  const grouped          = groupHomeEntriesByStatus(data.filter((entry) => !entry?.scrapbook));
+  const scrapbookGrouped = groupHomeEntriesByStatus(data.filter((entry) => entry?.scrapbook === true));
   setHomeManifestGrouped(grouped);
+  uiState.home.scrapbookGrouped = scrapbookGrouped;
+  uiState.home.scrapbookKeys = Object.values(scrapbookGrouped).flat().map(badgeKeyOf);
 
-  if (uiState.home?.saved?.view === HOME_VIEW_CATEGORIES) {
-    const { renderHomeCategories } = await import("/ui/home/homeNav.js");
-    renderHomeCategories(grouped);
+  const view = uiState.home?.saved?.view;
+  if (view === HOME_VIEW_CATEGORIES || view === HOME_VIEW_SCRAPBOOK) {
+    const { renderHomeCategories, renderHomeScrapbook } = await import("/ui/home/homeNav.js");
+    if (view === HOME_VIEW_CATEGORIES) renderHomeCategories(grouped); else renderHomeScrapbook(scrapbookGrouped);
   }
+  refreshBadges();    // the subtab marks follow the lists
 
 } // end loadHomeManifest_async
+
+
+/* badgeKeyOf: the item an entry stands for in the open errors (ui/openErrors.js): "draw:<key>" or "file:<path>". */
+export function badgeKeyOf(entry) {
+  return entry.sourceType === "drawRegistry" ? "draw:" + entry.registryKey : (entry.path ? "file:" + entry.path : "");
+} // end badgeKeyOf
 
 
 /* ============================================================
    rereadHomeList()
    ============================================================
    Forget the cached Home list and read it again; loadHomeManifest_async
-   redraws Home > Categories if that is the view on screen. Called each
-   time Home > Categories is shown.
+   redraws Home > Categories (or Scrapbook) if that is the view on screen.
+   Called each time one of them is shown.
    ============================================================ */
 export async function rereadHomeList() {
   delete manifest.cache["home"];
@@ -178,6 +193,7 @@ export async function refreshHomeCategoriesFromManifestEdit() {
   if (typeof match.title === "string") active.title  = match.title;
   if (typeof match.file  === "string") active.file   = match.file;
   active.status = String(match.status);
+  if (match.scrapbook === true) active.scrapbook = true; else delete active.scrapbook;
 
   uiState.home.saved.activeStatus = active.status;
 

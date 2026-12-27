@@ -36,7 +36,7 @@
      forgetOpenError(key)      an error ticked or purged
      openErrorFor(badgeKey)    the first open error naming that item, or null
      openErrorItems()          every item that has an open error, once each
-     refreshBadges()           mark every card on the page
+     refreshBadges()           mark every card on the page, and Home's subtabs Categories and Scrapbook
    ============================================================ */
 
 import { uiState }        from "/ui/uiState.js";
@@ -86,6 +86,7 @@ export function openErrorItems() {
 /* refreshBadges: marks every card on the page whose item has an open error
    (class has-badge; the error goes in its hover text). */
 export function refreshBadges() {
+  markHomeSubtabs();
   for (const card of document.querySelectorAll("[data-badge-key]")) {
     const error = openErrorFor(card.dataset.badgeKey);
     card.classList.toggle("has-badge", !!error);
@@ -94,5 +95,22 @@ export function refreshBadges() {
     card.title = error ? (plain ? plain + "\n" : "") + "Error: " + error.key : plain;
   }
 } // end refreshBadges
+
+/* markHomeSubtabs: marks Home's Categories and Scrapbook subtabs (data-badge-scope) while any open error names an item
+   of that list, so an error on the list not shown is not hidden (27 December). An item that is in no Home list counts
+   for Categories, as in the Errors frame (ui/home/homeNav.js). */
+function markHomeSubtabs() {
+  const scrapbookKeys = uiState.home?.scrapbookKeys || [];
+  const items         = openErrorItems();
+  const marked = {
+    scrapbook:  items.some((item) => scrapbookKeys.includes(item)),
+    categories: items.some((item) => !scrapbookKeys.includes(item))
+  };
+  for (const button of document.querySelectorAll("[data-badge-scope]")) {
+    const on = marked[button.dataset.badgeScope];
+    button.classList.toggle("has-badge", !!on);
+    button.title = on ? "An item here has an open error" : "";
+  }
+} // end markHomeSubtabs
 
 // end openErrors.js

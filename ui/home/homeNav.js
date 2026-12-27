@@ -18,18 +18,21 @@
      activateHomeSubtabButton(viewKey)
      switchHomeView(viewKey)
      renderHomeCategories(grouped)
+     renderHomeScrapbook(grouped)
      renderHomeCategoriesIfReady()
 
-   Subtabs: Categories, Results (when an item is open), To Do (homeChecklist.js) and Notes (homeNotes.js). (The Errors subtab
+   Subtabs: Categories, Scrapbook (27 December: the items ticked Scrapbook in Edit Manifest, framed by status like
+   Categories), Results (when an item is open), To Do (homeChecklist.js) and Notes (homeNotes.js). (The Errors subtab
    went on 25 December: errors show in the red error bar. The Help subtab went the same day: Home's Help key is under the
    Commands button, home.js.)
    ============================================================ */
 
-import { openErrorItems } from "/ui/openErrors.js";
+import { openErrorItems, refreshBadges } from "/ui/openErrors.js";
 import { renderCategories }              from "/ui/categories.js";
 import { drawThumb, thumbFromEntryPath } from "/ui/thumbnailSettings.js";
 import { buildSubtabBar, activateSubtab } from "/ui/resultsViewController.js";
-import { getHomeManifestGrouped }        from "./homeState.js";
+import { getHomeManifestGrouped } from "./homeState.js";
+import { badgeKeyOf } from "./homeManifest.js";
 import { uiState } from "/ui/uiState.js";
 
 
@@ -38,11 +41,13 @@ import { uiState } from "/ui/uiState.js";
    ============================================================ */
 const HOME_VIEW_CATEGORIES = "categories";
 const HOME_VIEW_RESULTS    = "results";
+const HOME_VIEW_SCRAPBOOK  = "scrapbook";   // the items ticked Scrapbook
 const HOME_VIEW_NOTES      = "notes";       // Tier A step 3: homeNotes.js
 const HOME_VIEW_CHECKLIST  = "checklist";   // homeChecklist.js: things Barry is to check
 
 const VIEW_IDS = {
   categories: "home-categories",
+  scrapbook:  "home-scrapbook",
   results:    "home-results",
   checklist:  "home-checklist",
   notes:      "home-notes"
@@ -71,8 +76,17 @@ function buildHomeAdapter() {
       {
         id:    CATEGORIES_ID,
         label: "Categories",
+        badgeScope: "categories",
         async onClick() {
           await switchHomeView(HOME_VIEW_CATEGORIES);
+        }
+      },
+      {
+        id:    VIEW_IDS.scrapbook,
+        label: "Scrapbook",
+        badgeScope: "scrapbook",
+        async onClick() {
+          await switchHomeView(HOME_VIEW_SCRAPBOOK);
         }
       },
       {
@@ -110,6 +124,7 @@ export function setHomeSubtabs() {
   const saved = uiState.home?.saved;
   if (!saved) throw new Error("setHomeSubtabs: uiState.home.saved missing");
   buildSubtabBar(buildHomeAdapter());
+  refreshBadges();    // the marks on Categories and Scrapbook
 } // end setHomeSubtabs
 
 
@@ -126,7 +141,7 @@ export function activateHomeSubtabButton(viewKey) {
 /* ============================================================
    switchHomeView(viewKey)
    ============================================================ */
-/* switchHomeView: shows one of Home's views (Categories, Results, Checklist, Notes) and
+/* switchHomeView: shows one of Home's views (Categories, Scrapbook, Results, Checklist, Notes) and
    remembers it. */
 export async function switchHomeView(viewKey) {
 
@@ -154,6 +169,20 @@ export async function switchHomeView(viewKey) {
     // Read the Home list again (from the folders), so a status set or a
     // file added outside this tab shows without reloading the page.
     renderHomeCategoriesIfReady();
+    const { rereadHomeList } = await import("/ui/home/homeManifest.js");
+    await rereadHomeList();
+    return;
+  }
+
+  if (viewKey === HOME_VIEW_SCRAPBOOK) {
+    for (const id of ["caption", "sketchpad", "action"]) {
+      const div = document.getElementById(id);
+      if (!div) throw new Error("switchHomeView: #" + id + " not found");
+      div.innerHTML = "";
+    }
+    const scrapbook = uiState.home.scrapbookGrouped;
+    if (scrapbook) renderHomeScrapbook(scrapbook);
+    else document.getElementById("text").innerHTML = "Home: loading...";
     const { rereadHomeList } = await import("/ui/home/homeManifest.js");
     await rereadHomeList();
     return;
@@ -211,17 +240,28 @@ export function renderHomeCategoriesIfReady() {
    ============================================================ */
 /* renderHomeCategories: the Home categories view: a frame per status. */
 export function renderHomeCategories(grouped) {
-  const frames = buildHomeCategoryDescriptor(withErrorsFrame(grouped));
+  const frames = buildHomeCategoryDescriptor(withErrorsFrame(grouped, false), HOME_VIEW_CATEGORIES);
   renderCategories("text", frames, "home");     // Recent for Home too (26 December): its own list name
 } // end renderHomeCategories
+
+
+/* renderHomeScrapbook: the Home > Scrapbook view: a frame per status, of the items ticked Scrapbook. Like Categories,
+   it adds an Errors frame while one of its items has an open error. */
+export function renderHomeScrapbook(grouped) {
+  const frames = buildHomeCategoryDescriptor(withErrorsFrame(grouped, true), HOME_VIEW_SCRAPBOOK);
+  renderCategories("text", frames, "home");
+} // end renderHomeScrapbook
 
 
 /* withErrorsFrame: the status groups plus, while any item has an open error,
    a group "Errors" listing those items (S6, 8 December). It is made here each
    time Home is drawn, like the status frames, from the open errors the page
-   keeps (ui/openErrors.js), and is gone when the last one is ticked. */
-function withErrorsFrame(grouped) {
-  const entries = openErrorItems().map((item) => {
+   keeps (ui/openErrors.js), and is gone when the last one is ticked.
+   Each view lists the errors of its own items (inScrapbook says which view this is); an item that is in no list
+   belongs to Categories. */
+function withErrorsFrame(grouped, inScrapbook) {
+  const scrapbookKeys = uiState.home.scrapbookKeys;
+  const entries = openErrorItems().filter((item) => scrapbookKeys.includes(item) === inScrapbook).map((item) => {
     if (item.startsWith("draw:")) {
       const key = item.slice(5);
       return { title: window.drawRegistry?.[key]?.name || key, file: key, sourceType: "drawRegistry", registryKey: key, status: "Errors" };
@@ -238,8 +278,9 @@ function withErrorsFrame(grouped) {
    buildHomeCategoryDescriptor(grouped)
    ============================================================ */
 /* buildHomeCategoryDescriptor: the frames for the categories view: one per status, A to Z, each item with its
-   picture or name and what a click opens. */
-function buildHomeCategoryDescriptor(grouped) {
+   picture or name and what a click opens. viewKey is the view the frames are shown in (Categories or Scrapbook),
+   which a click that opens another tab leaves Home on. */
+function buildHomeCategoryDescriptor(grouped, viewKey) {
 
   const statuses = Object.keys(grouped).sort((a, b) =>
     a.toLowerCase().localeCompare(b.toLowerCase())
@@ -257,7 +298,7 @@ function buildHomeCategoryDescriptor(grouped) {
           name,
           hasSubitems: false,
           thumb: entry.sourceType === "drawRegistry" ? drawThumb(entry.registryKey) : thumbFromEntryPath(entry.path),
-          badgeKey: entry.sourceType === "drawRegistry" ? "draw:" + entry.registryKey : (entry.path ? "file:" + entry.path : ""),
+          badgeKey: badgeKeyOf(entry),
           onClick: () => {
             const saved = uiState.home?.saved;
             if (!saved) throw new Error("buildHomeCategoryDescriptor onClick: uiState.home.saved missing");
@@ -267,7 +308,7 @@ function buildHomeCategoryDescriptor(grouped) {
               if (!entry.registryKey)
                 throw new Error("Home launcher: drawRegistry entry missing registryKey");
 
-              saved.view         = HOME_VIEW_CATEGORIES;
+              saved.view         = viewKey;
               saved.activeStatus = null;
               saved.activeEntry  = null;
               saved.activeIndex  = null;
@@ -284,7 +325,7 @@ function buildHomeCategoryDescriptor(grouped) {
 
             /* saved figure: open it in the Figures tab */
             if (entry.path && entry.path.startsWith("/figures/") && entry.path.endsWith(".json")) {
-              saved.view         = HOME_VIEW_CATEGORIES;
+              saved.view         = viewKey;
               saved.activeStatus = null;
               saved.activeEntry  = null;
               saved.activeIndex  = null;

@@ -9,7 +9,8 @@
     "file": "3Lobed",
     "path": "/gallery/Scripts/General parametric/3Lobed.js",
     "title": "3Lobed.js",
-    "status": "favorite"
+    "status": "General parametric",
+    "scrapbook": true
   },
   {
     "file": "butterfly",
@@ -69,7 +70,8 @@
     "file": "generativeModulated",
     "path": "/gallery/Scripts/Elliptical/generativeModulated.js",
     "title": "generativeModulated.js",
-    "status": "favorite"
+    "status": "Elliptical",
+    "scrapbook": true
   },
   {
     "file": "image (1)",
@@ -129,13 +131,15 @@
     "file": "LISSAJOUS100",
     "path": "/gallery/Scripts/Named parametric/LISSAJOUS100.js",
     "title": "LISSAJOUS100.js",
-    "status": "favorite"
+    "status": "Named parametric",
+    "scrapbook": true
   },
   {
     "file": "lissajous4",
     "path": "/gallery/Scripts/Named parametric/lissajous4.js",
     "title": "lissajous4.js",
-    "status": "favorite"
+    "status": "Named parametric",
+    "scrapbook": true
   },
   {
     "file": "lissajous5",
@@ -165,7 +169,8 @@
     "file": "nicodemus",
     "path": "/gallery/Scripts/Curves/nicodemus.js",
     "title": "nicodemus.js",
-    "status": "favorite"
+    "status": "Curves",
+    "scrapbook": true
   },
   {
     "file": "parabolas",
@@ -183,7 +188,8 @@
     "file": "polygonCorner",
     "path": "/gallery/Scripts/Curve Stitch/polygonCorner.js",
     "title": "polygonCorner.js",
-    "status": "favorite"
+    "status": "Curve Stitch",
+    "scrapbook": true
   },
   {
     "file": "pursuit2",
@@ -207,7 +213,8 @@
     "file": "ribbon2",
     "path": "/gallery/Scripts/Unicorns/ribbon2.js",
     "title": "ribbon2.js",
-    "status": "favorite"
+    "status": "Unicorns",
+    "scrapbook": true
   },
   {
     "file": "sheet-alt",
@@ -255,7 +262,8 @@
     "file": "weaving",
     "path": "/gallery/Scripts/Curve Stitch/weaving.js",
     "title": "weaving.js",
-    "status": "favorite"
+    "status": "Curve Stitch",
+    "scrapbook": true
   },
   {
     "file": "weldNotAtPoint",

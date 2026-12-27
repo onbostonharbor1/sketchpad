@@ -462,13 +462,13 @@
 </ul>
 <h2>node/manifestRequests.mjs</h2>
 <ul>
-<li><code>editManifestEntry</code> (line 40): Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",</li>
-<li><code>editManifestEntryInSingleFile</code> (line 192): Updates exactly one manifest file in place (array of entries).</li>
-<li><code>findOriginalManifestEntryByRootedPath</code> (line 274): Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</li>
-<li><code>resolveManifestPathAllowed</code> (line 344): DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</li>
-<li><code>walkFindManifests</code> (line 389): every manifest.json under a folder, node_modules skipped.</li>
-<li><code>makeRootedPath</code> (line 413): an entry's file as a path from the project root ("/patterns/circles/circle.js").</li>
-<li><code>archiveItem</code> (line 461): TASK: archiveItem  (GENERIC) Payload: {</li>
+<li><code>editManifestEntry</code> (line 41): Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",</li>
+<li><code>editManifestEntryInSingleFile</code> (line 196): Updates exactly one manifest file in place (array of entries).</li>
+<li><code>findOriginalManifestEntryByRootedPath</code> (line 282): Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</li>
+<li><code>resolveManifestPathAllowed</code> (line 352): DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</li>
+<li><code>walkFindManifests</code> (line 397): every manifest.json under a folder, node_modules skipped.</li>
+<li><code>makeRootedPath</code> (line 421): an entry's file as a path from the project root ("/patterns/circles/circle.js").</li>
+<li><code>archiveItem</code> (line 469): TASK: archiveItem  (GENERIC) Payload: {</li>
 </ul>
 <h2>node/safePaths.mjs</h2>
 <ul>
@@ -842,13 +842,13 @@
 </ul>
 <h2>ui/editManifestDialog.js</h2>
 <ul>
-<li><code>openEditManifestDialog</code> (line 43): Opens the shared "Edit Manifest" dialog.</li>
-<li><code>validateEditManifestSpec</code> (line 71): checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not.</li>
-<li><code>buildEditManifestHtml</code> (line 96): buildEditManifestHtml - TABLE LAYOUT (REFINED)</li>
-<li><code>wireEditManifestHandlers</code> (line 185): wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</li>
-<li><code>applyEditManifest</code> (line 290): sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</li>
-<li><code>closeFormsOverlay</code> (line 374): closes the dialog overlay.</li>
-<li><code>escapeAttr</code> (line 388): text made safe for an HTML attribute.</li>
+<li><code>openEditManifestDialog</code> (line 45): Opens the shared "Edit Manifest" dialog.</li>
+<li><code>validateEditManifestSpec</code> (line 73): checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not.</li>
+<li><code>buildEditManifestHtml</code> (line 98): buildEditManifestHtml - TABLE LAYOUT (REFINED)</li>
+<li><code>wireEditManifestHandlers</code> (line 195): wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</li>
+<li><code>applyEditManifest</code> (line 300): sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</li>
+<li><code>closeFormsOverlay</code> (line 389): closes the dialog overlay.</li>
+<li><code>escapeAttr</code> (line 403): text made safe for an HTML attribute.</li>
 </ul>
 <h2>ui/errorChecklist.js</h2>
 <ul>
@@ -1539,27 +1539,29 @@
 <li><code>clearHomeCaption</code> (line 63): empties the caption bar.</li>
 <li><code>setHomeCaption</code> (line 74): the caption bar with just a title.</li>
 <li><code>setHomeCaptionForResult</code> (line 90): the caption for an item opened from Home: where it comes from, its title, Prev and Next, and the menu.</li>
-<li><code>getHomeCaptionMenuItems</code> (line 154): the caption menu for an item opened from Home (Help, Open in VS Code, Edit Manifest ...).</li>
+<li><code>getHomeCaptionMenuItems</code> (line 155): the caption menu for an item opened from Home (Help, Open in VS Code, Edit Manifest ...).</li>
 </ul>
 <h2>ui/home/homeManifest.js</h2>
 <ul>
-<li><code>loadHomeManifest</code> (line 42): loadHomeManifest_async without waiting for it; a failure is reported.</li>
-<li><code>loadHomeManifest_async</code> (line 58): Home's manifest is a flat array at /home/manifest.json with no directoryRegistry.json.</li>
-<li><code>rereadHomeList</code> (line 99): Forget the cached Home list and read it again; loadHomeManifest_async redraws Home &gt; Categories if that is the view on screen.</li>
-<li><code>groupHomeEntriesByStatus</code> (line 109): the Home list grouped by status ({ Queue: [...], fix: [...] }).</li>
-<li><code>refreshHomeCategoriesFromManifestEdit</code> (line 135): reads the Home list again after an edit and shows it.</li>
+<li><code>loadHomeManifest</code> (line 45): loadHomeManifest_async without waiting for it; a failure is reported.</li>
+<li><code>loadHomeManifest_async</code> (line 61): Home's manifest is a flat array at /home/manifest.json with no directoryRegistry.json.</li>
+<li><code>badgeKeyOf</code> (line 102): the item an entry stands for in the open errors (ui/openErrors.js): "draw:&lt;key&gt;" or "file:&lt;path&gt;".</li>
+<li><code>rereadHomeList</code> (line 114): Forget the cached Home list and read it again; loadHomeManifest_async redraws Home &gt; Categories (or Scrapbook) if that is the view on screen.</li>
+<li><code>groupHomeEntriesByStatus</code> (line 124): the Home list grouped by status ({ Queue: [...], fix: [...] }).</li>
+<li><code>refreshHomeCategoriesFromManifestEdit</code> (line 150): reads the Home list again after an edit and shows it.</li>
 </ul>
 <h2>ui/home/homeNav.js</h2>
 <ul>
-<li><code>buildHomeAdapter</code> (line 61): the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.</li>
-<li><code>setHomeSubtabs</code> (line 109): builds Home's subtab bar.</li>
-<li><code>activateHomeSubtabButton</code> (line 120): marks the subtab for a view as active.</li>
-<li><code>switchHomeView</code> (line 131): shows one of Home's views (Categories, Results, Checklist, Notes) and remembers it.</li>
-<li><code>renderHomeCategoriesIfReady</code> (line 193): shows the Home categories if the list has been read, otherwise says it is loading.</li>
-<li><code>renderHomeCategories</code> (line 213): the Home categories view: a frame per status.</li>
-<li><code>withErrorsFrame</code> (line 223): the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December).</li>
-<li><code>buildHomeCategoryDescriptor</code> (line 242): the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.</li>
-<li><code>launchTabViaSetUI</code> (line 326): switches to another main tab (used to open an item there).</li>
+<li><code>buildHomeAdapter</code> (line 66): the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.</li>
+<li><code>setHomeSubtabs</code> (line 123): builds Home's subtab bar.</li>
+<li><code>activateHomeSubtabButton</code> (line 135): marks the subtab for a view as active.</li>
+<li><code>switchHomeView</code> (line 146): shows one of Home's views (Categories, Scrapbook, Results, Checklist, Notes) and remembers it.</li>
+<li><code>renderHomeCategoriesIfReady</code> (line 222): shows the Home categories if the list has been read, otherwise says it is loading.</li>
+<li><code>renderHomeCategories</code> (line 242): the Home categories view: a frame per status.</li>
+<li><code>renderHomeScrapbook</code> (line 250): the Home &gt; Scrapbook view: a frame per status, of the items ticked Scrapbook.</li>
+<li><code>withErrorsFrame</code> (line 262): the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December).</li>
+<li><code>buildHomeCategoryDescriptor</code> (line 283): the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.</li>
+<li><code>launchTabViaSetUI</code> (line 367): switches to another main tab (used to open an item there).</li>
 </ul>
 <h2>ui/home/homeNotes.js</h2>
 <ul>
@@ -1689,6 +1691,7 @@
 <li><code>openErrorFor</code> (line 74): the first open error naming the item, or null.</li>
 <li><code>openErrorItems</code> (line 80): every item named by an open error, once each, in order.</li>
 <li><code>refreshBadges</code> (line 88): marks every card on the page whose item has an open error (class has-badge; the error goes in its hover text).</li>
+<li><code>markHomeSubtabs</code> (line 102): marks Home's Categories and Scrapbook subtabs (data-badge-scope) while any open error names an item of that list, so an error on the list not shown is not hi...</li>
 </ul>
 <h2>ui/overlay.js</h2>
 <ul>
@@ -1762,8 +1765,8 @@
 <h2>ui/resultsViewController.js</h2>
 <ul>
 <li><code>buildSubtabBar</code> (line 63): Builds the subtab bar inside #subtabs from the adapter's tab definitions.</li>
-<li><code>activateSubtab</code> (line 113): Applies "active" CSS class to the button matching activeId and removes it from all others within the subtab bar.</li>
-<li><code>buildSubtabButton</code> (line 142): Creates a single &lt;li&gt;&lt;button&gt; subtab element.</li>
+<li><code>activateSubtab</code> (line 114): Applies "active" CSS class to the button matching activeId and removes it from all others within the subtab bar.</li>
+<li><code>buildSubtabButton</code> (line 143): Creates a single &lt;li&gt;&lt;button&gt; subtab element.</li>
 </ul>
 <h2>ui/scriptHistory.js</h2>
 <ul>

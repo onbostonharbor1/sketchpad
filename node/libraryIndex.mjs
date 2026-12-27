@@ -130,7 +130,7 @@ export async function listLibrary(payload = {}) {
    lists (so an item whose file is gone cannot appear), sorted by title.
 
    Returns: { request: "listHomeItems", status: "ok",
-              items: [ { file, path: "/patterns/polar/polar1.js", title, status } ] }
+              items: [ { file, path: "/patterns/polar/polar1.js", title, status, scrapbook? } ] }
    =========================================================== */
 const HOME_LIBRARIES = ["patterns", "gallery/Scripts", "gallery/Ideabook", "gallery/Patterns",
                         "utilities/Lab", "utilities/Tools", "figures", "drawRegistry"];
@@ -145,6 +145,8 @@ export async function listHomeItems() {
         if (!entry.status) continue;
         const item = { file: entry.filename || entry.file || "unknown", path: "/" + basedir + "/" + category + "/" + entry.path,
                        title: entry.title || entry.filename || "Untitled", status: entry.status };
+        // A scrapbook item (27 December): Home shows it on the Scrapbook subtab, not in Categories.
+        if (entry.scrapbook === true) item.scrapbook = true;
         // A Draw object (since 8 December its status is in its category's
         // manifest): Home opens it in Draw by its registry key.
         if (basedir === "drawRegistry") {

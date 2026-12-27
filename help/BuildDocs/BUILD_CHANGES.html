@@ -9,6 +9,13 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 605</h2>
+<ul>
+<li>New Home subtab Scrapbook, beside Categories. It lists the items ticked <b>Scrapbook</b> in Edit Manifest, in frames by status like Categories; Categories lists the rest, so an unticked item (and an item with no manifest entry) stays where it was. Edit Manifest from Home has the new Scrapbook checkbox. The flag is <code>"scrapbook": true</code> on the item's own manifest entry (<code>editManifestEntry</code> in <code>node/manifestRequests.mjs</code>, listed by <code>listHomeItems</code>); ticking keeps the status.</li>
+<li>An open error marks the subtab that holds the item (a red dot on Categories or Scrapbook, <code>markHomeSubtabs</code> in <code>ui/openErrors.js</code>), and each view has its own Errors frame for its own items.</li>
+<li>The eight scripts that had status <code>favorite</code> are ticked Scrapbook, and each status is now its gallery category folder (Curve Stitch, Curves, Elliptical, General parametric, Named parametric, Unicorns), in the category manifests and <code>home/manifest.json</code>.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 604</h2>
 <ul>
 <li>A weld on the tip of a spoke now resizes the object. When the middle of a spoke is held by a weld and its far end has no handle (Inner Star, Circular Parabola: the tip is set by the radius), <code>bendPlan</code> (<code>ui/figures/figureWeldMove.js</code>) changes the object's radius so the tip meets the other line, and <code>writeTargets</code> writes <code>{layer, radius}</code> targets. Welding the star's tips to the circle after the middle points are welded no longer refuses.</li>

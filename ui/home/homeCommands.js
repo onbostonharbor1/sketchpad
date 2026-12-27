@@ -119,6 +119,7 @@ export function setHomeCaptionForResult(entry) {
         title:        active.title  || "",
         file:         active.file   || "",
         status:       (typeof active.status === "string") ? active.status : "",
+        scrapbook:    active.scrapbook === true,
         isScript:     isJsPath(activePath),
         scriptPath:   isJsPath(activePath) ? activePath : null,
         helpKey:      null

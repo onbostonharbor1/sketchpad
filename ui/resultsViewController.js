@@ -76,6 +76,7 @@ export function buildSubtabBar(adapter) {
     if (tab.condition && !tab.condition()) continue;
 
     const item = buildSubtabButton(tab.id, tab.label, tab.onClick);
+    if (tab.badgeScope) item.querySelector("button").dataset.badgeScope = tab.badgeScope;   // ui/openErrors.js marks it
     // A tab that can be closed (an editor session in Utilities, Build 528): its label in a span of its own, so the
     // label can be changed alone (figureTabLabel), then a close mark.
     if (tab.onClose) {

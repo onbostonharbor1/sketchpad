@@ -29,6 +29,8 @@ import { showElement } from "/ui/visibility.js";
         statusPresets (array of strings)
         allowCustomStatus (bool)
         allowClearStatus  (bool)
+        scrapbookOption   (bool)  show the Scrapbook checkbox (Home only)
+        initialScrapbook  (bool)  its starting state
 
     Returns:
       Promise<boolean>
@@ -166,6 +168,14 @@ function buildEditManifestHtml(spec) {
       <input id="editManifestClearStatus" type="checkbox" />
     </td>
   </tr>
+
+  ${spec.scrapbookOption ? `<tr>
+    <td align="right"><b>Scrapbook</b></td>
+    <td>
+      <input id="editManifestScrapbook" type="checkbox" ${spec.initialScrapbook ? "checked" : ""} />
+      <span style="opacity:0.7"> shows on Home &gt; Scrapbook, not in Categories</span>
+    </td>
+  </tr>` : ""}
 
   <tr>
     <td></td>
@@ -345,6 +355,11 @@ async function applyEditManifest(spec, resolve) {
     title        : newTitle,
     status       : newStatus
   };
+  if (spec.scrapbookOption) {
+    const scrapbookEl = document.getElementById("editManifestScrapbook");
+    if (!scrapbookEl) throw new Error("applyEditManifest: editManifestScrapbook missing");
+    payload.scrapbook = scrapbookEl.checked;
+  }
 
   const result = await nodeDispatch("editManifestEntry", payload);
 

@@ -118,8 +118,13 @@ export const uiState = window.uiState ?? {
     showAllChecks: false,
     // Home > To Do: the lines whose ? is open (keys are the ids at the end of the line), kept for the session.
     openChecks: [],
+    // Home > Scrapbook: the badge keys ("file:<path>" or "draw:<key>") of the items ticked Scrapbook, so an error mark
+    // can tell which subtab an open error belongs to (ui/openErrors.js).
+    scrapbookKeys: [],
+    // Home > Scrapbook: the items ticked Scrapbook grouped by status ({ status: [entry, ...] }); null until the list is read.
+    scrapbookGrouped: null,
     saved: {
-      view: "categories",     // "categories" | "results" | "checklist" | "notes"
+      view: "categories",     // "categories" | "scrapbook" | "results" | "checklist" | "notes"
       activeStatus: null,     // status string (or null)
       activeIndex: null,      // index within activeStatus group (or null)
       activeEntry: null       // manifest entry object (or null)

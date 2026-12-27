@@ -24,7 +24,8 @@ import { readJsonFileSync, writeJsonFileSync, assertFileExists, freeFileName } f
       matchField   : "path" | "filename" | "file",
       matchValue   : "<string>",
       title        : "<string>",
-      status       : "<string>"   // "" == clear
+      status       : "<string>",  // "" == clear
+      scrapbook    : true | false // optional (Home only): the entry shows on Home > Scrapbook; left alone when absent
     }
 
   HOME MANIFEST
@@ -44,6 +45,7 @@ export async function editManifestEntry(payload = {}) {
   const matchValue        = payload.matchValue;
   const newTitle          = String(payload.title || "");
   let   newStatus         = payload.status;
+  const newScrapbook      = (typeof payload.scrapbook === "boolean") ? payload.scrapbook : undefined;
 
   if (!manifestPathInput) throw new Error("editManifestEntry: manifestPath missing");
   if (!matchField)        throw new Error("editManifestEntry: matchField missing");
@@ -149,7 +151,8 @@ export async function editManifestEntry(payload = {}) {
     matchField:   original.matchField,
     matchValue:   original.matchValue,
     newTitle,
-    newStatus
+    newStatus,
+    newScrapbook
   });
 
   // 2) Also update the Home manifest entry (so UI is consistent immediately).
@@ -159,7 +162,8 @@ export async function editManifestEntry(payload = {}) {
     matchField,
     matchValue,
     newTitle,
-    newStatus
+    newStatus,
+    newScrapbook
   });
 
   return {
@@ -196,6 +200,7 @@ function editManifestEntryInSingleFile(params) {
   const matchValue   = params.matchValue;
   const newTitle     = params.newTitle;
   const newStatus    = params.newStatus;
+  const newScrapbook = params.newScrapbook;    // true: mark the entry; false: unmark it; undefined: leave it alone
 
   if (!manifestPath) throw new Error("editManifestEntryInSingleFile: manifestPath missing");
   if (!matchField)   throw new Error("editManifestEntryInSingleFile: matchField missing");
@@ -235,6 +240,9 @@ function editManifestEntryInSingleFile(params) {
   } else {
     entry.status = String(newStatus);
   }
+
+  if (newScrapbook === true)  entry.scrapbook = true;
+  if (newScrapbook === false) delete entry.scrapbook;
 
   writeJsonFileSync(manifestPath, manifest);
 
