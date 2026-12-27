@@ -33,6 +33,7 @@ import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager
 import { armInteractor, disarmInteractor, refreshInteractor } from "/ui/interactor.js";
 import { activateFigureInput, deactivateFigureInput, showWeldNotice } from "./figurePointer.js";
 import { snapshotWeldMembers, propagateAfterChange } from "./figureWeldMove.js";
+import { shapeOf, carryRigidPartners } from "./figureRigidCarry.js";
 import { chainStepsChange } from "./figureChain.js";
 import { showNotice } from "/ui/notice.js";
 import { activateCentroid, toggleGroupLayer } from "./figureCentroid.js";
@@ -298,6 +299,7 @@ export function renderLayerPanel(tabId) {
     // (Phase A1: resizing a template carries what is attached to it).
     const activeIndex = figure.activeLayer;
     let stepsBefore = active.params.steps;     // for Chain Steps: what Steps was before the change
+    let shapeBefore = null;                    // the layer's shape before a control changes it (figureRigidCarry.js)
     const info = {
       drawRegistry:  active,           // controls come from the registry entry
       parameters:    active.params,
@@ -322,6 +324,8 @@ export function renderLayerPanel(tabId) {
         stepsBefore = active.params.steps;
         const snapshot = snapshotWeldMembers(figure, snapshotLayers);
         redrawFigure(tabId);
+        carryRigidPartners(tabState, activeIndex, snapshot, shapeBefore);   // Scale, Rotate: a partner held at two spots comes too
+        shapeBefore = shapeOf(tabState, activeIndex);
         refreshInteractor();   // the red handles move with the shape while a slider runs
         propagateAfterChange(tabId, activeIndex, snapshot);
         if (active.justBecameFree) {   // 18 December: an unticked rectangle becomes a polygon (one-way)
@@ -355,8 +359,13 @@ export function renderLayerPanel(tabId) {
     // Phase A4: a slider reports after it has changed the figure, so the copy
     // for undo is taken as the mouse or a key goes down on the controls, and
     // kept only if a change follows (figureUndo.js).
-    action.onpointerdown = () => armUndo(tabId);
-    action.onkeydown     = () => armUndo(tabId);
+    // The shape is noted then too: by the time a slider reports, its value has already changed.
+    const armChange = () => {
+      armUndo(tabId);
+      shapeBefore = shapeOf(tabState, activeIndex);
+    };
+    action.onpointerdown = armChange;
+    action.onkeydown     = armChange;
   }
 
   if (path) action.prepend(path);

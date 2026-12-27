@@ -417,7 +417,7 @@ export function snapshotWeldMembers(figure, layerIndex) {
    ------------------------------------------------------------ */
 /* attachedToFrame(figure, layerIndex): a layer welded to a frame (a template) by any
    point. Such a layer rides its frame: it moves whole, and the frame never follows (15 December). */
-function attachedToFrame(figure, layerIndex) {
+export function attachedToFrame(figure, layerIndex) {
   for (const weld of figure.welds || []) {
     const onLayer = weld.members.some((m) => m.layer === layerIndex);
     if (onLayer && weld.members.some((m) => m.layer !== layerIndex && isFrame(figure, m.layer))) return true;

@@ -887,29 +887,29 @@
 </ul>
 <h2>ui/figures/figureCentroid.js</h2>
 <ul>
-<li><code>groupMembers</code> (line 148): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.</li>
-<li><code>anySealed</code> (line 171): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).</li>
-<li><code>welded</code> (line 176): the layers joined to layer index by welds, directly or through other layers (not index).</li>
-<li><code>toggleGroupLayer</code> (line 195): Ctrl+click on layer i's number (figureLayerPanel.js).</li>
-<li><code>markFreshTemplate</code> (line 220): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.</li>
-<li><code>templateSignature</code> (line 229): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.</li>
-<li><code>freshBoxes</code> (line 246): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.</li>
-<li><code>freshBoxAt</code> (line 266): the fresh template whose box outline is within reach of (x, y), or null.</li>
-<li><code>geometry</code> (line 289): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).</li>
-<li><code>canvasBoundsOf</code> (line 336): the box, square to the canvas, around the turned bounds of every layer in members.</li>
-<li><code>centreOfLayers</code> (line 357): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).</li>
-<li><code>newBoundsBox</code> (line 374): An empty box for growing (as newBounds in drawTransform.js).</li>
-<li><code>finish</code> (line 379): the geometry object, with the middles of the four sides added.</li>
-<li><code>sideAt</code> (line 388): the index of the side square within reach of (x, y), or -1 (TP1).</li>
-<li><code>cornerAt</code> (line 394): the index of the box corner within reach of (x, y), or -1.</li>
-<li><code>resizeCursor</code> (line 401): the CSS resize cursor for a box corner or side in the direction (dx, dy) from the centroid, in canvas pixels (y points down): ew, nwse, ns or nesw by the dir...</li>
-<li><code>boxCursorAt</code> (line 413): the cursor for a press at canvas point (x, y) on the selected layer's box: a resize cursor over a corner or a side square, or null.</li>
-<li><code>centroidHit</code> (line 431): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.</li>
-<li><code>drawCentroid</code> (line 451): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.</li>
-<li><code>mapLayers</code> (line 542): Gives every layer in starts (a Map: layer index -&gt; its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...</li>
-<li><code>dropWeld</code> (line 569): the layers were moved whole and let go.</li>
-<li><code>activateCentroid</code> (line 589): Starts listening.</li>
-<li><code>deactivateCentroid</code> (line 793): Removes all four listeners with one abort.</li>
+<li><code>groupMembers</code> (line 149): The layers the box acts on: the chosen layer first, then any added to it with Ctrl+click (TP1), leaving out deleted, hidden or locked ones.</li>
+<li><code>anySealed</code> (line 172): true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).</li>
+<li><code>welded</code> (line 177): the layers joined to layer index by welds, directly or through other layers (not index).</li>
+<li><code>toggleGroupLayer</code> (line 196): Ctrl+click on layer i's number (figureLayerPanel.js).</li>
+<li><code>markFreshTemplate</code> (line 221): Fresh templates (item 41, Barry 22 December) A template just inserted shows a faint dashed box around it, like a container's.</li>
+<li><code>templateSignature</code> (line 230): the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.</li>
+<li><code>freshBoxes</code> (line 247): the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.</li>
+<li><code>freshBoxAt</code> (line 267): the fresh template whose box outline is within reach of (x, y), or null.</li>
+<li><code>geometry</code> (line 290): Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).</li>
+<li><code>canvasBoundsOf</code> (line 337): the box, square to the canvas, around the turned bounds of every layer in members.</li>
+<li><code>centreOfLayers</code> (line 358): the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).</li>
+<li><code>newBoundsBox</code> (line 375): An empty box for growing (as newBounds in drawTransform.js).</li>
+<li><code>finish</code> (line 380): the geometry object, with the middles of the four sides added.</li>
+<li><code>sideAt</code> (line 389): the index of the side square within reach of (x, y), or -1 (TP1).</li>
+<li><code>cornerAt</code> (line 395): the index of the box corner within reach of (x, y), or -1.</li>
+<li><code>resizeCursor</code> (line 402): the CSS resize cursor for a box corner or side in the direction (dx, dy) from the centroid, in canvas pixels (y points down): ew, nwse, ns or nesw by the dir...</li>
+<li><code>boxCursorAt</code> (line 414): the cursor for a press at canvas point (x, y) on the selected layer's box: a resize cursor over a corner or a side square, or null.</li>
+<li><code>centroidHit</code> (line 432): True when canvas point (x, y) is on the diamond, or on the rotation handle while the diamond is selected.</li>
+<li><code>drawCentroid</code> (line 452): Clears the overlay and draws the diamond (and, when selected, the box, stem and rotation handle) of the active layer.</li>
+<li><code>mapLayers</code> (line 543): Gives every layer in starts (a Map: layer index -&gt; its transform at the start of the drag) the canvas map, without replacing the layer objects, so everything...</li>
+<li><code>dropWeld</code> (line 572): the layers were moved whole and let go.</li>
+<li><code>activateCentroid</code> (line 592): Starts listening.</li>
+<li><code>deactivateCentroid</code> (line 796): Removes all four listeners with one abort.</li>
 </ul>
 <h2>ui/figures/figureChain.js</h2>
 <ul>
@@ -1014,15 +1014,15 @@
 </ul>
 <h2>ui/figures/figureLayerPanel.js</h2>
 <ul>
-<li><code>renderLayerPanel</code> (line 65): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.</li>
-<li><code>containerPath</code> (line 398): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</li>
-<li><code>namesKey</code> (line 421): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</li>
-<li><code>stateMark</code> (line 455): one small mark at the end of a layer's row.</li>
-<li><code>wedgeFamilyChosen</code> (line 477): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</li>
-<li><code>wedgeGroupRow</code> (line 488): the row for a whole family of wedges (item 42, 22 December).</li>
-<li><code>stateMarks</code> (line 549): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</li>
-<li><code>textColorOn</code> (line 579): Black or white, whichever reads better on the given background.</li>
-<li><code>updateLayerInfo</code> (line 596): Fills the "Layer N .</li>
+<li><code>renderLayerPanel</code> (line 66): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.</li>
+<li><code>containerPath</code> (line 407): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</li>
+<li><code>namesKey</code> (line 430): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</li>
+<li><code>stateMark</code> (line 464): one small mark at the end of a layer's row.</li>
+<li><code>wedgeFamilyChosen</code> (line 486): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</li>
+<li><code>wedgeGroupRow</code> (line 497): the row for a whole family of wedges (item 42, 22 December).</li>
+<li><code>stateMarks</code> (line 558): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</li>
+<li><code>textColorOn</code> (line 588): Black or white, whichever reads better on the given background.</li>
+<li><code>updateLayerInfo</code> (line 605): Fills the "Layer N .</li>
 </ul>
 <h2>ui/figures/figureLayers.js</h2>
 <ul>
@@ -1172,6 +1172,14 @@
 <li><code>copyMaps</code> (line 35): the maps { a, b, c, d, e, f } (canvas space) that put the copies where they go.</li>
 <li><code>settingsOf</code> (line 66): the layer's repeat settings as the controls show them, with the starting values for what it has not got.</li>
 <li><code>withRepeatControls</code> (line 94): info with the Repeat controls added; a change to one writes layer.repeat and redraws.</li>
+</ul>
+<h2>ui/figures/figureRigidCarry.js</h2>
+<ul>
+<li><code>shapeOf</code> (line 34): points along every line of the layers (a layer index or a list), in canvas space, in a fixed order.</li>
+<li><code>wholeMove</code> (line 47): the one move, turn and size that takes the shape before onto the shape now, or null.</li>
+<li><code>sharedSpots</code> (line 68): how many separate spots held layers a and b together before the change.</li>
+<li><code>mayCarry</code> (line 85): whether a layer can be moved along with its partner.</li>
+<li><code>carryRigidPartners</code> (line 94): see the header.</li>
 </ul>
 <h2>ui/figures/figureSaveDialog.js</h2>
 <ul>

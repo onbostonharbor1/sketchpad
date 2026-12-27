@@ -109,6 +109,7 @@ import {
   stretchMap
 } from "/draw/drawTransform.js";
 import { snapshotWeldMembers, startStep, followOrStop } from "./figureWeldMove.js";
+import { shapeOf, carryRigidPartners } from "./figureRigidCarry.js";
 import { showWeldNotice } from "./figurePointer.js";
 import { handleLandingTarget, weldHandleDrop } from "./figureWelds.js";
 import { drawWeldMarks, WELD_DISC_RADIUS } from "./figureWeldMarks.js";
@@ -545,6 +546,7 @@ export function mapLayers(tabId, starts, map, redraw = () => redrawFigure(tabId)
   const layers = [...starts.keys()];
   rememberForUndo(tabId, "transform:" + layers.join(","));   // a drag or a run of arrow presses is one undo step
   const snapshot = snapshotWeldMembers(ts.figure, layers);
+  const before   = shapeOf(ts, layers);     // to tell a move of the whole object from a stretch
   const start    = startStep(ts.figure);   // put back if a weld would come apart (D1, 8 December)
   for (const [i, from] of starts) {
     const layer = ts.figure.layers[i];
@@ -555,6 +557,7 @@ export function mapLayers(tabId, starts, map, redraw = () => redrawFigure(tabId)
     Object.assign(layer.transform, t);
   }
   redraw();
+  carryRigidPartners(ts, layers, snapshot, before);   // a partner held at two spots gets the same move
   refreshInteractor();
   const stopped = followOrStop(tabId, layers.length === 1 ? layers[0] : layers, snapshot, start);
   if (stopped) { refreshInteractor(); showWeldNotice(stopped); }
