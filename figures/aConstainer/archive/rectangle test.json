@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "rectangle test",
+  "category": "aConstainer",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 5,
+  "points": [
+    {
+      "n": 1,
+      "kind": "magic",
+      "layer": 0,
+      "side": 0,
+      "j": 1,
+      "div": 2,
+      "f": 0.5,
+      "x": 517.6963031554455,
+      "y": 359.0843785343153
+    },
+    {
+      "n": 2,
+      "kind": "magic",
+      "layer": 0,
+      "side": 1,
+      "j": 1,
+      "div": 2,
+      "f": 0.5,
+      "x": 667.6963031554455,
+      "y": 449.0843785343153
+    },
+    {
+      "n": 3,
+      "kind": "magic",
+      "layer": 0,
+      "side": 2,
+      "j": 1,
+      "div": 2,
+      "f": 0.5,
+      "x": 517.6963031554455,
+      "y": 539.0843785343153
+    },
+    {
+      "n": 4,
+      "kind": "magic",
+      "layer": 0,
+      "side": 3,
+      "j": 1,
+      "div": 2,
+      "f": 0.5,
+      "x": 367.6963031554455,
+      "y": 449.0843785343153
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "rectangle",
+      "lid": "L1",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "rotate": 0,
+        "rectangular": true,
+        "square": false,
+        "steps": 10,
+        "divisions": 2,
+        "color": "#0044cc",
+        "lineWidth": 1,
+        "a": {
+          "x": 250,
+          "y": 250
+        },
+        "b": {
+          "x": 550,
+          "y": 430
+        }
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 117.69630315544549,
+        "ty": 109.0843785343153
+      }
+    }
+  ],
+  "drawOrder": [
+    0
+  ],
+  "activeLayer": 0
+}

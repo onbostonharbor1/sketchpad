@@ -54,6 +54,11 @@
     "scrapbook": true
   },
   {
+    "filename": "stringTwoCurves",
+    "path": "stringTwoCurves.js",
+    "title": "String Two Curves"
+  },
+  {
     "filename": "tractrix",
     "path": "tractrix.js",
     "title": "tractrix.js"
@@ -64,10 +69,5 @@
     "title": "weaving.js",
     "status": "Curve Stitch",
     "scrapbook": true
-  },
-  {
-    "filename": "stringTwoCurves",
-    "path": "stringTwoCurves.js",
-    "title": "String Two Curves"
   }
 ]
