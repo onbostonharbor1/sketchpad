@@ -9,6 +9,15 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 624</h2>
+<ul>
+<li>Item 203: <code>docs/PARAMETRICS.html</code> rewritten to the state after Build 623: what exists (the curve library with Even spacing, the Curve Chooser, the Vary tab and its order, intersections, crossings, magic point names, curve points, the old Parametrics object), a status for each of Barry's aims, his recorded answers unchanged, and where the 20 December page and the code disagree.</li>
+<li>Item 204: <code>help/Tutorials/26_Parametrics.html</code> brought up to date (Even spacing, <code>curveAt</code> and <code>curvePoints</code>, the Vary tab names with Shake gone, the Curve Chooser, a new section 26.7 on crossings, magic point names and curve points, and a corrected "Designed, not built"). No new tutorial was needed.</li>
+<li>Item 205: <code>help/Tutorials/24_Variation_and_spacing.html</code> brought up to date: why the variations exist and why their ranges are small, Even spacing and Spacing bias, the order <code>varied</code> applies them, Jitter's modes, bell spread and seed, <code>pulledToward</code>, that templates do not use Jitter, and a new section 24.9 on the gallery scripts that explore variation, each noted as a gallery script and not a registry object. No new tutorial was needed.</li>
+<li>Item 206: new <code>docs/GALLERY_SCRIPTS.html</code>, covering the 125 scripts and their shared files in <code>gallery/Scripts/</code> from their headers, titles and control labels, with attribution where a header gives one, one paragraph for the Ideabook hint scripts, and a list of the scripts whose headers need attention.</li>
+<li>Item 207: the new page is picked up by <code>npm run help:builddocs</code>.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 623</h2>
 <ul>
 <li>Item 196: <code>gallery/Scripts/Generative/sandSpline.js</code>: many tiny dots scattered about a curve, each a random point along it moved sideways by a Gaussian amount (Box-Muller, written in the script, clamped at 3 standard deviations). The curve is a library curve (<code>curvePoints</code>, default settings) or a smooth Catmull-Rom curve through red handles you can drag. A dot is a very short line through <code>drawLine</code>, its size set by Line width. Nails marks N of the dots, evenly through the list, in red. Header attributes the idea to Anders Hoff and says only his description was read.</li>

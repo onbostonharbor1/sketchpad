@@ -2,32 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Parametrics: the discussion so far</title>
+  <title>Parametrics: where it stands</title>
   <link rel="stylesheet" href="/help/help.css" />
 </head>
 <body>
 <p class="buildDocSource"><em>Copied from docs/PARAMETRICS.html by npm run help:builddocs.</em></p>
-<h1>Parametrics: the discussion so far</h1>
-<p>Status on 20 December 2026: a discussion, not a plan. Nothing here is built. The checklist keeps the work open in section 3 (S2, S12, TP9 and the magic-point and stringify tasks) and the questions in section 11.</p>
-<p>Sources: the parametrics part of Claude's review of the ChatGPT branch (20 December, 17:18, a Claude Doc), Barry's answers to it (20 December, 18:46, in the project transcript claude/transcripts/2026-12-20.md), and the earlier design notes (claude/DESIGN_composed-figures.md in the project). Barry's words are quoted only where the transcript records them.</p>
+<h1>Parametrics: where it stands</h1>
+<p>Status on 27 December 2026, after Build 623. The page dated 20 December was a discussion with a build order and said nothing was built. Much of the groundwork now is, so this page says what exists, what does not, and where the page and the code disagree. The design decisions recorded in the table below are unchanged. The checklist keeps the open work in section 3 (S2, S12, TP9) and the questions in section 11; the worklist holds items 133, 172, 173 and 178.</p>
+<p>Sources: the parametrics part of Claude's review of the ChatGPT branch (20 December, 17:18, a Claude Doc), Barry's answers to it (20 December, 18:46, in the project transcript claude/transcripts/2026-12-20.md), the earlier design notes (claude/DESIGN_composed-figures.md in the project), and the code as read on 27 December. Barry's words are quoted only where the transcript records them.</p>
+
 <h2>What exists now</h2>
-<ul><li><strong>Curve library</strong> (<code>draw/curves.js</code>): rose, Lissajous, epicycloid, hypocycloid, astroid, cardioid, limaçon, superellipse and Archimedean spiral. Each is a pure function from centre, size, count and settings to an array of points.</li><li><strong>Ring objects</strong> (<code>draw/ringShared.js</code>, one registry file each under <code>drawRegistry/curves</code> and <code>drawRegistry/shapes</code>): each curve as a Draw object with centre and size handles, Steps, Spacing, an outline and a choice of stitch.</li><li><strong>Shapers and connectors</strong> (<code>draw/shapers.js</code>, <code>draw/connectors.js</code>): pure operations on point arrays, and pure ways of stitching them (arrays in, arrays or pairs out; tested by <code>npm run test:shapers</code>).</li><li><strong>The old Parametrics object</strong>: its own formula class, fitted to the canvas, with two variants (Four Circles, Four Ended). It has no node array; Figures see a ring of up to 720 samples.</li><li><strong>Curve points</strong> (20 December): places on a fan's visible curve, where neighbouring strings cross. Shown as hollow diamonds with Show &gt; Curve points, off to start. A weld there is kept in the layer's own coordinates, so it survives a change of Steps. Barry: keep them, behind a Show box, off by default, as hollow diamonds ("REALLY IMPORTANT ADD").</li></ul>
-<h2>Barry's aims</h2>
-<p>From his design notes this autumn:</p>
-<ul><li>A drawing as one formula, or a set of formulas on layers: curves, nesting, repetition.</li><li>Two representations of a parametric: the actual curve, and a simplified one (S12).</li><li>Parametric objects bind only at magic points.</li><li>A magic point named by symmetry, as member k of an orbit. Continuous settings stay free; counts are held while something is attached.</li><li>Chained point counts (TP9), and relations such as "inner radius = 0.5 × outer radius".</li><li>Snap (go to a place once) versus attach (a live link).</li></ul>
+<h3>Curves and how they become points</h3>
+<ul>
+<li><strong>Curve library</strong> (<code>draw/curves.js</code>): rose, Lissajous, epicycloid, hypocycloid, astroid, cardioid, limaçon, superellipse and Archimedean spiral. A curve is plain data: equations <code>x(t, s)</code> and <code>y(t, s)</code>, or <code>r(t, s)</code> (a polar curve), with the settings <code>s</code>, and optional <code>turns</code> (how many turns of t close it), <code>open</code>, and, since Build 616, <code>magic(s)</code>, <code>crossings(s)</code> and <code>period(s)</code>. <code>curveAt</code> gives a curve's point at t, <code>nailShares</code> says where each nail falls as a share of the way round, and <code>curvePoints(curve, centre, size, count, settings)</code> gives the array of points. Each curve is also exported as <code>rosePoints</code> and so on, and the whole set as <code>curveLibrary</code>.</li>
+<li><strong>Even spacing</strong> (Build 610): every library curve has an Even spacing setting from 0 to 1. At 0 the points are evenly spaced in the curve's own parameter, as before, so saved curves do not change; at 1 they are evenly spaced by distance along the curve (<code>evenSpacing</code>, <code>distanceFractions</code>). In between mixes the two.</li>
+<li><strong>makeCurveObject</strong> (<code>draw/factory.js</code>): builds a registry object from a curve. The curve may be a function of the settings, which is how the Curve Chooser works. One registry file each lives under <code>drawRegistry/curves</code> and <code>drawRegistry/shapes</code>.</li>
+<li><strong>Curve Chooser</strong> (<code>drawRegistry/curves/curveChooser.js</code>, Build 612): one Draw object holding every curve of the library in a Curve control. Only the chosen curve's settings show (<code>showsGroup</code> on Curve, <code>belongsToGroup</code> on each setting). The settings keep the names the single-curve objects use (k; a, b, phase; lobes; cusps; loop; power; turns), so a setting keeps its meaning when the curve is changed. The single-curve objects stay, because saved figures refer to them by name.</li>
+<li><strong>Ring objects</strong> (<code>draw/ringShared.js</code>): each curve as a Draw object with a centre handle and a size handle, Steps, an outline and a choice of stitch (none, chords, growing chords, times table, all pairs). Every line goes through <code>drawLine</code>.</li>
+<li><strong>Shapers and connectors</strong> (<code>draw/shapers.js</code>, <code>draw/connectors.js</code>): pure operations on arrays of points and pure ways of stitching them (arrays in, arrays or pairs out). Tested by <code>npm run test:shapers</code>.</li>
+</ul>
+<h3>The Vary tab</h3>
+<ul>
+<li>The curve objects, the Ellipse and the Polygon have a Vary tab (<code>VARY_CONTROLS</code> in <code>ui/controls/builders/tabs.js</code>): Spacing bias, Jitter, Jitter mode, Jitter seed, Jitter detail, Jitter spread, Wave and Wave count. The sliders run over small ranges on purpose: the variations are there to make a shape look less mechanical, more to be sensed than seen.</li>
+<li><code>varied()</code> in <code>draw/ringShared.js</code> applies them to the finished points, in this order: Spacing bias (<code>biased</code>), then Jitter (<code>jittered</code>), then Wave (<code>wavedRadial</code>). Even spacing was applied earlier, when the points were made. All at 0 gives the same points as before. <code>createNodes</code> (Ellipse and Circle) calls <code>biased</code> and <code>jittered</code> too.</li>
+<li>Jitter has four modes: xy, tangent, radial and smooth, and two spreads: uniform and bell (Gaussian, scaled so three standard deviations are the amount). Shake is gone; Jitter replaced it.</li>
+<li><code>pulledToward</code> (a gravity well) is in <code>draw/shapers.js</code> and tested, but has no Vary control yet.</li>
+</ul>
+<h3>Places on a curve</h3>
+<ul>
+<li><strong>Intersections</strong> (<code>draw/intersections.js</code>): <code>findIntersections</code> finds where paths cross, or a path crosses itself, with a grid so long curves stay quick. Tunable, with a time limit. Tested by <code>npm run test:intersections</code>.</li>
+<li><strong>Crossings</strong> (<code>draw/crossings.js</code>, Build 615): the crossings of layers as a derived, read-only list, made again whenever it is called, with nothing stored. Each entry has the place, the two layers, how far along each and the angle. Tested by <code>npm run test:crossings</code>.</li>
+<li><strong>Magic point names</strong> (<code>draw/magicPoints.js</code>, Build 616): <code>magicPoints(curve, steps, settings)</code> gives every magic point of a library curve named by kind and member number (tip 3, cusp 1, crossing 2; members numbered from 1 in order round the curve from its start), with its place as a share of the way round, the nail nearest it and whether that nail is on it. The names depend only on the counts, so they survive any change that keeps them. Crossings are found by <code>findIntersections</code> and then refined; a curve that retraces itself (an odd rose) declares a <code>period</code> so it is searched over one period only. Tested by <code>npm run test:magic</code>. The names are data: nothing in Figures uses them yet (item 173).</li>
+<li><strong>Curve points in Figures</strong> (20 December): with Show &gt; Curve points ticked, hollow diamonds mark where neighbouring strings of the chosen layer's fan cross (<code>ui/figures/figureMagic.js</code>). Clicking one keeps it; it is stored in the layer's own coordinates, so it survives a change of Steps. Off to start (Barry's "REALLY IMPORTANT ADD"). Crossings between layers are marked there too, as the places a right-click can weld.</li>
+</ul>
+<h3>The old Parametrics object</h3>
+<ul>
+<li><code>drawRegistry/parametrics/parametrics.js</code> has its own formula class (<code>classes/parametric.js</code>) and its own drawing (<code>draw/drawParametrics.js</code>). The curve is fitted to the canvas (<code>autoFitParametricToCanvas</code>) with a margin. Since the v1-finish items it also has a centre handle and a size handle (the size handle's distance from the centre is the zoom). Two variants, Four Circles and Four Ended, chosen from an accordion; settings Inner Scale, Pointy-ness, Rotation and Loops (which thins the ripples to reveal the star); and Show intersections, from <code>findIntersections</code>. A circuit breaker stops a curve that has returned to where it began. It has no node array; Figures see a ring of at most 720 evenly spaced samples (<code>parametricRingArm</code>).</li>
+</ul>
+
+<h2>Barry's aims, and where each stands</h2>
+<table><thead><tr><th>Aim</th><th>Status</th></tr></thead><tbody>
+<tr><td>A drawing as one formula, or a set of formulas on layers: curves, nesting, repetition.</td><td>Part. Library curves are layers in Figures; Repeat and Copies are on the Vary tab of Figures layers (<code>figureRepeat.js</code>). A typed formula is not built: only the old Parametrics object has formulas of its own.</td></tr>
+<tr><td>Two representations of a parametric: the actual curve, and a simplified one (S12).</td><td>Design only. The data it needs exists (the points, the magic points with names, the curve points); no overlay is drawn and no tolerance is measured.</td></tr>
+<tr><td>Parametric objects bind only at magic points.</td><td>Not built. Welds bind to nails and to curve points kept from the fan's crossings. The names exist but a weld cannot hold one.</td></tr>
+<tr><td>A magic point named by symmetry, as member k of an orbit. Continuous settings stay free; counts are held while something is attached.</td><td>Names: built (Build 616). Counts held while attached: not built. A magic point falls off a nail when Steps is not a multiple of the count, and what a weld on an off-nail point does is undecided (item 173).</td></tr>
+<tr><td>Chained point counts (TP9), and relations such as "inner radius = 0.5 x outer radius".</td><td>Not built; TP9 is parked.</td></tr>
+<tr><td>Snap (go to a place once) versus attach (a live link).</td><td>Snap exists as a weld at a nail. Attach at a magic point is not built.</td></tr>
+</tbody></table>
+
 <h2>One possible model</h2>
-<p>A parametric layer in four parts, each replaceable on its own:</p>
-<ol><li><strong>Curve</strong>: a library curve, or a formula x(t), y(t) or r(θ) over a range of t, with named settings.</li><li><strong>Sampling</strong>: Steps and Spacing turn the curve into a point array. This is the actual representation.</li><li><strong>Stitch rule</strong>: a connector over those points (chords, times table, all pairs), or pairwise to another layer's points.</li><li><strong>Simplified representation</strong>: the magic points (lobe tips, cusps, self-crossings, extremes), each with a lasting name, plus the stitched curve for fans.</li></ol>
+<p>A parametric layer in four parts, each replaceable on its own (unchanged from 20 December, with what exists marked):</p>
+<ol>
+<li><strong>Curve</strong>: a library curve (exists), or a formula x(t), y(t) or r(&theta;) over a range of t, with named settings (not built).</li>
+<li><strong>Sampling</strong>: Steps and spacing turn the curve into a point array. This is the actual representation. Exists: Steps, Even spacing, Spacing bias.</li>
+<li><strong>Stitch rule</strong>: a connector over those points (chords, times table, all pairs), or pairwise to another layer's points. Exists in the ring objects for one layer; <code>pairwise</code> exists in <code>draw/connectors.js</code> but no object stitches two layers.</li>
+<li><strong>Simplified representation</strong>: the magic points, each with a lasting name, plus the stitched curve for fans. The names exist (<code>magicPoints</code>); the overlay does not.</li>
+</ol>
 <p>The first three are what you see; the fourth is what other layers hold on to. Stringify is the same stitch rule with its second array taken from another layer.</p>
+
 <h2>The open questions, with Claude's proposals and Barry's answers</h2>
-<table><thead><tr><th>Question</th><th>Proposed (review, 20 December)</th><th>Barry's answer (18:46)</th></tr></thead><tbody><tr><td>How is a curve given?</td><td>Pick a library curve or type a formula with named settings; a small parser, so a typo gives a message, not a crash.</td><td>Not answered separately.</td></tr><tr><td>Fitted to the canvas, or placed?</td><td>Placed: a centre and a size handle, as the ring objects have, because fitting moves things and welds and nails must stay put.</td><td>Fitting is fine, with his scaling of the output.</td></tr><tr><td>How is a magic point named?</td><td>By kind and its number in the orbit ("tip of lobe 3"), so the name survives any change that keeps the count.</td><td>Magic points mostly at the tops of cusps, and at 3 or 4 equal fractions from the centre to the top.</td></tr><tr><td>What happens to counts while attached?</td><td>Counts (lobes, cusps, nodes) are held while anything is welded to that orbit; sizes and angles stay free.</td><td>Counts are held while attached.</td></tr><tr><td>Where do welds and points live?</td><td>(not raised)</td><td>"MY ORIGINAL DEFINITION HAD WELDS AND POINTS ON THEIR OWN LAYERS".</td></tr><tr><td>How does a curve stitch to other layers (stringify)?</td><td>A two-layer connector: points of layer A to points of layer B, drawn as its own layer.</td><td>Not answered separately.</td></tr><tr><td>How accurate is the simplified overlay?</td><td>A line through the magic points, with the largest distance to the real samples shown beside it.</td><td>A tolerance.</td></tr><tr><td>Chained counts with different ranges?</td><td>One named count in the figure that several layers read, held to the narrowest range, with a notice.</td><td>Held to the narrowest range.</td></tr><tr><td>Snap or attach?</td><td>Snap first. Attach only by a weld at a magic point.</td><td>Snap first; attach only at magic points.</td></tr></tbody></table>
-<p>Two answers differ from the proposals and need settling before a build:</p>
-<ul><li><strong>Fitting.</strong> The proposal said placed, not fitted; Barry says fitting is fine with his scaling of the output. Settle what "his scaling" means: a scale applied when the template is printed (the Nails preview's width), or a scale inside the figure.</li><li><strong>Welds and points on their own layers.</strong> Today welds and points live in the figure (<code>figure.points</code>, <code>figure.welds</code>), not on layers. Barry's original definition put them on their own layers. What that would change (a layer of points other layers weld to, like a scaffold) needs working out before magic points are built on it.</li></ul>
+<p>As recorded on 20 December. Nothing in this table has been changed.</p>
+<table><thead><tr><th>Question</th><th>Proposed (review, 20 December)</th><th>Barry's answer (18:46)</th></tr></thead><tbody>
+<tr><td>How is a curve given?</td><td>Pick a library curve or type a formula with named settings; a small parser, so a typo gives a message, not a crash.</td><td>Not answered separately.</td></tr>
+<tr><td>Fitted to the canvas, or placed?</td><td>Placed: a centre and a size handle, as the ring objects have, because fitting moves things and welds and nails must stay put.</td><td>Fitting is fine, with his scaling of the output.</td></tr>
+<tr><td>How is a magic point named?</td><td>By kind and its number in the orbit ("tip of lobe 3"), so the name survives any change that keeps the count.</td><td>Magic points mostly at the tops of cusps, and at 3 or 4 equal fractions from the centre to the top.</td></tr>
+<tr><td>What happens to counts while attached?</td><td>Counts (lobes, cusps, nodes) are held while anything is welded to that orbit; sizes and angles stay free.</td><td>Counts are held while attached.</td></tr>
+<tr><td>Where do welds and points live?</td><td>(not raised)</td><td>"MY ORIGINAL DEFINITION HAD WELDS AND POINTS ON THEIR OWN LAYERS".</td></tr>
+<tr><td>How does a curve stitch to other layers (stringify)?</td><td>A two-layer connector: points of layer A to points of layer B, drawn as its own layer.</td><td>Not answered separately.</td></tr>
+<tr><td>How accurate is the simplified overlay?</td><td>A line through the magic points, with the largest distance to the real samples shown beside it.</td><td>A tolerance.</td></tr>
+<tr><td>Chained counts with different ranges?</td><td>One named count in the figure that several layers read, held to the narrowest range, with a notice.</td><td>Held to the narrowest range.</td></tr>
+<tr><td>Snap or attach?</td><td>Snap first. Attach only by a weld at a magic point.</td><td>Snap first; attach only at magic points.</td></tr>
+</tbody></table>
+<p>Two answers differ from the proposals and still need settling before magic points are built on:</p>
+<ul>
+<li><strong>Fitting.</strong> The proposal said placed, not fitted; Barry says fitting is fine with his scaling of the output. The library curves are placed (centre and size handle). Only the old Parametrics object is fitted. What "his scaling" means (a scale applied when the template is printed, the Nails preview's width, or a scale inside the figure) is still open and item 173 waits for it.</li>
+<li><strong>Welds and points on their own layers.</strong> Today welds and points live in the figure (<code>figure.points</code>, <code>figure.welds</code>), not on layers. Barry's original definition put them on their own layers. A layer of points other layers weld to, like a scaffold, is item 172 (a Point scaffold), to be decided.</li>
+</ul>
+
+<h2>Where this page and the code disagree</h2>
+<ul>
+<li>The 20 December text said nothing was built. Even spacing, the Vary controls, the Curve Chooser, crossings and magic point names are built, as above.</li>
+<li>The 20 December text listed Curve points as the whole of "what exists" for places on a curve. They are one of three: the curve points (Figures), the crossings list, and the magic point names, which do not yet meet.</li>
+<li>No place was found where the code contradicts a decision in the table. One thing to check: the worklist says jitter does not appear in templates; the code does not stop it (Jitter is part of the object's drawn points, so anything taken from them, nails included, carries it).</li>
+</ul>
+
 <h2>What would make exploring cheap</h2>
 <p>Sketchpad's second purpose is exploration, so the UI matters as much as the model:</p>
-<ul><li>Every named setting in a formula gets a slider by itself, with click-to-type and double-click reset (both exist since Build 506).</li><li>Animate or sweep a setting (both exist in Draw), and lay the results side by side as copies, the way <code>gallery/Scripts/Curve Stitch/manyRowsColumns.js</code> lays out its copies.</li><li>Curve on curve: repeat one parametric along another's points, scaled or turned by position: nesting and repetition in one step.</li><li>Save a formula with its settings as a preset; Four Circles and Four Ended become two presets.</li></ul>
-<h2>A possible order to build in</h2>
-<ol><li>A Formula curve object, built the way the curve library is: a pure points function plus the ring object behaviour.</li><li>Names for magic points on library and formula curves.</li><li>The two-layer connector (stringify).</li><li>Shared counts and links between settings in a figure (TP9).</li><li>The simplified overlay (S12), using the magic points and the curve points.</li><li>Retire the old Parametrics object, or keep it as a test, once its variants are presets.</li></ol>
+<ul>
+<li>Every named setting in a formula gets a slider by itself, with click-to-type and double-click reset (both exist since Build 506). Library curves have them.</li>
+<li>Animate or sweep a setting (both exist in Draw), and lay the results side by side as copies, the way <code>gallery/Scripts/Curve Stitch/manyRowsColumns.js</code> lays out its copies. The Curve Chooser makes changing curve a single control.</li>
+<li>Curve on curve: repeat one parametric along another's points, scaled or turned by position: nesting and repetition in one step. Not built.</li>
+<li>Save a formula with its settings as a preset. A saved setting of an object is a Pattern (Save as Pattern); Four Circles and Four Ended are still two variants in an accordion, not presets.</li>
+</ul>
+
+<h2>A possible order to build in, and where it stands</h2>
+<ol>
+<li>A Formula curve object, built the way the curve library is: a pure points function plus the ring object behaviour. Not built. (<code>makeCurveObject</code> now takes a curve that is a function of the settings, which is part of the way there.)</li>
+<li>Names for magic points on library and formula curves. Built for library curves (Build 616).</li>
+<li>The two-layer connector (stringify). Not built.</li>
+<li>Shared counts and links between settings in a figure (TP9). Parked.</li>
+<li>The simplified overlay (S12), using the magic points and the curve points. Not built.</li>
+<li>Retire the old Parametrics object, or keep it as a test, once its variants are presets. Not done.</li>
+</ol>
 <p>Item 22 of the 20 December worklist (each object declares how it may move) was put with parametrics and then stopped, because it adds a member to every registry object, which Barry ruled out on 10 December.</p>
 </body>
 </html>

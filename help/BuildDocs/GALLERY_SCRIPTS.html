@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Gallery scripts</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<p class="buildDocSource"><em>Copied from docs/GALLERY_SCRIPTS.html by npm run help:builddocs.</em></p>
+<h1>Gallery scripts</h1>
+<p>Status on 27 December 2026, after Build 623. This page covers every script in <code>gallery/Scripts/</code>: 125 scripts in 14 folders, with the shared files they use. It was assembled from each script's own header comment, its title and its control labels, then read through. Where a header says little, the page says little, and the last section lists those.</p>
+
+<h2>What the gallery is for</h2>
+<p>The gallery is Barry's playpen for exploring designs. A gallery script is never promoted as it stands: promotion means pulling the reusable code into draw files, then minimizing it, and only then does it become a registry file, which has a permanent name because saved figures refer to it. Until then a script can be as experimental as it likes. Several of the scripts here are interesting to play with and have no use in a template, and that is deliberate.</p>
+<h2>How a script is built</h2>
+<p>Each script exports <code>runPattern()</code>. It declares a <code>scriptInfo</code> with a title, its <code>params</code> (the starting values), its <code>controls</code> (sliders, selects, checkboxes, and the shared Color and Line width macros), a help text and a <code>redrawHandler</code>, and asks the controls renderer to build the sliders. Every line goes through <code>drawLine</code>; dots and handles go through <code>displayPoint</code>. A script with draggable handles sets <code>interactive: true</code> and keeps them in <code>params.points</code>. Scripts that share code import it from sibling files, which are listed under "Shared files" in their folder. Scripts derived from something on the web say so in their header; the attribution is repeated in this page under "Where it came from".</p>
+<p>The controls shown for each script are its own labels as they appear in the script, and the first eight only; open the script to see all of them.</p>
+
+<h2>Combinations</h2>
+<p>2 scripts and 1 shared file.</p>
+<h3>Frame</h3>
+<p class="meta"><code>Combinations/frame.js</code></p>
+<p>Frame: a rectangular band of string, on its own The band of joinedParabsBand.js without the lattice: an inner and an outer rectangle, Band width apart, with points every Spacing along each side, stitched in one of the band patterns (ladder, slant, crossed, corners). Its place and size are its own settings;</p>
+<p><b>Controls:</b> Left, Top, Width, Height, Band width, Spacing, Band pattern, Band offset (and 3 more).</p>
+
+<h3>Framed Alternating Shapes</h3>
+<p class="meta"><code>Combinations/framedAlternatingShapes.js</code></p>
+<p>Framed Alternating Shapes (a combination) Alternating Shapes (Curve Stitch) inside a Frame, as one drawing. Both scripts are imported unchanged; combine.js keeps their controls apart (&quot;Controls for&quot; picks which set shows) and arms the shapes&#x27; handles.</p>
+<p><b>Controls:</b> no sliders of its own beyond the standard ones.</p>
+
+<h3>Shared files</h3>
+<ul><li><code>combine.js</code>: Combinations: one drawing made from two existing gallery scripts A combination is an ordinary gallery script in this folder that names two existing scripts and draws both on one canvas, as one drawing. The two scripts are imported as they are and never edited: everything needed to make them live together is done here.</li></ul>
+<h2>Curve Stitch</h2>
+<p>13 scripts.</p>
+<h3>Alternating Shapes</h3>
+<p class="meta"><code>Curve Stitch/alternatingShapes.js</code></p>
+<p>Alternating Shapes (Barry, 6 November 2026) A grid of cells in which two shapes alternate like a chequerboard: the top row starts with the joined-parabola star (the shape of Joined Parabolas), then a circle, then the star again; the next row starts with a circle.</p>
+<p><b>Controls:</b> Columns, Rows, Width, Height, Scale, Alternate, Star steps, Circle points (and 2 more).</p>
+
+<h3>Alternating Shapes, each defined</h3>
+<p class="meta"><code>Curve Stitch/alternatingShapesDefined.js</code></p>
+<p>Alternating Shapes, each defined (Barry, 6 November 2026) The grid of alternatingShapes.js, but each of the two shapes is yours to define: its kind (star, circle, petals, diamond), steps (points round a circle), skip (circles only), size (1: tip to tip; less: shrunk toward the centre), colour and line.</p>
+<p><b>Controls:</b> Columns, Rows, Width, Height, Scale, Alternate, First shape, First steps (and 10 more).</p>
+
+<h3>arcsAndInner</h3>
+<p class="meta"><code>Curve Stitch/arcsAndInner.js</code></p>
+<p><em>The header does not say what it draws.</em></p>
+<p><b>Controls:</b> no sliders of its own beyond the standard ones.</p>
+
+<h3>Interactive Curve Stitch Oval Band</h3>
+<p class="meta"><code>Curve Stitch/curveStitch.js</code></p>
+<p>Interactive Curve Stitch Oval Band Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Half width (rx), Half height (ry), Lines, Phase (°), Skew Amp, Skew Freq, Inner Scale, Start R (and 5 more).</p>
+
+<h3>Joined Parabolas with a band</h3>
+<p class="meta"><code>Curve Stitch/joinedParabsBand.js</code></p>
+<p>Joined Parabolas with a band (version 1: a separate band) Joined Parabolas v2 (from joinedParabs.js), with a band round it: a ring of stitching set a gap away from the lattice, with its own pattern, to focus the picture (Barry, 6 November 2026: a frame of string, with a mat between).</p>
+<p><b>Controls:</b> Parabolas/Row, Rows, Width, Height, Scale, Gap (mat), Band width, Band pattern (and 5 more).</p>
+<p><b>Where it came from:</b> THE BAND (this version) Driven: it follows the lattice&#x27;s outer edge (its bounding box) plus Gap (the mat), so it grows, moves and stretches with the lattice.</p>
+
+<h3>Joined Parabolas with a linked band</h3>
+<p class="meta"><code>Curve Stitch/joinedParabsBandLinked.js</code></p>
+<p>Joined Parabolas with a linked band (version 2: band and lattice related)</p>
+<p><b>Controls:</b> Parabolas/Row, Rows, Width, Height, Scale, Gap (mat), Band width, Band pattern (and 9 more).</p>
+<p><b>Where it came from:</b> Everything else (the lattice, the v2 fixes, the band&#x27;s gap, width, patterns and colours) comes from version 1, whose functions are imported.</p>
+
+<h3>Joined Parabolas (M×N)</h3>
+<p class="meta"><code>Curve Stitch/manyRowsColumns.js</code></p>
+<p>Joined Parabolas: many parabolas in a row, many rows A mesh of stitched parabolas that share their end points. Drag one red handle and every parabola that uses that point changes shape, so neighbours reshape together.</p>
+<p><b>Controls:</b> Parabolas/Row, Rows.</p>
+
+<h3>Curve Stitch Oval Band</h3>
+<p class="meta"><code>Curve Stitch/ovalBoat.js</code></p>
+<p>This Gallery script draws a “curve-stitch oval band” by repeatedly drawing straight line segments between two related ellipses: • an OUTER ellipse (rx, ry) • an INNER ellipse (rx*innerScale, ry*innerScale)</p>
+<p><b>Controls:</b> Phase (°), Skew Amp, Inner Scale, Radius X, Radius Y, Lines, Fade Edges.</p>
+
+<h3>Overlapping Stars (Interactive)</h3>
+<p class="meta"><code>Curve Stitch/overlappingStars1.js</code></p>
+<p>Overlapping Stars — Interactive (Gallery Script)</p>
+<p><b>Controls:</b> x Scale, y Scale, x Mid, y Mid, xLength, yLength.</p>
+
+<h3>Polygon Corner String Art</h3>
+<p class="meta"><code>Curve Stitch/polygonCorner.js</code></p>
+<p>Polygon Corner String Art (Curve-Stitch Envelopes) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Sides (2 = single corner), Points per edge, Trim (avoid overlap), Stroke width, Stroke color, Show guide polygon.</p>
+
+<h3>String Two Curves</h3>
+<p class="meta"><code>Curve Stitch/stringTwoCurves.js</code></p>
+<p>String Two Curves (stringify, first try; worklist 67) Two curves you shape by dragging, strung nail to nail: each curve carries the same number of nails, and thread joins nail i of one to nail i of the other. A trial of &quot;stitch layer to layer&quot; before it is built into Figures.</p>
+<p><b>Controls:</b> Shift, Reverse, Curves.</p>
+
+<h3>Tractrix (REM Construction) — Step Length</h3>
+<p class="meta"><code>Curve Stitch/tractrix.js</code></p>
+<p>Tractrix — REM-style Iterative Construction Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Puller line (X), Start height (Y), Start across (C), Step length, Max steps, Offset X, Offset Y, Show tethers (and 8 more).</p>
+
+<h3>Bow-Tie Ellipse Weave</h3>
+<p class="meta"><code>Curve Stitch/weaving.js</code></p>
+<p>Curve Stitch — Bow-Tie Ellipse Weave Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Width (a*2), Height (b*2), Rotation A (deg), Rotation B (deg), Center X, Center Y, Points per ellipse, Chord offset (k) (and 4 more).</p>
+
+<h2>Curves</h2>
+<p>12 scripts.</p>
+<h3>Unified Cissoid Engine (Local Frame)</h3>
+<p class="meta"><code>Curves/cissoidDiocles.js</code></p>
+<p>SCRIPT 1 – Unified Cissoid Engine (one local frame, many engine features) - Engine: generate cissoid in local coords - Engine: apply symmetry / size / offset in local coords - Engine: place result into an arbitrary frame (origin + tangent + normal) - This script also includes a simple demo that uses ONE frame at midpoint.</p>
+<p><b>Controls:</b> Symmetry, Translate, Rotate, Reflect, Size Variation, None, Bias, Offset Mode (and 8 more).</p>
+
+<h3>Cissoid Families (Parallel Option)</h3>
+<p class="meta"><code>Curves/cissoidSimplified.js</code></p>
+<p>SCRIPT 2 — Global Coordinate Version (All Families + Parallel Option)</p>
+<p><b>Controls:</b> Effect, Parallel Offset, Offset Curve, Expanding Fan, Contracting Fan, Breathing, Radial Spokes, Color Mode (and 8 more).</p>
+
+<h3>Density Two Circles, Centres (Fig 7c)</h3>
+<p class="meta"><code>Curves/densityCircleCentres.js</code></p>
+<p>Density Two Circles, Centres (Fig 7c) — Gallery Script (Interactive) Figure 7(c) of John Nicholson, &quot;Curve Stitching Density Plots&quot;, Bridges 2019 (pp. 351-354): a density plot of the curve stitching of two circles of the same radius with different centres.</p>
+<p><b>Controls:</b> Radius of both circles, Centres apart, across, Centres apart, up.</p>
+
+<h3>Density Two Circles, Radii (Fig 7b)</h3>
+<p class="meta"><code>Curves/densityCircleRadii.js</code></p>
+<p>Density Two Circles, Radii (Fig 7b) — Gallery Script (Interactive) Figure 7(b) of John Nicholson, &quot;Curve Stitching Density Plots&quot;, Bridges 2019 (pp. 351-354): a density plot of the curve stitching of two circles with the same centre and different radii.</p>
+<p><b>Controls:</b> Radius of circle A, Radius of circle B.</p>
+
+<h3>Density Two Circles, Radii and Centres (Fig 7d)</h3>
+<p class="meta"><code>Curves/densityCircleRadiiCentres.js</code></p>
+<p>Density Two Circles, Radii and Centres (Fig 7d) — Gallery Script (Interactive)</p>
+<p><b>Controls:</b> Radius of circle A, Radius of circle B, Centres apart, across, Centres apart, up.</p>
+
+<h3>Density Hypocycloid (Fig 6a)</h3>
+<p class="meta"><code>Curves/densityHypocycloid.js</code></p>
+<p>Density Hypocycloid (Fig 6a) — Gallery Script (Interactive) Figure 6(a) of John Nicholson, &quot;Curve Stitching Density Plots&quot;, Bridges 2019 (pp. 351-354): a density plot of the curve stitching of a hypocycloid.</p>
+<p><b>Controls:</b> Cusps.</p>
+
+<h3>Density Hypocycloid and Circle (Fig 8c)</h3>
+<p class="meta"><code>Curves/densityHypocycloidCircle.js</code></p>
+<p>Density Hypocycloid and Circle (Fig 8c) — Gallery Script (Interactive)</p>
+<p><b>Controls:</b> Cusps, Radius of the circle.</p>
+
+<h3>Density Lemniscate (Fig 6b)</h3>
+<p class="meta"><code>Curves/densityLemniscate.js</code></p>
+<p>Density Lemniscate (Fig 6b) — Gallery Script (Interactive) Figure 6(b) of John Nicholson, &quot;Curve Stitching Density Plots&quot;, Bridges 2019 (pp. 351-354): a density plot of the curve stitching of a lemniscate (the figure eight lying on its side).</p>
+<p><b>Controls:</b> no sliders of its own beyond the standard ones.</p>
+
+<h3>Density Rose (Fig 6c)</h3>
+<p class="meta"><code>Curves/densityRose.js</code></p>
+<p>Density Rose (Fig 6c) — Gallery Script (Interactive) Figure 6(c) of John Nicholson, &quot;Curve Stitching Density Plots&quot;, Bridges 2019 (pp. 351-354): a density plot of the curve stitching of a rose curve.</p>
+<p><b>Controls:</b> Petals factor.</p>
+
+<h3>Density Rose and Circle (Fig 8a)</h3>
+<p class="meta"><code>Curves/densityRoseCircle.js</code></p>
+<p>Density Rose and Circle (Fig 8a) — Gallery Script (Interactive) Figure 8(a) of John Nicholson, &quot;Curve Stitching Density Plots&quot;, Bridges 2019 (pp. 351-354): a density plot of the curve stitching of a rose curve (the first end of each line) and a circle (the second end).</p>
+<p><b>Controls:</b> Petals factor, Radius of the circle.</p>
+
+<h3>Density Square and Lemniscate (Fig 8b)</h3>
+<p class="meta"><code>Curves/densitySquareLemniscate.js</code></p>
+<p>Density Square and Lemniscate (Fig 8b) — Gallery Script (Interactive) Figure 8(b) of John Nicholson, &quot;Curve Stitching Density Plots&quot;, Bridges 2019 (pp. 351-354): a density plot of the curve stitching of a square (the first end of each line) and a lemniscate (the second end).</p>
+<p><b>Controls:</b> Size of the square, Size of the lemniscate.</p>
+
+<h3>Conchoid Organic Engine</h3>
+<p class="meta"><code>Curves/nicodemus.js</code></p>
+<p>SCRIPT 1 – Unified Conchoid Engine (The Organic Shell)</p>
+<p><b>Controls:</b> Global Scale, Base Asymptote, Base Distance, # Curves, d-Growth, a-Growth (Fan), Color Mode, Monochrome (and 2 more).</p>
+
+<h2>Elliptical</h2>
+<p>3 scripts.</p>
+<h3>ellipseCurveStitching</h3>
+<p class="meta"><code>Elliptical/ellipseCurveStitching.js</code></p>
+<p>Ellipse Curve Stitching — Gallery Script (Interactive) Converted from standalone HTML to Sketchpad Gallery script.</p>
+<p><b>Controls:</b> Points, Stroke width, Show points, Animate, Rotation speed, Skip speed, Center X offset, Center Y offset (and 1 more).</p>
+
+<h3>Modulated Circle — Curve Stitch Grid (Generative)</h3>
+<p class="meta"><code>Elliptical/generativeModulated.js</code></p>
+<p>Modulated Circle — Curve Stitch Grid (Generative) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Rows, Columns, Margin (px), Base radius (R), Amplitude (A), Frequency (n), Phase (deg), Stitch every (and 19 more).</p>
+
+<h3>Modulated Circle (Waveforms)</h3>
+<p class="meta"><code>Elliptical/modulatdCircle2.js</code></p>
+<p>Modulated Circle Explorer + Lobe Curve Stitching Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Base Radius, Amplitude, Lobes (n), Phase (deg), Waveform, Sine, Cosine, Samples (and 13 more).</p>
+
+<h2>Envelopes</h2>
+<p>8 scripts.</p>
+<h3>Chladni Multi-Level Tracer</h3>
+<p class="meta"><code>Envelopes/chladni.js</code></p>
+<p>CHLADNI MULTI-LEVEL TRACER Finds isolines at specific vibration intensities. Level 0 = The standard nodal line. Level +/- X = The &quot;echo&quot; lines for stitching boundaries.</p>
+<p><b>Controls:</b> Wave count (n), Wave count (m), Strength (A), Strength (B), Level Offset (L), Mirror Levels, Smoothness.</p>
+
+<h3>Rolling Arch Stitch — Line to Arc</h3>
+<p class="meta"><code>Envelopes/cycloidLike.js</code></p>
+<p>Rolling Arch Stitch — Line to Arc (Semicircle / Scaled) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Arches, Steps per arch, Top Y, Arc base Y, Arc bulge, Flip arc, Inset, Stitch every (and 9 more).</p>
+
+<h3>Four-Pendulum Harmonograph</h3>
+<p class="meta"><code>Envelopes/fourPendulumHarmonograph.js</code></p>
+<p>FOUR-PENDULUM HARMONOGRAPH (TWO PENDULA FOR EACH DIRECTION) A real lateral harmonograph has two pendulums swinging the pen from side to side and two swinging it up and down. Each pendulum is a sine wave that dies away with time, and the two on one axis add:</p>
+<p><b>Controls:</b> Duration, Step (Δt), Scale, Show, Pen line, Nails, Chords, Skip.</p>
+
+<h3>Harmonograph Sandbox</h3>
+<p class="meta"><code>Envelopes/harmonograph.js</code></p>
+<p>HARMONOGRAPH SANDBOX (2-PENDULUM LATERAL) This script simulates a lateral harmonograph, a mechanical apparatus that uses pendulums to drive a pen. The resulting curves (harmonograms) are the visual representation of superimposed oscillations decaying over time.</p>
+<p><b>Controls:</b> Freq X (f1), Phase X (p1) (°), Damping X (d1), Freq Y (f2), Phase Y (p2) (°), Damping Y (d2), Duration, Step (Δt) (and 1 more).</p>
+
+<h3>Boundary Sampler — Lines vs Arc (Hook for Custom)</h3>
+<p class="meta"><code>Envelopes/parabolas.js</code></p>
+<p>Boundary Sampler Prototype — Line vs Arc (Hook for Custom) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Boundary mode, Lines, Arc (bow away), Custom hook, Arches, Steps per arch, Top Y, Bottom Y (and 12 more).</p>
+
+<h3>Rotary Harmonograph</h3>
+<p class="meta"><code>Envelopes/rotaryHarmonograph.js</code></p>
+<p>ROTARY HARMONOGRAPH SANDBOX This script simulates a rotary harmonograph where two circularly swinging pendulums are combined.</p>
+<p><b>Controls:</b> Amp 1, Freq 1, Phase 1 (°), Damp 1, Amp 2, Freq 2, Phase 2 (°), Damp 2 (and 3 more).</p>
+
+<h3>Superformula Sandbox</h3>
+<p class="meta"><code>Envelopes/superformula.js</code></p>
+<p>Formula: r(theta) = [ |cos(m*theta/4)/a|^n2 + |sin(m*theta/4)/b|^n3 ]^(-1/n1)</p>
+<p><b>Controls:</b> Symmetry (m), Sharpness (n1), Concavity (n2), Concavity (n3), Width (a), Height (b), Resolution, Scale (and 1 more).</p>
+
+<h3>Superformula Atlas</h3>
+<p class="meta"><code>Envelopes/superformulaFamilies.js</code></p>
+<p>SUPERFORMULA ATLAS (INTEGRATED SELECT LOGIC) Transparency: params.alpha (0.8) is declared but nothing in the script reads it, so it currently has no effect.</p>
+<p><b>Controls:</b> Shape Family, Symmetry (m), Sharpness (n1), Concavity (n2), Concavity (n3), Scale, Show Stitches.</p>
+
+<h2>Experimental</h2>
+<p>3 scripts.</p>
+<h3>Concentric Stitch Engine — Chromatic Version</h3>
+<p class="meta"><code>Experimental/concentricCircles.js</code></p>
+<p>CONCENTRIC STITCH ENGINE: Multi-Ring + Boundary Types + Mapping Modes Generalize the &quot;Concentric circles&quot; concept into a single explicit engine. This script generates interference patterns and envelopes by connecting mathematically mapped points between concentric boundaries.</p>
+<p><b>Controls:</b> Center X, Center Y, Inner R, Outer R, Ring count, Pairing mode, Steps (Density), Inner Color (and 12 more).</p>
+
+<h3>Maurer Rose Sandbox</h3>
+<p class="meta"><code>Experimental/maurer.js</code></p>
+<p>Formula: r = sin(-k * fi - rotate) * size + expansion Added: - alpha: Controls line transparency for color accumulation. - showDots: Renders points as dots to mark nail positions.</p>
+<p><b>Controls:</b> Petal Count (n), Overlapping (d), Maurer Step, Size, Expansion (gg), Draw Maurer, Colorize, Add Rose Color (and 7 more).</p>
+
+<h3>Varied Ellipse Chords with jitter</h3>
+<p class="meta"><code>Experimental/variedEllipse.js</code></p>
+<p>VARIED ELLIPSE - Gallery Script Simple ellipse chord pattern with variation controls: - spacingBias: Non-uniform point distribution - jitter: Random displacement of points - jitterMode: Direction of jitter (radial, tangent, xy)</p>
+<p><b>Controls:</b> Mode, Start—End, Full, Taper (Both), Start Taper, End Taper, Width, Height (and 4 more).</p>
+
+<h2>General parametric</h2>
+<p>2 scripts.</p>
+<h3>Epitrochoid Stitch (3-lobed)</h3>
+<p class="meta"><code>General parametric/3Lobed.js</code></p>
+<p>Curve Stitch on a 3-lobed Epitrochoid (Static) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Nodes, Oversample, Fixed circle (R), Rolling circle (r), Pen reach (d), Scale, Skip A (frac), Skip B (frac) (and 5 more).</p>
+
+<h3>Strophoid — Curve Stitch</h3>
+<p class="meta"><code>General parametric/strophoid.js</code></p>
+<p>Strophoid — “Paradox Engine” (Gallery Script) ParameterControls-integrated</p>
+<p><b>Controls:</b> Size (a), t min (deg), t max (deg), Stitch every, Stitch offset, Stitch width, Stitch color, Show axes (and 8 more).</p>
+
+<h2>Generative</h2>
+<p>30 scripts and 6 shared files.</p>
+<h3>As Above, So Below</h3>
+<p class="meta"><code>Generative/asAboveSoBelow.js</code></p>
+<p>As Above, So Below Gallery Script (ParameterControls-integrated, animated)</p>
+<p><b>Controls:</b> Animate, Nodes, Reach, Speed, Trail fade.</p>
+
+<h3>Barnsley Fern Mutation</h3>
+<p class="meta"><code>Generative/barnsleyFern.js</code></p>
+<p>BARNSLEY FERN (WITH MUTATION SLIDER) An Iterated Function System (IFS) that creates a naturalistic fern. The Mutation slider alters the affine transformations to simulate different plant species.</p>
+<p><b>Controls:</b> Density, Mutation Strength, Leaflet Size, Scale, Vertical Shift.</p>
+
+<h3>Boat (Curve Stitch) — Hamid Naderi Yeganeh</h3>
+<p class="meta"><code>Generative/boat.js</code></p>
+<p>Hamid Naderi Yeganeh — &quot;Boat&quot; (Curve Stitch) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Segments (N), Margin (px), Fit, Background, Stroke, Gamma (Y).</p>
+
+<h3>Silk Interference</h3>
+<p class="meta"><code>Generative/butterfly.js</code></p>
+<p>Silk Interference (Gallery script with sliders). Draws `lines` closed curves (180 by default). Each curve is a circle of radius baseRadius (180) bent by two waves: a 2-lobe sine of the given amplitude (120) and a 5-lobe cosine at half that amplitude.</p>
+<p><b>Controls:</b> Line Density, Wave Amplitude, Base Radius, Interference Shift, Stroke Color.</p>
+
+<h3>Convex Hull</h3>
+<p class="meta"><code>Generative/convexHull.js</code></p>
+<p>A set of red handles (Count of them, laid out from Seed). Drag any of them. The convex hull of the points, the outline that a rubber band stretched round them would make, is made again at every move, so dragging a point shows the hull change at once.</p>
+<p><b>Controls:</b> Count, Seed, Skip, Show outline, Inner strings, Show points.</p>
+<p><b>Where it came from:</b> The idea of using a hull as a stitch boundary comes from c2.js&#x27;s ConvexHull class (https://github.com/ren-yuan/c2.js), read for the idea only.</p>
+
+<h3>Differential Growth (contours)</h3>
+<p class="meta"><code>Generative/differentialGrowth.js</code></p>
+<p>DIFFERENTIAL GROWTH (CONTOURS) A closed loop grows the way a leaf edge or coral does: it lengthens faster than the space it sits in, so it ruffles and folds without crossing itself. The final loop is drawn, with every kth generation inside it as a nested contour.</p>
+<p><b>Controls:</b> Iterations, Repulsion radius, Spring length, Split distance, Smoothing, Seed, Corners, Ring every kth.</p>
+<p><b>Where it came from:</b> Differential growth is described by Jason Webb and by Anders Hoff (inconvergent.net);</p>
+
+<h3>Differential Growth (nails)</h3>
+<p class="meta"><code>Generative/differentialGrowthNails.js</code></p>
+<p>DIFFERENTIAL GROWTH (NAILS) The growth of differentialGrowth.js, with the final loop turned into nails: N points spaced evenly by distance along the loop (resampled, from draw/shapers.js), then a chord from each nail to the one Skip further round, as the curve library&#x27;s stitches do, so the result can be printed as a nail ...</p>
+<p><b>Controls:</b> Iterations, Repulsion radius, Spring length, Split distance, Smoothing, Seed, Corners, Nails (and 2 more).</p>
+<p><b>Where it came from:</b> Differential growth is described by Jason Webb and by Anders Hoff (inconvergent.net);</p>
+
+<h3>Differential Growth (string between generations)</h3>
+<p class="meta"><code>Generative/differentialGrowthStitch.js</code></p>
+<p>DIFFERENTIAL GROWTH (STRING BETWEEN GENERATIONS) The growth of differentialGrowth.js, with strings stretched between one generation and a later one.</p>
+<p><b>Controls:</b> Iterations, Repulsion radius, Spring length, Split distance, Smoothing, Seed, Corners, First generation (and 2 more).</p>
+<p><b>Where it came from:</b> Nodes keep their identity as the loop grows: each node of the later generation is joined to the node of the earlier one it comes from (a node added in the middle of an edge comes from the nearer of the two nodes it was put between, which is the engine&#x27;s root). Differential growth is described by Jason Webb and by Anders Hoff (inconvergent.net);</p>
+
+<h3>Differential Mesh</h3>
+<p class="meta"><code>Generative/differentialMesh.js</code></p>
+<p>A triangle mesh that grows: its vertices pull together along the edges and push apart when they come close, and an edge that gets too long is cut in two (differentialMeshEngine.js). It starts as a small grid or as the inside of a loop (meshes.js), and swells and ruffles as it grows without folding over itself.</p>
+<p><b>Controls:</b> Start, Size, Iterations, Repulsion radius, Spring length, Split distance, Smoothing, Seed (and 2 more).</p>
+<p><b>Where it came from:</b> Differential mesh is Anders Hoff&#x27;s (inconvergent.net); The engine, the mesh helpers (meshes.js, whose header has the attribution for its Delaunay builder), verlet.js and repulsion.js are written independently.</p>
+
+<h3>Epicycles (Fourier synthesis)</h3>
+<p class="meta"><code>Generative/epicycles.js</code></p>
+<p>Epicycles — Gallery Script (Interactive) Build a closed curve by adding turning circles (Fourier synthesis), the reverse of Fourier Smooth. Circle number k has a size, turns Speed k times while the point goes once round the curve, and starts at some angle. The curve is where the sum of all the circles&#x27; arms ends up:</p>
+<p><b>Controls:</b> Seed, Circles, Largest speed, Falloff, Points.</p>
+
+<h3>Flow Field (lines)</h3>
+<p class="meta"><code>Generative/flowField.js</code></p>
+<p>Lines traced by following a field of angles from seed points (see flowFieldEngine.js), each ending at the edge, at its length, or where it would come within Minimum spacing of another line. Choose the field and shape it with the two perturbations.</p>
+<p><b>Controls:</b> Field, Seed, Line count, Step, Length, Minimum spacing, Noise scale, Quantize steps (and 5 more).</p>
+<p><b>Where it came from:</b> The method follows ToledoEM&#x27;s &quot;Flow Field Art Creator&quot; (https://github.com/ToledoEM/field_generation): a field gives an angle at every point, lines are traced from seed points by following it, and the pipeline is generate, colour, then perturb, with path repulsion.</p>
+
+<h3>Flow Field (string between lines)</h3>
+<p class="meta"><code>Generative/flowFieldStitch.js</code></p>
+<p>FLOW FIELD (STRING BETWEEN LINES) The lines of flowField.js, ordered neighbour to neighbour (each next line is the nearest unused one to the last), then strings stretched between a line and the one Skip places on: a point on one line is joined to the point at the same share of the length of the other (pairwise, from ...</p>
+<p><b>Controls:</b> Field, Seed, Line count, Step, Length, Minimum spacing, Noise scale, Quantize steps (and 8 more).</p>
+<p><b>Where it came from:</b> The strings make a ruled mesh that follows the field, and envelope curves show between the lines. The method follows ToledoEM&#x27;s &quot;Flow Field Art Creator&quot; (https://github.com/ToledoEM/field_generation): a field gives an angle at every point, lines are traced from seed points by following it, and the pipeline is generate, colour, then perturb, with path repulsion.</p>
+
+<h3>Fourier Smooth</h3>
+<p class="meta"><code>Generative/fourierSmooth.js</code></p>
+<p>Fourier Smooth — Gallery Script (Interactive) Show what a Fourier transform does to a closed outline, as a tool for post-processing a curve.</p>
+<p><b>Controls:</b> Source, Star, Wobbly ring, Random polygon, Points, Seed, Spikes, Corners (and 3 more).</p>
+
+<h3>Lorenz Attractor (Centered)</h3>
+<p class="meta"><code>Generative/lorenzAttractor.js</code></p>
+<p>LORENZ ATTRACTOR (AUTO-CENTERING) Transparency: params.alpha (0.5) is set as ctx.globalAlpha while the attractor is drawn and reset to 1 afterwards.</p>
+<p><b>Controls:</b> Length, Rho (Shape), Scale.</p>
+
+<h3>Mesh Sketch</h3>
+<p class="meta"><code>Generative/meshSketch.js</code></p>
+<p>A place to find out what a triangle mesh is good for. The mesh is built from red handles, so dragging one handle reshapes every triangle around it at once (as the Voronoi sites of voronoiV2.js do). Three ways to build it (meshes.js): grid      Rows by Columns handles in a regular grid, each cell cut into two triangles;</p>
+<p><b>Controls:</b> Builder, Rows, Columns, Count, Seed, Sides, Stitch, Displace across (and 2 more).</p>
+<p><b>Where it came from:</b> Nothing here is taken from the web. meshes.js has the attribution for its Delaunay builder (the Bowyer-Watson method, with c2.js&#x27;s Delaunay class read for the idea).</p>
+
+<h3>Phyllotaxis Spiral Tracing</h3>
+<p class="meta"><code>Generative/phyllotaxisSpirals.js</code></p>
+<p>PHYLLOTAXIS SPIRAL (CIRCULAR LATTICE MODE) By setting the angle based on a fixed &#x27;Points Per Ring&#x27;, we can control the exact number of radial arms or spirals.</p>
+<p><b>Controls:</b> Seed Count, Points Per Ring, Spacing, Spiral Offset (k), Dot Size, Show Dots, Show Spiral Lines.</p>
+<p><b>Where it came from:</b> controls/scripts/phyllotaxisSpiralTracing.js PHYLLOTAXIS SPIRAL (CIRCULAR LATTICE MODE) By setting the angle based on a fixed &#x27;Points Per Ring&#x27;, we can control the exact number of radial arms or spirals.</p>
+
+<h3>Sand Spline</h3>
+<p class="meta"><code>Generative/sandSpline.js</code></p>
+<p>Many tiny dots scattered about a curve, thick on the curve and thinning away from it, so the curve looks like a line of sand. Each dot is a point of the curve (chosen at random along it) moved sideways, at right angles to the curve, by a bell-curve (Gaussian) amount: most dots land close to the curve and a few land far from it.</p>
+<p><b>Controls:</b> Source, Curve, Size, Handles, Dots, Spread, Seed, Nails.</p>
+<p><b>Where it came from:</b> Sand splines are Anders Hoff&#x27;s (inconvergent.net): many dots scattered about a spline.</p>
+
+<h3>Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)</h3>
+<p class="meta"><code>Generative/strangeMaps.js</code></p>
+<p>Strange Maps: Peter de Jong, Clifford, Popcorn and Gingerbread Man — Gallery Script (Interactive)</p>
+<p><b>Controls:</b> Map, Peter de Jong, Clifford, Popcorn, Gingerbread man, Map value (a), Map value (b), Map value (c) (and 11 more).</p>
+
+<h3>Superformula</h3>
+<p class="meta"><code>Generative/superformula.js</code></p>
+<p>Superformula — Gallery Script (Interactive) Draw Johan Gielis&#x27;s superformula, one equation that makes circles, stars, flowers, shells and many shapes between. For an angle t the distance from the centre is</p>
+<p><b>Controls:</b> Lobes (m), Fullness (n1), Cos bend (n2), Sin bend (n3), Stretch (a), Stretch (b), Turns, Points.</p>
+
+<h3>Turtletoy: Fisheye Squares</h3>
+<p class="meta"><code>Generative/turtletoyFisheyeSquares.js</code></p>
+<p>TURTLETOY: FISHEYE SQUARES A grid of ellipses, the rows offset in a checkerboard, each ellipse drawn again and again turned through a range of angles. The turtle&#x27;s page describes a function that draws ellipses and says the author found an interesting shape in it;</p>
+<p><b>Controls:</b> Ellipse steps, Rotations, Rotation step, Size (a), Squash, Grid.</p>
+<p><b>Where it came from:</b> the code shown is partly cut off, so the construction here is a reading of that description and of its list of settings (the page gives no author name and states no licence). After the Turtletoy turtle &quot;Fisheye Squares&quot;, https://turtletoy.net/turtle/7ea3a96f20. The page states no author and no licence. Because no licence is stated, the original&#x27;s terms are unknown;</p>
+
+<h3>Turtletoy: Flock</h3>
+<p class="meta"><code>Generative/turtletoyFlock.js</code></p>
+<p>A swirling, flock-like pattern of curved strokes. Each layer has its own centre. Within a layer every ray runs from a wavy inner radius to a wavy outer radius, curving as it goes, and each layer is turned by Twist, so the rays fan out in staggered arcs.</p>
+<p><b>Controls:</b> Layers, Rays per layer, Twist, Curl, Scale, Waviness.</p>
+<p><b>Where it came from:</b> After the Turtletoy turtle &quot;Flock&quot; by Tortoiseboy, https://turtletoy.net/turtle/af536cd7fd (dated 2026/07/23), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Turtletoy: Adolescence with GraFORTH (Lissajous)</h3>
+<p class="meta"><code>Generative/turtletoyGraforth.js</code></p>
+<p>TURTLETOY: ADOLESCENCE WITH GRAFORTH (LISSAJOUS) A Lissajous-style curve. Each point comes from sine functions of the step number, the x and y frequencies being fractions of the step count. A high number of steps blurs the lines into a solid block; lowering it shows the separate lines.</p>
+<p><b>Controls:</b> Steps, Across, Up.</p>
+<p><b>Where it came from:</b> Each point comes from sine functions of the step number, the x and y frequencies being fractions of the step count. After the Turtletoy turtle &quot;Fork: Adolecência com o GraFORTH&quot; by nummy (a fork of &quot;Adolecência com o GraFORTH&quot; by nfw), https://turtletoy.net/turtle/e3a2d68432, licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Turtletoy: Hyperbolic Helicoid</h3>
+<p class="meta"><code>Generative/turtletoyHelicoid.js</code></p>
+<p>TURTLETOY: HYPERBOLIC HELICOID A wireframe of a hyperbolic helicoid, a twisted surface built from hyperbolic sine and cosine. A grid of u and v from -4 to 4 is mapped to 3D, turned about the three axes and flattened to the page the isometric way.</p>
+<p><b>Controls:</b> Rotate X, Rotate Y, Rotate Z, Scale, A, Lines.</p>
+<p><b>Where it came from:</b> After the Turtletoy turtle &quot;Hyperbolic Helicoid&quot; by nimets123, https://turtletoy.net/turtle/57997a98ee (created 2025/08/02), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Turtletoy: Phyllotactic Spiral</h3>
+<p class="meta"><code>Generative/turtletoyPhyllotacticSpiral.js</code></p>
+<p>TURTLETOY: PHYLLOTACTIC SPIRAL A line joining successive points of a phyllotaxis spiral, the sunflower pattern: point i is at angle i times the Rotation, at a distance Scale times the square root of i from the middle.</p>
+<p><b>Controls:</b> Rotation, Scale, Points, Nudge.</p>
+<p><b>Where it came from:</b> After the Turtletoy turtle &quot;Fork: Phyllotactic Spiral&quot; by rupertxrussell (a fork of &quot;Phyllotactic Spiral&quot; by Samolevsky), https://turtletoy.net/turtle/9794ca3a64 (created 2024/02/08), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Turtletoy: Plotter2</h3>
+<p class="meta"><code>Generative/turtletoyPlotter2.js</code></p>
+<p>Three nested wavy closed loops. Each loop is a sine-modulated circle that travels along the x axis, so it forms a looping, coiled pattern, and each inner loop is drawn Factor times the size of the one before, its wave scaled the same way.</p>
+<p><b>Controls:</b> Border size, Middle size, Amplitude, Width, Depthness, Factor, Start X, Start Y.</p>
+<p><b>Where it came from:</b> After the Turtletoy turtle &quot;Plotter2&quot; by jomathbal, https://turtletoy.net/turtle/20a9688e43 (created 2026/05/05), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Turtletoy: Pl\u00fccker</h3>
+<p class="meta"><code>Generative/turtletoyPlueckerConoid.js</code></p>
+<p>TURTLETOY: PLÜCKER&#x27;S CONOID A wireframe surface after the Plücker conoid. One parameter goes round a full circle and the other across a short range; each pair gives a 3D point, which is turned about three axes and flattened the isometric way.</p>
+<p><b>Controls:</b> Stretch X, Stretch Y, Stretch Z, Rotate X, Rotate Y, Rotate Z, Scale, Folds (and 1 more).</p>
+<p><b>Where it came from:</b> gallery/Scripts/Generative/turtletoyPlueckerConoid.js TURTLETOY: PLÜCKER&#x27;S CONOID A wireframe surface after the Plücker conoid. After the Turtletoy turtle &quot;Pluecker´s Conoid (somewhat)&quot; by nimets123, https://turtletoy.net/turtle/d3804aeb4e (created 2025/08/02), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Turtletoy: TesserActions</h3>
+<p class="meta"><code>Generative/turtletoyTesserActions.js</code></p>
+<p>Up to four nested cubes, with the cubes joined by ruled &quot;string-art&quot; surfaces: each edge of one cube is stitched to the same edge of the next. Each cube can be sized, moved and turned, with the angles free or snapped. An edge is drawn as a tight bundle of close lines so that it reads as a heavier stroke.</p>
+<p><b>Controls:</b> Cubes, Size, Shrink, Spin X, Spin Y, Spin Z, Twist, Snap (and 4 more).</p>
+<p><b>Where it came from:</b> After the Turtletoy turtle &quot;TesserActions&quot; by meetloaf13, https://turtletoy.net/turtle/0291e0a6dc (created 2026/09/30), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Turtletoy: 3 (blub42)</h3>
+<p class="meta"><code>Generative/turtletoyThird.js</code></p>
+<p>A set of straight strokes, one for each step, each from a point given by one pair of formulas to a point given by another pair. The formulas use sine and cosine with a frequency, a phase divisor, a power and an amplitude, so the strokes weave a lace-like pattern inside a square about 120 units across.</p>
+<p><b>Controls:</b> Steps, Step size, Exponent 1, Exponent 2, Exponent 3, Exponent 4, Divisor 1, Divisor 2 (and 10 more).</p>
+<p><b>Where it came from:</b> After the Turtletoy turtle &quot;3&quot; by blub42, https://turtletoy.net/turtle/2818a86b45 (created 2026/05/05), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0).</p>
+
+<h3>Voronoi Stitch</h3>
+<p class="meta"><code>Generative/voronoiStitch.js</code></p>
+<p>Voronoi Stitch — Gallery Script (Interactive) Curve stitching inside Voronoi cells. Sites are scattered over the canvas (or spread evenly), each site gets its cell (the part of the canvas nearer to it than to any other site), and each cell is stitched like a nail board: the sides of a cell are divided into equal steps and ...</p>
+<p><b>Controls:</b> Sites, Seed, Evenness, Style, Corner stitch, Fan to centre, Both, Stitch steps (and 9 more).</p>
+
+<h3>Spiralize Voronoi</h3>
+<p class="meta"><code>Generative/voronoiV2.js</code></p>
+<p>Spiralize Voronoi — Gallery Script (Interactive) Scatter points (sites) over the canvas, give each site its Voronoi cell (the part of the canvas nearer to it than to any other site), and draw inside each cell nested copies of the cell, each one turned and shrunk about the cell&#x27;s centre: a &quot;spiralized&quot; polygon.</p>
+<p><b>Controls:</b> Sites, Seed, Evenness, Depth, Rotate start, Rotate step, Scale factor, Line width (and 4 more).</p>
+
+<h3>Shared files</h3>
+<ul><li><code>differentialGrowthEngine.js</code>: DIFFERENTIAL GROWTH ENGINE A shared helper, not a script of its own, used by differentialGrowth.js, differentialGrowthStitch.js and differentialGrowthNails.js.</li><li><code>differentialMeshEngine.js</code>: A shared helper, not a script of its own, used by differentialMesh.js.</li><li><code>flowFieldEngine.js</code>: A shared helper, not a script of its own, used by flowField.js and flowFieldStitch.js.</li><li><code>meshes.js</code>: MESHES: a triangle mesh as plain data A shared helper, not a script of its own, used by meshSketch.js, differentialMeshEngine.js and differentialMesh.js. (draw/connectors.js has mesh(rows), a grid of rows joined along and down;</li><li><code>repulsion.js</code>: REPULSION: points pushed apart by an inverse-square force A shared helper, not a script of its own. It is used by the differential growth engine (differentialGrowthEngine.js) and by the flow field engine&#x27;s line spacing (flowFieldEngine.js).</li><li><code>verlet.js</code>: PARTICLES AND SPRINGS (VERLET INTEGRATION) A shared helper, not a script of its own: the small core of a physics step, used by differentialMeshEngine.js for its pull-together force, together with repulsion.js for the push-apart force, so there is one copy of that logic.</li></ul>
+<h2>Multiple</h2>
+<p>4 scripts.</p>
+<h3>Four Curves — Unified Comparison (Parabola / Pursuit / Astroid / Tractrix)</h3>
+<p class="meta"><code>Multiple/fourParabolicLike.js</code></p>
+<p>Four Curves — Unified Comparison Panel (2x2) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Margin, Panel padding, Size, Steps (N), Axis X angle (deg), Axis Y angle (deg), Offset U, Offset V (and 15 more).</p>
+
+<h3>Nicholson — Curve Stitching Density Plots (Figs 5–8)</h3>
+<p class="meta"><code>Multiple/manyParametric.js</code></p>
+<p>Nicholson — Curve Stitching Density Plots (Figs 5–8) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Figure / Panel, 5a — basic alg (circle), 5b — density plot (circle), 5c — basic alg (circle), 5d — density plot (circle), 6a — Hypocycloid (density), 6b — Lemniscate (density), 6c — Rose curve (density) (and 14 more).</p>
+
+<h3>Parametric Sketchpad — Curves</h3>
+<p class="meta"><code>Multiple/parametricSketcher.js</code></p>
+<p>Parametric Sketchpad, a curve selector (Gallery script with sliders). One script, five curve families chosen with the Curve Type control: ellipse stitch, rose curve, hypotrochoid, epitrochoid and a Fourier wave. Each family has its own controls (rotation, resolution, node count and so on) and an equation display.</p>
+<p><b>Controls:</b> Curve Type, Ellipse Stitch, Rose Curve, Hypotrochoid, Epitrochoid, Fourier Wave, Resolution, Node Count (and 10 more).</p>
+
+<h3>Curve Visualizer (Rose + Lissajous)</h3>
+<p class="meta"><code>Multiple/roseAndLissajous.js</code></p>
+<p>Curve Visualizer (Rose + Lissajous) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Curve Type, Rose Curve, Lissajous Curve, Lobes (k), Amplitude (a), Rose Resolution, Frequency X (a), Frequency Y (b) (and 4 more).</p>
+<p><b>Where it came from:</b> Curve Visualizer (Rose + Lissajous) Gallery Script (ParameterControls-integrated) SOURCE Converted from standalone HTML demo: - Toggle between Rose curves and Lissajous curves - Dynamic controls based on selected mode GOAL - Run under Gallery calling runPattern() - Use parameterControls.js - Match drawRegistry-style lifecycle and naming ASSUMPTIONS (FAIL-FAST) - global ctx exists - #action exists</p>
+
+<h2>Named parametric</h2>
+<p>27 scripts.</p>
+<h3>Cardioid From Circles (REM)</h3>
+<p class="meta"><code>Named parametric/cardiodFromCircles.js</code></p>
+<p>Cardioid From Circles (REM) — Gallery Script This reproduces the classic construction shown in your image:</p>
+<p><b>Controls:</b> How Many Circles, Base Radius (R), Lobes (k), Notch Bias (px), Notch Mix (0..1), Notch Scale, Draw Base Circle.</p>
+
+<h3>Cochleoid</h3>
+<p class="meta"><code>Named parametric/cochleoid.js</code></p>
+<p>Cochleoid Gallery Script (ParameterControls-integrated) Adapted from your shapeRegistry[&#x27;cochleoid&#x27;] snippet:</p>
+<p><b>Controls:</b> Scale, Decay Rate, Theta Max (×π), Theta Step.</p>
+<p><b>Where it came from:</b> Cochleoid Gallery Script (ParameterControls-integrated) SOURCE Adapted from your shapeRegistry[&#x27;cochleoid&#x27;] snippet: r = scale * sin(theta) / (theta * decayRate) Then: x = r * cos(theta) y = r * sin(theta) CONTRACT (Gallery scripts) - exports scriptInfo + runPattern() (NO ctx argument) - uses global ctx directly (NO ctx variable declared) - drawRegistry-style lifecycle: init / update / draw - scriptInfo.controls ...</p>
+
+<h3>Epicycloid</h3>
+<p class="meta"><code>Named parametric/epicycloid.js</code></p>
+<p>Epicycloid Gallery Script (ParameterControls-integrated) Converted from a shapeRegistry entry: shapeRegistry[&#x27;epicycloid&#x27;] = { ... createShape().draw(ctx) ... }</p>
+<p><b>Controls:</b> Lobes (k).</p>
+
+<h3>Epitrochoid (Parametric) — Sliders (Build Steps)</h3>
+<p class="meta"><code>Named parametric/epitrochoid.js</code></p>
+<p>Epitrochoid (Parametric) — Sliders + Build Steps Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Fixed circle (R), Rolling circle (r), Pen reach (d).</p>
+
+<h3>Epitrochoid (Linkage) + Stitch + Intersections</h3>
+<p class="meta"><code>Named parametric/epitrochoid1.js</code></p>
+<p>Epitrochoid + (Optional) Curve-Stitch Segments + Intersections Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Fixed Radius (R), Rolling Radius (r), Pen Offset (d), Point Count, Turns (× 2π), Taper (%), Draw Curve, Draw Stitch (and 6 more).</p>
+<p><b>Where it came from:</b> HOW WE DETECT INTERSECTIONS We treat each stitch as a line segment between two points: segA = [A, B] segB = [C, D] We compute an intersection of the infinite lines using a standard 2D line-line intersection formula (based on determinants), then we verify that the intersection point lies *within both segments*. We provide an optional pixel-grid de-duplication based on a tolerance value.</p>
+
+<h3>Epitrochoid (Parametric) — Sliders</h3>
+<p class="meta"><code>Named parametric/epitrochoid_good.js</code></p>
+<p>Epitrochoid (Parametric) — Slider Version Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Fixed circle (R), Rolling circle (r), Pen reach (d).</p>
+
+<h3>Fourier Epicycles</h3>
+<p class="meta"><code>Named parametric/fourierEpicycles.js</code></p>
+<p>Fourier Epicycles — Gallery Script (Interactive) Take apart a parametric curve into the circles that make it, and show them working. The curve&#x27;s Fourier transform gives, for each speed (harmonic), a circle: its size and the angle it starts at.</p>
+<p><b>Controls:</b> Curve, Curve number (A), Curve number (B), Phase, Points, Ripple size, Ripple frequency, Circles (and 3 more).</p>
+
+<h3>Fourier Filter</h3>
+<p class="meta"><code>Named parametric/fourierFilter.js</code></p>
+<p>Fourier Filter — Gallery Script (Interactive) Post-process a parametric curve with a Fourier filter. The curve is taken apart into circles by speed (harmonic), only the circles you choose are put back, and the result is drawn over the original. This is the same operation as a bass or treble control on sound.</p>
+<p><b>Controls:</b> Curve, Curve number (A), Curve number (B), Phase, Points, Ripple size, Ripple frequency, Noise (and 8 more).</p>
+
+<h3>Fourier Hybrid</h3>
+<p class="meta"><code>Named parametric/fourierHybrid.js</code></p>
+<p>Fourier Hybrid — Gallery Script (Interactive) Make a new shape from two parametric curves by splitting each at a harmonic. The broad shape (the lowest harmonics, up to Cutoff) comes from Curve 1, and the fine detail (the harmonics above Cutoff) from Curve 2, added to it. Neither curve is drawn on, scaled or stretched;</p>
+<p><b>Controls:</b> Curve 1 (broad shape), Curve 1 (A), Curve 1 (B), Phase (1), Curve 2 (fine detail), Curve 2 (A), Curve 2 (B), Phase (2) (and 5 more).</p>
+<p><b>Where it came from:</b> The broad shape (the lowest harmonics, up to Cutoff) comes from Curve 1, and the fine detail (the harmonics above Cutoff) from Curve 2, added to it.</p>
+
+<h3>Fourier Spectrum</h3>
+<p class="meta"><code>Named parametric/fourierSpectrum.js</code></p>
+<p>Fourier Spectrum — Gallery Script (Interactive) Show what a curve is made of. A closed curve can be written as a sum of circles, one for each whole-number speed (&quot;harmonic&quot;): the Fourier transform finds the size of each.</p>
+<p><b>Controls:</b> Curve, Curve number (A), Curve number (B), Phase, Points, Ripple size, Ripple frequency, Noise (and 1 more).</p>
+
+<h3>Hypocycloid — Curve / Curve-Stitch</h3>
+<p class="meta"><code>Named parametric/hypocycloid.js</code></p>
+<p>Hypocycloid — Curve vs Curve-Stitch Mode Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Cusps (R/r), Base Radius (R), Samples, Stroke Alpha, Curve-Stitch Mode, Stitch Skip, Neighbors, Passes (and 1 more).</p>
+
+<h3>Hypocycloid Dual Stitcher</h3>
+<p class="meta"><code>Named parametric/hypocycloidEvolute.js</code></p>
+<p>Hypocycloid — Evolute &amp; Dual-Area Stitch Mode Transparency: params.strokeAlpha is set as ctx.globalAlpha when the curve is stroked.</p>
+<p><b>Controls:</b> Cusps (N), Radius (R), Resolution, Show Base Path, Show Evolute Path, Stitch Area, Stitch Skip, Passes.</p>
+
+<h3>Epitrochoid Gallery</h3>
+<p class="meta"><code>Named parametric/hypocycloidMany.js</code></p>
+<p>EPITROCHOID (MATHEMATICA FRACTIONLIST PORT) Formula: x(t) = (a + b) * cos(t) + h * cos(((a + b) * t) / b) y(t) = (a + b) * sin(t) + h * sin(((a + b) * t) / b)</p>
+<p><b>Controls:</b> Select Drawing, Scale, Resolution.</p>
+
+<h3>Hypotrochoid</h3>
+<p class="meta"><code>Named parametric/hypotrochoid.js</code></p>
+<p>Hypotrochoid Gallery Script (ParameterControls-integrated) Converted from a shapeRegistry entry: shapeRegistry[&#x27;hypotrochoid&#x27;] = { ... createShape(params).draw(ctx) ... }</p>
+<p><b>Controls:</b> Fixed circle (R), Rolling circle (r), Pen reach (d), Turns (π * turns), Step (Δt), Stroke.</p>
+
+<h3>Hypotrochoid Sandbox</h3>
+<p class="meta"><code>Named parametric/hypotrochoid1.js</code></p>
+<p>HYPOTROCHOID SANDBOX (SPIROGRAPH STYLE) Formula: x = (R - r)cos(t) + d*cos(((R - r) / r) * t) y = (R - r)sin(t) - d*sin(((R - r) / r) * t)</p>
+<p><b>Controls:</b> Outer Radius (R), Inner Radius (r), Pen Offset (d), Turns (π * n), Step (Δt), Scale.</p>
+
+<h3>Epitrochoid Sandbox</h3>
+<p class="meta"><code>Named parametric/hypotrochoidInteractive.js</code></p>
+<p>EPITROCHOID SANDBOX (MANUAL CONTROLS) Formula: x(t) = (R + r) * cos(t) - d * cos(((R + r) * t) / r) y(t) = (R + r) * sin(t) - d * sin(((R + r) * t) / r)</p>
+<p><b>Controls:</b> Fixed circle (R), Rolling circle (r), Pen reach (d), Turns (π * turns), Step (Δt), Scale.</p>
+
+<h3>Lissajous Curve</h3>
+<p class="meta"><code>Named parametric/lissajois1.js</code></p>
+<p>Lissajous Curve (Static) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Across waves (a), Up waves (b), δ (phase) (°), Width (A), Height (B).</p>
+
+<h3>Lissajous Curve</h3>
+<p class="meta"><code>Named parametric/lissajous.js</code></p>
+<p>Lissajous Curve (Dynamic) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Across waves (a), Up waves (b), δ (phase) (°).</p>
+
+<h3>Lissajous Curve Stitch</h3>
+<p class="meta"><code>Named parametric/LISSAJOUS100.js</code></p>
+<p>Lissajous Curve Stitch Gallery Script (ParameterControls-integrated) Converted from standalone HTML scaffold: - Curve-stitch Lissajous explorer - Sliders for amplitude, frequency, phase, point count, stitch step</p>
+<p><b>Controls:</b> Width (A), Height (B), Across waves (a), Up waves (b), δ (Phase Shift) (°), Point Count, Stitch Step, Stroke Color.</p>
+
+<h3>Lissajous Curve Visualizer</h3>
+<p class="meta"><code>Named parametric/lissajous3.js</code></p>
+<p>Lissajous Curve Drawer Gallery Script (ParameterControls-integrated) Converted from standalone HTML demo: - Lissajous curves using &lt;canvas&gt; - Interactive controls for frequency ratios, phase shift, resolution</p>
+<p><b>Controls:</b> Across waves (a), Up waves (b), Phase Shift (δ) (°), Resolution, Amplitude.</p>
+
+<h3>Parametric Curves: Rose + Lissajous (with Intersections)</h3>
+<p class="meta"><code>Named parametric/lissajous4.js</code></p>
+<p>SOURCE TEXT (RETAINED VERBATIM AS REQUESTED) another conversion. plese retain the text of this as a comment at the beginning of the file. Ah, yes — that’s a key point! Let me clarify.</p>
+<p><b>Controls:</b> Curve, Rose, Lissajous, Stroke, Intersection dot radius, Max intersection dots, Min segment index gap, Max segment span (and 7 more).</p>
+
+<h3>Parametric Curves — Rose vs Lissajous (Intersections Pipeline)</h3>
+<p class="meta"><code>Named parametric/lissajous5.js</code></p>
+<p>Interactive Parametric Curves (Rose + Lissajous) — Intersections Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Curve, Rose, Lissajous, Theta turns, Stroke width, Stroke color, Intersection tolerance (px), Marker radius (and 9 more).</p>
+
+<h3>Lissajous Curve Stitch</h3>
+<p class="meta"><code>Named parametric/lissajousCurveStitch.js</code></p>
+<p>Lissajous Curve Stitch Gallery Script (ParameterControls-integrated) Adapted from parametricCurvesIntersections.js. Rose curve and its controls removed. Adds curve-stitch parabolas drawn inside interior cells of the Lissajous figure.</p>
+<p><b>Controls:</b> X amplitude (A), Y amplitude (B), X frequency (a), Y frequency (b), Phase delta (°), Samples, Theta turns, Curve width (and 7 more).</p>
+<p><b>Where it came from:</b> Lissajous Curve Stitch Gallery Script (ParameterControls-integrated) SOURCE Adapted from parametricCurvesIntersections.js.</p>
+
+<h3>Rose Curve Visualizer</h3>
+<p class="meta"><code>Named parametric/roseCurve.js</code></p>
+<p>Rose Curve Drawer Gallery Script (ParameterControls-integrated) Converted from standalone HTML demo: - Rose curves using &lt;canvas&gt; - Interactive controls for lobes, amplitude, resolution</p>
+<p><b>Controls:</b> Lobes (k), Amplitude (a), Resolution.</p>
+
+<h3>Rose Curve Sandbox</h3>
+<p class="meta"><code>Named parametric/roseCurveInterative.js</code></p>
+<p>ROSE CURVE SANDBOX (MANUAL SCALE + INTERSECTIONS) Formula: r = cos((n / d) * t + phase)</p>
+<p><b>Controls:</b> Petal top (n), Petal bottom (d), Phase Shift (φ) (°), Turns (π * n), Step (Δt), Scale.</p>
+
+<h3>Rose Curve Gallery</h3>
+<p class="meta"><code>Named parametric/roseCurvesMany.js</code></p>
+<p>Formula: r = cos((n / d) * t) x(t) = r * cos(t) y(t) = r * sin(t) Table of Drawings and Ratios (n/d): | Index | n | d | Ratio | |-------|---|---|-------| | 1     | 1 | 7 | 1/7   | | 2     | 1 | 6 | 1/6   | | 3     | 1 | 5 | 1/5   | | 10    | 4 | 7 | 4/7   | | 41    | 6 | 1 | 6/1   |</p>
+<p><b>Controls:</b> Select Ratio, Scale, Resolution.</p>
+
+<h3>Multifocal Rose Sandbox</h3>
+<p class="meta"><code>Named parametric/roseRhodena.js</code></p>
+<p>Formula: r = cos(n1/d1 * t) + offset * cos(n2/d2 * t) Creates nested petal structures and complex floral centers by layering two different harmonic oscillations.</p>
+<p><b>Controls:</b> Rose 1 top (n1), Rose 1 bottom (d1), Rose 2 top (n2), Inner Intensity, Phase Shift (°), Turns, Resolution, Scale.</p>
+
+<h2>Pursuit</h2>
+<p>10 scripts.</p>
+<h3>Unified Pursuit Engine (Extended)</h3>
+<p class="meta"><code>Pursuit/copilot1.js</code></p>
+<p>Unified Pursuit Engine — Extended Adds: - jitter - curvatureBias - targetMode (next, random, opposite)</p>
+<p><b>Controls:</b> Pursuit Mode, Multi‑Agent, Chained, Cyclic, Target Mode, Next, Random, Opposite (and 5 more).</p>
+
+<h3>Dynamic Pursuit Engine</h3>
+<p class="meta"><code>Pursuit/copilotAnimation.js</code></p>
+<p>Dynamic Pursuit Engine (Pursuit Curves + Polygon Overlay) - Persistent positions + velocities - Curvature-biased steering - Jitter on velocity - Target functions: agent-next agent-random centroid circle fixed-point - Animation checkbox - Step button (advance one time step) - Reset button (rebuild state) - Soft fade with ...</p>
+<p><b>Controls:</b> Animation, Animation Rate, Step, Reset, Target Mode, Agent Next, Agent Random, Centroid (and 10 more).</p>
+
+<h3>Pursuit Curves in Polygon</h3>
+<p class="meta"><code>Pursuit/pursuit.js</code></p>
+<p>Pursuit Curves in Polygon Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Sides, Iterations, Step, Direction.</p>
+
+<h3>Pursuit Curves (Rules)</h3>
+<p class="meta"><code>Pursuit/pursuit2.js</code></p>
+<p>Pursuit Curves (Rules: next / kth / centroid / speeds) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Points (n), Time step (dt), Speed, Rule, Chase k-th (k), Spread, Seed.</p>
+<p><b>Where it came from:</b> - &quot;speeds&quot; rule uses a deterministic generated speeds array based on a seed.</p>
+
+<h3>Pursuit Curves (N-gon)</h3>
+<p class="meta"><code>Pursuit/pursuit3.js</code></p>
+<p>Pursuit Curves (N-gon) Gallery Script (ParameterControls-integrated) Converted from standalone HTML demo: - N points pursue the next point, leaving a trail.</p>
+<p><b>Controls:</b> Points, Step Size, Trail Alpha.</p>
+
+<h3>Pursuit Polygon Curve Stitch</h3>
+<p class="meta"><code>Pursuit/pursuit4.js</code></p>
+<p>Pursuit Polygon Curve Stitch Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Sides, Steps, Reflect X, Reflect Y.</p>
+
+<h3>Pursuit Polygons (Interactive)</h3>
+<p class="meta"><code>Pursuit/pursuitDynamic5.js</code></p>
+<p>Pursuit Curves (Interactive) Converted from standalone HTML demo.</p>
+<p><b>Controls:</b> Points, Time step (dt), Speed, Reverse NW, Reverse SW.</p>
+
+<h3>Mice Pursuit (Curve Stitch)</h3>
+<p class="meta"><code>Pursuit/pursuitMice.js</code></p>
+<p>Mice Pursuit (Curve Stitch / Visualization) — Interactive Retained source comments:</p>
+<p><b>Controls:</b> Mice (vertices), Side Length, Iterations, Time Step, Scale.</p>
+
+<h3>pursuitStatic5</h3>
+<p class="meta"><code>Pursuit/pursuitStatic5.js</code></p>
+<p>Direct conversion from standalone HTML demo. No controls, no interaction, no UI coupling.</p>
+<p><b>Controls:</b> no sliders of its own beyond the standard ones.</p>
+
+<h3>Pursuit Curve Surface</h3>
+<p class="meta"><code>Pursuit/pusuitSurface.js</code></p>
+<p>Pursuit Curve Surface Gallery Script (ParameterControls-integrated) Converted from standalone HTML demo: - Pursuit polygon repeatedly chases next vertex - Fills each intermediate polygon with low alpha</p>
+<p><b>Controls:</b> Sides, Chase Rate, Alpha Base, Alpha Step, Ink Color.</p>
+
+<h2>Rose</h2>
+<p>1 script.</p>
+<h3>Rose Intersections — Generic Pipeline (4-lobed default)</h3>
+<p class="meta"><code>Rose/rose.js</code></p>
+<p>Rose Curve Intersections (4-lobed default) — Generic Pipeline Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Amplitude (a), k in cos(kθ), Use sin(kθ), Theta turns, Stroke width, Stroke color, Intersection tol, Marker radius (and 2 more).</p>
+
+<h2>Spiral</h2>
+<p>4 scripts.</p>
+<h3>Golden Spiral (Golden Ratio Logarithmic Spiral)</h3>
+<p class="meta"><code>Spiral/golden.js</code></p>
+<p>Golden Spiral (Logarithmic Spiral based on the Golden Ratio) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Golden Spiral, Scale, Segments.</p>
+<p><b>Where it came from:</b> Golden Spiral (Logarithmic Spiral based on the Golden Ratio) Gallery Script (ParameterControls-integrated) SOURCE Converted from a shapeRegistry entry: shapeRegistry[&#x27;goldenSpiral&#x27;] = { label: &#x27;Golden Spiral&#x27;, description: &#x27;Logarithmic spiral based on the golden ratio&#x27;, controls: { scale:    { type: &#x27;slider&#x27;, min: 1, max: 10, step: 0.1, default: 2 }, segments: { type: &#x27;slider&#x27;, min: 10, max: 100, step: 1, default: ...</p>
+
+<h3>nautilus2</h3>
+<p class="meta"><code>Spiral/nautilus2.js</code></p>
+<p>Converted from your standalone HTML demo. INTERACTIVE CONTROLS (parameterControls)</p>
+<p><b>Controls:</b> Translate X, Translate Y, Center X, Center Y, Turns, Start Radius, Tightness, Draw Spiral (and 16 more).</p>
+
+<h3>nautilusInteractive</h3>
+<p class="meta"><code>Spiral/nautilusInteractive.js</code></p>
+<p>Nautilus — Curve Stitching (Interactive) Converted from standalone HTML to Sketchpad Scripts/Gallery script.</p>
+<p><b>Controls:</b> Steps, Turns (θ max / 2π), Spiral tightness (b), Skip, Transparency, Export PNG.</p>
+
+<h3>Polygonal Spiral</h3>
+<p class="meta"><code>Spiral/polygonalSpiral.js</code></p>
+<p>Polygonal Spiral (from pasted createShape/draw function) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Polygonal Spiral, Sides, Step size, Turns, Stroke width, Stroke color.</p>
+
+<h2>Unicorns</h2>
+<p>6 scripts.</p>
+<h3>Butterfly Curve (Interactive)</h3>
+<p class="meta"><code>Unicorns/bezierBlossom.js</code></p>
+<p>Butterfly Curve — Interactive (Loop Controls) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Scale, Outer Frequency (Large Loops), Inner Divisor (Loop Density), Inner Power (Sharpness), Exp Term Amplitude, Outer Term Amplitude, Inner Term Amplitude, Theta Max (×π) (and 1 more).</p>
+<p><b>Where it came from:</b> Butterfly Curve — Interactive (Loop Controls) Gallery Script (ParameterControls-integrated) SOURCE Based on your original polar curve: r = scale * ( exp(sin(theta)) - 2 * cos(4*theta) + sin(theta/12)^5 ) This version keeps that structure, but exposes the two frequency knobs that most directly affect the visible “looping”: - outerFreq  : replaces the 4 in cos(4*theta) - innerDiv   : replaces the 12 in sin(theta/12) - ...</p>
+
+<h3>Custom Stitch Rule Editor (Static)</h3>
+<p class="meta"><code>Unicorns/curveStitchEditor.js</code></p>
+<p>Custom Stitch Rule Editor (Static) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Point Generator, Circle, Line, Grid, Point Count, Connection Rule, j = (i + k) % n, j = (i * m) % n (and 6 more).</p>
+
+<h3>Radial Petal Outlines — Segments Mode</h3>
+<p class="meta"><code>Unicorns/radialPetals.js</code></p>
+<p>Radial Petal Outlines — Segments Mode Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Petal Count, Curvature, Control Point Scale, Segments Mode, half (segments per half-bezier), total (total segments per petal), outline (samples across complete outline), adaptive (subdivide by tolerance) (and 2 more).</p>
+
+<h3>Curve Stitch Ribbon</h3>
+<p class="meta"><code>Unicorns/ribbon1.js</code></p>
+<p>Curve Stitch Ribbon (Static) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Lines (n), Base Radius, 2nd Radius Mult, Offset (°), Scale, Mapping Mult, Stroke RGBA.</p>
+
+<h3>Color Ribbon (Static)</h3>
+<p class="meta"><code>Unicorns/ribbon2.js</code></p>
+<p>Animated Color Ribbon (Static) Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Lines (n), Base Radius, Outer Radius Scale, Outer Offset (°), Outer Scale, Mapping Multiplier, Hue Shift, Hue Spread (and 2 more).</p>
+<p><b>Where it came from:</b> Animated Color Ribbon (Static) Gallery Script (ParameterControls-integrated) SOURCE Converted from standalone HTML demo: - Two point rings (circlePoints) - Lines connect pts1[i] to pts2[(i*mult) % n] - HSLA rainbow sweep based on index + time CONVERSION CHANGES - NO animation (static render) - ParameterControls-integrated - DrawRegistry-style lifecycle: init / update / draw - Uses global ctx directly (no ctx var, no ...</p>
+
+<h3>Animated Color Curve-Stitch Ribbon</h3>
+<p class="meta"><code>Unicorns/ribbonAnimated.js</code></p>
+<p>Animated Color Curve-Stitch Ribbon Gallery Script (ParameterControls-integrated)</p>
+<p><b>Controls:</b> Animate, Ribbon points (N), Spacing (Stitch Density), Speed, Ribbons, Hue Rate (deg/sec), Hue Per Ribbon, Hue Twist (and 6 more).</p>
+
+
+<h2>The Ideabook hint scripts</h2>
+<p>Under <code>gallery/Ideabook/</code> there are 285 more scripts, one for each picture in the Ideabook that has one. They are not listed one by one. Each is a <em>hint</em>, not a copy: its header says what the picture seems to be, which routines in <code>gallery/Ideabook/scripts/ideabookRoutines.js</code> it is built from, and what was guessed and left out. They run from the caption's Run script button, not from the Scripts tab. The pursuit engine is <code>pursuitEngine.js</code>, beside the routines. Counts by folder:</p>
+<ul>
+<li><b>ok</b> (95), <b>possible</b> (134), <b>working</b> (20), <b>To Build</b> (19) and <b>Pursuit</b> (14): hints, grouped by the folder of the picture they are for. The folders are Barry's sorting of the pictures; no note records what each folder means, so none is guessed here.</li>
+<li><b>scripts</b> (3): the shared files themselves, not hints.</li>
+</ul>
+
+<h2>Scripts whose headers need attention</h2>
+<p>These have no title of their own, a title that is only the file name, or a header that says little about what is drawn. Nothing has been changed in them; this is for Barry to decide.</p>
+<ul><li><code>Curve Stitch/arcsAndInner.js</code>: no title in the script</li><li><code>Curve Stitch/arcsAndInner.js</code>: header gives little or no description: none</li><li><code>Curve Stitch/overlappingStars1.js</code>: header gives little or no description: Overlapping Stars — Interactive (Gallery Script)</li><li><code>Curves/nicodemus.js</code>: header gives little or no description: SCRIPT 1 – Unified Conchoid Engine (The Organic Shell)</li><li><code>Elliptical/ellipseCurveStitching.js</code>: no title in the script</li><li><code>Pursuit/pursuitStatic5.js</code>: no title in the script</li><li><code>Spiral/nautilus2.js</code>: no title in the script</li><li><code>Spiral/nautilusInteractive.js</code>: no title in the script</li></ul>
+</body>
+</html>
