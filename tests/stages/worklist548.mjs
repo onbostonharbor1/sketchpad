@@ -141,7 +141,7 @@ export async function run({ page, problems, newFigure }) {
   // Wave and jitter, on a rose in Draw.
   await page.evaluate(async () => {
     (await import("/ui/setUI.js")).setUI("draw");
-    (await import("/ui/draw/drawNav.js")).addDrawSubtab({ name: "Rose", entry: window.drawRegistry.rose });
+    (await import("/ui/draw/drawNav.js")).addDrawSubtab({ name: "Curve Chooser", entry: window.drawRegistry.curveChooser });
   });
   await page.waitForTimeout(700);
   const picture = () => page.evaluate(() => window.drawCanvas.toDataURL());

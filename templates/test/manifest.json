@@ -1,11 +1,5 @@
 [
   {
-    "filename": "test",
-    "path": "test.json",
-    "title": "test",
-    "status": "new"
-  },
-  {
     "filename": "TestLine",
     "path": "TestLine.json",
     "title": "TestLine",

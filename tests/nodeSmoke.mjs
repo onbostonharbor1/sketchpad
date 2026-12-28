@@ -268,7 +268,7 @@ check("ensurePatternCategories again: nothing made, listed once",
   r.status === 200 && r.json.created.length === 0 && patternRegistry().filter((n) => n === "zzNewCategory").length === 1, JSON.stringify(r.json));
 r = await call("ensurePatternCategories", { categories: [".."] });
 check("ensurePatternCategories ..: refused", refused(r), "status " + r.status);
-r = await call("writePatternFromDrawRegistry", { category: "zzNoFolderYet", idName: "rose", scriptText: "// smoke\n", thumbBase64: "AAAA" });
+r = await call("writePatternFromDrawRegistry", { category: "zzNoFolderYet", idName: "regularPolygon", scriptText: "// smoke\n", thumbBase64: "AAAA" });
 check("writePatternFromDrawRegistry into a category with no folder: folder made, script written",
   r.status === 200 && exists("patterns", "zzNoFolderYet", r.json.filenameBase + ".js") && patternRegistry().includes("zzNoFolderYet"),
   "status " + r.status + " " + (r.json && r.json.error));
@@ -465,9 +465,9 @@ r = await call("writeThumbnail", { kind: "drawRegistry", category: "cycloid", na
 check("writeThumbnail: a Draw object's folder is made", r.status === 200 && exists("drawRegistry", "circles", "cycloid", "images", "thumb_cycloid.png"), "status " + r.status + " " + JSON.stringify(r.json));
 
 // 8 December: a note on a Draw object in its category manifest, and the settings file.
-r = await call("setDrawObjectNote", { key: "rose", field: "experiment", value: true });
-const roseNotes = JSON.parse(fs.readFileSync(path.join(scratch, "drawRegistry", "curves", "manifest.json"), "utf8"));
-check("setDrawObjectNote writes the flag", r.status === 200 && roseNotes.some((e) => e.path === "rose.js" && e.experiment === true), "status " + r.status + " " + JSON.stringify(r.json));
+r = await call("setDrawObjectNote", { key: "regularPolygon", field: "experiment", value: true });
+const roseNotes = JSON.parse(fs.readFileSync(path.join(scratch, "drawRegistry", "curve_stitch", "manifest.json"), "utf8"));
+check("setDrawObjectNote writes the flag", r.status === 200 && roseNotes.some((e) => e.path === "regularPolygon.js" && e.experiment === true), "status " + r.status + " " + JSON.stringify(r.json));
 r = await call("setDrawObjectNote", { key: "nosuchobject", field: "experiment", value: true });
 check("setDrawObjectNote refuses an unknown object", r.status === 400, "status " + r.status);
 r = await call("writeSettings", { settings: { Drawing: { timeLimit: 3 } } });

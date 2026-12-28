@@ -2194,21 +2194,21 @@ await page.click("#figures-tab");
 await page.waitForTimeout(700);
 await newFigure();
 await page.click("#figureInsertPictures");
-// (Mystic Rose is an Experiment object, so it is not offered in Insert; Cardioid stands in.)
+// (Mystic Rose is an Experiment object, so it is not offered in Insert; Regular Polygon stands in.)
 await page.waitForTimeout(500);
 const insertCells = await page.evaluate(() => [...document.querySelectorAll(".insert-cell")].map((c) => c.dataset.key));
-await page.locator('.insert-cell[data-key="cardioid"]').hover();
+await page.locator('.insert-cell[data-key="regularPolygon"]').hover();
 // The hover preview shows after a short rest (ui/thumbnailPreview.js); wait for it, then read its name.
 const previewShown = await page.locator("#thumbnailPreviewName").waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false);
 const previewText = previewShown ? await page.locator("#thumbnailPreviewName").textContent() : "";
-await page.locator('.insert-cell[data-key="cardioid"]').click();
+await page.locator('.insert-cell[data-key="regularPolygon"]').click();
 await page.waitForTimeout(500);
 const afterPick = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
   return { layers: f.layers.map((l) => l.id), panelOpen: document.getElementById("offcanvasPanel")?.classList.contains("show") };
 });
-if (insertCells.length < 14 || insertCells.some((k) => k.startsWith("guide")) || !/Cardioid/.test(previewText)
-    || JSON.stringify(afterPick.layers) !== '["cardioid"]' || afterPick.panelOpen) {
+if (insertCells.length < 14 || insertCells.some((k) => k.startsWith("guide")) || !/Regular Polygon/.test(previewText)
+    || JSON.stringify(afterPick.layers) !== '["regularPolygon"]' || afterPick.panelOpen) {
   problems.push("[insert by picture] " + JSON.stringify({ cells: insertCells.length, previewText, afterPick }));
 }
 
@@ -2219,39 +2219,36 @@ stage = "curve library and shape palette";
 await page.click("#figures-tab"); await page.waitForTimeout(800);
 await newFigure();
 // The caption no longer has the shape buttons or the Curve... list; the
-// Insert... panel opens with Shapes, then Curves, then the rest by Draw category.
+// Insert... panel opens with Shapes, then the rest by Draw category (the Curves group went on 27 December).
 const captionShapes = await page.evaluate(() => ["figureInsert_rectangle", "figureInsert_polygon", "figureInsert_ellipse", "figureCurveSelect"]
   .filter((id) => document.getElementById(id)));
 await page.click("#figureInsertPictures"); await page.waitForTimeout(600);
 const panelGroups = await page.evaluate(() => [...document.querySelectorAll(".insert-group")].map((grid) => ({
   title: grid.previousElementSibling?.textContent, keys: [...grid.querySelectorAll(".insert-cell")].map((c) => c.dataset.key) })));
 await page.locator("#offcanvasPanel .btn-close").click(); await page.waitForTimeout(600);
-const curveOptions = panelGroups[1]?.keys || [];
 // Since 4 December (S26) the other objects come in groups by Draw category.
 const titles = panelGroups.map((g) => g.title);
-const later  = panelGroups.slice(2).flatMap((g) => g.keys);
-if (captionShapes.length || titles[0] !== "Shapes" || titles[1] !== "Curves" || titles.includes("Other objects") || titles.length < 4
+const later  = panelGroups.slice(1).flatMap((g) => g.keys);
+if (captionShapes.length || titles[0] !== "Shapes" || titles.includes("Other objects") || titles.length < 4
     || JSON.stringify(panelGroups[0].keys) !== '["ellipse","polygon","rectangle"]'
-    || later.some((k) => panelGroups[0].keys.includes(k) || curveOptions.includes(k))) {
+    || later.some((k) => panelGroups[0].keys.includes(k))) {
   problems.push("[insert panel groups] " + JSON.stringify({ captionShapes, panelGroups }));
 }
 await insertByPicture("rectangle");
 await insertByPicture("polygon");
 await insertByPicture("ellipse");
-await insertByPicture("rose");
 const palette = await page.evaluate(async () => {
   const t = uiState.figures.tabs[uiState.figures.activeSubtab];
   return { ids: t.figure.layers.map((l) => l.id), lines: t.instances.map((i) => (i.stitchEnds || []).length / 2),
-           ring: (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[3])[0].points.length };
+           ring: (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[2])[0].points.length };
 });
-const wantCurves = ["archimedeanSpiral", "astroid", "cardioid", "epicycloid", "hypocycloid", "limacon", "lissajous", "rose", "superellipse"];
-if (JSON.stringify(palette.ids) !== JSON.stringify(["rectangle", "polygon", "ellipse", "rose"]) || palette.lines.some((n) => n < 3)
-    || palette.ring !== 120 || JSON.stringify([...curveOptions].sort()) !== JSON.stringify(wantCurves)) {
-  problems.push("[curve library and shape palette] " + JSON.stringify({ palette, curveOptions }));
+if (JSON.stringify(palette.ids) !== JSON.stringify(["rectangle", "polygon", "ellipse"]) || palette.lines.some((n) => n < 3)
+    || palette.ring < 3) {
+  problems.push("[curve library and shape palette] " + JSON.stringify({ palette }));
 }
 await page.click("#draw-tab"); await page.waitForTimeout(700);
 await page.locator("#subtabs button", { hasText: "Categories" }).first().click(); await page.waitForTimeout(500);
-await page.click('#text .item[data-key="Rose"]'); await page.waitForTimeout(1200);
+await page.click('#text .item[data-key="Curve Chooser"]'); await page.waitForTimeout(1200);
 const roseDraw = await page.evaluate(() => {
   const c = window.drawCanvas, d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
   let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
@@ -2276,7 +2273,7 @@ stage = "outline and stitch groups";
     return sweepableSettings(uiState.draw.tabs[uiState.draw.activeSubtab]).map((s) => s.key);
   });
   const atNone = { keys: await shownKeys(), sweep: await sweepKeys(), outline: await page.isChecked("#tab-draw-outline"), ink: await ink() };
-  await page.click("#action .ctrl-tab[data-tab=shape]");   // Rose's own controls (Build 539)
+  await page.click("#action .ctrl-tab[data-tab=shape]");   // the Curve Chooser's own controls (Rose is its first curve)
   await page.selectOption("#tab-draw-stitch", "chords"); await page.waitForTimeout(500);
   const atChords = { keys: await shownKeys(), sweep: await sweepKeys() };
   await page.evaluate(() => { const r = document.getElementById("tab-draw-skip"); r.value = 7; r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); });
@@ -2292,7 +2289,7 @@ stage = "outline and stitch groups";
   const neither = await ink();
   const upgraded = await page.evaluate(async () => {
     const { makeDrawInstance } = await import("/ui/draw/drawInstance.js");
-    const old = makeDrawInstance(window.drawRegistry.rose, { ...structuredClone(window.drawRegistry.rose.params), stitch: "outline", outline: undefined });
+    const old = makeDrawInstance(window.drawRegistry.curveChooser, { ...structuredClone(window.drawRegistry.curveChooser.params), stitch: "outline", outline: undefined });
     old.init();
     return { stitch: old.params.stitch, outline: old.params.outline };
   });

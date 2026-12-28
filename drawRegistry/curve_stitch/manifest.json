@@ -18,12 +18,6 @@
     "status": ""
   },
   {
-    "filename": "oldInnerStar",
-    "path": "oldInnerStar.js",
-    "title": "Old Inner Star",
-    "status": ""
-  },
-  {
     "filename": "inverseStar",
     "path": "inverseStar.js",
     "title": "Inverse Star",

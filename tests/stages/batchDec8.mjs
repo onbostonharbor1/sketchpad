@@ -60,14 +60,14 @@ export async function run({ page, problems, newFigure }) {
   /* ---- Experiment objects ---- */
   const flag = await page.evaluate(async () => {
     const { insertableGroups } = await import("/ui/figures/figureLayers.js");
-    const has = () => insertableGroups().flatMap((g) => g.objects.map((o) => o.key)).includes("rose");
+    const has = () => insertableGroups().flatMap((g) => g.objects.map((o) => o.key)).includes("regularPolygon");
     const before = has();
-    uiState.drawNotes.rose = { experiment: true };
+    uiState.drawNotes.regularPolygon = { experiment: true };
     const flagged = has();
-    delete uiState.drawNotes.rose;
+    delete uiState.drawNotes.regularPolygon;
     return { before, flagged, after: has() };
   });
-  if (!flag.before || flag.flagged || !flag.after) say("Experiment did not hide Rose from Insert: " + JSON.stringify(flag));
+  if (!flag.before || flag.flagged || !flag.after) say("Experiment did not hide Regular Polygon from Insert: " + JSON.stringify(flag));
 
   /* ---- S6 badge ---- */
   const badge = await page.evaluate(async () => {

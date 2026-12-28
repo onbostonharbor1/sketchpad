@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 627. The checks below are the builds of 27 December (Builds 604 to 627); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 628. The checks below are the builds of 27 December (Builds 604 to 628); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -86,6 +86,10 @@
 <p><strong>Do:</strong> Figures: open the caption menu (the ... button) and Figures Commands.</p>
 <p><strong>See:</strong> No Image heading and no Save image for Snagit item in either. (Checked in the app with a probe.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figuresCommands.js</code>.</p>
+<h3 id="B631">B631. Single-curve objects and Old Inner Star removed</h3>
+<p><strong>Do:</strong> Restart the app. Open Draw and look at the categories; open Curve Stitch; open Curve Chooser and choose several curves. Figures &gt; Insert...</p>
+<p><strong>See:</strong> No Curves category and no Old Inner Star; Curve Chooser draws each curve; the Insert panel starts with Shapes and has no Curves group; Figures has no test2 category; the error bar stays hidden. (Checked in the app with a probe: registry, categories, Insert groups and the Curve Chooser drawing; not every curve chosen.)</p>
+<p><strong>Code:</strong> <code>main.js</code>, <code>drawRegistry/drawRegistry.js</code>, <code>draw/curves.js</code>.</p>
 <h3 id="B630">B630. Curve Chooser moved; two new Curve Stitch objects</h3>
 <p><strong>Do:</strong> Draw: open the Parametrics category and the Curve Stitch category. Open Regular Polygon Corner and Regular Polygon Touch; change Steps.</p>
 <p><strong>See:</strong> Curve Chooser is in Parametrics (not Curves). Corner and Touch each draw a polygon of curve stitching with a Steps slider and no Break apart; Touch uses an even side count. (Both drawn in the app with a probe.)</p>

@@ -46,10 +46,10 @@ export async function run({ page, problems, newFigure }) {
   // Insert Object opens the category frames (19 December: the menu was removed).
   await page.click("#figureInsertPictures"); await page.waitForTimeout(500);
   const top = await page.evaluate(() => [...document.querySelectorAll("#offcanvasPanel .insert-group-heading")].map((e) => e.textContent.trim()));
-  if (top[0] !== "Shapes" || top[1] !== "Curves") issues.push("S26 panel groups " + JSON.stringify(top));
-  await page.click("#offcanvasPanel .insert-cell[data-key='astroid']"); await page.waitForTimeout(400);
+  if (top[0] !== "Shapes") issues.push("S26 panel groups " + JSON.stringify(top));
+  await page.click("#offcanvasPanel .insert-cell[data-key='regularPolygon']"); await page.waitForTimeout(400);
   const afterMenu = await fig();
-  if (afterMenu.layers.at(-1) !== "astroid") issues.push("S26 menu inserted " + JSON.stringify(afterMenu.layers));
+  if (afterMenu.layers.at(-1) !== "regularPolygon") issues.push("S26 menu inserted " + JSON.stringify(afterMenu.layers));
 
   // S20: the layer menu.
   await page.locator('#figure-sidebar .figure-layer-row[data-layer="0"] .figure-layer-number').click({ button: "right" }); await page.waitForTimeout(300);
