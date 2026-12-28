@@ -74,13 +74,17 @@
 </ul>
 <h2>draw/curves.js</h2>
 <ul>
-<li><code>distanceFractions</code> (line 49): a function from a share of the curve's length (0 to 1) to the share of its parameter t (0 to 1) that reaches that far, found by walking the curve in small st...</li>
-<li><code>curvePoints</code> (line 80): n points of a curve, centred on c and sized by size, evenly spaced in t, or, as s.evenSpacing goes from 0 to 1, more and more evenly spaced by distance along...</li>
-<li><code>ellipsePoints</code> (line 178): an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</li>
-<li><code>alongCorners</code> (line 199): n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</li>
-<li><code>rectanglePoints</code> (line 217): a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</li>
-<li><code>regularCorners</code> (line 226): the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</li>
-<li><code>polygonPoints</code> (line 236): a regular polygon of the given number of sides, n points spread round its sides.</li>
+<li><code>curveAt</code> (line 51): the point of a curve at parameter t, on a circle of radius 1: from its x and y equations, or from r(t) for a polar one.</li>
+<li><code>roundShares</code> (line 73): a list of places on a curve as fractions of the way round, each taken into 0 up to 1, sorted, with repeats dropped.</li>
+<li><code>wholeAtLeast</code> (line 80): the setting as a number if it is a whole number of at least the lowest, otherwise null.</li>
+<li><code>distanceFractions</code> (line 90): a function from a share of the curve's length (0 to 1) to the share of its parameter t (0 to 1) that reaches that far, found by walking the curve in small st...</li>
+<li><code>nailShares</code> (line 119): where each of n nails of a curve falls along it, as a share of the way round (0 to 1, in the curve's own parameter t), and the numbers that went into that: {...</li>
+<li><code>curvePoints</code> (line 136): n points of a curve, centred on c and sized by size, placed as nailShares says.</li>
+<li><code>ellipsePoints</code> (line 271): an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</li>
+<li><code>alongCorners</code> (line 292): n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</li>
+<li><code>rectanglePoints</code> (line 310): a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</li>
+<li><code>regularCorners</code> (line 319): the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</li>
+<li><code>polygonPoints</code> (line 329): a regular polygon of the given number of sides, n points spread round its sides.</li>
 </ul>
 <h2>draw/densityPlot.js</h2>
 <ul>
@@ -308,6 +312,14 @@
 <ul>
 <li><code>crossingOf</code> (line 58): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.</li>
 <li><code>findIntersections</code> (line 73): see the header.</li>
+</ul>
+<h2>draw/magicPoints.js</h2>
+<ul>
+<li><code>refinedPair</code> (line 74): a crossing's two places made exact.</li>
+<li><code>wrapShare</code> (line 101): a share taken into 0 up to 1 on a closed curve; one a hair below 1 is 0.</li>
+<li><code>crossingShares</code> (line 110): the places where the curve crosses itself, each as [t1, t2], shares of the way round with t1 not after t2, in order of t1.</li>
+<li><code>nearestNail</code> (line 137): the number of the nail nearest a share, and whether it is on it.</li>
+<li><code>magicPoints</code> (line 150): every magic point of a curve at these settings (s), named, in the order tips, cusps, crossings, each kind in order round the curve, and for each the nail nea...</li>
 </ul>
 <h2>draw/ringShared.js</h2>
 <ul>
