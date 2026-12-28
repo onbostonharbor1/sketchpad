@@ -9,6 +9,11 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 618</h2>
+<ul>
+<li>Item 180: a new gallery script, Four-Pendulum Harmonograph (<code>gallery/Scripts/Envelopes/fourPendulumHarmonograph.js</code>), beside the two others: two pendulums on each axis, x = Ax1 sin(fx1 t + px1) e^(-dx1 t) + Ax2 sin(fx2 t + px2) e^(-dx2 t), and the same for y, each with its own frequency, phase, amplitude and damping (16 sliders), plus Duration, Step and Scale. Show chooses the pen line, only the nails (N points spaced evenly by distance along the trace, by <code>resampled</code>), or chords between the nails (<code>chords</code>, each nail to the one Skip on, not joined round); Nails and Skip appear only where they apply. Every line goes through <code>drawLine</code>. A gallery script, not promoted. Its regression approval does not exist yet: the next <code>npm run test:regression</code> reports it as new, and <code>accept fourPendulumHarmonograph</code> approves it.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 617</h2>
 <ul>
 <li>Item 179: the two harmonograph scripts in <code>gallery/Scripts/Envelopes/</code> tidied; only names, comments and titles changed, so what they draw is the same. <code>harmongraph.js</code> is now <code>harmonograph.js</code> (with its thumbnail, its regression approval and its picture, and the line in <code>combinable.md</code>). Its two header comments, one written twice, are one, and its first line and that of <code>rotaryHarmonograph.js</code> now name the real path (they named <code>controls/scripts/</code>); the formula in the header says <code>scale</code>, which is what the code uses. The Envelopes manifest gives both real titles, Harmonograph Sandbox and Rotary Harmonograph (the others there still show their filenames).</li>

@@ -10,6 +10,11 @@
     "title": "cycloidLike.js"
   },
   {
+    "filename": "fourPendulumHarmonograph",
+    "path": "fourPendulumHarmonograph.js",
+    "title": "Four-Pendulum Harmonograph"
+  },
+  {
     "filename": "harmonograph",
     "path": "harmonograph.js",
     "title": "Harmonograph Sandbox"
