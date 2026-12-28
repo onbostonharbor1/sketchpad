@@ -9,6 +9,10 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-28 · v1.1 · Build 629</h2>
+<ul>
+<li>Fixed: Regular Polygon Touch and Regular Polygon Corner had no nails, so a right-click on their corners said "Nothing to weld here". Their arms are now named (<code>side0</code>... for Touch, <code>half0</code>... for Corner) in <code>draw/drawRegular.js</code>, as Regular Polygon's are, so Figures finds the nails and welds. Drawing is unchanged.</li>
+</ul>
 <h2>2026-12-27 · v1.1 · Build 628</h2>
 <ul>
 <li>Item 213, step 2: the nine single-curve objects in <code>drawRegistry/curves/</code> (rose, lissajous, epicycloid, hypocycloid, astroid, cardioid, limacon, superellipse, archimedeanSpiral) were deleted, with their pictures, manifest, regression approvals and registry entries. The Curve Chooser and <code>draw/curves.js</code> stay. Saved files that used <code>astroid</code> were deleted at Barry's word: <code>figures/test2</code> (the whole category), <code>figures/aConstainer/archive/aContainer.json</code>, <code>templates/test/test.json</code> and <code>templates/test/archive/test20.json</code>.</li>

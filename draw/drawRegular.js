@@ -495,7 +495,7 @@ function drawRegularPolygonCorner(thing) {
   }
   // For each of these lines, figure out the where
   // each point it
-  const arms = createArms(thing, shortLines);
+  const arms = createArms(thing, shortLines, "half");   // named so Figures finds the nails and welds (28 December); half0, half1 ... are the half sides
   // Construct each parabola
   const parabs = [];
   for (let i = 0; i < arms.length; i += 2) {
@@ -511,7 +511,7 @@ function drawRegularPolygonCorner(thing) {
 function drawRegularPolygonTouch(thing) {
   const nodes = createNodes(thing);
   const lines = createLinesFromNodesOuter(nodes);
-  const arms = createArms(thing, lines);
+  const arms = createArms(thing, lines, "side");   // named so Figures finds the nails and welds (28 December); side0, side1 ... are the sides
   const parabs = [];
   let length = thing.numNodes;
   if (length % 2 === 1) length--;
