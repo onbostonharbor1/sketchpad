@@ -1418,19 +1418,19 @@
 <li><code>nearestMark</code> (line 329): the crossing mark nearest (x, y) within the mark size that passes the test, or null.</li>
 <li><code>placeIsAt</code> (line 342): true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.</li>
 <li><code>weldAtClick</code> (line 364): The right-click action (see the header).</li>
-<li><code>startToTie</code> (line 546): two lines of different layers, near a right-click, that are spokes of one generator (they run the same way: parallel, same direction) and whose starts are wi...</li>
-<li><code>handleAt</code> (line 570): the index of the handle of that layer that sits at the canvas spot, or -1.</li>
-<li><code>weldStarts</code> (line 580): welds the two starts found by startToTie.</li>
-<li><code>shortOfNails</code> (line 600): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.</li>
-<li><code>refusalFor</code> (line 614): why every way of making the weld failed.</li>
-<li><code>discOnHandle</code> (line 640): A point on handle h of the layer, found or made.</li>
-<li><code>findDropTarget</code> (line 680): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...</li>
-<li><code>handleLandingTarget</code> (line 706): when whole layers have been moved (by the centroid), the handle of one of them that now lies within the snap radius of another layer's handle, nearest first,...</li>
-<li><code>weldTargetSpot</code> (line 735): where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.</li>
-<li><code>hasWeldTargetNear</code> (line 751): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.</li>
-<li><code>weldedHandles</code> (line 763): the handles welded to handle h of layer layerIndex, as a Set of "layer:handle" strings.</li>
-<li><code>weldHandleDrop</code> (line 795): Called when a drag of handle h of layer layerIndex ends (see the header).</li>
-<li><code>makeBoxPointNear</code> (line 873): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</li>
+<li><code>startToTie</code> (line 558): two lines of different layers, near a right-click, that are spokes of one generator (they run the same way: parallel, same direction) and whose starts are wi...</li>
+<li><code>handleAt</code> (line 582): the index of the handle of that layer that sits at the canvas spot, or -1.</li>
+<li><code>weldStarts</code> (line 592): welds the two starts found by startToTie.</li>
+<li><code>shortOfNails</code> (line 612): the message for a place where lines cross but a layer has no nail near enough (NAIL_REACH()): which layer, and what to do about it.</li>
+<li><code>refusalFor</code> (line 626): why every way of making the weld failed.</li>
+<li><code>discOnHandle</code> (line 652): A point on handle h of the layer, found or made.</li>
+<li><code>findDropTarget</code> (line 692): The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...</li>
+<li><code>handleLandingTarget</code> (line 718): when whole layers have been moved (by the centroid), the handle of one of them that now lies within the snap radius of another layer's handle, nearest first,...</li>
+<li><code>weldTargetSpot</code> (line 747): where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.</li>
+<li><code>hasWeldTargetNear</code> (line 763): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.</li>
+<li><code>weldedHandles</code> (line 775): the handles welded to handle h of layer layerIndex, as a Set of "layer:handle" strings.</li>
+<li><code>weldHandleDrop</code> (line 807): Called when a drag of handle h of layer layerIndex ends (see the header).</li>
+<li><code>makeBoxPointNear</code> (line 885): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</li>
 </ul>
 <h2>ui/figures/figures.js</h2>
 <ul>

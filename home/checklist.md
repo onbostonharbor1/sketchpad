@@ -41,6 +41,7 @@
 - [ ] **Notes: several notes, pins and delete**: Home > Notes: make two new notes, pin one, delete one, and look at the Help browser's Notes group. (W229)
 - [ ] **Placeholder thumbnails**: Utilities > Tools > Check Missing Images: a script that animates or fails gets the Picasso placeholder, and a failed one is listed again at the next check. (W230)
 - [ ] **Match step points**: Right-click a layer's number, then Match step points on a line welded at both ends to one other line; Figures Commands > Check matches. (W231)
+- [ ] **Right-click weld that cannot be kept**: Right-click where two lines cross and an existing weld would be pulled apart: the weld is made and the broken one shows red. (W232)
 
 ## Changes to check: 25 December cleanup
 

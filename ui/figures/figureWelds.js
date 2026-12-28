@@ -490,7 +490,8 @@ export function weldAtClick(tabId, x, y, radius, { trial = false, silent = false
   const start       = trialState(figure);
   const apartBefore = apartPoints(figure, setting("solverTolerance"));
 
-  const tryJoin = (plan, bend) => {
+  // allowApart (28 December): keep the weld whatever it pulls apart, or even if it cannot be met itself; the broken one is then shown red.
+  const tryJoin = (plan, bend, allowApart = false) => {
     const at = plan.at;
     const anchorN = plan.anchorN ?? pointOnNail(figure, plan.anchor.layer, plan.anchor.arm, plan.anchor.i, at).n;
     for (const c of plan.comers) {
@@ -509,6 +510,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false, silent = false
     }
     refreshPoints(tabState);
     const together = weldIsMet(figure, weldOf(figure, anchorN), setting("solverTolerance"));
+    if (allowApart) return anchorN;                 // kept whatever came apart, this weld too; the discs show which are broken
     return together && !newlyApart(figure, apartBefore, setting("solverTolerance")) ? anchorN : null;
   };
 
@@ -523,6 +525,15 @@ export function weldAtClick(tabId, x, y, radius, { trial = false, silent = false
     if (anchorN !== null) break;
   }
 
+  // No way kept every weld whole. A weld is never refused because of where things would go (14 December): make it the
+  // first way, plain, and let the weld it pulled apart show broken (28 December; before this the right-click refused).
+  let brokeOthers = false;
+  if (anchorN === null) {
+    anchorN = tryJoin(plans[0], false, true);
+    if (anchorN !== null) { weldSpot = plans[0].at; brokeOthers = true; refreshPoints(tabState); }
+    else restoreTrial(tabState, start);
+  }
+
   if (anchorN === null || trial) {
     if (anchorN !== null) restoreTrial(tabState, start);
     if (!trial) redrawFigure(tabId);
@@ -533,7 +544,8 @@ export function weldAtClick(tabId, x, y, radius, { trial = false, silent = false
   redrawFigure(tabId);
   const members = weldOf(figure, anchorN).members.map((m) => m.layer);
   const names   = [...new Set(members)].map((li) => layerLabel(figure, li));
-  return { ok: true, message: "Welded: layers " + names.join(", ") + "." };
+  return { ok: true, message: "Welded: layers " + names.join(", ") + "." +
+           (brokeOthers ? " A weld could not be kept, so it is broken: an open padlock marks it." : "") };
 
 } // end weldAtClick
 
