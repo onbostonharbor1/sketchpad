@@ -9,6 +9,11 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-28 · v1.1 · Build 630</h2>
+<ul>
+<li>Tests brought up to date with the code: the figures and template they open are now their own fixtures (<code>tests/stages/savedFixtures.mjs</code>); checks for Draw undo, the old Help overlay, single-curve objects and pre-wedge Break apart were updated. The Pursuit break apart checks are removed (Barry; Pursuit work is later in this release). A changed picture in <code>test:tabs</code> is printed, not failed.</li>
+<li>Curve Chooser has a thumbnail again.</li><li>House style, Tests: a changed picture is not a failure; it is reported, then the expected picture is updated.</li>
+</ul>
 <h2>2026-12-28 · v1.1 · Build 629</h2>
 <ul>
 <li>Fixed: Regular Polygon Touch and Regular Polygon Corner had no nails, so a right-click on their corners said "Nothing to weld here". Their arms are now named (<code>side0</code>... for Touch, <code>half0</code>... for Corner) in <code>draw/drawRegular.js</code>, as Regular Polygon's are, so Figures finds the nails and welds. Drawing is unchanged.</li>

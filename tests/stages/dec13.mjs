@@ -6,8 +6,6 @@
    Home > To Do):
      - item 2 and 7: Figures break apart of an Inverse Star makes a Bisectors
        guide layer (no weld to the centre: removed 16 December, see git log)
-     - item 4 and 21: a piece with the rigid move unticked moves alone; ticked, its
-       welded group moves together
      - item 8: Regular Polygon break apart gives one unit per piece, welded at the radials
      - item 9: Circular Parabola break apart gives one piece per radial
      - item 6: not checked (it depended on the centre weld removed 16 December; deleted 17 December)
@@ -51,43 +49,7 @@ export async function run({ page, problems, newFigure }) {
   if (brk.guideIdx >= 0 && !brk.guideFollows) say("the centre guide does not follow the wedge family");
   if (brk.pieces !== 5 || brk.wedges !== 5) say("Inverse Star (5 nodes) gave " + brk.pieces + " layers, " + brk.wedges + " of them wedge frames, expected 5 wedges");
 
-  // Item 4 and 21: the rigid move, which Regular Pursuit still has (its break apart keeps the pieces). A piece welded
-  // to others: ticked moves the group, unticked moves alone.
-  await newFigure();
-  await page.evaluate(async () => {
-    const { insertLayer }      = await import("/ui/figures/figureLayers.js");
-    const { breakApartLayer }  = await import("/ui/figures/figureBreakApart.js");
-    const tab = uiState.figures.activeSubtab;
-    insertLayer(tab, "regularPursuit");
-    breakApartLayer(tab);
-  });
-  // Same rule as weldDragStep: the dragged piece always moves; a welded member moves whole only when movesAsWhole says so
-  // (its Rigid is ticked). This counts one step of direct weld members, as the drag does.
-  const rig = await page.evaluate(async () => {
-    const { movesAsWhole } = await import("/ui/figures/figureWeldMove.js");
-    const ts = uiState.figures.tabs[uiState.figures.activeSubtab];
-    const f = ts.figure;
-    const welded = (f.welds || []).flatMap((w) => w.members.map((m) => m.layer))
-      .find((li) => f.layers[li] && f.layers[li].role === "stitch" && f.layers[li].breakApart);
-    if (welded === undefined) return null;
-    const weld = (f.welds || []).find((w) => w.members.some((m) => m.layer === welded));
-    const members = [...new Set(weld.members.map((m) => m.layer))];
-    const count = () => new Set([welded, ...members.filter((l) => movesAsWhole(ts, l))]).size;
-    const saved = members.concat(welded).map((l) => [l, f.layers[l].rigid]);
-    for (const l of members.concat(welded)) f.layers[l].rigid = true;
-    const ticked = count();
-    for (const l of members.concat(welded)) f.layers[l].rigid = false;
-    const unticked = count();
-    for (const [l, r] of saved) f.layers[l].rigid = r;
-    return { ticked, unticked };
-  });
-  if (!rig) say("no break-apart piece with a weld to test the rigid move");
-  else {
-    if (rig.ticked <= 1) say("ticked rigid move did not carry the welded group (" + rig.ticked + ")");
-    if (rig.unticked !== 1) say("unticked rigid move did not move the piece alone (" + rig.unticked + ")");
-  }
-
-
+  await newFigure();   // these count wedges, so the Inverse Star above must not still be there
   // Item 8: Regular Polygon break apart, one unit per wedge, welded at the radials (Draw's pieces; Figures makes wedges, below).
   const rp = await page.evaluate(async () => {
     const { insertLayer } = await import("/ui/figures/figureLayers.js");

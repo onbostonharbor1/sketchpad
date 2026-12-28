@@ -65,7 +65,9 @@ export async function run({ page, problems, newFigure }) {
     const outerAfterLeave = t.figure.layers.length;
     const containerInner = t.figure.layers[0].figure.layers.length;
 
-    // Outer undo: removes the container (the outer's own step), not the inside.
+    // Outer undo takes back the visit, which is one step of the outer figure (Build 593); a second removes the container.
+    const undoVisit = undoFigure(tab);
+    const innerAfterUndoVisit = t.figure.layers[0].figure.layers.length;
     const undoOuter = undoFigure(tab);
     const outerAfterUndo = t.figure.layers.length;
 
@@ -122,7 +124,7 @@ export async function run({ page, problems, newFigure }) {
 
     return { outerCount, depth0, depthIn, insideCountBefore, insideCountAfter, undoInside, insideAfterUndo,
              wholeOuter, wholeInner, depthStillIn, depthOut, outerAfterLeave, containerInner, undoOuter,
-             outerAfterUndo, depthNested, innermostLines, innermostIsNested, ink, depthBack };
+             outerAfterUndo, undoVisit, innerAfterUndoVisit, depthNested, innermostLines, innermostIsNested, ink, depthBack };
   });
 
   if (r.outerCount !== 1) say("the outer figure should hold one container, holds " + r.outerCount);
@@ -135,7 +137,8 @@ export async function run({ page, problems, newFigure }) {
   if (r.depthOut !== 0) say("leaving did not close the editor: depth " + r.depthOut);
   if (r.outerAfterLeave !== 1) say("after leaving the outer figure should hold one container: " + r.outerAfterLeave);
   if (r.containerInner !== r.insideCountBefore + 1) say("leaving did not write the inside changes back into the container: " + r.containerInner);
-  if (!r.undoOuter || r.outerAfterUndo !== 0) say("the outer undo should remove the container it made: " + JSON.stringify([r.undoOuter, r.outerAfterUndo]));
+  if (!r.undoVisit || r.innerAfterUndoVisit !== r.insideCountBefore) say("the outer undo should take back the visit: " + JSON.stringify([r.undoVisit, r.innerAfterUndoVisit]));
+  if (!r.undoOuter || r.outerAfterUndo !== 0) say("a second outer undo should remove the container: " + JSON.stringify([r.undoOuter, r.outerAfterUndo]));
   if (r.depthNested !== 2) say("two entered containers should give depth 2: " + r.depthNested);
   if (!r.innermostIsNested || r.innermostLines !== 1) say("the innermost figure is not the nested container: " + JSON.stringify([r.innermostIsNested, r.innermostLines]));
   if (r.ink < 20) say("the nested container's line is not drawn where it belongs: ink " + r.ink);

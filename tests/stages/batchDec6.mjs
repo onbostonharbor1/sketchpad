@@ -9,8 +9,7 @@
      - S31 Figures' Open in VS Code is greyed until the figure is saved
      - (S28 Spacing and S32 Taper smooth were removed on 21 December)
        differently
-     - S34 Draw: a handle drag and a slider are each one undo step;
-       Ctrl+Z and Ctrl+Y; the caption menu has Undo and Redo
+     - Draw has no undo (25 December): no Undo in its caption menu
      - S34 a Gallery script with sliders and handles: the same
      - To Do lines show **bold** and *italic* (Errors does not)
      - a saved figure with a template layer, opened before Figures has
@@ -143,38 +142,10 @@ export async function run({ page, problems, newFigure }) {
   await slide("tab-draw-chordLength", 30);
   if ((await pixels()) === flat) say("S34: Chord len 30 drew the same as 20");
 
-  // S34 in Draw: that slider change is one step.
-  const smoothNow = () => page.evaluate(() => uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.chordLength);
-  if (Number(await smoothNow()) !== 30) say("S34: the slider did not set Chord len: " + await smoothNow());
-  await page.keyboard.press("Control+z"); await page.waitForTimeout(400);
-  if (Number(await smoothNow()) !== 20) say("S34: Ctrl+Z did not undo the Draw slider: " + await smoothNow());
-  const shown = await page.evaluate(() => document.getElementById("tab-draw-chordLength")?.value);
-  if (Number(shown) !== 20) say("S34: after undo the slider shows " + shown);
-  await page.keyboard.press("Control+y"); await page.waitForTimeout(400);
-  if (Number(await smoothNow()) !== 30) say("S34: Ctrl+Y did not redo the Draw slider: " + await smoothNow());
-
+  // Draw has had no undo since 25 December: a change stays, and the caption menu offers none.
+  const drawItems = await captionItems();
+  if (drawItems.some((item) => /Undo|Redo/.test(item))) say("Draw's caption menu still offers Undo or Redo: " + JSON.stringify(drawItems));
   await page.click("#action .ctrl-tab[data-tab=standard]");   // the chosen tab is kept: put it back
-
-  // A handle drag in Draw (a Parabola) is one step; the caption menu has Undo and Redo.
-  await page.locator("#subtabs button", { hasText: "Categories" }).first().click();
-  await page.waitForTimeout(600);
-  await page.click('#text .item[data-key="Parabola"]');
-  await page.waitForTimeout(1500);
-  const handle = () => page.evaluate(() => ({ ...uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.points[0] }));
-  const h0 = await handle();
-  let drawItems = await captionItems();
-  if (!drawItems.includes("(grey) Undo") || !drawItems.includes("(grey) Redo")) say("S34: Draw caption Undo / Redo not grey at first: " + JSON.stringify(drawItems));
-  await pull(h0.x, h0.y, h0.x + 40, h0.y + 30);
-  const h1 = await handle();
-  if (Math.abs(h1.x - h0.x - 40) > 2) say("S34: the Draw handle did not drag: " + JSON.stringify([h0, h1]));
-  drawItems = await captionItems();
-  if (!drawItems.includes("Undo")) say("S34: Draw caption Undo not offered after a drag: " + JSON.stringify(drawItems));
-  await page.locator("#caption .caption-menu-button").click();
-  await page.waitForTimeout(400);
-  await page.locator(".caption-menu-item", { hasText: /^Undo$/ }).click();
-  await page.waitForTimeout(400);
-  const h2 = await handle();
-  if (Math.abs(h2.x - h0.x) > 0.01 || Math.abs(h2.y - h0.y) > 0.01) say("S34: caption Undo did not put the Draw handle back: " + JSON.stringify([h0, h2]));
 
   /* ---- S34: a Gallery script ------------------------------------- */
   await page.click("#gallery-tab");

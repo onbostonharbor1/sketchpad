@@ -38,13 +38,15 @@ export async function run({ page, problems }) {
     // 96
     await page.click("#gallery-tab");
     await page.waitForTimeout(600);
-    const same = await page.evaluate(async () => {
+    const first = await page.evaluate(async () => {
       const { runScriptByPath } = await import("/ui/scriptRunner.js");
       await runScriptByPath("/gallery/Scripts/Curve Stitch/manyRowsColumns.js", "canvas", { enableControls: true });
-      const first = window.drawCanvas.toDataURL();
-      [...document.querySelectorAll("#action button")].find((b) => b.textContent === "Reset").click();
-      return window.drawCanvas.toDataURL() === first;
+      return window.drawCanvas.toDataURL();
     });
+    // Reset is Reset Parameters in the caption menu (26 December); a script run this way has no caption, so call it.
+    await page.evaluate(async () => (await import("/ui/scriptUndo.js")).resetScriptToDefaults());
+    await page.waitForTimeout(300);
+    const same = await page.evaluate(() => window.drawCanvas.toDataURL()) === first;
     if (!same) say("96: Reset did not draw the first picture again (drawn over, or not cleared)");
 
     // Undo across a change of Rows brings the dragged points back with it (24 December).

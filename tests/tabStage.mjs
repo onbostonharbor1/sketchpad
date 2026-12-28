@@ -18,6 +18,7 @@
 
 import { createRequire } from "node:module";
 import { STAGE_FILES } from "./stages/stageList.mjs";
+import { installFixtures } from "./stages/savedFixtures.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -36,6 +37,7 @@ if (!chosen.length) {
   process.exit(1);
 }
 
+installFixtures();   // the saved figures and template the test opens by name
 const problems = [];
 let stage = "load";
 
