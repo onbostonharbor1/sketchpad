@@ -1,9 +1,48 @@
-<html>
-    <head>
-        <title>In Ellipse</title>
-    </head>
-    <body>
-        <h1>In Ellipse</h1>
-        <p>inEllipse allows you to modify the shape and position of an ellipse and define te way chords are drawn within the elllipse. </p>
-    </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chords in Ellipse</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Chords in Ellipse</h1>
+<h2>What it draws</h2>
+<p>Points on an ellipse joined by chords of limited length. Mode decides how the chord lengths change round the ellipse, so you can draw a soft band, an envelope of an arc, or a taper to a point at one or both ends.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 120</td><td>How many points are placed round the ellipse.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the drawing.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>-180 to 360, step 5</td><td>Turn it.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Mode</td><td>Start-End, Full, Taper (Both), Start Taper, End Taper; default Taper (Both)</td><td>How the chords are spread round the ellipse. Full is the whole perimeter with no tapering. Taper (Both) tapers the chords at the start and at the end; Start Taper only at the start; End Taper only at the end. Start-End begins and stops at a defined boundary instead of covering the whole perimeter (the code does not say more; its picture was not run).</td></tr>
+<tr><td>Width, Height</td><td>50 to 600, step 10, default 330</td><td>The ellipse's size across and up.</td></tr>
+<tr><td>Chord len</td><td>10 to 50, default 20</td><td>How many points a chord spans: a chord joins point i to point i + Chord len.</td></tr>
+<tr><td>Start Skip, End Skip</td><td>-30 to 30, default 0</td><td>Points skipped at the start or end of the run, so the chords begin later or stop earlier. Negative values start earlier.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The points round the ellipse are one ring named <strong>ring</strong>, with a nail on each. Green points and welds work on it.</p>
+<h2>Worked examples</h2>
+<p>Defaults: Mode Taper (Both), Steps 120, Chord len 20: a band of chords that is thin at both ends and thick in the middle. Set Mode Full for an even ring.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Chord len 50 with Taper (Both).</li>
+<li>Start Skip 10, End Skip -10: shift where the band sits.</li>
+<li>Width 500, Height 150 for a long thin ellipse.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Chord len stops at 50.</li>
+<li>The older controls Spacing, Closest at and Taper smooth were removed on 21 December 2026; saved objects that had them draw with the remaining controls.</li>
+</ul>
+<p><em>Not run:</em> what each Mode looks like (descriptions are from the code header).</p>
+</body>
 </html>

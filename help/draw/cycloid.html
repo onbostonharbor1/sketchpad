@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cycloid</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Cycloid</h1>
+<h2>What it draws</h2>
+<p>Steps points are placed round an ellipse, and a chord is drawn from point i to point (i &times; Loops) mod Steps. Loops 2 gives a cardioid; larger values give more loops. It is a times table on a circle.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre. Radius sets the size; Width and Height stretch it.</p>
+<h2>Controls</h2>
+<p>This object sits on Draw's <strong>Experiment</strong> subtab, not in the main list.</p><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Loops</td><td>1 to 12</td><td>The multiplier: each point is joined to point i &times; Loops. 1 joins each point to itself, so draws nothing; 2 a cardioid; 3 a nephroid.</td></tr>
+<tr><td>Radius</td><td>10 to 400, step 5</td><td>The size of the circle.</td></tr>
+<tr><td>Steps</td><td>3 to 400</td><td>How many points round the ellipse.</td></tr>
+<tr><td>Width, Height</td><td>0.5 to 2</td><td>Stretch the ellipse.</td></tr>
+<tr><td>Color, Line wid.</td><td></td><td>As on every object.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The points are one ring named <strong>ring</strong>, with a nail on each.</p>
+<h2>Worked examples</h2>
+<p>Loops 2, Steps 240: the cardioid. Loops 3 the nephroid, with two cusps.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Loops 5 and 7 with Steps 360.</li>
+<li>Width 1.5, Height 0.8 stretches the figure.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Steps 400 gives 400 lines; there is no limit problem here since each point has just one line.</li>
+<li>The stitch choices of the Curve Chooser (Skip, Grow, Factor) are not here: this object is the Times table only. Use a Curve Chooser curve with Stitch Times table for fractional or negative factors.</li>
+</ul>
+<p><em>Not run:</em> all of it: this object is on the Experiment subtab and its page is written from the code header and control list.</p>
+</body>
+</html>

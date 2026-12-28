@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Polygon</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Polygon</h1>
+<h2>What it draws</h2>
+<p>A polygon, made first as a regular one with Sides corners, after which each corner is a handle and can be moved. Each side is a line of Steps points, optionally stitched like the other shapes.</p>
+<h2>Handles</h2>
+<p>One handle per corner. While <strong>Regular</strong> is ticked, dragging a corner moves the whole polygon. Unticked, a drag moves only that corner and the two sides that meet there follow. Once a corner has been moved alone, Regular is greyed and cannot be ticked again, and Sides is greyed.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 120</td><td>Points round the outline, corner to corner.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the polygon.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn it.</td></tr>
+<tr><td>Color</td><td>#0044cc</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Regular</td><td>tick box, on</td><td>On: a corner drag moves the whole polygon and it stays regular. Off: a corner drag moves that corner alone.</td></tr>
+<tr><td>Sides</td><td>3 to 24, default 5</td><td>Rebuilds the regular polygon with that many corners. Greyed while Regular is off.</td></tr>
+<tr><td>Magic points</td><td>1 to 5, default 2</td><td>Each side gets one fewer magic point than this number, at equal fractions of its length: 2 the midpoint, 3 the thirds.</td></tr>
+<tr><td>Rotate (°), Scale</td><td>-180 to 180; 0.1 to 3</td><td>Turn and resize the polygon from its centre.</td></tr>
+<tr><td>Outline</td><td>tick box, on</td><td>Draws the sides.</td></tr>
+<tr><td>Stitch</td><td>None, Chords, Growing chords, Times table, All pairs</td><td>Stitching on the outline's points. See Curve Chooser for what each does.</td></tr>
+</table><p>The Vary tab has Wave, Waves and the Jitter controls as on Curve Chooser.</p>
+<h2>In Figures</h2>
+<p>The sides carry nails and the corners are handles that can be welded. The magic points sit on each side.</p>
+<h2>Worked examples</h2>
+<p>Sides 6, Steps 120, Stitch Chords, Skip 7: a six-sided figure with a soft curve. Untick Regular, drag one corner out: the others stay and the sides follow.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Sides 3 with Times table, Factor 2.</li>
+<li>Untick Regular, then drag each corner in turn to build an irregular shape.</li>
+<li>All pairs with Greatest gap 20 for a woven polygon.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Sides runs 3 to 24.</li>
+<li>Once a corner has moved alone, Regular cannot be turned back on; start a new Polygon.</li>
+<li>Every side uses the same stitch settings.</li>
+</ul>
+<p><em>Not run:</em> the picture in each stitch mode.</p>
+</body>
+</html>

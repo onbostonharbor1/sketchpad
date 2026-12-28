@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lissajous (Curve Chooser)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Lissajous (Curve Chooser)</h1>
+<p>Lissajous figures are what a point draws when it swings across and up at the same time. The ratio of the two swings sets the figure: 3 across and 2 up make a pretzel; equal numbers make an ellipse, a line or a circle.</p>
+<p>This is one of the nine curves in <a href="/help/draw/curveChooser.html">Curve Chooser</a>. Choose it there with the Curve list. The other curves are <a href="/help/draw/curveRose.html">Rose</a>, <a href="/help/draw/curveEpicycloid.html">Epicycloid</a>, <a href="/help/draw/curveHypocycloid.html">Hypocycloid</a>, <a href="/help/draw/curveAstroid.html">Astroid</a>, <a href="/help/draw/curveCardioid.html">Cardioid</a>, <a href="/help/draw/curveLimacon.html">Limacon</a>, <a href="/help/draw/curveSuperellipse.html">Superellipse</a>, <a href="/help/draw/curveSpiral.html">Archimedean Spiral</a>.
+<h2>The equation</h2>
+<p>x = Width &times; sin(a t + Phase), y = Height &times; sin(b t). Width and Height multiply the unit figure, so 1 is full size.</p>
+<h2>Its own settings</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Across (a)</td><td>1 to 9</td><td>How many times the curve swings across.</td></tr>
+<tr><td>Up (b)</td><td>1 to 9</td><td>How many times it swings up and down. Large numbers give a tight weave.</td></tr>
+<tr><td>Phase</td><td>0 to 180, step 5 (degrees)</td><td>Slides the across swing against the up swing, which looks like the figure turning. At some values the figure folds flat onto a line or onto itself.</td></tr>
+<tr><td>Width</td><td>0.1 to 2, step 0.1</td><td>How wide the figure is, as a share of Size. 1 is full width, 0.5 half.</td></tr>
+<tr><td>Height</td><td>0.1 to 2, step 0.1</td><td>How tall the figure is, as a share of Size.</td></tr>
+</table>
+<h2>Magic points in Figures</h2>
+<p>Tips: where the figure touches the left and right sides (across) and the top and bottom (up). A Lissajous figure can cross itself many times, and those crossings are named too (crossing 1, 2, ...).</p>
+<h2>Things to try</h2>
+<ul>
+<li>a 3, b 2, Phase 90: the pretzel. Stitch Chords, Skip 5.</li>
+<li>a 3, b 4: a denser weave; try All pairs with Greatest gap 40.</li>
+<li>Width 0.5, Height 1: a tall narrow figure. Width 0.9 gives a nearly square one.</li>
+</ul>
+<h2>Limits</h2>
+<ul><li>Some settings fold the figure onto its own path. Across 2, Up 3, Phase 90 is one: the curve is traced out and back, so the picture is thinner than the settings suggest and the stitching shows fewer distinct points. A figure that runs over itself has overlaps, not crossings.</li><li>Width and Height above 1 enlarge the figure beyond Size; with Size at its top the picture runs off the canvas.</li></ul>
+<p>All the shared controls (Size, Steps, Outline, Stitch, Vary) work as described on the <a href="/help/draw/curveChooser.html">Curve Chooser</a> page.</p>
+</body>
+</html>

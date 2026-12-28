@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inner Star</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Inner Star</h1>
+<h2>What it draws</h2>
+<p>Nodes points on a circle, a spoke from the middle to each, and each spoke stitched to the next one with its direction reversed. The stitches make curved corners that together form a star around the middle.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre.</p>
+<h2>Controls</h2>
+<p>Every object has a <strong>Standard</strong> tab with the same controls. They act on the whole drawing and are not part of the object's own shape.</p><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 20</td><td>Stitches along each spoke.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600 pixels</td><td>Slide the whole drawing across or up and down.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize the whole drawing about its middle. 100 is its own size.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn the whole drawing.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>The colour of the stitch lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>How thick the lines are drawn.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Radius</td><td>10 to 400, step 5, default 300</td><td>The size of the circle the spokes reach to.</td></tr>
+<tr><td>Nodes</td><td>3 to 16, default 6</td><td>How many spokes.</td></tr>
+<tr><td>Width, Height</td><td>0.5 to 2</td><td>Stretch the shape.</td></tr>
+<tr><td>Shorten</td><td>0 to 15</td><td>Stitches left off the ends.</td></tr>
+</table><p>Rotate on the Standard tab turns the star; it goes to 360 in steps of 5.</p>
+<h2>In Figures</h2>
+<p>The lines are spokes. Whether Figures finds nails on them is not recorded (not run); Inverse Star is the object whose spokes are named for Figures.</p>
+<h2>Worked examples</h2>
+<p>Nodes 6, Radius 300, Steps 20: a six-pointed star of curves. Nodes 5 gives a five-pointed star; Width 1.4 makes it wide.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Shorten 5 opens up a hole in the middle.</li>
+<li>Nodes 3 and 4 give the simplest stars.</li>
+<li>Compare it with Inverse Star at the same settings.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>The object holds only a centre handle; there is no Break apart.</li>
+</ul>
+<p><em>Not run:</em> the Figures behaviour.</p>
+</body>
+</html>

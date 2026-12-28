@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Regular Polygon Corner</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Regular Polygon Corner</h1>
+<h2>What it draws</h2>
+<p>A regular polygon where, at each corner, a stitched parabola starts at the node and runs halfway along each of the two sides that meet there. The curves therefore touch at the middle of each side.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre.</p>
+<h2>Controls</h2>
+<p>Every object has a <strong>Standard</strong> tab with the same controls. They act on the whole drawing and are not part of the object's own shape.</p><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 20</td><td>Stitches along each half side.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600 pixels</td><td>Slide the whole drawing across or up and down.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize the whole drawing about its middle. 100 is its own size.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn the whole drawing.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>The colour of the stitch lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>How thick the lines are drawn.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Radius</td><td>10 to 400, step 5</td><td>The size of the shape, centre to corner.</td></tr>
+<tr><td>Nodes</td><td>3 to 16</td><td>How many corners.</td></tr>
+<tr><td>Width, Height</td><td>0.5 to 2, step 0.1</td><td>Stretch the shape across or up and down. 1 is regular.</td></tr>
+<tr><td>Shorten</td><td>0 to 15</td><td>Leaves this many stitches off the end of each set, so the curves stop short of the corners.</td></tr>
+</table><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Rigid slide</td><td>tick box</td><td>Present, but there is no Break apart for this object.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The half sides are named <strong>half0, half1 ...</strong> and carry nails, so welds can sit on them. There is no Break apart: the drawing function takes no wedge.</p>
+<h2>Worked examples</h2>
+<p>Nodes 5, Steps 20, Radius 300: five curves that meet at the side midpoints.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Nodes 6 and Steps 40: a fine six-lobed ring.</li>
+<li>Shorten 5 to leave the corners open.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>No Break apart.</li>
+<li>The Rigid slide box has no effect here.</li>
+</ul>
+<p><em>Not run:</em> the exact appearance; read from the code header.</p>
+</body>
+</html>

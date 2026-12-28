@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parametrics</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Parametrics</h1>
+<h2>What it draws</h2>
+<p>A closed ripple curve drawn as a star-like envelope. Two variants are on offer in the Select Pattern Variant list: <strong>Four Circles</strong> and <strong>Four Ended</strong>. Loops sets how many ripples there are; thinning them reveals the star underneath. It can mark where the curve crosses itself.</p>
+<h2>Handles</h2>
+<p>Two handles. The first is the centre: dragging it moves the curve. The second is the size handle: its distance from the centre sets the zoom.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>50 default</td><td>Presented but not run here.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the drawing.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn it.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Inner Scale</td><td>0.1 to 1.5, step 0.1, default 0.5</td><td>How deep the inner part of the pattern is.</td></tr>
+<tr><td>Pointy-ness</td><td>1 to 31, odd values only, default 5</td><td>How sharp the points are.</td></tr>
+<tr><td>Rotation (°)</td><td>0 to 360, default 0</td><td>Turns the pattern.</td></tr>
+<tr><td>Loops</td><td>3 to 200, default 75</td><td>The number of ripples. Lowering it thins them and reveals the star.</td></tr>
+<tr><td>Show intersections</td><td>tick box</td><td>Marks where lines cross. Then three more controls appear.</td></tr>
+<tr><td>Near miss (px)</td><td>0 to 6, step 0.25, default 0</td><td>Also marks places where two lines pass within this many pixels without crossing. 0 marks crossings only.</td></tr>
+<tr><td>Mark size</td><td>1 to 10, default 4</td><td>The radius of each mark, in pixels.</td></tr>
+<tr><td>Mark colour</td><td>default red</td><td>The colour of the marks.</td></tr>
+</table><p>The Select Pattern Variant list is under the controls.</p>
+<h2>In Figures</h2>
+<p>The curve is one ring named <strong>curve</strong>, with at most 720 points evenly spaced along it. Green points and welds work on them.</p>
+<h2>Worked examples</h2>
+<p>Loops 75, Inner Scale 0.5, Pointy-ness 5: the default. Lower Loops to 20 for a thin star. Tick Show intersections and set Near miss 0.5 to see where the lines come very close.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Pointy-ness 11 and 21.</li>
+<li>Loops 200 with Show intersections: a lot of marks, and the page slows.</li>
+<li>Choose Four Ended for the other variant.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Show intersections can take a long time at high Loops; a time limit stops the search.</li>
+<li>Intersection marks are for looking: they add nothing to a printed template.</li>
+<li>What Inner Scale and Pointy-ness do mathematically is not documented here; see docs/PARAMETRICS.html.</li>
+</ul>
+<p><em>Not run:</em> the effect of each slider on the picture except the intersection controls, which were drawn in the app. Steps' range was not read.</p>
+</body>
+</html>

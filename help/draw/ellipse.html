@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ellipse</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Ellipse</h1>
+<h2>What it draws</h2>
+<p>An ellipse outline with its points evenly spaced in angle, with the shared Outline, Stitch and Vary controls.</p>
+<h2>What it is for</h2>
+<p>As a template, the ring of nails is a guide to stitch against or a frame for other layers. For exploring, it is the base for the stitch patterns.</p>
+<h2>Handles</h2>
+<p>Two handles. The first, at the centre, moves the whole ellipse. The second, on its size circle, resizes it: its distance from the centre is Size.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 120</td><td>How many points are placed round the ellipse.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide it.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn it.</td></tr>
+<tr><td>Color</td><td>#0044cc</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Size</td><td>10 to 400, step 5, default 150</td><td>The width of the ellipse in pixels.</td></tr>
+<tr><td>Outline</td><td>tick box, on</td><td>Draws the ellipse itself through its points.</td></tr>
+<tr><td>Stitch</td><td>None, Chords, Growing chords, Times table, All pairs</td><td>How the points are joined.</td></tr>
+<tr><td>Height / width</td><td>0.1 to 2, step 0.05, default 0.6</td><td>The ratio of the height to the width: 1 is a circle.</td></tr>
+</table><h3>Stitch</h3>
+<p>The curve's points are numbered round it. The <strong>Stitch</strong> list says how the points are joined. Outline and Stitch are independent: either, both or neither can be on.</p>
+<ul>
+<li><strong>None</strong>: no stitching. Use Outline to see the shape.</li>
+<li><strong>Chords</strong>: each point to the one <em>Skip</em> places on (Skip 1 to 100). Skip 1 draws the polygon of the points; larger skips give star polygons and, as Steps grows, a soft envelope curve.</li>
+<li><strong>Growing chords</strong>: like Chords, but each line reaches <em>Grow</em> places further than the one before (Grow -2 to 2). The spiral and shell patterns come from here.</li>
+<li><strong>Times table</strong>: point i is joined to point i &times; <em>Factor</em>, counted round the list. Factor 2 on a circle gives a cardioid, 3 a nephroid, and so on. Factor may be negative or fractional.</li>
+<li><strong>All pairs</strong>: every point joined to every other (the Mystic Rose). <em>Least gap</em> and <em>Greatest gap</em> limit the pairs by how many places apart the two points are along the list (the shorter way round when the shape is closed). Greatest gap 0 means no limit.</li>
+</ul>
+<p>Skip, Grow, Factor and the gap controls appear only for the stitch that uses them.</p>
+<p><strong>All pairs is dense.</strong> It draws n(n-1)/2 lines: 120 Steps gives 7,140 lines, 400 Steps gives 79,800, and the picture is nearly solid long before that. Least gap only removes the short lines near the rim; the long lines and the diameters still fill the middle. To open the middle, set Greatest gap: with 120 Steps, a Greatest gap near 40 leaves a hole about half the radius across.</p><h3>Vary tab</h3>
+<p>These push the points about before stitching, so the pattern looks hand-made. All are off at their default.</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Wave</td><td>0 to 60 px</td><td>Pushes the points in and out in a wave, this many pixels at most.</td></tr>
+<tr><td>Waves</td><td>1 to 40</td><td>How many waves fit round the shape.</td></tr>
+<tr><td>Jitter</td><td>0 to 4 px</td><td>Moves every point a random amount. The same pattern each time it is drawn.</td></tr>
+<tr><td>Jitter mode</td><td>xy, tangent, radial, smooth</td><td>Which way a point is moved: any way, along the shape, in and out across it, or a smooth drift.</td></tr>
+<tr><td>Jitter seed</td><td>1 to 99</td><td>Which random pattern. The same seed gives the same points.</td></tr>
+<tr><td>Jitter detail</td><td>1 to 24</td><td>With smooth: how many wobbles fit round the shape.</td></tr>
+<tr><td>Jitter spread</td><td>uniform, bell</td><td>Uniform: any amount up to the limit is equally likely. Bell: most points move little.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The points on the curve are one line named <strong>ring</strong>, with one nail per Steps. Click a nail for a green point, or right-click where it meets another layer's line to weld. A weld follows the curve when it is reshaped. </p>
+<h2>Worked examples</h2>
+<p>Size 150, Height / width 0.6, Steps 120, Stitch Times table, Factor 3, Outline off: an elliptical nephroid. With Stitch All pairs, Greatest gap 40, a hollow-centred ellipse of fine lines.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Height / width 1 for a circle, then Factor 2 for a cardioid.</li>
+<li>Wave 10, Waves 8 for a scalloped edge.</li>
+<li>Jitter 1.5 for a hand-drawn look.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>All pairs is dense: 7,140 lines at 120 Steps. Set a Greatest gap.</li>
+<li>Magic points do not apply: an ellipse has no tip or cusp.</li>
+</ul>
+</body>
+</html>

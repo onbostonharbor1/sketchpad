@@ -3,10 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>linkedCircles</title>
+  <title>Linked Circles</title>
   <link rel="stylesheet" href="/help/help.css" />
 </head>
 <body>
-<p>help for linkedCircles</p>
+<h1>Linked Circles</h1>
+<h2>What it draws</h2>
+<p>From 2 to 7 circles of the same size, with points on each joined to points on the next, offset by Steps places. How the circles are joined is the Link Mode. Joined by two circles they make a tube; by a ring of circles they make a woven ring.</p>
+<h2>Handles</h2>
+<p>One red handle at the centre of each circle (as many as Circles). Drag one to move that circle alone. Moving a circle changes its links, so the tube stretches and tilts.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>0 to 400, default 10</td><td>How far the link jumps along the next circle. 0 joins each point straight across to its partner; larger values twist the link.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the whole object.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn it.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Link Mode</td><td>pairwise, ring, allToAll</td><td>pairwise joins circle 0 to 1, 1 to 2 and so on. ring does the same and also joins the last circle back to the first. allToAll joins every circle to every other.</td></tr>
+<tr><td>Circles</td><td>2 to 7, default 2</td><td>How many circles. Changing it rebuilds the controls and the handles.</td></tr>
+<tr><td>Points</td><td>10 to 400, default 80</td><td>Points on each circle.</td></tr>
+<tr><td>Radius</td><td>10 to 400, default 100</td><td>The size of each circle.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>Each circle is a ring named <strong>circle0, circle1 ...</strong>, with Points nails. The circles themselves are always drawn, even in Final mode; only the links are reduced to their end points.</p>
+<h2>Worked examples</h2>
+<p>Circles 2, Points 80, Radius 100, Steps 10: a twisted band between two circles. Link Mode ring with Circles 5 makes a closed chain.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Circles 3, allToAll: a triangle woven from three circles.</li>
+<li>Steps 0 versus Steps 20: the links straighten or twist.</li>
+<li>Drag one circle far from the others.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>allToAll with 7 circles draws 21 circle pairs, each with Points links: with Points 400 that is 8,400 lines.</li>
+<li>Circles must be 2 to 7.</li>
+</ul>
 </body>
 </html>

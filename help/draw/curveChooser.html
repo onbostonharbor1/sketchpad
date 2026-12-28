@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Curve Chooser</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Curve Chooser</h1>
+<p>Curve Chooser holds nine curves in one object. A <strong>Curve</strong> list picks the curve and shows only that curve's own settings. It is the fast way to explore: change the curve, tune one or two settings, then pick a stitch. Each curve has its own page, listed below.</p>
+<p>It draws the curve's points evenly spaced, and then joins them according to <strong>Stitch</strong>. Used for a template, the points become nails; used for exploring, it is a way to find a pattern.</p>
+<h2>The nine curves</h2>
+<ul>
+<li><a href="/help/draw/curveRose.html">Rose</a> flower with petals</li>
+<li><a href="/help/draw/curveLissajous.html">Lissajous</a> swinging weave of two frequencies</li>
+<li><a href="/help/draw/curveEpicycloid.html">Epicycloid</a> outward-pointing lobes, as a gear</li>
+<li><a href="/help/draw/curveHypocycloid.html">Hypocycloid</a> inward-pointing star</li>
+<li><a href="/help/draw/curveAstroid.html">Astroid</a> four-pointed star</li>
+<li><a href="/help/draw/curveCardioid.html">Cardioid</a> heart shape</li>
+<li><a href="/help/draw/curveLimacon.html">Limacon</a> dimpled oval, heart, or looped oval</li>
+<li><a href="/help/draw/curveSuperellipse.html">Superellipse</a> circle to rounded square to star</li>
+<li><a href="/help/draw/curveSpiral.html">Archimedean Spiral</a> open spiral from the centre</li>
+</ul>
+<h2>Handles</h2>
+<p>Two red handles. The first, at the centre, moves the whole curve. The second, on the curve's size circle, resizes: its distance from the centre is the Size. Dragging it moves the Size slider, and the slider moves the handle. Arrow keys nudge a selected handle (1 pixel, 10 with Shift).</p>
+<h2>Controls</h2>
+<p>The <strong>Curve</strong> list sits above the tabs and stays visible.</p>
+<h3>Standard tab</h3>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 120</td><td>How many points are placed on the curve. These are the nails in Figures and the points the stitching joins.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the whole drawing.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize the whole drawing.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn the whole drawing.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Line thickness.</td></tr>
+</table>
+<h3>Shape tab</h3>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Size</td><td>10 to 400, step 5, default 150</td><td>The radius of the figure in pixels. The curve is drawn on a circle of this radius.</td></tr>
+<tr><td>Even spacing</td><td>0 to 1, step 0.05</td><td>0 places the points evenly in the curve's own parameter, which crowds them where the curve slows down (the middle of a spiral, the cusps of a star). 1 places them evenly by distance along the curve. In between blends the two.</td></tr>
+<tr><td>Outline</td><td>tick box, on by default</td><td>Draws the curve itself through its points. Turn it off to see the stitching alone.</td></tr>
+<tr><td>Stitch</td><td>None, Chords, Growing chords, Times table, All pairs</td><td>How the points are joined. Its extra controls appear below it.</td></tr>
+<tr><td>the curve's own settings</td><td>see the curve's page</td><td>Petals (k), Across, Up, Phase, Width, Height, Lobes, Cusps, Loop, Power, Turns.</td></tr>
+</table>
+<h3>Stitch</h3>
+<p>The curve's points are numbered round it. The <strong>Stitch</strong> list says how the points are joined. Outline and Stitch are independent: either, both or neither can be on.</p>
+<ul>
+<li><strong>None</strong>: no stitching. Use Outline to see the shape.</li>
+<li><strong>Chords</strong>: each point to the one <em>Skip</em> places on (Skip 1 to 100). Skip 1 draws the polygon of the points; larger skips give star polygons and, as Steps grows, a soft envelope curve.</li>
+<li><strong>Growing chords</strong>: like Chords, but each line reaches <em>Grow</em> places further than the one before (Grow -2 to 2). The spiral and shell patterns come from here.</li>
+<li><strong>Times table</strong>: point i is joined to point i &times; <em>Factor</em>, counted round the list. Factor 2 on a circle gives a cardioid, 3 a nephroid, and so on. Factor may be negative or fractional.</li>
+<li><strong>All pairs</strong>: every point joined to every other (the Mystic Rose). <em>Least gap</em> and <em>Greatest gap</em> limit the pairs by how many places apart the two points are along the list (the shorter way round when the shape is closed). Greatest gap 0 means no limit.</li>
+</ul>
+<p>Skip, Grow, Factor and the gap controls appear only for the stitch that uses them.</p>
+<p><strong>All pairs is dense.</strong> It draws n(n-1)/2 lines: 120 Steps gives 7,140 lines, 400 Steps gives 79,800, and the picture is nearly solid long before that. Least gap only removes the short lines near the rim; the long lines and the diameters still fill the middle. To open the middle, set Greatest gap: with 120 Steps, a Greatest gap near 40 leaves a hole about half the radius across.</p>
+<h3>Vary tab</h3>
+
+<p>These push the points about before stitching, so the pattern looks hand-made. All are off at their default.</p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Wave</td><td>0 to 60 px</td><td>Pushes the points in and out in a wave, this many pixels at most.</td></tr>
+<tr><td>Waves</td><td>1 to 40</td><td>How many waves fit round the shape.</td></tr>
+<tr><td>Jitter</td><td>0 to 4 px</td><td>Moves every point a random amount. The same pattern each time it is drawn.</td></tr>
+<tr><td>Jitter mode</td><td>xy, tangent, radial, smooth</td><td>Which way a point is moved: any way, along the shape, in and out across it, or a smooth drift.</td></tr>
+<tr><td>Jitter seed</td><td>1 to 99</td><td>Which random pattern. The same seed gives the same points.</td></tr>
+<tr><td>Jitter detail</td><td>1 to 24</td><td>With smooth: how many wobbles fit round the shape.</td></tr>
+<tr><td>Jitter spread</td><td>uniform, bell</td><td>Uniform: any amount up to the limit is equally likely. Bell: most points move little.</td></tr>
+</table>
+<p>The Vary tab also has <strong>Spacing bias</strong> (-0.1 to 0.2, step 0.01), which crowds the points toward the start of the curve (above 0) or toward its end (below 0); it works best with Even spacing above 0.</p>
+<h3>In Figures</h3>
+<p>The points on the curve are one line named <strong>ring</strong>, with one nail per Steps. Click a nail for a green point, or right-click where it meets another layer's line to weld. A weld follows the curve when it is reshaped. Library curves also have <strong>magic points</strong> (the tips and cusps of each curve); the curve's own page says where they are. A magic point is a named place on the curve (a tip or a cusp) that other layers can be held to. When Steps is a multiple of the number of its kind, every magic point falls exactly on a nail; otherwise it falls between nails.</p>
+<h2>Worked examples</h2>
+<ol>
+<li><strong>A soft flower.</strong> Curve Rose, Petals (k) 5, Steps 120, Outline off, Stitch Chords, Skip 7.</li>
+<li><strong>A weave.</strong> Curve Lissajous, Across 3, Up 2, Phase 90, Width 0.9, Stitch Chords, Skip 5. Set Width 0.5 to make it a narrow weave.</li>
+<li><strong>A gear-like star.</strong> Curve Epicycloid, Lobes 5, Steps 150, Stitch Times table, Factor 2.</li>
+<li><strong>A hollow star.</strong> Curve Hypocycloid, Cusps 5, Stitch All pairs, Greatest gap 30.</li>
+</ol>
+<h2>Things worth trying</h2>
+<ul>
+<li>Keep one stitch and walk through all nine curves: the same Skip gives very different envelopes.</li>
+<li>Raise Even spacing to 1 on the Archimedean spiral, then on the Astroid, and watch where the points move.</li>
+<li>Change Steps by one: Chords and Times table patterns shift because the points are redistributed.</li>
+<li>Use Wave or Jitter to take the machine look off a pattern, then keep the seed that looks right.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>All pairs is dense: n(n-1)/2 lines. At 120 Steps that is 7,140 lines and at 400 Steps 79,800. Set a small Greatest gap to keep the pattern open, and keep Steps modest while exploring. Least gap alone does not open the middle: it only drops short lines near the rim.</li>
+<li>Least gap and Greatest gap go to 200 whatever Steps is. A gap larger than half the points has no further effect on a closed curve, since the gap is counted the shorter way round.</li>
+<li>A non-whole Petals (k), Lobes or Cusps leaves the curve open, not closed.</li>
+<li>The settings of the chosen curve only are shown; the others keep their values and come back when you choose that curve again.</li>
+</ul>
+<p>The single-curve objects (Rose and the rest) remain for saved figures; they use the same setting names.</p>
+</body>
+</html>

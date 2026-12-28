@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mystic Rose (circle)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Mystic Rose (circle)</h1>
+<h2>What it draws</h2>
+<p>Nodes points round a circle with every pair joined by one line, so n nodes give n(n-1)/2 lines. It is the densest all-pairs pattern.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre.</p>
+<h2>Controls</h2>
+<p>This object sits on Draw's <strong>Experiment</strong> subtab.</p><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Radius</td><td>10 to 400, step 5</td><td>The size of the circle.</td></tr>
+<tr><td>Nodes</td><td>3 to 30</td><td>How many points. 30 nodes give 435 lines.</td></tr>
+<tr><td>Width, Height</td><td>0.5 to 2</td><td>Stretch the circle into an ellipse.</td></tr>
+<tr><td>Color, Line wid.</td><td></td><td>As on every object.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The points are one ring named <strong>ring</strong>.</p>
+<h2>Worked examples</h2>
+<p>Nodes 12: the classic mystic rose, 66 lines. Nodes 7: 21 lines.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Odd and even Nodes give different centres: even counts have many lines through the middle.</li>
+<li>Compare with Curve Chooser's Stitch All pairs, which can leave out lines by gap.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Nodes stops at 30 because the line count grows with the square of the node count.</li>
+<li>For more nodes or for a pattern with an open middle, use an Ellipse or a Curve Chooser curve with All pairs and a Greatest gap.</li>
+</ul>
+<p><em>Not run:</em> all of it: written from the code header and control list.</p>
+</body>
+</html>

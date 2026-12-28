@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rectangle</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Rectangle</h1>
+<h2>What it draws</h2>
+<p>A rectangle with a handle on each corner, with Steps points on each side. It is a template part: a frame to weld other layers to.</p>
+<h2>Handles</h2>
+<p>Four handles, one per corner. With <strong>Rect.</strong> ticked the corners stay at right angles: dragging one corner keeps the opposite corner fixed and moves the other two to keep it a rectangle. With Rect. unticked a dragged corner moves alone and the others stay put. With <strong>Square</strong> ticked the sides are kept equal.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>1 to 400, default 10</td><td>The number of points on each side, corner to corner.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the rectangle.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>-180 to 180</td><td>Turns all four corners about the middle.</td></tr>
+<tr><td>Color</td><td>#0044cc</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Magic points</td><td>1 to 5, default 2</td><td>How many divisions each side gets in Figures: each side gets one fewer magic point than this number, at equal fractions of its length. 2 gives the midpoint, 3 the thirds.</td></tr>
+<tr><td>Rect.</td><td>tick box, on</td><td>Keeps the corners at right angles. Unticking lets a corner move alone.</td></tr>
+<tr><td>Square</td><td>tick box, off</td><td>Keeps the sides equal (this needs Rect. ticked).</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The sides carry nails (Steps + 1 each). The corners are handles and can be welded. <strong>Magic points</strong> are extra places on each side where a weld can sit, set by the Magic points slider. A scaffold rectangle also serves as a frame: layers attached to it ride it.</p>
+<h2>Worked examples</h2>
+<p>Steps 10, Magic points 2: a rectangle with a nail every tenth and a weld point at the middle of each side. Tick Square and drag a corner to get a square of any size.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Untick Rect. and drag one corner to make a quadrilateral.</li>
+<li>Magic points 4 for quarter points on each side.</li>
+<li>Weld a Parabola's corner to a Rectangle's corner.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Square needs Rect. ticked and is greyed out when it is not.</li>
+<li>Steps 1 gives only the corners.</li>
+</ul>
+<p><em>Not run:</em> the Figures behaviours in the app; read from the code.</p>
+</body>
+</html>

@@ -3,17 +3,47 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>inverseStar</title>
+  <title>Inverse Star</title>
   <link rel="stylesheet" href="/help/help.css" />
 </head>
 <body>
 <h1>Inverse Star</h1>
-<p>Inverse Star allows you to create <strong>star shapes</strong> with <em>concave points</em>. This tool is useful for creating unique star designs that have inward-pointing vertices.</p>
-<p>In the future, the parabolas will be separable from the midpoint, but each by the same amount.</p>
-<h2>How to Use the Inverse Star Tool</h2>
-<ol>
-<li>Select the Inverse Star from Categories.</li>
-<li>Use the controls on the left to change the shape of the inverse star.</li>
-</ol>
+<h2>What it draws</h2>
+<p>A star with concave points: it goes from the centre outward. Nodes points on a circle, a spoke to each, and curve stitching between each spoke and an outer side so the curves bend toward the middle.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre.</p>
+<h2>Controls</h2>
+<p>Every object has a <strong>Standard</strong> tab with the same controls. They act on the whole drawing and are not part of the object's own shape.</p><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 20</td><td>Stitches along each line.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600 pixels</td><td>Slide the whole drawing across or up and down.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize the whole drawing about its middle. 100 is its own size.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn the whole drawing.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>The colour of the stitch lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>How thick the lines are drawn.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Radius</td><td>10 to 400, step 5, default 200</td><td>The size of the circle.</td></tr>
+<tr><td>Nodes</td><td>3 to 16, default 5</td><td>How many points.</td></tr>
+<tr><td>Width, Height</td><td>0.5 to 2</td><td>Stretch the shape.</td></tr>
+<tr><td>Shorten</td><td>0 to 10</td><td>Stitches left off the ends.</td></tr>
+<tr><td>Bisector guide</td><td>tick box</td><td>Shows the guide lines that cut each wedge in half. They are the lines the wedges slide along when Break apart is on.</td></tr>
+<tr><td>Rigid slide</td><td>tick box</td><td>Used with Break apart: ticked, a slide moves every wedge by the same amount.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The spokes are named <strong>radial0, radial1 ...</strong> and the outer sides <strong>outer0, outer1 ...</strong>. Their nails take green points and welds. Break apart (the figure's caption menu) draws the wedges apart; each wedge slides along its bisector.</p>
+<h2>Worked examples</h2>
+<p>Nodes 5, Radius 200, Steps 20: a five-pointed star with curved inward sides. Tick Bisector guide to see how each wedge is cut.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Nodes 9: a many-pointed star with fine curves.</li>
+<li>Break apart with Rigid slide off, then slide one wedge: the others stay.</li>
+<li>Shorten 4 for an open centre.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Shorten stops at 10 here, against 15 for the other polygon objects.</li>
+</ul>
+<p><em>Not run:</em> Break apart in the app (read from the code and the old page).</p>
 </body>
 </html>

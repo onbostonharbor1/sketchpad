@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Radiate</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Radiate</h1>
+<h2>What it draws</h2>
+<p>A fan of lines from one point to evenly spaced points on a segment. The segment is the base; the point is the radial point. One line goes to each division of the base, plus one to its end.</p>
+<h2>Handles</h2>
+<p>Four handles: the <strong>radial point</strong> (where the lines meet), the <strong>start</strong> and <strong>end</strong> of the base, and a <strong>midpoint</strong> on the base that moves the base whole. Dragging any one changes the fan.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 20</td><td>The number of divisions of the base, so the number of lines in the fan.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the drawing.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn it.</td></tr>
+<tr><td>Color</td><td>default #0044cc</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The base is one arm named <strong>base</strong>, with Steps + 1 nails. Weld the base to another layer's line and the fan follows.</p>
+<h2>Worked examples</h2>
+<p>Steps 20, the radial point above the middle of the base: a symmetrical fan. Drag the radial point to one side for a lopsided one.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Put the radial point on the base line itself: the lines collapse into a flat sheaf.</li>
+<li>Bring the radial point close to the base and then far: see how the fan flattens.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>The radial point itself has no nails; only the base has.</li>
+</ul>
+</body>
+</html>

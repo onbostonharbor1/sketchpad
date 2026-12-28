@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Regular Polygon</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Regular Polygon</h1>
+<h2>What it draws</h2>
+<p>A regular polygon of Nodes sides with curve stitching from each corner: along each side the stitches link the two sides that meet at a corner, which draws a soft curve in each corner. The curves together make a flower inside the polygon.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre.</p>
+<h2>Controls</h2>
+<p>Every object has a <strong>Standard</strong> tab with the same controls. They act on the whole drawing and are not part of the object's own shape.</p><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 20</td><td>Stitches along each side.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600 pixels</td><td>Slide the whole drawing across or up and down.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize the whole drawing about its middle. 100 is its own size.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn the whole drawing.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>The colour of the stitch lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>How thick the lines are drawn.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Radius</td><td>10 to 400, step 5</td><td>The size of the shape, centre to corner.</td></tr>
+<tr><td>Nodes</td><td>3 to 16</td><td>How many corners.</td></tr>
+<tr><td>Width, Height</td><td>0.5 to 2, step 0.1</td><td>Stretch the shape across or up and down. 1 is regular.</td></tr>
+<tr><td>Shorten</td><td>0 to 15</td><td>Leaves this many stitches off the end of each set, so the curves stop short of the corners.</td></tr>
+</table><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Rigid slide</td><td>tick box</td><td>With Break apart, ticked: every wedge moves by the same amount.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The sides are named <strong>side0, side1 ...</strong> and carry nails (Steps + 1 each). Each stitched line carries nails, Steps + 1 on each.  Click a nail for a green point; right-click where its line meets another layer's line to weld. The Break apart item in the figure's caption menu draws the wedges apart (Rigid slide keeps them moving together).</p></p>
+<h2>Worked examples</h2>
+<p>Nodes 5, Radius 300, Steps 20: a pentagon with a curve in each corner. Nodes 8, Steps 30 gives a rounded octagon with a ring of curves.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Rotate 36 on a pentagon turns it to point down.</li>
+<li>Width 1.5 stretches it into an oblong.</li>
+<li>Compare it with Corner and Touch.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Nodes runs 3 to 16.</li>
+<li>Break apart uses one wedge per corner.</li>
+</ul>
+<p><em>Not run:</em> the picture in the running app; ranges are from the app.</p>
+</body>
+</html>

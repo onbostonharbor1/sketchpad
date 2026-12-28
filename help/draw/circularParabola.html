@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Circular Parabola</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Circular Parabola</h1>
+<h2>What it draws</h2>
+<p>A centre with Nodes spokes running out to points on a circle. Each spoke is stitched to the arc of the circle beside it, so the stitch lines make a ring of curves that look like parabolas bent round a circle, with a flower-like outline.</p>
+<h2>Handles</h2>
+<p>One red handle, the centre. Dragging it moves the whole figure.</p>
+<h2>Controls</h2>
+<p>Every object has a <strong>Standard</strong> tab with the same controls. They act on the whole drawing and are not part of the object's own shape.</p><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 20</td><td>How many stitches there are along each spoke and each arc. More steps make the curves smoother and the template bigger.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600 pixels</td><td>Slide the whole drawing across or up and down.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize the whole drawing about its middle. 100 is its own size.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn the whole drawing.</td></tr>
+<tr><td>Color</td><td>colour box</td><td>The colour of the stitch lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>How thick the lines are drawn.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Radius</td><td>10 to 400, step 5, default 150</td><td>The size of the circle.</td></tr>
+<tr><td>Nodes</td><td>3 to 16, default 5</td><td>How many spokes and arcs.</td></tr>
+<tr><td>Width, Height</td><td>0.5 to 2</td><td>Stretch across or up and down.</td></tr>
+<tr><td>Shorten</td><td>0 to 15</td><td>Stitches left off the end of each spoke.</td></tr>
+<tr><td>Rigid slide</td><td>tick box</td><td>Used with Break apart: ticked, a slide moves every wedge by the same amount.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>Two kinds of lines carry nails: the spokes (named spoke0, spoke1, ...) and the rim (the ring of the circle, with Nodes &times; Steps nails). Each stitched line carries nails, Steps + 1 on each.  Click a nail for a green point; right-click where its line meets another layer's line to weld. The Break apart item in the figure's caption menu draws the wedges apart (Rigid slide keeps them moving together).</p>
+<h2>Worked examples</h2>
+<p>Nodes 5, Steps 20, Radius 150: a five-lobed flower. Raise Steps to 40 for a smooth edge; lower Nodes to 3 for a three-sided figure.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Nodes 8 with Shorten 3: the centre opens out.</li>
+<li>Width 1.5, Height 0.8: an ellipse version.</li>
+<li>Break apart, then slide the wedges to get a loose petal arrangement.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Nodes 16 and Steps 400 put 6,400 nails on the rim.</li>
+<li>Break apart has no effect on how the object is saved or printed other than moving the wedges.</li>
+</ul>
+<p><em>Not run:</em> the object's own handle and Break apart behaviour from the code only; the control ranges were read from the running app.</p>
+</body>
+</html>

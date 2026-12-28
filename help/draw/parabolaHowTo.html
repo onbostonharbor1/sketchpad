@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parabola (how to use)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Parabola (how to use)</h1>
+<h2>What it draws</h2>
+<p>Two straight lines that meet at a corner, with stitches joining points on one to points on the other. The envelope of the stitches is a parabola. It is the basic curve stitch.</p><p>This page tells you how to use the object. The page <a href="/help/draw/parabola.html">Parabola: analysis</a> explains how the code works.</p>
+<h2>Handles</h2>
+<p>Six handles: the two ends of each line (four) and a middle handle on each line that moves that line. The two lines start with a common corner. Drag an end to change that line's length and direction, a middle handle to move the whole line.</p>
+<h2>Controls</h2>
+<h3>Standard tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>3 to 400, default 20</td><td>The number of pieces each line is cut into, so the number of stitches.</td></tr>
+<tr><td>Move X, Move Y</td><td>-600 to 600</td><td>Slide the whole drawing.</td></tr>
+<tr><td>Scale (%)</td><td>10 to 400</td><td>Resize it.</td></tr>
+<tr><td>Rotate</td><td>degrees</td><td>Turn it.</td></tr>
+<tr><td>Color</td><td>default green</td><td>Line colour.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3</td><td>Thickness.</td></tr>
+</table><h3>Shape tab</h3><table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Truncate</td><td>0 to 20</td><td>Stitches left off one end of the first line, the end away from the corner.</td></tr>
+<tr><td>Shorten</td><td>0 to 20</td><td>Stitches left off the other end.</td></tr>
+</table>
+<h2>In Figures</h2>
+<p>The two lines are named <strong>arm1</strong> and <strong>arm2</strong>, each with Steps + 1 nails (arm1 trimmed by Truncate and Shorten). Weld the corner of two layers' arms to join several parabolas into a pattern.</p>
+<h2>Worked examples</h2>
+<p>Steps 20, no trim: the classic parabola of a right-angle corner. Drag the end of one line outward so the arms are of unequal length: the stitches then spread along the longer one.</p>
+<h2>Things worth trying</h2>
+<ul>
+<li>Swing one line to a sharp angle.</li>
+<li>Truncate 5, Shorten 5: a parabola with its tips cut off.</li>
+<li>Insert two Parabolas and weld them corner to corner.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Steps 3 is the fewest stitches.</li>
+<li>Truncate and Shorten cannot cut an arm to less than two points.</li>
+</ul>
+</body>
+</html>
