@@ -93,28 +93,6 @@ export function renderCategories(targetId, descriptor, recentList = null) {
   // Create outer wrapper
   const outer = declaredElement("categories", container);   // declared in index.html (S14)
 
-  // ------------------------------------------------------------
-  // Filter box (Build 503): typing hides the items, and then the
-  // frames, whose category and name do not hold the typed words. The
-  // items and their words are noted here as the cards are built
-  // (filterEntries), so the filter never reads the page back.
-  // ------------------------------------------------------------
-  const filterEntries = [];        // one per frame: { frame, items: [{ element, words }] }
-  const filterBox = document.createElement("input");
-  filterBox.type = "search";
-  filterBox.className = "category-filter";
-  filterBox.placeholder = "Filter categories and items";
-  filterBox.setAttribute("aria-label", filterBox.placeholder);
-  // The list is known by its target and its category titles: the tab is not yet the active one while its
-  // list is built (setUI.js sets activeTab afterwards), so `where` would give a new list its predecessor's text.
-  const filterKey = targetId + ":" + descriptor.map(frameDesc => frameDesc?.title).sort().join("|");
-  filterBox.addEventListener("input", () => {
-    uiState.categoryFilters[filterKey] = filterBox.value;      // kept for the session: the list opens filtered again
-    applyFilter(filterEntries, filterBox.value);
-  });
-  outer.append(filterBox);
-
-
   // Sort categories by title (case-insensitive)
   // ------------------------------------------------------------
   const frames = descriptor.slice();
@@ -142,7 +120,7 @@ export function renderCategories(targetId, descriptor, recentList = null) {
   // "figures", "draw", "galleryScripts", "home"). Kept in the browser's storage,
   // so they last from one session to the next; an item no longer in the
   // list is left out, so a removed or archived item cannot be opened from
-  // here. The filter box does not touch them.
+  // here.
   // ------------------------------------------------------------
   const recentKey  = "sketchpad.recent." + recentList;
   const keepRecent = targetId === "text" && !!recentList;
@@ -185,8 +163,6 @@ export function renderCategories(targetId, descriptor, recentList = null) {
 
     const { frame, content } =
       buildCategoryFrameElement(frameDesc.title, items.length);
-    const filterItems = [];          // this frame's items, for the filter box
-    filterEntries.push({ frame, items: filterItems });
 
     // ----------------------------------------------------------
     // Sort items by name (case-insensitive)
@@ -243,8 +219,6 @@ export function renderCategories(targetId, descriptor, recentList = null) {
         const cell = uiState.thumbnails.size + 6;
         content.style.maxHeight = (CARD_ROWS() * cell + (CARD_ROWS() - 1) * 6 + 12) + "px";
       }
-      filterItems.push({ element: itemEl, words: ((frameDesc.title || "") + " " + itemDesc.name).toLowerCase() });
-
       content.appendChild(itemEl);
     });
 
@@ -253,9 +227,6 @@ export function renderCategories(targetId, descriptor, recentList = null) {
     keepScroll(content, "cards:" + where + ":" + (frameDesc.title || ""));
   });
   refreshBadges();
-  // The filter text left in this list's box comes back, and the frames are filtered by it.
-  filterBox.value = uiState.categoryFilters[filterKey] || "";
-  if (filterBox.value) applyFilter(filterEntries, filterBox.value);
   // The page of cards keeps its place too.
   keepScroll(document.scrollingElement, "cardsPage:" + where);
 } // end renderCategories
@@ -304,21 +275,6 @@ function renderRecent(area, recentItems, showPictures, openItem) {
   area.append(heading, cards);
   showElement(document.getElementById("action"), true, "flex");   // Figures hides the column on its Categories subtab
 } // end renderRecent
-
-
-/* applyFilter: shows the items whose category and name hold the typed words, and the frames that keep any. */
-function applyFilter(filterEntries, typed) {
-  const wanted = typed.trim().toLowerCase();
-  for (const entry of filterEntries) {
-    let shownItems = 0;
-    for (const item of entry.items) {
-      const match = item.words.includes(wanted);
-      showElement(item.element, match, "flex");
-      if (match) shownItems++;
-    }
-    showElement(entry.frame, shownItems > 0, "flex");
-  }
-} // end applyFilter
 
 
 /* itemId: an item's lasting id, for Recent: its badge key (its file), else its category and name. */

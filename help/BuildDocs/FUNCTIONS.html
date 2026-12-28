@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1386 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1385 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:593</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -53,7 +53,6 @@
 <tr><td><code>appendWedges</code></td><td>ui/figures/figureWedges.js:89</td><td>adds the wedge layers on top of the drawing order, all within the caller's one undo step.</td></tr>
 <tr><td><code>applyChainSteps</code></td><td>ui/figures/figureChain.js:118</td><td>sets every layer connected to start to start's Steps now, redraws, and lets the welds follow.</td></tr>
 <tr><td><code>applyEditManifest</code></td><td>ui/editManifestDialog.js:300</td><td>sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</td></tr>
-<tr><td><code>applyFilter</code></td><td>ui/categories.js:310</td><td>shows the items whose category and name hold the typed words, and the frames that keep any.</td></tr>
 <tr><td><code>applyFrameSlide</code></td><td>ui/figures/figureFrameSlide.js:100</td><td>After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t...</td></tr>
 <tr><td><code>applyMacro</code></td><td>ui/controls/builders/conventions.js:111</td><td>lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</td></tr>
 <tr><td><code>applyMap</code></td><td>draw/drawTransform.js:271</td><td>a canvas point through a map.</td></tr>
@@ -117,11 +116,11 @@
 <tr><td><code>bringWithinLayer</code></td><td>ui/figures/figureWeldMove.js:913</td><td>puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).</td></tr>
 <tr><td><code>buildAllToAllPairs</code></td><td>draw/drawLinkedCircles.js:31</td><td>every pair of circle numbers once, for the all-to-all link style.</td></tr>
 <tr><td><code>buildCanvasThumbnailBase64</code></td><td>ui/thumbnails.js:67</td><td>Crops excess whitespace and scales the result to fit within w x h while MAINTAINING ASPECT RATIO.</td></tr>
-<tr><td><code>buildCard</code></td><td>ui/categories.js:270</td><td>one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</td></tr>
-<tr><td><code>buildCategoryDescriptor</code></td><td>ui/categories.js:391</td><td>Helper function to build a category descriptor array from a grouped data structure.</td></tr>
-<tr><td><code>buildCategoryFrame</code></td><td>ui/categories.js:565</td><td>Utility: create outer #categories wrapper manually.</td></tr>
-<tr><td><code>buildCategoryFrameElement</code></td><td>ui/categories.js:449</td><td>&lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</td></tr>
-<tr><td><code>buildCategoryItemElement</code></td><td>ui/categories.js:481</td><td>&lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</td></tr>
+<tr><td><code>buildCard</code></td><td>ui/categories.js:241</td><td>one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</td></tr>
+<tr><td><code>buildCategoryDescriptor</code></td><td>ui/categories.js:347</td><td>Helper function to build a category descriptor array from a grouped data structure.</td></tr>
+<tr><td><code>buildCategoryFrame</code></td><td>ui/categories.js:521</td><td>Utility: create outer #categories wrapper manually.</td></tr>
+<tr><td><code>buildCategoryFrameElement</code></td><td>ui/categories.js:405</td><td>&lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</td></tr>
+<tr><td><code>buildCategoryItemElement</code></td><td>ui/categories.js:437</td><td>&lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</td></tr>
 <tr><td><code>buildCirclePairs</code></td><td>draw/drawLinkedCircles.js:45</td><td>which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all.</td></tr>
 <tr><td><code>buildControls</code></td><td>ui/draw/drawStep.js:132</td><td>the stepping controls, appended to #buttonExtras.</td></tr>
 <tr><td><code>buildControlsIfPresent</code></td><td>ui/scriptRunner.js:272</td><td>builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.</td></tr>
@@ -205,7 +204,7 @@
 <tr><td><code>clearBarOnNextPress</code></td><td>ui/notice.js:46</td><td>news goes at the next mouse press or key press.</td></tr>
 <tr><td><code>clearCanvas</code></td><td>ui/draw/drawRunner.js:151</td><td>wipes the shared canvas.</td></tr>
 <tr><td><code>clearCanvas</code></td><td>ui/scriptRedraw.js:40</td><td>the whole canvas painted white, as a first run finds it, whatever transform is set.</td></tr>
-<tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:550</td><td>Utility: clear a category region entirely.</td></tr>
+<tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:506</td><td>Utility: clear a category region entirely.</td></tr>
 <tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:48</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
 <tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:278</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearGalleryCaption</code></td><td>ui/gallery/galleryNav.js:186</td><td>empties the caption bar.</td></tr>
@@ -631,7 +630,7 @@
 <tr><td><code>isSkippableDir</code></td><td>node/generateHelpManifest.mjs:57</td><td>folders never scanned (node_modules, .git).</td></tr>
 <tr><td><code>isTemplate</code></td><td>ui/figures/figureTemplates.js:195</td><td>true for a template object.</td></tr>
 <tr><td><code>isTemplateLayer</code></td><td>ui/figures/figureModel.js:250</td><td>recognise template roles independently of the layer's visibility.</td></tr>
-<tr><td><code>itemId</code></td><td>ui/categories.js:325</td><td>an item's lasting id, for Recent: its badge key (its file), else its category and name.</td></tr>
+<tr><td><code>itemId</code></td><td>ui/categories.js:281</td><td>an item's lasting id, for Recent: its badge key (its file), else its category and name.</td></tr>
 <tr><td><code>itemOfLine</code></td><td>ui/openErrors.js:47</td><td>the item recorded in an error-log line ("; item draw:cycloid" inside the bracket at its end), or null.</td></tr>
 <tr><td><code>itemsOf</code></td><td>node/libraryIndex.mjs:84</td><td>the items of one category folder, as list entries.</td></tr>
 <tr><td><code>jittered</code></td><td>draw/shapers.js:472</td><td>move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</td></tr>
@@ -791,7 +790,7 @@
 <tr><td><code>noteBounds</code></td><td>draw/drawTransform.js:419</td><td>include pt in drawState.bounds (object space), if the caller has asked for bounds by setting drawState.bounds.</td></tr>
 <tr><td><code>noteFan</code></td><td>draw/drawUtilities.js:297</td><td>while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).</td></tr>
 <tr><td><code>noteOpenError</code></td><td>ui/openErrors.js:62</td><td>a new error reported on the page.</td></tr>
-<tr><td><code>noteRecent</code></td><td>ui/categories.js:342</td><td>puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</td></tr>
+<tr><td><code>noteRecent</code></td><td>ui/categories.js:298</td><td>puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</td></tr>
 <tr><td><code>noteScript</code></td><td>ui/scriptRedraw.js:27</td><td>the runner says this scriptInfo belongs to a script.</td></tr>
 <tr><td><code>noteScriptDefaults</code></td><td>ui/scriptUndo.js:102</td><td>copies the params (and _state, if any) as the script declared them.</td></tr>
 <tr><td><code>numberInput</code></td><td>ui/controls/widgets/numberWidget.js:22</td><td>a number box with the control's (or a slider's) min, max and step, used by Number controls and by typing a slider's value (rangeWidget.js).</td></tr>
@@ -909,7 +908,7 @@
 <tr><td><code>readManifestProblems</code></td><td>ui/errorChecklist.js:138</td><td>the problems in the newest manifest check log (manifestMaintenance_*.txt, written by Rebuild &amp; Validate and at start-up); none without the Node service or a ...</td></tr>
 <tr><td><code>readNotesBody</code></td><td>ui/home/homeNotes.js:30</td><td>the inner HTML of the notes page's body, or null if the file cannot be read.</td></tr>
 <tr><td><code>readOpenErrors</code></td><td>ui/errorChecklist.js:113</td><td>the errors not yet ticked.</td></tr>
-<tr><td><code>readRecent</code></td><td>ui/categories.js:331</td><td>the ids kept for a list, newest first; none when nothing is kept or storage is off.</td></tr>
+<tr><td><code>readRecent</code></td><td>ui/categories.js:287</td><td>the ids kept for a list, newest first; none when nothing is kept or storage is off.</td></tr>
 <tr><td><code>readRows</code></td><td>node/makeHelpTips.mjs:20</td><td>the table rows of docs/FUNCTIONS.html as { name, where, what }.</td></tr>
 <tr><td><code>readScriptHistoryVersion</code></td><td>node/scriptHistoryRequests.mjs:119</td><td>TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text }</td></tr>
 <tr><td><code>readSecondaryObject</code></td><td>node/secondaryRequests.mjs:288</td><td>TASK: readSecondaryObject</td></tr>
@@ -973,7 +972,7 @@
 <tr><td><code>renderParameterControls</code></td><td>ui/controls/rendering/renderer.js:28</td><td>builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).</td></tr>
 <tr><td><code>renderPattern</code></td><td>draw/drawEllipse.js:28</td><td>INTERNAL EXECUTION ENGINE Consolidated logic for drawing patterns within a set of nodes.</td></tr>
 <tr><td><code>renderPatternThumbGrid</code></td><td>ui/patterns/patternsDisplay.js:37</td><td>the pictures of one Patterns category.</td></tr>
-<tr><td><code>renderRecent</code></td><td>ui/categories.js:297</td><td>the Recent heading and the cards of the items, in the left column (area is #recent).</td></tr>
+<tr><td><code>renderRecent</code></td><td>ui/categories.js:268</td><td>the Recent heading and the cards of the items, in the left column (area is #recent).</td></tr>
 <tr><td><code>renderSubtabs</code></td><td>ui/figures/figuresNav.js:109</td><td>Rebuilds the whole bar from uiState.figures.tabs.</td></tr>
 <tr><td><code>renderTarget</code></td><td>ui/thumbnailMaker.js:218</td><td>Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</td></tr>
 <tr><td><code>renderTemplateGuides</code></td><td>ui/draw/drawRunner.js:106</td><td>Renders the dashed templateing for the active drawing's primary arm.</td></tr>
@@ -1068,7 +1067,7 @@
 <tr><td><code>sendJson</code></td><td>node/sketchpadServer.mjs:316</td><td>DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.</td></tr>
 <tr><td><code>sendSave</code></td><td>ui/figures/figuresSave.js:179</td><td>writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.</td></tr>
 <tr><td><code>setAccordionControl</code></td><td>ui/controls/widgets/accordionWidget.js:17</td><td>an accordion (sections that open and close) holding buttons or items, for one control.</td></tr>
-<tr><td><code>setActiveItem</code></td><td>ui/categories.js:417</td><td>Marks the clicked item as active within the rendered frame.</td></tr>
+<tr><td><code>setActiveItem</code></td><td>ui/categories.js:373</td><td>Marks the clicked item as active within the rendered frame.</td></tr>
 <tr><td><code>setActiveTab</code></td><td>ui/setUI.js:59</td><td>Helpers</td></tr>
 <tr><td><code>setApart</code></td><td>draw/drawWedges.js:87</td><td>on, the object is drawn as its wedges, each with one handle on its bisector (handle 0 stays the centre).</td></tr>
 <tr><td><code>setButtonControl</code></td><td>ui/controls/widgets/buttonWidget.js:9</td><td>Resolve the action function (fail-fast)</td></tr>

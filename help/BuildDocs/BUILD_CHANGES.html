@@ -9,6 +9,11 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-28 · v1.1 · Build 631</h2>
+<ul>
+<li>Item 216: Utilities &gt; Tools &gt; Check Missing Images has a <strong>Make missing pictures</strong> button, shown only when something is missing. It makes just the missing pictures (<code>regenerateThumbnails</code> with its <code>onlyTargets</code> argument), reports how many were made, which were skipped (animated scripts get no picture, and the report says so) and which failed with the message, then checks again so what is still missing is listed. The file header no longer points to Regenerate thumbnails as the only way.</li>
+<li>Item 217: the filter box above the category lists is removed, with <code>applyFilter</code>, the filter entries, <code>uiState.categoryFilters</code> and the <code>.category-filter</code> styles. The Recent list is unchanged. CLAUDE.md no longer describes the box.</li>
+</ul>
 <h2>2026-12-28 · v1.1 · Build 630</h2>
 <ul>
 <li>Tests brought up to date with the code: the figures and template they open are now their own fixtures (<code>tests/stages/savedFixtures.mjs</code>); checks for Draw undo, the old Help overlay, single-curve objects and pre-wedge Break apart were updated. The Pursuit break apart checks are removed (Barry; Pursuit work is later in this release). A changed picture in <code>test:tabs</code> is printed, not failed.</li>

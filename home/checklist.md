@@ -25,6 +25,11 @@
 - [ ] **Single-curve objects and Old Inner Star removed**: Draw has no Curves category, and Curve Stitch has no Old Inner Star. Curve Chooser (Parametrics) still offers every curve. Figures > Insert... has no Curves group; the Figures list no longer has the test2 category; no error bar at start-up. (B631)
 - [ ] **Curve Chooser moved; two new Curve Stitch objects**: Draw > Parametrics lists Curve Chooser (it no longer sits in Curves). Draw > Curve Stitch has Regular Polygon Corner and Regular Polygon Touch; both draw, with a Steps slider, and have no Break apart. The old single-curve objects are gone (see B631). (B630)
 
+## Changes to check: 28 December
+
+- [ ] **Check Missing Images: Make missing pictures button**: Utilities > Tools > Check Missing Images. When pictures are missing, a Make missing pictures button stands under the list. Press it: only those pictures are made, then the page says how many were made, which scripts were skipped because they animate (not errors) and which failed, and lists what is still missing. With nothing missing there is no button. (W216)
+- [ ] **No filter box above the category lists**: Home, Draw, Patterns, Figures > Categories, Gallery and Utilities lists have no search box above the frames. Recent still shows under Commands. (W217)
+
 ## Changes to check: 25 December cleanup
 
 
