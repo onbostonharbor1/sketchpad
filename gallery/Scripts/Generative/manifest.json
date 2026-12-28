@@ -144,5 +144,17 @@
     "path": "flowFieldStitch.js",
     "title": "Flow Field (string between lines)",
     "status": "new"
+  },
+  {
+    "filename": "meshSketch",
+    "path": "meshSketch.js",
+    "title": "Mesh Sketch",
+    "status": "new"
+  },
+  {
+    "filename": "differentialMesh",
+    "path": "differentialMesh.js",
+    "title": "Differential Mesh",
+    "status": "new"
   }
 ]
