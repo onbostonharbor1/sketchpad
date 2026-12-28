@@ -23,9 +23,22 @@
    from a seeded random-number routine, so a seed always gives the same
    picture. The script Voronoi Stitch shares that file.
 
+   THE SITES ARE HANDLES (27 December, Barry)
+   ------------------------------------------
+   Each site is a red handle, one entry of params.points, as in Joined
+   Parabolas (M x N) (gallery/Scripts/Curve Stitch/manyRowsColumns.js). Drag
+   one and every cell round it changes at once: the cells are made again from
+   the sites on every move (about 200 sites is quick enough, per
+   draw/voronoiCells.js). Seed and Evenness only give the starting layout:
+   change either and the sites are laid out again, giving up any drags. Sites
+   adds handles (at the places the starting layout for that count has them) or
+   takes the last ones away, and keeps the drags of the rest. Which layout the
+   handles came from (madeFor) is kept in params too, because the app's Undo
+   keeps copies of params and only of params.
+
    CONTROLS
    --------
-     Sites, Seed, Evenness        where the cells are
+     Sites, Seed, Evenness        where the cells start (the handles are where they are now)
      Depth, Rotate start,
      Rotate step, Scale factor    the nested copies inside each cell
      Line width, Color,
@@ -41,17 +54,18 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, displayPoint } from "/draw/drawUtilities.js";
-import { cellCentre, evenCells } from "/draw/voronoiCells.js";
+import { armInteractor } from "/ui/interactor.js";          // puts the red drag handles on a list of points
+import { cellCentre, evenCells, voronoiCells } from "/draw/voronoiCells.js";
 
 
 /* ------------------------------------------------------------
-   makeCells(settings)
-   The sites and their cells: the sites scattered by the seed, then moved
-   to their cells' centres Evenness times (Lloyd's method).
+   startingSites(settings, count)
+   The sites a layout starts from: count of them, scattered by the seed and
+   moved to their cells' centres Evenness times (Lloyd's method).
 ------------------------------------------------------------ */
-function makeCells(settings) {
-  return evenCells(settings.numSites, settings.seed, settings.evenness, ctx.canvas.width, ctx.canvas.height);
-} // end makeCells
+function startingSites(settings, count) {
+  return evenCells(count, settings.seed, settings.evenness, ctx.canvas.width, ctx.canvas.height).sites;
+} // end startingSites
 
 
 /* ------------------------------------------------------------
@@ -97,19 +111,21 @@ function spiralizeCell(cell, settings) {
 
 /* ------------------------------------------------------------
    init()
-   A cold start: the settings from params, then the cells.
+   A cold start: the settings from params, then the sites and cells.
 ------------------------------------------------------------ */
 function init() {
-  scriptInfo.elements = { settings: null, sites: [], cells: [], madeFor: "" };
+  scriptInfo.elements = { settings: null, sites: [], cells: [] };
   update(scriptInfo.params);
 } // end init
 
 
 /* ------------------------------------------------------------
    update(params)
-   The settings as numbers. The cells are made again only when Sites, Seed
-   or Evenness (or the canvas size) has changed: the other sliders only
-   change how they are drawn.
+   The settings as numbers. The handles are laid out afresh only when Seed,
+   Evenness or the canvas size has changed (params.madeFor says which layout
+   they came from); when only Sites has changed, handles are added or taken
+   away and the rest keep where they were dragged to. The cells are made again
+   from the handles every time, since a drag moves them.
 ------------------------------------------------------------ */
 function update(params) {
   const elements = scriptInfo.elements;
@@ -131,13 +147,27 @@ function update(params) {
   };
   elements.settings = settings;
 
-  const madeFor = [settings.numSites, settings.seed, settings.evenness, ctx.canvas.width, ctx.canvas.height].join(",");
-  if (madeFor !== elements.madeFor) {
-    const { sites, cells } = makeCells(settings);
-    elements.sites = sites;
-    elements.cells = cells;
-    elements.madeFor = madeFor;
+  const handles = params.points;
+  const layout = [settings.seed, settings.evenness, ctx.canvas.width, ctx.canvas.height].join(",");
+  let newHandles = false;
+  if (params.madeFor !== layout) {
+    handles.length = 0;
+    handles.push(...startingSites(settings, settings.numSites));
+    params.madeFor = layout;
+    newHandles = true;
+  } else if (handles.length !== settings.numSites) {
+    if (handles.length > settings.numSites) {
+      handles.length = settings.numSites;
+    } else {
+      const start = startingSites(settings, settings.numSites);
+      for (let i = handles.length; i < settings.numSites; i++) handles.push(start[i]);
+    }
+    newHandles = true;
   }
+  if (newHandles) armInteractor(scriptInfo);      // a different list of points, so different handles
+
+  elements.sites = handles;
+  elements.cells = voronoiCells(handles, ctx.canvas.width, ctx.canvas.height);
 } // end update
 
 
@@ -177,11 +207,12 @@ function draw() {
 ------------------------------------------------------------ */
 export const scriptInfo = {
   title: "Spiralize Voronoi",
+  interactive: true,                 // true: show the drag handles (the sites, params.points)
 
   help: {
-    numSites: "How many cells the canvas is cut into.",
-    seed: "Picks a different random scatter. The same number always gives the same picture.",
-    evenness: "0 is a plain random scatter; higher makes the cells more alike in size.",
+    numSites: "How many cells the canvas is cut into. Each site is a red handle: drag one and its cells change. More sites add handles, fewer take the last ones away, and the others stay where you dragged them.",
+    seed: "Picks a different random scatter. The same number always gives the same picture. A new seed lays the sites out again, giving up any dragging.",
+    evenness: "0 is a plain random scatter; higher makes the cells more alike in size. A new value lays the sites out again, giving up any dragging.",
     depth: "How many shrinking copies are drawn inside each cell.",
     r: "Degrees of turn from one copy to the next, to start with.",
     s: "Extra turn added with each new copy, so the twist gets faster or slower going inward.",
@@ -222,7 +253,9 @@ export const scriptInfo = {
     showCellOutlines: false,
     outlineStroke: "#999999",
     outlineWidth: 0.5,
-    showSites: false
+    showSites: false,
+    points: [],            // the sites, one red handle each; filled by update
+    madeFor: null          // which Seed, Evenness and canvas size the handles were laid out for
   }, // end params
 
   elements: null,

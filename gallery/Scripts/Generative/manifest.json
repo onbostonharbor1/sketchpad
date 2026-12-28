@@ -60,5 +60,59 @@
     "path": "voronoiV2.js",
     "title": "voronoiV2.js",
     "status": "new"
+  },
+  {
+    "filename": "turtletoyFlock",
+    "path": "turtletoyFlock.js",
+    "title": "Turtletoy: Flock",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyTesserActions",
+    "path": "turtletoyTesserActions.js",
+    "title": "Turtletoy: TesserActions",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyThird",
+    "path": "turtletoyThird.js",
+    "title": "Turtletoy: 3 (blub42)",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyPlotter2",
+    "path": "turtletoyPlotter2.js",
+    "title": "Turtletoy: Plotter2",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyGraforth",
+    "path": "turtletoyGraforth.js",
+    "title": "Turtletoy: Adolescence with GraFORTH",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyHelicoid",
+    "path": "turtletoyHelicoid.js",
+    "title": "Turtletoy: Hyperbolic Helicoid",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyPlueckerConoid",
+    "path": "turtletoyPlueckerConoid.js",
+    "title": "Turtletoy: Pluecker's Conoid",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyFisheyeSquares",
+    "path": "turtletoyFisheyeSquares.js",
+    "title": "Turtletoy: Fisheye Squares",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyPhyllotacticSpiral",
+    "path": "turtletoyPhyllotacticSpiral.js",
+    "title": "Turtletoy: Phyllotactic Spiral",
+    "status": "new"
   }
 ]
