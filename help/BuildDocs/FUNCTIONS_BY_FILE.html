@@ -35,6 +35,20 @@
 <li><code>hasBreakApart</code> (line 69): check for a registered piece builder without computing any pieces.</li>
 <li><code>breakApartPieces</code> (line 74): dispatch to the registered piece builder when the object supports breakup.</li>
 </ul>
+<h2>draw/cells.js</h2>
+<ul>
+<li><code>placeAt</code> (line 74): the point of the curve at a place (a segment number plus how far along it).</li>
+<li><code>tangentAt</code> (line 85): which way the curve is heading at a place: the direction of the segment the place is on.</li>
+<li><code>clusterCrossings</code> (line 96): the crossings that lie within distance of each other, gathered into one place each: a list of { x, y, places: [places along the curve, one for each pass] }, ...</li>
+<li><code>chordAngle</code> (line 133): the direction from the crossing to a point a quarter of the way along an arc, going from one end of it.</li>
+<li><code>turnBetween</code> (line 143): the angle from direction one to direction two, in -pi up to pi.</li>
+<li><code>byAngle</code> (line 153): the edges leaving one crossing, put in order of angle (counter-clockwise on a page with y up).</li>
+<li><code>arcsOf</code> (line 183): the arcs and their two directed edges, and the edges leaving each crossing in order of angle.</li>
+<li><code>walkFaces</code> (line 210): every face of the drawing, as a list of edge numbers in order round it.</li>
+<li><code>insidePoint</code> (line 235): a point inside a polygon (a list of points): the middle of the first stretch of a horizontal line through it that lies inside.</li>
+<li><code>parityOf</code> (line 255): how many times a line from a point, going right to infinity, crosses the closed curve: 0 or 1 for even or odd.</li>
+<li><code>cells</code> (line 268): the cells of one closed curve (see the header).</li>
+</ul>
 <h2>draw/centre.js</h2>
 <ul>
 <li><code>hasCentre</code> (line 17): identify registry objects with a known centre convention.</li>
@@ -1479,8 +1493,8 @@
 <h2>ui/gallery/galleryActions.js</h2>
 <ul>
 <li><code>editGalleryManifestItem</code> (line 28): opens Edit Manifest for the item shown (title, status).</li>
-<li><code>archiveGalleryItem</code> (line 59): archives or deletes the item shown, as asked.</li>
-<li><code>refreshGalleryFromManifestEdit</code> (line 102): forgets the Gallery and Home lists and reads them again, after an edit.</li>
+<li><code>archiveGalleryItem</code> (line 61): archives or deletes the item shown, as asked, and shows the next one.</li>
+<li><code>refreshGalleryFromManifestEdit</code> (line 105): forgets the Gallery and Home lists and reads them again, after an edit.</li>
 </ul>
 <h2>ui/gallery/galleryCommands.js</h2>
 <ul>

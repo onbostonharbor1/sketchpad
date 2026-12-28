@@ -55,11 +55,19 @@ export async function editGalleryManifestItem(info) {
 /* ============================================================
    archiveGalleryItem(info)
    ============================================================ */
-/* archiveGalleryItem: archives or deletes the item shown, as asked. */
+/* archiveGalleryItem: archives or deletes the item shown, as asked, and shows the next one. The category's list and the
+   item's place in it are taken BEFORE archiveItem, because archiveItem rebuilds every manifest and empties the app's lists
+   (rebuildAllManifests), and the next item is worked out from the list as it was. */
 export async function archiveGalleryItem(info) {
 
   const choice = await askArchiveOrDelete({ name: info.title || info.filename });
   if (!choice) return;
+
+  const { getGalleryCache } = await import("/ui/gallery/gallery.js");
+  const cache        = getGalleryCache();
+  const list         = cache?.[info.domain]?.[info.category];
+  const countBefore  = list ? list.length : 0;
+  const currentIndex = uiState.gallery.saved.index;
 
   const { archiveItem } = await import("/ui/archiveItem.js");
 
@@ -69,21 +77,16 @@ export async function archiveGalleryItem(info) {
   });
 
   if (result?.status === "ok") {
-    const { getGalleryCache } = await import("/ui/gallery/gallery.js");
-    const cache = getGalleryCache();
-    const list  = cache?.[info.domain]?.[info.category];
-
-    if (list && list.length > 1) {
-      const currentIndex = uiState.gallery.saved.index;
-      const nextIndex    = (currentIndex === list.length - 1)
-        ? currentIndex - 1
+    if (countBefore > 1) {
+      const nextIndex = (currentIndex >= countBefore - 1)
+        ? countBefore - 2
         : currentIndex;
 
       sessionStorage.setItem("sketchpad.gallery.saved", JSON.stringify({
         view:     "results",
         domain:   info.domain,
         category: info.category,
-        index:    nextIndex
+        index:    Math.max(0, nextIndex)
       }));
     } else {
       sessionStorage.removeItem("sketchpad.gallery.saved");

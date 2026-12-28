@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1387 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1398 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -68,7 +68,7 @@
 <tr><td><code>arcCurvature</code></td><td>draw/drawEllipse.js:269</td><td>the points of a circular arc from pt1 to pt2 whose bend is set by curve (a thousandth-scale number, 0 for a straight line); numPoints samples it.</td></tr>
 <tr><td><code>archiveActiveSecondaryObject</code></td><td>ui/draw/drawActions.js:253</td><td>moves the open saved-settings object to its archive folder, after asking.</td></tr>
 <tr><td><code>archiveFigureTab</code></td><td>ui/figures/figuresSave.js:526</td><td>Archives or deletes the saved file, as asked (askArchiveOrDelete): archive moves it to figures/&lt;category&gt;/archive/; either way its manifest entry and thumbna...</td></tr>
-<tr><td><code>archiveGalleryItem</code></td><td>ui/gallery/galleryActions.js:59</td><td>archives or deletes the item shown, as asked.</td></tr>
+<tr><td><code>archiveGalleryItem</code></td><td>ui/gallery/galleryActions.js:61</td><td>archives or deletes the item shown, as asked, and shows the next one.</td></tr>
 <tr><td><code>archiveItem</code></td><td>node/manifestRequests.mjs:469</td><td>TASK: archiveItem  (GENERIC) Payload: {</td></tr>
 <tr><td><code>archiveItem</code></td><td>ui/archiveItem.js:31</td><td>Canonical call: await archiveItem({ payload: { manifestPath, filename, mode },   // mode: "archive" (default) or "delete"</td></tr>
 <tr><td><code>archivePatternsItem</code></td><td>ui/patterns/patternsActions.js:26</td><td>archives or deletes the pattern shown, as asked, and shows the next one.</td></tr>
@@ -77,6 +77,7 @@
 <tr><td><code>archiveUtilitiesItem</code></td><td>ui/utilities/utilitiesActions.js:54</td><td>archives or deletes the utility shown, as asked.</td></tr>
 <tr><td><code>arcPoints</code></td><td>draw/drawEllipse.js:213</td><td>PURPOSE: - Replaces the complex, multi-function legacy arc logic.</td></tr>
 <tr><td><code>arcPoints</code></td><td>draw/shapers.js:127</td><td>n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).</td></tr>
+<tr><td><code>arcsOf</code></td><td>draw/cells.js:183</td><td>the arcs and their two directed edges, and the edges leaving each crossing in order of angle.</td></tr>
 <tr><td><code>armHolds</code></td><td>ui/figures/figureWeldMove.js:220</td><td>what already holds the ends and the middle of a straight arm.</td></tr>
 <tr><td><code>armInteractor</code></td><td>ui/interactor.js:44</td><td>DRAW SIDE: Coordination Logic</td></tr>
 <tr><td><code>armOfPoints</code></td><td>draw/drawRegular.js:198</td><td>one of an object's lines (the lines Figures finds points on, S42) from an array of points: { id, points, steps, from, to }, each point copied as plain { x, y }.</td></tr>
@@ -146,6 +147,7 @@
 <tr><td><code>buildTips</code></td><td>node/makeHelpTips.mjs:32</td><td>one entry per name; { places: [{ where, what }] }.</td></tr>
 <tr><td><code>buildUtilitiesAdapter</code></td><td>ui/utilities/utilitiesNav.js:69</td><td>the description of the Utilities subtabs (Tools, Lab, Artifacts, Settings, Result) for the shared subtab builder.</td></tr>
 <tr><td><code>button</code></td><td>ui/scriptHistory.js:222</td><td>a button with text that runs onClick.</td></tr>
+<tr><td><code>byAngle</code></td><td>draw/cells.js:153</td><td>the edges leaving one crossing, put in order of angle (counter-clockwise on a page with y up).</td></tr>
 <tr><td><code>calculateTintAndShade</code></td><td>draw/color.js:3</td><td>a lighter (tint) and a darker (shade) version of a colour, percentage of the way to white and to black.</td></tr>
 <tr><td><code>canBreakApart</code></td><td>draw/drawWedges.js:79</td><td>(no comment)</td></tr>
 <tr><td><code>canBreakApart</code></td><td>ui/figures/figureBreakApart.js:39</td><td>True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).</td></tr>
@@ -163,6 +165,7 @@
 <tr><td><code>categoriesButtonHtml</code></td><td>ui/figures/figuresCommands.js:146</td><td>the button that takes a figure out of Categories or puts it back (worklist 98).</td></tr>
 <tr><td><code>categoriesOf</code></td><td>node/libraryIndex.mjs:71</td><td>the category folders of a library, in order.</td></tr>
 <tr><td><code>cellCentre</code></td><td>draw/voronoiCells.js:102</td><td>The centre of a polygon's area (its centroid), from the shoelace sums.</td></tr>
+<tr><td><code>cells</code></td><td>draw/cells.js:268</td><td>the cells of one closed curve (see the header).</td></tr>
 <tr><td><code>centreOf</code></td><td>draw/centre.js:22</td><td>find the object's centre using its registry parameter convention.</td></tr>
 <tr><td><code>centreOfLayers</code></td><td>ui/figures/figureCentroid.js:358</td><td>the centre of a set of layers in canvas pixels: the average of the layers' own centroids (each as the diamond of a single layer shows it).</td></tr>
 <tr><td><code>centreOfPoints</code></td><td>draw/shapers.js:79</td><td>the mean of the points; (0, 0) for none.</td></tr>
@@ -186,6 +189,7 @@
 <tr><td><code>checkRegistryEntry</code></td><td>ui/registryCheck.js:40</td><td>every problem with one registry object (missing name, params, init, update or draw ...), as sentences.</td></tr>
 <tr><td><code>chooseWedgeGroup</code></td><td>ui/figures/figureLayers.js:529</td><td>(item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ...</td></tr>
 <tr><td><code>chooseWidth</code></td><td>ui/controlResize.js:39</td><td>holds a width inside the limits, shows it and keeps it.</td></tr>
+<tr><td><code>chordAngle</code></td><td>draw/cells.js:133</td><td>the direction from the crossing to a point a quarter of the way along an arc, going from one end of it.</td></tr>
 <tr><td><code>chords</code></td><td>draw/connectors.js:88</td><td>within one array, point i joined to point i+skip.</td></tr>
 <tr><td><code>chosenCategory</code></td><td>ui/figures/figureSaveDialog.js:125</td><td>the category the dialog now names, trimmed: the one picked, or the one typed.</td></tr>
 <tr><td><code>chosenKinds</code></td><td>draw/drawGuides.js:51</td><td>every guide kind switched on: the saved list (an older file may hold one name, not a list) and any of the object's own guide controls that are ticked.</td></tr>
@@ -226,6 +230,7 @@
 <tr><td><code>closePairs</code></td><td>draw/shapers.js:547</td><td>every pair of points closer together than minDist, as [i, j] with i less than j.</td></tr>
 <tr><td><code>closestApproach</code></td><td>draw/intersections.js:92</td><td>how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is the distance, x and y halfway between the two closest po...</td></tr>
 <tr><td><code>closeTab</code></td><td>ui/figures/figuresNav.js:518</td><td>Throws the figure away (after asking, if it has unsaved changes), stops the mouse and key listeners when the figure is the one on screen (a background figure...</td></tr>
+<tr><td><code>clusterCrossings</code></td><td>draw/cells.js:96</td><td>the crossings that lie within distance of each other, gathered into one place each: a list of { x, y, places: [places along the curve, one for each pass] }, ...</td></tr>
 <tr><td><code>collect</code></td><td>ui/figures/figureImage.js:300</td><td>a nested template uses the same composed canvas coordinates as the nails.</td></tr>
 <tr><td><code>collectArms</code></td><td>draw/infrastructure.js:100</td><td>runs drawIt() with nothing drawn and returns the arms its builders recorded.</td></tr>
 <tr><td><code>collectRegistryEntries</code></td><td>ui/draw/drawCategories.js:50</td><td>every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }.</td></tr>
@@ -603,6 +608,7 @@
 <tr><td><code>insertTemplate</code></td><td>ui/figures/figureTemplates.js:225</td><td>choice is a value from TEMPLATE_CHOICES.</td></tr>
 <tr><td><code>inside</code></td><td>draw/shapers.js:343</td><td>only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</td></tr>
 <tr><td><code>insideBox</code></td><td>ui/figures/figurePointer.js:539</td><td>true when point p is inside the four-cornered box (corners in order round it).</td></tr>
+<tr><td><code>insidePoint</code></td><td>draw/cells.js:235</td><td>a point inside a polygon (a list of points): the middle of the first stretch of a horizontal line through it that lies inside.</td></tr>
 <tr><td><code>installCanvasView</code></td><td>ui/canvasView.js:191</td><td>wires the zoom buttons, the wheel and space-drag panning, once at start-up.</td></tr>
 <tr><td><code>installControlResize</code></td><td>ui/controlResize.js:52</td><td>reads the kept width and wires the strip's drag and double-click.</td></tr>
 <tr><td><code>inverseStarParabolas</code></td><td>draw/drawRegular.js:416</td><td>The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</td></tr>
@@ -846,6 +852,7 @@
 <tr><td><code>panelMenuContext</code></td><td>ui/draw/drawCommands.js:54</td><td>the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.</td></tr>
 <tr><td><code>para</code></td><td>ui/scriptHistory.js:215</td><td>a paragraph holding text.</td></tr>
 <tr><td><code>parametricRingArm</code></td><td>drawRegistry/parametrics/parametrics.js:12</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
+<tr><td><code>parityOf</code></td><td>draw/cells.js:255</td><td>how many times a line from a point, going right to infinity, crosses the closed curve: 0 or 1 for even or odd.</td></tr>
 <tr><td><code>parseChecklist</code></td><td>ui/home/homeChecklist.js:58</td><td>the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...</td></tr>
 <tr><td><code>parseGuide</code></td><td>ui/home/homeChecklist.js:100</td><td>the Checking guide's text as { id: { title, sections } }, one entry for each "&lt;h3&gt;ID.</td></tr>
 <tr><td><code>parseMaintenanceSummary</code></td><td>ui/errorChecklist.js:126</td><td>the problems listed at the top of a manifest check log, which starts PROBLEMS: 2 patterns/circles: "ghost.js" is listed in manifest.json but the file is missing</td></tr>
@@ -859,6 +866,7 @@
 <tr><td><code>pivotAboutCurvePoint</code></td><td>ui/figures/figureCurvePivot.js:54</td><td>the handle h of the layer has just been put at the mouse.</td></tr>
 <tr><td><code>pivotWeldedLayers</code></td><td>ui/figures/figureCurvePivot.js:112</td><td>a drag of the weld disc n, the mouse now at (mouse).</td></tr>
 <tr><td><code>pixelsPerInch</code></td><td>ui/figures/figureNailPreview.js:77</td><td>how many preview canvas pixels make an inch.</td></tr>
+<tr><td><code>placeAt</code></td><td>draw/cells.js:74</td><td>the point of the curve at a place (a segment number plus how far along it).</td></tr>
 <tr><td><code>placeInTabs</code></td><td>ui/controls/rendering/renderer.js:179</td><td>the tab buttons and a panel for each tab (Barry, 23 December).</td></tr>
 <tr><td><code>placeIsAt</code></td><td>ui/figures/figureWelds.js:342</td><td>true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.</td></tr>
 <tr><td><code>placeOf</code></td><td>ui/errorReport.js:143</td><td>The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").</td></tr>
@@ -932,7 +940,7 @@
 <tr><td><code>reflectionFileName</code></td><td>ui/helpBrowser.js:44</td><td>a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</td></tr>
 <tr><td><code>reflowNotes</code></td><td>ui/notes.js:73</td><td>Header notes are hard-wrapped for the editor.</td></tr>
 <tr><td><code>refreshBadges</code></td><td>ui/openErrors.js:88</td><td>marks every card on the page whose item has an open error (class has-badge; the error goes in its hover text).</td></tr>
-<tr><td><code>refreshGalleryFromManifestEdit</code></td><td>ui/gallery/galleryActions.js:102</td><td>forgets the Gallery and Home lists and reads them again, after an edit.</td></tr>
+<tr><td><code>refreshGalleryFromManifestEdit</code></td><td>ui/gallery/galleryActions.js:105</td><td>forgets the Gallery and Home lists and reads them again, after an edit.</td></tr>
 <tr><td><code>refreshGreyedCheckboxes</code></td><td>ui/controls/widgets/checkboxWidget.js:14</td><td>every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule, after any checkbox change and after each drag (interactor.js).</td></tr>
 <tr><td><code>refreshHomeCategoriesFromManifestEdit</code></td><td>ui/home/homeManifest.js:150</td><td>reads the Home list again after an edit and shows it.</td></tr>
 <tr><td><code>refreshInteractor</code></td><td>ui/interactor.js:130</td><td>Redraws the handles of the armed object.</td></tr>
@@ -1260,6 +1268,7 @@
 <tr><td><code>syncMagicPoints</code></td><td>ui/figures/figurePoints.js:363</td><td>makes the layer's magic points match its divisions setting.</td></tr>
 <tr><td><code>syncSystemStateAfterRebuild</code></td><td>ui/rebuildSync.js:17</td><td>Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs.</td></tr>
 <tr><td><code>tabOf</code></td><td>ui/controls/builders/tabs.js:37</td><td>the tab of the control `key` with definition def (which may be missing).</td></tr>
+<tr><td><code>tangentAt</code></td><td>draw/cells.js:85</td><td>which way the curve is heading at a place: the direction of the segment the place is on.</td></tr>
 <tr><td><code>targets</code></td><td>ui/figures/figureDragInsert.js:58</td><td>the points of the other objects the carried one can snap to, in canvas pixels.</td></tr>
 <tr><td><code>templateCategories</code></td><td>ui/figures/figuresSave.js:136</td><td>the template catalog's categories (folders), for the Save As list.</td></tr>
 <tr><td><code>templatePicture</code></td><td>ui/figures/figureTemplatePanel.js:96</td><td>the picture for a guide or artifact, as an image address, or "" when it has none.</td></tr>
@@ -1293,6 +1302,7 @@
 <tr><td><code>treeData</code></td><td>ui/helpBrowser.js:77</td><td>the jsTree nodes.</td></tr>
 <tr><td><code>trialState</code></td><td>ui/figures/figureWeldMove.js:977</td><td>/ restoreTrial(tabState, state): copy and put back what a move can change.</td></tr>
 <tr><td><code>trimmedRange</code></td><td>draw/infrastructure.js:58</td><td>the clamp changeLine() (drawRegular.js) applies, as the index window { from, to } it leaves of an arm with steps + 1 points, instead of a cut-down array.</td></tr>
+<tr><td><code>turnBetween</code></td><td>draw/cells.js:143</td><td>the angle from direction one to direction two, in -pi up to pi.</td></tr>
 <tr><td><code>turnedAboutMiddle</code></td><td>draw/shapers.js:187</td><td>the points turned by deg degrees about their mean (a Line's ends about its middle).</td></tr>
 <tr><td><code>typingInAField</code></td><td>ui/canvasView.js:183</td><td>true when a key press belongs to a text field, so the space bar must type a space.</td></tr>
 <tr><td><code>undoFigure</code></td><td>ui/figures/figureUndo.js:170</td><td>/ redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.</td></tr>
@@ -1317,6 +1327,7 @@
 <tr><td><code>viewKey</code></td><td>ui/canvasView.js:46</td><td>the key of the view now showing: the main tab, or the figure's own key in Figures.</td></tr>
 <tr><td><code>visibleHeight</code></td><td>ui/canvasView.js:71</td><td>the height of the canvas area that is in the window.</td></tr>
 <tr><td><code>voronoiCells</code></td><td>draw/voronoiCells.js:85</td><td>One polygon (a list of corners) per site: its Voronoi cell within the canvas.</td></tr>
+<tr><td><code>walkFaces</code></td><td>draw/cells.js:210</td><td>every face of the drawing, as a list of edge numbers in order round it.</td></tr>
 <tr><td><code>walkFindManifestJson</code></td><td>node/maintain_manifests.mjs:394</td><td>Recursively searches a directory for manifest.json files.</td></tr>
 <tr><td><code>walkFindManifests</code></td><td>node/manifestRequests.mjs:397</td><td>every manifest.json under a folder, node_modules skipped.</td></tr>
 <tr><td><code>wavedAlong</code></td><td>draw/shapers.js:401</td><td>slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</td></tr>

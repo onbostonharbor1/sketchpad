@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 633. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 634. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -139,6 +139,10 @@
 <p><strong>Do:</strong> Draw &gt; Ellipse (or Curve Chooser), Shape tab. Set Stitch to All pairs, Steps 120. Set Greatest gap 10, then 40. Set Greatest gap 0 and Least gap 10, then 50. Set Stitch to Chords.</p>
 <p><strong>See:</strong> The line counts above; a ring of overlapping loops at Greatest gap 10; a hole in the middle at Greatest gap 40; a ragged rim, middle still full, with Least gap; the two controls hidden for Chords. (Run in the app with a probe: controls appear only for All pairs; Greatest gap 1 and 10 drew a ring and a band; Least gap 50 drew a notched rim with a full middle; Greatest gap 40 not drawn. Counts checked in Node: 7,140, 6,060, 1,260, 1,200, and 6,105 and 1,145 for an open list.)</p>
 <p><strong>Code:</strong> <code>draw/connectors.js</code>, <code>draw/ringShared.js</code>, <code>draw/factory.js</code>, <code>drawRegistry/shapes/ellipse.js</code>, <code>drawRegistry/shapes/polygon.js</code>, <code>ui/controls/builders/conventions.js</code>.</p>
+<h3 id="W225">W225. Gallery: Archive or Delete ends without an error</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts. Open a scrap script you do not need. Caption menu &gt; Archive or Delete &gt; Archive. Then another script &gt; Archive or Delete &gt; Delete.</p>
+<p><strong>See:</strong> No error in the red bar after the page reloads; the item is gone from the list. (Run in the app with a probe on throwaway scripts in a new category: Delete of the middle item, the last item and the only item, and Archive of the only item, all ended with no error and the right place; not tried on a real script.)</p>
+<p><strong>Code:</strong> <code>ui/gallery/galleryActions.js</code>.</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>
