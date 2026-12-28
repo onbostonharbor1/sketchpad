@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pursuit Polygon Curve Stitch</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Pursuit Polygon Curve Stitch</h1>
+<p>A gallery script (Pursuit). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Pursuit Polygon Curve Stitch Gallery Script (ParameterControls-integrated)</p>
+<p>Converted from standalone HTML demo: - Polygon-based pursuit curve figure (hexagon example). - Each side is subdivided and stitched to the corresponding subdivision two sides away.</p>
+<p>Here&#x27;s a polygon-based pursuit curve figure (a hexagon in your image, where each side is stitched to the next with straight pursuit chords). We can generalize to any n-sided polygon, and add options for reflection across x or y axis — all without translate or rotate</p>
+<p>* Polygon sides (SIDES) — set to 6 for the hexagon in your example. Try 4, 5, 7, etc. for other variations.</p>
+<p>* No translate or rotate — coordinates are computed directly with trigonometry.</p>
+<p>Pursuit curves — each side is subdivided and lines connect to the corresponding subdivision two sides away, creating the “woven” look</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Sides</td><td>3 to 16, step 1</td><td>6</td><td>Number of sides of the polygon.</td></tr>
+<tr><td>Steps</td><td>1 to 200, step 1</td><td>40</td><td>How many parts each side is divided into. More gives more, closer lines.</td></tr>
+<tr><td>Reflect X</td><td>tick box</td><td>not ticked</td><td>Mirrors the figure left to right about the middle of the canvas. The figure is symmetrical, so you mostly see it shift sideways if it was off centre.</td></tr>
+<tr><td>Reflect Y</td><td>tick box</td><td>not ticked</td><td>Flips the figure top to bottom about the middle of the canvas.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pursuit Curves in Polygon</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Pursuit Curves in Polygon</h1>
+<p>A gallery script (Pursuit). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Pursuit Curves in Polygon Gallery Script (ParameterControls-integrated)</p>
+<p>Abstracted from a standalone HTML demo: - Draw repeated “pursuit” updates on a polygon’s vertices. - Each iteration draws the current polygon, then moves each vertex a fraction (step) toward its neighbor (cw or ccw).</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Sides</td><td>3 to 24, step 1</td><td>5</td><td>How many there are.</td></tr>
+<tr><td>Iterations</td><td>10 to 2000, step 10</td><td>200</td><td>How many polygons are drawn, each a little turned and smaller than the last.</td></tr>
+<tr><td>Step</td><td>0.01 to 0.5, step 0.01</td><td>0.05</td><td>How far each corner moves toward its neighbour between polygons. Larger twists in faster.</td></tr>
+<tr><td>Direction</td><td>cw, ccw</td><td>cw</td><td>Whether the corners chase clockwise or anticlockwise, which sets which way the spiral twists.</td></tr>
+<tr><td>Line wid.</td><td>0.2 to 4, step 0.1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#00ff00</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Boundary Sampler — Lines vs Arc (Hook for Custom)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Boundary Sampler — Lines vs Arc (Hook for Custom)</h1>
+<p>A gallery script (Envelopes). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Variations: - Twist / reverse order on alternating arms - Ribbon mode: connect adjacent arms with stitched curves - Symbolic overlay: annotate arms - Dynamic center</p>
+<p>Also: a catalog of curve-stitch objects (parabolic envelope, circle-to-circle stitch, polygon stitch, polar stitch grid, bezier stitch fan, lattice stitch surface).</p>
+<p>This script provides a boundary sampler switch: boundaryMode = &quot;lines&quot; | &quot;arc&quot; | &quot;custom&quot;</p>
+<p>It draws: - a TOP boundary and BOTTOM boundary - optional boundary sample points - curve-stitch lines between TOP[i] and BOTTOM[N-1-i+offset]</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Boundary mode</td><td>Lines, Arc (bow away), Custom hook</td><td>lines</td><td>Shape of the top and bottom edges: straight lines, or arcs bowing away from each other. Custom hook is not written yet and gives an error.</td></tr>
+<tr><td>Arches</td><td>1 to 12, step 1</td><td>3</td><td>How many copies of the figure sit side by side across the canvas.</td></tr>
+<tr><td>Steps per arch</td><td>5 to 400, step 1</td><td>80</td><td>How many parts each top and bottom edge is divided into. More gives more, closer stitch lines.</td></tr>
+<tr><td>Top Y</td><td>0 to 800, step 1</td><td>140</td><td>How far down the canvas the top edge sits.</td></tr>
+<tr><td>Bottom Y</td><td>0 to 800, step 1</td><td>360</td><td>How far down the canvas the bottom edge sits.</td></tr>
+<tr><td>Inset</td><td>0 to 120, step 1</td><td>20</td><td>Gap left at each side of every arch. Too large for the number of arches gives an error.</td></tr>
+<tr><td>Arc bend</td><td>0 to 300, step 1</td><td>70</td><td>How far the edges bulge, up at the top and down at the bottom. Used only in Arc mode.</td></tr>
+<tr><td>Stitch every</td><td>1 to 20, step 1</td><td>1</td><td>Draws a line from only every this-many-th top point. Larger is more open.</td></tr>
+<tr><td>Stitch offset</td><td>-2000 to 2000, step 1</td><td>0</td><td>Shifts which bottom point each top point joins, wrapping round at the ends, so the crossing moves or splits.</td></tr>
+<tr><td>Show boundaries</td><td>tick box</td><td>ticked</td><td>Draws the top and bottom edges themselves.</td></tr>
+<tr><td>Show samples</td><td>tick box</td><td>not ticked</td><td>Puts a dot on every point the stitches can use.</td></tr>
+<tr><td>Stitch width</td><td>1 to 8, step 1</td><td>1</td><td>Thickness of the stitch lines.</td></tr>
+<tr><td>Stitch color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Boundary width</td><td>1 to 8, step 1</td><td>1</td><td>Thickness of the top and bottom edges. Seen only with Show boundaries ticked.</td></tr>
+<tr><td>Boundary color</td><td>colour</td><td>#cc0000</td><td>The colour of the lines.</td></tr>
+<tr><td>Sample radius</td><td>1 to 10, step 1</td><td>2</td><td>Size of the dots. Seen only with Show samples ticked.</td></tr>
+<tr><td>Sample color</td><td>colour</td><td>#0000cc</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spiralize Voronoi</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Spiralize Voronoi</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>20 December (Barry: replace with a working Voronoi script with controls to manipulate it): the script no longer loads d3-delaunay from the internet. It works out the cells itself, so it runs with no connection, and every slider takes effect at once (before, Sites and Seed waited for the Regenerate button).</p>
+<p>Sites, Seed, Evenness where the cells start (the handles are where they are now) Depth, Rotate start, Rotate step, Scale factor the nested copies inside each cell Line width, Color, Transparency how the copies are drawn Show cell outlines (with its colour and width), Show sites extras drawn on top</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Sites</td><td>5 to 200, step 1</td><td>50</td><td>How many cells the canvas is cut into. Each site is a red handle: drag one and its cells change. More sites add handles, fewer take the last ones away, and the others stay where you dragged them.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>Picks a different random scatter. The same number always gives the same picture. A new seed lays the sites out again, giving up any dragging.</td></tr>
+<tr><td>Evenness</td><td>0 to 10, step 1</td><td>0</td><td>0 is a plain random scatter; higher makes the cells more alike in size. A new value lays the sites out again, giving up any dragging.</td></tr>
+<tr><td>Depth</td><td>0 to 120, step 1</td><td>40</td><td>How many shrinking copies are drawn inside each cell.</td></tr>
+<tr><td>Rotate start</td><td>-30 to 30, step 0.5</td><td>5</td><td>Degrees of turn from one copy to the next, to start with.</td></tr>
+<tr><td>Rotate step</td><td>-5 to 5, step 0.1</td><td>1</td><td>Extra turn added with each new copy, so the twist gets faster or slower going inward.</td></tr>
+<tr><td>Scale factor</td><td>0.7 to 0.99, step 0.005</td><td>0.85</td><td>Size of each copy compared with the one before. Lower closes in on the centre quickly.</td></tr>
+<tr><td>Line width</td><td>0.1 to 3, step 0.1</td><td>0.3</td><td>Thickness of the copies&#x27; lines.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Transparency</td><td>0.05 to 1, step 0.05</td><td>0.9</td><td>How solid the lines are: low is faint.</td></tr>
+<tr><td>Show cell outlines</td><td>tick box</td><td>not ticked</td><td>Draws the edge of every cell on top.</td></tr>
+<tr><td>Outline color</td><td>colour</td><td>#999999</td><td>The colour of the lines.</td></tr>
+<tr><td>Outline width</td><td>0.1 to 2, step 0.1</td><td>0.5</td><td>Thickness of the cell edges. Used with Show cell outlines.</td></tr>
+<tr><td>Show sites</td><td>tick box</td><td>not ticked</td><td>Marks each cell&#x27;s starting point with a dot.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

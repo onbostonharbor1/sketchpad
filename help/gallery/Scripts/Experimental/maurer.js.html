@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maurer Rose Sandbox</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Maurer Rose Sandbox</h1>
+<p>A gallery script (Experimental). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Added: - alpha: Controls line transparency for color accumulation. - showDots: Renders points as dots to mark nail positions.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Petal Count (n)</td><td>0 to 20, step 0.01</td><td>6.93</td><td>Top of the fraction n / d that shapes the rose. It changes the number and form of the petals.</td></tr>
+<tr><td>Overlapping (d)</td><td>0.1 to 30, step 0.01</td><td>9.91</td><td>Bottom of that fraction. It changes how the petals overlap.</td></tr>
+<tr><td>Maurer Step</td><td>0 to 360, step 1</td><td>101</td><td>Degrees jumped round the rose from one point to the next. Small changes give very different webs.</td></tr>
+<tr><td>Size</td><td>5 to 1000, step 1</td><td>300</td><td>The size of the shape.</td></tr>
+<tr><td>Rotate</td><td>-180 to 360, step 1</td><td>1.63</td><td>Turns it, in degrees.</td></tr>
+<tr><td>Expansion (gg)</td><td>0 to 500, step 1</td><td>300</td><td>Pushes every point outward from the rose by this much, which opens up the middle.</td></tr>
+<tr><td>Line wid.</td><td>0.1 to 5, step 0.1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Transparency</td><td>0.01 to 1, step 0.01</td><td>0.3</td><td>How solid the lines are: low is faint.</td></tr>
+<tr><td>Draw Maurer</td><td>tick box</td><td>ticked</td><td>Shows or hides the web of straight lines.</td></tr>
+<tr><td>Colorize</td><td>tick box</td><td>not ticked</td><td>Draws the web in rainbow colours instead of the Maurer Color.</td></tr>
+<tr><td>Add Rose Color</td><td>tick box</td><td>ticked</td><td>Draws the smooth rose curve as well, in the Rose Color.</td></tr>
+<tr><td>Show Nail Dots</td><td>tick box</td><td>not ticked</td><td>Puts a dot at each point of the web, where a nail would go. Needs Draw Maurer.</td></tr>
+<tr><td>Maurer Color</td><td>colour</td><td>#ffffff</td><td>The colour of the lines.</td></tr>
+<tr><td>Rose Color</td><td>colour</td><td>#ff0000</td><td>The colour of the lines.</td></tr>
+<tr><td>Background</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Scale</td><td>0.1 to 2, step 0.05</td><td>1</td><td>Zooms the whole picture in or out about the centre.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

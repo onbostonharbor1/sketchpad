@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chladni Multi-Level Tracer</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Chladni Multi-Level Tracer</h1>
+<p>A gallery script (Envelopes). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Finds isolines at specific vibration intensities. Level 0 = The standard nodal line. Level +/- X = The &quot;echo&quot; lines for stitching boundaries.</p>
+<p>The pattern of a square plate shaking: two standing waves added together. n and m how many half waves each has across the plate. Higher numbers give a finer pattern; n equal to m lets one wave cancel or double the other. Strength A and B how much of each wave is in the mix. Making one of them negative mirrors the way the two combine.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Wave count (n)</td><td>1 to 20, step 1</td><td>5</td><td>Half waves across the plate. Higher gives a finer pattern.</td></tr>
+<tr><td>Wave count (m)</td><td>1 to 20, step 1</td><td>4</td><td>Half waves of the second wave. Equal to n, one wave cancels or doubles the other.</td></tr>
+<tr><td>Strength (A)</td><td>-1 to 1, step 0.1</td><td>1</td><td>How much of the first wave is in the mix. Negative mirrors the way the two combine.</td></tr>
+<tr><td>Strength (B)</td><td>-1 to 1, step 0.1</td><td>1</td><td>How much of the second wave is in the mix.</td></tr>
+<tr><td>Level Offset (L)</td><td>0 to 0.5, step 0.01</td><td>0</td><td>0 traces where the plate stays still. Raising it traces where the shake has this strength instead.</td></tr>
+<tr><td>Mirror Levels</td><td>1 to 2, step 1</td><td>1</td><td>2 also traces the matching negative level. No difference when Level Offset is 0.</td></tr>
+<tr><td>Smoothness</td><td>20 to 200, step 5</td><td>80</td><td>How finely the plate is divided for tracing. Higher is smoother with shorter lines.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#00ffcc</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 5, step 0.5</td><td>1.5</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Transparency</td><td>0.05 to 1, step 0.05</td><td>0.8</td><td>How solid the lines are: low is faint.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

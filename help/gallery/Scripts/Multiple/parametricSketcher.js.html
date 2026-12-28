@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parametric Sketchpad — Curves</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Parametric Sketchpad — Curves</h1>
+<p>A gallery script (Multiple). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Curve Type</td><td>Ellipse Stitch, Rose Curve, Hypotrochoid, Epitrochoid, Fourier Wave</td><td>ellipse</td><td>Chooses the figure drawn. Each type uses only some of the settings below.</td></tr>
+<tr><td>Rotate</td><td>-180 to 360, step 1</td><td>0</td><td>Turns it, in degrees.</td></tr>
+<tr><td>Resolution</td><td>100 to 3000, step 10</td><td>1000</td><td>All types except Ellipse Stitch. How many points the curve is drawn with; too few makes it angular.</td></tr>
+<tr><td>Node Count</td><td>3 to 600, step 1</td><td>200</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Skip</td><td>1 to 200, step 1</td><td>30</td><td>How many points along each line jumps.</td></tr>
+<tr><td>Radius X</td><td>20 to 380, step 1</td><td>250</td><td>Ellipse Stitch only. Half the width of the ellipse.</td></tr>
+<tr><td>Radius Y</td><td>20 to 280, step 1</td><td>150</td><td>Ellipse Stitch only. Half the height of the ellipse.</td></tr>
+<tr><td>Petal Length (a)</td><td>10 to 350, step 1</td><td>150</td><td>Rose only. How far the petals reach from the centre.</td></tr>
+<tr><td>Petal Count Factor (k)</td><td>1 to 30, step 1</td><td>5</td><td>Rose only. Sets the petals: an odd number gives that many, an even number twice as many.</td></tr>
+<tr><td>Use Sine (0/1)</td><td>0 to 1, step 1</td><td>0</td><td>Rose only. 0 uses cosine, 1 uses sine, which turns the rose.</td></tr>
+<tr><td>Outer Radius (R)</td><td>20 to 350, step 1</td><td>150</td><td>Hypotrochoid and Epitrochoid only. Radius of the fixed circle.</td></tr>
+<tr><td>Rolling Radius (r)</td><td>5 to 200, step 1</td><td>60</td><td>Hypotrochoid and Epitrochoid only. Radius of the rolling circle; with R it sets how many lobes there are.</td></tr>
+<tr><td>Pen Offset (d)</td><td>0 to 250, step 1</td><td>70</td><td>Hypotrochoid and Epitrochoid only. How far the pen is from the rolling circle&#x27;s centre; larger makes the loops bigger.</td></tr>
+<tr><td>Taper (%)</td><td>0 to 100, step 1</td><td>0</td><td>Fourier Wave only. Squeezes the figure on one side and swells it on the other, top against bottom before rotating.</td></tr>
+<tr><td>Skip Distance</td><td>1 to 50, step 1</td><td>1</td><td>Fourier Wave only. Uses only every so-many-th point, so a larger number gives longer straight lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

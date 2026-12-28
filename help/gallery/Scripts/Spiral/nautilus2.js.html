@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>nautilus2.js</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>nautilus2.js</h1>
+<p>A gallery script (Spiral). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Translate X</td><td>0 to 1, step 0.01</td><td>0.48</td><td>Slides the whole shell left or right, as a fraction of the canvas width.</td></tr>
+<tr><td>Translate Y</td><td>0 to 1, step 0.01</td><td>0.55</td><td>Slides the whole shell up or down, as a fraction of the canvas height.</td></tr>
+<tr><td>Center X</td><td>-1000 to 1000, step 1</td><td>50</td><td>Nudges the centre of the spiral left or right, in pixels, on top of Translate X.</td></tr>
+<tr><td>Center Y</td><td>-1000 to 1000, step 1</td><td>150</td><td>Nudges the centre of the spiral up or down, in pixels, on top of Translate Y.</td></tr>
+<tr><td>Rotate</td><td>-360 to 360, step 1</td><td>-0.7854</td><td>Turns it, in degrees.</td></tr>
+<tr><td>Turns</td><td>0.25 to 10, step 0.05</td><td>4</td><td>How many times the spiral goes round. More turns reach much farther out.</td></tr>
+<tr><td>Steps</td><td>3 to 8000, step 10</td><td>1600</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Start Radius</td><td>0.1 to 200, step 0.1</td><td>4</td><td>How far from the centre the spiral starts. It scales the whole shell.</td></tr>
+<tr><td>Tightness</td><td>0.01 to 1, step 0.01</td><td>0.3</td><td>How fast the spiral grows outward. Higher opens it quickly; low keeps the coils close.</td></tr>
+<tr><td>Draw Spiral</td><td>tick box</td><td>ticked</td><td>Shows or hides the spiral line itself.</td></tr>
+<tr><td>Spiral Width</td><td>0.1 to 20, step 0.1</td><td>2</td><td>Thickness of the spiral line.</td></tr>
+<tr><td>Spiral Color</td><td>text</td><td>#222</td><td>Colour of the spiral line, typed as a name or a code such as #222.</td></tr>
+<tr><td>Fill Shell</td><td>tick box</td><td>ticked</td><td>Lays a broad band of colour along the spiral, behind everything else.</td></tr>
+<tr><td>Shell Thickness</td><td>1 to 200, step 1</td><td>34</td><td>How wide that band is. Used with Fill Shell.</td></tr>
+<tr><td>Shell Color</td><td>text</td><td>#f2efe8</td><td>Colour of the band, typed as a name or code. Used with Fill Shell.</td></tr>
+<tr><td>Ribs</td><td>tick box</td><td>ticked</td><td>Shows or hides the curved ribs that join one point of the spiral to another farther along.</td></tr>
+<tr><td>Interval</td><td>1 to 200, step 1</td><td>50</td><td>How far along the spiral each rib reaches. Larger makes longer ribs.</td></tr>
+<tr><td>Rib Every</td><td>1 to 20, step 1</td><td>2</td><td>Starts a rib at every point (1), every second point, and so on. Higher gives fewer ribs.</td></tr>
+<tr><td>Rib Alpha</td><td>0 to 1, step 0.01</td><td>0.22</td><td>Meant to set how see-through the ribs are. With an ordinary colour such as #2c3e50 it currently has no effect.</td></tr>
+<tr><td>Rib Width</td><td>0.1 to 10, step 0.1</td><td>1</td><td>Thickness of the rib lines.</td></tr>
+<tr><td>Rib Color</td><td>text</td><td>#2c3e50</td><td>Colour of the ribs, typed as a name or code.</td></tr>
+<tr><td>Chambers</td><td>tick box</td><td>ticked</td><td>Shows or hides the chamber marks: short, heavier arcs spaced along the spiral.</td></tr>
+<tr><td>Chamber Growth</td><td>1.01 to 2, step 0.01</td><td>1.23</td><td>How much farther out each mark is than the one before. Higher spreads them apart.</td></tr>
+<tr><td>Max Chambers</td><td>0 to 60, step 1</td><td>22</td><td>The most chamber marks drawn, counting from the centre.</td></tr>
+<tr><td>Chamber Width</td><td>0.1 to 10, step 0.1</td><td>1.25</td><td>Thickness of the chamber marks.</td></tr>
+<tr><td>Chamber Color</td><td>text</td><td>#666</td><td>Colour of the chamber marks, typed as a name or code.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

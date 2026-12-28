@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Turtletoy: Plotter2</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Turtletoy: Plotter2</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Three nested wavy closed loops. Each loop is a sine-modulated circle that travels along the x axis, so it forms a looping, coiled pattern, and each inner loop is drawn Factor times the size of the one before, its wave scaled the same way.</p>
+<p>The loop here: x runs from the start across Width and back, y is a radius that goes from Border size at the ends to Middle size in the middle times the sine of the angle, plus a wave of Amplitude. Depthness sets how many waves fit across Width.</p>
+<p>After the Turtletoy turtle &quot;Plotter2&quot; by jomathbal, https://turtletoy.net/turtle/20a9688e43 (created 2026/05/05), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0). What was used: the idea only, that is what the turtle&#x27;s page says it draws and which controls it has. Only that description was read: the turtle&#x27;s own source code was not available to read, and none of it is copied. The formulas and the code here are written independently from the description, so this is an interpretation of it and will not match the original line for line. Shared on the same terms as the original (CC BY-NC-SA 4.0: credit the author, non-commercial use, share alike).</p>
+<p>Border size, Middle size the radius at the ends of the loop, and in the middle Amplitude how strong the wave is Width, Depthness the horizontal span, and how many waves fit across it Factor the scale of each next loop (also scales its wave) Start X, Start Y where the first loop begins</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Border size</td><td>0.1 to 50, step 0.1</td><td>23.4</td><td>The radius at the ends of the loop.</td></tr>
+<tr><td>Middle size</td><td>0.1 to 100, step 0.1</td><td>27.7</td><td>The radius in the middle of the loop.</td></tr>
+<tr><td>Amplitude</td><td>-10 to 10, step 0.1</td><td>1.8</td><td>How strong the wave is.</td></tr>
+<tr><td>Width</td><td>10 to 200, step 1</td><td>95</td><td>The horizontal span of the pattern.</td></tr>
+<tr><td>Depthness</td><td>0.1 to 3, step 0.01</td><td>1.42</td><td>How many waves fit across the width.</td></tr>
+<tr><td>Factor</td><td>0.5 to 2, step 0.01</td><td>1.43</td><td>The scale of each next loop; its wave scales the same way.</td></tr>
+<tr><td>Start X</td><td>-100 to 100, step 0.5</td><td>-47.5</td><td>Where the first loop begins across.</td></tr>
+<tr><td>Start Y</td><td>-100 to 100, step 0.5</td><td>-7.1</td><td>Where the first loop begins down.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#8800ff</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

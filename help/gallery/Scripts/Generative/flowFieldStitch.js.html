@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flow Field (string between lines)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Flow Field (string between lines)</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>The two red handles are the perturbations: the first is a radial impulse (the lines are pushed away from it) and the second a gravity well (the lines are pulled toward it). Drag them. Their strengths are controls; at 0 a perturbation does nothing.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Field</td><td>smooth, quantized, radial, spiral, waves, curl</td><td>smooth</td><td>Which field the lines follow. Smooth noise wanders; quantized noise turns in a few directions, so lines are straight runs between turns; radial runs straight out from the middle; spiral runs out at a slant; waves are two sine waves; curl follows the contours of a noise, so lines never run together.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>Picks a different field and different seed points. The same number always gives the same picture.</td></tr>
+<tr><td>Line count</td><td>10 to 4000, step 10</td><td>1500</td><td>How many seed points are tried. Fewer lines come out than this where the minimum spacing rules a seed out.</td></tr>
+<tr><td>Step</td><td>0.5 to 10, step 0.5</td><td>2</td><td>How far a line moves at each step, in pixels. Small steps give smoother lines and take longer.</td></tr>
+<tr><td>Length</td><td>10 to 1000, step 10</td><td>300</td><td>The most steps a line takes before it stops.</td></tr>
+<tr><td>Minimum spacing</td><td>1 to 60, step 0.5</td><td>8</td><td>Lines stay at least this far apart, in pixels. A line ends where it would come closer.</td></tr>
+<tr><td>Noise scale</td><td>20 to 600, step 5</td><td>150</td><td>How big the field&#x27;s features are, in pixels. Larger gives gentler turns.</td></tr>
+<tr><td>Quantize steps</td><td>2 to 32, step 1</td><td>8</td><td>For quantized noise: how many directions the angle snaps to.</td></tr>
+<tr><td>Impulse strength</td><td>0 to 5, step 0.1</td><td>0</td><td>How hard the first handle pushes the lines away. 0 turns it off.</td></tr>
+<tr><td>Impulse radius</td><td>10 to 600, step 5</td><td>200</td><td>How far the push reaches, in pixels, fading to nothing at the edge.</td></tr>
+<tr><td>Well strength</td><td>0 to 5, step 0.1</td><td>0</td><td>How hard the second handle pulls the lines toward it. 0 turns it off.</td></tr>
+<tr><td>Well radius</td><td>10 to 600, step 5</td><td>200</td><td>How far the pull reaches, in pixels, fading to nothing at the edge.</td></tr>
+<tr><td>Lines used</td><td>2 to 200, step 1</td><td>12</td><td>How many of the traced lines are used, the longest first.</td></tr>
+<tr><td>Strings</td><td>2 to 200, step 1</td><td>30</td><td>How many strings join each line to the next.</td></tr>
+<tr><td>Skip</td><td>1 to 20, step 1</td><td>1</td><td>Each line is joined to the one this many places on in the order.</td></tr>
+<tr><td>Show lines</td><td>tick box</td><td>not ticked</td><td>Also draws the traced lines themselves.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#006699</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

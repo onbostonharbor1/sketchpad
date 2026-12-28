@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sand Spline</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Sand Spline</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Many tiny dots scattered about a curve, thick on the curve and thinning away from it, so the curve looks like a line of sand. Each dot is a point of the curve (chosen at random along it) moved sideways, at right angles to the curve, by a bell-curve (Gaussian) amount: most dots land close to the curve and a few land far from it. The amount is clamped at about three standard deviations, so no dot flies off.</p>
+<p>Sand splines are Anders Hoff&#x27;s (inconvergent.net): many dots scattered about a spline. Only his description of the idea was read, none of his code is used. The bell curve (Box-Muller), the clamping, the smooth curve through the handles (Catmull-Rom) and everything else are written here independently.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Source</td><td>curve, handles</td><td>curve</td><td>Where the curve comes from: one of the library&#x27;s curves, or a smooth curve through red handles you drag.</td></tr>
+<tr><td>Curve</td><td>rose, lissajous, epicycloid, hypocycloid, astroid, cardioid, limacon, superellipse, archimedeanSpiral</td><td>rose</td><td>For the library source: which curve, with its own default settings.</td></tr>
+<tr><td>Size</td><td>50 to 380, step 5</td><td>260</td><td>For the library source: how big the curve is, in pixels.</td></tr>
+<tr><td>Handles</td><td>3 to 16, step 1</td><td>6</td><td>For the handles source: how many handles. A new number lays them out again.</td></tr>
+<tr><td>Dots</td><td>100 to 20000, step 100</td><td>6000</td><td>How many dots are scattered. More makes the sand thicker and takes longer to draw.</td></tr>
+<tr><td>Spread</td><td>0 to 40, step 0.5</td><td>6</td><td>How far from the curve dots land, in pixels: the standard deviation of the bell curve, so most land within this and few beyond twice it.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>A different scatter. The same number always gives the same picture.</td></tr>
+<tr><td>Nails</td><td>0 to 400, step 1</td><td>0</td><td>Marks this many of the dots, evenly through the list, as nails in red. 0 marks none.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#006699</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>1.5</td><td>The size of a dot, in pixels.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

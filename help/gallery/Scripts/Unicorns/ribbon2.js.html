@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Color Ribbon (Static)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Color Ribbon (Static)</h1>
+<p>A gallery script (Unicorns). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Animated Color Ribbon (Static) Gallery Script (ParameterControls-integrated)</p>
+<p>Converted from standalone HTML demo: - Two point rings (circlePoints) - Lines connect pts1[i] to pts2[(i*mult) % n] - HSLA rainbow sweep based on index + time</p>
+<p>- ctx exists globally (provided by Sketchpad getter) - #action exists</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Lines (n)</td><td>60 to 2400, step 20</td><td>1200</td><td>How many points are on each circle, and so how many lines are drawn.</td></tr>
+<tr><td>Base Radius</td><td>10 to 420, step 1</td><td>250</td><td>The size of the shape.</td></tr>
+<tr><td>Outer Radius Scale</td><td>0.2 to 3, step 0.01</td><td>1.2</td><td>How big the second circle is compared with the first.</td></tr>
+<tr><td>Outer Offset (°)</td><td>-360 to 360, step 1</td><td>0</td><td>Turns the second circle&#x27;s points round, which twists the lines.</td></tr>
+<tr><td>Outer Scale</td><td>0.05 to 2, step 0.01</td><td>0.8</td><td>Also makes the second circle bigger or smaller, on top of Outer Radius Scale.</td></tr>
+<tr><td>Mapping Multiplier</td><td>1 to 50, step 1</td><td>7</td><td>A line from point i on the first circle goes to point i times this number on the second. It changes the pattern.</td></tr>
+<tr><td>Line wid.</td><td>0.1 to 4, step 0.1</td><td>0.4</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Transparency</td><td>0.02 to 1, step 0.01</td><td>0.3</td><td>How solid the lines are: low is faint.</td></tr>
+<tr><td>Hue Shift</td><td>0 to 360, step 1</td><td>0</td><td>Moves every line&#x27;s colour round the colour wheel.</td></tr>
+<tr><td>Hue Spread</td><td>0 to 720, step 1</td><td>360</td><td>How much of the colour wheel is used from first line to last. 0 is one colour, 360 a full rainbow.</td></tr>
+<tr><td>Saturation (%)</td><td>0 to 100, step 1</td><td>70</td><td>How strong the colours are. 0 is grey.</td></tr>
+<tr><td>Lightness (%)</td><td>0 to 100, step 1</td><td>45</td><td>How light the colours are: 0 is black, 100 white.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Multifocal Rose Sandbox</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Multifocal Rose Sandbox</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Creates nested petal structures and complex floral centers by layering two different harmonic oscillations.</p>
+<p>The Nested Center: Set n1=5, d1=4 and n2=2. Keep offset low (around 0.3). You&#x27;ll see a small rose forming inside the larger one.</p>
+<p>The &quot;Lace&quot; Pattern: Increase turns to 20 and set n2 to a very high number compared to n1. The inner petals will vibrate rapidly, creating a zig-zag texture.</p>
+<p>The Symmetry Break: Since the multifocal curve is more complex, it often takes more Turns to close the shape than a standard Grandi rose. If the shape doesn&#x27;t connect at the end, increase the turns slider.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Rose 1 top (n1)</td><td>1 to 20, step 1</td><td>5</td><td>Top of the first rose&#x27;s fraction n1 / d1. It changes the main petals.</td></tr>
+<tr><td>Rose 1 bottom (d1)</td><td>1 to 20, step 1</td><td>4</td><td>Bottom of that fraction. Other than 1, petals overlap and need more Turns to close.</td></tr>
+<tr><td>Rose 2 top (n2)</td><td>1 to 20, step 1</td><td>2</td><td>How fast the second, added wave goes round. Higher puts finer ripples or petals in the figure.</td></tr>
+<tr><td>Inner Intensity</td><td>0 to 2, step 0.1</td><td>0.5</td><td>How strong the second wave is. 0 leaves only the first rose.</td></tr>
+<tr><td>Phase Shift (°)</td><td>0 to 360, step 1</td><td>0</td><td>Shifts the first rose against the second, changing how the petals nest.</td></tr>
+<tr><td>Turns</td><td>1 to 50, step 1</td><td>8</td><td>How far the curve is traced, in half turns. Raise it if the shape has not closed.</td></tr>
+<tr><td>Resolution</td><td>0.001 to 0.2, step 0.001</td><td>0.05</td><td>Gap between plotted points. Smaller is smoother; large values give straight, zig-zag lines.</td></tr>
+<tr><td>Scale</td><td>10 to 400, step 10</td><td>120</td><td>Size of the figure.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#ff3366</td><td>The colour of the lines.</td></tr>
+<tr><td>Show intersections</td><td>tick box</td><td>not ticked</td><td>Marks where lines cross.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

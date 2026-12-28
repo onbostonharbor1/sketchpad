@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fourier Filter</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Fourier Filter</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Post-process a parametric curve with a Fourier filter. The curve is taken apart into circles by speed (harmonic), only the circles you choose are put back, and the result is drawn over the original. This is the same operation as a bass or treble control on sound.</p>
+<p>1. Curve Lissajous, A 3, B 2, Ripple size 0.08, Ripple frequency 20: a pretzel with a ripple. Low-pass, To 5: the ripple is gone, and the pretzel is exact (a Lissajous has no harmonic above 3). 2. High-pass, From 15: only the ripple is left, a wavy ring. 3. Band-pass, From 18, To 22: the ripple again, with a little more of the shape. 4. Curve Rose or Hypocycloid (sharp cusps), Low-pass, To 4 to 10: the cusps soften into loops. 5. Raise Skip (chords) and Points to stitch chords across the filtered curve: curve stitching on a smoothed curve. 6. Noise on, low-pass: random jitter smoothed to a gentle wobble. Different Noise gives a different wobble, always the same size.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Curve</td><td>Lissajous, Rose, Epicycloid, Hypocycloid, Limacon, Superellipse, Cardioid</td><td>lissajous</td><td>Which curve is filtered.</td></tr>
+<tr><td>Curve number (A)</td><td>1 to 12, step 1</td><td>3</td><td>Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon&#x27;s inner loop; how square the Superellipse is. Cardioid ignores it.</td></tr>
+<tr><td>Curve number (B)</td><td>1 to 12, step 1</td><td>2</td><td>The second Lissajous frequency. The other curves mostly use only A.</td></tr>
+<tr><td>Phase</td><td>0 to 180, step 5</td><td>90</td><td>Slides a Lissajous&#x27;s across swing against its up swing. The other curves ignore it.</td></tr>
+<tr><td>Points</td><td>3 to 800, step 8</td><td>400</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Ripple size</td><td>0 to 0.3, step 0.01</td><td>0.08</td><td>Height of a wave added round the curve, as a fraction of its size. 0 is none.</td></tr>
+<tr><td>Ripple frequency</td><td>1 to 60, step 1</td><td>20</td><td>How many waves of ripple go round the curve. No effect when Ripple size is 0.</td></tr>
+<tr><td>Noise</td><td>0 to 0.1, step 0.005</td><td>0</td><td>Adds random jitter to the curve, giving it fine roughness. 0 is none.</td></tr>
+<tr><td>Filter</td><td>Low-pass (keep the broad shape), High-pass (keep only the detail), Band-pass (keep From to To)</td><td>low</td><td>What is kept: the broad shape (low), only the fine detail (high), or a band between From and To.</td></tr>
+<tr><td>From harmonic</td><td>1 to 100, step 1</td><td>15</td><td>Lowest harmonic kept, for High-pass and Band-pass. Raising it drops more of the coarse shape.</td></tr>
+<tr><td>To harmonic</td><td>1 to 100, step 1</td><td>5</td><td>Highest harmonic kept, for Low-pass and Band-pass. Raising it brings back finer detail.</td></tr>
+<tr><td>Show original</td><td>tick box</td><td>ticked</td><td>Draws the unfiltered curve in grey behind the result. Low-pass only.</td></tr>
+<tr><td>Skip (chords)</td><td>1 to 100, step 1</td><td>1</td><td>How many points along each line jumps.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 4, step 0.1</td><td>1.5</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1a3a8a</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

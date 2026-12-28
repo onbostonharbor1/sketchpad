@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modulated Circle (Waveforms)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Modulated Circle (Waveforms)</h1>
+<p>A gallery script (Elliptical). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Modulated Circle Explorer + Lobe Curve Stitching Gallery Script (ParameterControls-integrated)</p>
+<p>Extended from standalone modulated circle demo: r(θ) = R + A · w(nθ + φ)</p>
+<p>- Per-lobe curve stitching on the outer circle. Each lobe is a contiguous slice of pts[]. Stitch line i connects pts[i] to pts[i + half], producing a parabolic curve-stitch effect contained entirely within that lobe. - A &quot;skip&quot; control thins the stitch density. - An inner modulated circle with n/2 lobes, R/2 base radius, its own amplitude control, and its own curve stitching. The inner circle is phase-adjusted so its lobe tips align with alternate lobe tips of the outer circle. - Waveform simplified to Sine / Cosine select only. - Lobe count (frequency) constrained to even numbers (4-18) so the outer/inner lobe relationship is always clean.</p>
+<p>Outer peak angles: nθ + ph = π/2 → θ_out = (π/2 - ph) / n Inner peak angles: (n/2)θ + ph_in = π/2 → θ_in = (π/2 - ph_in) / (n/2)</p>
+<p>Setting θ_in = θ_out and solving for ph_in: (π/2 - ph_in) / (n/2) = (π/2 - ph) / n 2(π/2 - ph_in) = (π/2 - ph) π - 2·ph_in = π/2 - ph ph_in = (π/2 + ph) / 2 = π/4 + ph/2</p>
+<p>This guarantees every inner lobe tip lies on the radial line from the origin through a corresponding outer lobe tip.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Base Radius</td><td>10 to 600, step 1</td><td>180</td><td>The size of the shape.</td></tr>
+<tr><td>Amplitude</td><td>0 to 400, step 1</td><td>60</td><td>How far the outer lobes rise and dip. Above the base radius the curve crosses over itself.</td></tr>
+<tr><td>Lobes (n)</td><td>4 to 18, step 2</td><td>6</td><td>Number of lobes on the outer circle. The inner circle has half as many.</td></tr>
+<tr><td>Phase (deg)</td><td>0 to 360, step 1</td><td>0</td><td>Turns both sets of lobes round the centre.</td></tr>
+<tr><td>Waveform</td><td>Sine, Cosine</td><td>sine</td><td>Sine or cosine wave, which mainly turns the lobes. The inner tips line up with outer tips only with Sine.</td></tr>
+<tr><td>Samples</td><td>32 to 2048, step 1</td><td>720</td><td>How many points make each curve. More is smoother and also gives more stitch lines.</td></tr>
+<tr><td>Stroke Color</td><td>colour</td><td>#ff4fa3</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.2 to 6, step 0.1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Show Lobe Stitching</td><td>tick box</td><td>ticked</td><td>Shows or hides the stitching inside the outer lobes.</td></tr>
+<tr><td>Stitch Skip</td><td>1 to 20, step 1</td><td>1</td><td>Draws every outer stitch line (1), every second one, and so on. Higher is more open.</td></tr>
+<tr><td>Stitch color</td><td>colour</td><td>#2277ff</td><td>The colour of the lines.</td></tr>
+<tr><td>Stitch width</td><td>0.2 to 4, step 0.1</td><td>1</td><td>Thickness of the stitch lines, outer and inner.</td></tr>
+<tr><td>Show Inner Circle</td><td>tick box</td><td>ticked</td><td>Shows or hides the inner circle and its stitching.</td></tr>
+<tr><td>Inner Lobe Height</td><td>0 to 200, step 1</td><td>30</td><td>How far the inner lobes rise and dip. Used with Show Inner Circle.</td></tr>
+<tr><td>Inner Stitch Skip</td><td>1 to 20, step 1</td><td>1</td><td>Draws every inner stitch line (1), every second one, and so on. Used with Show Inner Circle.</td></tr>
+<tr><td>Inner Circle Color</td><td>colour</td><td>#ff4fa3</td><td>The colour of the lines.</td></tr>
+<tr><td>Step Parameter</td><td>Amplitude, Lobes</td><td>amplitude</td><td>Which setting the Next button steps through: Amplitude or Lobes.</td></tr>
+<tr><td>Change</td><td>tick box</td><td>not ticked</td><td>Ticking it puts the chosen setting at its smallest value and lets Next step it up.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

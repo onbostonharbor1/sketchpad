@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mesh Sketch</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Mesh Sketch</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>What is stitched over the mesh (Stitch): edges every edge of the triangles neighbours&#x27; neighbours each vertex to the vertices two edges away (not itself, not a direct neighbour) displaced copy each vertex to the same vertex of a copy of the mesh moved by Displace across and down (pairwise) Vertices as nails draws a dot on each vertex.</p>
+<p>Written to be steered: the design is open, and this is the exploration tool.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Builder</td><td>grid, scatter, loop</td><td>scatter</td><td>How the mesh is made from the handles: a regular grid, the Delaunay triangulation of scattered points, or the inside of a wavy loop.</td></tr>
+<tr><td>Rows</td><td>2 to 14, step 1</td><td>6</td><td>For the grid: how many rows of handles.</td></tr>
+<tr><td>Columns</td><td>2 to 14, step 1</td><td>6</td><td>For the grid: how many columns of handles.</td></tr>
+<tr><td>Count</td><td>4 to 120, step 1</td><td>30</td><td>For scatter: how many handles.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>For scatter: a different random scatter. The same number always gives the same layout.</td></tr>
+<tr><td>Sides</td><td>6 to 80, step 1</td><td>24</td><td>For the loop: how many handles round it.</td></tr>
+<tr><td>Stitch</td><td>edges, neighbours&#x27; neighbours, displaced copy</td><td>edges</td><td>What is drawn over the mesh: every edge; each vertex to the ones two edges away; or each vertex to the same vertex of a copy moved by Displace.</td></tr>
+<tr><td>Displace across</td><td>-200 to 200, step 1</td><td>30</td><td>For the displaced copy: how far across the copy is moved, in pixels.</td></tr>
+<tr><td>Displace down</td><td>-200 to 200, step 1</td><td>20</td><td>For the displaced copy: how far down the copy is moved, in pixels.</td></tr>
+<tr><td>Vertices as nails</td><td>tick box</td><td>not ticked</td><td>Marks every vertex with a dot.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#006699</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

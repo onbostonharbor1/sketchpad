@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Epitrochoid (Parametric) — Sliders</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Epitrochoid (Parametric) — Sliders</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Epitrochoid (Parametric) — Slider Version Gallery Script (ParameterControls-integrated)</p>
+<p>This script draws an EPITROCHOID, which is the curve traced by a point attached to a circle of radius r as that circle rolls around the OUTSIDE of a fixed circle of radius R.</p>
+<p>1) R (Fixed Circle Radius) - Think of this as the “main” circle sitting still. - Larger R increases the overall scale of the path (before auto-fit), and also changes the harmonic ratio (R+r)/r that controls how many lobes / turns you see. - Practical range: 0.2 to 10.0 (default 1.0)</p>
+<p>2) r (Rolling Circle Radius) - This is the circle that rolls around the outside of the fixed circle. - Smaller r increases the frequency factor k = (R+r)/r, which makes the curve more intricate (more loops / oscillations). - Larger r reduces that frequency, producing simpler shapes. - Practical range: 0.2 to 10.0 (default 0.6)</p>
+<p>3) d (Pen Offset from Rolling Circle Center) - This is how far the “pen point” is from the rolling circle’s center. - If d is small, the curve stays close to the rolling circle center path and looks smoother / less “spiky”. - If d is larger, the curve becomes more dramatic and can create self-intersections and outer/inner loops. - For epitrochoids, values around 0..(R+r) are typical; here we cap it at 10 to keep the UI simple and predictable. - Practical range: 0.0 to 10.0 (default 0.6)</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Fixed circle (R)</td><td>0.2 to 10, step 0.2</td><td>1</td><td>The still circle. The figure is fitted to the canvas, so what matters is its size compared with r and d.</td></tr>
+<tr><td>Rolling circle (r)</td><td>0.2 to 10, step 0.2</td><td>0.6</td><td>The circle rolling round the outside. Smaller compared with R gives more lobes.</td></tr>
+<tr><td>Pen reach (d)</td><td>0 to 10, step 0.2</td><td>0.6</td><td>How far the pen is from the rolling circle&#x27;s centre. Less than r is rounded, more than r makes loops.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>blue</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

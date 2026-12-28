@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ellipseCurveStitching.js</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>ellipseCurveStitching.js</h1>
+<p>A gallery script (Elliptical). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>FAIL-FAST assumptions: - window.ctx exists - buildParameterControls exists - Gallery scripts panel id = &quot;tab-scripts&quot;</p>
+<ul><li>Large point counts produce smooth envelopes</li><li>Prime or near-prime skips reduce repetition</li><li>Small skips emphasize parabolic structure</li><li>Animation rotates the stitch phase</li></ul>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Points</td><td>10 to 1500, step 1</td><td>200</td><td>How many points are spaced round the ellipse. Each one starts a stitch line.</td></tr>
+<tr><td>Skip</td><td>1 to 749, step 1</td><td>71</td><td>How many points along each line jumps.</td></tr>
+<tr><td>Stroke width</td><td>0.1 to 4, step 0.1</td><td>0.8</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1b7bd6</td><td>The colour of the lines.</td></tr>
+<tr><td>Outline</td><td>tick box</td><td>ticked</td><td>Draws the shape itself as well as the stitching.</td></tr>
+<tr><td>Show points</td><td>tick box</td><td>not ticked</td><td>Puts a dot on each point round the ellipse.</td></tr>
+<tr><td>Animate</td><td>tick box</td><td>not ticked</td><td>Keeps the stitching moving.</td></tr>
+<tr><td>Rotation speed</td><td>0 to 3, step 0.05</td><td>0.3</td><td>How fast the points slide round the ellipse while Animate is on.</td></tr>
+<tr><td>Skip speed</td><td>0 to 60, step 1</td><td>10</td><td>Meant to make the skip climb while Animate is on. Because of rounding it usually has no effect unless the screen is drawing slowly.</td></tr>
+<tr><td>Center X offset</td><td>-400 to 400, step 1</td><td>0</td><td>Moves the drawing left or right of the canvas centre.</td></tr>
+<tr><td>Center Y offset</td><td>-400 to 400, step 1</td><td>0</td><td>Moves the drawing up or down from the canvas centre.</td></tr>
+<tr><td>Padding fraction</td><td>0 to 0.25, step 0.005</td><td>0.07</td><td>Blank border round the ellipse, as a fraction of the canvas. Larger makes the ellipse smaller.</td></tr>
+<tr><td>Transparency</td><td>0.05 to 1, step 0.05</td><td>0.9</td><td>How solid the lines are: low is faint.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

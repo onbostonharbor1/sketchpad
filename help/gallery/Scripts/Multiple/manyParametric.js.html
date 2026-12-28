@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nicholson — Curve Stitching Density Plots (Figs 5–8)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Nicholson — Curve Stitching Density Plots (Figs 5–8)</h1>
+<p>A gallery script (Multiple). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Nicholson — Curve Stitching Density Plots (Figs 5–8) Gallery Script (ParameterControls-integrated)</p>
+<p>Converted from standalone HTML demo: - Basic chord algorithm (N segments) - Density plot sampler (S samples) - Preset selector for Figures 5–8 panels</p>
+<p>Chords (N): how many chords are drawn round the curve. Multiplier (k): chord i runs from point i to point k times i, the times-table stitch; each k gives a different envelope. Samples (S): how many random points the density picture takes; more is smoother and slower.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Figure / Panel</td><td>5a — basic alg (circle), 5b — density plot (circle), 5c — basic alg (circle), 5d — density plot (circle), 6a — Hypocycloid (density), 6b — Lemniscate (density), 6c — Rose curve (density), 7a — One circle (density), 7b — Two circles: radii (density), 7c — Two circles: centers (density), 7d — Two circles: both (density), 8a — Rose + Circle (density), 8b — Square + Lemniscate (density), 8c — Hypocycloid + Circle (density)</td><td>5a</td><td>Which figure is drawn. 5a and 5c are straight chords; the rest are density pictures. Multiplier only affects 5a to 5d.</td></tr>
+<tr><td>Samples (S)</td><td>100 to 100000, step 1000</td><td>100</td><td>Random points in the density picture. More is smoother and slower.</td></tr>
+<tr><td>Chords (N)</td><td>20 to 400, step 1</td><td>150</td><td>How many chords are drawn round the curve.</td></tr>
+<tr><td>Multiplier (k)</td><td>0.1 to 30, step 0.05</td><td>0.75</td><td>Chord i runs from point i to point k times i; each k gives a different envelope.</td></tr>
+<tr><td>Line wid.</td><td>0.2 to 3, step 0.1</td><td>0.7</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Show axes</td><td>tick box</td><td>not ticked</td><td>Draws a faint cross through the middle. Seen only on 5a and 5c; density pictures cover it.</td></tr>
+<tr><td>Invert palette</td><td>tick box</td><td>not ticked</td><td>Swaps a density picture between light on black (off) and dark on white (on). No effect on 5a and 5c.</td></tr>
+<tr><td>Background</td><td>colour</td><td>#f8f8f8</td><td>The colour of the lines.</td></tr>
+<tr><td>Ink</td><td>colour</td><td>#111111</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

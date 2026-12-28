@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voronoi Stitch</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Voronoi Stitch</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Corner stitch at every corner of every cell, the two sides that meet there are divided into Stitch steps and joined in the order of a curve stitch, so each corner gets the small parabola-shaped curve a stitched corner has. Reach says how far along each side the stitching goes: 1 is the whole side, 0.3 only the third of it next to the corner. Fan to centre every side of a cell is divided into Stitch steps and each point is joined to the cell&#x27;s centre. Both the two together.</p>
+<p>Sites, Seed, Evenness where the cells are. Evenness 0 is a plain random scatter; 3 to 6 gives cells of near-equal size (Lloyd&#x27;s method). Style, Stitch steps, Reach how the cells are stitched Cell gap each cell is shrunk about its centre by this fraction, so neighbouring cells do not share a side: 0 leaves them touching Colour by One colour, By cell (a different hue for each cell) or By size (blue for the smallest cells, red for the largest) Line width, Color, Transparency how the lines are drawn (Color is used for One colour) Show cell outlines (with its colour), Show sites extras drawn on top</p>
+<p>Try: Sites 30, Evenness 5, Style Corner stitch, Stitch steps 14, Cell gap 0.1, Colour by By cell. Then Style Both with Reach 0.5.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Sites</td><td>3 to 150, step 1</td><td>30</td><td>How many cells the canvas is cut into.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>Picks a different random scatter. The same number always gives the same picture.</td></tr>
+<tr><td>Evenness</td><td>0 to 10, step 1</td><td>4</td><td>0 is a plain random scatter; 3 to 6 makes the cells nearly equal in size.</td></tr>
+<tr><td>Style</td><td>Corner stitch, Fan to centre, Both</td><td>corner</td><td>Stitch each cell&#x27;s corners, fan lines from its sides to its centre, or both.</td></tr>
+<tr><td>Stitch steps</td><td>2 to 400, step 1</td><td>12</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Reach</td><td>0.1 to 1, step 0.05</td><td>1</td><td>How much of each side the corner stitch uses: 1 is the whole side. Corner stitch and Both only.</td></tr>
+<tr><td>Cell gap</td><td>0 to 0.6, step 0.01</td><td>0.08</td><td>Shrinks each cell towards its centre, leaving space between neighbours.</td></tr>
+<tr><td>Colour by</td><td>One colour, By cell, By size</td><td>cell</td><td>One colour, a different colour for each cell, or blue through red from smallest cell to largest.</td></tr>
+<tr><td>Line wid.</td><td>0.1 to 3, step 0.1</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1a3a8a</td><td>The colour of the lines.</td></tr>
+<tr><td>Transparency</td><td>0.05 to 1, step 0.05</td><td>0.9</td><td>How solid the lines are: low is faint.</td></tr>
+<tr><td>Show cell outlines</td><td>tick box</td><td>not ticked</td><td>Draws the edge of every stitched cell on top.</td></tr>
+<tr><td>Outline color</td><td>colour</td><td>#999999</td><td>The colour of the lines.</td></tr>
+<tr><td>Show sites</td><td>tick box</td><td>not ticked</td><td>Marks each cell&#x27;s starting point with a dot.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

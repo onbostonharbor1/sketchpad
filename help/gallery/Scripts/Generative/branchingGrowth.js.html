@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Branching Growth</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Branching Growth</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Marks chooses what is drawn: the branches as lines; just the tips of the branches as nails; or points at a set spacing along every branch (Nail spacing), as nails, so a result can be printed as a template.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Marks</td><td>lines, tips, spaced</td><td>lines</td><td>What is drawn. Lines: the branches. Tips: only the end of each branch, as nails. Spaced: points along every branch, Nail spacing apart, as nails.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>A different tree. The same number always gives the same picture.</td></tr>
+<tr><td>Starts</td><td>1 to 8, step 1</td><td>1</td><td>How many red handles, so how many trees start. A new number lays the handles out again.</td></tr>
+<tr><td>Radius</td><td>2 to 20, step 0.5</td><td>6</td><td>The size of the circle at each seed, in pixels. A branch is a chain of circles; this is how far apart its first steps are.</td></tr>
+<tr><td>Shrink</td><td>0.9 to 1, step 0.001</td><td>0.985</td><td>Each circle is this much of its parent&#x27;s size. Below 1 the branches thin and stop; 1 keeps them the same width.</td></tr>
+<tr><td>Wobble</td><td>0 to 90, step 1</td><td>25</td><td>How far a branch may turn at each step, in degrees either way. 0 grows straight.</td></tr>
+<tr><td>Branch chance</td><td>0 to 1, step 0.01</td><td>0.12</td><td>The chance, at each step, that a branch forks off to one side instead of going on. 0 never forks.</td></tr>
+<tr><td>Branch spread</td><td>0 to 90, step 1</td><td>30</td><td>A fork leaves at 90 degrees to the parent&#x27;s direction, give or take this many degrees.</td></tr>
+<tr><td>Min radius</td><td>0.5 to 10, step 0.1</td><td>1.5</td><td>A branch stops when its circles would be smaller than this, in pixels.</td></tr>
+<tr><td>Max tries</td><td>1 to 30, step 1</td><td>8</td><td>How many times a branch may be refused (it would touch another branch or the edge) before it stops.</td></tr>
+<tr><td>Max nodes</td><td>50 to 6000, step 50</td><td>1500</td><td>The most circles, so the most steps, in the whole tree. More makes a bigger tree and takes longer.</td></tr>
+<tr><td>Nail spacing</td><td>2 to 60, step 1</td><td>12</td><td>For Marks: spaced. How far apart the points along each branch are, in pixels.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#006699</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.75</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

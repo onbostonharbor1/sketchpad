@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Turtletoy: Flock</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Turtletoy: Flock</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A swirling, flock-like pattern of curved strokes. Each layer has its own centre. Within a layer every ray runs from a wavy inner radius to a wavy outer radius, curving as it goes, and each layer is turned by Twist, so the rays fan out in staggered arcs.</p>
+<p>After the Turtletoy turtle &quot;Flock&quot; by Tortoiseboy, https://turtletoy.net/turtle/af536cd7fd (dated 2026/07/23), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0). What was used: the idea only, that is what the turtle&#x27;s page says it draws and which controls it has. Only that description was read: the turtle&#x27;s own source code was not available to read, and none of it is copied. The formulas and the code here are written independently from the description, so this is an interpretation of it and will not match the original line for line. Shared on the same terms as the original (CC BY-NC-SA 4.0: credit the author, non-commercial use, share alike).</p>
+<p>Layers, Rays per layer how many fans, and how many rays in each Twist how far each layer is turned from the one before (radians) Curl how far a ray bends between its inner and outer end (radians) Scale, Waviness the size, and how much the inner and outer radii wander</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Layers</td><td>1 to 6, step 1</td><td>3</td><td>How many fans of rays are drawn, each with its own centre.</td></tr>
+<tr><td>Rays per layer</td><td>20 to 150, step 1</td><td>60</td><td>How many rays each layer has.</td></tr>
+<tr><td>Twist</td><td>0 to 3.14, step 0.01</td><td>0.3</td><td>How far each layer is turned from the one before, in radians.</td></tr>
+<tr><td>Curl</td><td>-2 to 2, step 0.05</td><td>0.6</td><td>How far a ray bends on its way from the inner to the outer end, in radians.</td></tr>
+<tr><td>Scale</td><td>0.3 to 1.5, step 0.05</td><td>1</td><td>Makes the whole drawing bigger or smaller.</td></tr>
+<tr><td>Waviness</td><td>0 to 0.6, step 0.01</td><td>0.2</td><td>How much the inner and outer radii wander round the circle.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#8800ff</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

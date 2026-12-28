@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tractrix (REM Construction) — Step Length</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Tractrix (REM Construction) — Step Length</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Tractrix — REM-style Iterative Construction Gallery Script (ParameterControls-integrated)</p>
+<p>These shift ALL drawing output (guides, tethers, curve) so you can move the whole figure down (or anywhere) without changing the underlying geometry math.</p>
+<p>The path of a weight dragged on a leash by someone walking up a straight line. Puller line (X) where that line is. Start height (Y) and Start across (C) where the weight starts. The leash length is X minus C, so X must be the larger. Step length is how far the walker moves between leashes.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Puller line (X)</td><td>100 to 2000, step 1</td><td>600</td><td>Where the line the walker goes up is. The leash is this minus Start across, so it must be the larger.</td></tr>
+<tr><td>Start height (Y)</td><td>50 to 2000, step 1</td><td>460</td><td>How high the weight starts.</td></tr>
+<tr><td>Start across (C)</td><td>0 to 400, step 1</td><td>50</td><td>How far across the weight starts.</td></tr>
+<tr><td>Step length</td><td>1 to 87, step 1</td><td>10</td><td>How far the walker moves between leashes.</td></tr>
+<tr><td>Max steps</td><td>50 to 3000, step 10</td><td>1200</td><td>Upper limit on the number of leashes. Lowering it can cut the path short.</td></tr>
+<tr><td>Offset X</td><td>-1200 to 1200, step 1</td><td>0</td><td>Moves it across.</td></tr>
+<tr><td>Offset Y</td><td>-1200 to 1200, step 1</td><td>180</td><td>Moves it up or down.</td></tr>
+<tr><td>Show tethers</td><td>tick box</td><td>ticked</td><td>Draws the leash at every step.</td></tr>
+<tr><td>Show curve</td><td>tick box</td><td>ticked</td><td>Draws the path the weight follows.</td></tr>
+<tr><td>Tether width</td><td>1 to 8, step 1</td><td>1</td><td>Thickness of the leash lines.</td></tr>
+<tr><td>Tether color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Curve width</td><td>1 to 8, step 1</td><td>2</td><td>Thickness of the weight&#x27;s path.</td></tr>
+<tr><td>Curve color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Show guides</td><td>tick box</td><td>ticked</td><td>Draws the start height line, the walker&#x27;s line and a dot where they meet.</td></tr>
+<tr><td>Guide width</td><td>1 to 8, step 1</td><td>1</td><td>Thickness of those guide lines.</td></tr>
+<tr><td>Guide color</td><td>colour</td><td>#cc0000</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

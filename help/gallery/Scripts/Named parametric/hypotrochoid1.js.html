@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hypotrochoid Sandbox</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Hypotrochoid Sandbox</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Formula: x = (R - r)cos(t) + d*cos(((R - r) / r) * t) y = (R - r)sin(t) - d*sin(((R - r) / r) * t)</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Outer Radius (R)</td><td>10 to 300, step 1</td><td>100</td><td>Radius of the fixed outer circle.</td></tr>
+<tr><td>Inner Radius (r)</td><td>1 to 200, step 1</td><td>60</td><td>Radius of the circle rolling inside it. With R it sets how many points or loops there are.</td></tr>
+<tr><td>Pen Offset (d)</td><td>0 to 200, step 1</td><td>80</td><td>How far the pen is from the rolling circle&#x27;s centre; larger makes bigger loops.</td></tr>
+<tr><td>Turns (π * n)</td><td>1 to 100, step 1</td><td>10</td><td>How long the pen runs, in half turns: 2 is once round. More draws more of the pattern.</td></tr>
+<tr><td>Step (Δt)</td><td>0.001 to 0.5, step 0.001</td><td>0.05</td><td>Jump between plotted points. Small is smooth; large gives straight lines and star-like effects.</td></tr>
+<tr><td>Scale</td><td>0.1 to 3, step 0.1</td><td>1</td><td>Makes the whole figure larger or smaller.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#ff5500</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 5, step 0.5</td><td>1.2</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Show intersections</td><td>tick box</td><td>not ticked</td><td>Marks where lines cross.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

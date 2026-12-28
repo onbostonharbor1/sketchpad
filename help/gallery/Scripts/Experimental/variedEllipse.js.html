@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Varied Ellipse Chords with jitter</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Varied Ellipse Chords with jitter</h1>
+<p>A gallery script (Experimental). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>VARIATION</p>
+<p>STYLE</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Mode</td><td>Start—End, Full, Taper (Both), Start Taper, End Taper</td><td>1</td><td>How the chords go round: Start-End stops where it began, Full goes all the way with a dot on each point, and the Taper choices grow or shrink the chords at one or both ends.</td></tr>
+<tr><td>Width</td><td>50 to 600, step 10</td><td></td><td>Half the width of the ellipse, in pixels.</td></tr>
+<tr><td>Height</td><td>50 to 600, step 10</td><td></td><td>Half the height of the ellipse, in pixels.</td></tr>
+<tr><td>Chord length</td><td>10 to 50, step 1</td><td>20</td><td>How many points ahead each chord reaches. Larger makes longer chords.</td></tr>
+<tr><td>Nodes</td><td>3 to 250, step 5</td><td>120</td><td>How many corners or points round the shape.</td></tr>
+<tr><td>Rotate</td><td>-180 to 360, step 5</td><td>0</td><td>Turns it, in degrees.</td></tr>
+<tr><td>Spacing bias</td><td>-1 to 1, step 0.01</td><td>0</td><td>Bunches the points toward one end of the loop: above 0 just after the start, below 0 just before it. Below -0.25 changes nothing more.</td></tr>
+<tr><td>Jitter amount</td><td>0 to 30, step 0.5</td><td>0</td><td>How far, in pixels, each point may be knocked out of place.</td></tr>
+<tr><td>Jitter mode</td><td>radial, tangent, xy</td><td>radial</td><td>Which way Jitter amount moves points: in and out (radial), along the edge (tangent) or any way (xy).</td></tr>
+<tr><td>Color</td><td>colour</td><td>blue</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 5, step 0.5</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

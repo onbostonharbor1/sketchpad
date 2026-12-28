@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fourier Hybrid</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Fourier Hybrid</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Make a new shape from two parametric curves by splitting each at a harmonic. The broad shape (the lowest harmonics, up to Cutoff) comes from Curve 1, and the fine detail (the harmonics above Cutoff) from Curve 2, added to it. Neither curve is drawn on, scaled or stretched; they are only taken apart by speed and put together. It is the same trick as a hybrid picture that shows one face close up and another from far away.</p>
+<p>Curve 1 Superellipse (A 4: a squircle), Curve 2 Rose (A 9), Cutoff 2, Detail 0.3: a rounded square with a petalled edge. Curve 1 Cardioid, Curve 2 Lissajous (A 11, B 13), Cutoff 3, Detail 0.1: a heart with a fine scribbled edge. Curve 1 Lissajous (3, 2), Curve 2 Lissajous (8, 7), Detail 0.15, Cutoff 3: the pretzel with a second, fast pretzel wound round it. Cutoff low (1 to 3) gives a simple outline carrying Curve 2&#x27;s detail; high gives mostly Curve 1 with a few touches of Curve 2. Detail is how much of Curve 2&#x27;s fine detail is added: 0 is Curve 1 smoothed, 1 is the full detail.</p>
+<p>Skip joins each point to the one Skip places on: chords across the hybrid, as in curve stitching.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Curve 1 (broad shape)</td><td>Lissajous, Rose, Epicycloid, Hypocycloid, Limacon, Superellipse, Cardioid</td><td>superellipse</td><td>The curve that supplies the overall shape.</td></tr>
+<tr><td>Curve 1 (A)</td><td>1 to 24, step 1</td><td>4</td><td>Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon&#x27;s inner loop; how square the Superellipse is. Cardioid ignores it.</td></tr>
+<tr><td>Curve 1 (B)</td><td>1 to 24, step 1</td><td>3</td><td>The second Lissajous frequency. The other curves mostly use only A.</td></tr>
+<tr><td>Phase (1)</td><td>0 to 180, step 5</td><td>90</td><td>Changes the form of Curve 1 when it is a Lissajous. Other curves ignore it.</td></tr>
+<tr><td>Curve 2 (fine detail)</td><td>Lissajous, Rose, Epicycloid, Hypocycloid, Limacon, Superellipse, Cardioid</td><td>rose</td><td>The curve that supplies the small detail.</td></tr>
+<tr><td>Curve 2 (A)</td><td>1 to 24, step 1</td><td>9</td><td>Means something different for each Curve: a Lissajous frequency; Rose petals; Epicycloid lobes; Hypocycloid cusps; the Limacon&#x27;s inner loop; how square the Superellipse is. Cardioid ignores it.</td></tr>
+<tr><td>Curve 2 (B)</td><td>1 to 24, step 1</td><td>7</td><td>The second Lissajous frequency. The other curves mostly use only A.</td></tr>
+<tr><td>Phase (2)</td><td>0 to 180, step 5</td><td>90</td><td>Changes the form of Curve 2 when it is a Lissajous. Other curves ignore it.</td></tr>
+<tr><td>Points</td><td>3 to 800, step 8</td><td>400</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Cutoff harmonic</td><td>1 to 40, step 1</td><td>2</td><td>Where the split is made. Low takes only a simple outline from Curve 1 and more from Curve 2; high keeps more of Curve 1.</td></tr>
+<tr><td>Detail</td><td>0 to 1.5, step 0.05</td><td>0.3</td><td>How much of Curve 2&#x27;s fine detail is added. 0 leaves just Curve 1, smoothed.</td></tr>
+<tr><td>Show the two curves</td><td>tick box</td><td>ticked</td><td>Draws the two starting curves faintly behind the result.</td></tr>
+<tr><td>Skip (chords)</td><td>1 to 100, step 1</td><td>1</td><td>How many points along each line jumps.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 4, step 0.1</td><td>1.5</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1a3a8a</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

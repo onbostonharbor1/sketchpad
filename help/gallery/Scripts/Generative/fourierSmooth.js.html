@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fourier Smooth</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Fourier Smooth</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Show what a Fourier transform does to a closed outline, as a tool for post-processing a curve. Any closed loop of points can be written as a sum of circles turning at whole-number speeds: the first one (speed 1) gives the broad shape, and each higher speed adds finer detail and sharper corners. Keeping only the lowest few and throwing the rest away rounds the outline off. The &quot;Harmonics&quot; slider is how many are kept.</p>
+<p>Star Spikes tips, straight sides, the dips Spikiness of the way in Wobbly ring a circle with a random radius at each point (Seed) Random polygon Corners random points round a circle, joined by straight sides Points is how many points the loop has; the smoothing works on those points.</p>
+<p>The source outline is drawn thin and grey when Show source is ticked, and the smoothed loop in the colour.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Source</td><td>Star, Wobbly ring, Random polygon</td><td>star</td><td>The outline to start from: a star, a wobbly ring or a random polygon.</td></tr>
+<tr><td>Points</td><td>3 to 400, step 1</td><td>300</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>Picks a different random outline. Wobbly ring and Random polygon only.</td></tr>
+<tr><td>Spikes</td><td>2 to 30, step 1</td><td>9</td><td>How many tips the star has. Star only.</td></tr>
+<tr><td>Corners</td><td>3 to 40, step 1</td><td>9</td><td>How many corners the random polygon has. Random polygon only.</td></tr>
+<tr><td>Spikiness</td><td>0 to 0.9, step 0.01</td><td>0.5</td><td>How deep the star&#x27;s dips go, or how uneven the ring or polygon is.</td></tr>
+<tr><td>Harmonics</td><td>1 to 60, step 1</td><td>12</td><td>How many of the broadest waves are kept. Few gives a round, smooth loop; many keeps the sharp corners.</td></tr>
+<tr><td>Show source</td><td>tick box</td><td>ticked</td><td>Draws the original outline thin and grey behind the smoothed one.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 4, step 0.1</td><td>1.5</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1a3a8a</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

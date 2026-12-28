@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Epitrochoid (Parametric) — Sliders (Build Steps)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Epitrochoid (Parametric) — Sliders (Build Steps)</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Epitrochoid (Parametric) — Sliders + Build Steps Gallery Script (ParameterControls-integrated)</p>
+<p>One purpose of Gallery scripts is to evolve into reusable draw-library code. This version is structured explicitly as a repeatable build sequence. Each step is designed to be lifted into /draw later with minimal changes.</p>
+<p>R (Fixed Circle Radius) - Radius of the stationary circle. - Affects overall geometry and the frequency factor.</p>
+<p>r (Rolling Circle Radius) - Radius of the circle rolling around the outside of R. - Smaller r increases the frequency factor k = (R + r) / r, producing more intricate looping.</p>
+<p>d (Pen Offset) - Distance from the rolling circle center to the drawing point. - Controls how dramatic the curve becomes (inner/outer loops, self-intersections).</p>
+<p>Step 1: buildSpec(params) - Validate and normalize user parameters into a clean spec.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Fixed circle (R)</td><td>0.2 to 10, step 0.2</td><td>1</td><td>Size of the still circle. Compared with the rolling circle it sets how many loops appear.</td></tr>
+<tr><td>Rolling circle (r)</td><td>0.2 to 10, step 0.2</td><td>0.6</td><td>Size of the circle rolling round the outside. Smaller gives more loops. The picture is always fitted to the canvas.</td></tr>
+<tr><td>Pen reach (d)</td><td>0 to 10, step 0.2</td><td>0.6</td><td>How far the pen is from the rolling circle&#x27;s centre. 0 draws a circle; larger makes bigger loops.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>blue</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

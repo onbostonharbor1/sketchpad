@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>String Two Curves</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>String Two Curves</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Two curves you shape by dragging, strung nail to nail: each curve carries the same number of nails, and thread joins nail i of one to nail i of the other. A trial of &quot;stitch layer to layer&quot; before it is built into Figures.</p>
+<p>Each curve has four handles: its two ends and two that pull its shape (a cubic curve). points[0..3] are the first curve, points[4..7] the second.</p>
+<p>Settings: Steps, nails per curve less one. Shift, how far along the second curve each thread&#x27;s other nail is moved. Reverse, counts the second curve from its far end, which crosses the threads. Curves, draws the two curves themselves.</p>
+<h2>Handles</h2><p>The script has 8 red handles on the picture. Drag one and the picture redraws from its new place; the arrow keys nudge a selected handle (1 pixel, 10 with Shift).</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>2 to 400, step 1</td><td>40</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Shift</td><td>-40 to 40, step 1</td><td>0</td><td>Moves each thread&#x27;s end on the second curve this many nails along, which changes how the threads lean.</td></tr>
+<tr><td>Reverse</td><td>tick box</td><td>ticked</td><td>Counts the second curve&#x27;s nails from the other end, so the threads join opposite ends.</td></tr>
+<tr><td>Curves</td><td>tick box</td><td>ticked</td><td>Shows the two curves the nails are on.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1c4fd6</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 0.25</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

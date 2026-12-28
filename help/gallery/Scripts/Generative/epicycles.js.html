@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Epicycles (Fourier synthesis)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Epicycles (Fourier synthesis)</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Build a closed curve by adding turning circles (Fourier synthesis), the reverse of Fourier Smooth. Circle number k has a size, turns Speed k times while the point goes once round the curve, and starts at some angle. The curve is where the sum of all the circles&#x27; arms ends up:</p>
+<p>point(t) = sum over the circles of size x ( cos(speed t + start), sin(speed t + start) )</p>
+<p>for t from 0 to one full turn. Speeds are whole numbers, so the curve always closes. With a few circles you get roses and spirographs; with many, sizes falling as 1/speed gives a curve like a random scribble.</p>
+<p>Seed gives the random choices (the same seed, the same circles). Circles is how many there are. Largest speed is the highest speed they may take (speeds are -Largest to +Largest, never 0; a negative speed turns the other way). Falloff sets how fast sizes shrink with speed: size = 1 / |speed| to the power Falloff, so 0 gives equal sizes and 2 makes the fast circles tiny. Points is how many points the curve has.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>3</td><td>Each number gives a different random set of circles, so a different curve. The same number repeats it.</td></tr>
+<tr><td>Circles</td><td>1 to 30, step 1</td><td>5</td><td>How many turning circles are added together. More makes a busier curve.</td></tr>
+<tr><td>Largest speed</td><td>1 to 40, step 1</td><td>7</td><td>The fastest a circle may turn. Higher allows tighter, more frequent wiggles.</td></tr>
+<tr><td>Falloff</td><td>0 to 3, step 0.1</td><td>1</td><td>How much smaller the fast circles are. At 0 all are the same size; higher gives a calmer curve.</td></tr>
+<tr><td>Points</td><td>3 to 1000, step 10</td><td>400</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Skip</td><td>1 to 100, step 1</td><td>1</td><td>How many points along each line jumps.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 4, step 0.1</td><td>1.2</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#8a1a3a</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Curve Stitch Oval Band</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Curve Stitch Oval Band</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>This Gallery script draws a “curve-stitch oval band” by repeatedly drawing straight line segments between two related ellipses: • an OUTER ellipse (rx, ry) • an INNER ellipse (rx*innerScale, ry*innerScale)</p>
+<p>For each line index i: 1) We compute a parameter angle t around the outer ellipse. 2) We compute a second angle t2 for the inner ellipse: t2 = t + phase + skewAmp * sin(t * skewFreq) This is what creates the “twist” and asymmetry. 3) We compute the outer point P1 = (x1, y1) at angle t. 4) We compute the inner point P2 = (x2, y2) at angle t2. 5) We rotate BOTH points by rotationDeg around the center. 6) We draw a straight line segment from P1 to P2.</p>
+<p>The line color is interpolated (lerp3) from startColor to endColor across the full set of lines. If fadeEdges is true, alpha is reduced near the ends of the band so the edges soften visually.</p>
+<p>The parameterControls panel lets you interactively change: • phase (twist amount) • skewAmp (asymmetry / density variation) • innerScale (band thickness) • rotationDeg (overall rotation) • rx, ry (ellipse radii) • lines (number of stitch lines) • lineWidth (stroke thickness) • fadeEdges (edge fade on/off)</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Phase (°)</td><td>0 to 360, step 1</td><td>2.35</td><td>Twists the inner oval&#x27;s end of each line round, which changes where the lines cross.</td></tr>
+<tr><td>Skew Amp</td><td>0 to 1.5, step 0.01</td><td>0.38</td><td>Makes the twist uneven, bunching the lines in some places and spreading them in others.</td></tr>
+<tr><td>Inner Scale</td><td>0.2 to 0.95, step 0.01</td><td>0.6</td><td>The size of the inner oval compared with the outer. Higher makes a narrower band.</td></tr>
+<tr><td>Rotate</td><td>-180 to 180, step 1</td><td>18</td><td>Turns it, in degrees.</td></tr>
+<tr><td>Radius X</td><td>100 to 520, step 1</td><td>460</td><td>How far the outer oval reaches across (before any rotation).</td></tr>
+<tr><td>Radius Y</td><td>100 to 420, step 1</td><td>300</td><td>How far the outer oval reaches up and down (before any rotation).</td></tr>
+<tr><td>Lines</td><td>500 to 8000, step 100</td><td>3200</td><td>How many lines are drawn between the two ovals.</td></tr>
+<tr><td>Line wid.</td><td>0.1 to 3, step 0.1</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Fade Edges</td><td>tick box</td><td>ticked</td><td>Makes the lines fainter near where the loop starts and ends, so the band is strongest halfway round.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

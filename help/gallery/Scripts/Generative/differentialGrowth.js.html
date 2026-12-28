@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Differential Growth (contours)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Differential Growth (contours)</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A closed loop grows the way a leaf edge or coral does: it lengthens faster than the space it sits in, so it ruffles and folds without crossing itself. The final loop is drawn, with every kth generation inside it as a nested contour. The pictures the generations make together look like a contour map of the growth.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Iterations</td><td>0 to 400, step 1</td><td>180</td><td>How many growth steps are run. More gives a bigger, more folded loop.</td></tr>
+<tr><td>Repulsion radius</td><td>4 to 60, step 1</td><td>30</td><td>How close two nodes must be, in pixels, before they push each other apart. Bigger gives broader folds.</td></tr>
+<tr><td>Spring length</td><td>2 to 30, step 0.5</td><td>8</td><td>Neighbouring nodes further apart than this pull together.</td></tr>
+<tr><td>Split distance</td><td>3 to 20, step 0.5</td><td>5</td><td>An edge longer than this gets a new node in its middle. Smaller makes a finer, more crowded loop.</td></tr>
+<tr><td>Smoothing</td><td>0 to 0.1, step 0.005</td><td>0.005</td><td>How much each node is pulled toward the middle of its two neighbours. 0 leaves it free; more rounds the folds off.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>Shakes the starting nodes a little, differently for each number; the same number always gives the same picture.</td></tr>
+<tr><td>Corners</td><td>3 to 12, step 1</td><td>5</td><td>How many red handles the starting shape has. Drag them; a new number lays the ring out again.</td></tr>
+<tr><td>Ring every kth</td><td>0 to 100, step 1</td><td>20</td><td>Every this-many generations is drawn as a ring, from the first to the last. 0 draws only the final loop.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#006699</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

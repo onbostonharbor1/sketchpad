@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Four Curves — Unified Comparison (Parabola / Pursuit / Astroid / Tractrix)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Four Curves — Unified Comparison (Parabola / Pursuit / Astroid / Tractrix)</h1>
+<p>A gallery script (Multiple). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Four Curves — Unified Comparison Panel (2x2) Gallery Script (ParameterControls-integrated)</p>
+<p>Draw four related curve-stitch constructions in a 2x2 grid, using ONE unified control set so you can compare/contrast:</p>
+<p>(1) Parabola (classic axis stitching) (2) Pursuit (nonlinear index remap) (3) 1/4 Astroid (parametric quarter astroid + tethers) (4) Tractrix (tractrix curve + tether fan)</p>
+<p>1) AUTO-FIT PER PANEL - The drawing now auto-fits inside each panel so the top does not get clipped just because S is larger than the panel height.</p>
+<p>2) TRACTRIX MAPPING FIX - Tractrix points are now normalized into the local [0..S] box (with padding), so the curve is visible and not shoved out of the clipped area.</p>
+<p>3) INDEPENDENT AXIS ROTATION (NON-ORTHOGONAL AXES) - You can set X-axis angle and Y-axis angle independently. - The angle between them does NOT have to be 90 degrees. - This is done by installing a custom basis transform per panel (not a single rotation of an orthogonal system).</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Margin</td><td>0 to 200, step 1</td><td>40</td><td>Blank border round the group of four drawings. Larger makes the panels smaller.</td></tr>
+<tr><td>Panel padding</td><td>0 to 80, step 1</td><td>18</td><td>Space between each drawing&#x27;s starting corner and the edge of its panel. It also limits how big the drawing can be.</td></tr>
+<tr><td>Size</td><td>10 to 1200, step 1</td><td>520</td><td>The size of the shape.</td></tr>
+<tr><td>Steps (N)</td><td>3 to 3000, step 1</td><td>180</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Axis X angle (deg)</td><td>-180 to 180, step 1</td><td>0</td><td>Direction of each drawing&#x27;s first axis, turning anticlockwise from pointing right.</td></tr>
+<tr><td>Axis Y angle (deg)</td><td>-180 to 180, step 1</td><td>90</td><td>Direction of the second axis, measured the same way. When it is not 90 from the first, the drawings lean.</td></tr>
+<tr><td>Offset U</td><td>-300 to 300, step 1</td><td>0</td><td>Slides each drawing along its first axis. Anything leaving its panel is cut off.</td></tr>
+<tr><td>Offset V</td><td>-300 to 300, step 1</td><td>0</td><td>Slides each drawing along its second axis. Anything leaving its panel is cut off.</td></tr>
+<tr><td>Show guides</td><td>tick box</td><td>ticked</td><td>Draws the two axes and the box round each drawing.</td></tr>
+<tr><td>Show tethers</td><td>tick box</td><td>ticked</td><td>Draws the straight stitch lines in all four panels.</td></tr>
+<tr><td>Show curve</td><td>tick box</td><td>ticked</td><td>Draws the curve line in each panel. In the two top panels it joins the middle points of the stitches.</td></tr>
+<tr><td>Guide width</td><td>1 to 10, step 1</td><td>2</td><td>Thickness of the axes and box.</td></tr>
+<tr><td>Guide color</td><td>colour</td><td>#cc0000</td><td>The colour of the lines.</td></tr>
+<tr><td>Tether width</td><td>1 to 10, step 1</td><td>1</td><td>Thickness of the stitch lines.</td></tr>
+<tr><td>Tether color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Curve width</td><td>1 to 10, step 1</td><td>3</td><td>Thickness of the curve line.</td></tr>
+<tr><td>Curve color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Tractrix tMax</td><td>1 to 10, step 0.01</td><td>4</td><td>How far along the tractrix is followed (bottom right). Larger adds more of its long flat tail.</td></tr>
+<tr><td>Tractrix samples</td><td>50 to 2000, step 1</td><td>300</td><td>How many points make up the tractrix. Its stitch lines start from these, so few samples also means few lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

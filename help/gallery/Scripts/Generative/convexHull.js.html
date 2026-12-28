@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Convex Hull</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Convex Hull</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A set of red handles (Count of them, laid out from Seed). Drag any of them. The convex hull of the points, the outline that a rubber band stretched round them would make, is made again at every move, so dragging a point shows the hull change at once. Drawn: the hull as an outline, and strings between the hull&#x27;s vertices, each to the one Skip places on round the hull, as the curve library&#x27;s stitches do. Inner strings also draws a string from each inner point to the nearest hull vertex.</p>
+<p>The hull is found by the monotone chain method, written below (about 25 lines): sort the points, build the lower and upper chains by dropping any point that would make a turn the wrong way.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Count</td><td>3 to 60, step 1</td><td>14</td><td>How many points. Each is a red handle to drag. A new number lays them out again.</td></tr>
+<tr><td>Seed</td><td>1 to 9999, step 1</td><td>1</td><td>A different random scatter. The same number always gives the same layout. A new seed lays the points out again, giving up any dragging.</td></tr>
+<tr><td>Skip</td><td>1 to 30, step 1</td><td>3</td><td>Each vertex of the hull is joined to the one this many places round it.</td></tr>
+<tr><td>Show outline</td><td>tick box</td><td>ticked</td><td>Draws the hull&#x27;s outline, a little heavier than the strings.</td></tr>
+<tr><td>Inner strings</td><td>tick box</td><td>not ticked</td><td>Also draws a string from each point inside the hull to the nearest hull vertex.</td></tr>
+<tr><td>Show points</td><td>tick box</td><td>ticked</td><td>Marks the points with their red handles.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#006699</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

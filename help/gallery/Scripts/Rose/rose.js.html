@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rose Intersections — Generic Pipeline (4-lobed default)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Rose Intersections — Generic Pipeline (4-lobed default)</h1>
+<p>A gallery script (Rose). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Rose Curve Intersections (4-lobed default) — Generic Pipeline Gallery Script (ParameterControls-integrated)</p>
+<p>Absolutely! Let’s carefully work through this. Since you want intersection points of a rose curve with 4 lobes, we need to define the curve and compute where it intersects itself.</p>
+<p>x(θ) = r(θ) cos(θ) = a cos(2θ) cos(θ) y(θ) = r(θ) sin(θ) = a cos(2θ) sin(θ)</p>
+<p>The curve intersects itself whenever two different angles θ1 != θ2 produce the same (x, y) point.</p>
+<p>Notes: 1. This uses a numerical approach: it samples the curve at many points and finds duplicate coordinates within a tolerance. 2. You can increase steps for higher accuracy. 3. For a 4-lobed rose, there will be a few self-intersections at the origin and some symmetric points.</p>
+<p>A) The “math” is not the program: - The rose equations define pointAt(theta). - Everything else (sampling, intersection detection, drawing) is generic.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Amplitude (a)</td><td>10 to 350, step 1</td><td>200</td><td>How far the petals reach from the centre.</td></tr>
+<tr><td>k in cos(kθ)</td><td>1 to 20, step 1</td><td>2</td><td>Sets the petals: an odd number gives that many, an even number twice as many.</td></tr>
+<tr><td>Use sin(kθ)</td><td>tick box</td><td>not ticked</td><td>Uses sine instead of cosine, which turns the rose.</td></tr>
+<tr><td>Steps</td><td>3 to 8000, step 50</td><td>2500</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Theta turns</td><td>1 to 10, step 1</td><td>1</td><td>How many times round the curve is traced. A whole k repeats itself, so extra turns mostly add roughness and extra dots.</td></tr>
+<tr><td>Stroke width</td><td>0.25 to 6, step 1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Stroke color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Show intersections</td><td>tick box</td><td>ticked</td><td>Marks where lines cross.</td></tr>
+<tr><td>Intersection tol</td><td>0.25 to 6, step 0.25</td><td>1.25</td><td>Only with intersections shown. How close two parts of the curve must be to count as crossing; higher finds more dots.</td></tr>
+<tr><td>Marker radius</td><td>1 to 12, step 1</td><td>3</td><td>Size of the intersection dots.</td></tr>
+<tr><td>Marker color</td><td>colour</td><td>#cc0000</td><td>The colour of the lines.</td></tr>
+<tr><td>Adjacency skip (0=auto)</td><td>0 to 100, step 1</td><td>0</td><td>Only with intersections shown. Ignores points this near each other along the curve, so neighbours don&#x27;t count as crossings. 0 chooses for you.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

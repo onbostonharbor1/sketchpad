@@ -78,19 +78,148 @@
       "ScanPatterns": []
     },
     "Scripts": {
-      "Curve Stitch": [],
-      "Elliptical": [
-        "ellipseDemo.js"
+      "Curve Stitch": [
+        "alternatingShapes.js",
+        "alternatingShapesDefined.js",
+        "curveStitch.js",
+        "joinedParabsBand.js",
+        "joinedParabsBandLinked.js",
+        "manyRowsColumns.js",
+        "ovalBoat.js",
+        "overlappingStars1.js",
+        "polygonCorner.js",
+        "stringTwoCurves.js",
+        "tractrix.js",
+        "weaving.js"
       ],
-      "Experimental": [],
-      "General parametric": [],
-      "Generative": [],
-      "Multiple": [],
-      "Named parametric": [],
-      "Pursuit": [],
-      "Rose": [],
-      "Spiral": [],
-      "Unicorns": []
+      "Elliptical": [
+        "ellipseCurveStitching.js",
+        "ellipseDemo.js",
+        "generativeModulated.js",
+        "modulatdCircle2.js"
+      ],
+      "Experimental": [
+        "concentricCircles.js",
+        "maurer.js",
+        "variedEllipse.js"
+      ],
+      "General parametric": [
+        "3Lobed.js",
+        "strophoid.js"
+      ],
+      "Generative": [
+        "asAboveSoBelow.js",
+        "barnsleyFern.js",
+        "boat.js",
+        "branchingGrowth.js",
+        "butterfly.js",
+        "convexHull.js",
+        "differentialGrowth.js",
+        "differentialGrowthNails.js",
+        "differentialGrowthStitch.js",
+        "differentialMesh.js",
+        "epicycles.js",
+        "flowField.js",
+        "flowFieldStitch.js",
+        "fourierSmooth.js",
+        "lorenzAttractor.js",
+        "meshSketch.js",
+        "phyllotaxisSpirals.js",
+        "sandSpline.js",
+        "strangeMaps.js",
+        "superformula.js",
+        "turtletoyFisheyeSquares.js",
+        "turtletoyFlock.js",
+        "turtletoyGraforth.js",
+        "turtletoyHelicoid.js",
+        "turtletoyPhyllotacticSpiral.js",
+        "turtletoyPlotter2.js",
+        "turtletoyPlueckerConoid.js",
+        "turtletoyTesserActions.js",
+        "turtletoyThird.js",
+        "voronoiStitch.js",
+        "voronoiV2.js"
+      ],
+      "Multiple": [
+        "fourParabolicLike.js",
+        "manyParametric.js",
+        "parametricSketcher.js"
+      ],
+      "Named parametric": [
+        "cardiodFromCircles.js",
+        "cochleoid.js",
+        "epicycloid.js",
+        "epitrochoid.js",
+        "epitrochoid1.js",
+        "epitrochoid_good.js",
+        "fourierEpicycles.js",
+        "fourierFilter.js",
+        "fourierHybrid.js",
+        "fourierSpectrum.js",
+        "hypocycloidMany.js",
+        "hypotrochoid.js",
+        "hypotrochoid1.js",
+        "hypotrochoidInteractive.js",
+        "roseCurveInterative.js",
+        "roseCurvesMany.js",
+        "roseRhodena.js"
+      ],
+      "Pursuit": [
+        "copilot1.js",
+        "copilotAnimation.js",
+        "pursuit.js",
+        "pursuit2.js",
+        "pursuit3.js",
+        "pursuit4.js",
+        "pursuitDynamic5.js",
+        "pursuitMice.js",
+        "pusuitSurface.js"
+      ],
+      "Rose": [
+        "rose.js"
+      ],
+      "Spiral": [
+        "golden.js",
+        "nautilus2.js",
+        "nautilusInteractive.js",
+        "polygonalSpiral.js"
+      ],
+      "Unicorns": [
+        "bezierBlossom.js",
+        "curveStitchEditor.js",
+        "radialPetals.js",
+        "ribbon1.js",
+        "ribbon2.js",
+        "ribbonAnimated.js"
+      ],
+      "Combinations": [
+        "frame.js",
+        "framedAlternatingShapes.js"
+      ],
+      "Curves": [
+        "cissoidDiocles.js",
+        "cissoidSimplified.js",
+        "densityCircleCentres.js",
+        "densityCircleRadii.js",
+        "densityCircleRadiiCentres.js",
+        "densityHypocycloid.js",
+        "densityHypocycloidCircle.js",
+        "densityLemniscate.js",
+        "densityRose.js",
+        "densityRoseCircle.js",
+        "densitySquareLemniscate.js",
+        "nicodemus.js"
+      ],
+      "Envelopes": [
+        "chladni.js",
+        "cycloidLike.js",
+        "fourPendulumHarmonograph.js",
+        "harmonograph.js",
+        "parabolas.js",
+        "rotaryHarmonograph.js",
+        "superformula.js",
+        "superformulaFamilies.js"
+      ]
     }
   },
   "home": [],

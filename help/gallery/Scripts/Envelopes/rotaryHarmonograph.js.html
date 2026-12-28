@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rotary Harmonograph</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Rotary Harmonograph</h1>
+<p>A gallery script (Envelopes). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>This script simulates a rotary harmonograph where two circularly swinging pendulums are combined.</p>
+<p>MATHEMATICS: The drawing is the sum of two rotating vectors: x(t) = [A1 * cos(f1*t + p1) * exp(-d1*t)] + [A2 * cos(f2*t + p2) * exp(-d2*t)] y(t) = [A1 * sin(f1*t + p1) * exp(-d1*t)] + [A2 * sin(f2*t + p2) * exp(-d2*t)]</p>
+<p>Symmetry: If you set f1=2 and f2=−2, you get a simple ellipse.</p>
+<p>Flower Petals: Try f1=10 and f2=1 for a pattern with 9 or 11 &quot;petals&quot; (depending on the direction of rotation).</p>
+<p>Infinite Variety: Because we are using floating-point frequencies, the patterns almost never perfectly repeat, giving it that organic &quot;swinging pendulum&quot; feel.</p>
+<p>- Freq (f1, f2): The speeds of the two rotations. If f1 and f2 have opposite signs, they rotate in opposite directions (Counter-rotational). - Phase (p1, p2): The starting angular offset. - Damping (d1, d2): How fast each rotation loses energy. - Amplitudes (A1, A2): The &quot;reach&quot; or radius of each pendulum.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Amp 1</td><td>10 to 200, step 1</td><td>100</td><td>How wide the first circling pendulum swings.</td></tr>
+<tr><td>Freq 1</td><td>-10 to 10, step 0.01</td><td>2</td><td>How fast the first pendulum goes round. A negative number turns it the other way.</td></tr>
+<tr><td>Phase 1 (°)</td><td>0 to 360, step 1</td><td>0</td><td>Where on its circle the first pendulum starts.</td></tr>
+<tr><td>Damp 1</td><td>0 to 0.05, step 0.001</td><td>0.005</td><td>How quickly the first swing dies away, pulling its circle inward.</td></tr>
+<tr><td>Amp 2</td><td>10 to 200, step 1</td><td>80</td><td>How wide the second circling pendulum swings.</td></tr>
+<tr><td>Freq 2</td><td>-10 to 10, step 0.01</td><td>-3</td><td>How fast the second pendulum goes round. Its ratio to Freq 1 sets how many petals or loops appear.</td></tr>
+<tr><td>Phase 2 (°)</td><td>0 to 360, step 1</td><td>0</td><td>Where on its circle the second pendulum starts.</td></tr>
+<tr><td>Damp 2</td><td>0 to 0.05, step 0.001</td><td>0.005</td><td>How quickly the second swing dies away.</td></tr>
+<tr><td>Duration</td><td>10 to 2000, step 10</td><td>200</td><td>How long the pen keeps drawing.</td></tr>
+<tr><td>Step (Δt)</td><td>0.001 to 0.5, step 0.001</td><td>0.05</td><td>The time between drawn points. Small gives smooth curves; large gives straight-edged ones.</td></tr>
+<tr><td>Scale</td><td>0.1 to 3, step 0.1</td><td>1</td><td>Makes the whole drawing bigger or smaller.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#00ccaa</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 5, step 0.5</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Show intersections</td><td>tick box</td><td>not ticked</td><td>Marks where lines cross.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

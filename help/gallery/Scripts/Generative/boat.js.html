@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Boat (Curve Stitch) — Hamid Naderi Yeganeh</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Boat (Curve Stitch) — Hamid Naderi Yeganeh</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Hamid Naderi Yeganeh — &quot;Boat&quot; (Curve Stitch) Gallery Script (ParameterControls-integrated)</p>
+<p>EQUATIONS (n = 1..N): P1(n) = ( sin(12π n/N)^3 , cos(10π n/N)^3 ) P2(n) = ( sin( 8π n/N)^3 , cos( 6π n/N)^3 )</p>
+<p>- This script assumes global ctx exists (Sketchpad getter). - No local ctx variable is declared (per project rule).</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Segments (N)</td><td>200 to 12000, step 50</td><td>2000</td><td>How many lines are drawn. More gives a denser picture.</td></tr>
+<tr><td>Margin (px)</td><td>0 to 200, step 1</td><td>24</td><td>Blank border round the picture, in pixels. Larger makes it smaller.</td></tr>
+<tr><td>Fit</td><td>contain, cover</td><td>contain</td><td>contain keeps the whole picture inside the canvas; cover enlarges it to fill the canvas, which may cut off edges.</td></tr>
+<tr><td>Background</td><td>colour</td><td>#ffffff</td><td>The colour of the lines.</td></tr>
+<tr><td>Stroke</td><td>colour</td><td>#0b1a2b</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.1 to 5, step 0.05</td><td>0.7</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Transparency</td><td>0.05 to 1, step 0.05</td><td>1</td><td>How solid the lines are: low is faint.</td></tr>
+<tr><td>Gamma (Y)</td><td>0.5 to 2, step 0.02</td><td>1</td><td>Above 1 draws the picture&#x27;s detail toward the horizontal middle line; below 1 pushes it toward the top and bottom.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

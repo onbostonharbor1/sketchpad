@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alternating Shapes</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Alternating Shapes</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A grid of cells in which two shapes alternate like a chequerboard: the top row starts with the joined-parabola star (the shape of Joined Parabolas), then a circle, then the star again; the next row starts with a circle.</p>
+<p>Star four corner stitches, from tip to tip with their apex at the cell&#x27;s centre (the four-pointed star of Joined Parabolas). Circle a closed curve through the four tips, stitched with chords (each point to the point Skip further round).</p>
+<p>Width, Height and Scale stretch the tips (drags survive); a new Columns or Rows, or Reset, makes them afresh.</p>
+<p>+---0---+---1---+---2---+ horizontal edges, line 0 9 10 11 12 vertical edges, row 0 +---3---+---4---+---5---+ horizontal edges, line 1 13 14 15 16 vertical edges, row 1 +---6---+---7---+---8---+ horizontal edges, line 2</p>
+<p>All the tips on horizontal edges come first (numbers 0 to 8 here), then all those on vertical edges (9 to 16). So the first cell has top 0, bottom 3, left 9 and right 10.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Columns</td><td>1 to 10, step 1</td><td>5</td><td>Number of cells across. Changing it rebuilds the grid and loses any drags.</td></tr>
+<tr><td>Rows</td><td>1 to 10, step 1</td><td>4</td><td>Number of cells down. Changing it rebuilds the grid and loses any drags.</td></tr>
+<tr><td>Width</td><td>20 to 300, step 1</td><td>90</td><td>Width of each cell. Dragged points are stretched with it.</td></tr>
+<tr><td>Height</td><td>20 to 300, step 1</td><td>90</td><td>Height of each cell. Dragged points are stretched with it.</td></tr>
+<tr><td>Scale</td><td>0.5 to 2, step 0.05</td><td>1</td><td>Makes all the cells larger or smaller both ways.</td></tr>
+<tr><td>Alternate</td><td>chequer, rows, columns, first</td><td>chequer</td><td>Where the circles go: chequerboard, every other row, every other column, or none (all stars).</td></tr>
+<tr><td>Star steps</td><td>3 to 400, step 1</td><td>15</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Circle points</td><td>6 to 120, step 1</td><td>36</td><td>Number of points round each circle. More gives a denser web.</td></tr>
+<tr><td>Circle skip</td><td>1 to 60, step 1</td><td>11</td><td>Each point of a circle is joined to the one this many further round.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#0044cc</td><td>The colour of the lines.</td></tr>
+<tr><td>Circle colour</td><td>colour</td><td>#aa5500</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 0.25</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

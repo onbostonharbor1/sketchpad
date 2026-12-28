@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Concentric Stitch Engine — Chromatic Version</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Concentric Stitch Engine — Chromatic Version</h1>
+<p>A gallery script (Experimental). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>1) Sample boundary A at parameter t (angle in radians). 2) Compute mapped parameter u = map(t). 3) Sample boundary B at u. 4) Draw segment A(t) -&gt; B(u).</p>
+<p>Straight segments produce emergent curves, envelopes, and moiré patterns.</p>
+<p>UNIVERSAL SETTINGS</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Center X</td><td>0 to 700, step 10</td><td>350</td><td>Moves the whole figure left or right.</td></tr>
+<tr><td>Center Y</td><td>0 to 700, step 10</td><td>380</td><td>Moves the whole figure up or down.</td></tr>
+<tr><td>Inner R</td><td>5 to 300, step 10</td><td>120</td><td>Size of the smallest ring.</td></tr>
+<tr><td>Outer R</td><td>10 to 500, step 10</td><td>280</td><td>Size of the largest ring.</td></tr>
+<tr><td>Ring count</td><td>2 to 12, step 1</td><td>4</td><td>How many rings, evenly spaced from the inner size to the outer.</td></tr>
+<tr><td>Pairing mode</td><td>single, adjacent, all</td><td>adjacent</td><td>Which rings are stitched together: single joins the first and third only, adjacent joins neighbours, all joins every pair.</td></tr>
+<tr><td>Steps (Density)</td><td>3 to 400, step 1</td><td>220</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Inner Color</td><td>colour</td><td>hsl(10, 80%, 50%)</td><td>The colour of the lines.</td></tr>
+<tr><td>Outer Color</td><td>colour</td><td>hsl(210, 60%, 30%)</td><td>The colour of the lines.</td></tr>
+<tr><td>Mapping Mode <small>(Mapping &amp; Warp)</small></td><td>ratio, phase, warp</td><td>ratio</td><td></td></tr>
+<tr><td>Ratio (N) <small>(Mapping &amp; Warp)</small></td><td>-12 to 12, step 0.01</td><td>3</td><td></td></tr>
+<tr><td>Phase <small>(Mapping &amp; Warp)</small></td><td>-1 to 1, step 0.01</td><td>0</td><td></td></tr>
+<tr><td>Warp amp <small>(Mapping &amp; Warp)</small></td><td>0 to 0.5, step 0.01</td><td>0</td><td></td></tr>
+<tr><td>Warp freq <small>(Mapping &amp; Warp)</small></td><td>0 to 24, step 0.01</td><td>3</td><td></td></tr>
+<tr><td>SHAPE TYPE</td><td>circle, ellipse, modulated, polygon</td><td>circle</td><td>The outline every ring takes: circle, ellipse, wavy circle or polygon.</td></tr>
+<tr><td>Sides</td><td>3 to 24, step 1</td><td>4</td><td>How many there are. Shown only when the choice above is polygon.</td></tr>
+<tr><td>Ellipse ratio</td><td>0.1 to 1, step 0.01</td><td>0.7</td><td>Ellipse only. Height compared with width; 1 is a circle, smaller is flatter. Shown only when the choice above is ellipse.</td></tr>
+<tr><td>Mod amp</td><td>0 to 0.9, step 0.01</td><td>0.25</td><td>Wavy (modulated) rings only. How deep the waves are. Shown only when the choice above is modulated.</td></tr>
+<tr><td>Mod freq</td><td>1 to 24, step 1</td><td>6</td><td>Wavy (modulated) rings only. How many waves go round each ring. Shown only when the choice above is modulated.</td></tr>
+<tr><td>Mod phase (°)</td><td>-360 to 360, step 1</td><td>0</td><td>Wavy (modulated) rings only. Turns the waves round the ring. Shown only when the choice above is modulated.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

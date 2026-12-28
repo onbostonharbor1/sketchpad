@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phyllotaxis Spiral Tracing</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Phyllotaxis Spiral Tracing</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>By setting the angle based on a fixed &#x27;Points Per Ring&#x27;, we can control the exact number of radial arms or spirals.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Seed Count</td><td>10 to 2000, step 10</td><td>800</td><td>How many seeds are placed. More makes a bigger head.</td></tr>
+<tr><td>Points Per Ring</td><td>1 to 200, step 0.1</td><td>50</td><td>Sets the angle between one seed and the next (360 divided by this). Tiny changes rearrange the spiral arms.</td></tr>
+<tr><td>Spacing</td><td>1 to 30, step 0.5</td><td>8</td><td>How far apart the seeds are, which sets the overall size.</td></tr>
+<tr><td>Spiral Offset (k)</td><td>1 to 200, step 1</td><td>50</td><td>Each seed is joined to the one this many before it. Used with Show Spiral Lines.</td></tr>
+<tr><td>Dot Size</td><td>0 to 20, step 1</td><td>3</td><td>Size of the dots; 0 hides them.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#00bbff</td><td>The colour of the lines.</td></tr>
+<tr><td>Transparency</td><td>0.05 to 1, step 0.05</td><td>0.5</td><td>How solid the lines are: low is faint.</td></tr>
+<tr><td>Show Dots</td><td>tick box</td><td>ticked</td><td>Shows or hides the seed dots.</td></tr>
+<tr><td>Show Spiral Lines</td><td>tick box</td><td>ticked</td><td>Shows or hides the lines joining seeds.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

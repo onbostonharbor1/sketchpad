@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Turtletoy: Phyllotactic Spiral</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Turtletoy: Phyllotactic Spiral</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A line joining successive points of a phyllotaxis spiral, the sunflower pattern: point i is at angle i times the Rotation, at a distance Scale times the square root of i from the middle. (The page also lists a dozen presets, Square, Hexagon, Star, Mandala and others, each the same turtle with other Rotation, Scale and Points values; they are not copied here, but the sliders reach them.)</p>
+<p>Nudge is read as a small extra turn added to every step (the page says it is a rotational offset added to the angle).</p>
+<p>After the Turtletoy turtle &quot;Fork: Phyllotactic Spiral&quot; by rupertxrussell (a fork of &quot;Phyllotactic Spiral&quot; by Samolevsky), https://turtletoy.net/turtle/9794ca3a64 (created 2024/02/08), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0). What was used: the idea only, that is what the turtle&#x27;s page says it draws and which controls it has. Only that description was read: the turtle&#x27;s own source code was not available to read, and none of it is copied. The formulas and the code here are written independently from the description, so this is an interpretation of it and will not match the original line for line. Shared on the same terms as the original (CC BY-NC-SA 4.0: credit the author, non-commercial use, share alike).</p>
+<p>Rotation the angle between successive points, in degrees (about 137.5 is the sunflower) Scale the distance multiplier from the middle Points how many points Nudge a small extra turn per point, in degrees</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Rotation</td><td>1 to 360, step 0.1</td><td>65.5</td><td>The angle between successive points, in degrees. About 137.5 is the sunflower.</td></tr>
+<tr><td>Scale</td><td>0.01 to 20, step 0.01</td><td>3.26</td><td>How far from the middle the points go: Scale times the square root of the point number.</td></tr>
+<tr><td>Points</td><td>1 to 1000, step 1</td><td>588</td><td>How many points are joined.</td></tr>
+<tr><td>Nudge</td><td>-2 to 2, step 0.01</td><td>0.4</td><td>A small extra turn added to every step, in degrees.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#8800ff</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

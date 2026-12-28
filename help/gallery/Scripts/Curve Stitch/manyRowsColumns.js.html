@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Joined Parabolas (M×N)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Joined Parabolas (M×N)</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A mesh of stitched parabolas that share their end points. Drag one red handle and every parabola that uses that point changes shape, so neighbours reshape together.</p>
+<p>A parabola here is three points: a start, an apex and an end. It is stitched between two straight sides, start-to-apex and apex-to-end. Each side is divided into &quot;steps&quot; equal parts, and each stitch joins the next point on the first side to the next point on the second. The stitches leave a curve: the parabola.</p>
+<p>The points start as a regular grid with two kinds of line, taking turns from the top down:</p>
+<p>outer line numParabs points band line numParabs - 1 points, each halfway between two of the outer points above and below it</p>
+<p>o o o grid line 0 outer (3 points) o o grid line 1 band (2 points) o o o grid line 2 outer (3 points)</p>
+<p>There are numRows outer lines and numRows - 1 band lines between them: 2 * numRows - 1 grid lines in all. (The drawing above is numRows 2.) With one row there is no band line, so nothing to join, and nothing is drawn.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Parabolas/Row</td><td>2 to 24, step 1</td><td>3</td><td>How many there are.</td></tr>
+<tr><td>Rows</td><td>1 to 24, step 1</td><td>2</td><td>How many there are.</td></tr>
+<tr><td>Steps</td><td>3 to 400, step 1</td><td>19</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 0.25</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>blue</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

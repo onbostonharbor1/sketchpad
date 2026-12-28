@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Joined Parabolas with a linked band</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Joined Parabolas with a linked band</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Joined Parabolas with a linked band (version 2: band and lattice related)</p>
+<p>Bridges lines across the gap from the lattice&#x27;s outer points to the nearest point of the band&#x27;s inner edge, every Nth outer point (0: none). Few bridges keep the mat; many fill it. Anchors from each corner of the lattice, a fan of lines to the band points round the band&#x27;s matching corner (Anchor fan points each side; 0: none). Ties the corners without filling the gap. Echo a fifth band pattern: the band filled with the lattice&#x27;s own rule, joined parabolas zigzagging between the inner and outer edge (apex alternately out and in, like Type A and Type B), Band offset points per half zigzag, Band steps per corner.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Parabolas/Row</td><td>2 to 24, step 1</td><td>4</td><td>How many there are.</td></tr>
+<tr><td>Rows</td><td>1 to 24, step 1</td><td>3</td><td>How many there are.</td></tr>
+<tr><td>Width</td><td>20 to 300, step 1</td><td>90</td><td>The distance across between neighbouring points of the lattice. Dragged points are stretched with it.</td></tr>
+<tr><td>Height</td><td>20 to 300, step 1</td><td>90</td><td>The distance down between the lattice rows. Dragged points are stretched with it.</td></tr>
+<tr><td>Scale</td><td>0.5 to 2, step 0.05</td><td>1</td><td>Stretches the whole lattice, across and down together.</td></tr>
+<tr><td>Steps</td><td>3 to 400, step 1</td><td>15</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 0.25</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#0044cc</td><td>The colour of the lines.</td></tr>
+<tr><td>Gap (mat)</td><td>0 to 200, step 1</td><td>50</td><td>The empty space between the lattice and the band round it.</td></tr>
+<tr><td>Band width</td><td>5 to 200, step 1</td><td>45</td><td>The distance from the band&#x27;s inner edge to its outer edge.</td></tr>
+<tr><td>Band pattern</td><td>ladder, slant, crossed, corners, echo</td><td>echo</td><td>How the band is stitched: ladder, slant, crossed, stitches in the corners only, or echo (zigzag parabolas like the lattice&#x27;s).</td></tr>
+<tr><td>Band offset</td><td>0 to 20, step 1</td><td>2</td><td>How far along each band line leans (slant, crossed), how long the corner arms are (corners) or how wide the zigzags are (echo). Ladder ignores it.</td></tr>
+<tr><td>Band density</td><td>1 to 8, step 1</td><td>2</td><td>How many band points there are for each lattice spacing.</td></tr>
+<tr><td>Band steps</td><td>3 to 60, step 1</td><td>10</td><td>How many lines make each curve in the band. Used by the corners and echo patterns.</td></tr>
+<tr><td>Band colour</td><td>colour</td><td>#aa5500</td><td>The colour of the lines.</td></tr>
+<tr><td>Band line</td><td>0.25 to 6, step 0.25</td><td>1</td><td>How thick the band&#x27;s lines are.</td></tr>
+<tr><td>Bridges every</td><td>0 to 10, step 1</td><td>2</td><td>Joins every Nth outer point of the lattice across the gap to the band. 0 draws none.</td></tr>
+<tr><td>Anchor fan</td><td>0 to 10, step 1</td><td>2</td><td>Fans lines from each lattice corner to the band&#x27;s matching corner, this many points to each side. 0 draws none.</td></tr>
+<tr><td>Link colour</td><td>colour</td><td>#888888</td><td>The colour of the lines.</td></tr>
+<tr><td>Link line</td><td>0.25 to 6, step 0.25</td><td>0.75</td><td>How thick the bridge and fan lines are.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

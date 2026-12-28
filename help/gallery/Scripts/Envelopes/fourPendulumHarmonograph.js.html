@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Four-Pendulum Harmonograph</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Four-Pendulum Harmonograph</h1>
+<p>A gallery script (Envelopes). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A real lateral harmonograph has two pendulums swinging the pen from side to side and two swinging it up and down. Each pendulum is a sine wave that dies away with time, and the two on one axis add:</p>
+<p>x(t) = scale * [ Ax1 sin(fx1 t + px1) e^(-dx1 t) + Ax2 sin(fx2 t + px2) e^(-dx2 t) ] y(t) = scale * [ Ay1 sin(fy1 t + py1) e^(-dy1 t) + Ay2 sin(fy2 t + py2) e^(-dy2 t) ]</p>
+<p>The end goal is a template of nails, so the trace can be shown three ways: Pen line the path the pen draws, as the other harmonograph scripts do Nails only the nails: Nails points spaced evenly by distance along the trace (the pen slows as it decays, so spacing in time would crowd them toward the centre) Chords strings between the nails: each nail to the one Skip further on (not joined round, since the trace does not come back to its start). The trace winds round many times, so many nails and a small Skip follow the figure, and few nails with a large Skip give a scatter of lines.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>X freq 1</td><td>0.1 to 10, step 0.01</td><td>2</td><td>How fast the first side-to-side pendulum swings. Near the second one&#x27;s gives a figure that swells and thins.</td></tr>
+<tr><td>X phase 1 (°)</td><td>0 to 360, step 1</td><td>0</td><td>Where in its swing the first side-to-side pendulum starts.</td></tr>
+<tr><td>X amp 1</td><td>0 to 1, step 0.01</td><td>0.5</td><td>How far the first side-to-side pendulum swings, as a share of Scale.</td></tr>
+<tr><td>X damping 1</td><td>0 to 0.05, step 0.0005</td><td>0.004</td><td>How quickly the first side-to-side swing dies away. 0 never dies.</td></tr>
+<tr><td>X freq 2</td><td>0.1 to 10, step 0.01</td><td>3</td><td>How fast the second side-to-side pendulum swings.</td></tr>
+<tr><td>X phase 2 (°)</td><td>0 to 360, step 1</td><td>1.57</td><td>Where in its swing the second side-to-side pendulum starts.</td></tr>
+<tr><td>X amp 2</td><td>0 to 1, step 0.01</td><td>0.5</td><td>How far the second side-to-side pendulum swings.</td></tr>
+<tr><td>X damping 2</td><td>0 to 0.05, step 0.0005</td><td>0.004</td><td>How quickly the second side-to-side swing dies away.</td></tr>
+<tr><td>Y freq 1</td><td>0.1 to 10, step 0.01</td><td>3.01</td><td>How fast the first up-and-down pendulum swings.</td></tr>
+<tr><td>Y phase 1 (°)</td><td>0 to 360, step 1</td><td>0</td><td>Where in its swing the first up-and-down pendulum starts.</td></tr>
+<tr><td>Y amp 1</td><td>0 to 1, step 0.01</td><td>0.5</td><td>How far the first up-and-down pendulum swings.</td></tr>
+<tr><td>Y damping 1</td><td>0 to 0.05, step 0.0005</td><td>0.004</td><td>How quickly the first up-and-down swing dies away.</td></tr>
+<tr><td>Y freq 2</td><td>0.1 to 10, step 0.01</td><td>2</td><td>How fast the second up-and-down pendulum swings.</td></tr>
+<tr><td>Y phase 2 (°)</td><td>0 to 360, step 1</td><td>3.14</td><td>Where in its swing the second up-and-down pendulum starts.</td></tr>
+<tr><td>Y amp 2</td><td>0 to 1, step 0.01</td><td>0.5</td><td>How far the second up-and-down pendulum swings.</td></tr>
+<tr><td>Y damping 2</td><td>0 to 0.05, step 0.0005</td><td>0.004</td><td>How quickly the second up-and-down swing dies away.</td></tr>
+<tr><td>Duration</td><td>10 to 400, step 10</td><td>100</td><td>How long the pen keeps drawing. Longer fills in more of the curve.</td></tr>
+<tr><td>Step (Δt)</td><td>0.005 to 0.2, step 0.005</td><td>0.02</td><td>The time between points. Small gives smooth curves; large gives straight-edged ones.</td></tr>
+<tr><td>Scale</td><td>50 to 400, step 10</td><td>180</td><td>Makes the whole drawing bigger or smaller.</td></tr>
+<tr><td>Show</td><td>Pen line, Nails, Chords</td><td>pen</td><td>The pen line, only the nails along it, or strings between the nails.</td></tr>
+<tr><td>Nails</td><td>10 to 400, step 1</td><td>300</td><td>How many nails, spaced evenly by distance along the trace. Shown only when the choice above is [&#x27;nails&#x27;, &#x27;chords&#x27;].</td></tr>
+<tr><td>Skip</td><td>1 to 100, step 1</td><td>3</td><td>Each nail is stitched to the one this many places on. The trace winds round many times, so a small skip with many nails follows the figure; a large skip with few nails scatters. Shown only when the choice above is chords.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#8800ff</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 5, step 0.5</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

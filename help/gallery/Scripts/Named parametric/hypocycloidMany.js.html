@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Epitrochoid Gallery</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Epitrochoid Gallery</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Formula: x(t) = (a + b) * cos(t) + h * cos(((a + b) * t) / b) y(t) = (a + b) * sin(t) + h * sin(((a + b) * t) / b)</p>
+<p>Constraints: a = 1, h = abs(b). If b &lt; 0, stroke is Red. If b &gt; 0, stroke is Blue.</p>
+<p>Table of Drawings and Arguments: | Index | b (Fraction) | Color | Mathematical Shape | |-------|--------------|-------|--------------------------| | 1 | -0.500 | Red | Degenerate Line (Fixed) | | 2 | -0.429 | Red | -3/7 Epitrochoid | | 9 | 0.143 | Blue | 1/7 Epicycloid | | 23 | 0.833 | Blue | 5/6 Epicycloid |</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Select Drawing</td><td>pick a picture</td><td>1</td><td>Picks the fraction b that shapes the curve. Negative values draw in red, positive in blue.</td></tr>
+<tr><td>Scale</td><td>0.1 to 1, step 0.05</td><td>1</td><td>Shrinks the drawing toward the middle of the canvas. 1 is the fitted size.</td></tr>
+<tr><td>Resolution</td><td>500 to 8000, step 100</td><td>3000</td><td>How many short pieces make up the curve. Too few looks angular.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 5, step 0.5</td><td>1.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

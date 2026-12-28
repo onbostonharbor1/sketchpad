@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bow-Tie Ellipse Weave</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Bow-Tie Ellipse Weave</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Curve Stitch — Bow-Tie Ellipse Weave Gallery Script (ParameterControls-integrated)</p>
+<p>Converted from standalone HTML demo: - Two rotated ellipses cross-weave + intra-ellipse stitch - Removed: DOM UI, DPR resize handling, Save PNG button</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Width (a*2)</td><td>100 to 900, step 2</td><td>520</td><td>Width of both ellipses before they are tilted.</td></tr>
+<tr><td>Height (b*2)</td><td>100 to 900, step 2</td><td>820</td><td>Height of both ellipses before they are tilted.</td></tr>
+<tr><td>Rotation A (deg)</td><td>-90 to 90, step 1</td><td>45</td><td>Tilt of the first ellipse, the one with the outline.</td></tr>
+<tr><td>Rotation B (deg)</td><td>-90 to 90, step 1</td><td>-45</td><td>Tilt of the second ellipse.</td></tr>
+<tr><td>Center X</td><td>-600 to 600, step 1</td><td>0</td><td>Moves it across.</td></tr>
+<tr><td>Center Y</td><td>-600 to 600, step 1</td><td>0</td><td>Moves it up or down.</td></tr>
+<tr><td>Points per ellipse</td><td>40 to 600, step 2</td><td>220</td><td>How many points are spaced round each ellipse. More gives a denser weave.</td></tr>
+<tr><td>Chord offset (k)</td><td>1 to 80, step 1</td><td>22</td><td>How many points ahead or behind each string reaches, both between the ellipses and within each one.</td></tr>
+<tr><td>Bundles opacity</td><td>0.05 to 1, step 0.05</td><td>0.5</td><td>How solid the strings are. Low lets crossings build up as darker areas.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Strings</td><td>colour</td><td>#6B46C1</td><td>The colour of the lines.</td></tr>
+<tr><td>Outline color</td><td>colour</td><td>#EF4444</td><td>The colour of the lines.</td></tr>
+<tr><td>Outline width</td><td>1 to 8, step 0.5</td><td>4</td><td>Thickness of the outline, which is drawn round the first ellipse only.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Strange Maps: Peter de Jong, Clifford, Popcorn and Gingerbread Man — Gallery Script (Interactive)</p>
+<p>Play with 2D point-iteration maps (the first group on paulbourke.net/fractals). A map is a rule that takes a point to the next point. Start anywhere, apply the rule again and again, and the points settle onto a shape called an attractor. A small change in a, b, c or d changes the shape completely, which is the fun of it.</p>
+<p>Peter de Jong nx = sin(a y) - cos(b x) ny = sin(c x) - cos(d y) Clifford nx = sin(a y) + c cos(a x) ny = sin(b x) + d cos(b y) Popcorn nx = x - h sin(y + tan(3 y)) ny = y - h sin(x + tan(3 x)) (h is the Step slider; a to d are not used) Gingerbread man nx = 1 - y + |x| ny = x (a to d are not used; it depends on the start point, the Start x and Start y sliders) Choosing a map in Map shows only the controls that map uses and sets them to values that draw it well (MAP_SETTINGS). Peter de Jong and Clifford take a, b, c and d between -3 and 3; most values give a dull spiral or a dot, and some give a lace. Move one slider slowly.</p>
+<p>Orbits is how many start points are used: Orbit 1 starts at Start x, Start y and the others at random places up to Start spread away. Peter de Jong and Clifford are happy with one; Popcorn and Gingerbread man need 20 or more to show anything.</p>
+<p>Draw as: Points (each kept point a small dot) or Connected (a line from each kept point to the next, in the order the map made them: the map jumps about, so this gives a web).</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Map</td><td>Peter de Jong, Clifford, Popcorn, Gingerbread man</td><td>dejong</td><td>The rule that moves a point to its next place. Choosing one shows its settings and resets them to values that draw well.</td></tr>
+<tr><td>Map value (a)</td><td>-3 to 3, step 0.01</td><td>1.4</td><td>One of the four numbers in the Peter de Jong and Clifford rules. A small change can change the whole shape. Shown only when the choice above is [&#x27;dejong&#x27;, &#x27;clifford&#x27;].</td></tr>
+<tr><td>Map value (b)</td><td>-3 to 3, step 0.01</td><td>-2.3</td><td>The second number in the Peter de Jong and Clifford rules. Move it slowly and watch the shape change. Shown only when the choice above is [&#x27;dejong&#x27;, &#x27;clifford&#x27;].</td></tr>
+<tr><td>Map value (c)</td><td>-3 to 3, step 0.01</td><td>2.4</td><td>The third number in the Peter de Jong and Clifford rules. Shown only when the choice above is [&#x27;dejong&#x27;, &#x27;clifford&#x27;].</td></tr>
+<tr><td>Map value (d)</td><td>-3 to 3, step 0.01</td><td>-2.1</td><td>The fourth number in the Peter de Jong and Clifford rules. Shown only when the choice above is [&#x27;dejong&#x27;, &#x27;clifford&#x27;].</td></tr>
+<tr><td>Step</td><td>0.01 to 0.2, step 0.005</td><td>0.05</td><td>How far a Popcorn point moves each time, which changes the swirls. Popcorn only. Shown only when the choice above is popcorn.</td></tr>
+<tr><td>Start x</td><td>-3 to 3, step 0.05</td><td>0.1</td><td>How far across the first run starts. It matters most for Gingerbread man.</td></tr>
+<tr><td>Start y</td><td>-3 to 3, step 0.05</td><td>0.1</td><td>The up-and-down value the first run starts from. It matters most for Gingerbread man.</td></tr>
+<tr><td>Orbits</td><td>1 to 60, step 1</td><td>1</td><td>How many start points are followed. Popcorn and Gingerbread man need many to show much.</td></tr>
+<tr><td>Start spread</td><td>0 to 6, step 0.1</td><td>3</td><td>How far from the start the other start points are scattered. No effect with 1 orbit.</td></tr>
+<tr><td>Iterations</td><td>1000 to 500000, step 1000</td><td>300000</td><td>How many times the rule is applied, shared among the orbits. More fills in the shape.</td></tr>
+<tr><td>Spacing</td><td>0.5 to 40, step 0.5</td><td>1</td><td>Keeps only one point in each square of this size. Higher gives fewer, more evenly spread points.</td></tr>
+<tr><td>Draw as</td><td>Points, Connected</td><td>points</td><td>Draws each kept point as a dot, or joins them in the order they were made, which gives a web.</td></tr>
+<tr><td>Line wid.</td><td>0.2 to 4, step 0.1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1a3a8a</td><td>The colour of the lines.</td></tr>
+<tr><td>Transparency</td><td>0.05 to 1, step 0.05</td><td>0.9</td><td>How solid the lines are: low is faint.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

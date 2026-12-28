@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Turtletoy: TesserActions</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Turtletoy: TesserActions</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Up to four nested cubes, with the cubes joined by ruled &quot;string-art&quot; surfaces: each edge of one cube is stitched to the same edge of the next. Each cube can be sized, moved and turned, with the angles free or snapped. An edge is drawn as a tight bundle of close lines so that it reads as a heavier stroke.</p>
+<p>After the Turtletoy turtle &quot;TesserActions&quot; by meetloaf13, https://turtletoy.net/turtle/0291e0a6dc (created 2026/09/30), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0). What was used: the idea only, that is what the turtle&#x27;s page says it draws and which controls it has. Only that description was read: the turtle&#x27;s own source code was not available to read, and none of it is copied. The formulas and the code here are written independently from the description, so this is an interpretation of it and will not match the original line for line. Shared on the same terms as the original (CC BY-NC-SA 4.0: credit the author, non-commercial use, share alike).</p>
+<p>Cubes, Size, Shrink how many cubes, the first one&#x27;s size, and the share each next one keeps Spin X, Y, Z, Twist the first cube&#x27;s turn about each axis (degrees), and the extra turn each next cube gets Snap 0 turns freely; above 0 each angle is rounded to a multiple of this many degrees Offset how far each next cube is moved along x Strings how many strings between one cube&#x27;s edge and the next Edge lines, Gap how many lines make an edge, and how far apart</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Cubes</td><td>1 to 4, step 1</td><td>3</td><td>How many nested cubes.</td></tr>
+<tr><td>Size</td><td>10 to 60, step 1</td><td>42</td><td>Half the side of the first cube.</td></tr>
+<tr><td>Shrink</td><td>0.3 to 1, step 0.01</td><td>0.6</td><td>The share of its size each next cube keeps.</td></tr>
+<tr><td>Spin X</td><td>0 to 360, step 1</td><td>25</td><td>The first cube&#x27;s turn about the x axis, in degrees.</td></tr>
+<tr><td>Spin Y</td><td>0 to 360, step 1</td><td>35</td><td>The first cube&#x27;s turn about the y axis, in degrees.</td></tr>
+<tr><td>Spin Z</td><td>0 to 360, step 1</td><td>10</td><td>The first cube&#x27;s turn about the z axis, in degrees.</td></tr>
+<tr><td>Twist</td><td>0 to 90, step 1</td><td>20</td><td>The extra turn each next cube gets, in degrees.</td></tr>
+<tr><td>Snap</td><td>0 to 90, step 5</td><td>0</td><td>0 turns freely. Above 0 each angle is rounded to a multiple of this many degrees.</td></tr>
+<tr><td>Offset</td><td>-20 to 20, step 1</td><td>0</td><td>How far each next cube is moved along x.</td></tr>
+<tr><td>Strings</td><td>0 to 40, step 1</td><td>12</td><td>How many strings join one cube&#x27;s edge to the same edge of the next.</td></tr>
+<tr><td>Edge lines</td><td>1 to 8, step 1</td><td>3</td><td>How many close lines make up an edge.</td></tr>
+<tr><td>Gap</td><td>0.1 to 1.5, step 0.05</td><td>0.4</td><td>How far apart the lines of an edge are.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#8800ff</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

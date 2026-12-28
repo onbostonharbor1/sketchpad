@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Unified Cissoid Engine (Local Frame)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Unified Cissoid Engine (Local Frame)</h1>
+<p>A gallery script (Curves). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Symmetry</td><td>Translate, Rotate, Reflect</td><td>translate</td><td>How each copy differs: Translate just steps them along, Rotate turns each one a further 20 degrees, Reflect flips every other one.</td></tr>
+<tr><td>Size Variation</td><td>None, Bias</td><td>none</td><td>Bias makes each copy bigger than the one before, by an amount set with Spacing Bias.</td></tr>
+<tr><td>Offset Mode</td><td>None, Normal Offset</td><td>none</td><td>Normal Offset pushes each point sideways from its line to the curve&#x27;s starting point, which changes the shape.</td></tr>
+<tr><td>Offset Amount</td><td>0 to 100, step 5</td><td>20</td><td>How far the points are pushed. Only with Offset Mode set to Normal Offset.</td></tr>
+<tr><td># Curves</td><td>1 to 10, step 1</td><td>5</td><td>How many copies of the curve are drawn.</td></tr>
+<tr><td>Spacing</td><td>5 to 50, step 1</td><td>30</td><td>Distance between one copy and the next.</td></tr>
+<tr><td>Spacing Bias</td><td>0 to 1, step 0.05</td><td>0</td><td>Draws later copies closer together. With Size Variation on Bias it also makes them grow.</td></tr>
+<tr><td>Scale</td><td>10 to 300, step 5</td><td>100</td><td>Overall size of the curve.</td></tr>
+<tr><td>Loop Size</td><td>0.2 to 3, step 0.05</td><td>1</td><td>Another size multiplier: it enlarges or shrinks the curve along with Scale.</td></tr>
+<tr><td>Rotate</td><td>-180 to 180, step 1</td><td>0</td><td>Turns it, in degrees.</td></tr>
+<tr><td>Bound</td><td>150 to 600, step 10</td><td>400</td><td>Cuts the curves off at the edge of an invisible square around the starting point. Larger shows longer arms.</td></tr>
+<tr><td>Color</td><td>colour</td><td>blue</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 4, step 0.5</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

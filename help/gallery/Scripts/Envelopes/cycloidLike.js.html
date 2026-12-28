@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rolling Arch Stitch — Line to Arc</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Rolling Arch Stitch — Line to Arc</h1>
+<p>A gallery script (Envelopes). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Rolling Arch Stitch — Line to Arc (Semicircle / Scaled) Gallery Script (ParameterControls-integrated)</p>
+<p>This script matches the “rolling / arch envelope” family: - TOP boundary is a straight line (one span per arch) - BOTTOM boundary is an arc spanning the same endpoints - Stitches connect TOP[i] -&gt; ARC[i+offset] (direct pairing) so there is NO hourglass X-crossing.</p>
+<p>This produces a single-sided arch envelope per span, similar to the reference you pasted (fan lines + dark curved boundary).</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Arches</td><td>1 to 12, step 1</td><td>3</td><td>How many copies of the arch sit side by side across the canvas.</td></tr>
+<tr><td>Steps per arch</td><td>5 to 400, step 1</td><td>90</td><td>How many parts the line and the arc are divided into. More gives more, closer stitch lines.</td></tr>
+<tr><td>Top Y</td><td>0 to 800, step 1</td><td>120</td><td>How far down the canvas the straight line sits.</td></tr>
+<tr><td>Arc base Y</td><td>0 to 800, step 1</td><td>380</td><td>How far down the canvas the two ends of the arc sit.</td></tr>
+<tr><td>Arc bulge</td><td>0 to 1, step 0.01</td><td>1</td><td>Height of the arc: 0 is flat, 1 is a half circle.</td></tr>
+<tr><td>Flip arc</td><td>tick box</td><td>not ticked</td><td>Bulges the arc downward instead of upward.</td></tr>
+<tr><td>Inset</td><td>0 to 160, step 1</td><td>20</td><td>Gap left at each side of every arch. Too large for the number of arches gives an error.</td></tr>
+<tr><td>Stitch every</td><td>1 to 20, step 1</td><td>1</td><td>Draws a line from only every this-many-th top point. Larger is more open.</td></tr>
+<tr><td>Stitch offset</td><td>-2000 to 2000, step 1</td><td>0</td><td>Joins each top point to an arc point this many places further on, wrapping round, so the lines slant.</td></tr>
+<tr><td>Show guides</td><td>tick box</td><td>ticked</td><td>Draws the straight line and the arc themselves.</td></tr>
+<tr><td>Show samples</td><td>tick box</td><td>not ticked</td><td>Puts a dot on every point the stitches can use.</td></tr>
+<tr><td>Stitch width</td><td>0.25 to 8, step 1</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Stitch color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Guide width</td><td>1 to 8, step 1</td><td>1</td><td>Thickness of the line and arc. Seen only with Show guides ticked.</td></tr>
+<tr><td>Guide color</td><td>colour</td><td>#cc0000</td><td>The colour of the lines.</td></tr>
+<tr><td>Sample radius</td><td>1 to 10, step 1</td><td>2</td><td>Size of the dots. Seen only with Show samples ticked.</td></tr>
+<tr><td>Sample color</td><td>colour</td><td>#0000cc</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

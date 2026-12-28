@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rose Curve Sandbox</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Rose Curve Sandbox</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Direct rendering loop allows visible changes to &#x27;turns&#x27; and &#x27;step&#x27; while manually checking for self-intersections.</p>
+<p>r = cos((n / d) t). Petal top (n) and Petal bottom (d) make one fraction. When d is 1, n gives the petals (n if odd, 2n if even). Other fractions make petals that overlap, and need more Turns to close.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Petal top (n)</td><td>1 to 20, step 1</td><td>5</td><td>With Petal bottom makes the fraction n / d in r = cos((n / d) t). When d is 1: n petals if n is odd, 2n if even.</td></tr>
+<tr><td>Petal bottom (d)</td><td>1 to 20, step 1</td><td>4</td><td>The bottom of the fraction. Other than 1, petals overlap and need more Turns to close.</td></tr>
+<tr><td>Phase Shift (φ) (°)</td><td>0 to 360, step 1</td><td>0</td><td>Turns the petals round the centre.</td></tr>
+<tr><td>Turns (π * n)</td><td>0.1 to 20, step 0.1</td><td>2</td><td>How far the curve is traced, in half turns. Raise it if the shape has not closed.</td></tr>
+<tr><td>Step (Δt)</td><td>0.001 to 0.5, step 0.001</td><td>0.1</td><td>Gap between plotted points. Smaller is smoother; large values give straight, star-like lines.</td></tr>
+<tr><td>Scale</td><td>10 to 400, step 10</td><td>150</td><td>Length of the petals, which sets the size.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#0077cc</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 5, step 0.5</td><td>1.5</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Show intersections</td><td>tick box</td><td>not ticked</td><td>Marks where lines cross.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

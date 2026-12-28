@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modulated Circle — Curve Stitch Grid (Generative)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Modulated Circle — Curve Stitch Grid (Generative)</h1>
+<p>A gallery script (Elliptical). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Modulated Circle — Curve Stitch Grid (Generative) Gallery Script (ParameterControls-integrated)</p>
+<p>Take ONE “unit” object (a modulated circle) and apply a generative technique: replicate it across a grid using transforms, while allowing deterministic per-cell variation.</p>
+<p>This is the “composition by repetition” idea: - same generator - repeated placement - controlled variation per instance</p>
+<p>We sample points on this curve and draw CURVE-STITCH lines between two sequences of points on the same curve:</p>
+<p>1) Grid replication (rows x cols) 2) Per-cell deterministic variation (seeded): - phase variation - amplitude variation - frequency variation - rotation variation - scale variation 3) Optional “vary by row/col” gradients (non-random): - phaseByRow, phaseByCol - amplitudeByRow, amplitudeByCol - rotationByRow, rotationByCol</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Rows</td><td>1 to 10, step 1</td><td>3</td><td>How many shapes are stacked down the grid. More rows make each one smaller.</td></tr>
+<tr><td>Columns</td><td>1 to 10, step 1</td><td>4</td><td>How many shapes sit across the grid. More columns make each one smaller.</td></tr>
+<tr><td>Margin (px)</td><td>0 to 80, step 1</td><td>20</td><td>Empty border left round the whole grid, in pixels.</td></tr>
+<tr><td>Base radius (R)</td><td>5 to 400, step 1</td><td>55</td><td>The size of the shape.</td></tr>
+<tr><td>Amplitude (A)</td><td>0 to 160, step 1</td><td>18</td><td>How deep the wobbles are compared with the base radius. Each shape is still fitted to its cell.</td></tr>
+<tr><td>Frequency (n)</td><td>1 to 30, step 1</td><td>7</td><td>How many wobbles go round each shape.</td></tr>
+<tr><td>Phase (deg)</td><td>-180 to 180, step 1</td><td>0</td><td>Slides the wobbles round each shape.</td></tr>
+<tr><td>Steps</td><td>3 to 6000, step 50</td><td>900</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Stitch every</td><td>1 to 20, step 1</td><td>2</td><td>Draws a stitch from only every Nth point, so a higher number gives a more open weave.</td></tr>
+<tr><td>Stitch offset</td><td>-3000 to 3000, step 1</td><td>0</td><td>Moves the far end of every stitch this many points along, which changes the pattern inside the shape.</td></tr>
+<tr><td>Stitch width</td><td>1 to 8, step 1</td><td>1</td><td>How thick the stitches are. The thickness also grows or shrinks with each shape.</td></tr>
+<tr><td>Stitch color</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Show outline</td><td>tick box</td><td>not ticked</td><td>Draws the wobbly curve itself over the stitching.</td></tr>
+<tr><td>Outline width</td><td>1 to 8, step 1</td><td>1</td><td>How thick the outline is, when Show outline is ticked.</td></tr>
+<tr><td>Outline color</td><td>colour</td><td>#cc0000</td><td>The colour of the lines.</td></tr>
+<tr><td>Seed</td><td>0 to 1000, step 1</td><td>42</td><td>Picks a different set of random differences between the shapes. The same number always gives the same picture.</td></tr>
+<tr><td>Variation (0..1)</td><td>0 to 1, step 0.01</td><td>0.65</td><td>How strongly all five jitter settings act. At 0 there is no random difference; the by-row and by-column settings still work.</td></tr>
+<tr><td>Phase jitter (deg)</td><td>0 to 180, step 1</td><td>90</td><td>The most each shape&#x27;s wobbles may be slid round at random.</td></tr>
+<tr><td>Amp jitter (fraction)</td><td>0 to 1, step 0.01</td><td>0.5</td><td>The most each shape&#x27;s wobble depth may differ at random, as a fraction of Amplitude.</td></tr>
+<tr><td>Freq jitter (+/-)</td><td>0 to 12, step 1</td><td>4</td><td>The most each shape may gain or lose in number of wobbles.</td></tr>
+<tr><td>Rotation jitter (deg)</td><td>0 to 180, step 1</td><td>30</td><td>The most each shape may be tilted at random.</td></tr>
+<tr><td>Scale jitter (fraction)</td><td>0 to 1, step 0.01</td><td>0.3</td><td>The most each shape may be made bigger or smaller at random.</td></tr>
+<tr><td>Phase by row (deg)</td><td>-180 to 180, step 1</td><td>0</td><td>Slides the wobbles this much further round with each row down.</td></tr>
+<tr><td>Phase by col (deg)</td><td>-180 to 180, step 1</td><td>0</td><td>Slides the wobbles this much further round with each column across.</td></tr>
+<tr><td>Amp by row (fraction)</td><td>-1 to 1, step 0.01</td><td>0</td><td>Makes the wobbles deeper (or, below 0, shallower) with each row down.</td></tr>
+<tr><td>Amp by col (fraction)</td><td>-1 to 1, step 0.01</td><td>0</td><td>Makes the wobbles deeper (or, below 0, shallower) with each column across.</td></tr>
+<tr><td>Rotation by row (deg)</td><td>-180 to 180, step 1</td><td>0</td><td>Turns each shape this much more with each row down.</td></tr>
+<tr><td>Rotation by col (deg)</td><td>-180 to 180, step 1</td><td>0</td><td>Turns each shape this much more with each column across.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

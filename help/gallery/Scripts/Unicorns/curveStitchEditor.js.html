@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Custom Stitch Rule Editor (Static)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Custom Stitch Rule Editor (Static)</h1>
+<p>A gallery script (Unicorns). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Custom Stitch Rule Editor (Static) Gallery Script (ParameterControls-integrated)</p>
+<p>Converted from standalone HTML demo: - Point generator: circle | line | grid - Connection rule: connect i -&gt; j (j computed from a rule) - Original UI used a textarea and Render button</p>
+<p>This conversion keeps the concept, but uses SAFE built-in rule modes that reproduce the same behavior class (e.g. (i + k) % n).</p>
+<p>- ctx exists globally (provided by Sketchpad getter) - #action exists</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Point Generator</td><td>Circle, Line, Grid</td><td>circle</td><td>Where the points go: round a circle, along a straight line (the stitches then lie on top of each other) or in a grid over the canvas.</td></tr>
+<tr><td>Point Count</td><td>3 to 400, step 1</td><td>100</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Connection Rule</td><td>j = (i + k) % n, j = (i * m) % n, j = (n - 1 - i)</td><td>offset</td><td>How each point picks its partner: a fixed number ahead, a times table, or its mirror from the other end of the list.</td></tr>
+<tr><td>Offset (k)</td><td>0 to 200, step 1</td><td>50</td><td>How many points ahead each line reaches. Used only by the (i + k) rule.</td></tr>
+<tr><td>Times table (m)</td><td>1 to 50, step 1</td><td>7</td><td>Point i joins point i times this, wrapping round. Used only by the (i * m) rule.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#3366cc</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 0.5</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Show Points</td><td>tick box</td><td>not ticked</td><td>Puts a faint dot on every point.</td></tr>
+<tr><td>Point Radius</td><td>0.5 to 6, step 0.5</td><td>1.5</td><td>Size of the dots. Seen only with Show Points ticked.</td></tr>
+<tr><td>Circle Radius</td><td>10 to 400, step 1</td><td>200</td><td>The size of the shape.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

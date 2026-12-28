@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Turtletoy: 3 (blub42)</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Turtletoy: 3 (blub42)</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>A set of straight strokes, one for each step, each from a point given by one pair of formulas to a point given by another pair. The formulas use sine and cosine with a frequency, a phase divisor, a power and an amplitude, so the strokes weave a lace-like pattern inside a square about 120 units across. (The original is titled just &quot;3&quot;, &quot;3rd exercise&quot;.)</p>
+<p>The formulas here: term k of step i is amplitude_k times the sine (terms 1 and 3) or cosine (terms 2 and 4) of frequency_k * theta + i / divisor_k, where theta is i / Steps round a full turn, raised to the power Exponent k (keeping its sign, and kept within 3 so a negative power cannot throw a stroke off the page). A stroke runs from (term 1, term 2) to (term 3, term 4).</p>
+<p>After the Turtletoy turtle &quot;3&quot; by blub42, https://turtletoy.net/turtle/2818a86b45 (created 2026/05/05), licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0). What was used: the idea only, that is what the turtle&#x27;s page says it draws and which controls it has. Only that description was read: the turtle&#x27;s own source code was not available to read, and none of it is copied. The formulas and the code here are written independently from the description, so this is an interpretation of it and will not match the original line for line. Shared on the same terms as the original (CC BY-NC-SA 4.0: credit the author, non-commercial use, share alike).</p>
+<p>Steps, Step size how many strokes, and the gap between the steps used (1 uses every step) Exponent 1 to 4 the power on each term Divisor 1 to 4 the phase divisor of each term Frequency 1 to 4 the frequency multiplier of each term Amplitude 1 to 4 the size of each term</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Steps</td><td>100 to 10000, step 100</td><td>500</td><td>How many steps the pen takes round the pattern.</td></tr>
+<tr><td>Step size</td><td>1 to 10, step 1</td><td>1</td><td>Strokes are drawn for every this-many steps.</td></tr>
+<tr><td>Exponent 1</td><td>-10 to 10, step 1</td><td>1</td><td>The power on term 1.</td></tr>
+<tr><td>Exponent 2</td><td>-10 to 10, step 1</td><td>1</td><td>The power on term 2.</td></tr>
+<tr><td>Exponent 3</td><td>-10 to 10, step 1</td><td>1</td><td>The power on term 3.</td></tr>
+<tr><td>Exponent 4</td><td>-10 to 10, step 1</td><td>1</td><td>The power on term 4.</td></tr>
+<tr><td>Divisor 1</td><td>1 to 25, step 1</td><td>5</td><td>The phase divisor of term 1.</td></tr>
+<tr><td>Divisor 2</td><td>1 to 25, step 1</td><td>6</td><td>The phase divisor of term 2.</td></tr>
+<tr><td>Divisor 3</td><td>1 to 25, step 1</td><td>7</td><td>The phase divisor of term 3.</td></tr>
+<tr><td>Divisor 4</td><td>1 to 25, step 1</td><td>8</td><td>The phase divisor of term 4.</td></tr>
+<tr><td>Frequency 1</td><td>1 to 25, step 1</td><td>3</td><td>The frequency multiplier of term 1.</td></tr>
+<tr><td>Frequency 2</td><td>1 to 25, step 1</td><td>5</td><td>The frequency multiplier of term 2.</td></tr>
+<tr><td>Frequency 3</td><td>1 to 25, step 1</td><td>4</td><td>The frequency multiplier of term 3.</td></tr>
+<tr><td>Frequency 4</td><td>1 to 25, step 1</td><td>7</td><td>The frequency multiplier of term 4.</td></tr>
+<tr><td>Amplitude 1</td><td>-5 to 5, step 0.1</td><td>1</td><td>The size of term 1.</td></tr>
+<tr><td>Amplitude 2</td><td>-5 to 5, step 0.1</td><td>1</td><td>The size of term 2.</td></tr>
+<tr><td>Amplitude 3</td><td>-5 to 5, step 0.1</td><td>1</td><td>The size of term 3.</td></tr>
+<tr><td>Amplitude 4</td><td>-5 to 5, step 0.1</td><td>1</td><td>The size of term 4.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#8800ff</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 3, step 0.25</td><td>0.5</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

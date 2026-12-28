@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Silk Interference</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Silk Interference</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Silk Interference (Gallery script with sliders). Draws `lines` closed curves (180 by default). Each curve is a circle of radius baseRadius (180) bent by two waves: a 2-lobe sine of the given amplitude (120) and a 5-lobe cosine at half that amplitude. The phase of both waves moves a little from one curve to the next (shiftRate), and each curve is also turned slightly more than the one before. The thin black lines are translucent, so they build up density where they overlap, which gives the silky shading.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Line Density</td><td>10 to 500, step 1</td><td>180</td><td>How many closed lines are drawn on top of each other. More builds darker shading and spreads the pattern further.</td></tr>
+<tr><td>Wave Amplitude</td><td>0 to 300, step 1</td><td>120</td><td>How deep the waves in each line are.</td></tr>
+<tr><td>Base Radius</td><td>10 to 400, step 1</td><td>180</td><td>The size of the shape.</td></tr>
+<tr><td>Interference Shift</td><td>0 to 0.1, step 0.001</td><td>0.015</td><td>How much the waves move from one line to the next. At 0 the lines nearly coincide.</td></tr>
+<tr><td>Stroke Color</td><td>colour</td><td>rgba(0, 0, 0, 0.15)</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.1 to 3, step 0.1</td><td>0.6</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

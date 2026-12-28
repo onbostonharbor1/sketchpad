@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Epitrochoid Sandbox</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Epitrochoid Sandbox</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Formula: x(t) = (R + r) * cos(t) - d * cos(((R + r) * t) / r) y(t) = (R + r) * sin(t) - d * sin(((R + r) * t) / r)</p>
+<p>This script provides manual sliders to manipulate the radii and pen offset independently of the Mathematica presets.</p>
+<p>R the fixed circle. r the circle that rolls round the outside of it. d how far the pen is from the rolling circle&#x27;s centre. R / r sets the number of lobes: a whole number closes after one turn; a fraction needs more turns. d less than r gives rounded lobes, d equal to r gives sharp points, d more than r gives loops.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Fixed circle (R)</td><td>50 to 200, step 1</td><td>143</td><td>The fixed circle. R / r sets the number of points: a whole number closes after one turn; a fraction needs more turns.</td></tr>
+<tr><td>Rolling circle (r)</td><td>10 to 100, step 1</td><td>76</td><td>The circle that rolls round the inside of the fixed one.</td></tr>
+<tr><td>Pen reach (d)</td><td>10 to 100, step 1</td><td>60</td><td>How far the pen is from the rolling circle&#x27;s centre. Less than r rounds the points, equal to r makes them sharp, more than r makes loops.</td></tr>
+<tr><td>Turns (π * turns)</td><td>1 to 60, step 1</td><td>33</td><td>How long the pen keeps going. Too few leaves the figure unfinished.</td></tr>
+<tr><td>Step (Δt)</td><td>0.001 to 0.05, step 0.001</td><td>0.028</td><td>The distance between drawn points. Small is smooth; large shows straight edges.</td></tr>
+<tr><td>Scale</td><td>0.1 to 1, step 0.05</td><td>1</td><td>Shrinks the whole drawing toward the middle.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#0077cc</td><td>The colour of the lines.</td></tr>
+<tr><td>Show intersections</td><td>tick box</td><td>not ticked</td><td>Marks where lines cross.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

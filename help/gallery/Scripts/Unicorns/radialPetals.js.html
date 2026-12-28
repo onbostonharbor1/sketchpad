@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Radial Petal Outlines — Segments Mode</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Radial Petal Outlines — Segments Mode</h1>
+<p>A gallery script (Unicorns). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Radial Petal Outlines — Segments Mode Gallery Script (ParameterControls-integrated)</p>
+<p>Converted from standalone HTML demo: - Petals are drawn as outlines built from two cubic Beziers - Sampling modes: half = segments per half-bezier total = total segments per petal (split across halves) outline = samples across full outline adaptive = recursive subdivision by chord-error tolerance</p>
+<p>- ctx exists globally (provided by Sketchpad getter) - #action exists</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Petal Count</td><td>3 to 48, step 1</td><td>8</td><td>How many petals are set round the centre.</td></tr>
+<tr><td>Radius</td><td>10 to 400, step 1</td><td>140</td><td>The size of the shape.</td></tr>
+<tr><td>Curvature</td><td>0 to 1.5, step 0.01</td><td>0.6</td><td>How wide and rounded the petals are. At 0 they are flat lines.</td></tr>
+<tr><td>Control Point Scale</td><td>0 to 2, step 0.01</td><td>0.9</td><td>Also widens or narrows the petals, multiplying the effect of Curvature.</td></tr>
+<tr><td>Segments Mode</td><td>half (segments per half-bezier), total (total segments per petal), outline (samples across complete outline), adaptive (subdivide by tolerance)</td><td>half</td><td>What the Segments slider counts: pieces per side, per petal or round the outline, or how fine an automatic fit is.</td></tr>
+<tr><td>Segments / Slider</td><td>1 to 240, step 1</td><td>24</td><td>Higher gives smoother petals. In adaptive mode it sets how closely the curve is followed.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#ff4fa3</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 0.5</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Debug Points</td><td>tick box</td><td>not ticked</td><td>Shows a faint dot at each point the outline is drawn through.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

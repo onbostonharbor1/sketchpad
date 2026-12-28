@@ -9,6 +9,10 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>28 December 2026 · v1.1 · Build 637</h2>
+<ul>
+<li>Item 228, step 2 (gallery): help pages for 113 gallery scripts in 14 categories, at help/gallery/Scripts/<category>/<script>.js.html and listed in help/manifest.json, so a script's Help item opens its page. Each page gives what the script draws (taken from its own header where that says so in plain words), every control with its range, the value it opens at and what it does, and the handles. Written from each script's text and controls; the pictures were not examined, and each page says so. Left out: nine library files in Generative and Combinations, Curve Stitch/arcsAndInner.js and Pursuit/pursuitStatic5.js (older style, no scriptInfo), Named parametric/hypocycloidEvolute.js (its text does not say enough), and the scripts of items 218 to 222. The one stub, Elliptical/ellipseDemo.js, is replaced.</li>
+</ul>
 <h2>28 December 2026 · v1.1 · Build 636</h2>
 <ul>
 <li>Item 229, Notes: Home > Notes is now one file per note under help/Notes/<name>.html, with a contents list (pinned first, then A to Z). New note takes a title typed into a box in the tab and opens the editor. Edit uses the help editor (TinyMCE). Pin/Unpin keeps pins in help/Notes/manifest.json. Delete asks in the tab (Archive, Delete or Cancel), works through archiveItem, and shows the note that followed it in the list as it was. The Help browser tab has a Notes group. The existing notes.html is one note among the rest. archiveItem now also accepts help/Notes/manifest.json.</li>

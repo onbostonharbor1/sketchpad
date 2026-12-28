@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Curve Stitch Oval Band</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Interactive Curve Stitch Oval Band</h1>
+<p>A gallery script (Curve Stitch). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Interactive Curve Stitch Oval Band Gallery Script (ParameterControls-integrated)</p>
+<p>Converted from standalone HTML demo: - Curve-stitch oval band with phase + skew + inner scale + rotation - Color ramp from startColor to endColor - Alpha envelope across the band</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Half width (rx)</td><td>10 to 800, step 1</td><td>300</td><td>Half the width of the outer oval, measured before any rotation.</td></tr>
+<tr><td>Half height (ry)</td><td>10 to 800, step 1</td><td>200</td><td>Half the height of the outer oval, measured before any rotation.</td></tr>
+<tr><td>Lines</td><td>100 to 12000, step 10</td><td>3600</td><td>How many stitch lines make up the band. More gives a denser, smoother look.</td></tr>
+<tr><td>Phase (°)</td><td>0 to 360, step 1</td><td>2.35</td><td>How far round the inner oval each line&#x27;s far end is carried, which slants the lines and changes the hole in the middle.</td></tr>
+<tr><td>Skew Amp</td><td>0 to 1.5, step 0.01</td><td>0.38</td><td>Makes the slant of the lines swing back and forth as you go round. At 0 it is even all the way.</td></tr>
+<tr><td>Skew Freq</td><td>0 to 10, step 0.01</td><td>1</td><td>How many times the slant swings on the way round. Only shows when Skew Amp is above 0.</td></tr>
+<tr><td>Inner Scale</td><td>0 to 0.95, step 0.01</td><td>0.6</td><td>Size of the inner oval compared with the outer one. At 0 every line runs to the centre.</td></tr>
+<tr><td>Rotate</td><td>-180 to 180, step 1</td><td>18</td><td>Turns it, in degrees.</td></tr>
+<tr><td>Line wid.</td><td>0.1 to 5, step 0.1</td><td>0.8</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Start R</td><td>0 to 255, step 1</td><td>0</td><td>Amount of red in the colour where the band begins.</td></tr>
+<tr><td>Start G</td><td>0 to 255, step 1</td><td>180</td><td>Amount of green in the colour where the band begins.</td></tr>
+<tr><td>Start B</td><td>0 to 255, step 1</td><td>255</td><td>Amount of blue in the colour where the band begins.</td></tr>
+<tr><td>End R</td><td>0 to 255, step 1</td><td>255</td><td>Amount of red in the colour where the band ends. The colour shades gradually from start to end.</td></tr>
+<tr><td>End G</td><td>0 to 255, step 1</td><td>100</td><td>Amount of green in the colour where the band ends.</td></tr>
+<tr><td>End B</td><td>0 to 255, step 1</td><td>0</td><td>Amount of blue in the colour where the band ends.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

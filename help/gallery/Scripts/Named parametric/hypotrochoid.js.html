@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hypotrochoid</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Hypotrochoid</h1>
+<p>A gallery script (Named parametric). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>R the fixed circle. r the circle that rolls round the inside of it. d how far the pen is from the rolling circle&#x27;s centre. R / r sets the number of points of the star: a whole number closes after one turn; a fraction needs more turns. d less than r rounds the points, d equal to r makes them sharp, d more than r turns them into loops.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Fixed circle (R)</td><td>50 to 200, step 1</td><td>100</td><td>The fixed circle. R / r sets the number of points: a whole number closes after one turn; a fraction needs more turns.</td></tr>
+<tr><td>Rolling circle (r)</td><td>10 to 100, step 1</td><td>30</td><td>The circle that rolls round the inside of the fixed one.</td></tr>
+<tr><td>Pen reach (d)</td><td>10 to 100, step 1</td><td>50</td><td>How far the pen is from the rolling circle&#x27;s centre. Less than r rounds the points, equal to r makes them sharp, more than r makes loops.</td></tr>
+<tr><td>Turns (π * turns)</td><td>1 to 60, step 1</td><td>20</td><td>How long the pen keeps going. Too few leaves the figure unfinished.</td></tr>
+<tr><td>Step (Δt)</td><td>0.001 to 0.05, step 0.001</td><td>0.01</td><td>The distance between drawn points. Small is smooth; large shows straight edges.</td></tr>
+<tr><td>Stroke</td><td>colour</td><td>#000000</td><td>The colour of the lines.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 6, step 0.25</td><td>1</td><td>How thick the lines are drawn.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>

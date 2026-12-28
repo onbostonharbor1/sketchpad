@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Superformula</title>
+  <link rel="stylesheet" href="/help/help.css" />
+</head>
+<body>
+<h1>Superformula</h1>
+<p>A gallery script (Generative). Open it from Gallery &gt; Scripts and use the Shape tab for its controls.</p>
+<h2>What it draws</h2>
+<p>Draw Johan Gielis&#x27;s superformula, one equation that makes circles, stars, flowers, shells and many shapes between. For an angle t the distance from the centre is</p>
+<p>r(t) = ( |cos(m t / 4) / a| ^ n2 + |sin(m t / 4) / b| ^ n3 ) ^ (-1 / n1)</p>
+<p>m is the number of lobes (4 gives a square-ish shape, 5 a star with five tips, 6 a hexagon). n1, n2 and n3 round or pinch the lobes: all three equal to 2 give a circle (with m = 4), small values give spikes, large values give fat rounded shapes. a and b stretch the shape across and up.</p>
+<p>Skip joins each point to the one Skip places on (the chords of curve stitching) instead of the next: 1 draws the outline.</p>
+<h2>Controls</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Control</th><th>Range</th><th>Opens at</th><th>What it does</th></tr>
+<tr><td>Lobes (m)</td><td>0 to 24, step 0.5</td><td>5</td><td>Number of lobes or corners round the shape: 5 gives five points, 6 a hexagon.</td></tr>
+<tr><td>Fullness (n1)</td><td>0.1 to 20, step 0.1</td><td>2</td><td>Small values exaggerate the points and dents; large values bring the shape closer to a circle.</td></tr>
+<tr><td>Cos bend (n2)</td><td>0.1 to 20, step 0.1</td><td>7</td><td>Reshapes the lobes through the cosine half of the formula. When it differs from n3 they come out uneven.</td></tr>
+<tr><td>Sin bend (n3)</td><td>0.1 to 20, step 0.1</td><td>7</td><td>Reshapes the lobes through the sine half of the formula. When it differs from n2 they come out uneven.</td></tr>
+<tr><td>Stretch (a)</td><td>0.2 to 3, step 0.05</td><td>1</td><td>Scales the cosine half of the formula. With 4 lobes it stretches the shape across; with other counts it changes lobes unevenly.</td></tr>
+<tr><td>Stretch (b)</td><td>0.2 to 3, step 0.05</td><td>1</td><td>Scales the sine half of the formula. With 4 lobes it stretches the shape up and down; with other counts it changes lobes unevenly.</td></tr>
+<tr><td>Turns</td><td>1 to 12, step 1</td><td>2</td><td>How many times round the centre the line is traced. Some lobe counts need more than one turn to close.</td></tr>
+<tr><td>Points</td><td>3 to 1000, step 10</td><td>600</td><td>How many points or pieces the shape is divided into.</td></tr>
+<tr><td>Skip</td><td>1 to 100, step 1</td><td>1</td><td>How many points along each line jumps.</td></tr>
+<tr><td>Line wid.</td><td>0.25 to 4, step 0.1</td><td>1.2</td><td>How thick the lines are drawn.</td></tr>
+<tr><td>Color</td><td>colour</td><td>#1a6a3a</td><td>The colour of the lines.</td></tr>
+</table>
+<p>Controls are listed in the order they appear. “Opens at” is the value the script starts with.</p>
+<h2>Trying it</h2><p>It opens with the values in the table. Change one control at a time and watch what it does to the picture; drawings that animate show Animate controls in the same tab.</p>
+<p><em>Not run:</em> this page was written from the script's own text and its list of controls. The picture was not examined in the app, so it describes the settings, not what they look like.</p>
+</body>
+</html>
