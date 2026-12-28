@@ -4,7 +4,7 @@
    ============================================================
    Role:
      Turns a figure into its nails and saves them as one large PNG
-     (caption menu > Save image for Snagit...). Barry sizes and tiles
+     (the Nails preview's Save Images, figureNailPreview.js). Barry sizes and tiles
      the picture in Snagit, so Sketchpad only has to hand over a sharp
      picture in the right proportions (2026-12-02). This replaced the
      true-size printing of Phase 9: Print template with its Letter
@@ -37,6 +37,16 @@
    the downloaded PNG records the same dots per inch, so Snagit prints it
    at true size.
 
+   Alignment marks (27 December, Barry): the Nails preview lets him place
+   large black plus signs over the picture (figure.alignMarks, canvas pixels).
+   They print on the nail image so the sheets it is cut into can be lined up.
+   A mark's arm and line width are Settings (alignMarkArm, alignMarkLine) in
+   canvas pixels, so the picture scales them with the nails.
+
+   The canvas picture (27 December, Barry): canvasImage(tabId) is what the
+   canvas shows, scaled down to fit one letter page at 300 dots per inch
+   (never scaled up), saved beside the nail image by Save Images.
+
    Exports:
      DOTS_PER_INCH            300
      NAIL_COLOURS             the crosshair colours, in turn
@@ -44,7 +54,9 @@
      nailsOf(tabState)
      nailBox(nails)           the box round the nails (canvas px)
      nailImage(tabState, options)   the picture, as a canvas
-     saveNailImage(tabId, preview, dotsPerInch)   downloads it (async: null when nothing was saved)
+     alignMarkSize()          { arm, line } of an alignment mark, canvas pixels
+     canvasImage()            what the canvas shows, fitted to a letter page, as { canvas }
+     saveNailImage(tabId, preview, dotsPerInch, nameEnd)   downloads it (async: null when nothing was saved)
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -64,6 +76,14 @@ const LINE_PX      = () => setting("crosshairLine");       // the crosshair's li
 export const NAIL_COLOURS  = ["#d00000", "#008000", "#ff8c00", "#0040ff", "#d4b000"];
 export const DOTS_PER_INCH = 300;     // the picture at a set size, and the number written into its file
 const MAX_PIXELS = 64000000;          // larger pictures are refused (64 megapixels)
+const PAGE_LONG_INCHES  = 11;         // a letter page, for the canvas picture (Barry, 27 December)
+const PAGE_SHORT_INCHES = 8.5;
+
+
+/* alignMarkSize: the arm and line width of an alignment mark, in canvas pixels (Settings, Print Image). */
+export function alignMarkSize() {
+  return { arm: setting("alignMarkArm"), line: setting("alignMarkLine") };
+} // end alignMarkSize
 
 
 // The layers whose nails go into the image, by index.
@@ -174,7 +194,14 @@ export function nailImage(tabState, options = {}) {
   if (!nails.length) return null;
   const segments = tabState.showTemplates ? templateSegments(tabState) : [];
   const segmentEnds = segments.flatMap(segment => [segment.a, segment.b]);
-  const box = nailBox([...nails, ...segmentEnds]);
+  // An alignment mark's arms go into the box, so a mark placed near the edge is not cut off.
+  const marks = tabState.figure.alignMarks || [];
+  const { arm: markArm, line: markLine } = alignMarkSize();
+  const markEnds = marks.flatMap((mark) => [
+    { x: mark.x - markArm, y: mark.y - markArm },
+    { x: mark.x + markArm, y: mark.y + markArm }
+  ]);
+  const box = nailBox([...nails, ...segmentEnds, ...markEnds]);
 
   const margin = MARGIN_PX();
   const room   = IMAGE_SIZE() - 2 * margin;
@@ -223,8 +250,44 @@ export function nailImage(tabState, options = {}) {
     pen.lineTo(x, y + ARM_PX());
     pen.stroke();
   });
+
+  // The alignment marks last, heavy black, so they cannot be taken for a nail.
+  pen.strokeStyle = "#000000";
+  pen.lineWidth = markLine * zoom;
+  for (const mark of marks) {
+    const { x, y } = onPicture(mark);
+    pen.beginPath();
+    pen.moveTo(x - markArm * zoom, y);
+    pen.lineTo(x + markArm * zoom, y);
+    pen.moveTo(x, y - markArm * zoom);
+    pen.lineTo(x, y + markArm * zoom);
+    pen.stroke();
+  }
   return { canvas, nails: nails.length };
 } // end nailImage
+
+
+/* canvasImage: what the canvas shows now, fitted to one letter page at 300 dots per inch: scaled down, keeping its
+   proportions, to 2550 by 3300 pixels (3300 by 2550 when the canvas is wider than tall), and never scaled up.
+   Returns { canvas }, or null when there is no canvas. The page canvas holds the figure as drawn; call this after
+   the figure has been drawn for the screen (nailImage ends with that). */
+export function canvasImage() {
+  const shown = window.drawCanvas;
+  if (!shown || !(shown.width > 0) || !(shown.height > 0)) return null;
+  const landscape = shown.width > shown.height;
+  const roomWide  = (landscape ? PAGE_LONG_INCHES : PAGE_SHORT_INCHES) * DOTS_PER_INCH;
+  const roomHigh  = (landscape ? PAGE_SHORT_INCHES : PAGE_LONG_INCHES) * DOTS_PER_INCH;
+  const shrink = Math.min(1, roomWide / shown.width, roomHigh / shown.height);
+  const canvas = document.createElement("canvas");
+  canvas.width  = Math.max(1, Math.round(shown.width * shrink));
+  canvas.height = Math.max(1, Math.round(shown.height * shrink));
+  const pen = canvas.getContext("2d");
+  pen.fillStyle = "#ffffff";
+  pen.fillRect(0, 0, canvas.width, canvas.height);
+  pen.imageSmoothingQuality = "high";
+  pen.drawImage(shown, 0, 0, canvas.width, canvas.height);
+  return { canvas };
+} // end canvasImage
 
 
 /* templateSegments(tabState): every straight piece the figure's guides and
@@ -304,12 +367,12 @@ function withDotsPerInch(pngBytes, dotsPerInch) {
 } // end withDotsPerInch
 
 
-/* saveNailImage: downloads the picture as <figure name>.png. preview: a picture already made
+/* saveNailImage: downloads the picture as <figure name><nameEnd>.png. preview: a picture already made
    (the Nails preview's), else one is made at the Settings size. dotsPerInch: written into the
    file when given, so the picture prints at the size chosen. Returns a promise: { canvas, nails } once the
    PNG has been encoded and the download started, or null when nothing was saved (the reason is shown).
    Success is reported only after the encoding, so a failed encoding is never called "Saved" (item 129). */
-export async function saveNailImage(tabId, preview = null, dotsPerInch = null) {
+export async function saveNailImage(tabId, preview = null, dotsPerInch = null, nameEnd = "") {
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
   let image;
@@ -317,7 +380,7 @@ export async function saveNailImage(tabId, preview = null, dotsPerInch = null) {
   catch (err) { showNotice("No image saved. " + err.message); return null; }
   if (!image) { showNotice("No image saved: no stitches on layers that go into the image."); return null; }
 
-  const fileName = (tabState.figure.name || "figure").replace(/[^A-Za-z0-9 _-]/g, "_") + ".png";
+  const fileName = (tabState.figure.name || "figure").replace(/[^A-Za-z0-9 _-]/g, "_") + nameEnd + ".png";
   try {
     const blob = await new Promise((resolve) => image.canvas.toBlob(resolve, "image/png"));
     if (!blob) throw new Error("the browser could not encode the picture (it may be too large)");

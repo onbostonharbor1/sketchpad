@@ -8,10 +8,17 @@
      inches, 24 inches long unless the drawing is set wider. The width of
      the drawing, from its leftmost nail to its rightmost, is set by
      typing inches or by dragging the handle at the drawing's right edge;
-     the height follows and is shown. Save image for Snagit writes the
-     picture at that size at 300 dots per inch and records the 300 in the
-     file (figureImage.js), so Snagit prints it at true size without
-     resizing.
+     the height follows and is shown. Save Images writes two pictures
+     (27 December, Barry): the nail image at that size at 300 dots per inch,
+     recording the 300 in the file (figureImage.js) so Snagit prints it at
+     true size without resizing, and a second picture of what the canvas
+     shows, fitted to one letter page.
+
+     Alignment marks (27 December, Barry): Add mark puts a large black plus
+     over the drawing; drag it where wanted, right-click it to remove it. The
+     marks print on the nail image so the sheets it is cut into can be lined
+     up. They are kept with the figure (figure.alignMarks, canvas pixels), so
+     they are there next time. Their size is two Settings (Print Image).
 
    The parts of the dialog are declared in index.html
    (#nailPreviewDialog); this file fills them. The width chosen is kept
@@ -28,7 +35,8 @@
 
 import { uiState } from "/ui/uiState.js";
 import { setting } from "/ui/settings.js";
-import { nailsOf, nailBox, crowdedNails, nailImage, saveNailImage, NAIL_COLOURS, DOTS_PER_INCH } from "./figureImage.js";
+import { nailsOf, nailBox, crowdedNails, nailImage, canvasImage, alignMarkSize, saveNailImage, NAIL_COLOURS, DOTS_PER_INCH } from "./figureImage.js";
+import { rememberForUndo } from "./figureUndo.js";
 import { showNotice } from "/ui/notice.js";
 
 const RULER_INCHES = 24;       // the ruler's length, unless the drawing is set wider
@@ -154,6 +162,23 @@ function drawPreview() {
     }
   });
 
+  // The alignment marks: heavy black pluses, their size scaled as the nails' places are.
+  const { arm, line } = alignMarkSize();
+  const markArm  = arm * inchesPerFigurePixel * inchPixels;
+  pen.strokeStyle = "#000000";
+  pen.lineWidth   = Math.max(1, line * inchesPerFigurePixel * inchPixels);
+  for (const mark of marksOf(state.tabId)) {
+    const x = left + (mark.x - box.minX) * inchesPerFigurePixel * inchPixels;
+    const y = drawingTop + (mark.y - box.minY) * inchesPerFigurePixel * inchPixels;
+    pen.beginPath();
+    pen.moveTo(x - markArm, y);
+    pen.lineTo(x + markArm, y);
+    pen.moveTo(x, y - markArm);
+    pen.lineTo(x, y + markArm);
+    pen.stroke();
+  }
+  pen.lineWidth = 1;
+
   // The drag handle, at the middle of the drawing's right edge.
   const handleX = left + width * inchPixels;
   const handleY = drawingTop + (height * inchPixels) / 2;
@@ -191,8 +216,85 @@ function canvasPoint(event) {
 } // end canvasPoint
 
 
-/* saveAtWidth: makes the picture at the chosen width at 300 dots per inch and downloads it. */
-async function saveAtWidth() {
+/* marksOf: the figure's alignment marks (an empty list when it has none). */
+function marksOf(tabId) {
+  return uiState.figures.tabs[tabId].figure.alignMarks || [];
+} // end marksOf
+
+
+/* previewScale: preview canvas pixels per figure canvas pixel at the width now chosen, and where the
+   drawing's top left falls. */
+function previewScale(state) {
+  const width = uiState.figures.tabs[state.tabId].nailWidthInches;
+  const inchesPerFigurePixel = state.box.spanX > 0 ? width / state.box.spanX : 0;
+  const top = RULER_HEIGHT + 8 + marginInches() * pixelsPerInch();
+  return { perPixel: inchesPerFigurePixel * pixelsPerInch(), left: drawingLeft(), top, inchesPerFigurePixel };
+} // end previewScale
+
+
+/* markAt: the place in the mark list of the mark the point is on (within its arms), or -1. The nearest wins. */
+function markAt(point) {
+  const state = preview();
+  const scale = previewScale(state);
+  const reach = alignMarkSize().arm * scale.perPixel + 4;
+  let found = -1;
+  let foundDistance = Infinity;
+  marksOf(state.tabId).forEach((mark, i) => {
+    const x = scale.left + (mark.x - state.box.minX) * scale.perPixel;
+    const y = scale.top  + (mark.y - state.box.minY) * scale.perPixel;
+    const dx = Math.abs(point.x - x);
+    const dy = Math.abs(point.y - y);
+    if (dx > reach || dy > reach) return;
+    const distance = Math.hypot(dx, dy);
+    if (distance < foundDistance) {
+      found = i;
+      foundDistance = distance;
+    }
+  });
+  return found;
+} // end markAt
+
+
+/* moveMarkTo: puts mark number i where the point is, kept inside the saved picture (the drawing and its margin). */
+function moveMarkTo(i, point) {
+  const state = preview();
+  const scale = previewScale(state);
+  if (!(scale.perPixel > 0)) return;
+  const marginPixels = marginInches() * pixelsPerInch() / scale.perPixel;     // the margin, in figure pixels
+  const box = state.box;
+  const x = box.minX + (point.x - scale.left) / scale.perPixel;
+  const y = box.minY + (point.y - scale.top)  / scale.perPixel;
+  const mark = marksOf(state.tabId)[i];
+  mark.x = Math.min(box.maxX + marginPixels, Math.max(box.minX - marginPixels, x));
+  mark.y = Math.min(box.maxY + marginPixels, Math.max(box.minY - marginPixels, y));
+} // end moveMarkTo
+
+
+/* addMark: a new alignment mark at the middle of the drawing, to be dragged where it is wanted. */
+function addMark() {
+  const state  = preview();
+  const figure = uiState.figures.tabs[state.tabId].figure;
+  rememberForUndo(state.tabId);
+  if (!figure.alignMarks) figure.alignMarks = [];
+  figure.alignMarks.push({ x: (state.box.minX + state.box.maxX) / 2, y: (state.box.minY + state.box.maxY) / 2 });
+  drawPreview();
+} // end addMark
+
+
+/* removeMark: takes mark number i away (the list goes from the figure when it is empty). */
+function removeMark(i) {
+  const state  = preview();
+  const figure = uiState.figures.tabs[state.tabId].figure;
+  rememberForUndo(state.tabId);
+  figure.alignMarks.splice(i, 1);
+  if (figure.alignMarks.length === 0) delete figure.alignMarks;
+  drawPreview();
+} // end removeMark
+
+
+/* saveImages: Save Images (27 December, Barry): downloads two pictures. The nail image at the chosen width at 300
+   dots per inch, <figure name>.png; then what the canvas shows, fitted to a letter page, <figure name> canvas.png. */
+async function saveImages() {
   const state    = preview();
   const tabState = uiState.figures.tabs[state.tabId];
   const width    = tabState.nailWidthInches;
@@ -205,12 +307,16 @@ async function saveAtWidth() {
     note.textContent = "Saving...";
     const saved = await saveNailImage(state.tabId, image, DOTS_PER_INCH);   // says why itself when it fails
     if (!saved) { note.textContent = "No image saved."; return; }
-    note.textContent = "Saved: " + image.canvas.width + " × " + image.canvas.height + " pixels at " +
-                       DOTS_PER_INCH + " dots per inch.";
+    const shown = canvasImage();
+    if (!shown) { note.textContent = "Saved the nail image only: the canvas has no picture."; return; }
+    const savedCanvas = await saveNailImage(state.tabId, shown, DOTS_PER_INCH, " canvas");
+    if (!savedCanvas) { note.textContent = "Saved the nail image only."; return; }
+    note.textContent = "Saved: nails " + image.canvas.width + " × " + image.canvas.height + " pixels, canvas " +
+                       shown.canvas.width + " × " + shown.canvas.height + " pixels, at " + DOTS_PER_INCH + " dots per inch.";
   } catch (err) {
     note.textContent = "No image saved. " + err.message;
   }
-} // end saveAtWidth
+} // end saveImages
 
 
 /* wireDialog: the dialog's buttons, width field and drag handle, wired once. */
@@ -219,7 +325,8 @@ function wireDialog(dialog) {
   preview().wired = true;
 
   document.getElementById("nailPreviewClose").addEventListener("click", () => dialog.close());
-  document.getElementById("nailPreviewSave").addEventListener("click", saveAtWidth);
+  document.getElementById("nailPreviewSave").addEventListener("click", saveImages);
+  document.getElementById("nailPreviewAddMark").addEventListener("click", addMark);
   document.getElementById("nailPreviewWidth").addEventListener("change", (event) => {
     const typed = Number(event.target.value);
     if (Number.isFinite(typed) && typed > 0) setWidth(typed);
@@ -227,10 +334,19 @@ function wireDialog(dialog) {
 
   const canvas = document.getElementById("nailPreviewCanvas");
   canvas.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;                  // a right-click removes a mark (contextmenu, below)
     const state = preview();
     const point = canvasPoint(event);
-    if (!state.handle || Math.abs(point.x - state.handle.x) > HANDLE_SIZE ||
-        Math.abs(point.y - state.handle.y) > HANDLE_SIZE) return;
+    const onHandle = state.handle && Math.abs(point.x - state.handle.x) <= HANDLE_SIZE &&
+                     Math.abs(point.y - state.handle.y) <= HANDLE_SIZE;
+    if (!onHandle) {
+      const mark = markAt(point);
+      if (mark < 0) return;
+      rememberForUndo(state.tabId, "alignMark");
+      state.dragMark = mark;
+      canvas.setPointerCapture(event.pointerId);
+      return;
+    }
     state.dragging = true;
     canvas.setPointerCapture(event.pointerId);
   });
@@ -239,7 +355,12 @@ function wireDialog(dialog) {
     const point = canvasPoint(event);
     const nearHandle = state.handle && Math.abs(point.x - state.handle.x) <= HANDLE_SIZE &&
                        Math.abs(point.y - state.handle.y) <= HANDLE_SIZE;
-    canvas.style.cursor = state.dragging || nearHandle ? "ew-resize" : "default";
+    canvas.style.cursor = state.dragging || nearHandle ? "ew-resize" : state.dragMark >= 0 || markAt(point) >= 0 ? "move" : "default";
+    if (state.dragMark >= 0) {
+      moveMarkTo(state.dragMark, point);
+      drawPreview();
+      return;
+    }
     if (!state.dragging) return;
     const inches = (point.x - drawingLeft()) / pixelsPerInch();
     setWidth(Math.round(inches / WIDTH_STEP) * WIDTH_STEP);
@@ -247,7 +368,13 @@ function wireDialog(dialog) {
   canvas.addEventListener("lostpointercapture", () => {
     const state = preview();
     state.dragging = false;
+    state.dragMark = -1;
     setWidth(uiState.figures.tabs[state.tabId].nailWidthInches);    // fit the ruler to the new width
+  });
+  canvas.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    const mark = markAt(canvasPoint(event));
+    if (mark >= 0) removeMark(mark);
   });
 } // end wireDialog
 
@@ -273,6 +400,7 @@ export function openNailPreview(tabId) {
   state.nails = nails;
   state.box   = box;
   state.dragging = false;
+  state.dragMark = -1;
 
   // The first width: the size the Settings picture would print at 300 dots per inch.
   if (!tabState.nailWidthInches) {

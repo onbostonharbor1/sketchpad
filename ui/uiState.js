@@ -240,7 +240,7 @@ export const uiState = window.uiState ?? {
 
     // The Nails preview (figureNailPreview.js, 20 December): the figure shown, its nails and
     // their box, the drag handle's place, the ruler's length, whether the handle is being
-    // dragged, and whether the dialog is wired. The width chosen is kept in each tab's state.
+    // dragged, the alignment mark being dragged, and whether the dialog is wired. The width chosen is kept in each tab's state.
     nailPreview: {
       tabId: null,
       nails: [],
@@ -248,6 +248,7 @@ export const uiState = window.uiState ?? {
       handle: null,
       rulerInches: 24,
       dragging: false,
+      dragMark: -1,         // the alignment mark being dragged (its place in figure.alignMarks), -1 for none
       wired: false
     },
 

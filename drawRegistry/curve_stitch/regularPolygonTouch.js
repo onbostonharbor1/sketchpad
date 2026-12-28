@@ -1,0 +1,114 @@
+/* drawRegistry/curve_stitch/regularPolygonTouch.js
+
+   Regular polygon, touching version (drawRegularPolygonTouch in draw/drawRegular.js).
+
+   Sides are stitched in pairs so the curves touch across the middle. An odd side
+   count is lowered by one. Steps, rotate, Shorten, Width and Height work as in
+   Regular Polygon. The one handle moves the center. There is no Break apart: the
+   drawing function takes no wedge.
+*/
+import { Point }                from "../../classes/classes.js";
+import { CurveStitch }           from "../../classes/curveStitchClass.js";
+import { drawRegularPolygonTouch } from "../../draw/drawRegular.js";
+
+window.drawRegistry_regularPolygonTouch = {
+  name:         "Regular Polygon Touch",
+  id:           "regularPolygonTouch",
+  version:      1,   // whole numbers; raise when params change meaning (saved figures record it)
+  firstOrder:   true,
+  source:       "internal",
+  tags:         ["Curve Stitch"],
+  description:  "A regular polygon whose stitched curves touch across the middle; an even number of sides is used.",
+  hover:        "",
+
+  background: null,
+  overlays:   [],
+  transforms: [],
+  elements:   null,
+
+  interactive: true,
+  params: {
+    radius:    300,
+    numNodes:  5,
+    color:     "blue",
+    // [0]: midpoint handle
+    rigid:     true,
+    slide:     [],
+    points:    []
+  },
+
+  controls: {
+    radius:    { widget: "macro", type: "radius" },
+    numNodes:  { widget: "macro", type: "nodes" },
+    steps: { widget: "macro", type: "steps" },
+    rotate:    { widget: "macro", type: "rotate", max: 360, step: 5 },
+    xScale:    { widget: "macro", type: "xScale" },
+    yScale:    { widget: "macro", type: "yScale" },
+    shorten: { widget: "macro", type: "shorten" },
+    color: { widget: "macro", type: "color" },
+    lineWidth: { widget: "macro", type: "lineWidth" },
+    rigid:     { widget: "macro", type: "rigid", label: "Rigid slide" }
+  },
+
+  /* ==========================================================
+     1. init()
+     ========================================================== */
+  init() {
+    const p = this.params;
+
+    // Hard-reset handles to prevent ghosting from previous drawings
+    p.points.length = 0;
+
+    // Establish default midpoint — read from params if present, else use canvas centre
+    const initialMid = p.midpoint || { x: 300, y: 300 };
+    p.points.push({ x: initialMid.x, y: initialMid.y });
+    p.midpoint = { x: p.points[0].x, y: p.points[0].y };   // the centre handle, kept as midpoint (19 December)
+
+    // The CurveStitch class expects a Point object for its midpoint
+    const stitchParams = {
+      ...p,
+      midpoint: new Point(p.points[0].x, p.points[0].y)
+    };
+
+    this.elements = { element: new CurveStitch(stitchParams) };
+  },
+
+  /* ==========================================================
+     2. update(incoming)
+     ========================================================== */
+  update(incoming) {
+    const p = this.params;
+    const e = this.elements.element;
+
+    // Handle center-point drag from canvas
+    if (incoming.points && incoming.points[0]) {
+      const pt = incoming.points[0];
+      e.midpoint = new Point(pt.x, pt.y);
+      p.midpoint = { x: pt.x, y: pt.y };
+    }
+
+    // Handle standard UI control updates
+    for (const key in incoming) {
+      if (key === "points" || key === "midpoint" || incoming[key] === undefined) continue;
+      if (key === "radius") {
+        e.ellipse.a = incoming[key]*2;
+        e.ellipse.b = incoming[key]*2;
+      }
+      // Sync style/geometry to the CurveStitch instance
+      if (Object.hasOwn(e, key)) {
+        e[key] = (key === "color") ? incoming[key] : Number(incoming[key]);
+        // Keep registry params in sync
+        p[key] = e[key];
+      }
+    }
+  },
+
+
+
+  /* ==========================================================
+     3. draw()
+     ========================================================== */
+  draw() {
+    drawRegularPolygonTouch(this.elements.element);
+  }
+};

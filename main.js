@@ -38,6 +38,8 @@ import "./drawRegistry/fundamental/parabola.js";
 import "./drawRegistry/parametrics/parametrics.js";
 import "./drawRegistry/fundamental/radiate.js";
 import "./drawRegistry/curve_stitch/regularPolygon.js";
+import "./drawRegistry/curve_stitch/regularPolygonCorner.js";
+import "./drawRegistry/curve_stitch/regularPolygonTouch.js";
 import "./drawRegistry/pursuit/regularPursuit.js";
 // The curve library and the shape palette (draw/curves.js, draw/ringShared.js)
 import "./drawRegistry/curves/rose.js";
@@ -49,7 +51,7 @@ import "./drawRegistry/curves/cardioid.js";
 import "./drawRegistry/curves/limacon.js";
 import "./drawRegistry/curves/superellipse.js";
 import "./drawRegistry/curves/archimedeanSpiral.js";
-import "./drawRegistry/curves/curveChooser.js";
+import "./drawRegistry/parametrics/curveChooser.js";
 import "./drawRegistry/shapes/rectangle.js";
 import "./drawRegistry/shapes/polygon.js";
 import "./drawRegistry/shapes/ellipse.js";

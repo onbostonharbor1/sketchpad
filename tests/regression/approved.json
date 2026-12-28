@@ -1483,6 +1483,20 @@
   "stable": true,
   "picture": "draw_regularPolygon.png"
  },
+ "draw:regularPolygonCorner": {
+  "lines": 105,
+  "fingerprint": "91bf245127dec6a7",
+  "error": "",
+  "stable": true,
+  "picture": "draw_regularPolygonCorner.png"
+ },
+ "draw:regularPolygonTouch": {
+  "lines": 42,
+  "fingerprint": "b2a562a460672b6e",
+  "error": "",
+  "stable": true,
+  "picture": "draw_regularPolygonTouch.png"
+ },
  "draw:regularPursuit": {
   "lines": 105,
   "fingerprint": "1867e8e144ea293c",

@@ -26,10 +26,10 @@
               Break apart, Delete layer). Right-clicking a layer number
               opens the same menu.
      VIEW     Step through the drawing
-     IMAGE    Save image for Snagit...  the nails as a large PNG
-              (figureImage.js). Replaced Print size, Print template,
-              Save template as one SVG and the nail spacing check on
-              2026-12-02: Barry sizes and tiles the picture in Snagit.
+     (Save image for Snagit... left this menu on 27 December: the Nails
+              key's preview, figureNailPreview.js, saves the nail image at a set
+              size. It had replaced Print size, Print template, Save template
+              as one SVG and the nail spacing check on 2026-12-02.)
    Delete selected point left the menu: the Delete key does it.
 
    The caption bar itself also carries the Line and Parabola buttons
@@ -47,7 +47,6 @@
 import { setChainSteps } from "./figureChain.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
-import { saveNailImage }          from "./figureImage.js";
 import { openNailPreview }        from "./figureNailPreview.js";
 import { openLayerMenu }          from "./figureLayerMenu.js";
 import { menuManager }              from "/ui/menuManager.js";
@@ -396,15 +395,6 @@ export async function getFiguresCaptionMenuItems(title) {
     onClick:  () => resetFigureTab(uiState.figures.activeSubtab)
   };
 
-  // The nail image for Snagit (figureImage.js).
-  const fig0 = ts0 && ts0.figure;
-  const imageItem = {
-    label:    "Save image for Snagit...",
-    disabled: !fig0,
-    tooltip:  "Saves the nails as a large PNG (about 4000 pixels across, thin crosshairs) to Downloads, to size and tile in Snagit. Nails coloured in turn.",
-    onClick:  () => saveNailImage(uiState.figures.activeSubtab)
-  };
-
   return [
     await makeHelpItem("figures", null),
     await makeNotesItem(null, title),
@@ -418,9 +408,7 @@ export async function getFiguresCaptionMenuItems(title) {
     { heading: "Layer" },
     layerItem,
     { heading: "View" },
-    stepItem,
-    { heading: "Image" },
-    imageItem
+    stepItem
   ];
 
 } // end getFiguresCaptionMenuItems

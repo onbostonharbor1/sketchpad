@@ -88,6 +88,8 @@
      activeLayer -- index into layers, -1 when there are none. Only
                     the active layer can be edited.
      chainSteps  -- true when Figures Commands > Chain Steps is ticked (figureChain.js); absent otherwise.
+     alignMarks  -- the alignment marks of the Nails preview (figureNailPreview.js), [ { x, y } ] in the figure's canvas pixels;
+                    absent until the first is added (27 December, Barry).
      welds       -- added by figureWeldModel.js on the first weld (absent
                     until then):
                       [ { members: [ { layer, n }, ... ] }, ... ]
@@ -448,6 +450,10 @@ export function checkFigureFormat(figure, depth = 0) {
   }
 
   if (figure.chainSteps !== undefined && figure.chainSteps !== true) return ["chainSteps is not true"];
+  if (figure.alignMarks !== undefined) {
+    const sound = Array.isArray(figure.alignMarks) && figure.alignMarks.every((mark) => isRecord(mark) && isNumber(mark.x) && isNumber(mark.y));
+    if (!sound) return ["alignMarks is not a list of { x, y }"];
+  }
 
   // The layers.
   const lids = new Set();

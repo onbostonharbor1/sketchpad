@@ -4,5 +4,11 @@
     "path": "parametrics.js",
     "title": "Parametrics",
     "status": ""
+  },
+  {
+    "filename": "curveChooser",
+    "path": "curveChooser.js",
+    "title": "Curve Chooser",
+    "status": ""
   }
 ]

@@ -1,4 +1,4 @@
-/* drawRegistry/curves/curveChooser.js
+/* drawRegistry/parametrics/curveChooser.js
    ============================================================
    Curve Chooser (curve library)
    ============================================================
@@ -49,7 +49,7 @@ window.drawRegistry_curveChooser = makeCurveObject({
   },
   controls: {
     curve: {
-      widget: "select", label: "Curve", showsGroup: true,
+      widget: "select", label: "Curve", showsGroup: true, aboveTabs: true,
       options: [
         { value: "rose",              label: "Rose" },
         { value: "lissajous",         label: "Lissajous" },

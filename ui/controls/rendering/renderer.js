@@ -146,7 +146,9 @@ export function renderParameterControls(
             interfaceDiv.appendChild(field);
             showElement(interfaceDiv, true, "block"); // Ensure visible if it has content
         } else {
-            fields.push({ key: item.key, tab: tabOf(item.key, def), field });
+            // aboveTabs (27 December, Barry): the control sits above the tab buttons, on no tab.
+            const above = def?.aboveTabs === true;
+            fields.push({ key: item.key, tab: tabOf(item.key, def), field, above });
         }
     }
   });
@@ -171,8 +173,14 @@ export function renderParameterControls(
 /* placeInTabs: the tab buttons and a panel for each tab (Barry, 23 December). All three tabs are always there; one
    with nothing is greyed. Standard keeps its fixed order, with a greyed slot for each control the object lacks, so a
    control is always in the same place; controls forced onto it follow. The tab chosen is kept (uiState.controlsTab)
-   while the object on screen changes; when it is empty for this object, the first tab with a control shows. */
-function placeInTabs(controlsDiv, fields) {
+   while the object on screen changes; when it is empty for this object, the first tab with a control shows.
+   A control with aboveTabs: true (the Curve control of the Curve Chooser, Barry, 27 December) is put above the tab
+   buttons, on no tab, so it shows whichever tab is open. */
+function placeInTabs(controlsDiv, allFields) {
+  const aboveFields = allFields.filter((entry) => entry.above);
+  const fields      = allFields.filter((entry) => !entry.above);
+  for (const entry of aboveFields) controlsDiv.appendChild(entry.field);
+
   const strip = document.createElement("div");
   strip.className = "ctrl-tabs";
   controlsDiv.appendChild(strip);

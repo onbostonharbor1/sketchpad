@@ -8,6 +8,15 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 627</h2>
+<ul>
+<li>Item 208: a control marked <code>aboveTabs</code> stands above the Standard / Shape / Vary buttons, on no tab. Curve Chooser's Curve select uses it.</li>
+<li>Item 209: items 172, 173, 178 and 181 moved to <code>home/checklist.md</code> under Optional Changes; item 133 removed.</li>
+<li>Items 210 and 215: the Nails preview's button reads Save Images and writes two files, the nail image and <code>&lt;name&gt; canvas.png</code> (the Draw canvas scaled to fit 8.5 x 11 inches). Add mark puts an alignment cross in the picture to drag (right-click removes it); marks are kept in the figure (<code>alignMarks</code>), drawn black in the saved nail image, sized by two settings, Alignment mark arm and line width.</li>
+<li>Item 211: the Save image for Snagit command and its Image heading left the Figures caption menu.</li>
+<li>Item 213: Curve Chooser moved from <code>drawRegistry/curves/</code> to <code>drawRegistry/parametrics/</code> (key unchanged). The other Curves objects were not deleted: four saved figures and templates use <code>astroid</code> as a layer.</li>
+<li>Item 214: two new Curve Stitch objects, Regular Polygon Corner and Regular Polygon Touch, calling <code>drawRegularPolygonCorner</code> and <code>drawRegularPolygonTouch</code>.</li>
+</ul>
 <h2>2026-12-27 · v1.1 · Build 626</h2>
 <ul>
 <li>Fixed: Home > Results showed "module has no exported runPattern()" for <code>branchingGrowthEngine.js</code>. The gallery list shows every <code>.js</code> in a category folder, so the shared helpers of Generative were listed as scripts. The seven helpers (<code>branchingGrowthEngine</code>, <code>differentialGrowthEngine</code>, <code>differentialMeshEngine</code>, <code>flowFieldEngine</code>, <code>meshes</code>, <code>repulsion</code>, <code>verlet</code>) moved to <code>gallery/Scripts/Generative/lib/</code>, like <code>Combinations/lib/</code>, which the list does not read. Their imports, their tests and their manifest entries (gallery and home) follow; <code>tests/scriptList.mjs</code> skips <code>lib</code> folders. All 33 new gallery scripts were loaded through the runner and draw with no error.</li>

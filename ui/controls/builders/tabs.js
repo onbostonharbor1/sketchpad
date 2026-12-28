@@ -8,7 +8,8 @@
    to Shape, so a new object needs nothing said. A control may force
    itself onto a tab with tab: "standard", "shape" or "vary" in its
    definition; a name forced on a second or third object belongs in one
-   of the lists instead.
+   of the lists instead. A control with aboveTabs: true is on no tab: it
+   is put above the tab buttons (renderer.js), so it shows on every tab.
 
    Exports:
      CONTROL_TABS        the tabs, in order: [key, label]

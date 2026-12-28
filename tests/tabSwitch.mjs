@@ -1933,15 +1933,23 @@ const imageInfo = await page.evaluate(async () => {
            corner: colourAt(image, 2, 2), redCentre: colourAt(image, 120, 120) };
 });
 printDialogs.length = 0;                                   // no question is asked any more
-const downloadPromise = page.waitForEvent("download", { timeout: 5000 }).catch(() => null);
-await page.locator("#caption .caption-menu-button").click(); await page.waitForTimeout(300);
-await page.locator(".caption-menu-item", { hasText: "Save image for Snagit..." }).click();
-const download = await downloadPromise;
-const downloadName = download ? download.suggestedFilename() : null;
+// Save Images (the Nails preview, 27 December) downloads two pictures: <name>.png and <name> canvas.png.
+const downloadNames = [];
+const onDownload = (download) => downloadNames.push(download.suggestedFilename());
+page.on("download", onDownload);
+await page.evaluate(async () => {
+  const m = await import("/ui/figures/figureNailPreview.js");
+  m.openNailPreview(uiState.figures.activeSubtab);
+});
+await page.locator("#nailPreviewSave").click();
+await page.waitForTimeout(3000);
+page.off("download", onDownload);
+await page.locator("#nailPreviewClose").click();
+const downloadName = downloadNames[0] || null;
 if (Math.max(imageInfo.w, imageInfo.h) !== 4000 || imageInfo.nails !== 3 || imageInfo.corner.join() !== "255,255,255"
     || imageInfo.redCentre[0] < 150 || imageInfo.redCentre[1] > 60
-    || !/\.png$/.test(downloadName || "") || printDialogs.length !== 0) {
-  problems.push("[snagit image] " + JSON.stringify({ imageInfo, downloadName, questions: printDialogs }));
+    || !/\.png$/.test(downloadName || "") || !/ canvas\.png$/.test(downloadNames[1] || "") || printDialogs.length !== 0) {
+  problems.push("[save images] " + JSON.stringify({ imageInfo, downloadNames, questions: printDialogs }));
 }
 await newFigure();
 await insertExact("parabola", { line1_pt1: { x: 100, y: 100 }, line1_pt2: { x: 100, y: 300 }, line2_pt1: { x: 100, y: 300 }, line2_pt2: { x: 300, y: 300 } });
@@ -2236,7 +2244,7 @@ const palette = await page.evaluate(async () => {
   return { ids: t.figure.layers.map((l) => l.id), lines: t.instances.map((i) => (i.stitchEnds || []).length / 2),
            ring: (await import("/draw/infrastructure.js")).infrastructureOf(t.instances[3])[0].points.length };
 });
-const wantCurves = ["archimedeanSpiral", "astroid", "cardioid", "curveChooser", "epicycloid", "hypocycloid", "limacon", "lissajous", "rose", "superellipse"];
+const wantCurves = ["archimedeanSpiral", "astroid", "cardioid", "epicycloid", "hypocycloid", "limacon", "lissajous", "rose", "superellipse"];
 if (JSON.stringify(palette.ids) !== JSON.stringify(["rectangle", "polygon", "ellipse", "rose"]) || palette.lines.some((n) => n < 3)
     || palette.ring !== 120 || JSON.stringify([...curveOptions].sort()) !== JSON.stringify(wantCurves)) {
   problems.push("[curve library and shape palette] " + JSON.stringify({ palette, curveOptions }));
@@ -2377,7 +2385,7 @@ if (!whole || whole.layers.length !== 2 || !(onlyActive.total < whole.total) || 
    opens its menu beside it; caption > Layer... opens the same menu; the
    Commands panel writes hit and snap radius through at once. Print
    size, the print items and the spacing check are gone (2026-12-02):
-   the menu's last group is IMAGE, Save image for Snagit... */
+   the menu's last group is VIEW (Save image for Snagit... left it on 27 December) */
 stage = "grouped caption menu";
 {
   await newFigure();
@@ -2391,8 +2399,8 @@ stage = "grouped caption menu";
   await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   const gone = ["Hit radius", "Weld snap", "Nail size", "Print units", "Print size", "Print template", "SVG", "nail spacing",
                 "Break apart", "Delete layer", "Keep this layer", "template", "out of", "Delete selected"];
-  if (JSON.stringify(caption.headings) !== '["EDIT","FIGURE","LAYER","VIEW","IMAGE"]'
-      || !caption.items.includes("Layer...") || !caption.items.includes("Save image for Snagit...") || caption.items.includes("Settings...")
+  if (JSON.stringify(caption.headings) !== '["EDIT","FIGURE","LAYER","VIEW"]'
+      || !caption.items.includes("Layer...") || caption.items.includes("Save image for Snagit...") || caption.items.includes("Settings...")
       || gone.some((g) => caption.items.some((i) => i.includes(g))) || caption.items.length > 15) {
     problems.push("[grouped caption menu] " + JSON.stringify(caption));
   }

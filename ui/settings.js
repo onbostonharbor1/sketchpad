@@ -133,16 +133,20 @@ export const SETTINGS = [
       label: "Pause that separates two steps", kind: "number", default: 1.5, min: 0.2, max: 10, step: 0.1, unit: "s" }
   ]},
   { group: "Print Image", items: [
-    { key: "imageSize", help: "Save image for Snagit: the picture's longer side, in pixels.",
+    { key: "imageSize", help: "The nail image: the picture's longer side, in pixels.",
       label: "Picture size (longer side)", kind: "number", default: 4000, min: 500, max: 12000, step: 100, unit: "px" },
     { key: "nailSize", help: "The width of a nail's head. The Nails preview rings, in red, nails whose centres are closer than this at the chosen width.",
       label: "Nail size", kind: "number", default: 0.125, min: 0.02, max: 1, step: 0.005, unit: "in" },
-    { key: "imageMargin", help: "Save image for Snagit: the white margin round the nails.",
+    { key: "imageMargin", help: "The nail image: the white margin round the nails.",
       label: "Margin", kind: "number", default: 120, min: 0, max: 1000, step: 10, unit: "px" },
-    { key: "crosshairArm", help: "Save image for Snagit: half the width of each nail's crosshair.",
+    { key: "crosshairArm", help: "The nail image: half the width of each nail's crosshair.",
       label: "Crosshair half-width", kind: "number", default: 14, min: 2, max: 100, step: 1, unit: "px" },
-    { key: "crosshairLine", help: "Save image for Snagit: the crosshair's line width.",
-      label: "Crosshair line width", kind: "number", default: 2, min: 0.5, max: 10, step: 0.5, unit: "px" }
+    { key: "crosshairLine", help: "The nail image: the crosshair's line width.",
+      label: "Crosshair line width", kind: "number", default: 2, min: 0.5, max: 10, step: 0.5, unit: "px" },
+    { key: "alignMarkArm", help: "An alignment mark (Nails preview, Add mark): the length of each arm from its centre, in the figure's canvas pixels. The saved image scales it with the nails.",
+      label: "Alignment mark arm", kind: "number", default: 20, min: 2, max: 200, step: 1, unit: "px" },
+    { key: "alignMarkLine", help: "An alignment mark: its line width, in the figure's canvas pixels.",
+      label: "Alignment mark line width", kind: "number", default: 3, min: 0.5, max: 20, step: 0.5, unit: "px" }
   ]},
   { group: "Lists and Home", items: [
     { key: "cardRows", help: "About this many rows of pictures show in a category card before it scrolls.",

@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 626. The checks below are the builds of 27 December (Builds 604 to 626); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 627. The checks below are the builds of 27 December (Builds 604 to 627); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -42,7 +42,7 @@
 <h3 id="B612">B612. Curve Chooser</h3>
 <p><strong>Do:</strong> Draw &gt; Curves: open Curve Chooser and pick each curve in its Curve control.</p>
 <p><strong>See:</strong> Only the chosen curve&#x27;s settings show. The single-curve objects still work. (Not run.)</p>
-<p><strong>Code:</strong> <code>drawRegistry/curves/curveChooser.js</code>, <code>draw/curves.js</code>.</p>
+<p><strong>Code:</strong> <code>drawRegistry/parametrics/curveChooser.js</code>, <code>draw/curves.js</code>.</p>
 <h3 id="B617-B618">B617, B618. Harmonographs</h3>
 <p><strong>Do:</strong> Gallery &gt; Scripts &gt; Envelopes: open Harmonograph Sandbox, Rotary Harmonograph and Four-Pendulum Harmonograph.</p>
 <p><strong>See:</strong> The first two carry their real titles and draw as before; the third has two pendulums on each axis with decay. (Not run.)</p>
@@ -75,6 +75,22 @@
 <p><strong>Do:</strong> Home &gt; Help &gt; Build Documents: open Parametrics and Gallery Scripts. Open Tutorials 24 and 26.</p>
 <p><strong>See:</strong> Parametrics matches the code after Build 623; Gallery Scripts covers the scripts with their attribution; the tutorials name Even spacing, the Vary tab and the Curve Chooser. (Not run.)</p>
 <p><strong>Code:</strong> <code>docs/PARAMETRICS.html</code>, <code>docs/GALLERY_SCRIPTS.html</code>, <code>help/Tutorials/24_Variation_and_spacing.html</code>, <code>help/Tutorials/26_Parametrics.html</code>.</p>
+<h3 id="B627">B627. Curve control above the tabs</h3>
+<p><strong>Do:</strong> Draw &gt; Curve Chooser. Then Figures: insert Curve Chooser and look at its controls.</p>
+<p><strong>See:</strong> The Curve select stands above the Standard / Shape / Vary buttons, on no tab; choosing another curve shows only that curve's settings. (Checked in the app with a probe: the select sits above the tab buttons in Draw and in Figures.)</p>
+<p><strong>Code:</strong> <code>ui/controls/rendering/renderer.js</code>, <code>ui/controls/builders/tabs.js</code>, <code>drawRegistry/parametrics/curveChooser.js</code>.</p>
+<h3 id="B628">B628. Nails preview: Save Images and alignment marks</h3>
+<p><strong>Do:</strong> Figures: make a figure with a few lines, open the Nails preview. Click Add mark, drag the cross, right-click it, add it again, press Ctrl+Z. Click Save Images. Open Utilities &gt; Settings, group Print Image.</p>
+<p><strong>See:</strong> The buttons read Add mark and Save Images. A black cross appears and follows the drag; right-click removes it. Two files download: the nail image and <code>&lt;name&gt; canvas.png</code> (the Draw canvas, scaled to fit 8.5 x 11 inches at 300 dpi). The saved nail image carries the marks. Settings has Alignment mark arm and Alignment mark line width. (Add, drag, remove and both downloads checked in the app with a probe; the saved picture's marks not looked at.)</p>
+<p><strong>Code:</strong> <code>ui/figures/figureNailPreview.js</code>, <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureModel.js</code>, <code>ui/settings.js</code>, <code>index.html</code>.</p>
+<h3 id="B629">B629. Save image for Snagit left the commands</h3>
+<p><strong>Do:</strong> Figures: open the caption menu (the ... button) and Figures Commands.</p>
+<p><strong>See:</strong> No Image heading and no Save image for Snagit item in either. (Checked in the app with a probe.)</p>
+<p><strong>Code:</strong> <code>ui/figures/figuresCommands.js</code>.</p>
+<h3 id="B630">B630. Curve Chooser moved; two new Curve Stitch objects</h3>
+<p><strong>Do:</strong> Draw: open the Parametrics category and the Curve Stitch category. Open Regular Polygon Corner and Regular Polygon Touch; change Steps.</p>
+<p><strong>See:</strong> Curve Chooser is in Parametrics (not Curves). Corner and Touch each draw a polygon of curve stitching with a Steps slider and no Break apart; Touch uses an even side count. (Both drawn in the app with a probe.)</p>
+<p><strong>Code:</strong> <code>drawRegistry/parametrics/curveChooser.js</code>, <code>drawRegistry/curve_stitch/regularPolygonCorner.js</code>, <code>drawRegistry/curve_stitch/regularPolygonTouch.js</code>, <code>draw/drawRegular.js</code>.</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

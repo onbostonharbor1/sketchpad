@@ -34,5 +34,17 @@
     "path": "regularPolygon.js",
     "title": "Regular Polygon",
     "status": ""
+  },
+  {
+    "filename": "regularPolygonCorner",
+    "path": "regularPolygonCorner.js",
+    "title": "Regular Polygon Corner",
+    "status": ""
+  },
+  {
+    "filename": "regularPolygonTouch",
+    "path": "regularPolygonTouch.js",
+    "title": "Regular Polygon Touch",
+    "status": ""
   }
 ]

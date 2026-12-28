@@ -52,11 +52,5 @@
     "path": "superellipse.js",
     "title": "Superellipse",
     "status": ""
-  },
-  {
-    "filename": "curveChooser",
-    "path": "curveChooser.js",
-    "title": "Curve Chooser",
-    "status": ""
   }
 ]

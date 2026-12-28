@@ -652,7 +652,7 @@
 </ul>
 <h2>ui/controls/builders/tabs.js</h2>
 <ul>
-<li><code>tabOf</code> (line 36): the tab of the control `key` with definition def (which may be missing).</li>
+<li><code>tabOf</code> (line 37): the tab of the control `key` with definition def (which may be missing).</li>
 </ul>
 <h2>ui/controls/controlsCore.js</h2>
 <ul>
@@ -665,11 +665,11 @@
 <h2>ui/controls/rendering/renderer.js</h2>
 <ul>
 <li><code>renderParameterControls</code> (line 28): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).</li>
-<li><code>placeInTabs</code> (line 175): the tab buttons and a panel for each tab (Barry, 23 December).</li>
-<li><code>showTab</code> (line 220): the panel of one tab is shown and its button marked; the others are hidden.</li>
-<li><code>emptySlot</code> (line 230): the greyed row that keeps a Standard control's place when the object does not have it.</li>
-<li><code>buildSingleControl</code> (line 256): - UPDATE - Add a new case: "radio"</li>
-<li><code>helpText</code> (line 382): the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.</li>
+<li><code>placeInTabs</code> (line 179): the tab buttons and a panel for each tab (Barry, 23 December).</li>
+<li><code>showTab</code> (line 228): the panel of one tab is shown and its button marked; the others are hidden.</li>
+<li><code>emptySlot</code> (line 238): the greyed row that keeps a Standard control's place when the object does not have it.</li>
+<li><code>buildSingleControl</code> (line 264): - UPDATE - Add a new case: "radio"</li>
+<li><code>helpText</code> (line 390): the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.</li>
 </ul>
 <h2>ui/controls/shared/helpers.js</h2>
 <ul>
@@ -1006,17 +1006,19 @@
 </ul>
 <h2>ui/figures/figureImage.js</h2>
 <ul>
-<li><code>includedLayers</code> (line 70): The layers whose nails go into the image, by index.</li>
-<li><code>groupBySpot</code> (line 81): Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group.</li>
-<li><code>nailsOf</code> (line 100): { source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".</li>
-<li><code>crowdedNails</code> (line 127): the places in the list of the nails that have another within `limit` (the same units as the nails).</li>
-<li><code>nailBox</code> (line 148): the box round a list of points, { minX, minY, maxX, maxY, spanX, spanY }.</li>
-<li><code>nailImage</code> (line 172): The nails drawn on a new canvas (not the page's).</li>
-<li><code>templateSegments</code> (line 234): every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8).</li>
-<li><code>collect</code> (line 237): a nested template uses the same composed canvas coordinates as the nails.</li>
-<li><code>crc32</code> (line 277): the checksum PNG chunks carry.</li>
-<li><code>withDotsPerInch</code> (line 288): the PNG's bytes with a pHYs chunk saying dotsPerInch.</li>
-<li><code>saveNailImage</code> (line 312): downloads the picture as &lt;figure name&gt;.png.</li>
+<li><code>alignMarkSize</code> (line 84): the arm and line width of an alignment mark, in canvas pixels (Settings, Print Image).</li>
+<li><code>includedLayers</code> (line 90): The layers whose nails go into the image, by index.</li>
+<li><code>groupBySpot</code> (line 101): Puts each point into the first group whose first point is within SAME_SPOT_PX of it, or starts a new group.</li>
+<li><code>nailsOf</code> (line 120): { source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".</li>
+<li><code>crowdedNails</code> (line 147): the places in the list of the nails that have another within `limit` (the same units as the nails).</li>
+<li><code>nailBox</code> (line 168): the box round a list of points, { minX, minY, maxX, maxY, spanX, spanY }.</li>
+<li><code>nailImage</code> (line 192): The nails drawn on a new canvas (not the page's).</li>
+<li><code>canvasImage</code> (line 274): what the canvas shows now, fitted to one letter page at 300 dots per inch: scaled down, keeping its proportions, to 2550 by 3300 pixels (3300 by 2550 when th...</li>
+<li><code>templateSegments</code> (line 297): every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8).</li>
+<li><code>collect</code> (line 300): a nested template uses the same composed canvas coordinates as the nails.</li>
+<li><code>crc32</code> (line 340): the checksum PNG chunks carry.</li>
+<li><code>withDotsPerInch</code> (line 351): the PNG's bytes with a pHYs chunk saying dotsPerInch.</li>
+<li><code>saveNailImage</code> (line 375): downloads the picture as &lt;figure name&gt;&lt;nameEnd&gt;.png.</li>
 </ul>
 <h2>ui/figures/figureInsertFigure.js</h2>
 <ul>
@@ -1086,43 +1088,49 @@
 </ul>
 <h2>ui/figures/figureModel.js</h2>
 <ul>
-<li><code>createEmptyFigure</code> (line 120): A new, empty figure.</li>
-<li><code>snapshotOfFigure</code> (line 143): The figure as text, for telling whether it changed since it was last saved or opened.</li>
-<li><code>rootFigureOf</code> (line 152): the outermost figure, with every open editor's figure written into the container it came from.</li>
-<li><code>hasUnsavedChanges</code> (line 168): True when closing this figure subtab would lose work.</li>
-<li><code>nextUntitledName</code> (line 179): Smallest "Untitled N" not used by an open figure tab.</li>
-<li><code>nextFigureTabId</code> (line 195): the next "tab-figure-N" id.</li>
-<li><code>newLayerFields</code> (line 212): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).</li>
-<li><code>groupOf</code> (line 240): the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ...</li>
-<li><code>isTemplateLayer</code> (line 248): recognise template roles independently of the layer's visibility.</li>
-<li><code>letterName</code> (line 253): convert a template index to its alphabetic layer label.</li>
-<li><code>nextTemplateLetter</code> (line 260): The lowest letter not held by a template layer that still exists.</li>
-<li><code>layerLabel</code> (line 268): choose the displayed layer number or template letter.</li>
-<li><code>layerName</code> (line 278): the name the layer strip shows beside a layer's number: its own name, a container's figure name, its group's name, its title, else its Draw object's name or ...</li>
-<li><code>checkDepth</code> (line 296): throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure.</li>
-<li><code>upgradeFigureV1</code> (line 316): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.</li>
-<li><code>outputsNails</code> (line 350): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.</li>
-<li><code>isRecord</code> (line 373): true for a plain object (not null and not a list).</li>
-<li><code>isNumber</code> (line 378): true for a finite number (not NaN, not Infinity).</li>
-<li><code>wedgeIsSound</code> (line 386): true when a wedge layer is a sealed frame (weldTarget "none") holding one Circular Parabola, Inverse Star or Regular Polygon that draws one of its own sector...</li>
-<li><code>transformProblems</code> (line 404): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.</li>
-<li><code>checkFigureFormat</code> (line 424): every problem found in a figure's data, as sentences (empty when sound).</li>
+<li><code>createEmptyFigure</code> (line 122): A new, empty figure.</li>
+<li><code>snapshotOfFigure</code> (line 145): The figure as text, for telling whether it changed since it was last saved or opened.</li>
+<li><code>rootFigureOf</code> (line 154): the outermost figure, with every open editor's figure written into the container it came from.</li>
+<li><code>hasUnsavedChanges</code> (line 170): True when closing this figure subtab would lose work.</li>
+<li><code>nextUntitledName</code> (line 181): Smallest "Untitled N" not used by an open figure tab.</li>
+<li><code>nextFigureTabId</code> (line 197): the next "tab-figure-N" id.</li>
+<li><code>newLayerFields</code> (line 214): The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).</li>
+<li><code>groupOf</code> (line 242): the layer indices of the template group the layer belongs to (TP6: a template from the catalog is several layers with one layer.group), itself alone when it ...</li>
+<li><code>isTemplateLayer</code> (line 250): recognise template roles independently of the layer's visibility.</li>
+<li><code>letterName</code> (line 255): convert a template index to its alphabetic layer label.</li>
+<li><code>nextTemplateLetter</code> (line 262): The lowest letter not held by a template layer that still exists.</li>
+<li><code>layerLabel</code> (line 270): choose the displayed layer number or template letter.</li>
+<li><code>layerName</code> (line 280): the name the layer strip shows beside a layer's number: its own name, a container's figure name, its group's name, its title, else its Draw object's name or ...</li>
+<li><code>checkDepth</code> (line 298): throws when containers inside the figure go more than MAX_DEPTH deep; depth is the number of containers already around the figure.</li>
+<li><code>upgradeFigureV1</code> (line 318): Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.</li>
+<li><code>outputsNails</code> (line 352): true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.</li>
+<li><code>isRecord</code> (line 375): true for a plain object (not null and not a list).</li>
+<li><code>isNumber</code> (line 380): true for a finite number (not NaN, not Infinity).</li>
+<li><code>wedgeIsSound</code> (line 388): true when a wedge layer is a sealed frame (weldTarget "none") holding one Circular Parabola, Inverse Star or Regular Polygon that draws one of its own sector...</li>
+<li><code>transformProblems</code> (line 406): what is wrong with a layer's transform: angle, tx and ty are numbers; a scale, when there is one, is above 0; a stretch (m), when there is one, can be undone.</li>
+<li><code>checkFigureFormat</code> (line 426): every problem found in a figure's data, as sentences (empty when sound).</li>
 </ul>
 <h2>ui/figures/figureNailPreview.js</h2>
 <ul>
-<li><code>preview</code> (line 43): the preview's working state (uiState.figures.nailPreview).</li>
-<li><code>marginInches</code> (line 49): the white margin round the nails in the saved picture, in inches.</li>
-<li><code>heightInches</code> (line 55): the drawing's height for a width, keeping its proportions.</li>
-<li><code>rulerLength</code> (line 62): the ruler's length in whole inches: 24, or longer when the drawing is set wider.</li>
-<li><code>pixelsPerInch</code> (line 69): how many preview canvas pixels make an inch.</li>
-<li><code>drawingLeft</code> (line 77): the preview x of the leftmost nail, which is also the ruler's 0: the width is measured from the leftmost nail to the rightmost.</li>
-<li><code>drawRuler</code> (line 84): the ruler band: a line with a tick every quarter inch, longer at the half and the inch, and the inch numbers (every inch, or every second inch when they woul...</li>
-<li><code>drawPreview</code> (line 113): the ruler, the outline of the saved picture, the nails as dots and the drag handle, at the width now chosen.</li>
-<li><code>setWidth</code> (line 172): a new width, from typing or dragging.</li>
-<li><code>canvasPoint</code> (line 184): where a pointer event falls on the preview canvas, in canvas pixels.</li>
-<li><code>saveAtWidth</code> (line 195): makes the picture at the chosen width at 300 dots per inch and downloads it.</li>
-<li><code>wireDialog</code> (line 217): the dialog's buttons, width field and drag handle, wired once.</li>
-<li><code>openNailPreview</code> (line 256): collects the figure's nails and shows them under the ruler.</li>
+<li><code>preview</code> (line 51): the preview's working state (uiState.figures.nailPreview).</li>
+<li><code>marginInches</code> (line 57): the white margin round the nails in the saved picture, in inches.</li>
+<li><code>heightInches</code> (line 63): the drawing's height for a width, keeping its proportions.</li>
+<li><code>rulerLength</code> (line 70): the ruler's length in whole inches: 24, or longer when the drawing is set wider.</li>
+<li><code>pixelsPerInch</code> (line 77): how many preview canvas pixels make an inch.</li>
+<li><code>drawingLeft</code> (line 85): the preview x of the leftmost nail, which is also the ruler's 0: the width is measured from the leftmost nail to the rightmost.</li>
+<li><code>drawRuler</code> (line 92): the ruler band: a line with a tick every quarter inch, longer at the half and the inch, and the inch numbers (every inch, or every second inch when they woul...</li>
+<li><code>drawPreview</code> (line 121): the ruler, the outline of the saved picture, the nails as dots and the drag handle, at the width now chosen.</li>
+<li><code>setWidth</code> (line 197): a new width, from typing or dragging.</li>
+<li><code>canvasPoint</code> (line 209): where a pointer event falls on the preview canvas, in canvas pixels.</li>
+<li><code>marksOf</code> (line 220): the figure's alignment marks (an empty list when it has none).</li>
+<li><code>previewScale</code> (line 227): preview canvas pixels per figure canvas pixel at the width now chosen, and where the drawing's top left falls.</li>
+<li><code>markAt</code> (line 236): the place in the mark list of the mark the point is on (within its arms), or -1.</li>
+<li><code>moveMarkTo</code> (line 259): puts mark number i where the point is, kept inside the saved picture (the drawing and its margin).</li>
+<li><code>addMark</code> (line 274): a new alignment mark at the middle of the drawing, to be dragged where it is wanted.</li>
+<li><code>removeMark</code> (line 285): takes mark number i away (the list goes from the figure when it is empty).</li>
+<li><code>saveImages</code> (line 297): Save Images (27 December, Barry): downloads two pictures.</li>
+<li><code>wireDialog</code> (line 323): the dialog's buttons, width field and drag handle, wired once.</li>
+<li><code>openNailPreview</code> (line 383): collects the figure's nails and shows them under the ruler.</li>
 </ul>
 <h2>ui/figures/figureNails.js</h2>
 <ul>
@@ -1403,18 +1411,18 @@
 </ul>
 <h2>ui/figures/figuresCommands.js</h2>
 <ul>
-<li><code>runDocumentTool</code> (line 75): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
-<li><code>wireFiguresCommandsButton</code> (line 99): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
-<li><code>figuresPanelHtml</code> (line 118): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
-<li><code>categoriesButtonHtml</code> (line 147): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
-<li><code>showCategoriesButton</code> (line 161): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
-<li><code>wireFiguresPanelButtons</code> (line 194): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
-<li><code>editFigureManifest</code> (line 215): Edit Manifest for a saved figure.</li>
-<li><code>chainStepsHtml</code> (line 256): the Chain Steps tick box (item 148, 26 December).</li>
-<li><code>editingSettingsHtml</code> (line 268): the Editing section of the Commands panel, filled with the current values.</li>
-<li><code>wireEditingSettings</code> (line 284): writes each Editing value through as it changes.</li>
-<li><code>setFiguresCaption</code> (line 321): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
-<li><code>getFiguresCaptionMenuItems</code> (line 349): Returns the menu as an array of items.</li>
+<li><code>runDocumentTool</code> (line 74): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
+<li><code>wireFiguresCommandsButton</code> (line 98): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
+<li><code>figuresPanelHtml</code> (line 117): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
+<li><code>categoriesButtonHtml</code> (line 146): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
+<li><code>showCategoriesButton</code> (line 160): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
+<li><code>wireFiguresPanelButtons</code> (line 193): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
+<li><code>editFigureManifest</code> (line 214): Edit Manifest for a saved figure.</li>
+<li><code>chainStepsHtml</code> (line 255): the Chain Steps tick box (item 148, 26 December).</li>
+<li><code>editingSettingsHtml</code> (line 267): the Editing section of the Commands panel, filled with the current values.</li>
+<li><code>wireEditingSettings</code> (line 283): writes each Editing value through as it changes.</li>
+<li><code>setFiguresCaption</code> (line 320): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
+<li><code>getFiguresCaptionMenuItems</code> (line 348): Returns the menu as an array of items.</li>
 </ul>
 <h2>ui/figures/figuresDisplay.js</h2>
 <ul>
@@ -1882,15 +1890,15 @@
 </ul>
 <h2>ui/settings.js</h2>
 <ul>
-<li><code>applyObjectDefaults</code> (line 178): a new object's parameters with the "New objects" settings that are set laid over them.</li>
-<li><code>setting</code> (line 191): the value now: the file's if it has one, else the default.</li>
-<li><code>applyOne</code> (line 200): copies a setting into the object that uses it, if it has an apply.</li>
-<li><code>loadSettings</code> (line 209): reads utilities/settings.json (Node service) into uiState.settings and applies them.</li>
-<li><code>changeSetting</code> (line 237): one setting set, the file written, applied at once.</li>
-<li><code>resetSetting</code> (line 246): back to the default; the setting leaves the file.</li>
-<li><code>saveMacro</code> (line 255): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.</li>
-<li><code>writeFile</code> (line 267): the changed settings, grouped as on the page, to utilities/settings.json.</li>
-<li><code>flatten</code> (line 290): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.</li>
+<li><code>applyObjectDefaults</code> (line 182): a new object's parameters with the "New objects" settings that are set laid over them.</li>
+<li><code>setting</code> (line 195): the value now: the file's if it has one, else the default.</li>
+<li><code>applyOne</code> (line 204): copies a setting into the object that uses it, if it has an apply.</li>
+<li><code>loadSettings</code> (line 213): reads utilities/settings.json (Node service) into uiState.settings and applies them.</li>
+<li><code>changeSetting</code> (line 241): one setting set, the file written, applied at once.</li>
+<li><code>resetSetting</code> (line 250): back to the default; the setting leaves the file.</li>
+<li><code>saveMacro</code> (line 259): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.</li>
+<li><code>writeFile</code> (line 271): the changed settings, grouped as on the page, to utilities/settings.json.</li>
+<li><code>flatten</code> (line 294): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.</li>
 </ul>
 <h2>ui/thumbnailAuto.js</h2>
 <ul>

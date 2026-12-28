@@ -249,7 +249,7 @@ export const archimedeanSpiral = {
 };
 
 
-/* curveLibrary: every curve above by name, for the Curve Chooser (drawRegistry/curves/curveChooser.js), which holds
+/* curveLibrary: every curve above by name, for the Curve Chooser (drawRegistry/parametrics/curveChooser.js), which holds
    them all in one control. */
 export const curveLibrary = { rose, lissajous, epicycloid, hypocycloid, astroid, cardioid, limacon, superellipse, archimedeanSpiral };
 
