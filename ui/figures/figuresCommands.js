@@ -45,6 +45,7 @@
    ============================================================ */
 
 import { setChainSteps } from "./figureChain.js";
+import { checkMatches } from "./figureMatch.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
 import { openNailPreview }        from "./figureNailPreview.js";
@@ -130,6 +131,7 @@ function figuresPanelHtml() {
     categoriesButtonHtml(ts0) +
     '<div class="buttonSeparator"></div>' +
     chainStepsHtml(ts0) +
+    button("figCheckMatches", "Check matches", !hasFigure, "Looks at every line welded at both ends to another layer's line and names those whose nails do not land on the other line's nails.") +
     '<div class="buttonSeparator"></div>' +
     editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
@@ -205,6 +207,10 @@ function wireFiguresPanelButtons() {
     openInsertFigure(tabId());
   });
   document.getElementById("figChainSteps")?.addEventListener("change", (event) => setChainSteps(tabId(), event.target.checked));
+  document.getElementById("figCheckMatches")?.addEventListener("click", () => {
+    hideOffcanvas();
+    checkMatches(tabId());
+  });
   document.getElementById("figArchive")?.addEventListener("click", () => archiveFigureTab(tabId()));
 } // end wireFiguresPanelButtons
 

@@ -16,6 +16,8 @@
      nothing; the layers keep their Steps and are independent again. Template spans (span1...) are not chained.
 
    Exports:
+     takesSteps(layer)                           a live stitch layer of a plain object with Steps
+     stepsRange(instance)                        the Steps range the object allows, { min, max }
      chainedLayers(figure, start)                the stitch layers connected to layer start (start included)
      chainStepsChange(tabId, start, value)       lays Steps value on the connected layers; returns what it did
      applyChainSteps(tabId, start)               the whole job for a tick or a new weld: set, redraw, follow welds
@@ -43,6 +45,12 @@ function chainable(layer) {
 } // end chainable
 
 
+/* takesSteps: the same test under the name figureMatch.js uses: a live stitch layer of a plain object with Steps. */
+export function takesSteps(layer) {
+  return chainable(layer);
+} // end takesSteps
+
+
 /* chainedLayers: the layer numbers of the stitch layers connected to layer start through figure.welds, start first.
    Returns just [start] when start is not a stitch layer. */
 export function chainedLayers(figure, start) {
@@ -65,7 +73,7 @@ export function chainedLayers(figure, start) {
 
 
 /* stepsRange: the Steps range an instance's object allows, { min, max }. */
-function stepsRange(instance) {
+export function stepsRange(instance) {
   const control = instance && instance.controls ? expandSchema(instance.controls).steps : null;
   return {
     min: control && Number.isFinite(control.min) ? control.min : FALLBACK_MIN,

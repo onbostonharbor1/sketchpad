@@ -958,13 +958,14 @@
 </ul>
 <h2>ui/figures/figureChain.js</h2>
 <ul>
-<li><code>chainable</code> (line 40): true for a layer the chain may pass through: a live stitch layer of a plain object that has Steps.</li>
-<li><code>chainedLayers</code> (line 48): the layer numbers of the stitch layers connected to layer start through figure.welds, start first.</li>
-<li><code>stepsRange</code> (line 68): the Steps range an instance's object allows, { min, max }.</li>
-<li><code>chainStepsChange</code> (line 85): lays Steps value on every layer connected to start (start included), clamped to the narrowest range of the layers it reaches.</li>
-<li><code>applyChainSteps</code> (line 118): sets every layer connected to start to start's Steps now, redraws, and lets the welds follow.</li>
-<li><code>setChainSteps</code> (line 134): the tick box.</li>
-<li><code>chainAfterWeld</code> (line 151): a weld was just made (the weld of the selected point).</li>
+<li><code>chainable</code> (line 42): true for a layer the chain may pass through: a live stitch layer of a plain object that has Steps.</li>
+<li><code>takesSteps</code> (line 49): the same test under the name figureMatch.js uses: a live stitch layer of a plain object with Steps.</li>
+<li><code>chainedLayers</code> (line 56): the layer numbers of the stitch layers connected to layer start through figure.welds, start first.</li>
+<li><code>stepsRange</code> (line 76): the Steps range an instance's object allows, { min, max }.</li>
+<li><code>chainStepsChange</code> (line 93): lays Steps value on every layer connected to start (start included), clamped to the narrowest range of the layers it reaches.</li>
+<li><code>applyChainSteps</code> (line 126): sets every layer connected to start to start's Steps now, redraws, and lets the welds follow.</li>
+<li><code>setChainSteps</code> (line 142): the tick box.</li>
+<li><code>chainAfterWeld</code> (line 159): a weld was just made (the weld of the selected point).</li>
 </ul>
 <h2>ui/figures/figureContainers.js</h2>
 <ul>
@@ -1055,9 +1056,9 @@
 </ul>
 <h2>ui/figures/figureLayerMenu.js</h2>
 <ul>
-<li><code>getLayerMenuItems</code> (line 48): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).</li>
-<li><code>renameLayerInStrip</code> (line 196): the layer's row in the strip becomes a text box holding its name.</li>
-<li><code>openLayerMenu</code> (line 230): opens the layer menu at anchor.</li>
+<li><code>getLayerMenuItems</code> (line 50): the layer menu's items for the active layer of a figure tab (a heading naming the layer, then the actions).</li>
+<li><code>renameLayerInStrip</code> (line 199): the layer's row in the strip becomes a text box holding its name.</li>
+<li><code>openLayerMenu</code> (line 233): opens the layer menu at anchor.</li>
 </ul>
 <h2>ui/figures/figureLayerPanel.js</h2>
 <ul>
@@ -1103,6 +1104,20 @@
 <li><code>envelopeMarks</code> (line 184): The curve points of the chosen layer: where each stitch crosses the next stitch of the same fan, strictly inside both (ends that only touch and parallel stit...</li>
 <li><code>workOutMarks</code> (line 221): One mark for each crossing of the chosen layer: { x, y, ok }.</li>
 <li><code>drawCrossingMarks</code> (line 264): The crossing marks of the chosen layer, on the main canvas: a ring with a cross where a right-click welds, a hollow ring where it would not.</li>
+</ul>
+<h2>ui/figures/figureMatch.js</h2>
+<ul>
+<li><code>straightArms</code> (line 49): the straight lines (a, b, steps) of an instance, in order.</li>
+<li><code>armName</code> (line 55): "line 1", "line 2"...</li>
+<li><code>ends</code> (line 61): the canvas spots of an arm's two ends.</li>
+<li><code>nailAt</code> (line 67): the number of the nail of straight arm tArm that lies on spot P (within EPS), or null.</li>
+<li><code>weldedLayersAt</code> (line 84): the layers (other than layerIndex) that have a point welded to a point of layerIndex at spot P.</li>
+<li><code>analyzeArm</code> (line 109): Returns { status, why, target, k1, k2, required, current, matches, touched } status   "ok": welded at both ends to nails of one straight line, and the Steps ...</li>
+<li><code>nailGap</code> (line 142): the largest distance between a nail of the line (from..to) and the target line's nail it should land on, in canvas pixels.</li>
+<li><code>whyNot</code> (line 163): canMatch: why a layer cannot be matched, or "" when it can.</li>
+<li><code>matchMenuItems</code> (line 177): The Layer menu's items: one per straight line of the layer that has an end welded to another layer, or one greyed item that says what to do first.</li>
+<li><code>matchStepPoints</code> (line 210): Sets the layer's Steps to the number that matches the line (see the header).</li>
+<li><code>checkMatches</code> (line 281): Looks at every stitch line in the figure that is welded at both ends to one other layer, and names the ones whose nails do not land on the other line's nails.</li>
 </ul>
 <h2>ui/figures/figureModel.js</h2>
 <ul>
@@ -1429,18 +1444,18 @@
 </ul>
 <h2>ui/figures/figuresCommands.js</h2>
 <ul>
-<li><code>runDocumentTool</code> (line 74): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
-<li><code>wireFiguresCommandsButton</code> (line 98): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
-<li><code>figuresPanelHtml</code> (line 117): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
-<li><code>categoriesButtonHtml</code> (line 146): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
-<li><code>showCategoriesButton</code> (line 160): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
-<li><code>wireFiguresPanelButtons</code> (line 193): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
-<li><code>editFigureManifest</code> (line 214): Edit Manifest for a saved figure.</li>
-<li><code>chainStepsHtml</code> (line 255): the Chain Steps tick box (item 148, 26 December).</li>
-<li><code>editingSettingsHtml</code> (line 267): the Editing section of the Commands panel, filled with the current values.</li>
-<li><code>wireEditingSettings</code> (line 283): writes each Editing value through as it changes.</li>
-<li><code>setFiguresCaption</code> (line 320): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
-<li><code>getFiguresCaptionMenuItems</code> (line 348): Returns the menu as an array of items.</li>
+<li><code>runDocumentTool</code> (line 75): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
+<li><code>wireFiguresCommandsButton</code> (line 99): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
+<li><code>figuresPanelHtml</code> (line 118): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
+<li><code>categoriesButtonHtml</code> (line 148): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
+<li><code>showCategoriesButton</code> (line 162): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
+<li><code>wireFiguresPanelButtons</code> (line 195): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
+<li><code>editFigureManifest</code> (line 220): Edit Manifest for a saved figure.</li>
+<li><code>chainStepsHtml</code> (line 261): the Chain Steps tick box (item 148, 26 December).</li>
+<li><code>editingSettingsHtml</code> (line 273): the Editing section of the Commands panel, filled with the current values.</li>
+<li><code>wireEditingSettings</code> (line 289): writes each Editing value through as it changes.</li>
+<li><code>setFiguresCaption</code> (line 326): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
+<li><code>getFiguresCaptionMenuItems</code> (line 354): Returns the menu as an array of items.</li>
 </ul>
 <h2>ui/figures/figuresDisplay.js</h2>
 <ul>

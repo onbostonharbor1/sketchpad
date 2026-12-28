@@ -40,6 +40,7 @@
 - [ ] **Gallery: Archive or Delete ends without an error**: Archive or Delete on a Gallery script (caption menu) finishes without the red error "getCategoryMap ... not yet loaded". The page reloads and shows the next script of the category (the one before, if the last was removed), or the category list if it was the only one. Delete removes the file; Archive moves it. (W225)
 - [ ] **Notes: several notes, pins and delete**: Home > Notes: make two new notes, pin one, delete one, and look at the Help browser's Notes group. (W229)
 - [ ] **Placeholder thumbnails**: Utilities > Tools > Check Missing Images: a script that animates or fails gets the Picasso placeholder, and a failed one is listed again at the next check. (W230)
+- [ ] **Match step points**: Right-click a layer's number, then Match step points on a line welded at both ends to one other line; Figures Commands > Check matches. (W231)
 
 ## Changes to check: 25 December cleanup
 

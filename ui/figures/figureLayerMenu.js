@@ -10,6 +10,7 @@
        Delete layer                     no question since Phase A4:
                                         Ctrl+Z brings the layer back
        Leave group                      a wedge takes a group of its own (26 December)
+       Match step points                sets Steps so a welded line's nails land on the other line's nails (figureMatch.js)
 
    Two ways to open it:
      * right-click a layer's number in the strip by the canvas. That
@@ -41,6 +42,7 @@ import { weldOf }                         from "./figureWeldModel.js";
 import { redrawFigure }                   from "./figureDraw.js";
 import { rememberForUndo }                from "./figureUndo.js";
 import { renderLayerPanel }               from "./figureLayerPanel.js";
+import { matchMenuItems }                 from "./figureMatch.js";
 
 
 /* getLayerMenuItems: the layer menu's items for the active layer of a
@@ -140,7 +142,8 @@ export function getLayerMenuItems(tabId) {
     breakApartItem,
     deleteItem,
     pinItem,
-    rigidItem
+    rigidItem,
+    ...(layer && layer.kind !== "container" ? matchMenuItems(tabId, figure, layerIndex) : [])    // item 230
   ];
   if (isTemplateLayer(layer)) items.push(sealedItem);
   // A locked layer (20 December, Build 506): every item above is greyed out; it can still be
