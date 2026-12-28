@@ -20,64 +20,59 @@
     "registryNames",
     "USER_MANUAL"
   ],
-  "draw": [
-    "circularParabola",
-    "circularParabolaMulti",
-    "curveAstroid",
-    "curveCardioid",
-    "curveChooser",
-    "curveEpicycloid",
-    "curveHypocycloid",
-    "curveLimacon",
-    "curveLissajous",
-    "curveRose",
-    "curveSpiral",
-    "curveSuperellipse",
-    "cycloid",
-    "drawLine",
-    "ellipse",
-    "inEllipse",
-    "innerStar",
-    "inverseStar",
-    "linkedCircles",
-    "mysticRose",
-    "mysticRoseEllipse",
-    "parabola",
-    "parabolaHowTo",
-    "parametrics",
-    "polygon",
-    "radiate",
-    "rectangle",
-    "regularPolygon",
-    "regularPolygonCorner",
-    "regularPolygonTouch",
-    "regularPursuit"
-  ],
-  "figures": {
-    "aConstainer": [],
-    "CurveStitch": [],
-    "test": [],
-    "test2": [],
-    "testNewCategory": [],
-    "ToBuild": []
+  "draw": {
+    "circles": [
+      "cycloid",
+      "inEllipse"
+    ],
+    "curve_stitch": [
+      "circularParabola",
+      "circularParabolaMulti",
+      "innerStar",
+      "inverseStar",
+      "regularPolygon",
+      "regularPolygonCorner",
+      "regularPolygonTouch"
+    ],
+    "fundamental": [
+      "drawLine",
+      "parabola",
+      "parabolaAnalysis",
+      "radiate"
+    ],
+    "parametrics": [
+      "curveAstroid",
+      "curveCardioid",
+      "curveChooser",
+      "curveEpicycloid",
+      "curveHypocycloid",
+      "curveLimacon",
+      "curveLissajous",
+      "curveRose",
+      "curveSpiral",
+      "curveSuperellipse",
+      "parametrics"
+    ],
+    "pursuit": [
+      "regularPursuit"
+    ],
+    "shapes": [
+      "ellipse",
+      "polygon",
+      "rectangle"
+    ],
+    "unicorns": [
+      "linkedCircles",
+      "mysticRose",
+      "mysticRoseEllipse"
+    ]
   },
   "gallery": {
-    "Ideabook": {
-      "3D": [],
-      "generative": [],
-      "ideas": [],
-      "ok": [],
-      "possible": [],
-      "Pursuit": [],
-      "scans": [],
-      "To Build": [],
-      "working": []
-    },
-    "Patterns": {
-      "PursuitPatterns": [],
-      "ScanPatterns": []
-    },
     "Scripts": {
+      "Combinations": [
+        "frame.js",
+        "framedAlternatingShapes.js"
+      ],
       "Curve Stitch": [
         "alternatingShapes.js",
         "alternatingShapesDefined.js",
@@ -92,11 +87,35 @@
         "tractrix.js",
         "weaving.js"
       ],
+      "Curves": [
+        "cissoidDiocles.js",
+        "cissoidSimplified.js",
+        "densityCircleCentres.js",
+        "densityCircleRadii.js",
+        "densityCircleRadiiCentres.js",
+        "densityHypocycloid.js",
+        "densityHypocycloidCircle.js",
+        "densityLemniscate.js",
+        "densityRose.js",
+        "densityRoseCircle.js",
+        "densitySquareLemniscate.js",
+        "nicodemus.js"
+      ],
       "Elliptical": [
         "ellipseCurveStitching.js",
         "ellipseDemo.js",
         "generativeModulated.js",
         "modulatdCircle2.js"
+      ],
+      "Envelopes": [
+        "chladni.js",
+        "cycloidLike.js",
+        "fourPendulumHarmonograph.js",
+        "harmonograph.js",
+        "parabolas.js",
+        "rotaryHarmonograph.js",
+        "superformula.js",
+        "superformulaFamilies.js"
       ],
       "Experimental": [
         "concentricCircles.js",
@@ -149,9 +168,9 @@
         "cardiodFromCircles.js",
         "cochleoid.js",
         "epicycloid.js",
+        "epitrochoid_good.js",
         "epitrochoid.js",
         "epitrochoid1.js",
-        "epitrochoid_good.js",
         "fourierEpicycles.js",
         "fourierFilter.js",
         "fourierHybrid.js",
@@ -191,38 +210,9 @@
         "ribbon1.js",
         "ribbon2.js",
         "ribbonAnimated.js"
-      ],
-      "Combinations": [
-        "frame.js",
-        "framedAlternatingShapes.js"
-      ],
-      "Curves": [
-        "cissoidDiocles.js",
-        "cissoidSimplified.js",
-        "densityCircleCentres.js",
-        "densityCircleRadii.js",
-        "densityCircleRadiiCentres.js",
-        "densityHypocycloid.js",
-        "densityHypocycloidCircle.js",
-        "densityLemniscate.js",
-        "densityRose.js",
-        "densityRoseCircle.js",
-        "densitySquareLemniscate.js",
-        "nicodemus.js"
-      ],
-      "Envelopes": [
-        "chladni.js",
-        "cycloidLike.js",
-        "fourPendulumHarmonograph.js",
-        "harmonograph.js",
-        "parabolas.js",
-        "rotaryHarmonograph.js",
-        "superformula.js",
-        "superformulaFamilies.js"
       ]
     }
   },
-  "home": [],
   "Notes": [
     "notes"
   ],
@@ -286,18 +276,7 @@
   "patterns": {
     "builds": [
       "firstBuild"
-    ],
-    "circles": [],
-    "curve_stitch": [],
-    "figures": [],
-    "fundamental": [],
-    "imported": [],
-    "parametric": [],
-    "polar": [],
-    "pursuit": [],
-    "spirals": [],
-    "stuff": [],
-    "unicorn": []
+    ]
   },
   "Reflections": [
     "About_Reflections",
@@ -330,15 +309,5 @@
     "24_Variation_and_spacing",
     "25_Shapers_and_connectors",
     "26_Parametrics"
-  ],
-  "utilities": {
-    "Lab": {
-      "Backgrounds": [],
-      "Color": []
-    },
-    "Tools": {
-      "Backgrounds": [],
-      "Stuff": []
-    }
-  }
+  ]
 }

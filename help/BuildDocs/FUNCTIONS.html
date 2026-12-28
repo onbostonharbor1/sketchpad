@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1411 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1412 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -211,7 +211,7 @@
 <tr><td><code>clearCanvas</code></td><td>ui/scriptRedraw.js:40</td><td>the whole canvas painted white, as a first run finds it, whatever transform is set.</td></tr>
 <tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:506</td><td>Utility: clear a category region entirely.</td></tr>
 <tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:48</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
-<tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:278</td><td>empties the caption bar.</td></tr>
+<tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:297</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearGalleryCaption</code></td><td>ui/gallery/galleryNav.js:186</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeCaption</code></td><td>ui/home/homeCommands.js:63</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeLocalState</code></td><td>ui/home/home.js:150</td><td>forgets Home's working values (the grouped list and the render count).</td></tr>
@@ -411,7 +411,7 @@
 <tr><td><code>edgeWeight</code></td><td>draw/background.js:118</td><td>Probability and alpha both ramp UP toward edges.</td></tr>
 <tr><td><code>editArtifact</code></td><td>ui/utilities/utilitiesArtifacts.js:127</td><td>opens a built-in artifact in Figures as a new figure holding it as its layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).</td></tr>
 <tr><td><code>editCatalogTemplate</code></td><td>ui/utilities/utilitiesArtifacts.js:173</td><td>opens the template for editing in a subtab of Utilities, with the editing of a Figures tab (Build 528, item 43; the editor host is figureHost.js), and a note...</td></tr>
-<tr><td><code>editDrawObjectManifest</code></td><td>ui/draw/drawCommands.js:119</td><td>Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.</td></tr>
+<tr><td><code>editDrawObjectManifest</code></td><td>ui/draw/drawCommands.js:122</td><td>Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.</td></tr>
 <tr><td><code>editFigureManifest</code></td><td>ui/figures/figuresCommands.js:214</td><td>Edit Manifest for a saved figure.</td></tr>
 <tr><td><code>editGalleryManifestItem</code></td><td>ui/gallery/galleryActions.js:28</td><td>opens Edit Manifest for the item shown (title, status).</td></tr>
 <tr><td><code>editHomeManifestItem</code></td><td>ui/home/homeActions.js:20</td><td>opens Edit Manifest for the item shown (title, status).</td></tr>
@@ -520,7 +520,7 @@
 <tr><td><code>getCurrentIndex</code></td><td>ui/utilities/utilitiesState.js:44</td><td>the position in that list.</td></tr>
 <tr><td><code>getCurrentList</code></td><td>ui/gallery/galleryState.js:50</td><td>the list being stepped through with Prev and Next.</td></tr>
 <tr><td><code>getCurrentList</code></td><td>ui/utilities/utilitiesState.js:42</td><td>the list being stepped through.</td></tr>
-<tr><td><code>getDrawCaptionMenuItems</code></td><td>ui/draw/drawCommands.js:192</td><td>Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }</td></tr>
+<tr><td><code>getDrawCaptionMenuItems</code></td><td>ui/draw/drawCommands.js:195</td><td>Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }</td></tr>
 <tr><td><code>getFiguresCaptionMenuItems</code></td><td>ui/figures/figuresCommands.js:348</td><td>Returns the menu as an array of items.</td></tr>
 <tr><td><code>getFiguresRegistry</code></td><td>ui/figures/figuresState.js:45</td><td>Getters</td></tr>
 <tr><td><code>getGalleryCache</code></td><td>ui/gallery/gallery.js:92</td><td>the three Gallery areas' lists, each as { category: [entries] }.</td></tr>
@@ -711,6 +711,7 @@
 <tr><td><code>makeBoxPointNear</code></td><td>ui/figures/figureWelds.js:873</td><td>(C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</td></tr>
 <tr><td><code>makeButton</code></td><td>ui/home/homeNotes.js:89</td><td>a small command button.</td></tr>
 <tr><td><code>makeCurveObject</code></td><td>draw/factory.js:86</td><td>a curve given by its equations (draw/curves.js), with a centre and a size handle, an outline and a choice of stitch (draw/ringShared.js).</td></tr>
+<tr><td><code>makeDrawHelpItem</code></td><td>ui/draw/drawCommands.js:281</td><td>the caption menu's Help item for the open object.</td></tr>
 <tr><td><code>makeDrawInstance</code></td><td>ui/draw/drawInstance.js:32</td><td>a private copy of a registry object with its own params (see the header).</td></tr>
 <tr><td><code>makeEditable</code></td><td>ui/controls/widgets/rangeWidget.js:385</td><td>double-click the slider to reset it; click the value text to type a number.</td></tr>
 <tr><td><code>makeEditManifestItem</code></td><td>ui/menuCmds.js:126</td><td>Returns an Edit Manifest menu item.</td></tr>
@@ -841,7 +842,7 @@
 <tr><td><code>openNailPreview</code></td><td>ui/figures/figureNailPreview.js:383</td><td>collects the figure's nails and shows them under the ruler.</td></tr>
 <tr><td><code>openNewFigureTab</code></td><td>ui/figures/figuresNav.js:487</td><td>Creates an empty, unnamed figure in a new subtab and shows it.</td></tr>
 <tr><td><code>openOverlay</code></td><td>ui/overlay.js:127</td><td>Panel-style overlay open/close: the same help panel, given html as it is</td></tr>
-<tr><td><code>openRegistryKey</code></td><td>ui/draw/drawCommands.js:37</td><td>the registry key of the object open in Draw, or null.</td></tr>
+<tr><td><code>openRegistryKey</code></td><td>ui/draw/drawCommands.js:40</td><td>the registry key of the object open in Draw, or null.</td></tr>
 <tr><td><code>openSavedFigure</code></td><td>ui/figures/figuresSave.js:308</td><td>Opens a saved figure for editing.</td></tr>
 <tr><td><code>openSavedFigureNow</code></td><td>ui/figures/figuresSave.js:327</td><td>Reads the file, makes a new figure subtab for it and rebuilds the live objects.</td></tr>
 <tr><td><code>openScriptHistory</code></td><td>ui/scriptHistory.js:72</td><td>the side panel of a script's saved versions.</td></tr>
@@ -858,7 +859,7 @@
 <tr><td><code>paintEmbedded</code></td><td>ui/figures/figureContainers.js:224</td><td>The layers of one embedded figure, bottom to top.</td></tr>
 <tr><td><code>pairwise</code></td><td>draw/connectors.js:50</td><td>point i of A joined to point i+offset of B.</td></tr>
 <tr><td><code>paletteTable</code></td><td>draw/densityPlot.js:221</td><td>256 colours blended from the palette's stops, each packed as one number in the order the canvas wants (red lowest).</td></tr>
-<tr><td><code>panelMenuContext</code></td><td>ui/draw/drawCommands.js:54</td><td>the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.</td></tr>
+<tr><td><code>panelMenuContext</code></td><td>ui/draw/drawCommands.js:57</td><td>the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.</td></tr>
 <tr><td><code>para</code></td><td>ui/scriptHistory.js:215</td><td>a paragraph holding text.</td></tr>
 <tr><td><code>parametricRingArm</code></td><td>drawRegistry/parametrics/parametrics.js:12</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
 <tr><td><code>parityOf</code></td><td>draw/cells.js:255</td><td>how many times a line from a point, going right to infinity, crosses the closed curve: 0 or 1 for even or odd.</td></tr>
@@ -1112,7 +1113,7 @@
 <tr><td><code>setCurrentList</code></td><td>ui/utilities/utilitiesState.js:55</td><td>records the list being stepped through.</td></tr>
 <tr><td><code>setDebugLog</code></td><td>ui/debugLog.js:32</td><td>enable or disable diagnostic collection for this session.</td></tr>
 <tr><td><code>setDefaultControl</code></td><td>ui/controls/widgets/textWidget.js:10</td><td>a text box (or the input type the control names), the control used when no other fits.</td></tr>
-<tr><td><code>setDrawCaption</code></td><td>ui/draw/drawCommands.js:160</td><td>Builds the full caption bar for a draw object tab.</td></tr>
+<tr><td><code>setDrawCaption</code></td><td>ui/draw/drawCommands.js:163</td><td>Builds the full caption bar for a draw object tab.</td></tr>
 <tr><td><code>setDrawObjectNote</code></td><td>node/drawNotesRequests.mjs:32</td><td>the request (see the header).</td></tr>
 <tr><td><code>setDrawSketchpad</code></td><td>ui/draw/drawRunner.js:141</td><td>makes the item's subtab active and draws it.</td></tr>
 <tr><td><code>setDrawSubtabs</code></td><td>ui/draw/drawNav.js:69</td><td>builds the Draw subtab bar: Categories, Experiment, then a subtab for each open object.</td></tr>
@@ -1380,7 +1381,7 @@
 <tr><td><code>wireDialog</code></td><td>ui/archiveDialog.js:55</td><td>the three buttons and Escape, wired once.</td></tr>
 <tr><td><code>wireDialog</code></td><td>ui/figures/figureNailPreview.js:323</td><td>the dialog's buttons, width field and drag handle, wired once.</td></tr>
 <tr><td><code>wireDialog</code></td><td>ui/figures/figureSaveDialog.js:143</td><td>the list, the buttons and Escape, wired once.</td></tr>
-<tr><td><code>wireDrawCommandsButton</code></td><td>ui/draw/drawCommands.js:66</td><td>the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
+<tr><td><code>wireDrawCommandsButton</code></td><td>ui/draw/drawCommands.js:69</td><td>the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
 <tr><td><code>wireEditingSettings</code></td><td>ui/figures/figuresCommands.js:283</td><td>writes each Editing value through as it changes.</td></tr>
 <tr><td><code>wireEditManifestHandlers</code></td><td>ui/editManifestDialog.js:195</td><td>wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</td></tr>
 <tr><td><code>wireFiguresCommandsButton</code></td><td>ui/figures/figuresCommands.js:98</td><td>The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</td></tr>

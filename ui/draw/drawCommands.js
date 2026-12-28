@@ -22,9 +22,12 @@
      setDrawCaption()
      getDrawCaptionMenuItems()
      clearDrawCaption()
+   Help: the Help item is enabled when help/draw/<category>/<key>.html exists for the open object (makeDrawHelpItem),
+   grayed otherwise.
    ============================================================ */
 
 import { menuManager } from "/ui/menuManager.js";
+import { loadHelpManifest } from "/ui/help.js";
 import { openSweepPanel } from "/ui/draw/drawSweep.js";
 import { openAnimatePanel } from "/ui/draw/drawAnimate.js";
 import { startStepping } from "/ui/draw/drawStep.js";
@@ -250,7 +253,7 @@ export async function getDrawCaptionMenuItems(entry) {
   };
 
   return [
-    await makeHelpItem("draw", null),
+    await makeDrawHelpItem(registryKey),
     // S31 (6 December): the object's own file in drawRegistry/.
     // Its path (drawRegistry/<category>/<key>.js) is entry.file (drawRegistry.js).
     makeOpenInVsCodeItem({ scriptPath: registryKey ? (window.drawRegistry[registryKey]?.file || "") : "" }),
@@ -269,6 +272,22 @@ export async function getDrawCaptionMenuItems(entry) {
   ];
 
 } // end getDrawCaptionMenuItems
+
+
+/* makeDrawHelpItem: the caption menu's Help item for the open object. Its page is at the same place under help/draw/
+   as the object's file is under drawRegistry/ (drawRegistry/<category>/<key>.js has help/draw/<category>/<key>.html),
+   so it is found by location. Help is enabled when the help manifest lists that page, and grayed when it does not.
+   The manifest is made from the folders (node/generateHelpManifest.mjs). */
+async function makeDrawHelpItem(registryKey) {
+  const parts = (registryKey ? (window.drawRegistry[registryKey]?.file || "") : "").split("/");   // "", "drawRegistry", category, key.js
+  const category = parts.length === 4 ? parts[2] : null;
+  const key = parts.length === 4 ? parts[3].replace(/\.js$/, "") : null;
+  if (!category) return makeHelpItem("draw", null);
+  const manifest = await loadHelpManifest();
+  const pages = manifest.draw?.[category];
+  if (!Array.isArray(pages) || !pages.includes(key)) return makeHelpItem("draw", null);
+  return makeHelpItem("draw", key, { subdirs: [category] });
+} // end makeDrawHelpItem
 
 
 /* ============================================================
