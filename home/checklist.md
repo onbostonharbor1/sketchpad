@@ -29,6 +29,11 @@
 
 - [ ] **Check Missing Images: Make missing pictures button**: Utilities > Tools > Check Missing Images. When pictures are missing, a Make missing pictures button stands under the list. Press it: only those pictures are made, then the page says how many were made, which scripts were skipped because they animate (not errors) and which failed, and lists what is still missing. With nothing missing there is no button. (W216)
 - [ ] **No filter box above the category lists**: Home, Draw, Patterns, Figures > Categories, Gallery and Utilities lists have no search box above the frames. Recent still shows under Commands. (W217)
+- [ ] **Swirl Flow Stitch (Gallery > Scripts > Generative)**: Curves start along a line and follow a flow bent by swirl handles; neighbouring curves are stitched. Start = Circle starts them round a circle; Reverse crosses the strings; Show flow lines draws the curves in grey; dragging a handle redraws. (W218)
+- [ ] **Planet Stitch**: Earth and Venus, 365 nails and 365 threads, draw the five-fold rose. The other pairs and Custom change the pattern; Drift turns it slowly so threads miss the nails. (W219)
+- [ ] **Reflect and Stitch**: A curve and its reflection in a line you place with two handles, with a thread from each nail to its mirror image. Offset joins to a mirror nail further along. Ties and Curve and reflection can each be switched off. (W220)
+- [ ] **Reflective Network**: Seeded nodes above a mirror line, joined by the Link rule, reflected, with vertical ties. The same Seed gives the same picture; Moment scrubs the nodes along small loops (0 and 1 are the same). (W221)
+- [ ] **Stitched Containers (trial)**: Three to six overlapping stitched circles, each with a handle at its centre; dragging a handle moves that circle and its pattern. (W222)
 
 ## Changes to check: 25 December cleanup
 

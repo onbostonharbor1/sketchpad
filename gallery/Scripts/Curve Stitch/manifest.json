@@ -69,5 +69,29 @@
     "title": "weaving.js",
     "status": "Curve Stitch",
     "scrapbook": true
+  },
+  {
+    "filename": "planetStitch",
+    "path": "planetStitch.js",
+    "title": "Planet Stitch",
+    "status": "new"
+  },
+  {
+    "filename": "reflectStitch",
+    "path": "reflectStitch.js",
+    "title": "Reflect and Stitch",
+    "status": "new"
+  },
+  {
+    "filename": "reflectiveNetwork",
+    "path": "reflectiveNetwork.js",
+    "title": "Reflective Network",
+    "status": "new"
+  },
+  {
+    "filename": "stitchedContainers",
+    "path": "stitchedContainers.js",
+    "title": "Stitched Containers",
+    "status": "new"
   }
 ]

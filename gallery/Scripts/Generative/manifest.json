@@ -174,5 +174,11 @@
     "path": "voronoiV2.js",
     "title": "voronoiV2.js",
     "status": "new"
+  },
+  {
+    "filename": "swirlFlowStitch",
+    "path": "swirlFlowStitch.js",
+    "title": "Swirl Flow Stitch",
+    "status": "new"
   }
 ]

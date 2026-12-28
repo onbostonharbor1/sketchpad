@@ -9,6 +9,14 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-28 · v1.1 · Build 632</h2>
+<ul>
+<li>Item 218: new gallery script <code>gallery/Scripts/Generative/swirlFlowStitch.js</code> (Swirl Flow Stitch). One to three draggable swirls bend a steady flow; 8 to 30 curves start along a line or circle (two handles) and follow it; nails are spaced evenly along each curve and neighbouring curves are stitched with <code>pairwise</code>, with Offset and Reverse; Show flow lines draws the bare curves. Attribution to Tyler Hobbs, Flow Fields, in the header.</li>
+<li>Item 219: new gallery script <code>gallery/Scripts/Curve Stitch/planetStitch.js</code> (Planet Stitch). Two planets on concentric rings, a thread between their places at equal steps; Earth and Venus 8:13 and three other pairs, Custom, ring size, nails, threads and a small Drift. Attribution to Wooden Books Planets and John Martineau in the header.</li>
+<li>Item 220: new gallery script <code>gallery/Scripts/Curve Stitch/reflectStitch.js</code> (Reflect and Stitch). A curve from the library, a mirror line on two handles, a thread from each nail to its mirror image, with Offset, Ties and Curve and reflection tick boxes. Idea credited to Neha N's Reflective Network.</li>
+<li>Item 221: new gallery script <code>gallery/Scripts/Curve Stitch/reflectiveNetwork.js</code> (Reflective Network). Seeded random nodes above a mirror line, joined by Closer than, Nearest or Next column, reflected, with vertical ties and a Moment slider; static. Idea credited to Neha N's Reflective Network; no code used.</li>
+<li>Item 222: new gallery script <code>gallery/Scripts/Curve Stitch/stitchedContainers.js</code> (Stitched Containers, a trial). Three to six overlapping circles, each with one handle at its centre and the same stitched pattern; a script can hold one handle for each container, as manyRowsColumns.js does. Changes nothing in Figures or the registry.</li>
+</ul>
 <h2>2026-12-28 · v1.1 · Build 631</h2>
 <ul>
 <li>Item 216: Utilities &gt; Tools &gt; Check Missing Images has a <strong>Make missing pictures</strong> button, shown only when something is missing. It makes just the missing pictures (<code>regenerateThumbnails</code> with its <code>onlyTargets</code> argument), reports how many were made, which were skipped (animated scripts get no picture, and the report says so) and which failed with the message, then checks again so what is still missing is listed. The file header no longer points to Regenerate thumbnails as the only way.</li>

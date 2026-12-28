@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 631. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 632. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -108,6 +108,26 @@
 <p><strong>Do:</strong> Open each tab's category list.</p>
 <p><strong>See:</strong> No search box above the frames in any list; the frames and Recent are as before. (Run in the app with a probe: all six lists drew with no box and no page error.)</p>
 <p><strong>Code:</strong> <code>ui/categories.js</code>, <code>ui/uiState.js</code>, <code>css/categories.css</code>.</p>
+<h3 id="W218">W218. Swirl Flow Stitch (Gallery > Scripts > Generative)</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative &gt; Swirl Flow Stitch. Open the Shape tab. Drag a swirl handle. Set Start to circle, Swirls to 3, tick Reverse and Show flow lines. Change Offset.</p>
+<p><strong>See:</strong> A ruled mesh that follows the swirls; it changes with each control. (Run in the app with a probe: drawn with the default settings and with circle, 3 swirls and Reverse; dragging a handle and Show flow lines were not tried.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Generative/swirlFlowStitch.js</code>.</p>
+<h3 id="W219">W219. Planet Stitch</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Planet Stitch. Choose each pair. Set Planets to Custom and change the two step numbers. Raise Drift a little.</p>
+<p><strong>See:</strong> The Earth and Venus rose at the defaults. (Run in the app with a probe: the default picture was drawn; the other pairs, Custom and Drift were not tried.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Curve Stitch/planetStitch.js</code>.</p>
+<h3 id="W220">W220. Reflect and Stitch</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Reflect and Stitch. Drag the three handles. Change Curve, Number and Offset; untick Ties, then Curve and reflection.</p>
+<p><strong>See:</strong> Threads between the curve and its mirror image that follow the mirror line's angle. (Run in the app with a probe: drawn at the defaults; dragging, the other curves and Offset were not tried.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Curve Stitch/reflectStitch.js</code>.</p>
+<h3 id="W221">W221. Reflective Network</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Reflective Network. Change Seed, each Link rule, Moment, Mirror height and Mirror angle; untick Mirror half and Vertical ties.</p>
+<p><strong>See:</strong> A web of threads and its reflection. (Run in the app with a probe: Nearest with Moment 0.3 was drawn; the other rules and the angle were not tried.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Curve Stitch/reflectiveNetwork.js</code>.</p>
+<h3 id="W222">W222. Stitched Containers (trial)</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Stitched Containers. Drag a handle. Change Containers and Density.</p>
+<p><strong>See:</strong> The circles overlap with nothing clipped, and the handles follow the number of containers. (Run in the app with a probe: five containers drawn and a handle drag changed the picture.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Curve Stitch/stitchedContainers.js</code>.</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>
