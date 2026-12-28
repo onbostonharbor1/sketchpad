@@ -156,5 +156,17 @@
     "path": "differentialMesh.js",
     "title": "Differential Mesh",
     "status": "new"
+  },
+  {
+    "filename": "sandSpline",
+    "path": "sandSpline.js",
+    "title": "Sand Spline",
+    "status": "new"
+  },
+  {
+    "filename": "convexHull",
+    "path": "convexHull.js",
+    "title": "Convex Hull",
+    "status": "new"
   }
 ]

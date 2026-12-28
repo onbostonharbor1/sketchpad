@@ -9,6 +9,13 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 623</h2>
+<ul>
+<li>Item 196: <code>gallery/Scripts/Generative/sandSpline.js</code>: many tiny dots scattered about a curve, each a random point along it moved sideways by a Gaussian amount (Box-Muller, written in the script, clamped at 3 standard deviations). The curve is a library curve (<code>curvePoints</code>, default settings) or a smooth Catmull-Rom curve through red handles you can drag. A dot is a very short line through <code>drawLine</code>, its size set by Line width. Nails marks N of the dots, evenly through the list, in red. Header attributes the idea to Anders Hoff and says only his description was read.</li>
+<li>Item 200: <code>gallery/Scripts/Generative/convexHull.js</code>: Count red handles (laid out from Seed) you can drag; the hull is found again at every move by the monotone chain (written in the file) and drawn as an outline, with strings from each hull vertex to the one Skip round, and optionally a string from each inner point to the nearest hull vertex. The header credits c2.js's ConvexHull for the idea of a hull as a stitch boundary and says its angle-sorted scan is not used. No <code>hullOf</code> goes into <code>draw/shapers.js</code>; that is left for later, with the other promotions.</li>
+<li>Gallery scripts, not promoted. Their regression approvals do not exist yet; the next <code>npm run test:regression</code> will report them as new.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 622</h2>
 <ul>
 <li>Item 201: <code>gallery/Scripts/Generative/verlet.js</code>, a shared helper: <code>particle</code> (place, previous place, force, mass, pinned), <code>spring</code> (two particles, rest length, strength), <code>push</code> and <code>stepParticles</code> (particles move on by their velocity times friction plus force over mass, then each spring moves both ends toward its rest length, the lighter end further; a pinned end never moves). Pure and deterministic. The attribution to c2.js's Particle and Spring is in the header. Used by the differential mesh engine; the differential growth engine (item 183) still has its own spring step, and is not changed.</li>
