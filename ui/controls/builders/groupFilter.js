@@ -20,7 +20,8 @@
  * ------------------
  * 1. Controls can declare: belongsToGroup: "groupName", or a list of
  *    names when several groups use the control: belongsToGroup: ["a", "b"]
- * 2. Select/radio controls can declare: showsGroup: true
+ * 2. Select/radio controls can declare: showsGroup: true. A checkbox can too: its group is "on" while it is ticked
+ *    and "off" while it is not (Build 633, Intersections: the tolerance, size and colour belong to group "on").
  * 3. When a showsGroup control has value "foo", only controls with
  *    belongsToGroup: "foo" are visible (plus ungrouped controls)
  * 4. Controls without belongsToGroup are always visible
@@ -48,7 +49,7 @@ export function filterControlsByActiveGroups(controlItems, sourceInfo) {
     if (def.showsGroup === true) {
       // Get the current value of this trigger control
       const currentValue = sourceInfo.parameters?.[key] ?? def.default;
-      groupTriggers[key] = currentValue;
+      groupTriggers[key] = def.widget === "checkbox" ? (currentValue === true ? "on" : "off") : currentValue;
     }
   }
   

@@ -118,13 +118,16 @@ export function drawParametric(thing) {
     //    reproduce the old marks: segments up to 2 apart along the curve
     //    are not tested, and 1% at each end of a segment does not count
     //    (so joints do not "bead"). thing.intersections may override any
-    //    of them (see the header of intersections.js).
+    //    of them (see the header of intersections.js). Parametrics passes
+    //    its Near miss setting as thing.intersections.near, and the marks
+    //    are drawn with thing.intersectionSize and thing.intersectionColor
+    //    (radius 4 and red when they are not given).
     if (showIntersections) {
         const found = findIntersections([curve], {
             neighbourSkip: 2, endMargin: 0.01, mergeDistance: 0,
             ...(thing.intersections || {})
         });
-        for (const hit of found.points) displayPoint(hit, "red");
+        for (const hit of found.points) displayPoint(hit, thing.intersectionColor || "red", thing.intersectionSize || 4);
         thing.intersectionNotes = found.notes;     // "stopped at ..." if a limit was reached
     }
 } // end drawParametric

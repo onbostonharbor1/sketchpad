@@ -28,7 +28,7 @@
      epicycloidPoints(c, r, n, s)         a circle rolling outside a circle: s.lobes cusps
      hypocycloidPoints(c, r, n, s)        a circle rolling inside a circle: s.cusps cusps
      limaconPoints(c, r, n, s)            a limacon; s.loop (0 to 2) sets the inner loop
-     lissajousPoints(c, r, n, s)          x = sin(a t + phase), y = sin(b t): s.a, s.b, s.phase (degrees)
+     lissajousPoints(c, r, n, s)          x = sin(a t + phase), y = sin(b t): s.a, s.b, s.phase (degrees), s.xScale, s.yScale
      polygonPoints(c, r, n, s)            a regular polygon, s.sides sides, points spread along the sides
      rectanglePoints(c, r, n, s)          a rectangle; s.ratio is height / width; points along the sides
      rosePoints(c, r, n, s)               a rose r = cos(k t): s.k petals (k odd), 2k petals (k even)
@@ -157,10 +157,11 @@ export const rose = {
 };
 
 /* lissajous: x = sin(a t + phase), y = sin(b t). Small whole numbers for a and b give the familiar figures
-   (3 and 2 a pretzel). */
+   (3 and 2 a pretzel). xScale and yScale (default 1) stretch it across and up, so 0.5 and 1 give a figure half as
+   wide as it is tall. */
 export const lissajous = {
-  x: (t, s) => Math.sin(Number(s.a ?? 3) * t + Number(s.phase ?? 90) * RAD),
-  y: (t, s) => Math.sin(Number(s.b ?? 2) * t),
+  x: (t, s) => Math.sin(Number(s.a ?? 3) * t + Number(s.phase ?? 90) * RAD) * Number(s.xScale ?? 1),
+  y: (t, s) => Math.sin(Number(s.b ?? 2) * t) * Number(s.yScale ?? 1),
   // the tips: where the figure touches the left and right (x) and the top and bottom (y)
   magic: (s) => {
     const a = wholeAtLeast(s.a ?? 3, 1), b = wholeAtLeast(s.b ?? 2, 1);

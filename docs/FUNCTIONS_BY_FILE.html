@@ -47,14 +47,14 @@
 </ul>
 <h2>draw/connectors.js</h2>
 <ul>
-<li><code>pairwise</code> (line 49): point i of A joined to point i+offset of B.</li>
-<li><code>corner</code> (line 78): the curve stitch most used in the ideabook.</li>
-<li><code>chords</code> (line 87): within one array, point i joined to point i+skip.</li>
-<li><code>growingChords</code> (line 103): round a loop (wrap false: along an open line), point i joined to point i + skip0 + i*grow.</li>
-<li><code>timesTable</code> (line 119): round a loop of n points, point i joined to point (i*factor) mod n.</li>
-<li><code>allPairs</code> (line 132): every point joined to every other, each pair once.</li>
-<li><code>polyline</code> (line 143): each point joined to the next.</li>
-<li><code>mesh</code> (line 154): a grid given as rows (an array of arrays of points).</li>
+<li><code>pairwise</code> (line 50): point i of A joined to point i+offset of B.</li>
+<li><code>corner</code> (line 79): the curve stitch most used in the ideabook.</li>
+<li><code>chords</code> (line 88): within one array, point i joined to point i+skip.</li>
+<li><code>growingChords</code> (line 104): round a loop (wrap false: along an open line), point i joined to point i + skip0 + i*grow.</li>
+<li><code>timesTable</code> (line 120): round a loop of n points, point i joined to point (i*factor) mod n.</li>
+<li><code>allPairs</code> (line 138): every point joined to every other, each pair once, if its gap is from s.least to s.greatest.</li>
+<li><code>polyline</code> (line 156): each point joined to the next.</li>
+<li><code>mesh</code> (line 167): a grid given as rows (an array of arrays of points).</li>
 </ul>
 <h2>draw/createNodes.js</h2>
 <ul>
@@ -79,11 +79,11 @@
 <li><code>distanceFractions</code> (line 90): a function from a share of the curve's length (0 to 1) to the share of its parameter t (0 to 1) that reaches that far, found by walking the curve in small st...</li>
 <li><code>nailShares</code> (line 119): where each of n nails of a curve falls along it, as a share of the way round (0 to 1, in the curve's own parameter t), and the numbers that went into that: {...</li>
 <li><code>curvePoints</code> (line 136): n points of a curve, centred on c and sized by size, placed as nailShares says.</li>
-<li><code>ellipsePoints</code> (line 271): an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</li>
-<li><code>alongCorners</code> (line 292): n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</li>
-<li><code>rectanglePoints</code> (line 310): a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</li>
-<li><code>regularCorners</code> (line 319): the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</li>
-<li><code>polygonPoints</code> (line 329): a regular polygon of the given number of sides, n points spread round its sides.</li>
+<li><code>ellipsePoints</code> (line 272): an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</li>
+<li><code>alongCorners</code> (line 293): n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</li>
+<li><code>rectanglePoints</code> (line 311): a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</li>
+<li><code>regularCorners</code> (line 320): the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</li>
+<li><code>polygonPoints</code> (line 330): a regular polygon of the given number of sides, n points spread round its sides.</li>
 </ul>
 <h2>draw/densityPlot.js</h2>
 <ul>
@@ -131,8 +131,8 @@
 <ul>
 <li><code>drawPolar</code> (line 34): Converts polar function definitions into Cartesian parametric functions and then hands them off to the main drawing engine.</li>
 <li><code>drawParametric</code> (line 55): The primary loop for evaluating, auto-fitting, and drawing the curve segments.</li>
-<li><code>autoFitParametricToCanvas</code> (line 137): Measures the raw mathematical bounds of the curve and updates the 'scale' and 'mid' properties of the Parametric object to fit the canvas.</li>
-<li><code>measureParametricBounds</code> (line 178): Evaluates the curve functions across all sample points to find the mathematical min/max bounding box.</li>
+<li><code>autoFitParametricToCanvas</code> (line 140): Measures the raw mathematical bounds of the curve and updates the 'scale' and 'mid' properties of the Parametric object to fit the canvas.</li>
+<li><code>measureParametricBounds</code> (line 181): Evaluates the curve functions across all sample points to find the mathematical min/max bounding box.</li>
 </ul>
 <h2>draw/drawPolygonOutline.js</h2>
 <ul>
@@ -231,32 +231,32 @@
 <li><code>convertParabPtsToLines</code> (line 99): each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).</li>
 <li><code>drawManyParabs</code> (line 111): draws each parabola of a list (3-point corners have their middle point doubled first).</li>
 <li><code>drawParabs</code> (line 119): draws the stitch lines of each parabola, leaving out the last thing.truncate lines.</li>
-<li><code>displayPoint</code> (line 137): marks a point with a filled circle on the canvas (radius 4, red unless a colour is given); a debugging aid.</li>
-<li><code>drawCircle</code> (line 158): a stroked circle (not filled).</li>
-<li><code>drawNodes</code> (line 210): joins the nodes in order round the ring, the last back to the first: the outline of the shape.</li>
-<li><code>drawManyLines</code> (line 259): PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.</li>
-<li><code>noteFan</code> (line 297): while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).</li>
-<li><code>drawLines</code> (line 307): draws each Line of a list; with close, also joins the last line's end to the first line's start.</li>
-<li><code>drawLinesAround</code> (line 362): PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).</li>
-<li><code>drawLinesWithin</code> (line 403): PURPOSE - Draw many straight line segments between points in an array.</li>
-<li><code>drawALine</code> (line 443): draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped.</li>
-<li><code>drawLine</code> (line 455): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).</li>
-<li><code>strokeLine</code> (line 556): puts one line on the canvas, from pt1 to pt2 in canvas space.</li>
-<li><code>rectangleCornersFromPair</code> (line 576): the four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).</li>
-<li><code>midpoint</code> (line 589): the point half way between a and b.</li>
-<li><code>_m</code> (line 593): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</li>
-<li><code>printCircNum</code> (line 599): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).</li>
-<li><code>printText</code> (line 619): text drawn at pt.</li>
-<li><code>printTitle</code> (line 641): sets the drawing's title (drawState.title).</li>
-<li><code>stitcher</code> (line 649):    returns an array of lines</li>
-<li><code>ptsOnLine</code> (line 671): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.</li>
-<li><code>ptsOnStraightLine</code> (line 680): --- base helper: straight interpolation ---</li>
-<li><code>deflectPoint</code> (line 692): the point distance away from origin in the direction angle (radians).</li>
-<li><code>getPreviousIndex</code> (line 738): the index before i in a ring of length items (0 wraps to the last).</li>
-<li><code>numbersToPoints</code> (line 785): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.</li>
-<li><code>comparePoints</code> (line 822): true when two points are the same to two decimal places.</li>
-<li><code>setPt</code> (line 830): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.</li>
-<li><code>drawPairs</code> (line 842): draw the lines a connector returned (draw/connectors.js).</li>
+<li><code>displayPoint</code> (line 137): marks a point with a filled circle on the canvas (radius 4, red, unless a colour or a radius is given); a debugging aid.</li>
+<li><code>drawCircle</code> (line 157): a stroked circle (not filled).</li>
+<li><code>drawNodes</code> (line 209): joins the nodes in order round the ring, the last back to the first: the outline of the shape.</li>
+<li><code>drawManyLines</code> (line 258): PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.</li>
+<li><code>noteFan</code> (line 296): while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).</li>
+<li><code>drawLines</code> (line 306): draws each Line of a list; with close, also joins the last line's end to the first line's start.</li>
+<li><code>drawLinesAround</code> (line 361): PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).</li>
+<li><code>drawLinesWithin</code> (line 402): PURPOSE - Draw many straight line segments between points in an array.</li>
+<li><code>drawALine</code> (line 442): draws one Line object ({start, end}) through drawLine; a bad object is reported and skipped.</li>
+<li><code>drawLine</code> (line 454): the one way registry objects draw a line (see the header above for the cases it accepts, Final mode, the layer transform and stepping).</li>
+<li><code>strokeLine</code> (line 555): puts one line on the canvas, from pt1 to pt2 in canvas space.</li>
+<li><code>rectangleCornersFromPair</code> (line 575): the four corners of a rectangle from two opposite corners a and b and the angle of its sides (degrees).</li>
+<li><code>midpoint</code> (line 588): the point half way between a and b.</li>
+<li><code>_m</code> (line 592): the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</li>
+<li><code>printCircNum</code> (line 598): a number in a small circle at pt (in Final mode it only counts, drawState.ctr).</li>
+<li><code>printText</code> (line 618): text drawn at pt.</li>
+<li><code>printTitle</code> (line 640): sets the drawing's title (drawState.title).</li>
+<li><code>stitcher</code> (line 648):    returns an array of lines</li>
+<li><code>ptsOnLine</code> (line 670): PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.</li>
+<li><code>ptsOnStraightLine</code> (line 679): --- base helper: straight interpolation ---</li>
+<li><code>deflectPoint</code> (line 691): the point distance away from origin in the direction angle (radians).</li>
+<li><code>getPreviousIndex</code> (line 737): the index before i in a ring of length items (0 wraps to the last).</li>
+<li><code>numbersToPoints</code> (line 784): PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.</li>
+<li><code>comparePoints</code> (line 821): true when two points are the same to two decimal places.</li>
+<li><code>setPt</code> (line 829): adds a point to drawState.pts, draws its number unless draw is false, and returns its index.</li>
+<li><code>drawPairs</code> (line 841): draw the lines a connector returned (draw/connectors.js).</li>
 </ul>
 <h2>draw/drawVirtual.js</h2>
 <ul>
@@ -309,8 +309,10 @@
 </ul>
 <h2>draw/intersections.js</h2>
 <ul>
-<li><code>crossingOf</code> (line 58): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.</li>
-<li><code>findIntersections</code> (line 73): see the header.</li>
+<li><code>crossingOf</code> (line 75): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.</li>
+<li><code>closestApproach</code> (line 92): how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is the distance, x and y halfway between the two closest po...</li>
+<li><code>mergedWithin</code> (line 115): the points, with any that lie closer than distance to one already kept left out (the first is kept).</li>
+<li><code>findIntersections</code> (line 140): see the header.</li>
 </ul>
 <h2>draw/magicPoints.js</h2>
 <ul>
@@ -322,13 +324,13 @@
 </ul>
 <h2>draw/ringShared.js</h2>
 <ul>
-<li><code>upgradeOldStitch</code> (line 55): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.</li>
-<li><code>stitchPairs</code> (line 65): the stitch lines for a list of points, by the stitch setting; none for "none".</li>
-<li><code>ringInit</code> (line 75): the two handles, from the midpoint and the size, if not set yet.</li>
-<li><code>ringUpdate</code> (line 90): keeps the handles and the size in step.</li>
-<li><code>ringCurvePoints</code> (line 110): the object's points now.</li>
-<li><code>varied</code> (line 120): the points with the Vary tab's Spacing bias, Jitter and Wave applied, in that order (Even spacing was applied when the points were made); the same points whe...</li>
-<li><code>ringDraw</code> (line 138): the outline if ticked, then the stitch lines.</li>
+<li><code>upgradeOldStitch</code> (line 57): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.</li>
+<li><code>stitchPairs</code> (line 67): the stitch lines for a list of points, by the stitch setting; none for "none".</li>
+<li><code>ringInit</code> (line 77): the two handles, from the midpoint and the size, if not set yet.</li>
+<li><code>ringUpdate</code> (line 92): keeps the handles and the size in step.</li>
+<li><code>ringCurvePoints</code> (line 112): the object's points now.</li>
+<li><code>varied</code> (line 122): the points with the Vary tab's Spacing bias, Jitter and Wave applied, in that order (Even spacing was applied when the points were made); the same points whe...</li>
+<li><code>ringDraw</code> (line 140): the outline if ticked, then the stitch lines.</li>
 </ul>
 <h2>draw/shapers.js</h2>
 <ul>
@@ -383,8 +385,8 @@
 <h2>drawRegistry/parametrics/parametrics.js</h2>
 <ul>
 <li><code>parametricRingArm</code> (line 12): the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</li>
-<li><code>setVariantAndRedraw</code> (line 88): switch the Parametrics curve to another variant (Four Circles, Four Ended ...) and draw it again.</li>
-<li><code>buildCurveFromParams</code> (line 137): the settings the parametric drawing code needs, gathered from the object's params (centre, zoom, colour, line width, intersections ...).</li>
+<li><code>setVariantAndRedraw</code> (line 95): switch the Parametrics curve to another variant (Four Circles, Four Ended ...) and draw it again.</li>
+<li><code>buildCurveFromParams</code> (line 144): the settings the parametric drawing code needs, gathered from the object's params (centre, zoom, colour, line width, intersections ...).</li>
 </ul>
 <h2>node/checkGuide.mjs</h2>
 <ul>
@@ -635,10 +637,10 @@
 </ul>
 <h2>ui/controls/builders/conventions.js</h2>
 <ul>
-<li><code>macroProblem</code> (line 95): why the changed macro cannot be used, or "" when it can.</li>
-<li><code>applyMacro</code> (line 111): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
-<li><code>saysNothing</code> (line 126): true when a control gives no widget of its own, so the table may fill it.</li>
-<li><code>expandSchema</code> (line 134): a new schema object (the one given is not changed).</li>
+<li><code>macroProblem</code> (line 100): why the changed macro cannot be used, or "" when it can.</li>
+<li><code>applyMacro</code> (line 116): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
+<li><code>saysNothing</code> (line 131): true when a control gives no widget of its own, so the table may fill it.</li>
+<li><code>expandSchema</code> (line 139): a new schema object (the one given is not changed).</li>
 </ul>
 <h2>ui/controls/builders/dataBuilder.js</h2>
 <ul>
@@ -647,7 +649,7 @@
 </ul>
 <h2>ui/controls/builders/groupFilter.js</h2>
 <ul>
-<li><code>filterControlsByActiveGroups</code> (line 40): keeps only the control items whose group is switched on: a control with showsGroup decides, by its current value, whether its group's controls show.</li>
+<li><code>filterControlsByActiveGroups</code> (line 41): keeps only the control items whose group is switched on: a control with showsGroup decides, by its current value, whether its group's controls show.</li>
 </ul>
 <h2>ui/controls/builders/tabs.js</h2>
 <ul>
@@ -690,8 +692,8 @@
 </ul>
 <h2>ui/controls/widgets/checkboxWidget.js</h2>
 <ul>
-<li><code>refreshGreyedCheckboxes</code> (line 13): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule, after any checkbox change and after each drag (interactor.js).</li>
-<li><code>setCheckboxControl</code> (line 22): a checkbox control; ticking it sets the parameter and redraws.</li>
+<li><code>refreshGreyedCheckboxes</code> (line 14): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule, after any checkbox change and after each drag (interactor.js).</li>
+<li><code>setCheckboxControl</code> (line 24): a checkbox control; ticking it sets the parameter and redraws.</li>
 </ul>
 <h2>ui/controls/widgets/colorWidget.js</h2>
 <ul>

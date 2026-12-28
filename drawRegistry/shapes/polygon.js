@@ -16,7 +16,7 @@
      sides   while Regular is ticked: rebuilds the regular polygon with that many corners.
              (Unticked, Sides is greyed and does nothing.)
      steps   points round the outline, corner to corner
-     outline, stitch, skip, factor, colour, line width: as the other shapes
+     outline, stitch, skip, factor, gapLeast, gapMost, colour, line width: as the other shapes
              (ringShared.js), and every side is drawn with the same settings.
    Drawing and the corner rules are in draw/drawPolygonOutline.js.
    ============================================================ */
@@ -82,6 +82,8 @@ window.drawRegistry_polygon = {
     skip:      { widget: "macro", type: "skip", belongsToGroup: ["chords", "growing"] },
     grow:      { widget: "macro", type: "grow", belongsToGroup: "growing" },
     factor:    { widget: "macro", type: "factor", belongsToGroup: "timesTable" },
+    gapLeast:  { widget: "macro", type: "gapLeast", belongsToGroup: "allPairs" },
+    gapMost:   { widget: "macro", type: "gapMost", belongsToGroup: "allPairs" },
     wave:      { widget: "macro", type: "wave" },
     waveCount: { widget: "macro", type: "waveCount" },
     jitter:    { widget: "macro", type: "jitter" },

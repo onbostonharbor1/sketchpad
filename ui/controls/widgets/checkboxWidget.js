@@ -5,6 +5,7 @@
 
 import { greyedReason, showGreyed } from "../shared/helpers.js";
 import { redraw } from "/ui/scriptRedraw.js";
+import { rebuildControls } from "../rendering/rebuild.js";
 
 /* refreshGreyedCheckboxes(): every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule,
    after any checkbox change and after each drag (interactor.js). Each control checks its own object's parameters, so
@@ -17,7 +18,8 @@ export function refreshGreyedCheckboxes() {
   }
 } // end refreshGreyedCheckboxes
 
-/* setCheckboxControl: a checkbox control; ticking it sets the parameter and redraws. A control with
+/* setCheckboxControl: a checkbox control; ticking it sets the parameter and redraws. With showsGroup: true, ticking it also
+   shows or hides the controls that belong to group "on" (groupFilter.js). A control with
    disabledWhen: { key, value } is greyed out while the parameter named by key holds value (Square while Rectangular is unticked). */
 export function setCheckboxControl(field, label, def, value, info, key, tabId) {
   const input = document.createElement("input");
@@ -37,6 +39,11 @@ export function setCheckboxControl(field, label, def, value, info, key, tabId) {
   input.addEventListener("change", () => {
     info.parameters[key] = input.checked;
     refreshGreyedCheckboxes();
+
+    // If this control has showsGroup flag, trigger a full rebuild (the controls of its group "on" show or hide)
+    if (def && def.showsGroup === true) {
+      rebuildControls(info, tabId);
+    }
 
     if (typeof info.onParamChange === "function") info.onParamChange();
     redraw(info);

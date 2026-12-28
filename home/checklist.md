@@ -34,6 +34,9 @@
 - [ ] **Reflect and Stitch**: A curve and its reflection in a line you place with two handles, with a thread from each nail to its mirror image. Offset joins to a mirror nail further along. Ties and Curve and reflection can each be switched off. (W220)
 - [ ] **Reflective Network**: Seeded nodes above a mirror line, joined by the Link rule, reflected, with vertical ties. The same Seed gives the same picture; Moment scrubs the nodes along small loops (0 and 1 are the same). (W221)
 - [ ] **Stitched Containers (trial)**: Three to six overlapping stitched circles, each with a handle at its centre; dragging a handle moves that circle and its pattern. (W222)
+- [ ] **Curve Chooser: Lissajous Width and Height**: With Curve = Lissajous, Width and Height stretch the figure across and up (0.1 to 2). They are hidden for the other curves. At 1 and 1 the picture is as before. (W223)
+- [ ] **Intersections: near misses, mark size and colour (Parametrics)**: Parametrics, Show intersections ticked, shows Near miss (px), Mark size and Mark colour; unticked, they are hidden. At 0, 4 and red the picture is as before. Raising Near miss also marks places where lines pass within that many pixels without crossing. (W224)
+- [ ] **All pairs: Least gap and Greatest gap**: With Stitch = All pairs (Curve Chooser, Ellipse, Polygon), Least gap and Greatest gap limit how far apart two points may be along the list. 120 points, closed: defaults 7,140 lines; Greatest gap 10 leaves 1,200, a band of short chords round the rim; Greatest gap 40 leaves 4,800 and opens a hole in a circle's middle half its radius across; Least gap 10 leaves 6,060 and Least gap 50 leaves 1,260, which only trims the rim: the long chords still run through the middle, so Least gap alone does not open the middle. (W227)
 
 ## Changes to check: 25 December cleanup
 

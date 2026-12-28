@@ -65,6 +65,8 @@ export const CONVENTIONS = {
   jitterDetail: { widget: "range", label: "Jitter detail", min: 1, max: 24, step: 1, default: 4, help: "With Jitter mode smooth: how many wobbles fit round the shape. Few give a slow drift, many a ripple." },
   jitterDistribution: { widget: "select", label: "Jitter spread", options: ["uniform", "bell"], default: "uniform", help: "How Jitter picks its amounts: uniform (any amount up to the limit equally likely) or bell (most points stay close to where they were, an occasional one strays as far as the limit)." },
   jitterSeed: { widget: "range",  label: "Jitter seed", min: 1,   max: 99,  step: 1,   default: 1, help: "Which random pattern Jitter uses. The same seed gives the same points." },
+  gapLeast:   { widget: "range",  label: "Least gap (places)", min: 1, max: 200, step: 1, default: 1, help: "With All pairs: the fewest places apart along the points that two points may be and still be joined. 1 joins neighbours too; raise it to leave out the short lines and open up the middle." },
+  gapMost:    { widget: "range",  label: "Greatest gap (places)", min: 0, max: 200, step: 1, default: 0, help: "With All pairs: the most places apart that two points may be and still be joined. 0 means no limit; a small number keeps only the short lines, a ring of overlapping loops." },
   factor:     { widget: "range",  label: "Factor",     min: -10, max: 10,  step: 0.1, default: 2, help: "The number each point's place is multiplied by to find where its line goes." },
   sides:      { widget: "range",  label: "Sides",      min: 3,   max: 24,  step: 1,   default: 5, help: "How many sides the shape has." },
   count:      { widget: "range",  label: "Count",      min: 1,   max: 24,  step: 1,   default: 4, help: "How many there are." },
@@ -73,6 +75,9 @@ export const CONVENTIONS = {
   yScale:     { widget: "range",  label: "Height",     min: 0.5, max: 2,   step: 0.1, default: 1, help: "Stretches it up and down." },
   outline:           { widget: "checkbox", label: "Outline",            default: false, help: "Draws the shape itself as well as the stitching." },
   showIntersections: { widget: "checkbox", label: "Show intersections", default: false, help: "Marks where lines cross." },
+  intersectionTolerance: { widget: "range", label: "Near miss (px)", min: 0, max: 6, step: 0.25, default: 0, help: "Also marks places where two lines pass within this many pixels without crossing. 0 marks crossings only." },
+  intersectionSize:      { widget: "range", label: "Mark size",      min: 1, max: 10, step: 1,    default: 4, help: "The radius of each mark, in pixels." },
+  intersectionColor:     { widget: "color", label: "Mark colour",                                  default: "#ff0000", help: "The colour of the marks." },
   copies:     { widget: "range",  label: "Copies",     min: 1,   max: 24,  step: 1,   default: 4, help: "How many copies are drawn." },
   // The Standard tab's move, size and turn (Barry, 23 December); an object with another range gives its own.
   translateX: { widget: "range",  label: "Move X",    min: -600, max: 600, step: 1,   default: 0,   roundShown: true, help: "Moves it across." },

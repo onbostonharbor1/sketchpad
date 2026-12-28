@@ -1,7 +1,7 @@
 /* ====================================================================
 DRAWING ROUTINES ("d")
 --------------------------------------------------------------------
-displayPoint(pt, color)
+displayPoint(pt, color, radius)
 - Renders a small, filled circle (dot) at a specific Point. Useful
   for highlighting vertices or interactive handles.
 
@@ -133,8 +133,8 @@ function drawParabs(thing, parabs) {
   }
 } // end drawParabs
 
-/* displayPoint: marks a point with a filled circle on the canvas (radius 4, red unless a colour is given); a debugging aid. */
-function displayPoint(pt, color = "red") {
+/* displayPoint: marks a point with a filled circle on the canvas (radius 4, red, unless a colour or a radius is given); a debugging aid. */
+function displayPoint(pt, color = "red", radius = 4) {
   /**
    * Draws a circle on the canvas with a default radius of 2 and a default color of yellow.
    *
@@ -142,7 +142,6 @@ function displayPoint(pt, color = "red") {
 
    * @param {string} [color='yellow'] The fill color of the circle. Defaults to 'yellow'.
    */
-  const radius = 4;
 
   ctx.beginPath();
   ctx.arc(pt.x, pt.y, radius, 0, 2 * Math.PI);

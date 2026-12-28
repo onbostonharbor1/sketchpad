@@ -9,7 +9,7 @@
    the equations are looked up from curveLibrary in draw/curves.js each time
    it draws, so this file holds no equation of its own.
    Extra settings: curve: rose, and each curve's own (k; a, b, phase; lobes;
-   cusps; loop; power; turns).
+   cusps; loop; power; turns), and Lissajous Width and Height (xScale, yScale).
 
    The single-curve objects (Rose and the rest) stay: saved figures refer to
    them by name. Their settings have these names here too, so a setting keeps
@@ -18,7 +18,7 @@
    WHAT THE SETTINGS DO
    --------------------
    Curve: which curve is drawn.
-   Petals (k) with Rose; Across (a), Up (b) and Phase with Lissajous; Lobes
+   Petals (k) with Rose; Across (a), Up (b), Phase, Width and Height with Lissajous; Lobes
    with Epicycloid; Cusps with Hypocycloid; Loop with Limacon; Power with
    Superellipse; Turns with Archimedean Spiral. Astroid and Cardioid have
    no setting of their own.
@@ -34,13 +34,15 @@ window.drawRegistry_curveChooser = makeCurveObject({
   description: "Every curve of the curve library in one object: choose the curve, then its settings.",
   curve:       (params) => curveLibrary[params.curve] ?? curveLibrary.rose,
 
-  params: { curve: "rose", k: 5, a: 3, b: 2, phase: 90, lobes: 3, cusps: 3, loop: 1.5, power: 4, turns: 3 },
+  params: { curve: "rose", k: 5, a: 3, b: 2, phase: 90, xScale: 1, yScale: 1, lobes: 3, cusps: 3, loop: 1.5, power: 4, turns: 3 },
   help: {
     curve: "Which curve of the library is drawn. Only the settings of the chosen curve are shown.",
     k: "The curve is r = cos(k t). An odd k gives k petals, an even k gives 2k. A k that is not whole leaves the flower open.",
     a: "How many times the curve swings across. With Up it sets the figure: 3 and 2 make a pretzel; equal numbers an ellipse, line or circle.",
     b: "How many times the curve swings up and down. Large numbers give a tight weave.",
     phase: "Slides the across swing against the up swing, which appears to turn the figure; at some values it folds flat.",
+    xScale: "How wide the Lissajous figure is, as a share of Size. 1 is full width; 0.5 half.",
+    yScale: "How tall the Lissajous figure is, as a share of Size. 1 is full height; 0.5 half.",
     lobes: "How many bulges there are. 1 is the heart shape (cardioid), 2 the kidney shape (nephroid).",
     cusps: "The number of sharp points: 3 the deltoid, 4 the astroid; higher approaches a toothed circle.",
     loop: "Below 1 a dimpled oval (0 is a circle), 1 the heart shape, above 1 a second loop inside.",
@@ -66,6 +68,8 @@ window.drawRegistry_curveChooser = makeCurveObject({
     a:      { widget: "range", min: 1, max: 9, step: 1, label: "Across (a)", belongsToGroup: "lissajous" },
     b:      { widget: "range", min: 1, max: 9, step: 1, label: "Up (b)", belongsToGroup: "lissajous" },
     phase:  { widget: "range", min: 0, max: 180, step: 5, label: "Phase", belongsToGroup: "lissajous" },
+    xScale: { widget: "range", min: 0.1, max: 2, step: 0.1, label: "Width", belongsToGroup: "lissajous" },
+    yScale: { widget: "range", min: 0.1, max: 2, step: 0.1, label: "Height", belongsToGroup: "lissajous" },
     lobes:  { widget: "range", min: 1, max: 12, step: 1, label: "Lobes", belongsToGroup: "epicycloid" },
     cusps:  { widget: "range", min: 2, max: 12, step: 1, label: "Cusps", belongsToGroup: "hypocycloid" },
     loop:   { widget: "range", min: 0, max: 3, step: 0.1, label: "Loop", belongsToGroup: "limacon" },

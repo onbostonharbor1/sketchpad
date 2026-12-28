@@ -20,7 +20,8 @@
    whatever they draw.
 
    FUNCTIONS (alphabetical)
-     allPairs(pts)               every pair once (the Mystic Rose)
+     allPairs(pts, s)            every pair once (the Mystic Rose), or only the pairs whose gap is in range
+                                 s: least (1), greatest (0 = no limit), closed (false)
      chords(pts, s)              point i to point i+skip within one array
                                  s: skip (1), wrap (true)
      corner(a, c, b, steps)      the classic curve stitch: arm a->c joined to arm c->b
@@ -128,11 +129,23 @@ export function timesTable(pts, s = {}) {
 } // end timesTable
 
 
-/* allPairs: every point joined to every other, each pair once. */
-export function allPairs(pts) {
+/* allPairs: every point joined to every other, each pair once, if its gap is from s.least to s.greatest. The gap is
+   how many places apart the two points are in the list: on a closed list (s.closed) the shorter way round, so the
+   first and last are 1 apart; on an open list the plain difference. s.least is 1 and s.greatest 0 (no limit) unless
+   given, and those give every pair, as before. A least gap above 1 leaves out the short chords (an open middle, the
+   near-diameters only); a greatest gap keeps only the short chords (a ring of overlapping loops). A least above the
+   greatest gives no lines. A closed list of n points has n(n-1)/2 pairs when all are joined. */
+export function allPairs(pts, s = {}) {
+  const { least = 1, greatest = 0, closed = false } = s;
+  const n = pts.length;
   const pairs = [];
-  for (let i = 0; i < pts.length; i++) {
-    for (let j = i + 1; j < pts.length; j++) pairs.push([pts[i], pts[j]]);
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const gap = closed ? Math.min(j - i, n - (j - i)) : j - i;
+      if (gap < least) continue;
+      if (greatest > 0 && gap > greatest) continue;
+      pairs.push([pts[i], pts[j]]);
+    }
   }
   return pairs;
 } // end allPairs

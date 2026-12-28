@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 632. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 633. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -127,6 +127,18 @@
 <p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Stitched Containers. Drag a handle. Change Containers and Density.</p>
 <p><strong>See:</strong> The circles overlap with nothing clipped, and the handles follow the number of containers. (Run in the app with a probe: five containers drawn and a handle drag changed the picture.)</p>
 <p><strong>Code:</strong> <code>gallery/Scripts/Curve Stitch/stitchedContainers.js</code>.</p>
+<h3 id="W223">W223. Curve Chooser: Lissajous Width and Height</h3>
+<p><strong>Do:</strong> Draw &gt; Curve Chooser. Set Curve to Lissajous; on the Shape tab set Width to 0.5, then Height to 0.5 and Width to 1.5. Set Curve to Rose.</p>
+<p><strong>See:</strong> The Lissajous narrows, then flattens, then widens; Width and Height are gone for the Rose. (Run in the app with a probe: Width 0.5 and 0.9 drew the right shapes; Height not tried.)</p>
+<p><strong>Code:</strong> <code>draw/curves.js</code>, <code>drawRegistry/parametrics/curveChooser.js</code>.</p>
+<h3 id="W224">W224. Intersections: near misses, mark size and colour (Parametrics)</h3>
+<p><strong>Do:</strong> Draw &gt; Parametrics, Shape tab. Tick Show intersections. Raise Near miss to 2 and then 6. Change Mark size and Mark colour. Untick Show intersections.</p>
+<p><strong>See:</strong> The three controls appear on ticking and go on unticking; more marks appear as Near miss grows; marks change size and colour. (Run in the app with a probe: appear and hide, Near miss 0.25 and Mark size 5 drawn; colour and larger tolerances not tried. The Node cases for near are in tests/intersections.mjs, not run by the suite.)</p>
+<p><strong>Code:</strong> <code>draw/intersections.js</code>, <code>ui/controls/builders/conventions.js</code>, <code>ui/controls/builders/groupFilter.js</code>, <code>ui/controls/widgets/checkboxWidget.js</code>, <code>draw/drawParametrics.js</code>, <code>drawRegistry/parametrics/parametrics.js</code>.</p>
+<h3 id="W227">W227. All pairs: Least gap and Greatest gap</h3>
+<p><strong>Do:</strong> Draw &gt; Ellipse (or Curve Chooser), Shape tab. Set Stitch to All pairs, Steps 120. Set Greatest gap 10, then 40. Set Greatest gap 0 and Least gap 10, then 50. Set Stitch to Chords.</p>
+<p><strong>See:</strong> The line counts above; a ring of overlapping loops at Greatest gap 10; a hole in the middle at Greatest gap 40; a ragged rim, middle still full, with Least gap; the two controls hidden for Chords. (Run in the app with a probe: controls appear only for All pairs; Greatest gap 1 and 10 drew a ring and a band; Least gap 50 drew a notched rim with a full middle; Greatest gap 40 not drawn. Counts checked in Node: 7,140, 6,060, 1,260, 1,200, and 6,105 and 1,145 for an open list.)</p>
+<p><strong>Code:</strong> <code>draw/connectors.js</code>, <code>draw/ringShared.js</code>, <code>draw/factory.js</code>, <code>drawRegistry/shapes/ellipse.js</code>, <code>drawRegistry/shapes/polygon.js</code>, <code>ui/controls/builders/conventions.js</code>.</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

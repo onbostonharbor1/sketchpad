@@ -51,6 +51,9 @@ window.drawRegistry_parametrics = {
         phase:     0,
         complexity: 75,      // Lowered default so "Ends" are visible
         showIntersections: false,
+        intersectionTolerance: 0,       // pixels; 0 marks crossings only
+        intersectionSize: 4,            // mark radius, pixels
+        intersectionColor: "#ff0000",
         // Handles (v1-finish item 8): points[0] the centre the curve sits
         // on, points[1] a size handle SIZE_ARM px from it at zoom 1.
         // Dragging the centre moves the curve; dragging the size handle
@@ -71,7 +74,11 @@ window.drawRegistry_parametrics = {
 
         // Complexity slider: Lowering this "thins" the ripples to reveal the star.
         complexity: { widget: "range", min: 3,   max: 200, step: 1,   label: "Loops" },
-        showIntersections: { widget: "macro", type: "showIntersections" },
+        showIntersections: { widget: "macro", type: "showIntersections", showsGroup: true },
+        // These three show only while Show intersections is ticked (group "on", ui/controls/builders/groupFilter.js)
+        intersectionTolerance: { widget: "macro", type: "intersectionTolerance", belongsToGroup: "on" },
+        intersectionSize:      { widget: "macro", type: "intersectionSize", belongsToGroup: "on" },
+        intersectionColor:     { widget: "macro", type: "intersectionColor", belongsToGroup: "on" },
 
         parametricChooser: {
             widget: "accordion",
@@ -141,6 +148,9 @@ function buildCurveFromParams(p) {
         color: p.color,
         lineWidth: p.lineWidth,
         showIntersections: p.showIntersections,
+        intersections: p.intersectionTolerance > 0 ? { near: Number(p.intersectionTolerance) } : undefined,
+        intersectionSize: Number(p.intersectionSize ?? 4),
+        intersectionColor: p.intersectionColor || "#ff0000",
         printEquations: false,
         margin: 40
     };

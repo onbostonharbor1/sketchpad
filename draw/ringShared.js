@@ -14,8 +14,10 @@
        moves the size handle (ringUpdate).
      Settings: steps (how many points on the curve), outline (a tick box),
        stitch (none, chords, growing chords, times table or all pairs), skip
-       (the two kinds of chords), grow (growing chords only), factor (shown only for the times table), colour and
-       line width, plus the object's own. Skip and factor are hidden by
+       (the two kinds of chords), grow (growing chords only), factor (shown only for the times table), gapLeast and
+       gapMost (shown only for All pairs: the least and greatest number of places apart along the list that two
+       points may be and still be joined; most 0 means no limit; saved objects without them draw every pair as before),
+       colour and line width, plus the object's own. Skip and factor are hidden by
        the control groups (showsGroup on stitch, belongsToGroup on each;
        ui/controls/builders/groupFilter.js).
      Drawing: the outline is the shape itself, the infrastructure line;
@@ -66,7 +68,7 @@ export function stitchPairs(pts, p, closed) {
   if (p.stitch === "chords")     return chords(pts, { skip: p.skip, wrap: closed });
   if (p.stitch === "growing")    return growingChords(pts, { skip0: p.skip, grow: p.grow, wrap: closed });
   if (p.stitch === "timesTable") return timesTable(pts, { factor: p.factor });
-  if (p.stitch === "allPairs")   return allPairs(pts);
+  if (p.stitch === "allPairs")   return allPairs(pts, { least: Number(p.gapLeast ?? 1), greatest: Number(p.gapMost ?? 0), closed });
   return [];
 } // end stitchPairs
 

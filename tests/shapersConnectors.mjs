@@ -133,6 +133,27 @@ test("timesTable leaves out a point joined to itself; negative factors wrap", ()
 test("allPairs: n(n-1)/2 lines", () => {
   assert.equal(C.allPairs([0, 1, 2, 3, 4].map((x) => P(x, 0))).length, 10);
 });
+test("allPairs: defaults and an empty options object give every pair, closed or not", () => {
+  const pts = Array.from({ length: 12 }, (_, x) => P(x, 0));
+  assert.deepEqual(C.allPairs(pts, {}), C.allPairs(pts));
+  assert.deepEqual(C.allPairs(pts, { least: 1, greatest: 0, closed: true }), C.allPairs(pts));
+});
+test("allPairs: gap counts, closed list (shorter way round) and open list (plain difference)", () => {
+  const pts = Array.from({ length: 120 }, (_, x) => P(x, 0));
+  assert.equal(C.allPairs(pts, { least: 10, closed: true }).length, 7140 - 9 * 120);
+  assert.equal(C.allPairs(pts, { greatest: 10, closed: true }).length, 10 * 120);
+  assert.equal(C.allPairs(pts, { least: 50, closed: true }).length, 10 * 120 + 60);
+  assert.equal(C.allPairs(pts, { least: 10 }).length, 7140 - (9 * 120 - 45));
+  assert.equal(C.allPairs(pts, { greatest: 10 }).length, 10 * 120 - 55);
+  const first = C.allPairs(pts, { greatest: 1, closed: true });
+  assert.ok(first.some(([a, b]) => a.x === 0 && b.x === 119));   // first and last are 1 apart on a closed list
+  assert.ok(!C.allPairs(pts, { greatest: 1 }).some(([a, b]) => a.x === 0 && b.x === 119));
+});
+test("allPairs: least above greatest gives no lines", () => {
+  const pts = Array.from({ length: 30 }, (_, x) => P(x, 0));
+  assert.equal(C.allPairs(pts, { least: 11, greatest: 10 }).length, 0);
+  assert.equal(C.allPairs(pts, { least: 11, greatest: 10, closed: true }).length, 0);
+});
 test("polyline and close", () => {
   const pts = [0, 1, 2].map((x) => P(x, 0));
   assert.equal(C.polyline(pts).length, 2);

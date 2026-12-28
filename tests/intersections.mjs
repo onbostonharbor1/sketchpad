@@ -115,4 +115,47 @@ test("nothing is refused: empty paths, one point, one segment", () => {
   assert.deepEqual(X.findIntersections([[P(1, 1), P(2, 2)]]).points, []);
 });
 
+test("near: 0 (off) gives exactly the results of no near option", () => {
+  const pts = [];
+  for (let i = 0; i < 600; i++) { const t = i / 600 * 2 * Math.PI * 3; pts.push(P(300 + 250 * Math.sin(3 * t), 300 + 250 * Math.sin(4.02 * t))); }
+  assert.deepEqual(X.findIntersections([pts], { near: 0 }), X.findIntersections([pts]));
+  assert.ok(X.findIntersections([pts]).points.every((p) => p.near === undefined));
+});
+test("near: two segments passing within the distance without crossing are one near miss", () => {
+  const paths = [[P(0, 0), P(10, 0)], [P(0, 2), P(10, 2)]];
+  assert.equal(X.findIntersections(paths).points.length, 0);
+  assert.equal(X.findIntersections(paths, { near: 1 }).points.length, 0);
+  const r = X.findIntersections(paths, { near: 3 });
+  assert.equal(r.points.length, 1);
+  assert.equal(r.points[0].near, true);
+  assert.ok(Math.abs(r.points[0].gap - 2) < 1e-9);
+  assert.equal(r.points[0].a.path, 0);
+  assert.equal(r.points[0].b.path, 1);
+});
+test("near: a near miss close to a crossing is dropped", () => {
+  const paths = [[P(0, 0), P(5, 1), P(15, 1), P(20, 0)], [P(10, -5), P(10, 5)]];
+  const r = X.findIntersections(paths, { near: 3 });
+  assert.equal(r.points.filter((p) => !p.near).length, 1);
+  assert.equal(r.points.filter((p) => p.near).length, 0);
+});
+test("near: along one path the rule is distance along it, not a count of steps", () => {
+  const circle = (n) => Array.from({ length: n }, (_, i) => P(100 * Math.cos(2 * Math.PI * i / n), 100 * Math.sin(2 * Math.PI * i / n)));
+  assert.equal(X.findIntersections([circle(200)], { near: 2, closed: true }).points.length, 0);
+  assert.equal(X.findIntersections([circle(2000)], { near: 2, closed: true }).points.length, 0);
+});
+test("near: one path that comes back close to itself after a long way round is a near miss", () => {
+  const loop = [P(0, 0), P(100, 0), P(100, 50), P(0, 50), P(0, 3)];
+  const r = X.findIntersections([loop], { near: 4 });
+  assert.equal(r.points.length, 1);
+  assert.equal(r.points[0].near, true);
+  assert.equal(X.findIntersections([loop], { near: 2 }).points.length, 0);
+});
+test("near: maxCount still stops the search", () => {
+  const rows = [];
+  for (let i = 0; i < 30; i++) rows.push([P(0, i * 2), P(1000, i * 2)]);
+  const r = X.findIntersections(rows, { near: 3, maxCount: 5, mergeDistance: 0 });
+  assert.ok(r.points.length <= 5);
+  assert.match(r.notes[0], /Stopped at 5/);
+});
+
 console.log((process.exitCode ? "FAILED. " : "") + passed + " intersection tests passed.");
