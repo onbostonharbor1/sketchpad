@@ -10,9 +10,9 @@
     "title": "cycloidLike.js"
   },
   {
-    "filename": "harmongraph",
-    "path": "harmongraph.js",
-    "title": "harmongraph.js"
+    "filename": "harmonograph",
+    "path": "harmonograph.js",
+    "title": "Harmonograph Sandbox"
   },
   {
     "filename": "parabolas",
@@ -23,7 +23,7 @@
   {
     "filename": "rotaryHarmonograph",
     "path": "rotaryHarmonograph.js",
-    "title": "rotaryHarmonograph.js"
+    "title": "Rotary Harmonograph"
   },
   {
     "filename": "superformula",

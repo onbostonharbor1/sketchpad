@@ -160,12 +160,12 @@
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_cycloidLike.js.png"
  },
- "/gallery/Scripts/Envelopes/harmongraph.js": {
+ "/gallery/Scripts/Envelopes/harmonograph.js": {
   "lines": 2000,
   "fingerprint": "63706d456f5ebd4d",
   "error": "",
   "stable": true,
-  "picture": "gallery_Scripts_Envelopes_harmongraph.js.png"
+  "picture": "gallery_Scripts_Envelopes_harmonograph.js.png"
  },
  "/gallery/Scripts/Envelopes/parabolas.js": {
   "lines": 0,

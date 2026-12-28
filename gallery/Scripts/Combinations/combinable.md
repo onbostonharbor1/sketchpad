@@ -66,7 +66,7 @@ Written by `npm run test:combinable` on 2026-12-24; do not edit by hand. 37 of 1
 - `/gallery/Scripts/Elliptical/modulatdCircle2.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Envelopes/chladni.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Envelopes/cycloidLike.js`: scriptInfo has no draw()
-- `/gallery/Scripts/Envelopes/harmongraph.js`: scriptInfo has no draw()
+- `/gallery/Scripts/Envelopes/harmonograph.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Envelopes/parabolas.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Envelopes/rotaryHarmonograph.js`: scriptInfo has no draw()
 - `/gallery/Scripts/Envelopes/superformula.js`: scriptInfo has no draw()

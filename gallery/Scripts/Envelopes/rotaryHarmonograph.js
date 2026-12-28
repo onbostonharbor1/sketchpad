@@ -1,4 +1,4 @@
-/* controls/scripts/rotaryHarmonograph.js
+/* gallery/Scripts/Envelopes/rotaryHarmonograph.js
    ============================================================
    ROTARY HARMONOGRAPH SANDBOX
    ============================================================

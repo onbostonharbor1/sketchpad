@@ -8,6 +8,11 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 617</h2>
+<ul>
+<li>Item 179: the two harmonograph scripts in <code>gallery/Scripts/Envelopes/</code> tidied; only names, comments and titles changed, so what they draw is the same. <code>harmongraph.js</code> is now <code>harmonograph.js</code> (with its thumbnail, its regression approval and its picture, and the line in <code>combinable.md</code>). Its two header comments, one written twice, are one, and its first line and that of <code>rotaryHarmonograph.js</code> now name the real path (they named <code>controls/scripts/</code>); the formula in the header says <code>scale</code>, which is what the code uses. The Envelopes manifest gives both real titles, Harmonograph Sandbox and Rotary Harmonograph (the others there still show their filenames).</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 616</h2>
 <ul>
 <li>Item 177: names for magic points. <code>draw/magicPoints.js</code> (new) gives <code>magicPoints(curve, steps, settings)</code>: every magic point of a library curve, named by kind and member number (<code>tip 3</code>, <code>cusp 1</code>, <code>crossing 2</code>, members numbered from 1 in order round the curve from its start), each with its place as a share of the way round (<code>share</code>), the nail nearest it (<code>index</code>) and whether that nail is on it (<code>onNail</code>). A curve with none gives an empty list. Each curve in <code>draw/curves.js</code> now says where its tips and cusps are (<code>magic</code>) and whether it can cross itself (<code>crossings</code>); the odd rose also says it repeats after half a turn (<code>period</code>). A crossing is found by search (<code>findIntersections</code>), made exact by Newton's method on the curve's equations, and identified by the pair of places <code>(t1, t2)</code> that meet there, so it is the same crossing when Steps changes. Nothing is held yet: holding Steps to a multiple is item 173.</li>
