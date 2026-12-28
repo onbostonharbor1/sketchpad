@@ -114,5 +114,23 @@
     "path": "turtletoyPhyllotacticSpiral.js",
     "title": "Turtletoy: Phyllotactic Spiral",
     "status": "new"
+  },
+  {
+    "filename": "differentialGrowth",
+    "path": "differentialGrowth.js",
+    "title": "Differential Growth (contours)",
+    "status": "new"
+  },
+  {
+    "filename": "differentialGrowthStitch",
+    "path": "differentialGrowthStitch.js",
+    "title": "Differential Growth (string between generations)",
+    "status": "new"
+  },
+  {
+    "filename": "differentialGrowthNails",
+    "path": "differentialGrowthNails.js",
+    "title": "Differential Growth (nails)",
+    "status": "new"
   }
 ]
