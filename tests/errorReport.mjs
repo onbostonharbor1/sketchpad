@@ -293,6 +293,40 @@ try {
     }
   }
 
+  {
+    // Several notes (Build 635, item 229): New note from a title typed in the tab, Pin puts a note first and writes
+    // help/Notes/manifest.json, Delete asks in the tab and then shows the note that followed it. The files are put back after.
+    const notesDir = path.join(ROOT, "help", "Notes");
+    const pinsBefore = fs.readFileSync(path.join(notesDir, "manifest.json"), "utf8");
+    const listNow = () => page.evaluate(() => [...document.querySelectorAll("#homeNotesList button")].map((b) => b.textContent.replace("  [pinned]", "")));
+    try {
+      for (const title of ["Zz test one", "Zz test two"]) {
+        await page.fill("#homeNotesNewTitle", title);
+        await page.locator("#text button", { hasText: "New note" }).click();
+        await page.waitForFunction(() => window.tinymce && window.tinymce.activeEditor && window.tinymce.activeEditor.initialized, null, { timeout: 30000 });
+        await page.click("#helpSaveButton");
+        await page.waitForTimeout(1500);
+        await page.click("#overlayClose");
+        await page.waitForTimeout(800);
+      }
+      check(fs.existsSync(path.join(notesDir, "Zz_test_one.html")), "New note makes help/Notes/<name>.html from the title typed in the tab");
+      check(JSON.stringify((await listNow()).slice(-2)) === JSON.stringify(["Zz test one", "Zz test two"]), "the contents list is A to Z");
+      await page.locator("#homeNotesList button", { hasText: "Zz test two" }).click();
+      await page.locator("#text > button", { hasText: /^Pin$/ }).click();
+      await page.waitForTimeout(800);
+      check((await listNow())[0] === "Zz test two" && fs.readFileSync(path.join(notesDir, "manifest.json"), "utf8").includes("Zz_test_two"), "Pin puts the note first and writes help/Notes/manifest.json");
+      await page.locator("#homeNotesList button", { hasText: "Zz test one" }).click();
+      await page.locator("#text > button", { hasText: /^Delete$/ }).click();
+      check(await page.locator("#homeNotesSure").isVisible(), "Delete asks in the tab first");
+      await page.locator("#homeNotesSure button", { hasText: "Delete" }).click();
+      await page.waitForTimeout(2000);
+      check(!fs.existsSync(path.join(notesDir, "Zz_test_one.html")), "Delete removes the note's file");
+    } finally {
+      for (const f of ["Zz_test_one.html", "Zz_test_two.html"]) fs.rmSync(path.join(notesDir, f), { force: true });
+      fs.writeFileSync(path.join(notesDir, "manifest.json"), pinsBefore);
+    }
+  }
+
   console.log("10. Home > Help");
   // Help is a browser tab now (Build 593): Home has a Help key under the Commands button and no Help subtab.
   await page.click("#home-tab");

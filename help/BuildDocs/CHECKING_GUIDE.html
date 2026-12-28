@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 634. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 636. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -144,6 +144,10 @@
 <p><strong>Do:</strong> Gallery &gt; Scripts. Open a scrap script you do not need. Caption menu &gt; Archive or Delete &gt; Archive. Then another script &gt; Archive or Delete &gt; Delete.</p>
 <p><strong>See:</strong> No error in the red bar after the page reloads; the item is gone from the list. (Run in the app with a probe on throwaway scripts in a new category: Delete of the middle item, the last item and the only item, and Archive of the only item, all ended with no error and the right place; not tried on a real script.)</p>
 <p><strong>Code:</strong> <code>ui/gallery/galleryActions.js</code>.</p>
+<h3 id="W229">W229. Notes: several notes, pins and delete</h3>
+<p><strong>Do:</strong> Open Home > Notes. Type a title in the box and choose New note; type something and Save, then close the Help overlay. Make a second one. Choose a note in the list, then Pin: it moves to the top and is marked [pinned]. Choose another note and Delete: the tab asks Archive, Delete or Cancel; choose Cancel, then Delete again and choose Delete. Open Home > Help (the browser tab) and open its Notes group.</p>
+<p><strong>See:</strong> Each new note is its own file in help/Notes and its own line in the list. A pinned note is first, the rest are A to Z. After Delete the note that followed the deleted one is shown (the one before it if it was last). The Help browser's Notes group lists the same notes in the same order. Validated in the app with throwaway notes; the Help browser group was only checked for its count.</p>
+<p><strong>Code:</strong> ui/home/homeNotes.js, ui/helpBrowser.js, node/homeListRequests.mjs, node/safePaths.mjs, node/manifestRequests.mjs, help/Notes/manifest.json</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

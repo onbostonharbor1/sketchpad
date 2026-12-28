@@ -8,7 +8,7 @@
 
 import fs from "fs";
 import path from "path";
-import { RequestError, assertSimpleName, isInside, manifestRoots, MANIFEST_FOLDERS_ORIGINALS } from "./safePaths.mjs";
+import { RequestError, assertSimpleName, isInside, manifestRoots, MANIFEST_FOLDERS_ORIGINALS, ARCHIVE_FOLDERS } from "./safePaths.mjs";
 import { readJsonFileSync, writeJsonFileSync, assertFileExists, freeFileName } from "./serviceFileHelpers.mjs";
 
 
@@ -444,7 +444,8 @@ function makeRootedPath(manifestDirAbs, entry) {
        manifestPath : "/patterns/<cat>/manifest.json"
                   OR "/gallery/<Domain>/<cat>/manifest.json"
                   OR "/gallery/Scripts/<cat>/manifest.json"
-                  OR "/utilities/<domain>/<cat>/manifest.json",
+                  OR "/utilities/<domain>/<cat>/manifest.json"
+                  OR "/help/Notes/manifest.json" (a note of Home > Notes),
        filename     : "<full filename including extension>"
                     // examples: "foo.js", "IMG_9649.PNG", "316 - Copy.js"
        mode         : "archive" (the default) or "delete"
@@ -484,7 +485,7 @@ export async function archiveItem(payload) {
   assertSimpleName(filename, "archiveItem: filename");
 
   const manifestAbs = resolveManifestPathAllowed(
-    manifestRoots(MANIFEST_FOLDERS_ORIGINALS),
+    manifestRoots(ARCHIVE_FOLDERS),
     manifestPathInput,
     "archiveItem"
   );

@@ -455,8 +455,9 @@
 <h2>node/homeListRequests.mjs</h2>
 <ul>
 <li><code>writeChecklist</code> (line 29): the request (see the header above).</li>
-<li><code>listHelpTopics</code> (line 51): TASK: listHelpTopics The topics in one help folder, for the help browser tab (ui/helpBrowser.js): every .html file under help/&lt;folder&gt;, with the title from i...</li>
-<li><code>decodeEntities</code> (line 74): the few HTML entities a title is likely to hold.</li>
+<li><code>listHelpTopics</code> (line 54): TASK: listHelpTopics The topics in one help folder, for the help browser tab (ui/helpBrowser.js): every .html file under help/&lt;folder&gt;, with the title from i...</li>
+<li><code>markAndSortNotes</code> (line 83): sets pinned on each Notes topic from help/Notes/manifest.json (a list of { filename, pinned }, the file name without .html), then puts the pinned notes first...</li>
+<li><code>decodeEntities</code> (line 96): the few HTML entities a title is likely to hold.</li>
 </ul>
 <h2>node/libraryIndex.mjs</h2>
 <ul>
@@ -512,14 +513,14 @@
 <li><code>resolveManifestPathAllowed</code> (line 352): DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</li>
 <li><code>walkFindManifests</code> (line 397): every manifest.json under a folder, node_modules skipped.</li>
 <li><code>makeRootedPath</code> (line 421): an entry's file as a path from the project root ("/patterns/circles/circle.js").</li>
-<li><code>archiveItem</code> (line 469): TASK: archiveItem  (GENERIC) Payload: {</li>
+<li><code>archiveItem</code> (line 470): TASK: archiveItem  (GENERIC) Payload: {</li>
 </ul>
 <h2>node/safePaths.mjs</h2>
 <ul>
-<li><code>manifestRoots</code> (line 33): the absolute paths of the folders that may hold manifests.</li>
-<li><code>assertSimpleName</code> (line 53): The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..".</li>
-<li><code>isInside</code> (line 73): True when targetAbs is rootAbs itself or somewhere below it.</li>
-<li><code>resolveInside</code> (line 88): Joins rootAbs and a relative path from the caller.</li>
+<li><code>manifestRoots</code> (line 35): the absolute paths of the folders that may hold manifests.</li>
+<li><code>assertSimpleName</code> (line 55): The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..".</li>
+<li><code>isInside</code> (line 75): True when targetAbs is rootAbs itself or somewhere below it.</li>
+<li><code>resolveInside</code> (line 90): Joins rootAbs and a relative path from the caller.</li>
 </ul>
 <h2>node/scriptHistoryRequests.mjs</h2>
 <ul>
@@ -1548,15 +1549,15 @@
 </ul>
 <h2>ui/helpBrowser.js</h2>
 <ul>
-<li><code>reflectionFileName</code> (line 44): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</li>
-<li><code>sourceFileOf</code> (line 52): the file to edit for a page path: a Build Document is a copy of a docs/ file (npm run help:builddocs overwrites it), so its source is that file; any other pa...</li>
-<li><code>topicNode</code> (line 60): one page in the tree.</li>
-<li><code>topicsOf</code> (line 66): the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it).</li>
-<li><code>treeData</code> (line 77): the jsTree nodes.</li>
-<li><code>showPage</code> (line 96): loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</li>
-<li><code>say</code> (line 110): a message above the page frame (this page has no pop-up boxes).</li>
-<li><code>openInVsCode</code> (line 116): asks the Node service to open a file in VS Code.</li>
-<li><code>startHelpBrowser</code> (line 123): builds the tree and wires the two buttons.</li>
+<li><code>reflectionFileName</code> (line 47): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</li>
+<li><code>sourceFileOf</code> (line 55): the file to edit for a page path: a Build Document is a copy of a docs/ file (npm run help:builddocs overwrites it), so its source is that file; any other pa...</li>
+<li><code>topicNode</code> (line 63): one page in the tree.</li>
+<li><code>topicsOf</code> (line 70): the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it; Notes as the service lists them, pinned first).</li>
+<li><code>treeData</code> (line 83): the jsTree nodes.</li>
+<li><code>showPage</code> (line 102): loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</li>
+<li><code>say</code> (line 116): a message above the page frame (this page has no pop-up boxes).</li>
+<li><code>openInVsCode</code> (line 122): asks the Node service to open a file in VS Code.</li>
+<li><code>startHelpBrowser</code> (line 129): builds the tree and wires the two buttons.</li>
 </ul>
 <h2>ui/helpEditor.js</h2>
 <ul>
@@ -1633,8 +1634,20 @@
 </ul>
 <h2>ui/home/homeNotes.js</h2>
 <ul>
-<li><code>readNotesBody</code> (line 30): the inner HTML of the notes page's body, or null if the file cannot be read.</li>
-<li><code>renderHomeNotes</code> (line 39): the Edit button and the notes as they stand.</li>
+<li><code>noteFileName</code> (line 53): a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</li>
+<li><code>fileStem</code> (line 60): "/help/Notes/Some_note.html" as "Some_note".</li>
+<li><code>listNotes</code> (line 66): the notes, in the order the tab shows them: [{ path, title, pinned }].</li>
+<li><code>readNoteBody</code> (line 73): the inner HTML of a note's body, or null if the file cannot be read.</li>
+<li><code>say</code> (line 82): a message line in the tab (there are no pop-up boxes).</li>
+<li><code>makeButton</code> (line 89): a small command button.</li>
+<li><code>writePins</code> (line 100): writes help/Notes/manifest.json with the notes of this list that are pinned.</li>
+<li><code>createNote</code> (line 107): makes help/Notes/&lt;name&gt;.html from a title, shows it and opens the editor on it.</li>
+<li><code>editNote</code> (line 124): opens the note in the help editor; closing the overlay shows the tab again with the saved note.</li>
+<li><code>nextAfterDelete</code> (line 137): the path of the note to show once notes[index] is gone: the one after it in the list as it was, or the one before it when it was last, or null when it was th...</li>
+<li><code>removeNote</code> (line 144): archives or deletes the note, then shows the next one.</li>
+<li><code>askSure</code> (line 155): shows the sure-answer in the tab, in place of the note's own buttons: Archive, Delete or Cancel.</li>
+<li><code>renderContents</code> (line 168): the contents list; a click chooses a note.</li>
+<li><code>renderHomeNotes</code> (line 185): the contents list, the new-note box, the buttons for the chosen note, and the note as it stands.</li>
 </ul>
 <h2>ui/home/homeResults.js</h2>
 <ul>

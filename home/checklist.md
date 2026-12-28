@@ -38,6 +38,7 @@
 - [ ] **Intersections: near misses, mark size and colour (Parametrics)**: Parametrics, Show intersections ticked, shows Near miss (px), Mark size and Mark colour; unticked, they are hidden. At 0, 4 and red the picture is as before. Raising Near miss also marks places where lines pass within that many pixels without crossing. (W224)
 - [ ] **All pairs: Least gap and Greatest gap**: With Stitch = All pairs (Curve Chooser, Ellipse, Polygon), Least gap and Greatest gap limit how far apart two points may be along the list. 120 points, closed: defaults 7,140 lines; Greatest gap 10 leaves 1,200, a band of short chords round the rim; Greatest gap 40 leaves 4,800 and opens a hole in a circle's middle half its radius across; Least gap 10 leaves 6,060 and Least gap 50 leaves 1,260, which only trims the rim: the long chords still run through the middle, so Least gap alone does not open the middle. (W227)
 - [ ] **Gallery: Archive or Delete ends without an error**: Archive or Delete on a Gallery script (caption menu) finishes without the red error "getCategoryMap ... not yet loaded". The page reloads and shows the next script of the category (the one before, if the last was removed), or the category list if it was the only one. Delete removes the file; Archive moves it. (W225)
+- [ ] **Notes: several notes, pins and delete**: Home > Notes: make two new notes, pin one, delete one, and look at the Help browser's Notes group. (W229)
 
 ## Changes to check: 25 December cleanup
 

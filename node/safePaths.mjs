@@ -28,6 +28,8 @@ import path from "path";
 ------------------------------------------------------------ */
 const MANIFEST_FOLDERS_ALL       = ["home", "patterns", "gallery", "utilities", "figures", "templates", "drawRegistry"];
 export const MANIFEST_FOLDERS_ORIGINALS = ["patterns", "gallery", "utilities", "figures", "templates"];
+// The folders archiveItem may work in: the originals, and the Notes of Home > Notes (help/Notes/manifest.json holds the pins).
+export const ARCHIVE_FOLDERS            = [...MANIFEST_FOLDERS_ORIGINALS, "help/Notes"];
 
 /* manifestRoots: the absolute paths of the folders that may hold manifests. */
 export function manifestRoots(folders = MANIFEST_FOLDERS_ALL) {

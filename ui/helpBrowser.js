@@ -5,14 +5,16 @@
    Role:
      The script of help/browser.html, the page Home > Help opens in a new
      browser tab. A contents tree on the left (jsTree, as in
-     ui/helpTree.js) and the chosen page on the right, in a frame. Five
-     groups:
+     ui/helpTree.js) and the chosen page on the right, in a frame. Groups:
 
        Tutorials         help/Tutorials, in order
        Design            the pages of help/Overview, by their subfolders
        Reflections       Barry's own topics, help/Reflections, A to Z
        Build Documents   help/BuildDocs, A to Z (made from docs/ by
                          npm run help:builddocs)
+       Notes             help/Notes, Barry's notes, pinned first and then A to Z
+                         (the order the Node service gives; they are made, edited,
+                         pinned and deleted in Home > Notes)
 
      The lists come from the Node service (listHelpTopics,
      node/homeListRequests.mjs), so a new topic shows after a reload (F5).
@@ -35,7 +37,8 @@ const GROUPS = [
   { id: "tutorials",   label: "Tutorials",       folder: "Tutorials" },
   { id: "design",      label: "Design",          folder: "Overview" },
   { id: "reflections", label: "Reflections",     folder: "Reflections" },
-  { id: "builddocs",   label: "Build Documents", folder: "BuildDocs" }
+  { id: "builddocs",   label: "Build Documents", folder: "BuildDocs" },
+  { id: "notes",       label: "Notes",           folder: "Notes" }
 ];
 
 
@@ -58,15 +61,18 @@ function sourceFileOf(pagePath) {
 
 /* topicNode: one page in the tree. The tree is narrow, so long titles are cut off; the full title is the tooltip. */
 function topicNode(topic) {
-  return { id: topic.path, text: topic.title, icon: "jstree-file", a_attr: { title: topic.title } };
+  return { id: topic.path, text: topic.title + (topic.pinned ? " [pinned]" : ""), icon: "jstree-file", a_attr: { title: topic.title } };
 } // end topicNode
 
 
-/* topicsOf: the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it). */
+/* topicsOf: the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it; Notes
+   as the service lists them, pinned first). */
 async function topicsOf(folder) {
   try {
     const result = await nodeDispatch("listHelpTopics", { folder });
-    return (result.topics || []).sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
+    const topics = result.topics || [];
+    if (folder === "Notes") return topics;      // already pinned first, then A to Z
+    return topics.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
   } catch (err) {
     return [];                                   // no Node service: an empty group
   }

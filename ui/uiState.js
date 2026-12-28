@@ -80,6 +80,12 @@ export const uiState = window.uiState ?? {
   scroll: {},
 
   /* =========================================================
+     Home > Notes (ui/home/homeNotes.js): the path of the note on show ("/help/Notes/notes.html"), null for the first
+     in the list. For the session only.
+  ========================================================= */
+  homeNotes: { chosen: null },
+
+  /* =========================================================
      The left column's width in pixels, null for the usual one (ui/controlResize.js)
   ========================================================= */
   controlWidth: null,

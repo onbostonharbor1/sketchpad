@@ -23,7 +23,7 @@ import path from "path";
 import { writeFileAtomicSync } from "./serviceFileHelpers.mjs";
 
 const MAX_CHARS = 1000000;                                   // writeChecklist: a list, not a book
-const HELP_FOLDERS = ["Overview", "Reflections", "BuildDocs", "Tutorials"]; // listHelpTopics: the folders Home > Help shows
+const HELP_FOLDERS = ["Overview", "Reflections", "BuildDocs", "Tutorials", "Notes"]; // listHelpTopics: the folders Home > Help shows
 
 /* writeChecklist: the request (see the header above). */
 export async function writeChecklist(payload = {}) {
@@ -44,7 +44,10 @@ export async function writeChecklist(payload = {}) {
    (or its file name), and the subfolder it is in ("" at the top).
    Only the folders the help browser shows may be asked for.
 
-   Payload:  { folder: "Overview" | "Reflections" | "BuildDocs" | "Tutorials" }
+   A folder named archive is left out (archived notes). For Notes each topic also says pinned (true or false, from
+   help/Notes/manifest.json) and the list is in the order Home > Notes shows: pinned first, then A to Z by title.
+
+   Payload:  { folder: "Overview" | "Reflections" | "BuildDocs" | "Tutorials" | "Notes" }
    Returns:  { request: "listHelpTopics", status: "ok",
                topics: [ { path: "/help/Overview/Tabs/draw.html", title, group: "Tabs" } ] }
    =========================================================== */
@@ -57,7 +60,11 @@ export async function listHelpTopics(payload = {}) {
     if (!fs.existsSync(dir)) return;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) { walk(full, group ? group + "/" + entry.name : entry.name); continue; }
+      if (entry.isDirectory()) {
+        if (entry.name === "archive") continue;
+        walk(full, group ? group + "/" + entry.name : entry.name);
+        continue;
+      }
       if (!/\.html$/i.test(entry.name)) continue;
       const text = fs.readFileSync(full, "utf8");
       const m = /<title>([^<]*)<\/title>/i.exec(text);
@@ -66,8 +73,23 @@ export async function listHelpTopics(payload = {}) {
     }
   };
   walk(base, "");
+  if (folder === "Notes") markAndSortNotes(topics, base);
   return { request: "listHelpTopics", status: "ok", topics };
 } // end listHelpTopics
+
+
+/* markAndSortNotes: sets pinned on each Notes topic from help/Notes/manifest.json (a list of { filename, pinned }, the
+   file name without .html), then puts the pinned notes first, each group A to Z by title. */
+function markAndSortNotes(topics, base) {
+  const pinned = new Set();
+  const manifestFile = path.join(base, "manifest.json");
+  if (fs.existsSync(manifestFile)) {
+    const list = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+    if (Array.isArray(list)) for (const e of list) if (e && e.pinned === true && typeof e.filename === "string") pinned.add(e.filename);
+  }
+  for (const t of topics) t.pinned = pinned.has(path.posix.basename(t.path).replace(/\.html$/i, ""));
+  topics.sort((a, b) => (a.pinned === b.pinned ? a.title.localeCompare(b.title, undefined, { numeric: true }) : (a.pinned ? -1 : 1)));
+} // end markAndSortNotes
 
 
 /* decodeEntities: the few HTML entities a title is likely to hold. */
