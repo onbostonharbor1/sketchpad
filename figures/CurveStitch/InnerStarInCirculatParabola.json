@@ -1,0 +1,281 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "InnerStarInCirculatParabola",
+  "category": "CurveStitch",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 12,
+  "points": [
+    {
+      "n": 1,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "radial0",
+      "f": 0,
+      "x": 426.98424981803794,
+      "y": 383.47253391327143,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 2,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "spoke0",
+      "f": 0,
+      "x": 426.9842498180379,
+      "y": 383.4725339132714,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 3,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "radial1",
+      "f": 0,
+      "x": 426.98424981803794,
+      "y": 383.47253391327143,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 4,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "radial2",
+      "f": 0,
+      "x": 426.98424981803794,
+      "y": 383.47253391327143,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 5,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "radial3",
+      "f": 0,
+      "x": 426.98424981803794,
+      "y": 383.47253391327143,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 6,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "spoke1",
+      "f": 0,
+      "x": 426.9842498180379,
+      "y": 383.4725339132714,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 7,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "spoke2",
+      "f": 0,
+      "x": 426.9842498180379,
+      "y": 383.4725339132714,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 8,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "spoke3",
+      "f": 0,
+      "x": 426.9842498180379,
+      "y": 383.4725339132714,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 9,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "rim",
+      "f": 0.75,
+      "x": 426.98424981805175,
+      "y": 755.9401666436374,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 10,
+      "kind": "anchored",
+      "layer": 1,
+      "arm": "radial3",
+      "f": 1,
+      "x": 426.98424981804817,
+      "y": 755.9401666436387,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 11,
+      "kind": "anchored",
+      "layer": 0,
+      "arm": "spoke3",
+      "f": 1,
+      "x": 426.98424981805175,
+      "y": 755.9401666436376,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "circularParabola",
+      "lid": "L1",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "midpoint": {
+          "x": 293.95572418306915,
+          "y": 229.32187461154277
+        },
+        "radius": 275,
+        "numNodes": 4,
+        "color": "#4bf20d",
+        "apart": false,
+        "rigid": true,
+        "slide": [],
+        "apartCentre": null,
+        "points": [
+          {
+            "x": 293.95572418306915,
+            "y": 229.32187461154277
+          }
+        ],
+        "steps": 20,
+        "rotate": 0,
+        "xScale": 1,
+        "yScale": 1,
+        "shorten": 0,
+        "lineWidth": 1
+      },
+      "transform": {
+        "angle": -3.1415926535897905,
+        "tx": 825.1260415053396,
+        "ty": 694.0724458036404,
+        "scale": 1.3544277553831494
+      }
+    },
+    {
+      "kind": "draw",
+      "id": "innerStar",
+      "lid": "L2",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#2471a3",
+      "params": {
+        "radius": 305.30133830357966,
+        "numNodes": 4,
+        "steps": 20,
+        "rotate": -180,
+        "xScale": 1,
+        "yScale": 1,
+        "shorten": 0,
+        "color": "blue",
+        "lineWidth": 1,
+        "points": [
+          {
+            "x": 295.51802682920163,
+            "y": 327.13853489840363
+          }
+        ],
+        "midpoint": {
+          "x": 295.51802682920163,
+          "y": 327.13853489840363
+        }
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 66.45225708641195,
+        "ty": -15.636478662780952,
+        "scale": 1.22
+      }
+    }
+  ],
+  "drawOrder": [
+    1,
+    0
+  ],
+  "activeLayer": 1,
+  "welds": [
+    {
+      "members": [
+        {
+          "layer": 1,
+          "n": 1
+        },
+        {
+          "layer": 0,
+          "n": 2
+        },
+        {
+          "layer": 1,
+          "n": 3
+        },
+        {
+          "layer": 1,
+          "n": 4
+        },
+        {
+          "layer": 1,
+          "n": 5
+        },
+        {
+          "layer": 0,
+          "n": 6
+        },
+        {
+          "layer": 0,
+          "n": 7
+        },
+        {
+          "layer": 0,
+          "n": 8
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "layer": 0,
+          "n": 9
+        },
+        {
+          "layer": 1,
+          "n": 10
+        },
+        {
+          "layer": 0,
+          "n": 11
+        }
+      ]
+    }
+  ]
+}

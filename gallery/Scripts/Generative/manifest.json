@@ -21,98 +21,15 @@
     "title": "boat.js"
   },
   {
-    "filename": "epicycles",
-    "path": "epicycles.js",
-    "title": "Epicycles (Fourier synthesis)"
-  },
-  {
-    "filename": "fourierSmooth",
-    "path": "fourierSmooth.js",
-    "title": "Fourier Smooth"
-  },
-  {
-    "filename": "lorenzAttractor",
-    "path": "lorenzAttractor.js",
-    "title": "lorenzAttractor.js"
-  },
-  {
-    "filename": "phyllotaxisSpirals",
-    "path": "phyllotaxisSpirals.js",
-    "title": "phyllotaxisSpirals.js"
-  },
-  {
-    "filename": "strangeMaps",
-    "path": "strangeMaps.js",
-    "title": "Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)"
-  },
-  {
-    "filename": "superformula",
-    "path": "superformula.js",
-    "title": "Superformula"
-  },
-  {
-    "filename": "voronoiStitch",
-    "path": "voronoiStitch.js",
-    "title": "Voronoi Stitch"
-  },
-  {
-    "filename": "voronoiV2",
-    "path": "voronoiV2.js",
-    "title": "voronoiV2.js",
+    "filename": "branchingGrowth",
+    "path": "branchingGrowth.js",
+    "title": "Branching Growth",
     "status": "new"
   },
   {
-    "filename": "turtletoyFlock",
-    "path": "turtletoyFlock.js",
-    "title": "Turtletoy: Flock",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyTesserActions",
-    "path": "turtletoyTesserActions.js",
-    "title": "Turtletoy: TesserActions",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyThird",
-    "path": "turtletoyThird.js",
-    "title": "Turtletoy: 3 (blub42)",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyPlotter2",
-    "path": "turtletoyPlotter2.js",
-    "title": "Turtletoy: Plotter2",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyGraforth",
-    "path": "turtletoyGraforth.js",
-    "title": "Turtletoy: Adolescence with GraFORTH",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyHelicoid",
-    "path": "turtletoyHelicoid.js",
-    "title": "Turtletoy: Hyperbolic Helicoid",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyPlueckerConoid",
-    "path": "turtletoyPlueckerConoid.js",
-    "title": "Turtletoy: Pluecker's Conoid",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyFisheyeSquares",
-    "path": "turtletoyFisheyeSquares.js",
-    "title": "Turtletoy: Fisheye Squares",
-    "status": "new"
-  },
-  {
-    "filename": "turtletoyPhyllotacticSpiral",
-    "path": "turtletoyPhyllotacticSpiral.js",
-    "title": "Turtletoy: Phyllotactic Spiral",
+    "filename": "convexHull",
+    "path": "convexHull.js",
+    "title": "Convex Hull",
     "status": "new"
   },
   {
@@ -122,22 +39,27 @@
     "status": "new"
   },
   {
-    "filename": "differentialGrowthStitch",
-    "path": "differentialGrowthStitch.js",
-    "title": "Differential Growth (string between generations)",
-    "status": "new"
-  },
-  {
     "filename": "differentialGrowthNails",
     "path": "differentialGrowthNails.js",
     "title": "Differential Growth (nails)",
     "status": "new"
   },
   {
-    "filename": "branchingGrowth",
-    "path": "branchingGrowth.js",
-    "title": "Branching Growth",
+    "filename": "differentialGrowthStitch",
+    "path": "differentialGrowthStitch.js",
+    "title": "Differential Growth (string between generations)",
     "status": "new"
+  },
+  {
+    "filename": "differentialMesh",
+    "path": "differentialMesh.js",
+    "title": "Differential Mesh",
+    "status": "new"
+  },
+  {
+    "filename": "epicycles",
+    "path": "epicycles.js",
+    "title": "Epicycles (Fourier synthesis)"
   },
   {
     "filename": "flowField",
@@ -152,16 +74,25 @@
     "status": "new"
   },
   {
+    "filename": "fourierSmooth",
+    "path": "fourierSmooth.js",
+    "title": "Fourier Smooth"
+  },
+  {
+    "filename": "lorenzAttractor",
+    "path": "lorenzAttractor.js",
+    "title": "lorenzAttractor.js"
+  },
+  {
     "filename": "meshSketch",
     "path": "meshSketch.js",
     "title": "Mesh Sketch",
     "status": "new"
   },
   {
-    "filename": "differentialMesh",
-    "path": "differentialMesh.js",
-    "title": "Differential Mesh",
-    "status": "new"
+    "filename": "phyllotaxisSpirals",
+    "path": "phyllotaxisSpirals.js",
+    "title": "phyllotaxisSpirals.js"
   },
   {
     "filename": "sandSpline",
@@ -170,9 +101,78 @@
     "status": "new"
   },
   {
-    "filename": "convexHull",
-    "path": "convexHull.js",
-    "title": "Convex Hull",
+    "filename": "strangeMaps",
+    "path": "strangeMaps.js",
+    "title": "Strange Maps (Peter de Jong, Clifford, Popcorn, Gingerbread)"
+  },
+  {
+    "filename": "superformula",
+    "path": "superformula.js",
+    "title": "Superformula"
+  },
+  {
+    "filename": "turtletoyThird",
+    "path": "turtletoyThird.js",
+    "title": "Turtletoy: 3 (blub42)",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyGraforth",
+    "path": "turtletoyGraforth.js",
+    "title": "Turtletoy: Adolescence with GraFORTH",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyFisheyeSquares",
+    "path": "turtletoyFisheyeSquares.js",
+    "title": "Turtletoy: Fisheye Squares",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyFlock",
+    "path": "turtletoyFlock.js",
+    "title": "Turtletoy: Flock",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyHelicoid",
+    "path": "turtletoyHelicoid.js",
+    "title": "Turtletoy: Hyperbolic Helicoid",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyPhyllotacticSpiral",
+    "path": "turtletoyPhyllotacticSpiral.js",
+    "title": "Turtletoy: Phyllotactic Spiral",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyPlotter2",
+    "path": "turtletoyPlotter2.js",
+    "title": "Turtletoy: Plotter2",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyPlueckerConoid",
+    "path": "turtletoyPlueckerConoid.js",
+    "title": "Turtletoy: Pluecker's Conoid",
+    "status": "new"
+  },
+  {
+    "filename": "turtletoyTesserActions",
+    "path": "turtletoyTesserActions.js",
+    "title": "Turtletoy: TesserActions",
+    "status": "new"
+  },
+  {
+    "filename": "voronoiStitch",
+    "path": "voronoiStitch.js",
+    "title": "Voronoi Stitch"
+  },
+  {
+    "filename": "voronoiV2",
+    "path": "voronoiV2.js",
+    "title": "voronoiV2.js",
     "status": "new"
   }
 ]

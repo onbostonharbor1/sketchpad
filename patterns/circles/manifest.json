@@ -8,8 +8,7 @@
   {
     "filename": "circle",
     "path": "circle.js",
-    "title": "Circle too high",
-    "status": "fix"
+    "title": "Circle with chords"
   },
   {
     "filename": "cycloid0209_152200",
@@ -80,7 +79,6 @@
   {
     "filename": "whirlsInCircle",
     "path": "whirlsInCircle.js",
-    "title": "Whirls In Circle",
-    "status": "fix"
+    "title": "Whirls In Circle"
   }
 ]

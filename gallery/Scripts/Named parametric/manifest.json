@@ -51,11 +51,6 @@
     "title": "Fourier Spectrum"
   },
   {
-    "filename": "hypocycloid",
-    "path": "hypocycloid.js",
-    "title": "hypocycloid.js"
-  },
-  {
     "filename": "hypocycloidEvolute",
     "path": "hypocycloidEvolute.js",
     "title": "hypocycloidEvolute.js"
@@ -79,52 +74,6 @@
     "filename": "hypotrochoidInteractive",
     "path": "hypotrochoidInteractive.js",
     "title": "hypotrochoidInteractive.js"
-  },
-  {
-    "filename": "lissajois1",
-    "path": "lissajois1.js",
-    "title": "lissajois1.js"
-  },
-  {
-    "filename": "lissajous",
-    "path": "lissajous.js",
-    "title": "Lissajous (interactive)"
-  },
-  {
-    "filename": "LISSAJOUS100",
-    "path": "LISSAJOUS100.js",
-    "title": "LISSAJOUS100.js",
-    "status": "Named parametric",
-    "scrapbook": true
-  },
-  {
-    "filename": "lissajous3",
-    "path": "lissajous3.js",
-    "title": "lissajous3.js"
-  },
-  {
-    "filename": "lissajous4",
-    "path": "lissajous4.js",
-    "title": "lissajous4.js",
-    "status": "Named parametric",
-    "scrapbook": true
-  },
-  {
-    "filename": "lissajous5",
-    "path": "lissajous5.js",
-    "title": "lissajous5.js",
-    "status": "Many"
-  },
-  {
-    "filename": "lissajousCurveStitch",
-    "path": "lissajousCurveStitch.js",
-    "title": "lissajousCurveStitch.js",
-    "status": "new"
-  },
-  {
-    "filename": "roseCurve",
-    "path": "roseCurve.js",
-    "title": "roseCurve.js"
   },
   {
     "filename": "roseCurveInterative",

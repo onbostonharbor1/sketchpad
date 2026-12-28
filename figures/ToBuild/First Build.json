@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "createdBy": "sketchpad-v1",
+  "name": "First Build",
+  "category": "ToBuild",
+  "units": "px",
+  "scale": null,
+  "nail": {
+    "diameter": 2,
+    "clearance": 4.76
+  },
+  "nextPoint": 3,
+  "points": [
+    {
+      "n": 1,
+      "kind": "handle",
+      "layer": 1,
+      "h": 0,
+      "x": 300,
+      "y": 300,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "n": 2,
+      "kind": "handle",
+      "layer": 0,
+      "h": 0,
+      "x": 300,
+      "y": 300,
+      "dx": 0,
+      "dy": 0
+    }
+  ],
+  "layers": [
+    {
+      "kind": "draw",
+      "id": "regularPolygonTouch",
+      "lid": "L1",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#c0392b",
+      "params": {
+        "radius": 300,
+        "numNodes": 4,
+        "color": "#00e100",
+        "rigid": 1,
+        "slide": 0,
+        "points": [
+          {
+            "x": 300,
+            "y": 300
+          }
+        ],
+        "steps": 24,
+        "rotate": 0,
+        "xScale": 1,
+        "yScale": 1,
+        "shorten": 0,
+        "lineWidth": 1,
+        "midpoint": {
+          "x": 300,
+          "y": 300
+        }
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      },
+      "locked": true
+    },
+    {
+      "kind": "draw",
+      "id": "regularPolygonTouch",
+      "lid": "L2",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#2471a3",
+      "params": {
+        "radius": 300,
+        "numNodes": 4,
+        "color": "#00e100",
+        "rigid": 1,
+        "slide": 0,
+        "points": [
+          {
+            "x": 320,
+            "y": 320
+          }
+        ],
+        "steps": 24,
+        "rotate": 270,
+        "xScale": 1,
+        "yScale": 1,
+        "shorten": 0,
+        "lineWidth": 1,
+        "midpoint": {
+          "x": 320,
+          "y": 320
+        }
+      },
+      "transform": {
+        "angle": 0,
+        "tx": -20,
+        "ty": -20
+      },
+      "locked": true
+    },
+    {
+      "kind": "draw",
+      "id": "innerStar",
+      "lid": "L3",
+      "objectVersion": 1,
+      "role": "stitch",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#1e8449",
+      "params": {
+        "radius": 130,
+        "numNodes": 4,
+        "steps": 10,
+        "rotate": 0,
+        "xScale": 1,
+        "yScale": 1,
+        "shorten": 0,
+        "color": "blue",
+        "lineWidth": 1,
+        "points": [
+          {
+            "x": 300,
+            "y": 300
+          }
+        ],
+        "midpoint": {
+          "x": 300,
+          "y": 300
+        }
+      },
+      "transform": {
+        "angle": 0,
+        "tx": 0,
+        "ty": 0
+      },
+      "locked": true
+    },
+    {
+      "kind": "draw",
+      "id": "guideRuler",
+      "lid": "L4",
+      "objectVersion": 1,
+      "role": "guide",
+      "includeInOutput": true,
+      "sealed": false,
+      "designOnly": false,
+      "attachable": true,
+      "visible": true,
+      "color": "#d68910",
+      "params": {
+        "a": {
+          "x": 370.27392205708475,
+          "y": 595.884360731883
+        },
+        "b": {
+          "x": 917.1837494720972,
+          "y": 897.9178288908705
+        },
+        "color": "#8a8a8a",
+        "points": [
+          {
+            "x": 370.27392205708475,
+            "y": 595.884360731883
+          },
+          {
+            "x": 917.1837494720972,
+            "y": 897.9178288908705
+          }
+        ]
+      },
+      "transform": {
+        "angle": -1.6929693744344996,
+        "tx": -244.4108973108814,
+        "ty": 1042.490269763634,
+        "scale": 1
+      },
+      "letter": "a",
+      "locked": false
+    }
+  ],
+  "drawOrder": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "activeLayer": 3,
+  "welds": [
+    {
+      "members": [
+        {
+          "layer": 1,
+          "n": 1
+        },
+        {
+          "layer": 0,
+          "n": 2
+        }
+      ]
+    }
+  ]
+}

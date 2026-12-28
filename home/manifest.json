@@ -36,10 +36,10 @@
     "status": "fix"
   },
   {
-    "file": "circle",
-    "path": "/patterns/circles/circle.js",
-    "title": "Circle too high",
-    "status": "fix"
+    "file": "branchingGrowth",
+    "path": "/gallery/Scripts/Generative/branchingGrowth.js",
+    "title": "Branching Growth",
+    "status": "new"
   },
   {
     "file": "complicatedParabolas",
@@ -54,16 +54,64 @@
     "status": "Examine"
   },
   {
+    "file": "convexHull",
+    "path": "/gallery/Scripts/Generative/convexHull.js",
+    "title": "Convex Hull",
+    "status": "new"
+  },
+  {
     "file": "curveStitchEditor",
     "path": "/gallery/Scripts/Unicorns/curveStitchEditor.js",
     "title": "Curve Stitch Editor",
     "status": "Many"
   },
   {
+    "file": "differentialGrowth",
+    "path": "/gallery/Scripts/Generative/differentialGrowth.js",
+    "title": "Differential Growth (contours)",
+    "status": "new"
+  },
+  {
+    "file": "differentialGrowthNails",
+    "path": "/gallery/Scripts/Generative/differentialGrowthNails.js",
+    "title": "Differential Growth (nails)",
+    "status": "new"
+  },
+  {
+    "file": "differentialGrowthStitch",
+    "path": "/gallery/Scripts/Generative/differentialGrowthStitch.js",
+    "title": "Differential Growth (string between generations)",
+    "status": "new"
+  },
+  {
+    "file": "differentialMesh",
+    "path": "/gallery/Scripts/Generative/differentialMesh.js",
+    "title": "Differential Mesh",
+    "status": "new"
+  },
+  {
     "file": "epitrochoid",
     "path": "/gallery/Scripts/Named parametric/epitrochoid.js",
     "title": "Epitrochoid",
     "status": "Queue"
+  },
+  {
+    "file": "First Build",
+    "path": "/figures/ToBuild/First Build.json",
+    "title": "First Build",
+    "status": "new"
+  },
+  {
+    "file": "flowField",
+    "path": "/gallery/Scripts/Generative/flowField.js",
+    "title": "Flow Field (lines)",
+    "status": "new"
+  },
+  {
+    "file": "flowFieldStitch",
+    "path": "/gallery/Scripts/Generative/flowFieldStitch.js",
+    "title": "Flow Field (string between lines)",
+    "status": "new"
   },
   {
     "file": "generativeModulated",
@@ -108,39 +156,15 @@
     "status": "new"
   },
   {
+    "file": "InnerStarInCirculatParabola",
+    "path": "/figures/CurveStitch/InnerStarInCirculatParabola.json",
+    "title": "InnerStarInCirculatParabola",
+    "status": "new"
+  },
+  {
     "file": "inverseStar1130_152809",
     "path": "/patterns/curve_stitch/inverseStar1130_152809.js",
     "title": "inverseStar1130_152809.js",
-    "status": "new"
-  },
-  {
-    "file": "lineParabola",
-    "path": "/figures/aConstainer/lineParabola.json",
-    "title": "lineParabola",
-    "status": "new"
-  },
-  {
-    "file": "LISSAJOUS100",
-    "path": "/gallery/Scripts/Named parametric/LISSAJOUS100.js",
-    "title": "LISSAJOUS100.js",
-    "status": "Named parametric"
-  },
-  {
-    "file": "lissajous4",
-    "path": "/gallery/Scripts/Named parametric/lissajous4.js",
-    "title": "lissajous4.js",
-    "status": "Named parametric"
-  },
-  {
-    "file": "lissajous5",
-    "path": "/gallery/Scripts/Named parametric/lissajous5.js",
-    "title": "lissajous5.js",
-    "status": "Many"
-  },
-  {
-    "file": "lissajousCurveStitch",
-    "path": "/gallery/Scripts/Named parametric/lissajousCurveStitch.js",
-    "title": "lissajousCurveStitch.js",
     "status": "new"
   },
   {
@@ -148,6 +172,12 @@
     "path": "/gallery/Scripts/Multiple/manyParametric.js",
     "title": "Many Parametric",
     "status": "fix"
+  },
+  {
+    "file": "meshSketch",
+    "path": "/gallery/Scripts/Generative/meshSketch.js",
+    "title": "Mesh Sketch",
+    "status": "new"
   },
   {
     "file": "modulatdCircle2",
@@ -204,6 +234,12 @@
     "status": "Unicorns"
   },
   {
+    "file": "sandSpline",
+    "path": "/gallery/Scripts/Generative/sandSpline.js",
+    "title": "Sand Spline",
+    "status": "new"
+  },
+  {
     "file": "sheet-alt",
     "path": "/gallery/Ideabook/possible/sheet-alt.PNG",
     "title": "sheet-alt.PNG",
@@ -225,6 +261,60 @@
     "file": "superformulaFamilies",
     "path": "/gallery/Scripts/Envelopes/superformulaFamilies.js",
     "title": "superformulaFamilies.js",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyThird",
+    "path": "/gallery/Scripts/Generative/turtletoyThird.js",
+    "title": "Turtletoy: 3 (blub42)",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyGraforth",
+    "path": "/gallery/Scripts/Generative/turtletoyGraforth.js",
+    "title": "Turtletoy: Adolescence with GraFORTH",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyFisheyeSquares",
+    "path": "/gallery/Scripts/Generative/turtletoyFisheyeSquares.js",
+    "title": "Turtletoy: Fisheye Squares",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyFlock",
+    "path": "/gallery/Scripts/Generative/turtletoyFlock.js",
+    "title": "Turtletoy: Flock",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyHelicoid",
+    "path": "/gallery/Scripts/Generative/turtletoyHelicoid.js",
+    "title": "Turtletoy: Hyperbolic Helicoid",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyPhyllotacticSpiral",
+    "path": "/gallery/Scripts/Generative/turtletoyPhyllotacticSpiral.js",
+    "title": "Turtletoy: Phyllotactic Spiral",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyPlotter2",
+    "path": "/gallery/Scripts/Generative/turtletoyPlotter2.js",
+    "title": "Turtletoy: Plotter2",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyPlueckerConoid",
+    "path": "/gallery/Scripts/Generative/turtletoyPlueckerConoid.js",
+    "title": "Turtletoy: Pluecker's Conoid",
+    "status": "new"
+  },
+  {
+    "file": "turtletoyTesserActions",
+    "path": "/gallery/Scripts/Generative/turtletoyTesserActions.js",
+    "title": "Turtletoy: TesserActions",
     "status": "new"
   },
   {
@@ -256,11 +346,5 @@
     "path": "/figures/aConstainer/weldNotAtPoint.json",
     "title": "weldNotAtPoint",
     "status": "new"
-  },
-  {
-    "file": "whirlsInCircle",
-    "path": "/patterns/circles/whirlsInCircle.js",
-    "title": "Whirls In Circle",
-    "status": "fix"
   }
 ]

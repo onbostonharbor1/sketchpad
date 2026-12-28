@@ -17,8 +17,8 @@ import { drawLines, drawLine, drawNodes }
 
 export function runPattern() {
 	// printTitle("Figure 209a");
-	let radius = 200;
-	let center = new Point(200,227);
+	let radius = 600;
+	let center = new Point(400,427);
 	let s = { midpoint:     center,
 	      numNodes:     200,
 	      skip:         20,
@@ -31,13 +31,14 @@ export function runPattern() {
 	let thing = new Ellipse(s);
 	let nodes = createNodes(thing);
   drawNodes(thing,nodes);
-  thing.lineWidth = 1;
+  thing.lineWidth = .5;
   // true means CLOsE
 	drawLines(nodes,0,nodes.length,"blue", true);
 
 	let skip = 16;
 	let ctr  = 0;
-	for (let i=0; i < 2*nodes.length; i++) {
+	let multiplier = 2.0;
+	for (let i=0; i < multiplier*nodes.length; i++) {
 	    let j = i % nodes.length;
 	    let k = i+skip;
 	    k = k % nodes.length;

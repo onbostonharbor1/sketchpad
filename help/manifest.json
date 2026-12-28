@@ -11,6 +11,7 @@
     "Figures-code",
     "FUNCTIONS_BY_FILE",
     "FUNCTIONS",
+    "GALLERY_SCRIPTS",
     "Help-Overview",
     "HOUSE_STYLE",
     "NOTE_crossing-welds",
@@ -29,7 +30,9 @@
     "aConstainer": [],
     "CurveStitch": [],
     "test": [],
-    "testNewCategory": []
+    "test2": [],
+    "testNewCategory": [],
+    "ToBuild": []
   },
   "gallery": {
     "Ideabook": {

@@ -12,7 +12,7 @@ import { Point } from "../../classes/classes.js";
 
 export function runPattern() {
     let s = {
-        midpoint: new Point(300,150),
+        midpoint: new Point(300,300),
         color: "blue",
         chordLength: 30,
         radius: 300,
