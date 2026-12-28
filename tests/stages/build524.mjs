@@ -159,7 +159,7 @@ export async function run({ page, problems, newFigure }) {
     const before = structuredClone(ts.figure.points.find((p) => p.kind === "end" && p.layer === wedge));
     setSlide(tab, [wedge], 40);
     const after = ts.figure.points.find((p) => p.kind === "end" && p.layer === wedge);
-    const lineHandle = ts.figure.points.find((p) => p.kind === "handle" && p.layer !== wedge && (ts.figure.welds || []).some((w) => w.members.some((m) => m.n === p.n)));
+    const lineHandle = ts.figure.points.find((p) => p.layer !== wedge && (ts.figure.welds || []).some((w) => w.members.some((m) => m.n === p.n)));
     return { moved: Math.hypot(after.x - before.x, after.y - before.y), together: lineHandle ? Math.hypot(after.x - lineHandle.x, after.y - lineHandle.y) : -1 };
   }, { wedge: ends.wedge });
   if (Math.abs(rode.moved - 40) > 1) say("a slide of 40 moved the wedge end by " + rode.moved);

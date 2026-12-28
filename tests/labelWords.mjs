@@ -39,12 +39,15 @@ for (const sub of SCAN) {
   }
 }
 
-const sealed = fs.readFileSync(path.join(root, "ui/figures/figureSealedControls.js"), "utf8");
-const polygon = fs.readFileSync(path.join(root, "drawRegistry/shapes/polygon.js"), "utf8");
-for (const [text, where] of [[`label: "Move X"`, "sealed controls"], [`label: "Move Y"`, "sealed controls"],
-                             [`label: "Move X"`, "polygon"], [`label: "Move Y"`, "polygon"]]) {
-  const src = where === "polygon" ? polygon : sealed;
-  if (!src.includes(text)) failures.push(`${text} is missing from the ${where}`);
+// The two sliders' words are set once, in the control macros; the sealed controls and the polygon use them.
+const source = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const macros = source("ui/controls/builders/conventions.js");
+const users = ["ui/figures/figureSealedControls.js", "drawRegistry/shapes/polygon.js"];
+for (const [type, label] of [["translateX", "Move X"], ["translateY", "Move Y"]]) {
+  if (!new RegExp(type + ":.*label: \"" + label + "\"").test(macros)) failures.push(`the ${type} macro is not labelled ${label}`);
+  for (const file of users) {
+    if (!new RegExp("macro\", type: \"" + type + "\"").test(source(file))) failures.push(`${file} does not use the ${type} macro`);
+  }
 }
 
 if (failures.length) {

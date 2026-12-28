@@ -2,7 +2,7 @@
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- worklist548).
    The worklist builds of 23 December (548 on):
-     - Draw has Undo and Redo keys under Commands; none on Categories
+     - Draw has no Undo or Redo (25 December)
      - (107) a Line dragged from its button: an end near a handle snaps and is welded
      - (62) Sweep in Figures leaves the figure as it was until a picture is clicked; a click is one undo step
      - (63) Random: pictures with several settings at once, the figure still unchanged
@@ -12,7 +12,6 @@
      - (69) the strip widens the left column; a double-click puts it back
      - (73) Move X in Draw translates an object that has no Move setting of its own
      - a saved rectangle (two corners, no points) comes into a figure where it was saved
-     - Radiate keeps its moved handles when it is rebuilt: one Undo takes back one step
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
@@ -38,12 +37,8 @@ export async function run({ page, problems, newFigure }) {
   const changed = await sides();
   if (changed === before) say("the Sides slider did not change the polygon");
 
-  await page.locator("#drawUndoKey").click();
-  await page.waitForTimeout(300);
-  if (await sides() !== before) say("the Undo key did not put Sides back: " + await sides());
-  await page.locator("#drawRedoKey").click();
-  await page.waitForTimeout(300);
-  if (await sides() !== changed) say("the Redo key did not bring the change back: " + await sides());
+  // Draw has had no undo since 25 December.
+  if (await page.locator("#drawUndoKey, #drawRedoKey").count()) say("Draw still shows an Undo or Redo key");
 
   // A figure holding the polygon, with the Sides just chosen, for the Figures checks below.
   await page.click("#figures-tab");
@@ -149,7 +144,7 @@ export async function run({ page, problems, newFigure }) {
   await page.locator("#action .ctrl-tab[data-tab=vary]").click();
   for (const id of ["wave", "jitter"]) {
     const before = await picture();
-    await page.locator("#tab-draw-" + id).fill("5");        // fill: a range slider takes the value and reports it
+    await page.locator("#tab-draw-" + id).fill("4");        // fill: a range slider takes the value and reports it
     await page.waitForTimeout(400);
     if (await picture() === before) say(id + " did not change the rose");
     await page.locator("#tab-draw-" + id).fill("0");
@@ -226,23 +221,6 @@ export async function run({ page, problems, newFigure }) {
   });
   if (String(corners[0]) !== "500,600" || String(corners[2]) !== "700,750") say("a saved rectangle did not come in at its corners: " + JSON.stringify(corners));
 
-  // Radiate in Draw: two moves, one Undo.
-  await page.evaluate(async () => {
-    (await import("/ui/setUI.js")).setUI("draw");
-    (await import("/ui/draw/drawNav.js")).addDrawSubtab({ name: "Radiate", entry: window.drawRegistry.radiate });
-  });
-  await page.waitForTimeout(600);
-  await page.locator("#action .ctrl-tab[data-tab=standard]").click();
-  const firstX = () => page.evaluate(() => uiState.draw.tabs[uiState.draw.activeSubtab].drawRegistry.params.points[0].x);
-  const x0 = await firstX();
-  for (const value of ["40", "80"]) {
-    await page.locator("#tab-draw-translateX").dispatchEvent("pointerdown");
-    await page.locator("#tab-draw-translateX").fill(value);
-    await page.waitForTimeout(1800);
-  }
-  await page.locator("#drawUndoKey").click();
-  await page.waitForTimeout(600);
-  if (Math.abs(await firstX() - x0 - 40) > 0.01) say("one Undo on Radiate did not take back one step: " + x0 + " -> " + await firstX());
   await page.evaluate(async () => (await import("/ui/setUI.js")).setUI("figures"));
   await page.waitForTimeout(600);
 } // end run

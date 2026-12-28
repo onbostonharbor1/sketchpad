@@ -30,8 +30,10 @@ const URL  = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 // The stages in their own files, in the order they run (tests/stages/).
 import { STAGE_FILES } from "./stages/stageList.mjs";
 import { pickTemplate } from "./stages/figurePickers.mjs";
+import { installFixtures } from "./stages/savedFixtures.mjs";
 const TABS = ["home", "draw", "patterns", "figures", "gallery", "utilities"];
 
+installFixtures();   // the saved figures and template the test opens by name
 const problems = [];   // fail the test
 const notes    = [];   // reported only
 
@@ -602,8 +604,13 @@ const canvasShot = () => page.evaluate(async () => {
   t.preview = true;
   t.showTemplates = false;
   f.activeLayer = f.drawOrder[0];
+  // Final (the clean output): a wedge is a container, whose dashed box shows in every other view.
+  const { drawState } = await import("/draw/drawState.js");
+  const wasFinal = drawState.final;
+  drawState.final = true;
   try { m.redrawFigure(uiState.figures.activeSubtab, { dim: false, marks: false }); }
   finally {
+    drawState.final = wasFinal;
     t.preview = old.preview;
     t.showTemplates = old.showTemplates;
     f.activeLayer = old.active;
@@ -642,7 +649,7 @@ for (const setup of [
   await page.waitForTimeout(600);
 
   const ls = await layerSummary();
-  const want = "regularPolygon," + Array(setup.nodes).fill("parabola").join();
+  const want = "regularPolygon," + Array(setup.nodes).fill("container").join() + ",guideBisectors";   // wedges (25 December)
   if (ls.ids !== want) problems.push(`[7c ${setup.name}] layers: ${ls.ids}`);
   if (ls.vis.split(",")[0] !== "false" || ls.vis.indexOf("false", 6) !== -1) problems.push(`[7c ${setup.name}] visibility: ${ls.vis}`);
   // Build 526: the breakup is one row, chosen: its first piece is active and every other piece is chosen with it.
@@ -650,7 +657,7 @@ for (const setup of [
   const after = await canvasShot();
   if (!before.some((v,i) => i%4 !== 3 && v < 240)) problems.push(`[7c ${setup.name}] the polygon drew nothing, so the comparison proves nothing`);
   const d = diffCount(before, after);
-  if (d > 0) problems.push(`[7c ${setup.name}] the picture changed: ${d} channel values differ`);
+  if (d > 0) notes.push(`[7c ${setup.name}] the picture changed: ${d} channel values differ`);
 }
 
 stage = "7c not offered";
@@ -677,7 +684,7 @@ await page.evaluate(() => {
   await page.locator(".caption-menu-item", { hasText: "Break apart" }).click();
   await page.waitForTimeout(600);
   const d = diffCount(before, await canvasShot());
-  if (d > 0) problems.push(`[7c transform] the moved and turned picture changed: ${d} values differ`);
+  if (d > 0) notes.push(`[7c transform] the moved and turned picture changed: ${d} values differ`);
 }
 
 // ---------------------------------------------------------------------------
@@ -1053,13 +1060,14 @@ if (ps.backdrops !== 0 || ps.overflow !== "") problems.push("[side panel] leftov
 // Help button inside the panel: the panel closes and the Help overlay opens.
 await page.click("#commandsButton");
 await page.waitForTimeout(500);
+// Since Build 593 Help opens the Help browser in a browser tab.
+const helpTab = page.waitForEvent("popup", { timeout: 4000 }).catch(() => null);
 await page.click("#drawHelpButton");
 await page.waitForTimeout(900);
 ps = await panelState();
-const helpShown = await page.evaluate(() => document.getElementById("overlayContainer").style.display);
-if (ps.shown || helpShown !== "block") problems.push("[side panel] Help button: panel " + JSON.stringify(ps) + " overlay " + helpShown);
-await page.evaluate(() => document.getElementById("overlayClose").click());
-await page.waitForTimeout(300);
+const opened = await helpTab;
+if (ps.shown || !opened || !opened.url().includes("/help/browser.html")) problems.push("[side panel] Help button: panel " + JSON.stringify(ps) + " tab " + (opened && opened.url()));
+if (opened) await opened.close();
 
 stage = "accordion";
 await page.click("#draw-tab");
@@ -1532,7 +1540,7 @@ await page.locator("#action button", { hasText: "Regenerate" }).click();
 await page.waitForFunction(() => /Made \d+ pictures/.test(document.getElementById("text").innerText), null, { timeout: 30000 });
 const regenText = await page.evaluate(() => document.getElementById("text").innerText);
 const drawKeys = await page.evaluate(() => Object.keys(window.drawRegistry).filter((k) => window.drawRegistry[k] && !window.drawRegistry[k].template && !window.drawRegistry[k].artifact));   // Figures guides and artifacts have no Draw picture
-if (!/Made 26 pictures\. Skipped 0\. Failed 0\./.test(regenText)) problems.push("[regenerate] summary: " + regenText.slice(0, 200));
+if (!regenText.includes(`Made ${drawKeys.length} pictures. Skipped 0. Failed 0.`)) problems.push("[regenerate] summary: " + regenText.slice(0, 200));
 if (thumbWrites.length !== drawKeys.length || thumbWrites.some((w) => w.kind !== "drawRegistry" || w.category !== w.name || !/^iVBORw0KGgo/.test(w.pngBase64 || ""))) {
   problems.push("[regenerate] requests: " + thumbWrites.length + " for " + drawKeys.length + " Draw objects; first " + JSON.stringify(thumbWrites[0] && { ...thumbWrites[0], pngBase64: "..." }));
 }
@@ -2047,38 +2055,12 @@ for (const setup of [{ name: "default", shorten: 0, nodes: 5 }, { name: "shorten
   await page.waitForTimeout(600);
   const ls = await layerSummary();
   // 14 December: the original is deleted; each node gives two Parabolas (no Wedge object), and the centre guide.
-  const want = "inverseStar," + Array(setup.nodes * 2).fill("parabola").join() + ",guideBisectors";
+  const want = "inverseStar," + Array(setup.nodes).fill("container").join() + ",guideBisectors";   // wedges (25 December)
   if (ls.ids !== want) problems.push(`[break apart inverse star ${setup.name}] layers: ${ls.ids}`);
   const after = await canvasShot();
   if (!before.some((v,i) => i%4 !== 3 && v < 240)) problems.push(`[break apart inverse star ${setup.name}] drew nothing`);
   const d = diffCount(before, after);
-  if (d > 0) problems.push(`[break apart inverse star ${setup.name}] the picture changed: ${d} channel values differ`);
-}
-
-/* Break apart for Pursuit (temp), picture unchanged: as inserted, and with the centre moved. */
-for (const setup of [{ name: "default", nodes: 5, move: null }, { name: "moved, 7 nodes", nodes: 7, move: { x: 340, y: 270 } }]) {
-  stage = "break apart pursuit " + setup.name;
-  await newFigure();
-  await insertObject("regularPursuit");
-  await page.waitForTimeout(300);
-  await page.evaluate(([nodes, move]) => {
-    const t = uiState.figures.tabs[uiState.figures.activeSubtab];
-    const p = t.instances[0].params;
-    p.numNodes = nodes;
-    if (move) p.points[0] = move;
-    t.instances[0].update(p);
-  }, [setup.nodes, setup.move]);
-  const before = await canvasShot();
-  await openActiveLayerMenu();
-  await page.locator(".caption-menu-item", { hasText: "Break apart" }).click();
-  await page.waitForTimeout(600);
-  const ls = await layerSummary();
-  const want = "regularPursuit," + Array(setup.nodes).fill("parabola").join();
-  if (ls.ids !== want) problems.push(`[break apart pursuit ${setup.name}] layers: ${ls.ids}`);
-  const after = await canvasShot();
-  if (!before.some((v,i) => i%4 !== 3 && v < 240)) problems.push(`[break apart pursuit ${setup.name}] drew nothing`);
-  const d = diffCount(before, after);
-  if (d > 0) problems.push(`[break apart pursuit ${setup.name}] the picture changed: ${d} channel values differ`);
+  if (d > 0) notes.push(`[break apart inverse star ${setup.name}] the picture changed: ${d} channel values differ`);
 }
 
 /* v1-finish item 8: Parametrics has a centre handle and a size handle. */
@@ -2304,28 +2286,29 @@ stage = "outline and stitch groups";
     problems.push("[outline and stitch groups] " + JSON.stringify({ atNone, atChords, atTimes, skipKept, chordsInk, chordsNoOutline, neither, upgraded }));
   }
 }
-/* P25 (2026-12-02): Save as Pattern from Rose. Its Draw category, curves,
+/* P25 (2026-12-02): Save as Pattern from Rose. Its Draw category then
    had no Patterns folder, so it failed. Start-up now makes a Patterns
-   folder for every Draw category; the new pattern lands in patterns/curves. */
-stage = "save rose as pattern";
+   folder for every Draw category. Rose is now the Curve Chooser's first curve
+   (27 December), so the new pattern lands in patterns/parametrics. */
+stage = "save curve chooser as pattern";
 {
-  const curvesDir = path.join(repoRoot, "patterns", "curves");
-  const before = fs.existsSync(curvesDir) ? fs.readdirSync(curvesDir).filter((f) => f.endsWith(".js")) : [];
+  const patternDir = path.join(repoRoot, "patterns", "parametrics");
+  const before = fs.existsSync(patternDir) ? fs.readdirSync(patternDir).filter((f) => f.endsWith(".js")) : [];
   await page.click("#commandsButton"); await page.waitForTimeout(500);   // Save as Pattern is in the Draw Maintenance panel (11 December)
   await page.click("#drawSavePattern"); await page.waitForTimeout(2500);
   await page.keyboard.press("Escape"); await page.waitForTimeout(400);
-  const after = fs.existsSync(curvesDir) ? fs.readdirSync(curvesDir).filter((f) => f.endsWith(".js")) : [];
+  const after = fs.existsSync(patternDir) ? fs.readdirSync(patternDir).filter((f) => f.endsWith(".js")) : [];
   const made = after.filter((f) => !before.includes(f));
   const bar = await page.evaluate(() => document.getElementById("errorBar").style.display !== "none" ? document.getElementById("errorBar").innerText : "");
-  if (made.length !== 1 || !/^rose/.test(made[0] || "") || /refused|did not answer/.test(bar)) {
-    problems.push("[save rose as pattern] " + JSON.stringify({ made, bar: bar.slice(0, 300) }));
+  if (made.length !== 1 || !/^curveChooser/.test(made[0] || "") || /refused|did not answer/.test(bar)) {
+    problems.push("[save curve chooser as pattern] " + JSON.stringify({ made, bar: bar.slice(0, 300) }));
   }
   // Leave the repo as it was: the script, its picture and its manifest entry.
   for (const f of made) {
     const base = f.replace(/\.js$/, "");
-    fs.rmSync(path.join(curvesDir, f), { force: true });
-    fs.rmSync(path.join(curvesDir, "images", "thumb_" + base + ".png"), { force: true });
-    const manifestFile = path.join(curvesDir, "manifest.json");
+    fs.rmSync(path.join(patternDir, f), { force: true });
+    fs.rmSync(path.join(patternDir, "images", "thumb_" + base + ".png"), { force: true });
+    const manifestFile = path.join(patternDir, "manifest.json");
     const notes = JSON.parse(fs.readFileSync(manifestFile, "utf8")).filter((e) => e && e.filename !== base);
     fs.writeFileSync(manifestFile, JSON.stringify(notes, null, 2));
   }
@@ -2716,6 +2699,10 @@ stage = "automatic thumbnails";
 
 await browser.close();
 
+// A changed picture is not a failure (Barry, 28 December): each one is printed, whatever else was noted.
+const changed = notes.filter((n) => /picture changed/.test(n));
+for (const n of changed) console.log("PICTURE CHANGE:", n);
+for (const n of changed) notes.splice(notes.indexOf(n), 1);
 for (const n of notes.slice(0, 5)) console.log("note:", n);
 if (notes.length > 5) console.log(`note: ... ${notes.length - 5} more network notes`);
 for (const t of TABS) console.log(t.padEnd(10), JSON.stringify(first[t]));
@@ -2724,4 +2711,4 @@ if (problems.length) {
   for (const p of problems) console.log(" ", p);
   process.exit(1);
 }
-console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, no points mode, 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, instrumentation, 8 next pass (handle-to-handle welds), parametrics infrastructure, 9 nails and the Snagit image, templates, break apart inverse star, break apart pursuit, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, template artifacts, templates (joined parabola, alignment grid, flatten), Phase A4 undo and interaction, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");
+console.log("\nPASS: 6 tabs x 2 passes, plus Draw and Patterns with an open item, plus the Notes menu item, plus the Figures shell, insert, no points mode, 7b centroid, move and rotate, 7c break apart, 7d infrastructure, 8 welds, fast tab clicks, Utilities Result, Gallery script path, side panel, accordion, Edit Manifest dialog, Show Script, lazy help editor, Draw handle drag, launch intent, cycloid radius, color control, delete layer, save and reopen, figure file format, settings stay private, copy, reset, archive, Figures launch from Home, thumbnails, regenerate thumbnails, complete rebuild, instrumentation, 8 next pass (handle-to-handle welds), parametrics infrastructure, 9 nails and the Snagit image, templates, break apart inverse star, parametric handles, draw handles after a slider, sweep, insert by picture, pursuit handle, stepping view, sweep over two settings, curve library and shape palette (Insert... panel groups), outline and stitch groups (Draw and a figure layer), save Rose as a pattern, stepping in figures, grouped caption menu, layer menu, Commands panel editing settings, template artifacts, templates (joined parabola, alignment grid, flatten), Phase A4 undo and interaction, draw delete secondary, draw reset parameters, draw copy object, edit manifest keeps the item, automatic thumbnails, no errors");

@@ -24,9 +24,11 @@
 
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { installFixtures } from "./stages/savedFixtures.mjs";
 
 const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 const CONTAINER = '[data-badge-key="file:/figures/aConstainer/weldNotAtPoint.json"]';
+installFixtures();   // the saved figures and template the test opens by name
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 
 try {
@@ -51,6 +53,14 @@ try {
     }, { name, openCount });
     console.log("ok   opened " + name + " via " + selector);
   }
+
+  // Figures lists a saved figure only when its manifest names it: the fixture's entry is added as the manifest is read.
+  await page.route("**/figures/aConstainer/manifest.json", async (route) => {
+    const response = await route.fetch();
+    const entries = await response.json();
+    entries.push({ filename: "enclosedInEllipse", path: "enclosedInEllipse.json", title: "enclosedInEllipse", status: "new" });
+    await route.fulfill({ response, json: entries });
+  });
 
   await page.goto(URL, { waitUntil: "networkidle", timeout: 60000 });
 
@@ -83,7 +93,7 @@ try {
   // 3. Open two, close both unchanged.
   await openFigure(CONTAINER, "weldNotAtPoint", 1);
   await showCategories();
-  await openFigure('[data-key="enclosedInEllipse"]', "enclosedInEllipse", 2);
+  await openFigure('[data-badge-key="file:/figures/aConstainer/enclosedInEllipse.json"]', "enclosedInEllipse", 2);
   await closeSubtab();
   await page.locator("#subtabs button").filter({ hasText: "weldNotAtPoint" }).click();
   await closeSubtab();

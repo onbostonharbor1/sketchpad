@@ -19,7 +19,7 @@ const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 
 // Helpers that are imported by other tests and are not tests themselves.
-const HELPERS = new Set(["scriptList.mjs", "regression", "stages", "stages/figurePickers.mjs", "stages/stageList.mjs"]);
+const HELPERS = new Set(["scriptList.mjs", "regression", "stages", "stages/figurePickers.mjs", "stages/savedFixtures.mjs", "stages/stageList.mjs"]);
 
 // 1. Every .mjs directly under tests/ runs from an npm script, or is a helper.
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
@@ -34,7 +34,7 @@ for (const f of fs.readdirSync(path.join(root, "tests"))) {
 const listText = fs.readFileSync(path.join(root, "tests/stages/stageList.mjs"), "utf8");
 const registered = [...listText.matchAll(/"([^"]+\.mjs)"/g)].map((m) => m[1]);
 for (const f of fs.readdirSync(path.join(root, "tests/stages"))) {
-  if (!f.endsWith(".mjs") || f === "stageList.mjs" || f === "figurePickers.mjs") continue;
+  if (!f.endsWith(".mjs") || f === "stageList.mjs" || f === "figurePickers.mjs" || f === "savedFixtures.mjs") continue;
   check(registered.includes(f), `stage tests/stages/${f} is not in stageList.mjs`);
 }
 for (const f of registered) {

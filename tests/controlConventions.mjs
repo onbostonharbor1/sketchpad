@@ -85,6 +85,18 @@ test("Move X, Move Y, Scale and Rotate are macros, and an object's own range win
   for (const name of ["translateX", "translateY", "scale", "rotate"]) assert.ok(C.macros.includes(name), name);
 });
 // Item 94: every entry of a help area names a control of the same object or script.
+/* topKeys: the names set directly inside an object literal's text, several to a line included: strings and
+   comments are taken out, then whatever is inside a bracket, and what is left before each colon is a name. */
+function topKeys(body) {
+  let text = body.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`/g, '""').replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
+  let inner;
+  do {
+    inner = text;
+    text = text.replace(/\([^()\[\]{}]*\)|\[[^()\[\]{}]*\]|\{[^()\[\]{}]*\}/g, "0");
+  } while (text !== inner);
+  return [...text.matchAll(/(?:^|,)\s*(\w+)\s*:/g)].map((m) => m[1]);
+} // end topKeys
+
 test("every help entry has a control", () => {
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? (e.name === "archive" ? [] : walk(path.join(dir, e.name))) : e.name.endsWith(".js") ? [path.join(dir, e.name)] : []);
@@ -97,7 +109,7 @@ test("every help entry has a control", () => {
     areas++;
     const block = (name) => {
       const found = source.match(new RegExp("^([ \\t]*)" + name + "\\s*:\\s*\\{([\\s\\S]*?)^\\1\\}", "m"));
-      return found ? [...found[2].matchAll(new RegExp("^" + found[1] + "[ \\t]{1,4}(\\w+)\\s*:", "gm"))].map((m) => m[1]) : [];
+      return found ? topKeys(found[2]) : [];
     };
     const controls = block("controls");
     for (const key of block("help")) if (!controls.includes(key)) stray.push(path.relative(root, file) + " " + key);

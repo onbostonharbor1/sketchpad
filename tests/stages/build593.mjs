@@ -169,11 +169,11 @@ export async function run({ page, problems, newFigure }) {
       const rightYs = rect.filter((p) => Math.abs(p.x - 400) < 1e-6).map((p) => p.y).sort((a, b) => a - b);
       const spaced = (xs, step) => xs.every((x, i) => i === 0 || Math.abs(x - xs[i - 1] - step) < 1e-6);
       ts.figure = createEmptyFigure("c"); ts.instances = [];
-      insertLayer(tab, "ellipse");
+      insertLayer(tab, "ellipse", { params: { ...structuredClone(window.drawRegistry.ellipse.params), ratio: 1 } });   // ratio 1: a circle
       const circle = nailsOf(ts).nails;
       const centre = { x: 300, y: 300 };
       const radius = 150;
-      const onCircle = circle.every((p) => Math.abs(Math.hypot(p.x - centre.x, p.y - centre.y) - radius) < 1e-6);
+      const onCircle = circle.every((p) => Math.abs(Math.hypot(p.x - centre.x, p.y - centre.y) - radius) < 1e-3);   // nails lie on a fine polyline (Build 602)
       const angles = circle.map((p) => Math.atan2(p.y - centre.y, p.x - centre.x)).map((a) => (a + 2 * Math.PI) % (2 * Math.PI)).sort((a, b) => a - b);
       const evenly = angles.every((a, i) => i === 0 || Math.abs(a - angles[i - 1] - 2 * Math.PI / circle.length) < 1e-6);
       return { rectCount: rect.length, onPerimeter, topSpaced: topXs.length === 7 && spaced(topXs, 50), rightSpaced: rightYs.length === 7 && spaced(rightYs, 25),
@@ -242,6 +242,8 @@ export async function run({ page, problems, newFigure }) {
     const tickAll = await page.locator("#errorBar button", { hasText: "Tick all" }).count();
     if (tickAll !== 0) say("134: the error bar still has a Tick all button");
     await page.evaluate(() => { for (const box of document.querySelectorAll("#errorBar li input[type=checkbox]")) { if (box.closest("li").textContent.includes("build593 probe")) box.click(); } });
+    // The probe is thrown on purpose: it is not one of the run's problems.
+    for (let i = problems.length - 1; i >= 0; i--) if (problems[i].includes("build593 probe")) problems.splice(i, 1);
   } finally {
     // Remove the test figures.
     await page.evaluate(async () => {
