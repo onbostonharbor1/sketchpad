@@ -41,6 +41,7 @@
      centreOfPoints(pts)        the mean of the points
      movedCorner(points, seen)  the index of the point that was dragged, or -1
      pointAlong(points, upTo, want)  the point a distance along the path
+     pulledToward(pts, centre, strength, radius)  each point moved toward the centre by an amount that falls to nothing at the radius (a gravity well)
      runLengths(points)         the distance along the path to each point
      reversed(pts)              the same points, last first
      rotated(pts, c, deg)       turned about c by deg degrees
@@ -502,6 +503,29 @@ export function biased(pts, bias = 0, closed = true, count = pts.length) {
   }
   return placed;
 } // end biased
+
+
+/* pulledToward: a gravity well. Each point within radius of the centre moves toward it by the share
+   strength * (1 - d / radius)^2 of its distance d from the centre: strong near the centre, fading to
+   nothing at the radius, and a strength of 1 or less never carries a point past the centre. Points at or
+   beyond the radius stay where they are. Negative strength pushes away (a hill). What a point does depends
+   only on where it is, and not on where it sits in the list, so two layers' points at the same place move
+   identically and welded points stay welded after a reshape (the position-based property in Home > Notes).
+
+   The idea follows the Gravity Well perturbation in ToledoEM's "Flow Field Art Creator"
+   (https://github.com/ToledoEM/field_generation), which bends a field about a point. Only a description of it
+   was read; none of its code is used. The falloff and the code here are mine. */
+export function pulledToward(pts, centre, strength = 0.5, radius = 100) {
+  if (!(radius > 0) || !strength) return pts.map((p) => moved(p, p.x, p.y));
+  return pts.map((p) => {
+    const dx = centre.x - p.x;
+    const dy = centre.y - p.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance >= radius || distance === 0) return moved(p, p.x, p.y);
+    const share = strength * (1 - distance / radius) * (1 - distance / radius);
+    return moved(p, p.x + dx * share, p.y + dy * share);
+  });
+} // end pulledToward
 
 
 /* spacedAtLeast: keep a point only if it is at least minDist from every point already kept, going through the array

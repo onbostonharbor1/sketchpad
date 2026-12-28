@@ -132,5 +132,17 @@
     "path": "differentialGrowthNails.js",
     "title": "Differential Growth (nails)",
     "status": "new"
+  },
+  {
+    "filename": "flowField",
+    "path": "flowField.js",
+    "title": "Flow Field (lines)",
+    "status": "new"
+  },
+  {
+    "filename": "flowFieldStitch",
+    "path": "flowFieldStitch.js",
+    "title": "Flow Field (string between lines)",
+    "status": "new"
   }
 ]

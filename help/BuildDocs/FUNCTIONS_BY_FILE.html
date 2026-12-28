@@ -333,43 +333,44 @@
 </ul>
 <h2>draw/shapers.js</h2>
 <ul>
-<li><code>moved</code> (line 65): a copy of point p at (x, y).</li>
-<li><code>movedCorner</code> (line 72): the index of the first point that is not where it was in seen, or -1 if none moved.</li>
-<li><code>centreOfPoints</code> (line 78): the mean of the points; (0, 0) for none.</li>
-<li><code>runLengths</code> (line 86): { upTo, total }: upTo[i] is the distance along the path from the first point to point i, total the whole length, 1 for a path of no length.</li>
-<li><code>pointAlong</code> (line 97): the point the distance want along the path, upTo being runLengths' distances.</li>
-<li><code>linePoints</code> (line 113): steps+1 points evenly spaced from a to b, both ends included.</li>
-<li><code>arcPoints</code> (line 126): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).</li>
-<li><code>reversed</code> (line 138): the same points in the opposite order.</li>
-<li><code>part</code> (line 146): the points from index `from` up to, but not including, index `to`.</li>
-<li><code>everyNth</code> (line 152): every nth point, beginning at index `start`.</li>
-<li><code>rotateStart</code> (line 162): treat the points as a closed loop and start it at index k.</li>
-<li><code>translated</code> (line 171): every point moved by dx, dy.</li>
-<li><code>rotated</code> (line 177): every point turned about centre c by deg degrees.</li>
-<li><code>turnedAboutMiddle</code> (line 186): the points turned by deg degrees about their mean (a Line's ends about its middle).</li>
-<li><code>scaled</code> (line 192): every point moved toward or away from centre c by factor k.</li>
-<li><code>mirrored</code> (line 199): every point reflected across the line through a and b.</li>
-<li><code>fourierTerms</code> (line 217): the harmonics of a closed loop of points, by the discrete Fourier transform.</li>
-<li><code>fourierFiltered</code> (line 244): the loop rebuilt from only the harmonics with from &lt;= |f| &lt;= to.</li>
-<li><code>fourierSmoothed</code> (line 269): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.</li>
-<li><code>resampled</code> (line 277): n points spaced evenly by distance along the path the points make (corner to corner, not closed).</li>
-<li><code>simplified</code> (line 290): drop points that change nothing.</li>
-<li><code>markFarthest</code> (line 302): the working part of simplified.</li>
-<li><code>distanceToLine</code> (line 318): how far p is from the line through a and b (from a itself if a and b are the same point).</li>
-<li><code>isInside</code> (line 328): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...</li>
-<li><code>inside</code> (line 342): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</li>
-<li><code>outside</code> (line 348): only the points outside the shape (a hole left in a pattern).</li>
-<li><code>makeRandom</code> (line 355): a small seeded random number generator (mulberry32).</li>
-<li><code>pathTangent</code> (line 370): the unit direction the path is heading at point i, found from the points either side of it.</li>
-<li><code>wavedRadial</code> (line 385): push each point toward or away from the centre c by a sine wave of its place in the array.</li>
-<li><code>wavedAlong</code> (line 400): slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</li>
-<li><code>smoothNoised</code> (line 412): push each point sideways (at right angles to the path) by a smooth wander.</li>
-<li><code>wobbled</code> (line 434): move each point across the path by an amount that varies smoothly along it, so neighbouring points move together and the shape stays one wobbly figure.</li>
-<li><code>bellSpread</code> (line 454): the next random number from a bell curve (Gaussian, by the Box-Muller method) scaled so that three standard deviations are 1, and kept between -1 and 1.</li>
-<li><code>jittered</code> (line 471): move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</li>
-<li><code>biased</code> (line 493): the Spacing bias.</li>
-<li><code>spacedAtLeast</code> (line 511): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
-<li><code>closePairs</code> (line 523): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
+<li><code>moved</code> (line 66): a copy of point p at (x, y).</li>
+<li><code>movedCorner</code> (line 73): the index of the first point that is not where it was in seen, or -1 if none moved.</li>
+<li><code>centreOfPoints</code> (line 79): the mean of the points; (0, 0) for none.</li>
+<li><code>runLengths</code> (line 87): { upTo, total }: upTo[i] is the distance along the path from the first point to point i, total the whole length, 1 for a path of no length.</li>
+<li><code>pointAlong</code> (line 98): the point the distance want along the path, upTo being runLengths' distances.</li>
+<li><code>linePoints</code> (line 114): steps+1 points evenly spaced from a to b, both ends included.</li>
+<li><code>arcPoints</code> (line 127): n+1 points along a circular arc about centre c, radius r, from fromDeg to toDeg (degrees, clockwise on the canvas because y points down).</li>
+<li><code>reversed</code> (line 139): the same points in the opposite order.</li>
+<li><code>part</code> (line 147): the points from index `from` up to, but not including, index `to`.</li>
+<li><code>everyNth</code> (line 153): every nth point, beginning at index `start`.</li>
+<li><code>rotateStart</code> (line 163): treat the points as a closed loop and start it at index k.</li>
+<li><code>translated</code> (line 172): every point moved by dx, dy.</li>
+<li><code>rotated</code> (line 178): every point turned about centre c by deg degrees.</li>
+<li><code>turnedAboutMiddle</code> (line 187): the points turned by deg degrees about their mean (a Line's ends about its middle).</li>
+<li><code>scaled</code> (line 193): every point moved toward or away from centre c by factor k.</li>
+<li><code>mirrored</code> (line 200): every point reflected across the line through a and b.</li>
+<li><code>fourierTerms</code> (line 218): the harmonics of a closed loop of points, by the discrete Fourier transform.</li>
+<li><code>fourierFiltered</code> (line 245): the loop rebuilt from only the harmonics with from &lt;= |f| &lt;= to.</li>
+<li><code>fourierSmoothed</code> (line 270): the same loop of points with only its lowest `keep` harmonics, so sharp corners and small wiggles go and the broad shape stays.</li>
+<li><code>resampled</code> (line 278): n points spaced evenly by distance along the path the points make (corner to corner, not closed).</li>
+<li><code>simplified</code> (line 291): drop points that change nothing.</li>
+<li><code>markFarthest</code> (line 303): the working part of simplified.</li>
+<li><code>distanceToLine</code> (line 319): how far p is from the line through a and b (from a itself if a and b are the same point).</li>
+<li><code>isInside</code> (line 329): is point p inside the closed shape whose corners are given in order? (The even-odd rule: count how many edges a line from p to the right crosses; odd means i...</li>
+<li><code>inside</code> (line 343): only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</li>
+<li><code>outside</code> (line 349): only the points outside the shape (a hole left in a pattern).</li>
+<li><code>makeRandom</code> (line 356): a small seeded random number generator (mulberry32).</li>
+<li><code>pathTangent</code> (line 371): the unit direction the path is heading at point i, found from the points either side of it.</li>
+<li><code>wavedRadial</code> (line 386): push each point toward or away from the centre c by a sine wave of its place in the array.</li>
+<li><code>wavedAlong</code> (line 401): slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</li>
+<li><code>smoothNoised</code> (line 413): push each point sideways (at right angles to the path) by a smooth wander.</li>
+<li><code>wobbled</code> (line 435): move each point across the path by an amount that varies smoothly along it, so neighbouring points move together and the shape stays one wobbly figure.</li>
+<li><code>bellSpread</code> (line 455): the next random number from a bell curve (Gaussian, by the Box-Muller method) scaled so that three standard deviations are 1, and kept between -1 and 1.</li>
+<li><code>jittered</code> (line 472): move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</li>
+<li><code>biased</code> (line 494): the Spacing bias.</li>
+<li><code>pulledToward</code> (line 518): a gravity well.</li>
+<li><code>spacedAtLeast</code> (line 535): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
+<li><code>closePairs</code> (line 547): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
 </ul>
 <h2>draw/voronoiCells.js</h2>
 <ul>

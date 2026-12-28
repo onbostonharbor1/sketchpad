@@ -291,6 +291,35 @@ test("jittered bell: uniform is the default, a bell curve keeps most points near
   assert.ok(Math.max(...bell.map((p, i) => Math.abs(p.x - A[i].x))) > 2, "an occasional point still strays");
   S.jittered(A, 3, "smooth", 5, true, 4, "bell").forEach((p, i) => assert.ok(Math.abs(Math.hypot(p.x, p.y) - 100) <= 3 + 1e-6));
 });
+test("pulledToward: a point moves toward the centre, more when nearer, and not at or past the radius", () => {
+  const out = S.pulledToward([P(10, 0), P(50, 0), P(100, 0), P(150, 0)], P(0, 0), 0.5, 100);
+  assert.ok(out[0].x < 10 && out[0].x > 0);
+  assert.ok(out[1].x < 50 && out[1].x > 0);
+  assert.ok(10 - out[0].x > 0 && (10 - out[0].x) / 10 > (50 - out[1].x) / 50);
+  assert.equal(out[2].x, 100);
+  assert.equal(out[3].x, 150);
+});
+
+test("pulledToward: a strength of 1 does not carry a point past the centre; negative pushes away; 0 changes nothing", () => {
+  assert.ok(S.pulledToward([P(1, 0)], P(0, 0), 1, 100)[0].x >= 0);
+  assert.ok(S.pulledToward([P(10, 0)], P(0, 0), -0.5, 100)[0].x > 10);
+  assert.deepEqual(S.pulledToward([P(10, 5)], P(0, 0), 0, 100), [P(10, 5)]);
+});
+
+test("pulledToward: depends only on where a point is: the same place in two lists moves the same way; z rides along", () => {
+  const a = S.pulledToward([P(3, 4), P(30, 40)], P(20, 20), 0.6, 80);
+  const b = S.pulledToward([P(30, 40), P(9, 9), P(3, 4)], P(20, 20), 0.6, 80);
+  assert.deepEqual(a[0], b[2]);
+  assert.deepEqual(a[1], b[0]);
+  assert.equal(S.pulledToward([P(3, 4, 7)], P(20, 20), 0.6, 80)[0].z, 7);
+});
+
+test("pulledToward: the input is not changed", () => {
+  const pts = [P(3, 4)];
+  S.pulledToward(pts, P(20, 20), 0.6, 80);
+  assert.deepEqual(pts, [P(3, 4)]);
+});
+
 test("biased: 0 gives the points unchanged; a bias moves them along the path, not off it", () => {
   const A = ring(60, 100);
   assert.deepEqual(S.biased(A, 0, true), A);
