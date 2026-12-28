@@ -134,6 +134,12 @@
     "status": "new"
   },
   {
+    "filename": "branchingGrowth",
+    "path": "branchingGrowth.js",
+    "title": "Branching Growth",
+    "status": "new"
+  },
+  {
     "filename": "flowField",
     "path": "flowField.js",
     "title": "Flow Field (lines)",

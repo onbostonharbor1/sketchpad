@@ -8,6 +8,13 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>2026-12-27 · v1.1 · Build 625</h2>
+<ul>
+<li>Item 197: <code>gallery/Scripts/Generative/branchingGrowthEngine.js</code>, a shared helper: <code>growBranches(seeds, settings)</code> grows a tree of circles. Each round a random live node tries to add a child just outside its edge, turned by Wobble and smaller by Shrink; with the Branch chance the child leaves to the side, 90 degrees give or take Branch spread. A child that would overlap another circle (a spatial hash finds the neighbours) or leave the canvas is refused, a refusal counts against the parent, and a parent with Max tries refusals stops; a child under Min radius is never made. It returns the nodes (each knows its parent) and the paths, each edge in exactly one path. <code>branchingCached</code> keeps the last result for the same inputs. The rules are those shown to Barry before the build. Deterministic; the header credits Anders Hoff's hyphae description (read only, no code used).</li>
+<li>Item 198: <code>gallery/Scripts/Generative/branchingGrowth.js</code>: the seeds are draggable red handles (Starts sets how many); Marks chooses lines, branch tips as nails, or points at Nail spacing along every branch as nails.</li>
+<li><code>npm run test:branching</code> (12 tests: determinism, no overlapping circles, on the canvas, the tree, Min radius, every edge in one path, odd settings, the cache), added to <code>test:all</code>. A gallery script, not promoted; its regression approval does not exist yet.</li>
+</ul>
+
 <h2>2026-12-27 · v1.1 · Build 624</h2>
 <ul>
 <li>Item 203: <code>docs/PARAMETRICS.html</code> rewritten to the state after Build 623: what exists (the curve library with Even spacing, the Curve Chooser, the Vary tab and its order, intersections, crossings, magic point names, curve points, the old Parametrics object), a status for each of Barry's aims, his recorded answers unchanged, and where the 20 December page and the code disagree.</li>
