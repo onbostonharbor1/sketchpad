@@ -36,7 +36,7 @@
    project was read; none of its code is used. The rules above (the wobble, the side-branch chance, the failed-try count, the
    paths) are written here independently, and they are this project's reading of the description, not a copy of his.
    ============================================================ */
-import { makeRandom } from "../../../draw/shapers.js";
+import { makeRandom } from "../../../../draw/shapers.js";
 
 const DEGREES = Math.PI / 180;
 

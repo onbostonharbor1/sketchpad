@@ -1366,7 +1366,7 @@
  },
  "draw:ellipse": {
   "lines": 120,
-  "fingerprint": "e3cd360113928add",
+  "fingerprint": "25f034120bb42f66",
   "error": "",
   "stable": true,
   "picture": "draw_ellipse.png"

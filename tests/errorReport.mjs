@@ -206,19 +206,22 @@ try {
   check(JSON.stringify(pure) === JSON.stringify(["A: two/2", "A: three/1"]), "openErrors: ticked errors leave, repeats count, a later report reopens (" + pure.join(", ") + ")");
   await page.evaluate(() => { setTimeout(() => { throw new Error("regression probe tick"); }, 0); });
   await page.waitForTimeout(500);
-  await page.locator("#errorBar li", { hasText: "regression probe tick" }).locator("input[type=checkbox]").check();
+  await page.locator("#errorBar li", { hasText: "regression probe tick" }).locator("input[type=checkbox]").click();
   await page.waitForTimeout(600);
   check(!(await barText()).includes("regression probe tick"), "Tick removes the error from the bar");
   check(newLogText().includes("Acknowledged: Uncaught error: regression probe tick"), "and writes Acknowledged to the log");
   // An error still open from before shows in the bar after a reload, and ticking it there acknowledges it.
+  // It is raised here, last, because the bar shows only the newest few of the open errors and the earlier sections leave several.
+  await page.evaluate(() => { setTimeout(() => { throw new Error("regression probe earlier"); }, 0); });
+  for (let i = 0; i < 50 && !newLogText().includes("regression probe earlier"); i++) await page.waitForTimeout(100);
   await load();
   await page.waitForTimeout(1500);
-  const olderRow = page.locator("#errorBar li", { hasText: "regression probe one" }).first();
+  const olderRow = page.locator("#errorBar li", { hasText: "regression probe earlier" }).first();
   check(await olderRow.count() > 0, "after a reload the bar lists an earlier open error");
-  await olderRow.locator("input[type=checkbox]").check();
+  await olderRow.locator("input[type=checkbox]").click();
   await page.waitForTimeout(1200);
-  check(!(await barText()).includes("regression probe one"), "ticking it removes it from the bar");
-  check(newLogText().includes("Acknowledged: Uncaught error: regression probe one"), "and writes Acknowledged to the log");
+  check(!(await barText()).includes("regression probe earlier"), "ticking it removes it from the bar");
+  check(newLogText().includes("Acknowledged: Uncaught error: regression probe earlier"), "and writes Acknowledged to the log");
 
   if (!process.argv.includes("--diagnostics-only")) {
   console.log("9. Home > To Do");
@@ -266,8 +269,9 @@ try {
   await page.locator("#subtabs button", { hasText: "Notes" }).click();
   await page.waitForTimeout(800);
   const notes = await page.evaluate(() => document.getElementById("homeNotesText")?.textContent || "");
-  check(notes.includes("Notes and to-do"), "Home > Notes shows help/Notes/notes.html");
-  check(await page.evaluate(() => !!document.querySelector("#homeNotesText h2")), "the notes are shown formatted (a real heading)");
+  const notesHeading = fs.readFileSync(path.join(ROOT, "help", "Notes", "notes.html"), "utf8").match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1] || "Notes";   // Barry's own page: its content changes, so go by its first heading
+  check(notes.includes(notesHeading), "Home > Notes shows help/Notes/notes.html");
+  check(await page.evaluate(() => !!document.querySelector("#homeNotesText h1, #homeNotesText h2")), "the notes are shown formatted (a real heading)");
   {
     // Edit opens the help editor with the notes; Save writes the file; closing
     // the overlay shows the saved text on the tab. The file is put back after.
@@ -276,7 +280,7 @@ try {
     try {
       await page.locator("#text button", { hasText: "Edit" }).click();
       await page.waitForFunction(() => window.tinymce && window.tinymce.activeEditor && window.tinymce.activeEditor.initialized, null, { timeout: 30000 });
-      check(await page.evaluate(() => window.tinymce.activeEditor.getContent().includes("To do")), "Edit opens the help editor with the notes in it");
+      check(await page.evaluate((heading) => window.tinymce.activeEditor.getContent().includes(heading), notesHeading), "Edit opens the help editor with the notes in it");
       await page.evaluate(() => window.tinymce.activeEditor.setContent("<h1>Notes and to-do</h1><p>omega note</p>"));
       await page.click("#helpSaveButton");
       await page.waitForTimeout(1500);

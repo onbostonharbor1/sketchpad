@@ -1,5 +1,24 @@
 # To Do
 
+## Changes to check: 27 December
+
+- [ ] **Weld on a spoke tip resizes the object**: The object's radius changes to meet the weld; a weld that would pull another weld apart is refused with a note; welds are found about 20 px around the click. (B604)
+- [ ] **Spokes weld starts then tips; no crash on a rim nail**: The starts weld first, then the tips, and one Undo takes both back. The rim weld gives no red error. (B606)
+- [ ] **Centroid drop welds; disc over the centroid; cursors**: A dashed ring shows the handle it would weld to; on release the two sit together and weld. The weld disc shows over the diamond. The cursor is a resize arrow over corners and side squares and a hand over a handle or point. (B607)
+- [ ] **Layers welded at two spots move together; Alt-drag a weld**: The other layer takes the same move and the welds stay. A layer with one shared spot, a locked layer and a template layer are left alone. The Alt-drag slides the weld with no crash. (B608, B609)
+- [ ] **Home Scrapbook subtab**: Scrapbook lists the ticked items in frames by status; Categories lists the rest. The eight old favorites are in Scrapbook. An open error puts a red dot on the subtab holding the item, and each view has its own Errors frame. (B605)
+- [ ] **Even spacing on library curves**: At 0 the points are as before, bunched at the cusps; at 1 they are evenly spaced along the curve. (B610)
+- [ ] **Vary tab: Spacing bias, Jitter, Jitter mode, seed and spread**: The ranges are small (Jitter 0 to 4, Spacing bias -0.1 to 0.2): the change is sensed more than seen. Shake is gone. At 0 every curve draws as before. Bell leaves most points near home and sends a few further. (B611, B614)
+- [ ] **Curve Chooser**: Only the chosen curve's settings show. The single-curve objects still work. (B612)
+- [ ] **Harmonographs**: The first two carry their real titles and draw as before; the third has two pendulums on each axis with decay. (B617, B618)
+- [ ] **Voronoi V2 handles and nine Turtletoy scripts**: A dragged site redraws its cells at once; changing Seed lays the handles out again. Each turtletoy script draws and its header names the author, address and licence. (B619)
+- [ ] **Differential growth and flow field scripts**: Each draws a loop or flow lines and reruns after a drag. No two lines cross in the growth scripts. Nail spacing above 0 gives evenly spaced nails. (B620, B621)
+- [ ] **Mesh scripts**: The mesh redraws at each drag; differentialMesh grows from a small grid or a loop without tangling. (B622)
+- [ ] **Sand Spline and Convex Hull**: Sand Spline scatters dots about a curve. The hull and its strings follow each drag. (B623)
+- [ ] **Branching Growth**: A tree of circles grows from each seed without overlaps and stays on the canvas; Marks changes what is drawn. (B625)
+- [ ] **Helper files out of the Generative list**: No engine or helper file (repulsion, verlet, meshes and the Engine files) appears; they live in the lib folder. No error says a module has no runPattern(). (B626)
+- [ ] **Docs brought up to date**: Parametrics matches the code after Build 623; Gallery Scripts covers the scripts with their attribution; the tutorials name Even spacing, the Vary tab and the Curve Chooser. (B624)
+
 ## Changes to check: 25 December cleanup
 
 

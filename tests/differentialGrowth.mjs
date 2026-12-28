@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const folder = path.join(root, "gallery/Scripts/Generative");
+const folder = path.join(root, "gallery/Scripts/Generative/lib");
 const R = await import(pathToFileURL(path.join(folder, "repulsion.js")).href);
 const G = await import(pathToFileURL(path.join(folder, "differentialGrowthEngine.js")).href);
 

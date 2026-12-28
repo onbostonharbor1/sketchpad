@@ -17,8 +17,8 @@
    ============================================================ */
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, displayPoint } from "/draw/drawUtilities.js";
-import { gridMesh, loopMesh, edgesOf } from "./meshes.js";
-import { growthCached } from "./differentialMeshEngine.js";
+import { gridMesh, loopMesh, edgesOf } from "./lib/meshes.js";
+import { growthCached } from "./lib/differentialMeshEngine.js";
 
 
 /* numbers: the settings as numbers. */

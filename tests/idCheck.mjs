@@ -11,6 +11,9 @@ import path from "node:path";
 const root = process.cwd();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+// The Help browser is its own page, help/browser.html, with its own script ui/helpBrowser.js; its ids are that page's, not index.html's.
+const helpBrowserHtml = fs.readFileSync(path.join(root, "help", "browser.html"), "utf8");
+for (const m of helpBrowserHtml.matchAll(/\bid="([^"]+)"/g)) htmlIds.add(m[1]);
 
 // Ids that code creates. Keep in step with "Built by code" in index.html.
 const builtByCode = new Set([

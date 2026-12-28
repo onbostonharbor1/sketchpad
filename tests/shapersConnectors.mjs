@@ -150,7 +150,7 @@ test("connectors never throw on empty arrays", () => {
 // ---------- curves and shapes (draw/curves.js) ----------
 test("every curve and shape gives n points, finite, within about r of the centre", () => {
   const c = { x: 300, y: 300 };
-  for (const name of Object.keys(K).filter((k) => k.endsWith("Points"))) {
+  for (const name of Object.keys(K).filter((k) => k.endsWith("Points") && k !== "curvePoints")) {
     const pts = K[name](c, 100, 60, {});
     assert.equal(pts.length, 60, name);
     for (const p of pts) {

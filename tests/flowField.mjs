@@ -1,6 +1,6 @@
 /* tests/flowField.mjs
    ============================================================
-   Tests for gallery/Scripts/Generative/flowFieldEngine.js (Node only, no browser)
+   Tests for gallery/Scripts/Generative/lib/flowFieldEngine.js (Node only, no browser)
    ============================================================
    Determinism, the edge, the minimum spacing, the fields and the perturbations.
    Run: npm run test:flow
@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const F = await import(pathToFileURL(path.join(root, "gallery/Scripts/Generative/flowFieldEngine.js")).href);
+const F = await import(pathToFileURL(path.join(root, "gallery/Scripts/Generative/lib/flowFieldEngine.js")).href);
 
 let passed = 0;
 function test(name, fn) {

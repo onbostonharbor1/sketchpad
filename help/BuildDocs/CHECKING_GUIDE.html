@@ -8,66 +8,75 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 602. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 626. The checks below are the builds of 27 December (Builds 604 to 626); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
+<h2>Changes to check: 27 December</h2>
+<h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
+<p><strong>Do:</strong> Figures: insert an Inner Star and a second layer. Right-click a spoke tip and a point of the other layer to weld them, with another weld partway along the same spoke. Repeat on a Circular Parabola. Right-click two tips a few pixels apart.</p>
+<p><strong>See:</strong> The object&#x27;s radius changes to meet the weld; a weld that would pull another weld apart is refused with a note; welds are found about 20 px around the click. (Not run.)</p>
+<p><strong>Code:</strong> <code>ui/figures/figureWeldMove.js</code>, <code>ui/figures/figurePointer.js</code>.</p>
+<h3 id="B606">B606. Spokes weld starts then tips; no crash on a rim nail</h3>
+<p><strong>Do:</strong> Figures: right-click a weld at the tips of two spokes of one generator (parallel lines, same direction). Weld a nail on the rim of a Circular Parabola. Undo once.</p>
+<p><strong>See:</strong> The starts weld first, then the tips, and one Undo takes both back. The rim weld gives no red error. (Not run.)</p>
+<p><strong>Code:</strong> <code>ui/figures/figureWeldMove.js</code>, <code>ui/figures/figureWelds.js</code>.</p>
+<h3 id="B607">B607. Centroid drop welds; disc over the centroid; cursors</h3>
+<p><strong>Do:</strong> Figures: drag a layer by its centroid diamond until one of its handles is near another layer&#x27;s handle, and let go. Weld something at the centroid. Move the pointer over box corners, side squares, handles and green points.</p>
+<p><strong>See:</strong> A dashed ring shows the handle it would weld to; on release the two sit together and weld. The weld disc shows over the diamond. The cursor is a resize arrow over corners and side squares and a hand over a handle or point. (Not run.)</p>
+<p><strong>Code:</strong> <code>ui/figures/figureCentroid.js</code>, <code>ui/figures/figureWelds.js</code>, <code>ui/figures/figurePointer.js</code>.</p>
+<h3 id="B608-B609">B608, B609. Layers welded at two spots move together; Alt-drag a weld</h3>
+<p><strong>Do:</strong> Figures: weld two layers at two separate spots. Move, turn and resize one by its rotation handle, centroid, box corner and the Move, Scale and Rotate sliders. Alt-drag a weld along its line.</p>
+<p><strong>See:</strong> The other layer takes the same move and the welds stay. A layer with one shared spot, a locked layer and a template layer are left alone. The Alt-drag slides the weld with no crash. (Not run.)</p>
+<p><strong>Code:</strong> <code>ui/figures/figureRigidCarry.js</code>, <code>ui/figures/figureWeldMove.js</code>.</p>
+<h3 id="B605">B605. Home Scrapbook subtab</h3>
+<p><strong>Do:</strong> Home: open Scrapbook beside Categories. In Edit Manifest on an item, tick and untick Scrapbook. Cause an error on an item in each view.</p>
+<p><strong>See:</strong> Scrapbook lists the ticked items in frames by status; Categories lists the rest. The eight old favorites are in Scrapbook. An open error puts a red dot on the subtab holding the item, and each view has its own Errors frame. (Not run.)</p>
+<p><strong>Code:</strong> <code>ui/openErrors.js</code>, <code>ui/home/homeManifest.js</code>, <code>node/manifestRequests.mjs</code>.</p>
+<h3 id="B610">B610. Even spacing on library curves</h3>
+<p><strong>Do:</strong> Draw &gt; Curves: open an Astroid. Move Even spacing from 0 to 1 in the Shape tab. Try the rose, Lissajous, cardioid and spiral.</p>
+<p><strong>See:</strong> At 0 the points are as before, bunched at the cusps; at 1 they are evenly spaced along the curve. (Not run.)</p>
+<p><strong>Code:</strong> <code>draw/curves.js</code>, <code>draw/factory.js</code>.</p>
+<h3 id="B611-B614">B611, B614. Vary tab: Spacing bias, Jitter, Jitter mode, seed and spread</h3>
+<p><strong>Do:</strong> Draw: open a curve, the Ellipse and the Polygon. In the Vary tab use Spacing bias, Jitter, Jitter mode (xy, tangent, radial, smooth), Jitter seed and Jitter spread (uniform, bell).</p>
+<p><strong>See:</strong> The ranges are small (Jitter 0 to 4, Spacing bias -0.1 to 0.2): the change is sensed more than seen. Shake is gone. At 0 every curve draws as before. Bell leaves most points near home and sends a few further. (Not run.)</p>
+<p><strong>Code:</strong> <code>draw/shapers.js</code>, <code>draw/ringShared.js</code>, <code>ui/controls/builders/conventions.js</code>.</p>
+<h3 id="B612">B612. Curve Chooser</h3>
+<p><strong>Do:</strong> Draw &gt; Curves: open Curve Chooser and pick each curve in its Curve control.</p>
+<p><strong>See:</strong> Only the chosen curve&#x27;s settings show. The single-curve objects still work. (Not run.)</p>
+<p><strong>Code:</strong> <code>drawRegistry/curves/curveChooser.js</code>, <code>draw/curves.js</code>.</p>
+<h3 id="B617-B618">B617, B618. Harmonographs</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Envelopes: open Harmonograph Sandbox, Rotary Harmonograph and Four-Pendulum Harmonograph.</p>
+<p><strong>See:</strong> The first two carry their real titles and draw as before; the third has two pendulums on each axis with decay. (Not run.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Envelopes/harmonograph.js</code>, <code>gallery/Scripts/Envelopes/fourPendulumHarmonograph.js</code>.</p>
+<h3 id="B619">B619. Voronoi V2 handles and nine Turtletoy scripts</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open voronoiV2 and drag a site; change Sites and Seed. Open the nine turtletoy scripts.</p>
+<p><strong>See:</strong> A dragged site redraws its cells at once; changing Seed lays the handles out again. Each turtletoy script draws and its header names the author, address and licence. (Not run.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Generative/voronoiV2.js</code>, <code>gallery/Scripts/Generative/turtletoyFlock.js</code>.</p>
+<h3 id="B620-B621">B620, B621. Differential growth and flow field scripts</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open differentialGrowth, differentialGrowthStitch, differentialGrowthNails, flowField and flowFieldStitch. Drag a Corners handle; change Seed and Nail spacing.</p>
+<p><strong>See:</strong> Each draws a loop or flow lines and reruns after a drag. No two lines cross in the growth scripts. Nail spacing above 0 gives evenly spaced nails. (Not run.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Generative/differentialGrowth.js</code>, <code>gallery/Scripts/Generative/flowField.js</code>.</p>
+<h3 id="B622">B622. Mesh scripts</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open meshSketch and differentialMesh. Drag mesh handles; change the mesh type.</p>
+<p><strong>See:</strong> The mesh redraws at each drag; differentialMesh grows from a small grid or a loop without tangling. (Not run.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Generative/meshSketch.js</code>, <code>gallery/Scripts/Generative/differentialMesh.js</code>.</p>
+<h3 id="B623">B623. Sand Spline and Convex Hull</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open sandSpline and convexHull. Drag a hull handle.</p>
+<p><strong>See:</strong> Sand Spline scatters dots about a curve. The hull and its strings follow each drag. (Not run.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Generative/sandSpline.js</code>, <code>gallery/Scripts/Generative/convexHull.js</code>.</p>
+<h3 id="B625">B625. Branching Growth</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open branchingGrowth. Drag a seed; change Starts, Marks (lines, tips, spaced), Wobble, Branch chance and Max nodes.</p>
+<p><strong>See:</strong> A tree of circles grows from each seed without overlaps and stays on the canvas; Marks changes what is drawn. (Not run.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Generative/branchingGrowth.js</code>.</p>
+<h3 id="B626">B626. Helper files out of the Generative list</h3>
+<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: look through the list, then open every script. Also open Home &gt; Results.</p>
+<p><strong>See:</strong> No engine or helper file (repulsion, verlet, meshes and the Engine files) appears; they live in the lib folder. No error says a module has no runPattern(). (Not run.)</p>
+<p><strong>Code:</strong> <code>gallery/Scripts/Generative/lib/repulsion.js</code>, <code>node/libraryIndex.mjs</code>.</p>
+<h3 id="B624">B624. Docs brought up to date</h3>
+<p><strong>Do:</strong> Home &gt; Help &gt; Build Documents: open Parametrics and Gallery Scripts. Open Tutorials 24 and 26.</p>
+<p><strong>See:</strong> Parametrics matches the code after Build 623; Gallery Scripts covers the scripts with their attribution; the tutorials name Even spacing, the Vary tab and the Curve Chooser. (Not run.)</p>
+<p><strong>Code:</strong> <code>docs/PARAMETRICS.html</code>, <code>docs/GALLERY_SCRIPTS.html</code>, <code>help/Tutorials/24_Variation_and_spacing.html</code>, <code>help/Tutorials/26_Parametrics.html</code>.</p>
 <h2>Changes to check: 25 December cleanup</h2>
-<h3 id="W108">W108. Patterns menu</h3>
-<p><strong>Do:</strong> Patterns: open a pattern and open the caption menu.</p>
-<p><strong>See:</strong> Edit Manifest and Archive are there; Create Thumbnail is not. (Not run.)</p>
-<p><strong>Code:</strong> <code>ui/patterns/patternsCommands.js</code>, <code>ui/menuCmds.js</code>.</p>
-<h3 id="W109-W111">W109, W111. Draw without Save as PNG, Undo and Redo</h3>
-<p><strong>Do:</strong> Draw: open an object. Look at the Commands panel, the keys under it and the caption menu. Drag a handle, move a slider and use Reset Parameters.</p>
-<p><strong>See:</strong> No Save as PNG, no Undo or Redo key, no Undo or Redo in the menu. Each change puts the star on the subtab. (Not run.)</p>
-<p><strong>Code:</strong> <code>ui/draw/drawCommands.js</code>, <code>ui/draw/drawActions.js</code>, <code>ui/draw/drawRunner.js</code>.</p>
-<h3 id="W110">W110. Open in VS Code</h3>
-<p><strong>Do:</strong> Draw: open an object, open the caption menu, choose Open in VS Code.</p>
-<p><strong>See:</strong> VS Code opens the object's file under <code>drawRegistry/</code>. No tab has Show Script now. (The menu item was seen; the editor opening: not run.)</p>
-<p><strong>Code:</strong> <code>ui/menuCmds.js</code> (<code>makeOpenInVsCodeItem</code>), <code>ui/draw/drawCommands.js</code>.</p>
-<h3 id="W112">W112. Category lists: filter box and Recent</h3>
-<p><strong>Do:</strong> Open Draw, Figures (Categories) and Gallery.</p>
-<p><strong>See:</strong> A filter box above the cards (type to narrow, × or Escape clears it). A plain Recent heading with up to six thumbnails at the left under Commands, for Home, Draw, Figures (Categories only) and Gallery scripts. No cat icon on Figures cards. (Build 596; Draw, Gallery and Home were checked by script; Figures: not run.)</p>
-<p><strong>Code:</strong> <code>ui/categories.js</code>, <code>css/categories.css</code>.</p>
-<h3 id="W113">W113. Reset Parameters on script tabs</h3>
-<p><strong>Do:</strong> Gallery: run Curve Stitch &gt; manyRowsColumns. Change Rows, drag a point, open the ⋯ menu beside the title and choose Reset Parameters, then press Undo.</p>
-<p><strong>See:</strong> The settings and points go back to the first picture; Undo brings your changes back. (Reset was tried in the app on manyRowsColumns by script; the Undo: not run.)</p>
-<p><strong>Code:</strong> <code>ui/scriptUndo.js</code>, <code>ui/scriptRunner.js</code>.</p>
-<h3 id="W114">W114. Errors in the red bar</h3>
-<p><strong>Do:</strong> Start the app. Look at the bar at the top. Tick one error with its checkbox, then restart the app.</p>
-<p><strong>See:</strong> Errors still open from earlier runs, and any problems of the last manifest check, are listed, each with a Tick checkbox. A ticked one is gone after the restart (a manifest problem comes back while it is still a problem). Home has no alert bar and no Errors subtab. (The list at start-up was seen; the restart after a tick: not run.)</p>
-<p><strong>Code:</strong> <code>ui/errorReport.js</code>, <code>ui/errorChecklist.js</code>, <code>main.js</code>.</p>
-<h3 id="W115">W115. Help in a browser tab</h3>
-<p><strong>Do:</strong> Home: press the Help key under the Commands button. Open a Tutorial, a docs file and a Build Document. Press Edit in VS Code on one. Press New reflection..., give a title, then reload the page.</p>
-<p><strong>See:</strong> A new tab shows the tree and the page. The link above the frame opens the page alone. VS Code opens the file; the reflection is listed after a reload. (The tree and its groups were seen; a page in the frame: not run.)</p>
-<p><strong>Code:</strong> <code>help/browser.html</code>, <code>ui/helpBrowser.js</code>, <code>ui/home/homeNav.js</code>, <code>node/homeListRequests.mjs</code>.</p>
-<h3 id="W116">W116. Break apart: wedges slide</h3>
-<p><strong>Do:</strong> Figures: insert an Inverse Star, press Break apart. Choose one wedge and move Slide. Choose the group row and drag an orange ring. Right-click a wedge end and weld a Line to it, then slide the wedge. Repeat with a Circular Parabola and a Regular Polygon.</p>
-<p><strong>See:</strong> One wedge per sector for each of the three objects, the picture unchanged. Slide moves a wedge along its bisector only, never below zero; the group row slides all together; a welded Line rides the wedge without turning or stretching; there is no Move, Scale or Rotate on a wedge and no way to take a wedge out of its group. Ctrl+Z puts the object back. (Probed by script for all three objects; the hand drag: not run.)</p>
-<p><strong>Code:</strong> <code>ui/figures/figureWedges.js</code>, <code>ui/figures/figureSlide.js</code>, <code>ui/figures/figureSealedControls.js</code>, <code>ui/figures/figureBreakApart.js</code>, <code>draw/drawRegular.js</code>.</p>
-<h3 id="W117">W117. Help key and Help button</h3>
-<p><strong>Do:</strong> Home: look under the Commands button and at the subtabs. Press the Help key. Then open the Commands panel on Draw, Figures, Gallery, Patterns and Utilities and press Help.</p>
-<p><strong>See:</strong> Home has no Help subtab; a Help key sits under the Commands button and Home's Commands panel has no Help. Every other Commands panel has Help. All of them open the Help browser in a browser tab (the same tab is reused). (Home's key and the missing subtab were seen by script; the browser tab opening: not run.)</p>
-<p><strong>Code:</strong> <code>ui/commandsButton.js</code>, <code>ui/home/home.js</code>, <code>ui/home/homeNav.js</code>.</p>
-<h3 id="W118">W118. Figure tabs: close, open, Archive, Reset</h3>
-<p><strong>Do:</strong> Figures: open two figures, close the one in the background, then drag a handle in the other. Open the same saved figure twice by double-clicking fast. Save As onto a name that is open in another tab. Archive a figure, and edit another while its Archive prompt is up. Press Reset after editing.</p>
-<p><strong>See:</strong> The active editor keeps working after a background tab closes; a closed tab's number is not used again; fast double opens give one editor; Save As onto an open file is refused with a notice; Archive leaves the tab alone if the figure changed meanwhile; Reset gives the saved figure, with undo able to bring the old one back. (Not run by hand; stage <code>build593</code> holds the checks.)</p>
-<p><strong>Code:</strong> <code>ui/figures/figuresNav.js</code>, <code>ui/figures/figuresSave.js</code>, <code>ui/figures/figureHost.js</code>, <code>ui/figures/figureModel.js</code>.</p>
-<h3 id="W119">W119. Inserts and containers</h3>
-<p><strong>Do:</strong> Figures: insert a template that has layers in a non-default stacking order, and insert something broken (a hand-edited template file). Enter a container, change nothing, leave; enter again, change a line, leave, press Ctrl+Z, Ctrl+Y.</p>
-<p><strong>See:</strong> The template keeps its stacking order. The broken insert is refused and leaves the figure, selection and undo alone. A visit that changed nothing leaves no undo step; one that changed something is one undo step in the outer figure. (Not run by hand.)</p>
-<p><strong>Code:</strong> <code>ui/figures/figurePrepare.js</code>, <code>ui/figures/figureLayers.js</code>, <code>ui/figures/figureTemplateCatalog.js</code>, <code>ui/figures/figureEditors.js</code>.</p>
-<h3 id="W120">W120. Thumbnail, nail preview, nail image</h3>
-<p><strong>Do:</strong> Figures: save a figure, edit it further without saving, look at the thumbnail. Open the nail preview and press Save image.</p>
-<p><strong>See:</strong> The thumbnail shows the saved version. The preview says Saved only after the PNG exists, or No image saved with a notice. (Not run by hand.)</p>
-<p><strong>Code:</strong> <code>ui/figures/figuresSave.js</code>, <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureNailPreview.js</code>.</p>
-<h3 id="W121">W121. Show Script gone, Notes Edit</h3>
-<p><strong>Do:</strong> Open a pattern, a Gallery item, a Utilities item and a Home item: look at the caption menu. Home &gt; Notes &gt; Edit, close with the x, Edit again, several times, fast.</p>
-<p><strong>See:</strong> No Show Script anywhere; Open in VS Code is there. No red error bar from Notes Edit. (The original intermittent error was not reproduced; the fix guards the editor's removal and reports a failure instead of throwing.)</p>
-<p><strong>Code:</strong> <code>ui/helpEditor.js</code>, <code>ui/overlay.js</code>, <code>ui/menuCmds.js</code>.</p>
 <h2>Changes to check: controls</h2>
-<h3 id="RC1">RC1. Rectangle in a saved template</h3>
-<p><strong>Do:</strong> Figures: new figure, insert a Rectangle, move it well off its starting place and drag one corner to resize it. Figures Commands &gt; Save as template..., under a test category. Open another new figure, press the Template... key and choose the template you saved.</p>
-<p><strong>See:</strong> The rectangle is where you left it and the size you left it. (Tried in the app with the rectangle handed over as it is saved; the whole save and insert: not run.)</p>
-<p><strong>Code:</strong> <code>ui/figures/figureLayers.js</code>.</p>
 <h2>Changes to check: break apart and wedges</h2>
 <h2>Changes to check: the look</h2>
 </body>

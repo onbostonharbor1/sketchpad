@@ -21,7 +21,7 @@ import { drawLine, displayPoint } from "/draw/drawUtilities.js";
 import { armInteractor } from "/ui/interactor.js";
 import { resampled } from "/draw/shapers.js";
 
-import { branchingCached } from "./branchingGrowthEngine.js";
+import { branchingCached } from "./lib/branchingGrowthEngine.js";
 
 
 /* numbers: the settings as numbers. */

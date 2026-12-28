@@ -1,6 +1,6 @@
 /* tests/branchingGrowth.mjs
    ============================================================
-   Tests for gallery/Scripts/Generative/branchingGrowthEngine.js (Node only, no browser)
+   Tests for gallery/Scripts/Generative/lib/branchingGrowthEngine.js (Node only, no browser)
    ============================================================
    Determinism, no overlapping circles, staying on the canvas, the tree (every node knows its parent), the paths, the limits.
    Run: npm run test:branching
@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const B = await import(pathToFileURL(path.join(root, "gallery/Scripts/Generative/branchingGrowthEngine.js")).href);
+const B = await import(pathToFileURL(path.join(root, "gallery/Scripts/Generative/lib/branchingGrowthEngine.js")).href);
 
 let passed = 0;
 function test(name, fn) {

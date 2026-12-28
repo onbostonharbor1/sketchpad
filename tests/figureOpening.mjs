@@ -2,7 +2,7 @@
    ============================================================
    Opening figures from their pictures (Builds 503 and 506)
    ============================================================
-   Uses the real figures aConstainer/aContainer and enclosedInEllipse. The
+   Uses the real figures aConstainer/weldNotAtPoint (it stands in for aContainer, which was archived) and enclosedInEllipse. The
    Catalog mark is added by the test to the manifest as it is read
    (page.route), so no drawing is moved between lists on disk.
 
@@ -26,7 +26,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
 const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
-const CONTAINER = '[data-badge-key="file:/figures/aConstainer/aContainer.json"]';
+const CONTAINER = '[data-badge-key="file:/figures/aConstainer/weldNotAtPoint.json"]';
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 
 try {
@@ -81,11 +81,11 @@ try {
   assert.ok(oneState, "a second load of uiState.js gives the same uiState");
 
   // 3. Open two, close both unchanged.
-  await openFigure(CONTAINER, "aContainer", 1);
+  await openFigure(CONTAINER, "weldNotAtPoint", 1);
   await showCategories();
   await openFigure('[data-key="enclosedInEllipse"]', "enclosedInEllipse", 2);
   await closeSubtab();
-  await page.locator("#subtabs button").filter({ hasText: "aContainer" }).click();
+  await page.locator("#subtabs button").filter({ hasText: "weldNotAtPoint" }).click();
   await closeSubtab();
   assert.deepEqual(messages, [], "closing unchanged figures asks nothing");
   assert.equal(await page.locator("#subtabs button").count(), 2);
@@ -93,23 +93,23 @@ try {
   // 4. Recent, after a reload.
   await page.reload({ waitUntil: "networkidle" });
   await page.click("#figures-tab");
-  await openFigure("#recent " + CONTAINER, "aContainer", 1);
+  await openFigure("#recent " + CONTAINER, "weldNotAtPoint", 1);
 
-  // 5. Catalog: the manifest as read says aContainer is in the Catalog.
+  // 5. Catalog: the manifest as read says weldNotAtPoint is in the Catalog.
   await page.route("**/figures/aConstainer/manifest.json", async (route) => {
     const response = await route.fetch();
     const entries = await response.json();
-    for (const entry of entries) if (entry.filename === "aContainer") entry.catalog = true;
+    for (const entry of entries) if (entry.filename === "weldNotAtPoint") entry.catalog = true;
     await route.fulfill({ response, json: entries });
   });
   await page.reload({ waitUntil: "networkidle" });
   await page.click("#figures-tab");
   await page.getByRole("button", { name: "Catalog", exact: true }).click();
-  await openFigure(CONTAINER, "aContainer", 1);
+  await openFigure(CONTAINER, "weldNotAtPoint", 1);
   await page.unrouteAll();
   await page.reload({ waitUntil: "networkidle" });
   await page.click("#figures-tab");                  // a reload starts on Home
-  await openFigure(CONTAINER, "aContainer", 1);
+  await openFigure(CONTAINER, "weldNotAtPoint", 1);
   assert.deepEqual(messages, []);
 
   // 6. A change, then close: asked first.

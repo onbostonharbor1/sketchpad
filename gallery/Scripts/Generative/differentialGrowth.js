@@ -21,7 +21,7 @@
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, displayPoint } from "/draw/drawUtilities.js";
 import { armInteractor } from "/ui/interactor.js";
-import { growthCached, cornerRing, loopFromCorners } from "./differentialGrowthEngine.js";
+import { growthCached, cornerRing, loopFromCorners } from "./lib/differentialGrowthEngine.js";
 
 
 

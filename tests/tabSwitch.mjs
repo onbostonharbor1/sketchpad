@@ -2186,20 +2186,21 @@ await page.click("#figures-tab");
 await page.waitForTimeout(700);
 await newFigure();
 await page.click("#figureInsertPictures");
+// (Mystic Rose is an Experiment object, so it is not offered in Insert; Cardioid stands in.)
 await page.waitForTimeout(500);
 const insertCells = await page.evaluate(() => [...document.querySelectorAll(".insert-cell")].map((c) => c.dataset.key));
-await page.locator('.insert-cell[data-key="mysticRose"]').hover();
+await page.locator('.insert-cell[data-key="cardioid"]').hover();
 // The hover preview shows after a short rest (ui/thumbnailPreview.js); wait for it, then read its name.
 const previewShown = await page.locator("#thumbnailPreviewName").waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false);
 const previewText = previewShown ? await page.locator("#thumbnailPreviewName").textContent() : "";
-await page.locator('.insert-cell[data-key="mysticRose"]').click();
+await page.locator('.insert-cell[data-key="cardioid"]').click();
 await page.waitForTimeout(500);
 const afterPick = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
   return { layers: f.layers.map((l) => l.id), panelOpen: document.getElementById("offcanvasPanel")?.classList.contains("show") };
 });
-if (insertCells.length < 14 || insertCells.some((k) => k.startsWith("guide")) || !/Mystic Rose/.test(previewText)
-    || JSON.stringify(afterPick.layers) !== '["mysticRose"]' || afterPick.panelOpen) {
+if (insertCells.length < 14 || insertCells.some((k) => k.startsWith("guide")) || !/Cardioid/.test(previewText)
+    || JSON.stringify(afterPick.layers) !== '["cardioid"]' || afterPick.panelOpen) {
   problems.push("[insert by picture] " + JSON.stringify({ cells: insertCells.length, previewText, afterPick }));
 }
 

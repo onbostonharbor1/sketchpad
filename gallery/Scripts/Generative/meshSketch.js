@@ -29,7 +29,7 @@ import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, displayPoint } from "/draw/drawUtilities.js";
 import { armInteractor } from "/ui/interactor.js";
 import { pairwise } from "/draw/connectors.js";
-import { gridMesh, delaunayMesh, loopMesh, edgesOf, neighboursOf } from "./meshes.js";
+import { gridMesh, delaunayMesh, loopMesh, edgesOf, neighboursOf } from "./lib/meshes.js";
 
 
 /* numbers: the settings as numbers. */

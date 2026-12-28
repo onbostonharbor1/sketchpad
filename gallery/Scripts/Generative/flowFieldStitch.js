@@ -24,7 +24,7 @@ import { drawLine, displayPoint } from "/draw/drawUtilities.js";
 import { armInteractor } from "/ui/interactor.js";
 import { resampled } from "/draw/shapers.js";
 import { pairwise } from "/draw/connectors.js";
-import { traceFlowField } from "./flowFieldEngine.js";
+import { traceFlowField } from "./lib/flowFieldEngine.js";
 
 
 /* numbers: the settings as numbers, with the handles as the perturbations' places. */

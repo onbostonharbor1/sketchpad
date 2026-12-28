@@ -4,7 +4,7 @@
    run them all (scriptOrder.mjs and regression.mjs).
 
    Every .js under patterns/ and gallery/Scripts/, skipping archive
-   folders, as app paths ("/patterns/...") in sorted order.
+   and lib folders (helper files, not scripts), as app paths ("/patterns/...") in sorted order.
 
    Exports:
      ROOT          the repo folder
@@ -22,7 +22,7 @@ function listScripts(dir) {
   const out = [];
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) { if (name !== "archive") out.push(...listScripts(p)); }
+    if (statSync(p).isDirectory()) { if (name !== "archive" && name !== "lib") out.push(...listScripts(p)); }
     else if (name.endsWith(".js")) out.push("/" + relative(ROOT, p).split("\\").join("/"));
   }
   return out;
