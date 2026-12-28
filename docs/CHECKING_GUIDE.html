@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 636. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 638. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -147,6 +147,10 @@
 <p><strong>Do:</strong> Open Home > Notes. Type a title in the box and choose New note; type something and Save, then close the Help overlay. Make a second one. Choose a note in the list, then Pin: it moves to the top and is marked [pinned]. Choose another note and Delete: the tab asks Archive, Delete or Cancel; choose Cancel, then Delete again and choose Delete. Open Home > Help (the browser tab) and open its Notes group.</p>
 <p><strong>See:</strong> Each new note is its own file in help/Notes and its own line in the list. A pinned note is first, the rest are A to Z. After Delete the note that followed the deleted one is shown (the one before it if it was last). The Help browser's Notes group lists the same notes in the same order. Validated in the app with throwaway notes; the Help browser group was only checked for its count.</p>
 <p><strong>Code:</strong> ui/home/homeNotes.js, ui/helpBrowser.js, node/homeListRequests.mjs, node/safePaths.mjs, node/manifestRequests.mjs, help/Notes/manifest.json</p>
+<h3 id="W230">W230. Placeholder thumbnails</h3>
+<p><strong>Do:</strong> Open Utilities > Tools > Check Missing Images. Look at Gallery scripts > Generative: asAboveSoBelow shows the placeholder picture. Delete the thumb_ file of a non-animated script, press Make missing pictures, and see its real picture come back.</p>
+<p><strong>See:</strong> The placeholder card shows a Cubist harlequin pair with a "no picture" label. The check lists nothing missing for the animated script. The report names skipped and failed scripts with "placeholder picture used". Failing scripts were not tried: not run.</p>
+<p><strong>Code:</strong> <code>ui/thumbnailMaker.js</code>, <code>node/thumbnailRequests.mjs</code>, <code>utilities/Tools/ManifestFiles/missingImages.js</code></p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

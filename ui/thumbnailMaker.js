@@ -151,12 +151,31 @@ async function fetchJson(url) {
 } // end fetchJson
 
 
+/* PLACEHOLDER_SETS: the sets that have a master picture (patterns/thumb.png, gallery/Scripts/thumb.png). A script of
+   these sets that is skipped (animated) or fails gets a copy of it, so its card is not empty. */
+const PLACEHOLDER_SETS = ["Patterns", "Gallery scripts"];
+
+
+/* usePlaceholder: asks the Node service to copy the set's master picture in for a target. Returns true when the
+   placeholder was written, false when the set has none or a real picture is already there. */
+async function usePlaceholder(t) {
+  if (!PLACEHOLDER_SETS.includes(t.set)) return false;
+  try {
+    const r = await nodeDispatch("writePlaceholderThumbnail", { kind: t.kind, domain: t.domain, category: t.category, name: t.name });
+    return r.status === "ok";
+  } catch (err) {
+    return false;                                           // the picture stays missing; the report still lists it
+  }
+} // end usePlaceholder
+
+
 /* ------------------------------------------------------------
    regenerateThumbnails(sets, onProgress)
    Makes every picture again, replacing the old ones (or only the targets
    handed in as onlyTargets, for "make the missing ones"). onProgress is
    called after each target as (done, total, target). Returns
-   { made, skipped: [{ target, why }], failed: [{ target, message }] }.
+   { made, skipped: [{ target, why, placeholder }], failed: [{ target, message, placeholder }] }; placeholder is true
+   when the set's master picture was copied in for it (usePlaceholder).
    ------------------------------------------------------------ */
 export async function regenerateThumbnails(sets, onProgress, onlyTargets = null) {
 
@@ -168,9 +187,9 @@ export async function regenerateThumbnails(sets, onProgress, onlyTargets = null)
     const t = targets[i];
     try {
       if (await makeThumbnail(t)) result.made++;
-      else result.skipped.push({ target: t, why: "animated" });
+      else result.skipped.push({ target: t, why: "animated", placeholder: await usePlaceholder(t) });
     } catch (err) {
-      result.failed.push({ target: t, message: String(err && err.message || err) });
+      result.failed.push({ target: t, message: String(err && err.message || err), placeholder: await usePlaceholder(t) });
     }
     disarmInteractor();                                     // a script may have armed handles
     if (onProgress) onProgress(i + 1, targets.length, t);
@@ -185,19 +204,27 @@ export async function regenerateThumbnails(sets, onProgress, onlyTargets = null)
 /* ------------------------------------------------------------
    findMissingThumbnails(sets, onProgress)
    Asks for each picture file. Vite answers a missing file with the app's
-   home page, so a reply counts only if it is an image.
+   home page, so a reply counts only if it is an image. In Patterns and Gallery
+   scripts, a picture identical to the set's master picture counts as missing
+   (unless the script animates), because it only stands in for a real one.
    Returns { total, missing: [target, ...] }.
    ------------------------------------------------------------ */
 export async function findMissingThumbnails(sets, onProgress) {
 
   const targets = await listThumbnailTargets(sets);
   const missing = [];
+  const masters = {};                                       // set -> the master picture's bytes, read once
 
   for (let i = 0; i < targets.length; i++) {
     let ok = false;
     try {
       const res = await fetch(targets[i].thumbUrl, { cache: "no-store" });
       ok = res.ok && (res.headers.get("content-type") || "").startsWith("image/");
+      // A copy of the master picture stands in for a script with no picture. It counts as missing again unless the
+      // script animates (then no picture is expected), so "Make missing pictures" tries once more for the others.
+      if (ok && PLACEHOLDER_SETS.includes(targets[i].set) && await isPlaceholder(res, targets[i], masters)) {
+        ok = await isAnimatedScript(targets[i]);
+      }
     } catch (err) {
       ok = false;
     }
@@ -208,6 +235,27 @@ export async function findMissingThumbnails(sets, onProgress) {
   return { total: targets.length, missing };
 
 } // end findMissingThumbnails
+
+
+/* isPlaceholder: whether a picture response holds exactly the bytes of its set's master picture. */
+async function isPlaceholder(res, t, masters) {
+  if (!masters[t.set]) {
+    const url = t.set === "Patterns" ? "/patterns/thumb.png" : "/gallery/Scripts/thumb.png";
+    masters[t.set] = new Uint8Array(await (await fetch(url, { cache: "no-store" })).arrayBuffer());
+  }
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const master = masters[t.set];
+  if (bytes.length !== master.length) return false;
+  for (let i = 0; i < bytes.length; i++) if (bytes[i] !== master[i]) return false;
+  return true;
+} // end isPlaceholder
+
+
+/* isAnimatedScript: whether a script target's text animates. */
+async function isAnimatedScript(t) {
+  const src = await (await fetch(t.sourcePath, { cache: "no-store" })).text();
+  return ANIMATED.test(src);
+} // end isAnimatedScript
 
 
 /* ------------------------------------------------------------

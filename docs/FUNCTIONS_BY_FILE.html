@@ -573,11 +573,12 @@
 </ul>
 <h2>node/sketchpadService.mjs</h2>
 <ul>
-<li><code>dispatchService</code> (line 168): runs the request named, with its payload, through the table above.</li>
+<li><code>dispatchService</code> (line 170): runs the request named, with its payload, through the table above.</li>
 </ul>
 <h2>node/thumbnailRequests.mjs</h2>
 <ul>
-<li><code>writeThumbnail</code> (line 35): the request (see the header above).</li>
+<li><code>writeThumbnail</code> (line 41): the request (see the header above).</li>
+<li><code>writePlaceholderThumbnail</code> (line 92): the request (see the header above).</li>
 </ul>
 <h2>node/writerRequests.mjs</h2>
 <ul>
@@ -1942,12 +1943,15 @@
 <li><code>makeThumbnail</code> (line 59): draws one target and writes its picture.</li>
 <li><code>listThumbnailTargets</code> (line 73): every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures).</li>
 <li><code>fetchJson</code> (line 144): a JSON file's contents, or null if it cannot be read.</li>
-<li><code>regenerateThumbnails</code> (line 161): Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</li>
-<li><code>findMissingThumbnails</code> (line 191): Asks for each picture file.</li>
-<li><code>renderTarget</code> (line 218): Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</li>
-<li><code>prepareSharedCanvas</code> (line 275): Puts the shared canvas in #sketchpad on a white page, as running a script does.</li>
-<li><code>pictureOfEntry</code> (line 293): draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the...</li>
-<li><code>loadImage</code> (line 313): a picture loaded into an Image, when it has loaded.</li>
+<li><code>usePlaceholder</code> (line 161): asks the Node service to copy the set's master picture in for a target.</li>
+<li><code>regenerateThumbnails</code> (line 180): Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</li>
+<li><code>findMissingThumbnails</code> (line 212): Asks for each picture file.</li>
+<li><code>isPlaceholder</code> (line 241): whether a picture response holds exactly the bytes of its set's master picture.</li>
+<li><code>isAnimatedScript</code> (line 255): whether a script target's text animates.</li>
+<li><code>renderTarget</code> (line 266): Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</li>
+<li><code>prepareSharedCanvas</code> (line 323): Puts the shared canvas in #sketchpad on a white page, as running a script does.</li>
+<li><code>pictureOfEntry</code> (line 341): draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the...</li>
+<li><code>loadImage</code> (line 361): a picture loaded into an Image, when it has loaded.</li>
 </ul>
 <h2>ui/thumbnailPreview.js</h2>
 <ul>

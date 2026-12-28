@@ -8,7 +8,9 @@
    name in the category lists instead.
 
    The check writes nothing. When something is missing, a "Make missing pictures" button appears
-   under the list. It makes only the missing pictures (regenerateThumbnails with its onlyTargets
+   under the list. A script that is skipped (animated) or fails gets the set's placeholder picture (Patterns:
+   patterns/thumb.png, Gallery scripts: gallery/Scripts/thumb.png) and is reported as such; a failed one is
+   missing again at the next check, so it is tried again. It makes only the missing pictures (regenerateThumbnails with its onlyTargets
    argument, ui/thumbnailMaker.js) and leaves every other picture alone. Afterwards the page says
    how many were made, which were skipped (animated scripts: a single picture of them is not
    reliable, so they get none and are not errors) and which failed, with the message. Then the
@@ -120,11 +122,11 @@ function reportHtml(result) {
   let html = "<p><b>Made " + result.made + " pictures.</b> Skipped " + result.skipped.length + ". Failed " + result.failed.length + ".</p>";
   if (result.skipped.length > 0) {
     html += "<p>Skipped (animated scripts get no picture; this is not an error):</p><ul>" +
-      result.skipped.map((x) => "<li>" + esc(x.target.set + " / " + x.target.category + " / " + x.target.name) + "</li>").join("") + "</ul>";
+      result.skipped.map((x) => "<li>" + esc(x.target.set + " / " + x.target.category + " / " + x.target.name) + (x.placeholder ? " (placeholder picture used)" : "") + "</li>").join("") + "</ul>";
   }
   if (result.failed.length > 0) {
     html += "<p>Failed:</p><ul>" +
-      result.failed.map((x) => "<li>" + esc(x.target.set + " / " + x.target.category + " / " + x.target.name) + ": " + esc(x.message) + "</li>").join("") + "</ul>";
+      result.failed.map((x) => "<li>" + esc(x.target.set + " / " + x.target.category + " / " + x.target.name) + ": " + esc(x.message) + (x.placeholder ? " (placeholder picture used)" : "") + "</li>").join("") + "</ul>";
   }
   return html + "<hr>";
 
