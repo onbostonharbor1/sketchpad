@@ -46,7 +46,7 @@
 <tr><td><code>analyzeArm</code></td><td>ui/figures/figureMatch.js:109</td><td>Returns { status, why, target, k1, k2, required, current, matches, touched } status   "ok": welded at both ends to nails of one straight line, and the Steps ...</td></tr>
 <tr><td><code>announcePlace</code></td><td>ui/canvasView.js:106</td><td>tells the page that Place mode changed, or that the zoom changed while it is on.</td></tr>
 <tr><td><code>anySealed</code></td><td>ui/figures/figureCentroid.js:172</td><td>true when a layer of the chosen group is sealed (16 December), or is a container (sealed from outside, 17 December).</td></tr>
-<tr><td><code>apartPoints</code></td><td>ui/figures/figureWeldModel.js:189</td><td>/ newlyApart(figure, apartBefore) apartPoints: the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what ne...</td></tr>
+<tr><td><code>apartPoints</code></td><td>ui/figures/figureWeldModel.js:232</td><td>@param {Figure} figure @param {number} [tolerance] @returns {Set&lt;number&gt;}</td></tr>
 <tr><td><code>appendErrorLog</code></td><td>node/logAndEditorRequests.mjs:274</td><td>TASK: appendErrorLog DESCRIPTION Appends errors reported by the app (ui/errorReport.js) to today's</td></tr>
 <tr><td><code>appendManifestEntry</code></td><td>node/writerRequests.mjs:158</td><td>Adds one entry to the end of a manifest (a JSON array).</td></tr>
 <tr><td><code>appendStartupLog</code></td><td>node/logAndEditorRequests.mjs:373</td><td>TASK: appendStartupLog DESCRIPTION Appends one start-up time to today's start-up log,</td></tr>
@@ -234,7 +234,7 @@
 <tr><td><code>closeNotesOverlay</code></td><td>ui/overlay.js:275</td><td>Tears the notes popup down exactly as its close (x) button does.</td></tr>
 <tr><td><code>closeOverlay</code></td><td>ui/overlay.js:132</td><td>hides the help overlay.</td></tr>
 <tr><td><code>closePairs</code></td><td>draw/shapers.js:547</td><td>every pair of points closer together than minDist, as [i, j] with i less than j.</td></tr>
-<tr><td><code>closestApproach</code></td><td>draw/intersections.js:92</td><td>how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is the distance, x and y halfway between the two closest po...</td></tr>
+<tr><td><code>closestApproach</code></td><td>draw/intersections.js:97</td><td>how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is the distance, x and y halfway between the two closest po...</td></tr>
 <tr><td><code>closeTab</code></td><td>ui/figures/figuresNav.js:518</td><td>Throws the figure away (after asking, if it has unsaved changes), stops the mouse and key listeners when the figure is the one on screen (a background figure...</td></tr>
 <tr><td><code>clusterCrossings</code></td><td>draw/cells.js:96</td><td>the crossings that lie within distance of each other, gathered into one place each: a list of { x, y, places: [places along the curve, one for each pass] }, ...</td></tr>
 <tr><td><code>collect</code></td><td>ui/figures/figureImage.js:300</td><td>a nested template uses the same composed canvas coordinates as the nails.</td></tr>
@@ -274,7 +274,7 @@
 <tr><td><code>createNewCategory</code></td><td>node/createFigureService.mjs:125</td><td>Branch B — executed before Branch A when isNewCategory is true.</td></tr>
 <tr><td><code>createNodes</code></td><td>draw/createNodes.js:29</td><td>the points (nodes) round an object's ellipse or circle, from its settings: how many, rotation, x and y scale, spacing bias and jitter.</td></tr>
 <tr><td><code>createNote</code></td><td>ui/home/homeNotes.js:107</td><td>makes help/Notes/&lt;name&gt;.html from a title, shows it and opens the editor on it.</td></tr>
-<tr><td><code>createOrJoinWeld</code></td><td>ui/figures/figureWeldModel.js:74</td><td>Joins the two points into one weld group, merging their groups if each already had one.</td></tr>
+<tr><td><code>createOrJoinWeld</code></td><td>ui/figures/figureWeldModel.js:88</td><td>@param {Figure} figure @param {number} nA @param {number} nB</td></tr>
 <tr><td><code>createParabs</code></td><td>draw/drawRegular.js:101</td><td>Creates an array of parabolas by stitching together corresponding arms from two arrays.</td></tr>
 <tr><td><code>createPatternFromActiveDrawObject</code></td><td>ui/draw/drawActions.js:35</td><td>writes the open Draw object, with its present settings, as a pattern script (Save as Pattern).</td></tr>
 <tr><td><code>createPatternScript</code></td><td>ui/draw/drawExport.js:25</td><td>UI worker for Draw command "Create Pattern".</td></tr>
@@ -333,7 +333,7 @@
 <tr><td><code>dispatchService</code></td><td>node/sketchpadService.mjs:173</td><td>runs the request named, with its payload, through the table above.</td></tr>
 <tr><td><code>displayPoint</code></td><td>draw/drawUtilities.js:137</td><td>marks a point with a filled circle on the canvas (radius 4, red, unless a colour or a radius is given); a debugging aid.</td></tr>
 <tr><td><code>displayUtilityResult</code></td><td>ui/utilities/utilitiesDisplay.js:194</td><td>shows a utility's result (HTML) in #text.</td></tr>
-<tr><td><code>dist</code></td><td>ui/figures/figureSolver.js:52</td><td>measure point separation in drawing coordinates for constraint checks.</td></tr>
+<tr><td><code>dist</code></td><td>ui/figures/figureSolver.js:56</td><td>measure point separation in drawing coordinates for constraint checks.</td></tr>
 <tr><td><code>dist</code></td><td>ui/figures/figureWeldMove.js:59</td><td>the distance between two points.</td></tr>
 <tr><td><code>distanceFractions</code></td><td>draw/curves.js:90</td><td>a function from a share of the curve's length (0 to 1) to the share of its parameter t (0 to 1) that reaches that far, found by walking the curve in small st...</td></tr>
 <tr><td><code>distanceToLine</code></td><td>draw/shapers.js:319</td><td>how far p is from the line through a and b (from a itself if a and b are the same point).</td></tr>
@@ -483,7 +483,7 @@
 <tr><td><code>findDropTarget</code></td><td>ui/figures/figureWelds.js:692</td><td>The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...</td></tr>
 <tr><td><code>findHandleIndex</code></td><td>ui/figures/figureWeldMove.js:95</td><td>the index in params.points whose object-space position is pt, or -1.</td></tr>
 <tr><td><code>findHistory</code></td><td>node/scriptHistoryRequests.mjs:71</td><td>The history folder and entries for one file, or null when VS Code has none.</td></tr>
-<tr><td><code>findIntersections</code></td><td>draw/intersections.js:140</td><td>see the header.</td></tr>
+<tr><td><code>findIntersections</code></td><td>draw/intersections.js:149</td><td>see the header.</td></tr>
 <tr><td><code>findMissingThumbnails</code></td><td>ui/thumbnailMaker.js:212</td><td>Asks for each picture file.</td></tr>
 <tr><td><code>findOriginalManifestEntryByRootedPath</code></td><td>node/manifestRequests.mjs:282</td><td>Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</td></tr>
 <tr><td><code>finish</code></td><td>ui/archiveDialog.js:45</td><td>hands the choice to the menu item waiting on the dialog, once, and shuts the dialog.</td></tr>
@@ -777,7 +777,7 @@
 <tr><td><code>mayCarry</code></td><td>ui/figures/figureRigidCarry.js:85</td><td>whether a layer can be moved along with its partner.</td></tr>
 <tr><td><code>measureParametricBounds</code></td><td>draw/drawParametrics.js:181</td><td>Evaluates the curve functions across all sample points to find the mathematical min/max bounding box.</td></tr>
 <tr><td><code>memberHandle</code></td><td>ui/figures/figureWeldMove.js:118</td><td>the handle of the point's object that sits on the point, or -1.</td></tr>
-<tr><td><code>mergedWithin</code></td><td>draw/intersections.js:115</td><td>the points, with any that lie closer than distance to one already kept left out (the first is kept).</td></tr>
+<tr><td><code>mergedWithin</code></td><td>draw/intersections.js:121</td><td>the points, with any that lie closer than distance to one already kept left out (the first is kept).</td></tr>
 <tr><td><code>mesh</code></td><td>draw/connectors.js:167</td><td>a grid given as rows (an array of arrays of points).</td></tr>
 <tr><td><code>midpoint</code></td><td>draw/drawUtilities.js:588</td><td>the point half way between a and b.</td></tr>
 <tr><td><code>mirrored</code></td><td>draw/shapers.js:200</td><td>every point reflected across the line through a and b.</td></tr>
@@ -814,7 +814,7 @@
 <tr><td><code>newBoundsBox</code></td><td>ui/figures/figureCentroid.js:375</td><td>An empty box for growing (as newBounds in drawTransform.js).</td></tr>
 <tr><td><code>newCategory</code></td><td>node/writerRequests.mjs:103</td><td>create a category after checking the requested library and name.</td></tr>
 <tr><td><code>newLayerFields</code></td><td>ui/figures/figureModel.js:214</td><td>The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).</td></tr>
-<tr><td><code>newlyApart</code></td><td>ui/figures/figureWeldModel.js:196</td><td>true if a weld is apart now that was not apart before (see above).</td></tr>
+<tr><td><code>newlyApart</code></td><td>ui/figures/figureWeldModel.js:244</td><td>@param {Figure} figure @param {Set&lt;number&gt;} apartBefore @param {number} [tolerance]</td></tr>
 <tr><td><code>newTransform</code></td><td>draw/drawTransform.js:95</td><td>A fresh identity transform: no turn, no shift.</td></tr>
 <tr><td><code>nextAfterDelete</code></td><td>ui/home/homeNotes.js:137</td><td>the path of the note to show once notes[index] is gone: the one after it in the list as it was, or the one before it when it was last, or null when it was th...</td></tr>
 <tr><td><code>nextFigureTabId</code></td><td>ui/figures/figureModel.js:197</td><td>the next "tab-figure-N" id.</td></tr>
@@ -913,7 +913,7 @@
 <tr><td><code>plain</code></td><td>draw/infrastructure.js:42</td><td>a point as a plain { x, y }, so a recorded arm shares nothing with the drawing.</td></tr>
 <tr><td><code>planPlace</code></td><td>ui/figures/figureWeldMove.js:328</td><td>the handle targets that put a point on the canvas spot (x, y).</td></tr>
 <tr><td><code>pointAlong</code></td><td>draw/shapers.js:98</td><td>the point the distance want along the path, upTo being runLengths' distances.</td></tr>
-<tr><td><code>pointByN</code></td><td>ui/figures/figureWeldModel.js:45</td><td>the figure's point with number n, or null.</td></tr>
+<tr><td><code>pointByN</code></td><td>ui/figures/figureWeldModel.js:49</td><td>the figure's point with number n, or null.</td></tr>
 <tr><td><code>pointOnNail</code></td><td>ui/figures/figureWelds.js:209</td><td>the layer's point on that spot (any kind), or a new one on nail i of the arm.</td></tr>
 <tr><td><code>pointsWithCorners</code></td><td>draw/drawPolygonOutline.js:18</td><td>about n points round the closed outline, and every corner among them (19 December: alongCorners could step over a corner, so the drawn outline cut past the h...</td></tr>
 <tr><td><code>pointWords</code></td><td>ui/figures/figureWeldNames.js:60</td><td>one point in words: its layer, then "nail 7 of line 1" or "handle 3".</td></tr>
@@ -1007,7 +1007,7 @@
 <tr><td><code>rememberStep</code></td><td>ui/undo.js:122</td><td>Call at the start of an action, before anything changes.</td></tr>
 <tr><td><code>rememberView</code></td><td>ui/setUI.js:258</td><td>on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</td></tr>
 <tr><td><code>removeEditors</code></td><td>ui/helpEditor.js:157</td><td>takes every TinyMCE editor down, if any is up.</td></tr>
-<tr><td><code>removeFromWeld</code></td><td>ui/figures/figureWeldModel.js:121</td><td>Drops point n out of its weld group, dissolving the group if that leaves fewer than two members.</td></tr>
+<tr><td><code>removeFromWeld</code></td><td>ui/figures/figureWeldModel.js:140</td><td>@param {Figure} figure @param {number} n @returns {boolean}</td></tr>
 <tr><td><code>removeMark</code></td><td>ui/figures/figureNailPreview.js:285</td><td>takes mark number i away (the list goes from the figure when it is empty).</td></tr>
 <tr><td><code>removeMember</code></td><td>ui/figures/figureWeldPanel.js:87</td><td>takes one point out of a weld of three or more (the weld stays, with the others).</td></tr>
 <tr><td><code>removeMissingManifestEntries</code></td><td>node/maintain_manifests.mjs:283</td><td>the repair that goes with checkManifestEntries.</td></tr>
@@ -1279,7 +1279,7 @@
 <tr><td><code>snapToAlignmentGrid</code></td><td>ui/figures/alignmentGrid.js:131</td><td>at: a place in canvas space.</td></tr>
 <tr><td><code>snapToTemplates</code></td><td>ui/figures/figureNails.js:224</td><td>TP3 (Barry, 9 December): a handle dragged near a template (a guide or a weld template) jumps to the template's nearest point.</td></tr>
 <tr><td><code>solveNested</code></td><td>common/solveNested.js:42</td><td>(17 December) A container is a rigid frame from outside (Barry, 17 December).</td></tr>
-<tr><td><code>solveWelds</code></td><td>ui/figures/figureSolver.js:59</td><td>see the header.</td></tr>
+<tr><td><code>solveWelds</code></td><td>ui/figures/figureSolver.js:66</td><td>see the header.</td></tr>
 <tr><td><code>sortCaseInsensitive</code></td><td>node/generateHelpManifest.mjs:62</td><td>compares two names ignoring upper and lower case, for sorting.</td></tr>
 <tr><td><code>sourceFileOf</code></td><td>ui/helpBrowser.js:55</td><td>the file to edit for a page path: a Build Document is a copy of a docs/ file (npm run help:builddocs overwrites it), so its source is that file; any other pa...</td></tr>
 <tr><td><code>spacedAtLeast</code></td><td>draw/shapers.js:535</td><td>keep a point only if it is at least minDist from every point already kept, going through the array in order.</td></tr>
@@ -1373,7 +1373,7 @@
 <tr><td><code>undoMoves</code></td><td>node/moveRequests.mjs:78</td><td>puts back the files already moved, last first.</td></tr>
 <tr><td><code>undoScript</code></td><td>ui/scriptUndo.js:166</td><td>undoScript / redoScript: one step back or forward.</td></tr>
 <tr><td><code>undoStep</code></td><td>ui/undo.js:199</td><td>/ redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</td></tr>
-<tr><td><code>unmetWelds</code></td><td>ui/figures/figureWeldModel.js:170</td><td>the welds that are not met (weldIsMet), as a Set.</td></tr>
+<tr><td><code>unmetWelds</code></td><td>ui/figures/figureWeldModel.js:209</td><td>@param {Figure} figure @param {number} [tolerance] @returns {Set&lt;Weld&gt;}</td></tr>
 <tr><td><code>updateFigureButtons</code></td><td>ui/figures/figuresNav.js:275</td><td>The left command area.</td></tr>
 <tr><td><code>updateFigureTabMark</code></td><td>ui/figures/figuresNav.js:355</td><td>sets the figure subtab's label to match whether the figure has unsaved changes.</td></tr>
 <tr><td><code>updateLayerInfo</code></td><td>ui/figures/figureLayerPanel.js:605</td><td>Fills the "Layer N .</td></tr>
@@ -1415,13 +1415,13 @@
 <tr><td><code>weldGrabMember</code></td><td>ui/figures/figureWeldMove.js:840</td><td>the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...</td></tr>
 <tr><td><code>weldHandleDrop</code></td><td>ui/figures/figureWelds.js:810</td><td>Called when a drag of handle h of layer layerIndex ends (see the header).</td></tr>
 <tr><td><code>weldIsFree</code></td><td>ui/figures/figurePointer.js:289</td><td>true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.</td></tr>
-<tr><td><code>weldIsMet</code></td><td>ui/figures/figureWeldModel.js:157</td><td>true when every pair of the weld's points is within tolerance of each other (Build 503; it used to measure each point from one place, weldPlace).</td></tr>
-<tr><td><code>weldKey</code></td><td>ui/figures/figureWeldModel.js:151</td><td>the weld's identity as its sorted nail numbers, e.g.</td></tr>
+<tr><td><code>weldIsMet</code></td><td>ui/figures/figureWeldModel.js:188</td><td>@param {Figure} figure @param {Weld} weld @param {number} [tolerance]</td></tr>
+<tr><td><code>weldKey</code></td><td>ui/figures/figureWeldModel.js:177</td><td>@param {Weld} weld @returns {string}</td></tr>
 <tr><td><code>weldMovesContainer</code></td><td>ui/figures/figureWeldMove.js:484</td><td>true when a weld from outside may move this container: its weld target is translate or full.</td></tr>
 <tr><td><code>weldNames</code></td><td>ui/figures/figurePointer.js:280</td><td>"layers 1, 3, a": the layers of a weld, by their strip labels.</td></tr>
-<tr><td><code>weldOf</code></td><td>ui/figures/figureWeldModel.js:55</td><td>The weld group point n belongs to, or null.</td></tr>
+<tr><td><code>weldOf</code></td><td>ui/figures/figureWeldModel.js:63</td><td>@param {Figure} figure @param {number} n @returns {Weld | null}</td></tr>
 <tr><td><code>weldOnLoop</code></td><td>ui/figures/figureWeldMove.js:747</td><td>true when the weld lies on a closed loop of welded layers: its members' layers are still joined to one another through the other welds, so the layers form a ...</td></tr>
-<tr><td><code>weldPlace</code></td><td>ui/figures/figureWeldModel.js:144</td><td>/ weldIsMet(figure, weld) / unmetWelds(figure) Phase A4.</td></tr>
+<tr><td><code>weldPlace</code></td><td>ui/figures/figureWeldModel.js:167</td><td>@param {Figure} figure @param {Weld} weld @returns {XY | null}</td></tr>
 <tr><td><code>weldRow</code></td><td>ui/figures/figureWeldPanel.js:105</td><td>the row for one weld: a line naming its points, a line saying met or broken and how it was made, its Delete button, and, for three or more points, one line p...</td></tr>
 <tr><td><code>weldsBox</code></td><td>ui/figures/figureWeldMove.js:550</td><td>true when point n shares a weld with a point on a container's box.</td></tr>
 <tr><td><code>weldSpotsOnLayer</code></td><td>ui/figures/figureWeldMove.js:146</td><td>the spots (object space) where a weld sits on this layer: each weld member on the layer, at its handle or at the end of its arm.</td></tr>

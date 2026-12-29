@@ -41,7 +41,11 @@ export const EPS = 0.5;
 /* ------------------------------------------------------------
    pointByN(figure, n)
    ------------------------------------------------------------ */
-/* pointByN: the figure's point with number n, or null. */
+/** pointByN: the figure's point with number n, or null.
+ * @param {Figure} figure
+ * @param {number} n
+ * @returns {FigurePoint | null}
+ */
 export function pointByN(figure, n) {
   return figure.points.find((p) => p.n === n) || null;
 } // end pointByN
@@ -52,6 +56,10 @@ export function pointByN(figure, n) {
    ------------------------------------------------------------
    The weld group point n belongs to, or null.
    ============================================================ */
+/** @param {Figure} figure
+ * @param {number} n
+ * @returns {Weld | null}
+ */
 export function weldOf(figure, n) {
   const list = figure.welds || [];
   return list.find((w) => w.members.some((m) => m.n === n)) || null;
@@ -71,6 +79,12 @@ export function weldOf(figure, n) {
    leaves the weld's how as it was. "" or none: a weld with no how, which
    the panel calls unknown.
    ------------------------------------------------------------ */
+/** @param {Figure} figure
+ * @param {number} nA
+ * @param {number} nB
+ * @param {string} [how]
+ * @returns {Weld | null}
+ */
 export function createOrJoinWeld(figure, nA, nB, how = "") {
   if (!figure.welds) figure.welds = [];
   const pa = pointByN(figure, nA);
@@ -97,6 +111,7 @@ export function createOrJoinWeld(figure, nA, nB, how = "") {
   if (wa) { wa.members.push({ layer: pb.layer, n: pb.n }); return wa; }
   if (wb) { wb.members.push({ layer: pa.layer, n: pa.n }); return wb; }
 
+  /** @type {Weld} */
   const weld = { members: [
     { layer: pa.layer, n: pa.n },
     { layer: pb.layer, n: pb.n }
@@ -118,12 +133,16 @@ export function createOrJoinWeld(figure, nA, nB, how = "") {
    point goes too (Phase A4): it was a weld's point, not a green point
    anyone put there, and leaving it would scatter green points about.
    ============================================================ */
+/** @param {Figure} figure
+ * @param {number} n
+ * @returns {boolean}
+ */
 export function removeFromWeld(figure, n) {
   const weld = weldOf(figure, n);
   if (!weld) return false;
   weld.members = weld.members.filter((m) => m.n !== n);
   if (weld.members.length < 2) {
-    figure.welds = figure.welds.filter((w) => w !== weld);
+    figure.welds = (figure.welds || []).filter((w) => w !== weld);
     const lone = new Set(weld.members.map((m) => m.n));
     figure.points = figure.points.filter((p) => !lone.has(p.n));
   }
@@ -141,6 +160,10 @@ export function removeFromWeld(figure, n) {
    apart a weld that was whole before (figurePointer.js refuses such
    a move). Positions are as the last refreshPoints left them.
    ============================================================ */
+/** @param {Figure} figure
+ * @param {Weld} weld
+ * @returns {XY | null}
+ */
 export function weldPlace(figure, weld) {
   const p = pointByN(figure, weld.members[0]?.n);
   return p ? { x: p.x, y: p.y } : null;
@@ -148,16 +171,28 @@ export function weldPlace(figure, weld) {
 
 // weldKey(weld): the weld's identity as its sorted nail numbers, e.g. "3,7,9".
 // Used to remember which welds the solver could not meet.
+/** @param {Weld} weld
+ * @returns {string}
+ */
 export function weldKey(weld) {
   return weld.members.map((m) => m.n).sort((a, b) => a - b).join(",");
 } // end weldKey
 
-/* weldIsMet: true when every pair of the weld's points is within tolerance of each other (Build 503; it
+/** weldIsMet: true when every pair of the weld's points is within tolerance of each other (Build 503; it
    used to measure each point from one place, weldPlace). A weld with a missing point is not met. */
+/** @param {Figure} figure
+ * @param {Weld} weld
+ * @param {number} [tolerance]
+ * @returns {boolean}
+ */
 export function weldIsMet(figure, weld, tolerance = EPS) {
   if (!weld || weld.members.length < 2) return false;
-  const points = weld.members.map((m) => pointByN(figure, m.n));
-  if (points.some((p) => !p)) return false;
+  const points = [];
+  for (const m of weld.members) {
+    const point = pointByN(figure, m.n);
+    if (!point) return false;      // a missing point: not met
+    points.push(point);
+  }
   for (let i = 0; i < points.length; i++) {
     for (let j = i + 1; j < points.length; j++) {
       if (Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y) > tolerance) return false;
@@ -166,7 +201,11 @@ export function weldIsMet(figure, weld, tolerance = EPS) {
   return true;
 } // end weldIsMet
 
-/* unmetWelds: the welds that are not met (weldIsMet), as a Set. */
+/** unmetWelds: the welds that are not met (weldIsMet), as a Set. */
+/** @param {Figure} figure
+ * @param {number} [tolerance]
+ * @returns {Set<Weld>}
+ */
 export function unmetWelds(figure, tolerance = EPS) {
   return new Set((figure.welds || []).filter((w) => !weldIsMet(figure, w, tolerance)));
 } // end unmetWelds
@@ -186,13 +225,22 @@ export function unmetWelds(figure, tolerance = EPS) {
    counts as new only if none of its points was in a weld already
    apart, so joining a weld that was already red is not blamed for it.
    ============================================================ */
+/** @param {Figure} figure
+ * @param {number} [tolerance]
+ * @returns {Set<number>}
+ */
 export function apartPoints(figure, tolerance = EPS) {
   const numbers = new Set();
   for (const weld of unmetWelds(figure, tolerance)) for (const m of weld.members) numbers.add(m.n);
   return numbers;
 } // end apartPoints
 
-/* newlyApart: true if a weld is apart now that was not apart before (see above). */
+/** newlyApart: true if a weld is apart now that was not apart before (see above). */
+/** @param {Figure} figure
+ * @param {Set<number>} apartBefore
+ * @param {number} [tolerance]
+ * @returns {boolean}
+ */
 export function newlyApart(figure, apartBefore, tolerance = EPS) {
   for (const weld of unmetWelds(figure, tolerance)) {
     if (!weld.members.some((m) => apartBefore.has(m.n))) return true;

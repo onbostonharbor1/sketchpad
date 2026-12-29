@@ -324,9 +324,9 @@
 <h2>draw/intersections.js</h2>
 <ul>
 <li><code>crossingOf</code> (line 75): where segment p1-p2 crosses segment p3-p4, as { x, y, ua, ub } (ua and ub: how far along each, 0 to 1), or null.</li>
-<li><code>closestApproach</code> (line 92): how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is the distance, x and y halfway between the two closest po...</li>
-<li><code>mergedWithin</code> (line 115): the points, with any that lie closer than distance to one already kept left out (the first is kept).</li>
-<li><code>findIntersections</code> (line 140): see the header.</li>
+<li><code>closestApproach</code> (line 97): how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is the distance, x and y halfway between the two closest po...</li>
+<li><code>mergedWithin</code> (line 121): the points, with any that lie closer than distance to one already kept left out (the first is kept).</li>
+<li><code>findIntersections</code> (line 149): see the header.</li>
 </ul>
 <h2>draw/magicPoints.js</h2>
 <ul>
@@ -1296,8 +1296,8 @@
 </ul>
 <h2>ui/figures/figureSolver.js</h2>
 <ul>
-<li><code>dist</code> (line 52): measure point separation in drawing coordinates for constraint checks.</li>
-<li><code>solveWelds</code> (line 59): see the header.</li>
+<li><code>dist</code> (line 56): measure point separation in drawing coordinates for constraint checks.</li>
+<li><code>solveWelds</code> (line 66): see the header.</li>
 </ul>
 <h2>ui/figures/figureSweep.js</h2>
 <ul>
@@ -1359,16 +1359,16 @@
 </ul>
 <h2>ui/figures/figureWeldModel.js</h2>
 <ul>
-<li><code>pointByN</code> (line 45): the figure's point with number n, or null.</li>
-<li><code>weldOf</code> (line 55): The weld group point n belongs to, or null.</li>
-<li><code>createOrJoinWeld</code> (line 74): Joins the two points into one weld group, merging their groups if each already had one.</li>
-<li><code>removeFromWeld</code> (line 121): Drops point n out of its weld group, dissolving the group if that leaves fewer than two members.</li>
-<li><code>weldPlace</code> (line 144): / weldIsMet(figure, weld) / unmetWelds(figure) Phase A4.</li>
-<li><code>weldKey</code> (line 151): the weld's identity as its sorted nail numbers, e.g.</li>
-<li><code>weldIsMet</code> (line 157): true when every pair of the weld's points is within tolerance of each other (Build 503; it used to measure each point from one place, weldPlace).</li>
-<li><code>unmetWelds</code> (line 170): the welds that are not met (weldIsMet), as a Set.</li>
-<li><code>apartPoints</code> (line 189): / newlyApart(figure, apartBefore) apartPoints: the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what ne...</li>
-<li><code>newlyApart</code> (line 196): true if a weld is apart now that was not apart before (see above).</li>
+<li><code>pointByN</code> (line 49): the figure's point with number n, or null.</li>
+<li><code>weldOf</code> (line 63): @param {Figure} figure @param {number} n @returns {Weld | null}</li>
+<li><code>createOrJoinWeld</code> (line 88): @param {Figure} figure @param {number} nA @param {number} nB</li>
+<li><code>removeFromWeld</code> (line 140): @param {Figure} figure @param {number} n @returns {boolean}</li>
+<li><code>weldPlace</code> (line 167): @param {Figure} figure @param {Weld} weld @returns {XY | null}</li>
+<li><code>weldKey</code> (line 177): @param {Weld} weld @returns {string}</li>
+<li><code>weldIsMet</code> (line 188): @param {Figure} figure @param {Weld} weld @param {number} [tolerance]</li>
+<li><code>unmetWelds</code> (line 209): @param {Figure} figure @param {number} [tolerance] @returns {Set&lt;Weld&gt;}</li>
+<li><code>apartPoints</code> (line 232): @param {Figure} figure @param {number} [tolerance] @returns {Set&lt;number&gt;}</li>
+<li><code>newlyApart</code> (line 244): @param {Figure} figure @param {Set&lt;number&gt;} apartBefore @param {number} [tolerance]</li>
 </ul>
 <h2>ui/figures/figureWeldMove.js</h2>
 <ul>

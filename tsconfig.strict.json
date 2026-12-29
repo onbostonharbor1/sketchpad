@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noImplicitAny": true },
+  "include": [
+    "types.d.ts",
+    "ui/figures/figureSolver.js",
+    "ui/figures/figureWeldModel.js"
+  ]
+}

@@ -46,6 +46,7 @@ const CHECKS = [
   "test:figures-fast",
   "test:welds",
   "test:containers",
+  "check:types",
   "check:imports",
   "check:ids",
   "check:guide"

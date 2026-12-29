@@ -41,6 +41,7 @@
     "test:history": "node tests/scriptHistory.mjs",
     "test:ideabook": "node tests/ideabook.mjs",
     "test:fast": "node tests/fastGate.mjs",
+    "check:types": "tsc -p tsconfig.json && tsc -p tsconfig.strict.json",
     "hooks:install": "git config core.hooksPath .githooks",
     "test:shapers": "node --no-warnings tests/shapersConnectors.mjs",
     "dictionary": "node tests/functionDictionary.mjs",
@@ -88,6 +89,7 @@
     "globals": "^17.13.0",
     "playwright": "^1.63.0",
     "pngjs": "^7.0.0",
+    "typescript": "^7.1.2",
     "vite": "^7.1.12",
     "wait-on": "^9.0.3"
   }

@@ -88,8 +88,14 @@ export function crossingOf(p1, p2, p3, p4, margin = 0, ends = false) {
 
 /* closestApproach: how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is
    the distance, x and y halfway between the two closest points, and ta and tb how far along each segment they lie
-   (0 to 1). The closest points of two segments that do not cross always include an end point of one of them. */
+   (0 to 1). The closest points of two segments that do not cross always include an end point of one of them.
+   @param {XY} p1
+   @param {XY} p2
+   @param {XY} p3
+   @param {XY} p4
+   @returns {Approach} */
 export function closestApproach(p1, p2, p3, p4) {
+  /** @type {Approach | null} */
   let best = null;
   const tryPoint = (p, fromFirst, along) => {
     const q = fromFirst ? p3 : p1;
@@ -106,7 +112,7 @@ export function closestApproach(p1, p2, p3, p4) {
   tryPoint(p2, true, 1);
   tryPoint(p3, false, 0);
   tryPoint(p4, false, 1);
-  return best;
+  return /** @type {Approach} */ (/** @type {any} */ (best));  // set by tryPoint above; the checker cannot see assignments made inside it
 } // end closestApproach
 
 
@@ -136,14 +142,17 @@ function mergedWithin(points, distance) {
 } // end mergedWithin
 
 
-/* findIntersections: see the header. */
+/** findIntersections: see the header.
+ * @param {XY[][]} paths
+ * @param {IntersectionOptions} [options]
+ */
 export function findIntersections(paths, options = {}) {
   const o = {
     neighbourSkip: 1, endMargin: 0, countEnds: false, mergeDistance: 0.5,
     mode: "both", closed: false, maxCount: 2000, timeLimit: 1000, near: 0, ...options
   };
   const near = o.near > 0 ? o.near : 0;
-  const nearAlong = o.nearAlong >= 0 ? o.nearAlong : 3 * near;
+  const nearAlong = o.nearAlong !== undefined && o.nearAlong >= 0 ? o.nearAlong : 3 * near;
   const notes = [];
   const clock = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   const started = clock();
@@ -169,7 +178,7 @@ export function findIntersections(paths, options = {}) {
   if (segs.length < 2) return { points: [], notes };
 
   // 2. The grid square size: given, or twice the average segment length.
-  let cell = o.cellSize;
+  let cell = o.cellSize ?? 0;
   if (!(cell > 0)) {
     const total = segs.reduce((sum, s) => sum + Math.hypot(s.p2.x - s.p1.x, s.p2.y - s.p1.y), 0);
     cell = Math.max(1, 2 * total / segs.length);

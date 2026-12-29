@@ -48,18 +48,26 @@ const SOLVER_DEFAULTS = {
 };
 
 
-/* dist: measure point separation in drawing coordinates for constraint checks. */
+/** dist: measure point separation in drawing coordinates for constraint checks.
+ * @param {XY} a
+ * @param {XY} b
+ * @returns {number}
+ */
 function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 } // end dist
 
 
-/* solveWelds(model, options): see the header. Returns a new Map of spots;
-   the model's points are not changed. */
+/** solveWelds(model, options): see the header. Returns a new Map of spots;
+   the model's points are not changed.
+   @param {SolverModel} model
+   @param {{ tolerance?: number }} [options]
+   @returns {SolverResult} */
 export function solveWelds(model, options = {}) {
   const tolerance = options.tolerance ?? SOLVER_DEFAULTS.tolerance;
 
   if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error("Invalid weld tolerance");
+  /** @param {any} p */
   const finite = p => Number.isFinite(p?.x) && Number.isFinite(p?.y);
   for (const p of model.points.values()) if (!finite(p)) throw new Error("Invalid weld coordinates");
   const seen = new Set();
@@ -88,7 +96,9 @@ export function solveWelds(model, options = {}) {
 
   // The anchors, pulled first, then the fixed points in the figure's order.
   const known = new Set();
+  /** @type {number[]} */
   const queue = [];
+  /** @param {number} id */
   const anchor = (id) => { known.add(id); queue.push(id); };
   for (const pl of pulls) if (!known.has(pl.id)) anchor(pl.id);
   for (const [id, p] of model.points) if (p.fixed && spots.has(id) && !known.has(id)) anchor(id);
@@ -108,6 +118,7 @@ export function solveWelds(model, options = {}) {
   }
 
   // A weld is broken when any two of its points are further apart than the tolerance.
+  /** @type {number[]} */
   const broken = [];
   model.welds.forEach((weld, w) => {
     let met = weld.length >= 2 && new Set(weld).size === weld.length && weld.every(id => spots.has(id));

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": false,
+    "strictNullChecks": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": [
+    "types.d.ts",
+    "draw/shapers.js",
+    "draw/connectors.js",
+    "draw/intersections.js",
+    "ui/figures/figureSolver.js",
+    "ui/figures/figureWeldModel.js",
+    "ui/figures/figureModel.js"
+  ]
+}
