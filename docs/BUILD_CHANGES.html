@@ -8,6 +8,10 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>28 December 2026 · v1.1 · Build 642</h2>
+<ul>
+<li>Figures > Categories now lists the folders of figures/, from the Node service (<code>listLibrary</code>, <code>loadFiguresCategories</code> in <code>ui/figures/figuresDisplay.js</code>), as the other tabs have since 4 November. It had still read <code>figures/directoryRegistry.json</code> and then each category's manifest, so a category folder that was not in that file (ToBuild, with First Build in it) did not show. The registry file now only gives the order. Checked in the app: ToBuild appears next to aConstainer and CurveStitch. Why that category was not added to the registry file when it was made is not known: Save As does add it (<code>addCategory</code>, <code>node/figureFiles.mjs</code>).</li>
+</ul>
 <h2>28 December 2026 · v1.1 · Build 641</h2>
 <ul>
 <li>Right-click weld no longer refuses with "Not welded: every way of bringing the lines together would pull another weld apart." (<code>weldAtClick</code>, <code>ui/figures/figureWelds.js</code>). When no way of welding keeps every other weld whole, the weld is made the first way (the template, or the top layer, stays), and a weld that cannot be kept is shown broken, with the note "Welded: layers ... A weld could not be kept, so it is broken: an open padlock marks it." This is the rule since 14 December (a weld is never refused because of where things would go); the right-click had kept the old refusal. Refusals for two templates, a guide, two wedges and a line with no point near are unchanged. Reproduced on figures/ToBuild/First Build.json (two offset polygons welded at their centres, right-click at x 300, y 20): refused before, welded and one weld shown broken after. Not tried on your own figure.</li>

@@ -18,12 +18,12 @@
      manifest.json          -- plain array of entry objects
 
    Where the files are:
-     /figures/directoryRegistry.json        the list of categories
-     /figures/<category>/manifest.json      the figures in one category,
+     /figures/<category>/<name>.json        a saved figure
+     /figures/<category>/manifest.json      notes on the figures in one category,
                                             each { title, filename, ... }
-     Both are kept by the local Node service (port 5174);
-     node/figureFiles.mjs (Save and Save As) adds a category to the list
-     and a figure to its manifest. With no saved figures the Categories
+     The categories and figures are the folders and files; the Node service lists them (request listLibrary,
+     node/libraryIndex.mjs), with directoryRegistry.json only giving the order. node/figureFiles.mjs (Save and
+     Save As) still adds a category to that file and a figure to its manifest. With no saved figures the Categories
      subtab shows "No saved figures yet".
 
    Exports:
@@ -36,6 +36,7 @@ import { renderCategories }    from "/ui/categories.js";
 import { setFiguresRegistry }  from "./figuresState.js";
 import { openSavedFigure }     from "./figuresSave.js";
 import { figureThumb }         from "/ui/thumbnailSettings.js";
+import { nodeDispatch }        from "/ui/nodeLayer.js";
 
 
 /* ============================================================
@@ -56,24 +57,22 @@ export async function loadFiguresCategories(catalog = false) {
   const request = ++generation;
 
   try {
-    const res = await fetch("/figures/directoryRegistry.json");
-    if (!res.ok) throw new Error("Failed to load directoryRegistry");
-    const registry = await res.json();
+    // The categories are the folders of figures/, listed by the Node service (node/libraryIndex.mjs, 28 December; this
+    // used to read directoryRegistry.json, so a category made any other way than Save As did not show). Each item
+    // carries its notes from the category's manifest.json when it has them.
+    const listing = await nodeDispatch("listLibrary", { basedir: "figures" });
+    if (!Array.isArray(listing.categories) || !Array.isArray(listing.items)) throw new Error("listLibrary: no lists in the answer");
+    const registry = listing.categories;
 
     setFiguresRegistry(registry);
 
     const categories = [];
 
-    for (const categoryName of registry) {      // "for ... of" walks an array's values
-      const dirPath = `/figures/${categoryName}`; // backquotes: ${...} is filled in
+    for (let c = 0; c < registry.length; c++) {
+      const categoryName = registry[c];
 
-      // A missing or broken manifest skips that one category; it does
-      // not stop the rest from loading.
       try {
-        const manRes = await fetch(`${dirPath}/manifest.json`);
-        if (!manRes.ok) throw new Error("Manifest HTTP " + manRes.status);
-
-        const manifest = await manRes.json();
+        const manifest = listing.items[c];
         const items    = [];
 
         for (const fig of manifest) {
