@@ -16,8 +16,32 @@ ul#mainTabs.nav-tabs {
   overflow: visible;
 }
 
-/* full-width strip under main tabs only */
-ul#mainTabs.nav-tabs::after {
+/* The row of the tabs and the Undo and Redo buttons at their right (ui/undoButtons.js). The strip runs under all of it. */
+#tabs {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+#tabs > ul#mainTabs { flex: 1; min-width: 0; }
+#undoArea {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0 12px 14px 8px;
+  position: relative;
+  z-index: 1;               /* above the strip */
+}
+#undoArea .tool-key {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+#undoArea .tool-key svg { width: 18px; height: 18px; }
+
+/* full-width strip under the main tabs and the Undo and Redo buttons */
+#tabs::after {
   content: "";
   position: absolute;
   left: 0;

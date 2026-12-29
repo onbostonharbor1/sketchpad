@@ -67,7 +67,30 @@
       "mysticRoseEllipse"
     ]
   },
+  "figures": {
+    "aConstainer": [],
+    "CurveStitch": [],
+    "test": [],
+    "test2": [],
+    "testNewCategory": [],
+    "ToBuild": []
+  },
   "gallery": {
+    "Ideabook": {
+      "3D": [],
+      "generative": [],
+      "ideas": [],
+      "ok": [],
+      "possible": [],
+      "Pursuit": [],
+      "scans": [],
+      "To Build": [],
+      "working": []
+    },
+    "Patterns": {
+      "PursuitPatterns": [],
+      "ScanPatterns": []
+    },
     "Scripts": {
       "Combinations": [
         "frame.js",
@@ -213,6 +236,7 @@
       ]
     }
   },
+  "home": [],
   "Notes": [
     "notes"
   ],
@@ -276,7 +300,18 @@
   "patterns": {
     "builds": [
       "firstBuild"
-    ]
+    ],
+    "circles": [],
+    "curve_stitch": [],
+    "figures": [],
+    "fundamental": [],
+    "imported": [],
+    "parametric": [],
+    "polar": [],
+    "pursuit": [],
+    "spirals": [],
+    "stuff": [],
+    "unicorn": []
   },
   "Reflections": [
     "About_Reflections",
@@ -309,5 +344,15 @@
     "24_Variation_and_spacing",
     "25_Shapers_and_connectors",
     "26_Parametrics"
-  ]
+  ],
+  "utilities": {
+    "Lab": {
+      "Backgrounds": [],
+      "Color": []
+    },
+    "Tools": {
+      "Backgrounds": [],
+      "Stuff": []
+    }
+  }
 }

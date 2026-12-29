@@ -12,6 +12,8 @@
    targets a drag makes. It starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
+import { insertObject, libraryGroups } from "../insertHelper.mjs";
+
 export const title = "Parabola arms joined only by a weld (worklist item 1)";
 
 /* run: t is { page, problems, newFigure } from the runner. */
@@ -37,10 +39,7 @@ export async function run({ page, problems, newFigure }) {
   });
 
   // a: Insert Object parabola, no weld.
-  await page.click("#figureInsertPictures");
-  await page.waitForTimeout(300);
-  await page.click("#offcanvasPanel .insert-cell[data-key='parabola']");
-  await page.waitForTimeout(400);
+  await insertObject(page, "parabola");
   const a = await dragMid();
   const same = (p, q) => Math.abs(p.x - q.x) < 1e-6 && Math.abs(p.y - q.y) < 1e-6;
   if (a.welds !== 0) say("Insert Object made " + a.welds + " welds, expected 0 (a)");

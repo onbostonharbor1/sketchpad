@@ -14,9 +14,8 @@
    tabState.selectedPoint, figure.points and figure.welds), never read from
    the page. While a figure is on screen it is refreshed on every animation
    frame, so a selection or a drag shows without each of them having to say so.
-   The same loop keeps the tool palette, the top bar's Undo and Redo and the Library in step
-   (ui/toolPalette.js, ui/topBar.js, ui/figures/figureLibrary.js), and moves the layer strip's
-   controls (#interface-controls, #action) here from the left column on a figure.
+   The same loop keeps the tool palette and the Weld tab of the controls in step (ui/toolPalette.js).
+   The Welds list and its Show button are in the Weld tab (next to Vary), not here: worklist item 242.
    The elements are declared in index.html (#inspector, #placeStrip, ...).
 
    Exports:
@@ -31,12 +30,10 @@ import { isPlacing, markScale } from "/ui/canvasView.js";
 import { selectedHandle } from "/ui/interactor.js";
 import { onScreenEditorId } from "/ui/figures/figureHost.js";
 import { pointByN, weldOf } from "/ui/figures/figureWeldModel.js";
-import { layerWords, pointWords, weldWords, weldStateWords } from "/ui/figures/figureWeldNames.js";
+import { layerWords, pointWords, weldWords, weldStateWords, howWords } from "/ui/figures/figureWeldNames.js";
 import { deleteSelected } from "/ui/figures/figurePointer.js";
 import { toggleWeldPanel } from "/ui/figures/figureWeldPanel.js";
 import { refreshToolPalette } from "/ui/toolPalette.js";
-import { refreshTopBar } from "/ui/topBar.js";
-import { refreshLibrary } from "/ui/figures/figureLibrary.js";
 
 
 /* selectedSpot: what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.
@@ -80,17 +77,25 @@ export function selectionText(spot, placing, zoom) {
 } // end selectionText
 
 
-/* placeControls: on a figure the controls (the tabs and the layer's sliders) are the Inspector's Controls section; on any
-   other tab they are back in the left column, in their old order. */
-function placeControls(onFigure) {
-  const home = document.getElementById("inspectorControls");
-  const column = document.getElementById("control");
-  const parts = [document.getElementById("interface-controls"), document.getElementById("action")];
-  const target = onFigure ? home : column;
-  for (const part of parts) {
-    if (part && part.parentElement !== target) target.appendChild(part);
-  }
-} // end placeControls
+/* weldSummaryText: the Weld tab's count line: how many welds the figure has, how many are broken and how many pinned. */
+function weldSummaryText(figure) {
+  const welds = figure.welds || [];
+  const broken = welds.filter((weld) => weldStateWords(figure, weld) === "broken").length;
+  const pinned = welds.filter((weld) => weld.pinned === true).length;
+  return welds.length + (welds.length === 1 ? " weld" : " welds") + " · " + broken + " broken · " + pinned + " pinned";
+} // end weldSummaryText
+
+
+/* weldSelectedText: the Weld tab's detail of the selected weld: its points, whether it is met, how it was made, whether it is pinned. */
+function weldSelectedText(tabState) {
+  const figure = tabState.figure;
+  const n = tabState.selectedPoint;
+  const weld = (n === null || n === undefined) ? null : weldOf(figure, n);
+  if (!weld) return "No weld selected: click a weld, or a row of the list.";
+  return "Selected weld: " + weldWords(tabState, weld) + "\n" +
+         weldStateWords(figure, weld) + " · made by " + howWords(weld.how) + " · " + (weld.pinned ? "pinned" : "not pinned") +
+         " · " + weld.members.length + " points";
+} // end weldSelectedText
 
 
 /* refreshInspector: shows the pane when a figure is on screen, and puts the readout, the Delete button's state
@@ -99,10 +104,7 @@ function refreshInspector() {
   const tabId = onScreenEditorId();
   const pane = document.getElementById("inspector");
   showElement(pane, !!tabId, "flex");
-  placeControls(!!tabId);
   refreshToolPalette();
-  refreshTopBar();
-  refreshLibrary();
   if (tabId) {
     const strip = document.getElementById("placeStrip");
     const text = selectionText(selectedSpot(), isPlacing(), (1 / markScale()).toFixed(1) + "x");
@@ -115,6 +117,14 @@ function refreshInspector() {
     const toggle = document.getElementById("inspectorWeldsToggle");
     const word = uiState.figures.weldPanel.open ? "Hide" : "Show";
     if (toggle.textContent !== word) toggle.textContent = word;
+
+    // The Weld tab's two lines (the tab is in the controls; its contents are parked when it is not on screen).
+    const summary = document.getElementById("weldSummary");
+    const summaryText = weldSummaryText(tabState.figure);
+    if (summary.textContent !== summaryText) summary.textContent = summaryText;
+    const selected = document.getElementById("weldSelected");
+    const selectedText = weldSelectedText(tabState);
+    if (selected.textContent !== selectedText) selected.textContent = selectedText;
   }
   requestAnimationFrame(refreshInspector);
 } // end refreshInspector

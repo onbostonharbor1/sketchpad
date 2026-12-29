@@ -4,6 +4,8 @@
    clearDivs(): empties the regions every tab shares (#action, #caption, #text, #sketchpad, the
    figure sidebar, the extras under Commands, canvas layers) and disarms the interactor.
    keepScroll(element, key): keeps a view's reading place across that teardown (2026-12-04).
+   declaredElement(id, host), weldInfoElement(), parkWeldInfo(): the elements declared in index.html that survive the
+   teardown, and the Weld tab's contents (#weldInfo), which the controls' rebuild would otherwise destroy (item 242).
    Other helpers that used to live here are in offcanvas.js, commandsButton.js, thumbnails.js,
    rebuildSync.js and htmlText.js.
    =========================================================== */
@@ -28,7 +30,8 @@ import { showElement } from "/ui/visibility.js";
 const DECLARED = {
   categories:   document.getElementById("categories"),
   recent:       document.getElementById("recent"),
-  drawControls: document.getElementById("drawControls")
+  drawControls: document.getElementById("drawControls"),
+  weldInfo:     document.getElementById("weldInfo")       // the Weld tab's contents (item 242), kept while the controls are rebuilt
 };
 
 /* declaredElement: the element declared in index.html with this id (one of
@@ -44,11 +47,25 @@ export function declaredElement(id, host) {
 } // end declaredElement
 
 
+/* weldInfoElement: the Weld tab's contents (#weldInfo), found even while it is out of the page. */
+export function weldInfoElement() {
+  return DECLARED.weldInfo;
+} // end weldInfoElement
+
+
+/* parkWeldInfo: puts the Weld tab's contents back in their parking place (#weldInfoHome) so that emptying the controls does not destroy them. */
+export function parkWeldInfo() {
+  const home = document.getElementById("weldInfoHome");
+  if (DECLARED.weldInfo && home && DECLARED.weldInfo.parentNode !== home) home.appendChild(DECLARED.weldInfo);
+} // end parkWeldInfo
+
+
 /* clearDivs: the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller names it), clears the canvas overlay layers and the main canvas, and disarms the interactor. */
 function clearDivs(args = "") {
     // 0. The whole page's reading place belongs to the view being torn
     //    down; stop recording it before the page shrinks (keepScroll).
     delete document.scrollingElement.dataset.scrollKey;
+    parkWeldInfo();     // the Weld tab's contents live in #action's controls; keep them out of the teardown
 
     // 1. Clear the regions listed in regions.js, plus one extra if the caller names it.
     const regions = [...REGIONS];

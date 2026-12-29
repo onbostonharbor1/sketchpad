@@ -84,7 +84,7 @@ import { uiState } from "/ui/uiState.js";
 import { insertLayer } from "./figureLayers.js";
 import { breakApartLayer } from "./figureBreakApart.js";
 import { setCommandsButtonLabel } from "/ui/commandsButton.js";
-import { openInsertPanel } from "./figureInsertPanel.js";
+import { openLibrary } from "./figureLibrary.js";
 import { openTemplatePanel } from "./figureTemplatePanel.js";
 import { runDocumentTool } from "./figuresCommands.js";
 import { manifest }                  from "/ui/manifest.js";
@@ -315,8 +315,8 @@ function setFiguresAction() {
   // The tool row. Each key acts on the figure showing when it is pressed.
   const keys = toolRow("figureToolRow", [
     toolKey("figureInsertPictures", "insert", "Insert ...",
-            "Insert ...: add an object as a new layer, from a panel of pictures",
-            () => openInsertPanel(uiState.figures.activeSubtab)),
+            "Insert ...: the list of object groups; hold the mouse over one to see its pictures, click a picture to insert it",
+            () => openLibrary(uiState.figures.activeSubtab)),
     toolKey("figureTemplateButton", "template", "Template...",
             "Template...: add a guide, an artifact or a saved template",
             () => openTemplatePanel(uiState.figures.activeSubtab)),

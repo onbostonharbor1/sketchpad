@@ -51,11 +51,15 @@
 - [ ] **Command search and gesture card**: Command search (Ctrl+K) and the gesture card (?), on branch newGUI (W239)
 - [ ] **Magic points on Regular Polygon, Corner and Touch**: Magic points on the curve-stitch regular polygons: slider and points on every side (W240)
 - [ ] **Status line**: Status line under the canvas: hint, zoom and error count (newGUI) (W241)
-- [ ] **Inspector**: Inspector pane at the right of a figure: selection, Delete, welds list (newGUI) (W242)
+- [ ] **Inspector**: Inspector pane at the right of a figure: layers, selection, Delete (newGUI; the welds list moved to the Weld tab, W250) (W242)
 - [ ] **Figures Commands headings, and the search finds them**: Figures Commands panel grouped under Figure, Library, Welds; Ctrl+K finds its commands (newGUI) (W243)
 - [ ] **Tool palette**: Tool palette on a figure: Move, Weld, Nail, Pan, Place and keys M W N H (newGUI) (W244)
-- [ ] **Library, top bar, Layers and Controls in the Inspector**: Library in the left column, Undo and Redo in the top bar, Layers and Controls in the Inspector (newGUI) (W245)
+- [ ] **Layers in the Inspector, Undo and Redo**: Layers in the Inspector; Undo and Redo at the right of the tab bar (newGUI; the Library is now the Insert panel, W249; the controls are back in the left column, W250) (W245)
 - [ ] **Error badge opens the red bar**: The red error bar no longer opens by itself at start-up; the status line's badge opens it (newGUI) (W246)
+- [ ] **Undo and Redo beside the tabs**: Undo and Redo sit at the right of the tab bar, above the strip under the tabs. (W247)
+- [ ] **Tab bar strip, icons, no search box**: The strip under the main tabs runs to the right border; Undo and Redo are pictures; no Search commands box (newGUI) (W248)
+- [ ] **Insert panel replaces the Library pane**: The Insert key opens the groups; the mouse over a group shows its pictures; the left column has no Library (newGUI) (W249)
+- [ ] **Controls back in the left column; Weld tab**: The controls are in the left column again; a Weld tab follows Vary with the welds list and the selected weld (newGUI) (W250)
 
 ## Changes to check: 25 December cleanup
 

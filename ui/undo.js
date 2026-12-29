@@ -58,6 +58,7 @@
      rememberStep(book, key), rememberCopyStep(book, copy, key)
      armStep(book), commitArmedStep(book, key)
      holdSteps(book, fn)
+     undoHere(which), undoStateHere()   the Undo and Redo buttons beside the tabs
      undoStep(book), redoStep(book)
      canUndoStep(holder), canRedoStep(holder)
      undoMenuItems(holder, undo, redo)
@@ -267,5 +268,32 @@ export function registerUndoKeys(tabName, actions) {
     e.preventDefault();                 // the browser's own undo does nothing useful here
   });
 } // end registerUndoKeys
+
+/* ============================================================
+   undoHere(which) / undoStateHere()
+   ------------------------------------------------------------
+   The Undo and Redo buttons next to the tabs (ui/undoButtons.js) do what
+   the keys do. undoHere("undo" or "redo") runs the action the tab showing
+   registered; true if the tab has one. undoStateHere() says { undo, redo },
+   whether the tab can take a step back or forward now (a tab that did not
+   register canUndo and canRedo says false for both).
+   ============================================================ */
+export function undoHere(which) {
+  const actionsHere = keyActions[uiState.activeTab];
+  if (!actionsHere) return false;
+  if (which === "redo") actionsHere.redo(); else actionsHere.undo();
+  return true;
+} // end undoHere
+
+
+/* undoStateHere: whether Undo and Redo have a step now, on the tab showing. */
+export function undoStateHere() {
+  const actionsHere = keyActions[uiState.activeTab];
+  if (!actionsHere) return { undo: false, redo: false };
+  return {
+    undo: typeof actionsHere.canUndo === "function" && actionsHere.canUndo() === true,
+    redo: typeof actionsHere.canRedo === "function" && actionsHere.canRedo() === true
+  };
+} // end undoStateHere
 
 // end undo.js

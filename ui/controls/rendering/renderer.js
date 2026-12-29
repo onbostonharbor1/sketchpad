@@ -22,7 +22,7 @@ import { setThumbnailGridControl } from "../widgets/thumbnailWidget.js";
 import { setNumberControl }        from "../widgets/numberWidget.js";
 
 import { showElement } from "/ui/visibility.js";
-import { declaredElement } from "/ui/uiUtilities.js";
+import { declaredElement, parkWeldInfo, weldInfoElement } from "/ui/uiUtilities.js";
 /* renderParameterControls: builds the controls listed in controlData into the tab's controls area (and its
    interface area for interface controls). */
 export function renderParameterControls(
@@ -68,6 +68,7 @@ export function renderParameterControls(
   // If not present, we can't render interface controls (or could create it).
   const interfaceDiv = hostId === "action" ? document.getElementById("interface-controls") : null;   // elsewhere they join the rest
 
+  parkWeldInfo();                 // the Weld tab's contents must not be wiped with the tabs
   controlsDiv.innerHTML = "";
   if (interfaceDiv) interfaceDiv.innerHTML = "";
 
@@ -177,6 +178,8 @@ export function renderParameterControls(
    A control with aboveTabs: true (the Curve control of the Curve Chooser, Barry, 27 December) is put above the tab
    buttons, on no tab, so it shows whichever tab is open. */
 function placeInTabs(controlsDiv, allFields) {
+  const tabList = CONTROL_TABS.slice();
+  if (uiState.activeTab === "figures") tabList.push(["weld", "Weld"]);    // item 242: the welds of the figure, on a figure only
   const aboveFields = allFields.filter((entry) => entry.above);
   const fields      = allFields.filter((entry) => !entry.above);
   for (const entry of aboveFields) controlsDiv.appendChild(entry.field);
@@ -187,16 +190,16 @@ function placeInTabs(controlsDiv, allFields) {
 
   const panels = {};
   const buttons = {};
-  for (const [tab, label] of CONTROL_TABS) {
+  for (const [tab, label] of tabList) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "ctrl-tab";
     button.dataset.tab = tab;
     button.textContent = label;
-    button.disabled = tab !== "standard" && !fields.some((entry) => entry.tab === tab);
+    button.disabled = tab !== "standard" && tab !== "weld" && !fields.some((entry) => entry.tab === tab);
     button.onclick = () => {
       uiState.controlsTab = tab;
-      showTab(panels, buttons, tab);
+      showTab(panels, buttons, tab, tabList);
     };
     buttons[tab] = button;
     strip.appendChild(button);
@@ -218,15 +221,17 @@ function placeInTabs(controlsDiv, allFields) {
     panels[entry.tab].appendChild(entry.field);
   }
 
-  const holds  = (tab) => fields.some((entry) => entry.tab === tab);
+  if (panels.weld) panels.weld.appendChild(weldInfoElement());
+
+  const holds  = (tab) => tab === "weld" ? !!panels.weld : fields.some((entry) => entry.tab === tab);
   const wanted = holds(uiState.controlsTab) ? uiState.controlsTab : CONTROL_TABS.map(([tab]) => tab).find(holds) || "standard";
-  showTab(panels, buttons, wanted);
+  showTab(panels, buttons, wanted, tabList);
 } // end placeInTabs
 
 
 /* showTab: the panel of one tab is shown and its button marked; the others are hidden. */
-function showTab(panels, buttons, wanted) {
-  for (const [tab] of CONTROL_TABS) {
+function showTab(panels, buttons, wanted, tabList) {
+  for (const [tab] of tabList) {
     showElement(panels[tab], tab === wanted, "block");
     buttons[tab].classList.toggle("is-chosen", tab === wanted);
   }

@@ -15,6 +15,8 @@
 
 import { pickTemplate } from "./figurePickers.mjs";
 
+import { insertObject, libraryGroups } from "../insertHelper.mjs";
+
 export const title = "4 December batch";
 
 /* run: t is { page, problems, newFigure, plainParabola } from the runner. */
@@ -44,10 +46,9 @@ export async function run({ page, problems, newFigure }) {
   // S26: the grouped menu.
   await newFigure();
   // Insert Object opens the category frames (19 December: the menu was removed).
-  await page.click("#figureInsertPictures"); await page.waitForTimeout(500);
-  const top = await page.evaluate(() => [...document.querySelectorAll("#offcanvasPanel .insert-group-heading")].map((e) => e.textContent.trim()));
+  const top = (await libraryGroups(page)).map((g) => g.title);
   if (top[0] !== "Shapes") issues.push("S26 panel groups " + JSON.stringify(top));
-  await page.click("#offcanvasPanel .insert-cell[data-key='regularPolygon']"); await page.waitForTimeout(400);
+  await insertObject(page, "regularPolygon");
   const afterMenu = await fig();
   if (afterMenu.layers.at(-1) !== "regularPolygon") issues.push("S26 menu inserted " + JSON.stringify(afterMenu.layers));
 

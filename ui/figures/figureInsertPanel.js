@@ -3,8 +3,10 @@
    Figures Tab -- Insert by picture (Phase 12)
    ============================================================
    Role:
-     The "Insert ..." button in the left column opens the side
-     panel with a picture of every insertable object (the Draw tab's
+     Since newGUI (29 December 2026) the Insert key opens the Library panel
+     (figureLibrary.js), whose flyout shows these pictures; the side panel
+     this file used to open is gone, and the file keeps the picture cells.
+     (Before then: the "Insert ..." button opened the side panel with a picture of every insertable object (the Draw tab's
      thumbnails, drawRegistry/<key>/images/thumb_<key>.png). Clicking
      a picture inserts that object as a new layer and closes the panel.
      An object with no picture yet shows its name instead (Utilities >
@@ -28,7 +30,8 @@
    addCells also renders the Template choices, including hover previews.
 
    Exports:
-     openInsertPanel(tabId)
+     addCells(grid, objects, tabId, size, choose)   one picture button per object
+     addSettingsButtons(body, tabId)                a > after the picture of each object with saved settings
    ============================================================ */
 
 import { previewThumbnail } from "/ui/thumbnailPreview.js";
@@ -41,38 +44,8 @@ import { getIDsWithSecondaries, listSecondaries, loadSecondary, secondaryPicture
 import { reportError }                  from "/ui/errorReport.js";
 
 
-/* openInsertPanel: the Insert an object side panel: a picture of every object, click to insert. */
-export function openInsertPanel(tabId) {
-  showOffcanvas({
-    title: "Insert an object",
-    buildBody: (body) => {
-      // The Categories tab's picture size, read now so the panel follows a change made there.
-      const size = uiState.thumbnails.size;
-
-      for (const group of insertGroups()) {
-        const heading = document.createElement("div");
-        heading.className = "insert-group-heading";
-        heading.textContent = group.title;
-        heading.style.cssText = "font-weight:bold; margin:10px 0 4px;";
-        body.appendChild(heading);
-
-        // Each group a card with its own scrolling list: about three rows
-        // of pictures show (S24, S26).
-        const grid = document.createElement("div");
-        grid.className = "insert-group";
-        grid.style.cssText = "display:flex; flex-wrap:wrap; gap:6px; padding:6px; border:1px solid #bbb; border-radius:6px;" +
-                             " overflow-y:auto; max-height:" + (3 * (size + 26) + 2 * 6 + 12) + "px;";
-        body.appendChild(grid);
-        addCells(grid, group.objects, tabId, size);
-      }
-      addSettingsButtons(body, tabId).catch((err) => reportError("Insert: find the saved settings", err));
-    }
-  });
-} // end openInsertPanel
-
-
 /* addSettingsButtons: puts a > after the picture of each object that has saved settings. */
-async function addSettingsButtons(body, tabId) {
+export async function addSettingsButtons(body, tabId) {
   const withSettings = new Set(await getIDsWithSecondaries());
   for (const cell of body.querySelectorAll(".insert-cell")) {
     const key = cell.dataset.key;
@@ -108,14 +81,6 @@ async function insertSetting(tabId, key, item) {
   const content = await loadSecondary(key, item.path);
   insertLayer(tabId, key, { params: content.params });
 } // end insertSetting
-
-
-/* insertGroups: the objects in the order the panel shows them: Shapes,
-   Curves, then the rest, each group A to Z (listInsertableObjects
-   already sorts by name). A group with nothing in it is left out. */
-function insertGroups() {
-  return insertableGroups();         // the Shapes, Curves and Draw category groups (S26)
-} // end insertGroups
 
 
 /* addCells: one picture button per object into grid, each picture size pixels square. Clicking one

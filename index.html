@@ -137,13 +137,16 @@
             </button>
           </li>
         </ul>
-        <!-- The top bar (ui/topBar.js, newGUI branch): command search, and Undo and Redo of the figure on show -->
-        <div id="topBar">
-          <button id="topSearch" type="button" title="Search commands by name (Ctrl+K)">Search commands</button>
-          <button id="topUndo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
-          <button id="topRedo" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
+        <!-- Undo and Redo (ui/undoButtons.js): at the right of the tabs, above the strip under them -->
+        <div id="undoArea">
+          <button id="undoButton" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
+          <button id="redoButton" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
         </div>
       </div>
+
+      <!-- The Library (ui/figures/figureLibrary.js): opened by the Insert key; the pictures of a group show in the flyout -->
+      <div id="libraryPanel" style="display: none;"></div>
+      <div id="libraryFlyout" style="display: none;"></div>
 
       <div id="content">
         <div id="control">
@@ -153,9 +156,6 @@
             <!-- A tab's own keys and buttons under Commands; emptied on a tab switch (ui/regions.js). -->
             <div id="buttonExtras"></div>
           </div>
-
-          <!-- The Library (ui/figures/figureLibrary.js): every object that can be inserted, by group; shown on a figure -->
-          <div id="libraryPane" style="display: none;"></div>
 
           <div id="buttonSeparator"></div>
 
@@ -216,12 +216,18 @@
               <div id="inspectorActions">
                 <button id="inspectorDelete" type="button" title="Delete the selected green point or weld" disabled>Delete</button>
               </div>
-              <h4>Welds <button id="inspectorWeldsToggle" type="button" title="Show or hide the list of welds">Show</button></h4>
-              <!-- The Show welds panel (ui/figures/figureWeldPanel.js): the welds of the figure -->
-              <div id="weldPanel" style="display: none;"></div>
-              <h4>Controls</h4>
-              <div id="inspectorControls"></div>
             </aside>
+
+            <!-- The Weld tab of the controls (ui/controls/rendering/renderer.js moves #weldInfo into it on a figure; here it is parked) -->
+            <div id="weldInfoHome" style="display: none;">
+              <div id="weldInfo">
+                <div class="weld-head">Welds <button id="inspectorWeldsToggle" type="button" title="Show or hide the list of welds">Show</button></div>
+                <div id="weldSummary"></div>
+                <div id="weldSelected"></div>
+                <!-- The Show welds panel (ui/figures/figureWeldPanel.js): the welds of the figure -->
+                <div id="weldPanel" style="display: none;"></div>
+              </div>
+            </div>
 
           </div>
 

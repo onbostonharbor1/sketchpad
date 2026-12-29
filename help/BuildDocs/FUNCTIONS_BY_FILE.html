@@ -706,11 +706,11 @@
 <h2>ui/controls/rendering/renderer.js</h2>
 <ul>
 <li><code>renderParameterControls</code> (line 28): builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).</li>
-<li><code>placeInTabs</code> (line 179): the tab buttons and a panel for each tab (Barry, 23 December).</li>
-<li><code>showTab</code> (line 228): the panel of one tab is shown and its button marked; the others are hidden.</li>
-<li><code>emptySlot</code> (line 238): the greyed row that keeps a Standard control's place when the object does not have it.</li>
-<li><code>buildSingleControl</code> (line 264): - UPDATE - Add a new case: "radio"</li>
-<li><code>helpText</code> (line 390): the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.</li>
+<li><code>placeInTabs</code> (line 180): the tab buttons and a panel for each tab (Barry, 23 December).</li>
+<li><code>showTab</code> (line 233): the panel of one tab is shown and its button marked; the others are hidden.</li>
+<li><code>emptySlot</code> (line 243): the greyed row that keeps a Standard control's place when the object does not have it.</li>
+<li><code>buildSingleControl</code> (line 269): - UPDATE - Add a new case: "radio"</li>
+<li><code>helpText</code> (line 395): the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.</li>
 </ul>
 <h2>ui/controls/shared/helpers.js</h2>
 <ul>
@@ -1072,12 +1072,10 @@
 </ul>
 <h2>ui/figures/figureInsertPanel.js</h2>
 <ul>
-<li><code>openInsertPanel</code> (line 45): the Insert an object side panel: a picture of every object, click to insert.</li>
-<li><code>addSettingsButtons</code> (line 75): puts a &gt; after the picture of each object that has saved settings.</li>
-<li><code>openSettingsPanel</code> (line 96): a picture of each saved setting of one object; click one to insert it.</li>
-<li><code>insertSetting</code> (line 107): a new layer of the object with a copy of the saved settings laid over its defaults.</li>
-<li><code>insertGroups</code> (line 116): the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name).</li>
-<li><code>addCells</code> (line 126): one picture button per object into grid, each picture size pixels square.</li>
+<li><code>addSettingsButtons</code> (line 48): puts a &gt; after the picture of each object that has saved settings.</li>
+<li><code>openSettingsPanel</code> (line 69): a picture of each saved setting of one object; click one to insert it.</li>
+<li><code>insertSetting</code> (line 80): a new layer of the object with a copy of the saved settings laid over its defaults.</li>
+<li><code>addCells</code> (line 91): one picture button per object into grid, each picture size pixels square.</li>
 </ul>
 <h2>ui/figures/figureLayerMenu.js</h2>
 <ul>
@@ -1088,14 +1086,14 @@
 <h2>ui/figures/figureLayerPanel.js</h2>
 <ul>
 <li><code>renderLayerPanel</code> (line 66): Layer numbers go in the gray strip left of the canvas (#figure-sidebar); a hidden layer's number is grayed and struck through.</li>
-<li><code>containerPath</code> (line 407): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</li>
-<li><code>namesKey</code> (line 430): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</li>
-<li><code>stateMark</code> (line 464): one small mark at the end of a layer's row.</li>
-<li><code>wedgeFamilyChosen</code> (line 486): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</li>
-<li><code>wedgeGroupRow</code> (line 497): the row for a whole family of wedges (item 42, 22 December).</li>
-<li><code>stateMarks</code> (line 558): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</li>
-<li><code>textColorOn</code> (line 588): Black or white, whichever reads better on the given background.</li>
-<li><code>updateLayerInfo</code> (line 605): Fills the "Layer N .</li>
+<li><code>containerPath</code> (line 408): the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</li>
+<li><code>namesKey</code> (line 431): the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</li>
+<li><code>stateMark</code> (line 465): one small mark at the end of a layer's row.</li>
+<li><code>wedgeFamilyChosen</code> (line 487): every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</li>
+<li><code>wedgeGroupRow</code> (line 498): the row for a whole family of wedges (item 42, 22 December).</li>
+<li><code>stateMarks</code> (line 559): the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</li>
+<li><code>textColorOn</code> (line 589): Black or white, whichever reads better on the given background.</li>
+<li><code>updateLayerInfo</code> (line 606): Fills the "Layer N .</li>
 </ul>
 <h2>ui/figures/figureLayers.js</h2>
 <ul>
@@ -1121,8 +1119,13 @@
 </ul>
 <h2>ui/figures/figureLibrary.js</h2>
 <ul>
-<li><code>buildLibrary</code> (line 22): one fold-out per group, one button per object.</li>
-<li><code>refreshLibrary</code> (line 51): shown on a figure only; made the first time it is shown.</li>
+<li><code>clearTimer</code> (line 33): stops the pending show or hide of the flyout.</li>
+<li><code>closeLibrary</code> (line 40): closes the panel and its flyout.</li>
+<li><code>hideFlyoutSoon</code> (line 50): the flyout goes a moment after the mouse has left both the label and the flyout.</li>
+<li><code>showFlyout</code> (line 61): the pictures of one group's objects, beside the panel, level with its label.</li>
+<li><code>buildPanel</code> (line 82): one label for each group.</li>
+<li><code>openLibrary</code> (line 106): opens the panel under the Insert key; pressing the key again closes it.</li>
+<li><code>installLibrary</code> (line 120): Escape and a click outside close the panel.</li>
 </ul>
 <h2>ui/figures/figureMagic.js</h2>
 <ul>
@@ -1356,7 +1359,7 @@
 <li><code>undoFigure</code> (line 170): / redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.</li>
 <li><code>redoFigure</code> (line 176): restore the next Figure snapshot through the shared undo mechanism.</li>
 <li><code>activateUndoKeys</code> (line 190): / deactivateUndoKeys() Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).</li>
-<li><code>deactivateUndoKeys</code> (line 200): retain the tab teardown hook for the shared undo keyboard handler.</li>
+<li><code>deactivateUndoKeys</code> (line 202): retain the tab teardown hook for the shared undo keyboard handler.</li>
 </ul>
 <h2>ui/figures/figureWedges.js</h2>
 <ul>
@@ -1449,16 +1452,16 @@
 </ul>
 <h2>ui/figures/figureWeldPanel.js</h2>
 <ul>
-<li><code>textElement</code> (line 45): a new element of the given kind holding plain text.</li>
-<li><code>buttonElement</code> (line 55): a small button with a label, a hint and what it does when pressed.</li>
-<li><code>selectWeld</code> (line 69): selects the weld in the figure, so its ring shows and Delete and the arrow keys are its.</li>
-<li><code>deleteWeld</code> (line 79): removes the weld, as Delete does on a selected weld.</li>
-<li><code>removeMember</code> (line 87): takes one point out of a weld of three or more (the weld stays, with the others).</li>
-<li><code>weldRow</code> (line 105): the row for one weld: a line naming its points, a line saying met or broken and how it was made, its Delete button, and, for three or more points, one line p...</li>
-<li><code>showPanel</code> (line 145): makes the panel's content again from the figure showing.</li>
-<li><code>queuePanel</code> (line 176): asks for the panel to be made again on the next animation frame (once, however many redraws).</li>
-<li><code>toggleWeldPanel</code> (line 185): opens the panel, or closes it if it is open.</li>
-<li><code>installWeldPanel</code> (line 193): the panel follows the figure: made again after each redraw.</li>
+<li><code>textElement</code> (line 46): a new element of the given kind holding plain text.</li>
+<li><code>buttonElement</code> (line 56): a small button with a label, a hint and what it does when pressed.</li>
+<li><code>selectWeld</code> (line 70): selects the weld in the figure, so its ring shows and Delete and the arrow keys are its.</li>
+<li><code>deleteWeld</code> (line 80): removes the weld, as Delete does on a selected weld.</li>
+<li><code>removeMember</code> (line 88): takes one point out of a weld of three or more (the weld stays, with the others).</li>
+<li><code>weldRow</code> (line 106): the row for one weld: a line naming its points, a line saying met or broken and how it was made, its Delete button, and, for three or more points, one line p...</li>
+<li><code>showPanel</code> (line 146): makes the panel's content again from the figure showing.</li>
+<li><code>queuePanel</code> (line 177): asks for the panel to be made again on the next animation frame (once, however many redraws).</li>
+<li><code>toggleWeldPanel</code> (line 186): opens the panel, or closes it if it is open.</li>
+<li><code>installWeldPanel</code> (line 199): the panel follows the figure: made again after each redraw.</li>
 </ul>
 <h2>ui/figures/figureWelds.js</h2>
 <ul>
@@ -1750,11 +1753,12 @@
 </ul>
 <h2>ui/inspector.js</h2>
 <ul>
-<li><code>selectedSpot</code> (line 44): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
-<li><code>selectionText</code> (line 68): the readout for the Selected section.</li>
-<li><code>placeControls</code> (line 85): on a figure the controls (the tabs and the layer's sliders) are the Inspector's Controls section; on any other tab they are back in the left column, in their...</li>
-<li><code>refreshInspector</code> (line 98): shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</li>
-<li><code>installInspector</code> (line 124): wires the buttons and starts the refresh loop.</li>
+<li><code>selectedSpot</code> (line 41): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
+<li><code>selectionText</code> (line 65): the readout for the Selected section.</li>
+<li><code>weldSummaryText</code> (line 81): the Weld tab's count line: how many welds the figure has, how many are broken and how many pinned.</li>
+<li><code>weldSelectedText</code> (line 90): the Weld tab's detail of the selected weld: its points, whether it is met, how it was made, whether it is pinned.</li>
+<li><code>refreshInspector</code> (line 103): shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</li>
+<li><code>installInspector</code> (line 134): wires the buttons and starts the refresh loop.</li>
 </ul>
 <h2>ui/instrument.js</h2>
 <ul>
@@ -1981,10 +1985,10 @@
 <li><code>resetScriptToDefaults</code> (line 113): Reset Parameters in the caption menu.</li>
 <li><code>wireControls</code> (line 129): presses on the script's controls arm a step; letting go keeps it if anything changed.</li>
 <li><code>setUndoScript</code> (line 148): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).</li>
-<li><code>scriptShowing</code> (line 160): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</li>
-<li><code>undoScript</code> (line 166): undoScript / redoScript: one step back or forward.</li>
-<li><code>redoScript</code> (line 171): replay the next change in the script editor history.</li>
-<li><code>scriptUndoMenuItems</code> (line 178): the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when the script showing has no scriptInfo (its menu is then as before).</li>
+<li><code>scriptShowing</code> (line 167): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</li>
+<li><code>undoScript</code> (line 173): undoScript / redoScript: one step back or forward.</li>
+<li><code>redoScript</code> (line 178): replay the next change in the script editor history.</li>
+<li><code>scriptUndoMenuItems</code> (line 185): the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when the script showing has no scriptInfo (its menu is then as before).</li>
 </ul>
 <h2>ui/secondaryObjects.js</h2>
 <ul>
@@ -2082,9 +2086,10 @@
 </ul>
 <h2>ui/toolKeys.js</h2>
 <ul>
-<li><code>toolKey</code> (line 31): one small key of the row, with its picture, its tooltip and the name a screen reader says.</li>
-<li><code>toolRow</code> (line 61): a row holding the keys.</li>
-<li><code>wordKey</code> (line 71): a key with words on it, under the row.</li>
+<li><code>toolPicture</code> (line 32): the small SVG picture named (a key of TOOL_PICTURES), drawn in the text colour.</li>
+<li><code>toolKey</code> (line 53): one small key of the row, with its picture, its tooltip and the name a screen reader says.</li>
+<li><code>toolRow</code> (line 67): a row holding the keys.</li>
+<li><code>wordKey</code> (line 77): a key with words on it, under the row.</li>
 </ul>
 <h2>ui/toolPalette.js</h2>
 <ul>
@@ -2092,34 +2097,39 @@
 <li><code>refreshToolPalette</code> (line 40): the palette is shown only on a figure; the chosen tool is marked.</li>
 <li><code>installToolPalette</code> (line 54): wires the buttons and the keys.</li>
 </ul>
-<h2>ui/topBar.js</h2>
-<ul>
-<li><code>refreshTopBar</code> (line 22): Undo and Redo are live only on a figure with something to take back or put back.</li>
-<li><code>installTopBar</code> (line 31): wires the three buttons.</li>
-</ul>
 <h2>ui/uiUtilities.js</h2>
 <ul>
-<li><code>declaredElement</code> (line 38): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</li>
-<li><code>clearDivs</code> (line 48): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</li>
-<li><code>keepScroll</code> (line 105): Keeps a long view's reading place (2026-12-04).</li>
+<li><code>declaredElement</code> (line 41): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</li>
+<li><code>weldInfoElement</code> (line 51): the Weld tab's contents (#weldInfo), found even while it is out of the page.</li>
+<li><code>parkWeldInfo</code> (line 57): puts the Weld tab's contents back in their parking place (#weldInfoHome) so that emptying the controls does not destroy them.</li>
+<li><code>clearDivs</code> (line 64): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</li>
+<li><code>keepScroll</code> (line 122): Keeps a long view's reading place (2026-12-04).</li>
 </ul>
 <h2>ui/undo.js</h2>
 <ul>
-<li><code>stacksOf</code> (line 81): the holder's undo record, made on first use.</li>
-<li><code>copyFrom</code> (line 88): the book's copy, or null (reported) if it cannot be made.</li>
-<li><code>sameRun</code> (line 99): true if a call with this key continues the run in progress.</li>
-<li><code>pushStep</code> (line 105): adds one copy to past, unless it continues the run in progress.</li>
-<li><code>rememberStep</code> (line 122): Call at the start of an action, before anything changes.</li>
-<li><code>rememberCopyStep</code> (line 137): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.</li>
-<li><code>armStep</code> (line 146): a copy taken as the mouse or a key goes down on the controls.</li>
-<li><code>commitArmedStep</code> (line 155): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.</li>
-<li><code>holdSteps</code> (line 169): runs fn with steps switched off, so a compound action is one step.</li>
-<li><code>canUndoStep</code> (line 183): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).</li>
-<li><code>canRedoStep</code> (line 187): a redo is available only while the future stack has entries.</li>
-<li><code>undoStep</code> (line 199): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</li>
-<li><code>redoStep</code> (line 212): restore the next future state and retain the current state for undo.</li>
-<li><code>undoMenuItems</code> (line 232): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</li>
-<li><code>registerUndoKeys</code> (line 248): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</li>
+<li><code>stacksOf</code> (line 82): the holder's undo record, made on first use.</li>
+<li><code>copyFrom</code> (line 89): the book's copy, or null (reported) if it cannot be made.</li>
+<li><code>sameRun</code> (line 100): true if a call with this key continues the run in progress.</li>
+<li><code>pushStep</code> (line 106): adds one copy to past, unless it continues the run in progress.</li>
+<li><code>rememberStep</code> (line 123): Call at the start of an action, before anything changes.</li>
+<li><code>rememberCopyStep</code> (line 138): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.</li>
+<li><code>armStep</code> (line 147): a copy taken as the mouse or a key goes down on the controls.</li>
+<li><code>commitArmedStep</code> (line 156): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.</li>
+<li><code>holdSteps</code> (line 170): runs fn with steps switched off, so a compound action is one step.</li>
+<li><code>canUndoStep</code> (line 184): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).</li>
+<li><code>canRedoStep</code> (line 188): a redo is available only while the future stack has entries.</li>
+<li><code>undoStep</code> (line 200): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</li>
+<li><code>redoStep</code> (line 213): restore the next future state and retain the current state for undo.</li>
+<li><code>undoMenuItems</code> (line 233): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</li>
+<li><code>registerUndoKeys</code> (line 249): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</li>
+<li><code>undoHere</code> (line 281): / undoStateHere() The Undo and Redo buttons next to the tabs (ui/undoButtons.js) do what the keys do.</li>
+<li><code>undoStateHere</code> (line 290): whether Undo and Redo have a step now, on the tab showing.</li>
+</ul>
+<h2>ui/undoButtons.js</h2>
+<ul>
+<li><code>refreshUndoButtons</code> (line 21): puts the two buttons in step with the tab showing, then asks for the next frame.</li>
+<li><code>putPicture</code> (line 32): replaces the words on a button with the standard picture named (the arrows of the tool keys).</li>
+<li><code>installUndoButtons</code> (line 41): puts the pictures on the buttons, wires them and starts the loop.</li>
 </ul>
 <h2>ui/utilities/utilities.js</h2>
 <ul>

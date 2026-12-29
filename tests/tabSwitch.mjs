@@ -17,6 +17,7 @@
    ------------------------------------------------------------ */
 
 import { createRequire } from "node:module";
+import { insertObject as insertFromLibrary, libraryGroups } from "./insertHelper.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -399,8 +400,7 @@ const menuItems = async () => {
 };
 // Insert by picture (2026-12-02: shapes and curves left the caption for the panel).
 const insertByPicture = async (key) => {
-  await page.click("#figureInsertPictures"); await page.waitForTimeout(600);
-  await page.locator(`.insert-cell[data-key="${key}"]`).click(); await page.waitForTimeout(600);
+  await insertFromLibrary(page, key);
 };
 // The layer menu (2026-12-02): right-click the active layer's number.
 const openActiveLayerMenu = async () => {
@@ -2182,10 +2182,10 @@ stage = "insert by picture";
 await page.click("#figures-tab");
 await page.waitForTimeout(700);
 await newFigure();
-await page.click("#figureInsertPictures");
 // (Mystic Rose is an Experiment object, so it is not offered in Insert; Regular Polygon stands in.)
-await page.waitForTimeout(500);
-const insertCells = await page.evaluate(() => [...document.querySelectorAll(".insert-cell")].map((c) => c.dataset.key));
+const insertCells = (await libraryGroups(page)).flatMap((g) => g.keys);
+await page.locator("#libraryPanel .library-label", { hasText: "Curve stitch" }).click();
+await page.waitForTimeout(300);
 await page.locator('.insert-cell[data-key="regularPolygon"]').hover();
 // The hover preview shows after a short rest (ui/thumbnailPreview.js); wait for it, then read its name.
 const previewShown = await page.locator("#thumbnailPreviewName").waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false);
@@ -2194,7 +2194,7 @@ await page.locator('.insert-cell[data-key="regularPolygon"]').click();
 await page.waitForTimeout(500);
 const afterPick = await page.evaluate(() => {
   const f = uiState.figures.tabs[uiState.figures.activeSubtab].figure;
-  return { layers: f.layers.map((l) => l.id), panelOpen: document.getElementById("offcanvasPanel")?.classList.contains("show") };
+  return { layers: f.layers.map((l) => l.id), panelOpen: document.getElementById("libraryPanel").style.display !== "none" };
 });
 if (insertCells.length < 14 || insertCells.some((k) => k.startsWith("guide")) || !/Regular Polygon/.test(previewText)
     || JSON.stringify(afterPick.layers) !== '["regularPolygon"]' || afterPick.panelOpen) {
@@ -2211,10 +2211,8 @@ await newFigure();
 // Insert... panel opens with Shapes, then the rest by Draw category (the Curves group went on 27 December).
 const captionShapes = await page.evaluate(() => ["figureInsert_rectangle", "figureInsert_polygon", "figureInsert_ellipse", "figureCurveSelect"]
   .filter((id) => document.getElementById(id)));
-await page.click("#figureInsertPictures"); await page.waitForTimeout(600);
-const panelGroups = await page.evaluate(() => [...document.querySelectorAll(".insert-group")].map((grid) => ({
-  title: grid.previousElementSibling?.textContent, keys: [...grid.querySelectorAll(".insert-cell")].map((c) => c.dataset.key) })));
-await page.locator("#offcanvasPanel .btn-close").click(); await page.waitForTimeout(600);
+const panelGroups = await libraryGroups(page);
+await page.keyboard.press("Escape"); await page.waitForTimeout(300);
 // Since 4 December (S26) the other objects come in groups by Draw category.
 const titles = panelGroups.map((g) => g.title);
 const later  = panelGroups.slice(1).flatMap((g) => g.keys);

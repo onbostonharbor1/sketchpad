@@ -8,6 +8,7 @@
    clearDivs() empties when the tab is left.
 
    Exports:
+     toolPicture(picture)
      toolKey(id, picture, name, tooltip, onClick)
      toolRow(id, keys)
      wordKey(id, text, tooltip, onClick)
@@ -27,15 +28,8 @@ const TOOL_PICTURES = {
 const SVG = "http://www.w3.org/2000/svg";
 
 
-/* toolKey: one small key of the row, with its picture, its tooltip and the name a screen reader says. */
-export function toolKey(id, picture, name, tooltip, onClick) {
-  const key = document.createElement("button");
-  key.type = "button";
-  key.id = id;
-  key.className = "tool-key";
-  key.title = tooltip;
-  key.setAttribute("aria-label", name);
-
+/* toolPicture: the small SVG picture named (a key of TOOL_PICTURES), drawn in the text colour. */
+export function toolPicture(picture) {
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("viewBox", "0 0 20 20");
@@ -51,7 +45,19 @@ export function toolKey(id, picture, name, tooltip, onClick) {
   if (picture === "template") path.setAttribute("stroke-dasharray", "2 2");
 
   svg.appendChild(path);
-  key.appendChild(svg);
+  return svg;
+} // end toolPicture
+
+
+/* toolKey: one small key of the row, with its picture, its tooltip and the name a screen reader says. */
+export function toolKey(id, picture, name, tooltip, onClick) {
+  const key = document.createElement("button");
+  key.type = "button";
+  key.id = id;
+  key.className = "tool-key";
+  key.title = tooltip;
+  key.setAttribute("aria-label", name);
+  key.appendChild(toolPicture(picture));
   key.onclick = onClick;
   return key;
 } // end toolKey

@@ -105,7 +105,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   `ui/scriptUndo.js` uses too; Draw has no undo since 25 December), `figureLayerMenu.js` (right-click a layer number), `figureImage.js` (nails, caption > Save image for Snagit...), `figureBreakApart.js`, `figureWelds.js` with `figureWeldModel.js`, `figureWeldMove.js` and
   `figureWeldMarks.js` (welds: make, data, follow, discs and the small plus), `figureMagic.js` (crossing marks: a cross only where a right-click welds, tried with `weldAtClick(..., { trial: true })`), `figureCentroid.js` (centroid, bounding box, move and rotate a
   layer), `figureTemplates.js` (Template...: Guides and Artifacts), `alignmentGrid.js` (the alignment grid and its
-  snapping), `figureFlatten.js` (Flatten into artifact...), `figureInsertPanel.js` (Insert...), `figuresCommands.js`,
+  snapping), `figureFlatten.js` (Flatten into artifact...), `figureLibrary.js` (Insert...: the Library panel and its flyout of pictures; `figureInsertPanel.js` keeps the picture cells), `figuresCommands.js`,
   `figuresDisplay.js`, `figureChain.js` (Chain Steps), `figures.js` (TabSpec).
   A figure is `{name, category, nextPoint, points[], layers[], drawOrder[], activeLayer}` in
   `uiState.figures.tabs[tabId].figure`. Layer numbers are stable; `drawOrder` (top first) is separate. Template layers
@@ -154,7 +154,7 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
   (StringThing style: defaults, nothing refused, all through `drawLine`); the pursuit engine is `pursuitEngine.js`
   beside it, to become a draw function. Hints, not copies; the header of each says what was guessed.
 - Curve library and shape palette: points in `draw/curves.js`, each object written out in its own file under drawRegistry/curves and drawRegistry/shapes, sharing `draw/ringShared.js`,
-  one small file each in `drawRegistry/` (categories curves and shapes); in Figures they head the Insert... panel (Shapes, Curves, then Other objects; `figureInsertPanel.js`)
+  one small file each in `drawRegistry/` (categories curves and shapes); in Figures they head the Insert... Library panel (Shapes, Curves, then Other objects; `figureInsertPanel.js`)
 - Intersections: `findIntersections` (`draw/intersections.js`), a fast tunable grid search, used by Parametrics and the
   Figures crossing marks. Time limit: `startClock`/`stopClock`/`checkClock` (`draw/drawState.js`); `drawLine` and the
   canvas's lineTo, arc, stroke and fill check it; the Draw redraw, each figure layer and the script runner start it.

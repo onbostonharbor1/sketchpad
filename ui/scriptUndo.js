@@ -48,7 +48,7 @@
    ============================================================ */
 
 import { rememberStep, armStep, commitArmedStep, undoStep, redoStep,
-         undoMenuItems, registerUndoKeys } from "/ui/undo.js";
+         undoMenuItems, registerUndoKeys, canUndoStep, canRedoStep } from "/ui/undo.js";
 import { armInteractor } from "/ui/interactor.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { redraw } from "/ui/scriptRedraw.js";
@@ -147,7 +147,14 @@ function wireControls(info) {
    ============================================================ */
 export function setUndoScript(info) {
   current = info || null;
-  for (const tab of SCRIPT_TABS) registerUndoKeys(tab, { undo: undoScript, redo: redoScript });
+  for (const tab of SCRIPT_TABS) {
+    registerUndoKeys(tab, {
+      undo: undoScript,
+      redo: redoScript,
+      canUndo: () => !!scriptBook() && canUndoStep(scriptBook().holder),
+      canRedo: () => !!scriptBook() && canRedoStep(scriptBook().holder)
+    });
+  }
   if (!current) return;
   delete current.undo;                                        // a new run, no steps yet
   current.beforeMove = (h) => rememberStep(scriptBook(), "handle:" + h);

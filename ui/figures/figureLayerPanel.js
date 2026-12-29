@@ -27,7 +27,7 @@ import { withRepeatControls } from "./figureRepeat.js";
 import { updateSaveKey } from "./figuresNav.js";
 import { enterContainer, leaveContainer } from "./figureEditors.js";
 import { uiState } from "/ui/uiState.js";
-import { declaredElement } from "/ui/uiUtilities.js";
+import { declaredElement, parkWeldInfo } from "/ui/uiUtilities.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { syncLayerToCanvas as syncOverlayToCanvas } from "/ui/canvasLayerManager.js";
 import { armInteractor, disarmInteractor, refreshInteractor } from "/ui/interactor.js";
@@ -285,6 +285,7 @@ export function renderLayerPanel(tabId) {
   }
 
   // ---- heading and controls for the active layer ---------------------
+  parkWeldInfo();                      // the Weld tab's contents are inside the controls
   action.innerHTML = "";
   declaredElement("recent", null);     // the Recent items belong to the Categories list, not to a figure (worklist 19)
   const active = instances[figure.activeLayer];

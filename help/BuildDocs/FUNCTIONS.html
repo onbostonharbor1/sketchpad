@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1491 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1501 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -29,7 +29,7 @@
 <tr><td><code>addCaptionTools</code></td><td>ui/figures/figuresNav.js:202</td><td>Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).</td></tr>
 <tr><td><code>addCarried</code></td><td>ui/figures/figureDragInsert.js:42</td><td>inserts the object for a drag; a Parabola with its corner joined.</td></tr>
 <tr><td><code>addCategory</code></td><td>node/figureFiles.mjs:159</td><td>The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it.</td></tr>
-<tr><td><code>addCells</code></td><td>ui/figures/figureInsertPanel.js:126</td><td>one picture button per object into grid, each picture size pixels square.</td></tr>
+<tr><td><code>addCells</code></td><td>ui/figures/figureInsertPanel.js:91</td><td>one picture button per object into grid, each picture size pixels square.</td></tr>
 <tr><td><code>addChecklistLine</code></td><td>ui/home/homeChecklist.js:75</td><td>a copy of lines with "- [ ] text" added as the last item of the "Added Items" section.</td></tr>
 <tr><td><code>addCorners</code></td><td>ui/figures/figureContainers.js:270</td><td>grows extent to hold the four corners of box (a bounds object, or null) with the transform t applied to them.</td></tr>
 <tr><td><code>addDrawSubtab</code></td><td>ui/draw/drawNav.js:105</td><td>opens an object in its own subtab (or switches to it if already open) and draws it.</td></tr>
@@ -39,7 +39,7 @@
 <tr><td><code>addMark</code></td><td>ui/figures/figureNailPreview.js:274</td><td>a new alignment mark at the middle of the drawing, to be dragged where it is wanted.</td></tr>
 <tr><td><code>addPatternSubtab</code></td><td>ui/patterns/patternsNav.js:102</td><td>adds (or relabels) the subtab for the pattern being shown.</td></tr>
 <tr><td><code>addRadialGuide</code></td><td>ui/figures/figureBreakApart.js:144</td><td>the object's radials as a guide layer, so the wedges can be seen against them (item 37, 22 December).</td></tr>
-<tr><td><code>addSettingsButtons</code></td><td>ui/figures/figureInsertPanel.js:75</td><td>puts a &gt; after the picture of each object that has saved settings.</td></tr>
+<tr><td><code>addSettingsButtons</code></td><td>ui/figures/figureInsertPanel.js:48</td><td>puts a &gt; after the picture of each object that has saved settings.</td></tr>
 <tr><td><code>adjustStartEnd</code></td><td>draw/drawEllipse.js:117</td><td>where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length.</td></tr>
 <tr><td><code>alignMarkSize</code></td><td>ui/figures/figureImage.js:84</td><td>the arm and line width of an alignment mark, in canvas pixels (Settings, Print Image).</td></tr>
 <tr><td><code>allPairs</code></td><td>draw/connectors.js:138</td><td>every point joined to every other, each pair once, if its gap is from s.least to s.greatest.</td></tr>
@@ -87,7 +87,7 @@
 <tr><td><code>armOfPoints</code></td><td>draw/infrastructure.js:83</td><td>the arm for a run of points, all of it kept.</td></tr>
 <tr><td><code>armPoint</code></td><td>ui/figures/figurePoints.js:140</td><td>The point at fraction t along an arm, in canvas space.</td></tr>
 <tr><td><code>armsOf</code></td><td>ui/figures/figurePoints.js:125</td><td>-- infrastructure of one layer ([] if none) Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two co...</td></tr>
-<tr><td><code>armStep</code></td><td>ui/undo.js:146</td><td>a copy taken as the mouse or a key goes down on the controls.</td></tr>
+<tr><td><code>armStep</code></td><td>ui/undo.js:147</td><td>a copy taken as the mouse or a key goes down on the controls.</td></tr>
 <tr><td><code>armUndo</code></td><td>ui/figures/figureUndo.js:114</td><td>a copy taken as the mouse or a key goes down on the layer's controls.</td></tr>
 <tr><td><code>askArchiveOrDelete</code></td><td>ui/archiveDialog.js:26</td><td>shows the dialog for the item called name and waits.</td></tr>
 <tr><td><code>askSaveAs</code></td><td>ui/figures/figureSaveDialog.js:65</td><td>Shows the dialog and waits.</td></tr>
@@ -142,27 +142,27 @@
 <tr><td><code>buildHomeAdapter</code></td><td>ui/home/homeNav.js:66</td><td>the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.</td></tr>
 <tr><td><code>buildHomeCategoryDescriptor</code></td><td>ui/home/homeNav.js:283</td><td>the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.</td></tr>
 <tr><td><code>buildHomeListFromReport</code></td><td>node/maintain_manifests.mjs:366</td><td>Aggregates all entries with a 'status' from local manifests into a single Home list.</td></tr>
-<tr><td><code>buildLibrary</code></td><td>ui/figures/figureLibrary.js:22</td><td>one fold-out per group, one button per object.</td></tr>
 <tr><td><code>buildModel</code></td><td>ui/figures/figureWeldMove.js:514</td><td>the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.</td></tr>
+<tr><td><code>buildPanel</code></td><td>ui/figures/figureLibrary.js:82</td><td>one label for each group.</td></tr>
 <tr><td><code>buildParameterControls</code></td><td>ui/controls/controlsCore.js:59</td><td>UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the</td></tr>
 <tr><td><code>buildScriptParameterData</code></td><td>ui/controls/builders/dataBuilder.js:121</td><td>SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.</td></tr>
-<tr><td><code>buildSingleControl</code></td><td>ui/controls/rendering/renderer.js:264</td><td>- UPDATE - Add a new case: "radio"</td></tr>
+<tr><td><code>buildSingleControl</code></td><td>ui/controls/rendering/renderer.js:269</td><td>- UPDATE - Add a new case: "radio"</td></tr>
 <tr><td><code>buildSubtabBar</code></td><td>ui/resultsViewController.js:63</td><td>Builds the subtab bar inside #subtabs from the adapter's tab definitions.</td></tr>
 <tr><td><code>buildSubtabButton</code></td><td>ui/gallery/galleryNav.js:103</td><td>one subtab button.</td></tr>
 <tr><td><code>buildSubtabButton</code></td><td>ui/resultsViewController.js:143</td><td>Creates a single &lt;li&gt;&lt;button&gt; subtab element.</td></tr>
 <tr><td><code>buildTips</code></td><td>node/makeHelpTips.mjs:32</td><td>one entry per name; { places: [{ where, what }] }.</td></tr>
 <tr><td><code>buildUtilitiesAdapter</code></td><td>ui/utilities/utilitiesNav.js:69</td><td>the description of the Utilities subtabs (Tools, Lab, Artifacts, Settings, Result) for the shared subtab builder.</td></tr>
 <tr><td><code>button</code></td><td>ui/scriptHistory.js:222</td><td>a button with text that runs onClick.</td></tr>
-<tr><td><code>buttonElement</code></td><td>ui/figures/figureWeldPanel.js:55</td><td>a small button with a label, a hint and what it does when pressed.</td></tr>
+<tr><td><code>buttonElement</code></td><td>ui/figures/figureWeldPanel.js:56</td><td>a small button with a label, a hint and what it does when pressed.</td></tr>
 <tr><td><code>byAngle</code></td><td>draw/cells.js:153</td><td>the edges leaving one crossing, put in order of angle (counter-clockwise on a page with y up).</td></tr>
 <tr><td><code>calculateTintAndShade</code></td><td>draw/color.js:3</td><td>a lighter (tint) and a darker (shade) version of a colour, percentage of the way to white and to black.</td></tr>
 <tr><td><code>canBreakApart</code></td><td>draw/drawWedges.js:79</td><td>(no comment)</td></tr>
 <tr><td><code>canBreakApart</code></td><td>ui/figures/figureBreakApart.js:39</td><td>True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).</td></tr>
 <tr><td><code>canInsertLayer</code></td><td>ui/figures/figureTemplateCatalog.js:215</td><td>true when a saved template's layer can be inserted here: a container with its figure in it, or an object the registry has (guides and artifacts are registere...</td></tr>
 <tr><td><code>canRedo</code></td><td>ui/figures/figureUndo.js:136</td><td>check the current Figure's shared history for a redo step.</td></tr>
-<tr><td><code>canRedoStep</code></td><td>ui/undo.js:187</td><td>a redo is available only while the future stack has entries.</td></tr>
+<tr><td><code>canRedoStep</code></td><td>ui/undo.js:188</td><td>a redo is available only while the future stack has entries.</td></tr>
 <tr><td><code>canUndo</code></td><td>ui/figures/figureUndo.js:132</td><td>canUndo / canRedo: whether there is a step to take (the caption menu greys the items).</td></tr>
-<tr><td><code>canUndoStep</code></td><td>ui/undo.js:183</td><td>canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).</td></tr>
+<tr><td><code>canUndoStep</code></td><td>ui/undo.js:184</td><td>canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).</td></tr>
 <tr><td><code>canvasBoundsOf</code></td><td>ui/figures/figureCentroid.js:337</td><td>the box, square to the canvas, around the turned bounds of every layer in members.</td></tr>
 <tr><td><code>canvasImage</code></td><td>ui/figures/figureImage.js:274</td><td>what the canvas shows now, fitted to one letter page at 300 dots per inch: scaled down, keeping its proportions, to 2550 by 3300 pixels (3300 by 2550 when th...</td></tr>
 <tr><td><code>canvasPoint</code></td><td>ui/figures/figureNailPreview.js:209</td><td>where a pointer event falls on the preview canvas, in canvas pixels.</td></tr>
@@ -217,7 +217,7 @@
 <tr><td><code>clearCanvas</code></td><td>ui/draw/drawRunner.js:151</td><td>wipes the shared canvas.</td></tr>
 <tr><td><code>clearCanvas</code></td><td>ui/scriptRedraw.js:40</td><td>the whole canvas painted white, as a first run finds it, whatever transform is set.</td></tr>
 <tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:506</td><td>Utility: clear a category region entirely.</td></tr>
-<tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:48</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
+<tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:64</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
 <tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:297</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearGalleryCaption</code></td><td>ui/gallery/galleryNav.js:186</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeCaption</code></td><td>ui/home/homeCommands.js:63</td><td>empties the caption bar.</td></tr>
@@ -227,11 +227,13 @@
 <tr><td><code>clearNoticeOnNextPress</code></td><td>ui/figures/figurePointer.js:168</td><td>an ephemeral note goes at the next mouse press or key press (13 December).</td></tr>
 <tr><td><code>clearPatternsCaption</code></td><td>ui/patterns/patternsNav.js:204</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearPlus</code></td><td>ui/figures/figureWeldMarks.js:165</td><td>clear the temporary weld indicator from the nodes overlay.</td></tr>
+<tr><td><code>clearTimer</code></td><td>ui/figures/figureLibrary.js:33</td><td>stops the pending show or hide of the flyout.</td></tr>
 <tr><td><code>clearTimings</code></td><td>ui/instrument.js:70</td><td>forgets every timing taken.</td></tr>
 <tr><td><code>clientSpot</code></td><td>ui/figures/figurePointer.js:217</td><td>Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.</td></tr>
 <tr><td><code>clonePoints</code></td><td>classes/linkedCircles.js:147</td><td>Creates a deep-ish clone of an array of Points.</td></tr>
 <tr><td><code>close</code></td><td>ui/menuManager.js:104</td><td>removes the open menu and stops listening for clicks outside it.</td></tr>
 <tr><td><code>closeFormsOverlay</code></td><td>ui/editManifestDialog.js:389</td><td>closes the dialog overlay.</td></tr>
+<tr><td><code>closeLibrary</code></td><td>ui/figures/figureLibrary.js:40</td><td>closes the panel and its flyout.</td></tr>
 <tr><td><code>closeNotesOverlay</code></td><td>ui/overlay.js:275</td><td>Tears the notes popup down exactly as its close (x) button does.</td></tr>
 <tr><td><code>closeOverlay</code></td><td>ui/overlay.js:132</td><td>hides the help overlay.</td></tr>
 <tr><td><code>closePairs</code></td><td>draw/shapers.js:547</td><td>every pair of points closer together than minDist, as [i, j] with i less than j.</td></tr>
@@ -243,14 +245,14 @@
 <tr><td><code>collectCommands</code></td><td>ui/commandSearch.js:59</td><td>the tab's caption-menu items, gathered while menuManager is told to keep them.</td></tr>
 <tr><td><code>collectRegistryEntries</code></td><td>ui/draw/drawCategories.js:50</td><td>every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }.</td></tr>
 <tr><td><code>colourNameToHex</code></td><td>draw/color.js:75</td><td>a CSS colour name ("aliceblue") as its hex code, or false if the name is not known.</td></tr>
-<tr><td><code>commitArmedStep</code></td><td>ui/undo.js:155</td><td>a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.</td></tr>
+<tr><td><code>commitArmedStep</code></td><td>ui/undo.js:156</td><td>a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.</td></tr>
 <tr><td><code>commitArmedUndo</code></td><td>ui/figures/figureUndo.js:120</td><td>a control has changed the figure; the armed copy becomes a step.</td></tr>
 <tr><td><code>comparePoints</code></td><td>draw/drawUtilities.js:821</td><td>true when two points are the same to two decimal places.</td></tr>
 <tr><td><code>computeHelpPathFromParts</code></td><td>ui/helpTree.js:223</td><td>Builds the canonical help file path for a leaf.</td></tr>
 <tr><td><code>consumeLaunchIfForDraw</code></td><td>ui/draw/draw.js:183</td><td>the waiting launch request (from Home or Figures) if it is for the Draw tab, cleared once read; null otherwise.</td></tr>
 <tr><td><code>consumeLaunchIfForFigures</code></td><td>ui/figures/figures.js:217</td><td>If Home launched this tab for a saved figure, clears the launch request and opens the figure.</td></tr>
 <tr><td><code>containerBoxPoints</code></td><td>ui/figures/figureContainers.js:97</td><td>derive attachment positions from the outer bounds without exposing child handles.</td></tr>
-<tr><td><code>containerPath</code></td><td>ui/figures/figureLayerPanel.js:407</td><td>the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</td></tr>
+<tr><td><code>containerPath</code></td><td>ui/figures/figureLayerPanel.js:408</td><td>the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</td></tr>
 <tr><td><code>containerStub</code></td><td>ui/figures/figureContainers.js:70</td><td>The instance kept beside a container layer.</td></tr>
 <tr><td><code>controlsByName</code></td><td>draw/factory.js:32</td><td>the standard control for each setting that has one, then the object's own.</td></tr>
 <tr><td><code>convertParabPtsToLines</code></td><td>draw/drawUtilities.js:99</td><td>each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).</td></tr>
@@ -259,7 +261,7 @@
 <tr><td><code>copyActiveDrawObject</code></td><td>ui/draw/drawActions.js:69</td><td>opens a copy of the open object in a new subtab, with the same settings (Copy Object).</td></tr>
 <tr><td><code>copyBuildDocs</code></td><td>node/copyBuildDocs.mjs:47</td><td>empty help/BuildDocs and fill it again from docs/.</td></tr>
 <tr><td><code>copyFigureTab</code></td><td>ui/figures/figuresSave.js:433</td><td>Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...</td></tr>
-<tr><td><code>copyFrom</code></td><td>ui/undo.js:88</td><td>the book's copy, or null (reported) if it cannot be made.</td></tr>
+<tr><td><code>copyFrom</code></td><td>ui/undo.js:89</td><td>the book's copy, or null (reported) if it cannot be made.</td></tr>
 <tr><td><code>copyMaps</code></td><td>ui/figures/figureRepeat.js:35</td><td>the maps { a, b, c, d, e, f } (canvas space) that put the copies where they go.</td></tr>
 <tr><td><code>copyOneLayer</code></td><td>ui/figures/figureLayers.js:632</td><td>the copy of layer index, pushed on top of the figure with its own green points; returns the new layer's number.</td></tr>
 <tr><td><code>corner</code></td><td>draw/connectors.js:79</td><td>the curve stitch most used in the ideabook.</td></tr>
@@ -304,10 +306,10 @@
 <tr><td><code>curveTable</code></td><td>draw/densityPlot.js:137</td><td>The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen.</td></tr>
 <tr><td><code>deactivateCentroid</code></td><td>ui/figures/figureCentroid.js:796</td><td>Removes all four listeners with one abort.</td></tr>
 <tr><td><code>deactivateFigureInput</code></td><td>ui/figures/figurePointer.js:861</td><td>removes every listener with one abort, and the plus.</td></tr>
-<tr><td><code>deactivateUndoKeys</code></td><td>ui/figures/figureUndo.js:200</td><td>retain the tab teardown hook for the shared undo keyboard handler.</td></tr>
+<tr><td><code>deactivateUndoKeys</code></td><td>ui/figures/figureUndo.js:202</td><td>retain the tab teardown hook for the shared undo keyboard handler.</td></tr>
 <tr><td><code>debugLog</code></td><td>ui/debugLog.js:38</td><td>queue a diagnostic and evaluate lazy messages only when logging is enabled.</td></tr>
 <tr><td><code>debugLogOn</code></td><td>ui/debugLog.js:27</td><td>check whether the session is collecting diagnostics.</td></tr>
-<tr><td><code>declaredElement</code></td><td>ui/uiUtilities.js:38</td><td>the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</td></tr>
+<tr><td><code>declaredElement</code></td><td>ui/uiUtilities.js:41</td><td>the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</td></tr>
 <tr><td><code>declaresWhole</code></td><td>ui/figures/figureWeldMove.js:830</td><td>the object has its own rule in WHOLE_RULE.</td></tr>
 <tr><td><code>decodeBase64</code></td><td>node/serviceFileHelpers.mjs:151</td><td>the bytes of base64 text.</td></tr>
 <tr><td><code>decodeEntities</code></td><td>node/homeListRequests.mjs:96</td><td>the few HTML entities a title is likely to hold.</td></tr>
@@ -320,7 +322,7 @@
 <tr><td><code>deleteSecondaryObject</code></td><td>node/secondaryRequests.mjs:186</td><td>TASK: deleteSecondaryObject  (30 November 2026) Deletes one saved setting for good: its JSON file, its thumbnail (images/thumb_&lt;name&gt;.png) and its manifest e...</td></tr>
 <tr><td><code>deleteSelected</code></td><td>ui/figures/figurePointer.js:471</td><td>Delete on a selected green point or weld.</td></tr>
 <tr><td><code>deleteTab</code></td><td>ui/draw/drawNav.js:185</td><td>closes an object's subtab and shows its neighbour.</td></tr>
-<tr><td><code>deleteWeld</code></td><td>ui/figures/figureWeldPanel.js:79</td><td>removes the weld, as Delete does on a selected weld.</td></tr>
+<tr><td><code>deleteWeld</code></td><td>ui/figures/figureWeldPanel.js:80</td><td>removes the weld, as Delete does on a selected weld.</td></tr>
 <tr><td><code>densityControls</code></td><td>draw/densityPlot.js:285</td><td>The controls every density script has: k, size, how many samples, how the counts become colours, and whether to show the curve itself.</td></tr>
 <tr><td><code>densityCounts</code></td><td>draw/densityPlot.js:155</td><td>The density plot: a count for each pixel (a Uint32Array, row by row, width * height long).</td></tr>
 <tr><td><code>densityParams</code></td><td>draw/densityPlot.js:302</td><td>The starting values for those controls, with k as the script wants it.</td></tr>
@@ -434,7 +436,7 @@
 <tr><td><code>editUtilitiesManifestItem</code></td><td>ui/utilities/utilitiesActions.js:22</td><td>opens Edit Manifest for the utility shown (title, status).</td></tr>
 <tr><td><code>ellipsePoints</code></td><td>draw/curves.js:272</td><td>an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</td></tr>
 <tr><td><code>embeddedInstances</code></td><td>ui/figures/figureContainers.js:142</td><td>The draw instances of an embedded figure, one per layer, in layer order.</td></tr>
-<tr><td><code>emptySlot</code></td><td>ui/controls/rendering/renderer.js:238</td><td>the greyed row that keeps a Standard control's place when the object does not have it.</td></tr>
+<tr><td><code>emptySlot</code></td><td>ui/controls/rendering/renderer.js:243</td><td>the greyed row that keeps a Standard control's place when the object does not have it.</td></tr>
 <tr><td><code>enableNextPrevOverlay</code></td><td>ui/nextPrevOverlay.js:101</td><td>Args: spec = { targetEl: &lt;HTMLElement&gt;,</td></tr>
 <tr><td><code>endPlace</code></td><td>ui/canvasView.js:172</td><td>ends Place mode and puts the kept view back on the view it was kept for.</td></tr>
 <tr><td><code>ends</code></td><td>ui/figures/figureMatch.js:61</td><td>the canvas spots of an arm's two ends.</td></tr>
@@ -586,13 +588,14 @@
 <tr><td><code>heightInches</code></td><td>ui/figures/figureNailPreview.js:63</td><td>the drawing's height for a width, keeping its proportions.</td></tr>
 <tr><td><code>heldElsewhere</code></td><td>ui/figures/figureWeldMove.js:951</td><td>true if the point's layer has a welded point in some other weld than the point's own.</td></tr>
 <tr><td><code>helpPanel</code></td><td>ui/home/homeTickList.js:69</td><td>the longer explanation of one item, as a block under its line.</td></tr>
-<tr><td><code>helpText</code></td><td>ui/controls/rendering/renderer.js:390</td><td>the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.</td></tr>
+<tr><td><code>helpText</code></td><td>ui/controls/rendering/renderer.js:395</td><td>the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.</td></tr>
+<tr><td><code>hideFlyoutSoon</code></td><td>ui/figures/figureLibrary.js:50</td><td>the flyout goes a moment after the mouse has left both the label and the flyout.</td></tr>
 <tr><td><code>hideHelp</code></td><td>ui/overlay.js:120</td><td>hides the help overlay.</td></tr>
 <tr><td><code>hideOffcanvas</code></td><td>ui/offcanvas.js:95</td><td>slides the side panel out and removes its backdrop.</td></tr>
 <tr><td><code>hidePreview</code></td><td>ui/thumbnailPreview.js:35</td><td>cancels a preview about to show, and hides the one showing.</td></tr>
 <tr><td><code>hintFor</code></td><td>ui/statusLine.js:25</td><td>the words for the tab, its subtab and whether Place mode is on.</td></tr>
 <tr><td><code>historyRoot</code></td><td>node/scriptHistoryRequests.mjs:41</td><td>The folder VS Code keeps its local history in, on this computer.</td></tr>
-<tr><td><code>holdSteps</code></td><td>ui/undo.js:169</td><td>runs fn with steps switched off, so a compound action is one step.</td></tr>
+<tr><td><code>holdSteps</code></td><td>ui/undo.js:170</td><td>runs fn with steps switched off, so a compound action is one step.</td></tr>
 <tr><td><code>holdUndo</code></td><td>ui/figures/figureUndo.js:126</td><td>runs fn with steps switched off, so a compound action is one step.</td></tr>
 <tr><td><code>hostOf</code></td><td>ui/figures/figureHost.js:48</td><td>which tab shows this session.</td></tr>
 <tr><td><code>howWords</code></td><td>ui/figures/figureWeldNames.js:47</td><td>how a weld was made, in words ("unknown" for a weld with no code: one made before it was kept).</td></tr>
@@ -621,10 +624,9 @@
 <tr><td><code>insertableGroups</code></td><td>ui/figures/figureLayers.js:154</td><td>The insertable objects in groups, for the Insert ...</td></tr>
 <tr><td><code>insertCatalogTemplate</code></td><td>ui/figures/figureTemplateCatalog.js:105</td><td>Copies the template's layers, points and welds into the figure as one template group (see the header).</td></tr>
 <tr><td><code>insertContainer</code></td><td>ui/figures/figureLayers.js:271</td><td>(17 December, stage 3) Puts a copy of a whole figure in as one container layer (Barry, 17 December: a copy, embedded in the figure file).</td></tr>
-<tr><td><code>insertGroups</code></td><td>ui/figures/figureInsertPanel.js:116</td><td>the objects in the order the panel shows them: Shapes, Curves, then the rest, each group A to Z (listInsertableObjects already sorts by name).</td></tr>
 <tr><td><code>insertLayer</code></td><td>ui/figures/figureLayers.js:188</td><td>Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.</td></tr>
 <tr><td><code>insertSavedFigure</code></td><td>ui/figures/figureInsertFigure.js:85</td><td>fetches a saved figure file and inserts a copy of it as a container.</td></tr>
-<tr><td><code>insertSetting</code></td><td>ui/figures/figureInsertPanel.js:107</td><td>a new layer of the object with a copy of the saved settings laid over its defaults.</td></tr>
+<tr><td><code>insertSetting</code></td><td>ui/figures/figureInsertPanel.js:80</td><td>a new layer of the object with a copy of the saved settings laid over its defaults.</td></tr>
 <tr><td><code>insertTemplate</code></td><td>ui/figures/figureTemplates.js:225</td><td>choice is a value from TEMPLATE_CHOICES.</td></tr>
 <tr><td><code>inside</code></td><td>draw/shapers.js:343</td><td>only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</td></tr>
 <tr><td><code>insideBox</code></td><td>ui/figures/figurePointer.js:539</td><td>true when point p is inside the four-cornered box (corners in order round it).</td></tr>
@@ -632,12 +634,13 @@
 <tr><td><code>installCanvasView</code></td><td>ui/canvasView.js:292</td><td>wires the zoom buttons, the wheel and space-drag panning, once at start-up.</td></tr>
 <tr><td><code>installCommandSearch</code></td><td>ui/commandSearch.js:146</td><td>wires Ctrl+K, ?, the typing in the search box and the card's Close.</td></tr>
 <tr><td><code>installControlResize</code></td><td>ui/controlResize.js:52</td><td>reads the kept width and wires the strip's drag and double-click.</td></tr>
-<tr><td><code>installInspector</code></td><td>ui/inspector.js:124</td><td>wires the buttons and starts the refresh loop.</td></tr>
+<tr><td><code>installInspector</code></td><td>ui/inspector.js:134</td><td>wires the buttons and starts the refresh loop.</td></tr>
+<tr><td><code>installLibrary</code></td><td>ui/figures/figureLibrary.js:120</td><td>Escape and a click outside close the panel.</td></tr>
 <tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:47</td><td>wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</td></tr>
 <tr><td><code>installStatusLine</code></td><td>ui/statusLine.js:52</td><td>wires the events and the badge.</td></tr>
 <tr><td><code>installToolPalette</code></td><td>ui/toolPalette.js:54</td><td>wires the buttons and the keys.</td></tr>
-<tr><td><code>installTopBar</code></td><td>ui/topBar.js:31</td><td>wires the three buttons.</td></tr>
-<tr><td><code>installWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:193</td><td>the panel follows the figure: made again after each redraw.</td></tr>
+<tr><td><code>installUndoButtons</code></td><td>ui/undoButtons.js:41</td><td>puts the pictures on the buttons, wires them and starts the loop.</td></tr>
+<tr><td><code>installWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:199</td><td>the panel follows the figure: made again after each redraw.</td></tr>
 <tr><td><code>inverseStarParabolas</code></td><td>draw/drawRegular.js:416</td><td>The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</td></tr>
 <tr><td><code>inverseTransform</code></td><td>draw/drawTransform.js:131</td><td>The object point that the transform sends to canvas point (x, y).</td></tr>
 <tr><td><code>isAnimatedScript</code></td><td>ui/thumbnailMaker.js:255</td><td>whether a script target's text animates.</td></tr>
@@ -672,7 +675,7 @@
 <tr><td><code>itemsOf</code></td><td>node/libraryIndex.mjs:84</td><td>the items of one category folder, as list entries.</td></tr>
 <tr><td><code>jittered</code></td><td>draw/shapers.js:472</td><td>move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</td></tr>
 <tr><td><code>joinWithinObject</code></td><td>ui/figures/figureWelds.js:258</td><td>S39 (Barry, 6 December: joining two points of the same object is true for all objects).</td></tr>
-<tr><td><code>keepScroll</code></td><td>ui/uiUtilities.js:105</td><td>Keeps a long view's reading place (2026-12-04).</td></tr>
+<tr><td><code>keepScroll</code></td><td>ui/uiUtilities.js:122</td><td>Keeps a long view's reading place (2026-12-04).</td></tr>
 <tr><td><code>keepWedgeHandles</code></td><td>draw/drawWedges.js:111</td><td>if the centre moved, the handles go with it and the slides stay.</td></tr>
 <tr><td><code>kindOf</code></td><td>ui/figures/figureHost.js:42</td><td>the kind entry for this session's library, or null when it is an ordinary figure.</td></tr>
 <tr><td><code>labelText</code></td><td>ui/controls/shared/helpers.js:69</td><td>a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio...</td></tr>
@@ -814,7 +817,7 @@
 <tr><td><code>nailsAt</code></td><td>ui/figures/figureNails.js:199</td><td>Every arm of the layer that has a nail on the spot (x, y), with that nail: [{ arm, i }].</td></tr>
 <tr><td><code>nailShares</code></td><td>draw/curves.js:119</td><td>where each of n nails of a curve falls along it, as a share of the way round (0 to 1, in the curve's own parameter t), and the numbers that went into that: {...</td></tr>
 <tr><td><code>nailsOf</code></td><td>ui/figures/figureImage.js:120</td><td>{ source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".</td></tr>
-<tr><td><code>namesKey</code></td><td>ui/figures/figureLayerPanel.js:430</td><td>the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</td></tr>
+<tr><td><code>namesKey</code></td><td>ui/figures/figureLayerPanel.js:431</td><td>the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</td></tr>
 <tr><td><code>nearestMark</code></td><td>ui/figures/figureWelds.js:329</td><td>the crossing mark nearest (x, y) within the mark size that passes the test, or null.</td></tr>
 <tr><td><code>nearestNail</code></td><td>draw/magicPoints.js:137</td><td>the number of the nail nearest a share, and whether it is on it.</td></tr>
 <tr><td><code>nearestNail</code></td><td>ui/figures/figureNails.js:102</td><td>The nail of any usable layer nearest (x, y) within radius, or null: { layer, arm, i, x, y, d }, arm being the arm object.</td></tr>
@@ -877,9 +880,9 @@
 <tr><td><code>openHelpHomeOverlay</code></td><td>ui/help.js:53</td><td>The one entry point for opening Help: - It opens the existing Help overlay layer.</td></tr>
 <tr><td><code>openInEditor</code></td><td>node/logAndEditorRequests.mjs:181</td><td>the request (see the header above).</td></tr>
 <tr><td><code>openInsertFigure</code></td><td>ui/figures/figureInsertFigure.js:33</td><td>the Insert Figure side panel.</td></tr>
-<tr><td><code>openInsertPanel</code></td><td>ui/figures/figureInsertPanel.js:45</td><td>the Insert an object side panel: a picture of every object, click to insert.</td></tr>
 <tr><td><code>openInVsCode</code></td><td>ui/helpBrowser.js:122</td><td>asks the Node service to open a file in VS Code.</td></tr>
 <tr><td><code>openLayerMenu</code></td><td>ui/figures/figureLayerMenu.js:233</td><td>opens the layer menu at anchor.</td></tr>
+<tr><td><code>openLibrary</code></td><td>ui/figures/figureLibrary.js:106</td><td>opens the panel under the Insert key; pressing the key again closes it.</td></tr>
 <tr><td><code>openNailPreview</code></td><td>ui/figures/figureNailPreview.js:383</td><td>collects the figure's nails and shows them under the ruler.</td></tr>
 <tr><td><code>openNewFigureTab</code></td><td>ui/figures/figuresNav.js:487</td><td>Creates an empty, unnamed figure in a new subtab and shows it.</td></tr>
 <tr><td><code>openOverlay</code></td><td>ui/overlay.js:127</td><td>Panel-style overlay open/close: the same help panel, given html as it is</td></tr>
@@ -887,7 +890,7 @@
 <tr><td><code>openSavedFigure</code></td><td>ui/figures/figuresSave.js:308</td><td>Opens a saved figure for editing.</td></tr>
 <tr><td><code>openSavedFigureNow</code></td><td>ui/figures/figuresSave.js:327</td><td>Reads the file, makes a new figure subtab for it and rebuilds the live objects.</td></tr>
 <tr><td><code>openScriptHistory</code></td><td>ui/scriptHistory.js:72</td><td>the side panel of a script's saved versions.</td></tr>
-<tr><td><code>openSettingsPanel</code></td><td>ui/figures/figureInsertPanel.js:96</td><td>a picture of each saved setting of one object; click one to insert it.</td></tr>
+<tr><td><code>openSettingsPanel</code></td><td>ui/figures/figureInsertPanel.js:69</td><td>a picture of each saved setting of one object; click one to insert it.</td></tr>
 <tr><td><code>openSweepPanel</code></td><td>ui/draw/drawSweep.js:183</td><td>The side panel: setting, from, to, how many, Sweep.</td></tr>
 <tr><td><code>openTemplatePanel</code></td><td>ui/figures/figureTemplatePanel.js:30</td><td>the Template...</td></tr>
 <tr><td><code>otherLayerHandleAt</code></td><td>ui/figures/figurePointer.js:262</td><td>The first layer other than the chosen one, top first, with a handle at (x, y).</td></tr>
@@ -905,6 +908,7 @@
 <tr><td><code>para</code></td><td>ui/scriptHistory.js:215</td><td>a paragraph holding text.</td></tr>
 <tr><td><code>parametricRingArm</code></td><td>drawRegistry/parametrics/parametrics.js:12</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
 <tr><td><code>parityOf</code></td><td>draw/cells.js:255</td><td>how many times a line from a point, going right to infinity, crosses the closed curve: 0 or 1 for even or odd.</td></tr>
+<tr><td><code>parkWeldInfo</code></td><td>ui/uiUtilities.js:57</td><td>puts the Weld tab's contents back in their parking place (#weldInfoHome) so that emptying the controls does not destroy them.</td></tr>
 <tr><td><code>parseChecklist</code></td><td>ui/home/homeChecklist.js:58</td><td>the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...</td></tr>
 <tr><td><code>parseGuide</code></td><td>ui/home/homeChecklist.js:100</td><td>the Checking guide's text as { id: { title, sections } }, one entry for each "&lt;h3&gt;ID.</td></tr>
 <tr><td><code>parseMaintenanceSummary</code></td><td>ui/errorChecklist.js:126</td><td>the problems listed at the top of a manifest check log, which starts PROBLEMS: 2 patterns/circles: "ghost.js" is listed in manifest.json but the file is missing</td></tr>
@@ -919,9 +923,8 @@
 <tr><td><code>pivotWeldedLayers</code></td><td>ui/figures/figureCurvePivot.js:112</td><td>a drag of the weld disc n, the mouse now at (mouse).</td></tr>
 <tr><td><code>pixelsPerInch</code></td><td>ui/figures/figureNailPreview.js:77</td><td>how many preview canvas pixels make an inch.</td></tr>
 <tr><td><code>placeAt</code></td><td>draw/cells.js:74</td><td>the point of the curve at a place (a segment number plus how far along it).</td></tr>
-<tr><td><code>placeControls</code></td><td>ui/inspector.js:85</td><td>on a figure the controls (the tabs and the layer's sliders) are the Inspector's Controls section; on any other tab they are back in the left column, in their...</td></tr>
 <tr><td><code>placeInList</code></td><td>ui/moveItem.js:32</td><td>where the item with this file name is in a category's list (0 when it is not found).</td></tr>
-<tr><td><code>placeInTabs</code></td><td>ui/controls/rendering/renderer.js:179</td><td>the tab buttons and a panel for each tab (Barry, 23 December).</td></tr>
+<tr><td><code>placeInTabs</code></td><td>ui/controls/rendering/renderer.js:180</td><td>the tab buttons and a panel for each tab (Barry, 23 December).</td></tr>
 <tr><td><code>placeIsAt</code></td><td>ui/figures/figureWelds.js:342</td><td>true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.</td></tr>
 <tr><td><code>placeOf</code></td><td>ui/errorReport.js:148</td><td>The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").</td></tr>
 <tr><td><code>plain</code></td><td>draw/infrastructure.js:42</td><td>a point as a plain { x, y }, so a recorded arm shares nothing with the drawing.</td></tr>
@@ -958,11 +961,12 @@
 <tr><td><code>ptsOnLine</code></td><td>draw/drawUtilities.js:670</td><td>PTSONLINE Generate equally spaced points along a line segment, using transforms stored in thing.lineTransform.</td></tr>
 <tr><td><code>ptsOnStraightLine</code></td><td>draw/drawUtilities.js:679</td><td>--- base helper: straight interpolation ---</td></tr>
 <tr><td><code>pulledToward</code></td><td>draw/shapers.js:518</td><td>a gravity well.</td></tr>
-<tr><td><code>pushStep</code></td><td>ui/undo.js:105</td><td>adds one copy to past, unless it continues the run in progress.</td></tr>
+<tr><td><code>pushStep</code></td><td>ui/undo.js:106</td><td>adds one copy to past, unless it continues the run in progress.</td></tr>
 <tr><td><code>put</code></td><td>ui/visibility.js:41</td><td>writes one element's display.</td></tr>
 <tr><td><code>putBack</code></td><td>ui/figures/figureUndo.js:149</td><td>makes `figure` the subtab's figure and shows it, keeping the current name and category.</td></tr>
 <tr><td><code>putBack</code></td><td>ui/scriptUndo.js:91</td><td>the saved params back in the script, redrawn, sliders and handles renewed.</td></tr>
-<tr><td><code>queuePanel</code></td><td>ui/figures/figureWeldPanel.js:176</td><td>asks for the panel to be made again on the next animation frame (once, however many redraws).</td></tr>
+<tr><td><code>putPicture</code></td><td>ui/undoButtons.js:32</td><td>replaces the words on a button with the standard picture named (the arrows of the tool keys).</td></tr>
+<tr><td><code>queuePanel</code></td><td>ui/figures/figureWeldPanel.js:177</td><td>asks for the panel to be made again on the next animation frame (once, however many redraws).</td></tr>
 <tr><td><code>radiusPlan</code></td><td>ui/figures/figureWeldMove.js:263</td><td>the plan, if any, that brings the nail at fraction t of a spoke to the canvas spot at by changing the object's radius.</td></tr>
 <tr><td><code>readErrorStates</code></td><td>ui/errorChecklist.js:95</td><td>every error from every error log the service lists, read oldest first, with its state (errorStates).</td></tr>
 <tr><td><code>readJson</code></td><td>node/maintain_manifests.mjs:458</td><td>Synchronously reads and parses a JSON file.</td></tr>
@@ -986,8 +990,8 @@
 <tr><td><code>rectanglePoints</code></td><td>draw/curves.js:311</td><td>a rectangle of half-width r and half-height r * ratio, with n points spread round its sides from the top left corner.</td></tr>
 <tr><td><code>rectangleRest</code></td><td>draw/drawRegular.js:544</td><td>the two corners next to anchor corner a (index anchorIndex) of a rectangle whose corner opposite a is at moved, the sides at angle degrees.</td></tr>
 <tr><td><code>redoFigure</code></td><td>ui/figures/figureUndo.js:176</td><td>restore the next Figure snapshot through the shared undo mechanism.</td></tr>
-<tr><td><code>redoScript</code></td><td>ui/scriptUndo.js:171</td><td>replay the next change in the script editor history.</td></tr>
-<tr><td><code>redoStep</code></td><td>ui/undo.js:212</td><td>restore the next future state and retain the current state for undo.</td></tr>
+<tr><td><code>redoScript</code></td><td>ui/scriptUndo.js:178</td><td>replay the next change in the script editor history.</td></tr>
+<tr><td><code>redoStep</code></td><td>ui/undo.js:213</td><td>restore the next future state and retain the current state for undo.</td></tr>
 <tr><td><code>redraw</code></td><td>ui/scriptRedraw.js:51</td><td>draws info's picture again, on a clean canvas if it is a script.</td></tr>
 <tr><td><code>redrawFigure</code></td><td>ui/figures/figureDraw.js:88</td><td>Clears the canvas and draws every visible layer, bottom to top.</td></tr>
 <tr><td><code>redrawMarkers</code></td><td>ui/placeMode.js:31</td><td>draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</td></tr>
@@ -999,18 +1003,17 @@
 <tr><td><code>refreshGalleryFromManifestEdit</code></td><td>ui/gallery/galleryActions.js:105</td><td>forgets the Gallery and Home lists and reads them again, after an edit.</td></tr>
 <tr><td><code>refreshGreyedCheckboxes</code></td><td>ui/controls/widgets/checkboxWidget.js:14</td><td>every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule, after any checkbox change and after each drag (interactor.js).</td></tr>
 <tr><td><code>refreshHomeCategoriesFromManifestEdit</code></td><td>ui/home/homeManifest.js:150</td><td>reads the Home list again after an edit and shows it.</td></tr>
-<tr><td><code>refreshInspector</code></td><td>ui/inspector.js:98</td><td>shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</td></tr>
+<tr><td><code>refreshInspector</code></td><td>ui/inspector.js:103</td><td>shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</td></tr>
 <tr><td><code>refreshInteractor</code></td><td>ui/interactor.js:132</td><td>Redraws the handles of the armed object.</td></tr>
-<tr><td><code>refreshLibrary</code></td><td>ui/figures/figureLibrary.js:51</td><td>shown on a figure only; made the first time it is shown.</td></tr>
 <tr><td><code>refreshPoints</code></td><td>ui/figures/figurePoints.js:438</td><td>recompute anchored point positions after a layer or transform changes.</td></tr>
 <tr><td><code>refreshStatusLine</code></td><td>ui/statusLine.js:38</td><td>puts the hint, the zoom and the error count on the line.</td></tr>
 <tr><td><code>refreshToolPalette</code></td><td>ui/toolPalette.js:40</td><td>the palette is shown only on a figure; the chosen tool is marked.</td></tr>
-<tr><td><code>refreshTopBar</code></td><td>ui/topBar.js:22</td><td>Undo and Redo are live only on a figure with something to take back or put back.</td></tr>
+<tr><td><code>refreshUndoButtons</code></td><td>ui/undoButtons.js:21</td><td>puts the two buttons in step with the tab showing, then asks for the next frame.</td></tr>
 <tr><td><code>refreshUtilitiesFromManifestEdit</code></td><td>ui/utilities/utilities.js:186</td><td>reads the Utilities and Home lists again after an edit.</td></tr>
 <tr><td><code>refusalFor</code></td><td>ui/figures/figureWelds.js:626</td><td>why every way of making the weld failed.</td></tr>
 <tr><td><code>regenerateThumbnails</code></td><td>ui/thumbnailMaker.js:180</td><td>Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</td></tr>
 <tr><td><code>registerTemplates</code></td><td>ui/figures/figureTemplates.js:186</td><td>adds the template objects to the draw registry (for Figures only).</td></tr>
-<tr><td><code>registerUndoKeys</code></td><td>ui/undo.js:248</td><td>Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</td></tr>
+<tr><td><code>registerUndoKeys</code></td><td>ui/undo.js:249</td><td>Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</td></tr>
 <tr><td><code>registryKeyOf</code></td><td>ui/draw/drawInstance.js:43</td><td>Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key.</td></tr>
 <tr><td><code>regularAbout</code></td><td>draw/drawPolygonOutline.js:65</td><td>sides corners on a circle about the centre of points, at the mean distance of points from that centre, the first corner where points[0] is.</td></tr>
 <tr><td><code>regularCorners</code></td><td>draw/curves.js:320</td><td>the corners of a regular polygon, corners on a circle of radius r about c, the first corner at the top.</td></tr>
@@ -1020,14 +1023,14 @@
 <tr><td><code>rehydratePatternsState</code></td><td>ui/patterns/patterns.js:160</td><td>brings back the Patterns state kept in the browser session, if any.</td></tr>
 <tr><td><code>release</code></td><td>ui/figures/figureDragInsert.js:99</td><td>welds every point of the object that is sitting on a target.</td></tr>
 <tr><td><code>rememberCopy</code></td><td>ui/figures/figureUndo.js:108</td><td>pushes a copy the caller took before trying an action that may be refused (a right-click weld that would pull another weld apart), so a refused action leaves...</td></tr>
-<tr><td><code>rememberCopyStep</code></td><td>ui/undo.js:137</td><td>pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.</td></tr>
+<tr><td><code>rememberCopyStep</code></td><td>ui/undo.js:138</td><td>pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.</td></tr>
 <tr><td><code>rememberForUndo</code></td><td>ui/figures/figureUndo.js:100</td><td>Call at the start of an action, before anything changes.</td></tr>
-<tr><td><code>rememberStep</code></td><td>ui/undo.js:122</td><td>Call at the start of an action, before anything changes.</td></tr>
+<tr><td><code>rememberStep</code></td><td>ui/undo.js:123</td><td>Call at the start of an action, before anything changes.</td></tr>
 <tr><td><code>rememberView</code></td><td>ui/setUI.js:259</td><td>on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</td></tr>
 <tr><td><code>removeEditors</code></td><td>ui/helpEditor.js:157</td><td>takes every TinyMCE editor down, if any is up.</td></tr>
 <tr><td><code>removeFromWeld</code></td><td>ui/figures/figureWeldModel.js:140</td><td>@param {Figure} figure @param {number} n @returns {boolean}</td></tr>
 <tr><td><code>removeMark</code></td><td>ui/figures/figureNailPreview.js:285</td><td>takes mark number i away (the list goes from the figure when it is empty).</td></tr>
-<tr><td><code>removeMember</code></td><td>ui/figures/figureWeldPanel.js:87</td><td>takes one point out of a weld of three or more (the weld stays, with the others).</td></tr>
+<tr><td><code>removeMember</code></td><td>ui/figures/figureWeldPanel.js:88</td><td>takes one point out of a weld of three or more (the weld stays, with the others).</td></tr>
 <tr><td><code>removeMissingManifestEntries</code></td><td>node/maintain_manifests.mjs:283</td><td>the repair that goes with checkManifestEntries.</td></tr>
 <tr><td><code>removeNote</code></td><td>ui/home/homeNotes.js:144</td><td>archives or deletes the note, then shows the next one.</td></tr>
 <tr><td><code>renameLayerInStrip</code></td><td>ui/figures/figureLayerMenu.js:199</td><td>the layer's row in the strip becomes a text box holding its name.</td></tr>
@@ -1107,7 +1110,7 @@
 <tr><td><code>runUtilityEntry</code></td><td>ui/utilities/utilitiesDisplay.js:121</td><td>loads and runs one utility script, with its caption and controls.</td></tr>
 <tr><td><code>sameFile</code></td><td>node/scriptHistoryRequests.mjs:64</td><td>Two file paths are the same file (Windows ignores case).</td></tr>
 <tr><td><code>sameGroup</code></td><td>ui/figures/figurePointer.js:274</td><td>the layer is in the chosen layer's catalog template (TP6), whose handles can all be grabbed while it is chosen.</td></tr>
-<tr><td><code>sameRun</code></td><td>ui/undo.js:99</td><td>true if a call with this key continues the run in progress.</td></tr>
+<tr><td><code>sameRun</code></td><td>ui/undo.js:100</td><td>true if a call with this key continues the run in progress.</td></tr>
 <tr><td><code>saveActiveDrawObjectAsSecondary</code></td><td>ui/draw/drawActions.js:171</td><td>Secondary Object Commands</td></tr>
 <tr><td><code>saveActiveSecondaryObject</code></td><td>ui/draw/drawActions.js:212</td><td>saves the open saved-settings object (a secondary) with its present settings.</td></tr>
 <tr><td><code>saveAsTemplate</code></td><td>ui/figures/figureTemplateCatalog.js:82</td><td>Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.</td></tr>
@@ -1134,17 +1137,17 @@
 <tr><td><code>screenScale</code></td><td>ui/canvasView.js:119</td><td>canvas pixels to screen pixels as the canvas is shown now (1 when it cannot be told).</td></tr>
 <tr><td><code>scriptBook</code></td><td>ui/scriptUndo.js:68</td><td>the book for ui/undo.js, or null when no such script is showing.</td></tr>
 <tr><td><code>scriptFile</code></td><td>node/scriptHistoryRequests.mjs:51</td><td>An app path ("/patterns/circles/circle.js") as a file in the repo.</td></tr>
-<tr><td><code>scriptShowing</code></td><td>ui/scriptUndo.js:160</td><td>the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</td></tr>
-<tr><td><code>scriptUndoMenuItems</code></td><td>ui/scriptUndo.js:178</td><td>the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when the script showing has no scriptInfo (its menu is then as before).</td></tr>
+<tr><td><code>scriptShowing</code></td><td>ui/scriptUndo.js:167</td><td>the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</td></tr>
+<tr><td><code>scriptUndoMenuItems</code></td><td>ui/scriptUndo.js:185</td><td>the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when the script showing has no scriptInfo (its menu is then as before).</td></tr>
 <tr><td><code>sealedControlsInfo</code></td><td>ui/figures/figureSealedControls.js:118</td><td>the info object that buildParameterControls takes for a sealed template's three sliders.</td></tr>
 <tr><td><code>secondaryPicture</code></td><td>ui/secondaryObjects.js:113</td><td>the address of a saved setting's picture.</td></tr>
 <tr><td><code>segmentEnds</code></td><td>draw/crossings.js:57</td><td>the two points of one segment of a line, the closing segment of a closed line included.</td></tr>
 <tr><td><code>selectedHandle</code></td><td>ui/interactor.js:144</td><td>the armed object's selected handle as { index, x, y } (canvas pixels), or null.</td></tr>
-<tr><td><code>selectedSpot</code></td><td>ui/inspector.js:44</td><td>what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</td></tr>
-<tr><td><code>selectionText</code></td><td>ui/inspector.js:68</td><td>the readout for the Selected section.</td></tr>
+<tr><td><code>selectedSpot</code></td><td>ui/inspector.js:41</td><td>what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</td></tr>
+<tr><td><code>selectionText</code></td><td>ui/inspector.js:65</td><td>the readout for the Selected section.</td></tr>
 <tr><td><code>selectLayer</code></td><td>ui/figures/figureLayers.js:491</td><td>Makes a layer active (a click on its number in the strip).</td></tr>
 <tr><td><code>selectPoint</code></td><td>ui/figures/figurePointer.js:509</td><td>selects a green point or weld and says so in the caption.</td></tr>
-<tr><td><code>selectWeld</code></td><td>ui/figures/figureWeldPanel.js:69</td><td>selects the weld in the figure, so its ring shows and Delete and the arrow keys are its.</td></tr>
+<tr><td><code>selectWeld</code></td><td>ui/figures/figureWeldPanel.js:70</td><td>selects the weld in the figure, so its ring shows and Delete and the arrow keys are its.</td></tr>
 <tr><td><code>sendCorsPreflight</code></td><td>node/sketchpadServer.mjs:339</td><td>DESCRIPTION Responds to browser CORS preflight for POST /dispatch.</td></tr>
 <tr><td><code>sendJson</code></td><td>node/sketchpadServer.mjs:316</td><td>DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.</td></tr>
 <tr><td><code>sendSave</code></td><td>ui/figures/figuresSave.js:179</td><td>writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.</td></tr>
@@ -1245,6 +1248,7 @@
 <tr><td><code>showEditorInUtilities</code></td><td>ui/figures/figureHost.js:93</td><td>the Figures screen for a session, built inside the Utilities tab: the tool row, the Show group, the Figures Commands panel and the canvas, then the figure it...</td></tr>
 <tr><td><code>showElement</code></td><td>ui/visibility.js:55</td><td>shows or hides an element; one with an id is recorded (setShown).</td></tr>
 <tr><td><code>showErrorBar</code></td><td>ui/errorReport.js:169</td><td>shows the red bar of the errors seen so far, or hides it (the status line's badge asks; open true or false says which, none flips it).</td></tr>
+<tr><td><code>showFlyout</code></td><td>ui/figures/figureLibrary.js:61</td><td>the pictures of one group's objects, beside the panel, level with its label.</td></tr>
 <tr><td><code>showGalleryImage</code></td><td>ui/gallery/galleryResults.js:216</td><td>puts one picture in #text.</td></tr>
 <tr><td><code>showGalleryResultsImages</code></td><td>ui/gallery/galleryResults.js:61</td><td>shows one picture of a category, from startIndex, with Prev and Next.</td></tr>
 <tr><td><code>showGalleryResultsScripts</code></td><td>ui/gallery/galleryResults.js:118</td><td>runs one script of a category on the canvas, with Prev and Next.</td></tr>
@@ -1265,7 +1269,7 @@
 <tr><td><code>shownValue</code></td><td>ui/controls/shared/helpers.js:17</td><td>Angles kept in radians, shown in degrees (Barry, 9 December) A slider whose control says unit: "radians" shows degrees: its min, max and step are written in ...</td></tr>
 <tr><td><code>showOffcanvas</code></td><td>ui/offcanvas.js:23</td><td>Unified offcanvas display function.</td></tr>
 <tr><td><code>showPage</code></td><td>ui/helpBrowser.js:102</td><td>loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</td></tr>
-<tr><td><code>showPanel</code></td><td>ui/figures/figureWeldPanel.js:145</td><td>makes the panel's content again from the figure showing.</td></tr>
+<tr><td><code>showPanel</code></td><td>ui/figures/figureWeldPanel.js:146</td><td>makes the panel's content again from the figure showing.</td></tr>
 <tr><td><code>showPanel</code></td><td>ui/offcanvas.js:62</td><td>Show #offcanvasPanel as it stands (a caller that filled it in itself uses this).</td></tr>
 <tr><td><code>showPatternsCategories</code></td><td>ui/gallery/galleryNav.js:234</td><td>the gallery Patterns view: a frame per category of pictures.</td></tr>
 <tr><td><code>showPicture</code></td><td>ui/thumbnailAuto.js:71</td><td>in every list item on screen that is showing its name while waiting for thumbSrc, put the picture in place of the name.</td></tr>
@@ -1279,7 +1283,7 @@
 <tr><td><code>showSettingsPage</code></td><td>ui/utilities/utilitiesSettings.js:56</td><td>Builds the Settings page in #text.</td></tr>
 <tr><td><code>showSlideOnSlider</code></td><td>ui/figures/figureSlide.js:80</td><td>the Slide slider and its readout show value, after a drag of a ring changed it.</td></tr>
 <tr><td><code>showSubtab</code></td><td>ui/setUI.js:278</td><td>clicks the button of the saved subtab (found by its label) if the page has one.</td></tr>
-<tr><td><code>showTab</code></td><td>ui/controls/rendering/renderer.js:228</td><td>the panel of one tab is shown and its button marked; the others are hidden.</td></tr>
+<tr><td><code>showTab</code></td><td>ui/controls/rendering/renderer.js:233</td><td>the panel of one tab is shown and its button marked; the others are hidden.</td></tr>
 <tr><td><code>showTickBox</code></td><td>ui/figures/figures.js:295</td><td>one labelled tick box of the Show group.</td></tr>
 <tr><td><code>showWeldNotice</code></td><td>ui/figures/figurePointer.js:135</td><td>A note in the caption bar (a weld made or refused, a move refused, what is selected).</td></tr>
 <tr><td><code>sideAt</code></td><td>ui/figures/figureCentroid.js:389</td><td>the index of the side square within reach of (x, y), or -1 (TP1).</td></tr>
@@ -1306,7 +1310,7 @@
 <tr><td><code>spacedAtLeast</code></td><td>draw/shapers.js:535</td><td>keep a point only if it is at least minDist from every point already kept, going through the array in order.</td></tr>
 <tr><td><code>squareCorner</code></td><td>draw/drawRegular.js:557</td><td>where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...</td></tr>
 <tr><td><code>squarePoint</code></td><td>draw/densityPlot.js:117</td><td>the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.</td></tr>
-<tr><td><code>stacksOf</code></td><td>ui/undo.js:81</td><td>the holder's undo record, made on first use.</td></tr>
+<tr><td><code>stacksOf</code></td><td>ui/undo.js:82</td><td>the holder's undo record, made on first use.</td></tr>
 <tr><td><code>startClock</code></td><td>draw/drawState.js:183</td><td>the drawing named by what may run for drawState.timeLimit milliseconds from now.</td></tr>
 <tr><td><code>startHelpBrowser</code></td><td>ui/helpBrowser.js:129</td><td>builds the tree and wires the two buttons.</td></tr>
 <tr><td><code>startPolygonCorners</code></td><td>draw/drawPolygonOutline.js:89</td><td>seen is the corners as the last update left them; slid is the sliders' last values, as the corners were last set for them (saved corners already carry them).</td></tr>
@@ -1314,8 +1318,8 @@
 <tr><td><code>startStep</code></td><td>ui/figures/figureWeldMove.js:730</td><td>taken before a drag step moves anything.</td></tr>
 <tr><td><code>startStepping</code></td><td>ui/draw/drawStep.js:50</td><td>draw everything once to count the lines, then show the controls with the last line marked.</td></tr>
 <tr><td><code>startToTie</code></td><td>ui/figures/figureWelds.js:558</td><td>two lines of different layers, near a right-click, that are spokes of one generator (they run the same way: parallel, same direction) and whose starts are wi...</td></tr>
-<tr><td><code>stateMark</code></td><td>ui/figures/figureLayerPanel.js:464</td><td>one small mark at the end of a layer's row.</td></tr>
-<tr><td><code>stateMarks</code></td><td>ui/figures/figureLayerPanel.js:558</td><td>the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</td></tr>
+<tr><td><code>stateMark</code></td><td>ui/figures/figureLayerPanel.js:465</td><td>one small mark at the end of a layer's row.</td></tr>
+<tr><td><code>stateMarks</code></td><td>ui/figures/figureLayerPanel.js:559</td><td>the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</td></tr>
 <tr><td><code>statusForError</code></td><td>node/sketchpadServer.mjs:93</td><td>A plain Error thrown by a handler for bad input has no system error code and says what is wrong with the request.</td></tr>
 <tr><td><code>stepAlong</code></td><td>ui/figures/figureNails.js:173</td><td>The neighbouring nail of nail i that lies in the direction (vx, vy) -- an arrow key, or the way the mouse is going -- or null if neither does.</td></tr>
 <tr><td><code>stepLayer</code></td><td>ui/draw/drawStep.js:74</td><td>called by the figure redraw before each layer draws.</td></tr>
@@ -1355,8 +1359,8 @@
 <tr><td><code>templatePicture</code></td><td>ui/figures/figureTemplatePanel.js:96</td><td>the picture for a guide or artifact, as an image address, or "" when it has none.</td></tr>
 <tr><td><code>templateSegments</code></td><td>ui/figures/figureImage.js:297</td><td>every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8).</td></tr>
 <tr><td><code>templateSignature</code></td><td>ui/figures/figureCentroid.js:230</td><td>the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.</td></tr>
-<tr><td><code>textColorOn</code></td><td>ui/figures/figureLayerPanel.js:588</td><td>Black or white, whichever reads better on the given background.</td></tr>
-<tr><td><code>textElement</code></td><td>ui/figures/figureWeldPanel.js:45</td><td>a new element of the given kind holding plain text.</td></tr>
+<tr><td><code>textColorOn</code></td><td>ui/figures/figureLayerPanel.js:589</td><td>Black or white, whichever reads better on the given background.</td></tr>
+<tr><td><code>textElement</code></td><td>ui/figures/figureWeldPanel.js:46</td><td>a new element of the given kind holding plain text.</td></tr>
 <tr><td><code>thingOf</code></td><td>draw/drawWedges.js:33</td><td>the drawn settings: a Regular Polygon keeps them in elements.element, the others in elements.thing.</td></tr>
 <tr><td><code>thumbFromEntryPath</code></td><td>ui/thumbnailSettings.js:142</td><td>Home lists entries from every tab, each with the path of its file: /patterns/&lt;category&gt;/&lt;name&gt;.js /gallery/&lt;domain&gt;/&lt;category&gt;/&lt;name&gt;.js (or an image)</td></tr>
 <tr><td><code>tick</code></td><td>ui/errorReport.js:233</td><td>Acknowledges one error in the log.</td></tr>
@@ -1369,11 +1373,12 @@
 <tr><td><code>toggleLayerInOutput</code></td><td>ui/figures/figureLayers.js:782</td><td>whether a stitch layer's nails go into the nail image.</td></tr>
 <tr><td><code>toggleLayerLocked</code></td><td>ui/figures/figureLayers.js:753</td><td>a locked layer cannot be edited, chosen for its handles or moved by welds.</td></tr>
 <tr><td><code>toggleLayerSealed</code></td><td>ui/figures/figureLayers.js:768</td><td>a sealed template's shape is fixed; it moves only by its own sliders.</td></tr>
-<tr><td><code>toggleWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:185</td><td>opens the panel, or closes it if it is open.</td></tr>
+<tr><td><code>toggleWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:186</td><td>opens the panel, or closes it if it is open.</td></tr>
 <tr><td><code>toHexColor</code></td><td>ui/controls/widgets/colorWidget.js:52</td><td>Any CSS color text as "#rrggbb".</td></tr>
 <tr><td><code>toObject</code></td><td>ui/interactor.js:220</td><td>canvas coordinates as the armed object's own coordinates (back through its layer transform).</td></tr>
-<tr><td><code>toolKey</code></td><td>ui/toolKeys.js:31</td><td>one small key of the row, with its picture, its tooltip and the name a screen reader says.</td></tr>
-<tr><td><code>toolRow</code></td><td>ui/toolKeys.js:61</td><td>a row holding the keys.</td></tr>
+<tr><td><code>toolKey</code></td><td>ui/toolKeys.js:53</td><td>one small key of the row, with its picture, its tooltip and the name a screen reader says.</td></tr>
+<tr><td><code>toolPicture</code></td><td>ui/toolKeys.js:32</td><td>the small SVG picture named (a key of TOOL_PICTURES), drawn in the text colour.</td></tr>
+<tr><td><code>toolRow</code></td><td>ui/toolKeys.js:67</td><td>a row holding the keys.</td></tr>
 <tr><td><code>topicNode</code></td><td>ui/helpBrowser.js:63</td><td>one page in the tree.</td></tr>
 <tr><td><code>topicsOf</code></td><td>ui/helpBrowser.js:70</td><td>the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it; Notes as the service lists them, pinned first).</td></tr>
 <tr><td><code>toSafeName</code></td><td>node/createFigureService.mjs:254</td><td>Helpers</td></tr>
@@ -1390,14 +1395,16 @@
 <tr><td><code>typingInAField</code></td><td>ui/canvasView.js:284</td><td>true when a key press belongs to a text field, so the space bar must type a space.</td></tr>
 <tr><td><code>typingInField</code></td><td>ui/commandSearch.js:52</td><td>true when the key belongs to a text field.</td></tr>
 <tr><td><code>undoFigure</code></td><td>ui/figures/figureUndo.js:170</td><td>/ redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.</td></tr>
-<tr><td><code>undoMenuItems</code></td><td>ui/undo.js:232</td><td>The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</td></tr>
+<tr><td><code>undoHere</code></td><td>ui/undo.js:281</td><td>/ undoStateHere() The Undo and Redo buttons next to the tabs (ui/undoButtons.js) do what the keys do.</td></tr>
+<tr><td><code>undoMenuItems</code></td><td>ui/undo.js:233</td><td>The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</td></tr>
 <tr><td><code>undoMoves</code></td><td>node/moveRequests.mjs:78</td><td>puts back the files already moved, last first.</td></tr>
-<tr><td><code>undoScript</code></td><td>ui/scriptUndo.js:166</td><td>undoScript / redoScript: one step back or forward.</td></tr>
-<tr><td><code>undoStep</code></td><td>ui/undo.js:199</td><td>/ redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</td></tr>
+<tr><td><code>undoScript</code></td><td>ui/scriptUndo.js:173</td><td>undoScript / redoScript: one step back or forward.</td></tr>
+<tr><td><code>undoStateHere</code></td><td>ui/undo.js:290</td><td>whether Undo and Redo have a step now, on the tab showing.</td></tr>
+<tr><td><code>undoStep</code></td><td>ui/undo.js:200</td><td>/ redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</td></tr>
 <tr><td><code>unmetWelds</code></td><td>ui/figures/figureWeldModel.js:209</td><td>@param {Figure} figure @param {number} [tolerance] @returns {Set&lt;Weld&gt;}</td></tr>
 <tr><td><code>updateFigureButtons</code></td><td>ui/figures/figuresNav.js:275</td><td>The left command area.</td></tr>
 <tr><td><code>updateFigureTabMark</code></td><td>ui/figures/figuresNav.js:355</td><td>sets the figure subtab's label to match whether the figure has unsaved changes.</td></tr>
-<tr><td><code>updateLayerInfo</code></td><td>ui/figures/figureLayerPanel.js:605</td><td>Fills the "Layer N .</td></tr>
+<tr><td><code>updateLayerInfo</code></td><td>ui/figures/figureLayerPanel.js:606</td><td>Fills the "Layer N .</td></tr>
 <tr><td><code>updatePolygonCorners</code></td><td>draw/drawPolygonOutline.js:102</td><td>runs after each change.</td></tr>
 <tr><td><code>updateReadout</code></td><td>ui/draw/drawStep.js:109</td><td>slider range and position, and the words under it.</td></tr>
 <tr><td><code>updateSaveKey</code></td><td>ui/figures/figuresNav.js:365</td><td>the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...</td></tr>
@@ -1419,8 +1426,8 @@
 <tr><td><code>wavedRadial</code></td><td>draw/shapers.js:386</td><td>push each point toward or away from the centre c by a sine wave of its place in the array.</td></tr>
 <tr><td><code>wedgeEndAt</code></td><td>ui/figures/figurePoints.js:295</td><td>end e of a wedge in figure coordinates (its transform applied), or null.</td></tr>
 <tr><td><code>wedgeEnds</code></td><td>draw/drawWedges.js:42</td><td>the three ends of a wedge, in the object's own coordinates: the centre and the two rim ends.</td></tr>
-<tr><td><code>wedgeFamilyChosen</code></td><td>ui/figures/figureLayerPanel.js:486</td><td>every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</td></tr>
-<tr><td><code>wedgeGroupRow</code></td><td>ui/figures/figureLayerPanel.js:497</td><td>the row for a whole family of wedges (item 42, 22 December).</td></tr>
+<tr><td><code>wedgeFamilyChosen</code></td><td>ui/figures/figureLayerPanel.js:487</td><td>every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</td></tr>
+<tr><td><code>wedgeGroupRow</code></td><td>ui/figures/figureLayerPanel.js:498</td><td>the row for a whole family of wedges (item 42, 22 December).</td></tr>
 <tr><td><code>wedgeHandleSnap</code></td><td>draw/drawWedges.js:99</td><td>undefined for an object with no break apart.</td></tr>
 <tr><td><code>wedgeIsSound</code></td><td>ui/figures/figureModel.js:388</td><td>true when a wedge layer is a sealed frame (weldTarget "none") holding one Circular Parabola, Inverse Star or Regular Polygon that draws one of its own sector...</td></tr>
 <tr><td><code>wedgeSet</code></td><td>ui/figures/figureWedges.js:103</td><td>the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.</td></tr>
@@ -1435,6 +1442,7 @@
 <tr><td><code>weldGrabMember</code></td><td>ui/figures/figureWeldMove.js:842</td><td>the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...</td></tr>
 <tr><td><code>weldHandleDrop</code></td><td>ui/figures/figureWelds.js:810</td><td>Called when a drag of handle h of layer layerIndex ends (see the header).</td></tr>
 <tr><td><code>weldHere</code></td><td>ui/figures/figurePointer.js:852</td><td>tries to weld the layers where lines meet at canvas place m (a right-click, or a click with the Weld tool); hitReach is the hit radius setting, redraw the fi...</td></tr>
+<tr><td><code>weldInfoElement</code></td><td>ui/uiUtilities.js:51</td><td>the Weld tab's contents (#weldInfo), found even while it is out of the page.</td></tr>
 <tr><td><code>weldIsFree</code></td><td>ui/figures/figurePointer.js:289</td><td>true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.</td></tr>
 <tr><td><code>weldIsMet</code></td><td>ui/figures/figureWeldModel.js:188</td><td>@param {Figure} figure @param {Weld} weld @param {number} [tolerance]</td></tr>
 <tr><td><code>weldKey</code></td><td>ui/figures/figureWeldModel.js:177</td><td>@param {Weld} weld @returns {string}</td></tr>
@@ -1443,11 +1451,13 @@
 <tr><td><code>weldOf</code></td><td>ui/figures/figureWeldModel.js:63</td><td>@param {Figure} figure @param {number} n @returns {Weld | null}</td></tr>
 <tr><td><code>weldOnLoop</code></td><td>ui/figures/figureWeldMove.js:749</td><td>true when the weld lies on a closed loop of welded layers: its members' layers are still joined to one another through the other welds, so the layers form a ...</td></tr>
 <tr><td><code>weldPlace</code></td><td>ui/figures/figureWeldModel.js:167</td><td>@param {Figure} figure @param {Weld} weld @returns {XY | null}</td></tr>
-<tr><td><code>weldRow</code></td><td>ui/figures/figureWeldPanel.js:105</td><td>the row for one weld: a line naming its points, a line saying met or broken and how it was made, its Delete button, and, for three or more points, one line p...</td></tr>
+<tr><td><code>weldRow</code></td><td>ui/figures/figureWeldPanel.js:106</td><td>the row for one weld: a line naming its points, a line saying met or broken and how it was made, its Delete button, and, for three or more points, one line p...</td></tr>
 <tr><td><code>weldsBox</code></td><td>ui/figures/figureWeldMove.js:552</td><td>true when point n shares a weld with a point on a container's box.</td></tr>
+<tr><td><code>weldSelectedText</code></td><td>ui/inspector.js:90</td><td>the Weld tab's detail of the selected weld: its points, whether it is met, how it was made, whether it is pinned.</td></tr>
 <tr><td><code>weldSpotsOnLayer</code></td><td>ui/figures/figureWeldMove.js:146</td><td>the spots (object space) where a weld sits on this layer: each weld member on the layer, at its handle or at the end of its arm.</td></tr>
 <tr><td><code>weldStarts</code></td><td>ui/figures/figureWelds.js:592</td><td>welds the two starts found by startToTie.</td></tr>
 <tr><td><code>weldStateWords</code></td><td>ui/figures/figureWeldNames.js:85</td><td>"met" when the weld's points coincide (to the solver's tolerance), else "broken".</td></tr>
+<tr><td><code>weldSummaryText</code></td><td>ui/inspector.js:81</td><td>the Weld tab's count line: how many welds the figure has, how many are broken and how many pinned.</td></tr>
 <tr><td><code>weldTargetSpot</code></td><td>ui/figures/figureWelds.js:747</td><td>where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.</td></tr>
 <tr><td><code>weldUnits</code></td><td>ui/figures/figureBreakApart.js:186</td><td>pieces are welded where their handles meet (the same coordinates, before any move).</td></tr>
 <tr><td><code>weldWords</code></td><td>ui/figures/figureWeldNames.js:74</td><td>all the points of a weld, as pointWords gives them, joined with " with ".</td></tr>
@@ -1481,7 +1491,7 @@
 <tr><td><code>withRepeatControls</code></td><td>ui/figures/figureRepeat.js:94</td><td>info with the Repeat controls added; a change to one writes layer.repeat and redraws.</td></tr>
 <tr><td><code>withStringThingDefaults</code></td><td>classes/classes.js:10</td><td>params with StringThing's default added for each control the object has that its params leave out (19 December).</td></tr>
 <tr><td><code>wobbled</code></td><td>draw/shapers.js:435</td><td>move each point across the path by an amount that varies smoothly along it, so neighbouring points move together and the shape stays one wobbly figure.</td></tr>
-<tr><td><code>wordKey</code></td><td>ui/toolKeys.js:71</td><td>a key with words on it, under the row.</td></tr>
+<tr><td><code>wordKey</code></td><td>ui/toolKeys.js:77</td><td>a key with words on it, under the row.</td></tr>
 <tr><td><code>workOutMarks</code></td><td>ui/figures/figureMagic.js:221</td><td>One mark for each crossing of the chosen layer: { x, y, ok }.</td></tr>
 <tr><td><code>wrappedArm</code></td><td>draw/drawRegular.js:206</td><td>steps+1 nodes of a ring from startIndex, wrapping past the last node to the first.</td></tr>
 <tr><td><code>wrapShare</code></td><td>draw/magicPoints.js:101</td><td>a share taken into 0 up to 1 on a closed curve; one a hair below 1 is 0.</td></tr>

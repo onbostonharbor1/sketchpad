@@ -1,6 +1,8 @@
 {
   "Drawing": {
-    "previewSize": 200
+    "previewSize": 200,
+    "canvasWidth": 1200,
+    "canvasHeight": 1200
   },
   "Housekeeping": {
     "keepLogsDays": 7

@@ -3,11 +3,12 @@
    Figures Tab -- the Show welds panel (28 December 2026, worklist item 232)
    ============================================================
    Role:
-     A floating panel on the right of the canvas that lists the welds of the
+     A panel that lists the welds of the
      figure showing, one row each: the points welded (the layer, as the layer
      menu names it, and the nail or handle), whether the weld is met or broken,
      and how it was made (weld.how, howWords in figureWeldNames.js). It is
-     opened and closed by Figures Commands > Show welds, or its own x.
+     opened and closed by Figures Commands > Show welds, or its own x. Since newGUI it sits in the Weld tab of the controls
+   (item 242), and opening it brings that tab forward.
 
        A click on a row selects that weld in the figure (its black ring shows).
        Delete, with a row selected or its Delete button, removes the weld
@@ -186,6 +187,11 @@ export function toggleWeldPanel() {
   const state = uiState.figures.weldPanel;
   state.open = !state.open;
   showPanel();
+  // The list is in the Weld tab of the controls: opening it brings that tab forward.
+  if (state.open) {
+    const tab = document.querySelector('.ctrl-tab[data-tab="weld"]');
+    if (tab) tab.click();
+  }
 } // end toggleWeldPanel
 
 

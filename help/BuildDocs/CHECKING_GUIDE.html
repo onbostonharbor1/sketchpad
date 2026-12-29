@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 655. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 656. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -197,8 +197,8 @@
 <p><strong>See:</strong> The hint changes with the tab and in Place mode; the zoom number changes with the zoom (blank on tabs without a canvas); the badge counts open errors and, when red, a click shows the error bar.</p>
 <p><strong>Code:</strong> ui/statusLine.js, ui/canvasView.js, ui/openErrors.js, ui/errorReport.js, ui/setUI.js, index.html</p>
 <h3 id="W242">W242. Inspector</h3>
-<p><strong>Do:</strong> Open a figure with two layers. Click a handle, then a nail (green point). Weld two layers by right-click. Click the weld. Press Delete in the pane. Press Show beside Welds. Use Place and Done.</p>
-<p><strong>See:</strong> The pane shows only on a figure. Selected names what you clicked and its x, y. With a weld it names the weld and met or broken. Delete is grey until a green point or weld is selected, then removes it (undo restores). The welds list shows in the pane, and Show/Hide toggles it. In Place mode the zoom is added to the readout and goes after Done.</p>
+<p><strong>Do:</strong> Open a figure with two layers. Click a handle, then a nail (green point). Weld two layers by right-click. Click the weld. Press Delete in the pane. Use Place and Done. (The welds list and its Show button are in the Weld tab now: see W250.)</p>
+<p><strong>See:</strong> The pane shows only on a figure. Selected names what you clicked and its x, y. With a weld it names the weld and met or broken. Delete is grey until a green point or weld is selected, then removes it (undo restores). In Place mode the zoom is added to the readout and goes after Done.</p>
 <p><strong>Code:</strong> ui/inspector.js, ui/placeMode.js, ui/figures/figureWeldPanel.js, index.html, css/wrapper.css, tests/stages/build644.mjs</p>
 <h3 id="W243">W243. Figures Commands headings, and the search finds them</h3>
 <p><strong>Do:</strong> On a figure open Figures Commands. Close it. Press Ctrl+K, type weld, press Enter.</p>
@@ -208,14 +208,30 @@
 <p><strong>Do:</strong> Open a figure with two lines that cross. Choose Weld (or press W) and click where they cross. Choose Nail and drag a handle, then click a nail. Choose Pan and drag. Choose Move and drag a handle; right-click a crossing. Press Place with a point selected.</p>
 <p><strong>See:</strong> Weld welds on a plain click. Nail never drags a handle but marks a nail with a green point. Pan moves the view and no handle. Move behaves as before, right-click still welds. Place zooms to the selected point and its button shows chosen. The chosen tool is marked.</p>
 <p><strong>Code:</strong> ui/toolPalette.js, ui/figures/figurePointer.js, ui/canvasView.js, index.html</p>
-<h3 id="W245">W245. Library, top bar, Layers and Controls in the Inspector</h3>
-<p><strong>Do:</strong> Open a figure. Click an object in the Library. Use Undo and Redo in the top bar. Use the sliders in Controls and the layer rows in Layers. Switch to Draw and back.</p>
-<p><strong>See:</strong> The object is inserted as a new layer. Undo and Redo work and are grey when there is nothing to do. The sliders and layer rows work as they did in their old places. On Draw the controls are back in the left column.</p>
-<p><strong>Code:</strong> ui/figures/figureLibrary.js, ui/topBar.js, ui/inspector.js, index.html, css/wrapper.css</p>
+<h3 id="W245">W245. Layers in the Inspector, Undo and Redo</h3>
+<p><strong>Do:</strong> Open a figure. Insert an object (Insert key, W249). Use Undo and Redo at the right of the tab bar. Use the layer rows in Layers.</p>
+<p><strong>See:</strong> The object is inserted as a new layer. Undo and Redo work and are grey when there is nothing to do. The layer rows work as they did in their old place.</p>
+<p><strong>Code:</strong> ui/undoButtons.js, ui/inspector.js, index.html, css/wrapper.css</p>
 <h3 id="W246">W246. Error badge opens the red bar</h3>
 <p><strong>Do:</strong> Start the app with an error still open in the logs. Look at the status line. Click the badge, then click it again. Cause a new error.</p>
 <p><strong>See:</strong> At start-up the red bar is hidden and the badge shows the count. A click on the badge shows the bar with the errors and their Tick boxes; another click hides it. A new error opens the bar.</p>
 <p><strong>Code:</strong> ui/errorReport.js, ui/statusLine.js, ui/uiState.js</p>
+<h3 id="W247">W247. Undo and Redo beside the tabs</h3>
+<p><strong>Do:</strong> Open Figures, make a new figure, insert a line, then click Undo and Redo. Switch to Home.</p>
+<p><strong>See:</strong> Undo is grey on a new figure, live after the insert; Undo removes the line and lights Redo; Redo puts it back. On Home both are grey.</p>
+<p><strong>Code:</strong> ui/undoButtons.js, ui/undo.js, ui/figures/figureUndo.js, ui/scriptUndo.js, css/tabs.css, index.html</p>
+<h3 id="W248">W248. Tab bar strip, icons, no search box</h3>
+<p><strong>Do:</strong> Open Figures and look at the tab bar. Press Ctrl+K.</p>
+<p><strong>See:</strong> The colored strip runs under the tabs and the Undo and Redo pictures, to the right border. Undo and Redo show arrows, no words. There is no Search commands box; Ctrl+K opens the command search.</p>
+<p><strong>Code:</strong> css/tabs.css, index.html, ui/undoButtons.js, ui/toolKeys.js, tests/stages/build656.mjs</p>
+<h3 id="W249">W249. Insert panel replaces the Library pane</h3>
+<p><strong>Do:</strong> On a figure press the Insert key (first small picture key). Hold the mouse over Shapes, then over Curve stitch. Click a picture. Open it again and press Escape; open it again and click on the canvas.</p>
+<p><strong>See:</strong> The left column has no Library list. The panel lists the groups; its pictures show beside it. A click on a picture inserts a layer and closes the panel; Escape and a click outside close it without inserting. Pressing the Insert key again closes it.</p>
+<p><strong>Code:</strong> ui/figures/figureLibrary.js, ui/figures/figureInsertPanel.js, ui/figures/figures.js, css/wrapper.css, tests/stages/insertPanel.mjs</p>
+<h3 id="W250">W250. Controls back in the left column; Weld tab</h3>
+<p><strong>Do:</strong> On a figure with two layers, weld them by right-click and click the weld. Click the Weld tab. Press Show. Press Figures Commands > Show welds from another tab.</p>
+<p><strong>See:</strong> The sliders are under the Figures keys in the left column. The Weld tab shows the Show button, a count line (welds, broken, pinned) and, with a weld selected, its points, met or broken, how it was made and pinned or not. Show opens the list and brings the tab forward.</p>
+<p><strong>Code:</strong> ui/controls/rendering/renderer.js, ui/inspector.js, ui/uiUtilities.js, ui/figures/figureWeldPanel.js, index.html, css/wrapper.css, tests/stages/build656.mjs</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

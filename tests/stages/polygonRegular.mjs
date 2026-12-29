@@ -9,6 +9,8 @@
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
+import { insertObject, libraryGroups } from "../insertHelper.mjs";
+
 export const title = "Polygon Regular box: translate, then free (worklist item 5)";
 
 /* run: t is { page, problems, newFigure } from the runner. */
@@ -50,10 +52,7 @@ export async function run({ page, problems, newFigure }) {
   };
 
   // Insert a polygon from Insert Object.
-  await page.click("#figureInsertPictures");
-  await page.waitForTimeout(300);
-  await page.click("#offcanvasPanel .insert-cell[data-key='polygon']");
-  await page.waitForTimeout(400);
+  await insertObject(page, "polygon");
 
   const start = await page.evaluate(() => {
     const box = document.querySelector("input[id$='-regular']");

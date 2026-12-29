@@ -1,11 +1,13 @@
 /* tests/stages/build655.mjs
    ------------------------------------------------------------
    One stage of the tab-switch test (npm run test:stage -- build655).
-   newGUI: the tool palette, the Library, the top bar and the Inspector's Controls and Layers.
+   newGUI: the tool palette, the Library (now the Insert panel), Undo and the Inspector's Layers; the controls are in the left column again (item 241).
    Checks: the Library inserts a layer; the layer strip and the controls are in the Inspector on a figure and back
    in the left column on Draw; Undo in the top bar takes the insert back; with the Nail tool a drag does not move a
    handle, with Move it does, with Pan it moves the view and not the handle. Starts and ends on Figures.
    ------------------------------------------------------------ */
+
+import { insertObject } from "../insertHelper.mjs";
 
 export const title = "newGUI: tools, Library, top bar, Inspector";
 
@@ -15,18 +17,18 @@ export async function run({ page, problems, newFigure }) {
   const say = (msg) => issues.push("build655 " + msg);
   await newFigure();
 
-  await page.click("#libraryPane .library-item >> nth=0");
-  await page.waitForTimeout(500);
+  await insertObject(page, "ellipse");
+  await page.waitForTimeout(200);
   const where = await page.evaluate(() => ({
     layers: uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.length,
-    actionIn: document.getElementById("action").closest("#inspector") !== null,
+    actionIn: document.getElementById("action").closest("#control") !== null,
     stripIn: document.getElementById("figure-sidebar").closest("#inspector") !== null,
-    undoLive: !document.getElementById("topUndo").disabled
+    undoLive: !document.getElementById("undoButton").disabled
   }));
   if (where.layers !== 1) say("the Library did not insert a layer: " + where.layers);
-  if (!where.actionIn || !where.stripIn) say("the controls or the layer strip are not in the Inspector: " + JSON.stringify(where));
+  if (!where.actionIn || !where.stripIn) say("the controls are not in the left column, or the layer strip is not in the Inspector: " + JSON.stringify(where));
   if (!where.undoLive) say("Undo in the top bar is grey after an insert");
-  await page.click("#topUndo");
+  await page.click("#undoButton");
   await page.waitForTimeout(400);
   const afterUndo = await page.evaluate(() => uiState.figures.tabs[uiState.figures.activeSubtab].figure.layers.length);
   if (afterUndo !== 0) say("Undo in the top bar left " + afterUndo + " layers");

@@ -71,6 +71,8 @@ export const uiState = window.uiState ?? {
   // True while the red error bar is shown; it opens from the status line's badge (ui/statusLine.js).
   errorBarOpen: false,
   figuresTool: "move",
+  // The Library panel opened by the Insert key (ui/figures/figureLibrary.js): open, the group whose pictures show, and the pending show or hide timer.
+  libraryPanel: { open: false, group: null, timer: null },
 
   canvasView: {
     views: {},             // { <view key>: { zoom, x, y } }: the main tab, or "figures/<figure tab id>"
