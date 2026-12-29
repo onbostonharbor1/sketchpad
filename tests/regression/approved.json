@@ -76,12 +76,40 @@
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_overlappingStars1.js.png"
  },
+ "/gallery/Scripts/Curve Stitch/planetStitch.js": {
+  "lines": 365,
+  "fingerprint": "a921f82f4e90e4c2",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curve_Stitch_planetStitch.js.png"
+ },
  "/gallery/Scripts/Curve Stitch/polygonCorner.js": {
   "lines": 0,
   "fingerprint": "da39a3ee5e6b4b0d",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_polygonCorner.js.png"
+ },
+ "/gallery/Scripts/Curve Stitch/reflectStitch.js": {
+  "lines": 180,
+  "fingerprint": "3592815b444cb06d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curve_Stitch_reflectStitch.js.png"
+ },
+ "/gallery/Scripts/Curve Stitch/reflectiveNetwork.js": {
+  "lines": 120,
+  "fingerprint": "b80f4f6bda5855d9",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curve_Stitch_reflectiveNetwork.js.png"
+ },
+ "/gallery/Scripts/Curve Stitch/stitchedContainers.js": {
+  "lines": 356,
+  "fingerprint": "bb42a7c3f19cd61a",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curve_Stitch_stitchedContainers.js.png"
  },
  "/gallery/Scripts/Curve Stitch/stringTwoCurves.js": {
   "lines": 121,
@@ -117,6 +145,69 @@
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Curves_cissoidSimplified.js.png"
+ },
+ "/gallery/Scripts/Curves/densityCircleCentres.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityCircleCentres.js.png"
+ },
+ "/gallery/Scripts/Curves/densityCircleRadii.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityCircleRadii.js.png"
+ },
+ "/gallery/Scripts/Curves/densityCircleRadiiCentres.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityCircleRadiiCentres.js.png"
+ },
+ "/gallery/Scripts/Curves/densityHypocycloid.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityHypocycloid.js.png"
+ },
+ "/gallery/Scripts/Curves/densityHypocycloidCircle.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityHypocycloidCircle.js.png"
+ },
+ "/gallery/Scripts/Curves/densityLemniscate.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityLemniscate.js.png"
+ },
+ "/gallery/Scripts/Curves/densityRose.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityRose.js.png"
+ },
+ "/gallery/Scripts/Curves/densityRoseCircle.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densityRoseCircle.js.png"
+ },
+ "/gallery/Scripts/Curves/densitySquareLemniscate.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Curves_densitySquareLemniscate.js.png"
  },
  "/gallery/Scripts/Curves/nicodemus.js": {
   "lines": 0,
@@ -159,6 +250,13 @@
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_cycloidLike.js.png"
+ },
+ "/gallery/Scripts/Envelopes/fourPendulumHarmonograph.js": {
+  "lines": 5000,
+  "fingerprint": "e9216ab19dd42b98",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Envelopes_fourPendulumHarmonograph.js.png"
  },
  "/gallery/Scripts/Envelopes/harmonograph.js": {
   "lines": 2000,
@@ -223,6 +321,13 @@
   "stable": true,
   "picture": "gallery_Scripts_General_parametric_strophoid.js.png"
  },
+ "/gallery/Scripts/Generative/asAboveSoBelow.js": {
+  "lines": 0,
+  "fingerprint": "da39a3ee5e6b4b0d",
+  "error": "",
+  "stable": false,
+  "picture": "gallery_Scripts_Generative_asAboveSoBelow.js.png"
+ },
  "/gallery/Scripts/Generative/barnsleyFern.js": {
   "lines": 0,
   "fingerprint": "da39a3ee5e6b4b0d",
@@ -237,12 +342,82 @@
   "stable": true,
   "picture": "gallery_Scripts_Generative_boat.js.png"
  },
+ "/gallery/Scripts/Generative/branchingGrowth.js": {
+  "lines": 1499,
+  "fingerprint": "062932d266f4574f",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_branchingGrowth.js.png"
+ },
  "/gallery/Scripts/Generative/butterfly.js": {
   "lines": 0,
   "fingerprint": "da39a3ee5e6b4b0d",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_butterfly.js.png"
+ },
+ "/gallery/Scripts/Generative/convexHull.js": {
+  "lines": 18,
+  "fingerprint": "65966e4223882940",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_convexHull.js.png"
+ },
+ "/gallery/Scripts/Generative/differentialGrowth.js": {
+  "lines": 2847,
+  "fingerprint": "94a5595285d99d3a",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_differentialGrowth.js.png"
+ },
+ "/gallery/Scripts/Generative/differentialGrowthNails.js": {
+  "lines": 777,
+  "fingerprint": "ceef904bfe9a7345",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_differentialGrowthNails.js.png"
+ },
+ "/gallery/Scripts/Generative/differentialGrowthStitch.js": {
+  "lines": 1126,
+  "fingerprint": "ff38824bafbe2f6a",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_differentialGrowthStitch.js.png"
+ },
+ "/gallery/Scripts/Generative/differentialMesh.js": {
+  "lines": 574,
+  "fingerprint": "7f5952a0b7d28d8a",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_differentialMesh.js.png"
+ },
+ "/gallery/Scripts/Generative/epicycles.js": {
+  "lines": 400,
+  "fingerprint": "227644d5edeb57bc",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_epicycles.js.png"
+ },
+ "/gallery/Scripts/Generative/flowField.js": {
+  "lines": 15121,
+  "fingerprint": "1084799d43884fba",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_flowField.js.png"
+ },
+ "/gallery/Scripts/Generative/flowFieldStitch.js": {
+  "lines": 330,
+  "fingerprint": "04c1114bae3ca644",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_flowFieldStitch.js.png"
+ },
+ "/gallery/Scripts/Generative/fourierSmooth.js": {
+  "lines": 600,
+  "fingerprint": "8b52eb9ccfd3d7d6",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_fourierSmooth.js.png"
  },
  "/gallery/Scripts/Generative/lorenzAttractor.js": {
   "lines": 7999,
@@ -251,12 +426,124 @@
   "stable": true,
   "picture": "gallery_Scripts_Generative_lorenzAttractor.js.png"
  },
+ "/gallery/Scripts/Generative/meshSketch.js": {
+  "lines": 79,
+  "fingerprint": "678f6e9bf4e0403f",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_meshSketch.js.png"
+ },
  "/gallery/Scripts/Generative/phyllotaxisSpirals.js": {
   "lines": 750,
   "fingerprint": "5484253f9bfc4c68",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_phyllotaxisSpirals.js.png"
+ },
+ "/gallery/Scripts/Generative/sandSpline.js": {
+  "lines": 6000,
+  "fingerprint": "01d7b6226c93c4e1",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_sandSpline.js.png"
+ },
+ "/gallery/Scripts/Generative/strangeMaps.js": {
+  "lines": 147362,
+  "fingerprint": "4e5455d48bca3f7e",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_strangeMaps.js.png"
+ },
+ "/gallery/Scripts/Generative/superformula.js": {
+  "lines": 600,
+  "fingerprint": "04911817ce9c5e68",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_superformula.js.png"
+ },
+ "/gallery/Scripts/Generative/swirlFlowStitch.js": {
+  "lines": 450,
+  "fingerprint": "1dcaeff12e8d90ce",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_swirlFlowStitch.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyFisheyeSquares.js": {
+  "lines": 4875,
+  "fingerprint": "af5fb2d5800258ba",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyFisheyeSquares.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyFlock.js": {
+  "lines": 2160,
+  "fingerprint": "15958a59bfe77899",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyFlock.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyGraforth.js": {
+  "lines": 2000,
+  "fingerprint": "b376c2518990c40a",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyGraforth.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyHelicoid.js": {
+  "lines": 16400,
+  "fingerprint": "0a2ecf211fd13433",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyHelicoid.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyPhyllotacticSpiral.js": {
+  "lines": 587,
+  "fingerprint": "225f25ea06a50abd",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyPhyllotacticSpiral.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyPlotter2.js": {
+  "lines": 1080,
+  "fingerprint": "fc22085cd48aac1d",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyPlotter2.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyPlueckerConoid.js": {
+  "lines": 12400,
+  "fingerprint": "e5aa43cefb8e439c",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyPlueckerConoid.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyTesserActions.js": {
+  "lines": 420,
+  "fingerprint": "be4298b7cec20e63",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyTesserActions.js.png"
+ },
+ "/gallery/Scripts/Generative/turtletoyThird.js": {
+  "lines": 500,
+  "fingerprint": "071b33b2ac1a3ef3",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_turtletoyThird.js.png"
+ },
+ "/gallery/Scripts/Generative/voronoiStitch.js": {
+  "lines": 2106,
+  "fingerprint": "e6ff7304cb12c2b9",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_voronoiStitch.js.png"
+ },
+ "/gallery/Scripts/Generative/voronoiV2.js": {
+  "lines": 11234,
+  "fingerprint": "27198e708e94e35a",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Generative_voronoiV2.js.png"
  },
  "/gallery/Scripts/Multiple/fourParabolicLike.js": {
   "lines": 0,
@@ -278,20 +565,6 @@
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Multiple_parametricSketcher.js.png"
- },
- "/gallery/Scripts/Multiple/roseAndLissajous.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Multiple_roseAndLissajous.js.png"
- },
- "/gallery/Scripts/Named parametric/LISSAJOUS100.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_LISSAJOUS100.js.png"
  },
  "/gallery/Scripts/Named parametric/cardiodFromCircles.js": {
   "lines": 0,
@@ -335,12 +608,33 @@
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_epitrochoid_good.js.png"
  },
- "/gallery/Scripts/Named parametric/hypocycloid.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
+ "/gallery/Scripts/Named parametric/fourierEpicycles.js": {
+  "lines": 796,
+  "fingerprint": "2d54c74c832a3c71",
   "error": "",
   "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_hypocycloid.js.png"
+  "picture": "gallery_Scripts_Named_parametric_fourierEpicycles.js.png"
+ },
+ "/gallery/Scripts/Named parametric/fourierFilter.js": {
+  "lines": 800,
+  "fingerprint": "7186eee30457fb60",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Named_parametric_fourierFilter.js.png"
+ },
+ "/gallery/Scripts/Named parametric/fourierHybrid.js": {
+  "lines": 1200,
+  "fingerprint": "8596f6db2febb836",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Named_parametric_fourierHybrid.js.png"
+ },
+ "/gallery/Scripts/Named parametric/fourierSpectrum.js": {
+  "lines": 461,
+  "fingerprint": "7975a4d50296e1d3",
+  "error": "",
+  "stable": true,
+  "picture": "gallery_Scripts_Named_parametric_fourierSpectrum.js.png"
  },
  "/gallery/Scripts/Named parametric/hypocycloidEvolute.js": {
   "lines": 2402,
@@ -376,55 +670,6 @@
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_hypotrochoidInteractive.js.png"
- },
- "/gallery/Scripts/Named parametric/lissajois1.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_lissajois1.js.png"
- },
- "/gallery/Scripts/Named parametric/lissajous.js": {
-  "lines": 800,
-  "fingerprint": "5449a7f01276bdf2",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_lissajous.js.png"
- },
- "/gallery/Scripts/Named parametric/lissajous3.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_lissajous3.js.png"
- },
- "/gallery/Scripts/Named parametric/lissajous4.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_lissajous4.js.png"
- },
- "/gallery/Scripts/Named parametric/lissajous5.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_lissajous5.js.png"
- },
- "/gallery/Scripts/Named parametric/lissajousCurveStitch.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_lissajousCurveStitch.js.png"
- },
- "/gallery/Scripts/Named parametric/roseCurve.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "gallery_Scripts_Named_parametric_roseCurve.js.png"
  },
  "/gallery/Scripts/Named parametric/roseCurveInterative.js": {
   "lines": 62,
@@ -761,6 +1006,13 @@
   "error": "",
   "stable": true,
   "picture": "patterns_curve_stitch_inverseCurved.js.png"
+ },
+ "/patterns/curve_stitch/inverseStar1130_152809.js": {
+  "lines": 210,
+  "fingerprint": "c6b094953b01a565",
+  "error": "",
+  "stable": true,
+  "picture": "patterns_curve_stitch_inverseStar1130_152809.js.png"
  },
  "/patterns/curve_stitch/manyParabolas.js": {
   "lines": 460,
@@ -1328,6 +1580,13 @@
   "error": "",
   "stable": true,
   "picture": "draw_circularParabolaMulti.png"
+ },
+ "draw:curveChooser": {
+  "lines": 120,
+  "fingerprint": "426e611f60966309",
+  "error": "",
+  "stable": true,
+  "picture": "draw_curveChooser.png"
  },
  "draw:cycloid": {
   "lines": 480,
