@@ -8,6 +8,10 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>29 December 2026 · v1.1 · Build 653</h2>
+<ul>
+<li>newGUI: the <strong>Inspector</strong>, a pane at the right of the canvas on a figure (<code>ui/inspector.js</code>). <strong>Selected</strong> says what is selected (handle, green point or weld), its layer and place, its position to 0.01 px, and the weld there and whether it is met; it is always on now, not only in Place mode (which adds the zoom). A <strong>Delete</strong> button, live when a green point or weld is selected, does what the Delete key does. <strong>Welds</strong> holds the list of the figure's welds that was a floating panel: Show or Hide beside the heading, or Figures Commands > Show welds. Place mode's strip and the floating weld panel are gone as separate things; the code that worked out the selection moved from <code>placeMode.js</code> to <code>inspector.js</code>. The Build 644 stage now expects the readout to stay after Done.</li>
+</ul>
 <h2>29 December 2026 · v1.1 · Build 652</h2>
 <ul>
 <li>newGUI: the <strong>status line</strong> under the canvas (<code>ui/statusLine.js</code>, three elements in index.html). Left, a hint for the tab and mode on show (Figures, Draw, Place mode, or the general one); middle, the canvas size as shown in per cent of its real size; right, a badge with the number of open errors, red when there are any. A click on the badge shows the red error bar. The red bar itself stays for now. The line follows four events: <code>tabchange</code> (setUI.js), <code>viewchange</code> (canvasView.js), <code>placechange</code> and <code>openerrorschange</code> (openErrors.js).</li>

@@ -90,7 +90,9 @@ export async function run({ page, problems, newFigure }) {
   await page.click("#canvasPlaceDone");
   await page.waitForTimeout(500);
   const out = await state();
-  if (out.placing || out.done || out.strip || !out.place) say("Done did not leave the mode: " + JSON.stringify(out));
+  if (out.placing || out.done || !out.place) say("Done did not leave the mode: " + JSON.stringify(out));
+  // The readout is the Inspector's since the newGUI branch, so it stays after Done; its zoom part goes.
+  if (/zoom/.test(out.text)) say("the readout still shows the zoom after Done: " + out.text);
   if (Math.abs(out.scale - fittedScale) > 0.001) say("Done did not put back the view: scale " + out.scale + " against " + fittedScale);
 
   // Outside the mode an arrow press is one canvas pixel.

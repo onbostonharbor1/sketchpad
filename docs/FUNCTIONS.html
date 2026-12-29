@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1480 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1481 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -628,7 +628,8 @@
 <tr><td><code>installCanvasView</code></td><td>ui/canvasView.js:292</td><td>wires the zoom buttons, the wheel and space-drag panning, once at start-up.</td></tr>
 <tr><td><code>installCommandSearch</code></td><td>ui/commandSearch.js:142</td><td>wires Ctrl+K, ?, the typing in the search box and the card's Close.</td></tr>
 <tr><td><code>installControlResize</code></td><td>ui/controlResize.js:52</td><td>reads the kept width and wires the strip's drag and double-click.</td></tr>
-<tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:110</td><td>wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</td></tr>
+<tr><td><code>installInspector</code></td><td>ui/inspector.js:101</td><td>wires the buttons and starts the refresh loop.</td></tr>
+<tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:47</td><td>wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</td></tr>
 <tr><td><code>installStatusLine</code></td><td>ui/statusLine.js:52</td><td>wires the events and the badge.</td></tr>
 <tr><td><code>installWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:193</td><td>the panel follows the figure: made again after each redraw.</td></tr>
 <tr><td><code>inverseStarParabolas</code></td><td>draw/drawRegular.js:416</td><td>The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</td></tr>
@@ -982,7 +983,7 @@
 <tr><td><code>redoStep</code></td><td>ui/undo.js:212</td><td>restore the next future state and retain the current state for undo.</td></tr>
 <tr><td><code>redraw</code></td><td>ui/scriptRedraw.js:51</td><td>draws info's picture again, on a clean canvas if it is a script.</td></tr>
 <tr><td><code>redrawFigure</code></td><td>ui/figures/figureDraw.js:88</td><td>Clears the canvas and draws every visible layer, bottom to top.</td></tr>
-<tr><td><code>redrawMarkers</code></td><td>ui/placeMode.js:89</td><td>draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</td></tr>
+<tr><td><code>redrawMarkers</code></td><td>ui/placeMode.js:31</td><td>draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</td></tr>
 <tr><td><code>refill</code></td><td>ui/scriptUndo.js:80</td><td>puts saved's contents into params, keeping params and its arrays.</td></tr>
 <tr><td><code>refinedPair</code></td><td>draw/magicPoints.js:74</td><td>a crossing's two places made exact.</td></tr>
 <tr><td><code>reflectionFileName</code></td><td>ui/helpBrowser.js:47</td><td>a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</td></tr>
@@ -991,6 +992,7 @@
 <tr><td><code>refreshGalleryFromManifestEdit</code></td><td>ui/gallery/galleryActions.js:105</td><td>forgets the Gallery and Home lists and reads them again, after an edit.</td></tr>
 <tr><td><code>refreshGreyedCheckboxes</code></td><td>ui/controls/widgets/checkboxWidget.js:14</td><td>every checkbox and slider with a disabledWhen rule is greyed out or not, by its own rule, after any checkbox change and after each drag (interactor.js).</td></tr>
 <tr><td><code>refreshHomeCategoriesFromManifestEdit</code></td><td>ui/home/homeManifest.js:150</td><td>reads the Home list again after an edit and shows it.</td></tr>
+<tr><td><code>refreshInspector</code></td><td>ui/inspector.js:79</td><td>shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</td></tr>
 <tr><td><code>refreshInteractor</code></td><td>ui/interactor.js:132</td><td>Redraws the handles of the armed object.</td></tr>
 <tr><td><code>refreshPoints</code></td><td>ui/figures/figurePoints.js:438</td><td>recompute anchored point positions after a layer or transform changes.</td></tr>
 <tr><td><code>refreshStatusLine</code></td><td>ui/statusLine.js:38</td><td>puts the hint, the zoom and the error count on the line.</td></tr>
@@ -1128,7 +1130,8 @@
 <tr><td><code>secondaryPicture</code></td><td>ui/secondaryObjects.js:113</td><td>the address of a saved setting's picture.</td></tr>
 <tr><td><code>segmentEnds</code></td><td>draw/crossings.js:57</td><td>the two points of one segment of a line, the closing segment of a closed line included.</td></tr>
 <tr><td><code>selectedHandle</code></td><td>ui/interactor.js:144</td><td>the armed object's selected handle as { index, x, y } (canvas pixels), or null.</td></tr>
-<tr><td><code>selectedSpot</code></td><td>ui/placeMode.js:36</td><td>what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</td></tr>
+<tr><td><code>selectedSpot</code></td><td>ui/inspector.js:38</td><td>what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</td></tr>
+<tr><td><code>selectionText</code></td><td>ui/inspector.js:62</td><td>the readout for the Selected section.</td></tr>
 <tr><td><code>selectLayer</code></td><td>ui/figures/figureLayers.js:491</td><td>Makes a layer active (a click on its number in the strip).</td></tr>
 <tr><td><code>selectPoint</code></td><td>ui/figures/figurePointer.js:509</td><td>selects a green point or weld and says so in the caption.</td></tr>
 <tr><td><code>selectWeld</code></td><td>ui/figures/figureWeldPanel.js:69</td><td>selects the weld in the figure, so its ring shows and Delete and the arrow keys are its.</td></tr>
@@ -1256,7 +1259,7 @@
 <tr><td><code>showPanel</code></td><td>ui/offcanvas.js:62</td><td>Show #offcanvasPanel as it stands (a caller that filled it in itself uses this).</td></tr>
 <tr><td><code>showPatternsCategories</code></td><td>ui/gallery/galleryNav.js:234</td><td>the gallery Patterns view: a frame per category of pictures.</td></tr>
 <tr><td><code>showPicture</code></td><td>ui/thumbnailAuto.js:71</td><td>in every list item on screen that is showing its name while waiting for thumbSrc, put the picture in place of the name.</td></tr>
-<tr><td><code>showPlaceParts</code></td><td>ui/placeMode.js:97</td><td>the mode's buttons and strip as the state says (Place when off; Done and the strip when on).</td></tr>
+<tr><td><code>showPlaceParts</code></td><td>ui/placeMode.js:39</td><td>the mode's buttons as the state says (Place when off; Done when on).</td></tr>
 <tr><td><code>showPlus</code></td><td>ui/figures/figureWeldMarks.js:145</td><td>/ clearPlus() The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.</td></tr>
 <tr><td><code>showPrevGalleryItem</code></td><td>ui/gallery/galleryResults.js:155</td><td>shows the item before the current one (the first wraps to the last).</td></tr>
 <tr><td><code>showPreview</code></td><td>ui/thumbnailPreview.js:56</td><td>shows the preview of img beside it, on the side with more room.</td></tr>
@@ -1265,7 +1268,6 @@
 <tr><td><code>showSelectedPattern</code></td><td>ui/patterns/patternsDisplay.js:76</td><td>runs one pattern of a category on the canvas and sets the caption.</td></tr>
 <tr><td><code>showSettingsPage</code></td><td>ui/utilities/utilitiesSettings.js:56</td><td>Builds the Settings page in #text.</td></tr>
 <tr><td><code>showSlideOnSlider</code></td><td>ui/figures/figureSlide.js:80</td><td>the Slide slider and its readout show value, after a drag of a ring changed it.</td></tr>
-<tr><td><code>showStrip</code></td><td>ui/placeMode.js:78</td><td>puts the readout in the strip, and keeps doing so on each animation frame while the mode is on.</td></tr>
 <tr><td><code>showSubtab</code></td><td>ui/setUI.js:278</td><td>clicks the button of the saved subtab (found by its label) if the page has one.</td></tr>
 <tr><td><code>showTab</code></td><td>ui/controls/rendering/renderer.js:228</td><td>the panel of one tab is shown and its button marked; the others are hidden.</td></tr>
 <tr><td><code>showTickBox</code></td><td>ui/figures/figures.js:295</td><td>one labelled tick box of the Show group.</td></tr>
@@ -1319,7 +1321,6 @@
 <tr><td><code>straightArms</code></td><td>ui/figures/figureMatch.js:49</td><td>the straight lines (a, b, steps) of an instance, in order.</td></tr>
 <tr><td><code>stretchMap</code></td><td>draw/drawTransform.js:295</td><td>A stretch by f along the direction (ux, uy) (a unit vector), through (cx, cy): distances along that direction are multiplied by f, distances across it stay.</td></tr>
 <tr><td><code>stripExt</code></td><td>node/maintain_manifests.mjs:478</td><td>Removes the specified extension from a string.</td></tr>
-<tr><td><code>stripText</code></td><td>ui/placeMode.js:60</td><td>the readout for the strip.</td></tr>
 <tr><td><code>strokeLine</code></td><td>draw/drawUtilities.js:555</td><td>puts one line on the canvas, from pt1 to pt2 in canvas space.</td></tr>
 <tr><td><code>summaryLines</code></td><td>node/maintain_manifests.mjs:327</td><td>The lines that go at the top of the log: the problems, then the files added to manifests.</td></tr>
 <tr><td><code>sweepableSettings</code></td><td>ui/draw/drawSweep.js:50</td><td>The settings a sweep can run over: every slider (range control) that is on screen now, as { key, label, min, max, step }.</td></tr>

@@ -1741,6 +1741,13 @@
 <ul>
 <li><code>escapeHtml</code> (line 7): htmlText.js Text helpers for building HTML strings.</li>
 </ul>
+<h2>ui/inspector.js</h2>
+<ul>
+<li><code>selectedSpot</code> (line 38): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
+<li><code>selectionText</code> (line 62): the readout for the Selected section.</li>
+<li><code>refreshInspector</code> (line 79): shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</li>
+<li><code>installInspector</code> (line 101): wires the buttons and starts the refresh loop.</li>
+</ul>
 <h2>ui/instrument.js</h2>
 <ul>
 <li><code>timed</code> (line 47): work is a function that returns a promise (or a plain value).</li>
@@ -1905,12 +1912,9 @@
 </ul>
 <h2>ui/placeMode.js</h2>
 <ul>
-<li><code>selectedSpot</code> (line 36): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
-<li><code>stripText</code> (line 60): the readout for the strip.</li>
-<li><code>showStrip</code> (line 78): puts the readout in the strip, and keeps doing so on each animation frame while the mode is on.</li>
-<li><code>redrawMarkers</code> (line 89): draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</li>
-<li><code>showPlaceParts</code> (line 97): the mode's buttons and strip as the state says (Place when off; Done and the strip when on).</li>
-<li><code>installPlaceMode</code> (line 110): wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</li>
+<li><code>redrawMarkers</code> (line 31): draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</li>
+<li><code>showPlaceParts</code> (line 39): the mode's buttons as the state says (Place when off; Done when on).</li>
+<li><code>installPlaceMode</code> (line 47): wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</li>
 </ul>
 <h2>ui/rebuildSync.js</h2>
 <ul>

@@ -34,18 +34,17 @@
               │     ├── text
               │     └── sketchpad-wrapper    hidden until a tab shows it
               │           ├── figure-sidebar     Figures only; hidden otherwise
-              │           └── sketchpad-container
-              │                 ├── canvasViewTools   zoom out, zoom in, Fit (ui/canvasView.js); Place, Done (ui/placeMode.js)
-              │                 ├── placeStrip        the readout of Place mode (ui/placeMode.js)
-              │                 ├── weldPanel         the Show welds panel (ui/figures/figureWeldPanel.js)
-              │                 └── sketchpad-stack
-              │                       ├── sketchpad              a div that
-              │                       │                          hosts the canvas
-              │                       └── canvasOverlayLayers
-              │                             ├── interaction-layer  (canvas)
-              │                             ├── bbox-layer         (canvas)
-              │                             ├── nodes-layer        (canvas)
-              │                             └── guides-layer       (canvas)
+              │           ├── sketchpad-container
+              │           │     ├── canvasViewTools   zoom out, zoom in, Fit (ui/canvasView.js); Place, Done (ui/placeMode.js)
+              │           │     └── sketchpad-stack
+              │           │           ├── sketchpad              a div that
+              │           │           │                          hosts the canvas
+              │           │           └── canvasOverlayLayers
+              │           │                 ├── interaction-layer  (canvas)
+              │           │                 ├── bbox-layer         (canvas)
+              │           │                 ├── nodes-layer        (canvas)
+              │           │                 └── guides-layer       (canvas)
+              │           └── inspector            Figures only: the selection, its actions, the welds (ui/inspector.js; weldPanel is in it)
               └── offcanvasPanel        side panel (Bootstrap offcanvas)
                     ├── offcanvas-header
                     └── offcanvas-body
@@ -181,10 +180,6 @@
                 <button id="canvasPlace" type="button" title="Place mode: zoom to the selected point, with its position shown">Place</button>
                 <button id="canvasPlaceDone" type="button" title="Leave Place mode and put the view back" style="display: none;">Done</button>
               </div>
-              <!-- The readout of Place mode (ui/placeMode.js): shown only in the mode -->
-              <div id="placeStrip" style="display: none;"></div>
-              <!-- The Show welds panel (ui/figures/figureWeldPanel.js): the welds of the figure, shown only when asked for -->
-              <div id="weldPanel" style="display: none;"></div>
               <div id="sketchpad-stack">
                 <div id="sketchpad">TBD</div>
 
@@ -196,6 +191,18 @@
                 </div>
               </div>
             </div>
+
+            <!-- The Inspector (ui/inspector.js, newGUI branch): what is selected, its actions, and the welds of the figure -->
+            <aside id="inspector" style="display: none;">
+              <h4>Selected</h4>
+              <div id="placeStrip">Nothing selected</div>
+              <div id="inspectorActions">
+                <button id="inspectorDelete" type="button" title="Delete the selected green point or weld" disabled>Delete</button>
+              </div>
+              <h4>Welds <button id="inspectorWeldsToggle" type="button" title="Show or hide the list of welds">Show</button></h4>
+              <!-- The Show welds panel (ui/figures/figureWeldPanel.js): the welds of the figure -->
+              <div id="weldPanel" style="display: none;"></div>
+            </aside>
 
           </div>
 
