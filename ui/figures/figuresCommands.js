@@ -46,6 +46,7 @@
 
 import { setChainSteps } from "./figureChain.js";
 import { checkMatches } from "./figureMatch.js";
+import { toggleWeldPanel } from "./figureWeldPanel.js";
 import { startStepping } from "/ui/draw/drawStep.js";
 import { setCaptionBar }            from "/ui/caption.js";
 import { openNailPreview }        from "./figureNailPreview.js";
@@ -131,6 +132,7 @@ function figuresPanelHtml() {
     categoriesButtonHtml(ts0) +
     '<div class="buttonSeparator"></div>' +
     chainStepsHtml(ts0) +
+    button("figShowWelds", "Show welds", !hasFigure, "Opens a list of this figure's welds beside the canvas: the points each joins, whether it is met, and how it was made. A click on a row selects the weld; Delete removes it.") +
     button("figCheckMatches", "Check matches", !hasFigure, "Looks at every line welded at both ends to another layer's line and names those whose nails do not land on the other line's nails.") +
     '<div class="buttonSeparator"></div>' +
     editingSettingsHtml() +
@@ -207,6 +209,10 @@ function wireFiguresPanelButtons() {
     openInsertFigure(tabId());
   });
   document.getElementById("figChainSteps")?.addEventListener("change", (event) => setChainSteps(tabId(), event.target.checked));
+  document.getElementById("figShowWelds")?.addEventListener("click", () => {
+    hideOffcanvas();
+    toggleWeldPanel();
+  });
   document.getElementById("figCheckMatches")?.addEventListener("click", () => {
     hideOffcanvas();
     checkMatches(tabId());

@@ -577,7 +577,7 @@ function dropWeld(tabId, layers, redraw) {
   if (!landing) { if (hadRing) redraw(); return; }
   const starts = new Map(layers.map((i) => [i, { ...(ts.figure.layers[i].transform || newTransform()) }]));
   mapLayers(tabId, starts, { a: 1, b: 0, c: 0, d: 1, e: landing.dx, f: landing.dy }, redraw);
-  const result = weldHandleDrop(tabId, landing.layer, landing.h);
+  const result = weldHandleDrop(tabId, landing.layer, landing.h, "centroid move");
   redraw();
   if (result) { showWeldNotice(result.message); chainAfterWeld(tabId, landing.layer); }
 } // end dropWeld

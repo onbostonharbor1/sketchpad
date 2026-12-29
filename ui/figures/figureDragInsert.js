@@ -48,7 +48,7 @@ function addCarried(tabId, key) {
     // Joined far from everything, so the corner cannot catch another object's handle.
     const index = tabState.figure.layers.length - 1;
     tabState.figure.layers[index].transform.tx = 1e6;
-    weldHandleDrop(tabId, index, 1);
+    weldHandleDrop(tabId, index, 1, "drag insert");
   });
   return tabState.figure.layers.length - 1;
 } // end addCarried

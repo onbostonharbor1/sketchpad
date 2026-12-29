@@ -8,7 +8,9 @@
      unchanged.
 
    Data (figure.welds, not yet saved -- Phase 10):
-     figure.welds = [ { members: [ { layer, n }, ... ] } ]
+     figure.welds = [ { members: [ { layer, n }, ... ], how } ]
+     how       optional: how the weld was made ("right-click", "handle drop", ...; see howWords in
+               figureWeldNames.js). Welds made before 28 December have none.
      members   the points in the group, by their figure.points number.
      Whether a group is satisfied (its members still coincide) is not
      stored at all. drawWeldMarks() works it out on every draw and
@@ -57,14 +59,19 @@ export function weldOf(figure, n) {
 
 
 /* ------------------------------------------------------------
-   createOrJoinWeld(figure, nA, nB)
+   createOrJoinWeld(figure, nA, nB, how)
    Joins the two points into one weld group, merging their groups if
    each already had one. Does not check coincidence -- the callers
    (weldAtClick, weldHandleDrop in figureWelds.js) only call this once
    the two points are on the same spot. Returns the weld, or null when a
    point is missing or the weld would join two wedges.
+   how (28 December, worklist item 232): a short code for how the weld was
+   made, kept on a new weld as weld.how and shown by the Show welds panel
+   (howWords, figureWeldNames.js). A point joining a weld already there
+   leaves the weld's how as it was. "" or none: a weld with no how, which
+   the panel calls unknown.
    ------------------------------------------------------------ */
-export function createOrJoinWeld(figure, nA, nB) {
+export function createOrJoinWeld(figure, nA, nB, how = "") {
   if (!figure.welds) figure.welds = [];
   const pa = pointByN(figure, nA);
   const pb = pointByN(figure, nB);
@@ -94,6 +101,7 @@ export function createOrJoinWeld(figure, nA, nB) {
     { layer: pa.layer, n: pa.n },
     { layer: pb.layer, n: pb.n }
   ] };
+  if (how) weld.how = how;
   figure.welds.push(weld);
   return weld;
 } // end createOrJoinWeld

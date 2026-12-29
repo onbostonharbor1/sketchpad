@@ -194,7 +194,7 @@ function weldUnits(figure, pieces, made) {
           if (Math.abs(endA.x - endB.x) > SAME_PLACE || Math.abs(endA.y - endB.y) > SAME_PLACE) continue;
           const nA = handleNumber(figure, made[a], endA);
           const nB = handleNumber(figure, made[b], endB);
-          if (nA !== null && nB !== null) createOrJoinWeld(figure, nA, nB);
+          if (nA !== null && nB !== null) createOrJoinWeld(figure, nA, nB, "break apart");
         }
       }
     }

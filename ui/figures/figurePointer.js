@@ -468,7 +468,7 @@ function moveAlong(tabId, choice, i) {
 
 
 /* deleteSelected: Delete on a selected green point or weld. */
-function deleteSelected(tabId) {
+export function deleteSelected(tabId) {
   const tabState = uiState.figures.tabs[tabId];
   const figure   = tabState.figure;
   const n        = tabState.selectedPoint;

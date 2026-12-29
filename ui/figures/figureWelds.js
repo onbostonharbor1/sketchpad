@@ -72,7 +72,7 @@
      weldAt(tabState, x, y, reach)
      greenAt(tabState, x, y, reach)
      weldAtClick(tabId, x, y, radius)
-     weldHandleDrop(tabId, layerIndex, h)
+     weldHandleDrop(tabId, layerIndex, h, how)
      weldTargetSpot(tabId, layerIndex, h, at)
      hasWeldTargetNear(tabId, layerIndex, h, at)
      WELD_REACH, GREEN_REACH
@@ -274,7 +274,7 @@ function joinWithinObject(tabId, near, radius) {
       if (!partner) continue;
       const before = (figure.welds || []).length;
       const unjoined = structuredClone(figure);
-      weldHandleDrop(tabId, li, a.h);
+      weldHandleDrop(tabId, li, a.h, "right-click");
       if ((figure.welds || []).length > before) {
         rememberCopy(tabId, unjoined);        // a drag records its own step; a right-click records this one
         return { message: "Corner joined: layer " + layerLabel(figure, li) + "." };
@@ -308,7 +308,7 @@ function joinWithinObject(tabId, near, radius) {
     const together = moved && stayN !== come.n && stayNow && comeNow &&
                      Math.hypot(stayNow.x - at.x, stayNow.y - at.y) <= 0.5 &&
                      Math.hypot(comeNow.x - at.x, comeNow.y - at.y) <= 0.5;
-    if (together) createOrJoinWeld(figure, stayN, come.n);
+    if (together) createOrJoinWeld(figure, stayN, come.n, "same object");
     const apart = newlyApart(figure, apartBefore, setting("solverTolerance"));
     if (!together || apart) {
       restoreTrial(tabState, trial);
@@ -377,7 +377,7 @@ export function weldAtClick(tabId, x, y, radius, { trial = false, silent = false
       const before = structuredClone(figure);
       const [first, second] = mark.pair.map((place) => addAnchoredPoint(figure, place));
       // The weld can be refused (two wedges are never welded): then the two points go again, and no undo step is left.
-      if (!createOrJoinWeld(figure, first.n, second.n)) {
+      if (!createOrJoinWeld(figure, first.n, second.n, "right-click")) {
         deletePoint(figure, first.n);
         deletePoint(figure, second.n);
         return { ok: false, message: NOT_WELDED, at: { x: mark.x, y: mark.y } };
@@ -499,14 +499,14 @@ export function weldAtClick(tabId, x, y, radius, { trial = false, silent = false
       const point = pointOnNail(figure, c.layer, c.arm, q.i, q);
       moveDiscOnto(tabId, point, at.x, at.y, { bend });
       refreshPoints(tabState);
-      if (!createOrJoinWeld(figure, anchorN, point.n)) return null;
+      if (!createOrJoinWeld(figure, anchorN, point.n, "right-click")) return null;
     }
     // A point at a Parabola's corner takes the corner's other handle in too, or
     // the weld would pull the object's own corner apart (cornerPartners).
     for (const m of [...weldOf(figure, anchorN).members]) {
       const p = pointByN(figure, m.n);
       if (!p || tabState.instances?.[p.layer]?.template) continue;
-      for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n);
+      for (const c of cornerPartners(tabState, p)) createOrJoinWeld(figure, anchorN, c.n, "right-click");
     }
     refreshPoints(tabState);
     const together = weldIsMet(figure, weldOf(figure, anchorN), setting("solverTolerance"));
@@ -603,7 +603,7 @@ function weldStarts(tabId, tie, radius) {
   own.y = o.y;
   if (typeof instance.update === "function") instance.update(instance.params);
   propagateAfterChange(tabId, tie.second, snapshot, h2);
-  return !!weldHandleDrop(tabId, tie.second, h2)?.message?.startsWith("Welded");
+  return !!weldHandleDrop(tabId, tie.second, h2, "tied starts")?.message?.startsWith("Welded");
 } // end weldStarts
 
 
@@ -794,17 +794,20 @@ function weldedHandles(tabState, layerIndex, h) {
 
 
 /* ============================================================
-   weldHandleDrop(tabId, layerIndex, h)
+   weldHandleDrop(tabId, layerIndex, h, how)
    ------------------------------------------------------------
    Called when a drag of handle h of layer layerIndex ends (see the
    header). Returns null for an ordinary drag that ended nowhere near
    another handle (nothing to say), otherwise { message }. A handle
    dropped back next to the partner it is already welded to says
-   nothing. (Until Phase A4 a handle dropped on a
+   nothing. how is the code kept on a weld this call makes (28 December, worklist
+   item 232): the default is a handle dropped on a handle; callers that weld the
+   same way for another reason say so (the Parabola button, a dragged insert, a
+   centroid move, tied starts, a right-click on a corner). (Until Phase A4 a handle dropped on a
    template's outline or attach point welded too; templates attach by
    right-click now, like everything else.)
    ============================================================ */
-export function weldHandleDrop(tabId, layerIndex, h) {
+export function weldHandleDrop(tabId, layerIndex, h, how = "handle drop") {
 
   const tabState = uiState.figures.tabs[tabId];
   if (!tabState || !tabState.figure) return null;
@@ -867,7 +870,7 @@ export function weldHandleDrop(tabId, layerIndex, h) {
   // Each join can be refused (two wedges are never welded); the note says so rather than "Welded."
   let refused = 0;
   for (const d of discs.slice(1)) {
-    if (!createOrJoinWeld(figure, discs[0].n, d.n)) refused++;
+    if (!createOrJoinWeld(figure, discs[0].n, d.n, how)) refused++;
   }
   redrawFigure(tabId);
   if (refused === discs.length - 1) return { message: NOT_WELDED + " The handle was snapped into place." };

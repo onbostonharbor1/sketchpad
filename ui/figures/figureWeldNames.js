@@ -12,7 +12,11 @@
    Polygon", then where on it the point is: "nail 7 of line 1" for a green
    point or a weld on a nail, "handle 3" for a point on the object's own handle.
 
+   How a weld was made is kept on it as weld.how, a short code set where the weld is made
+   (createOrJoinWeld, figureWeldModel.js); howWords turns the code into words.
+
    Exports:
+     howWords(how)
      layerWords(figure, layerIndex)
      pointWords(tabState, point)
      weldWords(tabState, weld)
@@ -23,6 +27,27 @@ import { layerLabel, layerName } from "./figureModel.js";
 import { pointByN, weldIsMet } from "./figureWeldModel.js";
 import { armsOf, nailNumberOf } from "./figurePoints.js";
 import { setting } from "/ui/settings.js";
+
+
+// The codes of weld.how and what the panel says for each.
+const HOW_WORDS = {
+  "right-click":      "a right-click",
+  "handle drop":      "a handle dropped on a handle",
+  "parabola corner":  "the Parabola button's corner weld",
+  "drag insert":      "a dragged insert",
+  "centroid move":    "a move or turn that ended with a handle on another handle",
+  "tied starts":      "two lines tied at their starts",
+  "same object":      "two points of one object joined",
+  "frame slide":      "a slide along a frame",
+  "break apart":      "Break apart"
+};
+
+
+/* howWords: how a weld was made, in words ("unknown" for a weld with no code: one made before it was kept). */
+export function howWords(how) {
+  if (!how) return "unknown";
+  return HOW_WORDS[how] || how;
+} // end howWords
 
 
 /* layerWords: "Layer 2 · Regular Polygon". */

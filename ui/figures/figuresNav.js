@@ -238,7 +238,7 @@ function addCaptionTools(tabId) {
         // tab's Parabola and the Insert panel's are not joined.
         if (key === "parabola") {
           const figure = uiState.figures.tabs[tabId].figure;
-          weldHandleDrop(tabId, figure.layers.length - 1, 1);
+          weldHandleDrop(tabId, figure.layers.length - 1, 1, "parabola corner");
         }
       });
     };

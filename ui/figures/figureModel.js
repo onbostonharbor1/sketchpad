@@ -553,6 +553,7 @@ export function checkFigureFormat(figure, depth = 0) {
     });
     need(w.pinned === undefined || typeof w.pinned === "boolean", "a weld's pinned is not true or false");
     need(w.invisible === undefined || typeof w.invisible === "boolean", "a weld's invisible is not true or false");
+    need(w.how === undefined || typeof w.how === "string", "a weld's how is not text");
   });
   return problems;
 } // end checkFigureFormat

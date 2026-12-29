@@ -106,7 +106,7 @@ export function applyFrameSlide(tabState, layerIndex, h, slide) {
     fw.frameMember.f   = slide.f;
   } else {
     const fresh = addAnchoredPoint(figure, { layer: slide.frame, arm: slide.arm, f: slide.f, x: slide.x, y: slide.y });
-    createOrJoinWeld(figure, fw.mine.n, fresh.n);
+    createOrJoinWeld(figure, fw.mine.n, fresh.n, "frame slide");
     deletePoint(figure, fw.frameMember.n);        // takes it out of the weld too
   }
   refreshPoints(tabState);

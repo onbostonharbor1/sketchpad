@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 644. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 645. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -172,6 +172,10 @@
 <p><strong>Do:</strong> Open First Build. Click an end handle of the Ruler, then press Place. Press the right arrow a few times. Zoom with the wheel. Press Fit, then Done. Press Place with nothing selected.</p>
 <p><strong>See:</strong> The view zooms to 4 times with the handle in the middle, and the strip reads its layer, handle, position, any welds with met or broken, and the zoom. Each arrow press moves the handle one screen pixel. Weld discs and handle dots stay the size they had before. Fit does not leave the mode. Done puts the view back as it was. With nothing selected Place only turns the mode on and the strip says nothing is selected.</p>
 <p><strong>Code:</strong> <code>ui/placeMode.js</code>, <code>ui/canvasView.js</code>, <code>ui/interactor.js</code>, <code>ui/figures/figureWeldNames.js</code></p>
+<h3 id="W236">W236. Show welds panel</h3>
+<p><strong>Do:</strong> Open First Build. Open Figures Commands and press Show welds. Click the row. Press its Delete button, then Ctrl+Z. Make a weld of three points (drop two handles on a third) and use Remove on one of its points. Make a weld by right-click and another by dropping a handle on a handle. Close the panel with its x.</p>
+<p><strong>See:</strong> A panel at the right of the canvas lists each weld with its layers, met or broken, and how it was made (unknown for an old weld). The clicked row is outlined and the weld shows its black ring in the figure. Delete removes the weld, Ctrl+Z brings it back, and the panel changes with it. A weld of three lists its three points with Remove buttons; Remove leaves a weld of two. New welds appear without closing the panel, and the right-click one says a right-click, the dropped handle says a handle dropped on a handle.</p>
+<p><strong>Code:</strong> <code>ui/figures/figureWeldPanel.js</code>, <code>ui/figures/figureWeldNames.js</code>, <code>ui/figures/figureWeldModel.js</code>, <code>ui/figures/figureWelds.js</code></p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

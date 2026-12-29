@@ -1005,8 +1005,8 @@
 <h2>ui/figures/figureDraw.js</h2>
 <ul>
 <li><code>redrawFigure</code> (line 88): Clears the canvas and draws every visible layer, bottom to top.</li>
-<li><code>drawSeePoints</code> (line 227): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
-<li><code>drawOtherHandles</code> (line 257): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
+<li><code>drawSeePoints</code> (line 230): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
+<li><code>drawOtherHandles</code> (line 260): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
 </ul>
 <h2>ui/figures/figureEditors.js</h2>
 <ul>
@@ -1351,16 +1351,16 @@
 </ul>
 <h2>ui/figures/figureWeldModel.js</h2>
 <ul>
-<li><code>pointByN</code> (line 43): the figure's point with number n, or null.</li>
-<li><code>weldOf</code> (line 53): The weld group point n belongs to, or null.</li>
-<li><code>createOrJoinWeld</code> (line 67): Joins the two points into one weld group, merging their groups if each already had one.</li>
-<li><code>removeFromWeld</code> (line 113): Drops point n out of its weld group, dissolving the group if that leaves fewer than two members.</li>
-<li><code>weldPlace</code> (line 136): / weldIsMet(figure, weld) / unmetWelds(figure) Phase A4.</li>
-<li><code>weldKey</code> (line 143): the weld's identity as its sorted nail numbers, e.g.</li>
-<li><code>weldIsMet</code> (line 149): true when every pair of the weld's points is within tolerance of each other (Build 503; it used to measure each point from one place, weldPlace).</li>
-<li><code>unmetWelds</code> (line 162): the welds that are not met (weldIsMet), as a Set.</li>
-<li><code>apartPoints</code> (line 181): / newlyApart(figure, apartBefore) apartPoints: the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what ne...</li>
-<li><code>newlyApart</code> (line 188): true if a weld is apart now that was not apart before (see above).</li>
+<li><code>pointByN</code> (line 45): the figure's point with number n, or null.</li>
+<li><code>weldOf</code> (line 55): The weld group point n belongs to, or null.</li>
+<li><code>createOrJoinWeld</code> (line 74): Joins the two points into one weld group, merging their groups if each already had one.</li>
+<li><code>removeFromWeld</code> (line 121): Drops point n out of its weld group, dissolving the group if that leaves fewer than two members.</li>
+<li><code>weldPlace</code> (line 144): / weldIsMet(figure, weld) / unmetWelds(figure) Phase A4.</li>
+<li><code>weldKey</code> (line 151): the weld's identity as its sorted nail numbers, e.g.</li>
+<li><code>weldIsMet</code> (line 157): true when every pair of the weld's points is within tolerance of each other (Build 503; it used to measure each point from one place, weldPlace).</li>
+<li><code>unmetWelds</code> (line 170): the welds that are not met (weldIsMet), as a Set.</li>
+<li><code>apartPoints</code> (line 189): / newlyApart(figure, apartBefore) apartPoints: the point numbers of every weld that is apart now, as a Set of numbers -- taken before a change, it is what ne...</li>
+<li><code>newlyApart</code> (line 196): true if a weld is apart now that was not apart before (see above).</li>
 </ul>
 <h2>ui/figures/figureWeldMove.js</h2>
 <ul>
@@ -1417,10 +1417,24 @@
 </ul>
 <h2>ui/figures/figureWeldNames.js</h2>
 <ul>
-<li><code>layerWords</code> (line 29): "Layer 2 · Regular Polygon".</li>
-<li><code>pointWords</code> (line 35): one point in words: its layer, then "nail 7 of line 1" or "handle 3".</li>
-<li><code>weldWords</code> (line 49): all the points of a weld, as pointWords gives them, joined with " with ".</li>
-<li><code>weldStateWords</code> (line 60): "met" when the weld's points coincide (to the solver's tolerance), else "broken".</li>
+<li><code>howWords</code> (line 47): how a weld was made, in words ("unknown" for a weld with no code: one made before it was kept).</li>
+<li><code>layerWords</code> (line 54): "Layer 2 · Regular Polygon".</li>
+<li><code>pointWords</code> (line 60): one point in words: its layer, then "nail 7 of line 1" or "handle 3".</li>
+<li><code>weldWords</code> (line 74): all the points of a weld, as pointWords gives them, joined with " with ".</li>
+<li><code>weldStateWords</code> (line 85): "met" when the weld's points coincide (to the solver's tolerance), else "broken".</li>
+</ul>
+<h2>ui/figures/figureWeldPanel.js</h2>
+<ul>
+<li><code>textElement</code> (line 45): a new element of the given kind holding plain text.</li>
+<li><code>buttonElement</code> (line 55): a small button with a label, a hint and what it does when pressed.</li>
+<li><code>selectWeld</code> (line 69): selects the weld in the figure, so its ring shows and Delete and the arrow keys are its.</li>
+<li><code>deleteWeld</code> (line 79): removes the weld, as Delete does on a selected weld.</li>
+<li><code>removeMember</code> (line 87): takes one point out of a weld of three or more (the weld stays, with the others).</li>
+<li><code>weldRow</code> (line 105): the row for one weld: a line naming its points, a line saying met or broken and how it was made, its Delete button, and, for three or more points, one line p...</li>
+<li><code>showPanel</code> (line 145): makes the panel's content again from the figure showing.</li>
+<li><code>queuePanel</code> (line 176): asks for the panel to be made again on the next animation frame (once, however many redraws).</li>
+<li><code>toggleWeldPanel</code> (line 185): opens the panel, or closes it if it is open.</li>
+<li><code>installWeldPanel</code> (line 193): the panel follows the figure: made again after each redraw.</li>
 </ul>
 <h2>ui/figures/figureWelds.js</h2>
 <ul>
@@ -1444,8 +1458,8 @@
 <li><code>weldTargetSpot</code> (line 747): where handle h of layer layerIndex would weld if it were released at `at` (canvas space): the spot of the handle it would land on, as { x, y }, or null.</li>
 <li><code>hasWeldTargetNear</code> (line 763): true when handle h of layer layerIndex, dropped at `at` (canvas space), would weld to something.</li>
 <li><code>weldedHandles</code> (line 775): the handles welded to handle h of layer layerIndex, as a Set of "layer:handle" strings.</li>
-<li><code>weldHandleDrop</code> (line 807): Called when a drag of handle h of layer layerIndex ends (see the header).</li>
-<li><code>makeBoxPointNear</code> (line 885): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</li>
+<li><code>weldHandleDrop</code> (line 810): Called when a drag of handle h of layer layerIndex ends (see the header).</li>
+<li><code>makeBoxPointNear</code> (line 888): (C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</li>
 </ul>
 <h2>ui/figures/figures.js</h2>
 <ul>
@@ -1459,18 +1473,18 @@
 </ul>
 <h2>ui/figures/figuresCommands.js</h2>
 <ul>
-<li><code>runDocumentTool</code> (line 75): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
-<li><code>wireFiguresCommandsButton</code> (line 99): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
-<li><code>figuresPanelHtml</code> (line 118): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
-<li><code>categoriesButtonHtml</code> (line 148): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
-<li><code>showCategoriesButton</code> (line 162): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
-<li><code>wireFiguresPanelButtons</code> (line 195): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
-<li><code>editFigureManifest</code> (line 220): Edit Manifest for a saved figure.</li>
-<li><code>chainStepsHtml</code> (line 261): the Chain Steps tick box (item 148, 26 December).</li>
-<li><code>editingSettingsHtml</code> (line 273): the Editing section of the Commands panel, filled with the current values.</li>
-<li><code>wireEditingSettings</code> (line 289): writes each Editing value through as it changes.</li>
-<li><code>setFiguresCaption</code> (line 326): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
-<li><code>getFiguresCaptionMenuItems</code> (line 354): Returns the menu as an array of items.</li>
+<li><code>runDocumentTool</code> (line 76): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
+<li><code>wireFiguresCommandsButton</code> (line 100): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
+<li><code>figuresPanelHtml</code> (line 119): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
+<li><code>categoriesButtonHtml</code> (line 150): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
+<li><code>showCategoriesButton</code> (line 164): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
+<li><code>wireFiguresPanelButtons</code> (line 197): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
+<li><code>editFigureManifest</code> (line 226): Edit Manifest for a saved figure.</li>
+<li><code>chainStepsHtml</code> (line 267): the Chain Steps tick box (item 148, 26 December).</li>
+<li><code>editingSettingsHtml</code> (line 279): the Editing section of the Commands panel, filled with the current values.</li>
+<li><code>wireEditingSettings</code> (line 295): writes each Editing value through as it changes.</li>
+<li><code>setFiguresCaption</code> (line 332): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
+<li><code>getFiguresCaptionMenuItems</code> (line 360): Returns the menu as an array of items.</li>
 </ul>
 <h2>ui/figures/figuresDisplay.js</h2>
 <ul>

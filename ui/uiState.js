@@ -223,6 +223,9 @@ export const uiState = window.uiState ?? {
     // a second request for the same file waits for the first.
     pendingOpens: {},
 
+    // The Show welds panel (figureWeldPanel.js): open, and whether a rebuild of it is already queued for the next frame.
+    weldPanel: { open: false, queued: false },
+
     // The number of the last figure subtab made, "tab-figure-N": ids are never used twice in a session (figureModel.js, nextFigureTabId).
     lastTabNumber: 0,
 

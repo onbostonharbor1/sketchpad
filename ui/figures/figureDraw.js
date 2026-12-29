@@ -212,6 +212,9 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
   // The caption's layer label (a ruler shows its length there, which a drag changes).
   if (uiState.figures.activeSubtab === tabId) updateLayerInfo(tabId);
 
+  // Tells the Show welds panel (figureWeldPanel.js) and anything else that follows the figure that it changed.
+  window.dispatchEvent(new Event("figureredrawn"));
+
 } // end redrawFigure
 
 

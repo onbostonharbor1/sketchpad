@@ -96,6 +96,7 @@
     "ui/figures/figurePointer.js",
     "ui/figures/figureSaveDialog.js",
     "ui/figures/figureTemplatePanel.js",
+    "ui/figures/figureWeldPanel.js",
     "ui/figures/figures.js",
     "ui/figures/figuresNav.js",
     "ui/gallery/galleryNav.js",

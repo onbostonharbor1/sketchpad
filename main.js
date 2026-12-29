@@ -112,6 +112,8 @@ import { installCanvasView } from "/ui/canvasView.js";
 installCanvasView();
 import { installPlaceMode } from "/ui/placeMode.js";
 installPlaceMode();
+import { installWeldPanel } from "/ui/figures/figureWeldPanel.js";
+installWeldPanel();
 
 // The strip that widens the left column (ui/controlResize.js).
 import { installControlResize } from "/ui/controlResize.js";

@@ -590,6 +590,29 @@ body {
   text-overflow: ellipsis;
 }
 
+/* The Show welds panel (ui/figures/figureWeldPanel.js): floats at the right of the canvas area, under the zoom keys */
+#weldPanel {
+  position: absolute;
+  top: 40px;
+  right: 6px;
+  width: 340px;
+  max-height: 70%;
+  overflow-y: auto;
+  z-index: 9;
+  padding: 6px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+}
+#weldPanel .weld-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+#weldPanel button { font-size: 11px; padding: 0 6px; }
+#weldPanel .weld-row { padding: 4px 6px; margin-bottom: 4px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; }
+#weldPanel .weld-row.selected { outline: 2px solid #000; }
+#weldPanel .weld-row.broken { border-color: #c00; }
+#weldPanel .weld-state { display: flex; justify-content: space-between; align-items: center; color: #555; }
+#weldPanel .weld-member { display: flex; justify-content: space-between; align-items: center; padding-left: 12px; color: #333; }
+
 /* Space held over the canvas: a drag moves the view */
 #sketchpad-container.pan-ready { cursor: grab; touch-action: none; }
 /* A pressed layer row (chosen) shows a dark bar at its left edge */
