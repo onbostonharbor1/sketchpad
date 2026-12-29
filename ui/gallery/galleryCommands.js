@@ -22,12 +22,13 @@
 
 import { setCaptionBar } from "/ui/caption.js";
 import { menuManager } from "/ui/menuManager.js";
-import { makeHelpItem, makeOpenInVsCodeItem, makeScriptHistoryItem, makeEditManifestItem, makeNotesItem, makeArchiveItem } from "/ui/menuCmds.js";
+import { makeHelpItem, makeOpenInVsCodeItem, makeScriptHistoryItem, makeEditManifestItem, makeNotesItem, makeArchiveItem, makeMoveItem } from "/ui/menuCmds.js";
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { getCurrentCategory } from "./galleryState.js";
 import { showPrevGalleryItem, showNextGalleryItem, normalizeGalleryEntryPath, ideabookHasScript, toggleIdeabookScript } from "./galleryResults.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
 import { editGalleryManifestItem, archiveGalleryItem } from "./galleryActions.js";
+import { moveItemToCategory } from "/ui/moveItem.js";
 import { uiState } from "/ui/uiState.js";
 
 const DOMAIN_SCRIPTS = "Scripts";
@@ -151,6 +152,7 @@ export async function getGalleryCaptionMenuItems(info) {
     makeScriptHistoryItem(info),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editGalleryManifestItem(info)),
+    makeMoveItem(() => moveItemToCategory(info, "gallery/" + info.domain)),
     makeArchiveItem(() => archiveGalleryItem(info)),
     ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];

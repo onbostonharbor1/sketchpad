@@ -22,7 +22,8 @@
 
 import { menuManager } from "/ui/menuManager.js";
 import { setCaptionBar } from "/ui/caption.js";
-import { makeHelpItem, makeOpenInVsCodeItem, makeScriptHistoryItem, makeNotesItem, makeEditManifestItem, makeArchiveItem } from "/ui/menuCmds.js";
+import { moveItemToCategory } from "/ui/moveItem.js";
+import { makeHelpItem, makeOpenInVsCodeItem, makeScriptHistoryItem, makeNotesItem, makeEditManifestItem, makeArchiveItem, makeMoveItem } from "/ui/menuCmds.js";
 import { scriptUndoMenuItems } from "/ui/scriptUndo.js";
 import { onPrev, onNext } from "./patternsDisplay.js";
 import { setCommandsPanel } from "/ui/commandsButton.js";
@@ -111,6 +112,7 @@ export async function getPatternsCaptionMenuItems(info) {
     makeScriptHistoryItem(info),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editPatternsManifestItem(info)),
+    makeMoveItem(() => moveItemToCategory(info, "patterns")),
     makeArchiveItem(() => archivePatternsItem(info)),
     ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];

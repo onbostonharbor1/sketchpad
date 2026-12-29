@@ -5,7 +5,7 @@
     Purpose:
       - Build the menu items every tab's caption and Commands menus
         share: Help, Open in VS Code, Edit Manifest, Archive or Delete,
-        Notes. Each factory takes a handler from the tab.
+        Move to category, Notes. Each factory takes a handler from the tab.
       - This file knows nothing about tabs.
 
     Moved out (see their headers):
@@ -150,6 +150,24 @@ export function makeArchiveItem(handler) {
     onClick:  async () => { await handler(); }
   };
 } // end makeArchiveItem
+
+
+/* ------------------------------------------------------------
+   makeMoveItem(handler)
+   ------------------------------------------------------------
+   Returns the "Move to category..." menu item (28 December, ui/moveItem.js): asks for a category and moves
+   the item shown, with its thumbnail, help page and manifest entries.
+   Arguments:
+     handler — async fn() — asks and moves (moveItemToCategory)
+   ------------------------------------------------------------ */
+export function makeMoveItem(handler) {
+  return {
+    label:    "Move to category...",
+    disabled: false,
+    tooltip:  "Move this item to another category of the same list",
+    onClick:  async () => { await handler(); }
+  };
+} // end makeMoveItem
 
 
 /* ------------------------------------------------------------

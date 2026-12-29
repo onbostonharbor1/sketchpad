@@ -14,6 +14,9 @@
      is not accepted: the dialog says what is missing and stays open.
      Cancel, or the Escape key, gives no answer.
 
+     Move to category (28 December, ui/moveItem.js) uses it with askName false: the name line is hidden and
+     only the category is asked; the answer's name is then "".
+
      The same two lines serve every place that asks for a list choice and
      a name (21 December): Save As, Save as template, and Create Category
      (Utilities > Tools > Stuff). The labels, the button and the New
@@ -25,7 +28,7 @@
    allowNew and nameMissing are the current use's choices.
 
    Exports:
-     askSaveAs({ heading, categories, category, name, categoryLabel, nameLabel, submitLabel, nameMissing, allowNew })
+     askSaveAs({ heading, categories, category, name, categoryLabel, nameLabel, submitLabel, nameMissing, allowNew, askName })
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -57,10 +60,11 @@ function dialogState() {
      submitLabel    the button's words ("Save")
      nameMissing    what is said when the name is empty ("Type a name for the figure.")
      allowNew       false leaves New category... out of the list
+     askName        false hides the name line and asks for the category alone
    ------------------------------------------------------------ */
 export function askSaveAs({ heading, categories, category, name,
                             categoryLabel = "Category", nameLabel = "Name", submitLabel = "Save",
-                            nameMissing = "Type a name for the figure.", allowNew = true }) {
+                            nameMissing = "Type a name for the figure.", allowNew = true, askName = true }) {
   const dialog = document.getElementById("saveFigureDialog");
   wireDialog(dialog);
 
@@ -70,6 +74,9 @@ export function askSaveAs({ heading, categories, category, name,
   document.getElementById("saveFigureSave").textContent = submitLabel;
   dialogState().allowNew = allowNew;
   dialogState().nameMissing = nameMissing;
+  dialogState().askName = askName;
+  showElement(document.getElementById("saveFigureNameLabel"), askName);
+  showElement(document.getElementById("saveFigureName"), askName);
   fillCategories(categories, category);
   document.getElementById("saveFigureName").value = name || "";
   document.getElementById("saveFigureNote").textContent = "";
@@ -80,7 +87,8 @@ export function askSaveAs({ heading, categories, category, name,
   return new Promise((resolve) => {
     dialogState().answer = resolve;
     dialog.showModal();
-    document.getElementById("saveFigureName").select();
+    if (askName) document.getElementById("saveFigureName").select();
+    else document.getElementById("saveFigureCategory").focus();
   });
 } // end askSaveAs
 
@@ -158,7 +166,7 @@ function wireDialog(dialog) {
     const name     = document.getElementById("saveFigureName").value.trim();
     const note     = document.getElementById("saveFigureNote");
     if (!category) { note.textContent = "Type a name for the new category."; return; }
-    if (!name)     { note.textContent = dialogState().nameMissing; return; }
+    if (!name && dialogState().askName) { note.textContent = dialogState().nameMissing; return; }
     finish({ category, name });
   });
 

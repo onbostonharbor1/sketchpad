@@ -515,6 +515,14 @@
 <li><code>makeRootedPath</code> (line 421): an entry's file as a path from the project root ("/patterns/circles/circle.js").</li>
 <li><code>archiveItem</code> (line 470): TASK: archiveItem  (GENERIC) Payload: {</li>
 </ul>
+<h2>node/moveRequests.mjs</h2>
+<ul>
+<li><code>ideabookScriptName</code> (line 38): an image's hint script name: the characters a URL treats specially written as _ (the same rule as ideabookScriptName in ui/gallery/galleryResults.js).</li>
+<li><code>ownedFiles</code> (line 45): the files that belong to an item, as { from, to } absolute paths, for a move from fromDir to toDir in the library.</li>
+<li><code>entryNamesFile</code> (line 68): true when a manifest entry is the item with this file name.</li>
+<li><code>undoMoves</code> (line 78): puts back the files already moved, last first.</li>
+<li><code>moveItem</code> (line 87): payload { manifestPath: "/&lt;library&gt;/&lt;category&gt;/manifest.json", filename, toCategory }.</li>
+</ul>
 <h2>node/safePaths.mjs</h2>
 <ul>
 <li><code>manifestRoots</code> (line 35): the absolute paths of the folders that may hold manifests.</li>
@@ -574,7 +582,7 @@
 </ul>
 <h2>node/sketchpadService.mjs</h2>
 <ul>
-<li><code>dispatchService</code> (line 170): runs the request named, with its payload, through the table above.</li>
+<li><code>dispatchService</code> (line 173): runs the request named, with its payload, through the table above.</li>
 </ul>
 <h2>node/thumbnailRequests.mjs</h2>
 <ul>
@@ -1260,13 +1268,13 @@
 </ul>
 <h2>ui/figures/figureSaveDialog.js</h2>
 <ul>
-<li><code>dialogState</code> (line 39): the dialog's entry in uiState.</li>
-<li><code>askSaveAs</code> (line 61): Shows the dialog and waits.</li>
-<li><code>fillCategories</code> (line 90): the category list, its New category...</li>
-<li><code>showNewCategory</code> (line 117): the new-category field and its label show only while New category...</li>
-<li><code>chosenCategory</code> (line 125): the category the dialog now names, trimmed: the one picked, or the one typed.</li>
-<li><code>finish</code> (line 133): hands result to the save waiting on the dialog, once, and shuts the dialog.</li>
-<li><code>wireDialog</code> (line 143): the list, the buttons and Escape, wired once.</li>
+<li><code>dialogState</code> (line 42): the dialog's entry in uiState.</li>
+<li><code>askSaveAs</code> (line 65): Shows the dialog and waits.</li>
+<li><code>fillCategories</code> (line 98): the category list, its New category...</li>
+<li><code>showNewCategory</code> (line 125): the new-category field and its label show only while New category...</li>
+<li><code>chosenCategory</code> (line 133): the category the dialog now names, trimmed: the one picked, or the one typed.</li>
+<li><code>finish</code> (line 141): hands result to the save waiting on the dialog, once, and shuts the dialog.</li>
+<li><code>wireDialog</code> (line 151): the list, the buttons and Escape, wired once.</li>
 </ul>
 <h2>ui/figures/figureSealedControls.js</h2>
 <ul>
@@ -1545,9 +1553,9 @@
 </ul>
 <h2>ui/gallery/galleryCommands.js</h2>
 <ul>
-<li><code>wireGalleryCommandsButton</code> (line 40): the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</li>
-<li><code>setGalleryCaption</code> (line 58): the caption for the item shown: its category and title, Prev and Next, and the menu.</li>
-<li><code>getGalleryCaptionMenuItems</code> (line 144): the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</li>
+<li><code>wireGalleryCommandsButton</code> (line 41): the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</li>
+<li><code>setGalleryCaption</code> (line 59): the caption for the item shown: its category and title, Prev and Next, and the menu.</li>
+<li><code>getGalleryCaptionMenuItems</code> (line 145): the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</li>
 </ul>
 <h2>ui/gallery/galleryNav.js</h2>
 <ul>
@@ -1758,7 +1766,8 @@
 <li><code>makeScriptHistoryItem</code> (line 102): Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js).</li>
 <li><code>makeEditManifestItem</code> (line 126): Returns an Edit Manifest menu item.</li>
 <li><code>makeArchiveItem</code> (line 145): Returns the "Archive or Delete" menu item (26 December).</li>
-<li><code>makeNotesItem</code> (line 169): Returns a Notes menu item for a source file.</li>
+<li><code>makeMoveItem</code> (line 163): Returns the "Move to category..." menu item (28 December, ui/moveItem.js): asks for a category and moves the item shown, with its thumbnail, help page and ma...</li>
+<li><code>makeNotesItem</code> (line 187): Returns a Notes menu item for a source file.</li>
 </ul>
 <h2>ui/menuManager.js</h2>
 <ul>
@@ -1772,6 +1781,13 @@
 <li><code>open</code> (line 121): shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes the menu.</li>
 <li><code>fillMenu</code> (line 161): the items (headings, items, pull-offs) into a menu element.</li>
 <li><code>clear</code> (line 210): closes any open menu.</li>
+</ul>
+<h2>ui/moveItem.js</h2>
+<ul>
+<li><code>baseName</code> (line 26): the last part of a path, after / or \.</li>
+<li><code>placeInList</code> (line 32): where the item with this file name is in a category's list (0 when it is not found).</li>
+<li><code>showMoved</code> (line 41): shows the item in its new category.</li>
+<li><code>moveItemToCategory</code> (line 64): asks where to, moves the item, shows it there.</li>
 </ul>
 <h2>ui/nextPrevOverlay.js</h2>
 <ul>
@@ -1852,9 +1868,9 @@
 </ul>
 <h2>ui/patterns/patternsCommands.js</h2>
 <ul>
-<li><code>wirePatternsCommandsButton</code> (line 36): the Commands button opens the Patterns Commands panel (setCommandsPanel in commandsButton.js).</li>
-<li><code>setPatternsCaption</code> (line 56): Title rule: "{category}: {title}"</li>
-<li><code>getPatternsCaptionMenuItems</code> (line 105): the caption menu for a pattern (Help, Open in VS Code, Script history, Edit Manifest, Archive or Delete ...).</li>
+<li><code>wirePatternsCommandsButton</code> (line 37): the Commands button opens the Patterns Commands panel (setCommandsPanel in commandsButton.js).</li>
+<li><code>setPatternsCaption</code> (line 57): Title rule: "{category}: {title}"</li>
+<li><code>getPatternsCaptionMenuItems</code> (line 106): the caption menu for a pattern (Help, Open in VS Code, Script history, Edit Manifest, Archive or Delete ...).</li>
 </ul>
 <h2>ui/patterns/patternsDisplay.js</h2>
 <ul>

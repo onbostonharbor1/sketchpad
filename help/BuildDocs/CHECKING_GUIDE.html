@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 645. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 646. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -176,6 +176,10 @@
 <p><strong>Do:</strong> Open First Build. Open Figures Commands and press Show welds. Click the row. Press its Delete button, then Ctrl+Z. Make a weld of three points (drop two handles on a third) and use Remove on one of its points. Make a weld by right-click and another by dropping a handle on a handle. Close the panel with its x.</p>
 <p><strong>See:</strong> A panel at the right of the canvas lists each weld with its layers, met or broken, and how it was made (unknown for an old weld). The clicked row is outlined and the weld shows its black ring in the figure. Delete removes the weld, Ctrl+Z brings it back, and the panel changes with it. A weld of three lists its three points with Remove buttons; Remove leaves a weld of two. New welds appear without closing the panel, and the right-click one says a right-click, the dropped handle says a handle dropped on a handle.</p>
 <p><strong>Code:</strong> <code>ui/figures/figureWeldPanel.js</code>, <code>ui/figures/figureWeldNames.js</code>, <code>ui/figures/figureWeldModel.js</code>, <code>ui/figures/figureWelds.js</code></p>
+<h3 id="W237">W237. Move to category</h3>
+<p><strong>Do:</strong> Open a Patterns item you can spare (or Save one as a copy first). Open the caption menu and choose Move to category.... Pick another category and press Move. Then do the same for a Gallery script, and for an Ideabook image that has a hint script. Try New category... once. Try moving an item to a category that already has a file of that name.</p>
+<p><strong>See:</strong> The dialog has a list of the other categories and no name line. After Move the item is shown in its new category, with its picture; the old category no longer lists it, and Home lists it once. The Gallery script's Help still opens, and an Ideabook image's Run script still runs. A name already in the target gives a red note and nothing moves. Not run in the real app for the Gallery pages (the Node request was tried for Scripts and Ideabook; the Patterns menu was tried through the dialog).</p>
+<p><strong>Code:</strong> ui/moveItem.js, node/moveRequests.mjs, ui/menuCmds.js, ui/figures/figureSaveDialog.js, ui/patterns/patternsCommands.js, ui/gallery/galleryCommands.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

@@ -23,6 +23,7 @@
      • removeMissingManifestEntries   drop manifest entries whose file is missing, then rebuild
      • editManifestEntry              change one entry's title and status
      • archiveItem                    move a file to archive/ and drop its entry
+     • moveItem                       move an item, with its thumbnail, help page and hint script, to another category (moveRequests.mjs)
 
    Writers (data comes from the browser)
      • writePatternFromDrawRegistry   a Pattern script plus thumbnail
@@ -86,6 +87,7 @@ import { createFigure }           from "./createFigureService.mjs";
 import { saveFigure, setFigureCategories } from "./figureFiles.mjs";
 import { writeThumbnail, writePlaceholderThumbnail } from "./thumbnailRequests.mjs";
 import { editManifestEntry, archiveItem }                     from "./manifestRequests.mjs";
+import { moveItem }                                           from "./moveRequests.mjs";
 import { writePatternFromDrawRegistry, ensurePatternCategories, newCategory,
          writeGalleryPatternPng, writeHelpFile }                  from "./writerRequests.mjs";
 import { saveSecondaryObject, readSecondaryObject, archiveSecondaryObject, deleteSecondaryObject,
@@ -133,6 +135,7 @@ const HANDLERS = {
 
   editManifestEntry:                editManifestEntry,
   archiveItem:                      archiveItem,
+  moveItem:                         moveItem,
 
   writePatternFromDrawRegistry:     writePatternFromDrawRegistry,
   ensurePatternCategories:          ensurePatternCategories,
