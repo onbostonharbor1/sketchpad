@@ -111,6 +111,12 @@
     "title": "Superformula"
   },
   {
+    "filename": "swirlFlowStitch",
+    "path": "swirlFlowStitch.js",
+    "title": "Swirl Flow Stitch",
+    "status": "new"
+  },
+  {
     "filename": "turtletoyThird",
     "path": "turtletoyThird.js",
     "title": "Turtletoy: 3 (blub42)",
@@ -173,12 +179,6 @@
     "filename": "voronoiV2",
     "path": "voronoiV2.js",
     "title": "voronoiV2.js",
-    "status": "new"
-  },
-  {
-    "filename": "swirlFlowStitch",
-    "path": "swirlFlowStitch.js",
-    "title": "Swirl Flow Stitch",
     "status": "new"
   }
 ]

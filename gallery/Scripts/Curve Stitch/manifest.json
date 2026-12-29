@@ -47,34 +47,17 @@
     "status": ""
   },
   {
+    "filename": "planetStitch",
+    "path": "planetStitch.js",
+    "title": "Planet Stitch",
+    "status": "new"
+  },
+  {
     "filename": "polygonCorner",
     "path": "polygonCorner.js",
     "title": "polygonCorner.js",
     "status": "Curve Stitch",
     "scrapbook": true
-  },
-  {
-    "filename": "stringTwoCurves",
-    "path": "stringTwoCurves.js",
-    "title": "String Two Curves"
-  },
-  {
-    "filename": "tractrix",
-    "path": "tractrix.js",
-    "title": "tractrix.js"
-  },
-  {
-    "filename": "weaving",
-    "path": "weaving.js",
-    "title": "weaving.js",
-    "status": "Curve Stitch",
-    "scrapbook": true
-  },
-  {
-    "filename": "planetStitch",
-    "path": "planetStitch.js",
-    "title": "Planet Stitch",
-    "status": "new"
   },
   {
     "filename": "reflectStitch",
@@ -93,5 +76,22 @@
     "path": "stitchedContainers.js",
     "title": "Stitched Containers",
     "status": "new"
+  },
+  {
+    "filename": "stringTwoCurves",
+    "path": "stringTwoCurves.js",
+    "title": "String Two Curves"
+  },
+  {
+    "filename": "tractrix",
+    "path": "tractrix.js",
+    "title": "tractrix.js"
+  },
+  {
+    "filename": "weaving",
+    "path": "weaving.js",
+    "title": "weaving.js",
+    "status": "Curve Stitch",
+    "scrapbook": true
   }
 ]
