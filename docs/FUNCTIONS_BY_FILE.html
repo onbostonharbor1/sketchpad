@@ -1341,7 +1341,7 @@
 <li><code>undoFigure</code> (line 170): / redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.</li>
 <li><code>redoFigure</code> (line 176): restore the next Figure snapshot through the shared undo mechanism.</li>
 <li><code>activateUndoKeys</code> (line 190): / deactivateUndoKeys() Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z while Figures is on screen, for the figure showing (ui/undo.js registerUndoKeys).</li>
-<li><code>deactivateUndoKeys</code> (line 200): retain the tab teardown hook for the shared undo keyboard handler.</li>
+<li><code>deactivateUndoKeys</code> (line 202): retain the tab teardown hook for the shared undo keyboard handler.</li>
 </ul>
 <h2>ui/figures/figureWedges.js</h2>
 <ul>
@@ -1960,10 +1960,10 @@
 <li><code>resetScriptToDefaults</code> (line 113): Reset Parameters in the caption menu.</li>
 <li><code>wireControls</code> (line 129): presses on the script's controls arm a step; letting go keeps it if anything changed.</li>
 <li><code>setUndoScript</code> (line 148): The runner tells which scriptInfo is now on screen with its controls built (null when a script without them starts).</li>
-<li><code>scriptShowing</code> (line 160): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</li>
-<li><code>undoScript</code> (line 166): undoScript / redoScript: one step back or forward.</li>
-<li><code>redoScript</code> (line 171): replay the next change in the script editor history.</li>
-<li><code>scriptUndoMenuItems</code> (line 178): the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when the script showing has no scriptInfo (its menu is then as before).</li>
+<li><code>scriptShowing</code> (line 167): the scriptInfo setUndoScript was last given, or null (the tests read the live params through it).</li>
+<li><code>undoScript</code> (line 173): undoScript / redoScript: one step back or forward.</li>
+<li><code>redoScript</code> (line 178): replay the next change in the script editor history.</li>
+<li><code>scriptUndoMenuItems</code> (line 185): the Edit group for a caption menu (Undo, Redo and Reset Parameters), or nothing when the script showing has no scriptInfo (its menu is then as before).</li>
 </ul>
 <h2>ui/secondaryObjects.js</h2>
 <ul>
@@ -2067,21 +2067,28 @@
 </ul>
 <h2>ui/undo.js</h2>
 <ul>
-<li><code>stacksOf</code> (line 81): the holder's undo record, made on first use.</li>
-<li><code>copyFrom</code> (line 88): the book's copy, or null (reported) if it cannot be made.</li>
-<li><code>sameRun</code> (line 99): true if a call with this key continues the run in progress.</li>
-<li><code>pushStep</code> (line 105): adds one copy to past, unless it continues the run in progress.</li>
-<li><code>rememberStep</code> (line 122): Call at the start of an action, before anything changes.</li>
-<li><code>rememberCopyStep</code> (line 137): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.</li>
-<li><code>armStep</code> (line 146): a copy taken as the mouse or a key goes down on the controls.</li>
-<li><code>commitArmedStep</code> (line 155): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.</li>
-<li><code>holdSteps</code> (line 169): runs fn with steps switched off, so a compound action is one step.</li>
-<li><code>canUndoStep</code> (line 183): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).</li>
-<li><code>canRedoStep</code> (line 187): a redo is available only while the future stack has entries.</li>
-<li><code>undoStep</code> (line 199): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</li>
-<li><code>redoStep</code> (line 212): restore the next future state and retain the current state for undo.</li>
-<li><code>undoMenuItems</code> (line 232): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</li>
-<li><code>registerUndoKeys</code> (line 248): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</li>
+<li><code>stacksOf</code> (line 82): the holder's undo record, made on first use.</li>
+<li><code>copyFrom</code> (line 89): the book's copy, or null (reported) if it cannot be made.</li>
+<li><code>sameRun</code> (line 100): true if a call with this key continues the run in progress.</li>
+<li><code>pushStep</code> (line 106): adds one copy to past, unless it continues the run in progress.</li>
+<li><code>rememberStep</code> (line 123): Call at the start of an action, before anything changes.</li>
+<li><code>rememberCopyStep</code> (line 138): pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.</li>
+<li><code>armStep</code> (line 147): a copy taken as the mouse or a key goes down on the controls.</li>
+<li><code>commitArmedStep</code> (line 156): a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.</li>
+<li><code>holdSteps</code> (line 170): runs fn with steps switched off, so a compound action is one step.</li>
+<li><code>canUndoStep</code> (line 184): canUndoStep / canRedoStep: whether there is a step to take (caption menus grey the items).</li>
+<li><code>canRedoStep</code> (line 188): a redo is available only while the future stack has entries.</li>
+<li><code>undoStep</code> (line 200): / redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</li>
+<li><code>redoStep</code> (line 213): restore the next future state and retain the current state for undo.</li>
+<li><code>undoMenuItems</code> (line 233): The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</li>
+<li><code>registerUndoKeys</code> (line 249): Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</li>
+<li><code>undoHere</code> (line 281): / undoStateHere() The Undo and Redo buttons next to the tabs (ui/undoButtons.js) do what the keys do.</li>
+<li><code>undoStateHere</code> (line 290): whether Undo and Redo have a step now, on the tab showing.</li>
+</ul>
+<h2>ui/undoButtons.js</h2>
+<ul>
+<li><code>refreshUndoButtons</code> (line 20): puts the two buttons in step with the tab showing, then asks for the next frame.</li>
+<li><code>installUndoButtons</code> (line 31): wires the buttons and starts the loop.</li>
 </ul>
 <h2>ui/utilities/utilities.js</h2>
 <ul>

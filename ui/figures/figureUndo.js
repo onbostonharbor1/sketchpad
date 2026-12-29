@@ -191,6 +191,8 @@ export function activateUndoKeys() {
   registerUndoKeys("figures", {
     undo: () => undoFigure(uiState.figures.activeSubtab),
     redo: () => redoFigure(uiState.figures.activeSubtab),
+    canUndo: () => canUndo(uiState.figures.tabs[uiState.figures.activeSubtab]),
+    canRedo: () => canRedo(uiState.figures.tabs[uiState.figures.activeSubtab]),
     // Ctrl+S: an event, not an import (figuresSave.js imports this file).
     save: () => document.dispatchEvent(new CustomEvent("figure-save-key"))
   });
