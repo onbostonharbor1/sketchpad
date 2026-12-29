@@ -1179,6 +1179,10 @@ await page.evaluate(() => {
   f.welds = [{ members: [{ layer: 0, n: 1 }, { layer: 1, n: 2 }] }];
 });
 
+// The Figures lists come from the service (listLibrary), so the stub answers that with the one stubbed figure.
+const stubbedLibrary = (basedir) => ({ request: "listLibrary", status: "ok",
+  categories: basedir === "figures" ? ["Boxes"] : [],
+  items: basedir === "figures" ? [[{ filename: "Demo", path: "Demo.json", title: "Demo", status: "new" }]] : [] });
 let sentSave = null;
 let storedFigure = null;
 const thumbsSent = [];
@@ -1187,8 +1191,9 @@ await page.route("**/dispatch", async (route) => {
   if (sent.requestName === "writeThumbnail") thumbsSent.push(sent);
   else if (sent.requestName === "saveFigure" || sent.requestName === "archiveItem") sentSave = sent;      // only the save or archive itself (the caption also lists artifacts and the template catalog, TP10)
   if (sent.requestName === "saveFigure") storedFigure = sent.payload.figure;
+  const answer = sent.requestName === "listLibrary" ? stubbedLibrary(sent.payload.basedir) : { request: "saveFigure", status: "ok" };
   await route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" },
-                        body: JSON.stringify({ request: "saveFigure", status: "ok" }) });
+                        body: JSON.stringify(answer) });
 });
 await page.route("**/figures/directoryRegistry.json", (route) => route.fulfill({ contentType: "application/json", body: '["Boxes"]' }));
 await page.route("**/figures/Boxes/manifest.json", (route) => route.fulfill({ contentType: "application/json",
@@ -1408,8 +1413,10 @@ await page.unroute("**/dispatch");
 let dispatches = 0;
 await page.route("**/dispatch", async (route) => {
   dispatches++;
+  const sent = JSON.parse(route.request().postData());
+  const answer = sent.requestName === "listLibrary" ? stubbedLibrary(sent.payload.basedir) : { request: "saveFigure", status: "exists" };
   await route.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" },
-                        body: JSON.stringify({ request: "saveFigure", status: "exists" }) });
+                        body: JSON.stringify(answer) });
 });
 dialogs.length = 0; answers = ["no"];
 const dupSaved = await saveAsThroughDialog("Boxes", "Demo");

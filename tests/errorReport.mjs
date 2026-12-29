@@ -225,6 +225,9 @@ try {
 
   if (!process.argv.includes("--diagnostics-only")) {
   console.log("9. Home > To Do");
+  // A reload comes back to the tab you were on (Build 643), here Utilities, so go to Home first.
+  await page.click("#home-tab");
+  await page.waitForTimeout(600);
   const checklistFile = path.join(ROOT, "home", "checklist.md");
   const checklistBefore = fs.readFileSync(checklistFile, "utf8");
   try {
@@ -311,7 +314,8 @@ try {
       }
       check(fs.existsSync(path.join(notesDir, "Zz_test_one.html")), "New note makes help/Notes/<name>.html from the title typed in the tab");
       check(JSON.stringify((await listNow()).slice(-2)) === JSON.stringify(["Zz test one", "Zz test two"]), "the contents list is A to Z");
-      await page.locator("#homeNotesList button", { hasText: "Zz test two" }).click();
+      // The note just made is the one shown, and its button in the list is disabled: there is nothing to click.
+      check(await page.locator("#homeNotesList button", { hasText: "Zz test two" }).isDisabled(), "the note just made is the one shown");
       await page.locator("#text > button", { hasText: /^Pin$/ }).click();
       await page.waitForTimeout(800);
       check((await listNow())[0] === "Zz test two" && fs.readFileSync(path.join(notesDir, "manifest.json"), "utf8").includes("Zz_test_two"), "Pin puts the note first and writes help/Notes/manifest.json");
