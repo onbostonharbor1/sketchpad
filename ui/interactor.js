@@ -4,7 +4,8 @@
    Drags the handles (params.points) of one armed object at a time:
    the Draw tab's object, a gallery script's, or the chosen layer in
    Figures. A pressed handle is selected; the arrow keys nudge it
-   (1 px, 10 with Shift). Every move goes through moveHandle.
+   (1 px, 10 with Shift; in Place mode a plain press is one screen pixel, nudgeStep). Every move goes
+   through moveHandle. selectedHandle() says which handle is selected (Place mode's readout).
 
    Figures (Phase A4) also uses:
      pressInteractor(x, y, alt)   start a drag at (x, y) as if the
@@ -24,6 +25,7 @@ import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform } from "/draw/drawTransform.js";
 
 import { showElement } from "/ui/visibility.js";
+import { markScale, nudgeStep } from "/ui/canvasView.js";
 import { isScript, redraw } from "/ui/scriptRedraw.js";
 export const PointPickerPresets = {
     handleRadius: 5,        // Normal size
@@ -138,6 +140,11 @@ export function pressInteractor(x, y, alt = false) {
     return pressCurrent ? pressCurrent({ x, y }, alt) : false;
 } // end pressInteractor
 
+/* selectedHandle: the armed object's selected handle as { index, x, y } (canvas pixels), or null. */
+export function selectedHandle() {
+    return uiState.canvasView.selectedHandle;
+} // end selectedHandle
+
 // Figures (Phase A4): forget the selected handle.
 export function clearInteractorSelection() {
     if (clearSelCurrent) clearSelCurrent();
@@ -241,12 +248,21 @@ function activatePointPicker(points, config = {}) {
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+        // Where the selected handle is, for Place mode's readout (written here because every selection, move and
+        // clear ends in a render).
+        if (selectedIndex === null) {
+            uiState.canvasView.selectedHandle = null;
+        } else {
+            const at = toCanvas(points[selectedIndex]);
+            uiState.canvasView.selectedHandle = { index: selectedIndex, x: at.x, y: at.y };
+        }
+
         points.forEach((objPt, i) => {
             const pt = toCanvas(objPt);
             const isActive = (i === draggedIndex || i === hoverIndex || i === selectedIndex);
 
             ctx.beginPath();
-            ctx.arc(pt.x, pt.y, settings.handleRadius, 0, Math.PI * 2);
+            ctx.arc(pt.x, pt.y, settings.handleRadius * markScale(), 0, Math.PI * 2);
 
             // Red dot normally, Orange when active
             ctx.fillStyle = isActive ? settings.activeColor : settings.idleColor;
@@ -260,7 +276,7 @@ function activatePointPicker(points, config = {}) {
             // The selected handle (the one the arrow keys move) gets an outer ring.
             if (i === selectedIndex) {
                 ctx.beginPath();
-                ctx.arc(pt.x, pt.y, settings.handleRadius + 4, 0, Math.PI * 2);
+                ctx.arc(pt.x, pt.y, (settings.handleRadius + 4) * markScale(), 0, Math.PI * 2);
                 ctx.strokeStyle = "black";
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
@@ -272,6 +288,9 @@ function activatePointPicker(points, config = {}) {
         // Left button only. A right-click (Figures: weld) must not grab a
         // handle, or the smallest hand jitter drags it to the cursor.
         if (e.button !== 0) return;
+        // A press on the zoom keys (Place, Done, -, +, Fit) is not a press on the canvas: it must not clear the
+        // selected handle, which Place mode centres on (28 December).
+        if (e.target.closest && e.target.closest("#canvasViewTools")) return;
         pressAt(getCanvasCoords(e), e.altKey);
     };
 
@@ -356,7 +375,7 @@ function activatePointPicker(points, config = {}) {
         const tag = (e.target && e.target.tagName) || "";
         if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
 
-        const step = e.shiftKey ? 10 : 1;
+        const step = e.shiftKey ? 10 : nudgeStep();
         let dx = 0;
         let dy = 0;
         switch (e.key) {
@@ -392,6 +411,7 @@ function activatePointPicker(points, config = {}) {
     // The cleanup function returned to 'deactivateCurrent'
     return () => {
         renderCurrent   = null;
+        uiState.canvasView.selectedHandle = null;
         pressCurrent    = null;
         clearSelCurrent = null;
         controller.abort();

@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 643. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 644. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -168,6 +168,10 @@
 <p><strong>Do:</strong> Open Figures > Catalog, press F5. Then Gallery > Scripts, F5. Then open a figure and press F5.</p>
 <p><strong>See:</strong> The page comes back on Figures > Catalog, then Gallery > Scripts. With a figure open, it comes back on the Figures tab at Categories: the figure itself is not restored.</p>
 <p><strong>Code:</strong> <code>ui/setUI.js</code></p>
+<h3 id="W235">W235. Place mode</h3>
+<p><strong>Do:</strong> Open First Build. Click an end handle of the Ruler, then press Place. Press the right arrow a few times. Zoom with the wheel. Press Fit, then Done. Press Place with nothing selected.</p>
+<p><strong>See:</strong> The view zooms to 4 times with the handle in the middle, and the strip reads its layer, handle, position, any welds with met or broken, and the zoom. Each arrow press moves the handle one screen pixel. Weld discs and handle dots stay the size they had before. Fit does not leave the mode. Done puts the view back as it was. With nothing selected Place only turns the mode on and the strip says nothing is selected.</p>
+<p><strong>Code:</strong> <code>ui/placeMode.js</code>, <code>ui/canvasView.js</code>, <code>ui/interactor.js</code>, <code>ui/figures/figureWeldNames.js</code></p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

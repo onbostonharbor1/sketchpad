@@ -35,7 +35,8 @@
               │     └── sketchpad-wrapper    hidden until a tab shows it
               │           ├── figure-sidebar     Figures only; hidden otherwise
               │           └── sketchpad-container
-              │                 ├── canvasViewTools   zoom out, zoom in, Fit (ui/canvasView.js)
+              │                 ├── canvasViewTools   zoom out, zoom in, Fit (ui/canvasView.js); Place, Done (ui/placeMode.js)
+              │                 ├── placeStrip        the readout of Place mode (ui/placeMode.js)
               │                 └── sketchpad-stack
               │                       ├── sketchpad              a div that
               │                       │                          hosts the canvas
@@ -175,7 +176,12 @@
                 <button id="canvasZoomOut" type="button" title="Zoom out">&minus;</button>
                 <button id="canvasZoomIn"  type="button" title="Zoom in">+</button>
                 <button id="canvasZoomFit" type="button" title="Fit the drawing">Fit</button>
+                <!-- Place mode (ui/placeMode.js): Place turns it on, Done (shown only then) turns it off and puts the view back -->
+                <button id="canvasPlace" type="button" title="Place mode: zoom to the selected point, with its position shown">Place</button>
+                <button id="canvasPlaceDone" type="button" title="Leave Place mode and put the view back" style="display: none;">Done</button>
               </div>
+              <!-- The readout of Place mode (ui/placeMode.js): shown only in the mode -->
+              <div id="placeStrip" style="display: none;"></div>
               <div id="sketchpad-stack">
                 <div id="sketchpad">TBD</div>
 

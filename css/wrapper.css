@@ -574,6 +574,22 @@ body {
 #canvasViewTools:is(:hover, :focus-within) { opacity: 1; }
 @media (hover: none) { #canvasViewTools { opacity: 1; } }
 
+/* Place mode's readout (ui/placeMode.js): a bar across the top of the canvas area, clear of the zoom keys */
+#placeStrip {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  right: 190px;
+  z-index: 8;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Space held over the canvas: a drag moves the view */
 #sketchpad-container.pan-ready { cursor: grab; touch-action: none; }
 /* A pressed layer row (chosen) shows a dark bar at its left edge */

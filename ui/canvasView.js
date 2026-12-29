@@ -28,10 +28,19 @@
      spaceHeld   true while the space bar is down over the canvas
      pointerOver true while the pointer is over the canvas
 
+   Place mode (28 December, worklist item 231; the buttons and strip are in ui/placeMode.js): a mode for
+   putting points exactly. Entering keeps the view as it was, and with a point selected centres it at the
+   greatest zoom; leaving puts the kept view back. While it is on, markers are drawn at the size they have at
+   the fitted view (markScale) and an arrow key moves a handle 1 screen pixel (nudgeStep). A tab switch ends it.
+   The mode changing, or the zoom changing while it is on, is announced to the page as a "placechange" event.
+
    Exports:
      installCanvasView()   wires the controls once, at start-up (main.js)
      layoutCanvasView()    applies the current tab's view (setUI calls it
                            after each tab switch)
+     isPlacing(), enterPlace(spot), leavePlace()   Place mode
+     markScale()           the factor for a marker's size: 1, or less while placing
+     nudgeStep()           canvas pixels in one arrow press: 1, or one screen pixel while placing
    ============================================================ */
 
 import { uiState } from "/ui/uiState.js";
@@ -80,11 +89,94 @@ export function layoutCanvasView() {
   const canvas    = stack ? stack.querySelector("#sharedCanvas") : null;
   if (!container || !canvas || !container.clientWidth) return;
 
+  const place = uiState.canvasView.place;
+  if (place) {
+    place.fitted = fittedScale(container, canvas);
+    if (place.key !== viewKey()) endPlace();       // another tab or figure is showing: Place mode ends
+  }
+
   const view  = currentView();
   const scale = fittedScale(container, canvas) * view.zoom;
   stack.style.transformOrigin = "top left";
   stack.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + scale + ")";
 } // end layoutCanvasView
+
+
+/* announcePlace: tells the page that Place mode changed, or that the zoom changed while it is on. */
+function announcePlace() {
+  window.dispatchEvent(new Event("placechange"));
+} // end announcePlace
+
+
+/* isPlacing: true while Place mode is on. */
+export function isPlacing() {
+  return uiState.canvasView.place !== null;
+} // end isPlacing
+
+
+/* screenScale: canvas pixels to screen pixels as the canvas is shown now (1 when it cannot be told). */
+function screenScale() {
+  const canvas = document.getElementById("sharedCanvas");
+  if (!canvas || !canvas.width) return 1;
+  const shown = canvas.getBoundingClientRect().width / canvas.width;
+  return shown > 0 ? shown : 1;
+} // end screenScale
+
+
+/* markScale: the factor for a marker's size in canvas pixels. 1 normally. In Place mode the markers keep the
+   size they have at the fitted view, so zooming in does not make them cover the nails (Barry, 28 December). */
+export function markScale() {
+  const place = uiState.canvasView.place;
+  if (!place) return 1;
+  return Math.min(1, place.fitted / screenScale());
+} // end markScale
+
+
+/* nudgeStep: how far an arrow key moves a handle, in canvas pixels. 1 normally; in Place mode one screen pixel. */
+export function nudgeStep() {
+  if (!uiState.canvasView.place) return 1;
+  return 1 / screenScale();
+} // end nudgeStep
+
+
+/* enterPlace: turns Place mode on. The view as it is now is kept for leavePlace. With a spot ({ x, y } in canvas
+   pixels) the view is centred on it at the greatest zoom. */
+export function enterPlace(spot) {
+  if (uiState.canvasView.place) return;
+  const container = document.getElementById("sketchpad-container");
+  const canvas    = document.getElementById("sharedCanvas");
+  if (!container || !canvas) return;
+
+  const view = currentView();
+  uiState.canvasView.place = { key: viewKey(), saved: { zoom: view.zoom, x: view.x, y: view.y }, fitted: fittedScale(container, canvas) };
+
+  if (spot) {
+    const fitted = fittedScale(container, canvas);
+    view.zoom = MAX_ZOOM;
+    view.x = container.clientWidth / 2 - spot.x * fitted * MAX_ZOOM;
+    view.y = visibleHeight(container) / 2 - spot.y * fitted * MAX_ZOOM;
+  }
+  layoutCanvasView();
+  announcePlace();
+} // end enterPlace
+
+
+/* endPlace: ends Place mode and puts the kept view back on the view it was kept for. */
+function endPlace() {
+  const place = uiState.canvasView.place;
+  if (!place) return;
+  uiState.canvasView.place = null;
+  const views = uiState.canvasView.views;
+  views[place.key] = { zoom: place.saved.zoom, x: place.saved.x, y: place.saved.y };
+  announcePlace();
+} // end endPlace
+
+
+/* leavePlace: leaves Place mode: the view is as it was on entering. */
+export function leavePlace() {
+  endPlace();
+  layoutCanvasView();
+} // end leavePlace
 
 
 /* zoomAbout: sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.
@@ -113,6 +205,7 @@ function zoomAbout(newZoom, pointX, pointY) {
     view.y = pointY - canvasY * fitted * newZoom;
   }
   layoutCanvasView();
+  if (uiState.canvasView.place) announcePlace();
 } // end zoomAbout
 
 
@@ -176,6 +269,7 @@ function fitView() {
     }
   }
   layoutCanvasView();
+  if (uiState.canvasView.place) announcePlace();
 } // end fitView
 
 

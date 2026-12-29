@@ -54,13 +54,14 @@ import { applyTransform }         from "/draw/drawTransform.js";
 import { PointPickerPresets }     from "/ui/interactor.js";
 import { updateLayerInfo }        from "./figureLayerPanel.js";
 import { setting } from "/ui/settings.js";
+import { markScale } from "/ui/canvasView.js";
 import { isTemplateLayer } from "./figureModel.js";
 import { drawContainerLayer } from "./figureContainers.js";
 import { drawSlideHandles } from "./figureSlide.js";
 
 // Alpha for layers that are not the active one.
 const DIM_ALPHA = () => setting("dimOtherLayers");  // Utilities > Settings (S11); default 0.2
-const SEE_POINT_RADIUS = () => setting("seePointSize");   // See points: the dot on each nail  // Utilities > Settings (S11); default 2.5
+const SEE_POINT_RADIUS = () => setting("seePointSize") * markScale();   // See points: the dot on each nail  // Utilities > Settings (S11); default 2.5
 const GRID_DIM_ALPHA = () => setting("dimGrid");   // the alignment grid stays readable behind the layer being worked on (S40, 7 December)  // Utilities > Settings (S11); default 0.6
 // The other layers' handles: pale red rings (Phase A4).
 const OTHER_HANDLE_COLOR = "rgba(201, 26, 9, 0.45)";

@@ -609,17 +609,25 @@
 </ul>
 <h2>ui/canvasView.js</h2>
 <ul>
-<li><code>viewKey</code> (line 46): the key of the view now showing: the main tab, or the figure's own key in Figures.</li>
-<li><code>currentView</code> (line 55): the view of the tab now showing, made at the fitted size if it has none yet.</li>
-<li><code>fittedScale</code> (line 64): the scale at which the whole canvas fits in the space shown for it (never above 1).</li>
-<li><code>visibleHeight</code> (line 71): the height of the canvas area that is in the window.</li>
-<li><code>layoutCanvasView</code> (line 77): puts the current tab's zoom and position on the canvas stack.</li>
-<li><code>zoomAbout</code> (line 92): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.</li>
-<li><code>zoomAboutCentre</code> (line 121): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...</li>
-<li><code>drawnBox</code> (line 139): { left, top, right, bottom } of what is painted on the canvas, in canvas pixels, or null.</li>
-<li><code>fitView</code> (line 158): the drawing as large as the space takes it, in the middle (within the zoom limits).</li>
-<li><code>typingInAField</code> (line 183): true when a key press belongs to a text field, so the space bar must type a space.</li>
-<li><code>installCanvasView</code> (line 191): wires the zoom buttons, the wheel and space-drag panning, once at start-up.</li>
+<li><code>viewKey</code> (line 55): the key of the view now showing: the main tab, or the figure's own key in Figures.</li>
+<li><code>currentView</code> (line 64): the view of the tab now showing, made at the fitted size if it has none yet.</li>
+<li><code>fittedScale</code> (line 73): the scale at which the whole canvas fits in the space shown for it (never above 1).</li>
+<li><code>visibleHeight</code> (line 80): the height of the canvas area that is in the window.</li>
+<li><code>layoutCanvasView</code> (line 86): puts the current tab's zoom and position on the canvas stack.</li>
+<li><code>announcePlace</code> (line 106): tells the page that Place mode changed, or that the zoom changed while it is on.</li>
+<li><code>isPlacing</code> (line 112): true while Place mode is on.</li>
+<li><code>screenScale</code> (line 118): canvas pixels to screen pixels as the canvas is shown now (1 when it cannot be told).</li>
+<li><code>markScale</code> (line 128): the factor for a marker's size in canvas pixels.</li>
+<li><code>nudgeStep</code> (line 136): how far an arrow key moves a handle, in canvas pixels.</li>
+<li><code>enterPlace</code> (line 144): turns Place mode on.</li>
+<li><code>endPlace</code> (line 165): ends Place mode and puts the kept view back on the view it was kept for.</li>
+<li><code>leavePlace</code> (line 176): leaves Place mode: the view is as it was on entering.</li>
+<li><code>zoomAbout</code> (line 184): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.</li>
+<li><code>zoomAboutCentre</code> (line 214): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...</li>
+<li><code>drawnBox</code> (line 232): { left, top, right, bottom } of what is painted on the canvas, in canvas pixels, or null.</li>
+<li><code>fitView</code> (line 251): the drawing as large as the space takes it, in the middle (within the zoom limits).</li>
+<li><code>typingInAField</code> (line 277): true when a key press belongs to a text field, so the space bar must type a space.</li>
+<li><code>installCanvasView</code> (line 285): wires the zoom buttons, the wheel and space-drag panning, once at start-up.</li>
 </ul>
 <h2>ui/caption.js</h2>
 <ul>
@@ -997,9 +1005,9 @@
 </ul>
 <h2>ui/figures/figureDraw.js</h2>
 <ul>
-<li><code>redrawFigure</code> (line 87): Clears the canvas and draws every visible layer, bottom to top.</li>
-<li><code>drawSeePoints</code> (line 226): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
-<li><code>drawOtherHandles</code> (line 256): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
+<li><code>redrawFigure</code> (line 88): Clears the canvas and draws every visible layer, bottom to top.</li>
+<li><code>drawSeePoints</code> (line 227): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
+<li><code>drawOtherHandles</code> (line 257): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
 </ul>
 <h2>ui/figures/figureEditors.js</h2>
 <ul>
@@ -1212,25 +1220,25 @@
 </ul>
 <h2>ui/figures/figurePoints.js</h2>
 <ul>
-<li><code>armsOf</code> (line 121): -- infrastructure of one layer ([] if none) Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two co...</li>
-<li><code>armPoint</code> (line 136): The point at fraction t along an arm, in canvas space.</li>
-<li><code>nearestOnArm</code> (line 170): -- the point of an arm nearest to (x, y), anywhere along it, not only at its step points.</li>
-<li><code>layerTransform</code> (line 195): The transform of layer number i of the figure, or null.</li>
-<li><code>nailNumberOf</code> (line 210): the nail number of an anchored point on its arm (the nearest).</li>
-<li><code>fractionAfterStepsChange</code> (line 226): where an anchored point goes when its arm's Steps change (worklist 27), as a fraction of the arm, or null when it stays where it is.</li>
-<li><code>addAnchoredPoint</code> (line 250): keep an arm fraction so the point follows changes to the arm.</li>
-<li><code>addBoxPoint</code> (line 272): a point on a container's box (C-weld).</li>
-<li><code>addEndPoint</code> (line 282): a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38).</li>
-<li><code>wedgeEndAt</code> (line 291): end e of a wedge in figure coordinates (its transform applied), or null.</li>
-<li><code>addHandlePoint</code> (line 297): tie a persistent point number to a layer handle.</li>
-<li><code>deletePoint</code> (line 315): Removes the point.</li>
-<li><code>magicDivisions</code> (line 354): the object's divisions setting, or 1 for none.</li>
-<li><code>syncMagicPoints</code> (line 363): makes the layer's magic points match its divisions setting.</li>
-<li><code>syncBoxMagic</code> (line 391): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).</li>
-<li><code>magicSpot</code> (line 412): where a magic point is now, in canvas space, or null if its side is gone.</li>
-<li><code>refreshPoints</code> (line 421): recompute anchored point positions after a layer or transform changes.</li>
-<li><code>lostWeldSentence</code> (line 523): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</li>
-<li><code>drawFigurePoints</code> (line 548): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).</li>
+<li><code>armsOf</code> (line 122): -- infrastructure of one layer ([] if none) Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two co...</li>
+<li><code>armPoint</code> (line 137): The point at fraction t along an arm, in canvas space.</li>
+<li><code>nearestOnArm</code> (line 171): -- the point of an arm nearest to (x, y), anywhere along it, not only at its step points.</li>
+<li><code>layerTransform</code> (line 196): The transform of layer number i of the figure, or null.</li>
+<li><code>nailNumberOf</code> (line 211): the nail number of an anchored point on its arm (the nearest).</li>
+<li><code>fractionAfterStepsChange</code> (line 227): where an anchored point goes when its arm's Steps change (worklist 27), as a fraction of the arm, or null when it stays where it is.</li>
+<li><code>addAnchoredPoint</code> (line 251): keep an arm fraction so the point follows changes to the arm.</li>
+<li><code>addBoxPoint</code> (line 273): a point on a container's box (C-weld).</li>
+<li><code>addEndPoint</code> (line 283): a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38).</li>
+<li><code>wedgeEndAt</code> (line 292): end e of a wedge in figure coordinates (its transform applied), or null.</li>
+<li><code>addHandlePoint</code> (line 298): tie a persistent point number to a layer handle.</li>
+<li><code>deletePoint</code> (line 316): Removes the point.</li>
+<li><code>magicDivisions</code> (line 355): the object's divisions setting, or 1 for none.</li>
+<li><code>syncMagicPoints</code> (line 364): makes the layer's magic points match its divisions setting.</li>
+<li><code>syncBoxMagic</code> (line 392): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).</li>
+<li><code>magicSpot</code> (line 413): where a magic point is now, in canvas space, or null if its side is gone.</li>
+<li><code>refreshPoints</code> (line 422): recompute anchored point positions after a layer or transform changes.</li>
+<li><code>lostWeldSentence</code> (line 524): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</li>
+<li><code>drawFigurePoints</code> (line 549): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).</li>
 </ul>
 <h2>ui/figures/figurePrepare.js</h2>
 <ul>
@@ -1337,10 +1345,10 @@
 </ul>
 <h2>ui/figures/figureWeldMarks.js</h2>
 <ul>
-<li><code>drawWeldMarks</code> (line 57): pen is the 2D context to draw on (the main canvas by default); near, { x, y, r }, limits the discs to those within r of the spot: drawCentroid redraws the on...</li>
-<li><code>drawWeldRing</code> (line 124): the dashed ring round the handle a dragged handle would weld to if it were released now (tabState.weldRing, { x, y }, or null when it would weld to nothing).</li>
-<li><code>showPlus</code> (line 144): / clearPlus() The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.</li>
-<li><code>clearPlus</code> (line 164): clear the temporary weld indicator from the nodes overlay.</li>
+<li><code>drawWeldMarks</code> (line 58): pen is the 2D context to draw on (the main canvas by default); near, { x, y, r }, limits the discs to those within r of the spot: drawCentroid redraws the on...</li>
+<li><code>drawWeldRing</code> (line 125): the dashed ring round the handle a dragged handle would weld to if it were released now (tabState.weldRing, { x, y }, or null when it would weld to nothing).</li>
+<li><code>showPlus</code> (line 145): / clearPlus() The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.</li>
+<li><code>clearPlus</code> (line 165): clear the temporary weld indicator from the nodes overlay.</li>
 </ul>
 <h2>ui/figures/figureWeldModel.js</h2>
 <ul>
@@ -1407,6 +1415,13 @@
 <li><code>trialState</code> (line 977): / restoreTrial(tabState, state): copy and put back what a move can change.</li>
 <li><code>restoreTrial</code> (line 988): puts the figure back as trialState took it, before the next way of joining is tried.</li>
 <li><code>moveDiscOnto</code> (line 1013): a right-click join moves the joining point onto the spot (x, y).</li>
+</ul>
+<h2>ui/figures/figureWeldNames.js</h2>
+<ul>
+<li><code>layerWords</code> (line 29): "Layer 2 · Regular Polygon".</li>
+<li><code>pointWords</code> (line 35): one point in words: its layer, then "nail 7 of line 1" or "handle 3".</li>
+<li><code>weldWords</code> (line 49): all the points of a weld, as pointWords gives them, joined with " with ".</li>
+<li><code>weldStateWords</code> (line 60): "met" when the weld's points coincide (to the solver's tolerance), else "broken".</li>
 </ul>
 <h2>ui/figures/figureWelds.js</h2>
 <ul>
@@ -1704,18 +1719,19 @@
 </ul>
 <h2>ui/interactor.js</h2>
 <ul>
-<li><code>armInteractor</code> (line 44): DRAW SIDE: Coordination Logic</li>
-<li><code>refreshInteractor</code> (line 130): Redraws the handles of the armed object.</li>
-<li><code>pressInteractor</code> (line 136): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.</li>
-<li><code>clearInteractorSelection</code> (line 142): Figures (Phase A4): forget the selected handle.</li>
-<li><code>disarmInteractor</code> (line 147): stops the armed interactor: removes its listeners and clears and hides the interaction canvas, so no ghost dots stay.</li>
-<li><code>activatePointPicker</code> (line 170): CORE PICKER LOGIC</li>
-<li><code>getCanvasCoords</code> (line 195): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).</li>
-<li><code>toCanvas</code> (line 208): Handles live in object space.</li>
-<li><code>toObject</code> (line 213): canvas coordinates as the armed object's own coordinates (back through its layer transform).</li>
-<li><code>moveHandle</code> (line 223): The one place a handle is moved, by drag or by arrow key.</li>
-<li><code>render</code> (line 237): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.</li>
-<li><code>pressAt</code> (line 280): A press at a canvas point: grab the handle there, or clear the selection.</li>
+<li><code>armInteractor</code> (line 46): DRAW SIDE: Coordination Logic</li>
+<li><code>refreshInteractor</code> (line 132): Redraws the handles of the armed object.</li>
+<li><code>pressInteractor</code> (line 138): Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.</li>
+<li><code>selectedHandle</code> (line 144): the armed object's selected handle as { index, x, y } (canvas pixels), or null.</li>
+<li><code>clearInteractorSelection</code> (line 149): Figures (Phase A4): forget the selected handle.</li>
+<li><code>disarmInteractor</code> (line 154): stops the armed interactor: removes its listeners and clears and hides the interaction canvas, so no ghost dots stay.</li>
+<li><code>activatePointPicker</code> (line 177): CORE PICKER LOGIC</li>
+<li><code>getCanvasCoords</code> (line 202): where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).</li>
+<li><code>toCanvas</code> (line 215): Handles live in object space.</li>
+<li><code>toObject</code> (line 220): canvas coordinates as the armed object's own coordinates (back through its layer transform).</li>
+<li><code>moveHandle</code> (line 230): The one place a handle is moved, by drag or by arrow key.</li>
+<li><code>render</code> (line 244): CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.</li>
+<li><code>pressAt</code> (line 299): A press at a canvas point: grab the handle there, or clear the selection.</li>
 </ul>
 <h2>ui/logRetention.js</h2>
 <ul>
@@ -1847,6 +1863,15 @@
 <li><code>setCurrentCategory</code> (line 46): Setters</li>
 <li><code>setCurrentIndex</code> (line 51): records the position of the pattern shown.</li>
 <li><code>resetPatternsState</code> (line 59): Reset (used by init)</li>
+</ul>
+<h2>ui/placeMode.js</h2>
+<ul>
+<li><code>selectedSpot</code> (line 36): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
+<li><code>stripText</code> (line 60): the readout for the strip.</li>
+<li><code>showStrip</code> (line 78): puts the readout in the strip, and keeps doing so on each animation frame while the mode is on.</li>
+<li><code>redrawMarkers</code> (line 89): draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</li>
+<li><code>showPlaceParts</code> (line 97): the mode's buttons and strip as the state says (Place when off; Done and the strip when on).</li>
+<li><code>installPlaceMode</code> (line 110): wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</li>
 </ul>
 <h2>ui/rebuildSync.js</h2>
 <ul>

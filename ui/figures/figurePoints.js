@@ -95,6 +95,7 @@ import { applyTransform } from "/draw/drawTransform.js";
 import { boxPointAt, BOX_POINTS } from "./figureContainers.js";
 import { removeFromWeld, weldOf } from "./figureWeldModel.js";
 import { setting } from "/ui/settings.js";
+import { markScale } from "/ui/canvasView.js";
 import { uiState } from "/ui/uiState.js";
 import { layerLabel, layerName } from "./figureModel.js";
 import { showNotice } from "/ui/notice.js";
@@ -560,7 +561,7 @@ export function drawFigurePoints(tabState, { showAll = false, dimming = false } 
     ctx.globalAlpha = (dimming && p.layer !== figure.activeLayer) ? GREEN_DIM_ALPHA() : 1;
 
     ctx.beginPath();
-    ctx.arc(p.x, p.y, GREEN_RADIUS, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, GREEN_RADIUS * markScale(), 0, Math.PI * 2);
     ctx.fillStyle   = GREEN_COLOR;
     ctx.fill();
     ctx.lineWidth   = 1.5;
@@ -569,7 +570,7 @@ export function drawFigurePoints(tabState, { showAll = false, dimming = false } 
 
     if (p.n === tabState.selectedPoint) {
       ctx.beginPath();
-      ctx.arc(p.x, p.y, GREEN_RADIUS + SELECT_GAP, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, (GREEN_RADIUS + SELECT_GAP) * markScale(), 0, Math.PI * 2);
       ctx.lineWidth   = 1.5;
       ctx.strokeStyle = "black";
       ctx.stroke();

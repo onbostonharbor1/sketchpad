@@ -36,13 +36,14 @@
 import { canvasLayerManager } from "/ui/canvasLayerManager.js";
 import { weldPlace, weldIsMet } from "./figureWeldModel.js";
 import { setting } from "/ui/settings.js";
+import { markScale } from "/ui/canvasView.js";
 
-export const WELD_DISC_RADIUS = () => setting("weldDiscSize");  // Utilities > Settings (S11); default 9
+export const WELD_DISC_RADIUS = () => setting("weldDiscSize") * markScale();  // Utilities > Settings (S11); default 9
 const WELD_COLOR   = "#333333";
 const UNMET_COLOR  = "#d00000";
 const SELECT_GAP   = 4;     // the selected weld's black ring, outside the disc
 const RING_GAP     = 5;     // the weld ring during a drag, outside a disc's size
-const PLUS_HALO    = () => setting("plusSize") + 1;    // the small plus: its white backing (8 until S36, 6 December)  // Utilities > Settings (S11); default 11
+const PLUS_HALO    = () => (setting("plusSize") + 1) * markScale();    // the small plus: its white backing (8 until S36, 6 December)  // Utilities > Settings (S11); default 11
 const PLUS_ARM     = () => setting("plusSize");    // and its arms (7 until S36), the size the old weld mark was  // Utilities > Settings (S11); default 10
 
 

@@ -60,7 +60,9 @@ export const uiState = window.uiState ?? {
     views: {},             // { <view key>: { zoom, x, y } }: the main tab, or "figures/<figure tab id>"
     drag: null,            // the pan in progress: { startX, startY, fromX, fromY }, or null
     spaceHeld: false,      // true while the space bar is down over the canvas
-    pointerOver: false     // true while the pointer is over the canvas
+    pointerOver: false,    // true while the pointer is over the canvas
+    selectedHandle: null,  // the armed object's selected handle, { index, x, y } in canvas pixels, or null (written by ui/interactor.js for Place mode's readout)
+    place: null            // Place mode (ui/placeMode.js): null, or { key: the view it is on, saved: { zoom, x, y } to go back to, fitted: the fitted scale, watching: true once the readout's refresh loop runs }
   }, // end canvasView
 
   /* =========================================================
