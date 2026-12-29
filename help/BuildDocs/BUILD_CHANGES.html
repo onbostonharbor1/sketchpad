@@ -9,6 +9,10 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>29 December 2026 · v1.1 · Build 654</h2>
+<ul>
+<li>newGUI: the Figures Commands panel is grouped under three headings, <strong>Figure</strong> (Save, Save As, Duplicate, Insert Figure), <strong>Library</strong> (Save as template, Categories) and <strong>Welds</strong> (Chain Steps, Show welds, Check matches), with Editing and Archive or Delete after. The command search (Ctrl+K) now also finds these commands on a figure, with the group as the path (for example "Show welds  Welds"), through <code>uiState.extraCommands</code>. No "More" menu yet: it needs the list of commands you do not use.</li>
+</ul>
 <h2>29 December 2026 · v1.1 · Build 653</h2>
 <ul>
 <li>newGUI: the <strong>Inspector</strong>, a pane at the right of the canvas on a figure (<code>ui/inspector.js</code>). <strong>Selected</strong> says what is selected (handle, green point or weld), its layer and place, its position to 0.01 px, and the weld there and whether it is met; it is always on now, not only in Place mode (which adds the zoom). A <strong>Delete</strong> button, live when a green point or weld is selected, does what the Delete key does. <strong>Welds</strong> holds the list of the figure's welds that was a floating panel: Show or Hide beside the heading, or Figures Commands > Show welds. Place mode's strip and the floating weld panel are gone as separate things; the code that worked out the selection moved from <code>placeMode.js</code> to <code>inspector.js</code>. The Build 644 stage now expects the readout to stay after Done.</li>

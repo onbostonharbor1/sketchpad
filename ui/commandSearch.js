@@ -4,7 +4,9 @@
    Two keyboard aids (newGUI branch, 28 December 2026):
      Ctrl+K   Command search: type a few letters, run any command of the
               tab on show by name. The commands are the items of the
-              caption's "..." menu, collected without showing the menu
+              caption's "..." menu, collected without showing the menu,
+              and any the tab adds in uiState.extraCommands (a figure's
+              Commands panel)
               (uiState.menuCapture, ui/menuManager.js), so a command
               added to the menu is found at once.
      ?        Gesture card: the mouse and key rules of the tab on show.
@@ -55,11 +57,12 @@ function typingInField(target) {
 /* collectCommands: the tab's caption-menu items, gathered while menuManager is told to keep them. */
 async function collectCommands() {
   const open = uiState.captionMenu;
-  if (typeof open !== "function") return [];
+  if (typeof open !== "function") return typeof uiState.extraCommands === "function" ? uiState.extraCommands() : [];
   uiState.menuCapture = [];
   try {
     await open();
-    return flattenMenuItems(uiState.menuCapture);
+    const fromMenu = flattenMenuItems(uiState.menuCapture);
+    return fromMenu.concat(typeof uiState.extraCommands === "function" ? uiState.extraCommands() : []);
   } finally {
     uiState.menuCapture = null;
   }

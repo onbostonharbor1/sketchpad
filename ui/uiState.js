@@ -61,6 +61,8 @@ export const uiState = window.uiState ?? {
   // collected (ui/commandSearch.js; null otherwise).
   captionMenu: null,
   menuCapture: null,
+  // Commands that are not in the caption menu, for the command search: null, or a function giving [{ label, path, onClick, disabled }] (a figure's Commands panel, ui/figures/figuresCommands.js).
+  extraCommands: null,
 
   // Command search and the gesture card (28 December 2026, branch newGUI).
   commandSearch: { wired: false, commands: [], shown: [], chosen: 0 },

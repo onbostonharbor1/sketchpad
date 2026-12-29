@@ -121,20 +121,21 @@ function figuresPanelHtml() {
   const hasFigure = !!(ts0 && ts0.figure);
   const saved = isSavedFigure(ts0);
   const editingTemplate = libraryOf(ts0) === "templates";   // 22 December: Save and Save As say so while a template is open
+  const heading = (words) => `<div class="cmdHeading">${words}</div>`;
   const button = (id, label, disabled, tip) =>
     `<div class="cmdButtonRow"><button id="${id}" class="cmdButton" type="button"${disabled ? " disabled" : ""} title="${tip}">${label}</button></div>`;
-  return button("figSave", editingTemplate ? "Save template" : "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
+  return heading("Figure") +
+    button("figSave", editingTemplate ? "Save template" : "Save", !hasFigure, "Saves the figure. The first time it asks for a category and a name.") +
     button("figSaveAs", editingTemplate ? "Save template as" : "Save As...", !hasFigure, "Saves the figure under a category and name you choose.") +
     button("figCopy", "Duplicate Figure", !hasFigure, hasFigure ? "Opens a copy of this figure in a new, unsaved subtab named Untitled. The original is untouched." : "No figure is open to copy.") +
     button("figInsertFigure", "Insert Figure...", !hasFigure, "Places a saved figure in this figure as one container. Pick its category, then the figure.") +
-    '<div class="buttonSeparator"></div>' +
+    heading("Library") +
     button("figSaveTemplate", "Save as template...", !hasFigure, "Saves this figure into the template catalog (Utilities > Templates).") +
     categoriesButtonHtml(ts0) +
-    '<div class="buttonSeparator"></div>' +
+    heading("Welds") +
     chainStepsHtml(ts0) +
     button("figShowWelds", "Show welds", !hasFigure, "Opens a list of this figure's welds beside the canvas: the points each joins, whether it is met, and how it was made. A click on a row selects the weld; Delete removes it.") +
     button("figCheckMatches", "Check matches", !hasFigure, "Looks at every line welded at both ends to another layer's line and names those whose nails do not land on the other line's nails.") +
-    '<div class="buttonSeparator"></div>' +
     editingSettingsHtml() +
     '<div class="buttonSeparator"></div>' +
     button("figArchive", "Archive or Delete", !saved, "Asks whether to move the saved file to the archive folder or delete it, then closes the figure's tab. Edits since the last save are lost.");
@@ -333,7 +334,7 @@ export function setFiguresCaption(title = "Figures", withMenu = false, titleNote
 
   setCommandsButtonLabel("Figures Commands");
 
-  setCaptionBar({
+  const caption = {
     targetId: "caption",
     title,
     titleNote,
@@ -344,9 +345,32 @@ export function setFiguresCaption(title = "Figures", withMenu = false, titleNote
       const items = await getFiguresCaptionMenuItems(title);
       menuManager.open(items, anchor);
     } : null
-  });
+  };
+  setCaptionBar(caption);
+  uiState.extraCommands = withMenu ? figureCommandList : null;     // the Commands panel's buttons, for the command search
 
 } // end setFiguresCaption
+
+
+/* figureCommandList: the Commands panel's commands of the open figure, for the command search (ui/commandSearch.js):
+   the same actions as the buttons, with the heading the panel gives them as the path. */
+function figureCommandList() {
+  const tabId = () => uiState.figures.activeSubtab;
+  const ts0 = uiState.figures.tabs[tabId()];
+  const hasFigure = !!(ts0 && ts0.figure);
+  const saved = isSavedFigure(ts0);
+  const command = (path, label, disabled, onClick) => ({ path, label, disabled, onClick });
+  return [
+    command("Figure", "Save", !hasFigure, () => saveFigureTab(tabId())),
+    command("Figure", "Save As...", !hasFigure, () => saveFigureAs(tabId())),
+    command("Figure", "Duplicate Figure", !hasFigure, () => copyFigureTab(tabId())),
+    command("Figure", "Insert Figure...", !hasFigure, () => openInsertFigure(tabId())),
+    command("Library", "Save as template...", !hasFigure, () => saveAsTemplate(tabId())),
+    command("Welds", "Show welds", !hasFigure, () => toggleWeldPanel()),
+    command("Welds", "Check matches", !hasFigure, () => checkMatches(tabId())),
+    command("", "Archive or Delete", !saved, () => archiveFigureTab(tabId()))
+  ];
+} // end figureCommandList
 
 
 /* ============================================================

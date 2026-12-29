@@ -167,6 +167,7 @@ export function setCaptionBar(config) {
   bMenu.title = "Menu";
   btnRow.appendChild(bMenu);
 
+  uiState.extraCommands = null;      // a tab that has commands beyond the menu sets them again after this call
   uiState.captionMenu = typeof onMenu === "function" ? () => onMenu(bMenu, null) : null;
   if (typeof onMenu === "function") {
     bMenu.onclick = (ev) => onMenu(bMenu, ev);

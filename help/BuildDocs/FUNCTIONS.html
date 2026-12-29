@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1481 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1482 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -168,7 +168,7 @@
 <tr><td><code>carry</code></td><td>ui/figures/figureDragInsert.js:73</td><td>moves the object to the mouse, then onto the nearest target in reach.</td></tr>
 <tr><td><code>carryFrameFollowers</code></td><td>ui/figures/figureWeldMove.js:685</td><td>when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...</td></tr>
 <tr><td><code>carryRigidPartners</code></td><td>ui/figures/figureRigidCarry.js:94</td><td>see the header.</td></tr>
-<tr><td><code>categoriesButtonHtml</code></td><td>ui/figures/figuresCommands.js:150</td><td>the button that takes a figure out of Categories or puts it back (worklist 98).</td></tr>
+<tr><td><code>categoriesButtonHtml</code></td><td>ui/figures/figuresCommands.js:151</td><td>the button that takes a figure out of Categories or puts it back (worklist 98).</td></tr>
 <tr><td><code>categoriesOf</code></td><td>node/libraryIndex.mjs:71</td><td>the category folders of a library, in order.</td></tr>
 <tr><td><code>cells</code></td><td>draw/cells.js:268</td><td>the cells of one closed curve (see the header).</td></tr>
 <tr><td><code>centreOf</code></td><td>draw/centre.js:22</td><td>find the object's centre using its registry parameter convention.</td></tr>
@@ -179,7 +179,7 @@
 <tr><td><code>chainAfterWeld</code></td><td>ui/figures/figureChain.js:159</td><td>a weld was just made (the weld of the selected point).</td></tr>
 <tr><td><code>chainedLayers</code></td><td>ui/figures/figureChain.js:56</td><td>the layer numbers of the stitch layers connected to layer start through figure.welds, start first.</td></tr>
 <tr><td><code>chainStepsChange</code></td><td>ui/figures/figureChain.js:93</td><td>lays Steps value on every layer connected to start (start included), clamped to the narrowest range of the layers it reaches.</td></tr>
-<tr><td><code>chainStepsHtml</code></td><td>ui/figures/figuresCommands.js:267</td><td>the Chain Steps tick box (item 148, 26 December).</td></tr>
+<tr><td><code>chainStepsHtml</code></td><td>ui/figures/figuresCommands.js:268</td><td>the Chain Steps tick box (item 148, 26 December).</td></tr>
 <tr><td><code>change</code></td><td>ui/figures/figureSweep.js:28</td><td>gives the layer the slider values in set, and lets the welds follow.</td></tr>
 <tr><td><code>changeLine</code></td><td>draw/drawRegular.js:120</td><td>an arm with points removed: truncate drops points from the start, shorten from the end, always leaving at least two.</td></tr>
 <tr><td><code>changeSetting</code></td><td>ui/settings.js:241</td><td>one setting set, the file written, applied at once.</td></tr>
@@ -238,7 +238,7 @@
 <tr><td><code>clusterCrossings</code></td><td>draw/cells.js:96</td><td>the crossings that lie within distance of each other, gathered into one place each: a list of { x, y, places: [places along the curve, one for each pass] }, ...</td></tr>
 <tr><td><code>collect</code></td><td>ui/figures/figureImage.js:300</td><td>a nested template uses the same composed canvas coordinates as the nails.</td></tr>
 <tr><td><code>collectArms</code></td><td>draw/infrastructure.js:100</td><td>runs drawIt() with nothing drawn and returns the arms its builders recorded.</td></tr>
-<tr><td><code>collectCommands</code></td><td>ui/commandSearch.js:56</td><td>the tab's caption-menu items, gathered while menuManager is told to keep them.</td></tr>
+<tr><td><code>collectCommands</code></td><td>ui/commandSearch.js:58</td><td>the tab's caption-menu items, gathered while menuManager is told to keep them.</td></tr>
 <tr><td><code>collectRegistryEntries</code></td><td>ui/draw/drawCategories.js:50</td><td>every registry object that is not a template or an artifact (Phase A1), as { key, name, category, entry }.</td></tr>
 <tr><td><code>colourNameToHex</code></td><td>draw/color.js:75</td><td>a CSS colour name ("aliceblue") as its hex code, or false if the name is not known.</td></tr>
 <tr><td><code>commitArmedStep</code></td><td>ui/undo.js:155</td><td>a control has redrawn; if the state really changed since armStep, the armed copy becomes a step.</td></tr>
@@ -418,10 +418,10 @@
 <tr><td><code>editArtifact</code></td><td>ui/utilities/utilitiesArtifacts.js:127</td><td>opens a built-in artifact in Figures as a new figure holding it as its layer (Barry, 9 and 12 December: built-ins are editable like the catalog ones).</td></tr>
 <tr><td><code>editCatalogTemplate</code></td><td>ui/utilities/utilitiesArtifacts.js:173</td><td>opens the template for editing in a subtab of Utilities, with the editing of a Figures tab (Build 528, item 43; the editor host is figureHost.js), and a note...</td></tr>
 <tr><td><code>editDrawObjectManifest</code></td><td>ui/draw/drawCommands.js:122</td><td>Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.</td></tr>
-<tr><td><code>editFigureManifest</code></td><td>ui/figures/figuresCommands.js:226</td><td>Edit Manifest for a saved figure.</td></tr>
+<tr><td><code>editFigureManifest</code></td><td>ui/figures/figuresCommands.js:227</td><td>Edit Manifest for a saved figure.</td></tr>
 <tr><td><code>editGalleryManifestItem</code></td><td>ui/gallery/galleryActions.js:28</td><td>opens Edit Manifest for the item shown (title, status).</td></tr>
 <tr><td><code>editHomeManifestItem</code></td><td>ui/home/homeActions.js:20</td><td>opens Edit Manifest for the item shown (title, status).</td></tr>
-<tr><td><code>editingSettingsHtml</code></td><td>ui/figures/figuresCommands.js:279</td><td>the Editing section of the Commands panel, filled with the current values.</td></tr>
+<tr><td><code>editingSettingsHtml</code></td><td>ui/figures/figuresCommands.js:280</td><td>the Editing section of the Commands panel, filled with the current values.</td></tr>
 <tr><td><code>editManifestEntry</code></td><td>node/manifestRequests.mjs:41</td><td>Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",</td></tr>
 <tr><td><code>editManifestEntryInSingleFile</code></td><td>node/manifestRequests.mjs:196</td><td>Updates exactly one manifest file in place (array of entries).</td></tr>
 <tr><td><code>editNote</code></td><td>ui/home/homeNotes.js:124</td><td>opens the note in the help editor; closing the overlay shows the tab again with the saved note.</td></tr>
@@ -469,6 +469,7 @@
 <tr><td><code>extractHeaderNotes</code></td><td>ui/notes.js:20</td><td>the header comment at the top of a file's text, for the Notes popup.</td></tr>
 <tr><td><code>fetchJson</code></td><td>ui/thumbnailMaker.js:144</td><td>a JSON file's contents, or null if it cannot be read.</td></tr>
 <tr><td><code>figureBook</code></td><td>ui/figures/figureUndo.js:83</td><td>the figure subtab's book for ui/undo.js (see its header): the stacks live in the subtab's state, a copy is the whole figure, and putting one back rebuilds th...</td></tr>
+<tr><td><code>figureCommandList</code></td><td>ui/figures/figuresCommands.js:357</td><td>the Commands panel's commands of the open figure, for the command search (ui/commandSearch.js): the same actions as the buttons, with the heading the panel g...</td></tr>
 <tr><td><code>figureKey</code></td><td>ui/figures/figureMagic.js:127</td><td>A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose...</td></tr>
 <tr><td><code>figureShowing</code></td><td>ui/notice.js:30</td><td>true when Figures is the tab and a figure (not Categories) is showing.</td></tr>
 <tr><td><code>figuresPanelHtml</code></td><td>ui/figures/figuresCommands.js:119</td><td>the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</td></tr>
@@ -531,7 +532,7 @@
 <tr><td><code>getCurrentList</code></td><td>ui/gallery/galleryState.js:50</td><td>the list being stepped through with Prev and Next.</td></tr>
 <tr><td><code>getCurrentList</code></td><td>ui/utilities/utilitiesState.js:42</td><td>the list being stepped through.</td></tr>
 <tr><td><code>getDrawCaptionMenuItems</code></td><td>ui/draw/drawCommands.js:195</td><td>Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }</td></tr>
-<tr><td><code>getFiguresCaptionMenuItems</code></td><td>ui/figures/figuresCommands.js:360</td><td>Returns the menu as an array of items.</td></tr>
+<tr><td><code>getFiguresCaptionMenuItems</code></td><td>ui/figures/figuresCommands.js:384</td><td>Returns the menu as an array of items.</td></tr>
 <tr><td><code>getFiguresRegistry</code></td><td>ui/figures/figuresState.js:45</td><td>Getters</td></tr>
 <tr><td><code>getGalleryCache</code></td><td>ui/gallery/gallery.js:92</td><td>the three Gallery areas' lists, each as { category: [entries] }.</td></tr>
 <tr><td><code>getGalleryCache</code></td><td>ui/gallery/galleryState.js:44</td><td>Getters</td></tr>
@@ -627,7 +628,7 @@
 <tr><td><code>insideBox</code></td><td>ui/figures/figurePointer.js:539</td><td>true when point p is inside the four-cornered box (corners in order round it).</td></tr>
 <tr><td><code>insidePoint</code></td><td>draw/cells.js:235</td><td>a point inside a polygon (a list of points): the middle of the first stretch of a horizontal line through it that lies inside.</td></tr>
 <tr><td><code>installCanvasView</code></td><td>ui/canvasView.js:292</td><td>wires the zoom buttons, the wheel and space-drag panning, once at start-up.</td></tr>
-<tr><td><code>installCommandSearch</code></td><td>ui/commandSearch.js:142</td><td>wires Ctrl+K, ?, the typing in the search box and the card's Close.</td></tr>
+<tr><td><code>installCommandSearch</code></td><td>ui/commandSearch.js:145</td><td>wires Ctrl+K, ?, the typing in the search box and the card's Close.</td></tr>
 <tr><td><code>installControlResize</code></td><td>ui/controlResize.js:52</td><td>reads the kept width and wires the strip's drag and double-click.</td></tr>
 <tr><td><code>installInspector</code></td><td>ui/inspector.js:101</td><td>wires the buttons and starts the refresh loop.</td></tr>
 <tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:47</td><td>wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</td></tr>
@@ -859,14 +860,14 @@
 <tr><td><code>onUtilityItemClick</code></td><td>ui/utilities/utilitiesDisplay.js:88</td><td>runs the utility clicked in a categories frame.</td></tr>
 <tr><td><code>open</code></td><td>ui/menuManager.js:122</td><td>shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes the menu.</td></tr>
 <tr><td><code>openAnimatePanel</code></td><td>ui/draw/drawAnimate.js:105</td><td>Opens Animate a setting for the open Draw object.</td></tr>
-<tr><td><code>openCommandSearch</code></td><td>ui/commandSearch.js:106</td><td>collects the tab's commands and shows the search box.</td></tr>
+<tr><td><code>openCommandSearch</code></td><td>ui/commandSearch.js:109</td><td>collects the tab's commands and shows the search box.</td></tr>
 <tr><td><code>openEditManifestDialog</code></td><td>ui/editManifestDialog.js:45</td><td>Opens the shared "Edit Manifest" dialog.</td></tr>
 <tr><td><code>openEditorOf</code></td><td>ui/figures/figuresSave.js:166</td><td>the id of an editor, other than exceptTabId, that has the file root/category/name open, or null.</td></tr>
 <tr><td><code>openErrorFor</code></td><td>ui/openErrors.js:74</td><td>the first open error naming the item, or null.</td></tr>
 <tr><td><code>openErrorItems</code></td><td>ui/openErrors.js:80</td><td>every item named by an open error, once each, in order.</td></tr>
 <tr><td><code>openErrors</code></td><td>ui/errorChecklist.js:80</td><td>the errors not yet ticked, as { key, line, count }.</td></tr>
 <tr><td><code>openFigureSweep</code></td><td>ui/figures/figureSweep.js:38</td><td>the Sweep panel for the chosen layer.</td></tr>
-<tr><td><code>openGestureCard</code></td><td>ui/commandSearch.js:120</td><td>shows the rules of the tab on show.</td></tr>
+<tr><td><code>openGestureCard</code></td><td>ui/commandSearch.js:123</td><td>shows the rules of the tab on show.</td></tr>
 <tr><td><code>openHelpEditor</code></td><td>ui/overlay.js:138</td><td>Open the help editor.</td></tr>
 <tr><td><code>openHelpEditorTinyMCE</code></td><td>ui/helpEditor.js:196</td><td>Reuses the SAME help overlay layer.</td></tr>
 <tr><td><code>openHelpHomeOverlay</code></td><td>ui/help.js:53</td><td>The one entry point for opening Help: - It opens the existing Help overlay layer.</td></tr>
@@ -1089,7 +1090,7 @@
 <tr><td><code>rulerLength</code></td><td>ui/figures/figureNailPreview.js:70</td><td>the ruler's length in whole inches: 24, or longer when the drawing is set wider.</td></tr>
 <tr><td><code>rulerText</code></td><td>ui/figures/figureTemplates.js:301</td><td>"Ruler: 300 px" for a ruler layer, else "".</td></tr>
 <tr><td><code>run</code></td><td>ui/scriptHistory.js:160</td><td>Runs the script at scriptPath, or text in its place; true if it ran.</td></tr>
-<tr><td><code>runChosen</code></td><td>ui/commandSearch.js:97</td><td>closes the search and runs command number i, unless it is greyed.</td></tr>
+<tr><td><code>runChosen</code></td><td>ui/commandSearch.js:100</td><td>closes the search and runs command number i, unless it is greyed.</td></tr>
 <tr><td><code>runDocumentTool</code></td><td>ui/figures/figuresCommands.js:76</td><td>one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</td></tr>
 <tr><td><code>runLengths</code></td><td>draw/shapers.js:87</td><td>{ upTo, total }: upTo[i] is the distance along the path from the first point to point i, total the whole length, 1 for a path of no length.</td></tr>
 <tr><td><code>runManifestMaintenance</code></td><td>node/maintain_manifests.mjs:43</td><td>Main entry point for the maintenance script.</td></tr>
@@ -1171,7 +1172,7 @@
 <tr><td><code>setExperiment</code></td><td>ui/draw/drawNotes.js:50</td><td>moves one object to Experiment, or back to Categories.</td></tr>
 <tr><td><code>setFigureCategories</code></td><td>node/figureFiles.mjs:127</td><td>whether a saved figure is listed in Categories (and so can be inserted) as well as in Catalog, where every figure is (worklist 98).</td></tr>
 <tr><td><code>setFiguresAction</code></td><td>ui/figures/figures.js:308</td><td>builds the tool row, the Show group and Create Figure under the Commands button.</td></tr>
-<tr><td><code>setFiguresCaption</code></td><td>ui/figures/figuresCommands.js:332</td><td>title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</td></tr>
+<tr><td><code>setFiguresCaption</code></td><td>ui/figures/figuresCommands.js:333</td><td>title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</td></tr>
 <tr><td><code>setFiguresRegistry</code></td><td>ui/figures/figuresState.js:54</td><td>Setters</td></tr>
 <tr><td><code>setFiguresSketchpad</code></td><td>ui/figures/figures.js:376</td><td>Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</td></tr>
 <tr><td><code>setFiguresSubtabs</code></td><td>ui/figures/figuresNav.js:86</td><td>Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.</td></tr>
@@ -1228,7 +1229,7 @@
 <tr><td><code>showArtifactList</code></td><td>ui/utilities/utilitiesArtifacts.js:49</td><td>a card of the built-in artifacts, a picture each, and the catalog cards.</td></tr>
 <tr><td><code>showBar</code></td><td>ui/errorReport.js:171</td><td>fills the red bar with the errors seen so far, or hides it when there are none.</td></tr>
 <tr><td><code>showCatalogTemplate</code></td><td>ui/utilities/utilitiesArtifacts.js:142</td><td>One template of the catalog: its picture, and Edit and Archive or Delete.</td></tr>
-<tr><td><code>showCategoriesButton</code></td><td>ui/figures/figuresCommands.js:164</td><td>reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</td></tr>
+<tr><td><code>showCategoriesButton</code></td><td>ui/figures/figuresCommands.js:165</td><td>reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</td></tr>
 <tr><td><code>showCategoryList</code></td><td>ui/patterns/patternsNav.js:152</td><td>the Patterns categories view: a frame per category.</td></tr>
 <tr><td><code>showDiff</code></td><td>ui/scriptHistory.js:176</td><td>shows two texts line by line, removed lines in red and added lines in green.</td></tr>
 <tr><td><code>showEarlierProblems</code></td><td>ui/errorReport.js:121</td><td>Called once at start-up.</td></tr>
@@ -1246,7 +1247,7 @@
 <tr><td><code>showHomeResultsError</code></td><td>ui/home/homeResults.js:158</td><td>a message in the canvas area saying the item could not be shown.</td></tr>
 <tr><td><code>showIdeabookCategories</code></td><td>ui/gallery/galleryNav.js:196</td><td>the Ideabook view: a frame per category of pictures.</td></tr>
 <tr><td><code>showLine</code></td><td>ui/draw/drawStep.js:99</td><td>draw up to line k (1 is the first line) and update the readout.</td></tr>
-<tr><td><code>showList</code></td><td>ui/commandSearch.js:70</td><td>fills the list with the commands now matching the input.</td></tr>
+<tr><td><code>showList</code></td><td>ui/commandSearch.js:73</td><td>fills the list with the commands now matching the input.</td></tr>
 <tr><td><code>showMoved</code></td><td>ui/moveItem.js:41</td><td>shows the item in its new category.</td></tr>
 <tr><td><code>showNewCategory</code></td><td>ui/figures/figureSaveDialog.js:125</td><td>the new-category field and its label show only while New category...</td></tr>
 <tr><td><code>showNextGalleryItem</code></td><td>ui/gallery/galleryResults.js:186</td><td>shows the item after the current one (the last wraps to the first).</td></tr>
@@ -1379,7 +1380,7 @@
 <tr><td><code>turnBetween</code></td><td>draw/cells.js:143</td><td>the angle from direction one to direction two, in -pi up to pi.</td></tr>
 <tr><td><code>turnedAboutMiddle</code></td><td>draw/shapers.js:187</td><td>the points turned by deg degrees about their mean (a Line's ends about its middle).</td></tr>
 <tr><td><code>typingInAField</code></td><td>ui/canvasView.js:284</td><td>true when a key press belongs to a text field, so the space bar must type a space.</td></tr>
-<tr><td><code>typingInField</code></td><td>ui/commandSearch.js:49</td><td>true when the key belongs to a text field.</td></tr>
+<tr><td><code>typingInField</code></td><td>ui/commandSearch.js:51</td><td>true when the key belongs to a text field.</td></tr>
 <tr><td><code>undoFigure</code></td><td>ui/figures/figureUndo.js:170</td><td>/ redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.</td></tr>
 <tr><td><code>undoMenuItems</code></td><td>ui/undo.js:232</td><td>The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</td></tr>
 <tr><td><code>undoMoves</code></td><td>node/moveRequests.mjs:78</td><td>puts back the files already moved, last first.</td></tr>
@@ -1450,10 +1451,10 @@
 <tr><td><code>wireDialog</code></td><td>ui/figures/figureNailPreview.js:323</td><td>the dialog's buttons, width field and drag handle, wired once.</td></tr>
 <tr><td><code>wireDialog</code></td><td>ui/figures/figureSaveDialog.js:151</td><td>the list, the buttons and Escape, wired once.</td></tr>
 <tr><td><code>wireDrawCommandsButton</code></td><td>ui/draw/drawCommands.js:69</td><td>the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
-<tr><td><code>wireEditingSettings</code></td><td>ui/figures/figuresCommands.js:295</td><td>writes each Editing value through as it changes.</td></tr>
+<tr><td><code>wireEditingSettings</code></td><td>ui/figures/figuresCommands.js:296</td><td>writes each Editing value through as it changes.</td></tr>
 <tr><td><code>wireEditManifestHandlers</code></td><td>ui/editManifestDialog.js:195</td><td>wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</td></tr>
 <tr><td><code>wireFiguresCommandsButton</code></td><td>ui/figures/figuresCommands.js:100</td><td>The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</td></tr>
-<tr><td><code>wireFiguresPanelButtons</code></td><td>ui/figures/figuresCommands.js:197</td><td>Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</td></tr>
+<tr><td><code>wireFiguresPanelButtons</code></td><td>ui/figures/figuresCommands.js:198</td><td>Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</td></tr>
 <tr><td><code>wireGalleryCommandsButton</code></td><td>ui/gallery/galleryCommands.js:41</td><td>the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
 <tr><td><code>wireHomeCommandsButton</code></td><td>ui/home/homeCommands.js:44</td><td>the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
 <tr><td><code>wireInstance</code></td><td>ui/figures/figureLayers.js:307</td><td>Attaches the callbacks that interactor.js and the weld code use to one layer's live object.</td></tr>

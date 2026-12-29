@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 653. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 654. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -199,6 +199,10 @@
 <p><strong>Do:</strong> Open a figure with two layers. Click a handle, then a nail (green point). Weld two layers by right-click. Click the weld. Press Delete in the pane. Press Show beside Welds. Use Place and Done.</p>
 <p><strong>See:</strong> The pane shows only on a figure. Selected names what you clicked and its x, y. With a weld it names the weld and met or broken. Delete is grey until a green point or weld is selected, then removes it (undo restores). The welds list shows in the pane, and Show/Hide toggles it. In Place mode the zoom is added to the readout and goes after Done.</p>
 <p><strong>Code:</strong> ui/inspector.js, ui/placeMode.js, ui/figures/figureWeldPanel.js, index.html, css/wrapper.css, tests/stages/build644.mjs</p>
+<h3 id="W243">W243. Figures Commands headings, and the search finds them</h3>
+<p><strong>Do:</strong> On a figure open Figures Commands. Close it. Press Ctrl+K, type weld, press Enter.</p>
+<p><strong>See:</strong> The panel has the headings Figure, Library and Welds, with Show welds and Check matches under Welds. The search lists Show welds and Check matches, and Enter on Show welds opens the welds list in the Inspector.</p>
+<p><strong>Code:</strong> ui/figures/figuresCommands.js, ui/commandSearch.js, ui/caption.js, ui/uiState.js, css/wrapper.css</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

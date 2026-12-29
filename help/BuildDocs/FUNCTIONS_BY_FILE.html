@@ -655,13 +655,13 @@
 </ul>
 <h2>ui/commandSearch.js</h2>
 <ul>
-<li><code>typingInField</code> (line 49): true when the key belongs to a text field.</li>
-<li><code>collectCommands</code> (line 56): the tab's caption-menu items, gathered while menuManager is told to keep them.</li>
-<li><code>showList</code> (line 70): fills the list with the commands now matching the input.</li>
-<li><code>runChosen</code> (line 97): closes the search and runs command number i, unless it is greyed.</li>
-<li><code>openCommandSearch</code> (line 106): collects the tab's commands and shows the search box.</li>
-<li><code>openGestureCard</code> (line 120): shows the rules of the tab on show.</li>
-<li><code>installCommandSearch</code> (line 142): wires Ctrl+K, ?, the typing in the search box and the card's Close.</li>
+<li><code>typingInField</code> (line 51): true when the key belongs to a text field.</li>
+<li><code>collectCommands</code> (line 58): the tab's caption-menu items, gathered while menuManager is told to keep them.</li>
+<li><code>showList</code> (line 73): fills the list with the commands now matching the input.</li>
+<li><code>runChosen</code> (line 100): closes the search and runs command number i, unless it is greyed.</li>
+<li><code>openCommandSearch</code> (line 109): collects the tab's commands and shows the search box.</li>
+<li><code>openGestureCard</code> (line 123): shows the rules of the tab on show.</li>
+<li><code>installCommandSearch</code> (line 145): wires Ctrl+K, ?, the typing in the search box and the card's Close.</li>
 </ul>
 <h2>ui/commandsButton.js</h2>
 <ul>
@@ -1494,15 +1494,16 @@
 <li><code>runDocumentTool</code> (line 76): one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</li>
 <li><code>wireFiguresCommandsButton</code> (line 100): The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</li>
 <li><code>figuresPanelHtml</code> (line 119): the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</li>
-<li><code>categoriesButtonHtml</code> (line 150): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
-<li><code>showCategoriesButton</code> (line 164): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
-<li><code>wireFiguresPanelButtons</code> (line 197): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
-<li><code>editFigureManifest</code> (line 226): Edit Manifest for a saved figure.</li>
-<li><code>chainStepsHtml</code> (line 267): the Chain Steps tick box (item 148, 26 December).</li>
-<li><code>editingSettingsHtml</code> (line 279): the Editing section of the Commands panel, filled with the current values.</li>
-<li><code>wireEditingSettings</code> (line 295): writes each Editing value through as it changes.</li>
-<li><code>setFiguresCaption</code> (line 332): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
-<li><code>getFiguresCaptionMenuItems</code> (line 360): Returns the menu as an array of items.</li>
+<li><code>categoriesButtonHtml</code> (line 151): the button that takes a figure out of Categories or puts it back (worklist 98).</li>
+<li><code>showCategoriesButton</code> (line 165): reads whether the figure is in Categories and words the button to match: "Remove from Categories", or "Add to Categories" for a figure that is in Catalog only.</li>
+<li><code>wireFiguresPanelButtons</code> (line 198): Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</li>
+<li><code>editFigureManifest</code> (line 227): Edit Manifest for a saved figure.</li>
+<li><code>chainStepsHtml</code> (line 268): the Chain Steps tick box (item 148, 26 December).</li>
+<li><code>editingSettingsHtml</code> (line 280): the Editing section of the Commands panel, filled with the current values.</li>
+<li><code>wireEditingSettings</code> (line 296): writes each Editing value through as it changes.</li>
+<li><code>setFiguresCaption</code> (line 333): title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</li>
+<li><code>figureCommandList</code> (line 357): the Commands panel's commands of the open figure, for the command search (ui/commandSearch.js): the same actions as the buttons, with the heading the panel g...</li>
+<li><code>getFiguresCaptionMenuItems</code> (line 384): Returns the menu as an array of items.</li>
 </ul>
 <h2>ui/figures/figuresDisplay.js</h2>
 <ul>

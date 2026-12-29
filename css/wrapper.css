@@ -854,3 +854,6 @@ body {
   cursor: default;
 }
 #statusErrors.has-errors { background: #b3261e; border-color: #b3261e; color: #fff; cursor: pointer; }
+
+/* Group titles of the Figures Commands panel (ui/figures/figuresCommands.js) */
+.cmdHeading { margin: 10px 6px 2px; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #5a6570; }

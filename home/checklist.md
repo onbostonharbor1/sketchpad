@@ -52,6 +52,7 @@
 - [ ] **Magic points on Regular Polygon, Corner and Touch**: Magic points on the curve-stitch regular polygons: slider and points on every side (W240)
 - [ ] **Status line**: Status line under the canvas: hint, zoom and error count (newGUI) (W241)
 - [ ] **Inspector**: Inspector pane at the right of a figure: selection, Delete, welds list (newGUI) (W242)
+- [ ] **Figures Commands headings, and the search finds them**: Figures Commands panel grouped under Figure, Library, Welds; Ctrl+K finds its commands (newGUI) (W243)
 
 ## Changes to check: 25 December cleanup
 
