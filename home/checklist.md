@@ -43,6 +43,7 @@
 - [ ] **Match step points**: Right-click a layer's number, then Match step points on a line welded at both ends to one other line; Figures Commands > Check matches. (W231)
 - [ ] **Right-click weld that cannot be kept**: Right-click where two lines cross and an existing weld would be pulled apart: the weld is made and the broken one shows red. (W232)
 - [ ] **Figures category list from the folders**: A new figure in a new category shows in Figures > Categories. (W233)
+- [ ] **Refresh keeps the tab and subtab**: F5 returns to the same tab and subtab. (W234)
 
 ## Changes to check: 25 December cleanup
 

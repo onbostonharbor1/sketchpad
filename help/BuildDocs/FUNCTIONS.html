@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1428 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1431 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -825,7 +825,7 @@
 <tr><td><code>numbersToPoints</code></td><td>draw/drawUtilities.js:784</td><td>PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.</td></tr>
 <tr><td><code>objectCentre</code></td><td>ui/figures/figureSealedControls.js:60</td><td>the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).</td></tr>
 <tr><td><code>offsetParams</code></td><td>ui/figures/figureLayers.js:457</td><td>Shifts whatever positions a registry object keeps: its points, midpoint, center or start.</td></tr>
-<tr><td><code>onDomContentLoaded</code></td><td>ui/setUI.js:259</td><td>start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</td></tr>
+<tr><td><code>onDomContentLoaded</code></td><td>ui/setUI.js:286</td><td>start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</td></tr>
 <tr><td><code>onEscape</code></td><td>ui/offcanvas.js:90</td><td>Escape closes the side panel.</td></tr>
 <tr><td><code>onHelpTreeNodeSelected</code></td><td>ui/helpTree.js:302</td><td>jsTree selection handler.</td></tr>
 <tr><td><code>onNext</code></td><td>ui/patterns/patternsDisplay.js:170</td><td>shows the pattern after the current one (the last wraps to the first).</td></tr>
@@ -982,6 +982,7 @@
 <tr><td><code>rememberCopyStep</code></td><td>ui/undo.js:137</td><td>pushes a copy the caller took before trying an action that may be refused, so a refused action leaves no step.</td></tr>
 <tr><td><code>rememberForUndo</code></td><td>ui/figures/figureUndo.js:100</td><td>Call at the start of an action, before anything changes.</td></tr>
 <tr><td><code>rememberStep</code></td><td>ui/undo.js:122</td><td>Call at the start of an action, before anything changes.</td></tr>
+<tr><td><code>rememberView</code></td><td>ui/setUI.js:258</td><td>on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</td></tr>
 <tr><td><code>removeEditors</code></td><td>ui/helpEditor.js:157</td><td>takes every TinyMCE editor down, if any is up.</td></tr>
 <tr><td><code>removeFromWeld</code></td><td>ui/figures/figureWeldModel.js:113</td><td>Drops point n out of its weld group, dissolving the group if that leaves fewer than two members.</td></tr>
 <tr><td><code>removeMark</code></td><td>ui/figures/figureNailPreview.js:285</td><td>takes mark number i away (the list goes from the figure when it is empty).</td></tr>
@@ -1068,6 +1069,7 @@
 <tr><td><code>saveActiveSecondaryObject</code></td><td>ui/draw/drawActions.js:212</td><td>saves the open saved-settings object (a secondary) with its present settings.</td></tr>
 <tr><td><code>saveAsTemplate</code></td><td>ui/figures/figureTemplateCatalog.js:82</td><td>Asks for a category and a name, in the same two-line form as Save As (askSaveAs, figureSaveDialog.js; 21 December), and saves this figure into the catalog.</td></tr>
 <tr><td><code>savedFigureGroups</code></td><td>ui/figures/figureInsertFigure.js:64</td><td>the saved figures by category, from the figures manifests: [ { category, figures: [ { title, path, category } ] }, ...</td></tr>
+<tr><td><code>savedView</code></td><td>ui/setUI.js:268</td><td>{ tab, subtab } kept by rememberView, or null when there is none or it names no tab.</td></tr>
 <tr><td><code>saveFigure</code></td><td>node/figureFiles.mjs:65</td><td>writes figures/&lt;category&gt;/&lt;name&gt;.json atomically; refuses to overwrite unless asked (see the header).</td></tr>
 <tr><td><code>saveFigureAs</code></td><td>ui/figures/figuresSave.js:112</td><td>Asks for a category and a name (the Save As dialog), then saves.</td></tr>
 <tr><td><code>saveFigureTab</code></td><td>ui/figures/figuresSave.js:78</td><td>Save.</td></tr>
@@ -1223,6 +1225,7 @@
 <tr><td><code>showSelectedPattern</code></td><td>ui/patterns/patternsDisplay.js:76</td><td>runs one pattern of a category on the canvas and sets the caption.</td></tr>
 <tr><td><code>showSettingsPage</code></td><td>ui/utilities/utilitiesSettings.js:56</td><td>Builds the Settings page in #text.</td></tr>
 <tr><td><code>showSlideOnSlider</code></td><td>ui/figures/figureSlide.js:80</td><td>the Slide slider and its readout show value, after a drag of a ring changed it.</td></tr>
+<tr><td><code>showSubtab</code></td><td>ui/setUI.js:277</td><td>clicks the button of the saved subtab (found by its label) if the page has one.</td></tr>
 <tr><td><code>showTab</code></td><td>ui/controls/rendering/renderer.js:228</td><td>the panel of one tab is shown and its button marked; the others are hidden.</td></tr>
 <tr><td><code>showTickBox</code></td><td>ui/figures/figures.js:295</td><td>one labelled tick box of the Show group.</td></tr>
 <tr><td><code>showWeldNotice</code></td><td>ui/figures/figurePointer.js:135</td><td>A note in the caption bar (a weld made or refused, a move refused, what is selected).</td></tr>

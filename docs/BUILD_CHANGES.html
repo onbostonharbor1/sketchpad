@@ -8,6 +8,10 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>28 December 2026 · v1.1 · Build 643</h2>
+<ul>
+<li>Refreshing the browser (F5) now comes back to the tab and subtab you were on, not Home (<code>rememberView</code>, <code>savedView</code>, <code>showSubtab</code> in <code>ui/setUI.js</code>). The tab and subtab label are kept in sessionStorage when the page is left. What was open inside a tab (a figure, a Draw item, a script) is still not restored: that tab starts at its first view, as before. Checked in the app on Figures > Catalog, Gallery > Scripts and Patterns, Draw, Patterns and Utilities.</li>
+</ul>
 <h2>28 December 2026 · v1.1 · Build 642</h2>
 <ul>
 <li>Figures > Categories now lists the folders of figures/, from the Node service (<code>listLibrary</code>, <code>loadFiguresCategories</code> in <code>ui/figures/figuresDisplay.js</code>), as the other tabs have since 4 November. It had still read <code>figures/directoryRegistry.json</code> and then each category's manifest, so a category folder that was not in that file (ToBuild, with First Build in it) did not show. The registry file now only gives the order. Checked in the app: ToBuild appears next to aConstainer and CurveStitch. Why that category was not added to the registry file when it was made is not known: Save As does add it (<code>addCategory</code>, <code>node/figureFiles.mjs</code>).</li>

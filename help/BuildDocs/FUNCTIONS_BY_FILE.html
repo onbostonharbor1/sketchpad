@@ -1932,7 +1932,10 @@
 <li><code>activateWithReport</code> (line 192): switches to a tab through runSetUI, timed; a failure is reported with the stage that was running and thrown on.</li>
 <li><code>runSetUI</code> (line 206): the work of one tab switch, noting each stage so a failure can say where it stopped.</li>
 <li><code>handleTabChange</code> (line 243): --- Tab Handling Logic ---</li>
-<li><code>onDomContentLoaded</code> (line 259): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</li>
+<li><code>rememberView</code> (line 258): on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</li>
+<li><code>savedView</code> (line 268): { tab, subtab } kept by rememberView, or null when there is none or it names no tab.</li>
+<li><code>showSubtab</code> (line 277): clicks the button of the saved subtab (found by its label) if the page has one.</li>
+<li><code>onDomContentLoaded</code> (line 286): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</li>
 </ul>
 <h2>ui/settings.js</h2>
 <ul>

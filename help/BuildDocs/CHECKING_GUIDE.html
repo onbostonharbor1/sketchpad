@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 642. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 643. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -164,6 +164,10 @@
 <p><strong>Do:</strong> Pull, restart the Node service and reload. Open Figures > Categories. Save a figure into a new category with Save As and look again.</p>
 <p><strong>See:</strong> Every folder of figures/ that holds a figure is listed, including ToBuild, whether or not its name is in figures/directoryRegistry.json. The new category appears at once after Save As.</p>
 <p><strong>Code:</strong> <code>ui/figures/figuresDisplay.js</code></p>
+<h3 id="W234">W234. Refresh keeps the tab and subtab</h3>
+<p><strong>Do:</strong> Open Figures > Catalog, press F5. Then Gallery > Scripts, F5. Then open a figure and press F5.</p>
+<p><strong>See:</strong> The page comes back on Figures > Catalog, then Gallery > Scripts. With a figure open, it comes back on the Figures tab at Categories: the figure itself is not restored.</p>
+<p><strong>Code:</strong> <code>ui/setUI.js</code></p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

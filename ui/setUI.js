@@ -254,6 +254,33 @@ function handleTabChange(eventOrId) {
 } // end handleTabChange
 /* --------------------------- */
 
+/* rememberView: on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage. */
+function rememberView() {
+  try {
+    const tab = uiState.activeTab;
+    if (!tab || !TabRegistry[tab]) return;
+    const active = document.querySelector("#subtabs .nav-link.active");
+    sessionStorage.setItem("sketchpad.view", JSON.stringify({ tab, subtab: active ? active.textContent.trim() : null }));
+  } catch (err) { /* storage refused: the next start is Home, as before */ }
+} // end rememberView
+
+/* savedView: { tab, subtab } kept by rememberView, or null when there is none or it names no tab. */
+function savedView() {
+  try {
+    const view = JSON.parse(sessionStorage.getItem("sketchpad.view") || "null");
+    return view && TabRegistry[view.tab] && view.tab !== "home" ? view : null;
+  } catch (err) { return null; }
+} // end savedView
+
+/* showSubtab: clicks the button of the saved subtab (found by its label) if the page has one. A figure or Draw item's own
+   subtab is gone after a refresh, so those stay on the tab's first subtab. */
+function showSubtab(view) {
+  if (!view.subtab) return;
+  const buttons = [...document.querySelectorAll("#subtabs .nav-link")];
+  const button = buttons.find((b) => b.textContent.trim() === view.subtab);
+  if (button && !button.classList.contains("active")) button.click();
+} // end showSubtab
+
 /* onDomContentLoaded: start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the
    Home tab. */
 async function onDomContentLoaded() {
@@ -261,9 +288,9 @@ async function onDomContentLoaded() {
   initOverlay();
   initCanvasLayers();
 
-  // 1. Rehydrate all potential stateful tabs from sessionStorage.
-  // Tab state is not rehydrated from sessionStorage on refresh.
-  // All tabs start fresh (cold init) after a page reload.
+  // 1. Tab state (open figures, drawn items) is not rehydrated on refresh: every tab starts fresh. Only where
+  // Barry was is kept: the tab and, when its button is a fixed one, the subtab (28 December).
+  window.addEventListener("pagehide", rememberView);
 
   // 2. Define tabButtons (This was the missing line causing the error!)
   const tabButtons = document.querySelectorAll("#mainTabs .nav-link");
@@ -278,7 +305,13 @@ async function onDomContentLoaded() {
   // 4. Determine the landing tab. A failure here would otherwise leave a
   // blank page, so show the stage that failed (also logged by setUI).
   try {
-    await setUI(START);
+    const view = savedView();
+    if (view) {
+      await setUI(view.tab);
+      showSubtab(view);
+    } else {
+      await setUI(START);
+    }
   } catch (e) {
     const box = document.getElementById("text");
     if (box) {
