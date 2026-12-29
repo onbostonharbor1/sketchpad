@@ -8,6 +8,10 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>29 December 2026 · v1.1 · Build 652</h2>
+<ul>
+<li>newGUI: the <strong>status line</strong> under the canvas (<code>ui/statusLine.js</code>, three elements in index.html). Left, a hint for the tab and mode on show (Figures, Draw, Place mode, or the general one); middle, the canvas size as shown in per cent of its real size; right, a badge with the number of open errors, red when there are any. A click on the badge shows the red error bar. The red bar itself stays for now. The line follows four events: <code>tabchange</code> (setUI.js), <code>viewchange</code> (canvasView.js), <code>placechange</code> and <code>openerrorschange</code> (openErrors.js).</li>
+</ul>
 <h2>29 December 2026 · v1.1 · Build 651</h2>
 <ul>
 <li>Magic points on the curve-stitch regular polygons (Barry, 29 December). Regular Polygon, Regular Polygon Corner and Regular Polygon Touch now have a <strong>Magic points</strong> slider (1 to 5, as on Polygon and Rectangle): each side of the polygon gets that number minus one magic points, evenly along the side; the default 2 gives the midline point. They follow the polygon when radius, sides, rotation or scale change. Their corners are the polygon's nodes (<code>magicCorners</code> in <code>ui/figures/figurePoints.js</code>), since these objects have only the centre as a handle. A magic point on one of them is fixed: whatever is welded to it moves, and dragging a welded point does not move the polygon. Regular Polygon Touch with an odd number of sides still carries points on every side, including the one it does not stitch.</li>

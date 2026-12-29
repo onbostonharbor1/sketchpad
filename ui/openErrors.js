@@ -86,6 +86,7 @@ export function openErrorItems() {
 /* refreshBadges: marks every card on the page whose item has an open error
    (class has-badge; the error goes in its hover text). */
 export function refreshBadges() {
+  window.dispatchEvent(new Event("openerrorschange"));   // the status line shows the count (ui/statusLine.js)
   markHomeSubtabs();
   for (const card of document.querySelectorAll("[data-badge-key]")) {
     const error = openErrorFor(card.dataset.badgeKey);

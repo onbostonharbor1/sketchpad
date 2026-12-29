@@ -99,6 +99,7 @@ export function layoutCanvasView() {
   const scale = fittedScale(container, canvas) * view.zoom;
   stack.style.transformOrigin = "top left";
   stack.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + scale + ")";
+  window.dispatchEvent(new Event("viewchange"));    // the status line shows the zoom (ui/statusLine.js)
 } // end layoutCanvasView
 
 
@@ -121,6 +122,12 @@ function screenScale() {
   const shown = canvas.getBoundingClientRect().width / canvas.width;
   return shown > 0 ? shown : 1;
 } // end screenScale
+
+
+/* shownPercent: how big the canvas is shown, as a whole number of per cent of its real size (100 when it cannot be told). */
+export function shownPercent() {
+  return Math.round(screenScale() * 100);
+} // end shownPercent
 
 
 /* markScale: the factor for a marker's size in canvas pixels. 1 normally. In Place mode the markers keep the

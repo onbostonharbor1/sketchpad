@@ -38,6 +38,7 @@
    Exports:
      reportError(where, err, item) show and log one error (item: what it is about, for its badge)
      reportProblems(where, list)   the same for a list of problem texts (a check's findings)
+     showErrorBar()                show the red bar again (the status line's badge)
      showEarlierProblems()         at start-up: errors still open in the logs, and the last manifest check's problems
    ------------------------------------------------------------ */
 
@@ -160,6 +161,13 @@ function writeToLog(entry) {
 /* ------------------------------------------------------------
    The error bar
    ------------------------------------------------------------ */
+/* showErrorBar: shows the red bar of the errors seen so far (the status line's badge asks for it). */
+export function showErrorBar() {
+  showBar();
+} // end showErrorBar
+
+
+/* showBar: fills the red bar with the errors seen so far, or hides it when there are none. */
 function showBar() {
   const bar = document.getElementById("errorBar");
   if (!bar) return;

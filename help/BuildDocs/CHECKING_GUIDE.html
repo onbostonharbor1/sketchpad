@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 651. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 652. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -192,6 +192,10 @@
 <p><strong>Do:</strong> In Figures insert Regular Polygon (Curve Stitch). Tick Show > Points if needed. Look at the Magic points slider; change it from 1 to 5. Change Sides, Radius and Rotate. Repeat for Regular Polygon Corner and Touch. Right-click where a Line's end meets a magic point to weld it, then change Radius.</p>
 <p><strong>See:</strong> At 2 there is one point in the middle of each side, at 3 two per side, at 1 none. The points stay on the sides when the polygon changes. A welded Line end stays on its point. Dragging the welded end does not move the polygon.</p>
 <p><strong>Code:</strong> ui/figures/figurePoints.js, ui/figures/figureWeldMove.js, drawRegistry/curve_stitch/regularPolygon.js, regularPolygonCorner.js, regularPolygonTouch.js, tests/stages/build651.mjs</p>
+<h3 id="W241">W241. Status line</h3>
+<p><strong>Do:</strong> Switch between Home, Draw, Figures and a figure. Zoom with + and the wheel; use Place and Done. Look at the right-hand badge; if it shows errors, click it.</p>
+<p><strong>See:</strong> The hint changes with the tab and in Place mode; the zoom number changes with the zoom (blank on tabs without a canvas); the badge counts open errors and, when red, a click shows the error bar.</p>
+<p><strong>Code:</strong> ui/statusLine.js, ui/canvasView.js, ui/openErrors.js, ui/errorReport.js, ui/setUI.js, index.html</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

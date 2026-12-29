@@ -157,6 +157,7 @@ async function activateTab(tab) {
   uiState.activeTab = tabKey;
   setActiveTab(tabKey);
   applyVisibility();      // S13: the regions as the state says, after the tab rebuilt them
+  window.dispatchEvent(new Event("tabchange"));   // the status line (ui/statusLine.js)
   layoutCanvasView();     // the zoom and position this tab (or this figure) had (ui/canvasView.js)
 } // end activateTab
 

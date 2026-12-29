@@ -50,6 +50,7 @@
 - [ ] **Fast gate and pre-push hook**: npm run hooks:install once; then every git push runs the fast gate first (about 15 seconds). (W238)
 - [ ] **Command search and gesture card**: Command search (Ctrl+K) and the gesture card (?), on branch newGUI (W239)
 - [ ] **Magic points on Regular Polygon, Corner and Touch**: Magic points on the curve-stitch regular polygons: slider and points on every side (W240)
+- [ ] **Status line**: Status line under the canvas: hint, zoom and error count (newGUI) (W241)
 
 ## Changes to check: 25 December cleanup
 

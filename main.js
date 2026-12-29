@@ -112,6 +112,8 @@ import { installCanvasView } from "/ui/canvasView.js";
 installCanvasView();
 import { installPlaceMode } from "/ui/placeMode.js";
 installPlaceMode();
+import { installStatusLine } from "/ui/statusLine.js";
+installStatusLine();
 import { installCommandSearch } from "/ui/commandSearch.js";
 installCommandSearch();
 import { installWeldPanel } from "/ui/figures/figureWeldPanel.js";

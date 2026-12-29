@@ -613,20 +613,21 @@
 <li><code>fittedScale</code> (line 73): the scale at which the whole canvas fits in the space shown for it (never above 1).</li>
 <li><code>visibleHeight</code> (line 80): the height of the canvas area that is in the window.</li>
 <li><code>layoutCanvasView</code> (line 86): puts the current tab's zoom and position on the canvas stack.</li>
-<li><code>announcePlace</code> (line 106): tells the page that Place mode changed, or that the zoom changed while it is on.</li>
-<li><code>isPlacing</code> (line 112): true while Place mode is on.</li>
-<li><code>screenScale</code> (line 118): canvas pixels to screen pixels as the canvas is shown now (1 when it cannot be told).</li>
-<li><code>markScale</code> (line 128): the factor for a marker's size in canvas pixels.</li>
-<li><code>nudgeStep</code> (line 136): how far an arrow key moves a handle, in canvas pixels.</li>
-<li><code>enterPlace</code> (line 144): turns Place mode on.</li>
-<li><code>endPlace</code> (line 165): ends Place mode and puts the kept view back on the view it was kept for.</li>
-<li><code>leavePlace</code> (line 176): leaves Place mode: the view is as it was on entering.</li>
-<li><code>zoomAbout</code> (line 184): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.</li>
-<li><code>zoomAboutCentre</code> (line 214): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...</li>
-<li><code>drawnBox</code> (line 232): { left, top, right, bottom } of what is painted on the canvas, in canvas pixels, or null.</li>
-<li><code>fitView</code> (line 251): the drawing as large as the space takes it, in the middle (within the zoom limits).</li>
-<li><code>typingInAField</code> (line 277): true when a key press belongs to a text field, so the space bar must type a space.</li>
-<li><code>installCanvasView</code> (line 285): wires the zoom buttons, the wheel and space-drag panning, once at start-up.</li>
+<li><code>announcePlace</code> (line 107): tells the page that Place mode changed, or that the zoom changed while it is on.</li>
+<li><code>isPlacing</code> (line 113): true while Place mode is on.</li>
+<li><code>screenScale</code> (line 119): canvas pixels to screen pixels as the canvas is shown now (1 when it cannot be told).</li>
+<li><code>shownPercent</code> (line 128): how big the canvas is shown, as a whole number of per cent of its real size (100 when it cannot be told).</li>
+<li><code>markScale</code> (line 135): the factor for a marker's size in canvas pixels.</li>
+<li><code>nudgeStep</code> (line 143): how far an arrow key moves a handle, in canvas pixels.</li>
+<li><code>enterPlace</code> (line 151): turns Place mode on.</li>
+<li><code>endPlace</code> (line 172): ends Place mode and puts the kept view back on the view it was kept for.</li>
+<li><code>leavePlace</code> (line 183): leaves Place mode: the view is as it was on entering.</li>
+<li><code>zoomAbout</code> (line 191): sets a new zoom, keeping the canvas point under (pointX, pointY) where it is.</li>
+<li><code>zoomAboutCentre</code> (line 221): zooms the keys' way: about the middle of the part of the canvas that can be seen (the canvas as shown, cut to the canvas area and the window), so what is in ...</li>
+<li><code>drawnBox</code> (line 239): { left, top, right, bottom } of what is painted on the canvas, in canvas pixels, or null.</li>
+<li><code>fitView</code> (line 258): the drawing as large as the space takes it, in the middle (within the zoom limits).</li>
+<li><code>typingInAField</code> (line 284): true when a key press belongs to a text field, so the space bar must type a space.</li>
+<li><code>installCanvasView</code> (line 292): wires the zoom buttons, the wheel and space-drag panning, once at start-up.</li>
 </ul>
 <h2>ui/caption.js</h2>
 <ul>
@@ -930,13 +931,14 @@
 </ul>
 <h2>ui/errorReport.js</h2>
 <ul>
-<li><code>reportError</code> (line 67): where: a few words naming what was running ("Figure layer 3 (parabola)").</li>
-<li><code>reportProblems</code> (line 103): For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error.</li>
-<li><code>showEarlierProblems</code> (line 120): Called once at start-up.</li>
-<li><code>placeOf</code> (line 143): The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").</li>
-<li><code>writeToLog</code> (line 151): Appends one error to today's error log.</li>
-<li><code>showBar</code> (line 163): The error bar</li>
-<li><code>tick</code> (line 219): Acknowledges one error in the log.</li>
+<li><code>reportError</code> (line 68): where: a few words naming what was running ("Figure layer 3 (parabola)").</li>
+<li><code>reportProblems</code> (line 104): For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error.</li>
+<li><code>showEarlierProblems</code> (line 121): Called once at start-up.</li>
+<li><code>placeOf</code> (line 144): The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").</li>
+<li><code>writeToLog</code> (line 152): Appends one error to today's error log.</li>
+<li><code>showErrorBar</code> (line 165): shows the red bar of the errors seen so far (the status line's badge asks for it).</li>
+<li><code>showBar</code> (line 171): fills the red bar with the errors seen so far, or hides it when there are none.</li>
+<li><code>tick</code> (line 227): Acknowledges one error in the log.</li>
 </ul>
 <h2>ui/figures/alignmentGrid.js</h2>
 <ul>
@@ -1842,7 +1844,7 @@
 <li><code>openErrorFor</code> (line 74): the first open error naming the item, or null.</li>
 <li><code>openErrorItems</code> (line 80): every item named by an open error, once each, in order.</li>
 <li><code>refreshBadges</code> (line 88): marks every card on the page whose item has an open error (class has-badge; the error goes in its hover text).</li>
-<li><code>markHomeSubtabs</code> (line 102): marks Home's Categories and Scrapbook subtabs (data-badge-scope) while any open error names an item of that list, so an error on the list not shown is not hi...</li>
+<li><code>markHomeSubtabs</code> (line 103): marks Home's Categories and Scrapbook subtabs (data-badge-scope) while any open error names an item of that list, so an error on the list not shown is not hi...</li>
 </ul>
 <h2>ui/overlay.js</h2>
 <ul>
@@ -1990,14 +1992,14 @@
 <li><code>restoreTab</code> (line 109): Lifecycle: Restore &amp; Init</li>
 <li><code>initTab</code> (line 119): clears the page and starts a tab (restored true after a rebuild).</li>
 <li><code>activateTab</code> (line 132): shows a tab by the decision order: needsUpdate, then init; else saved, then restore; else init.</li>
-<li><code>setUI</code> (line 176): switches tab; a newer click replaces one still waiting, and switches run one at a time.</li>
-<li><code>activateWithReport</code> (line 192): switches to a tab through runSetUI, timed; a failure is reported with the stage that was running and thrown on.</li>
-<li><code>runSetUI</code> (line 206): the work of one tab switch, noting each stage so a failure can say where it stopped.</li>
-<li><code>handleTabChange</code> (line 243): --- Tab Handling Logic ---</li>
-<li><code>rememberView</code> (line 258): on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</li>
-<li><code>savedView</code> (line 268): { tab, subtab } kept by rememberView, or null when there is none or it names no tab.</li>
-<li><code>showSubtab</code> (line 277): clicks the button of the saved subtab (found by its label) if the page has one.</li>
-<li><code>onDomContentLoaded</code> (line 286): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</li>
+<li><code>setUI</code> (line 177): switches tab; a newer click replaces one still waiting, and switches run one at a time.</li>
+<li><code>activateWithReport</code> (line 193): switches to a tab through runSetUI, timed; a failure is reported with the stage that was running and thrown on.</li>
+<li><code>runSetUI</code> (line 207): the work of one tab switch, noting each stage so a failure can say where it stopped.</li>
+<li><code>handleTabChange</code> (line 244): --- Tab Handling Logic ---</li>
+<li><code>rememberView</code> (line 259): on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</li>
+<li><code>savedView</code> (line 269): { tab, subtab } kept by rememberView, or null when there is none or it names no tab.</li>
+<li><code>showSubtab</code> (line 278): clicks the button of the saved subtab (found by its label) if the page has one.</li>
+<li><code>onDomContentLoaded</code> (line 287): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</li>
 </ul>
 <h2>ui/settings.js</h2>
 <ul>
@@ -2010,6 +2012,12 @@
 <li><code>saveMacro</code> (line 259): changes one control macro (applyMacro, which throws on numbers it cannot use) and writes the file.</li>
 <li><code>writeFile</code> (line 271): the changed settings, grouped as on the page, to utilities/settings.json.</li>
 <li><code>flatten</code> (line 294): the file's groups ({ "Drawing": { timeLimit: 3 } }) as one { key: value }.</li>
+</ul>
+<h2>ui/statusLine.js</h2>
+<ul>
+<li><code>hintFor</code> (line 25): the words for the tab, its subtab and whether Place mode is on.</li>
+<li><code>refreshStatusLine</code> (line 38): puts the hint, the zoom and the error count on the line.</li>
+<li><code>installStatusLine</code> (line 52): wires the events and the badge.</li>
 </ul>
 <h2>ui/thumbnailAuto.js</h2>
 <ul>
