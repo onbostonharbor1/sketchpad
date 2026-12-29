@@ -53,6 +53,9 @@
 - [ ] **Status line**: Status line under the canvas: hint, zoom and error count (newGUI) (W241)
 - [ ] **Inspector**: Inspector pane at the right of a figure: selection, Delete, welds list (newGUI) (W242)
 - [ ] **Figures Commands headings, and the search finds them**: Figures Commands panel grouped under Figure, Library, Welds; Ctrl+K finds its commands (newGUI) (W243)
+- [ ] **Tool palette**: Tool palette on a figure: Move, Weld, Nail, Pan, Place and keys M W N H (newGUI) (W244)
+- [ ] **Library, top bar, Layers and Controls in the Inspector**: Library in the left column, Undo and Redo in the top bar, Layers and Controls in the Inspector (newGUI) (W245)
+- [ ] **Error badge opens the red bar**: The red error bar no longer opens by itself at start-up; the status line's badge opens it (newGUI) (W246)
 
 ## Changes to check: 25 December cleanup
 

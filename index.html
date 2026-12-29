@@ -137,6 +137,12 @@
             </button>
           </li>
         </ul>
+        <!-- The top bar (ui/topBar.js, newGUI branch): command search, and Undo and Redo of the figure on show -->
+        <div id="topBar">
+          <button id="topSearch" type="button" title="Search commands by name (Ctrl+K)">Search commands</button>
+          <button id="topUndo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
+          <button id="topRedo" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
+        </div>
       </div>
 
       <div id="content">
@@ -147,6 +153,9 @@
             <!-- A tab's own keys and buttons under Commands; emptied on a tab switch (ui/regions.js). -->
             <div id="buttonExtras"></div>
           </div>
+
+          <!-- The Library (ui/figures/figureLibrary.js): every object that can be inserted, by group; shown on a figure -->
+          <div id="libraryPane" style="display: none;"></div>
 
           <div id="buttonSeparator"></div>
 
@@ -167,11 +176,17 @@
           <div id="text">TBD<div id="categories"></div></div>
           <div id="sketchpad-wrapper">
 
-            <div id="figure-sidebar" style="display: none;"></div>
-
             <div id="sketchpad-container">
               <!-- Zoom of the canvas display (ui/canvasView.js). The wheel zooms
                    too, and space + drag moves the view. -->
+              <!-- The tool palette (ui/toolPalette.js): what a plain click or drag on a figure does -->
+              <div id="toolPalette" style="display: none;">
+                <button id="toolMove" type="button" data-tool="move" title="Move (M): drag handles; a click marks a nail; right-click welds">Move</button>
+                <button id="toolWeld" type="button" data-tool="weld" title="Weld (W): a click where lines meet welds them">Weld</button>
+                <button id="toolNail" type="button" data-tool="nail" title="Nail (N): a click marks a nail with a green point; nothing is dragged">Nail</button>
+                <button id="toolPan" type="button" data-tool="pan" title="Pan (H): drag moves the view">Pan</button>
+                <button id="toolPlace" type="button" title="Place mode: zoom to the selected point, with its position shown">Place</button>
+              </div>
               <div id="canvasViewTools">
                 <button id="canvasZoomOut" type="button" title="Zoom out">&minus;</button>
                 <button id="canvasZoomIn"  type="button" title="Zoom in">+</button>
@@ -194,6 +209,8 @@
 
             <!-- The Inspector (ui/inspector.js, newGUI branch): what is selected, its actions, and the welds of the figure -->
             <aside id="inspector" style="display: none;">
+              <h4>Layers</h4>
+              <div id="figure-sidebar" style="display: none;"></div>
               <h4>Selected</h4>
               <div id="placeStrip">Nothing selected</div>
               <div id="inspectorActions">
@@ -202,6 +219,8 @@
               <h4>Welds <button id="inspectorWeldsToggle" type="button" title="Show or hide the list of welds">Show</button></h4>
               <!-- The Show welds panel (ui/figures/figureWeldPanel.js): the welds of the figure -->
               <div id="weldPanel" style="display: none;"></div>
+              <h4>Controls</h4>
+              <div id="inspectorControls"></div>
             </aside>
 
           </div>

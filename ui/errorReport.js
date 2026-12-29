@@ -43,6 +43,7 @@
    ------------------------------------------------------------ */
 
 import { debugLog } from "/ui/debugLog.js";
+import { uiState } from "/ui/uiState.js";
 import { nodeDispatch } from "/ui/nodeLayer.js";
 import { acknowledge, readOpenErrors, readManifestProblems } from "/ui/errorChecklist.js";
 import { noteOpenError, forgetOpenError } from "/ui/openErrors.js";
@@ -88,6 +89,7 @@ export function reportError(where, err, item = null) {
       writeToLog(entry);
       noteOpenError(where + ": " + message, item);   // its badge (ui/openErrors.js)
     }
+    uiState.errorBarOpen = true;     // an error that happens now shows the bar; the ones from earlier runs wait behind the badge
     showBar();
   } catch (inner) {
     console.error("errorReport itself failed:", inner);
@@ -133,6 +135,8 @@ export async function showEarlierProblems() {
         reportError("Manifest check", problem);
       }
     }
+    uiState.errorBarOpen = false;     // newGUI: what was found at start-up waits behind the status line's badge
+    showBar();
   } catch (inner) {
     console.error("showEarlierProblems failed:", inner);
   }
@@ -161,8 +165,9 @@ function writeToLog(entry) {
 /* ------------------------------------------------------------
    The error bar
    ------------------------------------------------------------ */
-/* showErrorBar: shows the red bar of the errors seen so far (the status line's badge asks for it). */
-export function showErrorBar() {
+/* showErrorBar: shows the red bar of the errors seen so far, or hides it (the status line's badge asks; open true or false says which, none flips it). */
+export function showErrorBar(open = !uiState.errorBarOpen) {
+  uiState.errorBarOpen = open;
   showBar();
 } // end showErrorBar
 
@@ -172,6 +177,7 @@ function showBar() {
   const bar = document.getElementById("errorBar");
   if (!bar) return;
   if (seen.length === 0) { bar.innerHTML = ""; showElement(bar, false); return; }
+  if (!uiState.errorBarOpen) { showElement(bar, false); return; }   // newGUI: the bar shows when the status line's badge is clicked
 
   bar.innerHTML = "";
   const head = document.createElement("div");

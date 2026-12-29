@@ -328,7 +328,7 @@ export function installCanvasView() {
 
   // The pan takes the press before any interactor sees it (capture phase).
   container.addEventListener("pointerdown", (event) => {
-    if (!state.spaceHeld || event.target.closest("#canvasViewTools")) return;
+    if (!(state.spaceHeld || uiState.figuresTool === "pan") || event.target.closest("#canvasViewTools, #toolPalette")) return;
     event.preventDefault();
     event.stopPropagation();
     const view = currentView();

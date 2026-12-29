@@ -654,13 +654,13 @@
 </ul>
 <h2>ui/commandSearch.js</h2>
 <ul>
-<li><code>typingInField</code> (line 51): true when the key belongs to a text field.</li>
-<li><code>collectCommands</code> (line 58): the tab's caption-menu items, gathered while menuManager is told to keep them.</li>
-<li><code>showList</code> (line 73): fills the list with the commands now matching the input.</li>
-<li><code>runChosen</code> (line 100): closes the search and runs command number i, unless it is greyed.</li>
-<li><code>openCommandSearch</code> (line 109): collects the tab's commands and shows the search box.</li>
-<li><code>openGestureCard</code> (line 123): shows the rules of the tab on show.</li>
-<li><code>installCommandSearch</code> (line 145): wires Ctrl+K, ?, the typing in the search box and the card's Close.</li>
+<li><code>typingInField</code> (line 52): true when the key belongs to a text field.</li>
+<li><code>collectCommands</code> (line 59): the tab's caption-menu items, gathered while menuManager is told to keep them.</li>
+<li><code>showList</code> (line 74): fills the list with the commands now matching the input.</li>
+<li><code>runChosen</code> (line 101): closes the search and runs command number i, unless it is greyed.</li>
+<li><code>openCommandSearch</code> (line 110): collects the tab's commands and shows the search box.</li>
+<li><code>openGestureCard</code> (line 124): shows the rules of the tab on show.</li>
+<li><code>installCommandSearch</code> (line 146): wires Ctrl+K, ?, the typing in the search box and the card's Close.</li>
 </ul>
 <h2>ui/commandsButton.js</h2>
 <ul>
@@ -930,14 +930,14 @@
 </ul>
 <h2>ui/errorReport.js</h2>
 <ul>
-<li><code>reportError</code> (line 68): where: a few words naming what was running ("Figure layer 3 (parabola)").</li>
-<li><code>reportProblems</code> (line 104): For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error.</li>
-<li><code>showEarlierProblems</code> (line 121): Called once at start-up.</li>
-<li><code>placeOf</code> (line 144): The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").</li>
-<li><code>writeToLog</code> (line 152): Appends one error to today's error log.</li>
-<li><code>showErrorBar</code> (line 165): shows the red bar of the errors seen so far (the status line's badge asks for it).</li>
-<li><code>showBar</code> (line 171): fills the red bar with the errors seen so far, or hides it when there are none.</li>
-<li><code>tick</code> (line 227): Acknowledges one error in the log.</li>
+<li><code>reportError</code> (line 69): where: a few words naming what was running ("Figure layer 3 (parabola)").</li>
+<li><code>reportProblems</code> (line 106): For a check that finds several problems (the registry check, a figure file check): each problem text is reported as its own error.</li>
+<li><code>showEarlierProblems</code> (line 123): Called once at start-up.</li>
+<li><code>placeOf</code> (line 148): The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").</li>
+<li><code>writeToLog</code> (line 156): Appends one error to today's error log.</li>
+<li><code>showErrorBar</code> (line 169): shows the red bar of the errors seen so far, or hides it (the status line's badge asks; open true or false says which, none flips it).</li>
+<li><code>showBar</code> (line 176): fills the red bar with the errors seen so far, or hides it when there are none.</li>
+<li><code>tick</code> (line 233): Acknowledges one error in the log.</li>
 </ul>
 <h2>ui/figures/alignmentGrid.js</h2>
 <ul>
@@ -1118,6 +1118,11 @@
 <li><code>toggleLayerInOutput</code> (line 782): whether a stitch layer's nails go into the nail image.</li>
 <li><code>convertRectangleToPolygon</code> (line 798): 18 December (one-way): a rectangle whose Rectangular box is unticked becomes a polygon with its four corners.</li>
 </ul>
+<h2>ui/figures/figureLibrary.js</h2>
+<ul>
+<li><code>buildLibrary</code> (line 22): one fold-out per group, one button per object.</li>
+<li><code>refreshLibrary</code> (line 51): shown on a figure only; made the first time it is shown.</li>
+</ul>
 <h2>ui/figures/figureMagic.js</h2>
 <ul>
 <li><code>polyline</code> (line 71): The arm as a list of canvas points.</li>
@@ -1231,7 +1236,8 @@
 <li><code>markNail</code> (line 522): a click on a nail: a green point there (or the one already there), selected, and its layer chosen.</li>
 <li><code>insideBox</code> (line 539): true when point p is inside the four-cornered box (corners in order round it).</li>
 <li><code>activateFigureInput</code> (line 556): redraw() redraws the whole figure.</li>
-<li><code>deactivateFigureInput</code> (line 843): removes every listener with one abort, and the plus.</li>
+<li><code>weldHere</code> (line 852): tries to weld the layers where lines meet at canvas place m (a right-click, or a click with the Weld tool); hitReach is the hit radius setting, redraw the fi...</li>
+<li><code>deactivateFigureInput</code> (line 861): removes every listener with one abort, and the plus.</li>
 </ul>
 <h2>ui/figures/figurePoints.js</h2>
 <ul>
@@ -1743,10 +1749,11 @@
 </ul>
 <h2>ui/inspector.js</h2>
 <ul>
-<li><code>selectedSpot</code> (line 38): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
-<li><code>selectionText</code> (line 62): the readout for the Selected section.</li>
-<li><code>refreshInspector</code> (line 79): shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</li>
-<li><code>installInspector</code> (line 101): wires the buttons and starts the refresh loop.</li>
+<li><code>selectedSpot</code> (line 44): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
+<li><code>selectionText</code> (line 68): the readout for the Selected section.</li>
+<li><code>placeControls</code> (line 85): on a figure the controls (the tabs and the layer's sliders) are the Inspector's Controls section; on any other tab they are back in the left column, in their...</li>
+<li><code>refreshInspector</code> (line 98): shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</li>
+<li><code>installInspector</code> (line 124): wires the buttons and starts the refresh loop.</li>
 </ul>
 <h2>ui/instrument.js</h2>
 <ul>
@@ -2077,6 +2084,17 @@
 <li><code>toolKey</code> (line 31): one small key of the row, with its picture, its tooltip and the name a screen reader says.</li>
 <li><code>toolRow</code> (line 61): a row holding the keys.</li>
 <li><code>wordKey</code> (line 71): a key with words on it, under the row.</li>
+</ul>
+<h2>ui/toolPalette.js</h2>
+<ul>
+<li><code>chooseTool</code> (line 33): makes tool the current one and shows it.</li>
+<li><code>refreshToolPalette</code> (line 40): the palette is shown only on a figure; the chosen tool is marked.</li>
+<li><code>installToolPalette</code> (line 54): wires the buttons and the keys.</li>
+</ul>
+<h2>ui/topBar.js</h2>
+<ul>
+<li><code>refreshTopBar</code> (line 22): Undo and Redo are live only on a figure with something to take back or put back.</li>
+<li><code>installTopBar</code> (line 31): wires the three buttons.</li>
 </ul>
 <h2>ui/uiUtilities.js</h2>
 <ul>

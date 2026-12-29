@@ -110,6 +110,10 @@ pruneOldLogs(false).catch((err) => console.warn("Old logs were not cleaned up: "
 // Zoom and pan of the canvas: the zoom keys, the mouse wheel and space + drag (ui/canvasView.js).
 import { installCanvasView } from "/ui/canvasView.js";
 installCanvasView();
+import { installToolPalette } from "/ui/toolPalette.js";
+installToolPalette();
+import { installTopBar } from "/ui/topBar.js";
+installTopBar();
 import { installInspector } from "/ui/inspector.js";
 installInspector();
 import { installPlaceMode } from "/ui/placeMode.js";

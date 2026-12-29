@@ -611,6 +611,19 @@ export function activateFigureInput(tabId, redraw) {
     clearPlus();
 
     if (ts.figure.layers[ts.figure.activeLayer]?.locked) { take(); return; }
+
+    // The tool palette (ui/toolPalette.js). Weld: a click welds where lines meet. Nail: a click marks a nail. Pan: the
+    // view takes the press. Move (the usual) falls through to every gesture below.
+    const tool = uiState.figuresTool;
+    if (tool === "weld") { take(); weldHere(tabId, m, hitRadius(), redraw); return; }
+    if (tool === "nail") {
+      take();
+      const picked = nearestNail(ts, m.x, m.y, hitRadius());
+      if (picked) pending = { tabId, nail: picked, from: m, pressedAt: clientSpot(e) };
+      return;
+    }
+    if (tool === "pan") return;
+
     if (centroidHit(ts, m.x, m.y)) return;
 
     // A weld disc with Alt held slides the weld along its line (12 December: Alt-drag is the slide; a locked weld
@@ -829,14 +842,19 @@ export function activateFigureInput(tabId, redraw) {
       setSeePoints(tabId, !tabState().seePoints);
       return;
     }
-    const m = coords(e);
-    const result = weldAtClick(tabId, m.x, m.y, Math.max(hitRadius(), RIGHT_CLICK_REACH));
-    showWeldNotice(result.message);
-    if (result.ok) chainAfterWeld(tabId);   // Chain Steps: the layers welded now share Steps
-    redraw();
+    weldHere(tabId, coords(e), hitRadius(), redraw);
   }, { signal });
 
 } // end activateFigureInput
+
+
+/* weldHere: tries to weld the layers where lines meet at canvas place m (a right-click, or a click with the Weld tool); hitReach is the hit radius setting, redraw the figure's own redraw. */
+function weldHere(tabId, m, hitReach, redraw) {
+  const result = weldAtClick(tabId, m.x, m.y, Math.max(hitReach, RIGHT_CLICK_REACH));
+  showWeldNotice(result.message);
+  if (result.ok) chainAfterWeld(tabId);   // Chain Steps: the layers welded now share Steps
+  redraw();
+} // end weldHere
 
 
 /* deactivateFigureInput: removes every listener with one abort, and the plus. */

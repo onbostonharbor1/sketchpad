@@ -72,6 +72,7 @@
     "draw/drawState.js",
     "ui/caption.js",
     "ui/commandSearch.js",
+    "ui/figures/figureLibrary.js",
     "ui/categories.js",
     "ui/controls/rendering/renderer.js",
     "ui/controls/widgets/accordionWidget.js",

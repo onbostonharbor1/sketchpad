@@ -204,6 +204,12 @@
     "status": "Many"
   },
   {
+    "file": "planetStitch",
+    "path": "/gallery/Scripts/Curve Stitch/planetStitch.js",
+    "title": "Planet Stitch",
+    "status": "new"
+  },
+  {
     "file": "polygonCorner",
     "path": "/gallery/Scripts/Curve Stitch/polygonCorner.js",
     "title": "polygonCorner.js",
@@ -226,6 +232,18 @@
     "path": "/gallery/Scripts/Unicorns/radialPetals.js",
     "title": "Radial Petals",
     "status": "Queue"
+  },
+  {
+    "file": "reflectStitch",
+    "path": "/gallery/Scripts/Curve Stitch/reflectStitch.js",
+    "title": "Reflect and Stitch",
+    "status": "new"
+  },
+  {
+    "file": "reflectiveNetwork",
+    "path": "/gallery/Scripts/Curve Stitch/reflectiveNetwork.js",
+    "title": "Reflective Network",
+    "status": "new"
   },
   {
     "file": "ribbon2",
@@ -252,6 +270,12 @@
     "status": "new"
   },
   {
+    "file": "stitchedContainers",
+    "path": "/gallery/Scripts/Curve Stitch/stitchedContainers.js",
+    "title": "Stitched Containers",
+    "status": "new"
+  },
+  {
     "file": "strophoid",
     "path": "/gallery/Scripts/General parametric/strophoid.js",
     "title": "Strophoid",
@@ -261,6 +285,12 @@
     "file": "superformulaFamilies",
     "path": "/gallery/Scripts/Envelopes/superformulaFamilies.js",
     "title": "superformulaFamilies.js",
+    "status": "new"
+  },
+  {
+    "file": "swirlFlowStitch",
+    "path": "/gallery/Scripts/Generative/swirlFlowStitch.js",
+    "title": "Swirl Flow Stitch",
     "status": "new"
   },
   {

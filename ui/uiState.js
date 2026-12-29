@@ -67,6 +67,11 @@ export const uiState = window.uiState ?? {
   // Command search and the gesture card (28 December 2026, branch newGUI).
   commandSearch: { wired: false, commands: [], shown: [], chosen: 0 },
 
+  // The Figures tool palette's tool (ui/toolPalette.js): "move" (every gesture as before), "weld", "nail" or "pan".
+  // True while the red error bar is shown; it opens from the status line's badge (ui/statusLine.js).
+  errorBarOpen: false,
+  figuresTool: "move",
+
   canvasView: {
     views: {},             // { <view key>: { zoom, x, y } }: the main tab, or "figures/<figure tab id>"
     drag: null,            // the pan in progress: { startX, startY, fromX, fromY }, or null

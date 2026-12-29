@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 654. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 655. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -204,6 +204,18 @@
 <p><strong>Do:</strong> On a figure open Figures Commands. Close it. Press Ctrl+K, type weld, press Enter.</p>
 <p><strong>See:</strong> The panel has the headings Figure, Library and Welds, with Show welds and Check matches under Welds. The search lists Show welds and Check matches, and Enter on Show welds opens the welds list in the Inspector.</p>
 <p><strong>Code:</strong> ui/figures/figuresCommands.js, ui/commandSearch.js, ui/caption.js, ui/uiState.js, css/wrapper.css</p>
+<h3 id="W244">W244. Tool palette</h3>
+<p><strong>Do:</strong> Open a figure with two lines that cross. Choose Weld (or press W) and click where they cross. Choose Nail and drag a handle, then click a nail. Choose Pan and drag. Choose Move and drag a handle; right-click a crossing. Press Place with a point selected.</p>
+<p><strong>See:</strong> Weld welds on a plain click. Nail never drags a handle but marks a nail with a green point. Pan moves the view and no handle. Move behaves as before, right-click still welds. Place zooms to the selected point and its button shows chosen. The chosen tool is marked.</p>
+<p><strong>Code:</strong> ui/toolPalette.js, ui/figures/figurePointer.js, ui/canvasView.js, index.html</p>
+<h3 id="W245">W245. Library, top bar, Layers and Controls in the Inspector</h3>
+<p><strong>Do:</strong> Open a figure. Click an object in the Library. Use Undo and Redo in the top bar. Use the sliders in Controls and the layer rows in Layers. Switch to Draw and back.</p>
+<p><strong>See:</strong> The object is inserted as a new layer. Undo and Redo work and are grey when there is nothing to do. The sliders and layer rows work as they did in their old places. On Draw the controls are back in the left column.</p>
+<p><strong>Code:</strong> ui/figures/figureLibrary.js, ui/topBar.js, ui/inspector.js, index.html, css/wrapper.css</p>
+<h3 id="W246">W246. Error badge opens the red bar</h3>
+<p><strong>Do:</strong> Start the app with an error still open in the logs. Look at the status line. Click the badge, then click it again. Cause a new error.</p>
+<p><strong>See:</strong> At start-up the red bar is hidden and the badge shows the count. A click on the badge shows the bar with the errors and their Tick boxes; another click hides it. A new error opens the bar.</p>
+<p><strong>Code:</strong> ui/errorReport.js, ui/statusLine.js, ui/uiState.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

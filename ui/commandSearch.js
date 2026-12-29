@@ -39,6 +39,7 @@ const FIGURES_GESTURES = [
   ["Ctrl + click layers", "Select a set of layers"],
   ["Arrow keys", "Nudge the selected handle 1 px (Shift: 10)"],
   ["Right-click a layer number", "The layer's menu"],
+  ["M, W, N, H", "Tool: Move, Weld, Nail, Pan (the tool palette)"],
   ["Ctrl+Z, Ctrl+Y", "Undo, redo"]
 ];
 const DRAW_GESTURES = [

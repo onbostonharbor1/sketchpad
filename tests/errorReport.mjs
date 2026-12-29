@@ -122,6 +122,8 @@ try {
   console.log("4. The error bar after a reload");
   await load();
   await page.waitForTimeout(1500);
+  await page.evaluate(async () => { (await import("/ui/errorReport.js")).showErrorBar(true); });   // newGUI: the badge opens the bar
+  await page.waitForTimeout(300);
   const earlier = await barText();
   check(/\d+ (different )?errors?/.test(earlier) || earlier.includes("An error"), "the bar says there are errors still open");
   check(earlier.includes("regression probe"), "and lists the latest of them");
@@ -216,6 +218,8 @@ try {
   for (let i = 0; i < 50 && !newLogText().includes("regression probe earlier"); i++) await page.waitForTimeout(100);
   await load();
   await page.waitForTimeout(1500);
+  await page.evaluate(async () => { (await import("/ui/errorReport.js")).showErrorBar(true); });   // newGUI: an earlier error waits behind the badge
+  await page.waitForTimeout(300);
   const olderRow = page.locator("#errorBar li", { hasText: "regression probe earlier" }).first();
   check(await olderRow.count() > 0, "after a reload the bar lists an earlier open error");
   await olderRow.locator("input[type=checkbox]").click();

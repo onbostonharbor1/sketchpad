@@ -14,6 +14,9 @@
    tabState.selectedPoint, figure.points and figure.welds), never read from
    the page. While a figure is on screen it is refreshed on every animation
    frame, so a selection or a drag shows without each of them having to say so.
+   The same loop keeps the tool palette, the top bar's Undo and Redo and the Library in step
+   (ui/toolPalette.js, ui/topBar.js, ui/figures/figureLibrary.js), and moves the layer strip's
+   controls (#interface-controls, #action) here from the left column on a figure.
    The elements are declared in index.html (#inspector, #placeStrip, ...).
 
    Exports:
@@ -31,6 +34,9 @@ import { pointByN, weldOf } from "/ui/figures/figureWeldModel.js";
 import { layerWords, pointWords, weldWords, weldStateWords } from "/ui/figures/figureWeldNames.js";
 import { deleteSelected } from "/ui/figures/figurePointer.js";
 import { toggleWeldPanel } from "/ui/figures/figureWeldPanel.js";
+import { refreshToolPalette } from "/ui/toolPalette.js";
+import { refreshTopBar } from "/ui/topBar.js";
+import { refreshLibrary } from "/ui/figures/figureLibrary.js";
 
 
 /* selectedSpot: what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.
@@ -74,12 +80,29 @@ export function selectionText(spot, placing, zoom) {
 } // end selectionText
 
 
+/* placeControls: on a figure the controls (the tabs and the layer's sliders) are the Inspector's Controls section; on any
+   other tab they are back in the left column, in their old order. */
+function placeControls(onFigure) {
+  const home = document.getElementById("inspectorControls");
+  const column = document.getElementById("control");
+  const parts = [document.getElementById("interface-controls"), document.getElementById("action")];
+  const target = onFigure ? home : column;
+  for (const part of parts) {
+    if (part && part.parentElement !== target) target.appendChild(part);
+  }
+} // end placeControls
+
+
 /* refreshInspector: shows the pane when a figure is on screen, and puts the readout, the Delete button's state
    and the Show or Hide of the welds list as the state says. Then asks for the next frame. */
 function refreshInspector() {
   const tabId = onScreenEditorId();
   const pane = document.getElementById("inspector");
   showElement(pane, !!tabId, "flex");
+  placeControls(!!tabId);
+  refreshToolPalette();
+  refreshTopBar();
+  refreshLibrary();
   if (tabId) {
     const strip = document.getElementById("placeStrip");
     const text = selectionText(selectedSpot(), isPlacing(), (1 / markScale()).toFixed(1) + "x");

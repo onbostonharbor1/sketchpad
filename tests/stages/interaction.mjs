@@ -227,7 +227,7 @@ export async function run({ page, problems, newFigure }) {
   if (s.points.length !== 0) say("points left after deleting both welds: " + s.points.length);
 
   // Right-click on empty canvas: a message, no change.
-  await click(60, 60, { button: "right" });
+  await click(420, 60, { button: "right" });
   s = await state();
   if (!/Nothing to weld/.test(s.note) || s.welds.length !== 0) say("empty right-click: " + s.note);
 
