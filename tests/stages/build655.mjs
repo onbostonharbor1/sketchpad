@@ -7,7 +7,7 @@
    handle, with Move it does, with Pan it moves the view and not the handle. Starts and ends on Figures.
    ------------------------------------------------------------ */
 
-import { insertObject } from "../insertHelper.mjs";
+import { insertObject } from "./insertHelper.mjs";
 
 export const title = "newGUI: tools, Library, top bar, Inspector";
 

@@ -1,4 +1,4 @@
-/* tests/insertHelper.mjs
+/* tests/stages/insertHelper.mjs
    ------------------------------------------------------------
    Helpers for the browser tests that insert an object from the Library (the panel the Insert key opens,
    ui/figures/figureLibrary.js; newGUI, 29 December 2026). The panel lists the groups; a click on a label shows

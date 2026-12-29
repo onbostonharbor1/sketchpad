@@ -12,7 +12,7 @@
    targets a drag makes. It starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
-import { insertObject, libraryGroups } from "../insertHelper.mjs";
+import { insertObject, libraryGroups } from "./insertHelper.mjs";
 
 export const title = "Parabola arms joined only by a weld (worklist item 1)";
 

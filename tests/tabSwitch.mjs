@@ -17,7 +17,7 @@
    ------------------------------------------------------------ */
 
 import { createRequire } from "node:module";
-import { insertObject as insertFromLibrary, libraryGroups } from "./insertHelper.mjs";
+import { insertObject as insertFromLibrary, libraryGroups } from "./stages/insertHelper.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

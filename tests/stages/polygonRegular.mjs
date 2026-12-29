@@ -9,7 +9,7 @@
    Starts and ends on the Figures tab.
    ------------------------------------------------------------ */
 
-import { insertObject, libraryGroups } from "../insertHelper.mjs";
+import { insertObject, libraryGroups } from "./insertHelper.mjs";
 
 export const title = "Polygon Regular box: translate, then free (worklist item 5)";
 

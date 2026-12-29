@@ -15,7 +15,7 @@
 
 import { pickTemplate } from "./figurePickers.mjs";
 
-import { insertObject, libraryGroups } from "../insertHelper.mjs";
+import { insertObject, libraryGroups } from "./insertHelper.mjs";
 
 export const title = "4 December batch";
 
