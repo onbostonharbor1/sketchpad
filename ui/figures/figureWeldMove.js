@@ -39,7 +39,7 @@
 import { infrastructureOf } from "/draw/infrastructure.js";
 import { uiState } from "/ui/uiState.js";
 import { applyTransform, inverseTransform, translateTransform, fitMap, mapTransform } from "/draw/drawTransform.js";
-import { refreshPoints } from "./figurePoints.js";
+import { refreshPoints, NODE_CORNER_OBJECTS } from "./figurePoints.js";
 import { weldIsMet, pointByN, weldOf, apartPoints, weldKey } from "./figureWeldModel.js";
 // figureDraw.js -> figureCentroid.js -> this file -> figureDraw.js is a
 // circular import, but it is fine: redrawFigure is only used inside a
@@ -346,6 +346,8 @@ function planPlace(tabState, point, x, y) {
 function magicTargets(tabState, point, x, y) {
   const figure = tabState.figure;
   const instance = tabState.instances?.[point.layer];
+  // A regular polygon's corners are not handles: its magic points are fixed, and what is welded to them moves.
+  if (instance && NODE_CORNER_OBJECTS.includes(instance.id)) return null;
   const corners = instance?.params?.points;
   if (!corners || !corners[point.side]) return null;
   const xform = figure.layers[point.layer]?.transform || null;

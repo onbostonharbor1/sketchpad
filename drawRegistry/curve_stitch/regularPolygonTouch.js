@@ -30,6 +30,7 @@ window.drawRegistry_regularPolygonTouch = {
   params: {
     radius:    300,
     numNodes:  5,
+    divisions: 2,       // magic points per side: 2 is the midpoint (Barry, 29 December; see ui/figures/figurePoints.js)
     color:     "blue",
     // [0]: midpoint handle
     rigid:     true,
@@ -40,6 +41,7 @@ window.drawRegistry_regularPolygonTouch = {
   controls: {
     radius:    { widget: "macro", type: "radius" },
     numNodes:  { widget: "macro", type: "nodes" },
+    divisions: { widget: "range", min: 1, max: 5, step: 1, label: "Magic points" },
     steps: { widget: "macro", type: "steps" },
     rotate:    { widget: "macro", type: "rotate", max: 360, step: 5 },
     xScale:    { widget: "macro", type: "xScale" },
@@ -90,6 +92,7 @@ window.drawRegistry_regularPolygonTouch = {
     // Handle standard UI control updates
     for (const key in incoming) {
       if (key === "points" || key === "midpoint" || incoming[key] === undefined) continue;
+      if (key === "divisions") p.divisions = Math.round(Number(incoming[key]));   // magic points per side (figurePoints.js)
       if (key === "radius") {
         e.ellipse.a = incoming[key]*2;
         e.ellipse.b = incoming[key]*2;

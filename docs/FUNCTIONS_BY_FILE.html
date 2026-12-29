@@ -1227,25 +1227,26 @@
 </ul>
 <h2>ui/figures/figurePoints.js</h2>
 <ul>
-<li><code>armsOf</code> (line 122): -- infrastructure of one layer ([] if none) Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two co...</li>
-<li><code>armPoint</code> (line 137): The point at fraction t along an arm, in canvas space.</li>
-<li><code>nearestOnArm</code> (line 171): -- the point of an arm nearest to (x, y), anywhere along it, not only at its step points.</li>
-<li><code>layerTransform</code> (line 196): The transform of layer number i of the figure, or null.</li>
-<li><code>nailNumberOf</code> (line 211): the nail number of an anchored point on its arm (the nearest).</li>
-<li><code>fractionAfterStepsChange</code> (line 227): where an anchored point goes when its arm's Steps change (worklist 27), as a fraction of the arm, or null when it stays where it is.</li>
-<li><code>addAnchoredPoint</code> (line 251): keep an arm fraction so the point follows changes to the arm.</li>
-<li><code>addBoxPoint</code> (line 273): a point on a container's box (C-weld).</li>
-<li><code>addEndPoint</code> (line 283): a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38).</li>
-<li><code>wedgeEndAt</code> (line 292): end e of a wedge in figure coordinates (its transform applied), or null.</li>
-<li><code>addHandlePoint</code> (line 298): tie a persistent point number to a layer handle.</li>
-<li><code>deletePoint</code> (line 316): Removes the point.</li>
-<li><code>magicDivisions</code> (line 355): the object's divisions setting, or 1 for none.</li>
-<li><code>syncMagicPoints</code> (line 364): makes the layer's magic points match its divisions setting.</li>
-<li><code>syncBoxMagic</code> (line 392): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).</li>
-<li><code>magicSpot</code> (line 413): where a magic point is now, in canvas space, or null if its side is gone.</li>
-<li><code>refreshPoints</code> (line 422): recompute anchored point positions after a layer or transform changes.</li>
-<li><code>lostWeldSentence</code> (line 524): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</li>
-<li><code>drawFigurePoints</code> (line 549): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).</li>
+<li><code>armsOf</code> (line 125): -- infrastructure of one layer ([] if none) Exported for figureWelds.js (Phase 8), which has to look across an object's own other arms -- a Parabola's two co...</li>
+<li><code>armPoint</code> (line 140): The point at fraction t along an arm, in canvas space.</li>
+<li><code>nearestOnArm</code> (line 174): -- the point of an arm nearest to (x, y), anywhere along it, not only at its step points.</li>
+<li><code>layerTransform</code> (line 199): The transform of layer number i of the figure, or null.</li>
+<li><code>nailNumberOf</code> (line 214): the nail number of an anchored point on its arm (the nearest).</li>
+<li><code>fractionAfterStepsChange</code> (line 230): where an anchored point goes when its arm's Steps change (worklist 27), as a fraction of the arm, or null when it stays where it is.</li>
+<li><code>addAnchoredPoint</code> (line 254): keep an arm fraction so the point follows changes to the arm.</li>
+<li><code>addBoxPoint</code> (line 276): a point on a container's box (C-weld).</li>
+<li><code>addEndPoint</code> (line 286): a point on end e (0 centre, 1 and 2 rim ends) of a wedge (item 38).</li>
+<li><code>wedgeEndAt</code> (line 295): end e of a wedge in figure coordinates (its transform applied), or null.</li>
+<li><code>addHandlePoint</code> (line 301): tie a persistent point number to a layer handle.</li>
+<li><code>deletePoint</code> (line 319): Removes the point.</li>
+<li><code>magicCorners</code> (line 362): the corners whose sides carry magic points, in the object's own space: the handles of a rectangle or polygon, the nodes of a regular polygon (none until it h...</li>
+<li><code>magicDivisions</code> (line 371): the object's divisions setting, or 1 for none.</li>
+<li><code>syncMagicPoints</code> (line 380): makes the layer's magic points match its divisions setting.</li>
+<li><code>syncBoxMagic</code> (line 408): a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).</li>
+<li><code>magicSpot</code> (line 429): where a magic point is now, in canvas space, or null if its side is gone.</li>
+<li><code>refreshPoints</code> (line 438): recompute anchored point positions after a layer or transform changes.</li>
+<li><code>lostWeldSentence</code> (line 540): what a weld losing point n says: the layer whose point is gone, and the layers it was welded to, each by its number (or letter) and name.</li>
+<li><code>drawFigurePoints</code> (line 565): Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).</li>
 </ul>
 <h2>ui/figures/figurePrepare.js</h2>
 <ul>
@@ -1387,41 +1388,41 @@
 <li><code>bendPlan</code> (line 286): how to bend a straight arm so its nail i lands on the canvas spot at.</li>
 <li><code>planPlace</code> (line 328): the handle targets that put a point on the canvas spot (x, y).</li>
 <li><code>magicTargets</code> (line 346): a drag on a magic point translates its side: the side's two corners move by the drag, so the side keeps its length and angle (19 December, worklist item 1).</li>
-<li><code>weldedSpots</code> (line 372): every welded point's spot now.</li>
-<li><code>snapshotWeldMembers</code> (line 391): the spot of every welded point on one layer, or on each of a list of layers, taken before a change.</li>
-<li><code>attachedToFrame</code> (line 420): a layer welded to a frame (a template) by any point.</li>
-<li><code>frameMates</code> (line 431): the other layers that share a weld with this layer and are frames (sealed templates).</li>
-<li><code>followAnchorPair</code> (line 447): a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap).</li>
-<li><code>rideDelta</code> (line 465): the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize.</li>
-<li><code>weldMovesContainer</code> (line 484): true when a weld from outside may move this container: its weld target is translate or full.</li>
-<li><code>isBoxLike</code> (line 489): a point a container holds on its outside, for welds: a box point, or an end of a wedge (item 38).</li>
-<li><code>boxWeldCount</code> (line 496): how many welds join the layer to the box of a container that a weld may move (Edge welds translate or full).</li>
-<li><code>buildModel</code> (line 512): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.</li>
-<li><code>recordBroken</code> (line 537): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...</li>
-<li><code>weldsBox</code> (line 550): true when point n shares a weld with a point on a container's box.</li>
-<li><code>settle</code> (line 557): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).</li>
-<li><code>settleAndRecord</code> (line 660): settle, and return the weld keys that this change broke (not broken before it).</li>
-<li><code>translateWholeLayer</code> (line 672): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.</li>
-<li><code>carryFrameFollowers</code> (line 683): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...</li>
-<li><code>propagateAfterChange</code> (line 712): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.</li>
-<li><code>startStep</code> (line 728): taken before a drag step moves anything.</li>
-<li><code>followOrStop</code> (line 738): the change has been made; the welds follow.</li>
-<li><code>weldOnLoop</code> (line 747): true when the weld lies on a closed loop of welded layers: its members' layers are still joined to one another through the other welds, so the layers form a ...</li>
-<li><code>weldDragStep</code> (line 771): one step of a drag on the weld n (the weld disc).</li>
-<li><code>movesAsWhole</code> (line 812): when a drag on a weld moves this welded layer as a whole.</li>
-<li><code>declaresWhole</code> (line 828): the object has its own rule in WHOLE_RULE.</li>
-<li><code>weldGrabMember</code> (line 840): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...</li>
-<li><code>handlesAtPoint</code> (line 856): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).</li>
-<li><code>slideBoxPoint</code> (line 873): puts the box point n of a container on place k of its side (item 39), then the welds follow: the line end welded there comes with it.</li>
-<li><code>slideWeldPoint</code> (line 891): puts the point n on nail i of its arm (the point's line), then the welds follow.</li>
-<li><code>bringWithinLayer</code> (line 913): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).</li>
-<li><code>bendCost</code> (line 923): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.</li>
-<li><code>whyNoBend</code> (line 933): in words, why nail i of the arm cannot bend, or "" if it can.</li>
-<li><code>heldElsewhere</code> (line 949): true if the point's layer has a welded point in some other weld than the point's own.</li>
-<li><code>handleCanvasDelta</code> (line 964): how far a handle moved on the canvas, from its object-space place before a step to after it.</li>
-<li><code>trialState</code> (line 977): / restoreTrial(tabState, state): copy and put back what a move can change.</li>
-<li><code>restoreTrial</code> (line 988): puts the figure back as trialState took it, before the next way of joining is tried.</li>
-<li><code>moveDiscOnto</code> (line 1013): a right-click join moves the joining point onto the spot (x, y).</li>
+<li><code>weldedSpots</code> (line 374): every welded point's spot now.</li>
+<li><code>snapshotWeldMembers</code> (line 393): the spot of every welded point on one layer, or on each of a list of layers, taken before a change.</li>
+<li><code>attachedToFrame</code> (line 422): a layer welded to a frame (a template) by any point.</li>
+<li><code>frameMates</code> (line 433): the other layers that share a weld with this layer and are frames (sealed templates).</li>
+<li><code>followAnchorPair</code> (line 449): a layer held by exactly two of the solved weld points follows them with one fitted move: shift, turn and resize together (fitMap).</li>
+<li><code>rideDelta</code> (line 467): the one translation every welded point of the layer needs within the configured weld tolerance, or null for a stretch or resize.</li>
+<li><code>weldMovesContainer</code> (line 486): true when a weld from outside may move this container: its weld target is translate or full.</li>
+<li><code>isBoxLike</code> (line 491): a point a container holds on its outside, for welds: a box point, or an end of a wedge (item 38).</li>
+<li><code>boxWeldCount</code> (line 498): how many welds join the layer to the box of a container that a weld may move (Edge welds translate or full).</li>
+<li><code>buildModel</code> (line 514): the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.</li>
+<li><code>recordBroken</code> (line 539): the welds whose points are apart now (by where the points actually are, so a weld the solver left out counts too), kept as tabState.brokenKeys (weldKey) for ...</li>
+<li><code>weldsBox</code> (line 552): true when point n shares a weld with a point on a container's box.</li>
+<li><code>settle</code> (line 559): after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).</li>
+<li><code>settleAndRecord</code> (line 662): settle, and return the weld keys that this change broke (not broken before it).</li>
+<li><code>translateWholeLayer</code> (line 674): moves a layer as a rigid body by a canvas amount (its transform), for Rigid.</li>
+<li><code>carryFrameFollowers</code> (line 685): when a sealed template (a frame) has been moved, turned or resized, each layer welded to it, and to no other frame, gets the same move, so its welds stay met...</li>
+<li><code>propagateAfterChange</code> (line 714): after a change to the layer's welded points (a handle drag, a turn, a move), the welds follow.</li>
+<li><code>startStep</code> (line 730): taken before a drag step moves anything.</li>
+<li><code>followOrStop</code> (line 740): the change has been made; the welds follow.</li>
+<li><code>weldOnLoop</code> (line 749): true when the weld lies on a closed loop of welded layers: its members' layers are still joined to one another through the other welds, so the layers form a ...</li>
+<li><code>weldDragStep</code> (line 773): one step of a drag on the weld n (the weld disc).</li>
+<li><code>movesAsWhole</code> (line 814): when a drag on a weld moves this welded layer as a whole.</li>
+<li><code>declaresWhole</code> (line 830): the object has its own rule in WHOLE_RULE.</li>
+<li><code>weldGrabMember</code> (line 842): the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...</li>
+<li><code>handlesAtPoint</code> (line 858): the handles of the point's object that sit at the point's spot (a Parabola's corner has two).</li>
+<li><code>slideBoxPoint</code> (line 875): puts the box point n of a container on place k of its side (item 39), then the welds follow: the line end welded there comes with it.</li>
+<li><code>slideWeldPoint</code> (line 893): puts the point n on nail i of its arm (the point's line), then the welds follow.</li>
+<li><code>bringWithinLayer</code> (line 915): puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).</li>
+<li><code>bendCost</code> (line 925): how far the free end of the arm would move for nail i to land on at, or Infinity if it cannot bend.</li>
+<li><code>whyNoBend</code> (line 935): in words, why nail i of the arm cannot bend, or "" if it can.</li>
+<li><code>heldElsewhere</code> (line 951): true if the point's layer has a welded point in some other weld than the point's own.</li>
+<li><code>handleCanvasDelta</code> (line 966): how far a handle moved on the canvas, from its object-space place before a step to after it.</li>
+<li><code>trialState</code> (line 979): / restoreTrial(tabState, state): copy and put back what a move can change.</li>
+<li><code>restoreTrial</code> (line 990): puts the figure back as trialState took it, before the next way of joining is tried.</li>
+<li><code>moveDiscOnto</code> (line 1015): a right-click join moves the joining point onto the spot (x, y).</li>
 </ul>
 <h2>ui/figures/figureWeldNames.js</h2>
 <ul>
