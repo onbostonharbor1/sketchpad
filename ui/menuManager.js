@@ -23,6 +23,7 @@
 import { buildHelpItem }    from "./help.js";
 
 import { showElement } from "/ui/visibility.js";
+import { uiState } from "/ui/uiState.js";
 let menuEl = null;
 let outsideHandler = null;
 let escHandler = null;
@@ -120,6 +121,12 @@ function close() {
    the menu. */
 function open(items, anchor, options = {}) {
   ensureReady();
+
+  // Command search (ui/commandSearch.js) is collecting the items: keep them, show nothing.
+  if (uiState.menuCapture) {
+    uiState.menuCapture.push(...items);
+    return;
+  }
 
   if (!Array.isArray(items))
     throw new Error("menuManager.open: items must be an array");

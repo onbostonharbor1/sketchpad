@@ -31,7 +31,7 @@
    and join the hole's edge to the point. c2.js (https://github.com/ren-yuan/c2.js) has a Delaunay class of the same method, with a
    fixed very large super-triangle, which was read for the idea. Nothing is copied: the super-triangle here is sized from the points,
    triangles that touch it are dropped and the code and its tests are written independently. The Delaunay triangles are the dual of the Voronoi
-   cells of draw/voronoiCells.js. The ear clipping and the grid are written independently.
+   cells of lib/voronoiCells.js. The ear clipping and the grid are written independently.
    ============================================================ */
 
 

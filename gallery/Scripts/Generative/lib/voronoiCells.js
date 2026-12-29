@@ -1,5 +1,5 @@
 /* ============================================================
-   voronoiCells.js
+   voronoiCells.js (gallery/Scripts/Generative/lib)
    ============================================================
    The Voronoi cells of a set of points, worked out with no outside
    library, shared by the Voronoi scripts in Gallery > Scripts > Generative

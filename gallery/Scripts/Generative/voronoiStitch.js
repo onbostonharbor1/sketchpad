@@ -11,7 +11,7 @@
 
    This is a second Voronoi script beside Spiralize Voronoi
    (voronoiV2.js), which nests turned copies of each cell. Both take
-   their cells from draw/voronoiCells.js.
+   their cells from lib/voronoiCells.js.
 
    STYLES (the Style control)
    --------------------------
@@ -56,7 +56,7 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, displayPoint } from "/draw/drawUtilities.js";
-import { cellCentre, polygonArea, evenCells } from "/draw/voronoiCells.js";
+import { cellCentre, polygonArea, evenCells } from "/gallery/Scripts/Generative/lib/voronoiCells.js";
 
 
 /* ------------------------------------------------------------

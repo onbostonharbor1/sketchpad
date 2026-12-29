@@ -56,6 +56,15 @@ export const uiState = window.uiState ?? {
   // The controls tab last chosen, "standard", "shape" or "vary" (ui/controls/rendering/renderer.js).
   controlsTab: "standard",
 
+  // The caption's "..." menu of the tab on show, as a function that opens it (ui/caption.js sets it, null when the
+  // tab has none), and the list that menuManager.open fills instead of showing a menu while commands are being
+  // collected (ui/commandSearch.js; null otherwise).
+  captionMenu: null,
+  menuCapture: null,
+
+  // Command search and the gesture card (28 December 2026, branch newGUI).
+  commandSearch: { wired: false, commands: [], shown: [], chosen: 0 },
+
   canvasView: {
     views: {},             // { <view key>: { zoom, x, y } }: the main tab, or "figures/<figure tab id>"
     drag: null,            // the pan in progress: { startX, startY, fromX, fromY }, or null

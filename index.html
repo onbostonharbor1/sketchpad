@@ -250,6 +250,18 @@
   </form>
 </dialog>
 
+<!-- Command search and gesture card (ui/commandSearch.js, newGUI branch): Ctrl+K and ?. -->
+<dialog id="commandDialog" aria-label="Command search">
+  <input id="commandInput" type="text" placeholder="Type part of a command's name" autocomplete="off">
+  <ul id="commandList"></ul>
+  <p id="commandNote"></p>
+</dialog>
+<dialog id="gestureDialog" aria-labelledby="gestureTitle">
+  <h3 id="gestureTitle">Mouse and keys</h3>
+  <div id="gestureBody"></div>
+  <button id="gestureClose" type="button">Close</button>
+</dialog>
+
 <!-- Archive or Delete (ui/archiveDialog.js): one question for every Archive or Delete menu item (26 December). -->
 <dialog id="archiveDialog" aria-labelledby="archiveDialogTitle">
   <form id="archiveDialogForm" method="dialog">

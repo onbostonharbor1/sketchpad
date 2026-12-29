@@ -8,6 +8,7 @@
 // ============================================================
 
 import assert from "node:assert/strict";
+import { flattenMenuItems, matchCommands } from "../ui/commandMatch.js";
 import { createEmptyFigure, checkFigureFormat, outputsNails, groupOf, isTemplateLayer, nextTemplateLetter, layerLabel, layerName,
          nextUntitledName, nextFigureTabId, newLayerFields, snapshotOfFigure, hasUnsavedChanges, rootFigureOf } from "../ui/figures/figureModel.js";
 import { createOrJoinWeld, removeFromWeld, weldPlace, weldKey, weldIsMet, apartPoints, newlyApart } from "../ui/figures/figureWeldModel.js";
@@ -24,6 +25,24 @@ function figureWith(spots) {
   for (const [n, layer, x, y] of spots) figure.points.push({ n, layer, x, y });
   return figure;
 }
+
+// ---- command search (newGUI) -----------------------------------------------------------------------------------
+
+test("command search: pull-offs are flattened with their path, and typed words must all match", () => {
+  const items = [
+    { heading: "Welds" },
+    { label: "Show welds", onClick: () => 1 },
+    { label: "Insert Object", submenu: [{ label: "Circle", onClick: () => 2 }, { label: "Line", disabled: true }] },
+    { label: "Save", onClick: () => 3 }
+  ];
+  const flat = flattenMenuItems(items);
+  assert.deepEqual(flat.map((c) => (c.path ? c.path + " > " : "") + c.label), ["Show welds", "Insert Object > Circle", "Insert Object > Line", "Save"]);
+  assert.equal(matchCommands(flat, "ins li")[0].label, "Line");
+  assert.equal(matchCommands(flat, "SHOW")[0].label, "Show welds");
+  const all = matchCommands(flat, "");
+  assert.equal(all.length, 4);
+  assert.equal(all[all.length - 1].disabled, true);
+});
 
 // ---- the weld model --------------------------------------------------------------------------------------------
 

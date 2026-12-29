@@ -388,15 +388,6 @@
 <li><code>spacedAtLeast</code> (line 535): keep a point only if it is at least minDist from every point already kept, going through the array in order.</li>
 <li><code>closePairs</code> (line 547): every pair of points closer together than minDist, as [i, j] with i less than j.</li>
 </ul>
-<h2>draw/voronoiCells.js</h2>
-<ul>
-<li><code>seededRandom</code> (line 37): A function giving a new number from 0 up to 1 on each call, the same run of numbers for the same seed (the "mulberry32" routine).</li>
-<li><code>clipToNearSide</code> (line 56): The part of the polygon cell nearer to site than to other: the cell cut by the line halfway between them.</li>
-<li><code>voronoiCells</code> (line 85): One polygon (a list of corners) per site: its Voronoi cell within the canvas.</li>
-<li><code>cellCentre</code> (line 102): The centre of a polygon's area (its centroid), from the shoelace sums.</li>
-<li><code>polygonArea</code> (line 126): The area of a polygon (the shoelace sum), always positive.</li>
-<li><code>evenCells</code> (line 143): The sites and their cells: count sites scattered by the seed, then moved to their cells' centres evenness times (Lloyd's method).</li>
-</ul>
 <h2>drawRegistry/parametrics/parametrics.js</h2>
 <ul>
 <li><code>parametricRingArm</code> (line 12): the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</li>
@@ -639,7 +630,7 @@
 </ul>
 <h2>ui/caption.js</h2>
 <ul>
-<li><code>setCaptionBar</code> (line 56): Builds the caption bar.</li>
+<li><code>setCaptionBar</code> (line 57): Builds the caption bar.</li>
 </ul>
 <h2>ui/categories.js</h2>
 <ul>
@@ -655,6 +646,21 @@
 <li><code>buildCategoryItemElement</code> (line 437): &lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</li>
 <li><code>clearCategoryFrame</code> (line 506): Utility: clear a category region entirely.</li>
 <li><code>buildCategoryFrame</code> (line 521): Utility: create outer #categories wrapper manually.</li>
+</ul>
+<h2>ui/commandMatch.js</h2>
+<ul>
+<li><code>flattenMenuItems</code> (line 11): menu items as a plain list of commands; a pull-off's label is carried as the path ("Insert Object").</li>
+<li><code>matchCommands</code> (line 26): the commands whose label and path hold every typed word (any case), enabled ones first.</li>
+</ul>
+<h2>ui/commandSearch.js</h2>
+<ul>
+<li><code>typingInField</code> (line 49): true when the key belongs to a text field.</li>
+<li><code>collectCommands</code> (line 56): the tab's caption-menu items, gathered while menuManager is told to keep them.</li>
+<li><code>showList</code> (line 70): fills the list with the commands now matching the input.</li>
+<li><code>runChosen</code> (line 97): closes the search and runs command number i, unless it is greyed.</li>
+<li><code>openCommandSearch</code> (line 106): collects the tab's commands and shows the search box.</li>
+<li><code>openGestureCard</code> (line 120): shows the rules of the tab on show.</li>
+<li><code>installCommandSearch</code> (line 142): wires Ctrl+K, ?, the typing in the search box and the card's Close.</li>
 </ul>
 <h2>ui/commandsButton.js</h2>
 <ul>
@@ -1771,16 +1777,16 @@
 </ul>
 <h2>ui/menuManager.js</h2>
 <ul>
-<li><code>initMenuManager</code> (line 32): marks the menu manager ready.</li>
-<li><code>ensureReady</code> (line 37): throws if the menu manager has not been started.</li>
-<li><code>ensureArray</code> (line 44): value if it is an array; throws otherwise.</li>
-<li><code>validateItems</code> (line 53): checks that each menu item has a label and an onClick, and throws if not.</li>
-<li><code>createMenuItem</code> (line 77): one menu item.</li>
-<li><code>positionMenu</code> (line 86): places the menu just below the button that opened it, or to its right when opensRight is set.</li>
-<li><code>close</code> (line 103): removes the open menu and stops listening for clicks outside it.</li>
-<li><code>open</code> (line 121): shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes the menu.</li>
-<li><code>fillMenu</code> (line 161): the items (headings, items, pull-offs) into a menu element.</li>
-<li><code>clear</code> (line 210): closes any open menu.</li>
+<li><code>initMenuManager</code> (line 33): marks the menu manager ready.</li>
+<li><code>ensureReady</code> (line 38): throws if the menu manager has not been started.</li>
+<li><code>ensureArray</code> (line 45): value if it is an array; throws otherwise.</li>
+<li><code>validateItems</code> (line 54): checks that each menu item has a label and an onClick, and throws if not.</li>
+<li><code>createMenuItem</code> (line 78): one menu item.</li>
+<li><code>positionMenu</code> (line 87): places the menu just below the button that opened it, or to its right when opensRight is set.</li>
+<li><code>close</code> (line 104): removes the open menu and stops listening for clicks outside it.</li>
+<li><code>open</code> (line 122): shows a menu of items below an anchor element; a click on an item runs it, a click elsewhere closes the menu.</li>
+<li><code>fillMenu</code> (line 168): the items (headings, items, pull-offs) into a menu element.</li>
+<li><code>clear</code> (line 217): closes any open menu.</li>
 </ul>
 <h2>ui/moveItem.js</h2>
 <ul>

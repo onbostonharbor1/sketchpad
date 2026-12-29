@@ -17,7 +17,7 @@
 
    HOW THE CELLS ARE MADE
    ----------------------
-   draw/voronoiCells.js works out the cells (each cell is the whole canvas
+   lib/voronoiCells.js works out the cells (each cell is the whole canvas
    cut by the line halfway to every other site), moves the sites to their
    cells' centres Evenness times (Lloyd's method), and scatters the sites
    from a seeded random-number routine, so a seed always gives the same
@@ -29,7 +29,7 @@
    Parabolas (M x N) (gallery/Scripts/Curve Stitch/manyRowsColumns.js). Drag
    one and every cell round it changes at once: the cells are made again from
    the sites on every move (about 200 sites is quick enough, per
-   draw/voronoiCells.js). Seed and Evenness only give the starting layout:
+   lib/voronoiCells.js). Seed and Evenness only give the starting layout:
    change either and the sites are laid out again, giving up any drags. Sites
    adds handles (at the places the starting layout for that count has them) or
    takes the last ones away, and keeps the drags of the rest. Which layout the
@@ -55,7 +55,7 @@
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, displayPoint } from "/draw/drawUtilities.js";
 import { armInteractor } from "/ui/interactor.js";          // puts the red drag handles on a list of points
-import { cellCentre, evenCells, voronoiCells } from "/draw/voronoiCells.js";
+import { cellCentre, evenCells, voronoiCells } from "/gallery/Scripts/Generative/lib/voronoiCells.js";
 
 
 /* ------------------------------------------------------------

@@ -26,6 +26,7 @@ import {
 } from "./nextPrevOverlay.js";
 
 import { showElement } from "/ui/visibility.js";
+import { uiState } from "/ui/uiState.js";
 /* ------------------------------------------------------------
    setCaptionBar(config)
    ------------------------------------------------------------
@@ -166,6 +167,7 @@ export function setCaptionBar(config) {
   bMenu.title = "Menu";
   btnRow.appendChild(bMenu);
 
+  uiState.captionMenu = typeof onMenu === "function" ? () => onMenu(bMenu, null) : null;
   if (typeof onMenu === "function") {
     bMenu.onclick = (ev) => onMenu(bMenu, ev);
   } else {

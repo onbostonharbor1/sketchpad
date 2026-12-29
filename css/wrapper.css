@@ -816,3 +816,24 @@ body {
 
 /* Home > To Do: an item with a ? keeps the ? at the end of its text, on the same line (item 49). */
 .tick-list label.tick-help-label { display: inline; }
+
+/* ---- Command search and gesture card (ui/commandSearch.js) ---- */
+#commandDialog {
+  width: min(520px, 92vw);
+  border: 1px solid #abb8c4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  top: 12vh;
+}
+#commandInput { width: 100%; box-sizing: border-box; font-size: 15px; padding: 5px 8px; }
+#commandList { list-style: none; margin: 8px 0 0; padding: 0; max-height: 50vh; overflow: auto; }
+#commandList li { padding: 4px 8px; cursor: pointer; border-radius: 4px; font-size: 14px; }
+#commandList li.chosen { background: #dbe7f3; }
+#commandList li.off { color: #8a949e; cursor: default; }
+#commandList .where { color: #6a7480; font-size: 12px; margin-left: 6px; }
+#commandNote { min-height: 1.2em; margin: 6px 0 0; font-size: 12px; color: #6a7480; }
+#gestureDialog { width: min(520px, 92vw); border: 1px solid #abb8c4; border-radius: 8px; padding: 12px 16px; }
+#gestureBody table { border-collapse: collapse; font-size: 14px; }
+#gestureBody td { padding: 2px 12px 2px 0; vertical-align: top; }
+#gestureBody td:first-child { white-space: nowrap; font-weight: 600; }
+#gestureClose { margin-top: 10px; float: right; }
