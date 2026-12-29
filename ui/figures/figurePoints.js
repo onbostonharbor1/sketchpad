@@ -86,9 +86,12 @@
      addEndPoint(figure, layer, e)
      wedgeEndAt(layer, e)
      magicDivisions(instance)
+     magicCorners(instance)
+     NODE_CORNER_OBJECTS
      syncMagicPoints(figure, layerIndex, instance)
    ============================================================ */
 
+import { createNodes } from "/draw/createNodes.js";
 import { runLengths, pointAlong } from "/draw/shapers.js";
 import { infrastructureOf } from "/draw/infrastructure.js";
 import { applyTransform } from "/draw/drawTransform.js";
@@ -349,7 +352,20 @@ export function deletePoint(figure, n) {
    ------------------------------------------------------------ */
 
 // The objects that have magic points. A saved object with no divisions setting gets the midpoint.
-const DIVIDED_OBJECTS = ["rectangle", "polygon"];
+const DIVIDED_OBJECTS = ["rectangle", "polygon", "regularPolygon", "regularPolygonCorner", "regularPolygonTouch"];
+
+// The curve-stitch regular polygons have one handle (the centre); their corners are the nodes worked out from their settings.
+export const NODE_CORNER_OBJECTS = ["regularPolygon", "regularPolygonCorner", "regularPolygonTouch"];
+
+/* magicCorners(instance): the corners whose sides carry magic points, in the object's own space: the handles of a
+   rectangle or polygon, the nodes of a regular polygon (none until it has been drawn), or null. */
+export function magicCorners(instance) {
+  if (instance && NODE_CORNER_OBJECTS.includes(instance.id)) {
+    const element = instance.elements?.element;
+    return element && element.ellipse && element.midpoint ? createNodes(element) : null;
+  }
+  return instance?.params?.points || null;
+} // end magicCorners
 
 /* magicDivisions(instance): the object's divisions setting, or 1 for none. */
 export function magicDivisions(instance) {
@@ -364,7 +380,7 @@ export function magicDivisions(instance) {
 export function syncMagicPoints(figure, layerIndex, instance) {
   const layer = figure.layers[layerIndex];
   if (layer && layer.kind === "container") return syncBoxMagic(figure, layerIndex, layer, magicDivisions(instance));
-  const corners = instance?.params?.points;
+  const corners = magicCorners(instance);
   const divisions = layer && layer.role !== "guide" && Array.isArray(corners) && corners.length >= 3
     ? magicDivisions(instance) : 1;
   const wanted = new Set();
@@ -411,7 +427,7 @@ function syncBoxMagic(figure, layerIndex, layer, divisions) {
 
 /* magicSpot(instance, p, xform): where a magic point is now, in canvas space, or null if its side is gone. */
 function magicSpot(instance, p, xform) {
-  const corners = instance?.params?.points;
+  const corners = magicCorners(instance);
   if (!corners || !corners[p.side] || !corners[(p.side + 1) % corners.length]) return null;
   const a = applyTransform(xform, corners[p.side]);
   const b = applyTransform(xform, corners[(p.side + 1) % corners.length]);
