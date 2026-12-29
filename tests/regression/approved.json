@@ -624,7 +624,7 @@
  },
  "/patterns/circles/circle.js": {
   "lines": 200,
-  "fingerprint": "0741317187dc508c",
+  "fingerprint": "445a664f09cc49b5",
   "error": "",
   "stable": true,
   "picture": "patterns_circles_circle.js.png"
@@ -722,7 +722,7 @@
  },
  "/patterns/circles/whirlsInCircle.js": {
   "lines": 600,
-  "fingerprint": "825ec824fde0cd3c",
+  "fingerprint": "17bc5b772c07bc65",
   "error": "",
   "stable": true,
   "picture": "patterns_circles_whirlsInCircle.js.png"
