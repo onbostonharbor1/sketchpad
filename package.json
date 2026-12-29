@@ -40,6 +40,8 @@
     "test:errors": "node tests/errorReport.mjs",
     "test:history": "node tests/scriptHistory.mjs",
     "test:ideabook": "node tests/ideabook.mjs",
+    "test:fast": "node tests/fastGate.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
     "test:shapers": "node --no-warnings tests/shapersConnectors.mjs",
     "dictionary": "node tests/functionDictionary.mjs",
     "help:builddocs": "node node/copyBuildDocs.mjs && node node/makeHelpTips.mjs",

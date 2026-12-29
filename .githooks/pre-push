@@ -1,0 +1,9 @@
+#!/bin/sh
+# pre-push: runs the fast gate (npm run test:fast, about 15 seconds) before anything is pushed.
+# Install once in each clone:  npm run hooks:install
+# To push anyway (for example a docs-only fix while a check is being repaired):  git push --no-verify
+echo "pre-push: running the fast gate..."
+npm run -s test:fast || {
+  echo "pre-push: the fast gate failed; nothing was pushed. Fix it, or push with --no-verify."
+  exit 1
+}

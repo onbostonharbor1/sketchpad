@@ -186,6 +186,13 @@ writing code. `npm run check:style` (run by `lint:globals`) catches the mechanic
 - **Validation:** after a build, check that the new item does what was asked, in the real app. Always do this.
 - **Testing:** running the test suites (the `test:` commands below, one stage or all). Do not run tests after a build; run
   them only when Barry asks.
+- **The fast gate (Barry, 29 December)** is the one exception: `npm run test:fast` (about 15 seconds: lint, house style, import and id
+  checks, and every Node-only test; list in `tests/fastGate.mjs`) runs before every push, by the pre-push hook (`npm run hooks:install`
+  once in each clone) and on GitHub for each push. Run it yourself before a push if the hook is not installed. A failing gate is fixed,
+  not skipped. The browser suites, stage tests, `test:tabs` and `test:regression` never run on a push: they run once a night, as a
+  scheduled task, and only if there has been a check-in that day.
+- A new test file that needs no browser and no running server is added to `CHECKS` in `tests/fastGate.mjs` (and `test:registry` still
+  needs it named in an npm script). Keep the gate under a minute.
 
 - Restart Vite (`npx vite --port 5173 --strictPort`) before any test run. A dev server that has been edited while running can serve modules with `?t=` URLs, so the page holds two copies of `uiState` and Create Figure silently does nothing (found 19 December; test:errors failed until the restart).
 

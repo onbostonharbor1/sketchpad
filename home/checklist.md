@@ -47,6 +47,7 @@
 - [ ] **Place mode**: Place and Done buttons; zoom to the selected point; strip; one screen pixel arrow steps; markers keep their size. (W235)
 - [ ] **Show welds panel**: Figures Commands > Show welds lists the figure's welds, with how each was made; select and delete from the list. (W236)
 - [ ] **Move to category**: Caption menu > Move to category... on a Patterns or Gallery item moves it, with its picture, help page and hint script, to another category of the same list. (W237)
+- [ ] **Fast gate and pre-push hook**: npm run hooks:install once; then every git push runs the fast gate first (about 15 seconds). (W238)
 
 ## Changes to check: 25 December cleanup
 

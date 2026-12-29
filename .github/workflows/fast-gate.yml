@@ -1,0 +1,25 @@
+# The fast gate on every push (29 December 2026, Build 647).
+# Runs the same checks as the pre-push hook: npm run test:fast, about 15 seconds.
+# The browser suites, the stage tests and the picture comparisons are NOT run here: they run once a night,
+# as a scheduled task, and only when there has been a check-in.
+name: fast gate
+
+on:
+  push:
+    branches: [v1.1, main]
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # The browsers are not needed, so they are not downloaded.
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - run: npm run test:fast
