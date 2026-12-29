@@ -41,6 +41,7 @@
     "test:history": "node tests/scriptHistory.mjs",
     "test:ideabook": "node tests/ideabook.mjs",
     "test:fast": "node tests/fastGate.mjs",
+    "test:units": "node --no-warnings tests/unitGaps.mjs",
     "check:types": "tsc -p tsconfig.json && tsc -p tsconfig.strict.json",
     "hooks:install": "git config core.hooksPath .githooks",
     "test:shapers": "node --no-warnings tests/shapersConnectors.mjs",

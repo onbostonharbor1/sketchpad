@@ -36,6 +36,7 @@ const CHECKS = [
   "test:flow",
   "test:labels",
   "test:shapers",
+  "test:units",
   "test:branching",
   "test:intersections",
   "test:solver-fuzz",
