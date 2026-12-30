@@ -16,11 +16,6 @@
     "title": "Cycloid long name"
   },
   {
-    "filename": "cycloid",
-    "path": "cycloid.js",
-    "title": "cycloid.js"
-  },
-  {
     "filename": "ellipseStartTaper",
     "path": "ellipseStartTaper.js",
     "title": "Ellipse: START_TAPER"

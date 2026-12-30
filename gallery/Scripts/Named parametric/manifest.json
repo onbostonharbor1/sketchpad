@@ -76,6 +76,11 @@
     "title": "hypotrochoidInteractive.js"
   },
   {
+    "filename": "rose",
+    "path": "rose.js",
+    "title": "rose.js"
+  },
+  {
     "filename": "roseCurveInterative",
     "path": "roseCurveInterative.js",
     "title": "roseCurveInterative.js"

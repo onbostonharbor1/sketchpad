@@ -8,5 +8,10 @@
     "filename": "framedAlternatingShapes",
     "path": "framedAlternatingShapes.js",
     "title": "Framed Alternating Shapes"
+  },
+  {
+    "filename": "joinedParabsBand",
+    "path": "joinedParabsBand.js",
+    "title": "Joined Parabolas with a band"
   }
 ]

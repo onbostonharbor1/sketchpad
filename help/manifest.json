@@ -94,15 +94,12 @@
     "Scripts": {
       "Combinations": [
         "frame.js",
-        "framedAlternatingShapes.js"
+        "framedAlternatingShapes.js",
+        "joinedParabsBand.js"
       ],
       "Curve Stitch": [
-        "alternatingShapes.js",
-        "alternatingShapesDefined.js",
         "curveStitch.js",
-        "joinedParabsBand.js",
         "joinedParabsBandLinked.js",
-        "manyRowsColumns.js",
         "ovalBoat.js",
         "overlappingStars1.js",
         "polygonCorner.js",
@@ -183,8 +180,11 @@
         "voronoiV2.js"
       ],
       "Multiple": [
+        "alternatingShapes.js",
+        "alternatingShapesDefined.js",
         "fourParabolicLike.js",
         "manyParametric.js",
+        "manyRowsColumns.js",
         "parametricSketcher.js"
       ],
       "Named parametric": [
@@ -202,6 +202,7 @@
         "hypotrochoid.js",
         "hypotrochoid1.js",
         "hypotrochoidInteractive.js",
+        "rose.js",
         "roseCurveInterative.js",
         "roseCurvesMany.js",
         "roseRhodena.js"
@@ -217,9 +218,7 @@
         "pursuitMice.js",
         "pusuitSurface.js"
       ],
-      "Rose": [
-        "rose.js"
-      ],
+      "Rose": [],
       "Spiral": [
         "golden.js",
         "nautilus2.js",
