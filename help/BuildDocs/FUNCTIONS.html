@@ -253,7 +253,7 @@
 <tr><td><code>consumeLaunchIfForDraw</code></td><td>ui/draw/draw.js:183</td><td>the waiting launch request (from Home or Figures) if it is for the Draw tab, cleared once read; null otherwise.</td></tr>
 <tr><td><code>consumeLaunchIfForFigures</code></td><td>ui/figures/figures.js:217</td><td>If Home launched this tab for a saved figure, clears the launch request and opens the figure.</td></tr>
 <tr><td><code>containerBoxPoints</code></td><td>ui/figures/figureContainers.js:97</td><td>derive attachment positions from the outer bounds without exposing child handles.</td></tr>
-<tr><td><code>containerPath</code></td><td>ui/figures/figureLayerPanel.js:408</td><td>the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</td></tr>
+<tr><td><code>containerPath</code></td><td>ui/figures/figureLayerPanel.js:409</td><td>the path from the figure down to the container being edited, as a row of names above the controls ("Figure › Inner").</td></tr>
 <tr><td><code>containerStub</code></td><td>ui/figures/figureContainers.js:70</td><td>The instance kept beside a container layer.</td></tr>
 <tr><td><code>controlsByName</code></td><td>draw/factory.js:32</td><td>the standard control for each setting that has one, then the object's own.</td></tr>
 <tr><td><code>convertParabPtsToLines</code></td><td>draw/drawUtilities.js:99</td><td>each parabola given as 3 or 4 points turned into its two lines (a 3-point corner has its middle point doubled).</td></tr>
@@ -641,7 +641,7 @@
 <tr><td><code>installLibrary</code></td><td>ui/figures/figureLibrary.js:120</td><td>Escape and a click outside close the panel.</td></tr>
 <tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:45</td><td>wires the Done button, and the redraw after the mode or its zoom changes.</td></tr>
 <tr><td><code>installStatusLine</code></td><td>ui/statusLine.js:52</td><td>wires the events and the badge.</td></tr>
-<tr><td><code>installToolPalette</code></td><td>ui/toolPalette.js:55</td><td>wires the buttons and the keys.</td></tr>
+<tr><td><code>installToolPalette</code></td><td>ui/toolPalette.js:60</td><td>wires the buttons and the keys.</td></tr>
 <tr><td><code>installUndoButtons</code></td><td>ui/undoButtons.js:41</td><td>puts the pictures on the buttons, wires them and starts the loop.</td></tr>
 <tr><td><code>installWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:199</td><td>the panel follows the figure: made again after each redraw.</td></tr>
 <tr><td><code>inverseStarParabolas</code></td><td>draw/drawRegular.js:416</td><td>The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</td></tr>
@@ -820,7 +820,7 @@
 <tr><td><code>nailsAt</code></td><td>ui/figures/figureNails.js:199</td><td>Every arm of the layer that has a nail on the spot (x, y), with that nail: [{ arm, i }].</td></tr>
 <tr><td><code>nailShares</code></td><td>draw/curves.js:119</td><td>where each of n nails of a curve falls along it, as a share of the way round (0 to 1, in the curve's own parameter t), and the numbers that went into that: {...</td></tr>
 <tr><td><code>nailsOf</code></td><td>ui/figures/figureImage.js:120</td><td>{ source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".</td></tr>
-<tr><td><code>namesKey</code></td><td>ui/figures/figureLayerPanel.js:431</td><td>the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</td></tr>
+<tr><td><code>namesKey</code></td><td>ui/figures/figureLayerPanel.js:432</td><td>the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</td></tr>
 <tr><td><code>nearestMark</code></td><td>ui/figures/figureWelds.js:329</td><td>the crossing mark nearest (x, y) within the mark size that passes the test, or null.</td></tr>
 <tr><td><code>nearestNail</code></td><td>draw/magicPoints.js:137</td><td>the number of the nail nearest a share, and whether it is on it.</td></tr>
 <tr><td><code>nearestNail</code></td><td>ui/figures/figureNails.js:102</td><td>The nail of any usable layer nearest (x, y) within radius, or null: { layer, arm, i, x, y, d }, arm being the arm object.</td></tr>
@@ -1012,7 +1012,7 @@
 <tr><td><code>refreshInteractor</code></td><td>ui/interactor.js:132</td><td>Redraws the handles of the armed object.</td></tr>
 <tr><td><code>refreshPoints</code></td><td>ui/figures/figurePoints.js:438</td><td>recompute anchored point positions after a layer or transform changes.</td></tr>
 <tr><td><code>refreshStatusLine</code></td><td>ui/statusLine.js:38</td><td>puts the hint, the zoom and the error count on the line.</td></tr>
-<tr><td><code>refreshToolPalette</code></td><td>ui/toolPalette.js:41</td><td>the tools are shown only on a figure; the chosen tool is marked.</td></tr>
+<tr><td><code>refreshToolPalette</code></td><td>ui/toolPalette.js:46</td><td>the tools are shown only on a figure; the chosen tool is marked.</td></tr>
 <tr><td><code>refreshUndoButtons</code></td><td>ui/undoButtons.js:21</td><td>puts the two buttons in step with the tab showing, then asks for the next frame.</td></tr>
 <tr><td><code>refreshUtilitiesFromManifestEdit</code></td><td>ui/utilities/utilities.js:186</td><td>reads the Utilities and Home lists again after an edit.</td></tr>
 <tr><td><code>refusalFor</code></td><td>ui/figures/figureWelds.js:626</td><td>why every way of making the weld failed.</td></tr>
@@ -1325,8 +1325,8 @@
 <tr><td><code>startStep</code></td><td>ui/figures/figureWeldMove.js:730</td><td>taken before a drag step moves anything.</td></tr>
 <tr><td><code>startStepping</code></td><td>ui/draw/drawStep.js:50</td><td>draw everything once to count the lines, then show the controls with the last line marked.</td></tr>
 <tr><td><code>startToTie</code></td><td>ui/figures/figureWelds.js:558</td><td>two lines of different layers, near a right-click, that are spokes of one generator (they run the same way: parallel, same direction) and whose starts are wi...</td></tr>
-<tr><td><code>stateMark</code></td><td>ui/figures/figureLayerPanel.js:465</td><td>one small mark at the end of a layer's row.</td></tr>
-<tr><td><code>stateMarks</code></td><td>ui/figures/figureLayerPanel.js:559</td><td>the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</td></tr>
+<tr><td><code>stateMark</code></td><td>ui/figures/figureLayerPanel.js:466</td><td>one small mark at the end of a layer's row.</td></tr>
+<tr><td><code>stateMarks</code></td><td>ui/figures/figureLayerPanel.js:561</td><td>the four marks at the end of a layer's row (20 December): shown or hidden, sealed, locked, and in the nail image or not.</td></tr>
 <tr><td><code>statusForError</code></td><td>node/sketchpadServer.mjs:93</td><td>A plain Error thrown by a handler for bad input has no system error code and says what is wrong with the request.</td></tr>
 <tr><td><code>stepAlong</code></td><td>ui/figures/figureNails.js:173</td><td>The neighbouring nail of nail i that lies in the direction (vx, vy) -- an arrow key, or the way the mouse is going -- or null if neither does.</td></tr>
 <tr><td><code>stepLayer</code></td><td>ui/draw/drawStep.js:74</td><td>called by the figure redraw before each layer draws.</td></tr>
@@ -1366,7 +1366,7 @@
 <tr><td><code>templatePicture</code></td><td>ui/figures/figureTemplatePanel.js:96</td><td>the picture for a guide or artifact, as an image address, or "" when it has none.</td></tr>
 <tr><td><code>templateSegments</code></td><td>ui/figures/figureImage.js:297</td><td>every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8).</td></tr>
 <tr><td><code>templateSignature</code></td><td>ui/figures/figureCentroid.js:230</td><td>the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.</td></tr>
-<tr><td><code>textColorOn</code></td><td>ui/figures/figureLayerPanel.js:589</td><td>Black or white, whichever reads better on the given background.</td></tr>
+<tr><td><code>textColorOn</code></td><td>ui/figures/figureLayerPanel.js:591</td><td>Black or white, whichever reads better on the given background.</td></tr>
 <tr><td><code>textElement</code></td><td>ui/figures/figureWeldPanel.js:46</td><td>a new element of the given kind holding plain text.</td></tr>
 <tr><td><code>thingOf</code></td><td>draw/drawWedges.js:33</td><td>the drawn settings: a Regular Polygon keeps them in elements.element, the others in elements.thing.</td></tr>
 <tr><td><code>thumbFromEntryPath</code></td><td>ui/thumbnailSettings.js:142</td><td>Home lists entries from every tab, each with the path of its file: /patterns/&lt;category&gt;/&lt;name&gt;.js /gallery/&lt;domain&gt;/&lt;category&gt;/&lt;name&gt;.js (or an image)</td></tr>
@@ -1411,7 +1411,7 @@
 <tr><td><code>unmetWelds</code></td><td>ui/figures/figureWeldModel.js:209</td><td>@param {Figure} figure @param {number} [tolerance] @returns {Set&lt;Weld&gt;}</td></tr>
 <tr><td><code>updateFigureButtons</code></td><td>ui/figures/figuresNav.js:275</td><td>The left command area.</td></tr>
 <tr><td><code>updateFigureTabMark</code></td><td>ui/figures/figuresNav.js:355</td><td>sets the figure subtab's label to match whether the figure has unsaved changes.</td></tr>
-<tr><td><code>updateLayerInfo</code></td><td>ui/figures/figureLayerPanel.js:606</td><td>Fills the "Layer N .</td></tr>
+<tr><td><code>updateLayerInfo</code></td><td>ui/figures/figureLayerPanel.js:608</td><td>Fills the "Layer N .</td></tr>
 <tr><td><code>updatePolygonCorners</code></td><td>draw/drawPolygonOutline.js:102</td><td>runs after each change.</td></tr>
 <tr><td><code>updateReadout</code></td><td>ui/draw/drawStep.js:109</td><td>slider range and position, and the words under it.</td></tr>
 <tr><td><code>updateSaveKey</code></td><td>ui/figures/figuresNav.js:365</td><td>the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...</td></tr>
@@ -1433,8 +1433,8 @@
 <tr><td><code>wavedRadial</code></td><td>draw/shapers.js:386</td><td>push each point toward or away from the centre c by a sine wave of its place in the array.</td></tr>
 <tr><td><code>wedgeEndAt</code></td><td>ui/figures/figurePoints.js:295</td><td>end e of a wedge in figure coordinates (its transform applied), or null.</td></tr>
 <tr><td><code>wedgeEnds</code></td><td>draw/drawWedges.js:42</td><td>the three ends of a wedge, in the object's own coordinates: the centre and the two rim ends.</td></tr>
-<tr><td><code>wedgeFamilyChosen</code></td><td>ui/figures/figureLayerPanel.js:487</td><td>every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</td></tr>
-<tr><td><code>wedgeGroupRow</code></td><td>ui/figures/figureLayerPanel.js:498</td><td>the row for a whole family of wedges (item 42, 22 December).</td></tr>
+<tr><td><code>wedgeFamilyChosen</code></td><td>ui/figures/figureLayerPanel.js:488</td><td>every wedge of the family `group` is chosen together (the group row was pressed): one is the chosen layer and the rest are in the chosen set.</td></tr>
+<tr><td><code>wedgeGroupRow</code></td><td>ui/figures/figureLayerPanel.js:499</td><td>the row for a whole family of wedges (item 42, 22 December).</td></tr>
 <tr><td><code>wedgeHandleSnap</code></td><td>draw/drawWedges.js:99</td><td>undefined for an object with no break apart.</td></tr>
 <tr><td><code>wedgeIsSound</code></td><td>ui/figures/figureModel.js:388</td><td>true when a wedge layer is a sealed frame (weldTarget "none") holding one Circular Parabola, Inverse Star or Regular Polygon that draws one of its own sector...</td></tr>
 <tr><td><code>wedgeSet</code></td><td>ui/figures/figureWedges.js:103</td><td>the wedges a change to wedge layerIndex reaches: that wedge alone, or, when the group row (or Ctrl+click) has chosen others of its group, those too.</td></tr>

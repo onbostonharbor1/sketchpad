@@ -18,7 +18,7 @@
    Exports:
      installToolPalette()   wires the buttons and keys; once, from main.js
      refreshToolPalette()   shows the palette on a figure, and the chosen tool
-     chooseTool(tool)       "move", "weld", "nail" or "pan"
+     chooseTool(tool)       "move", "weld", "nail" or "pan"; Weld also brings the Weld tab forward
    =========================================================== */
 
 import { uiState } from "/ui/uiState.js";
@@ -34,6 +34,11 @@ const TOOL_KEYS = { m: "move", w: "weld", n: "nail", h: "pan" };
 export function chooseTool(tool) {
   uiState.figuresTool = tool;
   refreshToolPalette();
+  // The Weld tool brings the Weld tab of the left column forward, so the weld information shows there (worklist item 257).
+  if (tool === "weld") {
+    const tab = document.querySelector('.ctrl-tab[data-tab="weld"]');
+    if (tab) tab.click();
+  }
 } // end chooseTool
 
 

@@ -561,7 +561,7 @@ body {
 /* The Inspector (ui/inspector.js): a pane at the right of the canvas on a figure. The selection readout (#placeStrip)
    and the Show welds panel (#weldPanel) are parts of it. */
 #inspector {
-  flex: 0 0 280px;
+  flex: 0 0 240px;
   flex-direction: column;
   gap: 4px;
   overflow-y: auto;
@@ -895,7 +895,7 @@ body {
   overflow-y: visible;
   flex-shrink: 0;
 }
-#inspector { flex-basis: 320px; }
+#inspector { flex-basis: 240px; }     /* narrower (worklist item 258, 29 December 2026): 320 px before */
 
 /* The Library panel opened by the Insert key, and its flyout of pictures (ui/figures/figureLibrary.js) */
 #libraryPanel {

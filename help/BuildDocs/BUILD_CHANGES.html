@@ -9,6 +9,11 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>29 December 2026 · v1.1 · Build 659</h2>
+<ul>
+<li>Choosing the Weld tool of the icon bar (or pressing W) brings the Weld tab of the left column forward, so the weld information shows on the left (<code>chooseTool</code>, <code>ui/toolPalette.js</code>; item 257).</li>
+<li>The Inspector, the layer column at the right of the canvas, is 240 px wide, not 320 (<code>css/wrapper.css</code>). A layer's name is cut with an ellipsis when it does not fit, and its tooltip shows the whole name (<code>ui/figures/figureLayerPanel.js</code>; item 258).</li>
+</ul>
 <h2>29 December 2026 · v1.1 · Build 658</h2>
 <ul>
 <li>The icon bar (item 254): a column at the left of the canvas, outside it, so nothing lies over the drawing and the blank band above the canvas is gone. Three groups with a line between them: the tools Move, Weld, Nail, Pan and Place (an icon and a caption each; <code>#toolPalette</code>, <code>ui/toolPalette.js</code>); the picture keys that were under Commands, Insert, Template, Sweep, Save, Undo, Redo and Nails (<code>#iconActions</code>, built by <code>setFiguresAction</code> in <code>ui/figures/figures.js</code>); and the zoom keys, now pictures, with Done (<code>#canvasViewTools</code>). <code>ui/iconBar.js</code> puts the pictures on the declared buttons; the new pictures are in <code>ui/toolKeys.js</code>. The floating tool palette and the zoom keys at the canvas's top right are gone, and so is the second Place button; the Place tool turns Place mode on. The labels cannot be selected. A press on a tool no longer clears the selected handle (<code>ui/interactor.js</code>). The bar shows on every tab that has a drawing area; on tabs other than Figures it holds only the zoom keys. Undo and Redo are in the bar as well as at the right of the tab bar, because a template editor in Utilities has no Undo at the right of the tab bar.</li>

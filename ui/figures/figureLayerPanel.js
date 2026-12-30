@@ -264,6 +264,7 @@ export function renderLayerPanel(tabId) {
         const name = document.createElement("span");
         name.className = "figure-layer-name";
         name.textContent = layerName(figure, i);
+        name.title = name.textContent;       // the whole name, when the column cuts it short (item 258)
         if (layer.group)  row.title += " · group " + layer.group;
         if (layer.figure) row.title += " · " + layer.figure.layers.filter(inner => !inner.deleted).length + " inside";
         row.append(name, stateMarks(tabId, i));
@@ -530,6 +531,7 @@ function wedgeGroupRow(tabId, firstIndex, showNames, open) {
     const name = document.createElement("span");
     name.className = "figure-layer-name";
     name.textContent = familyName;
+    name.title = familyName;                 // the whole name, when the column cuts it short (item 258)
     row.appendChild(name);
     const marks = document.createElement("span");
     marks.className = "figure-layer-marks";
