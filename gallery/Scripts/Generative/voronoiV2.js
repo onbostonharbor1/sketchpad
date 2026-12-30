@@ -26,7 +26,7 @@
    THE SITES ARE HANDLES (27 December, Barry)
    ------------------------------------------
    Each site is a red handle, one entry of params.points, as in Joined
-   Parabolas (M x N) (gallery/Scripts/Curve Stitch/manyRowsColumns.js). Drag
+   Parabolas (M x N) (gallery/Scripts/Multiple/manyRowsColumns.js). Drag
    one and every cell round it changes at once: the cells are made again from
    the sites on every move (about 200 sites is quick enough, per
    lib/voronoiCells.js). Seed and Evenness only give the starting layout:

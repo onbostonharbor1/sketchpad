@@ -30,7 +30,7 @@ export async function run({ page, problems }) {
     const labels = await page.evaluate(async () => {
       const { getHomeCaptionMenuItems } = await import("/ui/home/homeCommands.js");
       const items = await getHomeCaptionMenuItems({ isScript: true, file: "manyRowsColumns",
-        scriptPath: "/gallery/Scripts/Curve Stitch/manyRowsColumns.js" });
+        scriptPath: "/gallery/Scripts/Multiple/manyRowsColumns.js" });
       return items.map((i) => i.label);
     });
     for (const want of ["Create Help", "Notes"]) if (!labels.includes(want)) say("95: Home's menu has no " + want);
@@ -40,7 +40,7 @@ export async function run({ page, problems }) {
     await page.waitForTimeout(600);
     const first = await page.evaluate(async () => {
       const { runScriptByPath } = await import("/ui/scriptRunner.js");
-      await runScriptByPath("/gallery/Scripts/Curve Stitch/manyRowsColumns.js", "canvas", { enableControls: true });
+      await runScriptByPath("/gallery/Scripts/Multiple/manyRowsColumns.js", "canvas", { enableControls: true });
       return window.drawCanvas.toDataURL();
     });
     // Reset is Reset Parameters in the caption menu (26 December); a script run this way has no caption, so call it.

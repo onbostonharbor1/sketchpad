@@ -152,7 +152,7 @@ export async function run({ page, problems, newFigure }) {
   await page.waitForTimeout(800);
   await page.evaluate(async () => {
     const { runScriptByPath } = await import("/ui/scriptRunner.js");
-    await runScriptByPath("/gallery/Scripts/Curve Stitch/manyRowsColumns.js", "canvas", { enableControls: true });
+    await runScriptByPath("/gallery/Scripts/Multiple/manyRowsColumns.js", "canvas", { enableControls: true });
   });
   await page.waitForTimeout(800);
   // The runner loads a fresh copy of the script each run, so its live

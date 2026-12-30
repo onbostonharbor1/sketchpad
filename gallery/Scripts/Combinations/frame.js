@@ -11,7 +11,7 @@
    script. It runs on its own too. No handles.
    ============================================================ */
 import { drawPairs } from "/draw/drawUtilities.js";
-import { rectRing, bandPairs, BAND_PATTERNS } from "../Curve Stitch/joinedParabsBand.js";
+import { rectRing, bandPairs, BAND_PATTERNS } from "./joinedParabsBand.js";
 
 
 /* frameRings: the inner and outer rings from the settings. */

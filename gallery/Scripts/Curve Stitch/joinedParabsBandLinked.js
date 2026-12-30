@@ -28,7 +28,7 @@ import { drawPairs, drawLine } from "/draw/drawUtilities.js";
 import { corner }        from "/draw/connectors.js";
 import { armInteractor } from "/ui/interactor.js";
 import { seedLattice, stretchLattice, latticePerimeter, latticeCorners,
-         bandRings, bandPairs, drawLattice, BAND_PATTERNS } from "./joinedParabsBand.js";
+         bandRings, bandPairs, drawLattice, BAND_PATTERNS } from "../Combinations/joinedParabsBand.js";
 import { redraw } from "/ui/scriptRedraw.js";
 
 

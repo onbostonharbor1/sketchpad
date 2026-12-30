@@ -6,7 +6,7 @@
    ("Controls for" picks which set shows) and arms the shapes' handles.
    ============================================================ */
 import { makeCombination } from "./lib/combine.js";
-import { scriptInfo as shapes } from "../Curve Stitch/alternatingShapes.js";
+import { scriptInfo as shapes } from "../Multiple/alternatingShapes.js";
 import { scriptInfo as frame }  from "./frame.js";
 
 export const scriptInfo = makeCombination({
