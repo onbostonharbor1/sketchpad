@@ -64,7 +64,10 @@ async function showMoved(info, basedir, toCategory) {
 export async function moveItemToCategory(info, basedir) {
 
   await manifest.get(basedir);
-  const others = manifest.getRegistry(basedir).filter((name) => name !== info.category);
+  // The list of categories is alphabetical (worklist item 245).
+  const others = manifest.getRegistry(basedir)
+    .filter((name) => name !== info.category)
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
 
   const answer = await askSaveAs({
     heading:       "Move to category",

@@ -10,6 +10,7 @@ import fs from "fs";
 import path from "path";
 import { RequestError, assertSimpleName, isInside, manifestRoots, MANIFEST_FOLDERS_ORIGINALS, ARCHIVE_FOLDERS } from "./safePaths.mjs";
 import { readJsonFileSync, writeJsonFileSync, assertFileExists, freeFileName } from "./serviceFileHelpers.mjs";
+import { findImporters } from "./importPaths.mjs";
 
 
 /* ============================================================
@@ -465,6 +466,7 @@ function makeRootedPath(manifestDirAbs, entry) {
      - mode "delete" removes the file instead of moving it (the manifest is written first, so a failure leaves
        everything as it was); the manifest cleanup is the same
      - either way the item's thumbnail, images/thumb_<name>.png, is removed
+     - refuses, naming the files, when another script imports the file (worklist item 247)
      - returns archivedAs, the name it has in archive/ (null for a delete)
 =========================================================== */
 export async function archiveItem(payload) {
@@ -500,6 +502,14 @@ export async function archiveItem(payload) {
   }
   if (!fs.statSync(srcAbs).isFile() || filename.toLowerCase() === "manifest.json") {
     throw new RequestError("archiveItem: only a single item file can be archived, not " + filename);
+  }
+
+  // A script that other scripts import is not archived or deleted: they would stop loading (worklist item 247).
+  if (/\.m?js$/.test(filename)) {
+    const importers = findImporters(srcAbs);
+    if (importers.length) {
+      throw new RequestError("archiveItem: " + filename + " is imported by " + importers.join(", ") + ". Change those first.");
+    }
   }
 
   // Work out the new manifest BEFORE moving anything, so a request that

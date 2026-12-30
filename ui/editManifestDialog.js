@@ -170,10 +170,9 @@ function buildEditManifestHtml(spec) {
   </tr>
 
   ${spec.scrapbookOption ? `<tr>
-    <td align="right"><b>Scrapbook</b></td>
+    <td align="right"><b>Show in scrapbook</b></td>
     <td>
       <input id="editManifestScrapbook" type="checkbox" ${spec.initialScrapbook ? "checked" : ""} />
-      <span style="opacity:0.7"> shows on Home &gt; Scrapbook, not in Categories</span>
     </td>
   </tr>` : ""}
 

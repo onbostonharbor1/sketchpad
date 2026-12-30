@@ -11,8 +11,9 @@
      * Does NOT own lifecycle (init/restore/save). That is gallery.js.
      * Does NOT render lists or items: galleryNav.js, galleryResults.js.
 
-   Caption menu, top to bottom: Help, Open in VS Code, Script history,
-   Notes, Edit Manifest, Archive or Delete.
+   Caption menu, top to bottom (order of 29 December 2026). Scripts: Help, Notes, Edit Manifest, Script history,
+   Open in VS Code, Move to category, Archive or Delete. Picture subtabs: Help, Notes, Edit Manifest, Script
+   history, Move to category, Open in VS Code, Archive or Delete.
 
    Exports:
      wireGalleryCommandsButton()
@@ -146,14 +147,23 @@ export async function getGalleryCaptionMenuItems(info) {
 
   if (!info) throw new Error("getGalleryCaptionMenuItems: info missing");
 
+  const help      = await makeHelpItem("gallery", info.helpKey, { subdirs: info.helpSubdirs });
+  const notes     = await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title);
+  const manifest  = makeEditManifestItem(() => editGalleryManifestItem(info));
+  const history   = makeScriptHistoryItem(info);
+  const vsCode    = makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" });
+  const move      = makeMoveItem(() => moveItemToCategory(info, "gallery/" + info.domain));
+  const archive   = makeArchiveItem(() => archiveGalleryItem(info));
+
+  // The order is Barry's (29 December 2026). Scripts (item 248): Help, Notes, Edit manifest, Script history,
+  // Open in VS Code, then Move and Archive. The picture subtabs (item 252): Help, Notes, Edit manifest, Script
+  // history, Move to category, Open in VS Code, then Archive. Items he did not name follow.
+  const named = info.isScript
+    ? [help, notes, manifest, history, vsCode, move, archive]
+    : [help, notes, manifest, history, move, vsCode, archive];
+
   return [
-    await makeHelpItem("gallery", info.helpKey, { subdirs: info.helpSubdirs }),
-    makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" }),
-    makeScriptHistoryItem(info),
-    await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
-    makeEditManifestItem(() => editGalleryManifestItem(info)),
-    makeMoveItem(() => moveItemToCategory(info, "gallery/" + info.domain)),
-    makeArchiveItem(() => archiveGalleryItem(info)),
+    ...named,
     ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];
 

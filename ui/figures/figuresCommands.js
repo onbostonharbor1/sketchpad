@@ -16,11 +16,11 @@
                           there is nothing to show
      EDIT     Undo, Redo (figureUndo.js, Phase A4); grayed when there
               is nothing to undo or redo
+     Open in VS Code (the saved figure's file, figures/<category>/<name>.json;
+              grayed until saved) comes right after Edit Manifest (29 December 2026)
      FIGURE   Save, Save As... (figuresSave.js);
               Archive, Reset
-              (Archive and Reset need a saved figure); Open in VS Code
-              (the saved figure's file,
-              figures/<category>/<name>.json; grayed until saved)
+              (Archive and Reset need a saved figure)
      LAYER    Layer...  opens the layer menu for the active layer
               (figureLayerMenu.js: Color,
               Break apart, Delete layer). Right-clicking a layer number
@@ -435,12 +435,13 @@ export async function getFiguresCaptionMenuItems(title) {
     await makeHelpItem("figures", null),
     await makeNotesItem(null, title),
     makeEditManifestItem(() => editFigureManifest(ts0, uiState.figures.activeSubtab), !isSavedFigure(ts0)),
+    // Open in VS Code is under Edit manifest (worklist item 253, 29 December 2026).
+    makeOpenInVsCodeItem({ scriptPath: isSavedFigure(ts0) ? "/figures/" + ts0.figure.category + "/" + ts0.figure.name + ".json" : "" }),
     { heading: "Edit" },
     undoItem,
     redoItem,
     { heading: "Figure" },
     resetItem,
-    makeOpenInVsCodeItem({ scriptPath: isSavedFigure(ts0) ? "/figures/" + ts0.figure.category + "/" + ts0.figure.name + ".json" : "" }),
     { heading: "Layer" },
     layerItem,
     { heading: "View" },

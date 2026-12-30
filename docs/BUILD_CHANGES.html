@@ -8,6 +8,13 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>29 December 2026 · v1.1 · Build 657</h2>
+<ul>
+<li>Move to category lists the categories alphabetically (<code>moveItemToCategory</code>, <code>ui/moveItem.js</code>; worklist item 245).</li>
+<li>Move to category keeps imports working. The Node service works out, before anything moves, the relative import paths (<code>./x.js</code>, <code>../y/x.js</code>) that the move would break: the moved script's own, and those of every script that imports it. It rewrites them in the same step, and puts every file back if a later step fails (<code>node/importPaths.mjs</code>, <code>moveItem</code>; items 246 and 247). Archive or Delete refuses a script that another script imports, and names the importers (<code>archiveItem</code>, <code>node/manifestRequests.mjs</code>).</li>
+<li>Caption menu order: Patterns is Help, Notes, Edit Manifest, Script history, Move to category, Archive or Delete, then Open in VS Code; Gallery scripts is Help, Notes, Edit Manifest, Script history, Open in VS Code, then Move and Archive; the Gallery picture subtabs are Help, Notes, Edit Manifest, Script history, Move to category, Open in VS Code, then Archive; Draw is Help, Notes, Edit Manifest, Open in VS Code, then the Object group Step, Sweep settings, Animate, Duplicate, Break apart, Reset Parameters; Figures has Open in VS Code directly under Edit Manifest (items 248 to 253).</li>
+<li>The Edit Manifest dialog's Home-only checkbox is labelled "Show in scrapbook" with no text after the box (<code>ui/editManifestDialog.js</code>; item 256).</li>
+</ul>
 <h2>29 December 2026 · v1.1 · Build 656</h2>
 <ul>
 <li>newGUI, worklist items 235 to 244 (Barry: "decided i will just modify newGUI"). <strong>Tab bar:</strong> the colored strip under the main tabs runs to the right border (it is on <code>#tabs</code> now, not on the tab list); the top bar is gone and v1.1's <code>#undoArea</code> holds Undo and Redo, shown as the standard arrow pictures of the tool keys (<code>toolPicture</code> in <code>ui/toolKeys.js</code>); the Search commands box is removed (Ctrl+K still opens the command search). <code>ui/topBar.js</code> is deleted; <code>ui/undoButtons.js</code> (from v1.1) does its work.</li>

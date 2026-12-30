@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 656. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 657. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -231,6 +231,22 @@
 <p><strong>Do:</strong> On a figure with two layers, weld them by right-click and click the weld. Click the Weld tab. Press Show. Press Figures Commands > Show welds from another tab.</p>
 <p><strong>See:</strong> The sliders are under the Figures keys in the left column. The Weld tab shows the Show button, a count line (welds, broken, pinned) and, with a weld selected, its points, met or broken, how it was made and pinned or not. Show opens the list and brings the tab forward.</p>
 <p><strong>Code:</strong> ui/controls/rendering/renderer.js, ui/inspector.js, ui/uiUtilities.js, ui/figures/figureWeldPanel.js, index.html, css/wrapper.css, tests/stages/build656.mjs</p>
+<h3 id="W251">W251. Caption menu order</h3>
+<p><strong>Do:</strong> Open the caption menu (the ... button) in Patterns, in a Gallery script, in a Gallery picture subtab, in Draw (on any object) and in Figures (on a saved figure). Read the order.</p>
+<p><strong>See:</strong> Patterns: Help (or Create help), Notes, Edit Manifest, Script history, Move to category, Archive or Delete. Gallery script: Help, Notes, Edit Manifest, Script history, Open in VS Code, Move, Archive. Gallery pictures: Help, Notes, Edit Manifest, Script history, Move to category, Open in VS Code, Archive. Draw: Help, Notes, Edit Manifest, Open in VS Code; under Object: Step, Sweep settings, Animate, Duplicate, Break apart, Reset Parameters. Figures: Open in VS Code right under Edit Manifest.</p>
+<p><strong>Code:</strong> ui/patterns/patternsCommands.js, ui/gallery/galleryCommands.js, ui/draw/drawCommands.js, ui/figures/figuresCommands.js</p>
+<h3 id="W252">W252. Move to category keeps imports working</h3>
+<p><strong>Do:</strong> In Gallery > Scripts, open a script that another script imports (joinedParabsBand in Curve Stitch is imported by joinedParabsBandLinked and by Combinations/frame). Choose Move to category and pick another category. Then open joinedParabsBandLinked. Move it back afterwards. Then try Archive or Delete on joinedParabsBand.</p>
+<p><strong>See:</strong> After the move both scripts still run, and the Vite error "Failed to resolve import" does not appear. git diff shows the two import lines changed. Archive or Delete says the script is imported by joinedParabsBandLinked.js and frame.js, and does nothing. Not run on your own tree.</p>
+<p><strong>Code:</strong> node/importPaths.mjs, node/moveRequests.mjs, node/manifestRequests.mjs</p>
+<h3 id="W253">W253. Move to category: alphabetical list</h3>
+<p><strong>Do:</strong> Open a pattern or a gallery item's caption menu and choose Move to category.</p>
+<p><strong>See:</strong> The list of categories runs A to Z, without the item's own category.</p>
+<p><strong>Code:</strong> ui/moveItem.js</p>
+<h3 id="W254">W254. Edit Manifest: Show in scrapbook</h3>
+<p><strong>Do:</strong> On Home, open the caption menu of an item and choose Edit Manifest.</p>
+<p><strong>See:</strong> A row labelled Show in scrapbook with a checkbox, and nothing to the right of the box.</p>
+<p><strong>Code:</strong> ui/editManifestDialog.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

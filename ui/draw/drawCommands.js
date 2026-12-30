@@ -11,8 +11,8 @@
      * Does NOT own lifecycle (init/restore/save). That is draw.js.
      * Does NOT render objects or build subtabs: drawRunner.js, drawNav.js.
 
-   Caption menu, top to bottom: Help, Notes, Edit Manifest, Duplicate,
-   Reset Parameters, Sweep settings, Animate, Step (Sweep has no key under Commands since 26 December); then Save Secondary and Archive Secondary (a saved setting).
+   Caption menu, top to bottom (order of 29 December 2026): Help, Notes, Edit Manifest, Open in VS Code; then
+   the Object group: Step, Sweep settings, Animate, Duplicate, Break apart, Reset Parameters (Sweep has no key under Commands since 26 December); then Save Secondary and Archive Secondary (a saved setting).
    Draw Commands panel (off-screen, Commands button): Add to (or Remove
    from) Experiment for the open object; Save as Pattern, Save as
    Secondary (an object) and Delete Secondary (grayed on an object).
@@ -253,20 +253,22 @@ export async function getDrawCaptionMenuItems(entry) {
   };
 
   return [
+    // The order is Barry's (worklist items 249 and 250, 29 December 2026): Help, Notes, Edit manifest, Open in VS Code;
+    // then the object's own: Step, Sweep settings, Animate, Duplicate, Break apart, Reset parameters.
     await makeDrawHelpItem(registryKey),
-    // S31 (6 December): the object's own file in drawRegistry/.
-    // Its path (drawRegistry/<category>/<key>.js) is entry.file (drawRegistry.js).
-    makeOpenInVsCodeItem({ scriptPath: registryKey ? (window.drawRegistry[registryKey]?.file || "") : "" }),
     await makeNotesItem(registryKey ? (window.drawRegistry[registryKey]?.file || null) : null, entry.name),
     // Edit Manifest for the open object: its title and status in drawRegistry/<category>/manifest.json.
     ...(registryKey ? [makeEditManifestItem(() => editDrawObjectManifest(registryKey))] : []),
+    // S31 (6 December): the object's own file in drawRegistry/.
+    // Its path (drawRegistry/<category>/<key>.js) is entry.file (drawRegistry.js).
+    makeOpenInVsCodeItem({ scriptPath: registryKey ? (window.drawRegistry[registryKey]?.file || "") : "" }),
     { heading: "Object" },
-    copyItem,
-    resetItem,
+    stepItem,
     sweepItem,
     animateItem,
-    stepItem,
+    copyItem,
     apartItem,
+    resetItem,
     // A saved setting (secondary) is saved or archived; a primary object is saved as one.
     ...(isSecondary ? [saveSecondaryItem, archiveSecondaryItem] : []),
   ];

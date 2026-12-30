@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1501 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1508 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -43,6 +43,7 @@
 <tr><td><code>adjustStartEnd</code></td><td>draw/drawEllipse.js:117</td><td>where the stitching starts and ends on the ring of nodes, after the start skip and end skip settings; returns the new start, end and length.</td></tr>
 <tr><td><code>alignMarkSize</code></td><td>ui/figures/figureImage.js:84</td><td>the arm and line width of an alignment mark, in canvas pixels (Settings, Print Image).</td></tr>
 <tr><td><code>allPairs</code></td><td>draw/connectors.js:138</td><td>every point joined to every other, each pair once, if its gap is from s.least to s.greatest.</td></tr>
+<tr><td><code>allScripts</code></td><td>node/importPaths.mjs:40</td><td>every .js and .mjs file of the project, as absolute paths.</td></tr>
 <tr><td><code>alongCorners</code></td><td>draw/curves.js:293</td><td>n points spread evenly by distance round the closed outline through the corners given, starting at the first corner.</td></tr>
 <tr><td><code>analyzeArm</code></td><td>ui/figures/figureMatch.js:109</td><td>Returns { status, why, target, k1, k2, required, current, matches, touched } status   "ok": welded at both ends to nails of one straight line, and the Steps ...</td></tr>
 <tr><td><code>announcePlace</code></td><td>ui/canvasView.js:107</td><td>tells the page that Place mode changed, or that the zoom changed while it is on.</td></tr>
@@ -54,7 +55,7 @@
 <tr><td><code>appendTraceLog</code></td><td>node/logAndEditorRequests.mjs:325</td><td>TASK: appendTraceLog DESCRIPTION Appends debug-log lines (the Log checkbox, ui/debugLog.js) to</td></tr>
 <tr><td><code>appendWedges</code></td><td>ui/figures/figureWedges.js:89</td><td>adds the wedge layers on top of the drawing order, all within the caller's one undo step.</td></tr>
 <tr><td><code>applyChainSteps</code></td><td>ui/figures/figureChain.js:126</td><td>sets every layer connected to start to start's Steps now, redraws, and lets the welds follow.</td></tr>
-<tr><td><code>applyEditManifest</code></td><td>ui/editManifestDialog.js:300</td><td>sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</td></tr>
+<tr><td><code>applyEditManifest</code></td><td>ui/editManifestDialog.js:299</td><td>sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</td></tr>
 <tr><td><code>applyFrameSlide</code></td><td>ui/figures/figureFrameSlide.js:100</td><td>After the handle has moved to slide's spot: the frame's point goes there too (its fraction updated), or, on another frame, a point there joins the weld and t...</td></tr>
 <tr><td><code>applyMacro</code></td><td>ui/controls/builders/conventions.js:116</td><td>lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</td></tr>
 <tr><td><code>applyMap</code></td><td>draw/drawTransform.js:271</td><td>a canvas point through a map.</td></tr>
@@ -71,7 +72,7 @@
 <tr><td><code>archiveActiveSecondaryObject</code></td><td>ui/draw/drawActions.js:253</td><td>moves the open saved-settings object to its archive folder, after asking.</td></tr>
 <tr><td><code>archiveFigureTab</code></td><td>ui/figures/figuresSave.js:526</td><td>Archives or deletes the saved file, as asked (askArchiveOrDelete): archive moves it to figures/&lt;category&gt;/archive/; either way its manifest entry and thumbna...</td></tr>
 <tr><td><code>archiveGalleryItem</code></td><td>ui/gallery/galleryActions.js:61</td><td>archives or deletes the item shown, as asked, and shows the next one.</td></tr>
-<tr><td><code>archiveItem</code></td><td>node/manifestRequests.mjs:470</td><td>TASK: archiveItem  (GENERIC) Payload: {</td></tr>
+<tr><td><code>archiveItem</code></td><td>node/manifestRequests.mjs:472</td><td>TASK: archiveItem  (GENERIC) Payload: {</td></tr>
 <tr><td><code>archiveItem</code></td><td>ui/archiveItem.js:31</td><td>Canonical call: await archiveItem({ payload: { manifestPath, filename, mode },   // mode: "archive" (default) or "delete"</td></tr>
 <tr><td><code>archivePatternsItem</code></td><td>ui/patterns/patternsActions.js:26</td><td>archives or deletes the pattern shown, as asked, and shows the next one.</td></tr>
 <tr><td><code>archiveSecondary</code></td><td>ui/secondaryObjects.js:40</td><td>Moves a secondary object to the archive folder.</td></tr>
@@ -218,7 +219,7 @@
 <tr><td><code>clearCanvas</code></td><td>ui/scriptRedraw.js:40</td><td>the whole canvas painted white, as a first run finds it, whatever transform is set.</td></tr>
 <tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:506</td><td>Utility: clear a category region entirely.</td></tr>
 <tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:64</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
-<tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:297</td><td>empties the caption bar.</td></tr>
+<tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:299</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearGalleryCaption</code></td><td>ui/gallery/galleryNav.js:186</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeCaption</code></td><td>ui/home/homeCommands.js:63</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeLocalState</code></td><td>ui/home/home.js:150</td><td>forgets Home's working values (the grouped list and the render count).</td></tr>
@@ -232,7 +233,7 @@
 <tr><td><code>clientSpot</code></td><td>ui/figures/figurePointer.js:217</td><td>Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.</td></tr>
 <tr><td><code>clonePoints</code></td><td>classes/linkedCircles.js:147</td><td>Creates a deep-ish clone of an array of Points.</td></tr>
 <tr><td><code>close</code></td><td>ui/menuManager.js:104</td><td>removes the open menu and stops listening for clicks outside it.</td></tr>
-<tr><td><code>closeFormsOverlay</code></td><td>ui/editManifestDialog.js:389</td><td>closes the dialog overlay.</td></tr>
+<tr><td><code>closeFormsOverlay</code></td><td>ui/editManifestDialog.js:388</td><td>closes the dialog overlay.</td></tr>
 <tr><td><code>closeLibrary</code></td><td>ui/figures/figureLibrary.js:40</td><td>closes the panel and its flyout.</td></tr>
 <tr><td><code>closeNotesOverlay</code></td><td>ui/overlay.js:275</td><td>Tears the notes popup down exactly as its close (x) button does.</td></tr>
 <tr><td><code>closeOverlay</code></td><td>ui/overlay.js:132</td><td>hides the help overlay.</td></tr>
@@ -426,8 +427,8 @@
 <tr><td><code>editGalleryManifestItem</code></td><td>ui/gallery/galleryActions.js:28</td><td>opens Edit Manifest for the item shown (title, status).</td></tr>
 <tr><td><code>editHomeManifestItem</code></td><td>ui/home/homeActions.js:20</td><td>opens Edit Manifest for the item shown (title, status).</td></tr>
 <tr><td><code>editingSettingsHtml</code></td><td>ui/figures/figuresCommands.js:280</td><td>the Editing section of the Commands panel, filled with the current values.</td></tr>
-<tr><td><code>editManifestEntry</code></td><td>node/manifestRequests.mjs:41</td><td>Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",</td></tr>
-<tr><td><code>editManifestEntryInSingleFile</code></td><td>node/manifestRequests.mjs:196</td><td>Updates exactly one manifest file in place (array of entries).</td></tr>
+<tr><td><code>editManifestEntry</code></td><td>node/manifestRequests.mjs:42</td><td>Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",</td></tr>
+<tr><td><code>editManifestEntryInSingleFile</code></td><td>node/manifestRequests.mjs:197</td><td>Updates exactly one manifest file in place (array of entries).</td></tr>
 <tr><td><code>editNote</code></td><td>ui/home/homeNotes.js:124</td><td>opens the note in the help editor; closing the overlay shows the tab again with the saved note.</td></tr>
 <tr><td><code>editorDepth</code></td><td>ui/figures/figureEditors.js:119</td><td>how many editors are open (0 for the outermost figure).</td></tr>
 <tr><td><code>editorOnScreen</code></td><td>ui/figures/figureHost.js:71</td><td>true when session tabId is the one showing.</td></tr>
@@ -458,10 +459,10 @@
 <tr><td><code>ensureWeldNotice</code></td><td>ui/figures/figurePointer.js:187</td><td>The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).</td></tr>
 <tr><td><code>enterContainer</code></td><td>ui/figures/figureEditors.js:58</td><td>opens the container at layer index for editing.</td></tr>
 <tr><td><code>enterPlace</code></td><td>ui/canvasView.js:151</td><td>turns Place mode on.</td></tr>
-<tr><td><code>entryNamesFile</code></td><td>node/moveRequests.mjs:68</td><td>true when a manifest entry is the item with this file name.</td></tr>
+<tr><td><code>entryNamesFile</code></td><td>node/moveRequests.mjs:72</td><td>true when a manifest entry is the item with this file name.</td></tr>
 <tr><td><code>envelopeMarks</code></td><td>ui/figures/figureMagic.js:184</td><td>The curve points of the chosen layer: where each stitch crosses the next stitch of the same fan, strictly inside both (ends that only touch and parallel stit...</td></tr>
 <tr><td><code>errorStates</code></td><td>ui/errorChecklist.js:50</td><td>go through every log line in order and work out, for each different error, whether it is open or ticked.</td></tr>
-<tr><td><code>escapeAttr</code></td><td>ui/editManifestDialog.js:403</td><td>text made safe for an HTML attribute.</td></tr>
+<tr><td><code>escapeAttr</code></td><td>ui/editManifestDialog.js:402</td><td>text made safe for an HTML attribute.</td></tr>
 <tr><td><code>escapeHtml</code></td><td>node/copyBuildDocs.mjs:34</td><td>text made safe to put inside HTML.</td></tr>
 <tr><td><code>escapeHtml</code></td><td>ui/htmlText.js:7</td><td>htmlText.js Text helpers for building HTML strings.</td></tr>
 <tr><td><code>everyNth</code></td><td>draw/shapers.js:153</td><td>every nth point, beginning at index `start`.</td></tr>
@@ -487,9 +488,10 @@
 <tr><td><code>findDropTarget</code></td><td>ui/figures/figureWelds.js:692</td><td>The handle that handle h of layer layerIndex would weld to if dropped at `at` (canvas space): the nearest other handle on a visible layer within the snap rad...</td></tr>
 <tr><td><code>findHandleIndex</code></td><td>ui/figures/figureWeldMove.js:95</td><td>the index in params.points whose object-space position is pt, or -1.</td></tr>
 <tr><td><code>findHistory</code></td><td>node/scriptHistoryRequests.mjs:71</td><td>The history folder and entries for one file, or null when VS Code has none.</td></tr>
+<tr><td><code>findImporters</code></td><td>node/importPaths.mjs:136</td><td>the files (project-relative, with /) that import this file by a relative path.</td></tr>
 <tr><td><code>findIntersections</code></td><td>draw/intersections.js:149</td><td>see the header.</td></tr>
 <tr><td><code>findMissingThumbnails</code></td><td>ui/thumbnailMaker.js:212</td><td>Asks for each picture file.</td></tr>
-<tr><td><code>findOriginalManifestEntryByRootedPath</code></td><td>node/manifestRequests.mjs:282</td><td>Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</td></tr>
+<tr><td><code>findOriginalManifestEntryByRootedPath</code></td><td>node/manifestRequests.mjs:283</td><td>Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</td></tr>
 <tr><td><code>finish</code></td><td>ui/archiveDialog.js:45</td><td>hands the choice to the menu item waiting on the dialog, once, and shuts the dialog.</td></tr>
 <tr><td><code>finish</code></td><td>ui/figures/figureCentroid.js:380</td><td>the geometry object, with the middles of the four sides added.</td></tr>
 <tr><td><code>finish</code></td><td>ui/figures/figureSaveDialog.js:141</td><td>hands result to the save waiting on the dialog, once, and shuts the dialog.</td></tr>
@@ -540,7 +542,7 @@
 <tr><td><code>getFiguresRegistry</code></td><td>ui/figures/figuresState.js:45</td><td>Getters</td></tr>
 <tr><td><code>getGalleryCache</code></td><td>ui/gallery/gallery.js:92</td><td>the three Gallery areas' lists, each as { category: [entries] }.</td></tr>
 <tr><td><code>getGalleryCache</code></td><td>ui/gallery/galleryState.js:44</td><td>Getters</td></tr>
-<tr><td><code>getGalleryCaptionMenuItems</code></td><td>ui/gallery/galleryCommands.js:145</td><td>the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</td></tr>
+<tr><td><code>getGalleryCaptionMenuItems</code></td><td>ui/gallery/galleryCommands.js:146</td><td>the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</td></tr>
 <tr><td><code>getHasRunUtility</code></td><td>ui/utilities/utilitiesState.js:45</td><td>Setters</td></tr>
 <tr><td><code>getHomeCaptionMenuItems</code></td><td>ui/home/homeCommands.js:155</td><td>the caption menu for an item opened from Home (Help, Open in VS Code, Edit Manifest ...).</td></tr>
 <tr><td><code>getHomeManifestGrouped</code></td><td>ui/home/homeState.js:30</td><td>Getters</td></tr>
@@ -601,7 +603,7 @@
 <tr><td><code>howWords</code></td><td>ui/figures/figureWeldNames.js:47</td><td>how a weld was made, in words ("unknown" for a weld with no code: one made before it was kept).</td></tr>
 <tr><td><code>hypocycloidPoint</code></td><td>draw/densityPlot.js:82</td><td>a function for the hypocycloid with that many cusps (a circle of radius 1 rolling inside a circle of radius cusps), shrunk to fit in the unit circle.</td></tr>
 <tr><td><code>ideabookHasScript</code></td><td>ui/gallery/galleryResults.js:313</td><td>True if the image has a hint script.</td></tr>
-<tr><td><code>ideabookScriptName</code></td><td>node/moveRequests.mjs:38</td><td>an image's hint script name: the characters a URL treats specially written as _ (the same rule as ideabookScriptName in ui/gallery/galleryResults.js).</td></tr>
+<tr><td><code>ideabookScriptName</code></td><td>node/moveRequests.mjs:42</td><td>an image's hint script name: the characters a URL treats specially written as _ (the same rule as ideabookScriptName in ui/gallery/galleryResults.js).</td></tr>
 <tr><td><code>ideabookScriptName</code></td><td>ui/gallery/galleryResults.js:300</td><td>The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</td></tr>
 <tr><td><code>ideabookScriptPath</code></td><td>ui/gallery/galleryResults.js:305</td><td>The app path of an image's hint script (it may not exist).</td></tr>
 <tr><td><code>idsOfLine</code></td><td>ui/home/homeChecklist.js:121</td><td>the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses.</td></tr>
@@ -743,7 +745,7 @@
 <tr><td><code>makeBoxPointNear</code></td><td>ui/figures/figureWelds.js:888</td><td>(C-weld, 17 December) If (x, y) is within reach of a visible container's box, adds a box point at the nearest point of the box (addBoxPoint).</td></tr>
 <tr><td><code>makeButton</code></td><td>ui/home/homeNotes.js:89</td><td>a small command button.</td></tr>
 <tr><td><code>makeCurveObject</code></td><td>draw/factory.js:86</td><td>a curve given by its equations (draw/curves.js), with a centre and a size handle, an outline and a choice of stitch (draw/ringShared.js).</td></tr>
-<tr><td><code>makeDrawHelpItem</code></td><td>ui/draw/drawCommands.js:281</td><td>the caption menu's Help item for the open object.</td></tr>
+<tr><td><code>makeDrawHelpItem</code></td><td>ui/draw/drawCommands.js:283</td><td>the caption menu's Help item for the open object.</td></tr>
 <tr><td><code>makeDrawInstance</code></td><td>ui/draw/drawInstance.js:32</td><td>a private copy of a registry object with its own params (see the header).</td></tr>
 <tr><td><code>makeEditable</code></td><td>ui/controls/widgets/rangeWidget.js:385</td><td>double-click the slider to reset it; click the value text to type a number.</td></tr>
 <tr><td><code>makeEditManifestItem</code></td><td>ui/menuCmds.js:126</td><td>Returns an Edit Manifest menu item.</td></tr>
@@ -754,7 +756,7 @@
 <tr><td><code>makeNotesItem</code></td><td>ui/menuCmds.js:187</td><td>Returns a Notes menu item for a source file.</td></tr>
 <tr><td><code>makeOpenInVsCodeItem</code></td><td>ui/menuCmds.js:76</td><td>Returns an Open in VS Code menu item: the object's own source file opens in VS Code (the openInEditor request of the Node service, the same one the Notes pop...</td></tr>
 <tr><td><code>makeRandom</code></td><td>draw/shapers.js:356</td><td>a small seeded random number generator (mulberry32).</td></tr>
-<tr><td><code>makeRootedPath</code></td><td>node/manifestRequests.mjs:421</td><td>an entry's file as a path from the project root ("/patterns/circles/circle.js").</td></tr>
+<tr><td><code>makeRootedPath</code></td><td>node/manifestRequests.mjs:422</td><td>an entry's file as a path from the project root ("/patterns/circles/circle.js").</td></tr>
 <tr><td><code>makeRootedPathFromManifest</code></td><td>node/maintain_manifests.mjs:405</td><td>Converts a filesystem path from a manifest entry into a browser-rooted web path.</td></tr>
 <tr><td><code>makeScriptHistoryItem</code></td><td>ui/menuCmds.js:102</td><td>Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js).</td></tr>
 <tr><td><code>makeStitchObject</code></td><td>draw/factory.js:47</td><td>an object drawn from a CurveStitch, with one handle, its middle.</td></tr>
@@ -803,7 +805,7 @@
 <tr><td><code>moveDiscOnto</code></td><td>ui/figures/figureWeldMove.js:1015</td><td>a right-click join moves the joining point onto the spot (x, y).</td></tr>
 <tr><td><code>moveGroup</code></td><td>ui/figures/figureSealedControls.js:85</td><td>a slider of a template group has changed.</td></tr>
 <tr><td><code>moveHandle</code></td><td>ui/interactor.js:230</td><td>The one place a handle is moved, by drag or by arrow key.</td></tr>
-<tr><td><code>moveItem</code></td><td>node/moveRequests.mjs:87</td><td>payload { manifestPath: "/&lt;library&gt;/&lt;category&gt;/manifest.json", filename, toCategory }.</td></tr>
+<tr><td><code>moveItem</code></td><td>node/moveRequests.mjs:91</td><td>payload { manifestPath: "/&lt;library&gt;/&lt;category&gt;/manifest.json", filename, toCategory }.</td></tr>
 <tr><td><code>moveItemToCategory</code></td><td>ui/moveItem.js:64</td><td>asks where to, moves the item, shows it there.</td></tr>
 <tr><td><code>moveMarkTo</code></td><td>ui/figures/figureNailPreview.js:259</td><td>puts mark number i where the point is, kept inside the saved picture (the drawing and its margin).</td></tr>
 <tr><td><code>movesAsWhole</code></td><td>ui/figures/figureWeldMove.js:814</td><td>when a drag on a weld moves this welded layer as a whole.</td></tr>
@@ -829,6 +831,7 @@
 <tr><td><code>newCategory</code></td><td>node/writerRequests.mjs:103</td><td>create a category after checking the requested library and name.</td></tr>
 <tr><td><code>newLayerFields</code></td><td>ui/figures/figureModel.js:214</td><td>The format fields every new layer gets, beside kind, id, visible, color, params and transform (figureLayers.js insertLayer).</td></tr>
 <tr><td><code>newlyApart</code></td><td>ui/figures/figureWeldModel.js:244</td><td>@param {Figure} figure @param {Set&lt;number&gt;} apartBefore @param {number} [tolerance]</td></tr>
+<tr><td><code>newSpecifier</code></td><td>node/importPaths.mjs:71</td><td>the relative import from newDir to target, written the way the old one was (with or without .js, with its ?query kept).</td></tr>
 <tr><td><code>newTransform</code></td><td>draw/drawTransform.js:95</td><td>A fresh identity transform: no turn, no shift.</td></tr>
 <tr><td><code>nextAfterDelete</code></td><td>ui/home/homeNotes.js:137</td><td>the path of the note to show once notes[index] is gone: the one after it in the list as it was, or the one before it when it was last, or null when it was th...</td></tr>
 <tr><td><code>nextFigureTabId</code></td><td>ui/figures/figureModel.js:197</td><td>the next "tab-figure-N" id.</td></tr>
@@ -897,7 +900,7 @@
 <tr><td><code>outputsNails</code></td><td>ui/figures/figureModel.js:352</td><td>true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.</td></tr>
 <tr><td><code>outside</code></td><td>draw/shapers.js:349</td><td>only the points outside the shape (a hole left in a pattern).</td></tr>
 <tr><td><code>outwardOf</code></td><td>ui/figures/figureSlide.js:50</td><td>the wedge's outward direction on the canvas, a unit vector.</td></tr>
-<tr><td><code>ownedFiles</code></td><td>node/moveRequests.mjs:45</td><td>the files that belong to an item, as { from, to } absolute paths, for a move from fromDir to toDir in the library.</td></tr>
+<tr><td><code>ownedFiles</code></td><td>node/moveRequests.mjs:49</td><td>the files that belong to an item, as { from, to } absolute paths, for a move from fromDir to toDir in the library.</td></tr>
 <tr><td><code>ownGuideKinds</code></td><td>draw/guideKinds.js:27</td><td>the guides the object declares as its own macro controls, as [{ key, kind }].</td></tr>
 <tr><td><code>page</code></td><td>node/copyBuildDocs.mjs:40</td><td>a complete help page around a body.</td></tr>
 <tr><td><code>paintDensity</code></td><td>draw/densityPlot.js:248</td><td>Counts to colours, put on the canvas as one image.</td></tr>
@@ -928,6 +931,7 @@
 <tr><td><code>placeIsAt</code></td><td>ui/figures/figureWelds.js:342</td><td>true when the place on a line (layer, arm, fraction f) is still where the mark is drawn.</td></tr>
 <tr><td><code>placeOf</code></td><td>ui/errorReport.js:148</td><td>The file and line an error was raised at, from the first line of its stack that names a file of ours ("ui/figures/figureDraw.js:104").</td></tr>
 <tr><td><code>plain</code></td><td>draw/infrastructure.js:42</td><td>a point as a plain { x, y }, so a recorded arm shares nothing with the drawing.</td></tr>
+<tr><td><code>planImportEdits</code></td><td>node/importPaths.mjs:82</td><td>see the header.</td></tr>
 <tr><td><code>planPlace</code></td><td>ui/figures/figureWeldMove.js:328</td><td>the handle targets that put a point on the canvas spot (x, y).</td></tr>
 <tr><td><code>pointAlong</code></td><td>draw/shapers.js:98</td><td>the point the distance want along the path, upTo being runLengths' distances.</td></tr>
 <tr><td><code>pointByN</code></td><td>ui/figures/figureWeldModel.js:49</td><td>the figure's point with number n, or null.</td></tr>
@@ -1073,12 +1077,14 @@
 <tr><td><code>resetUtilitiesState</code></td><td>ui/utilities/utilitiesState.js:67</td><td>NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible.</td></tr>
 <tr><td><code>resize</code></td><td>ui/draw/drawPlace.js:60</td><td>the handles and the lengths grow by `factor` about the handles' middle.</td></tr>
 <tr><td><code>resizeCursor</code></td><td>ui/figures/figureCentroid.js:402</td><td>the CSS resize cursor for a box corner or side in the direction (dx, dy) from the centroid, in canvas pixels (y points down): ew, nwse, ns or nesw by the dir...</td></tr>
+<tr><td><code>resolveImport</code></td><td>node/importPaths.mjs:60</td><td>the absolute path a relative import names, from the file that makes it.</td></tr>
 <tr><td><code>resolveInside</code></td><td>node/safePaths.mjs:90</td><td>Joins rootAbs and a relative path from the caller.</td></tr>
-<tr><td><code>resolveManifestPathAllowed</code></td><td>node/manifestRequests.mjs:352</td><td>DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</td></tr>
+<tr><td><code>resolveManifestPathAllowed</code></td><td>node/manifestRequests.mjs:353</td><td>DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</td></tr>
 <tr><td><code>restoreDrawTab</code></td><td>ui/draw/draw.js:149</td><td>shows the Draw tab again as it was left, handling a launch from Home if one is waiting.</td></tr>
 <tr><td><code>restoreFigureCopy</code></td><td>ui/figures/figureUndo.js:143</td><td>makes the copy the subtab's figure again, as undo does, but without touching the undo or redo stacks.</td></tr>
 <tr><td><code>restoreGalleryTab</code></td><td>ui/gallery/gallery.js:153</td><td>shows the Gallery tab again as it was left.</td></tr>
 <tr><td><code>restoreHomeTab</code></td><td>ui/home/home.js:131</td><td>shows the Home tab again in the view it was left in.</td></tr>
+<tr><td><code>restoreImportEdits</code></td><td>node/importPaths.mjs:124</td><td>puts the old text back into every file written, last first.</td></tr>
 <tr><td><code>restorePatternsTab</code></td><td>ui/patterns/patterns.js:117</td><td>shows the Patterns tab again as it was left.</td></tr>
 <tr><td><code>restoreTab</code></td><td>ui/setUI.js:109</td><td>Lifecycle: Restore &amp; Init</td></tr>
 <tr><td><code>restoreTrial</code></td><td>ui/figures/figureWeldMove.js:990</td><td>puts the figure back as trialState took it, before the next way of joining is tried.</td></tr>
@@ -1188,7 +1194,7 @@
 <tr><td><code>setFiguresSketchpad</code></td><td>ui/figures/figures.js:376</td><td>Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</td></tr>
 <tr><td><code>setFiguresSubtabs</code></td><td>ui/figures/figuresNav.js:86</td><td>Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.</td></tr>
 <tr><td><code>setFiguresText</code></td><td>ui/figures/figures.js:368</td><td>The #text region holds the category list.</td></tr>
-<tr><td><code>setGalleryCaption</code></td><td>ui/gallery/galleryCommands.js:59</td><td>the caption for the item shown: its category and title, Prev and Next, and the menu.</td></tr>
+<tr><td><code>setGalleryCaption</code></td><td>ui/gallery/galleryCommands.js:60</td><td>the caption for the item shown: its category and title, Prev and Next, and the menu.</td></tr>
 <tr><td><code>setGuidesControl</code></td><td>ui/controls/widgets/guidesWidget.js:37</td><td>the Guides row: a closed fold of tick boxes, one per kind.</td></tr>
 <tr><td><code>setHasRunUtility</code></td><td>ui/utilities/utilitiesState.js:58</td><td>resetUtilitiesState() NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible.</td></tr>
 <tr><td><code>setHelpBrowserDefaultPage</code></td><td>ui/helpTree.js:374</td><td>Forces the right pane to show /help/index.html every time the Help Browser overlay opens.</td></tr>
@@ -1397,7 +1403,7 @@
 <tr><td><code>undoFigure</code></td><td>ui/figures/figureUndo.js:170</td><td>/ redoFigure(tabId) Undo: the figure now goes to future, the last copy in past comes back.</td></tr>
 <tr><td><code>undoHere</code></td><td>ui/undo.js:281</td><td>/ undoStateHere() The Undo and Redo buttons next to the tabs (ui/undoButtons.js) do what the keys do.</td></tr>
 <tr><td><code>undoMenuItems</code></td><td>ui/undo.js:233</td><td>The caption menu's Edit group: a heading, then Undo and Redo, greyed when there is nothing to do.</td></tr>
-<tr><td><code>undoMoves</code></td><td>node/moveRequests.mjs:78</td><td>puts back the files already moved, last first.</td></tr>
+<tr><td><code>undoMoves</code></td><td>node/moveRequests.mjs:82</td><td>puts back the files already moved, last first.</td></tr>
 <tr><td><code>undoScript</code></td><td>ui/scriptUndo.js:173</td><td>undoScript / redoScript: one step back or forward.</td></tr>
 <tr><td><code>undoStateHere</code></td><td>ui/undo.js:290</td><td>whether Undo and Redo have a step now, on the tab showing.</td></tr>
 <tr><td><code>undoStep</code></td><td>ui/undo.js:200</td><td>/ redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</td></tr>
@@ -1421,7 +1427,7 @@
 <tr><td><code>visibleHeight</code></td><td>ui/canvasView.js:80</td><td>the height of the canvas area that is in the window.</td></tr>
 <tr><td><code>walkFaces</code></td><td>draw/cells.js:210</td><td>every face of the drawing, as a list of edge numbers in order round it.</td></tr>
 <tr><td><code>walkFindManifestJson</code></td><td>node/maintain_manifests.mjs:394</td><td>Recursively searches a directory for manifest.json files.</td></tr>
-<tr><td><code>walkFindManifests</code></td><td>node/manifestRequests.mjs:397</td><td>every manifest.json under a folder, node_modules skipped.</td></tr>
+<tr><td><code>walkFindManifests</code></td><td>node/manifestRequests.mjs:398</td><td>every manifest.json under a folder, node_modules skipped.</td></tr>
 <tr><td><code>wavedAlong</code></td><td>draw/shapers.js:401</td><td>slide each point forward or back along the path by a sine wave of its place in the array (amp pixels at most, cycles waves along the array, deg shifts the wa...</td></tr>
 <tr><td><code>wavedRadial</code></td><td>draw/shapers.js:386</td><td>push each point toward or away from the centre c by a sine wave of its place in the array.</td></tr>
 <tr><td><code>wedgeEndAt</code></td><td>ui/figures/figurePoints.js:295</td><td>end e of a wedge in figure coordinates (its transform applied), or null.</td></tr>
@@ -1471,10 +1477,10 @@
 <tr><td><code>wireDialog</code></td><td>ui/figures/figureSaveDialog.js:151</td><td>the list, the buttons and Escape, wired once.</td></tr>
 <tr><td><code>wireDrawCommandsButton</code></td><td>ui/draw/drawCommands.js:69</td><td>the Commands button opens the Draw Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
 <tr><td><code>wireEditingSettings</code></td><td>ui/figures/figuresCommands.js:296</td><td>writes each Editing value through as it changes.</td></tr>
-<tr><td><code>wireEditManifestHandlers</code></td><td>ui/editManifestDialog.js:195</td><td>wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</td></tr>
+<tr><td><code>wireEditManifestHandlers</code></td><td>ui/editManifestDialog.js:194</td><td>wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</td></tr>
 <tr><td><code>wireFiguresCommandsButton</code></td><td>ui/figures/figuresCommands.js:100</td><td>The Commands panel (setCommandsPanel in commandsButton.js: Rebuild &amp; Validate, Help) with a section of its own: Editing, for every figure (2026-12-02; before...</td></tr>
 <tr><td><code>wireFiguresPanelButtons</code></td><td>ui/figures/figuresCommands.js:198</td><td>Remove from Categories and the Save, Save As..., Save as template..., Duplicate Figure, Insert Figure...</td></tr>
-<tr><td><code>wireGalleryCommandsButton</code></td><td>ui/gallery/galleryCommands.js:41</td><td>the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
+<tr><td><code>wireGalleryCommandsButton</code></td><td>ui/gallery/galleryCommands.js:42</td><td>the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
 <tr><td><code>wireHomeCommandsButton</code></td><td>ui/home/homeCommands.js:44</td><td>the Commands button opens the Home Commands panel (setCommandsPanel in commandsButton.js).</td></tr>
 <tr><td><code>wireInstance</code></td><td>ui/figures/figureLayers.js:307</td><td>Attaches the callbacks that interactor.js and the weld code use to one layer's live object.</td></tr>
 <tr><td><code>wirePage</code></td><td>ui/thumbnailPreview.js:43</td><td>once, the presses, keys, scrolls and resizes that hide the preview.</td></tr>
@@ -1501,6 +1507,7 @@
 <tr><td><code>writeFileAtomicSync</code></td><td>node/serviceFileHelpers.mjs:49</td><td>Writes to a temporary file in the same folder, then renames it over the real file.</td></tr>
 <tr><td><code>writeGalleryPatternPng</code></td><td>node/writerRequests.mjs:280</td><td>TASK: writeGalleryPatternPng DESCRIPTION Writes TWO PNGs provided by the browser into:</td></tr>
 <tr><td><code>writeHelpFile</code></td><td>node/writerRequests.mjs:198</td><td>TASK: writeHelpFile  (CREATE OR OVERWRITE) DESCRIPTION Writes Help HTML back to disk.</td></tr>
+<tr><td><code>writeImportEdits</code></td><td>node/importPaths.mjs:112</td><td>writes the new texts.</td></tr>
 <tr><td><code>writeJsonFileSync</code></td><td>node/serviceFileHelpers.mjs:34</td><td>Writes formatted JSON with a trailing newline.</td></tr>
 <tr><td><code>writeJsonIfChanged</code></td><td>node/maintain_manifests.mjs:418</td><td>Alphabetizes and stringifies JSON data.</td></tr>
 <tr><td><code>writePatternFromDrawRegistry</code></td><td>node/writerRequests.mjs:463</td><td>TASK: writePatternFromDrawRegistry Payload: {</td></tr>

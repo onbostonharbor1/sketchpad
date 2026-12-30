@@ -11,8 +11,8 @@
      * Does NOT own lifecycle (init/restore/save). That is patterns.js.
      * Does NOT render patterns or navigate: patternsDisplay.js.
 
-   Caption menu, top to bottom: Help, Open in VS Code, Script history,
-   Notes, Edit Manifest, Archive or Delete.
+   Caption menu, top to bottom (order of 29 December 2026): Help, Notes, Edit Manifest, Script history, Move to
+   category, Archive or Delete, Open in VS Code.
 
    Exports:
      wirePatternsCommandsButton()
@@ -106,14 +106,16 @@ export function setPatternsCaption(category, item, helpKey) {
 export async function getPatternsCaptionMenuItems(info) {
   if (!info) throw new Error("getPatternsCaptionMenuItems: info missing");
 
+  // The order is Barry's (worklist item 251, 29 December 2026): Help, Notes, Edit manifest, Script history, Move to
+  // category, Archive or Delete; the items he did not name follow.
   return [
     await makeHelpItem("patterns", info.helpKey),
-    makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" }),
-    makeScriptHistoryItem(info),
     await makeNotesItem(info.isScript ? info.scriptPath : null, info.filename || info.title),
     makeEditManifestItem(() => editPatternsManifestItem(info)),
+    makeScriptHistoryItem(info),
     makeMoveItem(() => moveItemToCategory(info, "patterns")),
     makeArchiveItem(() => archivePatternsItem(info)),
+    makeOpenInVsCodeItem({ scriptPath: info.isScript ? info.scriptPath : "" }),
     ...scriptUndoMenuItems()          // S34: Edit, Undo, Redo when the script has sliders or handles
   ];
 } // end getPatternsCaptionMenuItems

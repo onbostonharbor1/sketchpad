@@ -16,6 +16,9 @@
    and its entry (title, status, scrapbook) in the two categories' manifest.json, and its line in
    home/manifest.json when that has one.
 
+   Relative import paths (worklist items 246 and 247, ./importPaths.mjs): a moved script's own "./" and "../"
+   imports, and the imports other scripts make of it, are rewritten in the same step, so nothing stops working.
+
    Nothing is changed unless every step can be done: a name already used in the target category refuses the
    request first; a step that fails after others are done puts every file and manifest back as it was.
 
@@ -28,6 +31,7 @@ import path from "path";
 import { execFileSync } from "child_process";
 import { RequestError, assertSimpleName } from "./safePaths.mjs";
 import { readJsonFileSync, writeJsonFileSync } from "./serviceFileHelpers.mjs";
+import { planImportEdits, writeImportEdits, restoreImportEdits } from "./importPaths.mjs";
 
 // The libraries that can move an item, by the folder they live in.
 const MOVE_LIBRARIES = ["patterns", "gallery/Scripts", "gallery/Ideabook", "gallery/Patterns"];
@@ -123,14 +127,19 @@ export async function moveItem(payload = {}) {
   const newFromList = fromList.filter((candidate) => candidate !== entry);
   const newToList   = entry ? [...toList, entry] : toList;
 
-  // The files, then the manifests; any failure puts everything back.
+  // The import paths that the move would break, worked out before anything moves.
+  const importEdits = planImportEdits(files.filter((file) => /\.m?js$/.test(file.from)));
+
+  // The files, then the import paths, then the manifests; any failure puts everything back.
   const done = [];
+  let editsDone = [];
   try {
     for (const file of files) {
       fs.mkdirSync(path.dirname(file.to), { recursive: true });
       fs.renameSync(file.from, file.to);
       done.push(file);
     }
+    editsDone = writeImportEdits(importEdits);
     if (entry) {
       writeJsonFileSync(toManifest, newToList);
       try {
@@ -141,6 +150,7 @@ export async function moveItem(payload = {}) {
       }
     }
   } catch (err) {
+    restoreImportEdits(editsDone);
     undoMoves(done);
     throw err;
   }
@@ -168,5 +178,6 @@ export async function moveItem(payload = {}) {
     catch (err) { console.error("moveItem: help manifest not made again: " + err.message); }
   }
 
-  return { request: "moveItem", status: "ok", library, category, toCategory, filename, moved: files.map((file) => path.relative(path.resolve("."), file.to).split(path.sep).join("/")) };
+  return { request: "moveItem", status: "ok", library, category, toCategory, filename, moved: files.map((file) => path.relative(path.resolve("."), file.to).split(path.sep).join("/")),
+    importsRewritten: importEdits.map((edit) => path.relative(path.resolve("."), edit.file).split(path.sep).join("/")) };
 } // end moveItem

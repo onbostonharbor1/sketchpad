@@ -450,6 +450,16 @@
 <li><code>markAndSortNotes</code> (line 83): sets pinned on each Notes topic from help/Notes/manifest.json (a list of { filename, pinned }, the file name without .html), then puts the pinned notes first...</li>
 <li><code>decodeEntities</code> (line 96): the few HTML entities a title is likely to hold.</li>
 </ul>
+<h2>node/importPaths.mjs</h2>
+<ul>
+<li><code>allScripts</code> (line 40): every .js and .mjs file of the project, as absolute paths.</li>
+<li><code>resolveImport</code> (line 60): the absolute path a relative import names, from the file that makes it.</li>
+<li><code>newSpecifier</code> (line 71): the relative import from newDir to target, written the way the old one was (with or without .js, with its ?query kept).</li>
+<li><code>planImportEdits</code> (line 82): see the header.</li>
+<li><code>writeImportEdits</code> (line 112): writes the new texts.</li>
+<li><code>restoreImportEdits</code> (line 124): puts the old text back into every file written, last first.</li>
+<li><code>findImporters</code> (line 136): the files (project-relative, with /) that import this file by a relative path.</li>
+</ul>
 <h2>node/libraryIndex.mjs</h2>
 <ul>
 <li><code>readJsonQuietly</code> (line 65): a JSON file's contents, or the fallback if it is missing or unreadable (a broken notes file must not break a list).</li>
@@ -498,21 +508,21 @@
 </ul>
 <h2>node/manifestRequests.mjs</h2>
 <ul>
-<li><code>editManifestEntry</code> (line 41): Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",</li>
-<li><code>editManifestEntryInSingleFile</code> (line 196): Updates exactly one manifest file in place (array of entries).</li>
-<li><code>findOriginalManifestEntryByRootedPath</code> (line 282): Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</li>
-<li><code>resolveManifestPathAllowed</code> (line 352): DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</li>
-<li><code>walkFindManifests</code> (line 397): every manifest.json under a folder, node_modules skipped.</li>
-<li><code>makeRootedPath</code> (line 421): an entry's file as a path from the project root ("/patterns/circles/circle.js").</li>
-<li><code>archiveItem</code> (line 470): TASK: archiveItem  (GENERIC) Payload: {</li>
+<li><code>editManifestEntry</code> (line 42): Payload: { manifestPath : "/home/manifest.json" | "/patterns/.../manifest.json" | "/gallery/.../manifest.json" | "/utilities/.../manifest.json",</li>
+<li><code>editManifestEntryInSingleFile</code> (line 197): Updates exactly one manifest file in place (array of entries).</li>
+<li><code>findOriginalManifestEntryByRootedPath</code> (line 283): Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</li>
+<li><code>resolveManifestPathAllowed</code> (line 353): DESCRIPTION Resolves a UI-provided manifest path safely and ensures it remains inside ONE of the allowed roots.</li>
+<li><code>walkFindManifests</code> (line 398): every manifest.json under a folder, node_modules skipped.</li>
+<li><code>makeRootedPath</code> (line 422): an entry's file as a path from the project root ("/patterns/circles/circle.js").</li>
+<li><code>archiveItem</code> (line 472): TASK: archiveItem  (GENERIC) Payload: {</li>
 </ul>
 <h2>node/moveRequests.mjs</h2>
 <ul>
-<li><code>ideabookScriptName</code> (line 38): an image's hint script name: the characters a URL treats specially written as _ (the same rule as ideabookScriptName in ui/gallery/galleryResults.js).</li>
-<li><code>ownedFiles</code> (line 45): the files that belong to an item, as { from, to } absolute paths, for a move from fromDir to toDir in the library.</li>
-<li><code>entryNamesFile</code> (line 68): true when a manifest entry is the item with this file name.</li>
-<li><code>undoMoves</code> (line 78): puts back the files already moved, last first.</li>
-<li><code>moveItem</code> (line 87): payload { manifestPath: "/&lt;library&gt;/&lt;category&gt;/manifest.json", filename, toCategory }.</li>
+<li><code>ideabookScriptName</code> (line 42): an image's hint script name: the characters a URL treats specially written as _ (the same rule as ideabookScriptName in ui/gallery/galleryResults.js).</li>
+<li><code>ownedFiles</code> (line 49): the files that belong to an item, as { from, to } absolute paths, for a move from fromDir to toDir in the library.</li>
+<li><code>entryNamesFile</code> (line 72): true when a manifest entry is the item with this file name.</li>
+<li><code>undoMoves</code> (line 82): puts back the files already moved, last first.</li>
+<li><code>moveItem</code> (line 91): payload { manifestPath: "/&lt;library&gt;/&lt;category&gt;/manifest.json", filename, toCategory }.</li>
 </ul>
 <h2>node/safePaths.mjs</h2>
 <ul>
@@ -830,8 +840,8 @@
 <li><code>editDrawObjectManifest</code> (line 122): Edit Manifest for one Draw object: its title and status, as the Gallery and Patterns items have it.</li>
 <li><code>setDrawCaption</code> (line 163): Builds the full caption bar for a draw object tab.</li>
 <li><code>getDrawCaptionMenuItems</code> (line 195): Returns the menu as an array of items, one plain object each that the shared menuManager understands: { label, onClick, disabled?, tooltip? }</li>
-<li><code>makeDrawHelpItem</code> (line 281): the caption menu's Help item for the open object.</li>
-<li><code>clearDrawCaption</code> (line 297): empties the caption bar.</li>
+<li><code>makeDrawHelpItem</code> (line 283): the caption menu's Help item for the open object.</li>
+<li><code>clearDrawCaption</code> (line 299): empties the caption bar.</li>
 </ul>
 <h2>ui/draw/drawExport.js</h2>
 <ul>
@@ -914,10 +924,10 @@
 <li><code>openEditManifestDialog</code> (line 45): Opens the shared "Edit Manifest" dialog.</li>
 <li><code>validateEditManifestSpec</code> (line 73): checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not.</li>
 <li><code>buildEditManifestHtml</code> (line 98): buildEditManifestHtml - TABLE LAYOUT (REFINED)</li>
-<li><code>wireEditManifestHandlers</code> (line 195): wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</li>
-<li><code>applyEditManifest</code> (line 300): sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</li>
-<li><code>closeFormsOverlay</code> (line 389): closes the dialog overlay.</li>
-<li><code>escapeAttr</code> (line 403): text made safe for an HTML attribute.</li>
+<li><code>wireEditManifestHandlers</code> (line 194): wireEditManifestHandlers - UPDATED (NO UseCustom BUTTON)</li>
+<li><code>applyEditManifest</code> (line 299): sends the edited fields to the service, which writes them to the manifest, then runs the complete rebuild.</li>
+<li><code>closeFormsOverlay</code> (line 388): closes the dialog overlay.</li>
+<li><code>escapeAttr</code> (line 402): text made safe for an HTML attribute.</li>
 </ul>
 <h2>ui/errorChecklist.js</h2>
 <ul>
@@ -1572,9 +1582,9 @@
 </ul>
 <h2>ui/gallery/galleryCommands.js</h2>
 <ul>
-<li><code>wireGalleryCommandsButton</code> (line 41): the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</li>
-<li><code>setGalleryCaption</code> (line 59): the caption for the item shown: its category and title, Prev and Next, and the menu.</li>
-<li><code>getGalleryCaptionMenuItems</code> (line 145): the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</li>
+<li><code>wireGalleryCommandsButton</code> (line 42): the Commands button opens the Gallery Commands panel (setCommandsPanel in commandsButton.js).</li>
+<li><code>setGalleryCaption</code> (line 60): the caption for the item shown: its category and title, Prev and Next, and the menu.</li>
+<li><code>getGalleryCaptionMenuItems</code> (line 146): the caption menu for a Gallery item (Help, Open in VS Code, Edit Manifest, Archive or Delete ...).</li>
 </ul>
 <h2>ui/gallery/galleryNav.js</h2>
 <ul>

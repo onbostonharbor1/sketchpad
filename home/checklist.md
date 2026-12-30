@@ -60,6 +60,10 @@
 - [ ] **Tab bar strip, icons, no search box**: The strip under the main tabs runs to the right border; Undo and Redo are pictures; no Search commands box (newGUI) (W248)
 - [ ] **Insert panel replaces the Library pane**: The Insert key opens the groups; the mouse over a group shows its pictures; the left column has no Library (newGUI) (W249)
 - [ ] **Controls back in the left column; Weld tab**: The controls are in the left column again; a Weld tab follows Vary with the welds list and the selected weld (newGUI) (W250)
+- [ ] **Caption menu order**: The caption menus of Patterns, Gallery, Draw and Figures list their commands in the order you gave. (W251)
+- [ ] **Move to category keeps imports working**: Moving a script that other scripts import changes the import paths too, and Archive or Delete refuses such a script. (W252)
+- [ ] **Move to category: alphabetical list**: The categories in the Move to category dialog are in alphabetical order. (W253)
+- [ ] **Edit Manifest: Show in scrapbook**: On Home, the Edit Manifest dialog has a Show in scrapbook checkbox with no text after it. (W254)
 
 ## Changes to check: 25 December cleanup
 
