@@ -1,15 +1,5 @@
 [
   {
-    "filename": "alternatingShapes",
-    "path": "alternatingShapes.js",
-    "title": "Alternating Shapes"
-  },
-  {
-    "filename": "alternatingShapesDefined",
-    "path": "alternatingShapesDefined.js",
-    "title": "Alternating Shapes, each defined"
-  },
-  {
     "filename": "arcsAndInner",
     "path": "arcsAndInner.js",
     "title": "Arcs and Inner",
@@ -21,19 +11,9 @@
     "title": "curveStitch.js"
   },
   {
-    "filename": "joinedParabsBand",
-    "path": "joinedParabsBand.js",
-    "title": "Joined Parabolas with a band"
-  },
-  {
     "filename": "joinedParabsBandLinked",
     "path": "joinedParabsBandLinked.js",
     "title": "Joined Parabolas with a linked band"
-  },
-  {
-    "filename": "manyRowsColumns",
-    "path": "manyRowsColumns.js",
-    "title": "manyRowsColumns.js"
   },
   {
     "filename": "ovalBoat",
@@ -49,8 +29,7 @@
   {
     "filename": "planetStitch",
     "path": "planetStitch.js",
-    "title": "Planet Stitch",
-    "status": "new"
+    "title": "Planet Stitch"
   },
   {
     "filename": "polygonCorner",
@@ -62,20 +41,17 @@
   {
     "filename": "reflectStitch",
     "path": "reflectStitch.js",
-    "title": "Reflect and Stitch",
-    "status": "new"
+    "title": "Reflect and Stitch"
   },
   {
     "filename": "reflectiveNetwork",
     "path": "reflectiveNetwork.js",
-    "title": "Reflective Network",
-    "status": "new"
+    "title": "Reflective Network"
   },
   {
     "filename": "stitchedContainers",
     "path": "stitchedContainers.js",
-    "title": "Stitched Containers",
-    "status": "new"
+    "title": "Stitched Containers"
   },
   {
     "filename": "stringTwoCurves",
