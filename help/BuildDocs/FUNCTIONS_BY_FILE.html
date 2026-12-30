@@ -1505,8 +1505,8 @@
 <li><code>consumeLaunchIfForFigures</code> (line 217): If Home launched this tab for a saved figure, clears the launch request and opens the figure.</li>
 <li><code>showTickBox</code> (line 295): one labelled tick box of the Show group.</li>
 <li><code>setFiguresAction</code> (line 308): builds the tool row, the Show group and Create Figure under the Commands button.</li>
-<li><code>setFiguresText</code> (line 368): The #text region holds the category list.</li>
-<li><code>setFiguresSketchpad</code> (line 376): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</li>
+<li><code>setFiguresText</code> (line 372): The #text region holds the category list.</li>
+<li><code>setFiguresSketchpad</code> (line 380): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</li>
 </ul>
 <h2>ui/figures/figuresCommands.js</h2>
 <ul>
@@ -1761,6 +1761,10 @@
 <ul>
 <li><code>escapeHtml</code> (line 7): htmlText.js Text helpers for building HTML strings.</li>
 </ul>
+<h2>ui/iconBar.js</h2>
+<ul>
+<li><code>installIconBar</code> (line 26): puts each declared button's picture on it, and gives it the name a screen reader says.</li>
+</ul>
 <h2>ui/inspector.js</h2>
 <ul>
 <li><code>selectedSpot</code> (line 41): what is selected, as { x, y, words, point } in canvas pixels, or null for nothing.</li>
@@ -1934,9 +1938,9 @@
 </ul>
 <h2>ui/placeMode.js</h2>
 <ul>
-<li><code>redrawMarkers</code> (line 31): draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</li>
-<li><code>showPlaceParts</code> (line 39): the mode's buttons as the state says (Place when off; Done when on).</li>
-<li><code>installPlaceMode</code> (line 47): wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</li>
+<li><code>redrawMarkers</code> (line 30): draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</li>
+<li><code>showPlaceParts</code> (line 39): Done is shown only while the mode is on (the Place tool of the icon bar turns it on, ui/toolPalette.js).</li>
+<li><code>installPlaceMode</code> (line 45): wires the Done button, and the redraw after the mode or its zoom changes.</li>
 </ul>
 <h2>ui/rebuildSync.js</h2>
 <ul>
@@ -2096,16 +2100,16 @@
 </ul>
 <h2>ui/toolKeys.js</h2>
 <ul>
-<li><code>toolPicture</code> (line 32): the small SVG picture named (a key of TOOL_PICTURES), drawn in the text colour.</li>
-<li><code>toolKey</code> (line 53): one small key of the row, with its picture, its tooltip and the name a screen reader says.</li>
-<li><code>toolRow</code> (line 67): a row holding the keys.</li>
-<li><code>wordKey</code> (line 77): a key with words on it, under the row.</li>
+<li><code>toolPicture</code> (line 42): the small SVG picture named (a key of TOOL_PICTURES), drawn in the text colour.</li>
+<li><code>toolKey</code> (line 63): one small key of the row, with its picture, its tooltip and the name a screen reader says.</li>
+<li><code>toolRow</code> (line 77): a row holding the keys.</li>
+<li><code>wordKey</code> (line 87): a key with words on it, under the row.</li>
 </ul>
 <h2>ui/toolPalette.js</h2>
 <ul>
-<li><code>chooseTool</code> (line 33): makes tool the current one and shows it.</li>
-<li><code>refreshToolPalette</code> (line 40): the palette is shown only on a figure; the chosen tool is marked.</li>
-<li><code>installToolPalette</code> (line 54): wires the buttons and the keys.</li>
+<li><code>chooseTool</code> (line 34): makes tool the current one and shows it.</li>
+<li><code>refreshToolPalette</code> (line 41): the tools are shown only on a figure; the chosen tool is marked.</li>
+<li><code>installToolPalette</code> (line 55): wires the buttons and the keys.</li>
 </ul>
 <h2>ui/uiUtilities.js</h2>
 <ul>

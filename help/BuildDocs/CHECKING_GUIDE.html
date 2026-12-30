@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 657. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 658. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -248,6 +248,10 @@
 <p><strong>Do:</strong> On Home, open the caption menu of an item and choose Edit Manifest.</p>
 <p><strong>See:</strong> A row labelled Show in scrapbook with a checkbox, and nothing to the right of the box.</p>
 <p><strong>Code:</strong> ui/editManifestDialog.js</p>
+<h3 id="W255">W255. Icon bar</h3>
+<p><strong>Do:</strong> Open a figure and insert a Line and a Parabola. Look at the left edge of the drawing area. Press each tool, then Place with a handle selected, then Done. Press Insert, Template and Sweep. Zoom out, zoom in and Fit. Try to select the words under the tools with the mouse. Open Draw and an object.</p>
+<p><strong>See:</strong> Move, Weld, Nail, Pan and Place with a caption each, the chosen one green; below a line the keys Insert, Template, Sweep, Save, Undo, Redo and Nails; below another line zoom out, zoom in and Fit. The drawing starts at the top of the drawing area and the bar covers none of it. Place zooms to the handle and shows Done. The words cannot be selected. Draw has only the zoom keys in the bar. Not run on a touch screen.</p>
+<p><strong>Code:</strong> index.html, css/wrapper.css, ui/iconBar.js, ui/toolPalette.js, ui/toolKeys.js, ui/figures/figures.js, ui/placeMode.js, ui/interactor.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

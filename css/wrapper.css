@@ -556,23 +556,7 @@ body {
 #animateControls .animRow { margin-bottom: 8px; }
 
 #sketchpad-stack { flex:none; align-self:flex-start; }
-/* Zoom of the canvas display (ui/canvasView.js): three small keys at the top right */
-#canvasViewTools {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  z-index: 8;
-  display: flex;
-  gap: 3px;
-  padding: 2px;
-  border-radius: 6px;
-  background: #fff;
-}
-#canvasViewTools button { min-width: 26px; min-height: 26px; font-size: 13px; }
-/* Quiet until the pointer is on them (23 December); a touch screen shows them in full */
-#canvasViewTools { opacity: 0.45; }
-#canvasViewTools:is(:hover, :focus-within) { opacity: 1; }
-@media (hover: none) { #canvasViewTools { opacity: 1; } }
+/* The zoom keys (ui/canvasView.js) are the last group of the icon bar (see newGUI: the icon bar, below). */
 
 /* The Inspector (ui/inspector.js): a pane at the right of the canvas on a figure. The selection readout (#placeStrip)
    and the Show welds panel (#weldPanel) are parts of it. */
@@ -861,21 +845,47 @@ body {
 /* ---- newGUI: top bar, tool palette, Library, and the Inspector's Layers and Controls ---- */
 #tabs { display: flex; align-items: flex-end; }
 #tabs #mainTabs { flex: 1; }
-#toolPalette {
-  position: absolute;
-  top: 36px;
-  left: 6px;
-  z-index: 8;
+/* The icon bar (ui/iconBar.js, 29 December 2026): a column at the left of the canvas, outside it. Three groups with a
+   line between them: the tools (Figures), a tab's picture keys (Figures), and the zoom keys. Its labels cannot be selected. */
+#iconBar {
+  flex: 0 0 auto;
+  width: 56px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 4px;
-  border: 1px solid #c8ced4;
-  border-radius: 6px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+  border-right: 1px solid #dde2e6;
   background: #fff;
+  overflow-y: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
-#toolPalette button { font-size: 12px; min-width: 52px; padding: 3px 6px; border: 1px solid #c8ced4; border-radius: 4px; background: #f4f6f8; cursor: pointer; }
+#iconBar button { cursor: pointer; }
+#toolPalette { flex-direction: column; gap: 3px; }        /* display is set by ui/toolPalette.js */
+#toolPalette button {
+  width: 46px;
+  padding: 4px 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 10px;
+  line-height: 1.1;
+  border: 1px solid #c8ced4;
+  border-radius: 4px;
+  background: #f4f6f8;
+}
 #toolPalette button.chosen { background: #1f6f3f !important; border-color: #1f6f3f !important; color: #fff !important; }
+#iconBar .iconSlot { display: inline-grid; place-items: center; }
+#iconBar svg { width: 20px; height: 20px; }
+#iconActions:not(:empty) { width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 6px; border-top: 1px solid #dde2e6; }
+#iconActions .tool-row { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 4px; margin: 0; }
+#iconActions .tool-row .tool-gap { margin: 0 0 6px; }
+#canvasViewTools { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px; border-top: 1px solid #dde2e6; }
+#canvasViewTools button { width: 36px; height: 30px; padding: 0; display: inline-grid; place-items: center; }
+#canvasViewTools button[style*="display: none"] { display: none; }
 #inspector #figure-sidebar {
   width: auto;
   border-right: none;

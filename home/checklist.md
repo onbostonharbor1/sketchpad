@@ -64,6 +64,7 @@
 - [ ] **Move to category keeps imports working**: Moving a script that other scripts import changes the import paths too, and Archive or Delete refuses such a script. (W252)
 - [ ] **Move to category: alphabetical list**: The categories in the Move to category dialog are in alphabetical order. (W253)
 - [ ] **Edit Manifest: Show in scrapbook**: On Home, the Edit Manifest dialog has a Show in scrapbook checkbox with no text after it. (W254)
+- [ ] **Icon bar**: A column of icons at the left of the canvas holds the tools, the figure keys and the zoom keys; nothing lies over the drawing, and there is no blank band above the canvas (newGUI). (W255)
 
 ## Changes to check: 25 December cleanup
 

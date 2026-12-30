@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1508 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1509 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -195,7 +195,7 @@
 <tr><td><code>checkManifestEntries</code></td><td>node/maintain_manifests.mjs:230</td><td>Looks for manifest entries that point at nothing, and categories that are listed but not there.</td></tr>
 <tr><td><code>checkMatches</code></td><td>ui/figures/figureMatch.js:281</td><td>Looks at every stitch line in the figure that is welded at both ends to one other layer, and names the ones whose nails do not land on the other line's nails.</td></tr>
 <tr><td><code>checkRegistryEntry</code></td><td>ui/registryCheck.js:40</td><td>every problem with one registry object (missing name, params, init, update or draw ...), as sentences.</td></tr>
-<tr><td><code>chooseTool</code></td><td>ui/toolPalette.js:33</td><td>makes tool the current one and shows it.</td></tr>
+<tr><td><code>chooseTool</code></td><td>ui/toolPalette.js:34</td><td>makes tool the current one and shows it.</td></tr>
 <tr><td><code>chooseWedgeGroup</code></td><td>ui/figures/figureLayers.js:529</td><td>(item 42, 22 December) The group row of a wedge family was pressed: the family's first wedge becomes the chosen layer and every other wedge joins the chosen ...</td></tr>
 <tr><td><code>chooseWidth</code></td><td>ui/controlResize.js:39</td><td>holds a width inside the limits, shows it and keeps it.</td></tr>
 <tr><td><code>chordAngle</code></td><td>draw/cells.js:133</td><td>the direction from the crossing to a point a quarter of the way along an arc, going from one end of it.</td></tr>
@@ -636,11 +636,12 @@
 <tr><td><code>installCanvasView</code></td><td>ui/canvasView.js:292</td><td>wires the zoom buttons, the wheel and space-drag panning, once at start-up.</td></tr>
 <tr><td><code>installCommandSearch</code></td><td>ui/commandSearch.js:146</td><td>wires Ctrl+K, ?, the typing in the search box and the card's Close.</td></tr>
 <tr><td><code>installControlResize</code></td><td>ui/controlResize.js:52</td><td>reads the kept width and wires the strip's drag and double-click.</td></tr>
+<tr><td><code>installIconBar</code></td><td>ui/iconBar.js:26</td><td>puts each declared button's picture on it, and gives it the name a screen reader says.</td></tr>
 <tr><td><code>installInspector</code></td><td>ui/inspector.js:134</td><td>wires the buttons and starts the refresh loop.</td></tr>
 <tr><td><code>installLibrary</code></td><td>ui/figures/figureLibrary.js:120</td><td>Escape and a click outside close the panel.</td></tr>
-<tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:47</td><td>wires the Place and Done buttons, and the redraw after the mode or its zoom changes.</td></tr>
+<tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:45</td><td>wires the Done button, and the redraw after the mode or its zoom changes.</td></tr>
 <tr><td><code>installStatusLine</code></td><td>ui/statusLine.js:52</td><td>wires the events and the badge.</td></tr>
-<tr><td><code>installToolPalette</code></td><td>ui/toolPalette.js:54</td><td>wires the buttons and the keys.</td></tr>
+<tr><td><code>installToolPalette</code></td><td>ui/toolPalette.js:55</td><td>wires the buttons and the keys.</td></tr>
 <tr><td><code>installUndoButtons</code></td><td>ui/undoButtons.js:41</td><td>puts the pictures on the buttons, wires them and starts the loop.</td></tr>
 <tr><td><code>installWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:199</td><td>the panel follows the figure: made again after each redraw.</td></tr>
 <tr><td><code>inverseStarParabolas</code></td><td>draw/drawRegular.js:416</td><td>The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</td></tr>
@@ -998,7 +999,7 @@
 <tr><td><code>redoStep</code></td><td>ui/undo.js:213</td><td>restore the next future state and retain the current state for undo.</td></tr>
 <tr><td><code>redraw</code></td><td>ui/scriptRedraw.js:51</td><td>draws info's picture again, on a clean canvas if it is a script.</td></tr>
 <tr><td><code>redrawFigure</code></td><td>ui/figures/figureDraw.js:88</td><td>Clears the canvas and draws every visible layer, bottom to top.</td></tr>
-<tr><td><code>redrawMarkers</code></td><td>ui/placeMode.js:31</td><td>draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</td></tr>
+<tr><td><code>redrawMarkers</code></td><td>ui/placeMode.js:30</td><td>draws the handles, and the figure if one is showing, again, so the markers take the size markScale now says (a zoom, or entering or leaving the mode, changes...</td></tr>
 <tr><td><code>refill</code></td><td>ui/scriptUndo.js:80</td><td>puts saved's contents into params, keeping params and its arrays.</td></tr>
 <tr><td><code>refinedPair</code></td><td>draw/magicPoints.js:74</td><td>a crossing's two places made exact.</td></tr>
 <tr><td><code>reflectionFileName</code></td><td>ui/helpBrowser.js:47</td><td>a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</td></tr>
@@ -1011,7 +1012,7 @@
 <tr><td><code>refreshInteractor</code></td><td>ui/interactor.js:132</td><td>Redraws the handles of the armed object.</td></tr>
 <tr><td><code>refreshPoints</code></td><td>ui/figures/figurePoints.js:438</td><td>recompute anchored point positions after a layer or transform changes.</td></tr>
 <tr><td><code>refreshStatusLine</code></td><td>ui/statusLine.js:38</td><td>puts the hint, the zoom and the error count on the line.</td></tr>
-<tr><td><code>refreshToolPalette</code></td><td>ui/toolPalette.js:40</td><td>the palette is shown only on a figure; the chosen tool is marked.</td></tr>
+<tr><td><code>refreshToolPalette</code></td><td>ui/toolPalette.js:41</td><td>the tools are shown only on a figure; the chosen tool is marked.</td></tr>
 <tr><td><code>refreshUndoButtons</code></td><td>ui/undoButtons.js:21</td><td>puts the two buttons in step with the tab showing, then asks for the next frame.</td></tr>
 <tr><td><code>refreshUtilitiesFromManifestEdit</code></td><td>ui/utilities/utilities.js:186</td><td>reads the Utilities and Home lists again after an edit.</td></tr>
 <tr><td><code>refusalFor</code></td><td>ui/figures/figureWelds.js:626</td><td>why every way of making the weld failed.</td></tr>
@@ -1191,9 +1192,9 @@
 <tr><td><code>setFiguresAction</code></td><td>ui/figures/figures.js:308</td><td>builds the tool row, the Show group and Create Figure under the Commands button.</td></tr>
 <tr><td><code>setFiguresCaption</code></td><td>ui/figures/figuresCommands.js:333</td><td>title    - caption text (default "Figures") withMenu - true on a figure subtab: shows the "⋯" menu titleNote, titleNoteTip - a note shown after the title wit...</td></tr>
 <tr><td><code>setFiguresRegistry</code></td><td>ui/figures/figuresState.js:54</td><td>Setters</td></tr>
-<tr><td><code>setFiguresSketchpad</code></td><td>ui/figures/figures.js:376</td><td>Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</td></tr>
+<tr><td><code>setFiguresSketchpad</code></td><td>ui/figures/figures.js:380</td><td>Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</td></tr>
 <tr><td><code>setFiguresSubtabs</code></td><td>ui/figures/figuresNav.js:86</td><td>Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.</td></tr>
-<tr><td><code>setFiguresText</code></td><td>ui/figures/figures.js:368</td><td>The #text region holds the category list.</td></tr>
+<tr><td><code>setFiguresText</code></td><td>ui/figures/figures.js:372</td><td>The #text region holds the category list.</td></tr>
 <tr><td><code>setGalleryCaption</code></td><td>ui/gallery/galleryCommands.js:60</td><td>the caption for the item shown: its category and title, Prev and Next, and the menu.</td></tr>
 <tr><td><code>setGuidesControl</code></td><td>ui/controls/widgets/guidesWidget.js:37</td><td>the Guides row: a closed fold of tick boxes, one per kind.</td></tr>
 <tr><td><code>setHasRunUtility</code></td><td>ui/utilities/utilitiesState.js:58</td><td>resetUtilitiesState() NOTE: hasRunUtility is NOT reset -- it persists for the session to keep the Result tab visible.</td></tr>
@@ -1279,7 +1280,7 @@
 <tr><td><code>showPanel</code></td><td>ui/offcanvas.js:62</td><td>Show #offcanvasPanel as it stands (a caller that filled it in itself uses this).</td></tr>
 <tr><td><code>showPatternsCategories</code></td><td>ui/gallery/galleryNav.js:234</td><td>the gallery Patterns view: a frame per category of pictures.</td></tr>
 <tr><td><code>showPicture</code></td><td>ui/thumbnailAuto.js:71</td><td>in every list item on screen that is showing its name while waiting for thumbSrc, put the picture in place of the name.</td></tr>
-<tr><td><code>showPlaceParts</code></td><td>ui/placeMode.js:39</td><td>the mode's buttons as the state says (Place when off; Done when on).</td></tr>
+<tr><td><code>showPlaceParts</code></td><td>ui/placeMode.js:39</td><td>Done is shown only while the mode is on (the Place tool of the icon bar turns it on, ui/toolPalette.js).</td></tr>
 <tr><td><code>showPlus</code></td><td>ui/figures/figureWeldMarks.js:145</td><td>/ clearPlus() The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.</td></tr>
 <tr><td><code>showPrevGalleryItem</code></td><td>ui/gallery/galleryResults.js:155</td><td>shows the item before the current one (the first wraps to the last).</td></tr>
 <tr><td><code>showPreview</code></td><td>ui/thumbnailPreview.js:56</td><td>shows the preview of img beside it, on the side with more room.</td></tr>
@@ -1382,9 +1383,9 @@
 <tr><td><code>toggleWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:186</td><td>opens the panel, or closes it if it is open.</td></tr>
 <tr><td><code>toHexColor</code></td><td>ui/controls/widgets/colorWidget.js:52</td><td>Any CSS color text as "#rrggbb".</td></tr>
 <tr><td><code>toObject</code></td><td>ui/interactor.js:220</td><td>canvas coordinates as the armed object's own coordinates (back through its layer transform).</td></tr>
-<tr><td><code>toolKey</code></td><td>ui/toolKeys.js:53</td><td>one small key of the row, with its picture, its tooltip and the name a screen reader says.</td></tr>
-<tr><td><code>toolPicture</code></td><td>ui/toolKeys.js:32</td><td>the small SVG picture named (a key of TOOL_PICTURES), drawn in the text colour.</td></tr>
-<tr><td><code>toolRow</code></td><td>ui/toolKeys.js:67</td><td>a row holding the keys.</td></tr>
+<tr><td><code>toolKey</code></td><td>ui/toolKeys.js:63</td><td>one small key of the row, with its picture, its tooltip and the name a screen reader says.</td></tr>
+<tr><td><code>toolPicture</code></td><td>ui/toolKeys.js:42</td><td>the small SVG picture named (a key of TOOL_PICTURES), drawn in the text colour.</td></tr>
+<tr><td><code>toolRow</code></td><td>ui/toolKeys.js:77</td><td>a row holding the keys.</td></tr>
 <tr><td><code>topicNode</code></td><td>ui/helpBrowser.js:63</td><td>one page in the tree.</td></tr>
 <tr><td><code>topicsOf</code></td><td>ui/helpBrowser.js:70</td><td>the topics of one folder, A to Z by title (Tutorials in number order, as their titles start with it; Notes as the service lists them, pinned first).</td></tr>
 <tr><td><code>toSafeName</code></td><td>node/createFigureService.mjs:254</td><td>Helpers</td></tr>
@@ -1497,7 +1498,7 @@
 <tr><td><code>withRepeatControls</code></td><td>ui/figures/figureRepeat.js:94</td><td>info with the Repeat controls added; a change to one writes layer.repeat and redraws.</td></tr>
 <tr><td><code>withStringThingDefaults</code></td><td>classes/classes.js:10</td><td>params with StringThing's default added for each control the object has that its params leave out (19 December).</td></tr>
 <tr><td><code>wobbled</code></td><td>draw/shapers.js:435</td><td>move each point across the path by an amount that varies smoothly along it, so neighbouring points move together and the shape stays one wobbly figure.</td></tr>
-<tr><td><code>wordKey</code></td><td>ui/toolKeys.js:77</td><td>a key with words on it, under the row.</td></tr>
+<tr><td><code>wordKey</code></td><td>ui/toolKeys.js:87</td><td>a key with words on it, under the row.</td></tr>
 <tr><td><code>workOutMarks</code></td><td>ui/figures/figureMagic.js:221</td><td>One mark for each crossing of the chosen layer: { x, y, ok }.</td></tr>
 <tr><td><code>wrappedArm</code></td><td>draw/drawRegular.js:206</td><td>steps+1 nodes of a ring from startIndex, wrapping past the last node to the first.</td></tr>
 <tr><td><code>wrapShare</code></td><td>draw/magicPoints.js:101</td><td>a share taken into 0 up to 1 on a closed curve; one a hair below 1 is 0.</td></tr>

@@ -331,7 +331,11 @@ function setFiguresAction() {
   ]);
   // A small gap between the insert keys and the document keys.
   keys.children[2].classList.add("tool-gap");
-  buttonDiv.appendChild(keys);
+  // The keys are in the icon bar (ui/iconBar.js), not under Commands. Undo and Redo are here too because a template
+  // editor in Utilities has no Undo at the right of the tab bar.
+  const iconActions = document.getElementById("iconActions");
+  if (iconActions) iconActions.appendChild(keys);
+  else buttonDiv.appendChild(keys);
 
   // The Show group: a titled box of four tick boxes, wired in figuresNav.js.
   const showGroup = document.createElement("fieldset");

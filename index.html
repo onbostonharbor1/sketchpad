@@ -33,9 +33,11 @@
               │     │                        hidden when there are none
               │     ├── text
               │     └── sketchpad-wrapper    hidden until a tab shows it
-              │           ├── figure-sidebar     Figures only; hidden otherwise
+              │           ├── iconBar            at the left of the canvas, outside it (ui/iconBar.js)
+              │           │     ├── toolPalette      Move, Weld, Nail, Pan, Place (Figures; ui/toolPalette.js)
+              │           │     ├── iconActions      a tab's picture keys (Figures: Insert, Template, Sweep, Save, Nails)
+              │           │     └── canvasViewTools  zoom out, zoom in, Fit (ui/canvasView.js); Done (ui/placeMode.js)
               │           ├── sketchpad-container
-              │           │     ├── canvasViewTools   zoom out, zoom in, Fit (ui/canvasView.js); Place, Done (ui/placeMode.js)
               │           │     └── sketchpad-stack
               │           │           ├── sketchpad              a div that
               │           │           │                          hosts the canvas
@@ -176,25 +178,28 @@
           <div id="text">TBD<div id="categories"></div></div>
           <div id="sketchpad-wrapper">
 
-            <div id="sketchpad-container">
-              <!-- Zoom of the canvas display (ui/canvasView.js). The wheel zooms
-                   too, and space + drag moves the view. -->
-              <!-- The tool palette (ui/toolPalette.js): what a plain click or drag on a figure does -->
+            <!-- The icon bar (ui/iconBar.js, newGUI branch): outside the canvas, so it covers none of the drawing.
+                 Modes (one is chosen), actions (a tab's keys, filled by the tab) and the view keys, in groups. -->
+            <div id="iconBar">
               <div id="toolPalette" style="display: none;">
-                <button id="toolMove" type="button" data-tool="move" title="Move (M): drag handles; a click marks a nail; right-click welds">Move</button>
-                <button id="toolWeld" type="button" data-tool="weld" title="Weld (W): a click where lines meet welds them">Weld</button>
-                <button id="toolNail" type="button" data-tool="nail" title="Nail (N): a click marks a nail with a green point; nothing is dragged">Nail</button>
-                <button id="toolPan" type="button" data-tool="pan" title="Pan (H): drag moves the view">Pan</button>
-                <button id="toolPlace" type="button" title="Place mode: zoom to the selected point, with its position shown">Place</button>
+                <button id="toolMove" type="button" data-tool="move" data-picture="move" title="Move (M): drag handles; a click marks a nail; right-click welds"><span class="iconSlot"></span><span class="iconCaption">Move</span></button>
+                <button id="toolWeld" type="button" data-tool="weld" data-picture="weld" title="Weld (W): a click where lines meet welds them"><span class="iconSlot"></span><span class="iconCaption">Weld</span></button>
+                <button id="toolNail" type="button" data-tool="nail" data-picture="nail" title="Nail (N): a click marks a nail with a green point; nothing is dragged"><span class="iconSlot"></span><span class="iconCaption">Nail</span></button>
+                <button id="toolPan" type="button" data-tool="pan" data-picture="pan" title="Pan (H): drag moves the view"><span class="iconSlot"></span><span class="iconCaption">Pan</span></button>
+                <button id="toolPlace" type="button" data-picture="place" title="Place mode: zoom to the selected point, with its position shown"><span class="iconSlot"></span><span class="iconCaption">Place</span></button>
               </div>
+              <div id="iconActions"></div>
+              <!-- Zoom of the canvas display (ui/canvasView.js). The wheel zooms too, and space + drag moves the view. -->
               <div id="canvasViewTools">
-                <button id="canvasZoomOut" type="button" title="Zoom out">&minus;</button>
-                <button id="canvasZoomIn"  type="button" title="Zoom in">+</button>
-                <button id="canvasZoomFit" type="button" title="Fit the drawing">Fit</button>
-                <!-- Place mode (ui/placeMode.js): Place turns it on, Done (shown only then) turns it off and puts the view back -->
-                <button id="canvasPlace" type="button" title="Place mode: zoom to the selected point, with its position shown">Place</button>
-                <button id="canvasPlaceDone" type="button" title="Leave Place mode and put the view back" style="display: none;">Done</button>
+                <button id="canvasZoomOut" type="button" data-picture="zoomout" title="Zoom out"></button>
+                <button id="canvasZoomIn"  type="button" data-picture="zoomin"  title="Zoom in"></button>
+                <button id="canvasZoomFit" type="button" data-picture="fit"     title="Fit the drawing"></button>
+                <!-- Place mode (ui/placeMode.js): the Place tool turns it on; Done (shown only then) turns it off and puts the view back -->
+                <button id="canvasPlaceDone" type="button" data-picture="done" title="Leave Place mode and put the view back" style="display: none;"></button>
               </div>
+            </div>
+
+            <div id="sketchpad-container">
               <div id="sketchpad-stack">
                 <div id="sketchpad">TBD</div>
 

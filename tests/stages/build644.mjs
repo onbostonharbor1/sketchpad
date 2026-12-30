@@ -40,7 +40,7 @@ export async function run({ page, problems, newFigure }) {
     const shown = (id) => getComputedStyle(document.getElementById(id)).display !== "none";
     const canvas = window.drawCanvas;
     return {
-      place: shown("canvasPlace"), done: shown("canvasPlaceDone"), strip: shown("placeStrip"),
+      place: document.getElementById("toolPlace").classList.contains("chosen"), done: shown("canvasPlaceDone"), strip: shown("placeStrip"),
       text: document.getElementById("placeStrip").textContent,
       scale: canvas.getBoundingClientRect().width / canvas.width,
       placing: uiState.canvasView.place !== null
@@ -52,10 +52,10 @@ export async function run({ page, problems, newFigure }) {
   await page.mouse.click(before.x, before.y);
   await page.waitForTimeout(300);
   const fittedScale = (await state()).scale;
-  await page.click("#canvasPlace");
+  await page.click("#toolPlace");
   await page.waitForTimeout(600);
   const inMode = await state();
-  if (!inMode.placing || !inMode.done || !inMode.strip || inMode.place) say("Place did not show Done and the strip and hide Place: " + JSON.stringify(inMode));
+  if (!inMode.placing || !inMode.done || !inMode.strip || !inMode.place) say("Place did not show Done and the strip and mark the Place tool: " + JSON.stringify(inMode));
   if (Math.abs(inMode.scale / fittedScale - 4) > 0.01) say("entering did not zoom to 4 times the fitted size: " + (inMode.scale / fittedScale));
   if (!/handle 1/.test(inMode.text) || !/x \d+\.\d\d, y \d+\.\d\d/.test(inMode.text)) say("the strip does not name the handle and its position: " + inMode.text);
 
@@ -90,7 +90,7 @@ export async function run({ page, problems, newFigure }) {
   await page.click("#canvasPlaceDone");
   await page.waitForTimeout(500);
   const out = await state();
-  if (out.placing || out.done || !out.place) say("Done did not leave the mode: " + JSON.stringify(out));
+  if (out.placing || out.done || out.place) say("Done did not leave the mode: " + JSON.stringify(out));
   // The readout is the Inspector's since the newGUI branch, so it stays after Done; its zoom part goes.
   if (/zoom/.test(out.text)) say("the readout still shows the zoom after Done: " + out.text);
   if (Math.abs(out.scale - fittedScale) > 0.001) say("Done did not put back the view: scale " + out.scale + " against " + fittedScale);
@@ -103,7 +103,7 @@ export async function run({ page, problems, newFigure }) {
   if (Math.abs(b.canvasX - a.canvasX - 1) > 0.01) say("outside the mode an arrow press moved " + (b.canvasX - a.canvasX) + " canvas pixels, not 1");
 
   // A tab switch ends the mode.
-  await page.click("#canvasPlace");
+  await page.click("#toolPlace");
   await page.waitForTimeout(300);
   await page.click("#draw-tab");
   await page.waitForTimeout(600);

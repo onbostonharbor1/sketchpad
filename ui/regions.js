@@ -16,6 +16,7 @@
 
 export const REGIONS = [
   { id: "buttonExtras",      clear: "empty" },        // a tab's keys and buttons under Commands
+  { id: "iconActions",       clear: "empty" },        // a tab's picture keys in the icon bar (Figures)
   { id: "action",            clear: "empty-show" },   // parameter controls, thumbnails
   { id: "caption",           clear: "empty-show" },
   { id: "text",              clear: "empty-show" },   // lists, categories, results

@@ -288,9 +288,9 @@ function activatePointPicker(points, config = {}) {
         // Left button only. A right-click (Figures: weld) must not grab a
         // handle, or the smallest hand jitter drags it to the cursor.
         if (e.button !== 0) return;
-        // A press on the zoom keys (Place, Done, -, +, Fit) is not a press on the canvas: it must not clear the
-        // selected handle, which Place mode centres on (28 December).
-        if (e.target.closest && e.target.closest("#canvasViewTools")) return;
+        // A press on the zoom keys (Done, -, +, Fit) or the tools (Place and the others) of the icon bar is not a press
+        // on the canvas: it must not clear the selected handle, which Place mode centres on (28 and 29 December).
+        if (e.target.closest && e.target.closest("#canvasViewTools, #toolPalette")) return;
         pressAt(getCanvasCoords(e), e.altKey);
     };
 

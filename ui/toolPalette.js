@@ -1,8 +1,9 @@
 /* ===========================================================
    toolPalette.js
    -----------------------------------------------------------
-   The tool palette on a figure (newGUI branch, 29 December 2026): the
-   buttons Move, Weld, Nail, Pan and Place at the left of the canvas.
+   The tools of the icon bar on a figure (newGUI branch, 29 December 2026): the
+   buttons Move, Weld, Nail, Pan and Place, the first group of the bar at the left of
+   the canvas (ui/iconBar.js).
      Move   the usual: drag handles, click a nail for a green point,
             right-click to weld, Alt + drag to slide a weld
      Weld   a plain click where lines meet welds them
@@ -36,7 +37,7 @@ export function chooseTool(tool) {
 } // end chooseTool
 
 
-/* refreshToolPalette: the palette is shown only on a figure; the chosen tool is marked. A tab with no figure on screen is back to Move. */
+/* refreshToolPalette: the tools are shown only on a figure; the chosen tool is marked. A tab with no figure on screen is back to Move. */
 export function refreshToolPalette() {
   const onFigure = !!onScreenEditorId();
   if (!onFigure && uiState.figuresTool !== "move") uiState.figuresTool = "move";
