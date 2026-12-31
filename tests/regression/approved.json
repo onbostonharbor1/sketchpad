@@ -1455,13 +1455,6 @@
   "stable": true,
   "picture": "patterns_spirals_fermatSpiral.js.png"
  },
- "/patterns/spirals/funnyEuler.js": {
-  "lines": 0,
-  "fingerprint": "da39a3ee5e6b4b0d",
-  "error": "",
-  "stable": true,
-  "picture": "patterns_spirals_funnyEuler.js.png"
- },
  "/patterns/spirals/funnyTriangle.js": {
   "lines": 124,
   "fingerprint": "76e88f1e21dd1ca1",

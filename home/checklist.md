@@ -75,6 +75,7 @@
 - [ ] **Pursuit, all controls**: Gallery > Scripts > Pursuit has a script with every chase control and a Show points checkbox (newGUI). (W263)
 - [ ] **Pursuit, break apart**: Gallery > Scripts > Pursuit has a copy of the script with Break apart and Distance (newGUI). (W264)
 - [ ] **Rose Family**: Draw > Parametrics has Rose Family, and Figures can insert it (newGUI). (W265)
+- [ ] **Ideabook picture 0514 restored**: Gallery > Ideabook > ok has picture 0514 again, matching its hint script (newGUI). (W266)
 
 ## Changes to check: 25 December cleanup
 
