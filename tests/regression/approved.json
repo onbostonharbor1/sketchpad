@@ -78,7 +78,7 @@
  },
  "/gallery/Scripts/Curve Stitch/planetStitch.js": {
   "lines": 365,
-  "fingerprint": "15cf4d6d0742694a",
+  "fingerprint": "a921f82f4e90e4c2",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_planetStitch.js.png"
@@ -92,21 +92,21 @@
  },
  "/gallery/Scripts/Curve Stitch/reflectStitch.js": {
   "lines": 180,
-  "fingerprint": "c58d99ecb563cff7",
+  "fingerprint": "3592815b444cb06d",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_reflectStitch.js.png"
  },
  "/gallery/Scripts/Curve Stitch/reflectiveNetwork.js": {
-  "lines": 66,
-  "fingerprint": "f02406f031d77ebd",
+  "lines": 120,
+  "fingerprint": "b80f4f6bda5855d9",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_reflectiveNetwork.js.png"
  },
  "/gallery/Scripts/Curve Stitch/stitchedContainers.js": {
   "lines": 356,
-  "fingerprint": "37393f689e251235",
+  "fingerprint": "bb42a7c3f19cd61a",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Curve_Stitch_stitchedContainers.js.png"
@@ -239,7 +239,7 @@
  },
  "/gallery/Scripts/Envelopes/chladni.js": {
   "lines": 575,
-  "fingerprint": "e7ff457cdea15624",
+  "fingerprint": "9ce017e5c54e8bfd",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_chladni.js.png"
@@ -253,14 +253,14 @@
  },
  "/gallery/Scripts/Envelopes/fourPendulumHarmonograph.js": {
   "lines": 5000,
-  "fingerprint": "beb8f872a9c96d4c",
+  "fingerprint": "e9216ab19dd42b98",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_fourPendulumHarmonograph.js.png"
  },
  "/gallery/Scripts/Envelopes/harmonograph.js": {
   "lines": 2000,
-  "fingerprint": "6069aac33b0b0407",
+  "fingerprint": "63706d456f5ebd4d",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_harmonograph.js.png"
@@ -274,21 +274,21 @@
  },
  "/gallery/Scripts/Envelopes/rotaryHarmonograph.js": {
   "lines": 3999,
-  "fingerprint": "63cb413622cb9d5c",
+  "fingerprint": "5c4fc489c157486e",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_rotaryHarmonograph.js.png"
  },
  "/gallery/Scripts/Envelopes/superformula.js": {
   "lines": 501,
-  "fingerprint": "df9eb73ca25e51ec",
+  "fingerprint": "782a35afc2eae664",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_superformula.js.png"
  },
  "/gallery/Scripts/Envelopes/superformulaFamilies.js": {
   "lines": 601,
-  "fingerprint": "5e70a94ff4bf9513",
+  "fingerprint": "6e23119032cccaeb",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Envelopes_superformulaFamilies.js.png"
@@ -344,7 +344,7 @@
  },
  "/gallery/Scripts/Generative/branchingGrowth.js": {
   "lines": 1499,
-  "fingerprint": "5cfd717c05812fb7",
+  "fingerprint": "062932d266f4574f",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_branchingGrowth.js.png"
@@ -358,189 +358,189 @@
  },
  "/gallery/Scripts/Generative/convexHull.js": {
   "lines": 18,
-  "fingerprint": "fac3e3e9f6d682e6",
+  "fingerprint": "65966e4223882940",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_convexHull.js.png"
  },
  "/gallery/Scripts/Generative/differentialGrowth.js": {
-  "lines": 4240,
-  "fingerprint": "6b80b38b77212ab7",
+  "lines": 2847,
+  "fingerprint": "94a5595285d99d3a",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_differentialGrowth.js.png"
  },
  "/gallery/Scripts/Generative/differentialGrowthNails.js": {
-  "lines": 1112,
-  "fingerprint": "6e5c1c678349a76d",
+  "lines": 777,
+  "fingerprint": "ceef904bfe9a7345",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_differentialGrowthNails.js.png"
  },
  "/gallery/Scripts/Generative/differentialGrowthStitch.js": {
-  "lines": 1533,
-  "fingerprint": "c7bbbcdfa1eebaed",
+  "lines": 1126,
+  "fingerprint": "ff38824bafbe2f6a",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_differentialGrowthStitch.js.png"
  },
  "/gallery/Scripts/Generative/differentialMesh.js": {
   "lines": 574,
-  "fingerprint": "69f518d2eb720ecc",
+  "fingerprint": "7f5952a0b7d28d8a",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_differentialMesh.js.png"
  },
  "/gallery/Scripts/Generative/epicycles.js": {
   "lines": 400,
-  "fingerprint": "b84c3e40f637c925",
+  "fingerprint": "227644d5edeb57bc",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_epicycles.js.png"
  },
  "/gallery/Scripts/Generative/flowField.js": {
-  "lines": 26157,
-  "fingerprint": "f288074d616059dc",
+  "lines": 15121,
+  "fingerprint": "1084799d43884fba",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_flowField.js.png"
  },
  "/gallery/Scripts/Generative/flowFieldStitch.js": {
   "lines": 330,
-  "fingerprint": "d75688a1fa4206ce",
+  "fingerprint": "04c1114bae3ca644",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_flowFieldStitch.js.png"
  },
  "/gallery/Scripts/Generative/fourierSmooth.js": {
   "lines": 600,
-  "fingerprint": "42758bebbd86c8ce",
+  "fingerprint": "8b52eb9ccfd3d7d6",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_fourierSmooth.js.png"
  },
  "/gallery/Scripts/Generative/lorenzAttractor.js": {
   "lines": 7999,
-  "fingerprint": "9c4f9e9caff5d79c",
+  "fingerprint": "73a1585cd8e977f6",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_lorenzAttractor.js.png"
  },
  "/gallery/Scripts/Generative/meshSketch.js": {
   "lines": 79,
-  "fingerprint": "87f4dcac926d1842",
+  "fingerprint": "678f6e9bf4e0403f",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_meshSketch.js.png"
  },
  "/gallery/Scripts/Generative/phyllotaxisSpirals.js": {
   "lines": 750,
-  "fingerprint": "abea5ed22427da50",
+  "fingerprint": "5484253f9bfc4c68",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_phyllotaxisSpirals.js.png"
  },
  "/gallery/Scripts/Generative/sandSpline.js": {
   "lines": 6000,
-  "fingerprint": "a870130503b7f7e6",
+  "fingerprint": "01d7b6226c93c4e1",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_sandSpline.js.png"
  },
  "/gallery/Scripts/Generative/strangeMaps.js": {
-  "lines": 193854,
-  "fingerprint": "a1b418765a4ea8ec",
+  "lines": 147362,
+  "fingerprint": "4e5455d48bca3f7e",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_strangeMaps.js.png"
  },
  "/gallery/Scripts/Generative/superformula.js": {
   "lines": 600,
-  "fingerprint": "5dc427fe3aa7156c",
+  "fingerprint": "04911817ce9c5e68",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_superformula.js.png"
  },
  "/gallery/Scripts/Generative/swirlFlowStitch.js": {
   "lines": 450,
-  "fingerprint": "f944ce85fa3392ee",
+  "fingerprint": "1dcaeff12e8d90ce",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_swirlFlowStitch.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyFisheyeSquares.js": {
   "lines": 4875,
-  "fingerprint": "8035843561f67fda",
+  "fingerprint": "af5fb2d5800258ba",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyFisheyeSquares.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyFlock.js": {
   "lines": 2160,
-  "fingerprint": "c95bb0256ba0b0de",
+  "fingerprint": "15958a59bfe77899",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyFlock.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyGraforth.js": {
   "lines": 2000,
-  "fingerprint": "29f9c08b6e3b5cd7",
+  "fingerprint": "b376c2518990c40a",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyGraforth.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyHelicoid.js": {
   "lines": 16400,
-  "fingerprint": "c43d888265780f28",
+  "fingerprint": "0a2ecf211fd13433",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyHelicoid.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyPhyllotacticSpiral.js": {
   "lines": 587,
-  "fingerprint": "edbf7257324e22d4",
+  "fingerprint": "225f25ea06a50abd",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyPhyllotacticSpiral.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyPlotter2.js": {
   "lines": 1080,
-  "fingerprint": "c374c29b92c40809",
+  "fingerprint": "fc22085cd48aac1d",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyPlotter2.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyPlueckerConoid.js": {
   "lines": 12400,
-  "fingerprint": "1693d46959b70966",
+  "fingerprint": "e5aa43cefb8e439c",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyPlueckerConoid.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyTesserActions.js": {
   "lines": 420,
-  "fingerprint": "d194cdb199b47351",
+  "fingerprint": "be4298b7cec20e63",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyTesserActions.js.png"
  },
  "/gallery/Scripts/Generative/turtletoyThird.js": {
   "lines": 500,
-  "fingerprint": "2256fd333bb4e46c",
+  "fingerprint": "071b33b2ac1a3ef3",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_turtletoyThird.js.png"
  },
  "/gallery/Scripts/Generative/voronoiStitch.js": {
   "lines": 2106,
-  "fingerprint": "495712723c52f0cf",
+  "fingerprint": "e6ff7304cb12c2b9",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_voronoiStitch.js.png"
  },
  "/gallery/Scripts/Generative/voronoiV2.js": {
   "lines": 11234,
-  "fingerprint": "6fec0860bdacec91",
+  "fingerprint": "27198e708e94e35a",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Generative_voronoiV2.js.png"
@@ -589,7 +589,7 @@
  },
  "/gallery/Scripts/Named parametric/epitrochoid.js": {
   "lines": 751,
-  "fingerprint": "3e6c3065d5051a50",
+  "fingerprint": "8cba6c1a0070e26e",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_epitrochoid.js.png"
@@ -603,49 +603,49 @@
  },
  "/gallery/Scripts/Named parametric/epitrochoid_good.js": {
   "lines": 751,
-  "fingerprint": "3e6c3065d5051a50",
+  "fingerprint": "8cba6c1a0070e26e",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_epitrochoid_good.js.png"
  },
  "/gallery/Scripts/Named parametric/fourierEpicycles.js": {
   "lines": 796,
-  "fingerprint": "73f267732261ba44",
+  "fingerprint": "2d54c74c832a3c71",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_fourierEpicycles.js.png"
  },
  "/gallery/Scripts/Named parametric/fourierFilter.js": {
   "lines": 800,
-  "fingerprint": "eb329a852b95b496",
+  "fingerprint": "7186eee30457fb60",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_fourierFilter.js.png"
  },
  "/gallery/Scripts/Named parametric/fourierHybrid.js": {
   "lines": 1200,
-  "fingerprint": "37b0b329af4f75d7",
+  "fingerprint": "8596f6db2febb836",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_fourierHybrid.js.png"
  },
  "/gallery/Scripts/Named parametric/fourierSpectrum.js": {
   "lines": 461,
-  "fingerprint": "30896616d403898e",
+  "fingerprint": "7975a4d50296e1d3",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_fourierSpectrum.js.png"
  },
  "/gallery/Scripts/Named parametric/hypocycloidEvolute.js": {
   "lines": 2402,
-  "fingerprint": "e6a5d902151713c5",
+  "fingerprint": "842ea2068a09ef37",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_hypocycloidEvolute.js.png"
  },
  "/gallery/Scripts/Named parametric/hypocycloidMany.js": {
   "lines": 3000,
-  "fingerprint": "6c8ac1fd7efff8d9",
+  "fingerprint": "b4784dd686efb0f5",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_hypocycloidMany.js.png"
@@ -659,35 +659,35 @@
  },
  "/gallery/Scripts/Named parametric/hypotrochoid1.js": {
   "lines": 628,
-  "fingerprint": "ffd02ff1b801e68b",
+  "fingerprint": "a6d4f3f268aeccba",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_hypotrochoid1.js.png"
  },
  "/gallery/Scripts/Named parametric/hypotrochoidInteractive.js": {
   "lines": 3702,
-  "fingerprint": "6626f01df7228b80",
+  "fingerprint": "73ac3469d16ba943",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_hypotrochoidInteractive.js.png"
  },
  "/gallery/Scripts/Named parametric/roseCurveInterative.js": {
   "lines": 62,
-  "fingerprint": "bcf2f5a191c47cf8",
+  "fingerprint": "7507f087f4279775",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_roseCurveInterative.js.png"
  },
  "/gallery/Scripts/Named parametric/roseCurvesMany.js": {
   "lines": 2000,
-  "fingerprint": "650498ad9837ce51",
+  "fingerprint": "a800146ef3020122",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_roseCurvesMany.js.png"
  },
  "/gallery/Scripts/Named parametric/roseRhodena.js": {
   "lines": 502,
-  "fingerprint": "c1d6a4c0a01380d0",
+  "fingerprint": "b26eb7e57f8958ba",
   "error": "",
   "stable": true,
   "picture": "gallery_Scripts_Named_parametric_roseRhodena.js.png"
@@ -1128,126 +1128,126 @@
  },
  "/patterns/parametrics/param10.js": {
   "lines": 6030,
-  "fingerprint": "388c3389c595394c",
+  "fingerprint": "7f66ce6bd085beb5",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param10.js.png"
  },
  "/patterns/parametrics/param11.js": {
   "lines": 6030,
-  "fingerprint": "73d005b438075b75",
+  "fingerprint": "1a8c9d3596b157a7",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param11.js.png"
  },
  "/patterns/parametrics/param12.js": {
   "lines": 6030,
-  "fingerprint": "7d60c020d1eee435",
+  "fingerprint": "4202138343e49a52",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param12.js.png"
  },
  "/patterns/parametrics/param13.js": {
   "lines": 6030,
-  "fingerprint": "1d795f9452d95c23",
+  "fingerprint": "7e719f997541f68e",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param13.js.png"
  },
  "/patterns/parametrics/param14.js": {
   "lines": 6030,
-  "fingerprint": "b5591bff15d074f1",
+  "fingerprint": "7e21c2109d3f72a6",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param14.js.png"
  },
  "/patterns/parametrics/param15.js": {
   "lines": 6030,
-  "fingerprint": "adf66c1f557290be",
+  "fingerprint": "84156ca4070bf044",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param15.js.png"
  },
  "/patterns/parametrics/param16.js": {
   "lines": 6030,
-  "fingerprint": "defc644ceef3679b",
+  "fingerprint": "c92a0e71aed96038",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param16.js.png"
  },
  "/patterns/parametrics/param17.js": {
   "lines": 6030,
-  "fingerprint": "41d84e5baf6431ac",
+  "fingerprint": "9bbf8cb6b510bac6",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param17.js.png"
  },
  "/patterns/parametrics/param18.js": {
-  "lines": 6030,
-  "fingerprint": "aebcdc8fd9c533ab",
+  "lines": 154,
+  "fingerprint": "f14be7deb169f81b",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param18.js.png"
  },
  "/patterns/parametrics/param19.js": {
   "lines": 6030,
-  "fingerprint": "41d84e5baf6431ac",
+  "fingerprint": "9bbf8cb6b510bac6",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param19.js.png"
  },
  "/patterns/parametrics/param2.js": {
   "lines": 1451,
-  "fingerprint": "e1940d90ca7d7a89",
+  "fingerprint": "3608d78f23617f4a",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param2.js.png"
  },
  "/patterns/parametrics/param20.js": {
   "lines": 6030,
-  "fingerprint": "b3cd56f237e0e371",
+  "fingerprint": "2e0949c6f37c51f9",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param20.js.png"
  },
  "/patterns/parametrics/param21.js": {
   "lines": 6030,
-  "fingerprint": "01b5fb036fbc98b1",
+  "fingerprint": "a0a4fad7968abd09",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param21.js.png"
  },
  "/patterns/parametrics/param22.js": {
   "lines": 6030,
-  "fingerprint": "da9d2742aa1d35be",
+  "fingerprint": "db5d316accef5c9b",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param22.js.png"
  },
  "/patterns/parametrics/param23.js": {
   "lines": 6030,
-  "fingerprint": "da5e97e612f0822f",
+  "fingerprint": "ee4f363b65b479f9",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param23.js.png"
  },
  "/patterns/parametrics/param25.js": {
   "lines": 6030,
-  "fingerprint": "388c3389c595394c",
+  "fingerprint": "7f66ce6bd085beb5",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param25.js.png"
  },
  "/patterns/parametrics/param26.js": {
-  "lines": 6028,
-  "fingerprint": "073bf34a6c09cf2c",
+  "lines": 6027,
+  "fingerprint": "5406eaa75dfbe9dd",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param26.js.png"
  },
  "/patterns/parametrics/param27.js": {
   "lines": 6030,
-  "fingerprint": "39d762cdea82419a",
+  "fingerprint": "ed00a2b2d93ad5c7",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param27.js.png"
@@ -1261,175 +1261,175 @@
  },
  "/patterns/parametrics/param3.js": {
   "lines": 1451,
-  "fingerprint": "4c53dfaa925912bc",
+  "fingerprint": "8a79fa63ab7d4797",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param3.js.png"
  },
  "/patterns/parametrics/param30.js": {
   "lines": 6030,
-  "fingerprint": "9b0adaea3e0a4eee",
+  "fingerprint": "00695b48635510b8",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param30.js.png"
  },
  "/patterns/parametrics/param4.js": {
   "lines": 6030,
-  "fingerprint": "b8f41045adc32f52",
+  "fingerprint": "504e5e24481761c2",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param4.js.png"
  },
  "/patterns/parametrics/param5.js": {
   "lines": 3015,
-  "fingerprint": "1d3d37f7b9daad11",
+  "fingerprint": "3e8a82aee9d22084",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param5.js.png"
  },
  "/patterns/parametrics/param6.js": {
   "lines": 3015,
-  "fingerprint": "13b9236c14eeb020",
+  "fingerprint": "9956540e2ae513b9",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param6.js.png"
  },
  "/patterns/parametrics/param7.js": {
   "lines": 3015,
-  "fingerprint": "a8bf107c93f44af2",
+  "fingerprint": "b3543208265501e4",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param7.js.png"
  },
  "/patterns/parametrics/param8.js": {
   "lines": 6030,
-  "fingerprint": "ca8a306900361928",
+  "fingerprint": "b53ba90f346098c5",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param8.js.png"
  },
  "/patterns/parametrics/param9.js": {
-  "lines": 6030,
-  "fingerprint": "5017f5d993c7cd6c",
+  "lines": 1021,
+  "fingerprint": "a57e04046c174582",
   "error": "",
   "stable": true,
   "picture": "patterns_parametrics_param9.js.png"
  },
  "/patterns/polar/polar1.js": {
   "lines": 377,
-  "fingerprint": "5df912ce4b773400",
+  "fingerprint": "6b669439982b3cb5",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar1.js.png"
  },
  "/patterns/polar/polar10.js": {
   "lines": 600,
-  "fingerprint": "91503857c0c03d97",
+  "fingerprint": "4c8f4dabeab4301c",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar10.js.png"
  },
  "/patterns/polar/polar11.js": {
   "lines": 600,
-  "fingerprint": "beb91371b6501198",
+  "fingerprint": "77c58b61b1469250",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar11.js.png"
  },
  "/patterns/polar/polar12.js": {
   "lines": 600,
-  "fingerprint": "ec9aa01336e9e1a8",
+  "fingerprint": "87e431448d18546f",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar12.js.png"
  },
  "/patterns/polar/polar13.js": {
   "lines": 600,
-  "fingerprint": "2e6eabcfa89826b7",
+  "fingerprint": "c22929e63e310fc5",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar13.js.png"
  },
  "/patterns/polar/polar14.js": {
   "lines": 377,
-  "fingerprint": "cca052617a9faea0",
+  "fingerprint": "92aed6c600ee65ba",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar14.js.png"
  },
  "/patterns/polar/polar15.js": {
   "lines": 60,
-  "fingerprint": "b835d91846622b5b",
+  "fingerprint": "09746c542c672a05",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar15.js.png"
  },
  "/patterns/polar/polar16.js": {
   "lines": 600,
-  "fingerprint": "98303958c5fc7b0e",
+  "fingerprint": "67b3a252c0bda510",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar16.js.png"
  },
  "/patterns/polar/polar17.js": {
   "lines": 600,
-  "fingerprint": "513e90824399e338",
+  "fingerprint": "02cd8e2271879531",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar17.js.png"
  },
  "/patterns/polar/polar2.js": {
   "lines": 377,
-  "fingerprint": "8595011b4d2f03d0",
+  "fingerprint": "c2740d2e15a651fa",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar2.js.png"
  },
  "/patterns/polar/polar3.js": {
   "lines": 600,
-  "fingerprint": "0635d427c52fa2b7",
+  "fingerprint": "530b3cf4af713c27",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar3.js.png"
  },
  "/patterns/polar/polar4.js": {
-  "lines": 600,
-  "fingerprint": "dd7dec5589d397b9",
+  "lines": 220,
+  "fingerprint": "a2bfa7ba09ecf394",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar4.js.png"
  },
  "/patterns/polar/polar5.js": {
   "lines": 600,
-  "fingerprint": "0e8893439f3faf8f",
+  "fingerprint": "21d7cc9a4b2a1e40",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar5.js.png"
  },
  "/patterns/polar/polar6.js": {
   "lines": 600,
-  "fingerprint": "a91ecd8704c63b29",
+  "fingerprint": "4e7af55901774b53",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar6.js.png"
  },
  "/patterns/polar/polar7.js": {
   "lines": 377,
-  "fingerprint": "a09d5de58bd5b5c6",
+  "fingerprint": "4780df403ea02c88",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar7.js.png"
  },
  "/patterns/polar/polar8.js": {
   "lines": 600,
-  "fingerprint": "56d772b0ca652493",
+  "fingerprint": "b97d1135e694f2f8",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar8.js.png"
  },
  "/patterns/polar/polar9.js": {
   "lines": 377,
-  "fingerprint": "8b7bebd5b708f9be",
+  "fingerprint": "79f765186dc4a328",
   "error": "",
   "stable": true,
   "picture": "patterns_polar_polar9.js.png"
