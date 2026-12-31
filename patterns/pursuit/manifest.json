@@ -1,5 +1,10 @@
 [
   {
+    "filename": "funnyTriangle",
+    "path": "funnyTriangle.js",
+    "title": "Funny Triangle"
+  },
+  {
     "filename": "rabbitStart",
     "path": "rabbitStart.js",
     "title": "Rabbit Start"

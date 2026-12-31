@@ -1,19 +1,8 @@
 [
   {
-    "filename": "arcsAndInner",
-    "path": "arcsAndInner.js",
-    "title": "Arcs and Inner",
-    "status": "Queue"
-  },
-  {
     "filename": "curveStitch",
     "path": "curveStitch.js",
     "title": "curveStitch.js"
-  },
-  {
-    "filename": "joinedParabsBandLinked",
-    "path": "joinedParabsBandLinked.js",
-    "title": "Joined Parabolas with a linked band"
   },
   {
     "filename": "ovalBoat",
@@ -21,22 +10,9 @@
     "title": "ovalBoat.js"
   },
   {
-    "filename": "overlappingStars1",
-    "path": "overlappingStars1.js",
-    "title": "Overlapping Stars*",
-    "status": ""
-  },
-  {
     "filename": "planetStitch",
     "path": "planetStitch.js",
     "title": "Planet Stitch"
-  },
-  {
-    "filename": "polygonCorner",
-    "path": "polygonCorner.js",
-    "title": "polygonCorner.js",
-    "status": "Curve Stitch",
-    "scrapbook": true
   },
   {
     "filename": "reflectStitch",

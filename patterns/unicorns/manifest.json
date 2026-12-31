@@ -5,11 +5,6 @@
     "title": "crossHair.js"
   },
   {
-    "filename": "drawInSquare",
-    "path": "drawInSquare.js",
-    "title": "Draw In Square"
-  },
-  {
     "filename": "linkedCircles",
     "path": "linkedCircles.js",
     "title": "Linked Circles"

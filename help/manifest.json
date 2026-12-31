@@ -92,16 +92,18 @@
       "ScanPatterns": []
     },
     "Scripts": {
+      "builds": [
+        "overlappingStars1.js"
+      ],
       "Combinations": [
         "frame.js",
         "framedAlternatingShapes.js",
-        "joinedParabsBand.js"
+        "joinedParabsBand.js",
+        "joinedParabsBandLinked.js"
       ],
       "Curve Stitch": [
         "curveStitch.js",
-        "joinedParabsBandLinked.js",
         "ovalBoat.js",
-        "overlappingStars1.js",
         "polygonCorner.js",
         "stringTwoCurves.js",
         "tractrix.js",

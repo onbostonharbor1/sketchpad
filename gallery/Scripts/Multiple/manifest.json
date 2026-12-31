@@ -2,17 +2,20 @@
   {
     "filename": "alternatingShapes",
     "path": "alternatingShapes.js",
-    "title": "Alternating Shapes"
+    "title": "Alternating Shapes",
+    "status": "examine"
   },
   {
     "filename": "alternatingShapesDefined",
     "path": "alternatingShapesDefined.js",
-    "title": "Alternating Shapes, each defined"
+    "title": "Alternating Shapes, each defined",
+    "status": "examine"
   },
   {
     "filename": "fourParabolicLike",
     "path": "fourParabolicLike.js",
-    "title": "fourParabolicLike.js"
+    "title": "fourParabolicLike.js",
+    "status": "fix"
   },
   {
     "filename": "manyParametric",

@@ -13,5 +13,10 @@
     "filename": "joinedParabsBand",
     "path": "joinedParabsBand.js",
     "title": "Joined Parabolas with a band"
+  },
+  {
+    "filename": "joinedParabsBandLinked",
+    "path": "joinedParabsBandLinked.js",
+    "title": "Joined Parabolas with a linked band"
   }
 ]

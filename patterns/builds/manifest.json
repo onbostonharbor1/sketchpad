@@ -1,12 +1,47 @@
 [
   {
+    "filename": "circleInSquare",
+    "path": "circleInSquare.js",
+    "title": "Circle in Square"
+  },
+  {
+    "filename": "curvedArcsInnerStar",
+    "path": "curvedArcsInnerStar.js",
+    "title": "curvedArcsInnerStar.js"
+  },
+  {
+    "filename": "drawInSquare",
+    "path": "drawInSquare.js",
+    "title": "Draw In Square"
+  },
+  {
     "filename": "firstBuild",
     "path": "firstBuild.js",
     "title": "First Build"
   },
   {
+    "filename": "lotsInCircles",
+    "path": "lotsInCircles.js",
+    "title": "Lots In Circles"
+  },
+  {
+    "filename": "lotsOfParabs",
+    "path": "lotsOfParabs.js",
+    "title": "Lots Of Parabolas"
+  },
+  {
+    "filename": "manyParabolas",
+    "path": "manyParabolas.js",
+    "title": "Many Parabolas"
+  },
+  {
     "filename": "OverlappingStars",
     "path": "OverlappingStars.js",
     "title": "Overlapping Stars"
+  },
+  {
+    "filename": "radiateInCircle",
+    "path": "radiateInCircle.js",
+    "title": "Radiate In Circle"
   }
 ]

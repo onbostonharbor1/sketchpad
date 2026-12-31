@@ -15,11 +15,6 @@
     "title": "Circular Parabola and Inner Star"
   },
   {
-    "filename": "curvedArcsInnerStar",
-    "path": "curvedArcsInnerStar.js",
-    "title": "curvedArcsInnerStar.js"
-  },
-  {
     "filename": "fourInverseStar",
     "path": "fourInverseStar.js",
     "title": "Four Inverse Stars"
@@ -33,11 +28,6 @@
     "filename": "inverseStar1130_152809",
     "path": "inverseStar1130_152809.js",
     "title": "inverseStar1130_152809.js"
-  },
-  {
-    "filename": "manyParabolas",
-    "path": "manyParabolas.js",
-    "title": "Many Parabolas"
   },
   {
     "filename": "regularCorners",

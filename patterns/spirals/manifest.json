@@ -15,11 +15,6 @@
     "title": "Funny Euler"
   },
   {
-    "filename": "funnyTriangle",
-    "path": "funnyTriangle.js",
-    "title": "Funny Triangle"
-  },
-  {
     "filename": "logSpiral",
     "path": "logSpiral.js",
     "title": "Log Spiral"
