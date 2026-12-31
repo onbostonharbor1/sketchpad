@@ -4,7 +4,7 @@
 
    One object for the twelve rose patterns of Patterns > polar (polar2 to polar13), which differed only in k,
    and for the limacon (polar14) and the rose with its crossings marked (polar1). Each of those is a saved
-   setting of this object (p, q, a, c, rotation).
+   setting of this object (p, q, a, c, rotate).
 
    Numerator p and Denominator q are whole numbers; k is p / q, and the readout gives it in lowest terms
    (6 / 15 shows 2 / 5). With no offset (c = 0) the curve has 2p loops when p times q is even, and p loops when it is odd. The
@@ -73,7 +73,7 @@ function buildRose(p) {
     const k = shape.num / shape.den;
     const a = Number(p.a);
     const c = Number(p.c);
-    const turn = (Number(p.phase) || 0) * Math.PI / 180;
+    const turn = (Number(p.rotate) || 0) * Math.PI / 180;
     const loopsDrawn = shape.loops === null ? shape.den * 2 : shape.loops;
     const numPoints = Math.min(6000, 90 * loopsDrawn + 300);
     return new Parametric({
@@ -131,7 +131,7 @@ window.drawRegistry_roseFamily = {
         q:         6,
         a:         1,
         c:         0,
-        phase:     0,
+        rotate:    0,
         color:     "#0000ff",
         lineWidth: 2,
         showIntersections: false,
@@ -142,25 +142,17 @@ window.drawRegistry_roseFamily = {
     },
 
     controls: {
-        p: { widget: "range", min: 1, max: 12, step: 1, label: "Numerator (p)", rebuildControls: true },
-        q: { widget: "range", min: 1, max: 9,  step: 1, label: "Denominator (q)", rebuildControls: true },
-        roseReadout: { widget: "staticText", getText: roseWords },
-        a: { widget: "range", min: 0.1, max: 5,  step: 0.1, label: "Amplitude (a)" },
-        c: { widget: "range", min: -5,  max: 5,  step: 0.1, label: "Offset (c)", rebuildControls: true },
-        phase: { widget: "range", min: 0, max: 360, step: 1, label: "Rotation (°)" },
+        p: { widget: "range", min: 1, max: 12, step: 1, label: "Numerator (p)", rebuildControls: true, help: "How fast the curve turns: the top of the fraction k = p / q. With no offset the curve has 2p loops when p times q is even, and p loops when it is odd." },
+        q: { widget: "range", min: 1, max: 9,  step: 1, label: "Denominator (q)", rebuildControls: true, help: "The bottom of the fraction k = p / q. The curve runs for q turns before it closes." },
+        roseReadout: { widget: "staticText", getText: roseWords, help: "The fraction k = p / q in lowest terms, and how many loops the curve has." },
+        a: { widget: "range", min: 0.1, max: 5,  step: 0.1, label: "Amplitude (a)", help: "The size of the cosine swing. The picture is fitted to its box, so this matters only against the Offset." },
+        c: { widget: "range", min: -5,  max: 5,  step: 0.1, label: "Offset (c)", rebuildControls: true, help: "Added to the radius. 0 gives the roses. With p = q = 1, Amplitude 3 and Offset 2 it gives the limacon with its small inner loop." },
+        rotate: { widget: "macro", type: "rotate" },
         color: { widget: "macro", type: "color" },
         lineWidth: { widget: "macro", type: "lineWidth" },
         showIntersections: { widget: "macro", type: "showIntersections" }
     },
 
-    help: {
-        p: "How fast the curve turns: the top of the fraction k = p / q. With no offset the curve has 2p loops when p times q is even, and p loops when it is odd.",
-        q: "The bottom of the fraction k = p / q. The curve runs for q turns before it closes.",
-        a: "The size of the cosine swing. The picture is fitted to its box, so this matters only against the Offset.",
-        c: "Added to the radius. 0 gives the roses. With p = q = 1, Amplitude 3 and Offset 2 it gives the limacon with its small inner loop.",
-        phase: "Turns the whole curve, in degrees.",
-        showIntersections: "Marks the places where the curve crosses itself."
-    },
 
     init() {
         const p = this.params;

@@ -72,6 +72,16 @@ export async function run({ page, problems }) {
   if (!/k = 3 \/ 7/.test(await readout())) say("the readout did not follow the slider: " + await readout());
   if (inkBefore === inkAfter) say("the drawing did not change with the Numerator");
 
+  // Every control shows a hover text, on the label and on its row (Standard and Shape).
+  for (const tab of ["Standard", "Shape"]) {
+    await page.click("button:has-text('" + tab + "')");
+    await page.waitForTimeout(300);
+    const bare = await page.evaluate(() => [...document.querySelectorAll("#action .ctrl-field")]
+      .filter((f) => f.offsetParent && !f.querySelector("#tab-draw-steps, [id$='-steps']"))
+      .filter((f) => !f.title).map((f) => f.textContent.trim().slice(0, 24)));
+    if (bare.length) say("controls on " + tab + " without a hover text: " + bare.join(", "));
+  }
+
   // The centre handle moves the curve and takes the size handle.
   const moved = await page.evaluate(() => {
     const t = uiState.draw.tabs[uiState.draw.activeSubtab];

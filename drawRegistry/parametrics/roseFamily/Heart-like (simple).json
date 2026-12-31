@@ -16,7 +16,7 @@
     "q": 1,
     "a": 3,
     "c": 2,
-    "phase": 90,
+    "rotate": 90,
     "color": "#0000ff",
     "lineWidth": 2,
     "showIntersections": false,

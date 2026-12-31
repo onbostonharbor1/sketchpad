@@ -302,7 +302,7 @@ export function buildSingleControl(info, key, def, value, tabId) {
   label.textContent = notALabel ? (def.label || key) : labelText(def.label || key);
   label.htmlFor = tabId + "-" + key;
   const help = helpText(info, key, def);
-  if (help) label.title = help;
+  if (help) { label.title = help; field.title = help; }   // the whole row shows the help, so the slider itself does too
 
   switch (widgetType) {
     case "range":

@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 666. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 667. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -307,6 +307,10 @@
 <p><strong>Do:</strong> Open a figure with two or more layers. Press the small key at the top of the Layers list that shows or hides the names. Press it again.</p>
 <p><strong>See:</strong> With the names off the column at the right is about a third as wide, holding the numbered circles and the Delete key, and the canvas is wider. With the names on it is back to its full width.</p>
 <p><strong>Code:</strong> css/wrapper.css</p>
+<h3 id="W270">W270. Rotate and hover text</h3>
+<p><strong>Do:</strong> Open Rose Family in Draw. On Standard, move Rotate. Rest the mouse on each slider and its label on Standard and Shape. Rest it on the line that reads k = ... Then try a slider in another Draw object and in a gallery script.</p>
+<p><strong>See:</strong> Rotate turns the curve and is not greyed. The Shape tab has no second rotation slider. Every control shows its help over the slider, the number and the label. Other objects and scripts show their help the same way.</p>
+<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, ui/controls/rendering/renderer.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

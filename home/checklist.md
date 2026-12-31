@@ -79,6 +79,7 @@
 - [ ] **Home keeps its zoom keys**: The zoom keys at the lower left of Home are still there after a visit to another tab (newGUI). (W267)
 - [ ] **Rose Family in Draw**: Rose Family has a picture and a flyout of 14 saved settings in Draw > Categories (newGUI). (W268)
 - [ ] **Narrow Inspector with the names off**: On a figure, the layer column shrinks to the numbers when the names are hidden (newGUI). (W269)
+- [ ] **Rotate and hover text**: Rose Family's Rotate is on the Standard tab, and every control shows a hover text over its slider (newGUI). (W270)
 
 ## Changes to check: 25 December cleanup
 
