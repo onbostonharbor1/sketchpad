@@ -912,6 +912,9 @@ body {
   flex-shrink: 0;
 }
 #inspector { flex-basis: 240px; }     /* narrower (worklist item 258, 29 December 2026): 320 px before */
+/* With the layers' names switched off (the key at the top of the strip), the Inspector is as wide as the numbers need (Barry, 31 December 2026). */
+#inspector:has(#figure-sidebar:not(.with-names)) { flex-basis: 84px; padding-left: 4px; padding-right: 4px; }
+#inspector:has(#figure-sidebar:not(.with-names)) #inspectorActions { justify-content: center; }
 
 /* The Library panel opened by the Insert key, and its flyout of pictures (ui/figures/figureLibrary.js) */
 #libraryPanel {
