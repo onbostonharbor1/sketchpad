@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1508 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1513 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -146,6 +146,7 @@
 <tr><td><code>buildModel</code></td><td>ui/figures/figureWeldMove.js:514</td><td>the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.</td></tr>
 <tr><td><code>buildPanel</code></td><td>ui/figures/figureLibrary.js:82</td><td>one label for each group.</td></tr>
 <tr><td><code>buildParameterControls</code></td><td>ui/controls/controlsCore.js:59</td><td>UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the</td></tr>
+<tr><td><code>buildRose</code></td><td>drawRegistry/parametrics/roseFamily.js:71</td><td>the Parametric the drawing code needs, from the object's settings.</td></tr>
 <tr><td><code>buildScriptParameterData</code></td><td>ui/controls/builders/dataBuilder.js:121</td><td>SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.</td></tr>
 <tr><td><code>buildSingleControl</code></td><td>ui/controls/rendering/renderer.js:269</td><td>- UPDATE - Add a new case: "radio"</td></tr>
 <tr><td><code>buildSubtabBar</code></td><td>ui/resultsViewController.js:63</td><td>Builds the subtab bar inside #subtabs from the adapter's tab definitions.</td></tr>
@@ -524,6 +525,7 @@
 <tr><td><code>freshBoxAt</code></td><td>ui/figures/figureCentroid.js:267</td><td>the fresh template whose box outline is within reach of (x, y), or null.</td></tr>
 <tr><td><code>freshBoxes</code></td><td>ui/figures/figureCentroid.js:247</td><td>the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.</td></tr>
 <tr><td><code>galleryThumb</code></td><td>ui/thumbnailSettings.js:115</td><td>where a gallery item's thumbnail picture is.</td></tr>
+<tr><td><code>gcd</code></td><td>drawRegistry/parametrics/roseFamily.js:32</td><td>the greatest common divisor of two whole numbers.</td></tr>
 <tr><td><code>geometry</code></td><td>ui/figures/figureCentroid.js:290</td><td>Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).</td></tr>
 <tr><td><code>getCanvasCoords</code></td><td>ui/interactor.js:202</td><td>where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).</td></tr>
 <tr><td><code>getCurrentCategory</code></td><td>ui/gallery/galleryState.js:48</td><td>the category shown.</td></tr>
@@ -1100,6 +1102,9 @@
 <tr><td><code>rippled</code></td><td>draw/fourierCurves.js:65</td><td>the loop with a ripple added, so there is fine detail for a filter to take out or keep.</td></tr>
 <tr><td><code>rootFigureOf</code></td><td>ui/figures/figureModel.js:154</td><td>the outermost figure, with every open editor's figure written into the container it came from.</td></tr>
 <tr><td><code>rosePoint</code></td><td>draw/densityPlot.js:105</td><td>a function for the rose r = cos(petalFactor * t).</td></tr>
+<tr><td><code>roseRingArm</code></td><td>drawRegistry/parametrics/roseFamily.js:97</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
+<tr><td><code>roseShape</code></td><td>drawRegistry/parametrics/roseFamily.js:45</td><td>what the settings come to: the fraction in lowest terms, how far t runs, and the loop count (null when there is an offset).</td></tr>
+<tr><td><code>roseWords</code></td><td>drawRegistry/parametrics/roseFamily.js:61</td><td>the readout under the sliders: the fraction in lowest terms and the loops.</td></tr>
 <tr><td><code>rotated</code></td><td>draw/shapers.js:178</td><td>every point turned about centre c by deg degrees.</td></tr>
 <tr><td><code>rotateStart</code></td><td>draw/shapers.js:163</td><td>treat the points as a closed loop and start it at index k.</td></tr>
 <tr><td><code>rotateTransformAbout</code></td><td>draw/drawTransform.js:179</td><td>Turns the whole picture by d radians about the canvas point (cx, cy).</td></tr>

@@ -1,0 +1,24 @@
+{
+  "name": "Few big circles, double inner",
+  "id": "roseFamily",
+  "version": 1,
+  "category": "Parametrics",
+  "firstOrder": true,
+  "source": "secondary",
+  "tags": [
+    "Parametric",
+    "Polar",
+    "CurveStitch"
+  ],
+  "description": "The polar curve r = a cos(p/q t) + c",
+  "params": {
+    "p": 1,
+    "q": 6,
+    "a": 1,
+    "c": 0,
+    "phase": 0,
+    "color": "#0000ff",
+    "lineWidth": 1,
+    "showIntersections": false
+  }
+}

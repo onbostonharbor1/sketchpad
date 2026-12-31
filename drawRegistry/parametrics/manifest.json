@@ -10,5 +10,11 @@
     "path": "curveChooser.js",
     "title": "Curve Chooser",
     "status": ""
+  },
+  {
+    "filename": "roseFamily",
+    "path": "roseFamily.js",
+    "title": "Rose Family",
+    "status": ""
   }
 ]

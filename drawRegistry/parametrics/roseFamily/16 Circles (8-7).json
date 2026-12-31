@@ -1,0 +1,24 @@
+{
+  "name": "16 Circles (8-7)",
+  "id": "roseFamily",
+  "version": 1,
+  "category": "Parametrics",
+  "firstOrder": true,
+  "source": "secondary",
+  "tags": [
+    "Parametric",
+    "Polar",
+    "CurveStitch"
+  ],
+  "description": "The polar curve r = a cos(p/q t) + c",
+  "params": {
+    "p": 8,
+    "q": 7,
+    "a": 1,
+    "c": 0,
+    "phase": 0,
+    "color": "#0000ff",
+    "lineWidth": 1,
+    "showIntersections": false
+  }
+}

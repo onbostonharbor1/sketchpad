@@ -35,6 +35,7 @@ import "./drawRegistry/unicorns/mysticRose.js";
 import "./drawRegistry/unicorns/mysticRoseEllipse.js";
 import "./drawRegistry/fundamental/parabola.js";
 import "./drawRegistry/parametrics/parametrics.js";
+import "./drawRegistry/parametrics/roseFamily.js";
 import "./drawRegistry/fundamental/radiate.js";
 import "./drawRegistry/curve_stitch/regularPolygon.js";
 import "./drawRegistry/curve_stitch/regularPolygonCorner.js";

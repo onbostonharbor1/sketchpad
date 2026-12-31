@@ -392,6 +392,14 @@
 <li><code>setVariantAndRedraw</code> (line 95): switch the Parametrics curve to another variant (Four Circles, Four Ended ...) and draw it again.</li>
 <li><code>buildCurveFromParams</code> (line 144): the settings the parametric drawing code needs, gathered from the object's params (centre, zoom, colour, line width, intersections ...).</li>
 </ul>
+<h2>drawRegistry/parametrics/roseFamily.js</h2>
+<ul>
+<li><code>gcd</code> (line 32): the greatest common divisor of two whole numbers.</li>
+<li><code>roseShape</code> (line 45): what the settings come to: the fraction in lowest terms, how far t runs, and the loop count (null when there is an offset).</li>
+<li><code>roseWords</code> (line 61): the readout under the sliders: the fraction in lowest terms and the loops.</li>
+<li><code>buildRose</code> (line 71): the Parametric the drawing code needs, from the object's settings.</li>
+<li><code>roseRingArm</code> (line 97): the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</li>
+</ul>
 <h2>node/checkGuide.mjs</h2>
 <ul>
 <li><code>checklistChecks</code> (line 25): the lines of the "Changes to check" sections, as { text, ids }.</li>

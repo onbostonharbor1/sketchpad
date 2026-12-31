@@ -74,6 +74,7 @@
 - [ ] **Cornu spiral gallery script**: Gallery > Scripts > Spiral has a Cornu Spiral script: a true Euler spiral with a Stitch control (newGUI). (W262)
 - [ ] **Pursuit, all controls**: Gallery > Scripts > Pursuit has a script with every chase control and a Show points checkbox (newGUI). (W263)
 - [ ] **Pursuit, break apart**: Gallery > Scripts > Pursuit has a copy of the script with Break apart and Distance (newGUI). (W264)
+- [ ] **Rose Family**: Draw > Parametrics has Rose Family, and Figures can insert it (newGUI). (W265)
 
 ## Changes to check: 25 December cleanup
 

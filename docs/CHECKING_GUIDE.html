@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 662. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 663. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -287,6 +287,10 @@
 <p><strong>Do:</strong> Open Gallery > Scripts > Pursuit > Pursuit, break apart. Tick Break apart and move Distance. Change Points.</p>
 <p><strong>See:</strong> The figure splits into one wedge for each point, each moving straight out from the middle, all by the same Distance; the middle of the canvas empties. Distance 0, or Break apart unticked, shows the whole figure. Check that this is what you meant by wedges bound together.</p>
 <p><strong>Code:</strong> gallery/Scripts/Pursuit/pursuitBreakApart.js</p>
+<h3 id="W265">W265. Rose Family</h3>
+<p><strong>Do:</strong> Open Draw > Parametrics > Rose Family. Change Numerator and Denominator (try 5 and 6, then 6 and 15) and read the line under the sliders. Move Offset away from 0, tick Show intercepts, drag the centre and size handles. Open each saved setting. In Figures insert Rose Family, then Show > Curve points.</p>
+<p><strong>See:</strong> 5 and 6 give k = 5 / 6 and 10 loops; 6 and 15 show k = 6 / 15 = 2 / 5 and 4 loops. The curve is always closed. The handles move and resize it. Each saved setting draws its pattern with no red error bar. In Figures the curve has nails along one ring.</p>
+<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, drawRegistry/parametrics/roseFamily/*.json</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

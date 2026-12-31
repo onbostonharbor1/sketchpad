@@ -34,6 +34,7 @@ window.drawRegistry = Object.assign(
     regularPolygonCorner: window.drawRegistry_regularPolygonCorner,
     regularPolygonTouch:  window.drawRegistry_regularPolygonTouch,
     regularPursuit:     window.drawRegistry_regularPursuit,
+    roseFamily:         window.drawRegistry_roseFamily,
     // curve library and shape palette
     curveChooser:       window.drawRegistry_curveChooser,
     rectangle:          window.drawRegistry_rectangle,
