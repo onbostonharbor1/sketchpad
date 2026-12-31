@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1509 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1508 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -360,8 +360,7 @@
 <tr><td><code>drawCurveOutline</code></td><td>draw/densityPlot.js:330</td><td>The curve as 256 short lines, through drawLine, so Final mode and stepping see them.</td></tr>
 <tr><td><code>drawCycloid</code></td><td>draw/drawUnicorns.js:25</td><td>Cycloid: the ring of nodes joined by the times-table rule, numCycloids loops.</td></tr>
 <tr><td><code>drawEnd</code></td><td>draw/drawEllipse.js:79</td><td>Draws the taper-down phase at the end of the pattern.</td></tr>
-<tr><td><code>drawEulerSpiral</code></td><td>draw/drawSpirals.js:25</td><td>Example usage: const myCanvas = document.getElementById("myCanvas"); ;</td></tr>
-<tr><td><code>drawFermatSpiral</code></td><td>draw/drawSpirals.js:56</td><td>a Fermat spiral (radius grows with the square root of the angle), from scale, turns and gap.</td></tr>
+<tr><td><code>drawFermatSpiral</code></td><td>draw/drawSpirals.js:21</td><td>a Fermat spiral (radius grows with the square root of the angle), from scale, turns and gap.</td></tr>
 <tr><td><code>drawFigurePoints</code></td><td>ui/figures/figurePoints.js:565</td><td>Draws the green points on the main canvas: every anchored point that is in no weld (a welded one is part of its weld's disc, figureWeldMarks.js).</td></tr>
 <tr><td><code>drawFrame</code></td><td>ui/draw/drawAnimate.js:81</td><td>one frame (overrides { key: value }) into the overlay's canvas, then the open object drawn again on the shared canvas.</td></tr>
 <tr><td><code>drawGuides</code></td><td>draw/drawGuides.js:67</td><td>draws every guide the object has switched on, behind the object.</td></tr>
@@ -375,7 +374,7 @@
 <tr><td><code>drawLinesAround</code></td><td>draw/drawUtilities.js:361</td><td>PURPOSE - Draw a sequence of straight-line segments between points in ptArray, where each point i is connected to point (i + skip).</td></tr>
 <tr><td><code>drawLinesWithin</code></td><td>draw/drawUtilities.js:402</td><td>PURPOSE - Draw many straight line segments between points in an array.</td></tr>
 <tr><td><code>drawLinkedCircles</code></td><td>draw/drawLinkedCircles.js:66</td><td>draws a Linked Circles object: validates it (it throws at once on a missing part, so the fault shows in the console), then stitches the circle pairs its link...</td></tr>
-<tr><td><code>drawLogarithmicSpiral</code></td><td>draw/drawSpirals.js:104</td><td> drawLogarithmicSpiral    r is the radius from the origin.</td></tr>
+<tr><td><code>drawLogarithmicSpiral</code></td><td>draw/drawSpirals.js:69</td><td> drawLogarithmicSpiral    r is the radius from the origin.</td></tr>
 <tr><td><code>drawManyLines</code></td><td>draw/drawUtilities.js:258</td><td>PURPOSE Draw a set of straight-line connections between points in an array, using a configurable skip pattern.</td></tr>
 <tr><td><code>drawManyParabs</code></td><td>draw/drawUtilities.js:111</td><td>draws each parabola of a list (3-point corners have their middle point doubled first).</td></tr>
 <tr><td><code>drawMysticRose</code></td><td>draw/drawUnicorns.js:52</td><td>Mystic Rose: every node joined to every other node.</td></tr>
@@ -391,9 +390,9 @@
 <tr><td><code>drawPolar</code></td><td>draw/drawParametrics.js:34</td><td>Converts polar function definitions into Cartesian parametric functions and then hands them off to the main drawing engine.</td></tr>
 <tr><td><code>drawPolygonOutline</code></td><td>draw/drawPolygonOutline.js:81</td><td>the points round the outline (steps of them), then the outline and stitch lines (ringDraw).</td></tr>
 <tr><td><code>drawPreview</code></td><td>ui/figures/figureNailPreview.js:121</td><td>the ruler, the outline of the saved picture, the nails as dots and the drag handle, at the width now chosen.</td></tr>
-<tr><td><code>drawPureSpiral</code></td><td>draw/drawSpirals.js:136</td><td>an Archimedean spiral drawn as a smooth line: radius grows by spread for every radian, up to maxAngle.</td></tr>
-<tr><td><code>drawPureSpiralA</code></td><td>draw/drawSpirals.js:166</td><td>an Archimedean spiral drawn as short straight steps, 60 to a turn, gap apart, for numRotations turns.</td></tr>
-<tr><td><code>drawPureSpiralB</code></td><td>draw/drawSpirals.js:193</td><td>points along a spiral, 10 degrees apart, drawn as dots (ptsToDraw of them).</td></tr>
+<tr><td><code>drawPureSpiral</code></td><td>draw/drawSpirals.js:101</td><td>an Archimedean spiral drawn as a smooth line: radius grows by spread for every radian, up to maxAngle.</td></tr>
+<tr><td><code>drawPureSpiralA</code></td><td>draw/drawSpirals.js:131</td><td>an Archimedean spiral drawn as short straight steps, 60 to a turn, gap apart, for numRotations turns.</td></tr>
+<tr><td><code>drawPureSpiralB</code></td><td>draw/drawSpirals.js:158</td><td>points along a spiral, 10 degrees apart, drawn as dots (ptsToDraw of them).</td></tr>
 <tr><td><code>drawRabbitPursuitCurve</code></td><td>draw/drawPursuit.js:9</td><td>the fox-and-rabbit pursuit curve: the fox always runs towards where the rabbit is now, and its path is drawn step by step.</td></tr>
 <tr><td><code>drawRadiate</code></td><td>draw/drawUnicorns.js:65</td><td>Radiate: lines from one point (radialPt) to evenly spaced points along a line.</td></tr>
 <tr><td><code>drawRectangle</code></td><td>draw/drawRegular.js:583</td><td>the rectangle's sides from its four corners (thing.points, in order round it), each side drawn point to point (so Final shows the points) with steps points o...</td></tr>
@@ -406,12 +405,12 @@
 <tr><td><code>drawSlideHandles</code></td><td>ui/figures/figureSlide.js:106</td><td>a ring at the tip of each chosen wedge, on the main canvas.</td></tr>
 <tr><td><code>drawsOnARing</code></td><td>draw/guideKinds.js:39</td><td>true when the object's drawing has nodes on an ellipse, the shape guides are made from.</td></tr>
 <tr><td><code>drawSpeckledRadialGradient</code></td><td>draw/background.js:70</td><td>PURPOSE Draw a “speckle field” whose density is LOW near the center and HIGH near the edges.</td></tr>
-<tr><td><code>drawSpiral</code></td><td>draw/drawSpirals.js:217</td><td>lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts.</td></tr>
+<tr><td><code>drawSpiral</code></td><td>draw/drawSpirals.js:182</td><td>lines between points stepping round a set of containers (rings) at the given intervals: the general spiral routine used by spiral scripts.</td></tr>
 <tr><td><code>drawStart</code></td><td>draw/drawEllipse.js:41</td><td>Internal Pattern Helpers (Original Logic &amp; Comments)</td></tr>
 <tr><td><code>drawTarget</code></td><td>ui/draw/drawSweep.js:135</td><td>how the open Draw object is pictured and given a picture's values.</td></tr>
-<tr><td><code>drawTheodorusSpiral</code></td><td>draw/drawSpirals.js:269</td><td>FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT</td></tr>
+<tr><td><code>drawTheodorusSpiral</code></td><td>draw/drawSpirals.js:234</td><td>FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT</td></tr>
 <tr><td><code>drawThumb</code></td><td>ui/thumbnailSettings.js:125</td><td>where a Draw object's thumbnail picture is.</td></tr>
-<tr><td><code>drawTriangle</code></td><td>draw/drawSpirals.js:273</td><td>FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT</td></tr>
+<tr><td><code>drawTriangle</code></td><td>draw/drawSpirals.js:238</td><td>FUNCTION TO DRAW A SINGLE TRIANGLE SEGMENT</td></tr>
 <tr><td><code>drawVirtualPieces</code></td><td>draw/drawVirtual.js:24</td><td>draws each break-apart piece of a Draw object.</td></tr>
 <tr><td><code>drawWeldMarks</code></td><td>ui/figures/figureWeldMarks.js:58</td><td>pen is the 2D context to draw on (the main canvas by default); near, { x, y, r }, limits the discs to those within r of the spot: drawCentroid redraws the on...</td></tr>
 <tr><td><code>drawWeldRing</code></td><td>ui/figures/figureWeldMarks.js:125</td><td>the dashed ring round the handle a dragged handle would weld to if it were released now (tabState.weldRing, { x, y }, or null when it would weld to nothing).</td></tr>

@@ -8,6 +8,11 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 661</h2>
+<ul>
+<li>New gallery script Cornu Spiral (Euler spiral) in Gallery > Scripts > Spiral: the true clothoid, two mirror-image spirals joined by an S, computed in small steps. Controls: Length, Scale, Number of points, Stitch (Curve, Chords, Across arms), Skip, line width and colour; every line goes through <code>drawLine</code> (<code>gallery/Scripts/Spiral/cornuSpiral.js</code>; item 264).</li>
+<li><code>drawEulerSpiral</code> is removed from <code>draw/drawSpirals.js</code>; its only user, the old funnyEuler pattern, is archived (item 264).</li>
+</ul>
 <h2>31 December 2026 · v1.1 · Build 660</h2>
 <ul>
 <li>The Prev and Next zones of Patterns and Gallery scripts lie over the canvas only, not the icon bar, so the zoom keys receive their clicks; the left quarter is measured from the canvas's left edge (<code>overlayTargetId</code> in <code>ui/patterns/patternsCommands.js</code> and <code>ui/gallery/galleryCommands.js</code>; item 260).</li>

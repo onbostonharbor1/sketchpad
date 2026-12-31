@@ -71,6 +71,7 @@
 - [ ] **One light tint on the icon bar, caption row and Inspector**: The icon bar, the caption row and the Inspector have one light tint of the tab's colour; the canvas stays white (newGUI). (W259)
 - [ ] **No divider above the top group of the icon bar**: The icon bar has no line above its first group (newGUI). (W260)
 - [ ] **Selection readout beside the Line and Parabola keys**: On a figure the selection readout is in the caption row, right of the Line and Parabola keys (newGUI). (W261)
+- [ ] **Cornu spiral gallery script**: Gallery > Scripts > Spiral has a Cornu Spiral script: a true Euler spiral with a Stitch control (newGUI). (W262)
 
 ## Changes to check: 25 December cleanup
 

@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 660. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 661. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -275,6 +275,10 @@
 <p><strong>Do:</strong> Open a figure with a layer. Click a handle, a green point and a weld; click empty canvas; press Place.</p>
 <p><strong>See:</strong> The caption row names what is selected, with its x and y, on one line right of the Line and Parabola keys; with nothing selected it says so. A long text ends in an ellipsis and its hover text gives all of it. The Inspector has the layers and the Delete button only.</p>
 <p><strong>Code:</strong> ui/figures/figuresNav.js, ui/inspector.js, css/wrapper.css, index.html</p>
+<h3 id="W262">W262. Cornu spiral gallery script</h3>
+<p><strong>Do:</strong> Open Gallery > Scripts > Spiral > Cornu Spiral (Euler spiral). Try Stitch Curve, Chords and Across arms, and move Length, Skip and Number of points.</p>
+<p><strong>See:</strong> Curve shows two mirror-image spirals joined by an S, with smooth turns. Chords gives rings of lines round each end; Across arms gives an envelope between the arms, and with Skip 0 all lines pass through the middle. No red error bar. The old funnyEuler pattern is gone from Patterns > Spirals. The script has no picture in its card until a thumbnail is made for it.</p>
+<p><strong>Code:</strong> gallery/Scripts/Spiral/cornuSpiral.js, draw/drawSpirals.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

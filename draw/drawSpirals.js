@@ -1,7 +1,6 @@
 /////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////
 // SPIRALS
-//    drawEulerSpiral
 //    drawFermatSpiral
 //    drawLogarithmicSpiral
 //    drawPureSpiral
@@ -14,40 +13,6 @@
 import { toRadians, drawLine } from "/draw/drawUtilities";
 import { Point }               from "/classes/classes.js";
 
-
-//////////////////////////////////////////////////////////////////
-// drawEulerSpiral
-//////////////////////////////////////////////////////////////////
-// Example usage:
-// const myCanvas = document.getElementById("myCanvas");
-// drawEulerSpiral(myCanvas, 10, 10000, 50);
-//////////////////////////////////////////////////////////////////
-export function drawEulerSpiral(thing) {
-	let x           = 0;
-	let y           = 0;
-	let t           = 0;
-	let totalLength = thing.totalLength;
-	let numSegments = thing.numSegments;
-	let scaleFactor = thing.scaleFactor
-	const dt        = totalLength / numSegments;
-
-	ctx.beginPath();
-	ctx.lineWidth = 1;
-	ctx.moveTo(x+thing.midpoint.x, y+thing.midpoint.y); // Start at the origin
-
-	for (let i = 0; i < numSegments; i++) {
-	    // Approximate the Fresnel integral steps
-	    const dx = Math.cos(t * t / 2) * dt;
-	    const dy = Math.sin(t * t / 2) * dt;
-
-	    x += dx * scaleFactor;
-	    y += dy * scaleFactor;
-	    t += dt;
-
-	    ctx.lineTo(x+thing.midpoint.x, y+thing.midpoint.y);
-	}
-	ctx.stroke();
-    }
 
 //////////////////////////////////////////////////////////////////
 // drawFermatSpiral

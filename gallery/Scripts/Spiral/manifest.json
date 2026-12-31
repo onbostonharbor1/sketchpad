@@ -18,5 +18,10 @@
     "filename": "polygonalSpiral",
     "path": "polygonalSpiral.js",
     "title": "polygonalSpiral.js"
+  },
+  {
+    "filename": "cornuSpiral",
+    "path": "cornuSpiral.js",
+    "title": "Cornu Spiral (Euler spiral)"
   }
 ]
