@@ -30,7 +30,7 @@
      Infrastructure (Figures points mode): the curve's points are one arm,
        so a disc can sit on any of them (ringDraw, noteArm).
 
-   Exports: STITCHES, upgradeOldStitch, stitchPairs,
+   Exports: STITCHES, upgradeOldStitch, stitchPairs, varied,
             ringInit, ringUpdate, ringCurvePoints, ringDraw
    ============================================================ */
 
@@ -119,7 +119,7 @@ export function ringCurvePoints(entry) {
 /* varied: the points with the Vary tab's Spacing bias, Jitter and Wave applied, in that order (Even spacing was
    applied when the points were made); the same points when all three are 0. A ring that ends where it began still
    does. */
-function varied(p, pts, closed) {
+export function varied(p, pts, closed) {
   const bias = Number(p.spacingBias) || 0, jitter = Number(p.jitter) || 0, wave = Number(p.wave) || 0;
   if (!bias && !jitter && !wave) return pts;
   const first = pts[0], last = pts[pts.length - 1];

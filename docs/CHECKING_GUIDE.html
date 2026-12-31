@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Checking guide</h1>
-<p>Up to date through Build 667. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 668. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -311,6 +311,22 @@
 <p><strong>Do:</strong> Open Rose Family in Draw. On Standard, move Rotate. Rest the mouse on each slider and its label on Standard and Shape. Rest it on the line that reads k = ... Then try a slider in another Draw object and in a gallery script.</p>
 <p><strong>See:</strong> Rotate turns the curve and is not greyed. The Shape tab has no second rotation slider. Every control shows its help over the slider, the number and the label. Other objects and scripts show their help the same way.</p>
 <p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, ui/controls/rendering/renderer.js</p>
+<h3 id="W271">W271. Rose Family nails and Skip</h3>
+<p><strong>Do:</strong> Open Rose Family in Draw. On Standard move Nails. On Shape move Skip from 0 up, and untick Outline. On Vary move Jitter and Spacing bias. In Figures insert Rose Family and tick Show > Curve points.</p>
+<p><strong>See:</strong> Skip 0 draws only the curve; Skip 1 and up draw lines from each nail to the one that many places on. With Outline off only the stitch lines remain. Jitter and Spacing bias move the nails and the stitch lines, not the curve. In Figures there are Nails points on the curve, evenly spaced.</p>
+<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, draw/ringShared.js</p>
+<h3 id="W272">W272. Rose Family second harmonic</h3>
+<p><strong>Do:</strong> Open Rose Family. On Shape raise Second amplitude from 0. Change the Second multiplier top and bottom and Second phase. Read the line under Denominator.</p>
+<p><strong>See:</strong> At 0 the curve is unchanged. Above 0 the petals ripple or the shape becomes a new flower. The curve is always closed, and the line says how many turns it takes to close.</p>
+<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js</p>
+<h3 id="W273">W273. Rose Family Width and Height</h3>
+<p><strong>Do:</strong> Open Rose Family. On Shape set Width to 2, then Height to 2, then Rotate on Standard to 45.</p>
+<p><strong>See:</strong> The curve is stretched across or up and down, and Rotate turns the stretched curve.</p>
+<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js</p>
+<h3 id="W274">W274. Rose Family Copies</h3>
+<p><strong>Do:</strong> Open Rose Family. On Shape set Copies to 3, then 6. In Figures insert it and tick Show > Curve points.</p>
+<p><strong>See:</strong> That many copies are drawn, each turned the same amount about the curve's centre, fitted to the canvas together. In Figures each copy has its own ring of nails.</p>
+<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

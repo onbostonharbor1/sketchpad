@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1513 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1517 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -145,7 +145,6 @@
 <tr><td><code>buildModel</code></td><td>ui/figures/figureWeldMove.js:514</td><td>the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.</td></tr>
 <tr><td><code>buildPanel</code></td><td>ui/figures/figureLibrary.js:82</td><td>one label for each group.</td></tr>
 <tr><td><code>buildParameterControls</code></td><td>ui/controls/controlsCore.js:59</td><td>UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the</td></tr>
-<tr><td><code>buildRose</code></td><td>drawRegistry/parametrics/roseFamily.js:71</td><td>the Parametric the drawing code needs, from the object's settings.</td></tr>
 <tr><td><code>buildScriptParameterData</code></td><td>ui/controls/builders/dataBuilder.js:121</td><td>SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.</td></tr>
 <tr><td><code>buildSingleControl</code></td><td>ui/controls/rendering/renderer.js:269</td><td>- UPDATE - Add a new case: "radio"</td></tr>
 <tr><td><code>buildSubtabBar</code></td><td>ui/resultsViewController.js:63</td><td>Builds the subtab bar inside #subtabs from the adapter's tab definitions.</td></tr>
@@ -524,7 +523,7 @@
 <tr><td><code>freshBoxAt</code></td><td>ui/figures/figureCentroid.js:267</td><td>the fresh template whose box outline is within reach of (x, y), or null.</td></tr>
 <tr><td><code>freshBoxes</code></td><td>ui/figures/figureCentroid.js:247</td><td>the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.</td></tr>
 <tr><td><code>galleryThumb</code></td><td>ui/thumbnailSettings.js:115</td><td>where a gallery item's thumbnail picture is.</td></tr>
-<tr><td><code>gcd</code></td><td>drawRegistry/parametrics/roseFamily.js:32</td><td>the greatest common divisor of two whole numbers.</td></tr>
+<tr><td><code>gcd</code></td><td>drawRegistry/parametrics/roseFamily.js:61</td><td>the greatest common divisor of two whole numbers.</td></tr>
 <tr><td><code>geometry</code></td><td>ui/figures/figureCentroid.js:290</td><td>Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).</td></tr>
 <tr><td><code>getCanvasCoords</code></td><td>ui/interactor.js:202</td><td>where a mouse event is, in canvas pixels (allowing for the canvas being shown larger or smaller).</td></tr>
 <tr><td><code>getCurrentCategory</code></td><td>ui/gallery/galleryState.js:48</td><td>the category shown.</td></tr>
@@ -819,6 +818,7 @@
 <tr><td><code>nailOf</code></td><td>ui/figures/figureNails.js:65</td><td>where nail i of an arm is, in canvas space.</td></tr>
 <tr><td><code>nailsAt</code></td><td>ui/figures/figureNails.js:199</td><td>Every arm of the layer that has a nail on the spot (x, y), with that nail: [{ arm, i }].</td></tr>
 <tr><td><code>nailShares</code></td><td>draw/curves.js:119</td><td>where each of n nails of a curve falls along it, as a share of the way round (0 to 1, in the curve's own parameter t), and the numbers that went into that: {...</td></tr>
+<tr><td><code>nailsOf</code></td><td>drawRegistry/parametrics/roseFamily.js:197</td><td>the nails on one copy: Steps points evenly by distance along it, then moved by the Vary tab.</td></tr>
 <tr><td><code>nailsOf</code></td><td>ui/figures/figureImage.js:120</td><td>{ source: "stitch ends", nails: [{ x, y, label }] }, x and y in canvas pixels, label "".</td></tr>
 <tr><td><code>namesKey</code></td><td>ui/figures/figureLayerPanel.js:432</td><td>the key at the top of the layer strip that shows or hides the layers' names (and, with them, each row's state marks).</td></tr>
 <tr><td><code>nearestMark</code></td><td>ui/figures/figureWelds.js:329</td><td>the crossing mark nearest (x, y) within the mark size that passes the test, or null.</td></tr>
@@ -1100,10 +1100,11 @@
 <tr><td><code>ringUpdate</code></td><td>draw/ringShared.js:92</td><td>keeps the handles and the size in step.</td></tr>
 <tr><td><code>rippled</code></td><td>draw/fourierCurves.js:65</td><td>the loop with a ripple added, so there is fine detail for a filter to take out or keep.</td></tr>
 <tr><td><code>rootFigureOf</code></td><td>ui/figures/figureModel.js:154</td><td>the outermost figure, with every open editor's figure written into the container it came from.</td></tr>
+<tr><td><code>roseCurves</code></td><td>drawRegistry/parametrics/roseFamily.js:162</td><td>the curve's copies as lists of points on the canvas, each ending where it began: all the copies are fitted together (margin, zoom, centred on the centre hand...</td></tr>
 <tr><td><code>rosePoint</code></td><td>draw/densityPlot.js:105</td><td>a function for the rose r = cos(petalFactor * t).</td></tr>
-<tr><td><code>roseRingArm</code></td><td>drawRegistry/parametrics/roseFamily.js:97</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
-<tr><td><code>roseShape</code></td><td>drawRegistry/parametrics/roseFamily.js:45</td><td>what the settings come to: the fraction in lowest terms, how far t runs, and the loop count (null when there is an offset).</td></tr>
-<tr><td><code>roseWords</code></td><td>drawRegistry/parametrics/roseFamily.js:61</td><td>the readout under the sliders: the fraction in lowest terms and the loops.</td></tr>
+<tr><td><code>roseShape</code></td><td>drawRegistry/parametrics/roseFamily.js:85</td><td>what the settings come to: both fractions in lowest terms, how far t runs, how many turns of the angle that is, and the loop count (null when there is an off...</td></tr>
+<tr><td><code>roseSpec</code></td><td>drawRegistry/parametrics/roseFamily.js:129</td><td>the curve the settings describe, in its own units: how far t runs, how many samples, and at(t), the point at t (stretched by Width and Height, then turned by...</td></tr>
+<tr><td><code>roseWords</code></td><td>drawRegistry/parametrics/roseFamily.js:114</td><td>the readout under the sliders: the fraction in lowest terms and the loops.</td></tr>
 <tr><td><code>rotated</code></td><td>draw/shapers.js:178</td><td>every point turned about centre c by deg degrees.</td></tr>
 <tr><td><code>rotateStart</code></td><td>draw/shapers.js:163</td><td>treat the points as a closed loop and start it at index k.</td></tr>
 <tr><td><code>rotateTransformAbout</code></td><td>draw/drawTransform.js:179</td><td>Turns the whole picture by d radians about the canvas point (cx, cy).</td></tr>
@@ -1233,6 +1234,7 @@
 <tr><td><code>setThumbnailsOn</code></td><td>ui/thumbnailSettings.js:70</td><td>turns pictures in the category lists on or off.</td></tr>
 <tr><td><code>setting</code></td><td>ui/settings.js:195</td><td>the value now: the file's if it has one, else the default.</td></tr>
 <tr><td><code>settingRow</code></td><td>ui/utilities/utilitiesSettings.js:99</td><td>one table row: name, value box, unit and default, Reset, note.</td></tr>
+<tr><td><code>settingsOf</code></td><td>drawRegistry/parametrics/roseFamily.js:74</td><td>the object's settings with the starting values under them, as numbers where a number is meant.</td></tr>
 <tr><td><code>settingsOf</code></td><td>ui/figures/figureRepeat.js:66</td><td>the layer's repeat settings as the controls show them, with the starting values for what it has not got.</td></tr>
 <tr><td><code>settle</code></td><td>ui/figures/figureWeldMove.js:559</td><td>after a change, moves what is welded to the changed points until every weld is met or cannot be (see the header).</td></tr>
 <tr><td><code>settleAndRecord</code></td><td>ui/figures/figureWeldMove.js:662</td><td>settle, and return the weld keys that this change broke (not broken before it).</td></tr>
@@ -1336,6 +1338,7 @@
 <tr><td><code>stepSelected</code></td><td>ui/figures/figurePointer.js:493</td><td>an arrow key on a selected green point or weld.</td></tr>
 <tr><td><code>stepsRange</code></td><td>ui/figures/figureChain.js:76</td><td>the Steps range an instance's object allows, { min, max }.</td></tr>
 <tr><td><code>stitcher</code></td><td>draw/drawUtilities.js:648</td><td>   returns an array of lines</td></tr>
+<tr><td><code>stitchOf</code></td><td>drawRegistry/parametrics/roseFamily.js:207</td><td>the stitch lines on one ring of nails: each nail joined to the one Skip places on; none when Skip is 0.</td></tr>
 <tr><td><code>stitchPairs</code></td><td>draw/ringShared.js:67</td><td>the stitch lines for a list of points, by the stitch setting; none for "none".</td></tr>
 <tr><td><code>stopClock</code></td><td>draw/drawState.js:190</td><td>the drawing has finished; no limit applies until the next start.</td></tr>
 <tr><td><code>stopStepping</code></td><td>ui/draw/drawStep.js:62</td><td>remove the controls and draw the whole picture again.</td></tr>
@@ -1401,6 +1404,7 @@
 <tr><td><code>trialState</code></td><td>ui/figures/figureWeldMove.js:979</td><td>/ restoreTrial(tabState, state): copy and put back what a move can change.</td></tr>
 <tr><td><code>trimmedRange</code></td><td>draw/infrastructure.js:58</td><td>the clamp changeLine() (drawRegular.js) applies, as the index window { from, to } it leaves of an arm with steps + 1 points, instead of a cut-down array.</td></tr>
 <tr><td><code>turnBetween</code></td><td>draw/cells.js:143</td><td>the angle from direction one to direction two, in -pi up to pi.</td></tr>
+<tr><td><code>turnedAbout</code></td><td>drawRegistry/parametrics/roseFamily.js:154</td><td>a point turned degrees about the origin.</td></tr>
 <tr><td><code>turnedAboutMiddle</code></td><td>draw/shapers.js:187</td><td>the points turned by deg degrees about their mean (a Line's ends about its middle).</td></tr>
 <tr><td><code>typingInAField</code></td><td>ui/canvasView.js:284</td><td>true when a key press belongs to a text field, so the space bar must type a space.</td></tr>
 <tr><td><code>typingInField</code></td><td>ui/commandSearch.js:52</td><td>true when the key belongs to a text field.</td></tr>

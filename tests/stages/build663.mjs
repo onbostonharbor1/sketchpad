@@ -30,10 +30,10 @@ export async function run({ page, problems, newFigure }) {
       const inst = makeDrawInstance(entry, params);
       inst.init();
       inst.update(params);
-      const curve = inst.elements.curve;
-      const tMax = curve.domain.tMax;
+      const rose = inst.elements.rose;
+      const tMax = rose.tMax;
+      const at = rose.at;
       const k = p / q;
-      const at = (t) => ({ x: (a * Math.cos(k * t) + c) * Math.cos(t), y: (a * Math.cos(k * t) + c) * Math.sin(t) });
       const start = at(0), end = at(tMax);
       const gap = Math.hypot(start.x - end.x, start.y - end.y);
       // loops: the curve touches the centre (r = 0) this many times in one closure when c = 0

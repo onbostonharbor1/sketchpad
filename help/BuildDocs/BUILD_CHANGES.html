@@ -9,6 +9,14 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 668</h2>
+<ul>
+<li>Rose Family has nails and stitching (item 268). Nails (the Steps slider, now live) places that many points on each copy of the curve, evenly spaced by distance. Skip joins nail i to nail i + Skip, so a rose can be curve-stitched; Skip 0 draws no stitch lines. Outline is a tick box, so the curve itself can be switched off. The Vary tab is live: Spacing bias, Jitter and its settings move the nails, and so the stitch lines and the nails in Figures; the curve that Outline draws is not changed. In Figures each copy is one ring of nails, Steps points (it was up to 720) (<code>drawRegistry/parametrics/roseFamily.js</code>, <code>draw/ringShared.js</code> now exports <code>varied</code>).</li>
+<li>Rose Family has a second harmonic (item 269): Second amplitude (b), Second multiplier (top and bottom of the fraction m) and Second phase. The radius is a cos(k t) + b cos(m t + phase) + c. At b = 0 nothing changes. With b above 0 the curve runs for the number of turns after which it closes (the readout says how many) (<code>drawRegistry/parametrics/roseFamily.js</code>).</li>
+<li>Rose Family has Width and Height (item 270): the curve is stretched along its own axes, then Rotate turns it (<code>drawRegistry/parametrics/roseFamily.js</code>).</li>
+<li>Rose Family has Copies (item 271): 1 to 12 copies, each turned 360 / Copies degrees about the curve's own centre, fitted to the canvas as one picture and drawn as one object (<code>drawRegistry/parametrics/roseFamily.js</code>).</li>
+<li>Rose Family draws through its own fit and <code>drawPairs</code> now, not <code>drawParametric</code>; the picture of every saved setting is the same (<code>drawRegistry/parametrics/roseFamily.js</code>).</li>
+</ul>
 <h2>31 December 2026 · v1.1 · Build 667</h2>
 <ul>
 <li>Rose Family has Rotate on the Standard tab with the other objects' turn control, in place of its own Rotation slider on the Shape tab. It is live (it was greyed because the object had no Rotate); the saved settings that were turned (Heart-like, 10 Circles showing intercepts) use it (<code>drawRegistry/parametrics/roseFamily.js</code>, <code>drawRegistry/parametrics/roseFamily/*.json</code>).</li>

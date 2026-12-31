@@ -395,11 +395,15 @@
 </ul>
 <h2>drawRegistry/parametrics/roseFamily.js</h2>
 <ul>
-<li><code>gcd</code> (line 32): the greatest common divisor of two whole numbers.</li>
-<li><code>roseShape</code> (line 45): what the settings come to: the fraction in lowest terms, how far t runs, and the loop count (null when there is an offset).</li>
-<li><code>roseWords</code> (line 61): the readout under the sliders: the fraction in lowest terms and the loops.</li>
-<li><code>buildRose</code> (line 71): the Parametric the drawing code needs, from the object's settings.</li>
-<li><code>roseRingArm</code> (line 97): the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</li>
+<li><code>gcd</code> (line 61): the greatest common divisor of two whole numbers.</li>
+<li><code>settingsOf</code> (line 74): the object's settings with the starting values under them, as numbers where a number is meant.</li>
+<li><code>roseShape</code> (line 85): what the settings come to: both fractions in lowest terms, how far t runs, how many turns of the angle that is, and the loop count (null when there is an off...</li>
+<li><code>roseWords</code> (line 114): the readout under the sliders: the fraction in lowest terms and the loops.</li>
+<li><code>roseSpec</code> (line 129): the curve the settings describe, in its own units: how far t runs, how many samples, and at(t), the point at t (stretched by Width and Height, then turned by...</li>
+<li><code>turnedAbout</code> (line 154): a point turned degrees about the origin.</li>
+<li><code>roseCurves</code> (line 162): the curve's copies as lists of points on the canvas, each ending where it began: all the copies are fitted together (margin, zoom, centred on the centre hand...</li>
+<li><code>nailsOf</code> (line 197): the nails on one copy: Steps points evenly by distance along it, then moved by the Vary tab.</li>
+<li><code>stitchOf</code> (line 207): the stitch lines on one ring of nails: each nail joined to the one Skip places on; none when Skip is 0.</li>
 </ul>
 <h2>node/checkGuide.mjs</h2>
 <ul>

@@ -80,6 +80,10 @@
 - [ ] **Rose Family in Draw**: Rose Family has a picture and a flyout of 14 saved settings in Draw > Categories (newGUI). (W268)
 - [ ] **Narrow Inspector with the names off**: On a figure, the layer column shrinks to the numbers when the names are hidden (newGUI). (W269)
 - [ ] **Rotate and hover text**: Rose Family's Rotate is on the Standard tab, and every control shows a hover text over its slider (newGUI). (W270)
+- [ ] **Rose Family nails and Skip**: Rose Family has Nails, Skip, an Outline tick box and a live Vary tab (newGUI). (W271)
+- [ ] **Rose Family second harmonic**: Rose Family has Second amplitude, multiplier and phase (newGUI). (W272)
+- [ ] **Rose Family Width and Height**: Rose Family has Width and Height sliders (newGUI). (W273)
+- [ ] **Rose Family Copies**: Rose Family has a Copies slider (newGUI). (W274)
 
 ## Changes to check: 25 December cleanup
 
