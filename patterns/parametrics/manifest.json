@@ -133,5 +133,15 @@
     "filename": "param27",
     "path": "param27.js",
     "title": "Waves"
+  },
+  {
+    "filename": "polar16",
+    "path": "polar16.js",
+    "title": "Inner Heart, big circles (ugly)"
+  },
+  {
+    "filename": "polar17",
+    "path": "polar17.js",
+    "title": "Double loop (problem)"
   }
 ]

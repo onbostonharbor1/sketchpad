@@ -1,4 +1,4 @@
-// patterns/polar/polar2.js
+// patterns/polar/polar17.js
 // ------------------------------------------------------------
 // Polar pattern using drawPolar(s)
 // ------------------------------------------------------------
@@ -21,8 +21,7 @@ export function runPattern() {
 			samplesPerCycle: 30
 		},
 
-		rad:  function(t) { return .3*t ; },
-
+		rad:   function(t) { return Math.sqrt(4*Math.cos(2*t)) ; },
 
 		// Optional stroke style
 		color:     "blue",

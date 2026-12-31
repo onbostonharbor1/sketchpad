@@ -46,11 +46,6 @@
     "title": "Big circles: 4 inner loops"
   },
   {
-    "filename": "polar17",
-    "path": "polar17.js",
-    "title": "Double loop (problem)"
-  },
-  {
     "filename": "polar13",
     "path": "polar13.js",
     "title": "Few big circles, 4 inner loops"
@@ -74,11 +69,6 @@
     "filename": "polar14",
     "path": "polar14.js",
     "title": "Heart-like (simple)"
-  },
-  {
-    "filename": "polar16",
-    "path": "polar16.js",
-    "title": "Inner Heart, big circles (ugly)"
   },
   {
     "filename": "polar15",
