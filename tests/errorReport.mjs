@@ -27,6 +27,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./scriptList.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 const problems = [];
@@ -43,6 +44,7 @@ const newLogText = () => (fs.existsSync(logFile) ? fs.readFileSync(logFile, "utf
 const executablePath = process.env.PW_CHROMIUM || undefined;
 const browser = await chromium.launch(executablePath ? { executablePath } : {});
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+await pinCanvas(page);
 async function load() {
   await page.goto(URL);
   await page.waitForFunction(() => window.drawRegistry && window.drawCanvas, null, { timeout: 20000 });

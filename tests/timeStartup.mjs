@@ -20,6 +20,7 @@
    compare two runs on the same machine (for example before and after a change).
    ----------------------------------------------------------- */
 import { createRequire } from "node:module";
+import { pinCanvas } from "./testCanvas.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
@@ -50,6 +51,7 @@ const add = (name, ms) => (samples[name] ||= []).push(ms);
 for (let run = 0; run < RUNS; run++) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  await pinCanvas(page);
   if (process.env.SKETCHPAD_BOOTSTRAP_FROM) {
     const root = process.env.SKETCHPAD_BOOTSTRAP_FROM;
     await page.route("**/cdn.jsdelivr.net/**", (route) => {

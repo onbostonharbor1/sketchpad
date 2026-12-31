@@ -11,6 +11,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, listAllScripts } from "./scriptList.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 const DIR = "/gallery/Scripts/Combinations/";
@@ -19,6 +20,7 @@ const scripts = listAllScripts().filter((s) => s.startsWith("/gallery/Scripts/")
 const executablePath = process.env.PW_CHROMIUM || undefined;   // as tests/regression.mjs
 const browser = await chromium.launch(executablePath ? { executablePath } : {});
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+await pinCanvas(page);
 const pageErrors = [];
 page.on("pageerror", (e) => pageErrors.push(e.message));
 await page.goto(URL);

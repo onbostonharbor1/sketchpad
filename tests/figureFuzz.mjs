@@ -18,6 +18,7 @@
 // ============================================================
 
 import { createRequire } from "module";
+import { pinCanvas } from "./testCanvas.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
@@ -27,6 +28,7 @@ const movesPerRun = Number(process.argv[4] ?? 40);
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+await pinCanvas(page);
 const pageErrors = [];
 page.on("pageerror", (e) => pageErrors.push(e.message));
 

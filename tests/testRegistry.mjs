@@ -19,7 +19,7 @@ const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 
 // Helpers that are imported by other tests and are not tests themselves.
-const HELPERS = new Set(["scriptList.mjs", "regression", "stages", "stages/figurePickers.mjs", "stages/savedFixtures.mjs", "stages/stageList.mjs"]);
+const HELPERS = new Set(["scriptList.mjs", "testCanvas.mjs", "regression", "stages", "stages/figurePickers.mjs", "stages/savedFixtures.mjs", "stages/stageList.mjs"]);
 
 // 1. Every .mjs directly under tests/ runs from an npm script, or is a helper.
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));

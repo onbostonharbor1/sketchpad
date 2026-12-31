@@ -19,6 +19,7 @@
 import { createRequire } from "node:module";
 import { STAGE_FILES } from "./stages/stageList.mjs";
 import { installFixtures } from "./stages/savedFixtures.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -43,6 +44,7 @@ let stage = "load";
 
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const page    = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+await pinCanvas(page);
 page.on("pageerror", (e) => problems.push(`[${stage}] pageerror: ${e.message}`));
 page.on("console", (m) => {
   if (m.type() !== "error") return;

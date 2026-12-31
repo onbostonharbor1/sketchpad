@@ -13,6 +13,7 @@
 
 import { createRequire } from "module";
 import assert from "node:assert/strict";
+import { pinCanvas } from "./testCanvas.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
@@ -21,6 +22,7 @@ const CORNERS_AT_START = [[250, 250], [550, 250], [550, 450], [250, 450]];
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+await pinCanvas(page);
 const pageErrors = [];
 page.on("pageerror", (e) => pageErrors.push(e.message));
 

@@ -31,6 +31,7 @@ const URL  = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 import { STAGE_FILES } from "./stages/stageList.mjs";
 import { pickTemplate } from "./stages/figurePickers.mjs";
 import { installFixtures } from "./stages/savedFixtures.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 const TABS = ["home", "draw", "patterns", "figures", "gallery", "utilities"];
 
 installFixtures();   // the saved figures and template the test opens by name
@@ -41,6 +42,7 @@ const notes    = [];   // reported only
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 // Pixel-exact mouse tests need a 1:1 viewport. workspace.mjs exercises scaled hit testing.
 const page    = await browser.newPage({ viewport: { width: 1400, height: 1050 } });
+await pinCanvas(page);
 const tinyRequests = [];   // every request whose URL names TinyMCE, from the start of the run
 page.on("request", r => { if (/tinymce/i.test(r.url())) tinyRequests.push(r.url()); });
 

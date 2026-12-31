@@ -24,6 +24,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./scriptList.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const URL    = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 const SCRIPT = "/patterns/curve_stitch/twoParabolas.js";
@@ -38,6 +39,7 @@ const older = current.replace(stepsLine, stepsLine.replace(/steps\s*:\s*(\d+)/, 
 const executablePath = process.env.PW_CHROMIUM || undefined;
 const browser = await chromium.launch(executablePath ? { executablePath } : {});
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+await pinCanvas(page);
 
 // Answer the history requests; pass every other request to the service.
 await page.route("**/dispatch", async (route) => {

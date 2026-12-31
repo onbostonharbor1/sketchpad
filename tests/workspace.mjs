@@ -27,10 +27,12 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
+await pinCanvas(page);
 const pageErrors = [];
 page.on("pageerror", (err) => pageErrors.push(err.message));
 page.setDefaultTimeout(30000);

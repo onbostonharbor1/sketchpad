@@ -25,6 +25,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { installFixtures } from "./stages/savedFixtures.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const URL = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 const CONTAINER = '[data-badge-key="file:/figures/aConstainer/weldNotAtPoint.json"]';
@@ -33,6 +34,7 @@ const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath
 
 try {
   const page = await browser.newPage();
+  await pinCanvas(page);
   page.setDefaultTimeout(8000);
   const messages = [];                // page errors and pop-up boxes, in order
   page.on("dialog", async (dialog) => { messages.push(dialog.message()); await dialog.dismiss(); });

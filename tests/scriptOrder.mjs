@@ -15,6 +15,7 @@
    ------------------------------------------------------------ */
 import { chromium } from "playwright";
 import { listAllScripts } from "./scriptList.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const URL  = process.env.SKETCHPAD_URL || "http://localhost:5173/";
 const SEED = Number(process.env.SCRIPT_ORDER_SEED || 7);
@@ -34,6 +35,7 @@ const browser = await chromium.launch(executablePath ? { executablePath } : {});
 
 async function freshPage() {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  await pinCanvas(page);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e.message || e).split("\n")[0]));
   await page.goto(URL);

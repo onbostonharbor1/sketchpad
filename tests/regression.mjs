@@ -36,6 +36,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { ROOT, listAllScripts } from "./scriptList.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const require = createRequire(import.meta.url);
 const { PNG } = require("pngjs");
@@ -65,6 +66,7 @@ if (mode && !accepting) { console.error("usage: node tests/regression.mjs [accep
 const executablePath = process.env.PW_CHROMIUM || undefined;
 const browser = await chromium.launch(executablePath ? { executablePath } : {});
 const page    = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
+await pinCanvas(page);
 const pageErrors = [];
 page.on("pageerror", (e) => pageErrors.push(String(e.message || e).split("\n")[0]));
 await page.goto(URL);

@@ -18,6 +18,7 @@
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
+import { pinCanvas } from "./testCanvas.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -30,6 +31,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
+await pinCanvas(page);
 const errors = [];
 page.on("pageerror", e => errors.push(e.message.slice(0, 160)));
 await page.goto(URL_, { waitUntil: "networkidle" });

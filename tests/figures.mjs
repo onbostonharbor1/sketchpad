@@ -11,6 +11,7 @@
 
 import { createRequire } from "node:module";
 import { pickTemplate } from "./stages/figurePickers.mjs";
+import { pinCanvas } from "./testCanvas.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
@@ -21,6 +22,7 @@ const check = (name, ok, detail = "") => results.push({ name, ok, detail });
 
 const browser = await chromium.launch({ headless: true, executablePath: process.env.PW_CHROMIUM || undefined });
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+await pinCanvas(page);
 const pageErrors = [];
 page.on("pageerror", (e) => pageErrors.push(e.message));
 
