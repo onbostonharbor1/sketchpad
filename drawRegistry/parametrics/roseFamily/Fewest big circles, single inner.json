@@ -2,8 +2,8 @@
   "name": "Fewest big circles, single inner",
   "id": "roseFamily",
   "version": 1,
-  "category": "Parametrics",
-  "firstOrder": true,
+  "category": "parametrics",
+  "firstOrder": false,
   "source": "secondary",
   "tags": [
     "Parametric",
@@ -18,7 +18,10 @@
     "c": 0,
     "phase": 0,
     "color": "#0000ff",
-    "lineWidth": 1,
-    "showIntersections": false
+    "lineWidth": 2,
+    "showIntersections": false,
+    "center": null,
+    "zoom": 1,
+    "points": []
   }
 }

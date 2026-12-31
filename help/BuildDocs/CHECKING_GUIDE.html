@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 664. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 665. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -300,6 +300,10 @@
 <p><strong>Do:</strong> On Home, note the three zoom keys under the category cards. Go to Patterns, Figures or Draw, then back to Home.</p>
 <p><strong>See:</strong> The zoom keys are in the same place as before the visit, with no refresh.</p>
 <p><strong>Code:</strong> ui/home/home.js</p>
+<h3 id="W268">W268. Rose Family in Draw</h3>
+<p><strong>Do:</strong> Open Draw > Categories. Find Rose Family under Parametrics and press its > button. Click a picture in the flyout. On the Shape tab move Numerator and Denominator and read the line under them. Drag the red centre handle and the size handle. Use Save as variation from the ... menu on a setting you like.</p>
+<p><strong>See:</strong> The card has a picture, and the flyout shows 14 pictures. A saved setting opens with its own numbers (20 Circles is 10 and 7: k = 10 / 7, 20 loops). The sliders redraw the curve; the centre handle moves it with the size handle following, and the size handle resizes it. A new variation appears in the flyout.</p>
+<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, drawRegistry/parametrics/roseFamily/manifest.json, drawRegistry/directoryRegistry.json</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

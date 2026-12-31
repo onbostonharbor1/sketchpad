@@ -2,8 +2,8 @@
   "name": "10 Circles, showing intercepts",
   "id": "roseFamily",
   "version": 1,
-  "category": "Parametrics",
-  "firstOrder": true,
+  "category": "parametrics",
+  "firstOrder": false,
   "source": "secondary",
   "tags": [
     "Parametric",
@@ -18,7 +18,10 @@
     "c": 0,
     "phase": 108,
     "color": "#0000ff",
-    "lineWidth": 1,
-    "showIntersections": true
+    "lineWidth": 2,
+    "showIntersections": true,
+    "center": null,
+    "zoom": 1,
+    "points": []
   }
 }

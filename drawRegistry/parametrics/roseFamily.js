@@ -133,7 +133,7 @@ window.drawRegistry_roseFamily = {
         c:         0,
         phase:     0,
         color:     "#0000ff",
-        lineWidth: 1,
+        lineWidth: 2,
         showIntersections: false,
         // Handles: points[0] the centre, points[1] a size handle. Filled in by init().
         center:    null,

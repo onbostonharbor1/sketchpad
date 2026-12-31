@@ -1,0 +1,86 @@
+[
+  {
+    "filename": "10 Circles, showing intercepts",
+    "path": "10 Circles, showing intercepts.json",
+    "title": "10 Circles, showing intercepts",
+    "thumb": "images/thumb_10 Circles, showing intercepts.png"
+  },
+  {
+    "filename": "10 Circles",
+    "path": "10 Circles.json",
+    "title": "10 Circles",
+    "thumb": "images/thumb_10 Circles.png"
+  },
+  {
+    "filename": "12 Circles",
+    "path": "12 Circles.json",
+    "title": "12 Circles",
+    "thumb": "images/thumb_12 Circles.png"
+  },
+  {
+    "filename": "14 Circles",
+    "path": "14 Circles.json",
+    "title": "14 Circles",
+    "thumb": "images/thumb_14 Circles.png"
+  },
+  {
+    "filename": "16 Circles (8-5)",
+    "path": "16 Circles (8-5).json",
+    "title": "16 Circles (8-5)",
+    "thumb": "images/thumb_16 Circles (8-5).png"
+  },
+  {
+    "filename": "16 Circles (8-7)",
+    "path": "16 Circles (8-7).json",
+    "title": "16 Circles (8-7)",
+    "thumb": "images/thumb_16 Circles (8-7).png"
+  },
+  {
+    "filename": "20 Circles",
+    "path": "20 Circles.json",
+    "title": "20 Circles",
+    "thumb": "images/thumb_20 Circles.png"
+  },
+  {
+    "filename": "24 Circles",
+    "path": "24 Circles.json",
+    "title": "24 Circles",
+    "thumb": "images/thumb_24 Circles.png"
+  },
+  {
+    "filename": "Big circles, 4 inner loops",
+    "path": "Big circles, 4 inner loops.json",
+    "title": "Big circles, 4 inner loops",
+    "thumb": "images/thumb_Big circles, 4 inner loops.png"
+  },
+  {
+    "filename": "Few big circles, 4 inner loops",
+    "path": "Few big circles, 4 inner loops.json",
+    "title": "Few big circles, 4 inner loops",
+    "thumb": "images/thumb_Few big circles, 4 inner loops.png"
+  },
+  {
+    "filename": "Few big circles, double inner",
+    "path": "Few big circles, double inner.json",
+    "title": "Few big circles, double inner",
+    "thumb": "images/thumb_Few big circles, double inner.png"
+  },
+  {
+    "filename": "Fewer big circles, double inner",
+    "path": "Fewer big circles, double inner.json",
+    "title": "Fewer big circles, double inner",
+    "thumb": "images/thumb_Fewer big circles, double inner.png"
+  },
+  {
+    "filename": "Fewest big circles, single inner",
+    "path": "Fewest big circles, single inner.json",
+    "title": "Fewest big circles, single inner",
+    "thumb": "images/thumb_Fewest big circles, single inner.png"
+  },
+  {
+    "filename": "Heart-like (simple)",
+    "path": "Heart-like (simple).json",
+    "title": "Heart-like (simple)",
+    "thumb": "images/thumb_Heart-like (simple).png"
+  }
+]
