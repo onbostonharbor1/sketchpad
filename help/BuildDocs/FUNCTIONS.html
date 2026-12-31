@@ -26,7 +26,7 @@
 <tr><td><code>activateWithReport</code></td><td>ui/setUI.js:193</td><td>switches to a tab through runSetUI, timed; a failure is reported with the stage that was running and thrown on.</td></tr>
 <tr><td><code>addAnchoredPoint</code></td><td>ui/figures/figurePoints.js:254</td><td>keep an arm fraction so the point follows changes to the arm.</td></tr>
 <tr><td><code>addBoxPoint</code></td><td>ui/figures/figurePoints.js:276</td><td>a point on a container's box (C-weld).</td></tr>
-<tr><td><code>addCaptionTools</code></td><td>ui/figures/figuresNav.js:202</td><td>Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).</td></tr>
+<tr><td><code>addCaptionTools</code></td><td>ui/figures/figuresNav.js:203</td><td>Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).</td></tr>
 <tr><td><code>addCarried</code></td><td>ui/figures/figureDragInsert.js:42</td><td>inserts the object for a drag; a Parabola with its corner joined.</td></tr>
 <tr><td><code>addCategory</code></td><td>node/figureFiles.mjs:159</td><td>The folder, an empty manifest, the line in directoryRegistry.json (kept sorted) and the help folder that mirrors it.</td></tr>
 <tr><td><code>addCells</code></td><td>ui/figures/figureInsertPanel.js:91</td><td>one picture button per object into grid, each picture size pixels square.</td></tr>
@@ -239,7 +239,7 @@
 <tr><td><code>closeOverlay</code></td><td>ui/overlay.js:132</td><td>hides the help overlay.</td></tr>
 <tr><td><code>closePairs</code></td><td>draw/shapers.js:547</td><td>every pair of points closer together than minDist, as [i, j] with i less than j.</td></tr>
 <tr><td><code>closestApproach</code></td><td>draw/intersections.js:97</td><td>how near segment p1-p2 comes to segment p3-p4 when they do not cross: { d, x, y, ta, tb } where d is the distance, x and y halfway between the two closest po...</td></tr>
-<tr><td><code>closeTab</code></td><td>ui/figures/figuresNav.js:518</td><td>Throws the figure away (after asking, if it has unsaved changes), stops the mouse and key listeners when the figure is the one on screen (a background figure...</td></tr>
+<tr><td><code>closeTab</code></td><td>ui/figures/figuresNav.js:524</td><td>Throws the figure away (after asking, if it has unsaved changes), stops the mouse and key listeners when the figure is the one on screen (a background figure...</td></tr>
 <tr><td><code>clusterCrossings</code></td><td>draw/cells.js:96</td><td>the crossings that lie within distance of each other, gathered into one place each: a list of { x, y, places: [places along the curve, one for each pass] }, ...</td></tr>
 <tr><td><code>collect</code></td><td>ui/figures/figureImage.js:300</td><td>a nested template uses the same composed canvas coordinates as the nails.</td></tr>
 <tr><td><code>collectArms</code></td><td>draw/infrastructure.js:100</td><td>runs drawIt() with nothing drawn and returns the arms its builders recorded.</td></tr>
@@ -478,7 +478,7 @@
 <tr><td><code>figureKey</code></td><td>ui/figures/figureMagic.js:127</td><td>A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose...</td></tr>
 <tr><td><code>figureShowing</code></td><td>ui/notice.js:30</td><td>true when Figures is the tab and a figure (not Categories) is showing.</td></tr>
 <tr><td><code>figuresPanelHtml</code></td><td>ui/figures/figuresCommands.js:119</td><td>the Commands panel for Figures: Save, Save As..., Duplicate Figure, Insert Figure...; then Save as template...</td></tr>
-<tr><td><code>figureTabLabel</code></td><td>ui/figures/figuresNav.js:346</td><td>the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...</td></tr>
+<tr><td><code>figureTabLabel</code></td><td>ui/figures/figuresNav.js:352</td><td>the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...</td></tr>
 <tr><td><code>figureThumb</code></td><td>ui/thumbnailSettings.js:120</td><td>where a figure's thumbnail picture is.</td></tr>
 <tr><td><code>fileStem</code></td><td>ui/home/homeNotes.js:60</td><td>"/help/Notes/Some_note.html" as "Some_note".</td></tr>
 <tr><td><code>fillCategories</code></td><td>ui/figures/figureSaveDialog.js:98</td><td>the category list, its New category...</td></tr>
@@ -637,7 +637,7 @@
 <tr><td><code>installCommandSearch</code></td><td>ui/commandSearch.js:146</td><td>wires Ctrl+K, ?, the typing in the search box and the card's Close.</td></tr>
 <tr><td><code>installControlResize</code></td><td>ui/controlResize.js:52</td><td>reads the kept width and wires the strip's drag and double-click.</td></tr>
 <tr><td><code>installIconBar</code></td><td>ui/iconBar.js:26</td><td>puts each declared button's picture on it, and gives it the name a screen reader says.</td></tr>
-<tr><td><code>installInspector</code></td><td>ui/inspector.js:134</td><td>wires the buttons and starts the refresh loop.</td></tr>
+<tr><td><code>installInspector</code></td><td>ui/inspector.js:138</td><td>wires the buttons and starts the refresh loop.</td></tr>
 <tr><td><code>installLibrary</code></td><td>ui/figures/figureLibrary.js:120</td><td>Escape and a click outside close the panel.</td></tr>
 <tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:45</td><td>wires the Done button, and the redraw after the mode or its zoom changes.</td></tr>
 <tr><td><code>installStatusLine</code></td><td>ui/statusLine.js:52</td><td>wires the events and the badge.</td></tr>
@@ -888,7 +888,7 @@
 <tr><td><code>openLayerMenu</code></td><td>ui/figures/figureLayerMenu.js:233</td><td>opens the layer menu at anchor.</td></tr>
 <tr><td><code>openLibrary</code></td><td>ui/figures/figureLibrary.js:106</td><td>opens the panel under the Insert key; pressing the key again closes it.</td></tr>
 <tr><td><code>openNailPreview</code></td><td>ui/figures/figureNailPreview.js:383</td><td>collects the figure's nails and shows them under the ruler.</td></tr>
-<tr><td><code>openNewFigureTab</code></td><td>ui/figures/figuresNav.js:487</td><td>Creates an empty, unnamed figure in a new subtab and shows it.</td></tr>
+<tr><td><code>openNewFigureTab</code></td><td>ui/figures/figuresNav.js:493</td><td>Creates an empty, unnamed figure in a new subtab and shows it.</td></tr>
 <tr><td><code>openOverlay</code></td><td>ui/overlay.js:127</td><td>Panel-style overlay open/close: the same help panel, given html as it is</td></tr>
 <tr><td><code>openRegistryKey</code></td><td>ui/draw/drawCommands.js:40</td><td>the registry key of the object open in Draw, or null.</td></tr>
 <tr><td><code>openSavedFigure</code></td><td>ui/figures/figuresSave.js:308</td><td>Opens a saved figure for editing.</td></tr>
@@ -1219,7 +1219,7 @@
 <tr><td><code>setRangeControl</code></td><td>ui/controls/widgets/rangeWidget.js:206</td><td>a slider with its minimum, maximum and current value shown.</td></tr>
 <tr><td><code>setRangeControlUnified</code></td><td>ui/controls/widgets/rangeWidget.js:17</td><td>a slider, either with a header row (rangeHeader) or the plain kind.</td></tr>
 <tr><td><code>setRangeHeaderControl</code></td><td>ui/controls/widgets/rangeWidget.js:50</td><td>DESCRIPTION Alternate range control UI: - header line: "Label: &lt;value&gt;"</td></tr>
-<tr><td><code>setSeePoints</code></td><td>ui/figures/figuresNav.js:386</td><td>Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.</td></tr>
+<tr><td><code>setSeePoints</code></td><td>ui/figures/figuresNav.js:392</td><td>Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.</td></tr>
 <tr><td><code>setSelectControl</code></td><td>ui/controls/widgets/selectWidget.js:10</td><td>a drop-down list of the options; choosing one sets the parameter and redraws.</td></tr>
 <tr><td><code>setShown</code></td><td>ui/visibility.js:47</td><td>records whether the element with this id shows, then shows or hides it.</td></tr>
 <tr><td><code>setSlide</code></td><td>ui/figures/figureSlide.js:61</td><td>every wedge of set takes the slide value (not below zero).</td></tr>
@@ -1351,8 +1351,8 @@
 <tr><td><code>sweepValues</code></td><td>ui/draw/drawSweep.js:73</td><td>count values evenly across from..to, each on one of the slider's steps.</td></tr>
 <tr><td><code>switchHomeView</code></td><td>ui/home/homeNav.js:146</td><td>shows one of Home's views (Categories, Scrapbook, Results, Checklist, Notes) and remembers it.</td></tr>
 <tr><td><code>switchTab</code></td><td>ui/draw/drawNav.js:207</td><td>makes a subtab the active one and draws what it holds.</td></tr>
-<tr><td><code>switchToCategories</code></td><td>ui/figures/figuresNav.js:402</td><td>Shows the category list (#text) and hides the drawing area, the layer strip and the controls.</td></tr>
-<tr><td><code>switchToFigureTab</code></td><td>ui/figures/figuresNav.js:445</td><td>Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...</td></tr>
+<tr><td><code>switchToCategories</code></td><td>ui/figures/figuresNav.js:408</td><td>Shows the category list (#text) and hides the drawing area, the layer strip and the controls.</td></tr>
+<tr><td><code>switchToFigureTab</code></td><td>ui/figures/figuresNav.js:451</td><td>Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...</td></tr>
 <tr><td><code>switchUtilityTab</code></td><td>ui/utilities/utilitiesNav.js:147</td><td>shows one Utilities subtab and remembers it.</td></tr>
 <tr><td><code>syncBoxMagic</code></td><td>ui/figures/figurePoints.js:408</td><td>a container's box has magic points too, on each of its four sides, at box places j/divisions along the side (a box point's place is one of its BOX_POINTS).</td></tr>
 <tr><td><code>syncLayerToCanvas</code></td><td>ui/canvasLayerManager.js:153</td><td>Sizes and positions the named canvas layer to exactly match the dimensions of referenceCanvas.</td></tr>
@@ -1409,12 +1409,12 @@
 <tr><td><code>undoStateHere</code></td><td>ui/undo.js:290</td><td>whether Undo and Redo have a step now, on the tab showing.</td></tr>
 <tr><td><code>undoStep</code></td><td>ui/undo.js:200</td><td>/ redoStep(book) Undo: a copy of the state now goes to future, the last copy in past comes back.</td></tr>
 <tr><td><code>unmetWelds</code></td><td>ui/figures/figureWeldModel.js:209</td><td>@param {Figure} figure @param {number} [tolerance] @returns {Set&lt;Weld&gt;}</td></tr>
-<tr><td><code>updateFigureButtons</code></td><td>ui/figures/figuresNav.js:275</td><td>The left command area.</td></tr>
-<tr><td><code>updateFigureTabMark</code></td><td>ui/figures/figuresNav.js:355</td><td>sets the figure subtab's label to match whether the figure has unsaved changes.</td></tr>
+<tr><td><code>updateFigureButtons</code></td><td>ui/figures/figuresNav.js:281</td><td>The left command area.</td></tr>
+<tr><td><code>updateFigureTabMark</code></td><td>ui/figures/figuresNav.js:361</td><td>sets the figure subtab's label to match whether the figure has unsaved changes.</td></tr>
 <tr><td><code>updateLayerInfo</code></td><td>ui/figures/figureLayerPanel.js:608</td><td>Fills the "Layer N .</td></tr>
 <tr><td><code>updatePolygonCorners</code></td><td>draw/drawPolygonOutline.js:102</td><td>runs after each change.</td></tr>
 <tr><td><code>updateReadout</code></td><td>ui/draw/drawStep.js:109</td><td>slider range and position, and the words under it.</td></tr>
-<tr><td><code>updateSaveKey</code></td><td>ui/figures/figuresNav.js:365</td><td>the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...</td></tr>
+<tr><td><code>updateSaveKey</code></td><td>ui/figures/figuresNav.js:371</td><td>the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...</td></tr>
 <tr><td><code>updateSecondariesDiscovery</code></td><td>ui/draw/drawNav.js:331</td><td>asks the service which objects have saved settings, so their category entries can say so.</td></tr>
 <tr><td><code>upgradeFigureV1</code></td><td>ui/figures/figureModel.js:318</td><td>Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.</td></tr>
 <tr><td><code>upgradeOldStitch</code></td><td>draw/ringShared.js:57</td><td>an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.</td></tr>

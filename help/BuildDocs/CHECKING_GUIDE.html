@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 659. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 660. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -260,6 +260,22 @@
 <p><strong>Do:</strong> Open Patterns > parametrics and run polar16 and polar17. In Gallery, open the Ideabook Builds category and run one of its hint scripts. Run Combinations > frame, Combinations > framedAlternatingShapes, Curve Stitch > joinedParabsBandLinked and Multiple > manyRowsColumns.</p>
 <p><strong>See:</strong> Each opens and draws with no red error bar. <code>npm run check:imports</code> reports 0 problems (911 files, checked 31 December). <code>npm run test:scripts</code> ran all 222 scripts in order and shuffled with no dependence between them (31 December). <code>npm run test:ideabook</code> ran 282 hint scripts with no error; its one failure is that gallery/Ideabook/ok/scripts/0514.js is still there while its picture and manifest entry are gone.</p>
 <p><strong>Code:</strong> gallery/Scripts/Combinations/frame.js, gallery/Scripts/Combinations/framedAlternatingShapes.js, gallery/Scripts/Curve Stitch/joinedParabsBandLinked.js, patterns/parametrics/manifest.json, gallery/Ideabook/Builds/manifest.json</p>
+<h3 id="W258">W258. Prev and Next zones leave the icon bar alone</h3>
+<p><strong>Do:</strong> Open a Patterns item, then press the zoom-in key in the icon bar. Click near the right edge of the canvas, then near the left edge. Repeat on a Gallery script.</p>
+<p><strong>See:</strong> The zoom keys zoom and the item stays. A click in the right quarter of the canvas goes to the next item; a click in the left quarter goes back.</p>
+<p><strong>Code:</strong> ui/patterns/patternsCommands.js, ui/gallery/galleryCommands.js, ui/caption.js</p>
+<h3 id="W259">W259. One light tint on the icon bar, caption row and Inspector</h3>
+<p><strong>Do:</strong> Visit Draw, Patterns, Figures and Gallery.</p>
+<p><strong>See:</strong> The bar, the caption row and (on a figure) the Inspector are tinted alike, lighter than the left column, in the tab's colour; the bar's buttons are white with a thin border. To change the strength, edit the 12% of --ui-light-tint in css/themes.css.</p>
+<p><strong>Code:</strong> css/themes.css, css/wrapper.css</p>
+<h3 id="W260">W260. No divider above the top group of the icon bar</h3>
+<p><strong>Do:</strong> Open a Patterns item, a Gallery script and a Draw object, then a figure.</p>
+<p><strong>See:</strong> On Patterns, Gallery and Draw there is no line above the zoom keys. On a figure the lines show between the tools, the picture keys and the zoom keys.</p>
+<p><strong>Code:</strong> css/wrapper.css</p>
+<h3 id="W261">W261. Selection readout beside the Line and Parabola keys</h3>
+<p><strong>Do:</strong> Open a figure with a layer. Click a handle, a green point and a weld; click empty canvas; press Place.</p>
+<p><strong>See:</strong> The caption row names what is selected, with its x and y, on one line right of the Line and Parabola keys; with nothing selected it says so. A long text ends in an ellipsis and its hover text gives all of it. The Inspector has the layers and the Delete button only.</p>
+<p><strong>Code:</strong> ui/figures/figuresNav.js, ui/inspector.js, css/wrapper.css, index.html</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>

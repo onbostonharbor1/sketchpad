@@ -1532,16 +1532,16 @@
 <ul>
 <li><code>setFiguresSubtabs</code> (line 86): Puts an empty tab bar (a Bootstrap "nav-tabs" list) into #subtabs.</li>
 <li><code>renderSubtabs</code> (line 109): Rebuilds the whole bar from uiState.figures.tabs.</li>
-<li><code>addCaptionTools</code> (line 202): Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).</li>
-<li><code>updateFigureButtons</code> (line 275): The left command area.</li>
-<li><code>figureTabLabel</code> (line 346): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...</li>
-<li><code>updateFigureTabMark</code> (line 355): sets the figure subtab's label to match whether the figure has unsaved changes.</li>
-<li><code>updateSaveKey</code> (line 365): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...</li>
-<li><code>setSeePoints</code> (line 386): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.</li>
-<li><code>switchToCategories</code> (line 402): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.</li>
-<li><code>switchToFigureTab</code> (line 445): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...</li>
-<li><code>openNewFigureTab</code> (line 487): Creates an empty, unnamed figure in a new subtab and shows it.</li>
-<li><code>closeTab</code> (line 518): Throws the figure away (after asking, if it has unsaved changes), stops the mouse and key listeners when the figure is the one on screen (a background figure...</li>
+<li><code>addCaptionTools</code> (line 203): Puts the figure's tools in the gray caption bar (same row as the title and the "⋯" menu button).</li>
+<li><code>updateFigureButtons</code> (line 281): The left command area.</li>
+<li><code>figureTabLabel</code> (line 352): the text of a figure subtab: the name of the figure the tab holds (the root figure, not the container being edited inside it), then " *" while the figure has...</li>
+<li><code>updateFigureTabMark</code> (line 361): sets the figure subtab's label to match whether the figure has unsaved changes.</li>
+<li><code>updateSaveKey</code> (line 371): the Save key of the tool row carries a red dot while the figure has unsaved changes, and the figure's subtab label carries " *" (updateFigureTabMark, both fr...</li>
+<li><code>setSeePoints</code> (line 392): Turns See points on or off for a figure tab (tabState.seePoints), keeps the checkbox in step, and redraws.</li>
+<li><code>switchToCategories</code> (line 408): Shows the category list (#text) and hides the drawing area, the layer strip and the controls.</li>
+<li><code>switchToFigureTab</code> (line 451): Shows one figure: hides the category list, shows the drawing area and the layer strip, builds the caption bar and its tools, then the layer panel (which also...</li>
+<li><code>openNewFigureTab</code> (line 493): Creates an empty, unnamed figure in a new subtab and shows it.</li>
+<li><code>closeTab</code> (line 524): Throws the figure away (after asking, if it has unsaved changes), stops the mouse and key listeners when the figure is the one on screen (a background figure...</li>
 </ul>
 <h2>ui/figures/figuresSave.js</h2>
 <ul>
@@ -1772,7 +1772,7 @@
 <li><code>weldSummaryText</code> (line 81): the Weld tab's count line: how many welds the figure has, how many are broken and how many pinned.</li>
 <li><code>weldSelectedText</code> (line 90): the Weld tab's detail of the selected weld: its points, whether it is met, how it was made, whether it is pinned.</li>
 <li><code>refreshInspector</code> (line 103): shows the pane when a figure is on screen, and puts the readout, the Delete button's state and the Show or Hide of the welds list as the state says.</li>
-<li><code>installInspector</code> (line 134): wires the buttons and starts the refresh loop.</li>
+<li><code>installInspector</code> (line 138): wires the buttons and starts the refresh loop.</li>
 </ul>
 <h2>ui/instrument.js</h2>
 <ul>

@@ -40,8 +40,8 @@ export async function run({ page, problems, newFigure }) {
     const shown = (id) => getComputedStyle(document.getElementById(id)).display !== "none";
     const canvas = window.drawCanvas;
     return {
-      place: document.getElementById("toolPlace").classList.contains("chosen"), done: shown("canvasPlaceDone"), strip: shown("placeStrip"),
-      text: document.getElementById("placeStrip").textContent,
+      place: document.getElementById("toolPlace").classList.contains("chosen"), done: shown("canvasPlaceDone"), strip: shown("selectionReadout"),
+      text: document.getElementById("selectionReadout").textContent,
       scale: canvas.getBoundingClientRect().width / canvas.width,
       placing: uiState.canvasView.place !== null
     };

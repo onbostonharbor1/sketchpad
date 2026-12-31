@@ -167,6 +167,7 @@
 .theme-utilities {
 
   --ui-main-strip-bg:          var(--theme-base);
+  --ui-light-tint:             color-mix(in srgb, var(--theme-base) 12%, white);   /* worklist item 261: the icon bar, the caption row and the Inspector; change the 12% here */
 
   --ui-subtab-idle-bg:         var(--theme-mid);
   --ui-subtab-active-bg:       var(--theme-base);

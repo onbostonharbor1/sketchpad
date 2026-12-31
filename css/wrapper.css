@@ -173,7 +173,7 @@ body {
   align-items: center;
   padding: 4px 10px;
   border-bottom: 1px solid #eceef0;
-  background-color: #ffffff;
+  background-color: var(--ui-light-tint, #ffffff);
   font-weight: 600;
   font-size: 0.9rem;
   color: #222;
@@ -558,8 +558,8 @@ body {
 #sketchpad-stack { flex:none; align-self:flex-start; }
 /* The zoom keys (ui/canvasView.js) are the last group of the icon bar (see newGUI: the icon bar, below). */
 
-/* The Inspector (ui/inspector.js): a pane at the right of the canvas on a figure. The selection readout (#placeStrip)
-   and the Show welds panel (#weldPanel) are parts of it. */
+/* The Inspector (ui/inspector.js): a pane at the right of the canvas on a figure. The Show welds panel (#weldPanel) is part of it;
+   the selection readout is in the caption row (#selectionReadout, below). */
 #inspector {
   flex: 0 0 240px;
   flex-direction: column;
@@ -567,12 +567,24 @@ body {
   overflow-y: auto;
   padding: 6px 8px;
   border-left: 1px solid #d5dce3;
-  background: #fafbfc;
+  background: var(--ui-light-tint, #fafbfc);
   font-size: 13px;
 }
 #inspector h4 { margin: 8px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #4a5560; }
 #inspector h4 button { font-size: 11px; padding: 0 6px; margin-left: 6px; text-transform: none; letter-spacing: 0; }
-#placeStrip { white-space: normal; overflow-wrap: anywhere; }
+/* The selection readout in the caption row, beside the Line and Parabola keys (worklist item 267): a fixed width, one line, an ellipsis when long. */
+#figureCaptionTools { min-width: 0; align-items: center; }
+#selectionReadout {
+  flex: 0 1 27em;
+  width: 27em;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: normal;
+  font-size: 0.82rem;
+  color: #3a444d;
+}
 #inspectorActions { display: flex; gap: 6px; }
 #weldPanel {
   max-height: 55vh;
@@ -857,7 +869,7 @@ body {
   gap: 6px;
   padding: 6px 4px;
   border-right: 1px solid #dde2e6;
-  background: #fff;
+  background: var(--ui-light-tint, #fff);
   overflow-y: auto;
   user-select: none;
   -webkit-user-select: none;
@@ -875,16 +887,20 @@ body {
   line-height: 1.1;
   border: 1px solid #c8ced4;
   border-radius: 4px;
-  background: #f4f6f8;
+  background: #fff;
 }
 #toolPalette button.chosen { background: #1f6f3f !important; border-color: #1f6f3f !important; color: #fff !important; }
 #iconBar .iconSlot { display: inline-grid; place-items: center; }
 #iconBar svg { width: 20px; height: 20px; }
-#iconActions:not(:empty) { width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 6px; border-top: 1px solid #dde2e6; }
+#iconActions:not(:empty) { width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+/* Worklist item 262: a divider only where a group is showing above it. */
+#toolPalette:not([style*="none"]) + #iconActions:not(:empty) { border-top: 1px solid #dde2e6; }
 #iconActions .tool-row { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 4px; margin: 0; }
 #iconActions .tool-row .tool-gap { margin: 0 0 6px; }
-#canvasViewTools { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px; border-top: 1px solid #dde2e6; }
-#canvasViewTools button { width: 36px; height: 30px; padding: 0; display: inline-grid; place-items: center; }
+#canvasViewTools { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px; }
+#toolPalette:not([style*="none"]) ~ #canvasViewTools,
+#iconActions:not(:empty) ~ #canvasViewTools { border-top: 1px solid #dde2e6; }
+#canvasViewTools button { width: 36px; height: 30px; padding: 0; display: inline-grid; place-items: center; background: #fff; border: 1px solid #c8ced4; border-radius: 4px; }
 #canvasViewTools button[style*="display: none"] { display: none; }
 #inspector #figure-sidebar {
   width: auto;

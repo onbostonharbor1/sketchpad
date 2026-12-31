@@ -74,7 +74,7 @@ export function setPatternsCaption(category, item, helpKey) {
     title,
     onPrev:          () => onPrev(),
     onNext:          () => onNext(),
-    overlayTargetId: "sketchpad-wrapper",
+    overlayTargetId: "sketchpad-container",
 
     onMenu: async (anchor) => {
       const info = {

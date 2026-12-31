@@ -67,6 +67,10 @@
 - [ ] **Icon bar**: A column of icons at the left of the canvas holds the tools, the figure keys and the zoom keys; nothing lies over the drawing, and there is no blank band above the canvas (newGUI). (W255)
 - [ ] **Weld tool shows the weld information; narrower layer column**: The Weld tool brings the Weld tab forward on the left; the layer column at the right is narrower (newGUI). (W256)
 - [ ] **Moved scripts still run (catch up of 31 December)**: After the file moves (polar16 and polar17 to Patterns > parametrics, the Ideabook ok and possible pictures to Builds, joinedParabsBand to Combinations, alternatingShapes and manyRowsColumns to Multiple, arcsAndInner to builds) every moved script opens and draws, and the scripts that import them have the new paths (newGUI). (W257)
+- [ ] **Prev and Next zones leave the icon bar alone**: On Patterns and Gallery, a click on a zoom key zooms and does not change the item (newGUI). (W258)
+- [ ] **One light tint on the icon bar, caption row and Inspector**: The icon bar, the caption row and the Inspector have one light tint of the tab's colour; the canvas stays white (newGUI). (W259)
+- [ ] **No divider above the top group of the icon bar**: The icon bar has no line above its first group (newGUI). (W260)
+- [ ] **Selection readout beside the Line and Parabola keys**: On a figure the selection readout is in the caption row, right of the Line and Parabola keys (newGUI). (W261)
 
 ## Changes to check: 25 December cleanup
 

@@ -16,7 +16,7 @@
    frame, so a selection or a drag shows without each of them having to say so.
    The same loop keeps the tool palette and the Weld tab of the controls in step (ui/toolPalette.js).
    The Welds list and its Show button are in the Weld tab (next to Vary), not here: worklist item 242.
-   The elements are declared in index.html (#inspector, #placeStrip, ...).
+   The elements are declared in index.html (#inspector, ...); the selection readout, #selectionReadout, is in the caption row.
 
    Exports:
      installInspector()    starts the refresh loop; called once from main.js
@@ -106,9 +106,13 @@ function refreshInspector() {
   showElement(pane, !!tabId, "flex");
   refreshToolPalette();
   if (tabId) {
-    const strip = document.getElementById("placeStrip");
+    // The readout lives in the caption row (made by addCaptionTools in figuresNav.js); it is absent for a moment while the row is rebuilt.
+    const strip = document.getElementById("selectionReadout");
     const text = selectionText(selectedSpot(), isPlacing(), (1 / markScale()).toFixed(1) + "x");
-    if (strip.textContent !== text) strip.textContent = text;
+    if (strip && strip.textContent !== text) {
+      strip.textContent = text;
+      strip.title = text;
+    }
 
     const tabState = uiState.figures.tabs[tabId];
     const picked = tabState.selectedPoint !== null && tabState.selectedPoint !== undefined && !!pointByN(tabState.figure, tabState.selectedPoint);

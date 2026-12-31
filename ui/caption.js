@@ -42,7 +42,7 @@ import { uiState } from "/ui/uiState.js";
        onNext:    <function>     (optional)
        onMenu:    <function>     (optional)
        overlayTargetId: <string> (optional: "text" or
-                                 "sketchpad-wrapper")
+                                 "sketchpad-container": the canvas only, not the icon bar)
        extraButtons: [ { id, label, disabled, title, onClick } ]
                                  (optional: buttons after Next, each
                                  can be greyed; Ideabook: Run script)

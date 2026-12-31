@@ -189,7 +189,8 @@ export function renderSubtabs() {
    title and the "⋯" menu button). Call after setFiguresCaption(),
    which rebuilds the bar.
 
-     left   : Line and Parabola shortcut buttons, after the title
+     left   : Line and Parabola shortcut buttons, after the title, then the
+              selection readout (#selectionReadout, worklist item 267)
               (Rectangle, Polygon, Ellipse and the curves left the
               caption on 2026-12-02: they head the Insert... panel,
               figureInsertPanel.js)
@@ -245,6 +246,11 @@ function addCaptionTools(tabId) {
     dragFromButton(b, tabId, key);    // or drag it into place (worklist 107)
     mid.appendChild(b);
   }
+  // The selection readout (worklist item 267): beside the keys; ui/inspector.js fills it. One line; the whole text is its hover text.
+  const readout = document.createElement("span");
+  readout.id = "selectionReadout";
+  mid.appendChild(readout);
+
   caption.insertBefore(mid, btnRow);
   ensureWeldNotice();               // the notes' place, its size fixed so a note never moves the canvas
 

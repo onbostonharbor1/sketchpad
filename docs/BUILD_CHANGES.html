@@ -8,6 +8,13 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 660</h2>
+<ul>
+<li>The Prev and Next zones of Patterns and Gallery scripts lie over the canvas only, not the icon bar, so the zoom keys receive their clicks; the left quarter is measured from the canvas's left edge (<code>overlayTargetId</code> in <code>ui/patterns/patternsCommands.js</code> and <code>ui/gallery/galleryCommands.js</code>; item 260).</li>
+<li>The icon bar, the caption row and the Inspector take one light tint of the tab's colour, 12% of the base mixed into white (<code>--ui-light-tint</code> in <code>css/themes.css</code>); the buttons in the bar are white with a thin border (<code>css/wrapper.css</code>; item 261).</li>
+<li>The divider above the zoom keys, and the one above a tab's picture keys, are drawn only when a group shows above them (<code>css/wrapper.css</code>; item 262).</li>
+<li>On a figure the selection readout moved from the Inspector to the caption row, right of the Line and Parabola keys: one line, an ellipsis when long, the whole text as its hover text (<code>#selectionReadout</code>, <code>addCaptionTools</code> in <code>ui/figures/figuresNav.js</code>, <code>ui/inspector.js</code>; item 267). Stage <code>build660</code> checks all four items; <code>build644</code> reads the readout in its new place.</li>
+</ul>
 <h2>29 December 2026 · v1.1 · Build 659</h2>
 <ul>
 <li>Choosing the Weld tool of the icon bar (or pressing W) brings the Weld tab of the left column forward, so the weld information shows on the left (<code>chooseTool</code>, <code>ui/toolPalette.js</code>; item 257).</li>

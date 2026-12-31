@@ -67,7 +67,7 @@ export function setGalleryCaption(domain, categoryLabel) {
     throw new Error("setGalleryCaption: categoryLabel missing or empty");
 
   const isScript        = (domain === DOMAIN_SCRIPTS);
-  const overlayTargetId = isScript ? "sketchpad-wrapper" : "text";
+  const overlayTargetId = isScript ? "sketchpad-container" : "text";
   const rawTitle        = item.title || item.filename || item.path || "(untitled)";
   const title           = categoryLabel + ": " + rawTitle;
 
