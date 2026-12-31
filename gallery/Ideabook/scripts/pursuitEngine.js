@@ -54,6 +54,8 @@
      close      true      edges: join the last point to the first
      color      "black"   or colors: [from, to], blended from the first step to the last
      lineWidth  1
+     alpha      1         0..1: how opaque the lines are ("#rrggbb" colours only; item 265)
+     range      null      [from, to]: draw only these steps (colours still run over all of them), for an animation
 
    Exports:
      pursuitSteps(start, s)
@@ -139,19 +141,30 @@ function blend(c1, c2, t) {
 } // end blend
 
 
+// A "#rrggbb" colour with an opacity, as "rgba(r, g, b, a)"; any other colour is returned as it is.
+function withAlpha(color, alpha) {
+  if (alpha >= 1 || !/^#[0-9a-fA-F]{6}$/.test(String(color))) return color;
+  const n = [1, 3, 5].map((j) => parseInt(color.slice(j, j + 2), 16));
+  return "rgba(" + n[0] + ", " + n[1] + ", " + n[2] + ", " + alpha + ")";
+} // end withAlpha
+
+
 export function drawPursuit(steps, s = {}) {
-  const { as = "edges", close = true, color = "black", colors = null, lineWidth = 1 } = s;
+  const { as = "edges", close = true, color = "black", colors = null, lineWidth = 1, alpha = 1, range = null } = s;
   const last = Math.max(1, steps.length - 1);
-  const colorAt = (k) => (colors ? blend(colors[0], colors[1], k / last) : color);
+  const colorAt = (k) => withAlpha(colors ? blend(colors[0], colors[1], k / last) : color, alpha);
+  const first = range ? range[0] : 0;
+  const upto = range ? range[1] : steps.length - 1;
 
   if (as === "edges" || as === "both") {
     steps.forEach((pts, k) => {
+      if (k < first || k > upto) return;
       for (let i = 0; i + 1 < pts.length; i++) drawLine(pts[i], pts[i + 1], colorAt(k), lineWidth);
       if (close && pts.length > 2) drawLine(pts[pts.length - 1], pts[0], colorAt(k), lineWidth);
     });
   }
   if (as === "trails" || as === "both") {
-    for (let k = 1; k < steps.length; k++) {
+    for (let k = Math.max(1, first); k < steps.length && k <= upto; k++) {
       for (let i = 0; i < steps[k].length; i++) drawLine(steps[k - 1][i], steps[k][i], colorAt(k), lineWidth);
     }
   }

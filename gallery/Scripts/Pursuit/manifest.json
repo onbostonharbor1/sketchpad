@@ -45,5 +45,15 @@
     "filename": "pusuitSurface",
     "path": "pusuitSurface.js",
     "title": "pusuitSurface.js"
+  },
+  {
+    "filename": "pursuitAll",
+    "path": "pursuitAll.js",
+    "title": "Pursuit, all controls"
+  },
+  {
+    "filename": "pursuitBreakApart",
+    "path": "pursuitBreakApart.js",
+    "title": "Pursuit, break apart"
   }
 ]

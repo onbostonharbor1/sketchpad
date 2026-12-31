@@ -9,6 +9,12 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 662</h2>
+<ul>
+<li>New gallery script Pursuit, all controls (Gallery > Scripts > Pursuit): the controls of the nine chase scripts in one set. Start: Points, Size by (radius or side length), Size, Rotation, Direction. Chase: Rule (next, K-th, opposite, middle of all, random, circle, fixed spot), K, Move (fraction or speed), Rate, Speed, Different speeds with Spread and Speed seed, Steps, Jitter, Curvature bias, Seed, Circle radius, Fixed spot X and Y. Drawing: Style (nested polygons, open polygons, trails, polygons and trails, filled), colour with Blend colours and End colour, line width, Line alpha, Alpha base and step for the filled style, and a new Show points checkbox. Animation: Animate, Animation rate, Fade, Step and Reset. Direction and the old Reverse are one control, and Speed and Time step, which only multiplied each other, are one control, Rate (<code>gallery/Scripts/Pursuit/pursuitAll.js</code>; item 265).</li>
+<li>The pursuit engine draws with an Alpha and a Range of steps, which the animation uses; their defaults leave every Ideabook hint as it was (<code>gallery/Ideabook/scripts/pursuitEngine.js</code>; item 265).</li>
+<li>New gallery script Pursuit, break apart: Pursuit, all controls with a Break apart checkbox and a Distance slider. The figure is cut into one wedge for each corner of the start polygon, and every wedge moves straight out from the middle by Distance, all together (<code>gallery/Scripts/Pursuit/pursuitBreakApart.js</code>; item 266). Stage <code>build662</code> checks both.</li>
+</ul>
 <h2>31 December 2026 · v1.1 · Build 661</h2>
 <ul>
 <li>New gallery script Cornu Spiral (Euler spiral) in Gallery > Scripts > Spiral: the true clothoid, two mirror-image spirals joined by an S, computed in small steps. Controls: Length, Scale, Number of points, Stitch (Curve, Chords, Across arms), Skip, line width and colour; every line goes through <code>drawLine</code> (<code>gallery/Scripts/Spiral/cornuSpiral.js</code>; item 264).</li>
