@@ -13,13 +13,9 @@
    ----
    - Run under Gallery calling runPattern()
    - Use parameterControls.js to build controls in #action
-   - No uiState usage
 
-   ASSUMPTIONS (FAIL-FAST)
-   -----------------------
-   - window.drawCanvas exists
-   - window.ctx exists
-   - #action exists
+
+
    ============================================================ */
 
 import { printTitle } from "/draw/drawUtilities.js";
@@ -78,16 +74,15 @@ function pursuitPolygon(thing) {
   const step       = thing.step;
   const direction  = thing.direction;
 
-  const w = ctx.canvas.width;
-  const h = ctx.canvas.height;
+  const w = 600;
+  const h = 800;
 
   const R  = Math.min(w, h) * 0.4;
 
-  // NOTE: preserved from your source (not centered)
-  // const cx = w / 2;
-  // const cy = h / 2;
-  const cx = 100;
-  const cy = 200;
+
+  const cx = w / 2;
+  const cy = h / 2;
+
 
   // initial vertices
   let pts = [];

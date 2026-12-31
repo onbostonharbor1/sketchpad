@@ -30,6 +30,11 @@
     "title": "Double Circle Whirls"
   },
   {
+    "filename": "polar17",
+    "path": "polar17.js",
+    "title": "Double loop (problem)"
+  },
+  {
     "filename": "param4",
     "path": "param4.js",
     "title": "Double Wave"
@@ -63,6 +68,11 @@
     "filename": "param29",
     "path": "param29.js",
     "title": "Hyperbola (non parametric)"
+  },
+  {
+    "filename": "polar16",
+    "path": "polar16.js",
+    "title": "Inner Heart, big circles (ugly)"
   },
   {
     "filename": "param8",
@@ -133,15 +143,5 @@
     "filename": "param27",
     "path": "param27.js",
     "title": "Waves"
-  },
-  {
-    "filename": "polar16",
-    "path": "polar16.js",
-    "title": "Inner Heart, big circles (ugly)"
-  },
-  {
-    "filename": "polar17",
-    "path": "polar17.js",
-    "title": "Double loop (problem)"
   }
 ]

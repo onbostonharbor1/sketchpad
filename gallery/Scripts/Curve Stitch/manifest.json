@@ -45,5 +45,10 @@
     "title": "weaving.js",
     "status": "Curve Stitch",
     "scrapbook": true
+  },
+  {
+    "filename": "pursuit4",
+    "path": "pursuit4.js",
+    "title": "Polygon Edge Weaving"
   }
 ]

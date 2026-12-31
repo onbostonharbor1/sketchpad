@@ -105,6 +105,7 @@
         "curveStitch.js",
         "ovalBoat.js",
         "polygonCorner.js",
+        "pursuit4.js",
         "stringTwoCurves.js",
         "tractrix.js",
         "weaving.js"
@@ -215,7 +216,6 @@
         "pursuit.js",
         "pursuit2.js",
         "pursuit3.js",
-        "pursuit4.js",
         "pursuitDynamic5.js",
         "pursuitMice.js",
         "pusuitSurface.js"

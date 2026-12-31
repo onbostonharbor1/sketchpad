@@ -10,11 +10,6 @@
     "title": "Fermat Spiral"
   },
   {
-    "filename": "funnyEuler",
-    "path": "funnyEuler.js",
-    "title": "Funny Euler"
-  },
-  {
     "filename": "logSpiral",
     "path": "logSpiral.js",
     "title": "Log Spiral"
