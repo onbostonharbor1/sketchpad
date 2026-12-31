@@ -135,6 +135,7 @@ function restoreHomeTab() {
   wireHomeCommandsButton();
 
   setHomeHelpKey();
+  setHomeSketchpad();
   ensureHomeSavedState();
   setHomeSubtabs();
   loadHomeManifest();
@@ -182,7 +183,7 @@ function setHomeHelpKey() {
   }));
 } // end setHomeHelpKey
 
-/* setHomeSketchpad: empties the canvas area and hides it. */
+/* setHomeSketchpad: empties the canvas area and shows its wrapper, which holds the icon bar (the zoom keys). Both starting and returning to Home call it: clearDivs hides the wrapper when another tab comes up. */
 function setHomeSketchpad() {
   const el = document.getElementById("sketchpad");
   if (!el) throw new Error("setHomeSketchpad: #sketchpad not found");

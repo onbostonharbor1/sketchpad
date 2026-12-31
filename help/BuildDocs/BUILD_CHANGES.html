@@ -9,6 +9,10 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 664</h2>
+<ul>
+<li>Home keeps its icon bar (the zoom keys) when you leave the tab and come back. Returning to Home did not show the canvas wrapper that holds the bar, which clearDivs hides when another tab comes up; only a first start or a refresh showed it again (<code>ui/home/home.js</code>).</li>
+</ul>
 <h2>31 December 2026 · v1.1 · Build 663</h2>
 <ul>
 <li>New Draw object Rose Family (Draw > Parametrics): the polar curve r = a cos(p / q · t) + c with sliders for Numerator p (1 to 12), Denominator q (1 to 9), Amplitude a, Offset c and Rotation, and a readout of k in lowest terms and the loop count (2p loops when p times q is even, p when it is odd). The curve runs over exactly one closure, so it is finished and nothing is drawn twice. It has a centre handle and a size handle like Parametrics, Show intercepts, and in Figures it gives one ring of nails. <code>drawPolar</code> needed no change: it is not a registry object and draws straight to the canvas, so the new object follows <code>parametrics.js</code> (<code>drawRegistry/parametrics/roseFamily.js</code>; item 263).</li>

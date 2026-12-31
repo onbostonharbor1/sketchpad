@@ -76,6 +76,7 @@
 - [ ] **Pursuit, break apart**: Gallery > Scripts > Pursuit has a copy of the script with Break apart and Distance (newGUI). (W264)
 - [ ] **Rose Family**: Draw > Parametrics has Rose Family, and Figures can insert it (newGUI). (W265)
 - [ ] **Ideabook picture 0514 restored**: Gallery > Ideabook > ok has picture 0514 again, matching its hint script (newGUI). (W266)
+- [ ] **Home keeps its zoom keys**: The zoom keys at the lower left of Home are still there after a visit to another tab (newGUI). (W267)
 
 ## Changes to check: 25 December cleanup
 
