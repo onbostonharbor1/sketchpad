@@ -183,11 +183,11 @@ function setHomeHelpKey() {
   }));
 } // end setHomeHelpKey
 
-/* setHomeSketchpad: empties the canvas area and shows its wrapper, which holds the icon bar (the zoom keys). Both starting and returning to Home call it: clearDivs hides the wrapper when another tab comes up. */
+/* setHomeSketchpad: empties the canvas area and hides its wrapper, which holds the icon bar and its zoom keys. Home has no canvas, so no keys (worklist item 272, Barry 31 December). Both starting and returning to Home call it. */
 function setHomeSketchpad() {
   const el = document.getElementById("sketchpad");
   if (!el) throw new Error("setHomeSketchpad: #sketchpad not found");
   el.innerHTML = "";
   const wrapper = document.getElementById("sketchpad-wrapper");
-  if (wrapper) showElement(wrapper, true, "block");
+  if (wrapper) showElement(wrapper, false);
 } // end setHomeSketchpad
