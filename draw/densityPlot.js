@@ -54,8 +54,7 @@
      curveTable(point, centreX, centreY, size, tableSize)   a curve placed on the canvas, as a table
      densityCounts(width, height, tableA, tableB, k, samples)   the count for each pixel
      paintDensity(ctx, counts, width, height, palette, exposure, gamma)   counts to colours on the canvas
-     DENSITY_PALETTES, PALETTE_OPTIONS    the colour palettes and their names for a select control
-     densityControls(), densityParams(), densitySettings(params)   the controls, starting values and numbers every density script shares
+     DENSITY_PALETTES    the colour palettes
      drawCurveOutline(table, color)       the curve as a thin line through drawLine
    ============================================================ */
 
@@ -197,7 +196,8 @@ export function densityCounts(width, height, tableA, tableB, k, samples) {
 
 /* ------------------------------------------------------------
    Palettes. Each is a list of colour stops from "no samples" (first) to
-   "most samples" (last), as [red, green, blue].
+   "most samples" (last), as [red, green, blue]. Each script's Palette
+   control lists these names.
 ------------------------------------------------------------ */
 export const DENSITY_PALETTES = {
   ink:    [[255, 255, 255], [90, 110, 170], [20, 30, 90], [0, 0, 20]],
@@ -206,15 +206,6 @@ export const DENSITY_PALETTES = {
   fire:   [[0, 0, 0], [110, 20, 0], [240, 110, 0], [255, 240, 170]],
   ocean:  [[0, 6, 16], [0, 60, 100], [0, 165, 200], [230, 252, 255]]
 };
-
-export const PALETTE_OPTIONS = [
-  { value: "ink",    label: "Ink on white" },
-  { value: "ember",  label: "Ember on white" },
-  { value: "violet", label: "Violet on white" },
-  { value: "fire",   label: "Fire on black" },
-  { value: "ocean",  label: "Ocean on black" }
-];
-
 
 /* paletteTable(stops): 256 colours blended from the palette's stops, each
    packed as one number in the order the canvas wants (red lowest). */
@@ -274,52 +265,6 @@ export function paintDensity(ctx, counts, width, height, palette, exposure, gamm
   ctx.putImageData(image, 0, 0);
   ctx.restore();
 } // end paintDensity
-
-
-/* ------------------------------------------------------------
-   densityControls()
-   The controls every density script has: k, size, how many samples,
-   how the counts become colours, and whether to show the curve itself.
-   A script puts its own controls before these.
------------------------------------------------------------- */
-export function densityControls() {
-  return {
-    k:        { label: "k", widget: "range", min: -6, max: 6, step: 0.01, help: "The second end of each line is at k times the angle of the first. A whole number gives a smooth edge, a fraction a sharp one." },
-    size:     { label: "Size", widget: "range", min: 0.3, max: 1, step: 0.01, help: "How much of the canvas the curve fills." },
-    samples:  { label: "Samples (millions)", widget: "range", min: 0.5, max: 40, step: 0.5, help: "How many points are scattered, in millions. More is smoother and slower." },
-    exposure: { label: "Exposure", widget: "range", min: 0.1, max: 6, step: 0.1, help: "How bright the picture is: higher brings up the faint parts." },
-    gamma:    { label: "Gamma",    widget: "range", min: 0.3, max: 2.5, step: 0.05, help: "Shifts the middle tones without moving black or full brightness." },
-    palette:  { label: "Palette",  widget: "select", options: PALETTE_OPTIONS, help: "The colours used, from empty to most crowded." },
-    showCurve: { label: "Show the curve", widget: "checkbox", help: "Draws the curve itself over the density picture." }
-  };
-} // end densityControls
-
-
-/* ------------------------------------------------------------
-   densityParams(k)
-   The starting values for those controls, with k as the script wants it.
------------------------------------------------------------- */
-export function densityParams(k) {
-  return { k, size: 0.9, samples: 6, exposure: 0.5, gamma: 1, palette: "ink", showCurve: false };
-} // end densityParams
-
-
-/* ------------------------------------------------------------
-   densitySettings(params)
-   The shared settings as numbers, from the script's params (the sliders
-   may hand over text). A script adds its own settings to the result.
------------------------------------------------------------- */
-export function densitySettings(params) {
-  return {
-    k:         parseFloat(params.k),
-    size:      parseFloat(params.size),
-    samples:   parseFloat(params.samples),
-    exposure:  parseFloat(params.exposure),
-    gamma:     parseFloat(params.gamma),
-    palette:   params.palette,
-    showCurve: !!params.showCurve
-  };
-} // end densitySettings
 
 
 /* ------------------------------------------------------------

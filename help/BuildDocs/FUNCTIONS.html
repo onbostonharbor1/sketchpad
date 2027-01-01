@@ -9,7 +9,7 @@
 <p class="buildDocSource"><em>Copied from docs/FUNCTIONS.html by npm run help:builddocs.</em></p>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1517 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1514 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -204,7 +204,7 @@
 <tr><td><code>chosenKinds</code></td><td>draw/drawGuides.js:51</td><td>every guide kind switched on: the saved list (an older file may hold one name, not a list) and any of the object's own guide controls that are ticked.</td></tr>
 <tr><td><code>chosenLayerCrossings</code></td><td>ui/figures/figureMagic.js:87</td><td>Every place where a line of the chosen layer crosses a line of another usable layer (figureNails.js layersTopFirst), guides left out: [{ x, y }].</td></tr>
 <tr><td><code>chosenList</code></td><td>ui/controls/widgets/guidesWidget.js:25</td><td>the kinds now ticked, read from the object's params.</td></tr>
-<tr><td><code>circlePoint</code></td><td>draw/densityPlot.js:74</td><td>the circle of radius 1.</td></tr>
+<tr><td><code>circlePoint</code></td><td>draw/densityPlot.js:73</td><td>the circle of radius 1.</td></tr>
 <tr><td><code>circlePoints</code></td><td>draw/drawLinkedCircles.js:23</td><td>The numPoints points evenly spaced around one circle, in the same order and starting angle drawLinkedCircles() stitches from.</td></tr>
 <tr><td><code>circularParabolaCopies</code></td><td>draw/drawRegular.js:260</td><td>Circular Parabola (Multi)'s copies, one CurveStitch each: numNodes of them, spaced evenly round the first handle (points[0]), each pushed out from it by drif...</td></tr>
 <tr><td><code>circularParabolaLines</code></td><td>draw/drawRegular.js:183</td><td>The lines a Circular Parabola stitches between: { spokes, rim }.</td></tr>
@@ -304,7 +304,7 @@
 <tr><td><code>curveLoop</code></td><td>draw/fourierCurves.js:49</td><td>n points of the chosen curve, centred on 0, 0 and about 1 across.</td></tr>
 <tr><td><code>curvePointOfLayer</code></td><td>ui/figures/figureCurvePivot.js:35</td><td>the one curve point that the layer is welded to, or null.</td></tr>
 <tr><td><code>curvePoints</code></td><td>draw/curves.js:136</td><td>n points of a curve, centred on c and sized by size, placed as nailShares says.</td></tr>
-<tr><td><code>curveTable</code></td><td>draw/densityPlot.js:137</td><td>The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen.</td></tr>
+<tr><td><code>curveTable</code></td><td>draw/densityPlot.js:136</td><td>The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen.</td></tr>
 <tr><td><code>deactivateCentroid</code></td><td>ui/figures/figureCentroid.js:796</td><td>Removes all four listeners with one abort.</td></tr>
 <tr><td><code>deactivateFigureInput</code></td><td>ui/figures/figurePointer.js:861</td><td>removes every listener with one abort, and the plus.</td></tr>
 <tr><td><code>deactivateUndoKeys</code></td><td>ui/figures/figureUndo.js:202</td><td>retain the tab teardown hook for the shared undo keyboard handler.</td></tr>
@@ -324,10 +324,7 @@
 <tr><td><code>deleteSelected</code></td><td>ui/figures/figurePointer.js:471</td><td>Delete on a selected green point or weld.</td></tr>
 <tr><td><code>deleteTab</code></td><td>ui/draw/drawNav.js:185</td><td>closes an object's subtab and shows its neighbour.</td></tr>
 <tr><td><code>deleteWeld</code></td><td>ui/figures/figureWeldPanel.js:80</td><td>removes the weld, as Delete does on a selected weld.</td></tr>
-<tr><td><code>densityControls</code></td><td>draw/densityPlot.js:285</td><td>The controls every density script has: k, size, how many samples, how the counts become colours, and whether to show the curve itself.</td></tr>
-<tr><td><code>densityCounts</code></td><td>draw/densityPlot.js:155</td><td>The density plot: a count for each pixel (a Uint32Array, row by row, width * height long).</td></tr>
-<tr><td><code>densityParams</code></td><td>draw/densityPlot.js:302</td><td>The starting values for those controls, with k as the script wants it.</td></tr>
-<tr><td><code>densitySettings</code></td><td>draw/densityPlot.js:312</td><td>The shared settings as numbers, from the script's params (the sliders may hand over text).</td></tr>
+<tr><td><code>densityCounts</code></td><td>draw/densityPlot.js:154</td><td>The density plot: a count for each pixel (a Uint32Array, row by row, width * height long).</td></tr>
 <tr><td><code>deriveHomeOriginFromPath</code></td><td>ui/home/homeResults.js:190</td><td>which tab an item belongs to, from its path (Patterns, Gallery, Utilities, Figures).</td></tr>
 <tr><td><code>destroyHelpJsTree</code></td><td>ui/helpTree.js:47</td><td>Destroys any existing jsTree instance and unhooks events.</td></tr>
 <tr><td><code>dialogState</code></td><td>ui/figures/figureSaveDialog.js:42</td><td>the dialog's entry in uiState.</td></tr>
@@ -357,7 +354,7 @@
 <tr><td><code>drawContainerBox</code></td><td>ui/figures/figureContainers.js:200</td><td>(18 December) The dashed box round a container's contents, always shown, dimmed.</td></tr>
 <tr><td><code>drawContainerLayer</code></td><td>ui/figures/figureContainers.js:166</td><td>Draws the contents of the container at layer index of the figure in tabState.</td></tr>
 <tr><td><code>drawCrossingMarks</code></td><td>ui/figures/figureMagic.js:264</td><td>The crossing marks of the chosen layer, on the main canvas: a ring with a cross where a right-click welds, a hollow ring where it would not.</td></tr>
-<tr><td><code>drawCurveOutline</code></td><td>draw/densityPlot.js:330</td><td>The curve as 256 short lines, through drawLine, so Final mode and stepping see them.</td></tr>
+<tr><td><code>drawCurveOutline</code></td><td>draw/densityPlot.js:275</td><td>The curve as 256 short lines, through drawLine, so Final mode and stepping see them.</td></tr>
 <tr><td><code>drawCycloid</code></td><td>draw/drawUnicorns.js:25</td><td>Cycloid: the ring of nodes joined by the times-table rule, numCycloids loops.</td></tr>
 <tr><td><code>drawEnd</code></td><td>draw/drawEllipse.js:79</td><td>Draws the taper-down phase at the end of the pattern.</td></tr>
 <tr><td><code>drawFermatSpiral</code></td><td>draw/drawSpirals.js:21</td><td>a Fermat spiral (radius grows with the square root of the angle), from scale, turns and gap.</td></tr>
@@ -601,7 +598,7 @@
 <tr><td><code>holdUndo</code></td><td>ui/figures/figureUndo.js:126</td><td>runs fn with steps switched off, so a compound action is one step.</td></tr>
 <tr><td><code>hostOf</code></td><td>ui/figures/figureHost.js:48</td><td>which tab shows this session.</td></tr>
 <tr><td><code>howWords</code></td><td>ui/figures/figureWeldNames.js:47</td><td>how a weld was made, in words ("unknown" for a weld with no code: one made before it was kept).</td></tr>
-<tr><td><code>hypocycloidPoint</code></td><td>draw/densityPlot.js:82</td><td>a function for the hypocycloid with that many cusps (a circle of radius 1 rolling inside a circle of radius cusps), shrunk to fit in the unit circle.</td></tr>
+<tr><td><code>hypocycloidPoint</code></td><td>draw/densityPlot.js:81</td><td>a function for the hypocycloid with that many cusps (a circle of radius 1 rolling inside a circle of radius cusps), shrunk to fit in the unit circle.</td></tr>
 <tr><td><code>ideabookHasScript</code></td><td>ui/gallery/galleryResults.js:313</td><td>True if the image has a hint script.</td></tr>
 <tr><td><code>ideabookScriptName</code></td><td>node/moveRequests.mjs:42</td><td>an image's hint script name: the characters a URL treats specially written as _ (the same rule as ideabookScriptName in ui/gallery/galleryResults.js).</td></tr>
 <tr><td><code>ideabookScriptName</code></td><td>ui/gallery/galleryResults.js:300</td><td>The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</td></tr>
@@ -695,7 +692,7 @@
 <tr><td><code>leavePlace</code></td><td>ui/canvasView.js:183</td><td>leaves Place mode: the view is as it was on entering.</td></tr>
 <tr><td><code>leaveUtilitiesEditor</code></td><td>ui/figures/figureHost.js:109</td><td>while a Utilities session is the active subtab of uiState.figures, Figures' own code reads it there.</td></tr>
 <tr><td><code>leaveWedgeGroup</code></td><td>ui/figures/figureLayers.js:548</td><td>(item 143, 26 December) The wedge takes a group of its own, so the group row's Slide and its other settings no longer reach it.</td></tr>
-<tr><td><code>lemniscatePoint</code></td><td>draw/densityPlot.js:95</td><td>the lemniscate of Bernoulli (a figure eight lying on its side), reaching 1 on the x axis.</td></tr>
+<tr><td><code>lemniscatePoint</code></td><td>draw/densityPlot.js:94</td><td>the lemniscate of Bernoulli (a figure eight lying on its side), reaching 1 on the x axis.</td></tr>
 <tr><td><code>letterName</code></td><td>ui/figures/figureModel.js:255</td><td>convert a template index to its alphabetic layer label.</td></tr>
 <tr><td><code>libraryOf</code></td><td>ui/figures/figuresSave.js:93</td><td>where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".</td></tr>
 <tr><td><code>lineArm</code></td><td>draw/infrastructure.js:73</td><td>the arm for a line and the points put on it (before any trim): straight from end to end, or the points themselves when the line is bent; from..to is what the...</td></tr>
@@ -905,10 +902,10 @@
 <tr><td><code>ownedFiles</code></td><td>node/moveRequests.mjs:49</td><td>the files that belong to an item, as { from, to } absolute paths, for a move from fromDir to toDir in the library.</td></tr>
 <tr><td><code>ownGuideKinds</code></td><td>draw/guideKinds.js:27</td><td>the guides the object declares as its own macro controls, as [{ key, kind }].</td></tr>
 <tr><td><code>page</code></td><td>node/copyBuildDocs.mjs:40</td><td>a complete help page around a body.</td></tr>
-<tr><td><code>paintDensity</code></td><td>draw/densityPlot.js:248</td><td>Counts to colours, put on the canvas as one image.</td></tr>
+<tr><td><code>paintDensity</code></td><td>draw/densityPlot.js:239</td><td>Counts to colours, put on the canvas as one image.</td></tr>
 <tr><td><code>paintEmbedded</code></td><td>ui/figures/figureContainers.js:224</td><td>The layers of one embedded figure, bottom to top.</td></tr>
 <tr><td><code>pairwise</code></td><td>draw/connectors.js:50</td><td>point i of A joined to point i+offset of B.</td></tr>
-<tr><td><code>paletteTable</code></td><td>draw/densityPlot.js:221</td><td>256 colours blended from the palette's stops, each packed as one number in the order the canvas wants (red lowest).</td></tr>
+<tr><td><code>paletteTable</code></td><td>draw/densityPlot.js:212</td><td>256 colours blended from the palette's stops, each packed as one number in the order the canvas wants (red lowest).</td></tr>
 <tr><td><code>panelMenuContext</code></td><td>ui/draw/drawCommands.js:57</td><td>the id and category the save actions need (the same two fields the caption menu passes), from the object open in Draw.</td></tr>
 <tr><td><code>para</code></td><td>ui/scriptHistory.js:215</td><td>a paragraph holding text.</td></tr>
 <tr><td><code>parametricRingArm</code></td><td>drawRegistry/parametrics/parametrics.js:12</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
@@ -1102,7 +1099,7 @@
 <tr><td><code>rippled</code></td><td>draw/fourierCurves.js:65</td><td>the loop with a ripple added, so there is fine detail for a filter to take out or keep.</td></tr>
 <tr><td><code>rootFigureOf</code></td><td>ui/figures/figureModel.js:154</td><td>the outermost figure, with every open editor's figure written into the container it came from.</td></tr>
 <tr><td><code>roseCurves</code></td><td>drawRegistry/parametrics/roseFamily.js:162</td><td>the curve's copies as lists of points on the canvas, each ending where it began: all the copies are fitted together (margin, zoom, centred on the centre hand...</td></tr>
-<tr><td><code>rosePoint</code></td><td>draw/densityPlot.js:105</td><td>a function for the rose r = cos(petalFactor * t).</td></tr>
+<tr><td><code>rosePoint</code></td><td>draw/densityPlot.js:104</td><td>a function for the rose r = cos(petalFactor * t).</td></tr>
 <tr><td><code>roseShape</code></td><td>drawRegistry/parametrics/roseFamily.js:85</td><td>what the settings come to: both fractions in lowest terms, how far t runs, how many turns of the angle that is, and the loop count (null when there is an off...</td></tr>
 <tr><td><code>roseSpec</code></td><td>drawRegistry/parametrics/roseFamily.js:129</td><td>the curve the settings describe, in its own units: how far t runs, how many samples, and at(t), the point at t (stretched by Width and Height, then turned by...</td></tr>
 <tr><td><code>roseWords</code></td><td>drawRegistry/parametrics/roseFamily.js:114</td><td>the readout under the sliders: the fraction in lowest terms and the loops.</td></tr>
@@ -1322,7 +1319,7 @@
 <tr><td><code>sourceFileOf</code></td><td>ui/helpBrowser.js:55</td><td>the file to edit for a page path: a Build Document is a copy of a docs/ file (npm run help:builddocs overwrites it), so its source is that file; any other pa...</td></tr>
 <tr><td><code>spacedAtLeast</code></td><td>draw/shapers.js:535</td><td>keep a point only if it is at least minDist from every point already kept, going through the array in order.</td></tr>
 <tr><td><code>squareCorner</code></td><td>draw/drawRegular.js:557</td><td>where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...</td></tr>
-<tr><td><code>squarePoint</code></td><td>draw/densityPlot.js:117</td><td>the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.</td></tr>
+<tr><td><code>squarePoint</code></td><td>draw/densityPlot.js:116</td><td>the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.</td></tr>
 <tr><td><code>stacksOf</code></td><td>ui/undo.js:82</td><td>the holder's undo record, made on first use.</td></tr>
 <tr><td><code>startClock</code></td><td>draw/drawState.js:183</td><td>the drawing named by what may run for drawState.timeLimit milliseconds from now.</td></tr>
 <tr><td><code>startHelpBrowser</code></td><td>ui/helpBrowser.js:129</td><td>builds the tree and wires the two buttons.</td></tr>

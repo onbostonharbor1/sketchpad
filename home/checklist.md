@@ -84,6 +84,7 @@
 - [ ] **Rose Family second harmonic**: Rose Family has Second amplitude, multiplier and phase (newGUI). (W272)
 - [ ] **Rose Family Width and Height**: Rose Family has Width and Height sliders (newGUI). (W273)
 - [ ] **Rose Family Copies**: Rose Family has a Copies slider (newGUI). (W274)
+- [ ] **Density scripts list their own controls**: The nine density scripts have their controls written out in each file (newGUI). (W275)
 
 ## Changes to check: 25 December cleanup
 

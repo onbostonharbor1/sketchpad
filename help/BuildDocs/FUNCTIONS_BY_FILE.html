@@ -102,19 +102,16 @@
 </ul>
 <h2>draw/densityPlot.js</h2>
 <ul>
-<li><code>circlePoint</code> (line 74): the circle of radius 1.</li>
-<li><code>hypocycloidPoint</code> (line 82): a function for the hypocycloid with that many cusps (a circle of radius 1 rolling inside a circle of radius cusps), shrunk to fit in the unit circle.</li>
-<li><code>lemniscatePoint</code> (line 95): the lemniscate of Bernoulli (a figure eight lying on its side), reaching 1 on the x axis.</li>
-<li><code>rosePoint</code> (line 105): a function for the rose r = cos(petalFactor * t).</li>
-<li><code>squarePoint</code> (line 117): the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.</li>
-<li><code>curveTable</code> (line 137): The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen.</li>
-<li><code>densityCounts</code> (line 155): The density plot: a count for each pixel (a Uint32Array, row by row, width * height long).</li>
-<li><code>paletteTable</code> (line 221): 256 colours blended from the palette's stops, each packed as one number in the order the canvas wants (red lowest).</li>
-<li><code>paintDensity</code> (line 248): Counts to colours, put on the canvas as one image.</li>
-<li><code>densityControls</code> (line 285): The controls every density script has: k, size, how many samples, how the counts become colours, and whether to show the curve itself.</li>
-<li><code>densityParams</code> (line 302): The starting values for those controls, with k as the script wants it.</li>
-<li><code>densitySettings</code> (line 312): The shared settings as numbers, from the script's params (the sliders may hand over text).</li>
-<li><code>drawCurveOutline</code> (line 330): The curve as 256 short lines, through drawLine, so Final mode and stepping see them.</li>
+<li><code>circlePoint</code> (line 73): the circle of radius 1.</li>
+<li><code>hypocycloidPoint</code> (line 81): a function for the hypocycloid with that many cusps (a circle of radius 1 rolling inside a circle of radius cusps), shrunk to fit in the unit circle.</li>
+<li><code>lemniscatePoint</code> (line 94): the lemniscate of Bernoulli (a figure eight lying on its side), reaching 1 on the x axis.</li>
+<li><code>rosePoint</code> (line 104): a function for the rose r = cos(petalFactor * t).</li>
+<li><code>squarePoint</code> (line 116): the outline of the square from -1 to 1, starting at the bottom left corner and going round once as t goes from 0 to 2 pi.</li>
+<li><code>curveTable</code> (line 136): The curve placed on the canvas: the unit curve is made size pixels big and centred on (centreX, centreY), turned so up is up on the screen.</li>
+<li><code>densityCounts</code> (line 154): The density plot: a count for each pixel (a Uint32Array, row by row, width * height long).</li>
+<li><code>paletteTable</code> (line 212): 256 colours blended from the palette's stops, each packed as one number in the order the canvas wants (red lowest).</li>
+<li><code>paintDensity</code> (line 239): Counts to colours, put on the canvas as one image.</li>
+<li><code>drawCurveOutline</code> (line 275): The curve as 256 short lines, through drawLine, so Final mode and stepping see them.</li>
 </ul>
 <h2>draw/drawEllipse.js</h2>
 <ul>

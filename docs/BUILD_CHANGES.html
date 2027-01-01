@@ -8,6 +8,10 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 669</h2>
+<ul>
+<li>The nine density scripts in Gallery > Scripts > Curves (<code>density*.js</code>) now list their own controls, starting values and number parsing. <code>draw/densityPlot.js</code> no longer has <code>densityControls</code>, <code>densityParams</code>, <code>densitySettings</code> or <code>PALETTE_OPTIONS</code>; it keeps only the curves, the counting and the painting. The pictures are unchanged (<code>draw/densityPlot.js</code>, <code>gallery/Scripts/Curves/density*.js</code>).</li>
+</ul>
 <h2>31 December 2026 · v1.1 · Build 668</h2>
 <ul>
 <li>Rose Family has nails and stitching (item 268). Nails (the Steps slider, now live) places that many points on each copy of the curve, evenly spaced by distance. Skip joins nail i to nail i + Skip, so a rose can be curve-stitched; Skip 0 draws no stitch lines. Outline is a tick box, so the curve itself can be switched off. The Vary tab is live: Spacing bias, Jitter and its settings move the nails, and so the stitch lines and the nails in Figures; the curve that Outline draws is not changed. In Figures each copy is one ring of nails, Steps points (it was up to 720) (<code>drawRegistry/parametrics/roseFamily.js</code>, <code>draw/ringShared.js</code> now exports <code>varied</code>).</li>

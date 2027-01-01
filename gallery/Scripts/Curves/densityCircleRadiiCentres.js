@@ -37,7 +37,7 @@
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
-import { circlePoint, curveTable, densityCounts, paintDensity, densityControls, densityParams, densitySettings, drawCurveOutline } from "/draw/densityPlot.js";
+import { circlePoint, curveTable, densityCounts, paintDensity, drawCurveOutline } from "/draw/densityPlot.js";
 
 
 /* ------------------------------------------------------------
@@ -55,7 +55,15 @@ function init() {
    The settings as numbers.
 ------------------------------------------------------------ */
 function update(params) {
-  const settings = densitySettings(params);
+  const settings = {
+    k: parseFloat(params.k),
+    size: parseFloat(params.size),
+    samples: parseFloat(params.samples),
+    exposure: parseFloat(params.exposure),
+    gamma: parseFloat(params.gamma),
+    palette: params.palette,
+    showCurve: !!params.showCurve
+  };
   settings.radiusA = parseFloat(params.radiusA);
   settings.radiusB = parseFloat(params.radiusB);
   settings.offsetX = parseFloat(params.offsetX);
@@ -114,7 +122,24 @@ export const scriptInfo = {
     radiusB: { label: "Radius of circle B", widget: "range", min: 0.1, max: 1, step: 0.01 },
     offsetX: { label: "Centres apart, across", widget: "range", min: -1, max: 1, step: 0.01 },
     offsetY: { label: "Centres apart, up", widget: "range", min: -1, max: 1, step: 0.01 },
-    ...densityControls()
+    k: { label: "k", widget: "range", min: -6, max: 6, step: 0.01, help: "The second end of each line is at k times the angle of the first. A whole number gives a smooth edge, a fraction a sharp one." },
+    size: { label: "Size", widget: "range", min: 0.3, max: 1, step: 0.01, help: "How much of the canvas the curve fills." },
+    samples: { label: "Samples (millions)", widget: "range", min: 0.5, max: 40, step: 0.5, help: "How many points are scattered, in millions. More is smoother and slower." },
+    exposure: { label: "Exposure", widget: "range", min: 0.1, max: 6, step: 0.1, help: "How bright the picture is: higher brings up the faint parts." },
+    gamma: { label: "Gamma", widget: "range", min: 0.3, max: 2.5, step: 0.05, help: "Shifts the middle tones without moving black or full brightness." },
+    palette: {
+      label: "Palette",
+      widget: "select",
+      options: [
+        { value: "ink", label: "Ink on white" },
+        { value: "ember", label: "Ember on white" },
+        { value: "violet", label: "Violet on white" },
+        { value: "fire", label: "Fire on black" },
+        { value: "ocean", label: "Ocean on black" }
+      ],
+      help: "The colours used, from empty to most crowded."
+    },
+    showCurve: { label: "Show the curve", widget: "checkbox", help: "Draws the curve itself over the density picture." }
   }, // end controls
 
   params: {
@@ -122,7 +147,13 @@ export const scriptInfo = {
     radiusB: 0.45,
     offsetX: 0.5,
     offsetY: 0.2,
-    ...densityParams(17 / 13)
+    k: 17 / 13,
+    size: 0.9,
+    samples: 6,
+    exposure: 0.5,
+    gamma: 1,
+    palette: "ink",
+    showCurve: false
   }, // end params
 
   elements: null,
