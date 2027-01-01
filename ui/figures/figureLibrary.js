@@ -13,9 +13,13 @@
    The panel and its picture flyout are declared in index.html (#libraryPanel,
    #libraryFlyout). What is open is in uiState.libraryPanel.
 
+   The Template key uses the same panel (worklist item 273, Barry 31 December): openGroupPanel takes the
+   groups and what a click does, so Insert and Template differ only in what they hand it.
+
    Exports:
      installLibrary()          wires the Escape key and the outside click; once, from main.js
      openLibrary(tabId)        opens the panel under the Insert key (a second press closes it)
+     openGroupPanel(spec)      opens the panel for any groups of pictures; spec is described above its function
      closeLibrary()            closes the panel and its flyout
    =========================================================== */
 
@@ -40,6 +44,7 @@ function clearTimer() {
 export function closeLibrary() {
   clearTimer();
   uiState.libraryPanel.open = false;
+  uiState.libraryPanel.kind = null;
   uiState.libraryPanel.group = null;
   showElement(document.getElementById("libraryFlyout"), false);
   showElement(document.getElementById("libraryPanel"), false);
@@ -57,8 +62,8 @@ function hideFlyoutSoon() {
 } // end hideFlyoutSoon
 
 
-/* showFlyout: the pictures of one group's objects, beside the panel, level with its label. */
-function showFlyout(group, label, tabId) {
+/* showFlyout: the pictures of one group's objects, beside the panel, level with its label. spec is the panel's (see openGroupPanel). */
+function showFlyout(group, label, spec) {
   clearTimer();
   if (uiState.libraryPanel.group === group.title) return;
   uiState.libraryPanel.group = group.title;
@@ -68,8 +73,10 @@ function showFlyout(group, label, tabId) {
   const grid = document.createElement("div");
   grid.className = "library-grid";
   flyout.appendChild(grid);
-  addCells(grid, group.objects, tabId, size, (key) => { insertLayer(tabId, key); closeLibrary(); });
-  addSettingsButtons(grid, tabId).catch((err) => reportError("Library: find the saved settings", err));
+  addCells(grid, group.objects, spec.tabId, size, (key) => { spec.choose(key); closeLibrary(); });
+  if (spec.withSettings) {
+    addSettingsButtons(grid, spec.tabId).catch((err) => reportError("Library: find the saved settings", err));
+  }
   const panel = document.getElementById("libraryPanel").getBoundingClientRect();
   const row = label.getBoundingClientRect();
   flyout.style.left = (panel.right + 4) + "px";
@@ -78,41 +85,62 @@ function showFlyout(group, label, tabId) {
 } // end showFlyout
 
 
-/* buildPanel: one label for each group. */
-function buildPanel(tabId) {
+/* buildPanel: one label for each group of the panel's spec. */
+function buildPanel(spec) {
   const panel = document.getElementById("libraryPanel");
   panel.textContent = "";
   const heading = document.createElement("div");
   heading.className = "library-heading";
-  heading.textContent = "INSERT AN OBJECT";
+  heading.textContent = spec.heading;
   panel.appendChild(heading);
-  for (const group of insertableGroups()) {
+  for (const group of spec.groups) {
     const label = document.createElement("div");
     label.className = "library-label";
     label.textContent = group.title + "  \u25B8";
     label.title = "Show the " + group.title + " objects";
     label.addEventListener("mouseenter", () => {
       clearTimer();
-      uiState.libraryPanel.timer = setTimeout(() => showFlyout(group, label, tabId), HOVER_DELAY);
+      uiState.libraryPanel.timer = setTimeout(() => showFlyout(group, label, spec), HOVER_DELAY);
     });
     label.addEventListener("mouseleave", hideFlyoutSoon);
-    label.addEventListener("click", () => showFlyout(group, label, tabId));
+    label.addEventListener("click", () => showFlyout(group, label, spec));
     panel.appendChild(label);
   }
 } // end buildPanel
 
 
-/* openLibrary: opens the panel under the Insert key; pressing the key again closes it. */
-export function openLibrary(tabId) {
-  if (uiState.libraryPanel.open) { closeLibrary(); return; }
-  buildPanel(tabId);
+/* openGroupPanel: opens the panel of group labels under a key of the icon row; pressing the same key again closes it, and
+   pressing the other key (Insert, Template) changes the panel to that key's groups.
+   spec = { kind: "insert" or "template", heading: the text at the top, keyId: the id of the key it opens under,
+            tabId, groups: [{ title, objects: [{ key, name, src? }] }], choose: what a click on a picture does with its
+            key, withSettings: true to add the objects' saved settings beside the pictures }. */
+export function openGroupPanel(spec) {
+  const wasKind = uiState.libraryPanel.open ? uiState.libraryPanel.kind : null;
+  if (wasKind) closeLibrary();
+  if (wasKind === spec.kind) return;
+  buildPanel(spec);
   const panel = document.getElementById("libraryPanel");
-  const key = document.getElementById("figureInsertPictures").getBoundingClientRect();
+  const key = document.getElementById(spec.keyId).getBoundingClientRect();
   panel.style.left = key.left + "px";
   panel.style.top = (key.bottom + 4) + "px";
   showElement(panel, true, "block");
   uiState.libraryPanel.open = true;
+  uiState.libraryPanel.kind = spec.kind;
   uiState.libraryPanel.group = null;
+} // end openGroupPanel
+
+
+/* openLibrary: opens the panel of object groups under the Insert key; pressing the key again closes it. */
+export function openLibrary(tabId) {
+  openGroupPanel({
+    kind: "insert",
+    heading: "INSERT AN OBJECT",
+    keyId: "figureInsertPictures",
+    tabId,
+    groups: insertableGroups(),
+    choose: (key) => insertLayer(tabId, key),
+    withSettings: true
+  });
 } // end openLibrary
 
 
@@ -128,7 +156,7 @@ export function installLibrary() {
   });
   document.addEventListener("mousedown", (e) => {
     if (!uiState.libraryPanel.open) return;
-    const inside = e.target.closest("#libraryPanel, #libraryFlyout, #figureInsertPictures");
+    const inside = e.target.closest("#libraryPanel, #libraryFlyout, #figureInsertPictures, #figureTemplateButton");
     if (!inside) closeLibrary();
   });
 } // end installLibrary

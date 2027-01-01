@@ -9,6 +9,10 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 672</h2>
+<ul>
+<li>The Template key opens the same panel as the Insert key (worklist item 273): a label for Guides, Artifacts and each category of saved templates, the group's pictures beside the panel when the mouse rests on a label, a click inserts the template and closes the panel. Pressing Insert while Template is open changes the panel, and a second press of the same key closes it. <code>figureLibrary.js</code> gets <code>openGroupPanel</code>, which both keys use. Line and Grid have no picture yet, so their names show (<code>ui/figures/figureLibrary.js</code>, <code>ui/figures/figureTemplatePanel.js</code>, <code>tests/stages/build672.mjs</code>).</li>
+</ul>
 <h2>31 December 2026 · v1.1 · Build 671</h2>
 <ul>
 <li>Home no longer shows the icon bar and its zoom keys (worklist item 272). Home has no canvas to zoom. The Build 664 stage now checks that Home shows no zoom keys, at first or after a visit to another tab (<code>ui/home/home.js</code>, <code>tests/stages/build664.mjs</code>).</li>

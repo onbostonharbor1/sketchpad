@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1500 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1501 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -143,7 +143,7 @@
 <tr><td><code>buildHomeCategoryDescriptor</code></td><td>ui/home/homeNav.js:283</td><td>the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.</td></tr>
 <tr><td><code>buildHomeListFromReport</code></td><td>node/maintain_manifests.mjs:366</td><td>Aggregates all entries with a 'status' from local manifests into a single Home list.</td></tr>
 <tr><td><code>buildModel</code></td><td>ui/figures/figureWeldMove.js:514</td><td>the solver's model of the figure now: every welded point's spot, its weld, and whether it is fixed.</td></tr>
-<tr><td><code>buildPanel</code></td><td>ui/figures/figureLibrary.js:82</td><td>one label for each group.</td></tr>
+<tr><td><code>buildPanel</code></td><td>ui/figures/figureLibrary.js:89</td><td>one label for each group of the panel's spec.</td></tr>
 <tr><td><code>buildParameterControls</code></td><td>ui/controls/controlsCore.js:59</td><td>UNIVERSAL ENTRY POINT (ROUTER) This function determines which environment is active (Draw tab, Scripts tab, etc.) and delegates to the</td></tr>
 <tr><td><code>buildScriptParameterData</code></td><td>ui/controls/builders/dataBuilder.js:121</td><td>SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.</td></tr>
 <tr><td><code>buildSingleControl</code></td><td>ui/controls/rendering/renderer.js:269</td><td>- UPDATE - Add a new case: "radio"</td></tr>
@@ -226,13 +226,13 @@
 <tr><td><code>clearNoticeOnNextPress</code></td><td>ui/figures/figurePointer.js:168</td><td>an ephemeral note goes at the next mouse press or key press (13 December).</td></tr>
 <tr><td><code>clearPatternsCaption</code></td><td>ui/patterns/patternsNav.js:204</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearPlus</code></td><td>ui/figures/figureWeldMarks.js:165</td><td>clear the temporary weld indicator from the nodes overlay.</td></tr>
-<tr><td><code>clearTimer</code></td><td>ui/figures/figureLibrary.js:33</td><td>stops the pending show or hide of the flyout.</td></tr>
+<tr><td><code>clearTimer</code></td><td>ui/figures/figureLibrary.js:37</td><td>stops the pending show or hide of the flyout.</td></tr>
 <tr><td><code>clearTimings</code></td><td>ui/instrument.js:70</td><td>forgets every timing taken.</td></tr>
 <tr><td><code>clientSpot</code></td><td>ui/figures/figurePointer.js:217</td><td>Where a mouse event happened on the page, kept so it can be turned into canvas pixels again later (coords) if the page has moved under it.</td></tr>
 <tr><td><code>clonePoints</code></td><td>classes/linkedCircles.js:147</td><td>Creates a deep-ish clone of an array of Points.</td></tr>
 <tr><td><code>close</code></td><td>ui/menuManager.js:104</td><td>removes the open menu and stops listening for clicks outside it.</td></tr>
 <tr><td><code>closeFormsOverlay</code></td><td>ui/editManifestDialog.js:388</td><td>closes the dialog overlay.</td></tr>
-<tr><td><code>closeLibrary</code></td><td>ui/figures/figureLibrary.js:40</td><td>closes the panel and its flyout.</td></tr>
+<tr><td><code>closeLibrary</code></td><td>ui/figures/figureLibrary.js:44</td><td>closes the panel and its flyout.</td></tr>
 <tr><td><code>closeNotesOverlay</code></td><td>ui/overlay.js:275</td><td>Tears the notes popup down exactly as its close (x) button does.</td></tr>
 <tr><td><code>closeOverlay</code></td><td>ui/overlay.js:132</td><td>hides the help overlay.</td></tr>
 <tr><td><code>closePairs</code></td><td>draw/shapers.js:547</td><td>every pair of points closer together than minDist, as [i, j] with i less than j.</td></tr>
@@ -580,7 +580,7 @@
 <tr><td><code>heldElsewhere</code></td><td>ui/figures/figureWeldMove.js:951</td><td>true if the point's layer has a welded point in some other weld than the point's own.</td></tr>
 <tr><td><code>helpPanel</code></td><td>ui/home/homeTickList.js:69</td><td>the longer explanation of one item, as a block under its line.</td></tr>
 <tr><td><code>helpText</code></td><td>ui/controls/rendering/renderer.js:395</td><td>the help for one control (item 94): the script's or object's own help area first, then the line its macro carries, else nothing.</td></tr>
-<tr><td><code>hideFlyoutSoon</code></td><td>ui/figures/figureLibrary.js:50</td><td>the flyout goes a moment after the mouse has left both the label and the flyout.</td></tr>
+<tr><td><code>hideFlyoutSoon</code></td><td>ui/figures/figureLibrary.js:55</td><td>the flyout goes a moment after the mouse has left both the label and the flyout.</td></tr>
 <tr><td><code>hideHelp</code></td><td>ui/overlay.js:120</td><td>hides the help overlay.</td></tr>
 <tr><td><code>hideOffcanvas</code></td><td>ui/offcanvas.js:95</td><td>slides the side panel out and removes its backdrop.</td></tr>
 <tr><td><code>hidePreview</code></td><td>ui/thumbnailPreview.js:35</td><td>cancels a preview about to show, and hides the one showing.</td></tr>
@@ -626,7 +626,7 @@
 <tr><td><code>installControlResize</code></td><td>ui/controlResize.js:52</td><td>reads the kept width and wires the strip's drag and double-click.</td></tr>
 <tr><td><code>installIconBar</code></td><td>ui/iconBar.js:26</td><td>puts each declared button's picture on it, and gives it the name a screen reader says.</td></tr>
 <tr><td><code>installInspector</code></td><td>ui/inspector.js:138</td><td>wires the buttons and starts the refresh loop.</td></tr>
-<tr><td><code>installLibrary</code></td><td>ui/figures/figureLibrary.js:120</td><td>Escape and a click outside close the panel.</td></tr>
+<tr><td><code>installLibrary</code></td><td>ui/figures/figureLibrary.js:148</td><td>Escape and a click outside close the panel.</td></tr>
 <tr><td><code>installPlaceMode</code></td><td>ui/placeMode.js:45</td><td>wires the Done button, and the redraw after the mode or its zoom changes.</td></tr>
 <tr><td><code>installStatusLine</code></td><td>ui/statusLine.js:52</td><td>wires the events and the badge.</td></tr>
 <tr><td><code>installToolPalette</code></td><td>ui/toolPalette.js:60</td><td>wires the buttons and the keys.</td></tr>
@@ -737,7 +737,6 @@
 <tr><td><code>makeDrawInstance</code></td><td>ui/draw/drawInstance.js:32</td><td>a private copy of a registry object with its own params (see the header).</td></tr>
 <tr><td><code>makeEditable</code></td><td>ui/controls/widgets/rangeWidget.js:385</td><td>double-click the slider to reset it; click the value text to type a number.</td></tr>
 <tr><td><code>makeEditManifestItem</code></td><td>ui/menuCmds.js:126</td><td>Returns an Edit Manifest menu item.</td></tr>
-<tr><td><code>makeFrame</code></td><td>ui/figures/figureTemplatePanel.js:55</td><td>one bordered frame with a heading and a button for each choice.</td></tr>
 <tr><td><code>makeHelpItem</code></td><td>ui/menuCmds.js:52</td><td>Returns a Help menu item.</td></tr>
 <tr><td><code>makeMissingPicture</code></td><td>ui/thumbnailAuto.js:46</td><td>thumbSrc  the thumbnail path the list asked for and did not find label     the item's name, shown in place of the missing picture If thumbSrc belongs to a Ga...</td></tr>
 <tr><td><code>makeMoveItem</code></td><td>ui/menuCmds.js:163</td><td>Returns the "Move to category..." menu item (28 December, ui/moveItem.js): asks for a category and moves the item shown, with its thumbnail, help page and ma...</td></tr>
@@ -848,6 +847,7 @@
 <tr><td><code>numberInput</code></td><td>ui/controls/widgets/numberWidget.js:22</td><td>a number box with the control's (or a slider's) min, max and step, used by Number controls and by typing a slider's value (rangeWidget.js).</td></tr>
 <tr><td><code>numbersToPoints</code></td><td>draw/drawUtilities.js:784</td><td>PURPOSE - Normalize mixed “index-or-point” inputs into actual Point objects.</td></tr>
 <tr><td><code>objectCentre</code></td><td>ui/figures/figureSealedControls.js:60</td><td>the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).</td></tr>
+<tr><td><code>objectsOf</code></td><td>ui/figures/figureTemplatePanel.js:30</td><td>the choices as the library panel's objects: a key, a name and a picture (its own saved one, or a small line picture, or none, when the name shows).</td></tr>
 <tr><td><code>offsetParams</code></td><td>ui/figures/figureLayers.js:457</td><td>Shifts whatever positions a registry object keeps: its points, midpoint, center or start.</td></tr>
 <tr><td><code>onDomContentLoaded</code></td><td>ui/setUI.js:287</td><td>start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</td></tr>
 <tr><td><code>onEscape</code></td><td>ui/offcanvas.js:90</td><td>Escape closes the side panel.</td></tr>
@@ -867,6 +867,7 @@
 <tr><td><code>openErrors</code></td><td>ui/errorChecklist.js:80</td><td>the errors not yet ticked, as { key, line, count }.</td></tr>
 <tr><td><code>openFigureSweep</code></td><td>ui/figures/figureSweep.js:38</td><td>the Sweep panel for the chosen layer.</td></tr>
 <tr><td><code>openGestureCard</code></td><td>ui/commandSearch.js:124</td><td>shows the rules of the tab on show.</td></tr>
+<tr><td><code>openGroupPanel</code></td><td>ui/figures/figureLibrary.js:117</td><td>opens the panel of group labels under a key of the icon row; pressing the same key again closes it, and pressing the other key (Insert, Template) changes the...</td></tr>
 <tr><td><code>openHelpEditor</code></td><td>ui/overlay.js:138</td><td>Open the help editor.</td></tr>
 <tr><td><code>openHelpEditorTinyMCE</code></td><td>ui/helpEditor.js:196</td><td>Reuses the SAME help overlay layer.</td></tr>
 <tr><td><code>openHelpHomeOverlay</code></td><td>ui/help.js:53</td><td>The one entry point for opening Help: - It opens the existing Help overlay layer.</td></tr>
@@ -874,7 +875,7 @@
 <tr><td><code>openInsertFigure</code></td><td>ui/figures/figureInsertFigure.js:33</td><td>the Insert Figure side panel.</td></tr>
 <tr><td><code>openInVsCode</code></td><td>ui/helpBrowser.js:122</td><td>asks the Node service to open a file in VS Code.</td></tr>
 <tr><td><code>openLayerMenu</code></td><td>ui/figures/figureLayerMenu.js:233</td><td>opens the layer menu at anchor.</td></tr>
-<tr><td><code>openLibrary</code></td><td>ui/figures/figureLibrary.js:106</td><td>opens the panel under the Insert key; pressing the key again closes it.</td></tr>
+<tr><td><code>openLibrary</code></td><td>ui/figures/figureLibrary.js:134</td><td>opens the panel of object groups under the Insert key; pressing the key again closes it.</td></tr>
 <tr><td><code>openNailPreview</code></td><td>ui/figures/figureNailPreview.js:383</td><td>collects the figure's nails and shows them under the ruler.</td></tr>
 <tr><td><code>openNewFigureTab</code></td><td>ui/figures/figuresNav.js:493</td><td>Creates an empty, unnamed figure in a new subtab and shows it.</td></tr>
 <tr><td><code>openOverlay</code></td><td>ui/overlay.js:127</td><td>Panel-style overlay open/close: the same help panel, given html as it is</td></tr>
@@ -884,7 +885,7 @@
 <tr><td><code>openScriptHistory</code></td><td>ui/scriptHistory.js:72</td><td>the side panel of a script's saved versions.</td></tr>
 <tr><td><code>openSettingsPanel</code></td><td>ui/figures/figureInsertPanel.js:69</td><td>a picture of each saved setting of one object; click one to insert it.</td></tr>
 <tr><td><code>openSweepPanel</code></td><td>ui/draw/drawSweep.js:183</td><td>The side panel: setting, from, to, how many, Sweep.</td></tr>
-<tr><td><code>openTemplatePanel</code></td><td>ui/figures/figureTemplatePanel.js:30</td><td>the Template...</td></tr>
+<tr><td><code>openTemplatePanel</code></td><td>ui/figures/figureTemplatePanel.js:42</td><td>the Template...</td></tr>
 <tr><td><code>otherLayerHandleAt</code></td><td>ui/figures/figurePointer.js:262</td><td>The first layer other than the chosen one, top first, with a handle at (x, y).</td></tr>
 <tr><td><code>outputsNails</code></td><td>ui/figures/figureModel.js:352</td><td>true when the layer's nails go into the nail image: a stitch layer that is not deleted, not design-only and not taken out of the output.</td></tr>
 <tr><td><code>outside</code></td><td>draw/shapers.js:349</td><td>only the points outside the shape (a hole left in a pattern).</td></tr>
@@ -1244,7 +1245,7 @@
 <tr><td><code>showEditorInUtilities</code></td><td>ui/figures/figureHost.js:93</td><td>the Figures screen for a session, built inside the Utilities tab: the tool row, the Show group, the Figures Commands panel and the canvas, then the figure it...</td></tr>
 <tr><td><code>showElement</code></td><td>ui/visibility.js:55</td><td>shows or hides an element; one with an id is recorded (setShown).</td></tr>
 <tr><td><code>showErrorBar</code></td><td>ui/errorReport.js:169</td><td>shows the red bar of the errors seen so far, or hides it (the status line's badge asks; open true or false says which, none flips it).</td></tr>
-<tr><td><code>showFlyout</code></td><td>ui/figures/figureLibrary.js:61</td><td>the pictures of one group's objects, beside the panel, level with its label.</td></tr>
+<tr><td><code>showFlyout</code></td><td>ui/figures/figureLibrary.js:66</td><td>the pictures of one group's objects, beside the panel, level with its label.</td></tr>
 <tr><td><code>showGalleryImage</code></td><td>ui/gallery/galleryResults.js:216</td><td>puts one picture in #text.</td></tr>
 <tr><td><code>showGalleryResultsImages</code></td><td>ui/gallery/galleryResults.js:61</td><td>shows one picture of a category, from startIndex, with Prev and Next.</td></tr>
 <tr><td><code>showGalleryResultsScripts</code></td><td>ui/gallery/galleryResults.js:118</td><td>runs one script of a category on the canvas, with Prev and Next.</td></tr>
@@ -1352,7 +1353,7 @@
 <tr><td><code>tangentAt</code></td><td>draw/cells.js:85</td><td>which way the curve is heading at a place: the direction of the segment the place is on.</td></tr>
 <tr><td><code>targets</code></td><td>ui/figures/figureDragInsert.js:58</td><td>the points of the other objects the carried one can snap to, in canvas pixels.</td></tr>
 <tr><td><code>templateCategories</code></td><td>ui/figures/figuresSave.js:136</td><td>the template catalog's categories (folders), for the Save As list.</td></tr>
-<tr><td><code>templatePicture</code></td><td>ui/figures/figureTemplatePanel.js:96</td><td>the picture for a guide or artifact, as an image address, or "" when it has none.</td></tr>
+<tr><td><code>templatePicture</code></td><td>ui/figures/figureTemplatePanel.js:86</td><td>the picture for a guide or artifact, as an image address, or "" when it has none.</td></tr>
 <tr><td><code>templateSegments</code></td><td>ui/figures/figureImage.js:297</td><td>every straight piece the figure's guides and templates draw, in canvas space, [{ a, b }] (TP8).</td></tr>
 <tr><td><code>templateSignature</code></td><td>ui/figures/figureCentroid.js:230</td><td>the template group's layers (without their transforms), the points on them and the welds that touch them, as one string.</td></tr>
 <tr><td><code>textColorOn</code></td><td>ui/figures/figureLayerPanel.js:591</td><td>Black or white, whichever reads better on the given background.</td></tr>

@@ -1117,13 +1117,14 @@
 </ul>
 <h2>ui/figures/figureLibrary.js</h2>
 <ul>
-<li><code>clearTimer</code> (line 33): stops the pending show or hide of the flyout.</li>
-<li><code>closeLibrary</code> (line 40): closes the panel and its flyout.</li>
-<li><code>hideFlyoutSoon</code> (line 50): the flyout goes a moment after the mouse has left both the label and the flyout.</li>
-<li><code>showFlyout</code> (line 61): the pictures of one group's objects, beside the panel, level with its label.</li>
-<li><code>buildPanel</code> (line 82): one label for each group.</li>
-<li><code>openLibrary</code> (line 106): opens the panel under the Insert key; pressing the key again closes it.</li>
-<li><code>installLibrary</code> (line 120): Escape and a click outside close the panel.</li>
+<li><code>clearTimer</code> (line 37): stops the pending show or hide of the flyout.</li>
+<li><code>closeLibrary</code> (line 44): closes the panel and its flyout.</li>
+<li><code>hideFlyoutSoon</code> (line 55): the flyout goes a moment after the mouse has left both the label and the flyout.</li>
+<li><code>showFlyout</code> (line 66): the pictures of one group's objects, beside the panel, level with its label.</li>
+<li><code>buildPanel</code> (line 89): one label for each group of the panel's spec.</li>
+<li><code>openGroupPanel</code> (line 117): opens the panel of group labels under a key of the icon row; pressing the same key again closes it, and pressing the other key (Insert, Template) changes the...</li>
+<li><code>openLibrary</code> (line 134): opens the panel of object groups under the Insert key; pressing the key again closes it.</li>
+<li><code>installLibrary</code> (line 148): Escape and a click outside close the panel.</li>
 </ul>
 <h2>ui/figures/figureMagic.js</h2>
 <ul>
@@ -1330,9 +1331,9 @@
 </ul>
 <h2>ui/figures/figureTemplatePanel.js</h2>
 <ul>
-<li><code>openTemplatePanel</code> (line 30): the Template...</li>
-<li><code>makeFrame</code> (line 55): one bordered frame with a heading and a button for each choice.</li>
-<li><code>templatePicture</code> (line 96): the picture for a guide or artifact, as an image address, or "" when it has none.</li>
+<li><code>objectsOf</code> (line 30): the choices as the library panel's objects: a key, a name and a picture (its own saved one, or a small line picture, or none, when the name shows).</li>
+<li><code>openTemplatePanel</code> (line 42): the Template...</li>
+<li><code>templatePicture</code> (line 86): the picture for a guide or artifact, as an image address, or "" when it has none.</li>
 </ul>
 <h2>ui/figures/figureTemplates.js</h2>
 <ul>

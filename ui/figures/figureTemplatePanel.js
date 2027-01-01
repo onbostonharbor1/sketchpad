@@ -4,14 +4,15 @@
    ------------------------------------------------------------
    Role:
      The Template... button sits in the left column beneath Insert ....
-     Pressed, it opens an off-page panel of category frames, each a box of
-     picture buttons with a name fallback:
+     Pressed, it opens the same panel as Insert ... (figureLibrary.js): a label for each
+     group, and the group's pictures, with a name fallback, beside the panel when the
+     mouse rests on a label (worklist item 273, Barry 31 December):
        Guides     the guides (Ruler, Alignment grid)
        Artifacts  the artifacts (Rectangle, Polygon, Circle, and so on, and
                   Bounding box)
-       then one frame per category of saved templates in Utilities >
+       then one group per category of saved templates in Utilities >
        Templates (the template catalog, figureTemplateCatalog.js).
-     Clicking a button inserts that template as a new layer and closes the
+     Clicking a picture inserts that template as a new layer and closes the
      panel. The choices come from figureTemplates.js and the catalog; this
      file only shows them.
 
@@ -19,66 +20,55 @@
      openTemplatePanel(tabId)
    ============================================================ */
 
-import { addCells }                     from "./figureInsertPanel.js";
-import { uiState }                      from "/ui/uiState.js";
-import { showOffcanvas } from "/ui/offcanvas.js";
+import { openGroupPanel, closeLibrary } from "./figureLibrary.js";
 import { TEMPLATE_CHOICES, ARTIFACT_CHOICES, insertTemplate } from "./figureTemplates.js";
 import { loadTemplateCatalog }          from "./figureTemplateCatalog.js";
+import { uiState }                      from "/ui/uiState.js";
 
-/* openTemplatePanel(tabId): the Template... panel, filled from the choices
-   and the catalog when it opens. */
-export function openTemplatePanel(tabId) {
-  showOffcanvas({
-    title: "Template",
-    buildBody: (body) => {
-      body.appendChild(makeFrame("Guides", TEMPLATE_CHOICES, tabId));
-      body.appendChild(makeFrame("Artifacts", ARTIFACT_CHOICES, tabId));
-      // The catalog is read now, so a template saved since the page loaded is listed.
-      loadTemplateCatalog().then((catalog) => {
-        for (const category of catalog) {
-          const choices = category.items.map((item) => ({
-            value: "tpl:" + category.category + "/" + item.path,
-            label: item.title,
-            src: "/templates/" + encodeURIComponent(category.category) + "/images/thumb_"
-               + encodeURIComponent(item.path.replace(/\.json$/i, "")) + ".png"     // the template's saved picture
-          }));
-          body.appendChild(makeFrame(category.category, choices, tabId));
-        }
-      });
-    }
-  });
-} // end openTemplatePanel
-
-
-/* makeFrame(title, choices, tabId): one bordered frame with a heading and
-   a button for each choice. A click inserts the choice and closes the panel. */
-function makeFrame(title, choices, tabId) {
-  const frame = document.createElement("div");
-  frame.className = "template-frame";
-  frame.style.cssText = "margin:10px 0;";
-
-  const heading = document.createElement("div");
-  heading.textContent = title;
-  heading.style.cssText = "font-weight:bold; margin-bottom:4px;";
-  frame.appendChild(heading);
-
-  const box = document.createElement("div");
-  box.style.cssText = "display:flex; flex-wrap:wrap; gap:6px; padding:6px; border:1px solid #bbb; border-radius:6px;";
-  // The same picture cells as Insert ... (addCells), about three rows of them, then a scroll bar.
-  const size = uiState.thumbnails.size;
-  box.className = "insert-group";
-  box.style.maxHeight = (3 * (size + 26) + 24) + "px";
-  box.style.overflowY = "auto";
-  const objects = choices.map(({ value, label, src }) => ({
+/* objectsOf(choices): the choices as the library panel's objects: a key, a name and a picture (its own
+   saved one, or a small line picture, or none, when the name shows). */
+function objectsOf(choices) {
+  return choices.map(({ value, label, src }) => ({
     key: value,
     name: label,
     src: src || templatePicture(value)
   }));
-  addCells(box, objects, tabId, size, (key) => insertTemplate(tabId, key));
-  for (const cell of box.querySelectorAll("button")) cell.classList.add("cmdButton");
-  frame.appendChild(box);
-  return frame;
-} // end makeFrame
+} // end objectsOf
+
+
+/* openTemplatePanel(tabId): the Template... panel, the same as the Insert panel: a label for Guides, Artifacts and
+   each category of saved templates; the pictures of a group show beside the panel, and a click inserts the template.
+   The catalog is read now, so a template saved since the page loaded is listed. */
+export async function openTemplatePanel(tabId) {
+  if (uiState.libraryPanel.open && uiState.libraryPanel.kind === "template") {
+    closeLibrary();
+    return;
+  }
+  const groups = [
+    { title: "Guides", objects: objectsOf(TEMPLATE_CHOICES) },
+    { title: "Artifacts", objects: objectsOf(ARTIFACT_CHOICES) }
+  ];
+  const catalog = await loadTemplateCatalog();
+  for (const category of catalog) {
+    const choices = category.items.map((item) => ({
+      value: "tpl:" + category.category + "/" + item.path,
+      label: item.title,
+      src: "/templates/" + encodeURIComponent(category.category) + "/images/thumb_"
+         + encodeURIComponent(item.path.replace(/\.json$/i, "")) + ".png"     // the template's saved picture
+    }));
+    groups.push({ title: category.category, objects: objectsOf(choices) });
+  }
+  openGroupPanel({
+    kind: "template",
+    heading: "INSERT A TEMPLATE",
+    keyId: "figureTemplateButton",
+    tabId,
+    groups,
+    choose: (key) => insertTemplate(tabId, key),
+    withSettings: false
+  });
+} // end openTemplatePanel
+
 
 /* Small line pictures for the guides and artifacts, drawn as SVG paths in a 48-unit square. A choice
    with no picture of its own (no saved thumbnail) shows one of these; one not listed shows its name. */

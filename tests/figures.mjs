@@ -93,14 +93,15 @@ await pickTemplate(page, "artifact:templateRectangle");
 await page.waitForTimeout(300);
 s = await state();
 check("the rectangle artifact inserts with role template", s.layers.length === 1 && s.layers[0].role === "template", JSON.stringify(s));
-// The Template panel's Guides frame lists the guides only (figureTemplatePanel.js makeFrame).
+// The Template panel's Guides group lists the guides only (figureTemplatePanel.js).
 const inGuides = await page.evaluate(async () => {
   const { openTemplatePanel } = await import("/ui/figures/figureTemplatePanel.js");
   const { uiState } = await import("/ui/uiState.js");
-  openTemplatePanel(uiState.figures.activeSubtab);
-  const frames = [...document.querySelectorAll(".template-frame")];
-  const guides = frames.find((f) => f.firstChild && f.firstChild.textContent === "Guides");
-  return guides ? [...guides.querySelectorAll("button")].map((b) => b.title) : [];
+  await openTemplatePanel(uiState.figures.activeSubtab);
+  const label = [...document.querySelectorAll("#libraryPanel .library-label")].find((l) => l.textContent.startsWith("Guides"));
+  if (!label) return [];
+  label.click();
+  return [...document.querySelectorAll("#libraryFlyout button.insert-cell")].map((b) => b.title);
 });
 check("the rectangle is not in the Guides group", inGuides.length > 0 && !inGuides.some((t) => /rectangle/i.test(t)), JSON.stringify(inGuides));
 // The check opened the Template panel over Categories; leave it so Create Figure shows again.

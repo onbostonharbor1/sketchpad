@@ -72,7 +72,7 @@ export const uiState = window.uiState ?? {
   errorBarOpen: false,
   figuresTool: "move",
   // The Library panel opened by the Insert key (ui/figures/figureLibrary.js): open, the group whose pictures show, and the pending show or hide timer.
-  libraryPanel: { open: false, group: null, timer: null },
+  libraryPanel: { open: false, kind: null, group: null, timer: null },
 
   canvasView: {
     views: {},             // { <view key>: { zoom, x, y } }: the main tab, or "figures/<figure tab id>"

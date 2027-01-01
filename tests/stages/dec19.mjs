@@ -42,10 +42,12 @@ export async function run({ page, problems, newFigure }) {
   await page.click("#figureTemplateButton");
   await page.waitForTimeout(500);
   const frames = await page.evaluate(() =>
-    [...document.querySelectorAll("#offcanvasPanel .template-frame > div:first-child")].map((d) => d.textContent));
+    [...document.querySelectorAll("#libraryPanel .library-label")].map((d) => d.textContent.replace(/\s*\u25B8$/, "").trim()));
   if (!frames.includes("Guides") || !frames.includes("Artifacts"))
-    say("the Template panel frames are " + JSON.stringify(frames) + ", expected Guides and Artifacts (item 3)");
-  await page.click("#offcanvasPanel .template-frame button[aria-label='Ruler']");
+    say("the Template panel groups are " + JSON.stringify(frames) + ", expected Guides and Artifacts (item 3)");
+  await page.locator("#libraryPanel .library-label", { hasText: "Guides" }).click();
+  await page.waitForTimeout(300);
+  await page.click("#libraryFlyout button[aria-label='Ruler']");
   await page.waitForTimeout(400);
   const hasRuler = await page.evaluate(async () => {
     const st = (await import("/ui/uiState.js")).uiState;
