@@ -168,7 +168,6 @@ Collected 31 December 2026: questions to Barry that are not yet answered, and fi
 - [ ] **Retire the caption `...` menu and Figures Commands**: decide whether they go, now that the icon bar and the Inspector carry their keys.
 - [ ] **Pre-push hook**: run `npm run hooks:install` once in the clone on your PC, so the fast gate runs before every push.
 - [ ] **Arrow keys on a whole object**: should the arrow keys nudge a whole object, not only a selected handle?
-- [ ] **The `?` card for v1.1**: does v1.1 get the `?` card?
 - [ ] **Zoom keys on category pages**: Home shows the zoom keys under its cards; Patterns, Gallery and Utilities hide them on their category lists. Keep it so, or show them there too?
 - [ ] **Old scripts and patterns**: you keep the nine old pursuit scripts, `pursuit4` and the polar Patterns files for now, and will archive them yourself.
 - [ ] **Move X, Move Y and Scale in Rose Family**: in a test they moved the handles but not the drawing. Find out whether this is Rose Family only or every Draw object, then fix.
