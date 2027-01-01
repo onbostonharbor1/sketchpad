@@ -8,7 +8,7 @@
    A density plot does not draw the stitch lines. It scatters a great
    many points along them and shades each pixel by how many points
    landed in it, so the envelope shows as a smooth gradient. How, and
-   where this differs from the paper, is in draw/densityPlot.js, which
+   where this differs from the paper, is in gallery/Scripts/Curves/lib/densityPlot.js, which
    all the density scripts share. They draw pixels, not lines, so
    Final mode and stepping have nothing to act on; Show the curve
    draws the outline through drawLine.
@@ -36,7 +36,7 @@
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
-import { circlePoint, hypocycloidPoint, curveTable, densityCounts, paintDensity, drawCurveOutline } from "/draw/densityPlot.js";
+import { circlePoint, hypocycloidPoint, curveTable, densityCounts, paintDensity, drawCurveOutline } from "/gallery/Scripts/Curves/lib/densityPlot.js";
 
 
 /* ------------------------------------------------------------

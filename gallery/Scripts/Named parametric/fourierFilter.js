@@ -31,7 +31,7 @@
    6. Noise on, low-pass: random jitter smoothed to a gentle wobble. Different Noise gives a different
       wobble, always the same size.
 
-   The filter is fourierFiltered in draw/shapers.js; the curves and the ripple are in draw/fourierCurves.js.
+   The filter is fourierFiltered in draw/shapers.js; the curves and the ripple are in gallery/Scripts/Named parametric/lib/fourierCurves.js.
    Every line goes through drawLine (draw/drawUtilities.js).
    Written 22 December 2026 (Barry: Fourier applied to selected Parametrics, Lissajous first).
 
@@ -40,13 +40,13 @@
    A and B mean something different for each Curve: Lissajous, the two
    frequencies; Rose, A sets the petals; Epicycloid, A lobes; Hypocycloid, A cusps;
    Limacon, A sets the inner loop; Superellipse, A sets how square it is.
-   Cardioid uses neither (draw/fourierCurves.js).
+   Cardioid uses neither (gallery/Scripts/Named parametric/lib/fourierCurves.js).
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine } from "/draw/drawUtilities.js";
 import { fourierFiltered } from "/draw/shapers.js";
-import { CURVE_CHOICES, curveLoop, rippled, fittedToCanvas } from "/draw/fourierCurves.js";
+import { CURVE_CHOICES, curveLoop, rippled, fittedToCanvas } from "/gallery/Scripts/Named parametric/lib/fourierCurves.js";
 import { centreOfPoints } from "/draw/shapers.js";
 
 const LOW = "low";

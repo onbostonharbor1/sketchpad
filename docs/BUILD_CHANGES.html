@@ -8,6 +8,10 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>31 December 2026 · v1.1 · Build 670</h2>
+<ul>
+<li><code>densityPlot.js</code> moved from <code>draw/</code> to <code>gallery/Scripts/Curves/lib/</code>, and <code>fourierCurves.js</code> from <code>draw/</code> to <code>gallery/Scripts/Named parametric/lib/</code>. Only gallery scripts used them. The <code>lib</code> folders are not categories, as with <code>Combinations/lib</code>. The scripts' imports are updated; the pictures are unchanged.</li>
+</ul>
 <h2>31 December 2026 · v1.1 · Build 669</h2>
 <ul>
 <li>The nine density scripts in Gallery > Scripts > Curves (<code>density*.js</code>) now list their own controls, starting values and number parsing. <code>draw/densityPlot.js</code> no longer has <code>densityControls</code>, <code>densityParams</code>, <code>densitySettings</code> or <code>PALETTE_OPTIONS</code>; it keeps only the curves, the counting and the painting. The pictures are unchanged (<code>draw/densityPlot.js</code>, <code>gallery/Scripts/Curves/density*.js</code>).</li>

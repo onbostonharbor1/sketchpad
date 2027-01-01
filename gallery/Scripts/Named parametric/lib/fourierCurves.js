@@ -1,4 +1,4 @@
-/* draw/fourierCurves.js
+/* gallery/Scripts/Named parametric/lib/fourierCurves.js
    ============================================================
    Fourier Curves: shared pieces of the Fourier gallery scripts
    ============================================================

@@ -25,7 +25,7 @@
    Lower Circles one by one and watch the curve lose its finest detail first, the
    big circles last.
 
-   The transform is fourierTerms in draw/shapers.js; the curves and the ripple are in draw/fourierCurves.js.
+   The transform is fourierTerms in draw/shapers.js; the curves and the ripple are in gallery/Scripts/Named parametric/lib/fourierCurves.js.
    Every line goes through drawLine (draw/drawUtilities.js).
    Written 22 December 2026 (Barry: Fourier applied to selected Parametrics, Lissajous first).
 
@@ -34,13 +34,13 @@
    A and B mean something different for each Curve: Lissajous, the two
    frequencies; Rose, A sets the petals; Epicycloid, A lobes; Hypocycloid, A cusps;
    Limacon, A sets the inner loop; Superellipse, A sets how square it is.
-   Cardioid uses neither (draw/fourierCurves.js).
+   Cardioid uses neither (gallery/Scripts/Named parametric/lib/fourierCurves.js).
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine } from "/draw/drawUtilities.js";
 import { fourierTerms } from "/draw/shapers.js";
-import { CURVE_CHOICES, curveLoop, rippled, fitFor } from "/draw/fourierCurves.js";
+import { CURVE_CHOICES, curveLoop, rippled, fitFor } from "/gallery/Scripts/Named parametric/lib/fourierCurves.js";
 
 const CIRCLE_SEGMENTS = 48;
 

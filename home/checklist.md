@@ -85,6 +85,7 @@
 - [ ] **Rose Family Width and Height**: Rose Family has Width and Height sliders (newGUI). (W273)
 - [ ] **Rose Family Copies**: Rose Family has a Copies slider (newGUI). (W274)
 - [ ] **Density scripts list their own controls**: The nine density scripts have their controls written out in each file (newGUI). (W275)
+- [ ] **Density and Fourier scripts after the move**: The density and Fourier helper files now sit in lib folders in Gallery > Scripts (newGUI). (W276)
 
 ## Changes to check: 25 December cleanup
 

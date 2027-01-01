@@ -26,7 +26,7 @@
    drop the other.
 
    Other curves (Curve; A, B and Phase mean different things for each, see
-   draw/fourierCurves.js) have other bars: a rose has two, and a curve with sharp cusps has a long
+   gallery/Scripts/Named parametric/lib/fourierCurves.js) have other bars: a rose has two, and a curve with sharp cusps has a long
    tail of small ones. Harmonic 0 is the centre of the curve, far bigger than the rest, and is not shown.
 
    Every line goes through drawLine (draw/drawUtilities.js); the labels through printText. The transform is
@@ -38,13 +38,13 @@
    A and B mean something different for each Curve: Lissajous, the two
    frequencies; Rose, A sets the petals; Epicycloid, A lobes; Hypocycloid, A cusps;
    Limacon, A sets the inner loop; Superellipse, A sets how square it is.
-   Cardioid uses neither (draw/fourierCurves.js).
+   Cardioid uses neither (gallery/Scripts/Named parametric/lib/fourierCurves.js).
    ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { drawLine, printText } from "/draw/drawUtilities.js";
 import { fourierTerms } from "/draw/shapers.js";
-import { CURVE_CHOICES, curveLoop, rippled, fittedToCanvas } from "/draw/fourierCurves.js";
+import { CURVE_CHOICES, curveLoop, rippled, fittedToCanvas } from "/gallery/Scripts/Named parametric/lib/fourierCurves.js";
 
 
 function init() {

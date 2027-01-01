@@ -8,7 +8,7 @@
 <body>
 <p class="buildDocSource"><em>Copied from docs/CHECKING_GUIDE.html by npm run help:builddocs.</em></p>
 <h1>Checking guide</h1>
-<p>Up to date through Build 669. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
+<p>Up to date through Build 670. The checks below are the builds of 27 December (Builds 604 to 629); the older entries (W108 to W121, RC1) are in git, last in Build 602's version. This guide covers exactly the items in <code>home/checklist.md</code> under "Changes to check", in the checklist's order, each under its id. It is not a history: earlier guides are in git. <code>npm run check:guide</code> compares the ids in the two files; each build adds an entry here for every line it adds there (CLAUDE.md, Commit hygiene).</p>
 <p>Save anything you make while checking under a test name (TestLine, Outer, Board) in a test category, and archive it afterwards. Say "pass", "fail" or what you would change; tick the checklist line when you have looked.</p>
 <h2>Changes to check: 27 December</h2>
 <h3 id="B604">B604. Weld on a spoke tip resizes the object</h3>
@@ -331,7 +331,11 @@
 <h3 id="W275">W275. Density scripts list their own controls</h3>
 <p><strong>Do:</strong> Open Gallery > Scripts > Curves and run two or three of the density scripts. Change k, Size, Palette and tick Show the curve.</p>
 <p><strong>See:</strong> Each has the same controls as before, with hover text, and the picture responds as before.</p>
-<p><strong>Code:</strong> draw/densityPlot.js, gallery/Scripts/Curves/density*.js</p>
+<p><strong>Code:</strong> gallery/Scripts/Curves/lib/densityPlot.js, gallery/Scripts/Curves/density*.js</p>
+<h3 id="W276">W276. Density and Fourier scripts after the move</h3>
+<p><strong>Do:</strong> Open Gallery > Scripts > Curves, and run a density script. Open Gallery > Scripts > Named parametric and run a Fourier script (Filter, Epicycles, Hybrid, Spectrum). Look at both category lists.</p>
+<p><strong>See:</strong> The scripts run as before. No card named densityPlot or fourierCurves, and no lib category, appears.</p>
+<p><strong>Code:</strong> gallery/Scripts/Curves/lib/densityPlot.js, gallery/Scripts/Named parametric/lib/fourierCurves.js</p>
 <h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>
