@@ -1949,6 +1949,13 @@
 <li><code>activateSubtab</code> (line 114): Applies "active" CSS class to the button matching activeId and removes it from all others within the subtab bar.</li>
 <li><code>buildSubtabButton</code> (line 143): Creates a single &lt;li&gt;&lt;button&gt; subtab element.</li>
 </ul>
+<h2>ui/scriptAnimation.js</h2>
+<ul>
+<li><code>stopAnimation</code> (line 35): ends the running animation, if there is one.</li>
+<li><code>isAnimating</code> (line 44): whether an animation is running.</li>
+<li><code>tick</code> (line 50): one browser frame: calls the frame function, then asks for the next unless the animation ended.</li>
+<li><code>startAnimation</code> (line 75): ends any running animation and starts this frame function.</li>
+</ul>
 <h2>ui/scriptHistory.js</h2>
 <ul>
 <li><code>lineDiff</code> (line 45): The lines of both texts in order, each marked as kept (" "), removed ("-") or added ("+").</li>
@@ -1969,15 +1976,15 @@
 </ul>
 <h2>ui/scriptRunner.js</h2>
 <ul>
-<li><code>loadScriptModule</code> (line 115): imports a script file as a module, fresh each time, so it runs as saved.</li>
-<li><code>loadScriptModuleFromText</code> (line 181): Loads script text as a module, as if it were the file at path.</li>
-<li><code>normalizeScriptInfo</code> (line 208): Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters &lt;-&gt; scriptInfo.params</li>
-<li><code>attachCanvasToRegion</code> (line 230): moves the shared canvas into a region of the page.</li>
-<li><code>moveCanvasTo</code> (line 250): attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).</li>
-<li><code>buildControlsIfPresent</code> (line 272): builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.</li>
-<li><code>executeScriptToCanvas</code> (line 317): Execute a module into the shared canvas.</li>
-<li><code>executeScriptToText</code> (line 400): Executes a script module and displays its output as text in the DOM.</li>
-<li><code>runScriptByPath</code> (line 441): runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.</li>
+<li><code>loadScriptModule</code> (line 117): imports a script file as a module, fresh each time, so it runs as saved.</li>
+<li><code>loadScriptModuleFromText</code> (line 183): Loads script text as a module, as if it were the file at path.</li>
+<li><code>normalizeScriptInfo</code> (line 210): Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters &lt;-&gt; scriptInfo.params</li>
+<li><code>attachCanvasToRegion</code> (line 232): moves the shared canvas into a region of the page.</li>
+<li><code>moveCanvasTo</code> (line 252): attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).</li>
+<li><code>buildControlsIfPresent</code> (line 274): builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.</li>
+<li><code>executeScriptToCanvas</code> (line 319): Execute a module into the shared canvas.</li>
+<li><code>executeScriptToText</code> (line 404): Executes a script module and displays its output as text in the DOM.</li>
+<li><code>runScriptByPath</code> (line 445): runs the script at path in the given mode: ends the previous script's animation, clears the interaction layer and the script's undo, loads the module and run...</li>
 </ul>
 <h2>ui/scriptUndo.js</h2>
 <ul>
@@ -2047,19 +2054,19 @@
 </ul>
 <h2>ui/thumbnailMaker.js</h2>
 <ul>
-<li><code>isAnimatedSource</code> (line 52): whether a script's text uses a timer to animate.</li>
-<li><code>makeThumbnail</code> (line 59): draws one target and writes its picture.</li>
-<li><code>listThumbnailTargets</code> (line 73): every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures).</li>
-<li><code>fetchJson</code> (line 144): a JSON file's contents, or null if it cannot be read.</li>
-<li><code>usePlaceholder</code> (line 161): asks the Node service to copy the set's master picture in for a target.</li>
-<li><code>regenerateThumbnails</code> (line 180): Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</li>
-<li><code>findMissingThumbnails</code> (line 212): Asks for each picture file.</li>
-<li><code>isPlaceholder</code> (line 241): whether a picture response holds exactly the bytes of its set's master picture.</li>
-<li><code>isAnimatedScript</code> (line 255): whether a script target's text animates.</li>
-<li><code>renderTarget</code> (line 266): Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</li>
-<li><code>prepareSharedCanvas</code> (line 323): Puts the shared canvas in #sketchpad on a white page, as running a script does.</li>
-<li><code>pictureOfEntry</code> (line 341): draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the...</li>
-<li><code>loadImage</code> (line 361): a picture loaded into an Image, when it has loaded.</li>
+<li><code>isAnimatedSource</code> (line 53): whether a script's text uses a timer to animate.</li>
+<li><code>makeThumbnail</code> (line 60): draws one target and writes its picture.</li>
+<li><code>listThumbnailTargets</code> (line 74): every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures).</li>
+<li><code>fetchJson</code> (line 145): a JSON file's contents, or null if it cannot be read.</li>
+<li><code>usePlaceholder</code> (line 162): asks the Node service to copy the set's master picture in for a target.</li>
+<li><code>regenerateThumbnails</code> (line 181): Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</li>
+<li><code>findMissingThumbnails</code> (line 213): Asks for each picture file.</li>
+<li><code>isPlaceholder</code> (line 242): whether a picture response holds exactly the bytes of its set's master picture.</li>
+<li><code>isAnimatedScript</code> (line 256): whether a script target's text animates.</li>
+<li><code>renderTarget</code> (line 267): Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</li>
+<li><code>prepareSharedCanvas</code> (line 324): Puts the shared canvas in #sketchpad on a white page, as running a script does.</li>
+<li><code>pictureOfEntry</code> (line 342): draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the...</li>
+<li><code>loadImage</code> (line 362): a picture loaded into an Image, when it has loaded.</li>
 </ul>
 <h2>ui/thumbnailPreview.js</h2>
 <ul>
@@ -2102,11 +2109,11 @@
 </ul>
 <h2>ui/uiUtilities.js</h2>
 <ul>
-<li><code>declaredElement</code> (line 41): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</li>
-<li><code>weldInfoElement</code> (line 51): the Weld tab's contents (#weldInfo), found even while it is out of the page.</li>
-<li><code>parkWeldInfo</code> (line 57): puts the Weld tab's contents back in their parking place (#weldInfoHome) so that emptying the controls does not destroy them.</li>
-<li><code>clearDivs</code> (line 64): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</li>
-<li><code>keepScroll</code> (line 122): Keeps a long view's reading place (2026-12-04).</li>
+<li><code>declaredElement</code> (line 42): the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</li>
+<li><code>weldInfoElement</code> (line 52): the Weld tab's contents (#weldInfo), found even while it is out of the page.</li>
+<li><code>parkWeldInfo</code> (line 58): puts the Weld tab's contents back in their parking place (#weldInfoHome) so that emptying the controls does not destroy them.</li>
+<li><code>clearDivs</code> (line 65): the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</li>
+<li><code>keepScroll</code> (line 125): Keeps a long view's reading place (2026-12-04).</li>
 </ul>
 <h2>ui/undo.js</h2>
 <ul>

@@ -26,6 +26,7 @@
 import { printTitle } from "/draw/drawUtilities.js";
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { clearCanvas } from "/ui/scriptRedraw.js";
+import { startAnimation, stopAnimation } from "/ui/scriptAnimation.js";
 
 /* ------------------------------------------------------------
    clearCanvasFull()
@@ -261,52 +262,33 @@ function resetSimulation(thing) {
    Animation loop with frame skipping
 ------------------------------------------------------------ */
 
-let animationFrameId = null;
 let frameCounter = 0;
 
-function startAnimation() {
-  if (animationFrameId != null) return;
-
-  const loop = () => {
+/* startSteps: hands the animation service a frame that counts frames and, each animationRate frames, fades, steps and draws. */
+function startSteps() {
+  startAnimation(() => {
     const e = scriptInfo.elements.element;
     const p = scriptInfo.params;
 
-    if (!e || !p.animation) {
-      animationFrameId = null;
-      return;
-    }
+    if (!e || !p.animation) return false;
 
     frameCounter++;
 
     if (frameCounter >= e.animationRate) {
       frameCounter = 0;
 
-        fadeCanvas(e);
-        stepSimulation(e);
-        // Auto-reset when polygon becomes too small
-        const avgLen = computeAverageEdgeLength(e.pts);
-        if (avgLen < e.minLineLength) {
-            resetSimulation(e);
-            drawFrame(e);
-            animationFrameId = requestAnimationFrame(loop);
-            return;
-        }
+      fadeCanvas(e);
+      stepSimulation(e);
+      // Auto-reset when polygon becomes too small
+      const avgLen = computeAverageEdgeLength(e.pts);
+      if (avgLen < e.minLineLength) {
+        resetSimulation(e);
+      }
 
       drawFrame(e);
     }
-
-    animationFrameId = requestAnimationFrame(loop);
-  };
-
-  animationFrameId = requestAnimationFrame(loop);
-}
-
-function stopAnimation() {
-  if (animationFrameId != null) {
-    cancelAnimationFrame(animationFrameId);
-    animationFrameId = null;
-  }
-}
+  });
+} // end startSteps
 
 function computeAverageEdgeLength(pts) {
     const N = pts.length;
@@ -587,7 +569,7 @@ export const scriptInfo = {
     this.update(p);
 
     if (p.animation) {
-      startAnimation();
+      startSteps();
     } else {
       stopAnimation();
       this.draw();

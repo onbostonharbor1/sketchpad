@@ -23,6 +23,7 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { clearCanvas } from "/ui/scriptRedraw.js";
+import { startAnimation, stopAnimation } from "/ui/scriptAnimation.js";
 
 /* ============================================================
    Informational text (display-only)
@@ -211,7 +212,7 @@ export const scriptInfo = {
     if (this.elements.element.animate) {
       startAnimationLoop(this);
     } else {
-      stopAnimationLoop(this);
+      stopAnimation();
       this.draw();
     }
 
@@ -225,11 +226,7 @@ scriptInfo.params = scriptInfo.parameters;
    runPattern() — Gallery entry point
 ============================================================ */
 export function runPattern() {
-  // Cold init each run; stop any prior loop first.
-  if (scriptInfo.elements && scriptInfo.elements.element) {
-    stopAnimationLoop(scriptInfo);
-  }
-
+  // Cold init each run. The runner has ended any earlier animation.
   scriptInfo.init();
 
   buildParameterControls(
@@ -270,10 +267,7 @@ function doInit(info) {
       alpha:         p.alpha,
 
       rotation:    0,
-      skipOffset:  0,
-      animReqId:   0,
-      animRunning: false,
-      lastTs:      0
+      skipOffset:  0
     }
   };
 
@@ -435,55 +429,22 @@ function drawEllipseStitching(thing) {
    Animation helpers
 ============================================================ */
 
+/* startAnimationLoop: hands the animation service a frame that turns the stitches a little and draws them. */
 function startAnimationLoop(info) {
 
   const e = info.elements.element;
 
-  if (e.animRunning) return;
-
-  e.animRunning = true;
-  e.lastTs = 0;
-
-  function frame(ts) {
-
+  startAnimation((seconds) => {
     if (!e.animate) {
-      e.animRunning = false;
-      e.lastTs = 0;
       info.draw();
-      return;
+      return false;
     }
-
-    if (!e.lastTs) e.lastTs = ts;
-
-    const dt = (ts - e.lastTs) / 1000;
-    e.lastTs = ts;
-
-    e.rotation   += dt * e.rotationSpeed;
-    e.skipOffset += (dt * e.skipSpeed) | 0;
-
+    e.rotation   += seconds * e.rotationSpeed;
+    e.skipOffset += (seconds * e.skipSpeed) | 0;
     info.draw();
-    e.animReqId = requestAnimationFrame(frame);
-
-  } // end frame
-
-  e.animReqId = requestAnimationFrame(frame);
+  });
 
 } // end startAnimationLoop
-
-
-function stopAnimationLoop(info) {
-
-  const e = info.elements.element;
-
-  if (!e.animRunning) return;
-
-  cancelAnimationFrame(e.animReqId);
-
-  e.animRunning = false;
-  e.animReqId = 0;
-  e.lastTs = 0;
-
-} // end stopAnimationLoop
 
 
 /* ============================================================

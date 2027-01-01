@@ -16,6 +16,7 @@ import { REGIONS } from "/ui/regions.js";
 import { uiState } from "/ui/uiState.js";
 
 import { showElement } from "/ui/visibility.js";
+import { stopAnimation } from "/ui/scriptAnimation.js";
 /* ------------------------------------------------------------
    clearDivs(args="")
    Empties the core divs shared by all tabs.
@@ -62,6 +63,8 @@ export function parkWeldInfo() {
 
 /* clearDivs: the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller names it), clears the canvas overlay layers and the main canvas, and disarms the interactor. */
 function clearDivs(args = "") {
+    // An animation belongs to the tab being left (scriptAnimation.js).
+    stopAnimation();
     // 0. The whole page's reading place belongs to the view being torn
     //    down; stop recording it before the page shrinks (keepScroll).
     delete document.scrollingElement.dataset.scrollKey;

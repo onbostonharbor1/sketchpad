@@ -18,7 +18,7 @@
      (it leaves the fading trails), circle is arc, random is Math.random
    - p5's frame counter (t += 0.01 per frame) is replaced by seconds, so the speed is the
      same on any screen: t grows 0.6 per second at Speed 1
-   - Animation uses requestAnimationFrame(); the Animate checkbox starts and stops it
+   - Animation runs in the animation service (ui/scriptAnimation.js); the Animate checkbox starts and stops it
    - The click handler is removed again by stop()
 
    Draws on the canvas directly, not through drawLine: it makes no nails and is not part of a
@@ -26,6 +26,7 @@
 ============================================================ */
 
 import { buildParameterControls } from "/ui/parameterControls.js";
+import { startAnimation, stopAnimation } from "/ui/scriptAnimation.js";
 
 /* ============================================================
    scriptInfo
@@ -96,8 +97,6 @@ export const scriptInfo = {
 
 const SECONDS_TO_T = 0.6;   // the sketch's t grew 0.01 a frame, 0.6 a second at 60 frames a second
 
-let _rafId = 0;
-let _lastMs = 0;
 let _t = 0;
 let _nodes = [];
 let _clearNext = true;      // the next frame paints the background solid, not translucent
@@ -247,29 +246,14 @@ function draw() {
    Animation loop
 ============================================================ */
 
-function renderFrame(nowMs) {
-  const elapsedSeconds = Math.min(0.1, (nowMs - _lastMs) * 0.001);   // a long pause does not jump the nodes
-  _lastMs = nowMs;
+/* renderFrame: one frame: the nodes drift on by the seconds since the last frame, then the picture is drawn. */
+function renderFrame(seconds) {
+  const elapsedSeconds = Math.min(0.1, seconds);   // a long pause does not jump the nodes
   _t += SECONDS_TO_T * scriptInfo.params.speed * elapsedSeconds;
 
   update();
   draw();
-
-  _rafId = requestAnimationFrame(renderFrame);
 } // end renderFrame
-
-function startAnimation() {
-  stopAnimation();
-  _lastMs = performance.now();
-  _rafId = requestAnimationFrame(renderFrame);
-} // end startAnimation
-
-function stopAnimation() {
-  if (_rafId) {
-    cancelAnimationFrame(_rafId);
-    _rafId = 0;
-  }
-} // end stopAnimation
 
 /* addNodeAtClick: a click adds a node where it was, at a random height in the upper half. */
 function addNodeAtClick(event) {
@@ -297,7 +281,7 @@ export function runPattern() {
     fitNodeCount(scriptInfo.params.steps);
 
     if (scriptInfo.params.animate) {
-      startAnimation();
+      startAnimation(renderFrame);
       return;
     }
 
@@ -322,10 +306,9 @@ export function runPattern() {
 } // end runPattern
 
 /* ============================================================
-   TEARDOWN (Crucial for Gallery)
+   TEARDOWN: the click listener (the animation is ended by the runner)
    ============================================================ */
 export function stop() {
-  stopAnimation();
   if (_clickCanvas) {
     _clickCanvas.removeEventListener("click", addNodeAtClick);
     _clickCanvas = null;

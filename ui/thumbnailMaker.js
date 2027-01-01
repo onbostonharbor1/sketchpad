@@ -16,7 +16,7 @@
    blank margin, scaling to THUMB_FILE_SIZE and sending it to the Node
    service. Nothing is kept on the page afterwards.
 
-   Scripts that animate (they use requestAnimationFrame or setInterval) are
+   Scripts that animate (they import ui/scriptAnimation.js) are
    skipped, because a single picture of them is not reliable and their timers
    would keep drawing over the next picture. A script that throws is listed in
    the report with its message and the run goes on. The drawing state that
@@ -38,6 +38,7 @@ import { manifest }              from "/ui/manifest.js";
 import { nodeDispatch }          from "/ui/nodeLayer.js";
 import { loadScriptModule, executeScriptToCanvas } from "/ui/scriptRunner.js";
 import { resetCanvas }           from "/draw/drawState.js";
+import { stopAnimation }         from "/ui/scriptAnimation.js";
 import { disarmInteractor }      from "/ui/interactor.js";
 import { buildCanvasThumbnailBase64 } from "/ui/thumbnails.js";
 import { uiState }               from "/ui/uiState.js";
@@ -46,7 +47,7 @@ import { THUMB_FILE_SIZE, patternsThumb, galleryThumb, figureThumb, drawThumb } 
 import { showElement } from "/ui/visibility.js";
 export const THUMB_SETS = ["Patterns", "Gallery scripts", "Gallery images", "Draw", "Figures"];
 
-const ANIMATED = /requestAnimationFrame|setInterval/;
+const ANIMATED = /from\s+"\/ui\/scriptAnimation\.js"/;       // a script that animates imports the animation service
 
 /* isAnimatedSource: whether a script's text uses a timer to animate. */
 export function isAnimatedSource(source) {
@@ -270,7 +271,7 @@ async function renderTarget(t) {
     if (ANIMATED.test(src)) return null;
     const mod = await loadScriptModule(t.sourcePath);
     await executeScriptToCanvas(mod, t.name, { canvasRegionId: "sketchpad", enableControls: false });
-    if (typeof mod.stop === "function") mod.stop();       // a script that keeps a timer is told to stop
+    stopAnimation();                                      // none should have started (ANIMATED skips them); this makes sure
     return window.drawCanvas;
   }
 

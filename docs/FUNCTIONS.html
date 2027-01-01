@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1501 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1505 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -98,7 +98,7 @@
 <tr><td><code>assertNotManifest</code></td><td>node/secondaryRequests.mjs:17</td><td>refuses the name of the folder's own list, with or without ".json".</td></tr>
 <tr><td><code>assertSimpleName</code></td><td>node/safePaths.mjs:55</td><td>The value must be a non-empty string that is a single path segment: no "/" or "\", no NUL character, and not "." or "..".</td></tr>
 <tr><td><code>asStored</code></td><td>ui/draw/drawSweep.js:64</td><td>Values as the sliders show them ({ key: value }) turned into the values the parameters keep: an angle shown in degrees is kept in radians (unit: "radians").</td></tr>
-<tr><td><code>attachCanvasToRegion</code></td><td>ui/scriptRunner.js:230</td><td>moves the shared canvas into a region of the page.</td></tr>
+<tr><td><code>attachCanvasToRegion</code></td><td>ui/scriptRunner.js:232</td><td>moves the shared canvas into a region of the page.</td></tr>
 <tr><td><code>attachedToFrame</code></td><td>ui/figures/figureWeldMove.js:422</td><td>a layer welded to a frame (a template) by any point.</td></tr>
 <tr><td><code>autoFitParametricToCanvas</code></td><td>draw/drawParametrics.js:140</td><td>Measures the raw mathematical bounds of the curve and updates the 'scale' and 'mid' properties of the Parametric object to fit the canvas.</td></tr>
 <tr><td><code>axesOf</code></td><td>ui/figures/alignmentGrid.js:50</td><td>The grid's two directions for an angle in degrees: along (the direction of the horizontal lines) and across (of the vertical lines).</td></tr>
@@ -129,7 +129,7 @@
 <tr><td><code>buildCategoryItemElement</code></td><td>ui/categories.js:437</td><td>&lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</td></tr>
 <tr><td><code>buildCirclePairs</code></td><td>draw/drawLinkedCircles.js:45</td><td>which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all.</td></tr>
 <tr><td><code>buildControls</code></td><td>ui/draw/drawStep.js:132</td><td>the stepping controls, appended to #buttonExtras.</td></tr>
-<tr><td><code>buildControlsIfPresent</code></td><td>ui/scriptRunner.js:272</td><td>builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.</td></tr>
+<tr><td><code>buildControlsIfPresent</code></td><td>ui/scriptRunner.js:274</td><td>builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.</td></tr>
 <tr><td><code>buildCurveFromParams</code></td><td>drawRegistry/parametrics/parametrics.js:144</td><td>the settings the parametric drawing code needs, gathered from the object's params (centre, zoom, colour, line width, intersections ...).</td></tr>
 <tr><td><code>buildDrawParameterData</code></td><td>ui/controls/builders/dataBuilder.js:11</td><td>builds the list of control items for the active Draw registry object from its parameter schema; an empty list when no object is active.</td></tr>
 <tr><td><code>buildEditManifestHtml</code></td><td>ui/editManifestDialog.js:98</td><td>buildEditManifestHtml - TABLE LAYOUT (REFINED)</td></tr>
@@ -216,7 +216,7 @@
 <tr><td><code>clearCanvas</code></td><td>ui/draw/drawRunner.js:151</td><td>wipes the shared canvas.</td></tr>
 <tr><td><code>clearCanvas</code></td><td>ui/scriptRedraw.js:40</td><td>the whole canvas painted white, as a first run finds it, whatever transform is set.</td></tr>
 <tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:506</td><td>Utility: clear a category region entirely.</td></tr>
-<tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:64</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
+<tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:65</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
 <tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:299</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearGalleryCaption</code></td><td>ui/gallery/galleryNav.js:186</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeCaption</code></td><td>ui/home/homeCommands.js:63</td><td>empties the caption bar.</td></tr>
@@ -306,7 +306,7 @@
 <tr><td><code>deactivateUndoKeys</code></td><td>ui/figures/figureUndo.js:202</td><td>retain the tab teardown hook for the shared undo keyboard handler.</td></tr>
 <tr><td><code>debugLog</code></td><td>ui/debugLog.js:38</td><td>queue a diagnostic and evaluate lazy messages only when logging is enabled.</td></tr>
 <tr><td><code>debugLogOn</code></td><td>ui/debugLog.js:27</td><td>check whether the session is collecting diagnostics.</td></tr>
-<tr><td><code>declaredElement</code></td><td>ui/uiUtilities.js:41</td><td>the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</td></tr>
+<tr><td><code>declaredElement</code></td><td>ui/uiUtilities.js:42</td><td>the element declared in index.html with this id (one of DECLARED), emptied, and put back at the end of host if it is not already in it (where a new one used ...</td></tr>
 <tr><td><code>declaresWhole</code></td><td>ui/figures/figureWeldMove.js:830</td><td>the object has its own rule in WHOLE_RULE.</td></tr>
 <tr><td><code>decodeBase64</code></td><td>node/serviceFileHelpers.mjs:151</td><td>the bytes of base64 text.</td></tr>
 <tr><td><code>decodeEntities</code></td><td>node/homeListRequests.mjs:96</td><td>the few HTML entities a title is likely to hold.</td></tr>
@@ -456,13 +456,13 @@
 <tr><td><code>escapeHtml</code></td><td>node/copyBuildDocs.mjs:34</td><td>text made safe to put inside HTML.</td></tr>
 <tr><td><code>escapeHtml</code></td><td>ui/htmlText.js:7</td><td>htmlText.js Text helpers for building HTML strings.</td></tr>
 <tr><td><code>everyNth</code></td><td>draw/shapers.js:153</td><td>every nth point, beginning at index `start`.</td></tr>
-<tr><td><code>executeScriptToCanvas</code></td><td>ui/scriptRunner.js:317</td><td>Execute a module into the shared canvas.</td></tr>
-<tr><td><code>executeScriptToText</code></td><td>ui/scriptRunner.js:400</td><td>Executes a script module and displays its output as text in the DOM.</td></tr>
+<tr><td><code>executeScriptToCanvas</code></td><td>ui/scriptRunner.js:319</td><td>Execute a module into the shared canvas.</td></tr>
+<tr><td><code>executeScriptToText</code></td><td>ui/scriptRunner.js:404</td><td>Executes a script module and displays its output as text in the DOM.</td></tr>
 <tr><td><code>expandSchema</code></td><td>ui/controls/builders/conventions.js:139</td><td>a new schema object (the one given is not changed).</td></tr>
 <tr><td><code>extendWithArms</code></td><td>draw/drawEllipse.js:99</td><td>Helper: optionally extend ellipse with attached arms If arm1 shares first circle point, remove overlap before concat</td></tr>
 <tr><td><code>extractBodyInnerHtml</code></td><td>ui/helpTree.js:25</td><td>Returns the HTML found BETWEEN &lt;body&gt; ...</td></tr>
 <tr><td><code>extractHeaderNotes</code></td><td>ui/notes.js:20</td><td>the header comment at the top of a file's text, for the Notes popup.</td></tr>
-<tr><td><code>fetchJson</code></td><td>ui/thumbnailMaker.js:144</td><td>a JSON file's contents, or null if it cannot be read.</td></tr>
+<tr><td><code>fetchJson</code></td><td>ui/thumbnailMaker.js:145</td><td>a JSON file's contents, or null if it cannot be read.</td></tr>
 <tr><td><code>figureBook</code></td><td>ui/figures/figureUndo.js:83</td><td>the figure subtab's book for ui/undo.js (see its header): the stacks live in the subtab's state, a copy is the whole figure, and putting one back rebuilds th...</td></tr>
 <tr><td><code>figureCommandList</code></td><td>ui/figures/figuresCommands.js:357</td><td>the Commands panel's commands of the open figure, for the command search (ui/commandSearch.js): the same actions as the buttons, with the heading the panel g...</td></tr>
 <tr><td><code>figureKey</code></td><td>ui/figures/figureMagic.js:127</td><td>A text that changes whenever anything a weld try depends on changes: each layer's params, transform, role and visibility, the points, the welds and the chose...</td></tr>
@@ -480,7 +480,7 @@
 <tr><td><code>findHistory</code></td><td>node/scriptHistoryRequests.mjs:71</td><td>The history folder and entries for one file, or null when VS Code has none.</td></tr>
 <tr><td><code>findImporters</code></td><td>node/importPaths.mjs:136</td><td>the files (project-relative, with /) that import this file by a relative path.</td></tr>
 <tr><td><code>findIntersections</code></td><td>draw/intersections.js:149</td><td>see the header.</td></tr>
-<tr><td><code>findMissingThumbnails</code></td><td>ui/thumbnailMaker.js:212</td><td>Asks for each picture file.</td></tr>
+<tr><td><code>findMissingThumbnails</code></td><td>ui/thumbnailMaker.js:213</td><td>Asks for each picture file.</td></tr>
 <tr><td><code>findOriginalManifestEntryByRootedPath</code></td><td>node/manifestRequests.mjs:283</td><td>Searches ALL real manifests under: ./patterns, ./gallery, ./utilities For each entry, computes its rooted path using the same</td></tr>
 <tr><td><code>finish</code></td><td>ui/archiveDialog.js:45</td><td>hands the choice to the menu item waiting on the dialog, once, and shuts the dialog.</td></tr>
 <tr><td><code>finish</code></td><td>ui/figures/figureCentroid.js:380</td><td>the geometry object, with the middles of the four sides added.</td></tr>
@@ -634,8 +634,9 @@
 <tr><td><code>installWeldPanel</code></td><td>ui/figures/figureWeldPanel.js:199</td><td>the panel follows the figure: made again after each redraw.</td></tr>
 <tr><td><code>inverseStarParabolas</code></td><td>draw/drawRegular.js:416</td><td>The parabolas drawInverseStar draws, as data instead of pixels (Break apart, v1-finish item 7), in the same shape as regularPolygonParabolas().</td></tr>
 <tr><td><code>inverseTransform</code></td><td>draw/drawTransform.js:131</td><td>The object point that the transform sends to canvas point (x, y).</td></tr>
-<tr><td><code>isAnimatedScript</code></td><td>ui/thumbnailMaker.js:255</td><td>whether a script target's text animates.</td></tr>
-<tr><td><code>isAnimatedSource</code></td><td>ui/thumbnailMaker.js:52</td><td>whether a script's text uses a timer to animate.</td></tr>
+<tr><td><code>isAnimatedScript</code></td><td>ui/thumbnailMaker.js:256</td><td>whether a script target's text animates.</td></tr>
+<tr><td><code>isAnimatedSource</code></td><td>ui/thumbnailMaker.js:53</td><td>whether a script's text uses a timer to animate.</td></tr>
+<tr><td><code>isAnimating</code></td><td>ui/scriptAnimation.js:44</td><td>whether an animation is running.</td></tr>
 <tr><td><code>isBent</code></td><td>draw/infrastructure.js:49</td><td>true when the thing's lineTransform bends its lines (ptsOnLine in drawUtilities.js), so the points on a line are not on the straight run between its ends.</td></tr>
 <tr><td><code>isBoxLike</code></td><td>ui/figures/figureWeldMove.js:491</td><td>a point a container holds on its outside, for welds: a box point, or an end of a wedge (item 38).</td></tr>
 <tr><td><code>isClosed</code></td><td>ui/figures/figureNails.js:71</td><td>true for a ring, whose last point is its first.</td></tr>
@@ -649,7 +650,7 @@
 <tr><td><code>isJsPath</code></td><td>ui/home/homeResults.js:176</td><td>Path type utilities</td></tr>
 <tr><td><code>isMidpoint</code></td><td>ui/draw/drawPlace.js:46</td><td>true when handle i lies halfway between two other handles.</td></tr>
 <tr><td><code>isNumber</code></td><td>ui/figures/figureModel.js:380</td><td>true for a finite number (not NaN, not Infinity).</td></tr>
-<tr><td><code>isPlaceholder</code></td><td>ui/thumbnailMaker.js:241</td><td>whether a picture response holds exactly the bytes of its set's master picture.</td></tr>
+<tr><td><code>isPlaceholder</code></td><td>ui/thumbnailMaker.js:242</td><td>whether a picture response holds exactly the bytes of its set's master picture.</td></tr>
 <tr><td><code>isPlacing</code></td><td>ui/canvasView.js:113</td><td>true while Place mode is on.</td></tr>
 <tr><td><code>isRecord</code></td><td>ui/figures/figureModel.js:375</td><td>true for a plain object (not null and not a list).</td></tr>
 <tr><td><code>isRegistryEntry</code></td><td>ui/draw/drawInstance.js:25</td><td>drawInstance.js Private copies of Draw registry objects Each object in window.drawRegistry is one shared copy.</td></tr>
@@ -666,7 +667,7 @@
 <tr><td><code>itemsOf</code></td><td>node/libraryIndex.mjs:84</td><td>the items of one category folder, as list entries.</td></tr>
 <tr><td><code>jittered</code></td><td>draw/shapers.js:472</td><td>move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</td></tr>
 <tr><td><code>joinWithinObject</code></td><td>ui/figures/figureWelds.js:258</td><td>S39 (Barry, 6 December: joining two points of the same object is true for all objects).</td></tr>
-<tr><td><code>keepScroll</code></td><td>ui/uiUtilities.js:122</td><td>Keeps a long view's reading place (2026-12-04).</td></tr>
+<tr><td><code>keepScroll</code></td><td>ui/uiUtilities.js:125</td><td>Keeps a long view's reading place (2026-12-04).</td></tr>
 <tr><td><code>keepWedgeHandles</code></td><td>draw/drawWedges.js:111</td><td>if the centre moved, the handles go with it and the slides stay.</td></tr>
 <tr><td><code>kindOf</code></td><td>ui/figures/figureHost.js:42</td><td>the kind entry for this session's library, or null when it is an ordinary figure.</td></tr>
 <tr><td><code>labelText</code></td><td>ui/controls/shared/helpers.js:69</td><td>a control's label as shown beside it, ending in one colon (Barry, 9 December: the source labels carry none; a label that already ends in a colon or a questio...</td></tr>
@@ -703,17 +704,17 @@
 <tr><td><code>listNotes</code></td><td>ui/home/homeNotes.js:66</td><td>the notes, in the order the tab shows them: [{ path, title, pinned }].</td></tr>
 <tr><td><code>listScriptHistory</code></td><td>node/scriptHistoryRequests.mjs:100</td><td>TASK: listScriptHistory Payload:  { path: "/patterns/circles/circle.js" } Returns:  { request, status: "ok", root, found, versions: [ { id, timestamp, iso, s...</td></tr>
 <tr><td><code>listSecondaries</code></td><td>ui/secondaryObjects.js:73</td><td>Returns the manifest array for a given primary ID.</td></tr>
-<tr><td><code>listThumbnailTargets</code></td><td>ui/thumbnailMaker.js:73</td><td>every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures).</td></tr>
+<tr><td><code>listThumbnailTargets</code></td><td>ui/thumbnailMaker.js:74</td><td>every item that should have a thumbnail, in the sets chosen (Patterns, Gallery, Draw, Figures).</td></tr>
 <tr><td><code>loadDrawNotes</code></td><td>ui/draw/drawNotes.js:32</td><td>reads every Draw category's manifest into uiState.drawNotes.</td></tr>
 <tr><td><code>loadFiguresCategories</code></td><td>ui/figures/figuresDisplay.js:56</td><td>load the requested category view and ignore superseded responses.</td></tr>
 <tr><td><code>loadHelpHtmlIntoPane</code></td><td>ui/helpTree.js:349</td><td>Loads an HTML file and injects the &lt;body&gt; inner HTML into the viewer pane.</td></tr>
 <tr><td><code>loadHelpManifest</code></td><td>ui/help.js:20</td><td>the help tree (help/manifest.json), read once and kept.</td></tr>
 <tr><td><code>loadHomeManifest</code></td><td>ui/home/homeManifest.js:45</td><td>loadHomeManifest_async without waiting for it; a failure is reported.</td></tr>
 <tr><td><code>loadHomeManifest_async</code></td><td>ui/home/homeManifest.js:61</td><td>Home's manifest is a flat array at /home/manifest.json with no directoryRegistry.json.</td></tr>
-<tr><td><code>loadImage</code></td><td>ui/thumbnailMaker.js:361</td><td>a picture loaded into an Image, when it has loaded.</td></tr>
+<tr><td><code>loadImage</code></td><td>ui/thumbnailMaker.js:362</td><td>a picture loaded into an Image, when it has loaded.</td></tr>
 <tr><td><code>loadOpenErrors</code></td><td>ui/openErrors.js:55</td><td>every open error from every error log, into uiState.openErrors.</td></tr>
-<tr><td><code>loadScriptModule</code></td><td>ui/scriptRunner.js:115</td><td>imports a script file as a module, fresh each time, so it runs as saved.</td></tr>
-<tr><td><code>loadScriptModuleFromText</code></td><td>ui/scriptRunner.js:181</td><td>Loads script text as a module, as if it were the file at path.</td></tr>
+<tr><td><code>loadScriptModule</code></td><td>ui/scriptRunner.js:117</td><td>imports a script file as a module, fresh each time, so it runs as saved.</td></tr>
+<tr><td><code>loadScriptModuleFromText</code></td><td>ui/scriptRunner.js:183</td><td>Loads script text as a module, as if it were the file at path.</td></tr>
 <tr><td><code>loadSecondary</code></td><td>ui/secondaryObjects.js:98</td><td>Fetches the JSON content of a secondary object.</td></tr>
 <tr><td><code>loadSecondaryObjectInTab</code></td><td>ui/draw/drawNav.js:384</td><td>reads one saved setting and opens it in a subtab as a copy of its object with those settings.</td></tr>
 <tr><td><code>loadSettings</code></td><td>ui/settings.js:213</td><td>reads utilities/settings.json (Node service) into uiState.settings and applies them.</td></tr>
@@ -747,7 +748,7 @@
 <tr><td><code>makeRootedPathFromManifest</code></td><td>node/maintain_manifests.mjs:405</td><td>Converts a filesystem path from a manifest entry into a browser-rooted web path.</td></tr>
 <tr><td><code>makeScriptHistoryItem</code></td><td>ui/menuCmds.js:102</td><td>Returns a "Script history..." menu item: the versions VS Code saved of the open script, to run or compare (ui/scriptHistory.js).</td></tr>
 <tr><td><code>makeStitchObject</code></td><td>draw/factory.js:47</td><td>an object drawn from a CurveStitch, with one handle, its middle.</td></tr>
-<tr><td><code>makeThumbnail</code></td><td>ui/thumbnailMaker.js:59</td><td>draws one target and writes its picture.</td></tr>
+<tr><td><code>makeThumbnail</code></td><td>ui/thumbnailMaker.js:60</td><td>draws one target and writes its picture.</td></tr>
 <tr><td><code>makeTimestampForFilename</code></td><td>node/serviceFileHelpers.mjs:134</td><td>The date and time now, written so it can be part of a file name.</td></tr>
 <tr><td><code>makeWedges</code></td><td>ui/figures/figureWedges.js:48</td><td>the wedge layers for the Circular Parabola, Inverse Star or Regular Polygon at layer index: one sealed container per node.</td></tr>
 <tr><td><code>manifestNodeToJsTreeNode</code></td><td>ui/helpTree.js:121</td><td>Recursive converter from manifest subtree to a jsTree node.</td></tr>
@@ -786,7 +787,7 @@
 <tr><td><code>mirrored</code></td><td>draw/shapers.js:200</td><td>every point reflected across the line through a and b.</td></tr>
 <tr><td><code>move</code></td><td>ui/draw/drawPlace.js:54</td><td>every handle goes the same way.</td></tr>
 <tr><td><code>moveAlong</code></td><td>ui/figures/figurePointer.js:452</td><td>Slides the point on choice's line to nail i (slideWeldPoint), then checks that no weld which was whole has come apart; if one has, puts everything back.</td></tr>
-<tr><td><code>moveCanvasTo</code></td><td>ui/scriptRunner.js:250</td><td>attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).</td></tr>
+<tr><td><code>moveCanvasTo</code></td><td>ui/scriptRunner.js:252</td><td>attachCanvasToRegion for other files: puts the shared canvas back in a region (the Gallery's hint-script overlay returns it to #sketchpad when it closes).</td></tr>
 <tr><td><code>moved</code></td><td>draw/shapers.js:66</td><td>a copy of point p at (x, y).</td></tr>
 <tr><td><code>movedCorner</code></td><td>draw/shapers.js:73</td><td>the index of the first point that is not where it was in seen, or -1 if none moved.</td></tr>
 <tr><td><code>moveDiscOnto</code></td><td>ui/figures/figureWeldMove.js:1015</td><td>a right-click join moves the joining point onto the spot (x, y).</td></tr>
@@ -834,7 +835,7 @@
 <tr><td><code>nodeRebuildAndValidateManifests</code></td><td>ui/nodeLayer.js:123</td><td>asks the service for a complete rebuild of the manifests (Rebuild &amp; Validate).</td></tr>
 <tr><td><code>nodeRemoveMissingManifestEntries</code></td><td>ui/nodeLayer.js:129</td><td>asks the service to drop manifest entries whose file is missing, then rebuild.</td></tr>
 <tr><td><code>normalizeGalleryEntryPath</code></td><td>ui/gallery/galleryResults.js:385</td><td>an entry's file as a path from the project root.</td></tr>
-<tr><td><code>normalizeScriptInfo</code></td><td>ui/scriptRunner.js:208</td><td>Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters &lt;-&gt; scriptInfo.params</td></tr>
+<tr><td><code>normalizeScriptInfo</code></td><td>ui/scriptRunner.js:210</td><td>Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters &lt;-&gt; scriptInfo.params</td></tr>
 <tr><td><code>noteArm</code></td><td>draw/infrastructure.js:90</td><td>records one arm while collectArms is running; otherwise does nothing.</td></tr>
 <tr><td><code>noteBounds</code></td><td>draw/drawTransform.js:419</td><td>include pt in drawState.bounds (object space), if the caller has asked for bounds by setting drawState.bounds.</td></tr>
 <tr><td><code>noteFan</code></td><td>draw/drawUtilities.js:296</td><td>while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).</td></tr>
@@ -899,7 +900,7 @@
 <tr><td><code>para</code></td><td>ui/scriptHistory.js:215</td><td>a paragraph holding text.</td></tr>
 <tr><td><code>parametricRingArm</code></td><td>drawRegistry/parametrics/parametrics.js:12</td><td>the curve's points as one ring for Figures, at most 720 of the samples evenly spaced.</td></tr>
 <tr><td><code>parityOf</code></td><td>draw/cells.js:255</td><td>how many times a line from a point, going right to infinity, crosses the closed curve: 0 or 1 for even or odd.</td></tr>
-<tr><td><code>parkWeldInfo</code></td><td>ui/uiUtilities.js:57</td><td>puts the Weld tab's contents back in their parking place (#weldInfoHome) so that emptying the controls does not destroy them.</td></tr>
+<tr><td><code>parkWeldInfo</code></td><td>ui/uiUtilities.js:58</td><td>puts the Weld tab's contents back in their parking place (#weldInfoHome) so that emptying the controls does not destroy them.</td></tr>
 <tr><td><code>parseChecklist</code></td><td>ui/home/homeChecklist.js:58</td><td>the file split into lines, and the items found among them, each { text, done, at, heading } where at is its line number and heading is the "## " heading abov...</td></tr>
 <tr><td><code>parseGuide</code></td><td>ui/home/homeChecklist.js:100</td><td>the Checking guide's text as { id: { title, sections } }, one entry for each "&lt;h3&gt;ID.</td></tr>
 <tr><td><code>parseMaintenanceSummary</code></td><td>ui/errorChecklist.js:126</td><td>the problems listed at the top of a manifest check log, which starts PROBLEMS: 2 patterns/circles: "ghost.js" is listed in manifest.json but the file is missing</td></tr>
@@ -909,7 +910,7 @@
 <tr><td><code>patternsThumb</code></td><td>ui/thumbnailSettings.js:110</td><td>where a pattern's thumbnail picture is.</td></tr>
 <tr><td><code>pictureExists</code></td><td>ui/thumbnailAuto.js:115</td><td>whether a picture file is there.</td></tr>
 <tr><td><code>pictureOf</code></td><td>ui/draw/drawSweep.js:151</td><td>One picture of the open object with some settings changed (overrides is { key: value, ...</td></tr>
-<tr><td><code>pictureOfEntry</code></td><td>ui/thumbnailMaker.js:341</td><td>draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the...</td></tr>
+<tr><td><code>pictureOfEntry</code></td><td>ui/thumbnailMaker.js:342</td><td>draws a registry object with its defaults on the shared canvas and returns the picture as a data URL, size pixels square, with no file written (Phase A1: the...</td></tr>
 <tr><td><code>pivotAboutCurvePoint</code></td><td>ui/figures/figureCurvePivot.js:54</td><td>the handle h of the layer has just been put at the mouse.</td></tr>
 <tr><td><code>pivotWeldedLayers</code></td><td>ui/figures/figureCurvePivot.js:112</td><td>a drag of the weld disc n, the mouse now at (mouse).</td></tr>
 <tr><td><code>pixelsPerInch</code></td><td>ui/figures/figureNailPreview.js:77</td><td>how many preview canvas pixels make an inch.</td></tr>
@@ -933,7 +934,7 @@
 <tr><td><code>prepareCategoryFolder</code></td><td>node/writerRequests.mjs:32</td><td>Finds &lt;rootDir&gt;/&lt;category&gt;, makes its images/ folder if it is missing, and checks its manifest.json exists.</td></tr>
 <tr><td><code>prepareFigure</code></td><td>ui/figures/figurePrepare.js:25</td><td>the figure, upgraded and checked, or an Error naming what is wrong.</td></tr>
 <tr><td><code>prepareRootForSave</code></td><td>ui/figures/figureEditors.js:128</td><td>the outermost figure, ready to save.</td></tr>
-<tr><td><code>prepareSharedCanvas</code></td><td>ui/thumbnailMaker.js:323</td><td>Puts the shared canvas in #sketchpad on a white page, as running a script does.</td></tr>
+<tr><td><code>prepareSharedCanvas</code></td><td>ui/thumbnailMaker.js:324</td><td>Puts the shared canvas in #sketchpad on a white page, as running a script does.</td></tr>
 <tr><td><code>pressAt</code></td><td>ui/interactor.js:299</td><td>A press at a canvas point: grab the handle there, or clear the selection.</td></tr>
 <tr><td><code>pressInteractor</code></td><td>ui/interactor.js:138</td><td>Figures (Phase A4): a press at (x, y), canvas space, handed on from figurePointer.js after it armed another layer.</td></tr>
 <tr><td><code>preview</code></td><td>ui/figures/figureNailPreview.js:51</td><td>the preview's working state (uiState.figures.nailPreview).</td></tr>
@@ -1003,7 +1004,7 @@
 <tr><td><code>refreshUndoButtons</code></td><td>ui/undoButtons.js:21</td><td>puts the two buttons in step with the tab showing, then asks for the next frame.</td></tr>
 <tr><td><code>refreshUtilitiesFromManifestEdit</code></td><td>ui/utilities/utilities.js:186</td><td>reads the Utilities and Home lists again after an edit.</td></tr>
 <tr><td><code>refusalFor</code></td><td>ui/figures/figureWelds.js:626</td><td>why every way of making the weld failed.</td></tr>
-<tr><td><code>regenerateThumbnails</code></td><td>ui/thumbnailMaker.js:180</td><td>Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</td></tr>
+<tr><td><code>regenerateThumbnails</code></td><td>ui/thumbnailMaker.js:181</td><td>Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</td></tr>
 <tr><td><code>registerTemplates</code></td><td>ui/figures/figureTemplates.js:186</td><td>adds the template objects to the draw registry (for Figures only).</td></tr>
 <tr><td><code>registerUndoKeys</code></td><td>ui/undo.js:249</td><td>Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</td></tr>
 <tr><td><code>registryKeyOf</code></td><td>ui/draw/drawInstance.js:43</td><td>Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key.</td></tr>
@@ -1044,7 +1045,7 @@
 <tr><td><code>renderPatternThumbGrid</code></td><td>ui/patterns/patternsDisplay.js:37</td><td>the pictures of one Patterns category.</td></tr>
 <tr><td><code>renderRecent</code></td><td>ui/categories.js:268</td><td>the Recent heading and the cards of the items, in the left column (area is #recent).</td></tr>
 <tr><td><code>renderSubtabs</code></td><td>ui/figures/figuresNav.js:109</td><td>Rebuilds the whole bar from uiState.figures.tabs.</td></tr>
-<tr><td><code>renderTarget</code></td><td>ui/thumbnailMaker.js:266</td><td>Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</td></tr>
+<tr><td><code>renderTarget</code></td><td>ui/thumbnailMaker.js:267</td><td>Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</td></tr>
 <tr><td><code>renderTemplateGuides</code></td><td>ui/draw/drawRunner.js:106</td><td>Renders the dashed templateing for the active drawing's primary arm.</td></tr>
 <tr><td><code>renderThumbnailGrid</code></td><td>ui/thumbnails.js:22</td><td>a grid of pictures in a region, each running onClick when clicked.</td></tr>
 <tr><td><code>renderTickList</code></td><td>ui/home/homeTickList.js:120</td><td>fill container with the controls and the list.</td></tr>
@@ -1101,7 +1102,7 @@
 <tr><td><code>runDocumentTool</code></td><td>ui/figures/figuresCommands.js:76</td><td>one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</td></tr>
 <tr><td><code>runLengths</code></td><td>draw/shapers.js:87</td><td>{ upTo, total }: upTo[i] is the distance along the path from the first point to point i, total the whole length, 1 for a path of no length.</td></tr>
 <tr><td><code>runManifestMaintenance</code></td><td>node/maintain_manifests.mjs:43</td><td>Main entry point for the maintenance script.</td></tr>
-<tr><td><code>runScriptByPath</code></td><td>ui/scriptRunner.js:441</td><td>runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it.</td></tr>
+<tr><td><code>runScriptByPath</code></td><td>ui/scriptRunner.js:445</td><td>runs the script at path in the given mode: ends the previous script's animation, clears the interaction layer and the script's undo, loads the module and run...</td></tr>
 <tr><td><code>runSetUI</code></td><td>ui/setUI.js:207</td><td>the work of one tab switch, noting each stage so a failure can say where it stopped.</td></tr>
 <tr><td><code>runUtilityEntry</code></td><td>ui/utilities/utilitiesDisplay.js:121</td><td>loads and runs one utility script, with its caption and controls.</td></tr>
 <tr><td><code>sameFile</code></td><td>node/scriptHistoryRequests.mjs:64</td><td>Two file paths are the same file (Windows ignores case).</td></tr>
@@ -1307,6 +1308,7 @@
 <tr><td><code>spacedAtLeast</code></td><td>draw/shapers.js:535</td><td>keep a point only if it is at least minDist from every point already kept, going through the array in order.</td></tr>
 <tr><td><code>squareCorner</code></td><td>draw/drawRegular.js:557</td><td>where the second corner goes to make the rectangle from corner a to corner b, at angle degrees, a square: both sides as long as the longer one, each still on...</td></tr>
 <tr><td><code>stacksOf</code></td><td>ui/undo.js:82</td><td>the holder's undo record, made on first use.</td></tr>
+<tr><td><code>startAnimation</code></td><td>ui/scriptAnimation.js:75</td><td>ends any running animation and starts this frame function.</td></tr>
 <tr><td><code>startClock</code></td><td>draw/drawState.js:183</td><td>the drawing named by what may run for drawState.timeLimit milliseconds from now.</td></tr>
 <tr><td><code>startHelpBrowser</code></td><td>ui/helpBrowser.js:129</td><td>builds the tree and wires the two buttons.</td></tr>
 <tr><td><code>startPolygonCorners</code></td><td>draw/drawPolygonOutline.js:89</td><td>seen is the corners as the last update left them; slid is the sliders' last values, as the corners were last set for them (saved corners already carry them).</td></tr>
@@ -1324,6 +1326,7 @@
 <tr><td><code>stitcher</code></td><td>draw/drawUtilities.js:648</td><td>   returns an array of lines</td></tr>
 <tr><td><code>stitchOf</code></td><td>drawRegistry/parametrics/roseFamily.js:207</td><td>the stitch lines on one ring of nails: each nail joined to the one Skip places on; none when Skip is 0.</td></tr>
 <tr><td><code>stitchPairs</code></td><td>draw/ringShared.js:67</td><td>the stitch lines for a list of points, by the stitch setting; none for "none".</td></tr>
+<tr><td><code>stopAnimation</code></td><td>ui/scriptAnimation.js:35</td><td>ends the running animation, if there is one.</td></tr>
 <tr><td><code>stopClock</code></td><td>draw/drawState.js:190</td><td>the drawing has finished; no limit applies until the next start.</td></tr>
 <tr><td><code>stopStepping</code></td><td>ui/draw/drawStep.js:62</td><td>remove the controls and draw the whole picture again.</td></tr>
 <tr><td><code>storedValue</code></td><td>ui/controls/shared/helpers.js:29</td><td>convert displayed degrees back to radians when the definition requires them.</td></tr>
@@ -1361,6 +1364,7 @@
 <tr><td><code>thingOf</code></td><td>draw/drawWedges.js:33</td><td>the drawn settings: a Regular Polygon keeps them in elements.element, the others in elements.thing.</td></tr>
 <tr><td><code>thumbFromEntryPath</code></td><td>ui/thumbnailSettings.js:142</td><td>Home lists entries from every tab, each with the path of its file: /patterns/&lt;category&gt;/&lt;name&gt;.js /gallery/&lt;domain&gt;/&lt;category&gt;/&lt;name&gt;.js (or an image)</td></tr>
 <tr><td><code>tick</code></td><td>ui/errorReport.js:233</td><td>Acknowledges one error in the log.</td></tr>
+<tr><td><code>tick</code></td><td>ui/scriptAnimation.js:50</td><td>one browser frame: calls the frame function, then asks for the next unless the animation ended.</td></tr>
 <tr><td><code>timed</code></td><td>ui/instrument.js:47</td><td>work is a function that returns a promise (or a plain value).</td></tr>
 <tr><td><code>timesTable</code></td><td>draw/connectors.js:120</td><td>round a loop of n points, point i joined to point (i*factor) mod n.</td></tr>
 <tr><td><code>toCanvas</code></td><td>ui/interactor.js:215</td><td>Handles live in object space.</td></tr>
@@ -1409,7 +1413,7 @@
 <tr><td><code>updateSecondariesDiscovery</code></td><td>ui/draw/drawNav.js:331</td><td>asks the service which objects have saved settings, so their category entries can say so.</td></tr>
 <tr><td><code>upgradeFigureV1</code></td><td>ui/figures/figureModel.js:318</td><td>Fills in any format field a figure is missing, with its default, so a file written before a field existed opens the same as a new one.</td></tr>
 <tr><td><code>upgradeOldStitch</code></td><td>draw/ringShared.js:57</td><td>an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.</td></tr>
-<tr><td><code>usePlaceholder</code></td><td>ui/thumbnailMaker.js:161</td><td>asks the Node service to copy the set's master picture in for a target.</td></tr>
+<tr><td><code>usePlaceholder</code></td><td>ui/thumbnailMaker.js:162</td><td>asks the Node service to copy the set's master picture in for a target.</td></tr>
 <tr><td><code>validateEditManifestSpec</code></td><td>ui/editManifestDialog.js:73</td><td>checks that an Edit Manifest request names the manifest, the field to match and the entry, and throws if not.</td></tr>
 <tr><td><code>validateItems</code></td><td>ui/menuManager.js:54</td><td>checks that each menu item has a label and an onClick, and throws if not.</td></tr>
 <tr><td><code>validateLinkMode</code></td><td>classes/linkedCircles.js:164</td><td>Ensures mode is one of the three supported strings.</td></tr>
@@ -1440,7 +1444,7 @@
 <tr><td><code>weldGrabMember</code></td><td>ui/figures/figureWeldMove.js:842</td><td>the member of a weld that a press on the weld disc should grab: among the members on layers that are not locked, the first one with a handle at its spot (a p...</td></tr>
 <tr><td><code>weldHandleDrop</code></td><td>ui/figures/figureWelds.js:810</td><td>Called when a drag of handle h of layer layerIndex ends (see the header).</td></tr>
 <tr><td><code>weldHere</code></td><td>ui/figures/figurePointer.js:852</td><td>tries to weld the layers where lines meet at canvas place m (a right-click, or a click with the Weld tool); hitReach is the hit radius setting, redraw the fi...</td></tr>
-<tr><td><code>weldInfoElement</code></td><td>ui/uiUtilities.js:51</td><td>the Weld tab's contents (#weldInfo), found even while it is out of the page.</td></tr>
+<tr><td><code>weldInfoElement</code></td><td>ui/uiUtilities.js:52</td><td>the Weld tab's contents (#weldInfo), found even while it is out of the page.</td></tr>
 <tr><td><code>weldIsFree</code></td><td>ui/figures/figurePointer.js:289</td><td>true when point n is in a weld every member of which sits at its own handle (an end-to-end join), which drags freely.</td></tr>
 <tr><td><code>weldIsMet</code></td><td>ui/figures/figureWeldModel.js:188</td><td>@param {Figure} figure @param {Weld} weld @param {number} [tolerance]</td></tr>
 <tr><td><code>weldKey</code></td><td>ui/figures/figureWeldModel.js:177</td><td>@param {Weld} weld @returns {string}</td></tr>

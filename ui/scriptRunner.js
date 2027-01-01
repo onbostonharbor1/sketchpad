@@ -55,7 +55,8 @@
    runScriptByPath(path, mode, options):
      1. Teardown: the interactor is disarmed (no handles left from the
         last script); with controls, the last script's undo goes; the
-        last module's stop() is called, if it has one.
+        running animation, if there is one, ends (scriptAnimation.js), and
+        the last module's stop() is called, if it has one (not for animation).
      2. Load: the file at path, or options.sourceText run as that file
         (an old saved version, Script history).
      3. Run: to the canvas (below) or to the text region.
@@ -105,6 +106,7 @@ import { buildParameterControls } from "/ui/parameterControls.js";
 import { armInteractor, disarmInteractor } from "/ui/interactor.js";
 import { setUndoScript, noteScriptDefaults } from "/ui/scriptUndo.js";
 import { noteScript } from "/ui/scriptRedraw.js";
+import { stopAnimation } from "/ui/scriptAnimation.js";
 
 
 import { showElement } from "/ui/visibility.js";
@@ -318,6 +320,8 @@ export async function executeScriptToCanvas(mod, title, options = {}) {
 
   if (!mod) throw new Error("executeScriptToCanvas: mod missing");
 
+  stopAnimation();     // a new picture on the shared canvas ends any animation painting it
+
   const regionId = options.canvasRegionId || "sketchpad";
 
   // If targeting the main sketchpad, ensure the wrapper is visible
@@ -437,7 +441,7 @@ export async function executeScriptToText(mod, title, options = {}) {
 =========================================================== */
 let activeModule = null;
 
-/* runScriptByPath: runs the script at path in the given mode: stops the previous script, clears the interaction layer and the script's undo, loads the module and runs it. */
+/* runScriptByPath: runs the script at path in the given mode: ends the previous script's animation, clears the interaction layer and the script's undo, loads the module and runs it. */
 export async function runScriptByPath(path, mode, options = {}) {
 
   // 1. TEARDOWN: Clear the interaction layer before starting a new script.
@@ -445,6 +449,9 @@ export async function runScriptByPath(path, mode, options = {}) {
   disarmInteractor();
   if (options.enableControls) setUndoScript(null);   // the last script's undo goes with it (S34)
 
+  stopAnimation();     // the animation of the script on show ends here, whichever script it was (scriptAnimation.js)
+
+  // A script that holds something else (a click listener, say) gives it back in a stop() of its own.
   if (activeModule && typeof activeModule.stop === "function") {
     try {
       activeModule.stop();
@@ -459,7 +466,7 @@ export async function runScriptByPath(path, mode, options = {}) {
     ? await loadScriptModuleFromText(options.sourceText, path)
     : await loadScriptModule(path);
 
-  // Store the new module so we can stop it later
+  // Store the new module so its stop() can be called later
   activeModule = mod;
 
   if (mode === "canvas") {

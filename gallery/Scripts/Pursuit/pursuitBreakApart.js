@@ -50,6 +50,7 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { clearCanvas }            from "/ui/scriptRedraw.js";
+import { startAnimation, stopAnimation } from "/ui/scriptAnimation.js";
 import { pursuitSteps, drawPursuit } from "/gallery/Ideabook/scripts/pursuitEngine.js";
 
 
@@ -228,7 +229,7 @@ export const scriptInfo = {
    elements: the working data (the steps, the animation's place)
 ============================================================ */
 const elements = {
-  element: { steps: [], frame: 0, counter: 0, frameId: null }
+  element: { steps: [], frame: 0, counter: 0 }
 }; // end elements
 
 
@@ -412,40 +413,18 @@ function resetAnimation() {
 } // end resetAnimation
 
 
-/* stopAnimation: ends the frame loop, if it is running. */
-function stopAnimation() {
+/* startSteps: hands the animation service a frame that counts frames and, each Animation rate frames, shows the next step. */
+function startSteps() {
   const e = elements.element;
-  if (e.frameId !== null) {
-    cancelAnimationFrame(e.frameId);
-    e.frameId = null;
-  }
-} // end stopAnimation
-
-
-/* startAnimation: starts the frame loop; each Animation rate frames it shows the next step. */
-function startAnimation() {
-  const e = elements.element;
-  if (e.frameId !== null) return;
-  const loop = () => {
-    if (!scriptInfo.params.animate) {
-      e.frameId = null;
-      return;
-    }
+  startAnimation(() => {
+    if (!scriptInfo.params.animate) return false;
     e.counter++;
     if (e.counter >= scriptInfo.params.animationRate) {
       e.counter = 0;
       showNextStep();
     }
-    e.frameId = requestAnimationFrame(loop);
-  };
-  e.frameId = requestAnimationFrame(loop);
-} // end startAnimation
-
-
-/* stop: called by the runner when another script is run. */
-export function stop() {
-  stopAnimation();
-} // end stop
+  });
+} // end startSteps
 
 
 /* ============================================================
@@ -454,7 +433,7 @@ export function stop() {
 
 /* init: the working data, empty. */
 function init() {
-  elements.element = { steps: [], frame: 0, counter: 0, frameId: null };
+  elements.element = { steps: [], frame: 0, counter: 0 };
 } // end init
 
 
@@ -497,11 +476,10 @@ export function runPattern() {
   scriptInfo.redrawHandler = function () {
     update(scriptInfo.params);
     draw();
-    if (scriptInfo.params.animate) startAnimation();
+    if (scriptInfo.params.animate) startSteps();
     else stopAnimation();
   }; // end redrawHandler
 
-  stopAnimation();
   init();
 
   buildParameterControls(scriptInfo, "tab-scripts", true);

@@ -14,7 +14,7 @@
    - Use global ctx directly (no window.ctx, no ctx variable)
    - drawRegistry-style lifecycle: init / update / draw
    - elements.element holds computed geometry for draw()
-   - Animation restored using requestAnimationFrame()
+   - Animation restored, in the animation service (ui/scriptAnimation.js)
    - Checkbox control starts/stops animation
 
    ASSUMPTIONS (FAIL-FAST)
@@ -30,6 +30,7 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { clearCanvas } from "/ui/scriptRedraw.js";
+import { startAnimation, stopAnimation } from "/ui/scriptAnimation.js";
 
 /* ============================================================
    scriptInfo
@@ -187,7 +188,6 @@ export const scriptInfo = {
 ============================================================ */
 
 let _t0 = 0;
-let _rafId = 0;
 
 /* ============================================================
    Helpers
@@ -404,34 +404,23 @@ function draw() {
    Animation loop
 ============================================================ */
 
-function renderFrame(nowMs) {
+/* renderFrame: one frame: the ribbons as they are at this moment, counted from when the animation began. */
+function renderFrame(seconds, nowMs) {
 
   const elapsedSeconds = (nowMs - _t0) * 0.001;
 
   update(scriptInfo.params, elapsedSeconds);
   draw();
 
-  _rafId = requestAnimationFrame(renderFrame);
-
 } // end renderFrame
 
-function startAnimation() {
-
-  stopAnimation();
+/* startRibbons: notes the time and hands the animation service the frame. */
+function startRibbons() {
 
   _t0 = performance.now();
-  _rafId = requestAnimationFrame(renderFrame);
+  startAnimation(renderFrame);
 
-} // end startAnimation
-
-function stopAnimation() {
-
-  if (_rafId) {
-    cancelAnimationFrame(_rafId);
-    _rafId = 0;
-  }
-
-} // end stopAnimation
+} // end startRibbons
 
 /* ============================================================
    runPattern (Gallery entry point)
@@ -449,7 +438,7 @@ export function runPattern() {
 
     // If animation is ON, ensure it is running.
     if (scriptInfo.params.animate) {
-      startAnimation();
+      startRibbons();
       return;
     }
 
@@ -469,10 +458,3 @@ export function runPattern() {
   scriptInfo.redrawHandler();
 
 } // end runPattern
-
-/* ============================================================
-   TEARDOWN (Crucial for Gallery)
-   ============================================================ */
-export function stop() {
-  stopAnimation();
-} // end stop

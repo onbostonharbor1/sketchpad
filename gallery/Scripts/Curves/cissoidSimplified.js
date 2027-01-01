@@ -4,6 +4,7 @@
 
 import { buildParameterControls } from "/ui/parameterControls.js";
 import { clearCanvas } from "/ui/scriptRedraw.js";
+import { startAnimation, stopAnimation } from "/ui/scriptAnimation.js";
 
 export const scriptInfo = {
   title: "Cissoid Families (Parallel Option)",
@@ -206,11 +207,19 @@ function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   clearCanvas();
   drawFamilies(ctx, e);
-
-  if (e.effect === "breathing" || e.colorMode === "rainbow") {
-    requestAnimationFrame(() => scriptInfo.redrawHandler());
-  }
 }
+
+/* animates: whether the picture moves, with this effect and colour mode. */
+function animates(e) {
+  return e.effect === "breathing" || e.colorMode === "rainbow";
+} // end animates
+
+/* frame: one animation frame: the settings read again, the picture drawn. It returns false when nothing moves any more. */
+function frame() {
+  update(scriptInfo.params);
+  draw();
+  return animates(scriptInfo.elements.element);
+} // end frame
 
 export function runPattern() {
   scriptInfo.parameters = scriptInfo.params;
@@ -219,6 +228,8 @@ export function runPattern() {
   scriptInfo.redrawHandler = () => {
     update(scriptInfo.params);
     draw();
+    if (animates(scriptInfo.elements.element)) startAnimation(frame);
+    else stopAnimation();
   };
   scriptInfo.redrawHandler();
   if (window.armInteractor) window.armInteractor(scriptInfo);
