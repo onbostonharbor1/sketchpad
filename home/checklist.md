@@ -164,7 +164,6 @@ Added 25 December after going through the menus, tabs, keys and commands.
 
 Collected 31 December 2026: questions to Barry that are not yet answered, and findings not yet looked into.
 
-- [ ] **voronoiCells.js on v1.1**: should the gallery script `voronoiCells.js` also be on `v1.1`?
 - [ ] **The "More" menu**: the list of what goes in the More menu.
 - [ ] **Retire the caption `...` menu and Figures Commands**: decide whether they go, now that the icon bar and the Inspector carry their keys.
 - [ ] **Pre-push hook**: run `npm run hooks:install` once in the clone on your PC, so the fast gate runs before every push.
