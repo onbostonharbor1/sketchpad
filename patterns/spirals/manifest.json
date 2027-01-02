@@ -1,10 +1,5 @@
 [
   {
-    "filename": "cruciform",
-    "path": "cruciform.js",
-    "title": "Cruciform"
-  },
-  {
     "filename": "fermatSpiral",
     "path": "fermatSpiral.js",
     "title": "Fermat Spiral"
@@ -18,16 +13,6 @@
     "filename": "pureSpiralB",
     "path": "pureSpiralB.js",
     "title": "Pure Spiral B"
-  },
-  {
-    "filename": "spiralInBox",
-    "path": "spiralInBox.js",
-    "title": "Spiral In Box"
-  },
-  {
-    "filename": "spiralInBoxRotated",
-    "path": "spiralInBoxRotated.js",
-    "title": "Spiral In Box Rotated"
   },
   {
     "filename": "theodorusSpiral",

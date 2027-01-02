@@ -25,11 +25,6 @@
     "title": "0517.jpg"
   },
   {
-    "filename": "0518",
-    "path": "0518.jpg",
-    "title": "0518.jpg"
-  },
-  {
     "filename": "0519",
     "path": "0519.jpg",
     "title": "0519.jpg"
@@ -175,6 +170,11 @@
     "title": "Figure205.JPG"
   },
   {
+    "filename": "Figure205a",
+    "path": "Figure205a.jpg",
+    "title": "Figure205a.jpg"
+  },
+  {
     "filename": "Figure209",
     "path": "Figure209.jpg",
     "title": "Figure209.jpg"
@@ -253,10 +253,5 @@
     "filename": "Test39",
     "path": "Test39.jpg",
     "title": "Test39.jpg"
-  },
-  {
-    "filename": "Figure205a",
-    "path": "Figure205a.jpg",
-    "title": "Figure205a.jpg"
   }
 ]

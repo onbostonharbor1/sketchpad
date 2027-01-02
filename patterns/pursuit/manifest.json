@@ -1,5 +1,10 @@
 [
   {
+    "filename": "cruciform",
+    "path": "cruciform.js",
+    "title": "Cruciform"
+  },
+  {
     "filename": "funnyTriangle",
     "path": "funnyTriangle.js",
     "title": "Funny Triangle"
@@ -8,5 +13,15 @@
     "filename": "rabbitStart",
     "path": "rabbitStart.js",
     "title": "Rabbit Start"
+  },
+  {
+    "filename": "spiralInBox",
+    "path": "spiralInBox.js",
+    "title": "Spiral In Box"
+  },
+  {
+    "filename": "spiralInBoxRotated",
+    "path": "spiralInBoxRotated.js",
+    "title": "Spiral In Box Rotated"
   }
 ]
