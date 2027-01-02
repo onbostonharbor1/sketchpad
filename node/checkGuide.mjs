@@ -25,7 +25,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function checklistChecks(text) {
   const checks = [];
   let inChecks = false;
-  for (const line of text.split("\n")) {
+  for (const line of text.split(/\r?\n/)) {
     if (line.startsWith("## ")) inChecks = line.startsWith("## Changes to check");
     if (!inChecks || !line.startsWith("- [")) continue;
     const idPart = line.match(/\(([A-Za-z0-9\-, ]+)\)\s*$/);
@@ -40,7 +40,7 @@ function checklistChecks(text) {
 function guideEntries(text) {
   const entries = [];
   let current = null;
-  for (const line of text.split("\n")) {
+  for (const line of text.split(/\r?\n/)) {
     const head = line.match(/^<h3[^>]*>(.+?)\. (.+)<\/h3>$/);
     if (head) {
       current = { ids: head[1] === "(no id)" ? [] : head[1].split(",").map((id) => id.trim()), noId: head[1] === "(no id)", code: "" };
