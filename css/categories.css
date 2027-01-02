@@ -63,6 +63,9 @@
 
 .item.has-thumb.active {
   border-color: #0d6efd;
+  /* Wider frame (worklist item 277, Barry 1 January 2027): a 4 px outline drawn over the card's own edge, so the card keeps its size. */
+  outline: 4px solid #0d6efd;
+  outline-offset: -4px;
 } /* end .item.has-thumb.active */
 
 .cat-thumb {
