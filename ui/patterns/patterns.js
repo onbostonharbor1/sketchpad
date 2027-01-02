@@ -28,7 +28,8 @@ import {
   setCurrentIndex
 }                                  from "/ui/patterns/patternsState.js";
 import { setPatternsSubtabs, addPatternSubtab, showCategoryList } from "/ui/patterns/patternsNav.js";
-import { showSelectedPattern }     from "/ui/patterns/patternsDisplay.js";
+import { showSelectedPattern, patternKey } from "/ui/patterns/patternsDisplay.js";
+import { reportError } from "/ui/errorReport.js";
 import { wirePatternsCommandsButton } from "/ui/patterns/patternsCommands.js";
 import { uiState } from "/ui/uiState.js";
 
@@ -101,6 +102,7 @@ export async function initPatternsTab(restored) {
   };
 
   await showCategoryList();
+  await consumeLaunchIfForPatterns();
 
   if (!initPatternsTab._registered) {
     manifest.register("patterns", () => restorePatternsTab());
@@ -108,6 +110,44 @@ export async function initPatternsTab(restored) {
   }
 
 } // end initPatternsTab
+
+
+/* ============================================================
+   consumeLaunchIfForPatterns()
+   ============================================================ */
+/* consumeLaunchIfForPatterns: if Home's Recent asked for a pattern (uiState.launch, sourceType "pattern"), clears
+   the request and shows the pattern; true when it did. The request holds the pattern's lasting id (patternKey); a
+   pattern no longer in its category is reported. (Worklist item 276.) */
+async function consumeLaunchIfForPatterns() {
+
+  const launch = uiState.launch;
+  if (!launch.pending || launch.targetTab !== "patterns") return false;
+
+  const key = launch.itemKey;
+  launch.pending     = false;
+  launch.sourceTab   = null;
+  launch.targetTab   = null;
+  launch.sourceType  = null;
+  launch.itemKey     = null;
+
+  const cache = manifest.getCategoryMap("patterns") || {};
+  for (const category of Object.keys(cache)) {
+    const index = cache[category].findIndex((entry) => patternKey(category, entry.filename) === key);
+    if (index < 0) continue;
+    setCurrentCategory(category);
+    setCurrentIndex(index);
+    uiState.patterns.activeCategory = category;
+    uiState.patterns.activeItem     = index;
+    uiState.patterns.saved = { view: "pattern", activeCategory: category, activeItem: index };
+    addPatternSubtab(category);
+    await showSelectedPattern(category, index);
+    return true;
+  }
+
+  reportError("Opening a pattern from Home's Recent", new Error("the pattern is no longer in Patterns: " + key));
+  return false;
+
+} // end consumeLaunchIfForPatterns
 
 
 /* ============================================================
@@ -123,6 +163,8 @@ export async function restorePatternsTab() {
   wirePatternsCommandsButton();
   await ensurePatternsManifestLoaded();
   setPatternsSubtabs();
+
+  if (await consumeLaunchIfForPatterns()) return;
 
   if (saved.view === "pattern") {
     const cat   = saved.activeCategory;

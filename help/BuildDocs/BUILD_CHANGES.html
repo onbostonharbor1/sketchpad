@@ -9,6 +9,10 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>1 January 2027 · v1.1 · Build 675</h2>
+<ul>
+<li>Home's Recent list now holds the items you opened most recently in any tab (Draw objects, saved figures, Gallery scripts, Patterns and Home's own items), newest first. A click on a card opens the item in its own tab. New: <code>ui/recentAll.js</code>, <code>ui/home/homeRecent.js</code>; Gallery and Patterns read a launch request (<code>uiState.launch.itemKey</code>). Gallery pictures, Ideabook and Utilities are not in the list. (Worklist item 276.)</li>
+</ul>
 <h2>1 January 2027 · v1.1 · Build 674</h2>
 <ul>
 <li>The Recent list of the Gallery scripts page always has the last script run first (worklist item 275). Recent was only updated by a click on a card, so a script reached with Next or Prev never reached the list. Now <code>showGalleryResultsScripts</code>, which every way of showing a script goes through (a card, a Recent card, Next, Prev), notes the script with the new <code>noteRecentId</code> (<code>ui/categories.js</code>, <code>ui/gallery/galleryResults.js</code>, <code>ui/gallery/galleryNav.js</code>, <code>tests/stages/build674.mjs</code>). The script's Recent id is now made in one place, <code>galleryScriptKey</code>.</li>

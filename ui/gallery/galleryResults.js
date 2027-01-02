@@ -46,6 +46,8 @@ import { getGalleryCache }        from "/ui/gallery/gallery.js";
 import { setGalleryCaption }   from "./galleryCommands.js";
 import { nodeListIdeabookScripts } from "/ui/nodeLayer.js";
 import { noteRecentId } from "/ui/categories.js";
+import { noteOpened } from "/ui/recentAll.js";
+import { galleryThumb } from "/ui/thumbnailSettings.js";
 
 
 import { showElement } from "/ui/visibility.js";
@@ -157,6 +159,8 @@ export async function showGalleryResultsScripts(category, index) {
   // Worklist item 275: every way of showing a script (a card, a Recent card, Next, Prev) comes through here,
   // so the script just run is first in Recent whichever way it was opened.
   noteRecentId(RECENT_SCRIPTS, galleryScriptKey(category, list[idx]));
+  // and first in Home's Recent, which shows what was opened in any tab (worklist item 276).
+  noteOpened("gallery", galleryScriptKey(category, list[idx]), list[idx].title || list[idx].filename, galleryThumb(DOMAIN_SCRIPTS, category, list[idx].filename));
 
   await showGalleryScript(category, list[idx]);
   setGalleryCaption(DOMAIN_SCRIPTS, category);

@@ -232,6 +232,7 @@ function consumeLaunchIfForFigures() {
   launch.targetTab   = null;
   launch.sourceType  = null;
   launch.figurePath  = null;
+  launch.itemKey     = null;
   launch.registryKey = null;
   launch.objectParams = null;
 

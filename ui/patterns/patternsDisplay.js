@@ -14,6 +14,7 @@
        state (activeCategory, activeItem, saved).
 
    Exports:
+     patternKey(category, filename)
      showSelectedPattern(category, index)
      renderPatternThumbGrid(category)
      onPrev()
@@ -28,6 +29,8 @@ import { getCurrentCategory, getCurrentIndex,
 import { setPatternsCaption }                from "./patternsCommands.js";
 import { addPatternSubtab }                     from "./patternsNav.js";
 import { uiState } from "/ui/uiState.js";
+import { noteOpened } from "/ui/recentAll.js";
+import { patternsThumb } from "/ui/thumbnailSettings.js";
 
 
 /* ============================================================
@@ -72,6 +75,12 @@ export function renderPatternThumbGrid(category) {
 /* ============================================================
    showSelectedPattern(category, index)
    ============================================================ */
+/* patternKey: a pattern's lasting id for Home's Recent: its category and file name. */
+export function patternKey(category, filename) {
+  return JSON.stringify([category, filename]);
+} // end patternKey
+
+
 /* showSelectedPattern: runs one pattern of a category on the canvas and sets the caption. */
 export async function showSelectedPattern(category, index) {
 
@@ -111,6 +120,7 @@ export async function showSelectedPattern(category, index) {
   }
 
   const filename   = item.filename;
+  noteOpened("patterns", patternKey(category, filename), item.title || filename, patternsThumb(category, filename));   // first in Home's Recent (worklist item 276)
   const scriptPath = `/patterns/${category}/${filename}.js`;
   const helpKey    = `${category}/${filename}`;
 

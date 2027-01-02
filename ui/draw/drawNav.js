@@ -54,6 +54,8 @@ import { showNotice } from "/ui/notice.js";   // messages in place of pop-up box
 import { uiState } from "/ui/uiState.js";
 import { reportError } from "/ui/errorReport.js";
 import { debugLog } from "/ui/debugLog.js";
+import { noteOpened } from "/ui/recentAll.js";
+import { drawThumb } from "/ui/thumbnailSettings.js";
 
 
 /* ============================================================
@@ -96,6 +98,14 @@ export function setDrawSubtabs() {
   });
 
 } // end setDrawSubtabs
+
+
+/* noteDrawOpened: puts an object just opened from the list first in Home's Recent (worklist item 276). The registry
+   object is found by its key, the one the list and Home use. */
+function noteDrawOpened(registryObject, name) {
+  const key = Object.keys(window.drawRegistry || {}).find((k) => window.drawRegistry[k] === registryObject);
+  if (key) noteOpened("draw", "draw:" + key, name, drawThumb(key));
+} // end noteDrawOpened
 
 
 /* ============================================================
@@ -156,6 +166,7 @@ export function addDrawSubtab(item) {
     const fresh = isRegistryEntry(item.entry);
     const entry = fresh ? makeDrawInstance(item.entry) : item.entry;
     if (fresh) applyObjectDefaults(entry.params);   // Settings > New objects (S11)
+    if (fresh) noteDrawOpened(item.entry, item.name);
     entry.init();
 
     if (entry.interactive && entry.params.points) {

@@ -238,6 +238,7 @@ async function runSetUI(tab, progress) {
   uiState.launch.sourceType  = null;
   uiState.launch.registryKey = null;
   uiState.launch.figurePath  = null;
+  uiState.launch.itemKey     = null;
 } // end runSetUI
 
 /* --- Tab Handling Logic --- */

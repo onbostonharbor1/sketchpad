@@ -635,17 +635,18 @@
 <ul>
 <li><code>renderCategories</code> (line 69): noteRecentId(recentList, id)   -- an item opened without a click on its card goes first in Recent (item 275) Render an array of category frames into the spec...</li>
 <li><code>buildCard</code> (line 242): one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</li>
-<li><code>renderRecent</code> (line 269): the Recent heading and the cards of the items, in the left column (area is #recent).</li>
-<li><code>itemId</code> (line 282): an item's lasting id, for Recent: its badge key (its file), else its category and name.</li>
-<li><code>readRecent</code> (line 288): the ids kept for a list, newest first; none when nothing is kept or storage is off.</li>
-<li><code>noteRecent</code> (line 300): puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</li>
-<li><code>noteRecentId</code> (line 314): puts an item first in a list's Recent, for an item opened without a click on its card (worklist item 275: Next and Prev in Gallery scripts).</li>
-<li><code>buildCategoryDescriptor</code> (line 357): Helper function to build a category descriptor array from a grouped data structure.</li>
-<li><code>setActiveItem</code> (line 383): Marks the clicked item as active within the rendered frame.</li>
-<li><code>buildCategoryFrameElement</code> (line 415): &lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</li>
-<li><code>buildCategoryItemElement</code> (line 447): &lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</li>
-<li><code>clearCategoryFrame</code> (line 516): Utility: clear a category region entirely.</li>
-<li><code>buildCategoryFrame</code> (line 531): Utility: create outer #categories wrapper manually.</li>
+<li><code>renderRecentCards</code> (line 270): shows a Recent list that the caller made, in #recent, for a page that keeps its own kind of Recent (Home's, worklist item 276: the items opened in any tab).</li>
+<li><code>renderRecent</code> (line 283): the Recent heading and the cards of the items, in the left column (area is #recent).</li>
+<li><code>itemId</code> (line 296): an item's lasting id, for Recent: its badge key (its file), else its category and name.</li>
+<li><code>readRecent</code> (line 302): the ids kept for a list, newest first; none when nothing is kept or storage is off.</li>
+<li><code>noteRecent</code> (line 314): puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</li>
+<li><code>noteRecentId</code> (line 328): puts an item first in a list's Recent, for an item opened without a click on its card (worklist item 275: Next and Prev in Gallery scripts).</li>
+<li><code>buildCategoryDescriptor</code> (line 371): Helper function to build a category descriptor array from a grouped data structure.</li>
+<li><code>setActiveItem</code> (line 397): Marks the clicked item as active within the rendered frame.</li>
+<li><code>buildCategoryFrameElement</code> (line 429): &lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</li>
+<li><code>buildCategoryItemElement</code> (line 461): &lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</li>
+<li><code>clearCategoryFrame</code> (line 530): Utility: clear a category region entirely.</li>
+<li><code>buildCategoryFrame</code> (line 545): Utility: create outer #categories wrapper manually.</li>
 </ul>
 <h2>ui/commandMatch.js</h2>
 <ul>
@@ -846,16 +847,17 @@
 </ul>
 <h2>ui/draw/drawNav.js</h2>
 <ul>
-<li><code>setDrawSubtabs</code> (line 69): builds the Draw subtab bar: Categories, Experiment, then a subtab for each open object.</li>
-<li><code>addDrawSubtab</code> (line 105): opens an object in its own subtab (or switches to it if already open) and draws it.</li>
-<li><code>deleteTab</code> (line 185): closes an object's subtab and shows its neighbour.</li>
-<li><code>switchTab</code> (line 207): makes a subtab the active one and draws what it holds.</li>
-<li><code>markTabDirty</code> (line 246): marks a subtab as changed since it was opened (a mark on its label).</li>
-<li><code>markTabClean</code> (line 266): clears a subtab's changed mark.</li>
-<li><code>validateOpenSecondaryTabs</code> (line 284): closes any open saved-settings subtab whose file has gone (archived or deleted).</li>
-<li><code>updateSecondariesDiscovery</code> (line 331): asks the service which objects have saved settings, so their category entries can say so.</li>
-<li><code>showSecondaryOffcanvas</code> (line 347): the side panel listing an object's saved settings; choosing one opens it.</li>
-<li><code>loadSecondaryObjectInTab</code> (line 384): reads one saved setting and opens it in a subtab as a copy of its object with those settings.</li>
+<li><code>setDrawSubtabs</code> (line 71): builds the Draw subtab bar: Categories, Experiment, then a subtab for each open object.</li>
+<li><code>noteDrawOpened</code> (line 105): puts an object just opened from the list first in Home's Recent (worklist item 276).</li>
+<li><code>addDrawSubtab</code> (line 115): opens an object in its own subtab (or switches to it if already open) and draws it.</li>
+<li><code>deleteTab</code> (line 196): closes an object's subtab and shows its neighbour.</li>
+<li><code>switchTab</code> (line 218): makes a subtab the active one and draws what it holds.</li>
+<li><code>markTabDirty</code> (line 257): marks a subtab as changed since it was opened (a mark on its label).</li>
+<li><code>markTabClean</code> (line 277): clears a subtab's changed mark.</li>
+<li><code>validateOpenSecondaryTabs</code> (line 295): closes any open saved-settings subtab whose file has gone (archived or deleted).</li>
+<li><code>updateSecondariesDiscovery</code> (line 342): asks the service which objects have saved settings, so their category entries can say so.</li>
+<li><code>showSecondaryOffcanvas</code> (line 358): the side panel listing an object's saved settings; choosing one opens it.</li>
+<li><code>loadSecondaryObjectInTab</code> (line 395): reads one saved setting and opens it in a subtab as a copy of its object with those settings.</li>
 </ul>
 <h2>ui/draw/drawNotes.js</h2>
 <ul>
@@ -1493,10 +1495,10 @@
 <li><code>initFiguresTab</code> (line 140): Called every time the Figures tab is shown.</li>
 <li><code>buildEditorRegions</code> (line 202): the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).</li>
 <li><code>consumeLaunchIfForFigures</code> (line 217): If Home launched this tab for a saved figure, clears the launch request and opens the figure.</li>
-<li><code>showTickBox</code> (line 295): one labelled tick box of the Show group.</li>
-<li><code>setFiguresAction</code> (line 308): builds the tool row, the Show group and Create Figure under the Commands button.</li>
-<li><code>setFiguresText</code> (line 372): The #text region holds the category list.</li>
-<li><code>setFiguresSketchpad</code> (line 380): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</li>
+<li><code>showTickBox</code> (line 296): one labelled tick box of the Show group.</li>
+<li><code>setFiguresAction</code> (line 309): builds the tool row, the Show group and Create Figure under the Commands button.</li>
+<li><code>setFiguresText</code> (line 373): The #text region holds the category list.</li>
+<li><code>setFiguresSketchpad</code> (line 381): Moves the one shared drawing canvas (window.drawCanvas, used by every tab) into this tab's #sketchpad region, unless it is already there.</li>
 </ul>
 <h2>ui/figures/figuresCommands.js</h2>
 <ul>
@@ -1535,22 +1537,22 @@
 </ul>
 <h2>ui/figures/figuresSave.js</h2>
 <ul>
-<li><code>saveFigureTab</code> (line 78): Save.</li>
-<li><code>libraryOf</code> (line 93): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".</li>
-<li><code>saveFigureTo</code> (line 101): one save into a library, asking before a file of that name is replaced.</li>
-<li><code>saveFigureAs</code> (line 112): Asks for a category and a name (the Save As dialog), then saves.</li>
-<li><code>templateCategories</code> (line 136): the template catalog's categories (folders), for the Save As list.</li>
-<li><code>storeRectanglePairs</code> (line 156): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.</li>
-<li><code>openEditorOf</code> (line 166): the id of an editor, other than exceptTabId, that has the file root/category/name open, or null.</li>
-<li><code>sendSave</code> (line 179): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.</li>
-<li><code>writeFigureThumbnail</code> (line 270): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.</li>
-<li><code>openSavedFigure</code> (line 308): Opens a saved figure for editing.</li>
-<li><code>openSavedFigureNow</code> (line 327): Reads the file, makes a new figure subtab for it and rebuilds the live objects.</li>
-<li><code>ensureFigureThumbnail</code> (line 404): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...</li>
-<li><code>isSavedFigure</code> (line 421): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).</li>
-<li><code>copyFigureTab</code> (line 433): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...</li>
-<li><code>resetFigureTab</code> (line 469): Throws away the changes since the last save: reads the saved file again and replaces the figure the way Open does (item 128): the file is prepared (prepareFi...</li>
-<li><code>archiveFigureTab</code> (line 526): Archives or deletes the saved file, as asked (askArchiveOrDelete): archive moves it to figures/&lt;category&gt;/archive/; either way its manifest entry and thumbna...</li>
+<li><code>saveFigureTab</code> (line 79): Save.</li>
+<li><code>libraryOf</code> (line 94): where this figure's file lives: "templates" for one opened from the template catalog (TP10), else "figures".</li>
+<li><code>saveFigureTo</code> (line 102): one save into a library, asking before a file of that name is replaced.</li>
+<li><code>saveFigureAs</code> (line 113): Asks for a category and a name (the Save As dialog), then saves.</li>
+<li><code>templateCategories</code> (line 137): the template catalog's categories (folders), for the Save As list.</li>
+<li><code>storeRectanglePairs</code> (line 157): R1 (17 December): a saved rectangle keeps only its two opposite corners (a, b) and its rotation; its four corners are rebuilt on opening.</li>
+<li><code>openEditorOf</code> (line 167): the id of an editor, other than exceptTabId, that has the file root/category/name open, or null.</li>
+<li><code>sendSave</code> (line 180): writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.</li>
+<li><code>writeFigureThumbnail</code> (line 271): After a save, the picture for the category list: the figure as Show All draws it (hidden layers included), cropped and scaled to THUMB_FILE_SIZE.</li>
+<li><code>openSavedFigure</code> (line 309): Opens a saved figure for editing.</li>
+<li><code>openSavedFigureNow</code> (line 331): Reads the file, makes a new figure subtab for it and rebuilds the live objects.</li>
+<li><code>ensureFigureThumbnail</code> (line 408): A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...</li>
+<li><code>isSavedFigure</code> (line 425): True when this figure has been saved or opened from a file, so a file for it exists (until Archive moves it away).</li>
+<li><code>copyFigureTab</code> (line 437): Duplicate Figure (Figures Commands panel): opens a copy of the figure in a new, anonymous subtab, as a new figure would be: named "Untitled N" (nextUntitledN...</li>
+<li><code>resetFigureTab</code> (line 473): Throws away the changes since the last save: reads the saved file again and replaces the figure the way Open does (item 128): the file is prepared (prepareFi...</li>
+<li><code>archiveFigureTab</code> (line 530): Archives or deletes the saved file, as asked (askArchiveOrDelete): archive moves it to figures/&lt;category&gt;/archive/; either way its manifest entry and thumbna...</li>
 </ul>
 <h2>ui/figures/figuresState.js</h2>
 <ul>
@@ -1559,10 +1561,11 @@
 </ul>
 <h2>ui/gallery/gallery.js</h2>
 <ul>
-<li><code>ensureGalleryCacheLoaded</code> (line 78): reads the lists of the three Gallery areas (Ideabook, Patterns, Scripts).</li>
-<li><code>getGalleryCache</code> (line 92): the three Gallery areas' lists, each as { category: [entries] }.</li>
-<li><code>initGalleryTab</code> (line 105): starts the Gallery tab: reads the lists and builds the subtabs and the first view.</li>
-<li><code>restoreGalleryTab</code> (line 153): shows the Gallery tab again as it was left.</li>
+<li><code>ensureGalleryCacheLoaded</code> (line 80): reads the lists of the three Gallery areas (Ideabook, Patterns, Scripts).</li>
+<li><code>getGalleryCache</code> (line 94): the three Gallery areas' lists, each as { category: [entries] }.</li>
+<li><code>initGalleryTab</code> (line 107): starts the Gallery tab: reads the lists and builds the subtabs and the first view.</li>
+<li><code>consumeLaunchIfForGallery</code> (line 158): if Home's Recent asked for a script (uiState.launch, sourceType "galleryScript"), clears the request and runs the script, in the Results view; true when it did.</li>
+<li><code>restoreGalleryTab</code> (line 191): shows the Gallery tab again as it was left.</li>
 </ul>
 <h2>ui/gallery/galleryActions.js</h2>
 <ul>
@@ -1589,18 +1592,18 @@
 </ul>
 <h2>ui/gallery/galleryResults.js</h2>
 <ul>
-<li><code>showGalleryResultsImages</code> (line 64): shows one picture of a category, from startIndex, with Prev and Next.</li>
-<li><code>galleryScriptKey</code> (line 121): a script's lasting id, the badge key of its card; Recent keeps the scripts by it.</li>
-<li><code>showGalleryResultsScripts</code> (line 130): runs one script of a category on the canvas, with Prev and Next.</li>
-<li><code>showPrevGalleryItem</code> (line 171): shows the item before the current one (the first wraps to the last).</li>
-<li><code>showNextGalleryItem</code> (line 202): shows the item after the current one (the last wraps to the first).</li>
-<li><code>showGalleryImage</code> (line 232): puts one picture in #text.</li>
-<li><code>showGalleryScript</code> (line 260): loads and runs one gallery script, with its controls.</li>
-<li><code>ideabookScriptName</code> (line 316): The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</li>
-<li><code>ideabookScriptPath</code> (line 321): The app path of an image's hint script (it may not exist).</li>
-<li><code>ideabookHasScript</code> (line 329): True if the image has a hint script.</li>
-<li><code>toggleIdeabookScript</code> (line 345): Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.</li>
-<li><code>normalizeGalleryEntryPath</code> (line 401): an entry's file as a path from the project root.</li>
+<li><code>showGalleryResultsImages</code> (line 66): shows one picture of a category, from startIndex, with Prev and Next.</li>
+<li><code>galleryScriptKey</code> (line 123): a script's lasting id, the badge key of its card; Recent keeps the scripts by it.</li>
+<li><code>showGalleryResultsScripts</code> (line 132): runs one script of a category on the canvas, with Prev and Next.</li>
+<li><code>showPrevGalleryItem</code> (line 175): shows the item before the current one (the first wraps to the last).</li>
+<li><code>showNextGalleryItem</code> (line 206): shows the item after the current one (the last wraps to the first).</li>
+<li><code>showGalleryImage</code> (line 236): puts one picture in #text.</li>
+<li><code>showGalleryScript</code> (line 264): loads and runs one gallery script, with its controls.</li>
+<li><code>ideabookScriptName</code> (line 320): The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</li>
+<li><code>ideabookScriptPath</code> (line 325): The app path of an image's hint script (it may not exist).</li>
+<li><code>ideabookHasScript</code> (line 333): True if the image has a hint script.</li>
+<li><code>toggleIdeabookScript</code> (line 349): Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.</li>
+<li><code>normalizeGalleryEntryPath</code> (line 405): an entry's file as a path from the project root.</li>
 </ul>
 <h2>ui/gallery/galleryState.js</h2>
 <ul>
@@ -1695,16 +1698,17 @@
 </ul>
 <h2>ui/home/homeNav.js</h2>
 <ul>
-<li><code>buildHomeAdapter</code> (line 66): the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.</li>
-<li><code>setHomeSubtabs</code> (line 123): builds Home's subtab bar.</li>
-<li><code>activateHomeSubtabButton</code> (line 135): marks the subtab for a view as active.</li>
-<li><code>switchHomeView</code> (line 146): shows one of Home's views (Categories, Scrapbook, Results, Checklist, Notes) and remembers it.</li>
-<li><code>renderHomeCategoriesIfReady</code> (line 222): shows the Home categories if the list has been read, otherwise says it is loading.</li>
-<li><code>renderHomeCategories</code> (line 242): the Home categories view: a frame per status.</li>
-<li><code>renderHomeScrapbook</code> (line 250): the Home &gt; Scrapbook view: a frame per status, of the items ticked Scrapbook.</li>
-<li><code>withErrorsFrame</code> (line 262): the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December).</li>
-<li><code>buildHomeCategoryDescriptor</code> (line 283): the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.</li>
-<li><code>launchTabViaSetUI</code> (line 367): switches to another main tab (used to open an item there).</li>
+<li><code>buildHomeAdapter</code> (line 68): the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.</li>
+<li><code>setHomeSubtabs</code> (line 125): builds Home's subtab bar.</li>
+<li><code>activateHomeSubtabButton</code> (line 137): marks the subtab for a view as active.</li>
+<li><code>switchHomeView</code> (line 148): shows one of Home's views (Categories, Scrapbook, Results, Checklist, Notes) and remembers it.</li>
+<li><code>renderHomeCategoriesIfReady</code> (line 224): shows the Home categories if the list has been read, otherwise says it is loading.</li>
+<li><code>renderHomeCategories</code> (line 244): the Home categories view: a frame per status.</li>
+<li><code>renderHomeScrapbook</code> (line 253): the Home &gt; Scrapbook view: a frame per status, of the items ticked Scrapbook.</li>
+<li><code>showHomeRecent</code> (line 262): Home's Recent: the items last opened in any tab (worklist item 276, 1 January 2027; before that it held only Home's own items).</li>
+<li><code>withErrorsFrame</code> (line 273): the status groups plus, while any item has an open error, a group "Errors" listing those items (S6, 8 December).</li>
+<li><code>buildHomeCategoryDescriptor</code> (line 294): the frames for the categories view: one per status, A to Z, each item with its picture or name and what a click opens.</li>
+<li><code>launchTabViaSetUI</code> (line 379): switches to another main tab (used to open an item there).</li>
 </ul>
 <h2>ui/home/homeNotes.js</h2>
 <ul>
@@ -1722,6 +1726,11 @@
 <li><code>askSure</code> (line 155): shows the sure-answer in the tab, in place of the note's own buttons: Archive, Delete or Cancel.</li>
 <li><code>renderContents</code> (line 168): the contents list; a click chooses a note.</li>
 <li><code>renderHomeNotes</code> (line 185): the contents list, the new-note box, the buttons for the chosen note, and the note as it stands.</li>
+</ul>
+<h2>ui/home/homeRecent.js</h2>
+<ul>
+<li><code>homeRecentItems</code> (line 25): the category items (name, thumb, onClick) for the entries kept, newest first.</li>
+<li><code>launchFromRecent</code> (line 54): asks the entry's tab to open the item, through the launch request that tab's init reads.</li>
 </ul>
 <h2>ui/home/homeResults.js</h2>
 <ul>
@@ -1889,10 +1898,11 @@
 </ul>
 <h2>ui/patterns/patterns.js</h2>
 <ul>
-<li><code>ensurePatternsManifestLoaded</code> (line 64): reads the Patterns lists.</li>
-<li><code>initPatternsTab</code> (line 73): starts the Patterns tab: reads the lists and builds the subtabs and the categories view.</li>
-<li><code>restorePatternsTab</code> (line 117): shows the Patterns tab again as it was left.</li>
-<li><code>rehydratePatternsState</code> (line 160): brings back the Patterns state kept in the browser session, if any.</li>
+<li><code>ensurePatternsManifestLoaded</code> (line 65): reads the Patterns lists.</li>
+<li><code>initPatternsTab</code> (line 74): starts the Patterns tab: reads the lists and builds the subtabs and the categories view.</li>
+<li><code>consumeLaunchIfForPatterns</code> (line 121): if Home's Recent asked for a pattern (uiState.launch, sourceType "pattern"), clears the request and shows the pattern; true when it did.</li>
+<li><code>restorePatternsTab</code> (line 157): shows the Patterns tab again as it was left.</li>
+<li><code>rehydratePatternsState</code> (line 202): brings back the Patterns state kept in the browser session, if any.</li>
 </ul>
 <h2>ui/patterns/patternsActions.js</h2>
 <ul>
@@ -1907,10 +1917,11 @@
 </ul>
 <h2>ui/patterns/patternsDisplay.js</h2>
 <ul>
-<li><code>renderPatternThumbGrid</code> (line 37): the pictures of one Patterns category.</li>
-<li><code>showSelectedPattern</code> (line 76): runs one pattern of a category on the canvas and sets the caption.</li>
-<li><code>onPrev</code> (line 142): shows the pattern before the current one (the first wraps to the last).</li>
-<li><code>onNext</code> (line 170): shows the pattern after the current one (the last wraps to the first).</li>
+<li><code>renderPatternThumbGrid</code> (line 40): the pictures of one Patterns category.</li>
+<li><code>patternKey</code> (line 79): a pattern's lasting id for Home's Recent: its category and file name.</li>
+<li><code>showSelectedPattern</code> (line 85): runs one pattern of a category on the canvas and sets the caption.</li>
+<li><code>onPrev</code> (line 152): shows the pattern before the current one (the first wraps to the last).</li>
+<li><code>onNext</code> (line 180): shows the pattern after the current one (the last wraps to the first).</li>
 </ul>
 <h2>ui/patterns/patternsNav.js</h2>
 <ul>
@@ -1938,6 +1949,11 @@
 <li><code>syncSystemStateAfterRebuild</code> (line 17): Global Sync: Wipes the manifest cache and sets needsUpdate for all tabs.</li>
 <li><code>rebuildAllManifests</code> (line 45): The complete rebuild (Barry's rule): after anything changes a manifest -- Edit Manifest, Archive, saving a figure, Create Pattern, Create Gallery PNG -- the ...</li>
 <li><code>formatRebuildReportShared</code> (line 60): a rebuild's report as text for the panel: problems first, then what was added.</li>
+</ul>
+<h2>ui/recentAll.js</h2>
+<ul>
+<li><code>readOpened</code> (line 25): the entries kept, newest first; none when nothing is kept or storage is off.</li>
+<li><code>noteOpened</code> (line 37): puts an opened item first in the list, keeping COUNT.</li>
 </ul>
 <h2>ui/registryCheck.js</h2>
 <ul>
@@ -2023,11 +2039,11 @@
 <li><code>setUI</code> (line 177): switches tab; a newer click replaces one still waiting, and switches run one at a time.</li>
 <li><code>activateWithReport</code> (line 193): switches to a tab through runSetUI, timed; a failure is reported with the stage that was running and thrown on.</li>
 <li><code>runSetUI</code> (line 207): the work of one tab switch, noting each stage so a failure can say where it stopped.</li>
-<li><code>handleTabChange</code> (line 244): --- Tab Handling Logic ---</li>
-<li><code>rememberView</code> (line 259): on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</li>
-<li><code>savedView</code> (line 269): { tab, subtab } kept by rememberView, or null when there is none or it names no tab.</li>
-<li><code>showSubtab</code> (line 278): clicks the button of the saved subtab (found by its label) if the page has one.</li>
-<li><code>onDomContentLoaded</code> (line 287): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</li>
+<li><code>handleTabChange</code> (line 245): --- Tab Handling Logic ---</li>
+<li><code>rememberView</code> (line 260): on leaving the page (a refresh included), keeps the tab and subtab in sessionStorage.</li>
+<li><code>savedView</code> (line 270): { tab, subtab } kept by rememberView, or null when there is none or it names no tab.</li>
+<li><code>showSubtab</code> (line 279): clicks the button of the saved subtab (found by its label) if the page has one.</li>
+<li><code>onDomContentLoaded</code> (line 288): start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</li>
 </ul>
 <h2>ui/settings.js</h2>
 <ul>

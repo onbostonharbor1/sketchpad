@@ -264,6 +264,20 @@ function buildCard(itemDesc, showPictures, openItem) {
 } // end buildCard
 
 
+/* renderRecentCards: shows a Recent list that the caller made, in #recent, for a page that keeps its own kind of
+   Recent (Home's, worklist item 276: the items opened in any tab). items are category items (name, thumb,
+   onClick); a click marks the card and does its onClick. Call it after renderCategories, which empties #recent. */
+export function renderRecentCards(items) {
+  const area = document.getElementById("recent");
+  if (!area || !items.length) return;
+  const showPictures = !!uiState.thumbnails.on;
+  renderRecent(area, items, showPictures, (itemDesc) => {
+    setActiveItem("text", itemDesc.name);
+    itemDesc.onClick();
+  });
+} // end renderRecentCards
+
+
 /* renderRecent: the Recent heading and the cards of the items, in the left column (area is #recent).
    No frame and no count: a plain heading, then the pictures (or the names). */
 function renderRecent(area, recentItems, showPictures, openItem) {

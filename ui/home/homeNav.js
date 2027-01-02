@@ -28,7 +28,9 @@
    ============================================================ */
 
 import { openErrorItems, refreshBadges } from "/ui/openErrors.js";
-import { renderCategories }              from "/ui/categories.js";
+import { renderCategories, renderRecentCards } from "/ui/categories.js";
+import { readOpened, noteOpened }        from "/ui/recentAll.js";
+import { homeRecentItems }               from "./homeRecent.js";
 import { drawThumb, thumbFromEntryPath } from "/ui/thumbnailSettings.js";
 import { buildSubtabBar, activateSubtab } from "/ui/resultsViewController.js";
 import { getHomeManifestGrouped } from "./homeState.js";
@@ -241,7 +243,8 @@ export function renderHomeCategoriesIfReady() {
 /* renderHomeCategories: the Home categories view: a frame per status. */
 export function renderHomeCategories(grouped) {
   const frames = buildHomeCategoryDescriptor(withErrorsFrame(grouped, false), HOME_VIEW_CATEGORIES);
-  renderCategories("text", frames, "home");     // Recent for Home too (26 December): its own list name
+  renderCategories("text", frames);
+  showHomeRecent(frames);
 } // end renderHomeCategories
 
 
@@ -249,8 +252,16 @@ export function renderHomeCategories(grouped) {
    it adds an Errors frame while one of its items has an open error. */
 export function renderHomeScrapbook(grouped) {
   const frames = buildHomeCategoryDescriptor(withErrorsFrame(grouped, true), HOME_VIEW_SCRAPBOOK);
-  renderCategories("text", frames, "home");
+  renderCategories("text", frames);
+  showHomeRecent(frames);
 } // end renderHomeScrapbook
+
+
+/* showHomeRecent: Home's Recent: the items last opened in any tab (worklist item 276, 1 January 2027; before that it
+   held only Home's own items). Each card opens its item in its own tab. */
+function showHomeRecent(frames) {
+  renderRecentCards(homeRecentItems(readOpened(), frames, launchTabViaSetUI));
+} // end showHomeRecent
 
 
 /* withErrorsFrame: the status groups plus, while any item has an open error,
@@ -341,6 +352,7 @@ function buildHomeCategoryDescriptor(grouped, viewKey) {
             }
 
             /* Normal Home Results path */
+            noteOpened("home", badgeKeyOf(entry), name, entry.sourceType === "drawRegistry" ? "" : thumbFromEntryPath(entry.path));
             saved.view         = HOME_VIEW_RESULTS;
             saved.activeStatus = status;
             saved.activeEntry  = entry;

@@ -25,6 +25,7 @@ export const uiState = window.uiState ?? {
     sourceType: null,      // string, e.g. "drawRegistry"
     registryKey: null,     // string, e.g. "linkedCircles"
     figurePath: null,      // string, e.g. "/figures/Boxes/Demo.json" (sourceType "figure")
+    itemKey: null,         // string, an item's lasting id in its tab (sourceType "galleryScript" or "pattern"; Home's Recent, item 276)
     objectParams: null     // object, the Draw object's params for sourceType "object" (13 December: Draw break apart)
   }, // end launch
 

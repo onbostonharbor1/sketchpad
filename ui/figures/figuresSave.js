@@ -47,6 +47,7 @@
    ============================================================ */
 
 import { debugLog } from "/ui/debugLog.js";
+import { noteOpened } from "/ui/recentAll.js";
 import { uiState }                   from "/ui/uiState.js";
 import { nodeDispatch }              from "/ui/nodeLayer.js";
 import { getFiguresRegistry }        from "./figuresState.js";
@@ -311,6 +312,9 @@ export function openSavedFigure(category, fileName, root = "figures", host = "fi
   const key     = [host, root, category, fileName].join("|");
   if (pending[key]) return pending[key];
 
+  if (root === "figures" && host === "figures") {      // an ordinary saved figure: first in Home's Recent (worklist item 276)
+    noteOpened("figures", "file:/figures/" + category + "/" + fileName, fileName.replace(/\.json$/i, ""), figureThumb(category, fileName.replace(/\.json$/i, "")));
+  }
   const job = openSavedFigureNow(category, fileName, root, host).finally(() => { delete pending[key]; });
   pending[key] = job;
   return job;

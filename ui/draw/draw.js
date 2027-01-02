@@ -210,5 +210,6 @@ function clearLaunch() {
   uiState.launch.sourceType  = null;
   uiState.launch.registryKey = null;
   uiState.launch.figurePath  = null;
+  uiState.launch.itemKey     = null;
 
 } // end clearLaunch

@@ -34,8 +34,10 @@ import {
 }                                from "/ui/gallery/galleryNav.js";
 import {
   showGalleryResultsImages,
-  showGalleryResultsScripts
+  showGalleryResultsScripts,
+  galleryScriptKey
 }                                from "/ui/gallery/galleryResults.js";
+import { reportError } from "/ui/errorReport.js";
 import { wireGalleryCommandsButton } from "/ui/gallery/galleryCommands.js";
 import { uiState } from "/ui/uiState.js";
 
@@ -135,6 +137,7 @@ export async function initGalleryTab(restored) {
   await showIdeabookCategories();
   activateGallerySubtab(SUBTAB_IDEABOOK);
   clearGalleryCaption();
+  await consumeLaunchIfForGallery();
 
   if (!initGalleryTab._registered) {
     manifest.register("gallery/Ideabook", () => restoreGalleryTab());
@@ -144,6 +147,41 @@ export async function initGalleryTab(restored) {
   }
 
 } // end initGalleryTab
+
+
+/* ============================================================
+   consumeLaunchIfForGallery()
+   ============================================================ */
+/* consumeLaunchIfForGallery: if Home's Recent asked for a script (uiState.launch, sourceType "galleryScript"),
+   clears the request and runs the script, in the Results view; true when it did. The request holds the script's
+   lasting id (galleryScriptKey); a script no longer in its category is reported. (Worklist item 276.) */
+async function consumeLaunchIfForGallery() {
+
+  const launch = uiState.launch;
+  if (!launch.pending || launch.targetTab !== "gallery") return false;
+
+  const key = launch.itemKey;
+  launch.pending     = false;
+  launch.sourceTab   = null;
+  launch.targetTab   = null;
+  launch.sourceType  = null;
+  launch.itemKey     = null;
+
+  const scripts = getGalleryCache()[DOMAIN_SCRIPTS] || {};
+  for (const category of Object.keys(scripts)) {
+    const index = scripts[category].findIndex((entry) => galleryScriptKey(category, entry) === key);
+    if (index < 0) continue;
+    ensureResultsSubtab(DOMAIN_SCRIPTS);
+    activateGallerySubtab(SUBTAB_RESULTS);
+    uiState.gallery.activeSubtab = "results";
+    await showGalleryResultsScripts(category, index);
+    return true;
+  }
+
+  reportError("Opening a script from Home's Recent", new Error("the script is no longer in the Gallery: " + key));
+  return false;
+
+} // end consumeLaunchIfForGallery
 
 
 /* ============================================================
@@ -158,6 +196,8 @@ export async function restoreGalleryTab() {
   buildGallerySubtabs();
   setCommandsButtonLabel(GALLERY_COMMAND);
   wireGalleryCommandsButton();
+
+  if (await consumeLaunchIfForGallery()) return;
 
   const saved = uiState.gallery.saved;
 
