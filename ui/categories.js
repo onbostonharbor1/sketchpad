@@ -54,6 +54,7 @@ const CARD_ROWS = () => setting("cardRows");  // Utilities > Settings (S11); def
 
 /* ============================================================
    renderCategories(targetId, descriptor, recentList)
+   noteRecentId(recentList, id)   -- an item opened without a click on its card goes first in Recent (item 275)
    ------------------------------------------------------------
    Render an array of category frames into the specified target
    container.
@@ -294,16 +295,25 @@ function readRecent(recentKey) {
 } // end readRecent
 
 
-/* noteRecent: puts an opened item first in its list's Recent ids, keeping RECENT_COUNT. */
+/* noteRecent: puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.
+   itemById is the page's items by id; null when the category page is not showing (Next and Prev), so the older ids stay as they are. */
 function noteRecent(recentKey, id, itemById) {
   if (!id) return;
-  const others = readRecent(recentKey).filter(other => other !== id && itemById.has(other));
+  const others = readRecent(recentKey).filter(other => other !== id && (!itemById || itemById.has(other)));
   try {
     localStorage.setItem(recentKey, JSON.stringify([id, ...others].slice(0, RECENT_COUNT)));
   } catch {
     // Storage switched off: browsing still works, without Recent.
   }
 } // end noteRecent
+
+
+/* noteRecentId: puts an item first in a list's Recent, for an item opened without a click on its card
+   (worklist item 275: Next and Prev in Gallery scripts). recentList is the list's name, as renderCategories takes it;
+   id is the item's lasting id (its badgeKey). */
+export function noteRecentId(recentList, id) {
+  noteRecent("sketchpad.recent." + recentList, id, null);
+} // end noteRecentId
 
 
 /* ============================================================

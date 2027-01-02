@@ -633,18 +633,19 @@
 </ul>
 <h2>ui/categories.js</h2>
 <ul>
-<li><code>renderCategories</code> (line 68): Render an array of category frames into the specified target container.</li>
-<li><code>buildCard</code> (line 241): one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</li>
-<li><code>renderRecent</code> (line 268): the Recent heading and the cards of the items, in the left column (area is #recent).</li>
-<li><code>itemId</code> (line 281): an item's lasting id, for Recent: its badge key (its file), else its category and name.</li>
-<li><code>readRecent</code> (line 287): the ids kept for a list, newest first; none when nothing is kept or storage is off.</li>
-<li><code>noteRecent</code> (line 298): puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</li>
-<li><code>buildCategoryDescriptor</code> (line 347): Helper function to build a category descriptor array from a grouped data structure.</li>
-<li><code>setActiveItem</code> (line 373): Marks the clicked item as active within the rendered frame.</li>
-<li><code>buildCategoryFrameElement</code> (line 405): &lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</li>
-<li><code>buildCategoryItemElement</code> (line 437): &lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</li>
-<li><code>clearCategoryFrame</code> (line 506): Utility: clear a category region entirely.</li>
-<li><code>buildCategoryFrame</code> (line 521): Utility: create outer #categories wrapper manually.</li>
+<li><code>renderCategories</code> (line 69): noteRecentId(recentList, id)   -- an item opened without a click on its card goes first in Recent (item 275) Render an array of category frames into the spec...</li>
+<li><code>buildCard</code> (line 242): one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</li>
+<li><code>renderRecent</code> (line 269): the Recent heading and the cards of the items, in the left column (area is #recent).</li>
+<li><code>itemId</code> (line 282): an item's lasting id, for Recent: its badge key (its file), else its category and name.</li>
+<li><code>readRecent</code> (line 288): the ids kept for a list, newest first; none when nothing is kept or storage is off.</li>
+<li><code>noteRecent</code> (line 300): puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</li>
+<li><code>noteRecentId</code> (line 314): puts an item first in a list's Recent, for an item opened without a click on its card (worklist item 275: Next and Prev in Gallery scripts).</li>
+<li><code>buildCategoryDescriptor</code> (line 357): Helper function to build a category descriptor array from a grouped data structure.</li>
+<li><code>setActiveItem</code> (line 383): Marks the clicked item as active within the rendered frame.</li>
+<li><code>buildCategoryFrameElement</code> (line 415): &lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</li>
+<li><code>buildCategoryItemElement</code> (line 447): &lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</li>
+<li><code>clearCategoryFrame</code> (line 516): Utility: clear a category region entirely.</li>
+<li><code>buildCategoryFrame</code> (line 531): Utility: create outer #categories wrapper manually.</li>
 </ul>
 <h2>ui/commandMatch.js</h2>
 <ul>
@@ -1577,28 +1578,29 @@
 </ul>
 <h2>ui/gallery/galleryNav.js</h2>
 <ul>
-<li><code>buildGallerySubtabs</code> (line 58): the Gallery subtab bar: Ideabook, Patterns, Scripts.</li>
-<li><code>buildSubtabButton</code> (line 103): one subtab button.</li>
-<li><code>ensureResultsSubtab</code> (line 125): adds the Results subtab (the item being viewed) if it is not there.</li>
-<li><code>activateGallerySubtab</code> (line 172): marks one Gallery subtab as active.</li>
-<li><code>clearGalleryCaption</code> (line 186): empties the caption bar.</li>
-<li><code>showIdeabookCategories</code> (line 196): the Ideabook view: a frame per category of pictures.</li>
-<li><code>showPatternsCategories</code> (line 234): the gallery Patterns view: a frame per category of pictures.</li>
-<li><code>showScriptsCategories</code> (line 272): the gallery Scripts view: a frame per category of scripts.</li>
+<li><code>buildGallerySubtabs</code> (line 60): the Gallery subtab bar: Ideabook, Patterns, Scripts.</li>
+<li><code>buildSubtabButton</code> (line 105): one subtab button.</li>
+<li><code>ensureResultsSubtab</code> (line 127): adds the Results subtab (the item being viewed) if it is not there.</li>
+<li><code>activateGallerySubtab</code> (line 174): marks one Gallery subtab as active.</li>
+<li><code>clearGalleryCaption</code> (line 188): empties the caption bar.</li>
+<li><code>showIdeabookCategories</code> (line 198): the Ideabook view: a frame per category of pictures.</li>
+<li><code>showPatternsCategories</code> (line 236): the gallery Patterns view: a frame per category of pictures.</li>
+<li><code>showScriptsCategories</code> (line 274): the gallery Scripts view: a frame per category of scripts.</li>
 </ul>
 <h2>ui/gallery/galleryResults.js</h2>
 <ul>
-<li><code>showGalleryResultsImages</code> (line 61): shows one picture of a category, from startIndex, with Prev and Next.</li>
-<li><code>showGalleryResultsScripts</code> (line 118): runs one script of a category on the canvas, with Prev and Next.</li>
-<li><code>showPrevGalleryItem</code> (line 155): shows the item before the current one (the first wraps to the last).</li>
-<li><code>showNextGalleryItem</code> (line 186): shows the item after the current one (the last wraps to the first).</li>
-<li><code>showGalleryImage</code> (line 216): puts one picture in #text.</li>
-<li><code>showGalleryScript</code> (line 244): loads and runs one gallery script, with its controls.</li>
-<li><code>ideabookScriptName</code> (line 300): The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</li>
-<li><code>ideabookScriptPath</code> (line 305): The app path of an image's hint script (it may not exist).</li>
-<li><code>ideabookHasScript</code> (line 313): True if the image has a hint script.</li>
-<li><code>toggleIdeabookScript</code> (line 329): Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.</li>
-<li><code>normalizeGalleryEntryPath</code> (line 385): an entry's file as a path from the project root.</li>
+<li><code>showGalleryResultsImages</code> (line 64): shows one picture of a category, from startIndex, with Prev and Next.</li>
+<li><code>galleryScriptKey</code> (line 121): a script's lasting id, the badge key of its card; Recent keeps the scripts by it.</li>
+<li><code>showGalleryResultsScripts</code> (line 130): runs one script of a category on the canvas, with Prev and Next.</li>
+<li><code>showPrevGalleryItem</code> (line 171): shows the item before the current one (the first wraps to the last).</li>
+<li><code>showNextGalleryItem</code> (line 202): shows the item after the current one (the last wraps to the first).</li>
+<li><code>showGalleryImage</code> (line 232): puts one picture in #text.</li>
+<li><code>showGalleryScript</code> (line 260): loads and runs one gallery script, with its controls.</li>
+<li><code>ideabookScriptName</code> (line 316): The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</li>
+<li><code>ideabookScriptPath</code> (line 321): The app path of an image's hint script (it may not exist).</li>
+<li><code>ideabookHasScript</code> (line 329): True if the image has a hint script.</li>
+<li><code>toggleIdeabookScript</code> (line 345): Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.</li>
+<li><code>normalizeGalleryEntryPath</code> (line 401): an entry's file as a path from the project root.</li>
 </ul>
 <h2>ui/gallery/galleryState.js</h2>
 <ul>

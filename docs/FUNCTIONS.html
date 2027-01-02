@@ -8,14 +8,14 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1505 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1507 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
 <tr><td><code>acknowledge</code></td><td>ui/errorChecklist.js:87</td><td>write "Acknowledged: &lt;key&gt;" to today's error log.</td></tr>
 <tr><td><code>activateCentroid</code></td><td>ui/figures/figureCentroid.js:592</td><td>Starts listening.</td></tr>
 <tr><td><code>activateFigureInput</code></td><td>ui/figures/figurePointer.js:556</td><td>redraw() redraws the whole figure.</td></tr>
-<tr><td><code>activateGallerySubtab</code></td><td>ui/gallery/galleryNav.js:172</td><td>marks one Gallery subtab as active.</td></tr>
+<tr><td><code>activateGallerySubtab</code></td><td>ui/gallery/galleryNav.js:174</td><td>marks one Gallery subtab as active.</td></tr>
 <tr><td><code>activateHomeSubtabButton</code></td><td>ui/home/homeNav.js:135</td><td>marks the subtab for a view as active.</td></tr>
 <tr><td><code>activatePointPicker</code></td><td>ui/interactor.js:177</td><td>CORE PICKER LOGIC</td></tr>
 <tr><td><code>activateSubtab</code></td><td>ui/resultsViewController.js:114</td><td>Applies "active" CSS class to the button matching activeId and removes it from all others within the subtab bar.</td></tr>
@@ -122,11 +122,11 @@
 <tr><td><code>bringWithinLayer</code></td><td>ui/figures/figureWeldMove.js:915</td><td>puts a point on the canvas spot (x, y) without moving its layer as a whole (a join of two points of one object).</td></tr>
 <tr><td><code>buildAllToAllPairs</code></td><td>draw/drawLinkedCircles.js:31</td><td>every pair of circle numbers once, for the all-to-all link style.</td></tr>
 <tr><td><code>buildCanvasThumbnailBase64</code></td><td>ui/thumbnails.js:67</td><td>Crops excess whitespace and scales the result to fit within w x h while MAINTAINING ASPECT RATIO.</td></tr>
-<tr><td><code>buildCard</code></td><td>ui/categories.js:241</td><td>one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</td></tr>
-<tr><td><code>buildCategoryDescriptor</code></td><td>ui/categories.js:347</td><td>Helper function to build a category descriptor array from a grouped data structure.</td></tr>
-<tr><td><code>buildCategoryFrame</code></td><td>ui/categories.js:521</td><td>Utility: create outer #categories wrapper manually.</td></tr>
-<tr><td><code>buildCategoryFrameElement</code></td><td>ui/categories.js:405</td><td>&lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</td></tr>
-<tr><td><code>buildCategoryItemElement</code></td><td>ui/categories.js:437</td><td>&lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</td></tr>
+<tr><td><code>buildCard</code></td><td>ui/categories.js:242</td><td>one item's card, as a frame of a category list and the Recent column both show it: the card itself, its key and hover text, the item for its badge (S6; ui/op...</td></tr>
+<tr><td><code>buildCategoryDescriptor</code></td><td>ui/categories.js:357</td><td>Helper function to build a category descriptor array from a grouped data structure.</td></tr>
+<tr><td><code>buildCategoryFrame</code></td><td>ui/categories.js:531</td><td>Utility: create outer #categories wrapper manually.</td></tr>
+<tr><td><code>buildCategoryFrameElement</code></td><td>ui/categories.js:415</td><td>&lt;div class="category-frame"&gt;   &lt;div class="category-header"&gt;title&lt;/div&gt;   &lt;div class="category-content"&gt;&lt;/div&gt;</td></tr>
+<tr><td><code>buildCategoryItemElement</code></td><td>ui/categories.js:447</td><td>&lt;div class="item"&gt;   &lt;span&gt;name&lt;/span&gt;   [chevron icon if hasSubitems]</td></tr>
 <tr><td><code>buildCirclePairs</code></td><td>draw/drawLinkedCircles.js:45</td><td>which circles are linked, by link style: pairwise (each to the next), ring (pairwise and the last back to the first) or all to all.</td></tr>
 <tr><td><code>buildControls</code></td><td>ui/draw/drawStep.js:132</td><td>the stepping controls, appended to #buttonExtras.</td></tr>
 <tr><td><code>buildControlsIfPresent</code></td><td>ui/scriptRunner.js:274</td><td>builds the script's controls when its options enable them and it declares scriptInfo; a script without scriptInfo has none.</td></tr>
@@ -136,7 +136,7 @@
 <tr><td><code>buildEditorRegions</code></td><td>ui/figures/figures.js:202</td><td>the left-side tools and the canvas an editor session needs, for a host other than the Figures tab (a Utilities subtab, figureHost.js).</td></tr>
 <tr><td><code>buildFigureScript</code></td><td>node/createFigureService.mjs:171</td><td>Generates the ES module source for a figure file.</td></tr>
 <tr><td><code>buildFullHelpHtmlDocument</code></td><td>ui/helpEditor.js:31</td><td>Builds a complete HTML document for saving.</td></tr>
-<tr><td><code>buildGallerySubtabs</code></td><td>ui/gallery/galleryNav.js:58</td><td>the Gallery subtab bar: Ideabook, Patterns, Scripts.</td></tr>
+<tr><td><code>buildGallerySubtabs</code></td><td>ui/gallery/galleryNav.js:60</td><td>the Gallery subtab bar: Ideabook, Patterns, Scripts.</td></tr>
 <tr><td><code>buildHelpItem</code></td><td>ui/help.js:161</td><td>PURPOSE Build a Help menu item ("Help" or "Create Help") using a recursive manifest tree.</td></tr>
 <tr><td><code>buildHelpJsTreeData</code></td><td>ui/helpTree.js:82</td><td>Converts the hierarchical help manifest into jsTree data.</td></tr>
 <tr><td><code>buildHomeAdapter</code></td><td>ui/home/homeNav.js:66</td><td>the description of Home's subtabs (id, label, what a click does) for the shared subtab builder.</td></tr>
@@ -148,7 +148,7 @@
 <tr><td><code>buildScriptParameterData</code></td><td>ui/controls/builders/dataBuilder.js:121</td><td>SCRIPTS TAB DATA BUILDER ENVIRONMENT: Scripts / Tools tab only.</td></tr>
 <tr><td><code>buildSingleControl</code></td><td>ui/controls/rendering/renderer.js:269</td><td>- UPDATE - Add a new case: "radio"</td></tr>
 <tr><td><code>buildSubtabBar</code></td><td>ui/resultsViewController.js:63</td><td>Builds the subtab bar inside #subtabs from the adapter's tab definitions.</td></tr>
-<tr><td><code>buildSubtabButton</code></td><td>ui/gallery/galleryNav.js:103</td><td>one subtab button.</td></tr>
+<tr><td><code>buildSubtabButton</code></td><td>ui/gallery/galleryNav.js:105</td><td>one subtab button.</td></tr>
 <tr><td><code>buildSubtabButton</code></td><td>ui/resultsViewController.js:143</td><td>Creates a single &lt;li&gt;&lt;button&gt; subtab element.</td></tr>
 <tr><td><code>buildTips</code></td><td>node/makeHelpTips.mjs:32</td><td>one entry per name; { places: [{ where, what }] }.</td></tr>
 <tr><td><code>buildUtilitiesAdapter</code></td><td>ui/utilities/utilitiesNav.js:69</td><td>the description of the Utilities subtabs (Tools, Lab, Artifacts, Settings, Result) for the shared subtab builder.</td></tr>
@@ -215,10 +215,10 @@
 <tr><td><code>clearBarOnNextPress</code></td><td>ui/notice.js:46</td><td>news goes at the next mouse press or key press.</td></tr>
 <tr><td><code>clearCanvas</code></td><td>ui/draw/drawRunner.js:151</td><td>wipes the shared canvas.</td></tr>
 <tr><td><code>clearCanvas</code></td><td>ui/scriptRedraw.js:40</td><td>the whole canvas painted white, as a first run finds it, whatever transform is set.</td></tr>
-<tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:506</td><td>Utility: clear a category region entirely.</td></tr>
+<tr><td><code>clearCategoryFrame</code></td><td>ui/categories.js:516</td><td>Utility: clear a category region entirely.</td></tr>
 <tr><td><code>clearDivs</code></td><td>ui/uiUtilities.js:65</td><td>the one shared teardown for every tab: stops recording the page's reading place, clears or hides each region listed in regions.js (and one more if the caller...</td></tr>
 <tr><td><code>clearDrawCaption</code></td><td>ui/draw/drawCommands.js:299</td><td>empties the caption bar.</td></tr>
-<tr><td><code>clearGalleryCaption</code></td><td>ui/gallery/galleryNav.js:186</td><td>empties the caption bar.</td></tr>
+<tr><td><code>clearGalleryCaption</code></td><td>ui/gallery/galleryNav.js:188</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeCaption</code></td><td>ui/home/homeCommands.js:63</td><td>empties the caption bar.</td></tr>
 <tr><td><code>clearHomeLocalState</code></td><td>ui/home/home.js:151</td><td>forgets Home's working values (the grouped list and the render count).</td></tr>
 <tr><td><code>clearInteractorSelection</code></td><td>ui/interactor.js:149</td><td>Figures (Phase A4): forget the selected handle.</td></tr>
@@ -444,7 +444,7 @@
 <tr><td><code>ensurePatternDummyThumb</code></td><td>node/maintain_manifests.mjs:448</td><td>Ensures a thumbnail image exists for a pattern by copying a dummy file.</td></tr>
 <tr><td><code>ensurePatternsManifestLoaded</code></td><td>ui/patterns/patterns.js:64</td><td>reads the Patterns lists.</td></tr>
 <tr><td><code>ensureReady</code></td><td>ui/menuManager.js:38</td><td>throws if the menu manager has not been started.</td></tr>
-<tr><td><code>ensureResultsSubtab</code></td><td>ui/gallery/galleryNav.js:125</td><td>adds the Results subtab (the item being viewed) if it is not there.</td></tr>
+<tr><td><code>ensureResultsSubtab</code></td><td>ui/gallery/galleryNav.js:127</td><td>adds the Results subtab (the item being viewed) if it is not there.</td></tr>
 <tr><td><code>ensureUtilitiesCacheLoaded</code></td><td>ui/utilities/utilities.js:57</td><td>reads the Tools and Lab lists.</td></tr>
 <tr><td><code>ensureWeldNotice</code></td><td>ui/figures/figurePointer.js:187</td><td>The note's place in the caption bar, made empty if it is not there yet (figuresNav.js makes it with the caption, so it is there before the first note).</td></tr>
 <tr><td><code>enterContainer</code></td><td>ui/figures/figureEditors.js:58</td><td>opens the container at layer index for editing.</td></tr>
@@ -512,6 +512,7 @@
 <tr><td><code>freeStamp</code></td><td>node/serviceFileHelpers.mjs:159</td><td>base + a time stamp, with _2, _3 ...</td></tr>
 <tr><td><code>freshBoxAt</code></td><td>ui/figures/figureCentroid.js:267</td><td>the fresh template whose box outline is within reach of (x, y), or null.</td></tr>
 <tr><td><code>freshBoxes</code></td><td>ui/figures/figureCentroid.js:247</td><td>the faint boxes to show now: one per fresh template group still unchanged, as { group, corners } in canvas pixels.</td></tr>
+<tr><td><code>galleryScriptKey</code></td><td>ui/gallery/galleryResults.js:121</td><td>a script's lasting id, the badge key of its card; Recent keeps the scripts by it.</td></tr>
 <tr><td><code>galleryThumb</code></td><td>ui/thumbnailSettings.js:115</td><td>where a gallery item's thumbnail picture is.</td></tr>
 <tr><td><code>gcd</code></td><td>drawRegistry/parametrics/roseFamily.js:61</td><td>the greatest common divisor of two whole numbers.</td></tr>
 <tr><td><code>geometry</code></td><td>ui/figures/figureCentroid.js:290</td><td>Where everything is, in canvas pixels, or null when there is no centroid right now (no layer, hidden, nothing drawn, Show All).</td></tr>
@@ -590,10 +591,10 @@
 <tr><td><code>holdUndo</code></td><td>ui/figures/figureUndo.js:126</td><td>runs fn with steps switched off, so a compound action is one step.</td></tr>
 <tr><td><code>hostOf</code></td><td>ui/figures/figureHost.js:48</td><td>which tab shows this session.</td></tr>
 <tr><td><code>howWords</code></td><td>ui/figures/figureWeldNames.js:47</td><td>how a weld was made, in words ("unknown" for a weld with no code: one made before it was kept).</td></tr>
-<tr><td><code>ideabookHasScript</code></td><td>ui/gallery/galleryResults.js:313</td><td>True if the image has a hint script.</td></tr>
+<tr><td><code>ideabookHasScript</code></td><td>ui/gallery/galleryResults.js:329</td><td>True if the image has a hint script.</td></tr>
 <tr><td><code>ideabookScriptName</code></td><td>node/moveRequests.mjs:42</td><td>an image's hint script name: the characters a URL treats specially written as _ (the same rule as ideabookScriptName in ui/gallery/galleryResults.js).</td></tr>
-<tr><td><code>ideabookScriptName</code></td><td>ui/gallery/galleryResults.js:300</td><td>The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</td></tr>
-<tr><td><code>ideabookScriptPath</code></td><td>ui/gallery/galleryResults.js:305</td><td>The app path of an image's hint script (it may not exist).</td></tr>
+<tr><td><code>ideabookScriptName</code></td><td>ui/gallery/galleryResults.js:316</td><td>The script's file name for an image: the image's name, with the few characters the dev server will not serve in a file name (&amp; , # ? % + ;) replaced by "_".</td></tr>
+<tr><td><code>ideabookScriptPath</code></td><td>ui/gallery/galleryResults.js:321</td><td>The app path of an image's hint script (it may not exist).</td></tr>
 <tr><td><code>idsOfLine</code></td><td>ui/home/homeChecklist.js:121</td><td>the ids in the last parentheses of a line, "(BR2, UI9)" giving ["BR2", "UI9"]; none if the line does not end in parentheses.</td></tr>
 <tr><td><code>inchesToPixels</code></td><td>ui/utilities/utilitiesSettings.js:35</td><td>"Inches to Pixels (300 DPI)", a number box for inches, and the pixels beside it.</td></tr>
 <tr><td><code>includedLayers</code></td><td>ui/figures/figureImage.js:90</td><td>The layers whose nails go into the image, by index.</td></tr>
@@ -662,7 +663,7 @@
 <tr><td><code>isSkippableDir</code></td><td>node/generateHelpManifest.mjs:57</td><td>folders never scanned (node_modules, .git).</td></tr>
 <tr><td><code>isTemplate</code></td><td>ui/figures/figureTemplates.js:195</td><td>true for a template object.</td></tr>
 <tr><td><code>isTemplateLayer</code></td><td>ui/figures/figureModel.js:250</td><td>recognise template roles independently of the layer's visibility.</td></tr>
-<tr><td><code>itemId</code></td><td>ui/categories.js:281</td><td>an item's lasting id, for Recent: its badge key (its file), else its category and name.</td></tr>
+<tr><td><code>itemId</code></td><td>ui/categories.js:282</td><td>an item's lasting id, for Recent: its badge key (its file), else its category and name.</td></tr>
 <tr><td><code>itemOfLine</code></td><td>ui/openErrors.js:47</td><td>the item recorded in an error-log line ("; item draw:cycloid" inside the bracket at its end), or null.</td></tr>
 <tr><td><code>itemsOf</code></td><td>node/libraryIndex.mjs:84</td><td>the items of one category folder, as list entries.</td></tr>
 <tr><td><code>jittered</code></td><td>draw/shapers.js:472</td><td>move every point a random amount, from 0 to amount pixels either way, the same every time for one seed (a redraw does not move the points).</td></tr>
@@ -834,14 +835,15 @@
 <tr><td><code>nodeReadScriptHistoryVersion</code></td><td>ui/nodeLayer.js:117</td><td>one saved version of a script, from VS Code's history.</td></tr>
 <tr><td><code>nodeRebuildAndValidateManifests</code></td><td>ui/nodeLayer.js:123</td><td>asks the service for a complete rebuild of the manifests (Rebuild &amp; Validate).</td></tr>
 <tr><td><code>nodeRemoveMissingManifestEntries</code></td><td>ui/nodeLayer.js:129</td><td>asks the service to drop manifest entries whose file is missing, then rebuild.</td></tr>
-<tr><td><code>normalizeGalleryEntryPath</code></td><td>ui/gallery/galleryResults.js:385</td><td>an entry's file as a path from the project root.</td></tr>
+<tr><td><code>normalizeGalleryEntryPath</code></td><td>ui/gallery/galleryResults.js:401</td><td>an entry's file as a path from the project root.</td></tr>
 <tr><td><code>normalizeScriptInfo</code></td><td>ui/scriptRunner.js:210</td><td>Ensure scriptInfo vocabulary consistency: - scriptInfo.parameters &lt;-&gt; scriptInfo.params</td></tr>
 <tr><td><code>noteArm</code></td><td>draw/infrastructure.js:90</td><td>records one arm while collectArms is running; otherwise does nothing.</td></tr>
 <tr><td><code>noteBounds</code></td><td>draw/drawTransform.js:419</td><td>include pt in drawState.bounds (object space), if the caller has asked for bounds by setting drawState.bounds.</td></tr>
 <tr><td><code>noteFan</code></td><td>draw/drawUtilities.js:296</td><td>while line ends are being collected (drawState.collect), notes that the ends from start to now came from one set of stitches (a fan).</td></tr>
 <tr><td><code>noteFileName</code></td><td>ui/home/homeNotes.js:53</td><td>a title turned into a file name: letters, digits and spaces kept, everything else dropped, spaces as underscores.</td></tr>
 <tr><td><code>noteOpenError</code></td><td>ui/openErrors.js:62</td><td>a new error reported on the page.</td></tr>
-<tr><td><code>noteRecent</code></td><td>ui/categories.js:298</td><td>puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</td></tr>
+<tr><td><code>noteRecent</code></td><td>ui/categories.js:300</td><td>puts an opened item first in its list's Recent ids, keeping RECENT_COUNT.</td></tr>
+<tr><td><code>noteRecentId</code></td><td>ui/categories.js:314</td><td>puts an item first in a list's Recent, for an item opened without a click on its card (worklist item 275: Next and Prev in Gallery scripts).</td></tr>
 <tr><td><code>noteScript</code></td><td>ui/scriptRedraw.js:27</td><td>the runner says this scriptInfo belongs to a script.</td></tr>
 <tr><td><code>noteScriptDefaults</code></td><td>ui/scriptUndo.js:102</td><td>copies the params (and _state, if any) as the script declared them.</td></tr>
 <tr><td><code>nudgeStep</code></td><td>ui/canvasView.js:143</td><td>how far an arrow key moves a handle, in canvas pixels.</td></tr>
@@ -970,7 +972,7 @@
 <tr><td><code>readManifestProblems</code></td><td>ui/errorChecklist.js:138</td><td>the problems in the newest manifest check log (manifestMaintenance_*.txt, written by Rebuild &amp; Validate and at start-up); none without the Node service or a ...</td></tr>
 <tr><td><code>readNoteBody</code></td><td>ui/home/homeNotes.js:73</td><td>the inner HTML of a note's body, or null if the file cannot be read.</td></tr>
 <tr><td><code>readOpenErrors</code></td><td>ui/errorChecklist.js:113</td><td>the errors not yet ticked.</td></tr>
-<tr><td><code>readRecent</code></td><td>ui/categories.js:287</td><td>the ids kept for a list, newest first; none when nothing is kept or storage is off.</td></tr>
+<tr><td><code>readRecent</code></td><td>ui/categories.js:288</td><td>the ids kept for a list, newest first; none when nothing is kept or storage is off.</td></tr>
 <tr><td><code>readRows</code></td><td>node/makeHelpTips.mjs:20</td><td>the table rows of docs/FUNCTIONS.html as { name, where, what }.</td></tr>
 <tr><td><code>readScriptHistoryVersion</code></td><td>node/scriptHistoryRequests.mjs:119</td><td>TASK: readScriptHistoryVersion Payload:  { path, id }   id as listScriptHistory gave it Returns:  { request, status: "ok", id, timestamp, text }</td></tr>
 <tr><td><code>readSecondaryObject</code></td><td>node/secondaryRequests.mjs:288</td><td>TASK: readSecondaryObject</td></tr>
@@ -1028,7 +1030,7 @@
 <tr><td><code>removeNote</code></td><td>ui/home/homeNotes.js:144</td><td>archives or deletes the note, then shows the next one.</td></tr>
 <tr><td><code>renameLayerInStrip</code></td><td>ui/figures/figureLayerMenu.js:199</td><td>the layer's row in the strip becomes a text box holding its name.</td></tr>
 <tr><td><code>render</code></td><td>ui/interactor.js:244</td><td>CRITICAL SAFETY: If the interactor is disarmed, the signal is aborted.</td></tr>
-<tr><td><code>renderCategories</code></td><td>ui/categories.js:68</td><td>Render an array of category frames into the specified target container.</td></tr>
+<tr><td><code>renderCategories</code></td><td>ui/categories.js:69</td><td>noteRecentId(recentList, id)   -- an item opened without a click on its card goes first in Recent (item 275) Render an array of category frames into the spec...</td></tr>
 <tr><td><code>renderContents</code></td><td>ui/home/homeNotes.js:168</td><td>the contents list; a click chooses a note.</td></tr>
 <tr><td><code>renderDrawCategories</code></td><td>ui/draw/drawCategories.js:89</td><td>the Draw categories view: a frame per category with each object's picture or name.</td></tr>
 <tr><td><code>renderHomeCategories</code></td><td>ui/home/homeNav.js:242</td><td>the Home categories view: a frame per status.</td></tr>
@@ -1043,7 +1045,7 @@
 <tr><td><code>renderParameterControls</code></td><td>ui/controls/rendering/renderer.js:28</td><td>builds the controls listed in controlData into the tab's controls area (and its interface area for interface controls).</td></tr>
 <tr><td><code>renderPattern</code></td><td>draw/drawEllipse.js:28</td><td>INTERNAL EXECUTION ENGINE Consolidated logic for drawing patterns within a set of nodes.</td></tr>
 <tr><td><code>renderPatternThumbGrid</code></td><td>ui/patterns/patternsDisplay.js:37</td><td>the pictures of one Patterns category.</td></tr>
-<tr><td><code>renderRecent</code></td><td>ui/categories.js:268</td><td>the Recent heading and the cards of the items, in the left column (area is #recent).</td></tr>
+<tr><td><code>renderRecent</code></td><td>ui/categories.js:269</td><td>the Recent heading and the cards of the items, in the left column (area is #recent).</td></tr>
 <tr><td><code>renderSubtabs</code></td><td>ui/figures/figuresNav.js:109</td><td>Rebuilds the whole bar from uiState.figures.tabs.</td></tr>
 <tr><td><code>renderTarget</code></td><td>ui/thumbnailMaker.js:267</td><td>Draws the target on the shared canvas and returns the canvas, or null when the target is skipped.</td></tr>
 <tr><td><code>renderTemplateGuides</code></td><td>ui/draw/drawRunner.js:106</td><td>Renders the dashed templateing for the active drawing's primary arm.</td></tr>
@@ -1149,7 +1151,7 @@
 <tr><td><code>sendJson</code></td><td>node/sketchpadServer.mjs:316</td><td>DESCRIPTION Writes a JSON response with the given HTTP status and includes dev CORS headers for localhost UI access.</td></tr>
 <tr><td><code>sendSave</code></td><td>ui/figures/figuresSave.js:179</td><td>writes the whole figure (the outermost one, even from inside a container) to root/category/name.json through the Node service.</td></tr>
 <tr><td><code>setAccordionControl</code></td><td>ui/controls/widgets/accordionWidget.js:17</td><td>an accordion (sections that open and close) holding buttons or items, for one control.</td></tr>
-<tr><td><code>setActiveItem</code></td><td>ui/categories.js:373</td><td>Marks the clicked item as active within the rendered frame.</td></tr>
+<tr><td><code>setActiveItem</code></td><td>ui/categories.js:383</td><td>Marks the clicked item as active within the rendered frame.</td></tr>
 <tr><td><code>setActiveTab</code></td><td>ui/setUI.js:59</td><td>Helpers</td></tr>
 <tr><td><code>setApart</code></td><td>draw/drawWedges.js:87</td><td>on, the object is drawn as its wedges, each with one handle on its bisector (handle 0 stays the centre).</td></tr>
 <tr><td><code>setButtonControl</code></td><td>ui/controls/widgets/buttonWidget.js:9</td><td>Resolve the action function (fail-fast)</td></tr>
@@ -1247,20 +1249,20 @@
 <tr><td><code>showElement</code></td><td>ui/visibility.js:55</td><td>shows or hides an element; one with an id is recorded (setShown).</td></tr>
 <tr><td><code>showErrorBar</code></td><td>ui/errorReport.js:169</td><td>shows the red bar of the errors seen so far, or hides it (the status line's badge asks; open true or false says which, none flips it).</td></tr>
 <tr><td><code>showFlyout</code></td><td>ui/figures/figureLibrary.js:66</td><td>the pictures of one group's objects, beside the panel, level with its label.</td></tr>
-<tr><td><code>showGalleryImage</code></td><td>ui/gallery/galleryResults.js:216</td><td>puts one picture in #text.</td></tr>
-<tr><td><code>showGalleryResultsImages</code></td><td>ui/gallery/galleryResults.js:61</td><td>shows one picture of a category, from startIndex, with Prev and Next.</td></tr>
-<tr><td><code>showGalleryResultsScripts</code></td><td>ui/gallery/galleryResults.js:118</td><td>runs one script of a category on the canvas, with Prev and Next.</td></tr>
-<tr><td><code>showGalleryScript</code></td><td>ui/gallery/galleryResults.js:244</td><td>loads and runs one gallery script, with its controls.</td></tr>
+<tr><td><code>showGalleryImage</code></td><td>ui/gallery/galleryResults.js:232</td><td>puts one picture in #text.</td></tr>
+<tr><td><code>showGalleryResultsImages</code></td><td>ui/gallery/galleryResults.js:64</td><td>shows one picture of a category, from startIndex, with Prev and Next.</td></tr>
+<tr><td><code>showGalleryResultsScripts</code></td><td>ui/gallery/galleryResults.js:130</td><td>runs one script of a category on the canvas, with Prev and Next.</td></tr>
+<tr><td><code>showGalleryScript</code></td><td>ui/gallery/galleryResults.js:260</td><td>loads and runs one gallery script, with its controls.</td></tr>
 <tr><td><code>showGreyed</code></td><td>ui/controls/shared/helpers.js:57</td><td>greys a control out or not by its own rule (input.greyWhen).</td></tr>
 <tr><td><code>showHelp</code></td><td>ui/overlay.js:114</td><td>Help Overlay</td></tr>
 <tr><td><code>showHelpOverlay</code></td><td>ui/overlay.js:145</td><td>opens the help page at helpPath in the help overlay with its toolbar; with createIfMissing it opens an empty editor for a new page, and allowEdit false leave...</td></tr>
 <tr><td><code>showHomeResultsError</code></td><td>ui/home/homeResults.js:158</td><td>a message in the canvas area saying the item could not be shown.</td></tr>
-<tr><td><code>showIdeabookCategories</code></td><td>ui/gallery/galleryNav.js:196</td><td>the Ideabook view: a frame per category of pictures.</td></tr>
+<tr><td><code>showIdeabookCategories</code></td><td>ui/gallery/galleryNav.js:198</td><td>the Ideabook view: a frame per category of pictures.</td></tr>
 <tr><td><code>showLine</code></td><td>ui/draw/drawStep.js:99</td><td>draw up to line k (1 is the first line) and update the readout.</td></tr>
 <tr><td><code>showList</code></td><td>ui/commandSearch.js:74</td><td>fills the list with the commands now matching the input.</td></tr>
 <tr><td><code>showMoved</code></td><td>ui/moveItem.js:41</td><td>shows the item in its new category.</td></tr>
 <tr><td><code>showNewCategory</code></td><td>ui/figures/figureSaveDialog.js:125</td><td>the new-category field and its label show only while New category...</td></tr>
-<tr><td><code>showNextGalleryItem</code></td><td>ui/gallery/galleryResults.js:186</td><td>shows the item after the current one (the last wraps to the first).</td></tr>
+<tr><td><code>showNextGalleryItem</code></td><td>ui/gallery/galleryResults.js:202</td><td>shows the item after the current one (the last wraps to the first).</td></tr>
 <tr><td><code>showNotesOverlay</code></td><td>ui/overlay.js:234</td><td>Shows a file's header notes in the same "help" overlay layer and with the same toolbar and body classes as showHelpOverlay.</td></tr>
 <tr><td><code>showNotice</code></td><td>ui/notice.js:60</td><td>shows one message on the figure's notice line, or in the notice bar.</td></tr>
 <tr><td><code>shownPercent</code></td><td>ui/canvasView.js:128</td><td>how big the canvas is shown, as a whole number of per cent of its real size (100 when it cannot be told).</td></tr>
@@ -1269,13 +1271,13 @@
 <tr><td><code>showPage</code></td><td>ui/helpBrowser.js:102</td><td>loads one page into the frame and puts a link to it above the frame, so it can also be opened in a tab of its own.</td></tr>
 <tr><td><code>showPanel</code></td><td>ui/figures/figureWeldPanel.js:146</td><td>makes the panel's content again from the figure showing.</td></tr>
 <tr><td><code>showPanel</code></td><td>ui/offcanvas.js:62</td><td>Show #offcanvasPanel as it stands (a caller that filled it in itself uses this).</td></tr>
-<tr><td><code>showPatternsCategories</code></td><td>ui/gallery/galleryNav.js:234</td><td>the gallery Patterns view: a frame per category of pictures.</td></tr>
+<tr><td><code>showPatternsCategories</code></td><td>ui/gallery/galleryNav.js:236</td><td>the gallery Patterns view: a frame per category of pictures.</td></tr>
 <tr><td><code>showPicture</code></td><td>ui/thumbnailAuto.js:71</td><td>in every list item on screen that is showing its name while waiting for thumbSrc, put the picture in place of the name.</td></tr>
 <tr><td><code>showPlaceParts</code></td><td>ui/placeMode.js:39</td><td>Done is shown only while the mode is on (the Place tool of the icon bar turns it on, ui/toolPalette.js).</td></tr>
 <tr><td><code>showPlus</code></td><td>ui/figures/figureWeldMarks.js:145</td><td>/ clearPlus() The small plus on the "nodes" overlay canvas: a black plus on a white backing, at (x, y) in canvas pixels.</td></tr>
-<tr><td><code>showPrevGalleryItem</code></td><td>ui/gallery/galleryResults.js:155</td><td>shows the item before the current one (the first wraps to the last).</td></tr>
+<tr><td><code>showPrevGalleryItem</code></td><td>ui/gallery/galleryResults.js:171</td><td>shows the item before the current one (the first wraps to the last).</td></tr>
 <tr><td><code>showPreview</code></td><td>ui/thumbnailPreview.js:56</td><td>shows the preview of img beside it, on the side with more room.</td></tr>
-<tr><td><code>showScriptsCategories</code></td><td>ui/gallery/galleryNav.js:272</td><td>the gallery Scripts view: a frame per category of scripts.</td></tr>
+<tr><td><code>showScriptsCategories</code></td><td>ui/gallery/galleryNav.js:274</td><td>the gallery Scripts view: a frame per category of scripts.</td></tr>
 <tr><td><code>showSecondaryOffcanvas</code></td><td>ui/draw/drawNav.js:347</td><td>the side panel listing an object's saved settings; choosing one opens it.</td></tr>
 <tr><td><code>showSelectedPattern</code></td><td>ui/patterns/patternsDisplay.js:76</td><td>runs one pattern of a category on the canvas and sets the caption.</td></tr>
 <tr><td><code>showSettingsPage</code></td><td>ui/utilities/utilitiesSettings.js:56</td><td>Builds the Settings page in #text.</td></tr>
@@ -1370,7 +1372,7 @@
 <tr><td><code>toCanvas</code></td><td>ui/interactor.js:215</td><td>Handles live in object space.</td></tr>
 <tr><td><code>toggleAccordionSection</code></td><td>ui/controls/widgets/accordionWidget.js:241</td><td>Opens a closed section (and closes the others, so one section is open at a time) or closes an open one.</td></tr>
 <tr><td><code>toggleGroupLayer</code></td><td>ui/figures/figureCentroid.js:196</td><td>Ctrl+click on layer i's number (figureLayerPanel.js).</td></tr>
-<tr><td><code>toggleIdeabookScript</code></td><td>ui/gallery/galleryResults.js:329</td><td>Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.</td></tr>
+<tr><td><code>toggleIdeabookScript</code></td><td>ui/gallery/galleryResults.js:345</td><td>Run script (S25, 2026-12-04): the hint script in an overlay over the page, its drawing on the left and its sliders in a column on the right.</td></tr>
 <tr><td><code>toggleLayerInOutput</code></td><td>ui/figures/figureLayers.js:782</td><td>whether a stitch layer's nails go into the nail image.</td></tr>
 <tr><td><code>toggleLayerLocked</code></td><td>ui/figures/figureLayers.js:753</td><td>a locked layer cannot be edited, chosen for its handles or moved by welds.</td></tr>
 <tr><td><code>toggleLayerSealed</code></td><td>ui/figures/figureLayers.js:768</td><td>a sealed template's shape is fixed; it moves only by its own sliders.</td></tr>

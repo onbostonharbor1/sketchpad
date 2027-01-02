@@ -33,7 +33,9 @@ import { clearDivs } from "/ui/uiUtilities.js";
 import { getGalleryCache }         from "/ui/gallery/gallery.js";
 import {
   showGalleryResultsImages,
-  showGalleryResultsScripts
+  showGalleryResultsScripts,
+  galleryScriptKey,
+  RECENT_SCRIPTS
 }                                  from "./galleryResults.js";
 import { uiState } from "/ui/uiState.js";
 
@@ -289,7 +291,7 @@ export async function showScriptsCategories() {
         name:        entry.title || entry.filename || "(untitled)",
         hasSubitems: false,
         thumb:       galleryThumb(DOMAIN_SCRIPTS, cat, entry.filename),
-        badgeKey:    "file:/gallery/Scripts/" + cat + "/" + (entry.path || entry.filename + ".js"),   // its badge (S6)
+        badgeKey:    galleryScriptKey(cat, entry),   // its badge (S6) and its id in Recent
         onClick: async () => {
           ensureResultsSubtab(DOMAIN_SCRIPTS);
           activateGallerySubtab(SUBTAB_RESULTS);
@@ -300,6 +302,6 @@ export async function showScriptsCategories() {
     };
   });
 
-  renderCategories("text", frames, "galleryScripts");
+  renderCategories("text", frames, RECENT_SCRIPTS);
 
 } // end showScriptsCategories

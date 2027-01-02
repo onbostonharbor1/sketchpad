@@ -18,6 +18,7 @@
      toggleIdeabookScript(category)     Ideabook hint scripts (Run script)
      showGalleryResultsImages(domain, category, startIndex)
      showGalleryResultsScripts(category, index)
+     galleryScriptKey(category, entry), RECENT_SCRIPTS   a script's Recent id and its Recent list's name
      showPrevGalleryItem(domain)
      showNextGalleryItem(domain)
      showGalleryImage(domain, category, entry)
@@ -44,6 +45,7 @@ import {
 import { getGalleryCache }        from "/ui/gallery/gallery.js";
 import { setGalleryCaption }   from "./galleryCommands.js";
 import { nodeListIdeabookScripts } from "/ui/nodeLayer.js";
+import { noteRecentId } from "/ui/categories.js";
 
 
 import { showElement } from "/ui/visibility.js";
@@ -52,6 +54,7 @@ import { uiState } from "/ui/uiState.js";
    Constants
    ============================================================ */
 const DOMAIN_SCRIPTS = "Scripts";
+export const RECENT_SCRIPTS = "galleryScripts";   // the name of the Recent list of the Gallery scripts page (ui/categories.js)
 
 
 /* ============================================================
@@ -112,6 +115,15 @@ export async function showGalleryResultsImages(domain, category, startIndex) {
 
 
 /* ============================================================
+   galleryScriptKey(category, entry)
+   ============================================================ */
+/* galleryScriptKey: a script's lasting id, the badge key of its card; Recent keeps the scripts by it. */
+export function galleryScriptKey(category, entry) {
+  return "file:/gallery/Scripts/" + category + "/" + (entry.path || entry.filename + ".js");
+} // end galleryScriptKey
+
+
+/* ============================================================
    showGalleryResultsScripts(category, index)
    ============================================================ */
 /* showGalleryResultsScripts: runs one script of a category on the canvas, with Prev and Next. */
@@ -141,6 +153,10 @@ export async function showGalleryResultsScripts(category, index) {
   const saved = { view: "results", domain: DOMAIN_SCRIPTS, category, index: idx };
   uiState.gallery.saved = saved;
   sessionStorage.setItem("sketchpad.gallery.saved", JSON.stringify(saved));
+
+  // Worklist item 275: every way of showing a script (a card, a Recent card, Next, Prev) comes through here,
+  // so the script just run is first in Recent whichever way it was opened.
+  noteRecentId(RECENT_SCRIPTS, galleryScriptKey(category, list[idx]));
 
   await showGalleryScript(category, list[idx]);
   setGalleryCaption(DOMAIN_SCRIPTS, category);
