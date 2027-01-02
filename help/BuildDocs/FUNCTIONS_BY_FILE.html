@@ -1833,10 +1833,12 @@
 </ul>
 <h2>ui/nextPrevOverlay.js</h2>
 <ul>
-<li><code>ensureOverlayElement</code> (line 36): finds the Prev and Next overlay in the page, once.</li>
-<li><code>enableNextPrevOverlay</code> (line 101): Args: spec = { targetEl: &lt;HTMLElement&gt;,</li>
-<li><code>disableNextPrevOverlay</code> (line 131): hides the Prev and Next overlay and forgets its handlers.</li>
-<li><code>disableAllNextPrevOverlays</code> (line 147): Exists for API symmetry and future expansion.</li>
+<li><code>ensureOverlayElement</code> (line 44): finds the Prev and Next overlay in the page, once.</li>
+<li><code>onArrowKey</code> (line 104): Left does Prev and Right does Next.</li>
+<li><code>onPointerRelease</code> (line 120): after a drag on a slider, lets the slider go, so the arrow keys navigate again.</li>
+<li><code>enableNextPrevOverlay</code> (line 138): Args: spec = { targetEl: &lt;HTMLElement&gt;,</li>
+<li><code>disableNextPrevOverlay</code> (line 174): hides the Prev and Next overlay and forgets its handlers.</li>
+<li><code>disableAllNextPrevOverlays</code> (line 196): Exists for API symmetry and future expansion.</li>
 </ul>
 <h2>ui/nodeLayer.js</h2>
 <ul>

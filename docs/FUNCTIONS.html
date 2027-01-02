@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1517 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1519 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -325,8 +325,8 @@
 <tr><td><code>deriveHomeOriginFromPath</code></td><td>ui/home/homeResults.js:190</td><td>which tab an item belongs to, from its path (Patterns, Gallery, Utilities, Figures).</td></tr>
 <tr><td><code>destroyHelpJsTree</code></td><td>ui/helpTree.js:47</td><td>Destroys any existing jsTree instance and unhooks events.</td></tr>
 <tr><td><code>dialogState</code></td><td>ui/figures/figureSaveDialog.js:42</td><td>the dialog's entry in uiState.</td></tr>
-<tr><td><code>disableAllNextPrevOverlays</code></td><td>ui/nextPrevOverlay.js:147</td><td>Exists for API symmetry and future expansion.</td></tr>
-<tr><td><code>disableNextPrevOverlay</code></td><td>ui/nextPrevOverlay.js:131</td><td>hides the Prev and Next overlay and forgets its handlers.</td></tr>
+<tr><td><code>disableAllNextPrevOverlays</code></td><td>ui/nextPrevOverlay.js:196</td><td>Exists for API symmetry and future expansion.</td></tr>
+<tr><td><code>disableNextPrevOverlay</code></td><td>ui/nextPrevOverlay.js:174</td><td>hides the Prev and Next overlay and forgets its handlers.</td></tr>
 <tr><td><code>disarmInteractor</code></td><td>ui/interactor.js:154</td><td>stops the armed interactor: removes its listeners and clears and hides the interaction canvas, so no ghost dots stay.</td></tr>
 <tr><td><code>discOnHandle</code></td><td>ui/figures/figureWelds.js:652</td><td>A point on handle h of the layer, found or made.</td></tr>
 <tr><td><code>dispatchService</code></td><td>node/sketchpadService.mjs:173</td><td>runs the request named, with its payload, through the table above.</td></tr>
@@ -430,7 +430,7 @@
 <tr><td><code>ellipsePoints</code></td><td>draw/curves.js:272</td><td>an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance along it (createNodes), as nails should be.</td></tr>
 <tr><td><code>embeddedInstances</code></td><td>ui/figures/figureContainers.js:142</td><td>The draw instances of an embedded figure, one per layer, in layer order.</td></tr>
 <tr><td><code>emptySlot</code></td><td>ui/controls/rendering/renderer.js:243</td><td>the greyed row that keeps a Standard control's place when the object does not have it.</td></tr>
-<tr><td><code>enableNextPrevOverlay</code></td><td>ui/nextPrevOverlay.js:101</td><td>Args: spec = { targetEl: &lt;HTMLElement&gt;,</td></tr>
+<tr><td><code>enableNextPrevOverlay</code></td><td>ui/nextPrevOverlay.js:138</td><td>Args: spec = { targetEl: &lt;HTMLElement&gt;,</td></tr>
 <tr><td><code>endPlace</code></td><td>ui/canvasView.js:172</td><td>ends Place mode and puts the kept view back on the view it was kept for.</td></tr>
 <tr><td><code>ends</code></td><td>ui/figures/figureMatch.js:61</td><td>the canvas spots of an arm's two ends.</td></tr>
 <tr><td><code>endsOf</code></td><td>ui/figures/figureBreakApart.js:205</td><td>the handle ends of a piece as { h, x, y }: its params.points by position, or a Parabola's ends.</td></tr>
@@ -439,7 +439,7 @@
 <tr><td><code>ensureFigureThumbnail</code></td><td>ui/figures/figuresSave.js:408</td><td>A saved figure with no picture (made before icons existed, or copied in by hand) gets one when it is opened: the same picture a save writes (writeFigureThumb...</td></tr>
 <tr><td><code>ensureGalleryCacheLoaded</code></td><td>ui/gallery/gallery.js:80</td><td>reads the lists of the three Gallery areas (Ideabook, Patterns, Scripts).</td></tr>
 <tr><td><code>ensureHomeSavedState</code></td><td>ui/home/home.js:74</td><td>makes sure Home's remembered state exists, starting on Categories.</td></tr>
-<tr><td><code>ensureOverlayElement</code></td><td>ui/nextPrevOverlay.js:36</td><td>finds the Prev and Next overlay in the page, once.</td></tr>
+<tr><td><code>ensureOverlayElement</code></td><td>ui/nextPrevOverlay.js:44</td><td>finds the Prev and Next overlay in the page, once.</td></tr>
 <tr><td><code>ensurePatternCategories</code></td><td>node/writerRequests.mjs:139</td><td>TASK: ensurePatternCategories Payload:  { categories: ["curves", "shapes", ...] }   Draw's categories Returns:  { request, status: "ok", created: [names made...</td></tr>
 <tr><td><code>ensurePatternCategoriesForDraw</code></td><td>ui/patterns/patternCategories.js:43</td><td>asks the Node service to make the Patterns folders Draw's categories need.</td></tr>
 <tr><td><code>ensurePatternCategory</code></td><td>node/writerRequests.mjs:59</td><td>Makes patterns/&lt;name&gt; if it is missing: the folder, its images/ folder, an empty manifest.json, and the name in patterns/directoryRegistry.json.</td></tr>
@@ -858,10 +858,12 @@
 <tr><td><code>objectCentre</code></td><td>ui/figures/figureSealedControls.js:60</td><td>the centroid of a layer in object space, the middle of the bounds its drawing made (figureCentroid.js uses the same centre).</td></tr>
 <tr><td><code>objectsOf</code></td><td>ui/figures/figureTemplatePanel.js:30</td><td>the choices as the library panel's objects: a key, a name and a picture (its own saved one, or a small line picture, or none, when the name shows).</td></tr>
 <tr><td><code>offsetParams</code></td><td>ui/figures/figureLayers.js:457</td><td>Shifts whatever positions a registry object keeps: its points, midpoint, center or start.</td></tr>
+<tr><td><code>onArrowKey</code></td><td>ui/nextPrevOverlay.js:104</td><td>Left does Prev and Right does Next.</td></tr>
 <tr><td><code>onDomContentLoaded</code></td><td>ui/setUI.js:288</td><td>start-up: menus, overlays, canvas layers, the registry check, the tab buttons, then the Home tab.</td></tr>
 <tr><td><code>onEscape</code></td><td>ui/offcanvas.js:90</td><td>Escape closes the side panel.</td></tr>
 <tr><td><code>onHelpTreeNodeSelected</code></td><td>ui/helpTree.js:302</td><td>jsTree selection handler.</td></tr>
 <tr><td><code>onNext</code></td><td>ui/patterns/patternsDisplay.js:180</td><td>shows the pattern after the current one (the last wraps to the first).</td></tr>
+<tr><td><code>onPointerRelease</code></td><td>ui/nextPrevOverlay.js:120</td><td>after a drag on a slider, lets the slider go, so the arrow keys navigate again.</td></tr>
 <tr><td><code>onPrev</code></td><td>ui/patterns/patternsDisplay.js:152</td><td>shows the pattern before the current one (the first wraps to the last).</td></tr>
 <tr><td><code>onScreenEditorId</code></td><td>ui/figures/figureHost.js:55</td><td>the id of the editor session showing now, or null.</td></tr>
 <tr><td><code>onTheCanvas</code></td><td>ui/figures/figurePointer.js:222</td><td>True when the event is over the drawing canvas, not a panel or menu.</td></tr>

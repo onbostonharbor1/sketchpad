@@ -12,6 +12,10 @@
      - Right 25% click zone triggers onNext.
      - Faint chevrons appear in each zone.
      - Middle 50% is inert (does not capture clicks).
+     - Left arrow does onPrev and Right arrow does onNext, while the overlay is enabled (worklist item 278,
+       Barry 1 January 2027). The keys are ignored while the keyboard is in a slider, select or text box, and
+       on key repeat (one press, one step). Up and Down are left alone. When a slider drag ends the slider
+       is let go of, so the arrows go back to navigating.
 
    Requirements:
      - index.html must include:  <div id="overlay-nextprev"></div>
@@ -21,6 +25,10 @@
 
 import { showElement } from "/ui/visibility.js";
 const OVERLAY_ID = "overlay-nextprev";
+const CONTROL_TAGS = ["INPUT", "SELECT", "TEXTAREA"];
+
+// Whether the key and pointer listeners are on the document (a const object, not a module-level let).
+const listening = { on: false };
 
 let overlayEl     = null;
 let leftZoneEl    = null;
@@ -89,6 +97,35 @@ function ensureOverlayElement() {
 } // end ensureOverlayElement
 
 /* ============================================================
+   Arrow keys (worklist item 278)
+============================================================ */
+/* onArrowKey: Left does Prev and Right does Next. Ignores a key pressed in a control that uses the arrows itself
+   (slider, select, text box), a repeat of a held key, and any key with Ctrl, Alt, Meta or Shift held. */
+function onArrowKey(ev) {
+
+  if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+  if (ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey || ev.shiftKey) return;
+  if (ev.target && CONTROL_TAGS.includes(ev.target.tagName)) return;
+
+  const action = ev.key === "ArrowLeft" ? currentOnPrev : currentOnNext;
+  if (!action) return;
+
+  ev.preventDefault();
+  action();
+
+} // end onArrowKey
+
+
+/* onPointerRelease: after a drag on a slider, lets the slider go, so the arrow keys navigate again. */
+function onPointerRelease() {
+
+  const active = document.activeElement;
+  if (active && active.tagName === "INPUT" && active.type === "range") active.blur();
+
+} // end onPointerRelease
+
+
+/* ============================================================
    enableNextPrevOverlay(spec)
    ------------------------------------------------------------
    Args:
@@ -120,6 +157,12 @@ export function enableNextPrevOverlay(spec) {
 
   showElement(overlayEl, true, "block");
 
+  if (!listening.on) {
+    document.addEventListener("keydown", onArrowKey);
+    document.addEventListener("pointerup", onPointerRelease);
+    listening.on = true;
+  }
+
 } // end enableNextPrevOverlay
 
 
@@ -136,6 +179,12 @@ export function disableNextPrevOverlay() {
 
   currentOnPrev = null;
   currentOnNext = null;
+
+  if (listening.on) {
+    document.removeEventListener("keydown", onArrowKey);
+    document.removeEventListener("pointerup", onPointerRelease);
+    listening.on = false;
+  }
 
 } // end disableNextPrevOverlay
 
