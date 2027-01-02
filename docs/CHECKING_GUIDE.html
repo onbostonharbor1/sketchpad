@@ -26,94 +26,15 @@
 <p><strong>Do:</strong> Figures: weld two layers at two separate spots. Move, turn and resize one by its rotation handle, centroid, box corner and the Move, Scale and Rotate sliders. Alt-drag a weld along its line.</p>
 <p><strong>See:</strong> The other layer takes the same move and the welds stay. A layer with one shared spot, a locked layer and a template layer are left alone. The Alt-drag slides the weld with no crash. (Not run.)</p>
 <p><strong>Code:</strong> <code>ui/figures/figureRigidCarry.js</code>, <code>ui/figures/figureWeldMove.js</code>.</p>
-<h3 id="B605">B605. Home Scrapbook subtab</h3>
-<p><strong>Do:</strong> Home: open Scrapbook beside Categories. In Edit Manifest on an item, tick and untick Scrapbook. Cause an error on an item in each view.</p>
-<p><strong>See:</strong> Scrapbook lists the ticked items in frames by status; Categories lists the rest. The eight old favorites are in Scrapbook. An open error puts a red dot on the subtab holding the item, and each view has its own Errors frame. (Not run.)</p>
-<p><strong>Code:</strong> <code>ui/openErrors.js</code>, <code>ui/home/homeManifest.js</code>, <code>node/manifestRequests.mjs</code>.</p>
-<h3 id="B610">B610. Even spacing on library curves</h3>
-<p><strong>Do:</strong> Draw &gt; Curves: open an Astroid. Move Even spacing from 0 to 1 in the Shape tab. Try the rose, Lissajous, cardioid and spiral.</p>
-<p><strong>See:</strong> At 0 the points are as before, bunched at the cusps; at 1 they are evenly spaced along the curve. (Not run.)</p>
-<p><strong>Code:</strong> <code>draw/curves.js</code>, <code>draw/factory.js</code>.</p>
-<h3 id="B611-B614">B611, B614. Vary tab: Spacing bias, Jitter, Jitter mode, seed and spread</h3>
-<p><strong>Do:</strong> Draw: open a curve, the Ellipse and the Polygon. In the Vary tab use Spacing bias, Jitter, Jitter mode (xy, tangent, radial, smooth), Jitter seed and Jitter spread (uniform, bell).</p>
-<p><strong>See:</strong> The ranges are small (Jitter 0 to 4, Spacing bias -0.1 to 0.2): the change is sensed more than seen. Shake is gone. At 0 every curve draws as before. Bell leaves most points near home and sends a few further. (Not run.)</p>
-<p><strong>Code:</strong> <code>draw/shapers.js</code>, <code>draw/ringShared.js</code>, <code>ui/controls/builders/conventions.js</code>.</p>
-<h3 id="B612">B612. Curve Chooser</h3>
-<p><strong>Do:</strong> Draw &gt; Curves: open Curve Chooser and pick each curve in its Curve control.</p>
-<p><strong>See:</strong> Only the chosen curve&#x27;s settings show. The single-curve objects still work. (Not run.)</p>
-<p><strong>Code:</strong> <code>drawRegistry/parametrics/curveChooser.js</code>, <code>draw/curves.js</code>.</p>
-<h3 id="B617-B618">B617, B618. Harmonographs</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Envelopes: open Harmonograph Sandbox, Rotary Harmonograph and Four-Pendulum Harmonograph.</p>
-<p><strong>See:</strong> The first two carry their real titles and draw as before; the third has two pendulums on each axis with decay. (Not run.)</p>
-<h3 id="B619">B619. Voronoi V2 handles and nine Turtletoy scripts</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open voronoiV2 and drag a site; change Sites and Seed. Open the nine turtletoy scripts.</p>
-<p><strong>See:</strong> A dragged site redraws its cells at once; changing Seed lays the handles out again. Each turtletoy script draws and its header names the author, address and licence. (Not run.)</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/voronoiV2.js</code>, <code>gallery/Scripts/Generative/turtletoyFlock.js</code>.</p>
-<h3 id="B620-B621">B620, B621. Differential growth and flow field scripts</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open differentialGrowth, differentialGrowthStitch, differentialGrowthNails, flowField and flowFieldStitch. Drag a Corners handle; change Seed and Nail spacing.</p>
-<p><strong>See:</strong> Each draws a loop or flow lines and reruns after a drag. No two lines cross in the growth scripts. Nail spacing above 0 gives evenly spaced nails. (Not run.)</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/differentialGrowth.js</code>, <code>gallery/Scripts/Generative/flowField.js</code>.</p>
-<h3 id="B622">B622. Mesh scripts</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open meshSketch and differentialMesh. Drag mesh handles; change the mesh type.</p>
-<p><strong>See:</strong> The mesh redraws at each drag; differentialMesh grows from a small grid or a loop without tangling. (Not run.)</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/meshSketch.js</code>, <code>gallery/Scripts/Generative/differentialMesh.js</code>.</p>
-<h3 id="B623">B623. Sand Spline and Convex Hull</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open sandSpline and convexHull. Drag a hull handle.</p>
-<p><strong>See:</strong> Sand Spline scatters dots about a curve. The hull and its strings follow each drag. (Not run.)</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/sandSpline.js</code>, <code>gallery/Scripts/Generative/convexHull.js</code>.</p>
-<h3 id="B625">B625. Branching Growth</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: open branchingGrowth. Drag a seed; change Starts, Marks (lines, tips, spaced), Wobble, Branch chance and Max nodes.</p>
-<p><strong>See:</strong> A tree of circles grows from each seed without overlaps and stays on the canvas; Marks changes what is drawn. (Not run.)</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/branchingGrowth.js</code>.</p>
-<h3 id="B626">B626. Helper files out of the Generative list</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative: look through the list, then open every script. Also open Home &gt; Results.</p>
-<p><strong>See:</strong> No engine or helper file (repulsion, verlet, meshes and the Engine files) appears; they live in the lib folder. No error says a module has no runPattern(). (Not run.)</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Generative/lib/repulsion.js</code>, <code>node/libraryIndex.mjs</code>.</p>
-<h3 id="B624">B624. Docs brought up to date</h3>
-<p><strong>Do:</strong> Home &gt; Help &gt; Build Documents: open Parametrics and Gallery Scripts. Open Tutorials 24 and 26.</p>
-<p><strong>See:</strong> Parametrics matches the code after Build 623; Gallery Scripts covers the scripts with their attribution; the tutorials name Even spacing, the Vary tab and the Curve Chooser. (Not run.)</p>
-<p><strong>Code:</strong> <code>docs/PARAMETRICS.html</code>, <code>docs/GALLERY_SCRIPTS.html</code>, <code>help/Tutorials/24_Variation_and_spacing.html</code>, <code>help/Tutorials/26_Parametrics.html</code>.</p>
-<h3 id="B627">B627. Curve control above the tabs</h3>
-<p><strong>Do:</strong> Draw &gt; Curve Chooser. Then Figures: insert Curve Chooser and look at its controls.</p>
-<p><strong>See:</strong> The Curve select stands above the Standard / Shape / Vary buttons, on no tab; choosing another curve shows only that curve's settings. (Checked in the app with a probe: the select sits above the tab buttons in Draw and in Figures.)</p>
-<p><strong>Code:</strong> <code>ui/controls/rendering/renderer.js</code>, <code>ui/controls/builders/tabs.js</code>, <code>drawRegistry/parametrics/curveChooser.js</code>.</p>
-<h3 id="B628">B628. Nails preview: Save Images and alignment marks</h3>
-<p><strong>Do:</strong> Figures: make a figure with a few lines, open the Nails preview. Click Add mark, drag the cross, right-click it, add it again, press Ctrl+Z. Click Save Images. Open Utilities &gt; Settings, group Print Image.</p>
-<p><strong>See:</strong> The buttons read Add mark and Save Images. A black cross appears and follows the drag; right-click removes it. Two files download: the nail image and <code>&lt;name&gt; canvas.png</code> (the Draw canvas, scaled to fit 8.5 x 11 inches at 300 dpi). The saved nail image carries the marks. Settings has Alignment mark arm and Alignment mark line width. (Add, drag, remove and both downloads checked in the app with a probe; the saved picture's marks not looked at.)</p>
-<p><strong>Code:</strong> <code>ui/figures/figureNailPreview.js</code>, <code>ui/figures/figureImage.js</code>, <code>ui/figures/figureModel.js</code>, <code>ui/settings.js</code>, <code>index.html</code>.</p>
-<h3 id="B629">B629. Save image for Snagit left the commands</h3>
-<p><strong>Do:</strong> Figures: open the caption menu (the ... button) and Figures Commands.</p>
-<p><strong>See:</strong> No Image heading and no Save image for Snagit item in either. (Checked in the app with a probe.)</p>
-<p><strong>Code:</strong> <code>ui/figures/figuresCommands.js</code>.</p>
 <h3 id="B632">B632. Welds on Regular Polygon Touch and Corner</h3>
 <p><strong>Do:</strong> Figures: insert two Regular Polygon Touch layers; right-click where their corners meet. Repeat with Regular Polygon Corner. Open the Nails preview.</p>
 <p><strong>See:</strong> The right-click welds ("Welded: layers ..."), and nails show along the sides. (Checked in the app with a probe on your First Build figure: a right-click weld at a corner of the two Touch layers succeeded; Corner not tried.)</p>
 <p><strong>Code:</strong> <code>draw/drawRegular.js</code>.</p>
-<h3 id="B631">B631. Single-curve objects and Old Inner Star removed</h3>
-<p><strong>Do:</strong> Restart the app. Open Draw and look at the categories; open Curve Stitch; open Curve Chooser and choose several curves. Figures &gt; Insert...</p>
-<p><strong>See:</strong> No Curves category and no Old Inner Star; Curve Chooser draws each curve; the Insert panel starts with Shapes and has no Curves group; Figures has no test2 category; the error bar stays hidden. (Checked in the app with a probe: registry, categories, Insert groups and the Curve Chooser drawing; not every curve chosen.)</p>
-<p><strong>Code:</strong> <code>main.js</code>, <code>drawRegistry/drawRegistry.js</code>, <code>draw/curves.js</code>.</p>
-<h3 id="B630">B630. Curve Chooser moved; two new Curve Stitch objects</h3>
-<p><strong>Do:</strong> Draw: open the Parametrics category and the Curve Stitch category. Open Regular Polygon Corner and Regular Polygon Touch; change Steps.</p>
-<p><strong>See:</strong> Curve Chooser is in Parametrics (not Curves). Corner and Touch each draw a polygon of curve stitching with a Steps slider and no Break apart; Touch uses an even side count. (Both drawn in the app with a probe.)</p>
-<p><strong>Code:</strong> <code>drawRegistry/parametrics/curveChooser.js</code>, <code>drawRegistry/curve_stitch/regularPolygonCorner.js</code>, <code>drawRegistry/curve_stitch/regularPolygonTouch.js</code>, <code>draw/drawRegular.js</code>.</p>
 <h2>Changes to check: 28 December</h2>
-<h3 id="W216">W216. Check Missing Images: Make missing pictures button</h3>
-<p><strong>Do:</strong> Utilities &gt; Tools &gt; Check Missing Images. Wait for the list. Press Make missing pictures.</p>
-<p><strong>See:</strong> The list of items with no picture, then the button. After the press: a report (made, skipped, failed) and the list again. An animated script stays on the list and is named as skipped. With nothing missing, no button. (Run in the app with a probe: one animated script was missing here, so it showed as skipped; a made picture was not seen on this checkout.)</p>
-<p><strong>Code:</strong> <code>utilities/Tools/ManifestFiles/missingImages.js</code>, <code>ui/thumbnailMaker.js</code>.</p>
-<h3 id="W217">W217. No filter box above the category lists</h3>
-<p><strong>Do:</strong> Open each tab's category list.</p>
-<p><strong>See:</strong> No search box above the frames in any list; the frames and Recent are as before. (Run in the app with a probe: all six lists drew with no box and no page error.)</p>
-<p><strong>Code:</strong> <code>ui/categories.js</code>, <code>ui/uiState.js</code>, <code>css/categories.css</code>.</p>
 <h3 id="W218">W218. Swirl Flow Stitch (Gallery > Scripts > Generative)</h3>
 <p><strong>Do:</strong> Gallery &gt; Scripts &gt; Generative &gt; Swirl Flow Stitch. Open the Shape tab. Drag a swirl handle. Set Start to circle, Swirls to 3, tick Reverse and Show flow lines. Change Offset.</p>
 <p><strong>See:</strong> A ruled mesh that follows the swirls; it changes with each control. (Run in the app with a probe: drawn with the default settings and with circle, 3 swirls and Reverse; dragging a handle and Show flow lines were not tried.)</p>
 <p><strong>Code:</strong> <code>gallery/Scripts/Generative/swirlFlowStitch.js</code>.</p>
-<h3 id="W219">W219. Planet Stitch</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Planet Stitch. Choose each pair. Set Planets to Custom and change the two step numbers. Raise Drift a little.</p>
-<p><strong>See:</strong> The Earth and Venus rose at the defaults. (Run in the app with a probe: the default picture was drawn; the other pairs, Custom and Drift were not tried.)</p>
-<p><strong>Code:</strong> <code>gallery/Scripts/Curve Stitch/planetStitch.js</code>.</p>
 <h3 id="W220">W220. Reflect and Stitch</h3>
 <p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Reflect and Stitch. Drag the three handles. Change Curve, Number and Offset; untick Ties, then Curve and reflection.</p>
 <p><strong>See:</strong> Threads between the curve and its mirror image that follow the mirror line's angle. (Run in the app with a probe: drawn at the defaults; dragging, the other curves and Offset were not tried.)</p>
@@ -126,10 +47,6 @@
 <p><strong>Do:</strong> Gallery &gt; Scripts &gt; Curve Stitch &gt; Stitched Containers. Drag a handle. Change Containers and Density.</p>
 <p><strong>See:</strong> The circles overlap with nothing clipped, and the handles follow the number of containers. (Run in the app with a probe: five containers drawn and a handle drag changed the picture.)</p>
 <p><strong>Code:</strong> <code>gallery/Scripts/Curve Stitch/stitchedContainers.js</code>.</p>
-<h3 id="W223">W223. Curve Chooser: Lissajous Width and Height</h3>
-<p><strong>Do:</strong> Draw &gt; Curve Chooser. Set Curve to Lissajous; on the Shape tab set Width to 0.5, then Height to 0.5 and Width to 1.5. Set Curve to Rose.</p>
-<p><strong>See:</strong> The Lissajous narrows, then flattens, then widens; Width and Height are gone for the Rose. (Run in the app with a probe: Width 0.5 and 0.9 drew the right shapes; Height not tried.)</p>
-<p><strong>Code:</strong> <code>draw/curves.js</code>, <code>drawRegistry/parametrics/curveChooser.js</code>.</p>
 <h3 id="W224">W224. Intersections: near misses, mark size and colour (Parametrics)</h3>
 <p><strong>Do:</strong> Draw &gt; Parametrics, Shape tab. Tick Show intersections. Raise Near miss to 2 and then 6. Change Mark size and Mark colour. Untick Show intersections.</p>
 <p><strong>See:</strong> The three controls appear on ticking and go on unticking; more marks appear as Near miss grows; marks change size and colour. (Run in the app with a probe: appear and hide, Near miss 0.25 and Mark size 5 drawn; colour and larger tolerances not tried. The Node cases for near are in tests/intersections.mjs, not run by the suite.)</p>
@@ -138,18 +55,10 @@
 <p><strong>Do:</strong> Draw &gt; Ellipse (or Curve Chooser), Shape tab. Set Stitch to All pairs, Steps 120. Set Greatest gap 10, then 40. Set Greatest gap 0 and Least gap 10, then 50. Set Stitch to Chords.</p>
 <p><strong>See:</strong> The line counts above; a ring of overlapping loops at Greatest gap 10; a hole in the middle at Greatest gap 40; a ragged rim, middle still full, with Least gap; the two controls hidden for Chords. (Run in the app with a probe: controls appear only for All pairs; Greatest gap 1 and 10 drew a ring and a band; Least gap 50 drew a notched rim with a full middle; Greatest gap 40 not drawn. Counts checked in Node: 7,140, 6,060, 1,260, 1,200, and 6,105 and 1,145 for an open list.)</p>
 <p><strong>Code:</strong> <code>draw/connectors.js</code>, <code>draw/ringShared.js</code>, <code>draw/factory.js</code>, <code>drawRegistry/shapes/ellipse.js</code>, <code>drawRegistry/shapes/polygon.js</code>, <code>ui/controls/builders/conventions.js</code>.</p>
-<h3 id="W225">W225. Gallery: Archive or Delete ends without an error</h3>
-<p><strong>Do:</strong> Gallery &gt; Scripts. Open a scrap script you do not need. Caption menu &gt; Archive or Delete &gt; Archive. Then another script &gt; Archive or Delete &gt; Delete.</p>
-<p><strong>See:</strong> No error in the red bar after the page reloads; the item is gone from the list. (Run in the app with a probe on throwaway scripts in a new category: Delete of the middle item, the last item and the only item, and Archive of the only item, all ended with no error and the right place; not tried on a real script.)</p>
-<p><strong>Code:</strong> <code>ui/gallery/galleryActions.js</code>.</p>
 <h3 id="W229">W229. Notes: several notes, pins and delete</h3>
 <p><strong>Do:</strong> Open Home > Notes. Type a title in the box and choose New note; type something and Save, then close the Help overlay. Make a second one. Choose a note in the list, then Pin: it moves to the top and is marked [pinned]. Choose another note and Delete: the tab asks Archive, Delete or Cancel; choose Cancel, then Delete again and choose Delete. Open Home > Help (the browser tab) and open its Notes group.</p>
 <p><strong>See:</strong> Each new note is its own file in help/Notes and its own line in the list. A pinned note is first, the rest are A to Z. After Delete the note that followed the deleted one is shown (the one before it if it was last). The Help browser's Notes group lists the same notes in the same order. Validated in the app with throwaway notes; the Help browser group was only checked for its count.</p>
 <p><strong>Code:</strong> ui/home/homeNotes.js, ui/helpBrowser.js, node/homeListRequests.mjs, node/safePaths.mjs, node/manifestRequests.mjs, help/Notes/manifest.json</p>
-<h3 id="W230">W230. Placeholder thumbnails</h3>
-<p><strong>Do:</strong> Open Utilities > Tools > Check Missing Images. Look at Gallery scripts > Generative: asAboveSoBelow shows the placeholder picture. Delete the thumb_ file of a non-animated script, press Make missing pictures, and see its real picture come back.</p>
-<p><strong>See:</strong> The placeholder card shows a Cubist harlequin pair with a "no picture" label. The check lists nothing missing for the animated script. The report names skipped and failed scripts with "placeholder picture used". Failing scripts were not tried: not run.</p>
-<p><strong>Code:</strong> <code>ui/thumbnailMaker.js</code>, <code>node/thumbnailRequests.mjs</code>, <code>utilities/Tools/ManifestFiles/missingImages.js</code></p>
 <h3 id="W231">W231. Match step points</h3>
 <p><strong>Do:</strong> In your figure with the two parabolas between the outer border and the inner star: weld both ends of one parabola line to the star's arm (the nails at its two ends), right-click the parabola's layer number and choose Match step points · line n. Then open Figures Commands and press Check matches.</p>
 <p><strong>See:</strong> The layer's Steps changes to the number of nails between the two welds, nothing moves, and a note gives the old and new Steps and the largest gap (0.00 px). The menu then shows a check mark for that line. Check matches says all welded lines match, or names the ones that do not and the Steps they need. If the parabola's other line needs a different Steps the note says so.</p>
@@ -158,42 +67,14 @@
 <p><strong>Do:</strong> Open the figure where the right-click said "Not welded: every way of bringing the lines together..." and right-click the same crossing again. Undo with Ctrl+Z.</p>
 <p><strong>See:</strong> The weld is made. The disc that could not be kept is red with an open padlock, and the note says a weld could not be kept. Ctrl+Z puts the figure back.</p>
 <p><strong>Code:</strong> <code>ui/figures/figureWelds.js</code></p>
-<h3 id="W233">W233. Figures category list from the folders</h3>
-<p><strong>Do:</strong> Pull, restart the Node service and reload. Open Figures > Categories. Save a figure into a new category with Save As and look again.</p>
-<p><strong>See:</strong> Every folder of figures/ that holds a figure is listed, including ToBuild, whether or not its name is in figures/directoryRegistry.json. The new category appears at once after Save As.</p>
-<p><strong>Code:</strong> <code>ui/figures/figuresDisplay.js</code></p>
-<h3 id="W234">W234. Refresh keeps the tab and subtab</h3>
-<p><strong>Do:</strong> Open Figures > Catalog, press F5. Then Gallery > Scripts, F5. Then open a figure and press F5.</p>
-<p><strong>See:</strong> The page comes back on Figures > Catalog, then Gallery > Scripts. With a figure open, it comes back on the Figures tab at Categories: the figure itself is not restored.</p>
-<p><strong>Code:</strong> <code>ui/setUI.js</code></p>
 <h3 id="W235">W235. Place mode</h3>
 <p><strong>Do:</strong> Open First Build. Click an end handle of the Ruler, then press Place. Press the right arrow a few times. Zoom with the wheel. Press Fit, then Done. Press Place with nothing selected.</p>
 <p><strong>See:</strong> The view zooms to 4 times with the handle in the middle, and the strip reads its layer, handle, position, any welds with met or broken, and the zoom. Each arrow press moves the handle one screen pixel. Weld discs and handle dots stay the size they had before. Fit does not leave the mode. Done puts the view back as it was. With nothing selected Place only turns the mode on and the strip says nothing is selected.</p>
 <p><strong>Code:</strong> <code>ui/placeMode.js</code>, <code>ui/canvasView.js</code>, <code>ui/interactor.js</code>, <code>ui/figures/figureWeldNames.js</code></p>
-<h3 id="W236">W236. Show welds panel</h3>
-<p><strong>Do:</strong> Open First Build. Open Figures Commands and press Show welds. Click the row. Press its Delete button, then Ctrl+Z. Make a weld of three points (drop two handles on a third) and use Remove on one of its points. Make a weld by right-click and another by dropping a handle on a handle. Close the panel with its x.</p>
-<p><strong>See:</strong> A panel at the right of the canvas lists each weld with its layers, met or broken, and how it was made (unknown for an old weld). The clicked row is outlined and the weld shows its black ring in the figure. Delete removes the weld, Ctrl+Z brings it back, and the panel changes with it. A weld of three lists its three points with Remove buttons; Remove leaves a weld of two. New welds appear without closing the panel, and the right-click one says a right-click, the dropped handle says a handle dropped on a handle.</p>
-<p><strong>Code:</strong> <code>ui/figures/figureWeldPanel.js</code>, <code>ui/figures/figureWeldNames.js</code>, <code>ui/figures/figureWeldModel.js</code>, <code>ui/figures/figureWelds.js</code></p>
-<h3 id="W237">W237. Move to category</h3>
-<p><strong>Do:</strong> Open a Patterns item you can spare (or Save one as a copy first). Open the caption menu and choose Move to category.... Pick another category and press Move. Then do the same for a Gallery script, and for an Ideabook image that has a hint script. Try New category... once. Try moving an item to a category that already has a file of that name.</p>
-<p><strong>See:</strong> The dialog has a list of the other categories and no name line. After Move the item is shown in its new category, with its picture; the old category no longer lists it, and Home lists it once. The Gallery script's Help still opens, and an Ideabook image's Run script still runs. A name already in the target gives a red note and nothing moves. Not run in the real app for the Gallery pages (the Node request was tried for Scripts and Ideabook; the Patterns menu was tried through the dialog).</p>
-<p><strong>Code:</strong> ui/moveItem.js, node/moveRequests.mjs, ui/menuCmds.js, ui/figures/figureSaveDialog.js, ui/patterns/patternsCommands.js, ui/gallery/galleryCommands.js</p>
-<h3 id="W238">W238. Fast gate and pre-push hook</h3>
-<p><strong>Do:</strong> In the repo on your PC run npm run hooks:install, then npm run test:fast. Then make any commit and git push.</p>
-<p><strong>See:</strong> test:fast prints one line per check and ends with 'fast gate: 23 of 23 passed'. The push starts with 'pre-push: running the fast gate...' and goes ahead. On GitHub, Actions shows a green 'fast gate' for the push. Not run on Windows (run on Linux only): if the hook does not start in VS Code's Git, tell me.</p>
-<p><strong>Code:</strong> tests/fastGate.mjs, .githooks/pre-push, .github/workflows/fast-gate.yml, package.json</p>
-<h3 id="W239">W239. Command search and gesture card</h3>
-<p><strong>Do:</strong> Open a Draw object or a figure. Press Ctrl+K, type part of a command's name, press Enter. Press Esc. Press ? with no text box focused.</p>
-<p><strong>See:</strong> A box lists the caption menu's commands that hold every word you typed; Enter runs the chosen one and the menu itself never shows. ? opens a card of the mouse and key rules of the tab; Close shuts it. Run on Figures, Draw and Gallery. Also open Voronoi V2 and Voronoi Stitch in Gallery > Generative and see they still draw.</p>
-<p><strong>Code:</strong> ui/commandSearch.js, ui/commandMatch.js, ui/menuManager.js (menuCapture), ui/caption.js (captionMenu), gallery/Scripts/Generative/lib/voronoiCells.js</p>
 <h3 id="W240">W240. Magic points on Regular Polygon, Corner and Touch</h3>
 <p><strong>Do:</strong> In Figures insert Regular Polygon (Curve Stitch). Tick Show > Points if needed. Look at the Magic points slider; change it from 1 to 5. Change Sides, Radius and Rotate. Repeat for Regular Polygon Corner and Touch. Right-click where a Line's end meets a magic point to weld it, then change Radius.</p>
 <p><strong>See:</strong> At 2 there is one point in the middle of each side, at 3 two per side, at 1 none. The points stay on the sides when the polygon changes. A welded Line end stays on its point. Dragging the welded end does not move the polygon.</p>
 <p><strong>Code:</strong> ui/figures/figurePoints.js, ui/figures/figureWeldMove.js, drawRegistry/curve_stitch/regularPolygon.js, regularPolygonCorner.js, regularPolygonTouch.js, tests/stages/build651.mjs</p>
-<h3 id="W241">W241. Status line</h3>
-<p><strong>Do:</strong> Switch between Home, Draw, Figures and a figure. Zoom with + and the wheel; use Place and Done. Look at the right-hand badge; if it shows errors, click it.</p>
-<p><strong>See:</strong> The hint changes with the tab and in Place mode; the zoom number changes with the zoom (blank on tabs without a canvas); the badge counts open errors and, when red, a click shows the error bar.</p>
-<p><strong>Code:</strong> ui/statusLine.js, ui/canvasView.js, ui/openErrors.js, ui/errorReport.js, ui/setUI.js, index.html</p>
 <h3 id="W242">W242. Inspector</h3>
 <p><strong>Do:</strong> Open a figure with two layers. Click a handle, then a nail (green point). Weld two layers by right-click. Click the weld. Press Delete in the pane. Use Place and Done. (The welds list and its Show button are in the Weld tab now: see W250.)</p>
 <p><strong>See:</strong> The pane shows only on a figure. Selected names what you clicked and its x, y. With a weld it names the weld and met or broken. Delete is grey until a green point or weld is selected, then removes it (undo restores). In Place mode the zoom is added to the readout and goes after Done.</p>
@@ -210,122 +91,6 @@
 <p><strong>Do:</strong> Open a figure. Insert an object (Insert key, W249). Use Undo and Redo at the right of the tab bar. Use the layer rows in Layers.</p>
 <p><strong>See:</strong> The object is inserted as a new layer. Undo and Redo work and are grey when there is nothing to do. The layer rows work as they did in their old place.</p>
 <p><strong>Code:</strong> ui/undoButtons.js, ui/inspector.js, index.html, css/wrapper.css</p>
-<h3 id="W246">W246. Error badge opens the red bar</h3>
-<p><strong>Do:</strong> Start the app with an error still open in the logs. Look at the status line. Click the badge, then click it again. Cause a new error.</p>
-<p><strong>See:</strong> At start-up the red bar is hidden and the badge shows the count. A click on the badge shows the bar with the errors and their Tick boxes; another click hides it. A new error opens the bar.</p>
-<p><strong>Code:</strong> ui/errorReport.js, ui/statusLine.js, ui/uiState.js</p>
-<h3 id="W247">W247. Undo and Redo beside the tabs</h3>
-<p><strong>Do:</strong> Open Figures, make a new figure, insert a line, then click Undo and Redo. Switch to Home.</p>
-<p><strong>See:</strong> Undo is grey on a new figure, live after the insert; Undo removes the line and lights Redo; Redo puts it back. On Home both are grey.</p>
-<p><strong>Code:</strong> ui/undoButtons.js, ui/undo.js, ui/figures/figureUndo.js, ui/scriptUndo.js, css/tabs.css, index.html</p>
-<h3 id="W248">W248. Tab bar strip, icons, no search box</h3>
-<p><strong>Do:</strong> Open Figures and look at the tab bar. Press Ctrl+K.</p>
-<p><strong>See:</strong> The colored strip runs under the tabs and the Undo and Redo pictures, to the right border. Undo and Redo show arrows, no words. There is no Search commands box; Ctrl+K opens the command search.</p>
-<p><strong>Code:</strong> css/tabs.css, index.html, ui/undoButtons.js, ui/toolKeys.js, tests/stages/build656.mjs</p>
-<h3 id="W249">W249. Insert panel replaces the Library pane</h3>
-<p><strong>Do:</strong> On a figure press the Insert key (first small picture key). Hold the mouse over Shapes, then over Curve stitch. Click a picture. Open it again and press Escape; open it again and click on the canvas.</p>
-<p><strong>See:</strong> The left column has no Library list. The panel lists the groups; its pictures show beside it. A click on a picture inserts a layer and closes the panel; Escape and a click outside close it without inserting. Pressing the Insert key again closes it.</p>
-<p><strong>Code:</strong> ui/figures/figureLibrary.js, ui/figures/figureInsertPanel.js, ui/figures/figures.js, css/wrapper.css, tests/stages/insertPanel.mjs</p>
-<h3 id="W250">W250. Controls back in the left column; Weld tab</h3>
-<p><strong>Do:</strong> On a figure with two layers, weld them by right-click and click the weld. Click the Weld tab. Press Show. Press Figures Commands > Show welds from another tab.</p>
-<p><strong>See:</strong> The sliders are under the Figures keys in the left column. The Weld tab shows the Show button, a count line (welds, broken, pinned) and, with a weld selected, its points, met or broken, how it was made and pinned or not. Show opens the list and brings the tab forward.</p>
-<p><strong>Code:</strong> ui/controls/rendering/renderer.js, ui/inspector.js, ui/uiUtilities.js, ui/figures/figureWeldPanel.js, index.html, css/wrapper.css, tests/stages/build656.mjs</p>
-<h3 id="W251">W251. Caption menu order</h3>
-<p><strong>Do:</strong> Open the caption menu (the ... button) in Patterns, in a Gallery script, in a Gallery picture subtab, in Draw (on any object) and in Figures (on a saved figure). Read the order.</p>
-<p><strong>See:</strong> Patterns: Help (or Create help), Notes, Edit Manifest, Script history, Move to category, Archive or Delete. Gallery script: Help, Notes, Edit Manifest, Script history, Open in VS Code, Move, Archive. Gallery pictures: Help, Notes, Edit Manifest, Script history, Move to category, Open in VS Code, Archive. Draw: Help, Notes, Edit Manifest, Open in VS Code; under Object: Step, Sweep settings, Animate, Duplicate, Break apart, Reset Parameters. Figures: Open in VS Code right under Edit Manifest.</p>
-<p><strong>Code:</strong> ui/patterns/patternsCommands.js, ui/gallery/galleryCommands.js, ui/draw/drawCommands.js, ui/figures/figuresCommands.js</p>
-<h3 id="W252">W252. Move to category keeps imports working</h3>
-<p><strong>Do:</strong> In Gallery > Scripts, open a script that another script imports (joinedParabsBand in Curve Stitch is imported by joinedParabsBandLinked and by Combinations/frame). Choose Move to category and pick another category. Then open joinedParabsBandLinked. Move it back afterwards. Then try Archive or Delete on joinedParabsBand.</p>
-<p><strong>See:</strong> After the move both scripts still run, and the Vite error "Failed to resolve import" does not appear. git diff shows the two import lines changed. Archive or Delete says the script is imported by joinedParabsBandLinked.js and frame.js, and does nothing. Not run on your own tree.</p>
-<p><strong>Code:</strong> node/importPaths.mjs, node/moveRequests.mjs, node/manifestRequests.mjs</p>
-<h3 id="W253">W253. Move to category: alphabetical list</h3>
-<p><strong>Do:</strong> Open a pattern or a gallery item's caption menu and choose Move to category.</p>
-<p><strong>See:</strong> The list of categories runs A to Z, without the item's own category.</p>
-<p><strong>Code:</strong> ui/moveItem.js</p>
-<h3 id="W254">W254. Edit Manifest: Show in scrapbook</h3>
-<p><strong>Do:</strong> On Home, open the caption menu of an item and choose Edit Manifest.</p>
-<p><strong>See:</strong> A row labelled Show in scrapbook with a checkbox, and nothing to the right of the box.</p>
-<p><strong>Code:</strong> ui/editManifestDialog.js</p>
-<h3 id="W255">W255. Icon bar</h3>
-<p><strong>Do:</strong> Open a figure and insert a Line and a Parabola. Look at the left edge of the drawing area. Press each tool, then Place with a handle selected, then Done. Press Insert, Template and Sweep. Zoom out, zoom in and Fit. Try to select the words under the tools with the mouse. Open Draw and an object.</p>
-<p><strong>See:</strong> Move, Weld, Nail, Pan and Place with a caption each, the chosen one green; below a line the keys Insert, Template, Sweep, Save, Undo, Redo and Nails; below another line zoom out, zoom in and Fit. The drawing starts at the top of the drawing area and the bar covers none of it. Place zooms to the handle and shows Done. The words cannot be selected. Draw has only the zoom keys in the bar. Not run on a touch screen.</p>
-<p><strong>Code:</strong> index.html, css/wrapper.css, ui/iconBar.js, ui/toolPalette.js, ui/toolKeys.js, ui/figures/figures.js, ui/placeMode.js, ui/interactor.js</p>
-<h3 id="W256">W256. Weld tool shows the weld information; narrower layer column</h3>
-<p><strong>Do:</strong> Open a figure with two layers. Press Move, then press Weld in the icon bar (or the W key). Give a layer a long name and hold the mouse over its row.</p>
-<p><strong>See:</strong> The left column shows the Weld tab: the count of welds and the selected weld. The layer column is about 240 px wide; a long name ends in an ellipsis, the number disc and the four marks stay whole, and the tooltip gives the whole name.</p>
-<p><strong>Code:</strong> ui/toolPalette.js, css/wrapper.css, ui/figures/figureLayerPanel.js</p>
-<h3 id="W257">W257. Moved scripts still run (catch up of 31 December)</h3>
-<p><strong>Do:</strong> Open Patterns > parametrics and run polar16 and polar17. In Gallery, open the Ideabook Builds category and run one of its hint scripts. Run Combinations > frame, Combinations > framedAlternatingShapes, Curve Stitch > joinedParabsBandLinked and Multiple > manyRowsColumns.</p>
-<p><strong>See:</strong> Each opens and draws with no red error bar. <code>npm run check:imports</code> reports 0 problems (911 files, checked 31 December). <code>npm run test:scripts</code> ran all 222 scripts in order and shuffled with no dependence between them (31 December). <code>npm run test:ideabook</code> ran 282 hint scripts with no error; its one failure is that gallery/Ideabook/ok/scripts/0514.js is still there while its picture and manifest entry are gone.</p>
-<p><strong>Code:</strong> gallery/Scripts/Combinations/frame.js, gallery/Scripts/Combinations/framedAlternatingShapes.js, gallery/Scripts/Curve Stitch/joinedParabsBandLinked.js, patterns/parametrics/manifest.json, gallery/Ideabook/Builds/manifest.json</p>
-<h3 id="W258">W258. Prev and Next zones leave the icon bar alone</h3>
-<p><strong>Do:</strong> Open a Patterns item, then press the zoom-in key in the icon bar. Click near the right edge of the canvas, then near the left edge. Repeat on a Gallery script.</p>
-<p><strong>See:</strong> The zoom keys zoom and the item stays. A click in the right quarter of the canvas goes to the next item; a click in the left quarter goes back.</p>
-<p><strong>Code:</strong> ui/patterns/patternsCommands.js, ui/gallery/galleryCommands.js, ui/caption.js</p>
-<h3 id="W259">W259. One light tint on the icon bar, caption row and Inspector</h3>
-<p><strong>Do:</strong> Visit Draw, Patterns, Figures and Gallery.</p>
-<p><strong>See:</strong> The bar, the caption row and (on a figure) the Inspector are tinted alike, lighter than the left column, in the tab's colour; the bar's buttons are white with a thin border. To change the strength, edit the 12% of --ui-light-tint in css/themes.css.</p>
-<p><strong>Code:</strong> css/themes.css, css/wrapper.css</p>
-<h3 id="W260">W260. No divider above the top group of the icon bar</h3>
-<p><strong>Do:</strong> Open a Patterns item, a Gallery script and a Draw object, then a figure.</p>
-<p><strong>See:</strong> On Patterns, Gallery and Draw there is no line above the zoom keys. On a figure the lines show between the tools, the picture keys and the zoom keys.</p>
-<p><strong>Code:</strong> css/wrapper.css</p>
-<h3 id="W261">W261. Selection readout beside the Line and Parabola keys</h3>
-<p><strong>Do:</strong> Open a figure with a layer. Click a handle, a green point and a weld; click empty canvas; press Place.</p>
-<p><strong>See:</strong> The caption row names what is selected, with its x and y, on one line right of the Line and Parabola keys; with nothing selected it says so. A long text ends in an ellipsis and its hover text gives all of it. The Inspector has the layers and the Delete button only.</p>
-<p><strong>Code:</strong> ui/figures/figuresNav.js, ui/inspector.js, css/wrapper.css, index.html</p>
-<h3 id="W262">W262. Cornu spiral gallery script</h3>
-<p><strong>Do:</strong> Open Gallery > Scripts > Spiral > Cornu Spiral (Euler spiral). Try Stitch Curve, Chords and Across arms, and move Length, Skip and Number of points.</p>
-<p><strong>See:</strong> Curve shows two mirror-image spirals joined by an S, with smooth turns. Chords gives rings of lines round each end; Across arms gives an envelope between the arms, and with Skip 0 all lines pass through the middle. No red error bar. The old funnyEuler pattern is gone from Patterns > Spirals. The script has no picture in its card until a thumbnail is made for it.</p>
-<p><strong>Code:</strong> gallery/Scripts/Spiral/cornuSpiral.js, draw/drawSpirals.js</p>
-<h3 id="W263">W263. Pursuit, all controls</h3>
-<p><strong>Do:</strong> Open Gallery > Scripts > Pursuit > Pursuit, all controls. Try each Rule and each Style, Move Fraction and Speed, Different speeds, Jitter, Curvature bias and Direction. Tick Show points. Tick Animate, then untick it and press Step and Reset.</p>
-<p><strong>See:</strong> Each setting redraws with no red error bar. Show points marks every point of every polygon. Animate plays the polygons one after another with the earlier ones fading; Step shows the next one; Reset clears the canvas and starts again.</p>
-<p><strong>Code:</strong> gallery/Scripts/Pursuit/pursuitAll.js, gallery/Ideabook/scripts/pursuitEngine.js</p>
-<h3 id="W264">W264. Pursuit, break apart</h3>
-<p><strong>Do:</strong> Open Gallery > Scripts > Pursuit > Pursuit, break apart. Tick Break apart and move Distance. Change Points.</p>
-<p><strong>See:</strong> The figure splits into one wedge for each point, each moving straight out from the middle, all by the same Distance; the middle of the canvas empties. Distance 0, or Break apart unticked, shows the whole figure. Check that this is what you meant by wedges bound together.</p>
-<p><strong>Code:</strong> gallery/Scripts/Pursuit/pursuitBreakApart.js</p>
-<h3 id="W265">W265. Rose Family</h3>
-<p><strong>Do:</strong> Open Draw > Parametrics > Rose Family. Change Numerator and Denominator (try 5 and 6, then 6 and 15) and read the line under the sliders. Move Offset away from 0, tick Show intercepts, drag the centre and size handles. Open each saved setting. In Figures insert Rose Family, then Show > Curve points.</p>
-<p><strong>See:</strong> 5 and 6 give k = 5 / 6 and 10 loops; 6 and 15 show k = 6 / 15 = 2 / 5 and 4 loops. The curve is always closed. The handles move and resize it. Each saved setting draws its pattern with no red error bar. In Figures the curve has nails along one ring.</p>
-<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, drawRegistry/parametrics/roseFamily/*.json</p>
-<h3 id="W266">W266. Ideabook picture 0514 restored</h3>
-<p><strong>Do:</strong> Open Gallery > Ideabook > ok and find 0514. Open it and press Run script.</p>
-<p><strong>See:</strong> The picture 0514 is in the list with its thumbnail, and its hint script runs with no red error bar.</p>
-<p><strong>Code:</strong> gallery/Ideabook/ok/0514.jpg, gallery/Ideabook/ok/images/thumb_0514.png, gallery/Ideabook/ok/manifest.json, gallery/Ideabook/ok/scripts/0514.js</p>
-<h3 id="W267">W267. Home keeps its zoom keys</h3>
-<p><strong>Do:</strong> On Home, note the three zoom keys under the category cards. Go to Patterns, Figures or Draw, then back to Home.</p>
-<p><strong>See:</strong> The zoom keys are in the same place as before the visit, with no refresh.</p>
-<p><strong>Code:</strong> ui/home/home.js</p>
-<h3 id="W268">W268. Rose Family in Draw</h3>
-<p><strong>Do:</strong> Open Draw > Categories. Find Rose Family under Parametrics and press its > button. Click a picture in the flyout. On the Shape tab move Numerator and Denominator and read the line under them. Drag the red centre handle and the size handle. Use Save as variation from the ... menu on a setting you like.</p>
-<p><strong>See:</strong> The card has a picture, and the flyout shows 14 pictures. A saved setting opens with its own numbers (20 Circles is 10 and 7: k = 10 / 7, 20 loops). The sliders redraw the curve; the centre handle moves it with the size handle following, and the size handle resizes it. A new variation appears in the flyout.</p>
-<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, drawRegistry/parametrics/roseFamily/manifest.json, drawRegistry/directoryRegistry.json</p>
-<h3 id="W269">W269. Narrow Inspector with the names off</h3>
-<p><strong>Do:</strong> Open a figure with two or more layers. Press the small key at the top of the Layers list that shows or hides the names. Press it again.</p>
-<p><strong>See:</strong> With the names off the column at the right is about a third as wide, holding the numbered circles and the Delete key, and the canvas is wider. With the names on it is back to its full width.</p>
-<p><strong>Code:</strong> css/wrapper.css</p>
-<h3 id="W270">W270. Rotate and hover text</h3>
-<p><strong>Do:</strong> Open Rose Family in Draw. On Standard, move Rotate. Rest the mouse on each slider and its label on Standard and Shape. Rest it on the line that reads k = ... Then try a slider in another Draw object and in a gallery script.</p>
-<p><strong>See:</strong> Rotate turns the curve and is not greyed. The Shape tab has no second rotation slider. Every control shows its help over the slider, the number and the label. Other objects and scripts show their help the same way.</p>
-<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, ui/controls/rendering/renderer.js</p>
-<h3 id="W271">W271. Rose Family nails and Skip</h3>
-<p><strong>Do:</strong> Open Rose Family in Draw. On Standard move Nails. On Shape move Skip from 0 up, and untick Outline. On Vary move Jitter and Spacing bias. In Figures insert Rose Family and tick Show > Curve points.</p>
-<p><strong>See:</strong> Skip 0 draws only the curve; Skip 1 and up draw lines from each nail to the one that many places on. With Outline off only the stitch lines remain. Jitter and Spacing bias move the nails and the stitch lines, not the curve. In Figures there are Nails points on the curve, evenly spaced.</p>
-<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js, draw/ringShared.js</p>
-<h3 id="W272">W272. Rose Family second harmonic</h3>
-<p><strong>Do:</strong> Open Rose Family. On Shape raise Second amplitude from 0. Change the Second multiplier top and bottom and Second phase. Read the line under Denominator.</p>
-<p><strong>See:</strong> At 0 the curve is unchanged. Above 0 the petals ripple or the shape becomes a new flower. The curve is always closed, and the line says how many turns it takes to close.</p>
-<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js</p>
-<h3 id="W273">W273. Rose Family Width and Height</h3>
-<p><strong>Do:</strong> Open Rose Family. On Shape set Width to 2, then Height to 2, then Rotate on Standard to 45.</p>
-<p><strong>See:</strong> The curve is stretched across or up and down, and Rotate turns the stretched curve.</p>
-<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js</p>
-<h3 id="W274">W274. Rose Family Copies</h3>
-<p><strong>Do:</strong> Open Rose Family. On Shape set Copies to 3, then 6. In Figures insert it and tick Show > Curve points.</p>
-<p><strong>See:</strong> That many copies are drawn, each turned the same amount about the curve's centre, fitted to the canvas together. In Figures each copy has its own ring of nails.</p>
-<p><strong>Code:</strong> drawRegistry/parametrics/roseFamily.js</p>h2>Changes to check: 25 December cleanup</h2>
 <h2>Changes to check: controls</h2>
 <h2>Changes to check: break apart and wedges</h2>
 <h2>Changes to check: the look</h2>
