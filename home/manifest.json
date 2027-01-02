@@ -7,7 +7,7 @@
   },
   {
     "file": "3Lobed",
-    "path": "/gallery/Scripts/General parametric/3Lobed.js",
+    "path": "/gallery/Scripts/builds/3Lobed.js",
     "title": "3Lobed.js",
     "status": "General parametric"
   },
@@ -16,6 +16,12 @@
     "path": "/gallery/Scripts/Generative/butterfly.js",
     "title": "6 lobbed butterfly",
     "status": "Queue"
+  },
+  {
+    "file": "75",
+    "path": "/gallery/Ideabook/possible/75.jpg",
+    "title": "75.jpg",
+    "status": "circleIssue"
   },
   {
     "file": "alternatingShapes",
@@ -43,9 +49,15 @@
   },
   {
     "file": "concentricCircles",
-    "path": "/gallery/Scripts/Experimental/concentricCircles.js",
+    "path": "/gallery/Scripts/builds/concentricCircles.js",
     "title": "concentricCircles.js",
     "status": "Examine"
+  },
+  {
+    "file": "copilotAnimation",
+    "path": "/gallery/Scripts/Pursuit/copilotAnimation.js",
+    "title": "copilotAnimation.js",
+    "status": "new"
   },
   {
     "file": "curveStitchEditor",
@@ -85,7 +97,7 @@
   },
   {
     "file": "generativeModulated",
-    "path": "/gallery/Scripts/Elliptical/generativeModulated.js",
+    "path": "/gallery/Scripts/builds/generativeModulated.js",
     "title": "generativeModulated.js",
     "status": "Elliptical"
   },
@@ -103,7 +115,7 @@
   },
   {
     "file": "modulatdCircle2",
-    "path": "/gallery/Scripts/Elliptical/modulatdCircle2.js",
+    "path": "/gallery/Scripts/builds/modulatdCircle2.js",
     "title": "modulatdCircle2.js",
     "status": "Queue"
   },
@@ -132,16 +144,16 @@
     "status": "Many"
   },
   {
-    "file": "pursuit2",
-    "path": "/gallery/Scripts/Pursuit/pursuit2.js",
-    "title": "Pursuit Curves in Polygon",
-    "status": "working"
-  },
-  {
     "file": "pursuitDynamic5",
     "path": "/gallery/Scripts/Pursuit/pursuitDynamic5.js",
     "title": "Pursuit Dynamic 5",
     "status": "working"
+  },
+  {
+    "file": "pursuitBreakApart",
+    "path": "/gallery/Scripts/Pursuit/pursuitBreakApart.js",
+    "title": "pursuitBreakApart.js",
+    "status": "new"
   },
   {
     "file": "radialPetals",
@@ -175,7 +187,7 @@
   },
   {
     "file": "weaving",
-    "path": "/gallery/Scripts/Curve Stitch/weaving.js",
+    "path": "/gallery/Scripts/builds/weaving.js",
     "title": "weaving.js",
     "status": "Curve Stitch"
   }

@@ -8,9 +8,8 @@
 */
 
 import { Point, StringThing, Line } from "/classes/classes.js";
-import { createNodes } from "/draw/createNodes.js";
-import { ptsOnLine, drawLine }
-                                  from "/draw/drawUtilities.js";
+import { createNodes }              from "/draw/createNodes.js";
+import { ptsOnLine, drawLine }      from "/draw/drawUtilities.js";
 
 // drawing in square
 

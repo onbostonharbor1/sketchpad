@@ -1,24 +1,14 @@
 [
   {
-    "filename": "copilot1",
-    "path": "copilot1.js",
-    "title": "copilot1.js"
-  },
-  {
     "filename": "copilotAnimation",
     "path": "copilotAnimation.js",
-    "title": "copilotAnimation.js"
+    "title": "copilotAnimation.js",
+    "status": "new"
   },
   {
     "filename": "pursuit3",
     "path": "pursuit3.js",
     "title": "Pursuit 3"
-  },
-  {
-    "filename": "pursuit2",
-    "path": "pursuit2.js",
-    "title": "Pursuit Curves in Polygon",
-    "status": "working"
   },
   {
     "filename": "pursuitDynamic5",
@@ -37,6 +27,17 @@
     "title": "Pursuit Static 5"
   },
   {
+    "filename": "pursuitAll",
+    "path": "pursuitAll.js",
+    "title": "Pursuit, all controls"
+  },
+  {
+    "filename": "pursuitBreakApart",
+    "path": "pursuitBreakApart.js",
+    "title": "pursuitBreakApart.js",
+    "status": "new"
+  },
+  {
     "filename": "pursuit",
     "path": "pursuit.js",
     "title": "Pusuit"
@@ -45,15 +46,5 @@
     "filename": "pusuitSurface",
     "path": "pusuitSurface.js",
     "title": "pusuitSurface.js"
-  },
-  {
-    "filename": "pursuitAll",
-    "path": "pursuitAll.js",
-    "title": "Pursuit, all controls"
-  },
-  {
-    "filename": "pursuitBreakApart",
-    "path": "pursuitBreakApart.js",
-    "title": "Pursuit, break apart"
   }
 ]

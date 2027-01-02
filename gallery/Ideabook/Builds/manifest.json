@@ -10,19 +10,14 @@
     "title": "023.jpg"
   },
   {
-    "filename": "025",
-    "path": "025.jpg",
-    "title": "025.jpg"
-  },
-  {
     "filename": "033",
     "path": "033.jpg",
     "title": "033.jpg"
   },
   {
-    "filename": "150",
-    "path": "150.JPG",
-    "title": "150.JPG"
+    "filename": "0507",
+    "path": "0507.jpg",
+    "title": "0507.jpg"
   },
   {
     "filename": "152",
@@ -30,14 +25,19 @@
     "title": "152.jpg"
   },
   {
+    "filename": "157",
+    "path": "157.jpg",
+    "title": "157.jpg"
+  },
+  {
     "filename": "159",
     "path": "159.jpg",
     "title": "159.jpg"
   },
   {
-    "filename": "205",
-    "path": "205.PNG",
-    "title": "205.PNG"
+    "filename": "217",
+    "path": "217.PNG",
+    "title": "217.PNG"
   },
   {
     "filename": "246",
@@ -50,8 +50,53 @@
     "title": "261a.jpg"
   },
   {
-    "filename": "72",
-    "path": "72.jpg",
-    "title": "72.jpg"
+    "filename": "272",
+    "path": "272.JPG",
+    "title": "272.JPG"
+  },
+  {
+    "filename": "274",
+    "path": "274.PNG",
+    "title": "274.PNG"
+  },
+  {
+    "filename": "275",
+    "path": "275.jpg",
+    "title": "275.jpg"
+  },
+  {
+    "filename": "309",
+    "path": "309.jpg",
+    "title": "309.jpg"
+  },
+  {
+    "filename": "76",
+    "path": "76.jpg",
+    "title": "76.jpg"
+  },
+  {
+    "filename": "Figure 151",
+    "path": "Figure 151.png",
+    "title": "Figure 151.png"
+  },
+  {
+    "filename": "Figure 84",
+    "path": "Figure 84.png",
+    "title": "Figure 84.png"
+  },
+  {
+    "filename": "Figure172",
+    "path": "Figure172.jpg",
+    "title": "Figure172.jpg"
+  },
+  {
+    "filename": "Figure239a",
+    "path": "Figure239a.jpg",
+    "title": "Figure239a.jpg"
+  },
+  {
+    "filename": "Test 20a",
+    "path": "Test 20a.png",
+    "title": "Test 20a.png"
   }
 ]

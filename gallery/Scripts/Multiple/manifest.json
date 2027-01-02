@@ -24,11 +24,6 @@
     "status": "fix"
   },
   {
-    "filename": "manyRowsColumns",
-    "path": "manyRowsColumns.js",
-    "title": "manyRowsColumns.js"
-  },
-  {
     "filename": "parametricSketcher",
     "path": "parametricSketcher.js",
     "title": "parametricSketcher.js",

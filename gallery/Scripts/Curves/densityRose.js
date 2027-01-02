@@ -108,7 +108,7 @@ export const scriptInfo = {
     petals: { label: "Petals factor", widget: "range", min: 1, max: 12, step: 1 },
     k: { label: "k", widget: "range", min: -6, max: 6, step: 0.01, help: "The second end of each line is at k times the angle of the first. A whole number gives a smooth edge, a fraction a sharp one." },
     size: { label: "Size", widget: "range", min: 0.3, max: 1, step: 0.01, help: "How much of the canvas the curve fills." },
-    samples: { label: "Samples (millions)", widget: "range", min: 0.5, max: 40, step: 0.5, help: "How many points are scattered, in millions. More is smoother and slower." },
+    samples: { label: "Samples (millions)", widget: "range", min: 0.1, max: 40, step: 0.5, help: "How many points are scattered, in millions. More is smoother and slower." },
     exposure: { label: "Exposure", widget: "range", min: 0.1, max: 6, step: 0.1, help: "How bright the picture is: higher brings up the faint parts." },
     gamma: { label: "Gamma", widget: "range", min: 0.3, max: 2.5, step: 0.05, help: "Shifts the middle tones without moving black or full brightness." },
     palette: {

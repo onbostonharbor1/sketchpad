@@ -1,8 +1,50 @@
 [
   {
+    "filename": "3Lobed",
+    "path": "3Lobed.js",
+    "title": "3Lobed.js",
+    "status": "General parametric",
+    "scrapbook": true
+  },
+  {
     "filename": "arcsAndInner",
     "path": "arcsAndInner.js",
     "title": "Arcs and Inner",
+    "status": "Queue"
+  },
+  {
+    "filename": "concentricCircles",
+    "path": "concentricCircles.js",
+    "title": "concentricCircles.js",
+    "status": "Examine"
+  },
+  {
+    "filename": "densityRoseCircle",
+    "path": "densityRoseCircle.js",
+    "title": "densityRoseCircle.js",
+    "status": ""
+  },
+  {
+    "filename": "fourPendulumHarmonograph",
+    "path": "fourPendulumHarmonograph.js",
+    "title": "Four-Pendulum Harmonograph"
+  },
+  {
+    "filename": "generativeModulated",
+    "path": "generativeModulated.js",
+    "title": "generativeModulated.js",
+    "status": "Elliptical",
+    "scrapbook": true
+  },
+  {
+    "filename": "manyRowsColumns",
+    "path": "manyRowsColumns.js",
+    "title": "manyRowsColumns.js"
+  },
+  {
+    "filename": "modulatdCircle2",
+    "path": "modulatdCircle2.js",
+    "title": "modulatdCircle2.js",
     "status": "Queue"
   },
   {
@@ -10,5 +52,22 @@
     "path": "overlappingStars1.js",
     "title": "Overlapping Stars*",
     "status": ""
+  },
+  {
+    "filename": "pursuitBreakApart",
+    "path": "pursuitBreakApart.js",
+    "title": "Pursuit, break apart"
+  },
+  {
+    "filename": "rotaryHarmonograph",
+    "path": "rotaryHarmonograph.js",
+    "title": "Rotary Harmonograph"
+  },
+  {
+    "filename": "weaving",
+    "path": "weaving.js",
+    "title": "weaving.js",
+    "status": "Curve Stitch",
+    "scrapbook": true
   }
 ]

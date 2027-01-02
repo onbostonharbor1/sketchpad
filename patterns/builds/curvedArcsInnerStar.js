@@ -23,9 +23,9 @@ import {
 
 export function runPattern() {
 
-  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+//  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-  ctx.fillStyle = "black";
+//  ctx.fillStyle = "black";
 
   let mid = new Point(300, 300);
 

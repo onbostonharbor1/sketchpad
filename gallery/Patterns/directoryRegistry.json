@@ -1,11 +1,12 @@
 [
- "circles",
- "curve_stitch",
- "fundamental",
- "imported",
- "parametrics",
- "pursuit",
- "spiral",
- "unicorns",
- "ScanPatterns"
+  "circles",
+  "curve_stitch",
+  "fundamental",
+  "imported",
+  "parametrics",
+  "pursuit",
+  "spiral",
+  "unicorns",
+  "ScanPatterns",
+  "builds"
 ]

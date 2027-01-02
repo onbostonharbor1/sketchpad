@@ -1,123 +1,13 @@
 [
   {
-    "filename": "400",
-    "path": "400.jpg",
-    "title": "400"
-  },
-  {
-    "filename": "401",
-    "path": "401.jpg",
-    "title": "401.jpg"
-  },
-  {
-    "filename": "402",
-    "path": "402.jpg",
-    "title": "402.jpg"
-  },
-  {
-    "filename": "403",
-    "path": "403.jpg",
-    "title": "403.jpg"
-  },
-  {
-    "filename": "404",
-    "path": "404.jpg",
-    "title": "404.jpg"
-  },
-  {
-    "filename": "405",
-    "path": "405.jpg",
-    "title": "405.jpg"
-  },
-  {
-    "filename": "406",
-    "path": "406.jpg",
-    "title": "406.jpg"
-  },
-  {
-    "filename": "407",
-    "path": "407.jpg",
-    "title": "407.jpg"
-  },
-  {
-    "filename": "408",
-    "path": "408.jpg",
-    "title": "408.jpg"
-  },
-  {
     "filename": "409",
     "path": "409.jpg",
     "title": "409.jpg"
   },
   {
-    "filename": "410",
-    "path": "410.jpg",
-    "title": "410.jpg"
-  },
-  {
-    "filename": "411",
-    "path": "411.jpg",
-    "title": "411.jpg"
-  },
-  {
-    "filename": "412",
-    "path": "412.jpg",
-    "title": "412.jpg"
-  },
-  {
-    "filename": "413",
-    "path": "413.jpg",
-    "title": "413.jpg"
-  },
-  {
-    "filename": "414",
-    "path": "414.jpg",
-    "title": "414.jpg"
-  },
-  {
-    "filename": "416",
-    "path": "416.jpg",
-    "title": "416.jpg"
-  },
-  {
-    "filename": "417",
-    "path": "417.jpg",
-    "title": "417.jpg"
-  },
-  {
-    "filename": "418",
-    "path": "418.jpg",
-    "title": "418.jpg"
-  },
-  {
-    "filename": "419",
-    "path": "419.jpg",
-    "title": "419.jpg"
-  },
-  {
-    "filename": "420",
-    "path": "420.jpg",
-    "title": "420.jpg"
-  },
-  {
     "filename": "421",
     "path": "421.jpg",
     "title": "421.jpg"
-  },
-  {
-    "filename": "422",
-    "path": "422.jpg",
-    "title": "422.jpg"
-  },
-  {
-    "filename": "422a",
-    "path": "422a.jpg",
-    "title": "422a.jpg"
-  },
-  {
-    "filename": "422c",
-    "path": "422c.jpg",
-    "title": "422c.jpg"
   },
   {
     "filename": "423",
@@ -360,11 +250,6 @@
     "title": "IMG_2241.PNG"
   },
   {
-    "filename": "IMG_2376",
-    "path": "IMG_2376.PNG",
-    "title": "IMG_2376.PNG"
-  },
-  {
     "filename": "IMG_2464",
     "path": "IMG_2464.JPG",
     "title": "IMG_2464.JPG"
@@ -378,6 +263,11 @@
     "filename": "IMG_6786",
     "path": "IMG_6786.WEBP",
     "title": "IMG_6786.WEBP"
+  },
+  {
+    "filename": "IMG_8731",
+    "path": "IMG_8731.JPG",
+    "title": "IMG_8731.JPG"
   },
   {
     "filename": "IMG_9282",
@@ -433,16 +323,6 @@
     "filename": "IMG_9379",
     "path": "IMG_9379.jpg",
     "title": "IMG_9379.jpg"
-  },
-  {
-    "filename": "IMG_9380",
-    "path": "IMG_9380.jpg",
-    "title": "IMG_9380.jpg"
-  },
-  {
-    "filename": "IMG_9381",
-    "path": "IMG_9381.jpg",
-    "title": "IMG_9381.jpg"
   },
   {
     "filename": "IMG_9382",
@@ -517,41 +397,6 @@
   {
     "filename": "IMG_9415",
     "path": "IMG_9415.jpg"
-  },
-  {
-    "filename": "IMG_9649",
-    "path": "IMG_9649.PNG",
-    "title": "IMG_9649.PNG"
-  },
-  {
-    "filename": "IMG_9650",
-    "path": "IMG_9650.PNG",
-    "title": "IMG_9650.PNG"
-  },
-  {
-    "filename": "IMG_9651",
-    "path": "IMG_9651.PNG",
-    "title": "IMG_9651.PNG"
-  },
-  {
-    "filename": "IMG_9652",
-    "path": "IMG_9652.PNG",
-    "title": "IMG_9652.PNG"
-  },
-  {
-    "filename": "IMG_9654",
-    "path": "IMG_9654.PNG",
-    "title": "IMG_9654.PNG"
-  },
-  {
-    "filename": "IMG_9656",
-    "path": "IMG_9656.PNG",
-    "title": "IMG_9656.PNG"
-  },
-  {
-    "filename": "IMG_9657",
-    "path": "IMG_9657.PNG",
-    "title": "IMG_9657.PNG"
   },
   {
     "filename": "jmm2020-donohue",

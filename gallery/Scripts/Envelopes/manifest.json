@@ -11,11 +11,6 @@
     "status": "queue"
   },
   {
-    "filename": "fourPendulumHarmonograph",
-    "path": "fourPendulumHarmonograph.js",
-    "title": "Four-Pendulum Harmonograph"
-  },
-  {
     "filename": "harmonograph",
     "path": "harmonograph.js",
     "title": "Harmonograph Sandbox"
@@ -25,11 +20,6 @@
     "path": "parabolas.js",
     "title": "parabolas.js",
     "status": "fix"
-  },
-  {
-    "filename": "rotaryHarmonograph",
-    "path": "rotaryHarmonograph.js",
-    "title": "Rotary Harmonograph"
   },
   {
     "filename": "superformula",

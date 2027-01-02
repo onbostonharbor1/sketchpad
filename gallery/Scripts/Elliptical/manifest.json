@@ -3,18 +3,5 @@
     "filename": "ellipseCurveStitching",
     "path": "ellipseCurveStitching.js",
     "title": "Ellipse Curve Stitching"
-  },
-  {
-    "filename": "generativeModulated",
-    "path": "generativeModulated.js",
-    "title": "generativeModulated.js",
-    "status": "Elliptical",
-    "scrapbook": true
-  },
-  {
-    "filename": "modulatdCircle2",
-    "path": "modulatdCircle2.js",
-    "title": "modulatdCircle2.js",
-    "status": "Queue"
   }
 ]

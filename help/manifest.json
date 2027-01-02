@@ -93,7 +93,16 @@
     },
     "Scripts": {
       "builds": [
-        "overlappingStars1.js"
+        "3Lobed.js",
+        "concentricCircles.js",
+        "densityRoseCircle.js",
+        "fourPendulumHarmonograph.js",
+        "generativeModulated.js",
+        "manyRowsColumns.js",
+        "modulatdCircle2.js",
+        "overlappingStars1.js",
+        "rotaryHarmonograph.js",
+        "weaving.js"
       ],
       "Combinations": [
         "frame.js",
@@ -107,8 +116,7 @@
         "polygonCorner.js",
         "pursuit4.js",
         "stringTwoCurves.js",
-        "tractrix.js",
-        "weaving.js"
+        "tractrix.js"
       ],
       "Curves": [
         "cissoidDiocles.js",
@@ -120,33 +128,26 @@
         "densityHypocycloidCircle.js",
         "densityLemniscate.js",
         "densityRose.js",
-        "densityRoseCircle.js",
         "densitySquareLemniscate.js",
         "nicodemus.js"
       ],
       "Elliptical": [
         "ellipseCurveStitching.js",
-        "ellipseDemo.js",
-        "generativeModulated.js",
-        "modulatdCircle2.js"
+        "ellipseDemo.js"
       ],
       "Envelopes": [
         "chladni.js",
         "cycloidLike.js",
-        "fourPendulumHarmonograph.js",
         "harmonograph.js",
         "parabolas.js",
-        "rotaryHarmonograph.js",
         "superformula.js",
         "superformulaFamilies.js"
       ],
       "Experimental": [
-        "concentricCircles.js",
         "maurer.js",
         "variedEllipse.js"
       ],
       "General parametric": [
-        "3Lobed.js",
         "strophoid.js"
       ],
       "Generative": [
@@ -187,7 +188,6 @@
         "alternatingShapesDefined.js",
         "fourParabolicLike.js",
         "manyParametric.js",
-        "manyRowsColumns.js",
         "parametricSketcher.js"
       ],
       "Named parametric": [
