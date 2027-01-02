@@ -33,6 +33,7 @@
      rectanglePoints(c, r, n, s)          a rectangle; s.ratio is height / width; points along the sides
      rosePoints(c, r, n, s)               a rose r = cos(k t): s.k petals (k odd), 2k petals (k even)
      archimedeanSpiralPoints(c, r, n, s)             an Archimedean spiral, s.turns turns, out to r (not closed)
+     arcPoints(c, r, n, s)                a circular arc (not closed): s.arcCentre is its middle, s.arcLength its length, both in degrees
      superellipsePoints(c, r, n, s)       |x|^p + |y|^p = 1: s.power (2 a circle, 4 a squircle, below 1 a star)
    ============================================================ */
 
@@ -250,9 +251,29 @@ export const archimedeanSpiral = {
 };
 
 
+/* arc: a piece of a circle of radius 1 (worklist item 279, Barry 1 January 2027). s.arcCentre (degrees) is the angle of
+   the middle of the arc, 0 to the right, going round clockwise on the screen; s.arcLength (degrees, 10 to 270) is how long
+   it is. Not closed: a nail on each end, the rest evenly spaced by angle, which on a circle is evenly by distance. */
+export const arc = {
+  x: (t, s) => Math.cos(arcAngle(t, s)),
+  y: (t, s) => Math.sin(arcAngle(t, s)),
+  open: true,
+  magic: () => ({}),                                       // no tip or cusp: the two ends are its nails
+  crossings: false
+};
+
+/* arcAngle: the angle, in radians, of the point of the arc at parameter t (0 to 2 pi along it): from the start of the
+   arc (its centre less half its length) through the whole length. */
+function arcAngle(t, s) {
+  const centre = Number(s.arcCentre ?? 270);
+  const length = Number(s.arcLength ?? 180);
+  return (centre - length / 2 + length * t / TAU) * RAD;
+} // end arcAngle
+
+
 /* curveLibrary: every curve above by name, for the Curve Chooser (drawRegistry/parametrics/curveChooser.js), which holds
    them all in one control. */
-export const curveLibrary = { rose, lissajous, epicycloid, hypocycloid, astroid, cardioid, limacon, superellipse, archimedeanSpiral };
+export const curveLibrary = { rose, lissajous, epicycloid, hypocycloid, astroid, cardioid, limacon, superellipse, archimedeanSpiral, arc };
 
 
 /* The points of each curve by name, for code that wants points and not a definition. */
@@ -265,6 +286,7 @@ export const cardioidPoints          = (c, r, n, s) => curvePoints(cardioid, c, 
 export const limaconPoints           = (c, r, n, s) => curvePoints(limacon, c, r, n, s);
 export const superellipsePoints      = (c, r, n, s) => curvePoints(superellipse, c, r, n, s);
 export const archimedeanSpiralPoints = (c, r, n, s) => curvePoints(archimedeanSpiral, c, r, n, s);
+export const arcPoints              = (c, r, n, s) => curvePoints(arc, c, r, n, s);
 
 
 /* ellipsePoints: an ellipse of half-width r and half-height r * ratio, its points evenly spaced by distance
