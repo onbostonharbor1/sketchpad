@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1528 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1530 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -194,6 +194,7 @@
 <tr><td><code>checkDrawsThroughDrawLine</code></td><td>ui/registryCheck.js:108</td><td>The rule: registry objects reach the canvas only through drawLine and drawCircle (draw/drawUtilities.js).</td></tr>
 <tr><td><code>checkFigureFormat</code></td><td>ui/figures/figureModel.js:426</td><td>every problem found in a figure's data, as sentences (empty when sound).</td></tr>
 <tr><td><code>checklistChecks</code></td><td>node/checkGuide.mjs:25</td><td>the lines of the "Changes to check" sections, as { text, ids }.</td></tr>
+<tr><td><code>checklistIds</code></td><td>node/trimGuide.mjs:24</td><td>every id on a "Changes to check" line of the checklist text, as a Set.</td></tr>
 <tr><td><code>checkManifestEntries</code></td><td>node/maintain_manifests.mjs:230</td><td>Looks for manifest entries that point at nothing, and categories that are listed but not there.</td></tr>
 <tr><td><code>checkMatches</code></td><td>ui/figures/figureMatch.js:281</td><td>Looks at every stitch line in the figure that is welded at both ends to one other layer, and names the ones whose nails do not land on the other line's nails.</td></tr>
 <tr><td><code>checkRegistryEntry</code></td><td>ui/registryCheck.js:40</td><td>every problem with one registry object (missing name, params, init, update or draw ...), as sentences.</td></tr>
@@ -1413,6 +1414,7 @@
 <tr><td><code>translateWholeLayer</code></td><td>ui/figures/figureWeldMove.js:674</td><td>moves a layer as a rigid body by a canvas amount (its transform), for Rigid.</td></tr>
 <tr><td><code>treeData</code></td><td>ui/helpBrowser.js:83</td><td>the jsTree nodes.</td></tr>
 <tr><td><code>trialState</code></td><td>ui/figures/figureWeldMove.js:979</td><td>/ restoreTrial(tabState, state): copy and put back what a move can change.</td></tr>
+<tr><td><code>trim</code></td><td>node/trimGuide.mjs:38</td><td>the guide text without the entries whose ids are all off the checklist, and the ids taken out.</td></tr>
 <tr><td><code>trimmedRange</code></td><td>draw/infrastructure.js:58</td><td>the clamp changeLine() (drawRegular.js) applies, as the index window { from, to } it leaves of an arm with steps + 1 points, instead of a cut-down array.</td></tr>
 <tr><td><code>turnBetween</code></td><td>draw/cells.js:143</td><td>the angle from direction one to direction two, in -pi up to pi.</td></tr>
 <tr><td><code>turnedAbout</code></td><td>drawRegistry/parametrics/roseFamily.js:154</td><td>a point turned degrees about the origin.</td></tr>

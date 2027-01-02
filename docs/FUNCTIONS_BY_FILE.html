@@ -589,6 +589,11 @@
 <li><code>writeThumbnail</code> (line 41): the request (see the header above).</li>
 <li><code>writePlaceholderThumbnail</code> (line 92): the request (see the header above).</li>
 </ul>
+<h2>node/trimGuide.mjs</h2>
+<ul>
+<li><code>checklistIds</code> (line 24): every id on a "Changes to check" line of the checklist text, as a Set.</li>
+<li><code>trim</code> (line 38): the guide text without the entries whose ids are all off the checklist, and the ids taken out.</li>
+</ul>
 <h2>node/writerRequests.mjs</h2>
 <ul>
 <li><code>prepareCategoryFolder</code> (line 32): Finds &lt;rootDir&gt;/&lt;category&gt;, makes its images/ folder if it is missing, and checks its manifest.json exists.</li>

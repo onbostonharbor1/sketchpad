@@ -48,6 +48,7 @@
     "dictionary": "node tests/functionDictionary.mjs",
     "help:builddocs": "node node/copyBuildDocs.mjs && node node/makeHelpTips.mjs",
     "check:guide": "node node/checkGuide.mjs",
+    "guide:trim": "node node/trimGuide.mjs",
     "test:controls": "node --no-warnings tests/controlConventions.mjs",
     "test:combinable": "node tests/combinable.mjs",
     "test:intersections": "node --no-warnings tests/intersections.mjs",
