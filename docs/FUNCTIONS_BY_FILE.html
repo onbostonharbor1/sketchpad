@@ -318,15 +318,21 @@
 <li><code>nearestNail</code> (line 137): the number of the nail nearest a share, and whether it is on it.</li>
 <li><code>magicPoints</code> (line 150): every magic point of a curve at these settings (s), named, in the order tips, cusps, crossings, each kind in order round the curve, and for each the nail nea...</li>
 </ul>
+<h2>draw/ranges.js</h2>
+<ul>
+<li><code>isWholeRange</code> (line 22): true when from and to leave the whole line (the settings missing count as 0 and 100).</li>
+<li><code>rangeOfPoints</code> (line 30): the run of the points between two shares of the way along them (percent).</li>
+<li><code>pointAlongRun</code> (line 47): the point a share u (0 to 1) of the way along a run of points, counting by points (each piece between two points the same share), on the straight piece betwe...</li>
+</ul>
 <h2>draw/ringShared.js</h2>
 <ul>
-<li><code>upgradeOldStitch</code> (line 57): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.</li>
-<li><code>stitchPairs</code> (line 67): the stitch lines for a list of points, by the stitch setting; none for "none".</li>
-<li><code>ringInit</code> (line 77): the two handles, from the midpoint and the size, if not set yet.</li>
-<li><code>ringUpdate</code> (line 92): keeps the handles and the size in step.</li>
-<li><code>ringCurvePoints</code> (line 112): the object's points now.</li>
-<li><code>varied</code> (line 122): the points with the Vary tab's Spacing bias, Jitter and Wave applied, in that order (Even spacing was applied when the points were made); the same points whe...</li>
-<li><code>ringDraw</code> (line 140): the outline if ticked, then the stitch lines.</li>
+<li><code>upgradeOldStitch</code> (line 59): an object saved when Outline was a stitch choice (stitch "outline") becomes stitch "none" with the outline ticked.</li>
+<li><code>stitchPairs</code> (line 69): the stitch lines for a list of points, by the stitch setting; none for "none".</li>
+<li><code>ringInit</code> (line 79): the two handles, from the midpoint and the size, if not set yet.</li>
+<li><code>ringUpdate</code> (line 94): keeps the handles and the size in step.</li>
+<li><code>ringCurvePoints</code> (line 114): the object's points now.</li>
+<li><code>varied</code> (line 124): the points with the Vary tab's Spacing bias, Jitter and Wave applied, in that order (Even spacing was applied when the points were made); the same points whe...</li>
+<li><code>ringDraw</code> (line 142): the outline if ticked, then the stitch lines.</li>
 </ul>
 <h2>draw/shapers.js</h2>
 <ul>
@@ -682,10 +688,10 @@
 </ul>
 <h2>ui/controls/builders/conventions.js</h2>
 <ul>
-<li><code>macroProblem</code> (line 100): why the changed macro cannot be used, or "" when it can.</li>
-<li><code>applyMacro</code> (line 116): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
-<li><code>saysNothing</code> (line 131): true when a control gives no widget of its own, so the table may fill it.</li>
-<li><code>expandSchema</code> (line 139): a new schema object (the one given is not changed).</li>
+<li><code>macroProblem</code> (line 102): why the changed macro cannot be used, or "" when it can.</li>
+<li><code>applyMacro</code> (line 118): lays the changed numbers (min, max, step, default) over the macro as written, and puts the result in the table.</li>
+<li><code>saysNothing</code> (line 133): true when a control gives no widget of its own, so the table may fill it.</li>
+<li><code>expandSchema</code> (line 141): a new schema object (the one given is not changed).</li>
 </ul>
 <h2>ui/controls/builders/dataBuilder.js</h2>
 <ul>
@@ -953,7 +959,7 @@
 </ul>
 <h2>ui/figures/figureBezier.js</h2>
 <ul>
-<li><code>registerBezier</code> (line 117): adds the Bezier object to the draw registry (for Figures only), once.</li>
+<li><code>registerBezier</code> (line 121): adds the Bezier object to the draw registry (for Figures only), once.</li>
 </ul>
 <h2>ui/figures/figureBreakApart.js</h2>
 <ul>
@@ -1032,8 +1038,8 @@
 <h2>ui/figures/figureDraw.js</h2>
 <ul>
 <li><code>redrawFigure</code> (line 88): Clears the canvas and draws every visible layer, bottom to top.</li>
-<li><code>drawSeePoints</code> (line 230): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
-<li><code>drawOtherHandles</code> (line 260): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
+<li><code>drawSeePoints</code> (line 232): See points (Barry, 7 December): every nail of every layer that can be welded (figureNails.js layersTopFirst: visible, not deleted, not the alignment grid; gu...</li>
+<li><code>drawOtherHandles</code> (line 262): Pale red rings on the handles of every visible layer but the chosen one (whose handles the interactor draws in full), so it shows what can be grabbed: pressi...</li>
 </ul>
 <h2>ui/figures/figureEditors.js</h2>
 <ul>
@@ -1281,6 +1287,11 @@
 <ul>
 <li><code>prepareFigure</code> (line 25): the figure, upgraded and checked, or an Error naming what is wrong.</li>
 </ul>
+<h2>ui/figures/figureRangeStitch.js</h2>
+<ul>
+<li><code>nailsOfRange</code> (line 109): the nails of layer number layerNumber (1 is the first) from one share of the way along them to another, in canvas space, or null when that layer is not there...</li>
+<li><code>registerRangeStitch</code> (line 125): adds the Range stitch object to the draw registry (for Figures only), once.</li>
+</ul>
 <h2>ui/figures/figureRepeat.js</h2>
 <ul>
 <li><code>copyMaps</code> (line 35): the maps { a, b, c, d, e, f } (canvas space) that put the copies where they go.</li>
@@ -1349,11 +1360,11 @@
 </ul>
 <h2>ui/figures/figureTemplates.js</h2>
 <ul>
-<li><code>registerTemplates</code> (line 187): adds the template objects to the draw registry (for Figures only).</li>
-<li><code>isTemplate</code> (line 197): true for a template object.</li>
-<li><code>boxOfFigure</code> (line 204): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</li>
-<li><code>insertTemplate</code> (line 227): choice is a value from TEMPLATE_CHOICES.</li>
-<li><code>rulerText</code> (line 303): "Ruler: 300 px" for a ruler layer, else "".</li>
+<li><code>registerTemplates</code> (line 188): adds the template objects to the draw registry (for Figures only).</li>
+<li><code>isTemplate</code> (line 199): true for a template object.</li>
+<li><code>boxOfFigure</code> (line 206): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</li>
+<li><code>insertTemplate</code> (line 229): choice is a value from TEMPLATE_CHOICES.</li>
+<li><code>rulerText</code> (line 305): "Ruler: 300 px" for a ruler layer, else "".</li>
 </ul>
 <h2>ui/figures/figureUndo.js</h2>
 <ul>

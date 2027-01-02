@@ -9,6 +9,10 @@
 <p class="buildDocSource"><em>Copied from docs/BUILD_CHANGES.html by npm run help:builddocs.</em></p>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>1 January 2027 · v1.1 · Build 680</h2>
+<ul>
+<li>Ranges of nails. Within: the Ellipse, the Curve Chooser curves and the Bezier have Range from and Range to (percent along the nails, Shape tab); the stitch (chords, growing chords, times table, all pairs) then works on that run of nails only, and the outline stays whole. On a closed loop a range that starts past its end runs on round the start. The range is kept as shares of the way along, so it keeps its place when Steps change. Between: new layer Range stitch (Insert... panel, under Stitches; not in Draw) joins a range of one layer's nails to a range of another's, or two parts of one layer, with Lines lines spaced evenly along both; Reverse crosses them. The ranges are set with the From and To sliders, one range per layer. <code>draw/ranges.js</code>, <code>ui/figures/figureRangeStitch.js</code>, <code>ringDraw</code> in <code>draw/ringShared.js</code>. (Worklist item 281.)</li>
+</ul>
 <h2>1 January 2027 · v1.1 · Build 679</h2>
 <ul>
 <li>New Figures layer Bezier, under Curves in the Insert... panel (not in Draw): a free-standing curve with four handles (its two ends and two control points), dragged on the canvas. Steps is the number of nails, the ends included, spaced evenly by distance along the curve, not by the bezier parameter. It has the Stitch and Vary settings of the other curves (jitter, spacing bias, wave) and an Outline tick. <code>draw/bezier.js</code>, <code>ui/figures/figureBezier.js</code>. (Worklist item 280.)</li>

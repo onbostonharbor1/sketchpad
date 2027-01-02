@@ -17,7 +17,8 @@
        (the two kinds of chords), grow (growing chords only), factor (shown only for the times table), gapLeast and
        gapMost (shown only for All pairs: the least and greatest number of places apart along the list that two
        points may be and still be joined; most 0 means no limit; saved objects without them draw every pair as before),
-       colour and line width, plus the object's own. Skip and factor are hidden by
+       colour and line width, plus the object's own. Range from and to (percent along the nails, default 0 and 100)
+       limit the stitch to a run of the nails (draw/ranges.js); the outline stays whole. Skip and factor are hidden by
        the control groups (showsGroup on stitch, belongsToGroup on each;
        ui/controls/builders/groupFilter.js).
      Drawing: the outline is the shape itself, the infrastructure line;
@@ -37,6 +38,7 @@
 import { polyline, chords, growingChords, timesTable, allPairs } from "./connectors.js";
 import { biased, jittered, wavedRadial } from "./shapers.js";
 import { drawPairs } from "./drawUtilities.js";
+import { isWholeRange, rangeOfPoints } from "./ranges.js";
 import { noteArm } from "./infrastructure.js";
 import { drawState } from "./drawState.js";
 import * as curves from "./curves.js";
@@ -144,7 +146,12 @@ export function ringDraw(p, pts, closed) {
     noteArm({ id: "ring", points: pts.map((q) => ({ x: q.x, y: q.y })), steps: pts.length - 1, from: 0, to: pts.length - 1 });
   }
   if (p.outline) drawPairs(polyline(pts, { close: closed }), p.color, p.lineWidth);
-  drawPairs(stitchPairs(pts, p, closed), p.color, p.lineWidth);
+  // A range (worklist item 281): the stitch works on that run of the nails only; the outline above is the whole curve.
+  if (isWholeRange(p.rangeFrom, p.rangeTo)) {
+    drawPairs(stitchPairs(pts, p, closed), p.color, p.lineWidth);
+  } else {
+    drawPairs(stitchPairs(rangeOfPoints(pts, p.rangeFrom, p.rangeTo, closed), p, false), p.color, p.lineWidth);
+  }
 } // end ringDraw
 
 // end ringShared.js

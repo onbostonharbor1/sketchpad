@@ -152,6 +152,8 @@ export function redrawFigure(tabId, { dim = true, marks = true, exporting = fals
     // update() first: it brings the object's internal geometry in line
     // with its params (a slider or a handle may have changed them).
     if (wasFinal && templateLayer) drawState.final = false;   // TP8: a template as lines, not points
+    inst.tabState   = tabState;               // a layer that reads other layers (figureRangeStitch.js) finds its figure here
+    inst.layerIndex = i;
     try {
       inst.update(inst.params);
       if (!showAll && !exporting) drawGuides(inst);   // background guides, behind the object (draw/drawGuides.js)

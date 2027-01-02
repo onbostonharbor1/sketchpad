@@ -36,6 +36,7 @@
    ============================================================ */
 
 import { registerBezier } from "./figureBezier.js";
+import { registerRangeStitch } from "./figureRangeStitch.js";
 import { noteArm } from "/draw/infrastructure.js";
 import { uiState } from "/ui/uiState.js";
 import { drawLine } from "/draw/drawUtilities.js";
@@ -187,6 +188,7 @@ const TEMPLATES = { guideRectangle, guideCircle, guideRuler, alignmentGrid, guid
 export function registerTemplates() {
   if (!window.drawRegistry) return;
   registerBezier();                    // the Bezier curve is for Figures only too (figureBezier.js)
+  registerRangeStitch();               // and so is the Range stitch (figureRangeStitch.js)
   for (const [key, entry] of Object.entries(TEMPLATES)) {
     if (!window.drawRegistry[key]) window.drawRegistry[key] = entry;
   }

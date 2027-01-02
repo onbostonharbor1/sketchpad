@@ -45,6 +45,8 @@ export const CONVENTIONS = {
   opacity:    { widget: "range",  label: "Opacity",    min: 0,   max: 1,   step: 0.05, default: 1, help: "How solid it is: low is faint." },
   size:       { widget: "range",  label: "Size",       min: 0.1, max: 4,   step: 0.1, default: 1, help: "How big it is drawn, 1 being its normal size." },
   shorten:    { widget: "range",  label: "Shorten",    min: 0,   max: 15,  step: 1,   default: 0, help: "How many stitches are left off." },
+  rangeFrom:  { widget: "range",  label: "Range from (%)", min: 0, max: 100, step: 1, default: 0,   help: "Where along the nails the stitching starts, as a share of the way. On a loop, a start past the end runs on round the start of the loop." },
+  rangeTo:    { widget: "range",  label: "Range to (%)",   min: 0, max: 100, step: 1, default: 100, help: "Where along the nails the stitching ends. The range keeps its place along the line when the number of nails changes." },
   truncate:   { widget: "range",  label: "Truncate",   min: 0,   max: 100, step: 1,   default: 0, help: "How many stitches are left off the end of each set." },
   color:      { widget: "color",  label: "Color",                                    default: "#0000ff", help: "The colour of the lines." },
   color2:     { widget: "color",  label: "Color 2",                                  default: "#ff0000", help: "The second colour." },   // a second colour
