@@ -30,6 +30,11 @@
 <li><code>clamp01</code> (line 110): v kept between 0 and 1.</li>
 <li><code>edgeWeight</code> (line 118): Probability and alpha both ramp UP toward edges.</li>
 </ul>
+<h2>draw/bezier.js</h2>
+<ul>
+<li><code>bezierAt</code> (line 20): the point of the bezier a, b, c, d at parameter t (0 at a, 1 at d).</li>
+<li><code>bezierPoints</code> (line 32): n points (at least 2, the two ends included) of the bezier a, b, c, d, equally far apart along it.</li>
+</ul>
 <h2>draw/breakApart.js</h2>
 <ul>
 <li><code>hasBreakApart</code> (line 69): check for a registered piece builder without computing any pieces.</li>
@@ -947,6 +952,10 @@
 <li><code>axesOf</code> (line 50): The grid's two directions for an angle in degrees: along (the direction of the horizontal lines) and across (of the vertical lines).</li>
 <li><code>snapToAlignmentGrid</code> (line 131): at: a place in canvas space.</li>
 </ul>
+<h2>ui/figures/figureBezier.js</h2>
+<ul>
+<li><code>registerBezier</code> (line 117): adds the Bezier object to the draw registry (for Figures only), once.</li>
+</ul>
 <h2>ui/figures/figureBreakApart.js</h2>
 <ul>
 <li><code>canBreakApart</code> (line 39): True when the active layer is visible and its object can come apart (breakApartPieces has a rule for its kind).</li>
@@ -1341,11 +1350,11 @@
 </ul>
 <h2>ui/figures/figureTemplates.js</h2>
 <ul>
-<li><code>registerTemplates</code> (line 186): adds the template objects to the draw registry (for Figures only).</li>
-<li><code>isTemplate</code> (line 195): true for a template object.</li>
-<li><code>boxOfFigure</code> (line 202): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</li>
-<li><code>insertTemplate</code> (line 225): choice is a value from TEMPLATE_CHOICES.</li>
-<li><code>rulerText</code> (line 301): "Ruler: 300 px" for a ruler layer, else "".</li>
+<li><code>registerTemplates</code> (line 187): adds the template objects to the draw registry (for Figures only).</li>
+<li><code>isTemplate</code> (line 197): true for a template object.</li>
+<li><code>boxOfFigure</code> (line 204): The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</li>
+<li><code>insertTemplate</code> (line 227): choice is a value from TEMPLATE_CHOICES.</li>
+<li><code>rulerText</code> (line 303): "Ruler: 300 px" for a ruler layer, else "".</li>
 </ul>
 <h2>ui/figures/figureUndo.js</h2>
 <ul>

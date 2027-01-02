@@ -8,7 +8,7 @@
 <body>
 <h1>Function dictionary</h1>
 <p>Made by <code>npm run dictionary</code> from the comments above each function (tests/functionDictionary.mjs). Do not edit by hand: change the comment, then run it again.</p>
-<p>1520 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
+<p>1523 functions in ui, draw, classes, drawRegistry, node, common; 2 without a comment above them.</p>
 <table>
 <tr><th>Function</th><th>Where</th><th>What it does</th></tr>
 <tr><td><code>_m</code></td><td>draw/drawUtilities.js:592</td><td>the point half way between a and b (short name for midpoint; kept because saved pattern scripts call it).</td></tr>
@@ -112,10 +112,12 @@
 <tr><td><code>bendingNail</code></td><td>ui/figures/figureWelds.js:221</td><td>for a joining line whose layer is welded elsewhere (so it will bend, S37), the nail within NAIL_REACH() of the weld point that moves the arm's free end least...</td></tr>
 <tr><td><code>bendPlan</code></td><td>ui/figures/figureWeldMove.js:286</td><td>how to bend a straight arm so its nail i lands on the canvas spot at.</td></tr>
 <tr><td><code>bestStep</code></td><td>ui/figures/figurePointer.js:334</td><td>of all the choices, the one whose neighbouring nail lies best in the direction (vx, vy): { choice, i }, or null if none lies that way.</td></tr>
+<tr><td><code>bezierAt</code></td><td>draw/bezier.js:20</td><td>the point of the bezier a, b, c, d at parameter t (0 at a, 1 at d).</td></tr>
+<tr><td><code>bezierPoints</code></td><td>draw/bezier.js:32</td><td>n points (at least 2, the two ends included) of the bezier a, b, c, d, equally far apart along it.</td></tr>
 <tr><td><code>biased</code></td><td>draw/shapers.js:494</td><td>the Spacing bias.</td></tr>
 <tr><td><code>bisectorOf</code></td><td>draw/drawWedges.js:51</td><td>rest is the middle of the two rim ends; dir is the unit vector from the centre through it.</td></tr>
 <tr><td><code>boxCursorAt</code></td><td>ui/figures/figureCentroid.js:414</td><td>the cursor for a press at canvas point (x, y) on the selected layer's box: a resize cursor over a corner or a side square, or null.</td></tr>
-<tr><td><code>boxOfFigure</code></td><td>ui/figures/figureTemplates.js:202</td><td>The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</td></tr>
+<tr><td><code>boxOfFigure</code></td><td>ui/figures/figureTemplates.js:204</td><td>The smallest rectangle round every visible layer that is not a guide, in canvas pixels, or null when nothing has been drawn yet.</td></tr>
 <tr><td><code>boxPointAt</code></td><td>ui/figures/figureContainers.js:121</td><td>(17 December, C-weld) The point k of side (0 to 3) of a container's box, in figure coordinates, or null when there is no extent yet.</td></tr>
 <tr><td><code>boxWeldCount</code></td><td>ui/figures/figureWeldMove.js:498</td><td>how many welds join the layer to the box of a container that a weld may move (Edge welds translate or full).</td></tr>
 <tr><td><code>breakApartLayer</code></td><td>ui/figures/figureBreakApart.js:62</td><td>Replaces the active layer's object with its pieces (Phase 7c).</td></tr>
@@ -622,7 +624,7 @@
 <tr><td><code>insertLayer</code></td><td>ui/figures/figureLayers.js:188</td><td>Appends a new layer at the top of the stack with the object's default parameters, makes it active, and redraws.</td></tr>
 <tr><td><code>insertSavedFigure</code></td><td>ui/figures/figureInsertFigure.js:85</td><td>fetches a saved figure file and inserts a copy of it as a container.</td></tr>
 <tr><td><code>insertSetting</code></td><td>ui/figures/figureInsertPanel.js:80</td><td>a new layer of the object with a copy of the saved settings laid over its defaults.</td></tr>
-<tr><td><code>insertTemplate</code></td><td>ui/figures/figureTemplates.js:225</td><td>choice is a value from TEMPLATE_CHOICES.</td></tr>
+<tr><td><code>insertTemplate</code></td><td>ui/figures/figureTemplates.js:227</td><td>choice is a value from TEMPLATE_CHOICES.</td></tr>
 <tr><td><code>inside</code></td><td>draw/shapers.js:343</td><td>only the points inside the shape (nails within a boundary, or a pattern trimmed to a frame).</td></tr>
 <tr><td><code>insideBox</code></td><td>ui/figures/figurePointer.js:539</td><td>true when point p is inside the four-cornered box (corners in order round it).</td></tr>
 <tr><td><code>insidePoint</code></td><td>draw/cells.js:235</td><td>a point inside a polygon (a list of points): the middle of the first stretch of a horizontal line through it that lies inside.</td></tr>
@@ -665,7 +667,7 @@
 <tr><td><code>isSealedTemplate</code></td><td>ui/figures/figureSealedControls.js:53</td><td>true when the layer is a sealed template or a container (a container is sealed from outside, 17 December): it gets the three sliders in place of its own cont...</td></tr>
 <tr><td><code>isShown</code></td><td>ui/visibility.js:63</td><td>what the state says about the element with this id (true when nothing is recorded).</td></tr>
 <tr><td><code>isSkippableDir</code></td><td>node/generateHelpManifest.mjs:57</td><td>folders never scanned (node_modules, .git).</td></tr>
-<tr><td><code>isTemplate</code></td><td>ui/figures/figureTemplates.js:195</td><td>true for a template object.</td></tr>
+<tr><td><code>isTemplate</code></td><td>ui/figures/figureTemplates.js:197</td><td>true for a template object.</td></tr>
 <tr><td><code>isTemplateLayer</code></td><td>ui/figures/figureModel.js:250</td><td>recognise template roles independently of the layer's visibility.</td></tr>
 <tr><td><code>itemId</code></td><td>ui/categories.js:296</td><td>an item's lasting id, for Recent: its badge key (its file), else its category and name.</td></tr>
 <tr><td><code>itemOfLine</code></td><td>ui/openErrors.js:47</td><td>the item recorded in an error-log line ("; item draw:cycloid" inside the bracket at its end), or null.</td></tr>
@@ -1018,7 +1020,8 @@
 <tr><td><code>refreshUtilitiesFromManifestEdit</code></td><td>ui/utilities/utilities.js:186</td><td>reads the Utilities and Home lists again after an edit.</td></tr>
 <tr><td><code>refusalFor</code></td><td>ui/figures/figureWelds.js:626</td><td>why every way of making the weld failed.</td></tr>
 <tr><td><code>regenerateThumbnails</code></td><td>ui/thumbnailMaker.js:181</td><td>Makes every picture again, replacing the old ones (or only the targets handed in as onlyTargets, for "make the missing ones").</td></tr>
-<tr><td><code>registerTemplates</code></td><td>ui/figures/figureTemplates.js:186</td><td>adds the template objects to the draw registry (for Figures only).</td></tr>
+<tr><td><code>registerBezier</code></td><td>ui/figures/figureBezier.js:117</td><td>adds the Bezier object to the draw registry (for Figures only), once.</td></tr>
+<tr><td><code>registerTemplates</code></td><td>ui/figures/figureTemplates.js:187</td><td>adds the template objects to the draw registry (for Figures only).</td></tr>
 <tr><td><code>registerUndoKeys</code></td><td>ui/undo.js:249</td><td>Says what Ctrl+Z and Ctrl+Y do while tabName is the tab showing (uiState.activeTab).</td></tr>
 <tr><td><code>registryKeyOf</code></td><td>ui/draw/drawInstance.js:43</td><td>Walks from the object to the shared copy it was made from (a copy's prototype is the shared copy), and returns that copy's registry key.</td></tr>
 <tr><td><code>regularAbout</code></td><td>draw/drawPolygonOutline.js:65</td><td>sides corners on a circle about the centre of points, at the mean distance of points from that centre, the first corner where points[0] is.</td></tr>
@@ -1110,7 +1113,7 @@
 <tr><td><code>rotateTransformAbout</code></td><td>draw/drawTransform.js:179</td><td>Turns the whole picture by d radians about the canvas point (cx, cy).</td></tr>
 <tr><td><code>roundShares</code></td><td>draw/curves.js:74</td><td>a list of places on a curve as fractions of the way round, each taken into 0 up to 1, sorted, with repeats dropped.</td></tr>
 <tr><td><code>rulerLength</code></td><td>ui/figures/figureNailPreview.js:70</td><td>the ruler's length in whole inches: 24, or longer when the drawing is set wider.</td></tr>
-<tr><td><code>rulerText</code></td><td>ui/figures/figureTemplates.js:301</td><td>"Ruler: 300 px" for a ruler layer, else "".</td></tr>
+<tr><td><code>rulerText</code></td><td>ui/figures/figureTemplates.js:303</td><td>"Ruler: 300 px" for a ruler layer, else "".</td></tr>
 <tr><td><code>run</code></td><td>ui/scriptHistory.js:160</td><td>Runs the script at scriptPath, or text in its place; true if it ran.</td></tr>
 <tr><td><code>runChosen</code></td><td>ui/commandSearch.js:101</td><td>closes the search and runs command number i, unless it is greyed.</td></tr>
 <tr><td><code>runDocumentTool</code></td><td>ui/figures/figuresCommands.js:76</td><td>one of the document keys of the tool row (Save, Undo, Redo, Nails; figures.js setFiguresAction), run on the figure showing when the key is pressed.</td></tr>

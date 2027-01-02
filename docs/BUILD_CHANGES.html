@@ -8,6 +8,10 @@
 <body>
 <h1>Build changes</h1>
 <p>What changed in each build. Each build has a header with its date, its branch and its build number. Numbering starts at Build 1 with the 18 and 19 December work; the 13 December page and the 31 October batch record were removed. Commit messages hold the full detail: the commit hashes are given where an item is one commit or a reverted one.</p>
+<h2>1 January 2027 · v1.1 · Build 679</h2>
+<ul>
+<li>New Figures layer Bezier, under Curves in the Insert... panel (not in Draw): a free-standing curve with four handles (its two ends and two control points), dragged on the canvas. Steps is the number of nails, the ends included, spaced evenly by distance along the curve, not by the bezier parameter. It has the Stitch and Vary settings of the other curves (jitter, spacing bias, wave) and an Outline tick. <code>draw/bezier.js</code>, <code>ui/figures/figureBezier.js</code>. (Worklist item 280.)</li>
+</ul>
 <h2>1 January 2027 · v1.1 · Build 678</h2>
 <ul>
 <li>New curve Arc in the Curve Chooser (Figures' Insert... panel, Draw): a piece of a circle with a nail on each end. Centre angle (0 to 360 degrees) sets where the middle of the arc sits on the circle, Arc length (10 to 270 degrees) how long it is. <code>arc</code> and <code>arcPoints</code> in <code>draw/curves.js</code>. (Worklist item 279.)</li>
